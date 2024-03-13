@@ -1,0 +1,108 @@
+OBJECT Table 5056450 Permission User Line/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.03.21;
+    Time=22:40:26;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnRename=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Berechtigung Benutzerzeile;
+               ENU=Permission User Line];
+    Description=GrPermUserLine;
+  }
+  FIELDS
+  {
+    { 1   ;   ;User No.            ;Code50        ;TableRelation="User Line Vol.1/T"."User No.";
+                                                   CaptionML=[DEU=Benutzernr.;
+                                                              ENU=User No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   NotBlank=Yes;
+                                                   BlankZero=Yes }
+    { 100 ;   ;Object Type         ;Option        ;CaptionML=[DEU=Objekt Art;
+                                                              ENU=Object Type];
+                                                   OptionCaptionML=[DEU=TableData,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query;
+                                                                    ENU=TableData,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query];
+                                                   OptionString=TableData,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query;
+                                                   Editable=No }
+    { 110 ;   ;Object ID           ;Integer       ;CaptionML=[DEU=Objekt ID;
+                                                              ENU=Object ID];
+                                                   Editable=No }
+    { 120 ;   ;Object Name         ;Text250       ;CaptionML=[DEU=Objekt Name;
+                                                              ENU=Object Name];
+                                                   Editable=No }
+    { 130 ;   ;Object Caption      ;Text250       ;CaptionML=[DEU=Objekt Caption;
+                                                              ENU=Object Caption];
+                                                   Editable=No }
+    { 140 ;   ;Object Grouping     ;Code80        ;CaptionML=[DEU=Objekt Gruppierung;
+                                                              ENU=Object Grouping] }
+    { 150 ;   ;Object Grouping Proposal;Code80    ;CaptionML=[DEU=Objekt Gruppierung Vorschlag;
+                                                              ENU=Object Grouping Proposal];
+                                                   Editable=No }
+    { 200 ;   ;Permission Type     ;Option        ;CaptionML=[DEU=Berechtigung Art;
+                                                              ENU=Permission Type];
+                                                   OptionCaptionML=[DEU=lesen/schreiben,lesen,gesperrt;
+                                                                    ENU=read/write,read,blocked];
+                                                   OptionString=read/write,read,blocked }
+    { 300 ;   ;Source              ;Option        ;CaptionML=[DEU=Quelle;
+                                                              ENU=Source];
+                                                   OptionCaptionML=[DEU=VI+TM,VI,TM,WF;
+                                                                    ENU=VI+TM,VI,TM,WF];
+                                                   OptionString=VI+TM,VI,TM,WF;
+                                                   Editable=No }
+    { 310 ;   ;Object Grouping Old DEU;Text250    ;CaptionML=[DEU=Objekt Gruppierung Alt DEU;
+                                                              ENU=Object Grouping Old DEU];
+                                                   Editable=No }
+    { 320 ;   ;Object Grouping Old ENU;Text250    ;CaptionML=[DEU=Objekt Gruppierung Alt ENU;
+                                                              ENU=Object Grouping Old ENU];
+                                                   Editable=No }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte Žnderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte Žnderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte Žnderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;User No.,Line No.                       ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GrUserLineTM@1000000000 : Record 5056261;
+
+    BEGIN
+    END.
+  }
+}
+

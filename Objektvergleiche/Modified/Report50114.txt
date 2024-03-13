@@ -1,0 +1,77 @@
+OBJECT Report 50114 Set Distributed Amt. to Zero
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.10.23;
+    Time=15:53:31;
+    Version List=KVS14.37;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5000203=rm;
+    CaptionML=[DEU=Setze verteilten Betrag zurÅck;
+               ENU=Set Distributed Amt. to Zero];
+    ProcessingOnly=Yes;
+    OnPostReport=BEGIN
+                   MESSAGE(txtResult,i);
+                 END;
+
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Project Account Ledger Entry;
+               DataItemTable=Table5000203;
+               DataItemTableView=SORTING(Document No.,Posting Date)
+                                 ORDER(Ascending)
+                                 WHERE(Distribute to Cost Account=CONST(Yes));
+               OnPreDataItem=BEGIN
+                               IF NOT CONFIRM(txtConf,FALSE,"Project Account Ledger Entry".COUNT,
+                                                            "Project Account Ledger Entry".FIELDCAPTION("Distributed Amount Fix"),
+                                                            "Project Account Ledger Entry".FIELDCAPTION("Distributed Amount Var")) THEN
+                                 CurrReport.BREAK;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF ("Project Account Ledger Entry"."Distributed Amount Fix" <> 0) OR
+                                     ("Project Account Ledger Entry"."Distributed Amount Var" <> 0)
+                                  THEN BEGIN
+                                    "Project Account Ledger Entry"."Distributed Amount Fix" := 0;
+                                    "Project Account Ledger Entry"."Distributed Amount Var" := 0;
+                                    "Project Account Ledger Entry".MODIFY;
+                                    i+=1;
+                                  END;
+                                END;
+
+               ReqFilterFields=Posting Date }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      txtConf@50000 : TextConst 'DEU=%1 DatensÑtze wurden gefunden. Mîchten Sie wirklich Feld %2 und Feld %3 auf Null (0) setzen?;ENU=%1 Records were found. Do You really want to set Field %2 and Field %3 to Zero (0) ?';
+      i@50001 : Integer;
+      txtResult@50002 : TextConst 'DEU=%1 DatensÑtze geÑndert;ENU=%1 Records modified';
+
+    BEGIN
+    {
+      HIS.DAKO  2023-10-20  New Report
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

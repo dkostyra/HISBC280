@@ -1,0 +1,718 @@
+OBJECT Table 5026301 Resource-Job Planning
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA14.00.30,KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               // START PSA008.stw
+               TestOnOwnResourceOnly("Resource No.");
+               // STOP PSA008.stw
+
+               "Created On" := CURRENTDATETIME;
+               "Created By" := USERID;
+
+               FillGlobalDimFromRes;
+
+               CreateDescription;
+
+               "Requesting User" := RMCacheVariablesSI.GetInitValueReqRes;
+               "Requesting Date" := RMCacheVariablesSI.GetInitValueReqDate;
+               "Requesting Type" := RMCacheVariablesSI.GetInitValueReqType;
+             END;
+
+    OnModify=BEGIN
+               // START PSA008.stw
+               TestOnOwnResourceOnly("Resource No.");
+               // STOP PSA008.stw
+               "Modified by" := USERID;
+               "Modified On" := CURRENTDATETIME;
+
+               FillGlobalDimFromRes;
+
+               CreateDescription;
+             END;
+
+    OnDelete=BEGIN
+               UnLinkBudgetLine;
+             END;
+
+    OnRename=BEGIN
+               "Modified by" := USERID;
+               "Modified On" := CURRENTDATETIME;
+
+               FillGlobalDimFromRes;
+
+               CreateDescription;
+             END;
+
+    CaptionML=[DEU=Ressource & Projekt;
+               ENU=Resource & Job];
+    LookupPageID=Page5026305;
+    DrillDownPageID=Page5026305;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 10  ;   ;Planned Time        ;Decimal       ;OnValidate=BEGIN
+                                                                RMDataManagement.CheckFreeTimes(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Geplante Zeiten;
+                                                              ENU=Planned Time];
+                                                   DecimalPlaces=0:2 }
+    { 11  ;   ;Week                ;Integer       ;InitValue=1;
+                                                   OnValidate=BEGIN
+                                                                // START PSA008.stw
+                                                                CreateDate(FIELDNO(Week));
+                                                                // STOP PSA008.stw
+                                                              END;
+
+                                                   CaptionML=[DEU=Woche;
+                                                              ENU=Week];
+                                                   MinValue=1;
+                                                   MaxValue=53;
+                                                   NotBlank=Yes }
+    { 12  ;   ;Year                ;Integer       ;OnValidate=BEGIN
+                                                                // START PSA008.stw
+                                                                CreateDate(FIELDNO(Year));
+                                                                // STOP PSA008.stw
+                                                              END;
+
+                                                   CaptionML=[DEU=Jahr;
+                                                              ENU=Year] }
+    { 13  ;   ;Start Date          ;Date          ;OnValidate=BEGIN
+                                                                // START PSA008.stw
+                                                                CreateDate(FIELDNO("Start Date"));
+                                                                // STOP PSA008.stw
+                                                              END;
+
+                                                   CaptionML=[DEU=Start Datum;
+                                                              ENU=Start Date] }
+    { 14  ;   ;End Date            ;Date          ;CaptionML=[DEU=End Datum;
+                                                              ENU=End Date] }
+    { 15  ;   ;Planning Type       ;Code20        ;TableRelation="Type of Planned Time";
+                                                   OnValidate=BEGIN
+                                                                IF "Planning Type" <> '' THEN BEGIN
+                                                                  PlanningType.GET("Planning Type");
+                                                                  "Order Type" := FORMAT(PlanningType.Sequence);
+                                                                  "Planning Type Description" := PlanningType.Description;
+                                                                END ELSE BEGIN
+                                                                  "Order Type" := '';
+                                                                  "Planning Type Description" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Planungsart;
+                                                              ENU=Planning Type] }
+    { 16  ;   ;Fixed Date          ;Boolean       ;CaptionML=[DEU=Fixes Datum;
+                                                              ENU=Fixed Date] }
+    { 17  ;   ;Order Type          ;Code10        ;CaptionML=[DEU=Art Sortierung;
+                                                              ENU=Order Type] }
+    { 18  ;   ;Planning Type Description;Text250  ;CaptionML=[DEU=Planungsart Beschreibung;
+                                                              ENU=Planning Type Description] }
+    { 20  ;   ;Planning Location Code;Code20      ;TableRelation="Planning Location";
+                                                   OnValidate=BEGIN
+                                                                CALCFIELDS("Planning Location Desc");
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Planungsstandort;
+                                                              ENU=Planning Location Code] }
+    { 21  ;   ;Planning Location Desc;Text50      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Planning Location".Description WHERE (Code=FIELD(Planning Location Code)));
+                                                   AccessByPermission=TableData 5026307=R;
+                                                   CaptionML=[DEU=Planungsstandort Beschreibung;
+                                                              ENU=Planning Location Description];
+                                                   Editable=No }
+    { 23  ;   ;Planning Department Code;Code20    ;TableRelation="Planning Department";
+                                                   OnValidate=BEGIN
+                                                                CALCFIELDS("Planning Department Descr.");
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Planungsabteilung Code;
+                                                              ENU=Planning Department Code] }
+    { 24  ;   ;Planning Department Descr.;Text50  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Planning Department".Description WHERE (Code=FIELD(Planning Department Code)));
+                                                   AccessByPermission=TableData 5026308=R;
+                                                   CaptionML=[DEU=Planungsabteilung Beschreibung;
+                                                              ENU=Planning Department Description];
+                                                   Editable=No }
+    { 30  ;   ;To Do Code          ;Code20        ;OnValidate=VAR
+                                                                PSPLineLoc@5025851 : Record 5026264;
+                                                                JobBudgetLoc@5025850 : Record 5026261;
+                                                              BEGIN
+                                                                // START PSA009.stw
+                                                                IF "To Do Code" = '' THEN BEGIN
+                                                                  EXIT;
+                                                                END;
+
+                                                                JobBudgetLoc.RESET;
+                                                                JobBudgetLoc.SETCURRENTKEY("To-Do No.",Active);
+                                                                JobBudgetLoc.SETRANGE("Job No.","Job No.");
+                                                                JobBudgetLoc.SETRANGE("To-Do No.","To Do Code");
+                                                                JobBudgetLoc.SETRANGE(Active,TRUE);
+                                                                IF NOT JobBudgetLoc.FINDFIRST THEN BEGIN
+                                                                  ERROR(C_PSA_ToDoNotFoundErr,"To Do Code","Job No.");
+                                                                END;
+
+                                                                "ToDo Description" := JobBudgetLoc.Description;
+                                                                "Work Package Code" := JobBudgetLoc."Work Package Code";
+
+                                                                PSPLineLoc.RESET;
+                                                                PSPLineLoc.SETCURRENTKEY(Active,"Job No.",Type,"No.","Phase Code","Task Code","Step Code");
+                                                                PSPLineLoc.SETRANGE("Job No.",JobBudgetLoc."Job No.");
+                                                                PSPLineLoc.SETRANGE(Active,TRUE);
+                                                                PSPLineLoc.SETRANGE(Type,PSPLineLoc.Type::"Work Package");
+                                                                PSPLineLoc.SETRANGE("No.",JobBudgetLoc."Work Package Code");
+                                                                PSPLineLoc.SETRANGE("Phase Code",JobBudgetLoc."Phase Code");
+                                                                PSPLineLoc.SETRANGE("Task Code",JobBudgetLoc."Task Code");
+                                                                PSPLineLoc.SETRANGE("Step Code",JobBudgetLoc."Step Code");
+                                                                IF PSPLineLoc.FINDFIRST THEN BEGIN
+                                                                  "Work Package Description" := PSPLineLoc.Description;
+                                                                END;
+                                                                // STOP PSA009.stw
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              JobBudgetLoc@5025850 : Record 5026261;
+                                                            BEGIN
+                                                              // START PSA009.stw
+                                                              TESTFIELD("Job No.");
+
+                                                              JobBudgetLoc.RESET;
+                                                              JobBudgetLoc.SETCURRENTKEY(Active,Type,"No.","Job No.","Work Package Code");
+                                                              JobBudgetLoc.FILTERGROUP := 2;
+                                                              JobBudgetLoc.SETRANGE("Job No.","Job No.");
+                                                              JobBudgetLoc.FILTERGROUP := 0;
+                                                              JobBudgetLoc.SETRANGE(Active,TRUE);
+                                                              JobBudgetLoc.SETFILTER(Type,'%1|%2',JobBudgetLoc.Type::Resource,JobBudgetLoc.Type::"Group (Resource)");
+                                                              JobBudgetLoc.SETFILTER(Status,'%1..%2',JobBudgetLoc.Status::"Not Started",JobBudgetLoc.Status::"In Progress");
+                                                              IF PAGE.RUNMODAL(PAGE::"PSA Job Budget List",JobBudgetLoc) = ACTION::LookupOK THEN BEGIN
+                                                                VALIDATE("To Do Code",JobBudgetLoc."To-Do No.");
+                                                              END;
+                                                              // STOP PSA009.stw
+                                                            END;
+
+                                                   CaptionML=[DEU=Aufgaben Nr.;
+                                                              ENU=To Do Code] }
+    { 31  ;   ;ToDo Description    ;Text100       ;CaptionML=[DEU=Aufgaben Beschreibung;
+                                                              ENU=ToDo Description] }
+    { 32  ;   ;Work Package Code   ;Code20        ;TableRelation="Work Package";
+                                                   OnValidate=BEGIN
+                                                                IF WorkPackage.GET("Work Package Code") THEN
+                                                                  "Work Package Description" := COPYSTR(WorkPackage.Description,1,80)
+                                                                ELSE
+                                                                  "Work Package Description" := '';
+
+                                                                VALIDATE("To Do Code",'');
+                                                              END;
+
+                                                   CaptionML=[DEU=Arbeitspaket Nr.;
+                                                              ENU=Work Package Code] }
+    { 33  ;   ;Work Package Description;Text100   ;CaptionML=[DEU=Arbeitspaket Beschreibung;
+                                                              ENU=Work Package Description] }
+    { 40  ;   ;Requesting User     ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Anfrage von;
+                                                              ENU=Requesting User] }
+    { 41  ;   ;Requesting Date     ;Date          ;CaptionML=[DEU=Anfrage am;
+                                                              ENU=Requesting Date] }
+    { 42  ;   ;Requesting Type     ;Option        ;CaptionML=[DEU=Anfrage Art;
+                                                              ENU=Requesting Type];
+                                                   OptionCaptionML=[DEU=" ,Mail,Telefon,Persînlich,Messenger";
+                                                                    ENU=" ,Mail,Phone,Personal,Messenger"];
+                                                   OptionString=[ ,Mail,Phone,Personal,Messenger] }
+    { 50  ;   ;Resource No.        ;Code20        ;TableRelation=Resource;
+                                                   OnValidate=BEGIN
+                                                                // START PSA008.stw
+                                                                TESTFIELD("Resource No.");
+                                                                IF xRec."Resource No." <> '' THEN BEGIN
+                                                                  TestOnOwnResourceOnly(xRec."Resource No.");
+                                                                END;
+                                                                TestOnOwnResourceOnly("Resource No.");
+                                                                // STOP PSA008.stw
+
+                                                                IF Resource.GET("Resource No.") THEN BEGIN
+                                                                  "Resource Name" := Resource.Name;
+                                                                  "Resource Group No." := Resource."Resource Group No.";
+                                                                END ELSE BEGIN
+                                                                  "Resource Name" := '';
+                                                                  "Resource Group No." := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Ressource Nr.;
+                                                              ENU=Resource No.];
+                                                   NotBlank=Yes }
+    { 51  ;   ;Resource Name       ;Text100       ;CaptionML=[DEU=Ressource Name;
+                                                              ENU=Resource Name];
+                                                   Editable=No }
+    { 52  ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   OnValidate=VAR
+                                                                JobLoc@5025850 : Record 167;
+                                                              BEGIN
+                                                                IF JobLoc.GET("Job No.") THEN BEGIN
+                                                                  // START PSA006.stw
+                                                                  CheckJobStatus(JobLoc);
+                                                                  // STOP PSA006.stw
+                                                                  "Job Description" := JobLoc.Description;
+                                                                  "Requesting User" := JobLoc."Person Responsible";
+                                                                END ELSE BEGIN
+                                                                  "Job Description" := '';
+                                                                  "Requesting User" := '';
+                                                                END;
+
+                                                                IF CurrFieldNo = FIELDNO("Job No.") THEN BEGIN
+                                                                  VALIDATE("Work Package Code",'');
+                                                                  VALIDATE("To Do Code",'');
+                                                                END;
+                                                                VALIDATE("Job Responsible",JobLoc."Person Responsible");
+                                                              END;
+
+                                                   CaptionML=[DEU=Projekt Nr.;
+                                                              ENU=Job No.] }
+    { 53  ;   ;Job Description     ;Text100       ;CaptionML=[DEU=Projekt Beschreibung;
+                                                              ENU=Job Description];
+                                                   Editable=No }
+    { 55  ;   ;Resource Group No.  ;Code20        ;TableRelation="Resource Group";
+                                                   CaptionML=[DEU=Res.-Gruppennr.;
+                                                              ENU=Resource Group No.] }
+    { 56  ;   ;Job Responsible     ;Code20        ;TableRelation=Resource;
+                                                   OnValidate=BEGIN
+                                                                IF Resource.GET("Job Responsible") THEN BEGIN
+                                                                  "Job Responsible Name" := Resource.Name;
+                                                                END ELSE BEGIN
+                                                                  "Job Responsible Name" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Projektleiter;
+                                                              ENU=Job Responsible] }
+    { 57  ;   ;Job Responsible Name;Text100       ;CaptionML=[DEU=Projektleiter Name;
+                                                              ENU=Job Responsible Name];
+                                                   Editable=No }
+    { 80  ;   ;Comment             ;Text250       ;CaptionML=[DEU=Kommentar;
+                                                              ENU=Comment] }
+    { 81  ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 82  ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Globaler Dimensionscode 1;
+                                                              ENU=Global Dimension 1 Code];
+                                                   NotBlank=Yes;
+                                                   CaptionClass='1,1,1' }
+    { 101 ;   ;Resource Planning Request No.;Integer;
+                                                   TableRelation="Res. Planning Request";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Ressourcenplanungsanfragenummer;
+                                                              ENU=Resource Planning Request No.];
+                                                   Editable=No }
+    { 102 ;   ;Res. Pl. Req. Det. Line No.;Integer;TableRelation="Res. Planning Req. Detail"."Line No." WHERE (Res. Pl. Request. Entry No.=FIELD(Resource Planning Request No.));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Ressourcenplanungsanforderungzeilennr.;
+                                                              ENU=Resource Planning Request Detail Line No.];
+                                                   Editable=No }
+    { 200 ;   ;Created On          ;DateTime      ;CaptionML=[DEU=Erstellt am;
+                                                              ENU=Created On];
+                                                   Editable=No }
+    { 201 ;   ;Modified On         ;DateTime      ;CaptionML=[DEU=GeÑndert am;
+                                                              ENU=Modified On];
+                                                   Editable=No }
+    { 202 ;   ;Modified by         ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=GeÑndert von;
+                                                              ENU=Modified by];
+                                                   Editable=No }
+    { 203 ;   ;Created By          ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Erstellt von;
+                                                              ENU=Created By];
+                                                   Editable=No }
+    { 204 ;   ;PSA Job Budget Line Link;Text70    ;CaptionML=[DEU=Verbindung zur PSA Projektbudgetzeile;
+                                                              ENU=PSA Job Budget Line Link] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Resource-Job Planning"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Resource No.,Start Date,Job No.,Planning Type,Work Package Code,Resource Group No.,Job Responsible,Global Dimension 1 Code,To Do Code;
+                                                   SumIndexFields=Planned Time;
+                                                   KeyGroups=NEW }
+    {    ;Resource No.,Order Type,Job No.,Work Package Code,To Do Code,Start Date;
+                                                   KeyGroups=NEW }
+    {    ;Job No.                                  }
+    {    ;Resource No.,Job No.                     }
+    {    ;Planning Type                            }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Entry No.,Description,Start Date,Planned Time,Resource No.,Resource Name,Job No.,Job Description }
+  }
+  CODE
+  {
+    VAR
+      Resource@5025850 : Record 156;
+      PlanningType@5025851 : Record 5026305;
+      WorkPackage@5025853 : Record 5026269;
+      UserSetup@5025854 : Record 91;
+      ResourcePlanningSetup@50000 : Record 5026300;
+      RMCacheVariablesSI@5025855 : Codeunit 5026326;
+      RMDataManagement@5025856 : Codeunit 5026327;
+      C_PSA_TemporaryTableErr@5025857 : TextConst 'DEU=Tabelle muss temporÑr sein.;ENU=Table must be temporary.';
+      HasGotResourcePlanningSetup@50001 : Boolean;
+      C_PSA_StartingDateMustBeMondayErr@5025852 : TextConst 'DEU="Es kînnen nur ganze Wochen geplant werden, das Startdatum muss ein Montag sein. Ausnahme: In der Anfrage ist Fixes Datum = Ja eingegeben.";ENU="Only whole weeks can be planned, starting date must be a monday. Exception: Fixed date = Yes is entered in the request."';
+      C_PSA_ToDoNotFoundErr@5025858 : TextConst 'DEU=Aufgabennr. %1 kann im Projekt %2 nicht gefunden werden.;ENU=To-Do No. %1 cannot be found in Job %2.';
+
+    LOCAL PROCEDURE GetSetup@50001();
+    BEGIN
+      // START PSA006.stw
+      IF HasGotResourcePlanningSetup THEN BEGIN
+        EXIT;
+      END;
+
+      ResourcePlanningSetup.GET;
+      HasGotResourcePlanningSetup := TRUE;
+      // STOP PSA006.stw
+    END;
+
+    PROCEDURE ChangePlanning@5025850();
+    VAR
+      OldResJobLoc@5025850 : Record 5026301;
+      ResJobLoc@5025851 : Record 5026301;
+    BEGIN
+      OldResJobLoc := Rec;
+      ResJobLoc := Rec;
+      IF NOT (PAGE.RUNMODAL(PAGE::"Change Planning",ResJobLoc) IN
+         [ACTION::LookupOK,ACTION::OK])
+      THEN BEGIN
+        GET("Entry No.");
+        Rec := OldResJobLoc;
+        MODIFY(TRUE);
+      END;
+    END;
+
+    PROCEDURE CreatePlanning@5025851();
+    VAR
+      NewResJobLoc@5025850 : Record 5026301;
+      ResJobLoc@5025851 : Record 5026301;
+      NewEntryNoLoc@5025852 : Integer;
+    BEGIN
+      ResJobLoc.RESET;
+      ResJobLoc.LOCKTABLE;
+      IF ResJobLoc.FINDLAST THEN
+        NewEntryNoLoc := ResJobLoc."Entry No." + 1
+      ELSE
+        NewEntryNoLoc := 1;
+
+      NewResJobLoc.INIT;
+      NewResJobLoc := Rec;
+      NewResJobLoc."Entry No." := NewEntryNoLoc;
+      UserSetup.GET(USERID);
+      IF UserSetup."Plan only own Res. in Res.Plan" THEN
+        NewResJobLoc.VALIDATE("Resource No.",UserSetup."Resource No.");
+      NewResJobLoc.INSERT(TRUE);
+      COMMIT;
+      IF PAGE.RUNMODAL(PAGE::"New Planning",NewResJobLoc) = ACTION::LookupOK THEN BEGIN
+        RMDataManagement.CheckData(NewResJobLoc);
+      END;
+    END;
+
+    PROCEDURE UpdatePlanning@5025852();
+    VAR
+      ResourceJobLoc@5025850 : Record 5026301;
+    BEGIN
+      ResourceJobLoc.COPY(Rec);
+      REPORT.RUNMODAL(REPORT::"Move Planning",TRUE,FALSE,ResourceJobLoc);
+    END;
+
+    LOCAL PROCEDURE CreateDescription@5025853();
+    BEGIN
+      Description := '';
+      IF Description = '' THEN BEGIN
+        Description := COPYSTR("ToDo Description",1,MAXSTRLEN(Description));
+      END;
+      IF Description = '' THEN BEGIN
+        Description := COPYSTR("Work Package Description",1,MAXSTRLEN(Description));
+      END;
+      IF Description = '' THEN BEGIN
+        Description := COPYSTR("Job Description",1,MAXSTRLEN(Description));
+      END;
+      IF Description = '' THEN BEGIN
+        Description := COPYSTR("Resource Name",1,MAXSTRLEN(Description));
+      END;
+    END;
+
+    PROCEDURE Distribute@5025854();
+    VAR
+      ResJobTEMPLoc@5025850 : TEMPORARY Record 5026301;
+      ResJobLoc@5025851 : Record 5026301;
+      NextEntryNoLoc@5025853 : Integer;
+    BEGIN
+      IF NOT ResJobTEMPLoc.ISTEMPORARY THEN BEGIN
+        ERROR(C_PSA_TemporaryTableErr);
+      END;
+
+      ResJobTEMPLoc.RESET;
+      ResJobTEMPLoc.DELETEALL;
+      IF PAGE.RUNMODAL(PAGE::"Distribute Planning",ResJobTEMPLoc) = ACTION::LookupOK THEN BEGIN
+        IF NOT ResJobTEMPLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+          EXIT;
+        END;
+        ResJobLoc.RESET;
+        ResJobLoc.LOCKTABLE;
+        IF ResJobLoc.FINDLAST THEN
+          NextEntryNoLoc := ResJobLoc."Entry No." + 1
+        ELSE
+          NextEntryNoLoc := 1;
+
+        REPEAT
+          ResJobLoc := ResJobTEMPLoc;
+          ResJobLoc."Entry No." := NextEntryNoLoc;
+          ResJobLoc.INSERT(TRUE);
+          NextEntryNoLoc := NextEntryNoLoc + 1;
+        UNTIL ResJobTEMPLoc.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateDate@5025855(FieldNoPar@5025851 : Integer);
+    VAR
+      DateLoc@5025853 : Record 2000000007;
+    BEGIN
+      // START PSA008.stw
+      CASE FieldNoPar OF
+        FIELDNO(Week):
+          BEGIN
+            IF Week = 0 THEN BEGIN
+              "Start Date" := 0D;
+              Year := 0;
+            END ELSE BEGIN
+              IF Year = 0 THEN BEGIN
+                IF DATE2DWY(TODAY,2) <= Week THEN BEGIN
+                  Year := DATE2DMY(TODAY,3);
+                END ELSE BEGIN
+                  Year := DATE2DMY(TODAY,3) + 1;
+                END;
+              END;
+              DateLoc.RESET;
+              DateLoc.SETRANGE("Period Type",DateLoc."Period Type"::Week);
+              DateLoc.SETRANGE("Period No.",Week);
+              DateLoc.SETFILTER("Period Start",'>=%1',DMY2DATE(27,12,Year - 1));
+              DateLoc.SETFILTER("Period End",'<=%1',DMY2DATE(4,1,Year + 1));
+              IF DateLoc.FINDFIRST THEN BEGIN
+                "Start Date" := DateLoc."Period Start";
+              END;
+              UpdateEndingFromStart;
+            END;
+          END;
+        FIELDNO("Start Date"):
+          BEGIN
+            IF "Start Date" = 0D THEN BEGIN
+              Week := 0;
+              Year := 0;
+            END ELSE BEGIN
+              DateLoc.GET(DateLoc."Period Type"::Date,"Start Date");
+              IF (DateLoc."Period No." <> 1) AND
+                  NOT "Fixed Date"
+              THEN BEGIN
+                ERROR(C_PSA_StartingDateMustBeMondayErr);
+              END;
+              Year := DATE2DMY("Start Date",3);
+              Week := DATE2DWY("Start Date",2);
+              IF (Week = 1) AND
+                 (DATE2DMY("Start Date",2) = 12)
+              THEN BEGIN
+                Year := Year + 1;
+              END;
+
+              IF (Week >= 52) AND
+                 (DATE2DMY("Start Date",2) = 1)
+              THEN BEGIN
+                Year := Year - 1;
+              END;
+              UpdateEndingFromStart;
+            END;
+          END;
+        FIELDNO(Year):
+          BEGIN
+            IF Year = 0 THEN BEGIN
+              "Start Date" := 0D;
+              Week := 0;
+            END ELSE BEGIN
+              DateLoc.RESET;
+              DateLoc.SETRANGE("Period Type",DateLoc."Period Type"::Week);
+              IF Week <> 0 THEN BEGIN
+                DateLoc.SETRANGE("Period No.",Week);
+              END;
+              DateLoc.SETFILTER("Period Start",'>=%1',DMY2DATE(27,12,Year - 1));
+              DateLoc.SETFILTER("Period End",'<=%1',DMY2DATE(4,1,Year + 1));
+              IF DateLoc.FINDFIRST THEN BEGIN
+                "Start Date" := DateLoc."Period Start";
+                Week := DATE2DWY("Start Date",2);
+              END;
+              UpdateEndingFromStart;
+            END;
+          END;
+      END;
+      // STOP PSA008.stw
+    END;
+
+    LOCAL PROCEDURE UpdateEndingFromStart@5025860();
+    BEGIN
+      // START PSA008.stw
+      IF "Start Date" <> 0D THEN BEGIN
+        // Now, the ending date is before the starting date.
+        IF "Fixed Date" THEN BEGIN
+          VALIDATE("End Date",0D);
+        END ELSE BEGIN
+          VALIDATE("End Date",CALCDATE('<+4D>',"Start Date")); // friday
+        END;
+      END;
+      // STOP PSA008.stw
+    END;
+
+    LOCAL PROCEDURE TestOnOwnResourceOnly@5025856(ResNoPar@5025852 : Code[20]);
+    VAR
+      UserSetupLoc@5025850 : Record 91;
+      OnlyOwnResErrLoc@5025851 : TextConst 'DEU=Planungen sind nur fÅr die eigene Ressource erlaubt.;ENU=Planning is only allowed for your own resource.';
+    BEGIN
+      // START PSA008.stw
+      // Add Parameter ResourceNo to prevent taking over plannings of other ressources
+      UserSetupLoc.GET(USERID);
+      IF UserSetupLoc."Plan only own Res. in Res.Plan" THEN BEGIN
+        IF UserSetupLoc."Resource No." <> ResNoPar THEN
+          ERROR(OnlyOwnResErrLoc);
+      END;
+      // STOP PSA008.stw
+    END;
+
+    LOCAL PROCEDURE UnLinkBudgetLine@5025857();
+    VAR
+      PSAJobBudgetLineLoc@5025851 : Record 5026261;
+      ResAndJobLoc@5025850 : Record 5026301;
+    BEGIN
+      // START PSA004.stw
+      IF "PSA Job Budget Line Link" = '' THEN BEGIN
+        EXIT;
+      END;
+
+      ResAndJobLoc.RESET;
+      ResAndJobLoc.SETRANGE("PSA Job Budget Line Link","PSA Job Budget Line Link");
+      ResAndJobLoc.SETFILTER("Entry No.",'<>%1',"Entry No.");
+      IF ResAndJobLoc.ISEMPTY THEN BEGIN
+        IF PSAJobBudgetLineLoc.GET(
+           SELECTSTR(2,"PSA Job Budget Line Link"),
+           SELECTSTR(1,"PSA Job Budget Line Link"),
+           SELECTSTR(5,"PSA Job Budget Line Link"),
+           SELECTSTR(4,"PSA Job Budget Line Link"),
+           SELECTSTR(3,"PSA Job Budget Line Link"))
+        THEN BEGIN
+          PSAJobBudgetLineLoc."In Resource Planing" := FALSE;
+          PSAJobBudgetLineLoc.MODIFY(TRUE);
+        END;
+      END;
+      // STOP PSA004.stw
+    END;
+
+    LOCAL PROCEDURE FillGlobalDimFromRes@5025858();
+    BEGIN
+      // START PSA005.stw
+      IF Resource.GET("Resource No.") AND
+         (Resource."Global Dimension 1 Code" <> '')
+      THEN BEGIN
+        "Global Dimension 1 Code" := Resource."Global Dimension 1 Code";
+      END;
+      // STOP PSA005.stw
+    END;
+
+    LOCAL PROCEDURE CheckJobStatus@50000(VAR JobVar@50000 : Record 167);
+    VAR
+      HandledLoc@50001 : Boolean;
+    BEGIN
+      // START PSA006.stw
+      OnCheckJobStatus(JobVar,HandledLoc);
+      IF HandledLoc THEN BEGIN
+        EXIT;
+      END;
+
+      GetSetup;
+      IF ResourcePlanningSetup."Allow Planning Job Quote" THEN BEGIN
+        IF NOT (JobVar.Status IN
+          [JobVar.Status::Quote,JobVar.Status::Open])
+        THEN BEGIN
+          JobVar.FIELDERROR(Status);
+        END;
+      END ELSE BEGIN
+        JobVar.TESTFIELD(Status,JobVar.Status::Open);
+      END;
+      // STOP PSA006.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckJobStatus@5025859(VAR JobVar@50000 : Record 167;VAR HandledVar@5025850 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Resource
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dm   David Maravic (Ever Near)
+      fsc  Florian Schnitzer
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2017-06-07  fsc  1550         Object created
+      001 2017-09-06  dm   1694         OMA Tool suggestions applied
+      002 2017-09-13  mr   1694         ney key "Planning Type"
+      003 2017-10-09  DM   1715         Changed Field name incl. captions for "Created..." fields
+                                        - "Last Modified" -> "Modified On"
+                                        - "Last Modified by" -> "Modified By"
+      004 2018-03-23  stw  Ticket       Performance; Meldung aus KAS
+      005 2018-09-03  stw  2063         Extend with Resource Request, Code Cleanup
+      006 2019-01-21  stw  2154         Option to plan Jobs in Status Quote
+      007 2019-06-14  dm   2238         Increased field length for fields:
+                                        - Resource Name: Text50 -> Text100
+                                        - Job Description: Text50 -> Text100
+                                        - Job Responsible Name: Text50 -> Text100
+                                        - ToDo Description: Text80 -> Text100
+                                        - Work Package Description: Text80 -> Text100
+      008 2020-02-19  stw  2553         Date-Calculation - adapt to Request. Close Own-User-Planning gap
+      009 2020-03-30  stw  2606         Validate To-Do No.
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     195          New Field 90000 "Job No. Filter" Code20
+    }
+    END.
+  }
+}
+

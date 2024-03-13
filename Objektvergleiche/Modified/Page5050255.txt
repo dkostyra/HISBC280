@@ -1,0 +1,155 @@
+OBJECT Page 5050255 CRK Rate Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.01.22;
+    Time=12:00:00;
+    Version List=CRK10.13.03.07;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=RK-Satz Karte;
+               ENU=TE-Rate Card];
+    SourceTable=Table5050252;
+    PopulateAllFields=Yes;
+    DataCaptionFields=Voucher Type;
+    PageType=Card;
+    OnInit=BEGIN
+             SETFILTER("Voucher Type",Filter);
+           END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 49      ;1   ;ActionGroup;
+                      Name=Test;
+                      CaptionML=[DEU=S&tufe;
+                                 ENU=&Step] }
+      { 50      ;2   ;Action    ;
+                      CaptionML=[DEU=&Stufen erfassen;
+                                 ENU=Enter &Steps];
+                      ToolTipML=[DEU=Stufen erfassen;
+                                 ENU=Enter Steps];
+                      ApplicationArea=#ALL;
+                      Image=Entry;
+                      OnAction=BEGIN
+                                 Rec.ShowSteps();
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[@@@=If some different rates for different groups of people are paid in your company for the travel document types, the ability to create groups of expenses is for you. Expense groups make sense especially when there are clearly defined groups within the company with own rules when the travel expenses. In this case, you can also automatically read the modified packages.;
+                           DEU=Falls in Ihrem Unternehmen fÅr die Reisekostenbelegarten teilweise unterschiedliche SÑtze fÅr unterschiedliche Personengruppen bezahlt werden, besteht fÅr Sie die Mîglichkeit, Spesengruppen anzulegen. Spesengruppen machen insbesondere dann Sinn, wenn es klar abgrenzbare Gruppen innerhalb des Unternehmens mit eigenen Regeln bei der Reisekostenabrechnung gibt. In diesem Fall kînnen Sie die abgeÑnderten Pauschalen auch automatisch einlesen.;
+                           ENU=If some different rates for different groups of people are paid in your company for the travel document types, the ability to create groups of expenses is for you. Expense groups make sense especially when there are clearly defined groups within the company with own rules when the travel expenses. In this case, you can also automatically read the modified packages.];
+                ApplicationArea=#ALL;
+                SourceExpr="Expenses Group";
+                ImplicitType=Code20 }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[@@@=Please enter the code of the travel destination;
+                           DEU="Hier kînnen Sie den Code des Reiselandes eingeben. ";
+                           ENU=Please enter the code of the travel destination];
+                ApplicationArea=#ALL;
+                SourceExpr=Country;
+                ImplicitType=Code10 }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[@@@=Please enter the date from when these rates should be drawn.;
+                           DEU="Hier kînnen Sie das Datum eintragen, ab wann diese ReisekostensÑtze gezogen werden sollen. ";
+                           ENU=Please enter the date from when these rates should be drawn.];
+                ApplicationArea=#ALL;
+                SourceExpr="Valid From";
+                ImplicitType=Date }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[@@@=Please enter a brief information about the created data record which can be stored.;
+                           DEU="Hier kann eine kurze Information zu dem angelegten Datensatz hinterlegt werden. ";
+                           ENU=Please enter a brief information about the created data record which can be stored.];
+                ApplicationArea=#ALL;
+                SourceExpr=Remark;
+                ImplicitType=Text60 }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[@@@=This sets is usually settled with what amount this kind of travel expenses. The amount can be changed at the expense, if the indicator variable is set. For time-dependent types of travel expenses is the percentage a tagged herein, calculated the lump sum travel expenses set.;
+                           DEU=Hier wird festgelegt mit welchem Betrag diese Reisekostenart normalerweise abgerechnet wird. Der Betrag kann bei der Reisekostenabrechnung verÑndert werden, sofern das Kennzeichen VerÑnderlich gesetzt ist. Bei zeitabhÑngigen Reisekostenarten wird hier der Prozentsatz eingegegeben, der von dem pauschalisierten Reisekostensatz berechnet wird.;
+                           ENU=This sets is usually settled with what amount this kind of travel expenses. The amount can be changed at the expense, if the indicator variable is set. For time-dependent types of travel expenses is the percentage a tagged herein, calculated the lump sum travel expenses set.];
+                ApplicationArea=#ALL;
+                SourceExpr="Proposed Pay Amount";
+                ImplicitType=Decimal }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[@@@=Relevant tax must be set depending on the field here, which set a maximum tax can be paid out. Every expenses, types of travel expenses are tax-free by the principle and the system travel expense types for package trips, package meals and flat-rate accommodation. Insert the allowed tax credit here. Time-dependent amounts, 100 should be set here;
+                           DEU=In AbhÑngigkeit vom Feld Steuerpflichtig relevant mu· hier festgelegt werden, welcher Satz hîchstens steuerfrei ausgezahlt werden kann. Steuerfrei sind vom Grundsatz her alle Kostenerstattungen, Reisekostenarten sowie bei dem System Reisekostenarten fÅr Pauschale Fahrten, Pauschale Verpflegungen und Pauschale öbernachtungen. Setzen Sie hier die jeweils zulÑssigen SteuerfreibetrÑge ein. Bei zeitabhÑngigen BetrÑgen sollte hier 100 eingestellt werden;
+                           ENU=Relevant tax must be set depending on the field here, which set a maximum tax can be paid out. Every expenses, types of travel expenses are tax-free by the principle and the system travel expense types for package trips, package meals and flat-rate accommodation. Insert the allowed tax credit here. Time-dependent amounts, 100 should be set here];
+                ApplicationArea=#ALL;
+                SourceExpr="Taxfree Amount";
+                ImplicitType=Decimal }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[@@@=Relevant tax must be set depending on the field here, which set a maximum tax can be paid out. Every expenses, types of travel expenses are tax-free by the principle and the system travel expense types for package trips, package meals and flat-rate accommodation. Insert the allowed tax credit here. Time-dependent amounts, 100 should be set here;
+                           DEU=In AbhÑngigkeit vom Feld Steuerpflichtig relevant mu· hier festgelegt werden, welcher Satz hîchstens steuerfrei ausgezahlt werden kann. Steuerfrei sind vom Grundsatz her alle Kostenerstattungen, Reisekostenarten sowie bei dem System Reisekostenarten fÅr Pauschale Fahrten, Pauschale Verpflegungen und Pauschale öbernachtungen. Setzen Sie hier die jeweils zulÑssigen SteuerfreibetrÑge ein. Bei zeitabhÑngigen BetrÑgen sollte hier 100 eingestellt werden;
+                           ENU=Relevant tax must be set depending on the field here, which set a maximum tax can be paid out. Every expenses, types of travel expenses are tax-free by the principle and the system travel expense types for package trips, package meals and flat-rate accommodation. Insert the allowed tax credit here. Time-dependent amounts, 100 should be set here];
+                ApplicationArea=#ALL;
+                SourceExpr="Customer Amount";
+                ImplicitType=Decimal }
+
+    { 1113400000;2;Field  ;
+                ToolTipML=[@@@=Maximum daily rate;
+                           DEU=Maximale Tagespauschale;
+                           ENU=Maximum daily rate];
+                ApplicationArea=#ALL;
+                SourceExpr="Maximum Day Rate";
+                ImplicitType=Decimal }
+
+    { 1113400001;2;Field  ;
+                ToolTipML=[@@@=Major City;
+                           DEU=Grossstadt;
+                           ENU=Major City];
+                ApplicationArea=#ALL;
+                SourceExpr="Big City";
+                ImplicitType=Option }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[@@@=Here is the last change date of travel expense rates. If you change data of travel records, the field ""corrected at"" will be automatically updated, so that always shows the current work date.;
+                           DEU=Hier erscheint das letzte énderungsdatum der ReisekostensÑtze. Wenn Sie Daten der ReisekostensÑtze Ñndern, wird das Feld "Korrigiert am" automatisch aktualisiert, so dass stets das aktuelle Arbeitsdatum angezeigt wird.;
+                           ENU=Here is the last change date of travel expense rates. If you change data of travel records, the field ""corrected at"" will be automatically updated, so that always shows the current work date.];
+                ApplicationArea=#ALL;
+                SourceExpr="Last Date Modified";
+                ImplicitType=Date }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[@@@=Here appears the user identity of the employee who last modified the travel cost ratios. If you change data of travel records, the field will be ""corrected from"" automatically updated, so that always displays the current user identity.;
+                           DEU=Hier erscheint die BenutzeridentitÑt des Mitarbeiters der die ReisekostensÑtze zuletzt geÑndert hat. Wenn Sie Daten der ReisekostensÑtze Ñndern, wird das Feld "Korrigiert von" automatisch aktualisiert, so dass stets die aktuelle BenutzeridentitÑt angezeigt wird.;
+                           ENU=Here appears the user identity of the employee who last modified the travel cost ratios. If you change data of travel records, the field will be ""corrected from"" automatically updated, so that always displays the current user identity.];
+                ApplicationArea=#ALL;
+                SourceExpr="Modified By";
+                ImplicitType=Code50 }
+
+  }
+  CODE
+  {
+    VAR
+      Remark@1000 : Text[250];
+      Filter@1001 : Code[10];
+
+    PROCEDURE "Parameter passing"@1("Parameter 1"@1000 : Code[10]) : Code[10];
+    BEGIN
+      Filter :=  "Parameter 1";
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

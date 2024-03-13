@@ -1,0 +1,222 @@
+OBJECT Codeunit 50121 Ext. PSA Job PSP Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.11.22;
+    Time=14:33:02;
+    Version List=KVS14.06;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      C_KVS_WorkStatusErr@50000 : TextConst 'DEU=Arbeitsstatus %1 darf nicht verwendet werden, da das Arbeitspaket den Arbeitsstatus %2 hat.;ENU=You are not allowed to use Work Status %1, because Work Package has Status %2.';
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"Work Status")]
+    LOCAL PROCEDURE CheckWorkStatusBeforeValidateWorkStatus@50001(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      // HIS321.DAKO++
+      CheckWorkStatus(Rec);
+      // HIS321.DAKO--
+    END;
+
+    PROCEDURE GetGenProductPostingGrp@50000(VAR PSAJobPSPLineVar@50001 : Record 5026264) : Code[10];
+    VAR
+      WorkPackageLoc@50000 : Record 5026269;
+      ExtWorkPackageLoc@50002 : Codeunit 50123;
+    BEGIN
+      IF (PSAJobPSPLineVar.Type <> PSAJobPSPLineVar.Type::"Work Package") OR
+         (PSAJobPSPLineVar."No." = '')
+      THEN BEGIN
+        EXIT('');
+      END;
+      WorkPackageLoc.GET(PSAJobPSPLineVar."No.");
+      EXIT(ExtWorkPackageLoc.GetProductPostingGrp(WorkPackageLoc));
+    END;
+
+    PROCEDURE IsPostingInQuoteAllowed@50004(VAR PSAJobPSPLineVar@50000 : Record 5026264) : Boolean;
+    VAR
+      JobLoc@50001 : Record 167;
+    BEGIN
+      PSAJobPSPLineVar.TESTFIELD("Job No.");
+      JobLoc.GET(PSAJobPSPLineVar."Job No.");
+      EXIT(JobLoc."Job Posting in Quote")
+    END;
+
+    PROCEDURE GetStartingDate@50002(VAR PSAJobPSPLineVar@50000 : Record 5026264) StartingDateRetVAl : Date;
+    VAR
+      JobLoc@50001 : Record 167;
+    BEGIN
+      PSAJobPSPLineVar.TESTFIELD("Job No.");
+      JobLoc.GET(PSAJobPSPLineVar."Job No.");
+      StartingDateRetVAl := TODAY;
+      IF JobLoc."Starting Date" > StartingDateRetVAl THEN BEGIN
+        StartingDateRetVAl := JobLoc."Starting Date";
+      END;
+    END;
+
+    PROCEDURE GetEndingDate@50009(VAR PSAJobPSPLineVar@50000 : Record 5026264) EndingDateRetValue : Date;
+    VAR
+      JobLoc@50001 : Record 167;
+    BEGIN
+      PSAJobPSPLineVar.TESTFIELD("Job No.");
+      JobLoc.GET(PSAJobPSPLineVar."Job No.");
+      EndingDateRetValue := JobLoc."Ending Date";
+    END;
+
+    LOCAL PROCEDURE CheckWorkStatus@50005(pPSPLine@50000 : Record 5026264);
+    VAR
+      rWorkPackage@50001 : Record 5026269;
+    BEGIN
+      // HIS321.DAKO++
+      IF pPSPLine.Type <> pPSPLine.Type::"Work Package" THEN
+        EXIT;
+      IF NOT rWorkPackage.GET(pPSPLine."No.") THEN
+        EXIT;
+      CASE rWorkPackage."Work Status" OF
+        rWorkPackage."Work Status"::open:
+          BEGIN
+            IF NOT (pPSPLine."Work Status" IN [pPSPLine."Work Status"::open,pPSPLine."Work Status"::finished,pPSPLine."Work Status"::canceled]) THEN
+              ERROR(C_KVS_WorkStatusErr,pPSPLine."Work Status",rWorkPackage."Work Status");
+          END;
+        rWorkPackage."Work Status"::"in progress":
+          BEGIN
+            IF NOT (pPSPLine."Work Status" IN [pPSPLine."Work Status"::"in progress",pPSPLine."Work Status"::finished,pPSPLine."Work Status"::canceled]) THEN
+              ERROR(C_KVS_WorkStatusErr,pPSPLine."Work Status",rWorkPackage."Work Status");
+          END;
+      END; //CASE
+      // HIS321.DAKO--
+    END;
+
+    PROCEDURE DetailedBudgetIntoPSPLine@50006(VAR PSAJobPSPLineVar@50007 : Record 5026264;VAR pCostSum@50004 : Decimal;VAR pPriceSum@50003 : Decimal;VAR pDiscountSum@50002 : Decimal;VAR pPriceSumFCY@50001 : Decimal;VAR pDiscountSumFCY@50000 : Decimal);
+    VAR
+      rBudgetEntry@50005 : Record 5026262;
+      rBudgetLine@50006 : Record 5026261;
+    BEGIN
+      // HIS301.DAKO++
+      pCostSum := 0;
+      pPriceSum := 0;
+      pDiscountSum := 0;
+      pPriceSumFCY := 0;
+      pDiscountSumFCY := 0;
+
+      rBudgetLine.SETRANGE("Job No.",PSAJobPSPLineVar."Job No.");
+      rBudgetLine.SETRANGE("Job Budget Name",PSAJobPSPLineVar."Job Budget Name");
+      rBudgetLine.SETRANGE("Version No.",PSAJobPSPLineVar."Version No.");
+      rBudgetLine.SETRANGE("PSP Line No.",PSAJobPSPLineVar."Line No.");
+      rBudgetLine.SETRANGE("Budget Calculation",TRUE);
+      IF rBudgetLine.FINDSET THEN BEGIN
+        REPEAT
+          rBudgetEntry.RESET;
+          rBudgetEntry.SETRANGE("Job No.",PSAJobPSPLineVar."Job No.");
+          rBudgetEntry.SETRANGE("Job Budget Name",PSAJobPSPLineVar."Job Budget Name");
+          rBudgetEntry.SETRANGE("Version No.",PSAJobPSPLineVar."Version No.");
+          rBudgetEntry.SETRANGE("PSP Line No.",PSAJobPSPLineVar."Line No.");
+          rBudgetEntry.SETRANGE("Line No.",rBudgetLine."Line No.");
+          rBudgetEntry.SETRANGE("Sales Budget",FALSE);
+          IF PSAJobPSPLineVar."Date Filter" <> 0D THEN
+            rBudgetEntry.SETRANGE(Date,PSAJobPSPLineVar."Date Filter");
+          IF rBudgetEntry.FINDSET THEN REPEAT
+            pCostSum += rBudgetEntry."Total Cost (LCY)";
+            pPriceSum += rBudgetEntry."Total Price (LCY)";
+            pDiscountSum += rBudgetEntry."Line Discount Amount (LCY)";
+            pPriceSumFCY += rBudgetEntry."Total Price (ICY)";
+            pDiscountSumFCY += rBudgetEntry."Line Discount Amount (ICY)";
+          UNTIL rBudgetEntry.NEXT = 0;
+        UNTIL rBudgetLine.NEXT = 0;
+      END;
+      // HIS301.DAKO--
+    END;
+
+    PROCEDURE TransferDetailedBudgetQty@50007(VAR PSAJobPSPLineVar@50000 : Record 5026264);
+    VAR
+      BudgetLines@5025850 : Record 5026261;
+      SalesQty@5025851 : Decimal;
+      Qty@5025852 : Decimal;
+      TransferQty@5025853 : Boolean;
+    BEGIN
+      // HIS301.DAKO++
+      BudgetLines.SETRANGE("Job No.",PSAJobPSPLineVar."Job No.");
+      BudgetLines.SETRANGE("Job Budget Name",PSAJobPSPLineVar."Job Budget Name");
+      BudgetLines.SETRANGE("Version No.",PSAJobPSPLineVar."Version No.");
+      BudgetLines.SETRANGE("PSP Line No.",PSAJobPSPLineVar."Line No.");
+      BudgetLines.SETRANGE("Budget Calculation",TRUE);
+
+      SalesQty := 0;
+      Qty := 0;
+      TransferQty := TRUE;
+      IF BudgetLines.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          IF ((BudgetLines.Type = BudgetLines.Type::Resource) OR
+              (BudgetLines.Type = BudgetLines.Type::"Group (Resource)")) AND
+             (BudgetLines."Unit of Measure Code" = PSAJobPSPLineVar."Unit of Measure Code") AND
+             (BudgetLines."Invoicing Unit of Measure Code" = PSAJobPSPLineVar."Invoicing Unit of Measure Code")
+          THEN BEGIN
+            BudgetLines.CALCFIELDS(Quantity, "Invoicing Quantity");
+            Qty := Qty + BudgetLines.Quantity;
+            SalesQty := SalesQty + BudgetLines."Invoicing Quantity";
+          END ELSE
+            TransferQty := FALSE;
+        UNTIL NOT TransferQty OR (BudgetLines.NEXT = 0);
+
+        IF TransferQty THEN BEGIN
+          PSAJobPSPLineVar.VALIDATE(Quantity, Qty);
+          IF NOT PSAJobPSPLineVar."Sales Budget Blocked" AND NOT PSAJobPSPLineVar."Manual Invoicing Quantity" THEN
+            PSAJobPSPLineVar.VALIDATE("Invoicing Quantity", SalesQty);
+        END ELSE BEGIN
+          PSAJobPSPLineVar.VALIDATE(Quantity, 1);
+          IF NOT PSAJobPSPLineVar."Sales Budget Blocked" AND NOT PSAJobPSPLineVar."Manual Invoicing Quantity" THEN
+            PSAJobPSPLineVar.VALIDATE("Invoicing Quantity", 1);
+        END;
+
+      END ELSE BEGIN
+        PSAJobPSPLineVar.VALIDATE(Quantity, 0);
+        IF NOT PSAJobPSPLineVar."Sales Budget Blocked" THEN
+          PSAJobPSPLineVar.VALIDATE("Invoicing Quantity", 0);
+      END;
+      // HIS301.DAKO--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-15  stw     39           Created from different tasks
+                                            - 50800 "Outline Agreement Performance" Boolean
+                                            - 50801 "Outline Agreement No." (Code 20)
+                                            New Key Outline Agreement No.,Active, With SIFT Total Price (LCY)
+                              51           New Fields
+                                           - Addendum (Boolean)
+                                           - Effort Range Code
+                              50           New Fields
+                                            - 50600 Quantity FC (Decimal)
+                                            - 50601 Total Cost (LCY) FC (Decimal)
+                                            - 50602 Total Price (LCY) FC (Decimal)
+                                           "Job Progress %" not editable
+                              54           Add Several new Fields for Additions
+                              76           Add several Subtotals for Forecast- and Total OVerhead-Values
+                              77           Decimalplaces 2:2 for job Progress
+                              75           Set UpdateSalesPriceLCY to global
+                              102          Setup "Posting in Quote per Job"
+                              96           New Field Commitment w OH Lvl 2 (incl Subtotal)
+                              108          Fill Starting Date with Actual Month-Date
+                              139          Get Addendum from Work Package
+                              112          Get Job Specific Addition Rates
+                              153          Extend Status with Lost
+                              195          New Field 90000 "Job No. Filter" Code20
+                              819          Allow All Users to transfer the values from budget to psp
+                              957          Regard Indirect Cost from Item
+      001 2022-11-07  stw                  Extend No. of Work status on check work status in compare to work package
+    }
+    END.
+  }
+}
+

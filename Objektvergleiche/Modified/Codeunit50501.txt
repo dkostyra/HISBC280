@@ -1,0 +1,819 @@
+OBJECT Codeunit 50501 Addition Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5026262=rm;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      C_KVS_CompanyNotHandledErr@50000 : TextConst 'DEU=MandantenÅbergreifendes Schreiben ist hier nicht implementiert. Bitte prÅfen, ob notwendig.;ENU=Company wide Writing is not implemented. Please check, if necessary.';
+      AdditionSetup@50001 : Record 50500;
+      C_KVS_MultipleRatesFoundErr@50002 : TextConst 'DEU=Mit Filter %1 wurden mehrere ZuschlagssÑtze gefunden.;ENU=With Filter %1 multiple Addition Rates have been found.';
+      C_KVS_TypeAllErr@50003 : TextConst 'DEU=%1 %2 darf nicht verwendet werden, ansonsten kann nicht nach dem richtigen Zuschlagssatz (fehlende Produktbuchungsgruppe) gesucht werden.;ENU=%1 %2 must not be used, else no addition can be found (Missing Gen. Product Posting Group).';
+      C_KVS_UnsupportedFieldNotSupportedErr@50004 : TextConst 'DEU=%1 kann nicht verwendet werden, das passt nicht zu den Zuschlagsberechnungen.;ENU=%1 must not be used, this is not usable with the addition calculations.';
+      GLSetup@50006 : Record 98;
+      JobStatusBudgetModifCheck@50008 : Codeunit 50502;
+      HasGotAdditionSetup@50005 : Boolean;
+      HasGotGLSetup@50007 : Boolean;
+      C_KVS_Space@50009 : TextConst 'DEU=" ";ENU=" "';
+      LastJobNo@50010 : Code[20];
+      ResponsibilityCenterCode@50011 : Code[10];
+
+    LOCAL PROCEDURE GetAdditionSetup@50035();
+    BEGIN
+      IF HasGotAdditionSetup THEN BEGIN
+        EXIT;
+      END;
+      AdditionSetup.GET;
+      HasGotAdditionSetup := TRUE;
+    END;
+
+    LOCAL PROCEDURE GetGLSetup@50036();
+    BEGIN
+      IF HasGotGLSetup THEN BEGIN
+        EXIT;
+      END;
+      GLSetup.GET;
+      HasGotGLSetup := TRUE;
+    END;
+
+    [EventSubscriber(Table,251,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE DeleteAdditionRatesAfterDeleteGenProductGrp@50000(VAR Rec@50000 : Record 251;RunTrigger@50001 : Boolean);
+    VAR
+      AdditionRateLoc@50002 : Record 50502;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      IF NOT RunTrigger THEN BEGIN
+        EXIT;
+      END;
+
+      IF Rec.CURRENTCOMPANY <> COMPANYNAME THEN BEGIN
+        ERROR(C_KVS_CompanyNotHandledErr);
+      END;
+
+
+      AdditionRateLoc.RESET;
+      AdditionRateLoc.SETRANGE("Gen. Product Posting Group",Rec.Code);
+      AdditionRateLoc.DELETEALL(TRUE);
+    END;
+
+    [EventSubscriber(Table,5714,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE DeleteAdditionRatesAfterDeleteResponsibilityCenter@50043(VAR Rec@50000 : Record 5714;RunTrigger@50001 : Boolean);
+    VAR
+      AdditionRateLoc@50002 : Record 50502;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      IF Rec.CURRENTCOMPANY <> COMPANYNAME THEN BEGIN
+        ERROR(C_KVS_CompanyNotHandledErr);
+      END;
+
+      AdditionRateLoc.RESET;
+      AdditionRateLoc.SETRANGE("Responsibility Center",Rec.Code);
+      AdditionRateLoc.DELETEALL(TRUE);
+    END;
+
+    [EventSubscriber(Table,167,OnAfterValidateEvent,"Responsibility Center")]
+    LOCAL PROCEDURE UpdateAdditionRatesAfterValidateResponsibilityCenterInJob@50044(VAR Rec@50000 : Record 167;VAR xRec@50001 : Record 167;CurrFieldNo@50002 : Integer);
+    VAR
+      AdditionRateLoc@50003 : Record 50502;
+      AdditionRate2Loc@50004 : Record 50502;
+    BEGIN
+      AdditionRateLoc.RESET;
+      AdditionRateLoc.SETRANGE("Job No.",Rec."No.");
+      IF AdditionRateLoc.ISEMPTY THEN BEGIN
+        EXIT;
+      END;
+      IF AdditionRateLoc.FINDSET(TRUE,TRUE) THEN BEGIN
+        REPEAT
+          IF NOT AdditionRate2Loc.GET(
+            Rec."Responsibility Center",AdditionRateLoc."Job No.",AdditionRateLoc."Addition Code",AdditionRateLoc."Gen. Product Posting Group",AdditionRateLoc."Starting Date")
+          THEN BEGIN
+            AdditionRate2Loc := AdditionRateLoc;
+            AdditionRate2Loc."Responsibility Center" := Rec."Responsibility Center";
+            AdditionRate2Loc.UpdateDefaultRate;
+            AdditionRate2Loc.INSERT;
+            AdditionRateLoc.DELETE(FALSE);
+          END;
+        UNTIL AdditionRateLoc.NEXT = 0;
+      END;
+    END;
+
+    [EventSubscriber(Table,169,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE CalculateAdditionsBeforeInsertJobLedgerEntry@50001(VAR Rec@50000 : Record 169;RunTrigger@50001 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      IF Rec.CURRENTCOMPANY <> COMPANYNAME THEN BEGIN
+        ERROR(C_KVS_CompanyNotHandledErr);
+      END;
+      CalculateAdditionsInJobLedgerEntry(Rec);
+    END;
+
+    [EventSubscriber(Table,169,OnBeforeModifyEvent)]
+    LOCAL PROCEDURE CalculateAdditionsBeforeModifyJobLedgerEntry@50002(VAR Rec@50000 : Record 169;VAR xRec@50001 : Record 169;RunTrigger@50002 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      IF Rec.CURRENTCOMPANY <> COMPANYNAME THEN BEGIN
+        ERROR(C_KVS_CompanyNotHandledErr);
+      END;
+      CalculateAdditionsInJobLedgerEntry(Rec);
+    END;
+
+    LOCAL PROCEDURE CalculateAdditionsInJobLedgerEntry@50003(VAR JobLedgerEntryVar@50000 : Record 169);
+    VAR
+      ItemLoc@50001 : Record 27;
+    BEGIN
+      IF (JobLedgerEntryVar.Type = JobLedgerEntryVar.Type::Item) AND
+          (JobLedgerEntryVar."No." <> '')
+      THEN BEGIN
+        ItemLoc.GET(JobLedgerEntryVar."No.");
+      END;
+      CalculateFields(
+        JobLedgerEntryVar."Job No.",JobLedgerEntryVar."Gen. Prod. Posting Group",JobLedgerEntryVar."Posting Date",JobLedgerEntryVar."Total Cost (LCY)",ItemLoc."Indirect Cost %",
+        JobLedgerEntryVar."Overhead Level 1 (LCY)",JobLedgerEntryVar."Overhead Level 2 (LCY)",JobLedgerEntryVar."Total Cost with Overhead (LCY)",
+        JobLedgerEntryVar."Sales Overhead (LCY)",JobLedgerEntryVar."Administration Overhead (LCY)",JobLedgerEntryVar."Risk Overhead (LCY)",JobLedgerEntryVar."Interest Overhead (LCY)");
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE CalculateAdditionsBeforeInsertPSAJobPSPLine@50030(VAR Rec@50000 : Record 5026264;RunTrigger@50001 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      IF Rec.CURRENTCOMPANY <> COMPANYNAME THEN BEGIN
+        ERROR(C_KVS_CompanyNotHandledErr);
+      END;
+      CalculateAdditionsInPSAJobPSPLine(Rec);
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeModifyEvent)]
+    LOCAL PROCEDURE CalculateAdditionsBeforeModifyPSAJobPSPLine@50029(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;RunTrigger@50002 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      IF Rec.CURRENTCOMPANY <> COMPANYNAME THEN BEGIN
+        ERROR(C_KVS_CompanyNotHandledErr);
+      END;
+      CalculateAdditionsInPSAJobPSPLine(Rec);
+      JobStatusBudgetModifCheck.CheckUserPermissionBeforeModificationPSPLine(Rec,xRec,RunTrigger);
+    END;
+
+    LOCAL PROCEDURE CalculateAdditionsInPSAJobPSPLine@50028(VAR PSAJobPSPLineVar@50000 : Record 5026264);
+    VAR
+      ExtPSAJobPSPLineLoc@50001 : Codeunit 50121;
+    BEGIN
+      CalculateFields(
+        PSAJobPSPLineVar."Job No.",ExtPSAJobPSPLineLoc.GetGenProductPostingGrp(PSAJobPSPLineVar),PSAJobPSPLineVar."Starting Date",PSAJobPSPLineVar."Total Cost (LCY)",0,
+        PSAJobPSPLineVar."PSP Overhead Level 1 (LCY)",PSAJobPSPLineVar."PSP Overhead Level 2 (LCY)",PSAJobPSPLineVar."PSP Total Cost with Oh. (LCY)",
+        PSAJobPSPLineVar."PSP Sales Overhead (LCY)",PSAJobPSPLineVar."PSP Administration Oh. (LCY)",PSAJobPSPLineVar."PSP Risk Overhead (LCY)",PSAJobPSPLineVar."PSP Interest Overhead (LCY)");
+    END;
+
+    [EventSubscriber(Table,5026261,OnBeforeModifyEvent)]
+    LOCAL PROCEDURE CalculateAdditionsBeforeModifyPSAJobBudgetLine@50039(VAR Rec@50000 : Record 5026261;VAR xRec@50001 : Record 5026261;RunTrigger@50002 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      IF Rec.CURRENTCOMPANY <> COMPANYNAME THEN BEGIN
+        ERROR(C_KVS_CompanyNotHandledErr);
+      END;
+      CalculateAdditionsInPSAJobBudgetLine(Rec);
+      JobStatusBudgetModifCheck.CheckUserPermissionBeforeModificationBudgetLine(Rec,xRec,RunTrigger);
+    END;
+
+    LOCAL PROCEDURE CalculateAdditionsInPSAJobBudgetLine@50040(VAR PSAJobBudgetLineVar@50000 : Record 5026261);
+    VAR
+      ItemLoc@50001 : Record 27;
+      ExtPSAJobBudgetLineLoc@50003 : Codeunit 50120;
+      UnitCostLCYLoc@50002 : Decimal;
+    BEGIN
+      IF (PSAJobBudgetLineVar.Type = PSAJobBudgetLineVar.Type::Item) AND
+         (PSAJobBudgetLineVar."No." <> '')
+      THEN BEGIN
+        ItemLoc.GET(PSAJobBudgetLineVar."No.");
+      END;
+      UnitCostLCYLoc := CalculateUnitCostFromDirectCostWithAddition(PSAJobBudgetLineVar."Direct Unit Cost (LCY)",ItemLoc."Indirect Cost %",PSAJobBudgetLineVar."Job No.",ExtPSAJobBudgetLineLoc.GetGenProdPostingGrp(PSAJobBudgetLineVar),PSAJobBudgetLineVar."Starting Date");
+      IF PSAJobBudgetLineVar."Unit Cost (LCY)" <> UnitCostLCYLoc THEN BEGIN
+        PSAJobBudgetLineVar.VALIDATE("Unit Cost (LCY)",UnitCostLCYLoc);
+      END;
+    END;
+
+    [EventSubscriber(Table,5026262,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE CalculateAdditionsBeforeInsertPSAJobBudgetEntry@50009(VAR Rec@50000 : Record 5026262;RunTrigger@50001 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      IF Rec.CURRENTCOMPANY <> COMPANYNAME THEN BEGIN
+        ERROR(C_KVS_CompanyNotHandledErr);
+      END;
+
+      CalculateAdditionsInPSAJobBudgetEntry(Rec);
+    END;
+
+    [EventSubscriber(Table,5026262,OnBeforeModifyEvent)]
+    LOCAL PROCEDURE CalculateAdditionsBeforeModifyPSAJobBudgetEntry@50008(VAR Rec@50000 : Record 5026262;VAR xRec@50001 : Record 5026262;RunTrigger@50002 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      IF Rec.CURRENTCOMPANY <> COMPANYNAME THEN BEGIN
+        ERROR(C_KVS_CompanyNotHandledErr);
+      END;
+      CalculateAdditionsInPSAJobBudgetEntry(Rec);
+      JobStatusBudgetModifCheck.CheckUserPermissionBeforeModificationBudgetEntry(Rec,xRec,RunTrigger);
+    END;
+
+    LOCAL PROCEDURE CalculateAdditionsInPSAJobBudgetEntry@50011(VAR PSAJobBudgetEntryVar@50000 : Record 5026262);
+    VAR
+      PSAJobBudgetLineLoc@50001 : Record 5026261;
+      ExtPSAJobBudgetLineLoc@50003 : Codeunit 50120;
+      ItemLoc@50002 : Record 27;
+    BEGIN
+      PSAJobBudgetLineLoc.GET(PSAJobBudgetEntryVar."Job No.",PSAJobBudgetEntryVar."Job Budget Name",PSAJobBudgetEntryVar."Version No.",PSAJobBudgetEntryVar."PSP Line No.",PSAJobBudgetEntryVar."Line No.");
+      IF (PSAJobBudgetLineLoc.Type = PSAJobBudgetLineLoc.Type::Item) AND
+          (PSAJobBudgetLineLoc."No." <> '')
+      THEN BEGIN
+        ItemLoc.GET(PSAJobBudgetLineLoc."No.");
+      END;
+      CalculateFields(
+        PSAJobBudgetEntryVar."Job No.",ExtPSAJobBudgetLineLoc.GetGenProdPostingGrp(PSAJobBudgetLineLoc),PSAJobBudgetEntryVar.Date,PSAJobBudgetEntryVar."Total Cost (LCY)",ItemLoc."Indirect Cost %",
+        PSAJobBudgetEntryVar."Overhead Level 1 (LCY)",PSAJobBudgetEntryVar."Overhead Level 2 (LCY)",PSAJobBudgetEntryVar."Total Cost with Overhead (LCY)",
+        PSAJobBudgetEntryVar."Sales Overhead (LCY)",PSAJobBudgetEntryVar."Administration Overhead (LCY)",PSAJobBudgetEntryVar."Risk Overhead (LCY)",PSAJobBudgetEntryVar."Interest Overhead (LCY)");
+    END;
+
+    [EventSubscriber(Table,5026261,OnAfterModifyEvent)]
+    LOCAL PROCEDURE CalculateAdditionsInBudgetEntryAfterModifyBudgetLine@50015(VAR Rec@50000 : Record 5026261;VAR xRec@50001 : Record 5026261;RunTrigger@50002 : Boolean);
+    VAR
+      PSAJobBudgetEntryLoc@50003 : Record 5026262;
+    BEGIN
+      PSAJobBudgetEntryLoc.RESET;
+      PSAJobBudgetEntryLoc.SETRANGE("Job No.",Rec."Job No.");
+      PSAJobBudgetEntryLoc.SETRANGE("Job Budget Name",Rec."Job Budget Name");
+      PSAJobBudgetEntryLoc.SETRANGE("Version No.",Rec."Version No.");
+      PSAJobBudgetEntryLoc.SETRANGE("PSP Line No.",Rec."PSP Line No.");
+      PSAJobBudgetEntryLoc.SETRANGE("Line No.",Rec."Line No.");
+      IF PSAJobBudgetEntryLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          CalculateAdditionsInPSAJobBudgetEntry(PSAJobBudgetEntryLoc);
+          PSAJobBudgetEntryLoc.MODIFY(FALSE);
+        UNTIL PSAJobBudgetEntryLoc.NEXT = 0;
+      END;
+    END;
+
+    [EventSubscriber(Table,50600,OnBeforeModifyEvent)]
+    LOCAL PROCEDURE CalculateAdditionsBeforeModifyForecastDetailLine@50024(VAR Rec@50000 : Record 50600;VAR xRec@50001 : Record 50600;RunTrigger@50002 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      IF Rec.CURRENTCOMPANY <> COMPANYNAME THEN BEGIN
+        ERROR(C_KVS_CompanyNotHandledErr);
+      END;
+      CalculateAdditionsInForecastDetailLine(Rec);
+    END;
+
+    LOCAL PROCEDURE CalculateAdditionsInForecastDetailLine@50023(VAR JobForecastDetailLineVar@50000 : Record 50600);
+    VAR
+      ItemLoc@50001 : Record 27;
+    BEGIN
+      IF (JobForecastDetailLineVar.Type = JobForecastDetailLineVar.Type::Item) AND
+         (JobForecastDetailLineVar."No." <> '')
+      THEN BEGIN
+        ItemLoc.GET(JobForecastDetailLineVar."No.");
+      END;
+      CalculateFields(
+        JobForecastDetailLineVar."Job No.",JobForecastDetailLineVar.GetGenProdPostingGrp,JobForecastDetailLineVar."Starting Date",JobForecastDetailLineVar."Total EAC",ItemLoc."Indirect Cost %",
+        JobForecastDetailLineVar."FC Overhead Level 1 (LCY)",JobForecastDetailLineVar."FC Overhead Level 2 (LCY)",JobForecastDetailLineVar."FC Total Cost with Oh. (LCY)",
+        JobForecastDetailLineVar."FC Sales Overhead (LCY)",JobForecastDetailLineVar."FC Administration Oh. (LCY)",JobForecastDetailLineVar."FC Risk Overhead (LCY)",JobForecastDetailLineVar."FC Interest Overhead (LCY)");
+    END;
+
+    [EventSubscriber(Table,5026272,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE CalculateAdditionsBeforeInsertPSAJobAccountEntry@50026(VAR Rec@50000 : Record 5026272;RunTrigger@50001 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      IF Rec.CURRENTCOMPANY <> COMPANYNAME THEN BEGIN
+        ERROR(C_KVS_CompanyNotHandledErr);
+      END;
+      CalculateAdditionsInPSAJobAccountEntry(Rec);
+    END;
+
+    [EventSubscriber(Table,5026272,OnBeforeModifyEvent)]
+    LOCAL PROCEDURE CalculateAdditionsBeforeModifyPSAJobAccountEntry@50025(VAR Rec@50000 : Record 5026272;VAR xRec@50001 : Record 5026272;RunTrigger@50002 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      IF Rec.CURRENTCOMPANY <> COMPANYNAME THEN BEGIN
+        ERROR(C_KVS_CompanyNotHandledErr);
+      END;
+      CalculateAdditionsInPSAJobAccountEntry(Rec);
+    END;
+
+    LOCAL PROCEDURE CalculateAdditionsInPSAJobAccountEntry@50027(VAR PSAJobAccountEntryVar@50000 : Record 5026272);
+    VAR
+      ItemLoc@50001 : Record 27;
+      ExtPSAJobAccountEntryLoc@50002 : Codeunit 50124;
+    BEGIN
+      IF (PSAJobAccountEntryVar.Type = PSAJobAccountEntryVar.Type::Item) AND
+         (PSAJobAccountEntryVar."No." <> '')
+      THEN BEGIN
+        ItemLoc.GET(PSAJobAccountEntryVar."No.");
+      END;
+
+      CalculateFields(
+        PSAJobAccountEntryVar."Job No.",ExtPSAJobAccountEntryLoc.GetGenProdPostingGrp(PSAJobAccountEntryVar),PSAJobAccountEntryVar.Date,PSAJobAccountEntryVar."Total Cost (LCY)",ItemLoc."Indirect Cost %",
+        PSAJobAccountEntryVar."Overhead Level 1 (LCY)",PSAJobAccountEntryVar."Overhead Level 2 (LCY)",PSAJobAccountEntryVar."Total Cost with Overhead (LCY)",
+        PSAJobAccountEntryVar."Sales Overhead (LCY)",PSAJobAccountEntryVar."Administration Overhead (LCY)",PSAJobAccountEntryVar."Risk Overhead (LCY)",PSAJobAccountEntryVar."Interest Overhead (LCY)");
+    END;
+
+    [EventSubscriber(Table,5026101,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE CalculateAdditionsBeforeInsertJobForecastLine@50033(VAR Rec@50000 : Record 5026101;RunTrigger@50001 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      IF Rec.CURRENTCOMPANY <> COMPANYNAME THEN BEGIN
+        ERROR(C_KVS_CompanyNotHandledErr);
+      END;
+      CalculateAdditionsInJobForecastLine(Rec);
+    END;
+
+    [EventSubscriber(Table,5026101,OnBeforeModifyEvent)]
+    LOCAL PROCEDURE CalculateAdditionsBeforeModifyJobForecastLine@50032(VAR Rec@50000 : Record 5026101;VAR xRec@50001 : Record 5026101;RunTrigger@50002 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      IF Rec.CURRENTCOMPANY <> COMPANYNAME THEN BEGIN
+        ERROR(C_KVS_CompanyNotHandledErr);
+      END;
+      CalculateAdditionsInJobForecastLine(Rec);
+    END;
+
+    LOCAL PROCEDURE CalculateAdditionsInJobForecastLine@50031(VAR JobForecastLineVar@50000 : Record 5026101);
+    VAR
+      ExtJobForecastLineLoc@50001 : Codeunit 50118;
+    BEGIN
+      CalculateFields(
+        JobForecastLineVar."Job No.",ExtJobForecastLineLoc.GetGenProductPostingGrp(JobForecastLineVar),JobForecastLineVar."Starting Date",JobForecastLineVar."Total EAC",0,
+        JobForecastLineVar."FC Overhead Level 1 (LCY)",JobForecastLineVar."FC Overhead Level 2 (LCY)",JobForecastLineVar."FC Total Cost with Oh. (LCY)",
+        JobForecastLineVar."FC Sales Overhead (LCY)",JobForecastLineVar."FC Administration Oh. (LCY)",JobForecastLineVar."FC Risk Overhead (LCY)",JobForecastLineVar."FC Interest Overhead (LCY)");
+    END;
+
+    LOCAL PROCEDURE CalculateFields@50037(JobNoPar@50010 : Code[20];GenProductPostingGrpPar@50000 : Code[10];DatePar@50001 : Date;BaseValuePar@50002 : Decimal;IndirectCostPar@50011 : Decimal;VAR OverheadLevel1Var@50003 : Decimal;VAR OverheadLevel2Var@50008 : Decimal;VAR TotalCostInlOverheadVar@50009 : Decimal;VAR SalesOHVar@50004 : Decimal;VAR AdmOHVar@50005 : Decimal;VAR RiskOHVar@50006 : Decimal;VAR InterestOHVar@50007 : Decimal);
+    BEGIN
+      IF GenProductPostingGrpPar = '' THEN BEGIN
+        EXIT;
+      END;
+      GetGLSetup;
+      GetAdditionSetup;
+
+      IF AdditionSetup."Ovrhd Level 1 Not in Unit Cost" THEN BEGIN
+        OverheadLevel1Var := BaseValuePar * ((IndirectCostPar + GetAdditionLevel1(JobNoPar,GenProductPostingGrpPar,DatePar,TRUE))/100);
+        OverheadLevel1Var := RoundAddition(OverheadLevel1Var);
+
+        HandleSalesOverhead(JobNoPar,GenProductPostingGrpPar,DatePar,BaseValuePar + OverheadLevel1Var,SalesOHVar);
+        HandleAdministrationOverhead(JobNoPar,GenProductPostingGrpPar,DatePar,BaseValuePar + OverheadLevel1Var,AdmOHVar);
+        HandleRiskOverhead(JobNoPar,GenProductPostingGrpPar,DatePar,BaseValuePar + OverheadLevel1Var,RiskOHVar);
+        HandleInterestOverhead(JobNoPar,GenProductPostingGrpPar,DatePar,BaseValuePar + OverheadLevel1Var,InterestOHVar);
+        OverheadLevel2Var := SalesOHVar + AdmOHVar + RiskOHVar + InterestOHVar;
+        TotalCostInlOverheadVar := OverheadLevel2Var + BaseValuePar + OverheadLevel1Var;
+      END ELSE BEGIN
+        OverheadLevel1Var := BaseValuePar - (BaseValuePar / (1 + (IndirectCostPar + GetAdditionLevel1(JobNoPar,GenProductPostingGrpPar,DatePar,FALSE)) / 100));
+        OverheadLevel1Var := RoundAddition(OverheadLevel1Var);
+
+        HandleSalesOverhead(JobNoPar,GenProductPostingGrpPar,DatePar,BaseValuePar,SalesOHVar);
+        HandleAdministrationOverhead(JobNoPar,GenProductPostingGrpPar,DatePar,BaseValuePar,AdmOHVar);
+        HandleRiskOverhead(JobNoPar,GenProductPostingGrpPar,DatePar,BaseValuePar,RiskOHVar);
+        HandleInterestOverhead(JobNoPar,GenProductPostingGrpPar,DatePar,BaseValuePar,InterestOHVar);
+        OverheadLevel2Var := SalesOHVar + AdmOHVar + RiskOHVar + InterestOHVar;
+        TotalCostInlOverheadVar := OverheadLevel2Var + BaseValuePar;
+      END;
+    END;
+
+    LOCAL PROCEDURE RoundAddition@50045(BaseValue@50000 : Decimal) : Decimal;
+    BEGIN
+      EXIT(ROUND(BaseValue,GLSetup."Amount Rounding Precision"));
+    END;
+
+    LOCAL PROCEDURE FindAdditionRate@50005(JobNoPar@50005 : Code[20];AdditionCodePar@50002 : Code[10];GenProdGrpPar@50000 : Code[10];PostingDatePar@50001 : Date) : Decimal;
+    VAR
+      AdditionRateLoc@50003 : Record 50502;
+      QtyLoc@50004 : Integer;
+      FoundLoc@50006 : Boolean;
+    BEGIN
+      IF AdditionCodePar = '' THEN BEGIN
+        EXIT(0);
+      END;
+
+      GetRespFromJob(JobNoPar);
+
+      AdditionRateLoc.RESET;
+      AdditionRateLoc.SETRANGE("Addition Code",AdditionCodePar);
+      AdditionRateLoc.SETRANGE("Gen. Product Posting Group",GenProdGrpPar);
+      AdditionRateLoc.SETFILTER("Starting Date",'..%1',PostingDatePar);
+      AdditionRateLoc.SETFILTER("Ending Date",'%1..|%2',PostingDatePar,0D);
+      IF JobNoPar <> '' THEN BEGIN
+        AdditionRateLoc.SETRANGE("Job No.",JobNoPar);
+        FoundLoc := NOT AdditionRateLoc.ISEMPTY;
+      END;
+      IF NOT FoundLoc THEN BEGIN
+        AdditionRateLoc.SETRANGE("Job No.",'');
+        IF ResponsibilityCenterCode <> '' THEN BEGIN
+          AdditionRateLoc.SETRANGE("Responsibility Center",ResponsibilityCenterCode);
+          FoundLoc := NOT AdditionRateLoc.ISEMPTY;
+        END;
+        IF NOT FoundLoc THEN BEGIN
+          AdditionRateLoc.SETRANGE("Responsibility Center",'');
+        END;
+      END;
+      QtyLoc := AdditionRateLoc.COUNT;
+      IF QtyLoc = 0 THEN BEGIN
+        EXIT(0);
+      END;
+      IF QtyLoc > 1 THEN BEGIN
+        ERROR(C_KVS_MultipleRatesFoundErr,AdditionRateLoc.GETFILTERS);
+      END;
+      AdditionRateLoc.FINDFIRST;
+      EXIT(AdditionRateLoc."Addition %");
+    END;
+
+    LOCAL PROCEDURE HandleSalesOverhead@50010(JobNoPar@50005 : Code[20];GenProdPostingGrpPar@50000 : Code[10];PostingDatePar@50001 : Date;BaseAmtPar@50002 : Decimal;VAR TargetAmtVar@50003 : Decimal);
+    VAR
+      RateLoc@50004 : Decimal;
+    BEGIN
+      RateLoc := FindAdditionRate(JobNoPar,AdditionSetup."Sales Overhead Addition",GenProdPostingGrpPar,PostingDatePar);
+      TargetAmtVar := RoundAddition(BaseAmtPar * RateLoc / 100);
+    END;
+
+    LOCAL PROCEDURE HandleAdministrationOverhead@50004(JobNoPar@50005 : Code[20];GenProdPostingGrpPar@50003 : Code[10];PostingDatePar@50002 : Date;BaseAmtPar@50001 : Decimal;VAR TargetAmtVar@50000 : Decimal);
+    VAR
+      RateLoc@50004 : Decimal;
+    BEGIN
+      RateLoc := FindAdditionRate(JobNoPar,AdditionSetup."Administr. Overhead Addition",GenProdPostingGrpPar,PostingDatePar);
+      TargetAmtVar := RoundAddition(BaseAmtPar * RateLoc / 100);
+    END;
+
+    LOCAL PROCEDURE HandleRiskOverhead@50006(JobNoPar@50005 : Code[20];GenProdPostingGrpPar@50003 : Code[10];PostingDatePar@50002 : Date;BaseAmtPar@50001 : Decimal;VAR TargetAmtVar@50000 : Decimal);
+    VAR
+      RateLoc@50004 : Decimal;
+    BEGIN
+      RateLoc := FindAdditionRate(JobNoPar,AdditionSetup."Risk Overhead Addition",GenProdPostingGrpPar,PostingDatePar);
+      TargetAmtVar := RoundAddition(BaseAmtPar * RateLoc / 100);
+    END;
+
+    LOCAL PROCEDURE HandleInterestOverhead@50007(JobNoPar@50005 : Code[20];GenProdPostingGrpPar@50003 : Code[10];PostingDatePar@50002 : Date;BaseAmtPar@50001 : Decimal;VAR TargetAmtVar@50000 : Decimal);
+    VAR
+      RateLoc@50004 : Decimal;
+    BEGIN
+      RateLoc := FindAdditionRate(JobNoPar,AdditionSetup."Interest Overhead Addition",GenProdPostingGrpPar,PostingDatePar);
+      TargetAmtVar := RoundAddition(BaseAmtPar * RateLoc / 100);
+    END;
+
+    [EventSubscriber(Table,156,OnBeforeValidateEvent,"Indirect Cost %")]
+    LOCAL PROCEDURE GetActualIndirectCostBeforeValidateIndirectCostForRessource@50012(VAR Rec@50000 : Record 156;VAR xRec@50001 : Record 156;CurrFieldNo@50002 : Integer);
+    BEGIN
+      Rec.TESTFIELD("Gen. Prod. Posting Group");
+      Rec."Indirect Cost %" := GetAdditionLevel1('',Rec."Gen. Prod. Posting Group",WORKDATE,FALSE);
+    END;
+
+    [EventSubscriber(Table,156,OnAfterValidateEvent,"Gen. Prod. Posting Group")]
+    LOCAL PROCEDURE GetActualIndirectCostAfterValidateGenProdPostingGrpForRessource@50014(VAR Rec@50000 : Record 156;VAR xRec@50001 : Record 156;CurrFieldNo@50002 : Integer);
+    BEGIN
+      Rec.TESTFIELD("Gen. Prod. Posting Group");
+      Rec.VALIDATE("Indirect Cost %");
+    END;
+
+    PROCEDURE GetAdditionLevel1@50013(JobNoPar@50003 : Code[20];GenProdPostingGroupPar@50000 : Code[10];DatePar@50001 : Date;InternalCallPar@50004 : Boolean) AddRetValue : Decimal;
+    VAR
+      AdditionLoc@50002 : Record 50501;
+    BEGIN
+      IF NOT InternalCallPar THEN BEGIN
+        GetAdditionSetup;
+        IF AdditionSetup."Ovrhd Level 1 Not in Unit Cost" THEN BEGIN
+          EXIT(0);
+        END;
+      END;
+      AdditionLoc.RESET;
+      AdditionLoc.SETRANGE(Level,AdditionLoc.Level::"Level 1");
+      IF NOT AdditionLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        EXIT(0);
+      END;
+
+      REPEAT
+        AddRetValue := AddRetValue + FindAdditionRate(JobNoPar,AdditionLoc.Code,GenProdPostingGroupPar,DatePar);
+      UNTIL AdditionLoc.NEXT = 0;
+      EXIT(AddRetValue);
+    END;
+
+    PROCEDURE GetAdditionLevel2@50038(JobNoPar@50003 : Code[20];GenProdPostingGroupPar@50001 : Code[10];DatePar@50000 : Date) AddRetValue : Decimal;
+    VAR
+      AdditionLoc@50002 : Record 50501;
+    BEGIN
+      AdditionLoc.RESET;
+      AdditionLoc.SETRANGE(Level,AdditionLoc.Level::"Level 2");
+      IF NOT AdditionLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        EXIT(0);
+      END;
+
+      REPEAT
+        AddRetValue := AddRetValue + FindAdditionRate(JobNoPar,AdditionLoc.Code,GenProdPostingGroupPar,DatePar);
+      UNTIL AdditionLoc.NEXT = 0;
+      EXIT(AddRetValue);
+    END;
+
+    [EventSubscriber(Table,202,OnBeforeValidateEvent,"Indirect Cost %")]
+    LOCAL PROCEDURE GetActualIndirectCostBeforeValidateIndirectCostForRessourceCost@50017(VAR Rec@50000 : Record 202;VAR xRec@50001 : Record 202;CurrFieldNo@50002 : Integer);
+    VAR
+      ResourceGroupLoc@50004 : Record 152;
+      ResourceLoc@50005 : Record 156;
+      GenProductPostingGrpLoc@50006 : Code[10];
+    BEGIN
+      CASE Rec.Type OF
+        Rec.Type::All:
+          BEGIN
+            ERROR(C_KVS_TypeAllErr,Rec.FIELDCAPTION(Type),Rec.Type);
+          END;
+        Rec.Type::"Group(Resource)":
+          BEGIN
+            Rec.TESTFIELD(Code);
+            ResourceGroupLoc.GET(Rec.Code);
+            GenProductPostingGrpLoc := ResourceGroupLoc."Gen. Product Posting Group";
+          END;
+        Rec.Type::Resource:
+          BEGIN
+            Rec.TESTFIELD(Code);
+            ResourceLoc.GET(Rec.Code);
+            GenProductPostingGrpLoc := ResourceLoc."Gen. Prod. Posting Group";
+          END;
+      END;
+
+      Rec."Indirect Cost %" := GetAdditionLevel1('',GenProductPostingGrpLoc,Rec."Starting Date",FALSE);
+    END;
+
+    [EventSubscriber(Table,202,OnAfterValidateEvent,Code)]
+    LOCAL PROCEDURE ValidateIndirectCostAfterValidateCodeForRessourceCost@50016(VAR Rec@50000 : Record 202;VAR xRec@50001 : Record 202;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec."Direct Unit Cost" <> 0 THEN BEGIN
+        Rec.VALIDATE("Indirect Cost %");
+      END;
+    END;
+
+    [EventSubscriber(Table,202,OnAfterValidateEvent,"Starting Date")]
+    LOCAL PROCEDURE ValidateIndirectCostAfterValidateStartingDateForRessourceCost@50019(VAR Rec@50000 : Record 202;VAR xRec@50001 : Record 202;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec."Direct Unit Cost" <> 0 THEN BEGIN
+        Rec.VALIDATE("Indirect Cost %");
+      END;
+    END;
+
+    [EventSubscriber(Table,202,OnAfterValidateEvent,Type)]
+    LOCAL PROCEDURE ValidateIndirectCostAfterValidateTypeForRessourceCost@50020(VAR Rec@50000 : Record 202;VAR xRec@50001 : Record 202;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec."Direct Unit Cost" <> 0 THEN BEGIN
+        Rec.VALIDATE("Indirect Cost %");
+      END;
+    END;
+
+    [EventSubscriber(Table,27,OnBeforeValidateEvent,"Costing Method")]
+    LOCAL PROCEDURE ForbidCostingMethodStandardInItem@50018(VAR Rec@50000 : Record 27;VAR xRec@50001 : Record 27;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec."Costing Method" = Rec."Costing Method"::Standard THEN BEGIN
+        ERROR(C_KVS_UnsupportedFieldNotSupportedErr,Rec.FIELDCAPTION("Costing Method") + C_KVS_Space + FORMAT(Rec."Costing Method"));
+      END;
+    END;
+
+    [EventSubscriber(Table,27,OnBeforeValidateEvent,"Indirect Cost %")]
+    LOCAL PROCEDURE ForbidIndirectCostsInItem@50021(VAR Rec@50000 : Record 27;VAR xRec@50001 : Record 27;CurrFieldNo@50002 : Integer);
+    VAR
+      GenProductPostingGroupLoc@50003 : Record 251;
+    BEGIN
+      IF Rec."Indirect Cost %" <> 0 THEN BEGIN
+        Rec.TESTFIELD("Gen. Prod. Posting Group");
+        GenProductPostingGroupLoc.GET(Rec."Gen. Prod. Posting Group");
+        GenProductPostingGroupLoc.TESTFIELD("Use Indirect Cost %",TRUE);
+      END;
+    END;
+
+    [EventSubscriber(Table,27,OnBeforeValidateEvent,"Overhead Rate")]
+    LOCAL PROCEDURE ForbidOverheadRateInItem@50022(VAR Rec@50000 : Record 27;VAR xRec@50001 : Record 27;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec."Overhead Rate" <> 0 THEN BEGIN
+        ERROR(C_KVS_UnsupportedFieldNotSupportedErr,Rec.FIELDCAPTION("Overhead Rate"));
+      END;
+    END;
+
+    PROCEDURE CalculateUnitCostFromDirectCostWithAddition@50034(DirectUnitCostPar@50000 : Decimal;IndirectCostPar@50004 : Decimal;JobNoPar@50003 : Code[20];GenProdPostingGroupPar@50002 : Code[10];DatePar@50001 : Date) UnitCostRetValue : Decimal;
+    BEGIN
+      GetGLSetup;
+
+      GetAdditionSetup;
+      IF AdditionSetup."Ovrhd Level 1 Not in Unit Cost" THEN BEGIN
+        UnitCostRetValue := DirectUnitCostPar;
+        EXIT;
+      END;
+
+      UnitCostRetValue := DirectUnitCostPar * (1 + (GetAdditionLevel1(JobNoPar,GenProdPostingGroupPar,DatePar,FALSE) + IndirectCostPar ) / 100);
+      UnitCostRetValue := ROUND(UnitCostRetValue,GLSetup."Unit-Amount Rounding Precision");
+    END;
+
+    [EventSubscriber(Table,167,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE DeleteJobAdditionRatesAfterDeleteJob@50041(VAR Rec@50000 : Record 167;RunTrigger@50001 : Boolean);
+    VAR
+      AdditionRateLoc@50002 : Record 50502;
+    BEGIN
+      IF Rec.ISTEMPORARY OR
+         (Rec."No." = '')
+      THEN BEGIN
+        EXIT;
+      END;
+
+      AdditionRateLoc.RESET;
+      AdditionRateLoc.SETRANGE("Job No.",Rec."No.");
+      IF NOT AdditionRateLoc.ISEMPTY THEN BEGIN
+        AdditionRateLoc.DELETEALL(FALSE);
+      END;
+    END;
+
+    PROCEDURE InsertJobSpecificRates@50042(JobNoPar@50000 : Code[20]);
+    VAR
+      JobLoc@50003 : Record 167;
+      AdditionRateLoc@50001 : Record 50502;
+      JobAdditionRateLoc@50002 : Record 50502;
+    BEGIN
+      IF JobNoPar = '' THEN BEGIN
+        EXIT;
+      END;
+
+      JobLoc.GET(JobNoPar);
+
+      AdditionRateLoc.RESET;
+      AdditionRateLoc.SETRANGE("Job No.",'');
+      AdditionRateLoc.SETFILTER("Ending Date",'%1..|%2',JobLoc."Starting Date",0D);
+      IF JobLoc."Responsibility Center" <> '' THEN BEGIN
+        AdditionRateLoc.SETRANGE("Responsibility Center",JobLoc."Responsibility Center");
+        IF AdditionRateLoc.ISEMPTY THEN BEGIN
+          AdditionRateLoc.SETRANGE("Responsibility Center",'');
+        END;
+      END ELSE BEGIN
+        AdditionRateLoc.SETRANGE("Responsibility Center",'');
+      END;
+      IF AdditionRateLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          IF NOT JobAdditionRateLoc.GET(JobLoc."Responsibility Center",JobNoPar,AdditionRateLoc."Addition Code",AdditionRateLoc."Gen. Product Posting Group",AdditionRateLoc."Starting Date") THEN BEGIN
+            JobAdditionRateLoc := AdditionRateLoc;
+            JobAdditionRateLoc."Responsibility Center" := JobLoc."Responsibility Center";
+            JobAdditionRateLoc."Job No." := JobNoPar;
+            JobAdditionRateLoc."Default Addition %" := JobAdditionRateLoc."Addition %";
+            JobAdditionRateLoc.INSERT(TRUE);
+          END;
+        UNTIL AdditionRateLoc.NEXT = 0;
+      END;
+      // Wenn ZustÑndigkeitseinheitenspezifisch nur ein Teil der ZuschlÑge vorgeschlagen sind, dann fehlen diese bei der Einrichtung
+      IF JobLoc."Responsibility Center" <> '' THEN BEGIN
+        AdditionRateLoc.SETRANGE("Responsibility Center",'');
+        IF AdditionRateLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            IF NOT JobAdditionRateLoc.GET(JobLoc."Responsibility Center",JobNoPar,AdditionRateLoc."Addition Code",AdditionRateLoc."Gen. Product Posting Group",AdditionRateLoc."Starting Date") THEN BEGIN
+              JobAdditionRateLoc := AdditionRateLoc;
+              JobAdditionRateLoc."Responsibility Center" := JobLoc."Responsibility Center";
+              JobAdditionRateLoc."Job No." := JobNoPar;
+              JobAdditionRateLoc."Default Addition %" := JobAdditionRateLoc."Addition %";
+              JobAdditionRateLoc.INSERT(TRUE);
+            END;
+          UNTIL AdditionRateLoc.NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetRespFromJob@50046(JobNoPar@50000 : Code[20]);
+    VAR
+      JobLoc@50001 : Record 167;
+    BEGIN
+      IF LastJobNo = JobNoPar THEN BEGIN
+        EXIT;
+      END;
+      IF JobNoPar = '' THEN BEGIN
+        ResponsibilityCenterCode := '';
+        EXIT;
+      END;
+
+      JobLoc.GET(JobNoPar);
+      ResponsibilityCenterCode := JobLoc."Responsibility Center";
+    END;
+
+    [EventSubscriber(Table,251,OnBeforeRenameEvent)]
+    LOCAL PROCEDURE UpdateAdditionRatesBeforeRenameGenProductPostingGrp@50047(VAR Rec@50000 : Record 251;VAR xRec@50001 : Record 251;RunTrigger@50002 : Boolean);
+    VAR
+      AdditionRateLoc@50003 : Record 50502;
+      AdditionRate2Loc@50004 : Record 50502;
+    BEGIN
+      AdditionRateLoc.SETRANGE("Gen. Product Posting Group",xRec.Code);
+      IF AdditionRateLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          AdditionRate2Loc := AdditionRateLoc;
+          AdditionRate2Loc."Gen. Product Posting Group" := Rec.Code;
+          AdditionRate2Loc.INSERT(FALSE);
+          AdditionRateLoc.DELETE(FALSE);
+        UNTIL AdditionRateLoc.NEXT = 0;
+      END;
+    END;
+
+    [EventSubscriber(Table,5714,OnBeforeRenameEvent)]
+    LOCAL PROCEDURE UpdateAdditionRatesBeforeRenameResponsibilityCenter@50048(VAR Rec@50000 : Record 5714;VAR xRec@50001 : Record 5714;RunTrigger@50002 : Boolean);
+    VAR
+      AdditionRateLoc@50003 : Record 50502;
+      AdditionRate2Loc@50004 : Record 50502;
+    BEGIN
+      AdditionRateLoc.SETRANGE("Responsibility Center",xRec.Code);
+      IF AdditionRateLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          AdditionRate2Loc := AdditionRateLoc;
+          AdditionRate2Loc."Responsibility Center" := Rec.Code;
+          AdditionRate2Loc.INSERT(FALSE);
+          AdditionRateLoc.DELETE(FALSE);
+        UNTIL AdditionRateLoc.NEXT = 0;
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnBeforeRenameEvent)]
+    LOCAL PROCEDURE UpdateAdditionRatesBeforeRenameJob@50050(VAR Rec@50000 : Record 167;VAR xRec@50001 : Record 167;RunTrigger@50002 : Boolean);
+    VAR
+      AdditionRateLoc@50003 : Record 50502;
+      AdditionRate2Loc@50004 : Record 50502;
+    BEGIN
+      AdditionRateLoc.SETRANGE("Job No.",xRec."No.");
+      IF AdditionRateLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          AdditionRate2Loc := AdditionRateLoc;
+          AdditionRate2Loc."Job No." := Rec."No.";
+          AdditionRate2Loc.INSERT(FALSE);
+          AdditionRateLoc.DELETE(FALSE);
+        UNTIL AdditionRateLoc.NEXT = 0;
+      END;
+    END;
+
+    [EventSubscriber(Table,39,OnBeforeCheckLineTypeOnIndirectCostPercentUpdate)]
+    LOCAL PROCEDURE SkipOnBeforeCheckLineTypeOnIndirectCostPercentUpdateForSeveralLineTypes@50049(VAR PurchaseLine@50000 : Record 39;VAR IsHandled@50001 : Boolean);
+    BEGIN
+      IF PurchaseLine.Type <> PurchaseLine.Type::"Charge (Item)" THEN BEGIN
+        IsHandled := TRUE;
+      END
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     54           created
+                              93           Check User Permission After Calculate Additions
+                              96           GetAdditionLevel2 (2 Only!)
+                              112          Job Specific Addition Rates
+                              156          Respcenterspecific Rates
+                              957          Add Indirect Costs to Calculations
+                              1150         Lvl 1 Overhead NOT in Unit Cost
+                              1287         Update Addition Rates before Renaming Product Groups
+                              1287         Check Runtrigger before delete AdditionRates while deleting Gen. Product Posting Group
+    }
+    END.
+  }
+}
+

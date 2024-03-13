@@ -1,0 +1,46 @@
+OBJECT Table 5048992 UPG Purch. Cr. Memo Hdr.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.10.18;
+    Time=01:00:00;
+    Version List=ZPEUPG11.00.30;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 3   ;   ;No.                 ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 5048900;;Bar Code            ;Text30        ;ObsoleteState=Removed;
+                                                   ObsoleteReason=ZPE_ECM_Removed;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Barcode;
+                                                              ENU=Bar Code] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;No.,Field2,Field4,Field20,Field22        }
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      000 2018-09-17  stw 0465  created for Upgrade
+    }
+    END.
+  }
+}
+

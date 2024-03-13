@@ -1,0 +1,33 @@
+OBJECT Table 5056456 File Download/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.02.20;
+    Time=13:55:31;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=File Download;
+               ENU=File Download];
+    Description=GrFileDownload;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Integer        }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

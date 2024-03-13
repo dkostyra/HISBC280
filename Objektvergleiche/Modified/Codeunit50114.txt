@@ -1,0 +1,54 @@
+OBJECT Codeunit 50114 Ext. HR Cockpit Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,5025890,OnBeforeValidateEvent,"No. Series Vendor")]
+    LOCAL PROCEDURE CheckUseNoFromEmployeeVendorBeforeValidateNoSeries@50000(VAR Rec@50000 : Record 5025890;VAR xRec@50001 : Record 5025890;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec."No. Series Vendor" <> '' THEN BEGIN
+        Rec.TESTFIELD("Use No. from Employee/Vendor",FALSE);
+      END;
+    END;
+
+    [EventSubscriber(Table,5025890,OnBeforeValidateEvent,"Use No. from Employee/Vendor")]
+    LOCAL PROCEDURE TestEmptyNoSeriesVendorBeforeValidateUseNoFromEmployeeVendor@50001(VAR Rec@50000 : Record 5025890;VAR xRec@50001 : Record 5025890;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec."Use No. from Employee/Vendor" THEN BEGIN
+        Rec.TESTFIELD("No. Series Vendor",'');
+      END;
+    END;
+
+    [EventSubscriber(Table,5025890,OnBeforeValidateEvent,"Use No. from Employee/Res.")]
+    LOCAL PROCEDURE TestEmptyNoSeriesVendorBeforeValidateUseNoFromEmployeeRes@50002(VAR Rec@50000 : Record 5025890;VAR xRec@50001 : Record 5025890;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec."Use No. from Employee/Res." THEN BEGIN
+        Rec.TESTFIELD("No. Series Vendor",'');
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw     208          Add "Use No. from Employee" - For Res/ for Vendor
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,589 @@
+OBJECT Page 5025981 Project Manager Role Center
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA14.00.10,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektabwicklung;
+               ENU=Job Management];
+    PageType=RoleCenter;
+    ActionList=ACTIONS
+    {
+      { 5025850 ;0   ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 5025851 ;1   ;Action    ;
+                      CaptionML=[DEU=Projekt - Abweichende Mengen;
+                                 ENU=Job - Differing Quantities];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Report 5025898;
+                      Image=Report }
+      { 5025852 ;1   ;Action    ;
+                      CaptionML=[DEU=Nicht abgerechnete Projektleistungen;
+                                 ENU=Job effort to invoice];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Report 5025982;
+                      Image=Report }
+      { 5025853 ;1   ;Action    ;
+                      CaptionML=[DEU=Projekt-Angebotsbestandsliste;
+                                 ENU=Job Quotes per Customer];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Report 5025892;
+                      Image=Report }
+      { 5025854 ;1   ;Action    ;
+                      CaptionML=[DEU=Projekt-Auftragsbestandsliste;
+                                 ENU=Job Orders per Customer];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Report 5025893;
+                      Image=Report }
+      { 5025855 ;1   ;Action    ;
+                      CaptionML=[DEU=Projekt-Fakturiert nach Perioden;
+                                 ENU=Job Invoiced per Period];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Report 5025894;
+                      Image=Report }
+      { 5025856 ;1   ;Action    ;
+                      CaptionML=[DEU=Projekt-Debitor OP Status Liste;
+                                 ENU=Job-Customer OE status list];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Report 5025896;
+                      Image=Report }
+      { 5025857 ;1   ;Action    ;
+                      Name=Company Overview;
+                      CaptionML=[DEU=EVA-UnternehmensÅbersicht;
+                                 ENU=EVA-Company Overview];
+                      ApplicationArea=#KVSPSAEVA;
+                      RunObject=Report 5026031;
+                      Image=AnalysisView }
+      { 5025858 ;0   ;ActionContainer;
+                      ActionContainerType=HomeItems }
+      { 5025859 ;1   ;Action    ;
+                      CaptionML=[DEU=Projekte;
+                                 ENU=Jobs];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 89;
+                      Image=Job }
+      { 5025860 ;1   ;Action    ;
+                      CaptionML=[DEU=Angebot und Geplante;
+                                 ENU=Planned and Quoted];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 89;
+                      RunPageView=WHERE(Status=FILTER(Quote|Planning)) }
+      { 5025861 ;1   ;Action    ;
+                      CaptionML=[DEU=Auftrag;
+                                 ENU=On Order];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 89;
+                      RunPageView=WHERE(Status=FILTER(Open));
+                      Image=Document }
+      { 5025862 ;1   ;Action    ;
+                      CaptionML=[DEU=Abgeschlossen;
+                                 ENU=Completed];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 89;
+                      RunPageView=WHERE(Status=FILTER(Completed)) }
+      { 50001   ;1   ;Action    ;
+                      CaptionML=[DEU=Verlorene;
+                                 ENU=Lost];
+                      Description=KVS New;
+                      RunObject=Page 89;
+                      RunPageView=WHERE(Status=FILTER(Lost)) }
+      { 5025863 ;1   ;Action    ;
+                      CaptionML=[DEU=Hauptprojekte;
+                                 ENU=Main Jobs];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5025858 }
+      { 5025864 ;1   ;Action    ;
+                      CaptionML=[DEU=Projektlieferscheine;
+                                 ENU=Job Shipments];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026014;
+                      Image=Shipment }
+      { 5025865 ;1   ;Action    ;
+                      CaptionML=[DEU=Projektbeistellungen;
+                                 ENU=Job Vendor Shipments];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026093;
+                      Image=Shipment }
+      { 5025866 ;1   ;Action    ;
+                      CaptionML=[DEU=Ressourcen;
+                                 ENU=Resources];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 77;
+                      Image=Resource }
+      { 5025867 ;1   ;Action    ;
+                      CaptionML=[DEU=Ressourcengruppen;
+                                 ENU=Resource Groups];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 72 }
+      { 5025868 ;1   ;Action    ;
+                      CaptionML=[DEU=Artikel;
+                                 ENU=Items];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 31;
+                      Image=Item }
+      { 5025869 ;1   ;Action    ;
+                      CaptionML=[DEU=Debitoren;
+                                 ENU=Customers];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 22;
+                      Image=Customer }
+      { 5025943 ;1   ;Action    ;
+                      CaptionML=[DEU=Kreditoren;
+                                 ENU=Vendors];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 27 }
+      { 5025942 ;1   ;Action    ;
+                      CaptionML=[DEU=Ressourcenplanunganforderungen;
+                                 ENU=Resource Planning Requests];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026360;
+                      Image=ResourcePlanning }
+      { 5025870 ;0   ;ActionContainer;
+                      ActionContainerType=ActivityButtons }
+      { 5025871 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Projektarchiv;
+                                 ENU=Job Archive];
+                      Image=FiledPosted }
+      { 5025872 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Projektlieferscheine;
+                                 ENU=Job Shipments];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026015;
+                      Image=PostedShipment }
+      { 5025873 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Projektbeistellungen;
+                                 ENU=Post. Job Vendor Shipments];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026094;
+                      Image=PostedShipment }
+      { 5025874 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. ZDE-Karten;
+                                 ENU=Post. ZDE-Cards];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026299;
+                      Image=PostedTimeSheet }
+      { 5025875 ;2   ;Action    ;
+                      CaptionML=[DEU=Projektjournale;
+                                 ENU=Job Registers];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 278;
+                      Image=JobRegisters }
+      { 5025876 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Reisekosten;
+                                 ENU=Travel Expenses];
+                      Image=Travel }
+      { 5025877 ;2   ;Action    ;
+                      CaptionML=[DEU=Reisekosten erfassen;
+                                 ENU=Travel Recording];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5050291;
+                      Image=NewDocument }
+      { 5025878 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Reisekosten;
+                                 ENU=Posted Travel Accounts];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5050266;
+                      Image=Documents }
+      { 5025879 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Verkauf;
+                                 ENU=Sales];
+                      Image=Sales }
+      { 5025880 ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsangebote;
+                                 ENU=Sales Quotes];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 9300;
+                      Image=Quote }
+      { 5025881 ;2   ;Action    ;
+                      CaptionML=[DEU=VerkaufsauftrÑge;
+                                 ENU=Sales Orders];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 9305;
+                      Image=Document }
+      { 5025882 ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsrechnungen;
+                                 ENU=Sales Invoices];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 9301;
+                      Image=Invoice }
+      { 5025883 ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsgutschriften;
+                                 ENU=Sales Credit Memos];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 9302 }
+      { 5025884 ;2   ;Separator ;
+                      CaptionML=[DEU=Historie;
+                                 ENU=History] }
+      { 5025885 ;2   ;Action    ;
+                      CaptionML=[DEU=Arch. Verkaufsangebote;
+                                 ENU=Arch. Sales Quotes];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5161;
+                      RunPageView=WHERE(Document Type=CONST(Quote)) }
+      { 5025886 ;2   ;Action    ;
+                      CaptionML=[DEU=Arch. VerkaufsauftrÑge;
+                                 ENU=Arch. Sales Orders];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5161;
+                      RunPageView=WHERE(Document Type=CONST(Order)) }
+      { 5025887 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufsrechnungen;
+                                 ENU=Posted Sales Invoices];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 143;
+                      Image=PostedOrder }
+      { 5025888 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufsgutschriften;
+                                 ENU=Posted Sales Credit Memos];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 144;
+                      Image=PostedOrder }
+      { 5025889 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufslieferungen;
+                                 ENU=Posted Sales Shipments];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 142;
+                      Image=PostedShipment }
+      { 5025890 ;2   ;Separator ;
+                      CaptionML=[DEU=Anzahlungen;
+                                 ENU=Advance Payment];
+                      IsHeader=Yes }
+      { 5025891 ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsanzahlungsrechnungen;
+                                 ENU=Sales Advance Invoice];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 67462 }
+      { 5025892 ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsanzahlungsgutschriften;
+                                 ENU=Advance Sales Credit Memos];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 67463 }
+      { 5025893 ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsanzahlungschlussgutschriften;
+                                 ENU=Adv. Sales Closing Credit Memos];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 67464 }
+      { 5025894 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufsanzahlungsrechnungen;
+                                 ENU=Posted Advance Sales Invoices];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 67468 }
+      { 5025895 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufsanzahlungsgutschriften;
+                                 ENU=Posted Adv. Sales Credit Memos];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 67469 }
+      { 5025896 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Einkauf;
+                                 ENU=Purchase];
+                      Image=Purchasing }
+      { 5025897 ;2   ;Action    ;
+                      CaptionML=[DEU=Einkaufsanfragen;
+                                 ENU=Purchase Quotes];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 9306 }
+      { 5025898 ;2   ;Action    ;
+                      CaptionML=[DEU=Einkaufsbestellungen;
+                                 ENU=Purchase Orders];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 9307 }
+      { 5025899 ;2   ;Action    ;
+                      CaptionML=[DEU=Einkaufsrechnungen;
+                                 ENU=Purchase Invoices];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 9308 }
+      { 5025900 ;2   ;Action    ;
+                      CaptionML=[DEU=Einkaufsgutschriften;
+                                 ENU=Purchase Credit Memos];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 9309 }
+      { 5025901 ;2   ;Separator  }
+      { 5025902 ;2   ;Action    ;
+                      CaptionML=[DEU=Arch. Einkaufsanfragen;
+                                 ENU=Arch. Purchase Quotes];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5166;
+                      RunPageView=WHERE(Document Type=CONST(Quote)) }
+      { 5025903 ;2   ;Action    ;
+                      CaptionML=[DEU=Arch. Einkaufsbestellungen;
+                                 ENU=Arch. Purchase Orders];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5166;
+                      RunPageView=WHERE(Document Type=CONST(Order)) }
+      { 5025904 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufsrechnungen;
+                                 ENU=Post. Purchase Invoices];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 146 }
+      { 5025905 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufsgutschriften;
+                                 ENU=Post. Purchase Credit Memos];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 147 }
+      { 5025906 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufslieferungen;
+                                 ENU=Post. Purchase Receipts];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 145 }
+      { 5025907 ;2   ;Separator  }
+      { 5025908 ;2   ;Action    ;
+                      CaptionML=[DEU=Einkaufsanzahlungsrechnungen;
+                                 ENU=Advance Purchase Invoices];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 67465 }
+      { 5025909 ;2   ;Action    ;
+                      CaptionML=[DEU=Einkaufsanzahlungsgutschriften;
+                                 ENU=Advance Purchase Credit Memos];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 67466 }
+      { 5025910 ;2   ;Action    ;
+                      CaptionML=[DEU=Einkaufsanzahlungsschlussgutschriften;
+                                 ENU=Adv. Purchase Closing Credit Memos];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 67467 }
+      { 5025911 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufsanzahlungsrechnungen;
+                                 ENU=Posted Adv. Purchase Invoices];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 67471 }
+      { 5025912 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufsanzahlungsgutschriften;
+                                 ENU=Post. AdvPurchase Credit Memos];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 67472 }
+      { 5025913 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5025915 ;1   ;Action    ;
+                      Name=Page Job;
+                      AccessByPermission=TableData 167=I;
+                      CaptionML=[DEU=Neues Projekt;
+                                 ENU=New Job];
+                      ToolTipML=[DEU=Erstellt ein neues Projekt.;
+                                 ENU=Create a new job.];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5025908;
+                      Promoted=Yes;
+                      Image=Job;
+                      PromotedCategory=New;
+                      RunPageMode=Create }
+      { 5025917 ;1   ;Action    ;
+                      CaptionML=[DEU=Proj.-ZEIT Buch.-Blatt;
+                                 ENU=Job Time Journal];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5025850;
+                      Image=Timesheet }
+      { 5025918 ;1   ;Action    ;
+                      CaptionML=[DEU=ZDE Karte;
+                                 ENU=ZDE Card];
+                      ApplicationArea=#KVSPSABasic;
+                      Description=PSA019.stw;
+                      RunObject=Page 5026223;
+                      Image=Timesheet }
+      { 5025919 ;1   ;Action    ;
+                      CaptionML=[DEU=ZDE Zeiterfassung;
+                                 ENU=ZDE Time Recording];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026211;
+                      Image=Timesheet }
+      { 5025920 ;1   ;Action    ;
+                      CaptionML=[DEU=Arbeitszeitentabellen;
+                                 ENU=Time Sheets];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5025893;
+                      Image=Timesheet }
+      { 5025916 ;1   ;Action    ;
+                      CaptionML=[DEU=Projekt Buch.-Blatt;
+                                 ENU=Job Journal];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 201;
+                      Image=JobJournal }
+      { 5025921 ;1   ;Action    ;
+                      CaptionML=[DEU=Fibu Buch.-Blatt Projekt;
+                                 ENU=Job G/L Journal];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 1020;
+                      Image=GLJournal }
+      { 50000   ;1   ;Action    ;
+                      CaptionML=[DEU=Abrechnungsvorschlag;
+                                 ENU=Invoice Suggestion];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026071;
+                      Image=CashReceiptJournal }
+      { 5025922 ;1   ;Action    ;
+                      CaptionML=[DEU=Navigate;
+                                 ENU=Navigate];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 344;
+                      Image=Navigate }
+      { 5025923 ;1   ;Action    ;
+                      CaptionML=[DEU=Budgetaufgabensuche;
+                                 ENU=Budget ToDo Search];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5025891;
+                      Image=Find }
+      { 5025924 ;1   ;Action    ;
+                      CaptionML=[DEU=Projektkontenschemen;
+                                 ENU=Job Accounts];
+                      ApplicationArea=#KVSPSAJobAcc;
+                      RunObject=Page 5025864;
+                      Image=Accounts }
+    }
+  }
+  CONTROLS
+  {
+    { 5025925;0;Container ;
+                ContainerType=RoleCenterArea }
+
+    { 5025928;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                PagePartID=Page5025978;
+                PartType=Page }
+
+    { 5025933;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                PagePartID=Page9154;
+                PartType=Page }
+
+    { 5025932;1;Part      ;
+                Name=Job Profitability;
+                CaptionML=[DEU=ProjektrentabilitÑt;
+                           ENU=Job Profitability];
+                ApplicationArea=#KVSPSABasic;
+                PagePartID=Page759;
+                PartType=Page }
+
+    { 5025930;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                PagePartID=Page5026017;
+                PartType=Page }
+
+    { 5025931;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                PagePartID=Page5026099;
+                PartType=Page }
+
+    { 5025927;1;Part      ;
+                Name=MyPlanning;
+                AccessByPermission=TableData 5026301=R;
+                ApplicationArea=#KVSPSABasic;
+                PagePartID=Page5026309;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 5025934;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                PagePartID=Page5026110;
+                PartType=Page }
+
+    { 5025935;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                PagePartID=Page9150;
+                PartType=Page }
+
+    { 5025936;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                PagePartID=Page5026245;
+                PartType=Page }
+
+    { 5025937;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+    { 5025941;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                PagePartID=Page675;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 5025938;1;Part      ;
+                AccessByPermission=TableData 477=R;
+                ApplicationArea=#KVSPSABasic;
+                PagePartID=Page681;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 5025939;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                PagePartID=Page5026062;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 5025940;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                PagePartID=Page5026063;
+                Visible=FALSE;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr  Michael Romano
+      dde Daniel Detzel
+      PHU Peter Huber
+      stw Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2008-08-12  mr                created
+      01  2009-10-15  mr                Name changed
+      02  2010-04-29  mr                Page Connect inserted
+      03  2010-07-14  mr                Page Connect set to visible = NO
+      04  2010-09-28  mr                Advanced Sales + Purchase Documents in Sales/Purchase Menue integrated
+      05  2012-03-14  dde               new Part "My Job-Budget ToDos"
+      06  2012-03-15  mr                Part "My Job ToDos" visible=NO
+      07  2012-03-28  dde               New PageAction "RoleCenter" in HomeItems to select all autocreated Menus of the
+                                          <Project Manager Activities PSA>
+      08  2012-11-15  stw               Image on PostedItems Changed to FiledPosted
+      09  2012-11-21  mr                JobToDo deleted
+      10  2012-12-10  mr                Travel Costs Page
+      11  2012-04-08  mr   128          Timesheet
+      12  2013-06-14  mr   164          New Part: My Resources
+      13  2013-11-28  mr                Outlook deleted like in Standard RCs
+      14  2014-05-09  PHU  165          BI-Dashboard integrated (visible = FALSE)
+      015 2014-11-27  stw  602          Add Part "Job Performance"
+      016 2014-11-24  stw  611          Report "Differing Quantities"
+      017 2015-08-07  mr   849          JobDocuments deleted
+                                        New BudgetToDoSearch
+      018 2015-11-16  stw  879          ZDE Time Recording
+      019 2016-06-07  stw  1236         Add ZDE Card (Time Recording is Optionalmodule)
+      020 2016-12-27  mr   1348         Change myJobs to new standard Page/Table
+      021 2017-01-17  mr                Job Profitability inserted
+      022 2017-03-27  stw               Add "Report Inbox Part"
+      023 2017-03-31  mr                Job Profitability set to visible=FALSE (Performance)
+      024 2017-04-12  stw  1460         New Action Job Creation Wizard
+      025 2017-06-08  fsc  1550         New Part added: "MyPlanning"
+      026 2017-11-16  stw  QA           New Part My Job Queue
+      027 2018-03-09  mr                CaptionML (because this is displayed as RC Description to the user)
+      028 2018-08-16  stw  2016         Add Tooltips
+      029 2018-09-13  stw  2063         Add Resource Planning Request List
+      030 2019-02-06  mr                Add Vendor List
+      031 2019-03-08  mr                Job Profitability set to visible=TRUE (for WEB-Client)
+      032 2019-06-27  mr                Page Actions changed
+      033 2019-07-10  stw  2266         Use Standard Job List Again
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-26  stw     153          New Action for Jobs with Status Lost
+    }
+    END.
+  }
+}
+

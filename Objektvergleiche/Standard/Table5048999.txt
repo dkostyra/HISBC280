@@ -1,0 +1,51 @@
+OBJECT Table 5048999 UPG ZPE Item
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.07.18;
+    Time=01:00:00;
+    Version List=ZPEUPG11.00.20;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 5488179;;Archived            ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Archiviert;
+                                                              ENU=Archived] }
+    { 5488180;;Version No.         ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Versionsnr.;
+                                                              ENU=Version No.] }
+    { 5488181;;Version of No.      ;Code20        ;TableRelation=Item;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Version von Nr.;
+                                                              ENU=Version of No.] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      000 2018-07-26  tme 0433  Create Updatetable for Deleted Fields in Item (KT 0431)
+                                Update ZPE11.00.20
+    }
+    END.
+  }
+}
+

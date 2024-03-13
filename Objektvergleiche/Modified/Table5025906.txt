@@ -1,0 +1,155 @@
+OBJECT Table 5025906 Budget Overview
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA14.00,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Budgetbersicht;
+               ENU=Budget Overview];
+    LookupPageID=Page5025906;
+    DrillDownPageID=Page5025906;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Job Budget Name     ;Code10        ;TableRelation="PSA Job Budget Name";
+                                                   CaptionML=[DEU=Projektbudgetname;
+                                                              ENU=Job Budget Name];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Version No.         ;Code20        ;CaptionML=[DEU=Versionsnr.;
+                                                              ENU=Version No.];
+                                                   SQL Data Type=Integer;
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 10  ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Ressource,Artikel,Sachkonto,Ressourcengruppe;
+                                                                    ENU=Resource,Item,Account (G/L),Group (Resource)];
+                                                   OptionString=Resource,Item,Account (G/L),Group (Resource) }
+    { 11  ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(Resource)) Resource
+                                                                 ELSE IF (Type=CONST(Item)) Item
+                                                                 ELSE IF (Type=CONST("Account (G/L)")) "G/L Account" WHERE (Direct in Purchase=CONST(Yes))
+                                                                 ELSE IF (Type=CONST("Group (Resource)")) "Resource Group";
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 12  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 15  ;   ;Resource Group No.  ;Code20        ;TableRelation="Resource Group";
+                                                   CaptionML=[DEU=Res.-Gruppennr.;
+                                                              ENU=Resource Group No.];
+                                                   Editable=No }
+    { 20  ;   ;Budget Quantity (Base);Decimal     ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("PSA Job Budget Entry"."Quantity (Base)" WHERE (Job No.=FIELD(Job No.),
+                                                                                                                   Job Budget Name=FIELD(Job Budget Name),
+                                                                                                                   Version No.=FIELD(Version No.),
+                                                                                                                   Date=FIELD(Date Filter),
+                                                                                                                   Sales Budget=CONST(No),
+                                                                                                                   Type=FIELD(Type),
+                                                                                                                   No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Budget Menge (Basis);
+                                                              ENU=Budget Quantity (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 30  ;   ;Res. Time Obligo Qty. (Base);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Job-Time Ledger Entry"."Quantity (Base)" WHERE (Job No.=FIELD(Job No.),
+                                                                                                                    Posting Date=FIELD(Date Filter),
+                                                                                                                    Correction of Entry No.=CONST(0),
+                                                                                                                    Transfered into Job=CONST(No),
+                                                                                                                    Resource No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Ressource Zeitobligo Menge (Basis);
+                                                              ENU=Resource Time Obligo Quantity (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 35  ;   ;ResGr. Time Obligo Qty. (Base);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Job-Time Ledger Entry"."Quantity (Base)" WHERE (Job No.=FIELD(Job No.),
+                                                                                                                    Posting Date=FIELD(Date Filter),
+                                                                                                                    Correction of Entry No.=CONST(0),
+                                                                                                                    Transfered into Job=CONST(No),
+                                                                                                                    Resource Group No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Ressourcengruppe Zeitobligo Menge (Basis);
+                                                              ENU=Resource Group Time Obligo Quantity (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 40  ;   ;Res. Usage Qty. (Base);Decimal     ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Job Ledger Entry"."Quantity (Base)" WHERE (Job No.=FIELD(Job No.),
+                                                                                                               Entry Type=CONST(Usage),
+                                                                                                               Posting Date=FIELD(Date Filter),
+                                                                                                               Type=FILTER(Resource),
+                                                                                                               No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Ressource Verbrauch Menge (Basis);
+                                                              ENU=Resource Usage Quantity (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 45  ;   ;Res. Group Usage Qty. (Base);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Job Ledger Entry"."Quantity (Base)" WHERE (Job No.=FIELD(Job No.),
+                                                                                                               Entry Type=CONST(Usage),
+                                                                                                               Posting Date=FIELD(Date Filter),
+                                                                                                               Type=CONST(Resource),
+                                                                                                               Resource Group No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Ressourcengruppe Verbrauch Menge (Basis);
+                                                              ENU=Resource Group Usage Quantity (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 1000;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Budget Overview"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Job No.,Job Budget Name,Version No.,Type,No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      DDE  Daniel Detzel
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2016-03-16  dde  1140         created
+      001 2019-06-14  dm   2238         Increased field length for fields:
+                                        - Description: Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-12  stw     195          New Field 90000 "Job No. Filter" Code20
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,53 @@
+OBJECT Table 5048973 UPG Purchases & Payables Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.01.19;
+    Time=01:00:00;
+    Version List=ZPEUPG13.00.20;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kreditoren & Einkauf Einr.;
+               ENU=Purchases & Payables Setup];
+    LookupPageID=Page460;
+    DrillDownPageID=Page460;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=PrimÑrschlÅssel;
+                                                              ENU=Primary Key] }
+    { 5048770;;Sanction Check      ;Boolean       ;OnValidate=VAR
+                                                                VendLoc@5048750 : Record 23;
+                                                                WindowLoc@5048751 : Dialog;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=SanktionsprÅfung;
+                                                              ENU=Sanction Check] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2018-05-15  tme 369   Fields "Purchase Condition Nos.", "Document Process ID", "P.Ord. Conf. Rem. Nos.", "Issued P.Ord. Conf. Rem. Nos." enlarged to Code 20
+      002 2018-06-11  tme 382   Field "Check Pos.-No. In Purch. Lines" change Field Type to Option
+    }
+    END.
+  }
+}
+

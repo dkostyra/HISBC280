@@ -1,0 +1,1544 @@
+OBJECT Page 5056510 JobDescriptionCard/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.08.17;
+    Time=15:23:46;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stellenbeschreibung Karte;
+               ENU=Job Description Card];
+    InsertAllowed=No;
+    SourceTable=Table5056401;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056510');
+
+                 GrSetupTM.GET('1');
+
+                 GoRelatedInformation := GoRelatedInformation::Job;
+
+                 GrProperty.RESET;
+                 GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+                 GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Job Description Evaluation Target");
+                 GiAssessmentCount := GrProperty.COUNT;
+                 IF GiAssessmentCount = 0 THEN BEGIN
+                   GrProperty.RESET;
+                   GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+                   GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+                   GiAssessmentCount := GrProperty.COUNT;
+                 END;
+               END;
+
+    OnAfterGetRecord=VAR
+                       LbFlag@1113500000 : Boolean;
+                     BEGIN
+                       Rec.NumOfResourcesAssignedTotal := 0;
+                       Rec.NumOfResourcesAssignedActive := 0;
+                       Rec.NumOfResourcesBalance := 0;
+                       GrEmplControl.RESET;
+                       GrEmplControl.SETCURRENTKEY(GrEmplControl.PropertyType,GrEmplControl.PropertyNo,GrEmplControl.PropertyLineNo);
+                       GrEmplControl.SETRANGE(GrEmplControl.PropertyNo,Rec."No.");
+                       GrEmplControl.SETRANGE(GrEmplControl.PropertyLineNo,Rec."Line No.");
+                       IF GrEmplControl.FIND('-') THEN BEGIN
+                         REPEAT
+                           LbFlag := TRUE;
+                           IF GrEmplControl.PropertyType = GrEmplControl.PropertyType::Job THEN BEGIN
+                             GrEmplControl.CALCFIELDS(GrEmplControl.JobDescrJobGroup);
+                             IF GrEmplControl.JobDescrJobGroup THEN BEGIN
+                               LbFlag := FALSE;
+                             END;
+                           END;
+                           IF LbFlag THEN BEGIN
+                             Rec.NumOfResourcesAssignedTotal := Rec.NumOfResourcesAssignedTotal + 1;
+                             IF (GrEmplControl.DimensionFromDate = 0D) AND (GrEmplControl.DimensionToDate = 0D) THEN BEGIN
+                               Rec.NumOfResourcesAssignedActive := Rec.NumOfResourcesAssignedActive + 1;
+                             END;
+                             IF (GrEmplControl.DimensionFromDate <> 0D) AND (GrEmplControl.DimensionToDate = 0D) THEN BEGIN
+                               IF GrEmplControl.DimensionFromDate <= TODAY THEN BEGIN
+                                 Rec.NumOfResourcesAssignedActive := Rec.NumOfResourcesAssignedActive + 1;
+                               END;
+                             END;
+                             IF (GrEmplControl.DimensionFromDate <> 0D) AND (GrEmplControl.DimensionToDate <> 0D) THEN BEGIN
+                               IF (GrEmplControl.DimensionFromDate <= TODAY) AND (GrEmplControl.DimensionToDate >= TODAY) THEN BEGIN
+                                 Rec.NumOfResourcesAssignedActive := Rec.NumOfResourcesAssignedActive + 1;
+                               END;
+                             END;
+                           END;
+                         UNTIL GrEmplControl.NEXT = 0;
+                       END;
+                       IF GrSetupTM.NumOfResourcesBalance = GrSetupTM.NumOfResourcesBalance::total THEN BEGIN
+                         Rec.NumOfResourcesBalance := Rec.NumOfResourcesRequired - Rec.NumOfResourcesAssignedTotal;
+                       END ELSE BEGIN
+                         Rec.NumOfResourcesBalance := Rec.NumOfResourcesRequired - Rec.NumOfResourcesAssignedActive;
+                       END;
+
+                       CurrPage.EmployeeControlSub.PAGE.Def1(Rec."No.",Rec."Line No.",1,TRUE);
+
+                       GiPoints := 0;
+                       GrJobCGPGroupLine.RESET;
+                       GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.JobDescriptionNo,Rec."No.");
+                       GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.JobDescriptionLineNo,Rec."Line No.");
+                       IF GrJobCGPGroupLine.FIND('-') THEN BEGIN
+                         REPEAT
+                           GrJobCGPGroupLine.CALCFIELDS(GrJobCGPGroupLine.Points);
+                           GiPoints := GiPoints + GrJobCGPGroupLine.Points;
+                         UNTIL GrJobCGPGroupLine.NEXT = 0;
+                       END;
+
+                       GrProperty.RESET;
+                       GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Payment Group");
+                       GrProperty.SETFILTER(GrProperty.AssessmentMinValueMarking,'<=%1',GiPoints);
+                       GrProperty.SETFILTER(GrProperty.AssessmentMaxValueMarking,'>=%1',GiPoints);
+                       IF GrProperty.FIND('-') THEN BEGIN
+                         GtPaymentGroup := GrProperty.PropertyDescription;
+                         GtPoints := FORMAT(GiPoints);
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1113500096;  ;ActionContainer;
+                      Name=<Action1900000000>;
+                      ActionContainerType=ActionItems }
+      { 1113500095;1 ;ActionGroup;
+                      Name=<Action9>;
+                      CaptionML=[DEU=Funktionen;
+                                 ENU=F&unctions] }
+      { 1000000000;2 ;Action    ;
+                      Name=<Action4511113500180>;
+                      CaptionML=[DEU=Kompetenz/Ziel/Potenzial-Gruppen;
+                                 ENU=Competence/Goal/Potential-Groups];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ExplodeBOM;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfJobDescrCGPList);
+                                 GfJobDescrCGPList.Def(Rec."No.",Rec."Line No.");
+                                 GfJobDescrCGPList.RUN;
+                               END;
+                                }
+      { 1000000006;2 ;Action    ;
+                      Name=<Action4511113500181>;
+                      CaptionML=[DEU=Eigenschaft-Gruppen;
+                                 ENU=Property-Groups];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Segment;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfJobDescrPropList);
+                                 GfJobDescrPropList.Def(Rec."No.",Rec."Line No.");
+                                 GfJobDescrPropList.RUN;
+                               END;
+                                }
+      { 1000000008;2 ;Action    ;
+                      Name=<Action1000000002>;
+                      CaptionML=[DEU=Matching Stellenbeschreibung<>KZPE;
+                                 ENU=Matching Job Description<>CGPP];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ImportExport;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LiI@1000000001 : Integer;
+                               BEGIN
+                                 IF (Rec."No." <> '') AND (Rec."Line No." > 0) THEN BEGIN
+                                   FOR LiI := 1 TO 1000 DO BEGIN
+                                     GcmEmplNo[LiI] := '';
+                                     GnmExceedingMustHave[LiI] := 0;
+                                     GnmExceedingNiceToHave[LiI] := 0;
+                                     GnmFulfillingMustHave[LiI] := 0;
+                                     GnmFulfillingNiceToHave[LiI] := 0;
+                                     GnmGoingBelowMustHave[LiI] := 0;
+                                     GnmGoingBelowNiceToHave[LiI] := 0;
+                                   END;
+
+                                   GuApplServices.MatchJobEmplCompGoalPotProp(Rec."No.",Rec."Line No.",GcmEmplNo,
+                                     GnmExceedingMustHave,GnmExceedingNiceToHave,GnmFulfillingMustHave,
+                                     GnmFulfillingNiceToHave,GnmGoingBelowMustHave,GnmGoingBelowNiceToHave);
+
+                                   IF GcmEmplNo[1] <> '' THEN BEGIN
+                                     CLEAR(GfMatchJobEmplCGPPList);
+                                     GfMatchJobEmplCGPPList.Def(GcmEmplNo,
+                                       GnmExceedingMustHave,GnmExceedingNiceToHave,GnmFulfillingMustHave,
+                                       GnmFulfillingNiceToHave,GnmGoingBelowMustHave,GnmGoingBelowNiceToHave);
+                                     GfMatchJobEmplCGPPList.RUN;
+                                   END ELSE BEGIN
+                                     MESSAGE(TgText011);
+                                   END;
+
+                                 END;
+                               END;
+                                }
+      { 1000000022;2 ;Action    ;
+                      Name=<Action1000000001>;
+                      CaptionML=[DEU=Skala vorbelegen;
+                                 ENU=Scale Default];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PayrollStatistics;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF GiAssessmentCount = 0 THEN BEGIN
+                                   MESSAGE(TgError001);
+                                   EXIT;
+                                 END;
+
+                                 GoScaleDef := GoScaleDef::"Job Description Competence/Goal/Potential/Property";
+                                 CLEAR(GfAssScaleCard);
+                                 GfAssScaleCard.Def(GoScaleDef);
+                                 IF GfAssScaleCard.RUNMODAL <> ACTION::OK THEN BEGIN
+                                   EXIT;
+                                 END;
+                                 GfAssScaleCard.Back(GbCompGoalPotAll,GbCompGoalPotCurrentPeriod,
+                                   GbCompGoalPotEvaluationTarget,GbCompGoalPotTargetScaleMax,GiCompGoalPotTargetScaleNum,
+                                   GbCompGoalPotPerformAssessment,GbCompGoalPotAssessScaleMax,GiCompGoalPotAssessScaleNum,
+                                   GbPropertyAll,GbPropertyCurrentPeriod,
+                                   GbPropertyEvaluationTarget,GbPropertyTargetScaleMax,GiPropertyTargetScaleNum,
+                                   GbPropertyPerformAssessment,GbPropertyAssessScaleMax,GiPropertyAssessScaleNum);
+
+                                 IF (GbCompGoalPotAll = TRUE) OR (GbCompGoalPotCurrentPeriod = TRUE) THEN BEGIN
+                                   IF GbCompGoalPotTargetScaleMax THEN BEGIN
+                                     GiCompGoalPotTargetScaleNum := GiAssessmentCount;
+                                   END;
+                                   IF GiCompGoalPotTargetScaleNum > GiAssessmentCount THEN BEGIN
+                                     GiCompGoalPotTargetScaleNum := GiAssessmentCount;
+                                   END;
+                                   IF GiCompGoalPotTargetScaleNum > 0 THEN BEGIN
+                                     ReadCGPAssessmentSet(GiCompGoalPotTargetScaleNum);
+                                   END;
+                                 END;
+                                 IF (GbPropertyAll = TRUE) OR (GbPropertyCurrentPeriod = TRUE) THEN BEGIN
+                                   IF GbPropertyTargetScaleMax THEN BEGIN
+                                     GiPropertyTargetScaleNum := GiAssessmentCount;
+                                   END;
+                                   IF GiPropertyTargetScaleNum > GiAssessmentCount THEN BEGIN
+                                     GiPropertyTargetScaleNum := GiAssessmentCount;
+                                   END;
+                                   IF GiPropertyTargetScaleNum > 0 THEN BEGIN
+                                     ReadPropAssessmentSet(GiPropertyTargetScaleNum);
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 1000000021;2 ;Action    ;
+                      Name=<Action4511113500184>;
+                      CaptionML=[DEU=Skala zurÅcksetzen;
+                                 ENU=Scale Reset];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Delete;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GbChangeElementsAll := FALSE;
+                                 GbChangeElementsPeriod := FALSE;
+                                 IF (GrSetupTM.BeginOfCurrentPeriod <> 0D) AND (GrSetupTM.EndOfCurrentPeriod <> 0D) THEN BEGIN
+                                   IF CONFIRM(TgText004,FALSE,GrSetupTM.BeginOfCurrentPeriod,GrSetupTM.EndOfCurrentPeriod) THEN BEGIN
+                                     GbChangeElementsPeriod := TRUE;
+                                   END ELSE BEGIN
+                                     IF CONFIRM(TgText005,FALSE) THEN BEGIN
+                                       GbChangeElementsAll := TRUE;
+                                     END;
+                                   END;
+                                 END ELSE BEGIN
+                                   IF CONFIRM(TgText005,FALSE) THEN BEGIN
+                                     GbChangeElementsAll := TRUE;
+                                   END;
+                                 END;
+
+                                 IF (GbChangeElementsAll = TRUE) OR (GbChangeElementsPeriod = TRUE) THEN BEGIN
+                                   IF (Rec."No." <> '') AND (Rec."Line No." > 0) THEN BEGIN
+                                     GrJobCGPGroupLine.RESET;
+                                     GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.JobDescriptionNo,Rec."No.");
+                                     GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.JobDescriptionLineNo,Rec."Line No.");
+                                     IF GbChangeElementsPeriod THEN BEGIN
+                                       GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.DimensionFromDate,GrSetupTM.BeginOfCurrentPeriod);
+                                     END;
+                                     IF GrJobCGPGroupLine.FIND('-') THEN BEGIN
+                                       REPEAT
+                                         GrJobCGPGroupLine.AssessmentScale1 := FALSE;
+                                         GrJobCGPGroupLine.AssessmentScale2 := FALSE;
+                                         GrJobCGPGroupLine.AssessmentScale3 := FALSE;
+                                         GrJobCGPGroupLine.AssessmentScale4 := FALSE;
+                                         GrJobCGPGroupLine.AssessmentScale5 := FALSE;
+                                         GrJobCGPGroupLine.AssessmentScale6 := FALSE;
+                                         GrJobCGPGroupLine.AssessmentScale7 := FALSE;
+                                         GrJobCGPGroupLine.AssessmentScale8 := FALSE;
+                                         GrJobCGPGroupLine.AssessmentScale9 := FALSE;
+                                         GrJobCGPGroupLine.AssessmentScale10 := TRUE;
+                                         GrJobCGPGroupLine.AssessmentLevelNo := '';
+                                         GrJobCGPGroupLine.AssessmentLevelLineNo := 0;
+                                         GrJobCGPGroupLine.MODIFY;
+                                       UNTIL GrJobCGPGroupLine.NEXT = 0;
+                                     END;
+                                     GrJobPropGroupLine.RESET;
+                                     GrJobPropGroupLine.SETRANGE(GrJobPropGroupLine.JobDescriptionNo,Rec."No.");
+                                     GrJobPropGroupLine.SETRANGE(GrJobPropGroupLine.JobDescriptionLineNo,Rec."Line No.");
+                                     IF GbChangeElementsPeriod THEN BEGIN
+                                       GrJobPropGroupLine.SETRANGE(GrJobPropGroupLine.DimensionFromDate,GrSetupTM.BeginOfCurrentPeriod);
+                                     END;
+                                     IF GrJobPropGroupLine.FIND('-') THEN BEGIN
+                                       REPEAT
+                                         GrJobPropGroupLine.AssessmentScale1 := FALSE;
+                                         GrJobPropGroupLine.AssessmentScale2 := FALSE;
+                                         GrJobPropGroupLine.AssessmentScale3 := FALSE;
+                                         GrJobPropGroupLine.AssessmentScale4 := FALSE;
+                                         GrJobPropGroupLine.AssessmentScale5 := FALSE;
+                                         GrJobPropGroupLine.AssessmentScale6 := FALSE;
+                                         GrJobPropGroupLine.AssessmentScale7 := FALSE;
+                                         GrJobPropGroupLine.AssessmentScale8 := FALSE;
+                                         GrJobPropGroupLine.AssessmentScale9 := FALSE;
+                                         GrJobPropGroupLine.AssessmentScale10 := TRUE;
+                                         GrJobPropGroupLine.AssessmentLevelNo := '';
+                                         GrJobPropGroupLine.AssessmentLevelLineNo := 0;
+                                         GrJobPropGroupLine.MODIFY;
+                                       UNTIL GrJobPropGroupLine.NEXT = 0;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 1113500093;2 ;Action    ;
+                      Name=<Action16>;
+                      ShortCutKey=Ctrl+K;
+                      CaptionML=[DEU=Kopieren nach;
+                                 ENU=&Copy to];
+                      Promoted=Yes;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF CONFIRM(TgText002,FALSE) THEN BEGIN
+                                   IF (Rec."No." <> '') AND (Rec."Line No." <> 0) THEN BEGIN
+                                     CLEAR(GfCopyTo);
+                                     IF GfCopyTo.RUNMODAL = ACTION::OK THEN BEGIN
+                                       IF GfCopyTo.CopyBack <> '' THEN BEGIN
+                                         IF GfCopyTo.CopyBack = Rec."No." THEN BEGIN
+                                           ERROR(TgText003);
+                                         END ELSE BEGIN
+                                           IF NOT GrJobDescr.GET(GfCopyTo.CopyBack,Rec."Line No.") THEN BEGIN
+                                             ERROR(TgText001);
+                                           END ELSE BEGIN
+                                             GrJobDescr.JobGroup := Rec.JobGroup;
+                                             GrJobDescr.RefJobGroupNo := Rec.RefJobGroupNo;
+                                             GrJobDescr.RefJobGroupLineNo := Rec.RefJobGroupLineNo;
+                                             GrJobDescr.DimensionCode := Rec.DimensionCode;
+                                             GrJobDescr.DimensionValue := Rec.DimensionValue;
+                                             GrJobDescr.DimensionFromDate := Rec.DimensionFromDate;
+                                             GrJobDescr.DimensionToDate := Rec.DimensionToDate;
+                                             GrJobDescr.PositionNo := Rec.PositionNo;
+                                             GrJobDescr.PositionLineNo := Rec.PositionLineNo;
+                                             GrJobDescr.FunctionNo := Rec.FunctionNo;
+                                             GrJobDescr.FunctionLineNo := Rec.FunctionLineNo;
+                                             GrJobDescr.MODIFY(TRUE);
+
+                                             GrJobCGPGroup1.RESET;
+                                             GrJobCGPGroup1.SETRANGE(GrJobCGPGroup1.JobDescriptionNo,GfCopyTo.CopyBack);
+                                             GrJobCGPGroup1.SETRANGE(GrJobCGPGroup1.JobDescriptionLineNo,Rec."Line No.");
+                                             IF GrJobCGPGroup1.FIND('-') THEN BEGIN
+                                               REPEAT
+                                                 GrJobCGPGroup1.DELETEALL;
+                                               UNTIL GrJobCGPGroup1.NEXT = 0;
+                                             END;
+                                             GrJobCGPGroupLine1.RESET;
+                                             GrJobCGPGroupLine1.SETRANGE(GrJobCGPGroupLine1.JobDescriptionNo,GfCopyTo.CopyBack);
+                                             GrJobCGPGroupLine1.SETRANGE(GrJobCGPGroupLine1.JobDescriptionLineNo,Rec."Line No.");
+                                             IF GrJobCGPGroupLine1.FIND('-') THEN BEGIN
+                                               REPEAT
+                                                 GrJobCGPGroupLine1.DELETEALL;
+                                               UNTIL GrJobCGPGroupLine1.NEXT = 0;
+                                             END;
+                                             GrJobCGPGroup.RESET;
+                                             GrJobCGPGroup.SETRANGE(GrJobCGPGroup.JobDescriptionNo,Rec."No.");
+                                             GrJobCGPGroup.SETRANGE(GrJobCGPGroup.JobDescriptionLineNo,Rec."Line No.");
+                                             IF GrJobCGPGroup.FIND('-') THEN BEGIN
+                                               REPEAT
+                                                 GrJobCGPGroup1.COPY(GrJobCGPGroup);
+                                                 GrJobCGPGroup1.JobDescriptionNo := GfCopyTo.CopyBack;
+                                                 GrJobCGPGroup1.JobDescriptionLineNo := Rec."Line No.";
+                                                 GrJobCGPGroup1.INSERT;
+                                               UNTIL GrJobCGPGroup.NEXT = 0;
+                                             END;
+                                             GrJobCGPGroupLine.RESET;
+                                             GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.JobDescriptionNo,Rec."No.");
+                                             GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.JobDescriptionLineNo,Rec."Line No.");
+                                             IF GrJobCGPGroupLine.FIND('-') THEN BEGIN
+                                               REPEAT
+                                                 GrJobCGPGroupLine1.COPY(GrJobCGPGroupLine);
+                                                 GrJobCGPGroupLine1.JobDescriptionNo := GfCopyTo.CopyBack;
+                                                 GrJobCGPGroupLine1.JobDescriptionLineNo := Rec."Line No.";
+                                                 GrJobCGPGroupLine1.INSERT;
+                                               UNTIL GrJobCGPGroupLine.NEXT = 0;
+                                             END;
+                                             GrJobPropGroup1.RESET;
+                                             GrJobPropGroup1.SETRANGE(GrJobPropGroup1.JobDescriptionNo,GfCopyTo.CopyBack);
+                                             GrJobPropGroup1.SETRANGE(GrJobPropGroup1.JobDescriptionLineNo,Rec."Line No.");
+                                             IF GrJobPropGroup1.FIND('-') THEN BEGIN
+                                               REPEAT
+                                                 GrJobPropGroup1.DELETEALL;
+                                               UNTIL GrJobPropGroup1.NEXT = 0;
+                                             END;
+                                             GrJobPropGroupLine1.RESET;
+                                             GrJobPropGroupLine1.SETRANGE(GrJobPropGroupLine1.JobDescriptionNo,GfCopyTo.CopyBack);
+                                             GrJobPropGroupLine1.SETRANGE(GrJobPropGroupLine1.JobDescriptionLineNo,Rec."Line No.");
+                                             IF GrJobPropGroupLine1.FIND('-') THEN BEGIN
+                                               REPEAT
+                                                 GrJobPropGroupLine1.DELETEALL;
+                                               UNTIL GrJobPropGroupLine1.NEXT = 0;
+                                             END;
+                                             GrJobPropGroup.RESET;
+                                             GrJobPropGroup.SETRANGE(GrJobPropGroup.JobDescriptionNo,Rec."No.");
+                                             GrJobPropGroup.SETRANGE(GrJobPropGroup.JobDescriptionLineNo,Rec."Line No.");
+                                             IF GrJobPropGroup.FIND('-') THEN BEGIN
+                                               REPEAT
+                                                 GrJobPropGroup1.COPY(GrJobPropGroup);
+                                                 GrJobPropGroup1.JobDescriptionNo := GfCopyTo.CopyBack;
+                                                 GrJobPropGroup1.JobDescriptionLineNo := Rec."Line No.";
+                                                 GrJobPropGroup1.INSERT;
+                                               UNTIL GrJobPropGroup.NEXT = 0;
+                                             END;
+                                             GrJobPropGroupLine.RESET;
+                                             GrJobPropGroupLine.SETRANGE(GrJobPropGroupLine.JobDescriptionNo,Rec."No.");
+                                             GrJobPropGroupLine.SETRANGE(GrJobPropGroupLine.JobDescriptionLineNo,Rec."Line No.");
+                                             IF GrJobPropGroupLine.FIND('-') THEN BEGIN
+                                               REPEAT
+                                                 GrJobPropGroupLine1.COPY(GrJobPropGroupLine);
+                                                 GrJobPropGroupLine1.JobDescriptionNo := GfCopyTo.CopyBack;
+                                                 GrJobPropGroupLine1.JobDescriptionLineNo := Rec."Line No.";
+                                                 GrJobPropGroupLine1.INSERT;
+                                               UNTIL GrJobPropGroupLine.NEXT = 0;
+                                             END;
+
+                                             Rec.RESET;
+                                             Rec.SETRANGE(Rec."No.",GfCopyTo.CopyBack);
+                                             IF Rec.FIND('-') THEN;
+
+                                           END;
+                                         END;
+                                       END;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 1000000009;2 ;Action    ;
+                      Name=<Action66>;
+                      CaptionML=[DEU=Word-Vorlage anwenden;
+                                 ENU=Apply Word-Template];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Word;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LiI@1113500003 : Integer;
+                                 LiJ@1113500004 : Integer;
+                                 LiWoche@1113500005 : Integer;
+                                 LiWochentag@1113500006 : Integer;
+                                 LbFlag@1113500001 : Boolean;
+                                 LbLoop@1113500002 : Boolean;
+                                 LbFortschreibung@1113500007 : Boolean;
+                                 LdDatum@1113500008 : Date;
+                                 LdVonDatum@1113500009 : Date;
+                                 LdBisDatum@1113500010 : Date;
+                                 LnTarifurl@1113500011 : Decimal;
+                                 LnBehurl@1113500012 : Decimal;
+                                 LnSondurl2@1113500013 : Decimal;
+                                 LnSondurl3@1113500014 : Decimal;
+                                 LnTarifurlöber@1113500015 : Decimal;
+                                 LnBehurlöber@1113500016 : Decimal;
+                                 LnSondurl2öber@1113500017 : Decimal;
+                                 LnSondurl3öber@1113500018 : Decimal;
+                                 LnAnspruch@1113500019 : Decimal;
+                                 LnGenommen@1113500020 : Decimal;
+                                 LnResturlaub@1113500021 : Decimal;
+                                 LdBegAktJahr@1113500022 : Date;
+                                 LdEndAktJahr@1113500023 : Date;
+                               BEGIN
+                                 CLEAR(GfEmplControlList);
+                                 GfEmplControlList.Def1(Rec."No.",Rec."Line No.",GoRelatedInformation::Job, FALSE);
+                                 GfEmplControlList.LOOKUPMODE(TRUE);
+                                 IF GfEmplControlList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                   GfEmplControlList.GETRECORD(GrEmplControl);
+                                 END;
+
+                                 GoRelatedInformation1 := GoRelatedInformation1::Template;
+                                 CLEAR(GfPropertyList);
+                                 GfPropertyList.Def('',0,GoRelatedInformation1,0,'ApplyWordTemplate','',FALSE);
+                                 GfPropertyList.LOOKUPMODE(TRUE);
+                                 IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                   GfPropertyList.GETRECORD(GrProperty);
+                                   ApplyWordTemplate;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 1113500000;2;Field  ;
+                Name=No.;
+                CaptionML=[DEU=Stelle Nr.;
+                           ENU=No.];
+                SourceExpr="No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113500001;2;Field  ;
+                Name=Line No.;
+                CaptionML=[DEU=Zeile Nr.;
+                           ENU=Line No.];
+                SourceExpr="Line No.";
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 1113500003;2;Field  ;
+                Name=Description1;
+                CaptionML=[DEU=Beschreibung 1;
+                           ENU=Description1];
+                SourceExpr=Description;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1113500004;2;Field  ;
+                Name=Description2;
+                CaptionML=[DEU=Beschreibung2;
+                           ENU=Description2];
+                SourceExpr=Description2;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text30 }
+
+    { 1113500130;2;Field  ;
+                Name=JobGroup;
+                CaptionML=[DEU=Stellengruppe;
+                           ENU=Job Descr Job Group];
+                SourceExpr=JobGroup;
+                ImplicitType=Boolean }
+
+    { 1113500129;2;Field  ;
+                Name=RefJobGroupNo;
+                CaptionML=[DEU=Stellengruppe Nr.;
+                           ENU=Job Descr Job Group No];
+                SourceExpr=RefJobGroupNo;
+                OnValidate=BEGIN
+                             IF Rec.RefJobGroupNo = '' THEN BEGIN
+                               Rec.RefJobGroupLineNo := 0;
+                               Rec.CALCFIELDS(Rec.RefJobGroupDescr);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::Job;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'RefJobGroupNo','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.RefJobGroupNo := GrProperty."No.";
+                             Rec.RefJobGroupLineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.RefJobGroupDescr);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1113500128;2;Field  ;
+                Name=RefJobGroupLineNo;
+                CaptionML=[DEU=Stellengruppe Zeile Nr.;
+                           ENU=Job Descr Job Group LineNo];
+                SourceExpr=RefJobGroupLineNo;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.RefJobGroupDescr);
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::Job;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'RefJobGroupNo',Rec.RefJobGroupNo,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.RefJobGroupNo := GrProperty."No.";
+                             Rec.RefJobGroupLineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.RefJobGroupDescr);
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1113500127;2;Field  ;
+                Name=RefJobGroupDescr;
+                CaptionML=[DEU=Stellengruppe Beschreibung;
+                           ENU=Job Descr Job Group Descr];
+                SourceExpr=RefJobGroupDescr;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1113500140;2;Field  ;
+                Name=NumOfResourcesAssignedActive;
+                CaptionML=[DEU=Anz.aktive Ressourcen;
+                           ENU=Num Of Resources Assigned Active];
+                SourceExpr=NumOfResourcesAssignedActive;
+                OnAssistEdit=BEGIN
+                               IF (Rec."No." <> '') AND (Rec."Line No." > 0) THEN BEGIN
+                                 CLEAR(GfEmplControlList);
+                                 GfEmplControlList.CAPTION := TgText100;
+                                 GfEmplControlList.Def1(Rec."No.",Rec."Line No.",GoRelatedInformation,TRUE);
+                                 GfEmplControlList.RUN;
+                               END;
+                             END;
+
+                ImplicitType=Integer }
+
+    { 1113500139;2;Field  ;
+                Name=NumOfResourcesAssignedTotal;
+                CaptionML=[DEU=Anz.insgesamte Ressourcen;
+                           ENU=Num Of Resources Assigned Total];
+                SourceExpr=NumOfResourcesAssignedTotal;
+                OnAssistEdit=BEGIN
+                               IF (Rec."No." <> '') AND (Rec."Line No." > 0) THEN BEGIN
+                                 CLEAR(GfEmplControlList);
+                                 GfEmplControlList.CAPTION := TgText100;
+                                 GfEmplControlList.Def1(Rec."No.",Rec."Line No.",GoRelatedInformation,FALSE);
+                                 GfEmplControlList.RUN;
+                               END;
+                             END;
+
+                ImplicitType=Integer }
+
+    { 1113500138;2;Field  ;
+                Name=NumOfResourcesRequired;
+                CaptionML=[DEU=Anz.erford.Ressourcen;
+                           ENU=Num Of Resources Required];
+                SourceExpr=NumOfResourcesRequired;
+                ImplicitType=Integer }
+
+    { 1113500137;2;Field  ;
+                Name=NumOfResourcesBalance;
+                CaptionML=[DEU=Saldo Ressourcen;
+                           ENU=Number Of Elements Balance];
+                SourceExpr=NumOfResourcesBalance;
+                ImplicitType=Integer }
+
+    { 1113500091;2;Field  ;
+                Name=DimensionCode;
+                CaptionML=[DEU=Dimension Code;
+                           ENU=Job Descr Dimension Code];
+                SourceExpr=DimensionCode;
+                OnValidate=BEGIN
+                             IF Rec.DimensionCode <> xRec.DimensionCode THEN BEGIN
+                               Rec.DimensionValue := '';
+                               Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrDimCode.RESET;
+                           CLEAR(GfDimCodeList);
+                           GfDimCodeList.SETTABLEVIEW(GrDimCode);
+                           GfDimCodeList.LOOKUPMODE(TRUE);
+                           IF GfDimCodeList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfDimCodeList.GETRECORD(GrDimCode);
+                             Rec.DimensionCode := GrDimCode."No.";
+                             Rec.DimensionValue := '';
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1113500090;2;Field  ;
+                Name=DimensionValue;
+                CaptionML=[DEU=Dimension Wert;
+                           ENU=Job Descr Dimension Value];
+                SourceExpr=DimensionValue;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+
+                OnLookup=BEGIN
+                           GrDimValue.RESET;
+                           IF Rec.DimensionCode <> '' THEN BEGIN
+                             GrDimValue.SETRANGE(GrDimValue.DimensionCode,Rec.DimensionCode);
+                           END;
+                           IF NOT GrSetupTM.LookupInclDimensionBlocked THEN BEGIN
+                             GrDimValue.SETRANGE(GrDimValue.DimensionBlocked,FALSE);
+                           END;
+                           CLEAR(GfDimValueList);
+                           GfDimValueList.SETTABLEVIEW(GrDimValue);
+                           GfDimValueList.LOOKUPMODE(TRUE);
+                           IF GfDimValueList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfDimValueList.GETRECORD(GrDimValue);
+                             Rec.DimensionCode := GrDimValue.DimensionCode;
+                             Rec.DimensionValue := GrDimValue.DimensionValue;
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000007;2;Field  ;
+                Name=DimensionValueDescription;
+                CaptionML=[DEU=Dimension Wert Beschreibung;
+                           ENU=Dimension Value Description];
+                SourceExpr=DimensionValueDescription;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1113500088;2;Field  ;
+                Name=DimensionFromDate;
+                CaptionML=[DEU=Dimension Von Datum;
+                           ENU=Dimension From Date];
+                SourceExpr=DimensionFromDate;
+                OnValidate=BEGIN
+                             IF (Rec.DimensionFromDate <> 0D) AND (Rec.DimensionToDate <> 0D) AND
+                                (Rec.DimensionFromDate > Rec.DimensionToDate) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1113500087;2;Field  ;
+                Name=DimensionToDate;
+                CaptionML=[DEU=Dimension Bis Datum;
+                           ENU=Dimension To Date];
+                SourceExpr=DimensionToDate;
+                OnValidate=BEGIN
+                             IF (Rec.DimensionFromDate <> 0D) AND (Rec.DimensionToDate <> 0D) AND
+                                (Rec.DimensionFromDate > Rec.DimensionToDate) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1113500104;2;Field  ;
+                Name=PositionNo;
+                CaptionML=[DEU=Position Nr.;
+                           ENU=Job Descr Position No];
+                SourceExpr=PositionNo;
+                OnValidate=BEGIN
+                             IF Rec.PositionNo = '' THEN BEGIN
+                               Rec.PositionLineNo := 0;
+                               Rec.CALCFIELDS(Rec.PositionDescr);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::Position;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'PositionNo','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.PositionNo := GrProperty."No.";
+                             Rec.PositionLineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.PositionDescr);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1113500105;2;Field  ;
+                Name=PositionLineNo;
+                CaptionML=[DEU=Position Zeile Nr.;
+                           ENU=Job Descr Position LineNo];
+                SourceExpr=PositionLineNo;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.PositionDescr);
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::Position;
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'PositionNo',Rec.PositionNo,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.PositionNo := GrProperty."No.";
+                             Rec.PositionLineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.PositionDescr);
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1113500106;2;Field  ;
+                Name=PositionDescr;
+                CaptionML=[DEU=Position Beschreibung;
+                           ENU=Job Descr Position Descr];
+                SourceExpr=PositionDescr;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1113500107;2;Field  ;
+                Name=FunctionNo;
+                CaptionML=[DEU=Funktion Nr.;
+                           ENU=Job Descr Function No];
+                SourceExpr=FunctionNo;
+                OnValidate=BEGIN
+                             IF Rec.FunctionNo = '' THEN BEGIN
+                               Rec.FunctionLineNo := 0;
+                               Rec.CALCFIELDS(Rec.FunctionDescr);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::"Function";
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'FunctionNo','',FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.FunctionNo := GrProperty."No.";
+                             Rec.FunctionLineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.FunctionDescr);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1113500108;2;Field  ;
+                Name=FunctionLineNo;
+                CaptionML=[DEU=Funktion Zeile Nr.;
+                           ENU=Job Descr Function LineNo];
+                SourceExpr=FunctionLineNo;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.FunctionDescr);
+                           END;
+
+                OnLookup=BEGIN
+                           GoRelatedInformation1 := GoRelatedInformation1::"Function";
+                           CLEAR(GfPropertyList);
+                           GfPropertyList.Def('',0,GoRelatedInformation1,0,'FunctionNo',Rec.FunctionNo,FALSE);
+                           GfPropertyList.LOOKUPMODE(TRUE);
+                           IF GfPropertyList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPropertyList.GETRECORD(GrProperty);
+                             Rec.FunctionNo := GrProperty."No.";
+                             Rec.FunctionLineNo := GrProperty."Line No.";
+                             Rec.CALCFIELDS(Rec.FunctionDescr);
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1113500109;2;Field  ;
+                Name=FunctionDescr;
+                CaptionML=[DEU=Funktion Beschreibung;
+                           ENU=Job Descr Function Descr];
+                SourceExpr=FunctionDescr;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000010;2;Field  ;
+                Name=PointsTotal;
+                CaptionML=[DEU=Gesamtpunkte;
+                           ENU=Points Total];
+                SourceExpr=GtPoints;
+                Editable=FALSE;
+                ImplicitType=Text10 }
+
+    { 1000000011;2;Field  ;
+                Name=PaymentGroup;
+                CaptionML=[DEU=Entgeltgruppe;
+                           ENU=Payment Group];
+                SourceExpr=GtPaymentGroup;
+                Editable=FALSE;
+                ImplicitType=Text10 }
+
+    { 1113500007;2;Field  ;
+                Name=RecordDateModify;
+                CaptionML=[DEU=Datensatz Datum letzte énderung;
+                           ENU=Record Date Modify];
+                SourceExpr=RecordDateModify;
+                ImplicitType=Date }
+
+    { 1113500006;2;Field  ;
+                Name=RecordTimeModify;
+                CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                           ENU=Record Time Modify];
+                SourceExpr=RecordTimeModify;
+                ImplicitType=Time }
+
+    { 1113500005;2;Field  ;
+                Name=RecordUserNoModify;
+                CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                           ENU=Record UserNo Modify];
+                SourceExpr=RecordUserNoModify;
+                ImplicitType=Code50 }
+
+    { 1000000002;1;Part   ;
+                Name=EmployeeControlSub;
+                CaptionML=[DEU=Stellen-Besetzungen;
+                           ENU=Job Staffings];
+                SubPageLink=PropertyNo=FIELD(No.),
+                            PropertyLineNo=FIELD(Line No.);
+                PagePartID=Page5056255;
+                PartType=Page }
+
+    { 1000000001;1;Part   ;
+                Name=JobDescrCGPGroupList;
+                CaptionML=[DEU=Kompetenz/Ziel/Potenzial-Gruppen;
+                           ENU=Competence/Goal/Potential-Groups];
+                SubPageLink=JobDescriptionNo=FIELD(No.),
+                            JobDescriptionLineNo=FIELD(Line No.);
+                PagePartID=Page5056771;
+                PartType=Page }
+
+    { 1000000003;1;Part   ;
+                CaptionML=[DEU=Sollvorgaben Kompetenz/Ziel/Potenzial;
+                           ENU=Target Competence/Goal/Potential];
+                SubPageLink=JobDescriptionNo=FIELD(No.),
+                            JobDescriptionLineNo=FIELD(Line No.);
+                PagePartID=Page5056772;
+                PartType=Page }
+
+    { 1000000004;1;Part   ;
+                Name=JobDescrPropGroupList;
+                CaptionML=[DEU=Eigenschaft-Gruppen;
+                           ENU=Property-Groups];
+                SubPageLink=JobDescriptionNo=FIELD(No.),
+                            JobDescriptionLineNo=FIELD(Line No.);
+                PagePartID=Page5056774;
+                PartType=Page }
+
+    { 1000000005;1;Part   ;
+                Name=<JobDescrPropGroupSub/TM>;
+                CaptionML=[DEU=Sollvorgaben Eigenschaft;
+                           ENU=Target Property];
+                SubPageLink=JobDescriptionNo=FIELD(No.),
+                            JobDescriptionLineNo=FIELD(Line No.);
+                PagePartID=Page5056775;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      GfEmplControlList@1113500019 : Page 5056281;
+      GfDimCodeList@1113500003 : Page 5056394;
+      GfDimValueList@1113500002 : Page 5056250;
+      GfPropertyList@1113500001 : Page 5056361;
+      GfJobDescrCGPList@1000000000 : Page 5056771;
+      GfJobDescrPropList@1000000001 : Page 5056774;
+      GfAssScaleCard@1000000050 : Page 5056785;
+      GfMatchJobEmplCGPPList@1000000065 : Page 5056754;
+      GfCopyTo@1113500011 : Page 5056503;
+      Gu3TAutoMgt@1000000006 : Codeunit 419;
+      GuStdServices@1000000007 : Codeunit 5056250;
+      GuApplServices@1113500020 : Codeunit 5056255;
+      GrBLOBRef@1000000003 : Record 99008535;
+      GrSetupTM@1113500006 : Record 5056275;
+      GrUserLineTM@1113500021 : Record 5056261;
+      GrDimCode@1113500005 : Record 5056270;
+      GrDimValue@1113500004 : Record 5056315;
+      GrProperty@1113500000 : Record 5056400;
+      GrProperty1@1000000005 : Record 5056400;
+      GrJobDescr@1113500010 : Record 5056401;
+      TgText001@1113500013 : TextConst 'DEU=Kopieren nicht erfolgreich - Ziel-Nummer nicht vorhanden - Diese muss zuerst unter der Eigenschaft <Stelle> angelegt werden;ENU=Copying not successful - number not exists. First you have to create a property <job>';
+      TgText002@1000000016 : TextConst 'DEU=Alle Kompetenz/Ziel/Potenzial- und Eigenschaft-Gruppen der Ziel-Nummer werden Åberschrieben - mîchten Sie fortfahren?;ENU=All competence/goal/potential- and property-groups of the destination-number will be overwritten - do you want to continue?';
+      TgText003@1000000019 : TextConst 'DEU=Anwahl ungÅltig! Die Ziel-Nummer muss sich von der aktuellen Nummer unterscheiden;ENU=Selection invalid. The destination-number must be different to the current number.';
+      TgText004@1000000013 : TextConst 'DEU=Sollen alle Elemente nur fÅr die aktuelle Periode %1 bis %2 zurÅckgesetzt werden?;ENU=Do you want to reset all elements only for the current period?';
+      TgText005@1000000012 : TextConst 'DEU=Sollen alle tatsÑchlich fÅr alle Perioden zurÅckgesetzt werden?;ENU=Do you want to reset all elements for all periods indeed?';
+      TgText009@1000000026 : TextConst 'DEU=Beendet;ENU=Finished';
+      TgText010@1000000055 : TextConst 'DEU=AN;ENU=AT';
+      TgText011@1000000063 : TextConst 'DEU=Keine DatensÑtze gefunden;ENU=No Records found';
+      TgText050@1000000054 : TextConst 'DEU=TEMP;ENU=TEMP';
+      TgText051@1000000056 : TextConst 'DEU=Vorlage anwenden;ENU=Apply template';
+      TgText054@1000000053 : TextConst 'DEU=Soll das Dokument dem Stelleninhaber angehangen werden?;ENU=Should this document be attached to the Job-Owner?';
+      TgText100@1000000008 : TextConst 'DEU=Stelle;ENU=Job';
+      TgError001@1000000014 : TextConst 'DEU=So geht''s nicht!;ENU=No go!';
+      TgError050@1000000051 : TextConst 'DEU=Vorlage konnte nicht geladen werden!;ENU=Template could not be loaded!';
+      TgError051@1000000027 : TextConst 'DEU=Personalnr. %1 existiert nicht!;ENU=Employee No. %1 does not exist!';
+      TgError105@1000000052 : TextConst 'DEU=Auswahl nicht zulÑssig;ENU=Selection invalid';
+      TgError998@1113500008 : TextConst 'DEU=UngÅltige Datumseingabe;ENU=Date invalid';
+      GrJobCGPGroup@1000000020 : Record 5056422;
+      GrJobCGPGroup1@1000000021 : Record 5056422;
+      GrJobCGPGroupLine@1000000004 : Record 5056423;
+      GrJobCGPGroupLine1@1000000017 : Record 5056423;
+      GrJobPropGroup@1000000022 : Record 5056427;
+      GrJobPropGroup1@1000000023 : Record 5056427;
+      GrJobPropGroupLine@1000000011 : Record 5056428;
+      GrJobPropGroupLine1@1000000018 : Record 5056428;
+      GrEmplControl@1113500014 : Record 5056317;
+      GrEmplControlAdditive@1000000035 : Record 5056276;
+      GrEmplAppl@1000000034 : Record 5056404;
+      GrEmplApplLine@1000000032 : Record 5056405;
+      GoRelatedInformation@1113500015 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      GoRelatedInformation1@1000000024 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      GoPropertyType@1000000015 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      GiAssessmentCount@1000000002 : Integer;
+      GbChangeElementsAll@1000000010 : Boolean;
+      GbChangeElementsPeriod@1000000009 : Boolean;
+      GoScaleDef@1000000049 : ' ,Employee Competence/Goal/Potential/Property,Employee Competence/Goal/Potential,Employee Property,Job Description Competence/Goal/Potential/Property,Job Description Competence/Goal/Potential,Job Description Property';
+      GbCompGoalPotAll@1000000048 : Boolean;
+      GbCompGoalPotCurrentPeriod@1000000047 : Boolean;
+      GbCompGoalPotEvaluationTarget@1000000046 : Boolean;
+      GbCompGoalPotTargetScaleMax@1000000045 : Boolean;
+      GiCompGoalPotTargetScaleNum@1000000044 : Integer;
+      GbCompGoalPotPerformAssessment@1000000043 : Boolean;
+      GbCompGoalPotAssessScaleMax@1000000042 : Boolean;
+      GiCompGoalPotAssessScaleNum@1000000041 : Integer;
+      GbPropertyAll@1000000040 : Boolean;
+      GbPropertyCurrentPeriod@1000000039 : Boolean;
+      GbPropertyEvaluationTarget@1000000038 : Boolean;
+      GbPropertyTargetScaleMax@1000000037 : Boolean;
+      GiPropertyTargetScaleNum@1000000036 : Integer;
+      GbPropertyPerformAssessment@1000000033 : Boolean;
+      GbPropertyAssessScaleMax@1000000031 : Boolean;
+      GiPropertyAssessScaleNum@1000000029 : Integer;
+      GcmEmplNo@1000000064 : ARRAY [1000] OF Code[20];
+      GnmExceedingMustHave@1000000062 : ARRAY [1000] OF Decimal;
+      GnmExceedingNiceToHave@1000000061 : ARRAY [1000] OF Decimal;
+      GnmFulfillingMustHave@1000000060 : ARRAY [1000] OF Decimal;
+      GnmFulfillingNiceToHave@1000000059 : ARRAY [1000] OF Decimal;
+      GnmGoingBelowMustHave@1000000058 : ARRAY [1000] OF Decimal;
+      GnmGoingBelowNiceToHave@1000000057 : ARRAY [1000] OF Decimal;
+      GiPoints@1000000025 : Integer;
+      GtPaymentGroup@1000000028 : Text[10];
+      GtPoints@1000000030 : Text[10];
+
+    PROCEDURE ReadCGPAssessmentSet@1000000001(PiPos@1000000000 : Integer);
+    VAR
+      LiI@1000000001 : Integer;
+      LiCount@1000000003 : Integer;
+      LbExit@1000000002 : Boolean;
+    BEGIN
+      IF (GbCompGoalPotAll = TRUE) OR (GbCompGoalPotCurrentPeriod = TRUE) THEN BEGIN
+        IF (Rec."No." <> '') AND (Rec."Line No." > 0) THEN BEGIN
+          GrJobCGPGroupLine.RESET;
+          GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.JobDescriptionNo,Rec."No.");
+          GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.JobDescriptionLineNo,Rec."Line No.");
+          IF GbCompGoalPotCurrentPeriod THEN BEGIN
+            GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.DimensionFromDate,GrSetupTM.BeginOfCurrentPeriod);
+          END;
+          IF GrJobCGPGroupLine.FIND('-') THEN BEGIN
+            REPEAT
+              FillCGPAssessmentSet(PiPos);
+              GrJobCGPGroupLine.MODIFY;
+            UNTIL GrJobCGPGroupLine.NEXT = 0;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE FillCGPAssessmentSet@1000000002(PiPos@1000000000 : Integer);
+    VAR
+      LiI@1000000001 : Integer;
+      LiCount@1000000003 : Integer;
+      LbExit@1000000002 : Boolean;
+    BEGIN
+      IF PiPos = 0 THEN BEGIN
+        EXIT;
+      END;
+
+      CASE PiPos OF
+        1:
+          BEGIN
+            GrJobCGPGroupLine.AssessmentScale1 := TRUE;
+            GrJobCGPGroupLine.AssessmentScale2 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale3 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale4 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale5 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale6 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale7 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale8 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale9 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale10 := FALSE;
+          END;
+        2:
+          BEGIN
+            GrJobCGPGroupLine.AssessmentScale1 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale2 := TRUE;
+            GrJobCGPGroupLine.AssessmentScale3 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale4 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale5 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale6 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale7 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale8 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale9 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale10 := FALSE;
+          END;
+        3:
+          BEGIN
+            GrJobCGPGroupLine.AssessmentScale1 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale2 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale3 := TRUE;
+            GrJobCGPGroupLine.AssessmentScale4 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale5 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale6 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale7 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale8 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale9 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale10 := FALSE;
+          END;
+        4:
+          BEGIN
+            GrJobCGPGroupLine.AssessmentScale1 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale2 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale3 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale4 := TRUE;
+            GrJobCGPGroupLine.AssessmentScale5 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale6 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale7 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale8 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale9 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale10 := FALSE;
+          END;
+        5:
+          BEGIN
+            GrJobCGPGroupLine.AssessmentScale1 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale2 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale3 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale4 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale5 := TRUE;
+            GrJobCGPGroupLine.AssessmentScale6 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale7 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale8 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale9 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale10 := FALSE;
+          END;
+        6:
+          BEGIN
+            GrJobCGPGroupLine.AssessmentScale1 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale2 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale3 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale4 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale5 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale6 := TRUE;
+            GrJobCGPGroupLine.AssessmentScale7 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale8 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale9 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale10 := FALSE;
+          END;
+        7:
+          BEGIN
+            GrJobCGPGroupLine.AssessmentScale1 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale2 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale3 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale4 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale5 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale6 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale7 := TRUE;
+            GrJobCGPGroupLine.AssessmentScale8 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale9 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale10 := FALSE;
+          END;
+        8:
+          BEGIN
+            GrJobCGPGroupLine.AssessmentScale1 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale2 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale3 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale4 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale5 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale6 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale7 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale8 := TRUE;
+            GrJobCGPGroupLine.AssessmentScale9 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale10 := FALSE;
+          END;
+        9:
+          BEGIN
+            GrJobCGPGroupLine.AssessmentScale1 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale2 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale3 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale4 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale5 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale6 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale7 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale8 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale9 := TRUE;
+            GrJobCGPGroupLine.AssessmentScale10 := FALSE;
+          END;
+        10:
+          BEGIN
+            GrJobCGPGroupLine.AssessmentScale1 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale2 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale3 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale4 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale5 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale6 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale7 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale8 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale9 := FALSE;
+            GrJobCGPGroupLine.AssessmentScale10 := TRUE;
+          END;
+      END;
+
+      LiI := 0;
+      LbExit := FALSE;
+      GrProperty.RESET;
+      GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+      GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Job Description Evaluation Target");
+      LiCount := GrProperty.COUNT;
+      IF LiCount > 0 THEN BEGIN
+        GrProperty.RESET;
+        GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+        GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Job Description Evaluation Target");
+        IF GrProperty.FIND('-') THEN BEGIN
+          REPEAT
+            LiI := LiI + 1;
+            IF LiI = PiPos THEN BEGIN
+              GrJobCGPGroupLine.AssessmentLevelNo := GrProperty."No.";
+              GrJobCGPGroupLine.AssessmentLevelLineNo := GrProperty."Line No.";
+              LbExit := TRUE;
+            END;
+          UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+        END;
+      END ELSE BEGIN
+        GrProperty.RESET;
+        GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+        GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+        LiCount := GrProperty.COUNT;
+        IF LiCount > 0 THEN BEGIN
+          GrProperty.RESET;
+          GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+          GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+          IF GrProperty.FIND('-') THEN BEGIN
+            REPEAT
+              LiI := LiI + 1;
+              IF LiI = PiPos THEN BEGIN
+                GrJobCGPGroupLine.AssessmentLevelNo := GrProperty."No.";
+                GrJobCGPGroupLine.AssessmentLevelLineNo := GrProperty."Line No.";
+                LbExit := TRUE;
+              END;
+            UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE ReadPropAssessmentSet@1000000003(PiPos@1000000000 : Integer);
+    VAR
+      LiI@1000000001 : Integer;
+      LiCount@1000000003 : Integer;
+      LbExit@1000000002 : Boolean;
+    BEGIN
+      IF (GbPropertyAll = TRUE) OR (GbPropertyCurrentPeriod = TRUE) THEN BEGIN
+        IF (Rec."No." <> '') AND (Rec."Line No." > 0) THEN BEGIN
+          GrJobPropGroupLine.RESET;
+          GrJobPropGroupLine.SETRANGE(GrJobPropGroupLine.JobDescriptionNo,Rec."No.");
+          GrJobPropGroupLine.SETRANGE(GrJobPropGroupLine.JobDescriptionLineNo,Rec."Line No.");
+          IF GbPropertyCurrentPeriod THEN BEGIN
+            GrJobPropGroupLine.SETRANGE(GrJobPropGroupLine.DimensionFromDate,GrSetupTM.BeginOfCurrentPeriod);
+          END;
+          IF GrJobPropGroupLine.FIND('-') THEN BEGIN
+            REPEAT
+              FillPropAssessmentSet(PiPos);
+              GrJobPropGroupLine.MODIFY;
+            UNTIL GrJobPropGroupLine.NEXT = 0;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE FillPropAssessmentSet@1000000000(PiPos@1000000000 : Integer);
+    VAR
+      LiI@1000000001 : Integer;
+      LiCount@1000000003 : Integer;
+      LbExit@1000000002 : Boolean;
+    BEGIN
+      IF PiPos = 0 THEN BEGIN
+        EXIT;
+      END;
+
+      CASE PiPos OF
+        1:
+          BEGIN
+            GrJobPropGroupLine.AssessmentScale1 := TRUE;
+            GrJobPropGroupLine.AssessmentScale2 := FALSE;
+            GrJobPropGroupLine.AssessmentScale3 := FALSE;
+            GrJobPropGroupLine.AssessmentScale4 := FALSE;
+            GrJobPropGroupLine.AssessmentScale5 := FALSE;
+            GrJobPropGroupLine.AssessmentScale6 := FALSE;
+            GrJobPropGroupLine.AssessmentScale7 := FALSE;
+            GrJobPropGroupLine.AssessmentScale8 := FALSE;
+            GrJobPropGroupLine.AssessmentScale9 := FALSE;
+            GrJobPropGroupLine.AssessmentScale10 := FALSE;
+          END;
+        2:
+          BEGIN
+            GrJobPropGroupLine.AssessmentScale1 := FALSE;
+            GrJobPropGroupLine.AssessmentScale2 := TRUE;
+            GrJobPropGroupLine.AssessmentScale3 := FALSE;
+            GrJobPropGroupLine.AssessmentScale4 := FALSE;
+            GrJobPropGroupLine.AssessmentScale5 := FALSE;
+            GrJobPropGroupLine.AssessmentScale6 := FALSE;
+            GrJobPropGroupLine.AssessmentScale7 := FALSE;
+            GrJobPropGroupLine.AssessmentScale8 := FALSE;
+            GrJobPropGroupLine.AssessmentScale9 := FALSE;
+            GrJobPropGroupLine.AssessmentScale10 := FALSE;
+          END;
+        3:
+          BEGIN
+            GrJobPropGroupLine.AssessmentScale1 := FALSE;
+            GrJobPropGroupLine.AssessmentScale2 := FALSE;
+            GrJobPropGroupLine.AssessmentScale3 := TRUE;
+            GrJobPropGroupLine.AssessmentScale4 := FALSE;
+            GrJobPropGroupLine.AssessmentScale5 := FALSE;
+            GrJobPropGroupLine.AssessmentScale6 := FALSE;
+            GrJobPropGroupLine.AssessmentScale7 := FALSE;
+            GrJobPropGroupLine.AssessmentScale8 := FALSE;
+            GrJobPropGroupLine.AssessmentScale9 := FALSE;
+            GrJobPropGroupLine.AssessmentScale10 := FALSE;
+          END;
+        4:
+          BEGIN
+            GrJobPropGroupLine.AssessmentScale1 := FALSE;
+            GrJobPropGroupLine.AssessmentScale2 := FALSE;
+            GrJobPropGroupLine.AssessmentScale3 := FALSE;
+            GrJobPropGroupLine.AssessmentScale4 := TRUE;
+            GrJobPropGroupLine.AssessmentScale5 := FALSE;
+            GrJobPropGroupLine.AssessmentScale6 := FALSE;
+            GrJobPropGroupLine.AssessmentScale7 := FALSE;
+            GrJobPropGroupLine.AssessmentScale8 := FALSE;
+            GrJobPropGroupLine.AssessmentScale9 := FALSE;
+            GrJobPropGroupLine.AssessmentScale10 := FALSE;
+          END;
+        5:
+          BEGIN
+            GrJobPropGroupLine.AssessmentScale1 := FALSE;
+            GrJobPropGroupLine.AssessmentScale2 := FALSE;
+            GrJobPropGroupLine.AssessmentScale3 := FALSE;
+            GrJobPropGroupLine.AssessmentScale4 := FALSE;
+            GrJobPropGroupLine.AssessmentScale5 := TRUE;
+            GrJobPropGroupLine.AssessmentScale6 := FALSE;
+            GrJobPropGroupLine.AssessmentScale7 := FALSE;
+            GrJobPropGroupLine.AssessmentScale8 := FALSE;
+            GrJobPropGroupLine.AssessmentScale9 := FALSE;
+            GrJobPropGroupLine.AssessmentScale10 := FALSE;
+          END;
+        6:
+          BEGIN
+            GrJobPropGroupLine.AssessmentScale1 := FALSE;
+            GrJobPropGroupLine.AssessmentScale2 := FALSE;
+            GrJobPropGroupLine.AssessmentScale3 := FALSE;
+            GrJobPropGroupLine.AssessmentScale4 := FALSE;
+            GrJobPropGroupLine.AssessmentScale5 := FALSE;
+            GrJobPropGroupLine.AssessmentScale6 := TRUE;
+            GrJobPropGroupLine.AssessmentScale7 := FALSE;
+            GrJobPropGroupLine.AssessmentScale8 := FALSE;
+            GrJobPropGroupLine.AssessmentScale9 := FALSE;
+            GrJobPropGroupLine.AssessmentScale10 := FALSE;
+          END;
+        7:
+          BEGIN
+            GrJobPropGroupLine.AssessmentScale1 := FALSE;
+            GrJobPropGroupLine.AssessmentScale2 := FALSE;
+            GrJobPropGroupLine.AssessmentScale3 := FALSE;
+            GrJobPropGroupLine.AssessmentScale4 := FALSE;
+            GrJobPropGroupLine.AssessmentScale5 := FALSE;
+            GrJobPropGroupLine.AssessmentScale6 := FALSE;
+            GrJobPropGroupLine.AssessmentScale7 := TRUE;
+            GrJobPropGroupLine.AssessmentScale8 := FALSE;
+            GrJobPropGroupLine.AssessmentScale9 := FALSE;
+            GrJobPropGroupLine.AssessmentScale10 := FALSE;
+          END;
+        8:
+          BEGIN
+            GrJobPropGroupLine.AssessmentScale1 := FALSE;
+            GrJobPropGroupLine.AssessmentScale2 := FALSE;
+            GrJobPropGroupLine.AssessmentScale3 := FALSE;
+            GrJobPropGroupLine.AssessmentScale4 := FALSE;
+            GrJobPropGroupLine.AssessmentScale5 := FALSE;
+            GrJobPropGroupLine.AssessmentScale6 := FALSE;
+            GrJobPropGroupLine.AssessmentScale7 := FALSE;
+            GrJobPropGroupLine.AssessmentScale8 := TRUE;
+            GrJobPropGroupLine.AssessmentScale9 := FALSE;
+            GrJobPropGroupLine.AssessmentScale10 := FALSE;
+          END;
+        9:
+          BEGIN
+            GrJobPropGroupLine.AssessmentScale1 := FALSE;
+            GrJobPropGroupLine.AssessmentScale2 := FALSE;
+            GrJobPropGroupLine.AssessmentScale3 := FALSE;
+            GrJobPropGroupLine.AssessmentScale4 := FALSE;
+            GrJobPropGroupLine.AssessmentScale5 := FALSE;
+            GrJobPropGroupLine.AssessmentScale6 := FALSE;
+            GrJobPropGroupLine.AssessmentScale7 := FALSE;
+            GrJobPropGroupLine.AssessmentScale8 := FALSE;
+            GrJobPropGroupLine.AssessmentScale9 := TRUE;
+            GrJobPropGroupLine.AssessmentScale10 := FALSE;
+          END;
+        10:
+          BEGIN
+            GrJobPropGroupLine.AssessmentScale1 := FALSE;
+            GrJobPropGroupLine.AssessmentScale2 := FALSE;
+            GrJobPropGroupLine.AssessmentScale3 := FALSE;
+            GrJobPropGroupLine.AssessmentScale4 := FALSE;
+            GrJobPropGroupLine.AssessmentScale5 := FALSE;
+            GrJobPropGroupLine.AssessmentScale6 := FALSE;
+            GrJobPropGroupLine.AssessmentScale7 := FALSE;
+            GrJobPropGroupLine.AssessmentScale8 := FALSE;
+            GrJobPropGroupLine.AssessmentScale9 := FALSE;
+            GrJobPropGroupLine.AssessmentScale10 := TRUE;
+          END;
+      END;
+
+      LiI := 0;
+      LbExit := FALSE;
+      GrProperty.RESET;
+      GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+      GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Job Description Evaluation Target");
+      LiCount := GrProperty.COUNT;
+      IF LiCount > 0 THEN BEGIN
+        GrProperty.RESET;
+        GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+        GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Job Description Evaluation Target");
+        IF GrProperty.FIND('-') THEN BEGIN
+          REPEAT
+            LiI := LiI + 1;
+            IF LiI = PiPos THEN BEGIN
+              GrJobPropGroupLine.AssessmentLevelNo := GrProperty."No.";
+              GrJobPropGroupLine.AssessmentLevelLineNo := GrProperty."Line No.";
+              LbExit := TRUE;
+            END;
+          UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+        END;
+      END ELSE BEGIN
+        GrProperty.RESET;
+        GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+        GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+        LiCount := GrProperty.COUNT;
+        IF LiCount > 0 THEN BEGIN
+          GrProperty.RESET;
+          GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+          GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+          IF GrProperty.FIND('-') THEN BEGIN
+            REPEAT
+              LiI := LiI + 1;
+              IF LiI = PiPos THEN BEGIN
+                GrJobPropGroupLine.AssessmentLevelNo := GrProperty."No.";
+                GrJobPropGroupLine.AssessmentLevelLineNo := GrProperty."Line No.";
+                LbExit := TRUE;
+              END;
+            UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE ApplyWordTemplate@1140002();
+    VAR
+      WordHelper@1000000004 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Word.WordHelper" RUNONCLIENT;
+      WordApplication@1000000002 : DotNet "'Microsoft.Office.Interop.Word, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Word.ApplicationClass" RUNONCLIENT;
+      WordHandler@1000000001 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=14.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Word.WordHandler" RUNONCLIENT;
+      WordDocument@1000000000 : DotNet "'Microsoft.Office.Interop.Word, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Word.DocumentClass" RUNONCLIENT;
+      LxFile@1113500005 : File;
+      LtTempFileName@1113500007 : Text[260];
+      LbFlag@1113500009 : Boolean;
+      LtFileExtension@1113500006 : Text[50];
+      LoSource@1000000003 : 'EmplControl,EmplControlAdditive,Application,ApplicationLine,JobDescription';
+    BEGIN
+      GrSetupTM.GET('1');
+
+      CLEAR(WordDocument);
+      CLEAR(WordApplication);
+      CLEAR(WordHandler);
+
+      LtTempFileName := TgText050;
+      GrProperty.CALCFIELDS(GrProperty.AttachmentTemplateBLOB);
+      IF (GrProperty.AttachmentTemplateFilename <> '') AND (GrProperty.AttachmentTemplateBLOB.HASVALUE) THEN BEGIN
+        GrBLOBRef.Blob := GrProperty.AttachmentTemplateBLOB;
+        LtTempFileName := Gu3TAutoMgt.BLOBExport(GrBLOBRef,LtTempFileName,FALSE);
+      END;
+
+      //IF NOT FILE.EXISTS(LtTempFileName) THEN BEGIN
+      //  ERROR(TgError050);
+      //END;
+
+      WordApplication := WordApplication.ApplicationClass;
+      LbFlag := FALSE;
+      WordDocument := WordHelper.CallOpen(WordApplication,LtTempFileName,LbFlag,LbFlag);
+
+      GrJobDescr.RESET;
+      GrJobDescr.SETRANGE(GrJobDescr."No.",Rec."No.");
+      IF NOT GrJobDescr.FIND('-') THEN BEGIN
+        ERROR(TgError051,Rec."No.");
+      END;
+
+      GuApplServices.ReplaceJobDescrBookmark(Rec,WordDocument,GrEmplControl."Employee No.");
+
+      WordHelper.CallSaveAs(WordDocument,LtTempFileName);
+      WordHandler := WordHandler.WordHandler;
+      WordDocument.ActiveWindow.Caption := TgText051;
+      WordDocument.Application.Visible := TRUE;
+      WordDocument.ActiveWindow.WindowState := 1; // 1 = wdWindowStateMaximize
+      WordDocument.Saved := TRUE;
+      WordDocument.Application.Activate;
+
+      WordHandler.WaitForDocument(WordDocument);
+      CLEAR(WordHandler);
+
+      IF GrEmplControl."Employee No." <> '' THEN BEGIN
+        IF CONFIRM(TgText054,TRUE) THEN BEGIN
+          LoSource := LoSource::JobDescription;
+          GuApplServices.FillApplyWordTemplate(LtTempFileName,LoSource,GrEmplControl,GrEmplControlAdditive,
+            GrEmplAppl,GrEmplApplLine,GrProperty,GoRelatedInformation);
+          CurrPage.UPDATE;
+        END;
+      END;
+
+      CLEAR(WordDocument);
+      CLEAR(WordApplication);
+      Gu3TAutoMgt.DeleteClientFile(LtTempFileName);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

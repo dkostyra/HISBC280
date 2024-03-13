@@ -1,0 +1,4152 @@
+OBJECT Report 5056328 Order Report/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.08.17;
+    Time=15:18:00;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Auftragsprotokoll;
+               ENU=Order Report];
+  }
+  DATASET
+  {
+    { 9660;    ;DataItem;Employee/T          ;
+               DataItemTable=Table5056260;
+               PrintOnlyIfDetail=Yes;
+               OnPreDataItem=BEGIN
+                               GiTaCount := 1;
+                               GrTAGrLine.RESET;
+                               GrTAGrLine.SETRANGE(GrTAGrLine."Time Account Group No.",GcTAGr);
+                               IF GrTAGrLine.FIND('-') THEN BEGIN
+                                 REPEAT
+                                   BEGIN
+                                     GrTAGrLine.CALCFIELDS(GrTAGrLine."Time Account Descr. 2");
+                                     GtmTA[GiTaCount] := GrTAGrLine."Time Account Descr. 2";
+                                   END;
+                                   GiTaCount := GiTaCount + 1
+                                 UNTIL (GrTAGrLine.NEXT = 0) OR (GiTaCount > 10);
+                               END;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                    IF NOT GuStdServices.TvUserCheck("Employee/T",FALSE) THEN BEGIN
+                                      CurrReport.SKIP;
+                                    END;
+                                  END;
+                                  IF NOT GbInclAllModDea THEN BEGIN
+                                    IF "Employee/T"."All Modules Inactive" THEN
+                                      CurrReport.SKIP;
+                                  END;
+                                  IF NOT GbInclProcDea THEN BEGIN
+                                    IF "Employee/T"."Time Processing Inactive" THEN
+                                      CurrReport.SKIP;
+                                  END;
+                                  IF GbExclRepDea THEN BEGIN
+                                    IF "Employee/T"."Reports Inactive" THEN
+                                      CurrReport.SKIP;
+                                  END;
+                                  IF NOT GbInclInOut THEN BEGIN
+                                    IF ("Employee/T"."Employment Date" <> 0D) AND ("Employee/T"."Employment Date" > GdToDate) THEN
+                                      CurrReport.SKIP;
+                                    IF ("Employee/T"."Leaving Date" <> 0D) AND ("Employee/T"."Leaving Date" < GdFrDate) THEN
+                                      CurrReport.SKIP;
+                                  END;
+                                  IF NOT GbInclFDCDea THEN BEGIN
+                                    IF "Employee/T"."Integration FDC Inactive" THEN
+                                      CurrReport.SKIP;
+                                  END;
+
+                                  GnTotal := 0;
+
+                                  IF "Employee/T".CURRENTKEY = "Employee/T".FIELDCAPTION("Employee/T"."No.") THEN
+                                    Fill;
+                                  IF "Employee/T".CURRENTKEY = "Employee/T".FIELDCAPTION("Employee/T".Name) THEN
+                                    Fill;
+                                  IF ("Employee/T".CURRENTKEY = "Employee/T".FIELDCAPTION("Employee/T"."Department No.") + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T"."No.")) OR
+                                     ("Employee/T".CURRENTKEY = "Employee/T".FIELDCAPTION("Employee/T"."Department No.") + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T".Name) + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T"."No.")) THEN BEGIN
+                                    IF "Employee/T"."Department No." <> '' THEN BEGIN
+                                      GtOrgForm := TgField001;
+                                      GrDepartment.RESET;
+                                      GrDepartment.SETRANGE(GrDepartment."Org-Form Type",0);
+                                      GrDepartment.SETRANGE(GrDepartment."Org-Form Code","Employee/T"."Department No.");
+                                      IF GrDepartment.FIND('-')THEN
+                                        GtOrgFormBez := GrDepartment.Description;
+                                      IF GcOrgFormNo = '' THEN BEGIN
+                                        GtOrgFormBez := GrDepartment.Description;
+                                        GcOrgFormNo := "Employee/T"."Department No.";
+                                      END;
+                                      IF GcOrgFormNo <> "Employee/T"."Department No." THEN BEGIN
+                                        GcOrgFormNo := "Employee/T"."Department No.";
+                                        IF NOT Fill THEN BEGIN
+                                          CurrReport.SKIP;
+                                        END ELSE BEGIN
+                                          CurrReport.NEWPAGE;
+                                        END;
+                                      END ELSE BEGIN
+                                        IF NOT Fill THEN BEGIN
+                                          CurrReport.SKIP;
+                                        END;
+                                      END;
+                                    END;
+                                  END;
+                                  IF ("Employee/T".CURRENTKEY = "Employee/T".FIELDCAPTION("Employee/T"."Division No.") + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T"."No.")) OR
+                                     ("Employee/T".CURRENTKEY = "Employee/T".FIELDCAPTION("Employee/T"."Division No.") + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T".Name) + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T"."No.")) THEN BEGIN
+                                    IF "Employee/T"."Division No." <> '' THEN BEGIN
+                                      GtOrgForm := TgField002;
+                                      GrDivision.RESET;
+                                      GrDivision.SETRANGE(GrDivision."Org-Form Type",1);
+                                      GrDivision.SETRANGE(GrDivision."Org-Form Code","Employee/T"."Division No.");
+                                      IF GrDivision.FIND('-') THEN
+                                      GtOrgFormBez := GrDivision.Description;
+                                      IF GcOrgFormNo = '' THEN BEGIN
+                                        GtOrgFormBez := GrDivision.Description;
+                                        GcOrgFormNo := "Employee/T"."Division No.";
+                                      END;
+                                      IF GcOrgFormNo <> "Employee/T"."Division No." THEN BEGIN
+                                        GcOrgFormNo := "Employee/T"."Division No.";
+                                        IF NOT Fill THEN BEGIN
+                                          CurrReport.SKIP;
+                                        END ELSE BEGIN
+                                          CurrReport.NEWPAGE;
+                                        END;
+                                      END ELSE BEGIN
+                                        IF NOT Fill THEN BEGIN
+                                          CurrReport.SKIP;
+                                        END;
+                                      END;
+                                    END;
+                                  END;
+                                  IF ("Employee/T".CURRENTKEY = "Employee/T".FIELDCAPTION("Employee/T"."Activity No.") + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T"."No.")) OR
+                                     ("Employee/T".CURRENTKEY = "Employee/T".FIELDCAPTION("Employee/T"."Activity No.") + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T".Name) + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T"."No.")) THEN BEGIN
+                                    IF "Employee/T"."Activity No." <> '' THEN BEGIN
+                                      GtOrgForm := TgField003;
+                                      GrActivity.RESET;
+                                      GrActivity.SETRANGE(GrActivity."Org-Form Type",2);
+                                      GrActivity.SETRANGE(GrActivity."Org-Form Code","Employee/T"."Activity No.");
+                                      IF GrActivity.FIND('-') THEN
+                                        GtOrgFormBez := GrActivity.Description;
+                                      IF GcOrgFormNo = '' THEN BEGIN
+                                        GcOrgFormNo := "Employee/T"."Activity No.";
+                                        GtOrgFormBez := GrActivity.Description;
+                                      END;
+                                      IF GcOrgFormNo <> "Employee/T"."Activity No." THEN BEGIN
+                                        GcOrgFormNo := "Employee/T"."Activity No.";
+                                        IF NOT Fill THEN BEGIN
+                                          CurrReport.SKIP;
+                                        END ELSE BEGIN
+                                          CurrReport.NEWPAGE;
+                                        END;
+                                      END ELSE BEGIN
+                                        IF NOT Fill THEN BEGIN
+                                          CurrReport.SKIP;
+                                        END;
+                                      END;
+                                    END;
+                                  END;
+                                  IF ("Employee/T".CURRENTKEY = "Employee/T".FIELDCAPTION("Employee/T"."Company No.") + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T"."No.")) OR
+                                     ("Employee/T".CURRENTKEY = "Employee/T".FIELDCAPTION("Employee/T"."Company No.") + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T".Name) + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T"."No.")) THEN BEGIN
+                                    IF "Employee/T"."Company No." <> '' THEN BEGIN
+                                      GtOrgForm := TgField004;
+                                      GrComp.RESET;
+                                      GrComp.SETRANGE(GrComp."Org-Form Type",3);
+                                      GrComp.SETRANGE(GrComp."Org-Form Code","Employee/T"."Company No.");
+                                      IF GrComp.FIND('-') THEN
+                                        GtOrgFormBez := GrComp.Description;
+                                      IF GcOrgFormNo = '' THEN BEGIN
+                                        GtOrgFormBez := GrComp.Description;
+                                        GcOrgFormNo := "Employee/T"."Company No.";
+                                      END;
+                                      IF GcOrgFormNo <> "Employee/T"."Company No." THEN BEGIN
+                                        GcOrgFormNo := "Employee/T"."Company No.";
+                                        IF NOT Fill THEN BEGIN
+                                          CurrReport.SKIP;
+                                        END ELSE BEGIN
+                                          CurrReport.NEWPAGE;
+                                        END;
+                                      END ELSE BEGIN
+                                        IF NOT Fill THEN BEGIN
+                                          CurrReport.SKIP;
+                                        END;
+                                      END;
+                                    END;
+                                  END;
+                                  IF ("Employee/T".CURRENTKEY = "Employee/T".FIELDCAPTION("Employee/T"."Pay Group No.") + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T"."No.")) OR
+                                     ("Employee/T".CURRENTKEY = "Employee/T".FIELDCAPTION("Employee/T"."Pay Group No.") + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T".Name) + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T"."No.")) THEN BEGIN
+                                    IF "Employee/T"."Pay Group No." <> '' THEN BEGIN
+                                      GtOrgForm := TgField005;
+                                      GrPayGroup.RESET;
+                                      GrPayGroup.SETRANGE(GrPayGroup."Org-Form Type",4);
+                                      GrPayGroup.SETRANGE(GrPayGroup."Org-Form Code","Employee/T"."Pay Group No.");
+                                      IF GrPayGroup.FIND('-') THEN
+                                        GtOrgFormBez := GrPayGroup.Description;
+                                      IF GcOrgFormNo = '' THEN BEGIN
+                                        GcOrgFormNo := "Employee/T"."Pay Group No.";
+                                        GtOrgFormBez := GrPayGroup.Description;
+                                      END;
+                                      IF GcOrgFormNo <> "Employee/T"."Pay Group No." THEN BEGIN
+                                        GcOrgFormNo := "Employee/T"."Pay Group No.";
+                                        IF NOT Fill THEN BEGIN
+                                          CurrReport.SKIP;
+                                        END ELSE BEGIN
+                                          CurrReport.NEWPAGE;
+                                        END;
+                                      END ELSE BEGIN
+                                        IF NOT Fill THEN BEGIN
+                                          CurrReport.SKIP;
+                                        END;
+                                      END;
+                                    END;
+                                  END;
+                                  IF ("Employee/T".CURRENTKEY = "Employee/T".FIELDCAPTION("Employee/T"."Group No. 1") + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T"."No.")) OR
+                                     ("Employee/T".CURRENTKEY = "Employee/T".FIELDCAPTION("Employee/T"."Group No. 1") + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T".Name) + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T"."No.")) THEN BEGIN
+                                    IF "Employee/T"."Group No. 1" <> '' THEN BEGIN
+                                      GtOrgForm := TgField006;
+                                      GrGroup1.RESET;
+                                      GrGroup1.SETRANGE(GrGroup1."Org-Form Type",5);
+                                      GrGroup1.SETRANGE(GrGroup1."Org-Form Code","Employee/T"."Group No. 1");
+                                      IF GrGroup1.FIND('-') THEN
+                                        GtOrgFormBez := GrGroup1.Description;
+                                      IF GcOrgFormNo = '' THEN BEGIN
+                                        GcOrgFormNo := "Employee/T"."Group No. 1";
+                                        GtOrgFormBez := GrGroup1.Description;
+                                      END;
+                                      IF GcOrgFormNo <> "Employee/T"."Group No. 1" THEN BEGIN
+                                        GcOrgFormNo := "Employee/T"."Group No. 1";
+                                        IF NOT Fill THEN BEGIN
+                                          CurrReport.SKIP;
+                                        END ELSE BEGIN
+                                          CurrReport.NEWPAGE;
+                                        END;
+                                      END ELSE BEGIN
+                                        IF NOT Fill THEN BEGIN
+                                          CurrReport.SKIP;
+                                        END;
+                                      END;
+                                    END;
+                                  END;
+                                  IF ("Employee/T".CURRENTKEY = "Employee/T".FIELDCAPTION("Employee/T"."Group No. 2") + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T"."No.")) OR
+                                     ("Employee/T".CURRENTKEY = "Employee/T".FIELDCAPTION("Employee/T"."Group No. 2") + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T".Name) + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T"."No.")) THEN BEGIN
+                                    IF "Employee/T"."Group No. 2" <> '' THEN BEGIN
+                                      GtOrgForm := TgField007;
+                                      GrGroup2.RESET;
+                                      GrGroup2.SETRANGE(GrGroup2."Org-Form Type",6);
+                                      GrGroup2.SETRANGE(GrGroup2."Org-Form Code","Employee/T"."Group No. 2");
+                                      IF GrGroup2.FIND('-') THEN
+                                        GtOrgFormBez := GrGroup2.Description;
+                                      IF GcOrgFormNo = '' THEN BEGIN
+                                        GcOrgFormNo := "Employee/T"."Group No. 2";
+                                        GtOrgFormBez := GrGroup2.Description;
+                                      END;
+                                      IF GcOrgFormNo <> "Employee/T"."Group No. 2" THEN BEGIN
+                                        GcOrgFormNo := "Employee/T"."Group No. 2";
+                                        IF NOT Fill THEN BEGIN
+                                          CurrReport.SKIP;
+                                        END ELSE BEGIN
+                                          CurrReport.NEWPAGE;
+                                        END;
+                                      END ELSE BEGIN
+                                        IF NOT Fill THEN BEGIN
+                                          CurrReport.SKIP;
+                                        END;
+                                      END;
+                                    END;
+                                  END;
+                                  IF ("Employee/T".CURRENTKEY = "Employee/T".FIELDCAPTION("Employee/T"."Group No. 3") + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T"."No.")) OR
+                                     ("Employee/T".CURRENTKEY = "Employee/T".FIELDCAPTION("Employee/T"."Group No. 3") + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T".Name) + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T"."No.")) THEN BEGIN
+                                    IF "Employee/T"."Group No. 3" <> '' THEN BEGIN
+                                      GtOrgForm := TgField008;
+                                      GrGroup3.RESET;
+                                      GrGroup3.SETRANGE(GrGroup3."Org-Form Type",7);
+                                      GrGroup3.SETRANGE(GrGroup3."Org-Form Code","Employee/T"."Group No. 3");
+                                      IF GrGroup3.FIND('-') THEN
+                                        GtOrgFormBez := GrGroup3.Description;
+                                      IF GcOrgFormNo = '' THEN BEGIN
+                                        GcOrgFormNo := "Employee/T"."Group No. 3";
+                                        GtOrgFormBez := GrGroup3.Description;
+                                      END;
+                                      IF GcOrgFormNo <> "Employee/T"."Group No. 3" THEN BEGIN
+                                        GcOrgFormNo := "Employee/T"."Group No. 3";
+                                        IF NOT Fill THEN BEGIN
+                                          CurrReport.SKIP;
+                                        END ELSE BEGIN
+                                          CurrReport.NEWPAGE;
+                                        END;
+                                      END ELSE BEGIN
+                                        IF NOT Fill THEN BEGIN
+                                          CurrReport.SKIP;
+                                        END;
+                                      END;
+                                    END;
+                                  END;
+                                  IF ("Employee/T".CURRENTKEY = "Employee/T".FIELDCAPTION("Employee/T"."Time Object No.") + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T"."No.")) OR
+                                     ("Employee/T".CURRENTKEY = "Employee/T".FIELDCAPTION("Employee/T"."Time Object No.") + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T".Name) + ',' +
+                                                                "Employee/T".FIELDCAPTION("Employee/T"."No.")) THEN BEGIN
+                                    IF "Employee/T"."Time Object No." <> '' THEN BEGIN
+                                      GtOrgForm := TgField009;
+                                      GrTimeObj.RESET;
+                                      GrTimeObj.SETRANGE(GrTimeObj."No.","Employee/T"."Time Object No.");
+                                      IF GrTimeObj.FIND('-') THEN
+                                        GtOrgFormBez := GrTimeObj.Description;
+                                      IF GcOrgFormNo = '' THEN BEGIN
+                                        GcOrgFormNo := "Employee/T"."Time Object No.";
+                                        GtOrgFormBez := GrTimeObj.Description;
+                                      END;
+                                      IF GcOrgFormNo <> "Employee/T"."Time Object No." THEN BEGIN
+                                        GcOrgFormNo := "Employee/T"."Time Object No.";
+                                        IF NOT Fill THEN BEGIN
+                                          CurrReport.SKIP;
+                                        END ELSE BEGIN
+                                          CurrReport.NEWPAGE;
+                                        END;
+                                      END ELSE BEGIN
+                                        IF NOT Fill THEN BEGIN
+                                          CurrReport.SKIP;
+                                        END;
+                                      END;
+                                    END;
+                                  END;
+                                END;
+
+               ReqFilterFields=No.,Department No.,Division No.,Activity No.,Company No.,Pay Group No.,Group No. 1,Group No. 2,Group No. 3,Time Object No. }
+
+    { 1   ;1   ;Column  ;CurrReport_PAGENO   ;
+               SourceExpr=CurrReport.PAGENO }
+
+    { 2   ;1   ;Column  ;UPPERCASE_USERID_   ;
+               SourceExpr=UPPERCASE(USERID) }
+
+    { 4   ;1   ;Column  ;FORMAT_TODAY_0_4_   ;
+               SourceExpr=FORMAT(TODAY,0,4) }
+
+    { 15  ;1   ;Column  ;Employee_T__GETFILTERS;
+               SourceExpr="Employee/T".GETFILTERS }
+
+    { 33  ;1   ;Column  ;GtOrgFormBez        ;
+               SourceExpr=GtOrgFormBez }
+
+    { 35  ;1   ;Column  ;GcOrgFormNo         ;
+               SourceExpr=GcOrgFormNo }
+
+    { 36  ;1   ;Column  ;GtOrgForm           ;
+               SourceExpr=GtOrgForm }
+
+    { 22  ;1   ;Column  ;GtmTA_1_            ;
+               SourceExpr=GtmTA[1] }
+
+    { 24  ;1   ;Column  ;GtmTA_2_            ;
+               SourceExpr=GtmTA[2] }
+
+    { 26  ;1   ;Column  ;GtmTA_3_            ;
+               SourceExpr=GtmTA[3] }
+
+    { 38  ;1   ;Column  ;GtFDCTitle1         ;
+               SourceExpr=GtFDCTitle1 }
+
+    { 39  ;1   ;Column  ;GtFDCTitle2         ;
+               SourceExpr=GtFDCTitle2 }
+
+    { 42  ;1   ;Column  ;GtFDCTitle3         ;
+               SourceExpr=GtFDCTitle3 }
+
+    { 43  ;1   ;Column  ;GtFDCTitle4         ;
+               SourceExpr=GtFDCTitle4 }
+
+    { 3   ;1   ;Column  ;CurrReport_PAGENOCaption;
+               SourceExpr=CurrReport_PAGENOCaptionLbl }
+
+    { 6   ;1   ;Column  ;AuftragsauswertungCaption;
+               SourceExpr=AuftragsauswertungCaptionLbl }
+
+    { 8   ;1   ;Column  ;Objekt_5056328Caption;
+               SourceExpr=Objekt_5056328CaptionLbl }
+
+    { 31  ;1   ;Column  ;KommenCaption       ;
+               SourceExpr=KommenCaptionLbl }
+
+    { 32  ;1   ;Column  ;GehenCaption        ;
+               SourceExpr=GehenCaptionLbl }
+
+    { 37  ;1   ;Column  ;FehlgrundCaption    ;
+               SourceExpr=FehlgrundCaptionLbl }
+
+    { 47  ;1   ;Column  ;Personal_Nr_Caption ;
+               SourceExpr=Personal_Nr_CaptionLbl }
+
+    { 48  ;1   ;Column  ;NameCaption         ;
+               SourceExpr=NameCaptionLbl }
+
+    { 10  ;1   ;Column  ;StempelungenCaption ;
+               SourceExpr=StempelungenCaptionLbl }
+
+    { 40  ;1   ;Column  ;BuchungCaption      ;
+               SourceExpr=BuchungCaptionLbl }
+
+    { 9   ;1   ;Column  ;EingabeCaption      ;
+               SourceExpr=EingabeCaptionLbl }
+
+    { 13  ;1   ;Column  ;DatumCaption        ;
+               SourceExpr=DatumCaptionLbl }
+
+    { 34  ;1   ;Column  ;EingabeCaption_Control34;
+               SourceExpr=EingabeCaption_Control34Lbl }
+
+    { 18  ;1   ;Column  ;EingabeCaption_Control18;
+               SourceExpr=EingabeCaption_Control18Lbl }
+
+    { 44  ;1   ;Column  ;EingabeCaption_Control44;
+               SourceExpr=EingabeCaption_Control44Lbl }
+
+    { 7405;1   ;Column  ;Employee_T_No_      ;
+               SourceExpr="No." }
+
+    { 8416;1   ;DataItem;Variable Structure Report/T;
+               DataItemTable=Table5056326;
+               DataItemTableView=SORTING(Code 1)
+                                 ORDER(Ascending);
+               OnPreDataItem=BEGIN
+                               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                 "Variable Structure Report/T".SETRANGE("Variable Structure Report/T"."Code 3",UPPERCASE(USERID));
+                               END;
+                               "Variable Structure Report/T".SETRANGE("Variable Structure Report/T"."Code 2","Employee/T"."No.");
+                               "Variable Structure Report/T".SETRANGE("Variable Structure Report/T"."Code 4",'950001','999999');
+                             END;
+                              }
+
+    { 12  ;2   ;Column  ;Variable_Structure_Report_T__Clocking_1_;
+               SourceExpr="Clocking 1" }
+
+    { 14  ;2   ;Column  ;Variable_Structure_Report_T__Clocking_2_;
+               SourceExpr="Clocking 2" }
+
+    { 19  ;2   ;Column  ;Variable_Structure_Report_T__Decimal_1_;
+               SourceExpr="Decimal 1" }
+
+    { 21  ;2   ;Column  ;Variable_Structure_Report_T__Decimal_2_;
+               SourceExpr="Decimal 2" }
+
+    { 23  ;2   ;Column  ;Variable_Structure_Report_T__Decimal_3_;
+               SourceExpr="Decimal 3" }
+
+    { 20  ;2   ;Column  ;Variable_Structure_Report_T__Shorttext_1_;
+               SourceExpr="Shorttext 1" }
+
+    { 5   ;2   ;Column  ;Variable_Structure_Report_T__Longtext_1_;
+               SourceExpr="Longtext 1" }
+
+    { 7   ;2   ;Column  ;Variable_Structure_Report_T__Code_8_;
+               SourceExpr="Code 8" }
+
+    { 53  ;2   ;Column  ;Variable_Structure_Report_T__Longtext_6_;
+               SourceExpr="Longtext 6" }
+
+    { 54  ;2   ;Column  ;Variable_Structure_Report_T__Reference_1_;
+               SourceExpr="Reference 1" }
+
+    { 56  ;2   ;Column  ;Variable_Structure_Report_T__Reference_2_;
+               SourceExpr="Reference 2" }
+
+    { 55  ;2   ;Column  ;Variable_Structure_Report_T__Clocking_9_;
+               SourceExpr="Clocking 9" }
+
+    { 57  ;2   ;Column  ;Variable_Structure_Report_T__Reference_9_;
+               SourceExpr="Reference 9" }
+
+    { 11  ;2   ;Column  ;Variable_Structure_Report_T__Date_1_;
+               SourceExpr="Date 1" }
+
+    { 16  ;2   ;Column  ;Variable_Structure_Report_T__Longtext_7_;
+               SourceExpr="Longtext 7" }
+
+    { 41  ;2   ;Column  ;Variable_Structure_Report_T__Longtext_8_;
+               SourceExpr="Longtext 8" }
+
+    { 46  ;2   ;Column  ;Variable_Structure_Report_T__Longtext_9_;
+               SourceExpr="Longtext 9" }
+
+    { 3722;2   ;Column  ;Variable_Structure_Report_T_Code_1;
+               SourceExpr="Code 1" }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnInit=BEGIN
+               IF NOT GuStdServices.TvUserAccessCheck('R5056328') THEN BEGIN
+                 CurrReport.QUIT;
+               END;
+             END;
+
+      OnOpenPage=BEGIN
+                   GrSetup2.GET('1');
+                   GdFrDate := TODAY - 1;
+                   GdToDate := TODAY - 1;
+                   GdDate := TODAY - 1;
+                   GcTAGr := '5';
+                   GiRecCount := 950000;
+                   GcUserID := UPPERCASE(USERID);
+                   IF GcUserID = '' THEN
+                     GcUserID := '4711';
+
+                   GtFDCTitle1 := TgField010;
+                   GtFDCTitle2 := TgField011;
+                   GtFDCTitle3 := TgField012;
+                   GtFDCTitle4 := TgField013;
+                   GtFDCTitle5 := TgField014;
+                   GtFDCTitle6 := TgField015;
+                   IF GrSetup2."TP/Default Text Order" <> '' THEN BEGIN
+                     GtFDCTitle1 := GrSetup2."TP/Default Text Order";
+                   END;
+                   IF GrSetup2."TP/Default Text Task" <> '' THEN BEGIN
+                     GtFDCTitle2 := GrSetup2."TP/Default Text Task";
+                   END;
+                   IF GrSetup2."TP/Default Text Dim.1" <> '' THEN BEGIN
+                     GtFDCTitle3 := GrSetup2."TP/Default Text Dim.1";
+                   END;
+                   IF GrSetup2."TP/Default Text Dim.2" <> '' THEN BEGIN
+                     GtFDCTitle4 := GrSetup2."TP/Default Text Dim.2";
+                   END;
+                   IF GrSetup2."TP/Default Text Dim.3" <> '' THEN BEGIN
+                     GtFDCTitle5 := GrSetup2."TP/Default Text Dim.3";
+                   END;
+                   IF GrSetup2."TP/Default Text Dim.4" <> '' THEN BEGIN
+                     GtFDCTitle6 := GrSetup2."TP/Default Text Dim.4";
+                   END;
+                   GtPoint := '..................................................';
+
+                   "Variable Structure Report/T".RESET;
+                   "Variable Structure Report/T".SETRANGE("Variable Structure Report/T"."Code 3",GcUserID);
+                   "Variable Structure Report/T".SETRANGE("Variable Structure Report/T"."Code 4",'950001','999999');
+                   IF "Variable Structure Report/T".FIND('-') THEN BEGIN
+                     REPEAT
+                       "Variable Structure Report/T".DELETEALL;
+                     UNTIL "Variable Structure Report/T".NEXT = 0;
+                   END;
+                 END;
+
+      OnClosePage=BEGIN
+                    IF GiRecCount > 0 THEN BEGIN
+                      "Variable Structure Report/T".RESET;
+                      "Variable Structure Report/T".SETRANGE("Variable Structure Report/T"."Code 3",GcUserID);
+                      "Variable Structure Report/T".SETRANGE("Variable Structure Report/T"."Code 4",'950001','999999');
+                      IF "Variable Structure Report/T".FIND('-') THEN BEGIN
+                        REPEAT
+                          "Variable Structure Report/T".DELETEALL;
+                        UNTIL "Variable Structure Report/T".NEXT = 0;
+                      END;
+                    END;
+                  END;
+
+    }
+    CONTROLS
+    {
+      { 1113500000;;Container;
+                  CaptionML=ENU=Filter;
+                  ContainerType=ContentArea }
+
+      { 1113500001;1;Group  ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Option];
+                  GroupType=Group }
+
+      { 1113500002;2;Field  ;
+                  CaptionML=[DEU=inkl. Alle Module inaktiv;
+                             ENU=Incl. All Inactive Modules];
+                  SourceExpr=GbInclAllModDea }
+
+      { 1113500003;2;Field  ;
+                  CaptionML=[DEU=inkl. Verarbeitung inaktiv;
+                             ENU=Incl. Inactive Processing];
+                  SourceExpr=GbInclProcDea }
+
+      { 1113500004;2;Field  ;
+                  CaptionML=[DEU=exkl. Auswertungen inaktiv;
+                             ENU=Excl. Inactive Reports];
+                  SourceExpr=GbExclRepDea }
+
+      { 1113500005;2;Field  ;
+                  CaptionML=[DEU=inkl. Ein-Austritt-šberschreitung;
+                             ENU=Incl. Emplm./Leaving Violation];
+                  SourceExpr=GbInclInOut }
+
+      { 1113500006;2;Field  ;
+                  CaptionML=[DEU=inkl. Integration BDE inaktiv;
+                             ENU=Incl. Inactive FDC Integration];
+                  SourceExpr=GbInclFDCDea }
+
+      { 1113500007;2;Field  ;
+                  CaptionML=[DEU=Von Datum;
+                             ENU=From Date];
+                  SourceExpr=GdFrDate;
+                  OnValidate=BEGIN
+                               GdToDate := GuStdServices.TvGoMonth(GdFrDate,1,FALSE,FALSE) - 1;
+                             END;
+                              }
+
+      { 1113500008;2;Field  ;
+                  CaptionML=[DEU=Bis Datum;
+                             ENU=To Date];
+                  SourceExpr=GdToDate }
+
+      { 1113500009;2;Field  ;
+                  CaptionML=[DEU=Zeitkontengruppe;
+                             ENU=Time Account Group];
+                  SourceExpr=GcTAGr;
+                  TableRelation="Time Account Group/T" }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500000 : Codeunit 5056250;
+      GrSetup2@1113500001 : Record 5056318;
+      GrTimeClock@1113500002 : Record 5056323;
+      GrVarRec@1113500003 : Record 5056326;
+      GrTimeEntry@1113500004 : Record 5056324;
+      GrTAGrLine@1113500005 : Record 5056292;
+      GrTimePlan@1113500006 : Record 5056320;
+      GrDepartment@1113500007 : Record 5056316;
+      GrDivision@1113500008 : Record 5056316;
+      GrActivity@1113500009 : Record 5056316;
+      GrComp@1113500010 : Record 5056316;
+      GrPayGroup@1113500011 : Record 5056316;
+      GrGroup1@1113500012 : Record 5056316;
+      GrGroup2@1113500013 : Record 5056316;
+      GrGroup3@1113500014 : Record 5056316;
+      GrTimeObj@1113500015 : Record 5056300;
+      GdDate@1113500016 : Date;
+      GdFrDate@1113500017 : Date;
+      GdToDate@1113500018 : Date;
+      GiRecCount@1113500019 : Integer;
+      GcUserID@1113500020 : Code[50];
+      GiDayCount@1113500021 : Integer;
+      GcTAGr@1113500022 : Code[10];
+      GtmTA@1113500023 : ARRAY [10] OF Text[10];
+      GiTaCount@1113500024 : Integer;
+      GtOrgFormBez@1113500025 : Text[80];
+      GcOrgFormNo@1113500026 : Code[20];
+      GtOrgForm@1113500027 : Text[80];
+      TgField001@1113500028 : TextConst 'DEU=Kostenstelle:;ENU=Departm:';
+      TgField002@1113500029 : TextConst 'DEU=Abteilung:;ENU=Division:';
+      TgField003@1113500030 : TextConst 'DEU=T„tigkeit:;ENU=Activity:';
+      TgField004@1113500031 : TextConst 'DEU=Firma:;ENU=Company:';
+      TgField005@1113500032 : TextConst 'DEU=Abrechnungskreis:;ENU=Pay Group:';
+      TgField006@1113500033 : TextConst 'DEU=Gruppe 1:;ENU=Group 1:';
+      TgField007@1113500034 : TextConst 'DEU=Gruppe 2:;ENU=Group 2:';
+      TgField008@1113500035 : TextConst 'DEU=Gruppe 3:;ENU=Group 3:';
+      TgField009@1113500036 : TextConst 'DEU=Zeitobjekt:;ENU=Time Obj.:';
+      GbExit@1113500037 : Boolean;
+      GbFirst@1113500038 : Boolean;
+      GiRec@1113500039 : Integer;
+      GzmClocOrd@1113500040 : ARRAY [95] OF Time;
+      GcmBezOrd@1113500041 : ARRAY [95] OF Code[1];
+      GcmInpOrd@1113500042 : ARRAY [95] OF Code[20];
+      GcmInpTask@1113500043 : ARRAY [95] OF Code[20];
+      GcmInpDim1@1113500044 : ARRAY [95] OF Code[20];
+      GcmInpDim2@1113500045 : ARRAY [95] OF Code[20];
+      GcmInpDim3@1113500046 : ARRAY [95] OF Code[20];
+      GcmInpDim4@1113500047 : ARRAY [95] OF Code[20];
+      GzmClocOrdOld@1113500048 : ARRAY [10,95] OF Time;
+      GcmBezOrdOld@1113500049 : ARRAY [10,95] OF Code[1];
+      GcmInpOrdOld@1113500050 : ARRAY [10,95] OF Code[20];
+      GcmInpTaskOld@1113500051 : ARRAY [10,95] OF Code[20];
+      GcmInpDim1Old@1113500052 : ARRAY [10,95] OF Code[20];
+      GcmInpDim2Old@1113500053 : ARRAY [10,95] OF Code[20];
+      GcmInpDim3Old@1113500054 : ARRAY [10,95] OF Code[20];
+      GcmInpDim4Old@1113500055 : ARRAY [10,95] OF Code[20];
+      GiI@1113500056 : Integer;
+      GiJ@1113500057 : Integer;
+      GiOrd@1113500058 : Integer;
+      GiTask@1113500059 : Integer;
+      GiDim1@1113500060 : Integer;
+      GiDim2@1113500061 : Integer;
+      GiDim3@1113500062 : Integer;
+      GiDim4@1113500063 : Integer;
+      GiOld@1113500064 : Integer;
+      GnTotal@1113500065 : Decimal;
+      GbInclAllModDea@1113500066 : Boolean;
+      GbInclProcDea@1113500067 : Boolean;
+      GbExclRepDea@1113500068 : Boolean;
+      GbInclInOut@1113500069 : Boolean;
+      GbInclFDCDea@1113500070 : Boolean;
+      GtFDCTitle1@1113500071 : Text[30];
+      GtFDCTitle2@1113500072 : Text[30];
+      GtFDCTitle3@1113500073 : Text[30];
+      GtFDCTitle4@1113500074 : Text[30];
+      GtFDCTitle5@1113500075 : Text[30];
+      GtFDCTitle6@1113500076 : Text[30];
+      TgField010@1113500077 : TextConst 'DEU=Auftrag;ENU=Order';
+      TgField011@1113500078 : TextConst 'DEU=Arbeitsgang;ENU=Task';
+      TgField012@1113500079 : TextConst 'DEU=Dimension 1;ENU=Dimension 1';
+      TgField013@1113500080 : TextConst 'DEU=Dimension 2;ENU=Dimension 2';
+      TgField014@1113500081 : TextConst 'DEU=Dimension 3;ENU=Dimension 3';
+      TgField015@1113500082 : TextConst 'DEU=Dimension 4;ENU=Dimension 4';
+      GtPoint@1113500083 : Text[50];
+      CurrReport_PAGENOCaptionLbl@8565 : TextConst 'DEU=Seite;ENU=Page';
+      AuftragsauswertungCaptionLbl@9688 : TextConst 'DEU=Auftragsauswertung;ENU=Order Report';
+      Objekt_5056328CaptionLbl@7554 : TextConst 'DEU=Objekt 5056328;ENU=Object 5056328';
+      KommenCaptionLbl@5048 : TextConst 'DEU=Kommen;ENU=Coming';
+      GehenCaptionLbl@2759 : TextConst 'DEU=Gehen;ENU=Leaving';
+      FehlgrundCaptionLbl@2027 : TextConst 'DEU=Fehlgrund;ENU=Ca.of Abs.';
+      Personal_Nr_CaptionLbl@1309 : TextConst 'DEU=Personal-Nr.;ENU=Employee No.';
+      NameCaptionLbl@2745 : TextConst 'DEU=Name;ENU=Name';
+      StempelungenCaptionLbl@6259 : TextConst 'DEU=Stempelungen;ENU=Clockings';
+      BuchungCaptionLbl@1459 : TextConst 'DEU=Buchung;ENU=Clocking';
+      EingabeCaptionLbl@2269 : TextConst 'DEU=Eingabe;ENU=Entry';
+      DatumCaptionLbl@2831 : TextConst 'DEU=Datum;ENU=Date';
+      EingabeCaption_Control34Lbl@9789 : TextConst 'DEU=Eingabe;ENU=Entry';
+      EingabeCaption_Control18Lbl@7365 : TextConst 'DEU=Eingabe;ENU=Entry';
+      EingabeCaption_Control44Lbl@9364 : TextConst 'DEU=Eingabe;ENU=Entry';
+
+    PROCEDURE Fill@3() : Boolean;
+    BEGIN
+      GrTimePlan.RESET;
+      GrTimePlan.SETRANGE(GrTimePlan."Employee No.","Employee/T"."No.");
+      GrTimePlan.SETRANGE(GrTimePlan."Current Date",GdFrDate,GdToDate);
+      IF GrTimePlan.FIND('-') THEN BEGIN
+        REPEAT
+          GdDate := GrTimePlan."Current Date";
+          FOR GiI := 1 TO 95 DO BEGIN
+            GzmClocOrd[GiI] := 0T;
+            GcmBezOrd[GiI] := '';
+            GcmInpOrd[GiI] := '';
+            GcmInpTask[GiI] := '';
+            GcmInpDim1[GiI] := '';
+            GcmInpDim2[GiI] := '';
+            GcmInpDim3[GiI] := '';
+            GcmInpDim4[GiI] := '';
+            FOR GiJ := 1 TO 10 DO BEGIN
+              GzmClocOrdOld[GiJ,GiI] := 0T;
+              GcmBezOrdOld[GiJ,GiI] := '';
+              GcmInpOrdOld[GiJ,GiI] := '';
+              GcmInpTaskOld[GiJ,GiI] := '';
+              GcmInpDim1Old[GiJ,GiI] := '';
+              GcmInpDim2Old[GiJ,GiI] := '';
+              GcmInpDim3Old[GiJ,GiI] := '';
+              GcmInpDim4Old[GiJ,GiI] := '';
+            END;
+          END;
+          GiOrd := 0;
+          GiTask := 0;
+          GiDim1 := 0;
+          GiDim2 := 0;
+          GiDim3 := 0;
+          GiDim4 := 0;
+          GiOld := 0;
+
+          GiRecCount := GiRecCount + 1;
+          "Variable Structure Report/T".INIT;
+          "Variable Structure Report/T"."Code 1" := PADSTR((GcUserID + GtPoint),50) + FORMAT(GiRecCount);
+          "Variable Structure Report/T".INSERT;
+          "Variable Structure Report/T"."Code 3" := GcUserID;
+          "Variable Structure Report/T"."Code 4" := FORMAT(GiRecCount);
+          "Variable Structure Report/T"."Code 2" := "Employee/T"."No.";
+          "Variable Structure Report/T"."Code 8" := "Employee/T"."No.";
+          "Variable Structure Report/T"."Integer 1" := GiDayCount;
+          "Variable Structure Report/T"."Longtext 1" := "Employee/T".Name;
+          "Variable Structure Report/T"."Code 5" := "Employee/T"."ID No.";
+          "Variable Structure Report/T"."Date 1" := GrTimePlan."Current Date";
+          GrTimePlan.CALCFIELDS(GrTimePlan."TA Descr. Absent Day 1");
+          "Variable Structure Report/T"."Shorttext 1" := GrTimePlan."TA Descr. Absent Day 1";
+          "Variable Structure Report/T".MODIFY;
+
+          GrTimeClock.RESET;
+          GrTimeClock.SETRANGE(GrTimeClock."Employee No.","Employee/T"."No.");
+          GrTimeClock.SETRANGE(GrTimeClock."Current Date",GdDate);
+          IF GrTimeClock.FIND('-') THEN BEGIN
+            REPEAT
+              IF (GrTimeClock."Order Begin Clock. Orig." <> 0T) AND (GrTimeClock."Order Begin Source" <> 2) THEN BEGIN
+                IF GiOrd < 95 THEN BEGIN
+                  GiOrd := GiOrd + 1;
+                  GzmClocOrd[GiOrd] := GrTimeClock."Order Begin Clock. Orig.";
+                  GcmBezOrd[GiOrd] := GrTimeClock."Order Begin Ref. Orig.";
+                  GcmInpOrd[GiOrd] := GrTimeClock."Order Begin Entry";
+                  GiTask := GiTask + 1;
+                  GcmInpTask[GiTask] := GrTimeClock."Task Begin Entry";
+                  GiDim1 := GiDim1 + 1;
+                  GcmInpDim1[GiTask] := GrTimeClock."Dimension 1 Begin Entry";
+                  GiDim2 := GiDim2 + 1;
+                  GcmInpDim2[GiTask] := GrTimeClock."Dimension 2 Begin Entry";
+                  GiDim3 := GiDim3 + 1;
+                  GcmInpDim3[GiTask] := GrTimeClock."Dimension 3 Begin Entry";
+                  GiDim4 := GiDim4 + 1;
+                  GcmInpDim4[GiTask] := GrTimeClock."Dimension 4 Begin Entry";
+                END;
+              END;
+            UNTIL GrTimeClock.NEXT = 0;
+          END;
+
+          GiRec := 1;
+          GbExit := FALSE;
+          GbFirst := TRUE;
+          GrTimeClock.RESET;
+          GrTimeClock.SETRANGE(GrTimeClock."Employee No.","Employee/T"."No.");
+          GrTimeClock.SETRANGE(GrTimeClock."Current Date",GdDate);
+          IF GrTimeClock.FIND('-') THEN BEGIN
+            REPEAT
+              IF (GrTimeClock."Coming Clocking Original" = 0T) AND (GrTimeClock."Leaving Clocking Original" = 0T) AND
+                 (GiRec > GiOrd) AND (GiRec > GiTask) AND (GiRec > GiDim1) AND (GiRec > GiDim2) AND
+                 (GiRec > GiDim3) AND (GiRec > GiDim4) THEN BEGIN
+                GbExit := TRUE;
+              END;
+              IF NOT GbExit THEN BEGIN
+                IF (GiRec > 1) AND (GiRec < 95) THEN BEGIN
+                  GiRecCount := GiRecCount + 1;
+                  "Variable Structure Report/T".INIT;
+                  "Variable Structure Report/T"."Code 1" := PADSTR((GcUserID + GtPoint),50) + FORMAT(GiRecCount);
+                  "Variable Structure Report/T".INSERT;
+                  "Variable Structure Report/T"."Code 3" := GcUserID;
+                  "Variable Structure Report/T"."Code 4" := FORMAT(GiRecCount);
+                  "Variable Structure Report/T"."Code 2" := "Employee/T"."No.";
+                  "Variable Structure Report/T"."Integer 1" := GiDayCount;
+                  "Variable Structure Report/T"."Code 5" := "Employee/T"."ID No.";
+                  "Variable Structure Report/T".MODIFY;
+                END;
+                IF (GrTimeClock."Coming Clocking Actual" <> 0T) AND (GrTimeClock."Coming Source" <> 2) THEN BEGIN
+                  "Variable Structure Report/T"."Clocking 1" := GrTimeClock."Coming Clocking Actual";
+                  "Variable Structure Report/T"."Reference 1" := GrTimeClock."Coming Ref. Actual";
+                END;
+                IF (GrTimeClock."Leaving Clocking Actual" <> 0T) AND (GrTimeClock."Leaving Source" <> 2) THEN BEGIN
+                  "Variable Structure Report/T"."Clocking 2" := GrTimeClock."Leaving Clocking Actual";
+                  "Variable Structure Report/T"."Reference 2" := GrTimeClock."Leaving Ref. Actual";
+                END;
+                "Variable Structure Report/T"."Clocking 9" := GzmClocOrd[GiRec];
+                "Variable Structure Report/T"."Reference 9" := GcmBezOrd[GiRec];
+                "Variable Structure Report/T"."Longtext 6" := GcmInpOrd[GiRec];
+                "Variable Structure Report/T"."Longtext 7" := GcmInpTask[GiRec];
+                "Variable Structure Report/T"."Longtext 8" := GcmInpDim1[GiRec];
+                "Variable Structure Report/T"."Longtext 9" := GcmInpDim2[GiRec];
+                "Variable Structure Report/T"."Longtext 10" := GcmInpDim3[GiRec];
+                "Variable Structure Report/T"."Longtext 11" := GcmInpDim4[GiRec];
+                IF (GcmInpOrd[GiRec] <> '') OR (GcmInpTask[GiRec] <> '') OR (GcmInpDim1[GiRec] <> '') OR
+                   (GcmInpDim2[GiRec] <> '') OR (GcmInpDim3[GiRec] <> '') OR (GcmInpDim4[GiRec] <> '') THEN BEGIN
+                  TAFill;
+                  IF GbFirst THEN BEGIN
+                    GbFirst := FALSE;
+                  END;
+                END;
+                "Variable Structure Report/T"."Date 1" := GdDate;
+                "Variable Structure Report/T".MODIFY;
+                GiRec := GiRec + 1;
+              END;
+            UNTIL (GbExit = TRUE) OR (GrTimeClock.NEXT = 0);
+          END;
+        UNTIL (GrTimePlan.NEXT = 0) OR (GiRecCount = 999999);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE TAFill@1();
+    VAR
+      LiI@1113500000 : Integer;
+      LiJ@1113500001 : Integer;
+      LbFlag@1113500002 : Boolean;
+    BEGIN
+      LiI := 0;
+      GrTAGrLine.RESET;
+      GrTAGrLine.SETRANGE(GrTAGrLine."Time Account Group No.",GcTAGr);
+      IF GrTAGrLine.FIND('-') THEN BEGIN
+        REPEAT
+          LiI := LiI + 1;
+          CASE LiI OF
+            1:
+              BEGIN
+                LbFlag := TRUE;
+                IF GiOld > 0 THEN BEGIN
+                  FOR LiJ := 1 TO GiOld DO BEGIN
+                    IF (GcmInpOrdOld[1,LiJ] = GcmInpOrd[GiRec]) AND
+                       (GcmInpTaskOld[1,LiJ] = GcmInpTask[GiRec]) AND
+                       (GcmInpDim1Old[1,LiJ] = GcmInpDim1[GiRec]) AND
+                       (GcmInpDim2Old[1,LiJ] = GcmInpDim2[GiRec]) AND
+                       (GcmInpDim3Old[1,LiJ] = GcmInpDim3[GiRec]) AND
+                       (GcmInpDim4Old[1,LiJ] = GcmInpDim4[GiRec]) THEN BEGIN
+                      LbFlag := FALSE;
+                    END;
+                  END;
+                END;
+                IF LbFlag THEN BEGIN
+                  IF GiOld < 95 THEN BEGIN
+                    GiOld := GiOld + 1;
+                    GcmInpOrdOld[1,GiOld] := GcmInpOrd[GiRec];
+                    GcmInpTaskOld[1,GiOld] := GcmInpTask[GiRec];
+                    GcmInpDim1Old[1,GiOld] := GcmInpDim1[GiRec];
+                    GcmInpDim2Old[1,GiOld] := GcmInpDim2[GiRec];
+                    GcmInpDim3Old[1,GiOld] := GcmInpDim3[GiRec];
+                    GcmInpDim4Old[1,GiOld] := GcmInpDim4[GiRec];
+                    GrTimeEntry.RESET;
+                    GrTimeEntry.SETRANGE(GrTimeEntry."Employee No.","Employee/T"."No.");
+                    GrTimeEntry.SETRANGE(GrTimeEntry."Current Date",GrTimePlan."Current Date");
+                    IF GcmInpOrd[GiRec] <> '' THEN BEGIN
+                      GrTimeEntry.SETRANGE(GrTimeEntry."Order No.",GcmInpOrd[GiRec]);
+                    END;
+                    IF GcmInpTask[GiRec] <> '' THEN BEGIN
+                      GrTimeEntry.SETRANGE(GrTimeEntry."Task No.",GcmInpTask[GiRec]);
+                    END;
+                    IF GcmInpDim1[GiRec] <> '' THEN BEGIN
+                      GrTimeEntry.SETRANGE(GrTimeEntry."Dimension 1",GcmInpDim1[GiRec]);
+                    END;
+                    IF GcmInpDim2[GiRec] <> '' THEN BEGIN
+                      GrTimeEntry.SETRANGE(GrTimeEntry."Dimension 2",GcmInpDim2[GiRec]);
+                    END;
+                    IF GcmInpDim3[GiRec] <> '' THEN BEGIN
+                      GrTimeEntry.SETRANGE(GrTimeEntry."Dimension 3",GcmInpDim3[GiRec]);
+                    END;
+                    IF GcmInpDim4[GiRec] <> '' THEN BEGIN
+                      GrTimeEntry.SETRANGE(GrTimeEntry."Dimension 4",GcmInpDim4[GiRec]);
+                    END;
+                    GrTimeEntry.SETRANGE(GrTimeEntry."Time Account No.",GrTAGrLine."Time Account No.");
+                    IF GrTimeEntry.FIND('-') THEN BEGIN
+                      REPEAT
+                        "Variable Structure Report/T"."Decimal 1" :=
+                        "Variable Structure Report/T"."Decimal 1" + GrTimeEntry."Time Account Value";
+                      UNTIL GrTimeEntry.NEXT = 0;
+                    END;
+                  END;
+                END;
+              END;
+            2:
+              BEGIN
+                LbFlag := TRUE;
+                IF GiOld > 0 THEN BEGIN
+                  FOR LiJ := 1 TO GiOld DO BEGIN
+                    IF (GcmInpOrdOld[2,LiJ] = GcmInpOrd[GiRec]) AND
+                       (GcmInpTaskOld[2,LiJ] = GcmInpTask[GiRec]) AND
+                       (GcmInpDim1Old[2,LiJ] = GcmInpDim1[GiRec]) AND
+                       (GcmInpDim2Old[2,LiJ] = GcmInpDim2[GiRec]) AND
+                       (GcmInpDim3Old[2,LiJ] = GcmInpDim3[GiRec]) AND
+                       (GcmInpDim4Old[2,LiJ] = GcmInpDim4[GiRec]) THEN BEGIN
+                      LbFlag := FALSE;
+                    END;
+                  END;
+                END;
+                IF LbFlag THEN BEGIN
+                  IF GiOld < 95 THEN BEGIN
+                    GiOld := GiOld + 1;
+                    GcmInpOrdOld[2,GiOld] := GcmInpOrd[GiRec];
+                    GcmInpTaskOld[2,GiOld] := GcmInpTask[GiRec];
+                    GcmInpDim1Old[2,GiOld] := GcmInpDim1[GiRec];
+                    GcmInpDim2Old[2,GiOld] := GcmInpDim2[GiRec];
+                    GcmInpDim3Old[2,GiOld] := GcmInpDim3[GiRec];
+                    GcmInpDim4Old[2,GiOld] := GcmInpDim4[GiRec];
+                    GrTimeEntry.RESET;
+                    GrTimeEntry.SETRANGE(GrTimeEntry."Employee No.","Employee/T"."No.");
+                    GrTimeEntry.SETRANGE(GrTimeEntry."Current Date",GrTimePlan."Current Date");
+                    IF GcmInpOrd[GiRec] <> '' THEN BEGIN
+                      GrTimeEntry.SETRANGE(GrTimeEntry."Order No.",GcmInpOrd[GiRec]);
+                    END;
+                    IF GcmInpTask[GiRec] <> '' THEN BEGIN
+                      GrTimeEntry.SETRANGE(GrTimeEntry."Task No.",GcmInpTask[GiRec]);
+                    END;
+                    IF GcmInpDim1[GiRec] <> '' THEN BEGIN
+                      GrTimeEntry.SETRANGE(GrTimeEntry."Dimension 1",GcmInpDim1[GiRec]);
+                    END;
+                    IF GcmInpDim2[GiRec] <> '' THEN BEGIN
+                      GrTimeEntry.SETRANGE(GrTimeEntry."Dimension 2",GcmInpDim2[GiRec]);
+                    END;
+                    IF GcmInpDim3[GiRec] <> '' THEN BEGIN
+                      GrTimeEntry.SETRANGE(GrTimeEntry."Dimension 3",GcmInpDim3[GiRec]);
+                    END;
+                    IF GcmInpDim4[GiRec] <> '' THEN BEGIN
+                      GrTimeEntry.SETRANGE(GrTimeEntry."Dimension 4",GcmInpDim4[GiRec]);
+                    END;
+                    GrTimeEntry.SETRANGE(GrTimeEntry."Time Account No.",GrTAGrLine."Time Account No.");
+                    IF GrTimeEntry.FIND('-') THEN BEGIN
+                      REPEAT
+                        "Variable Structure Report/T"."Decimal 2" :=
+                        "Variable Structure Report/T"."Decimal 2" + GrTimeEntry."Time Account Value";
+                      UNTIL GrTimeEntry.NEXT = 0;
+                    END;
+                  END;
+                END;
+              END;
+            3:
+              BEGIN
+                LbFlag := TRUE;
+                IF GiOld > 0 THEN BEGIN
+                  FOR LiJ := 1 TO GiOld DO BEGIN
+                    IF (GcmInpOrdOld[3,LiJ] = GcmInpOrd[GiRec]) AND
+                       (GcmInpTaskOld[3,LiJ] = GcmInpTask[GiRec]) AND
+                       (GcmInpDim1Old[3,LiJ] = GcmInpDim1[GiRec]) AND
+                       (GcmInpDim2Old[3,LiJ] = GcmInpDim2[GiRec]) AND
+                       (GcmInpDim3Old[3,LiJ] = GcmInpDim3[GiRec]) AND
+                       (GcmInpDim4Old[3,LiJ] = GcmInpDim4[GiRec]) THEN BEGIN
+                      LbFlag := FALSE;
+                    END;
+                  END;
+                END;
+                IF LbFlag THEN BEGIN
+                  IF GiOld < 95 THEN BEGIN
+                    GiOld := GiOld + 1;
+                    GcmInpOrdOld[3,GiOld] := GcmInpOrd[GiRec];
+                    GcmInpTaskOld[3,GiOld] := GcmInpTask[GiRec];
+                    GcmInpDim1Old[3,GiOld] := GcmInpDim1[GiRec];
+                    GcmInpDim2Old[3,GiOld] := GcmInpDim2[GiRec];
+                    GcmInpDim3Old[3,GiOld] := GcmInpDim3[GiRec];
+                    GcmInpDim4Old[3,GiOld] := GcmInpDim4[GiRec];
+                    GrTimeEntry.RESET;
+                    GrTimeEntry.SETRANGE(GrTimeEntry."Employee No.","Employee/T"."No.");
+                    GrTimeEntry.SETRANGE(GrTimeEntry."Current Date",GrTimePlan."Current Date");
+                    IF GcmInpOrd[GiRec] <> '' THEN BEGIN
+                      GrTimeEntry.SETRANGE(GrTimeEntry."Order No.",GcmInpOrd[GiRec]);
+                    END;
+                    IF GcmInpTask[GiRec] <> '' THEN BEGIN
+                      GrTimeEntry.SETRANGE(GrTimeEntry."Task No.",GcmInpTask[GiRec]);
+                    END;
+                    IF GcmInpDim1[GiRec] <> '' THEN BEGIN
+                      GrTimeEntry.SETRANGE(GrTimeEntry."Dimension 1",GcmInpDim1[GiRec]);
+                    END;
+                    IF GcmInpDim2[GiRec] <> '' THEN BEGIN
+                      GrTimeEntry.SETRANGE(GrTimeEntry."Dimension 2",GcmInpDim2[GiRec]);
+                    END;
+                    IF GcmInpDim3[GiRec] <> '' THEN BEGIN
+                      GrTimeEntry.SETRANGE(GrTimeEntry."Dimension 3",GcmInpDim3[GiRec]);
+                    END;
+                    IF GcmInpDim4[GiRec] <> '' THEN BEGIN
+                      GrTimeEntry.SETRANGE(GrTimeEntry."Dimension 4",GcmInpDim4[GiRec]);
+                    END;
+                    GrTimeEntry.SETRANGE(GrTimeEntry."Time Account No.",GrTAGrLine."Time Account No.");
+                    IF GrTimeEntry.FIND('-') THEN BEGIN
+                      REPEAT
+                        "Variable Structure Report/T"."Decimal 3" :=
+                        "Variable Structure Report/T"."Decimal 3" + GrTimeEntry."Time Account Value";
+                      UNTIL GrTimeEntry.NEXT = 0;
+                    END;
+                  END;
+                END;
+              END;
+          END;
+        UNTIL GrTAGrLine.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+    <?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+      <Fields>
+        <Field Name="CurrReport_PAGENO">
+          <DataField>CurrReport_PAGENO</DataField>
+        </Field>
+        <Field Name="UPPERCASE_USERID_">
+          <DataField>UPPERCASE_USERID_</DataField>
+        </Field>
+        <Field Name="FORMAT_TODAY_0_4_">
+          <DataField>FORMAT_TODAY_0_4_</DataField>
+        </Field>
+        <Field Name="Employee_T__GETFILTERS">
+          <DataField>Employee_T__GETFILTERS</DataField>
+        </Field>
+        <Field Name="GtOrgFormBez">
+          <DataField>GtOrgFormBez</DataField>
+        </Field>
+        <Field Name="GcOrgFormNo">
+          <DataField>GcOrgFormNo</DataField>
+        </Field>
+        <Field Name="GtOrgForm">
+          <DataField>GtOrgForm</DataField>
+        </Field>
+        <Field Name="GtmTA_1_">
+          <DataField>GtmTA_1_</DataField>
+        </Field>
+        <Field Name="GtmTA_2_">
+          <DataField>GtmTA_2_</DataField>
+        </Field>
+        <Field Name="GtmTA_3_">
+          <DataField>GtmTA_3_</DataField>
+        </Field>
+        <Field Name="GtFDCTitle1">
+          <DataField>GtFDCTitle1</DataField>
+        </Field>
+        <Field Name="GtFDCTitle2">
+          <DataField>GtFDCTitle2</DataField>
+        </Field>
+        <Field Name="GtFDCTitle3">
+          <DataField>GtFDCTitle3</DataField>
+        </Field>
+        <Field Name="GtFDCTitle4">
+          <DataField>GtFDCTitle4</DataField>
+        </Field>
+        <Field Name="CurrReport_PAGENOCaption">
+          <DataField>CurrReport_PAGENOCaption</DataField>
+        </Field>
+        <Field Name="AuftragsauswertungCaption">
+          <DataField>AuftragsauswertungCaption</DataField>
+        </Field>
+        <Field Name="Objekt_5056328Caption">
+          <DataField>Objekt_5056328Caption</DataField>
+        </Field>
+        <Field Name="KommenCaption">
+          <DataField>KommenCaption</DataField>
+        </Field>
+        <Field Name="GehenCaption">
+          <DataField>GehenCaption</DataField>
+        </Field>
+        <Field Name="FehlgrundCaption">
+          <DataField>FehlgrundCaption</DataField>
+        </Field>
+        <Field Name="Personal_Nr_Caption">
+          <DataField>Personal_Nr_Caption</DataField>
+        </Field>
+        <Field Name="NameCaption">
+          <DataField>NameCaption</DataField>
+        </Field>
+        <Field Name="StempelungenCaption">
+          <DataField>StempelungenCaption</DataField>
+        </Field>
+        <Field Name="BuchungCaption">
+          <DataField>BuchungCaption</DataField>
+        </Field>
+        <Field Name="EingabeCaption">
+          <DataField>EingabeCaption</DataField>
+        </Field>
+        <Field Name="DatumCaption">
+          <DataField>DatumCaption</DataField>
+        </Field>
+        <Field Name="EingabeCaption_Control34">
+          <DataField>EingabeCaption_Control34</DataField>
+        </Field>
+        <Field Name="EingabeCaption_Control18">
+          <DataField>EingabeCaption_Control18</DataField>
+        </Field>
+        <Field Name="EingabeCaption_Control44">
+          <DataField>EingabeCaption_Control44</DataField>
+        </Field>
+        <Field Name="Employee_T_No_">
+          <DataField>Employee_T_No_</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T__Clocking_1_">
+          <DataField>Variable_Structure_Report_T__Clocking_1_</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T__Clocking_2_">
+          <DataField>Variable_Structure_Report_T__Clocking_2_</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T__Decimal_1_">
+          <DataField>Variable_Structure_Report_T__Decimal_1_</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T__Decimal_1_Format">
+          <DataField>Variable_Structure_Report_T__Decimal_1_Format</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T__Decimal_2_">
+          <DataField>Variable_Structure_Report_T__Decimal_2_</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T__Decimal_2_Format">
+          <DataField>Variable_Structure_Report_T__Decimal_2_Format</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T__Decimal_3_">
+          <DataField>Variable_Structure_Report_T__Decimal_3_</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T__Decimal_3_Format">
+          <DataField>Variable_Structure_Report_T__Decimal_3_Format</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T__Shorttext_1_">
+          <DataField>Variable_Structure_Report_T__Shorttext_1_</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T__Longtext_1_">
+          <DataField>Variable_Structure_Report_T__Longtext_1_</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T__Code_8_">
+          <DataField>Variable_Structure_Report_T__Code_8_</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T__Longtext_6_">
+          <DataField>Variable_Structure_Report_T__Longtext_6_</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T__Reference_1_">
+          <DataField>Variable_Structure_Report_T__Reference_1_</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T__Reference_2_">
+          <DataField>Variable_Structure_Report_T__Reference_2_</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T__Clocking_9_">
+          <DataField>Variable_Structure_Report_T__Clocking_9_</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T__Reference_9_">
+          <DataField>Variable_Structure_Report_T__Reference_9_</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T__Date_1_">
+          <DataField>Variable_Structure_Report_T__Date_1_</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T__Longtext_7_">
+          <DataField>Variable_Structure_Report_T__Longtext_7_</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T__Longtext_8_">
+          <DataField>Variable_Structure_Report_T__Longtext_8_</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T__Longtext_9_">
+          <DataField>Variable_Structure_Report_T__Longtext_9_</DataField>
+        </Field>
+        <Field Name="Variable_Structure_Report_T_Code_1">
+          <DataField>Variable_Structure_Report_T_Code_1</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Tablix Name="Table1">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>1.575cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.65cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>3.1746cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.90476cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.26984cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.31746cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.26984cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.31746cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.26984cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.31746cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.3cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.3cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.3cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.3cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.5cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.5cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.5cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.07937cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.07937cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.07937cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.07937cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.07937cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.07937cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.07937cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.07937cm</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.63492cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox26">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox26</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox27">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox27</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox28">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox28</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox29">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox29</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="StempelungenCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!StempelungenCaption.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>6</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="GtFDCTitle1">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!GtFDCTitle1.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="GtFDCTitle2">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!GtFDCTitle2.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="GtFDCTitle3">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!GtFDCTitle3.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="GtFDCTitle4">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!GtFDCTitle4.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox40">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox40</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox41">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox41</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox42">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox42</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox43">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox43</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox44">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox44</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox45">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox45</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox46">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox46</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox47">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox47</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox48">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox48</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox49">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox49</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox50">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox50</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.63492cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="DatumCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!DatumCaption.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <VerticalAlign>Middle</VerticalAlign>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Personal_Nr_Caption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!Personal_Nr_Caption.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <VerticalAlign>Middle</VerticalAlign>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="NameCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!NameCaption.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <VerticalAlign>Middle</VerticalAlign>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="FehlgrundCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!FehlgrundCaption.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <VerticalAlign>Middle</VerticalAlign>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="KommenCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!KommenCaption.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <VerticalAlign>Middle</VerticalAlign>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>2</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="GehenCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!GehenCaption.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <VerticalAlign>Middle</VerticalAlign>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>2</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="BuchungCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!BuchungCaption.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <VerticalAlign>Middle</VerticalAlign>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>2</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="EingabeCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!EingabeCaption.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <VerticalAlign>Middle</VerticalAlign>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="EingabeCaption_Control34">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!EingabeCaption_Control34.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <VerticalAlign>Middle</VerticalAlign>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="EingabeCaption_Control18">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!EingabeCaption_Control18.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <VerticalAlign>Middle</VerticalAlign>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="EingabeCaption_Control44">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!EingabeCaption_Control44.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <VerticalAlign>Middle</VerticalAlign>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="GtmTA_1_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!GtmTA_1_.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.5pt</PaddingLeft>
+                            <PaddingRight>0.5pt</PaddingRight>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="GtmTA_2_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!GtmTA_2_.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.5pt</PaddingLeft>
+                            <PaddingRight>0.5pt</PaddingRight>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="GtmTA_3_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=First(Fields!GtmTA_3_.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.5pt</PaddingLeft>
+                            <PaddingRight>0.5pt</PaddingRight>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox18">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox18</rd:DefaultName>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox19">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox19</rd:DefaultName>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox20">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox20</rd:DefaultName>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox21">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox21</rd:DefaultName>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox22">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox22</rd:DefaultName>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox23">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox23</rd:DefaultName>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox24">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox24</rd:DefaultName>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox25">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox25</rd:DefaultName>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Solid</Style>
+                            </BottomBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.31746cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox1">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox1</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox2">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox2</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox3">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox3</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox4">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox4</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox5">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox5</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox7">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox7</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox9">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox9</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox11">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox11</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox12">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox12</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox13">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox13</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox14">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox14</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox15">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox15</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox16">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox16</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox17">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox17</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox30">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox30</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox31">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox31</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox32">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox32</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox33">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox33</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox34">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox34</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox35">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox35</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox36">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox36</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox37">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox37</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox38">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox38</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox39">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox39</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox51">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox51</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.423cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Variable_Structure_Report_T__Date_1_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Variable_Structure_Report_T__Date_1_.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>d</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Variable_Structure_Report_T__Code_8_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Variable_Structure_Report_T__Code_8_.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Variable_Structure_Report_T__Longtext_1_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Variable_Structure_Report_T__Longtext_1_.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Variable_Structure_Report_T__Shorttext_1_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Variable_Structure_Report_T__Shorttext_1_.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Variable_Structure_Report_T__Clocking_1_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=iif(len(Fields!Variable_Structure_Report_T__Clocking_1_.Value) &gt; 0, (CDate(Fields!Variable_Structure_Report_T__Clocking_1_.Value).ToShortTimeString() &amp; " " &amp; Fields!Variable_Structure_Report_T__Reference_1_.Value),"")</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>t</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>2</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Variable_Structure_Report_T__Clocking_2_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=iif(len(Fields!Variable_Structure_Report_T__Clocking_2_.Value) &gt; 0, (CDate(Fields!Variable_Structure_Report_T__Clocking_2_.Value).ToShortTimeString() &amp; " " &amp; Fields!Variable_Structure_Report_T__Reference_2_.Value),"")</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>t</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>2</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Variable_Structure_Report_T__Clocking_9_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=iif(len(Fields!Variable_Structure_Report_T__Clocking_9_.Value) &gt; 0, (CDate(Fields!Variable_Structure_Report_T__Clocking_9_.Value).ToShortTimeString() &amp; " " &amp; Fields!Variable_Structure_Report_T__Reference_9_.Value),"")</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>t</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>2</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Variable_Structure_Report_T__Longtext_6_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Variable_Structure_Report_T__Longtext_6_.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.15cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Variable_Structure_Report_T__Longtext_7_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Variable_Structure_Report_T__Longtext_7_.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Variable_Structure_Report_T__Longtext_8_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Variable_Structure_Report_T__Longtext_8_.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Variable_Structure_Report_T__Longtext_9_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Variable_Structure_Report_T__Longtext_9_.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.15cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Variable_Structure_Report_T__Decimal_1_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Code.BlankZero(Fields!Variable_Structure_Report_T__Decimal_1_.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=Fields!Variable_Structure_Report_T__Decimal_1_Format.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.15cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Variable_Structure_Report_T__Decimal_2_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Code.BlankZero(Fields!Variable_Structure_Report_T__Decimal_2_.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=Fields!Variable_Structure_Report_T__Decimal_2_Format.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Variable_Structure_Report_T__Decimal_3_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Code.BlankZero(Fields!Variable_Structure_Report_T__Decimal_3_.Value)</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=Fields!Variable_Structure_Report_T__Decimal_3_Format.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="UPPERCASE_USERID_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!UPPERCASE_USERID_.Value</Value>
+                                  <Style>
+                                    <Color>#ff0000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Visibility>
+                            <Hidden>true</Hidden>
+                          </Visibility>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Employee_T__GETFILTERS">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Employee_T__GETFILTERS.Value</Value>
+                                  <Style>
+                                    <Color>#ff0000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Visibility>
+                            <Hidden>true</Hidden>
+                          </Visibility>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="GtOrgFormBez">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!GtOrgFormBez.Value</Value>
+                                  <Style>
+                                    <Color>#ff0000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Visibility>
+                            <Hidden>true</Hidden>
+                          </Visibility>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="GcOrgFormNo">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!GcOrgFormNo.Value</Value>
+                                  <Style>
+                                    <Color>#ff0000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Visibility>
+                            <Hidden>true</Hidden>
+                          </Visibility>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="GtOrgForm">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!GtOrgForm.Value</Value>
+                                  <Style>
+                                    <Color>#ff0000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Visibility>
+                            <Hidden>true</Hidden>
+                          </Visibility>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="CurrReport_PAGENOCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!CurrReport_PAGENOCaption.Value</Value>
+                                  <Style>
+                                    <Color>#ff0000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Visibility>
+                            <Hidden>true</Hidden>
+                          </Visibility>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="AuftragsauswertungCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!AuftragsauswertungCaption.Value</Value>
+                                  <Style>
+                                    <Color>#ff0000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Visibility>
+                            <Hidden>true</Hidden>
+                          </Visibility>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Objekt_5056328Caption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Objekt_5056328Caption.Value</Value>
+                                  <Style>
+                                    <Color>#ff0000</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Visibility>
+                            <Hidden>true</Hidden>
+                          </Visibility>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                  <RepeatOnNewPage>true</RepeatOnNewPage>
+                  <KeepTogether>true</KeepTogether>
+                </TablixMember>
+                <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                  <RepeatOnNewPage>true</RepeatOnNewPage>
+                  <KeepTogether>true</KeepTogether>
+                </TablixMember>
+                <TablixMember>
+                  <Group Name="Table1_Group1">
+                    <GroupExpressions>
+                      <GroupExpression>=Fields!GcOrgFormNo.Value</GroupExpression>
+                    </GroupExpressions>
+                    <PageBreak>
+                      <BreakLocation>Between</BreakLocation>
+                    </PageBreak>
+                  </Group>
+                  <TablixMembers>
+                    <TablixMember>
+                      <Group Name="Table1_Group">
+                        <GroupExpressions>
+                          <GroupExpression>=Fields!Employee_T_No_.Value</GroupExpression>
+                        </GroupExpressions>
+                      </Group>
+                      <TablixMembers>
+                        <TablixMember>
+                          <KeepWithGroup>After</KeepWithGroup>
+                          <KeepTogether>true</KeepTogether>
+                        </TablixMember>
+                        <TablixMember>
+                          <Group Name="Table1_Details_Group">
+                            <DataElementName>Detail</DataElementName>
+                          </Group>
+                          <TablixMembers>
+                            <TablixMember />
+                          </TablixMembers>
+                          <DataElementName>Detail_Collection</DataElementName>
+                          <DataElementOutput>Output</DataElementOutput>
+                          <KeepTogether>true</KeepTogether>
+                        </TablixMember>
+                      </TablixMembers>
+                    </TablixMember>
+                  </TablixMembers>
+                </TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>DataSet_Result</DataSetName>
+            <PageBreak>
+              <BreakLocation>End</BreakLocation>
+            </PageBreak>
+          </Tablix>
+        </ReportItems>
+        <Height>2.0103cm</Height>
+      </Body>
+      <Width>27.40122cm</Width>
+      <Page>
+        <PageHeader>
+          <Height>1.90476cm</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage>
+          <PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="PageNumberTextBox">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Globals!PageNumber</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.63492cm</Top>
+              <Left>26.03175cm</Left>
+              <Height>0.63492cm</Height>
+              <Width>0.63492cm</Width>
+              <ZIndex>9</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="ExecutionTimeTextBox">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Globals!ExecutionTime</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                        <Format>g</Format>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Left>23.49206cm</Left>
+              <Height>0.63492cm</Height>
+              <Width>3.15cm</Width>
+              <ZIndex>8</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="UPPERCASE_USERID_1">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=ReportItems!UPPERCASE_USERID_.Value</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Top>1.26984cm</Top>
+              <Left>19.36508cm</Left>
+              <Width>7.30159cm</Width>
+              <ZIndex>7</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="Employee_T__GETFILTERS1">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=ReportItems!Employee_T__GETFILTERS.Value</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.423cm</Top>
+              <Left>1.95cm</Left>
+              <Height>0.423cm</Height>
+              <Width>19.31984cm</Width>
+              <ZIndex>6</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="GtOrgFormBez1">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=ReportItems!GtOrgFormBez.Value</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Left</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.846cm</Top>
+              <Left>3.9cm</Left>
+              <Height>0.423cm</Height>
+              <Width>3.45cm</Width>
+              <ZIndex>5</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="GcOrgFormNo1">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=ReportItems!GcOrgFormNo.Value</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Left</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.846cm</Top>
+              <Left>2.25cm</Left>
+              <Height>0.423cm</Height>
+              <Width>1.5cm</Width>
+              <ZIndex>4</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="GtOrgForm1">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=ReportItems!GtOrgForm.Value</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Left</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.846cm</Top>
+              <Height>0.423cm</Height>
+              <Width>2.1cm</Width>
+              <ZIndex>3</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="CurrReport_PAGENOCaption1">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=ReportItems!CurrReport_PAGENOCaption.Value</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.63492cm</Top>
+              <Left>24.7619cm</Left>
+              <Height>0.63492cm</Height>
+              <Width>1.23493cm</Width>
+              <ZIndex>2</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="AuftragsauswertungCaption1">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=ReportItems!AuftragsauswertungCaption.Value</Value>
+                      <Style>
+                        <FontSize>8pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                </Paragraph>
+              </Paragraphs>
+              <Height>0.423cm</Height>
+              <Width>4.8cm</Width>
+              <ZIndex>1</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="Objekt_5056328Caption1">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=ReportItems!Objekt_5056328Caption.Value</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.423cm</Top>
+              <Height>0.423cm</Height>
+              <Width>1.95cm</Width>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+          </ReportItems>
+        </PageHeader>
+        <PageHeight>21cm</PageHeight>
+        <PageWidth>29.7cm</PageWidth>
+        <InteractiveHeight>19cm</InteractiveHeight>
+        <InteractiveWidth>27.7cm</InteractiveWidth>
+        <LeftMargin>1cm</LeftMargin>
+        <RightMargin>1cm</RightMargin>
+        <TopMargin>1cm</TopMargin>
+        <BottomMargin>1cm</BottomMargin>
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Invalid</rd:ReportUnitType>
+</Report>
+    END_OF_RDLDATA
+  }
+}
+

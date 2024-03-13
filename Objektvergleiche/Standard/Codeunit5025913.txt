@@ -1,0 +1,1027 @@
+OBJECT Codeunit 5025913 Job Evaluation Template Mgt
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.08.18;
+    Time=12:00:00;
+    Version List=PSA11.00.10;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            //start psa004.mr + psa010.mr
+            IF NOT ModLicMgt.IsLicensed('904670') AND NOT ModLicMgt.IsLicensed('904806') THEN
+              ERROR(C_PSA_LicErr);
+            //stop psa004.mr + psa010.mr
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      GLSetup@1119300016 : Record 98;
+      EvalBook@1015 : Record 5026238;
+      GlobJobEvalTemplLine@1016 : Record 5025987;
+      JobEvalCellValue@1017 : TEMPORARY Record 5025988;
+      ModLicMgt@5025850 : Codeunit 5048796;
+      OldJobEvalTemplLineFilters@5025854 : Text[250];
+      NormalFormatString@5025853 : Text[80];
+      OldJobEvalTemplLineName@5025852 : Code[10];
+      OldJobEvalTemplLineJob@5025851 : Code[20];
+      CallLevel@5025857 : Integer;
+      CallingJobEvalTemplLineID@5025856 : Integer;
+      StartDate@1020 : Date;
+      EndDate@1021 : Date;
+      FiscalStartDate@1022 : Date;
+      OldJobEvalTemplLinePeriod@5025855 : Date;
+      DivisionError@1023 : Boolean;
+      PeriodError@1034 : Boolean;
+      GLSetupRead@1033 : Boolean;
+      C_PSA001@1119300004 : TextConst 'DEU=Die Klammer an der Position %1 wurde falsch gesetzt.;ENU=The parenthesis at position %1 is misplaced.';
+      C_PSA002@1119300003 : TextConst 'DEU=Sie kînnen nicht zwei aufeinander folgende Operatoren haben. Der Fehler tritt an der Position %1 auf.;ENU=You cannot have two consecutive operators. The error occurred at position %1.';
+      C_PSA003@1119300002 : TextConst 'DEU=Es fehlt ein Operant nach der Position %1.;ENU=There is an operand missing after position %1.';
+      C_PSA004@1119300001 : TextConst 'DEU=Es gibt mehr linke als rechte Klammern.;ENU=There are more left parentheses than right parentheses.';
+      C_PSA005@1119300000 : TextConst 'DEU=Es gibt mehr rechte als linke Klammern.;ENU=There are more right parentheses than left parentheses.';
+      C_PSA006@1119300006 : TextConst 'DEU=STANDARD;ENU=DEFAULT';
+      C_PSA007@1119300005 : TextConst 'DEU=Standard Bewertungsbuch;ENU=Default Evaluation Book';
+      C_PSA008@1119300007 : TextConst 'DEU=Sie haben einen ungÅltigen Wert oder eine nicht existierende Rubrikennr. eingegeben.;ENU=You have entered an illegal value or a nonexistent row number.';
+      C_PSA009@1119300009 : TextConst 'DEU=Da die Verweise auf sich selbst zeigen, kann Microsoft Navision Attain die Formel nicht berechnen.;ENU=Because of circular references, Navision Attain cannot calculate a formula.';
+      C_PSA010@1119300008 : TextConst 'DEU=<Precision,;ENU=<Precision,';
+      C_PSA011@1119300010 : TextConst 'DEU=><Standard Format,0>;ENU=><Standard Format,0>';
+      C_PSA012@1119300012 : TextConst 'DEU=Der Fehler trat auf, als das Programm versuchte, Folgendes zu berechnen:\;ENU=The error occurred when the program tried to calculate:\';
+      C_PSA013@1119300011 : TextConst 'DEU="Projektbewertungsvorlagenzeile: Rubrikennr. = %1, Zeilennr. = %2, ZusammenzÑhlung = %3";ENU="Job Evaluation Template Line: Row No. = %1, Line No. = %2, Totaling = %3"';
+      C_PSA_LicErr@5025858 : TextConst 'DEU=Das Freischaltmodul "Erweiterte Projektbewertung" wurde nicht aktiviert.;ENU=The module extended Job Evaluation has not been activated.';
+
+    PROCEDURE OpenSchedule@1(VAR CurrEvalBook@1000 : Code[10];VAR EvalTemplate@1001 : Record 5025985);
+    BEGIN
+      CheckTemplateName(CurrEvalBook);
+      EvalTemplate.FILTERGROUP(2);
+      EvalTemplate.SETRANGE("Evaluation Book Code",CurrEvalBook);
+      EvalTemplate.FILTERGROUP(0);
+    END;
+
+    PROCEDURE CheckTemplateName@2(VAR CurrEvalBook@1000 : Code[10]);
+    VAR
+      EvalBook@1001 : Record 5026238;
+    BEGIN
+      IF NOT EvalBook.GET(CurrEvalBook) THEN BEGIN
+        IF NOT EvalBook.FINDFIRST THEN BEGIN
+          EvalBook.INIT;
+          EvalBook.Code := C_PSA006;
+          EvalBook.Description := C_PSA007;
+          EvalBook.INSERT;
+          COMMIT;
+        END;
+        CurrEvalBook := EvalBook.Code;
+      END;
+    END;
+
+    PROCEDURE CheckName@3(CurrEvalBook@1000 : Code[10]);
+    VAR
+      EvalBook@1001 : Record 5026238;
+    BEGIN
+      EvalBook.GET(CurrEvalBook);
+    END;
+
+    PROCEDURE SetName@4(CurrEvalBook@1000 : Code[10];VAR EvalTemplate@1001 : Record 5025985);
+    BEGIN
+      EvalTemplate.FILTERGROUP(2);
+      EvalTemplate.SETRANGE("Evaluation Book Code",CurrEvalBook);
+      EvalTemplate.FILTERGROUP(0);
+      IF EvalTemplate.FINDFIRST THEN;
+    END;
+
+    PROCEDURE LookupName@5(CurrEvalBook@1000 : Code[10];VAR EntrdEvalBook@1001 : Text[10]) : Boolean;
+    VAR
+      EvalBook@1002 : Record 5026238;
+    BEGIN
+      EvalBook.Code := CurrEvalBook;
+      IF PAGE.RUNMODAL(0,EvalBook) <> ACTION::LookupOK THEN BEGIN
+        EXIT(FALSE);
+      END;
+
+      EntrdEvalBook := EvalBook.Code;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE FindFiscalYear@10(BalanceDate@1000 : Date) : Date;
+    VAR
+      AccountingPeriod@1001 : Record 50;
+    BEGIN
+      AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
+      AccountingPeriod.SETRANGE("Starting Date",0D,BalanceDate);
+      IF AccountingPeriod.FINDLAST THEN BEGIN
+        EXIT(AccountingPeriod."Starting Date");
+      END;
+      AccountingPeriod.RESET;
+      AccountingPeriod.FINDFIRST;
+      EXIT(AccountingPeriod."Starting Date");
+    END;
+
+    LOCAL PROCEDURE FindEndOfFiscalYear@27(BalanceDate@1000 : Date) : Date;
+    VAR
+      AccountingPeriod@1001 : Record 50;
+    BEGIN
+      AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
+      AccountingPeriod.SETFILTER("Starting Date",'>%1',FindFiscalYear(BalanceDate));
+      IF AccountingPeriod.FINDFIRST THEN BEGIN
+        EXIT((CALCDATE('<-1D>',AccountingPeriod."Starting Date")));
+      END;
+      EXIT((31129999D));
+    END;
+
+    LOCAL PROCEDURE AccPeriodStartEnd@26(Formula@1002 : Code[20];Date@1000 : Date;VAR StartDate@1013 : Date;VAR EndDate@1014 : Date);
+    VAR
+      AccountingPeriod@1001 : Record 50;
+      AccountingPeriodFY@1007 : Record 50;
+      Steps@1005 : Integer;
+      Type@1004 : ' ,Period,Fiscal year,Fiscal Halfyear,Fiscal Quarter';
+      CurrentPeriodNo@1003 : Integer;
+      RangeFromType@1012 : 'Int,CP,LP';
+      RangeToType@1011 : 'Int,CP,LP';
+      RangeFromInt@1010 : Integer;
+      RangeToInt@1009 : Integer;
+    BEGIN
+      IF Formula = '' THEN BEGIN
+        EXIT;
+      END;
+
+      // Find current period
+      AccountingPeriod.SETFILTER("Starting Date",'<=%1',Date);
+      IF NOT AccountingPeriod.FINDLAST THEN BEGIN
+        AccountingPeriod.RESET;
+        IF Steps < 0 THEN BEGIN
+          AccountingPeriod.FINDFIRST
+        END ELSE BEGIN
+          AccountingPeriod.FINDLAST
+        END;
+      END;
+      AccountingPeriod.RESET;
+
+      CASE Type OF
+        Type::Period:
+          BEGIN
+            IF AccountingPeriod.NEXT(Steps) <> Steps THEN BEGIN
+              PeriodError := TRUE;
+            END;
+            StartDate := AccountingPeriod."Starting Date";
+            EndDate := AccPeriodEndDate(StartDate);
+          END;
+        Type::"Fiscal year":
+          BEGIN
+            AccountingPeriodFY := AccountingPeriod;
+            WHILE NOT AccountingPeriodFY."New Fiscal Year" DO
+              IF AccountingPeriodFY.FIND('<') THEN BEGIN
+                CurrentPeriodNo += 1
+              END ELSE BEGIN
+                AccountingPeriodFY."New Fiscal Year" := TRUE;
+              END;
+            AccountingPeriodFY.SETRANGE("New Fiscal Year",TRUE);
+            AccountingPeriodFY.NEXT(Steps);
+
+            AccPeriodStartOrEnd(AccountingPeriodFY,CurrentPeriodNo,RangeFromType,RangeFromInt,FALSE,StartDate);
+            AccPeriodStartOrEnd(AccountingPeriodFY,CurrentPeriodNo,RangeToType,RangeToInt,TRUE,EndDate);
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE AccPeriodEndDate@29(StartDate@1000 : Date) : Date;
+    VAR
+      AccountingPeriod@1001 : Record 50;
+    BEGIN
+      AccountingPeriod."Starting Date" := StartDate;
+      IF AccountingPeriod.FIND('>') THEN BEGIN
+        EXIT(AccountingPeriod."Starting Date" - 1);
+      END;
+      EXIT(31129999D);
+    END;
+
+    LOCAL PROCEDURE AccPeriodGetPeriod@35(VAR AccountingPeriod@1001 : Record 50;AccPeriodNo@1000 : Integer) : Date;
+    BEGIN
+      CASE TRUE OF
+        AccPeriodNo > 0:
+          BEGIN
+            AccountingPeriod.NEXT(AccPeriodNo);
+            EXIT;
+          END;
+        AccPeriodNo = 0:
+          EXIT;
+        AccPeriodNo < 0:
+          BEGIN
+            AccountingPeriod.SETRANGE("New Fiscal Year",TRUE);
+            IF NOT AccountingPeriod.FIND('>') THEN BEGIN
+              AccountingPeriod.RESET;
+              AccountingPeriod.FINDLAST;
+              EXIT;
+            END;
+            AccountingPeriod.RESET;
+            AccountingPeriod.FIND('<');
+            EXIT;
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE AccPeriodStartOrEnd@30(AccountingPeriod@1000 : Record 50;CurrentPeriodNo@1007 : Integer;RangeType@1006 : 'Int,CP,LP';RangeInt@1009 : Integer;EndDate@1003 : Boolean;VAR Date@1002 : Date);
+    BEGIN
+      CASE RangeType OF
+        RangeType::CP:
+          AccPeriodGetPeriod(AccountingPeriod,CurrentPeriodNo);
+        RangeType::LP:
+          AccPeriodGetPeriod(AccountingPeriod,-1);
+        RangeType::Int:
+          AccPeriodGetPeriod(AccountingPeriod,RangeInt - 1);
+      END;
+      IF EndDate THEN BEGIN
+        Date := AccPeriodEndDate(AccountingPeriod."Starting Date")
+      END ELSE BEGIN
+        Date := AccountingPeriod."Starting Date";
+      END;
+    END;
+
+    PROCEDURE CalcCell@8(VAR JobEvalTemplLine@1000 : Record 5025987) : Decimal;
+    VAR
+      Result@1003 : Decimal;
+      TempDate@1001 : Date;
+      StartDateFilter@1002 : Date;
+      EndDateFilter@1004 : Date;
+    BEGIN
+      StartDateFilter := 0D;
+      EndDateFilter := 31129999D;
+      JobEvalTemplLine.SETFILTER("Date Filter",'%1..%2',StartDateFilter,EndDateFilter);
+
+      CASE JobEvalTemplLine."Calculation Date Filter" OF
+        JobEvalTemplLine."Calculation Date Filter"::"Previous Year":
+          BEGIN
+            StartDateFilter := 0D;
+            EndDateFilter := CALCDATE('<-1D>',FindFiscalYear(JobEvalTemplLine."Posting Period"));
+            JobEvalTemplLine.SETFILTER("Date Filter",'%1..%2',StartDateFilter,EndDateFilter);
+          END;
+        JobEvalTemplLine."Calculation Date Filter"::"Year to Date":
+          BEGIN
+            StartDateFilter := FindFiscalYear(JobEvalTemplLine."Posting Period");
+            EndDateFilter := CALCDATE('<+1M-1D>',JobEvalTemplLine."Posting Period");
+            JobEvalTemplLine.SETFILTER("Date Filter",'%1..%2',StartDateFilter,EndDateFilter);
+          END;
+        JobEvalTemplLine."Calculation Date Filter"::"act. Period":
+          BEGIN
+            StartDateFilter := JobEvalTemplLine."Posting Period";
+            EndDateFilter := CALCDATE('<+CM>',StartDateFilter);
+            JobEvalTemplLine.SETFILTER("Date Filter",'%1..%2',StartDateFilter,EndDateFilter);
+          END;
+        JobEvalTemplLine."Calculation Date Filter"::"Balance to Date":
+          BEGIN
+            StartDateFilter := 0D;
+            EndDateFilter := CALCDATE('<+1M-1D>',JobEvalTemplLine."Posting Period");
+            JobEvalTemplLine.SETFILTER("Date Filter",'%1..%2',StartDateFilter,EndDateFilter);
+          END;
+      END;
+
+      GlobJobEvalTemplLine.COPYFILTERS(JobEvalTemplLine);
+      IF GlobJobEvalTemplLine.GETFILTER("Date Filter") <> '' THEN BEGIN
+        StartDate := GlobJobEvalTemplLine.GETRANGEMIN("Date Filter");
+        TempDate := GlobJobEvalTemplLine.GETRANGEMAX("Date Filter");
+        IF EndDate <> TempDate THEN BEGIN
+          EndDate := GlobJobEvalTemplLine.GETRANGEMAX("Date Filter");
+          FiscalStartDate := FindFiscalYear(EndDate);
+        END;
+      END;
+      DivisionError := FALSE;
+      PeriodError := FALSE;
+      CallLevel := 0;
+      CallingJobEvalTemplLineID := JobEvalTemplLine."Line No.";
+
+      IF (OldJobEvalTemplLineFilters <> JobEvalTemplLine.GETFILTERS) OR
+         (OldJobEvalTemplLineJob <> JobEvalTemplLine."Job No.") OR
+         (OldJobEvalTemplLineName <> JobEvalTemplLine."Evaluation Book Code") OR
+         (OldJobEvalTemplLinePeriod <> JobEvalTemplLine."Posting Period")
+      THEN BEGIN
+        JobEvalCellValue.RESET;
+        JobEvalCellValue.DELETEALL;
+        OldJobEvalTemplLineFilters := JobEvalTemplLine.GETFILTERS;
+        OldJobEvalTemplLineJob := JobEvalTemplLine."Job No.";
+        OldJobEvalTemplLineName := JobEvalTemplLine."Evaluation Book Code";
+        OldJobEvalTemplLinePeriod := JobEvalTemplLine."Posting Period";
+      END;
+
+      Result := CalcCellValue(JobEvalTemplLine);
+      IF JobEvalTemplLine."Show Opposite Sign" THEN BEGIN
+        Result := -Result;
+      END;
+
+      EXIT(Result);
+    END;
+
+    LOCAL PROCEDURE CalcCellValue@6(JobEvalTemplLine@1000 : Record 5025987) : Decimal;
+    VAR
+      Result@1003 : Decimal;
+      GLAcc@1004 : Record 15;
+      JobAcc@1007 : Record 5025869;
+      Arg1@1001 : Decimal;
+      Arg2@1002 : Decimal;
+      Arg3@1005 : Decimal;
+      Arg4@1006 : Decimal;
+    BEGIN
+      Result := JobEvalTemplLine."Input Amount";
+      IF JobEvalCellValue.GET(JobEvalTemplLine."Line No.") THEN BEGIN
+        Result := JobEvalCellValue.Value;
+        DivisionError := DivisionError OR JobEvalCellValue."Error Flag";
+        PeriodError := PeriodError OR JobEvalCellValue."Period Error";
+      END ELSE BEGIN
+        IF JobEvalTemplLine."Totaling Type" = JobEvalTemplLine."Totaling Type"::Formula THEN BEGIN
+          Result :=
+            EvaluateExpression(
+              TRUE,JobEvalTemplLine.Totaling,JobEvalTemplLine)
+        END ELSE BEGIN
+          IF JobEvalTemplLine."Calculate from System" THEN BEGIN
+            IF (JobEvalTemplLine."Input Amount" = 0) THEN BEGIN
+              JobEvalTemplLine.COPYFILTERS(GlobJobEvalTemplLine);
+              IF JobEvalTemplLine."Source Table" = JobEvalTemplLine."Source Table"::"G/L Entry" THEN BEGIN
+                SetGLAccRowFilters(GLAcc,JobEvalTemplLine);
+                IF (JobEvalTemplLine."Totaling Type" = JobEvalTemplLine."Totaling Type"::Account) AND
+                   (STRLEN(JobEvalTemplLine.Totaling) <= MAXSTRLEN(JobEvalTemplLine.Totaling)) AND
+                   (STRPOS(JobEvalTemplLine.Totaling,'*') = 0)
+                THEN BEGIN
+                  GLAcc."Account Type" := GLAcc."Account Type"::Total;
+                  GLAcc.Totaling := JobEvalTemplLine.Totaling;
+                  Result := Result + CalcGLAcc(GLAcc,JobEvalTemplLine);
+                END;
+              END;
+              IF (JobEvalTemplLine."Source Table" = JobEvalTemplLine."Source Table"::"Job Entry") OR
+                 (JobEvalTemplLine."Source Table" = JobEvalTemplLine."Source Table"::"Job Account Entry")
+              THEN BEGIN
+                SetJobAccRowFilters(JobAcc,JobEvalTemplLine);
+                IF (JobEvalTemplLine."Totaling Type" = JobEvalTemplLine."Totaling Type"::Account) AND
+                   (STRLEN(JobEvalTemplLine.Totaling) <= MAXSTRLEN(JobEvalTemplLine.Totaling)) AND
+                   (STRPOS(JobEvalTemplLine.Totaling,'*') = 0)
+                THEN BEGIN
+                  JobAcc."Account Type" := JobAcc."Account Type"::Total;
+                  JobAcc.Totaling := JobEvalTemplLine.Totaling;
+                  IF (JobEvalTemplLine."Source Table" = JobEvalTemplLine."Source Table"::"Job Entry") THEN BEGIN
+                    Result := Result + CalcJob(JobAcc,JobEvalTemplLine)
+                  END ELSE BEGIN
+                    Result := Result + CalcJobAcc(JobAcc,JobEvalTemplLine)
+                  END;
+                END;
+              END;
+              IF (JobEvalTemplLine."Source Table" = JobEvalTemplLine."Source Table"::Advances) OR
+                 (JobEvalTemplLine."Source Table" = JobEvalTemplLine."Source Table"::AdvanceInvoice)
+              THEN BEGIN
+                Result := Result + CalcAdvance(JobEvalTemplLine);
+              END;
+              IF JobEvalTemplLine."Source Table" = JobEvalTemplLine."Source Table"::"Evaluation Entry" THEN BEGIN
+                IF (JobEvalTemplLine."Totaling Type" = JobEvalTemplLine."Totaling Type"::Account) AND
+                   (STRLEN(JobEvalTemplLine.Totaling) <= MAXSTRLEN(JobEvalTemplLine.Totaling)) AND
+                   (STRPOS(JobEvalTemplLine.Totaling,'*') = 0)
+                THEN BEGIN
+                  Result := Result + CalcEvaluationAmount(JobEvalTemplLine);
+                END;
+              END;
+              IF JobEvalTemplLine."Source Table" = JobEvalTemplLine."Source Table"::"Order Amount" THEN BEGIN
+                Result := Result + CalcOrderAmount(JobEvalTemplLine);
+              END;
+              IF JobEvalTemplLine."Source Table" = JobEvalTemplLine."Source Table"::"Remaining Cost" THEN BEGIN
+                Result := Result + CalcRemainingCostAmount(JobEvalTemplLine);
+              END;
+              IF JobEvalTemplLine."Source Table" = JobEvalTemplLine."Source Table"::Progress THEN BEGIN
+                Result := Result + CalcPOCAmount(JobEvalTemplLine);
+              END;
+              IF JobEvalTemplLine."Source Table" = JobEvalTemplLine."Source Table"::"Evaluation Template" THEN BEGIN
+                Result := Result + CalcEvalTempl(JobEvalTemplLine);
+              END;
+            END;
+          END;
+        END;
+
+        IF JobEvalTemplLine."Totaling Type" = JobEvalTemplLine."Totaling Type"::"If" THEN BEGIN
+          Arg1 := EvaluateExpression(TRUE,JobEvalTemplLine."Argument 1",JobEvalTemplLine);
+          Arg2 := EvaluateExpression(TRUE,JobEvalTemplLine."Argument 2",JobEvalTemplLine);
+          Arg3 := EvaluateExpression(TRUE,JobEvalTemplLine."Argument 3",JobEvalTemplLine);
+          Arg4 := EvaluateExpression(TRUE,JobEvalTemplLine."Argument 4",JobEvalTemplLine);
+          IF JobEvalTemplLine.Condition = JobEvalTemplLine.Condition::"<" THEN BEGIN
+            IF Arg1 < Arg2 THEN BEGIN
+              Result := Arg3
+            END ELSE BEGIN
+              Result := Arg4;
+            END;
+          END;
+          IF JobEvalTemplLine.Condition = JobEvalTemplLine.Condition::">" THEN BEGIN
+            IF Arg1 > Arg2 THEN BEGIN
+              Result := Arg3
+            END ELSE BEGIN
+              Result := Arg4;
+            END;
+          END;
+          IF JobEvalTemplLine.Condition = JobEvalTemplLine.Condition::"=" THEN BEGIN
+            IF Arg1 = Arg2 THEN BEGIN
+              Result := Arg3
+            END ELSE BEGIN
+              Result := Arg4;
+            END;
+          END;
+          IF JobEvalTemplLine.Condition = JobEvalTemplLine.Condition::"<=" THEN
+            IF Arg1 <= Arg2 THEN BEGIN
+              Result := Arg3
+            END ELSE BEGIN
+              Result := Arg4;
+            END;
+          IF JobEvalTemplLine.Condition = JobEvalTemplLine.Condition::">=" THEN BEGIN
+            IF Arg1 >= Arg2 THEN BEGIN
+              Result := Arg3
+            END ELSE BEGIN
+              Result := Arg4;
+            END;
+          END;
+        END;
+        JobEvalCellValue."Row No." := JobEvalTemplLine."Line No.";
+        JobEvalCellValue.Value := Result;
+        JobEvalCellValue."Error Flag" := DivisionError;
+        JobEvalCellValue."Period Error" := PeriodError;
+        JobEvalCellValue.INSERT;
+      END;
+
+      //start psa02.mr
+      Result := ROUND(Result,GLSetup."Amount Rounding Precision");
+      //stop psa02.mr
+      EXIT(Result);
+    END;
+
+    LOCAL PROCEDURE CalcGLAcc@7(VAR GLAcc@1001 : Record 15;VAR JobEvalTemplLine@1002 : Record 5025987) ColValue@1000 : Decimal;
+    VAR
+      GLEntryLoc@1005 : Record 17;
+    BEGIN
+      ColValue := 0;
+      IF EvalBook.Code <> JobEvalTemplLine."Evaluation Book Code" THEN
+        EvalBook.GET(JobEvalTemplLine."Evaluation Book Code");
+      WITH GLEntryLoc DO BEGIN
+        // START PSA008.stw
+        SETCURRENTKEY("G/L Account No.","Job No.","Posting Date");
+        // SETCURRENTKEY(
+        // "G/L Account No.","Global Dimension 1 Code","Global Dimension 2 Code","Job No.","Posting Date");
+        IF GLAcc.Totaling = '' THEN BEGIN
+          SETRANGE("G/L Account No.",GLAcc."No.")
+        END ELSE BEGIN
+          SETFILTER("G/L Account No.",GLAcc.Totaling);
+        END;
+        JobEvalTemplLine.COPYFILTER("Date Filter","Posting Date");
+        FILTERGROUP(2);
+        SETFILTER("Job No.",JobEvalTemplLine."Job No.");
+        FILTERGROUP(0);
+        CALCSUMS(Amount);
+        ColValue := Amount;
+      END;
+      EXIT(ColValue);
+    END;
+
+    PROCEDURE SetGLAccRowFilters@17(VAR GLAcc@1000 : Record 15;VAR JobEvalTemplLine2@1001 : Record 5025987);
+    BEGIN
+      WITH JobEvalTemplLine2 DO BEGIN
+        CASE "Totaling Type" OF
+          "Totaling Type"::Account:
+          BEGIN
+            GLAcc.SETFILTER("No.",Totaling);
+            GLAcc.SETRANGE("Account Type",GLAcc."Account Type"::Posting);
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE EvaluateExpression@9(IsAccSchedLineExpression@1000 : Boolean;Expression@1001 : Text[80];JobEvalTemplLine@1002 : Record 5025987) : Decimal;
+    VAR
+      Result@1005 : Decimal;
+      Parantheses@1006 : Integer;
+      Operator@1007 : Char;
+      LeftOperand@1008 : Text[80];
+      RightOperand@1009 : Text[80];
+      LeftResult@1010 : Decimal;
+      RightResult@1011 : Decimal;
+      i@1012 : Integer;
+      IsExpression@1013 : Boolean;
+      IsFilter@1014 : Boolean;
+      Operators@1015 : Text[8];
+      OperatorNo@1016 : Integer;
+      JobEvalTemplLineID@1017 : Integer;
+    BEGIN
+      Result := 0;
+
+      CallLevel := CallLevel + 1;
+      IF CallLevel > 25 THEN BEGIN
+        ShowError(C_PSA009,JobEvalTemplLine);
+      END;
+
+      Expression := DELCHR(Expression,'<>',' ');
+      IF STRLEN(Expression) > 0 THEN BEGIN
+        Parantheses := 0;
+        IsExpression := FALSE;
+        Operators := '+-*/^';
+        OperatorNo := 1;
+        REPEAT
+          i := STRLEN(Expression);
+          REPEAT
+            IF Expression[i] = '(' THEN BEGIN
+              Parantheses := Parantheses + 1
+            END ELSE BEGIN
+              IF Expression[i] = ')' THEN BEGIN
+                Parantheses := Parantheses - 1;
+              END;
+            END;
+            IF (Parantheses = 0) AND (Expression[i] = Operators[OperatorNo]) THEN BEGIN
+              IsExpression := TRUE
+            END ELSE BEGIN
+              i := i - 1;
+            END;
+          UNTIL IsExpression OR (i <= 0);
+          IF NOT IsExpression THEN BEGIN
+            OperatorNo := OperatorNo + 1;
+          END;
+        UNTIL (OperatorNo > STRLEN(Operators)) OR IsExpression;
+        IF IsExpression THEN BEGIN
+          IF i > 1 THEN BEGIN
+            LeftOperand := COPYSTR(Expression,1,i - 1)
+          END ELSE BEGIN
+            LeftOperand := '';
+          END;
+
+          IF i < STRLEN(Expression) THEN BEGIN
+            RightOperand := COPYSTR(Expression,i + 1)
+          END ELSE BEGIN
+            RightOperand := '';
+          END;
+
+          Operator := Expression[i];
+          LeftResult :=
+            EvaluateExpression(
+              IsAccSchedLineExpression,LeftOperand,JobEvalTemplLine);
+          RightResult :=
+            EvaluateExpression(
+              IsAccSchedLineExpression,RightOperand,JobEvalTemplLine);
+          CASE Operator OF
+            '^':
+              Result := POWER(LeftResult,RightResult);
+            '*':
+              Result := LeftResult * RightResult;
+            '/':
+              IF RightResult = 0 THEN BEGIN
+                Result := 0;
+                DivisionError := TRUE;
+              END ELSE BEGIN
+                Result := LeftResult / RightResult;
+              END;
+            '+':
+              Result := LeftResult + RightResult;
+            '-':
+              Result := LeftResult - RightResult;
+          END;
+        END ELSE BEGIN
+          IF (Expression[1] = '(') AND (Expression[STRLEN(Expression)] = ')') THEN BEGIN
+            Result :=
+              EvaluateExpression(
+                IsAccSchedLineExpression,COPYSTR(Expression,2,STRLEN(Expression) - 2),
+                JobEvalTemplLine)
+          END ELSE BEGIN
+            IsFilter :=
+               (STRPOS(Expression,'..') +
+                STRPOS(Expression,'|') +
+                STRPOS(Expression,'<') +
+                STRPOS(Expression,'>') +
+                STRPOS(Expression,'&') +
+                STRPOS(Expression,'=') > 0);
+            IF (STRLEN(Expression) > 10) AND (NOT IsFilter) THEN BEGIN
+              EVALUATE(Result,Expression)
+            END ELSE BEGIN
+              IF IsAccSchedLineExpression THEN BEGIN
+                JobEvalTemplLine.SETRANGE("Job No.",JobEvalTemplLine."Job No.");
+                JobEvalTemplLine.SETRANGE("Evaluation Book Code",JobEvalTemplLine."Evaluation Book Code");
+                JobEvalTemplLine.SETRANGE("Posting Period",JobEvalTemplLine."Posting Period");
+                JobEvalTemplLine.SETFILTER("Row No.",Expression);
+                JobEvalTemplLineID := JobEvalTemplLine."Line No.";
+                IF JobEvalTemplLine.FINDSET THEN BEGIN
+                  REPEAT
+                    IF JobEvalTemplLine."Line No." <> JobEvalTemplLineID THEN BEGIN
+                      Result := Result + CalcCell(JobEvalTemplLine);
+                    END;
+                  UNTIL JobEvalTemplLine.NEXT = 0
+                END ELSE BEGIN
+                  IF IsFilter OR (NOT EVALUATE(Result,Expression)) THEN BEGIN
+                    ShowError(C_PSA008,JobEvalTemplLine);
+                  END;
+                END;
+              END;
+            END;
+          END;
+        END;
+      END;
+      CallLevel := CallLevel - 1;
+      EXIT(Result);
+    END;
+
+    PROCEDURE FormatCellAsText@24(Value@1001 : Decimal) : Text[30];
+    VAR
+      ValueAsText@1003 : Text[30];
+    BEGIN
+      IF NormalFormatString = '' THEN BEGIN
+        IF NOT GLSetupRead THEN BEGIN
+          GLSetup.GET;
+          GLSetupRead := TRUE;
+        END;
+        NormalFormatString := C_PSA010 + GLSetup."Amount Decimal Places" + C_PSA011;
+      END;
+      EXIT(ValueAsText);
+    END;
+
+    PROCEDURE GetDivisionError@18() : Boolean;
+    BEGIN
+      EXIT(DivisionError);
+    END;
+
+    PROCEDURE GetPeriodError@31() : Boolean;
+    BEGIN
+      EXIT(PeriodError);
+    END;
+
+    PROCEDURE ShowError@19(MessageLine@1000 : Text[100];VAR JobEvalTemplLine@1001 : Record 5025987);
+    BEGIN
+      JobEvalTemplLine.SETRANGE("Job No.",JobEvalTemplLine."Job No.");
+      JobEvalTemplLine.SETRANGE("Evaluation Book Code",JobEvalTemplLine."Evaluation Book Code");
+      JobEvalTemplLine.SETRANGE("Posting Period",JobEvalTemplLine."Posting Period");
+      JobEvalTemplLine.SETRANGE("Line No.",CallingJobEvalTemplLineID);
+      IF JobEvalTemplLine.FINDFIRST THEN;
+      ERROR(
+        MessageLine +'\\' +
+        C_PSA012 +
+        C_PSA013,
+        JobEvalTemplLine."Row No.",JobEvalTemplLine."Line No.",JobEvalTemplLine.Totaling);
+    END;
+
+    PROCEDURE SetEvalBookName@22(VAR NewEvalBook@1000 : Record 5026238);
+    BEGIN
+      EvalBook := NewEvalBook;
+    END;
+
+    PROCEDURE GetPrevValues@11(JobEvalTemplLine@1000 : Record 5025987) : Decimal;
+    VAR
+      PostedJobEvalTemplLine@1001 : Record 5025990;
+    BEGIN
+      PostedJobEvalTemplLine.SETCURRENTKEY("Job No.","Evaluation Book Code","Posting Period","Row No.");
+      PostedJobEvalTemplLine.SETRANGE("Job No.",JobEvalTemplLine."Job No.");
+      PostedJobEvalTemplLine.SETRANGE("Evaluation Book Code",JobEvalTemplLine."Evaluation Book Code");
+      PostedJobEvalTemplLine.SETFILTER("Posting Period",'<%1',JobEvalTemplLine."Posting Period");
+      PostedJobEvalTemplLine.SETRANGE("Row No.",JobEvalTemplLine."Row No.");
+      PostedJobEvalTemplLine.CALCSUMS("Amount to Post");
+      EXIT(PostedJobEvalTemplLine."Amount to Post");
+    END;
+
+    LOCAL PROCEDURE CalcJob@13(VAR JobAcc@1001 : Record 5025869;VAR JobEvalTemplLine@1002 : Record 5025987) ColValue@1000 : Decimal;
+    VAR
+      JobLedgerEntry@1005 : Record 169;
+    BEGIN
+      ColValue := 0;
+      IF EvalBook.Code <> JobEvalTemplLine."Evaluation Book Code" THEN
+        EvalBook.GET(JobEvalTemplLine."Evaluation Book Code");
+      WITH JobLedgerEntry DO BEGIN
+        SETCURRENTKEY(
+          "Job No.","Entry Type","Job Account No.",Type,"Posting Date");
+        FILTERGROUP(2);
+        SETFILTER("Job No.",JobEvalTemplLine."Job No.");
+        FILTERGROUP(0);
+        IF JobEvalTemplLine.Costline THEN
+          SETRANGE("Entry Type","Entry Type"::Usage)
+        ELSE
+          SETRANGE("Entry Type","Entry Type"::Sale);
+        IF JobAcc.Totaling = '' THEN
+          SETRANGE("Job Account No.",JobAcc."No.")
+        ELSE
+          SETFILTER("Job Account No.",JobAcc.Totaling);
+        SETRANGE(JobLedgerEntry."Posting Date",StartDate,EndDate);
+        // start psa005.mr
+        IF JobEvalTemplLine.Costline THEN BEGIN
+          CASE EvalBook."Activation Method" OF
+            EvalBook."Activation Method"::Costs: BEGIN
+              CALCSUMS("Total Cost (LCY)");
+              ColValue := "Total Cost (LCY)";
+            END;
+            // Start psa006.sk
+            EvalBook."Activation Method"::Prices: BEGIN
+              CALCSUMS("Total Price (LCY)");
+              ColValue := "Total Price (LCY)";
+            END;
+            // Stop psa006.sk
+            EvalBook."Activation Method"::"HGB-Costs": BEGIN
+              CALCSUMS("HGB Total Cost (LCY)");
+              ColValue := "HGB Total Cost (LCY)";
+            END ELSE BEGIN
+              CALCSUMS("Total Cost (LCY)");
+              ColValue := "Total Cost (LCY)";
+            END;
+          END;
+          IF JobEvalTemplLine."Use Unit Costs" THEN BEGIN
+            CALCSUMS("Total Cost (LCY)");
+            ColValue := "Total Cost (LCY)";
+          END;
+        END;
+        IF NOT JobEvalTemplLine.Costline THEN BEGIN
+          CALCSUMS("Total Price (LCY)");
+          ColValue := -"Total Price (LCY)";
+        END;
+        // stop psa005.mr
+      END;
+      EXIT(ColValue);
+    END;
+
+    PROCEDURE SetJobAccRowFilters@14(VAR JobAcc@1000 : Record 5025869;VAR JobEvalTemplLine2@1001 : Record 5025987);
+    BEGIN
+      WITH JobEvalTemplLine2 DO BEGIN
+        CASE "Totaling Type" OF
+          "Totaling Type"::Account:
+          BEGIN
+            JobAcc.SETFILTER("No.",Totaling);
+            JobAcc.SETRANGE("Account Type",JobAcc."Account Type"::Posting);
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcJobAcc@15(VAR JobAcc@1001 : Record 5025869;VAR JobEvalTemplLine@1002 : Record 5025987) ColValue@1000 : Decimal;
+    VAR
+      JobAccEntry@1005 : Record 5026272;
+    BEGIN
+      ColValue := 0;
+      IF EvalBook.Code <> JobEvalTemplLine."Evaluation Book Code" THEN
+        EvalBook.GET(JobEvalTemplLine."Evaluation Book Code");
+      WITH JobAccEntry DO BEGIN
+        SETCURRENTKEY(
+          Active,"Job Status","Job Account No.","Sales Job Account No.","Job No.","Job Budget Name",
+          "Global Dimension 1 Code","Global Dimension 2 Code",Date);
+        // Start psa006.sk
+        SETRANGE("Sales Job Account No.");
+        // Stop psa006.sk
+
+        IF JobAcc.Totaling = '' THEN
+          SETRANGE("Job Account No.",JobAcc."No.")
+        ELSE
+          SETFILTER("Job Account No.",JobAcc.Totaling);
+
+        // Start psa006.sk
+        IF NOT JobEvalTemplLine.Costline THEN BEGIN
+          IF NOT JobEvalTemplLine."Use Unit Costs" THEN BEGIN
+            SETRANGE("Job Account No.");
+
+            IF (JobAcc.Totaling = '') THEN
+              SETRANGE("Sales Job Account No.",JobAcc."No.")
+            ELSE
+              SETFILTER("Sales Job Account No.",JobAcc.Totaling);
+          END;
+        END;
+      // Stop psa006.sk
+        JobEvalTemplLine.COPYFILTER("Date Filter",Date);
+        FILTERGROUP(2);
+        SETFILTER("Job No.",JobEvalTemplLine."Job No.");
+        FILTERGROUP(0);
+        //Start psa006.sk
+        IF JobEvalTemplLine."Use Unit Costs" THEN BEGIN
+        // Stop psa006.sk
+          CALCSUMS("Total Cost (LCY)");
+          ColValue := "Total Cost (LCY)";
+        //Start psa006.sk
+        END ELSE BEGIN
+          CALCSUMS("Total Price (LCY)");
+          ColValue := "Total Price (LCY)"
+        END;
+        // Stop psa006.sk
+      END;
+      EXIT(ColValue);
+    END;
+
+    LOCAL PROCEDURE CalcAdvance@1109600000(VAR JobEvalTemplLine@1002 : Record 5025987) ColValue@1000 : Decimal;
+    VAR
+      CustLedgEntry@1005 : Record 21;
+    BEGIN
+      ColValue := 0;
+      IF EvalBook.Code <> JobEvalTemplLine."Evaluation Book Code" THEN
+        EvalBook.GET(JobEvalTemplLine."Evaluation Book Code");
+      WITH CustLedgEntry DO BEGIN
+        SETCURRENTKEY(
+          "Customer No.","Advance Document Type",Advance,"Adv. Source Type","Adv. Source No.","Posting Date");
+        JobEvalTemplLine.COPYFILTER("Date Filter","Posting Date");
+        JobEvalTemplLine.COPYFILTER("Date Filter","Date Filter");
+        FILTERGROUP(2);
+        IF (JobEvalTemplLine."Source Table" = JobEvalTemplLine."Source Table"::Advances) THEN
+          SETFILTER("Advance Document Type",'%1|%2',
+                    CustLedgEntry."Advance Document Type"::AdvInvoice,
+                    CustLedgEntry."Advance Document Type"::"AdvClos. Credit Memo");
+
+        IF (JobEvalTemplLine."Source Table" = JobEvalTemplLine."Source Table"::AdvanceInvoice) THEN
+          SETFILTER("Advance Document Type",'%1..%2',
+                    CustLedgEntry."Advance Document Type"::AdvInvoice,
+                    CustLedgEntry."Advance Document Type"::"AdvClos. Credit Memo");
+        SETFILTER("Adv. Source Type",'%1',CustLedgEntry."Adv. Source Type"::Job);
+        SETFILTER("Adv. Source No.",JobEvalTemplLine."Job No.");
+        FILTERGROUP(0);
+        IF CustLedgEntry.FINDSET THEN
+          REPEAT
+            CALCFIELDS("Net Amount (LCY)","Amount (LCY)","Net Amount Paid (LCY)","Amount Paid (LCY)");
+            IF (JobEvalTemplLine."Prepay Amount Type" = JobEvalTemplLine."Prepay Amount Type"::Amount) THEN
+              IF (JobEvalTemplLine."Source Table" = JobEvalTemplLine."Source Table"::Advances) THEN BEGIN
+                IF (CustLedgEntry."Advance Document Type" = CustLedgEntry."Advance Document Type"::"AdvClos. Credit Memo") THEN
+                  ColValue := ColValue - "Net Amount (LCY)"
+                ELSE
+                  ColValue := ColValue + "Net Amount Paid (LCY)";
+              END ELSE
+                ColValue := ColValue + "Net Amount (LCY)";
+            IF (JobEvalTemplLine."Prepay Amount Type" = JobEvalTemplLine."Prepay Amount Type"::AmountInclVAT) THEN
+              IF (JobEvalTemplLine."Source Table" = JobEvalTemplLine."Source Table"::Advances) THEN BEGIN
+                IF (CustLedgEntry."Advance Document Type" = CustLedgEntry."Advance Document Type"::"AdvClos. Credit Memo") THEN
+                  ColValue := ColValue - "Amount (LCY)"
+                ELSE
+                  ColValue := ColValue + "Amount Paid (LCY)";
+              END ELSE
+                ColValue := ColValue + "Amount (LCY)";
+
+          UNTIL CustLedgEntry.NEXT = 0;
+      END;
+      IF (JobEvalTemplLine."Source Table" = JobEvalTemplLine."Source Table"::Advances) THEN
+        EXIT(-ColValue)
+      ELSE
+        EXIT(ColValue);
+    END;
+
+    LOCAL PROCEDURE CalcEvaluationAmount@1109600002(VAR JobEvalTemplLine@1002 : Record 5025987) ColValue@1000 : Decimal;
+    VAR
+      EvaluationEntry@1005 : Record 5026230;
+    BEGIN
+      ColValue := 0;
+      IF EvalBook.Code <> JobEvalTemplLine."Evaluation Book Code" THEN
+        EvalBook.GET(JobEvalTemplLine."Evaluation Book Code");
+
+      WITH EvaluationEntry DO BEGIN
+        SETCURRENTKEY(
+          "Job No.","Evaluation Book Code","G/L Integration","Posting Date");
+        SETRANGE("Job No.",JobEvalTemplLine."Job No.");
+        SETFILTER("G/L Integration",JobEvalTemplLine.Totaling);
+        JobEvalTemplLine.COPYFILTER("Date Filter","Posting Date");
+        CALCSUMS("Post. Evaluation Amount");
+        ColValue := "Post. Evaluation Amount";
+      END;
+      EXIT(ColValue);
+    END;
+
+    LOCAL PROCEDURE CalcOrderAmount@1109600001(VAR JobEvalTemplLine@1002 : Record 5025987) ColValue@1000 : Decimal;
+    VAR
+      JobPSPLine@1005 : Record 5026264;
+    BEGIN
+      ColValue := 0;
+      IF EvalBook.Code <> JobEvalTemplLine."Evaluation Book Code" THEN BEGIN
+        EvalBook.GET(JobEvalTemplLine."Evaluation Book Code");
+      END;
+      WITH JobPSPLine DO BEGIN
+        SETCURRENTKEY(Active,"Job No.");
+        SETRANGE(Active,TRUE);
+        SETRANGE("Job No.",JobEvalTemplLine."Job No.");
+        SETRANGE(Type,Type::"Work Package");
+      // START PSA01.stw
+        SETRANGE(Status,Status::Order);
+      // STOP PSA01.stw
+        CALCSUMS("Total Price (LCY)");
+        ColValue := "Total Price (LCY)";
+      END;
+      EXIT(ColValue);
+    END;
+
+    PROCEDURE CalcRemainingCostAmount@1109600005(VAR JobEvalTemplLine@1109600000 : Record 5025987) ColValue : Decimal;
+    VAR
+      JobPSPLine@1109600001 : Record 5026264;
+    BEGIN
+      ColValue := 0;
+      IF EvalBook.Code <> JobEvalTemplLine."Evaluation Book Code" THEN
+        EvalBook.GET(JobEvalTemplLine."Evaluation Book Code");
+      WITH JobPSPLine DO BEGIN
+        SETCURRENTKEY(Active,"Job No.",Type);
+        SETRANGE("Job No.",JobEvalTemplLine."Job No.");
+        SETRANGE(Active,TRUE);
+        SETRANGE(Type,Type::"Work Package");
+      // START PSA01.stw
+        SETRANGE(Status,Status::Order);
+      // STOP PSA01.stw
+        CALCSUMS("Total Cost (LCY)");
+        ColValue := "Total Cost (LCY)";
+      END;
+      EXIT(ColValue);
+    END;
+
+    LOCAL PROCEDURE CalcPOCAmount@1109600003(VAR JobEvalTemplLine@1002 : Record 5025987) ColValue@1000 : Decimal;
+    VAR
+      JobLoc@1119300001 : Record 167;
+      ProgressLine@1005 : Record 5026236;
+    BEGIN
+      ColValue := 0;
+      IF EvalBook.Code <> JobEvalTemplLine."Evaluation Book Code" THEN BEGIN
+        EvalBook.GET(JobEvalTemplLine."Evaluation Book Code");
+      END;
+      JobLoc.GET(JobEvalTemplLine."Job No.");
+      WITH ProgressLine DO BEGIN
+        SETCURRENTKEY("Job No.",Date);
+        SETRANGE("Job No.",JobEvalTemplLine."Job No.");
+        SETFILTER(ProgressLine.Date,'%1..%2',0D,EndDate);
+        IF FINDSET THEN BEGIN
+          REPEAT
+            ColValue := ColValue + ProgressLine."Work In Process";
+          UNTIL NEXT = 0;
+        END;
+      END;
+      EXIT(ColValue);
+    END;
+
+    LOCAL PROCEDURE CalcEvalTempl@1109600004(VAR JobEvalTemplLine@1002 : Record 5025987) ColValue@1000 : Decimal;
+    VAR
+      PostedJobEvalTemplLine@1109600000 : Record 5025990;
+      PrevYearPeriod@1109600001 : Date;
+    BEGIN
+      ColValue := 0;
+      PostedJobEvalTemplLine.SETRANGE("Job No.",JobEvalTemplLine."Job No.");
+      PostedJobEvalTemplLine.SETRANGE("Evaluation Book Code",JobEvalTemplLine."Evaluation Book Code");
+      IF JobEvalTemplLine."Calculation Date Filter" = JobEvalTemplLine."Calculation Date Filter"::"Previous Year" THEN BEGIN
+        PrevYearPeriod := CALCDATE('<-CY-1M>',JobEvalTemplLine."Posting Period");
+        PostedJobEvalTemplLine.SETRANGE("Posting Period",PrevYearPeriod);
+      END;
+      PostedJobEvalTemplLine.SETRANGE("Row No.",JobEvalTemplLine.Totaling);
+      IF PostedJobEvalTemplLine.FINDFIRST THEN BEGIN
+        ColValue := PostedJobEvalTemplLine."Evaluation Amount";
+      END;
+      EXIT(ColValue);
+    END;
+
+    PROCEDURE CheckFormula@1119300000(Formula@1000 : Code[80]);
+    VAR
+      i@1001 : Integer;
+      ParenthesesLevel@1002 : Integer;
+      HasOperator@1003 : Boolean;
+    BEGIN
+      ParenthesesLevel := 0;
+      FOR i := 1 TO STRLEN(Formula) DO BEGIN
+        IF Formula[i] = '(' THEN BEGIN
+          ParenthesesLevel := ParenthesesLevel + 1
+        END ELSE BEGIN
+          IF Formula[i] = ')' THEN BEGIN
+            ParenthesesLevel := ParenthesesLevel - 1;
+          END;
+        END;
+        IF ParenthesesLevel < 0 THEN BEGIN
+          ERROR(C_PSA001,i);
+        END;
+        IF Formula[i] IN ['+','-','*','/','^'] THEN BEGIN
+          IF HasOperator THEN BEGIN
+            ERROR(C_PSA002,i)
+          END ELSE BEGIN
+            HasOperator := TRUE;
+          END;
+          IF i = STRLEN(Formula) THEN BEGIN
+            ERROR(C_PSA003,i)
+          END ELSE BEGIN
+            IF Formula[i+1] = ')' THEN BEGIN
+              ERROR(C_PSA003,i);
+            END;
+          END;
+        END ELSE BEGIN
+          HasOperator := FALSE;
+        END;
+      END;
+
+      IF ParenthesesLevel > 0 THEN BEGIN
+        ERROR(C_PSA004)
+      END ELSE BEGIN
+        IF ParenthesesLevel < 0 THEN BEGIN
+          ERROR(C_PSA005);
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : Project 9
+      ---------------------------------------------------------------
+      Extended Job Evaluation
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      stw Stephan Weidmann
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  25.07.08    stw  3128         created
+      01  30.04.09    stw  3195         PSPLine: Filter on Status
+      02  26.05.11    mr
+      03  02.11.11    stw               Add Missing Captions
+      004 2016-05-20  mr   1216         Test on Module-License
+      005 2016-09-23  mr   1247         Use LCY fields for Calcluation
+      006 2017-01-18  sk   1421         Sales Amounts for Budget Values
+      007 2017-09-07  dm   1694         OMA Tool suggestions applied
+      008 2018-03-16  stw  QA           Use Standard Key For G/L Entry
+      009 2018-04-23  mr                License Error Message changed
+      010 2018-07-16  mr                License Check enlarged by 365 Item
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,125 @@
+OBJECT Table 5050261 CRK Country
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.05.21;
+    Time=12:00:00;
+    Version List=CRK13.13.03.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Code;
+    OnDelete=BEGIN
+               TELine.SETFILTER("Account State",'<>%1',TELine."Account State"::Posted);
+               TELine.SETFILTER(TELine."Country Code",'%1',Code);
+               IF TELine.FIND('-') THEN
+                 ERROR(
+                   Text001,
+                   Rec.TABLECAPTION,Code);
+
+               TERate.SETFILTER(TERate.Country,Code);
+               TERate.DELETEALL;
+
+               TERateStage.SETCURRENTKEY("TE Voucher Type","Expenses Group","TE Country","Valid From");
+               TERateStage.SETFILTER("TE Country",Code);
+               TERateStage.DELETEALL;
+
+               DimMsg.DeleteDefaultDim(5050261,Code);
+
+               TEComment.SETRANGE("Table ID",5050261);
+               TEComment.SETRANGE("Account No.",Code);
+               TEComment.SETRANGE("Part Account No.",0);
+               TEComment.SETRANGE("Part Account Line No.",0);
+               TEComment.DELETEALL;
+             END;
+
+    CaptionML=[DEU=RK-Land;
+               ENU=TE-Country];
+    LookupPageID=Page5050280;
+    DrillDownPageID=Page5050280;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;OnValidate=BEGIN
+                                                                IF Country = '' THEN
+                                                                  Country := Code;
+                                                              END;
+
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Country             ;Text70        ;CaptionML=[DEU=Land;
+                                                              ENU=Country];
+                                                   Editable=Yes }
+    { 3   ;   ;Description         ;Text70        ;CaptionML=[DEU=Bezeichnung;
+                                                              ENU=Description] }
+    { 4   ;   ;Abroad              ;Boolean       ;CaptionML=[DEU=Ausland;
+                                                              ENU=Abroad] }
+    { 5   ;   ;Show                ;Boolean       ;CaptionML=[DEU=Anzeigen;
+                                                              ENU=Show] }
+    { 6   ;   ;Valid Until         ;Date          ;CaptionML=[DEU=GÅltig bis;
+                                                              ENU=Valid Until] }
+    { 10  ;   ;Country Type        ;Option        ;CaptionML=[DEU=LÑnder Art;
+                                                              ENU=Country Type];
+                                                   OptionCaptionML=[DEU=" ,Inland,Drittland,EU";
+                                                                    ENU=" ,Inland,Third Country,EU"];
+                                                   OptionString=[ ,Inland,Drittland,EU] }
+    { 11  ;   ;Business Posting Group;Code20      ;CaptionML=[DEU=GeschÑftsbuchungsgruppe;
+                                                              ENU=Business Posting Group] }
+    { 12  ;   ;VAT Bus. Posting Group;Code20      ;CaptionML=[DEU=MWST GeschÑftsbuchungsgruppe;
+                                                              ENU=VAT Bus. Posting Group] }
+    { 13  ;   ;Change on Update    ;Boolean       ;CaptionML=[DEU=énderung bei Update;
+                                                              ENU=Change on Update] }
+    { 35  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=LÑnder-/Regionscode;
+                                                              ENU=Country/Region Code];
+                                                   Description=Standard NAV-/BC-LÑndercode fÅr mapping }
+    { 450 ;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   OnValidate=BEGIN
+                                                                //ValidateShortcutDimCode(1,"Shortcut Dimension 1 Code");
+                                                                //MODIFY;
+                                                              END;
+
+                                                   CaptionML=[DEU=Shortcutdimensioncode 1;
+                                                              ENU=Shortcut Dimension 1 Code];
+                                                   CaptionClass='1,2,1' }
+    { 451 ;   ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   OnValidate=BEGIN
+                                                                //ValidateShortcutDimCode(2,"Shortcut Dimension 2 Code");
+                                                                //MODIFY;
+                                                              END;
+
+                                                   CaptionML=[DEU=Shortcutdimensioncode 2;
+                                                              ENU=Shortcut Dimension 2 Code];
+                                                   CaptionClass='1,2,2' }
+    { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+    {    ;Country                                  }
+    {    ;Description                              }
+    {    ;Abroad,Code,Description                  }
+    {    ;Show,Code                                }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      TELine@1113400001 : Record 5050256;
+      TERate@1113400003 : Record 5050252;
+      TERateStage@1000000000 : Record 5050288;
+      TEComment@1113400004 : Record 5050270;
+      DimMsg@1113400000 : Codeunit 408;
+      Text001@1113400002 : TextConst 'DEU=Sie kînnen %1 %2 nicht lîschen, da noch offene Abbrechnungen bestehen;ENU=You cannot delete %1 %2 because of open accounts';
+
+    BEGIN
+    END.
+  }
+}
+

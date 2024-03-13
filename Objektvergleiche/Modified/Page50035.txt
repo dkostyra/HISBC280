@@ -1,0 +1,107 @@
+OBJECT Page 50035 Audit Codes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.07.23;
+    Time=11:44:34;
+    Version List=HIS14.01,KVS14.35;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Audit Codes;
+               ENU=Audit Codes];
+    SourceTable=Table50023;
+    PageType=List;
+    OnNewRecord=BEGIN
+                  "Audit Type" := GETFILTER("Audit Type");
+                  "Max. Value" := 100;
+                  "Relevant to Assessment" := TRUE;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr=Code;
+                ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Audit Type";
+                ImplicitType=Code20 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr=Question;
+                ShowMandatory=true;
+                ImplicitType=Text250 }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="YesNo Question";
+                ImplicitType=Boolean }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="School Rating";
+                ImplicitType=Boolean }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Min. Value";
+                ImplicitType=Decimal }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Max. Value";
+                ImplicitType=Decimal }
+
+    { 50009;2  ;Field     ;
+                NotBlank=Yes;
+                BlankZero=Yes;
+                SourceExpr="Average Assesment";
+                ShowMandatory=true;
+                ImplicitType=Decimal }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Weightning Factor";
+                ImplicitType=Integer }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Relevant to Assessment";
+                ImplicitType=Boolean }
+
+    { 50015;2  ;Field     ;
+                SourceExpr="Relevance definable";
+                ImplicitType=Boolean }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Treshold Value";
+                ImplicitType=Decimal }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Help Text";
+                ImplicitType=Text250 }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Default Description";
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 ?       ?           DAKO    ?            ?
+    }
+    END.
+  }
+}
+

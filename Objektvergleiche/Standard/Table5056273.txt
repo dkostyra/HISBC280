@@ -1,0 +1,205 @@
+OBJECT Table 5056273 CompGoalPotGroup/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.08.17;
+    Time=15:13:59;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageCompGoalPotPropGroups = GrUserLineTM.PageCompGoalPotPropGroups::read) OR
+                      (GrUserLineTM.PageCompGoalPotPropGroups = GrUserLineTM.PageCompGoalPotPropGroups::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageCompGoalPotPropGroups = GrUserLineTM.PageCompGoalPotPropGroups::read) OR
+                      (GrUserLineTM.PageCompGoalPotPropGroups = GrUserLineTM.PageCompGoalPotPropGroups::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnDelete=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageCompGoalPotPropGroups = GrUserLineTM.PageCompGoalPotPropGroups::read) OR
+                      (GrUserLineTM.PageCompGoalPotPropGroups = GrUserLineTM.PageCompGoalPotPropGroups::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               GrProperty.RESET;
+               GrProperty.SETRANGE(GrProperty.QualiRequiredCompGroupNo,Rec.CompGoalPotGroupNo);
+               IF GrProperty.FIND('-') THEN
+                 ERROR(TgError002,GrProperty.TABLECAPTION,GrProperty."No.",GrProperty."Line No.");
+               GrProperty.RESET;
+               GrProperty.SETRANGE(GrProperty.QualiAttainCompGroupNo,Rec.CompGoalPotGroupNo);
+               IF GrProperty.FIND('-') THEN
+                 ERROR(TgError002,GrProperty.TABLECAPTION,GrProperty."No.",GrProperty."Line No.");
+               GrProperty.RESET;
+               GrProperty.SETRANGE(GrProperty.WorkingProgReqCompGroupNo,Rec.CompGoalPotGroupNo);
+               IF GrProperty.FIND('-') THEN
+                 ERROR(TgError002,GrProperty.TABLECAPTION,GrProperty."No.",GrProperty."Line No.");
+               GrProperty.RESET;
+               GrProperty.SETRANGE(GrProperty.WorkingProgAttCompGroupNo,Rec.CompGoalPotGroupNo);
+               IF GrProperty.FIND('-') THEN
+                 ERROR(TgError002,GrProperty.TABLECAPTION,GrProperty."No.",GrProperty."Line No.");
+               GrProperty.RESET;
+               GrProperty.SETRANGE(GrProperty.AttachmentRefCGPGroupNo,Rec.CompGoalPotGroupNo);
+               IF GrProperty.FIND('-') THEN
+                 ERROR(TgError002,GrProperty.TABLECAPTION,GrProperty."No.",GrProperty."Line No.");
+
+               GrJobCGPGroup.RESET;
+               GrJobCGPGroup.SETRANGE(GrJobCGPGroup.CompGoalPotGroupNo,Rec.CompGoalPotGroupNo);
+               IF GrJobCGPGroup.FIND('-') THEN
+                 ERROR(TgError002,GrJobCGPGroup.TABLECAPTION,GrJobCGPGroup.JobDescriptionNo,GrJobCGPGroup.JobDescriptionLineNo);
+
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.CompetenceGroupNo,Rec.CompGoalPotGroupNo);
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.GoalGroupNo,Rec.CompGoalPotGroupNo);
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.PotentialGroupNo,Rec.CompGoalPotGroupNo);
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+               GrEmplControl.RESET;
+               GrEmplControl.SETRANGE(GrEmplControl.AttachmentRefCGPGroupNo,Rec.CompGoalPotGroupNo);
+               IF GrEmplControl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControl.TABLECAPTION,GrEmplControl."Employee No.",GrEmplControl."Line No.");
+
+               GrEmplControlAdditive.RESET;
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.QualiRequiredCompGroupNo,Rec.CompGoalPotGroupNo);
+               IF GrEmplControlAdditive.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControlAdditive.TABLECAPTION,GrEmplControlAdditive."Employee No.",GrEmplControlAdditive."Line No.");
+               GrEmplControlAdditive.RESET;
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.QualiAttainCompGroupNo,Rec.CompGoalPotGroupNo);
+               IF GrEmplControlAdditive.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControlAdditive.TABLECAPTION,GrEmplControlAdditive."Employee No.",GrEmplControlAdditive."Line No.");
+               GrEmplControlAdditive.RESET;
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.WorkingProgReqCompGroupNo,Rec.CompGoalPotGroupNo);
+               IF GrEmplControlAdditive.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControlAdditive.TABLECAPTION,GrEmplControlAdditive."Employee No.",GrEmplControlAdditive."Line No.");
+               GrEmplControlAdditive.RESET;
+               GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.WorkingProgAttCompGroupNo,Rec.CompGoalPotGroupNo);
+               IF GrEmplControlAdditive.FIND('-') THEN
+                 ERROR(TgError002,GrEmplControlAdditive.TABLECAPTION,GrEmplControlAdditive."Employee No.",GrEmplControlAdditive."Line No.");
+
+               GrEmplCGPGroup.RESET;
+               GrEmplCGPGroup.SETRANGE(GrEmplCGPGroup.CompGoalPotGroupNo,Rec.CompGoalPotGroupNo);
+               IF GrEmplCGPGroup.FIND('-') THEN
+                 ERROR(TgError001,GrEmplCGPGroup.TABLECAPTION,GrEmplCGPGroup."Employee No.");
+
+               GrCGPGroupLine.RESET;
+               GrCGPGroupLine.SETRANGE(GrCGPGroupLine.CompGoalPotGroupNo,Rec.CompGoalPotGroupNo);
+               IF GrCGPGroupLine.FIND('-') THEN BEGIN
+                 REPEAT
+                   GrCGPGroupLine.DELETEALL;
+                 UNTIL GrCGPGroupLine.NEXT = 0;
+               END;
+             END;
+
+    OnRename=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageCompGoalPotPropGroups = GrUserLineTM.PageCompGoalPotPropGroups::read) OR
+                      (GrUserLineTM.PageCompGoalPotPropGroups = GrUserLineTM.PageCompGoalPotPropGroups::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Kompetenz/Ziel/Potenzial Gruppe;
+               ENU=Competence/Goal/Potential Group];
+    Description=GrCGPGroup;
+  }
+  FIELDS
+  {
+    { 1   ;   ;CompGoalPotGroupNo  ;Code20        ;CaptionML=[DEU=Kompetenz/Ziel/Potenzial Gruppennr.;
+                                                              ENU=CompGoalPotGroupNo];
+                                                   NotBlank=Yes }
+    { 5000;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,Kompetenz,Ziel,Potenzial";
+                                                                    ENU=" ,Competence,Goal,Potential"];
+                                                   OptionString=[ ,Competence,Goal,Potential] }
+    { 5020;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5030;   ;Description2        ;Text30        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description2] }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte énderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;CompGoalPotGroupNo                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      TgError001@1113500000 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit dem ZugriffsschlÅssel %2 zugeordnet und daher nicht lîschbar ";ENU=This record is still allocated to table %1 with key %2 and thus cannot be deleted.';
+      GrSetupTM@1113500007 : Record 5056275;
+      GrUserLineTM@1000000002 : Record 5056261;
+      GrCGPGroupLine@1113500010 : Record 5056274;
+      GrProperty@1113500005 : Record 5056400;
+      GrJobDescr@1113500001 : Record 5056401;
+      GrJobCGPGroup@1000000000 : Record 5056422;
+      GrEmplControl@1113500004 : Record 5056317;
+      GrEmplControlAdditive@1113500003 : Record 5056276;
+      TgError002@1113500008 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit den ZugriffsschlÅsseln %2 und %3 zugeordnet und daher nicht lîschbar ";ENU=This record is still allocated to table %1 with the keys %2 and %3 and thus cannot be deleted.';
+      GrEmplCGPGroup@1000000001 : Record 5056431;
+      TgError999@1000000003 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    BEGIN
+    END.
+  }
+}
+

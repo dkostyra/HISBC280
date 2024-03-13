@@ -1,0 +1,76 @@
+OBJECT Page 50080 Assembly Spare Parts
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table50042;
+    SourceTableView=SORTING(No.,Type,Line No.)
+                    ORDER(Ascending)
+                    WHERE(Type=CONST(Spare Part));
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Item No.";
+                OnValidate=BEGIN
+                             {
+                             IF AssHeader.GET("No.") THEN BEGIN
+                               "Location Code" := AssHeader."Location Code";
+                             END;
+                             }
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Bin Code";
+                ImplicitType=Code10 }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Item Description";
+                ImplicitType=Text100 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Item Description 2";
+                ImplicitType=Text50 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr=Quantity;
+                OnValidate=BEGIN
+                             IF Type = Type::"Spare Part" THEN
+                               IF AssHeader.GET(AssHeader."Document Type"::Order,"No.") THEN
+                                 "Total Quantity" := AssHeader."Quantity to Assemble (Base)" * Quantity;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Total Quantity";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+    VAR
+      AssHeader@50000 : Record 900;
+
+    BEGIN
+    END.
+  }
+}
+

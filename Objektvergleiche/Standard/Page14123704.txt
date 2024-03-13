@@ -1,0 +1,128 @@
+OBJECT Page 14123704 ES Summary Results
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=ENU=Summary Results;
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table14123544;
+    PageType=List;
+    UsageCategory=ReportsAndAnalysis;
+    CardPageID=ES Summary Result;
+    OnOpenPage=BEGIN
+                 ESSecuritySetup.TestPublishCompany;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1240520023;1 ;ActionGroup;
+                      CaptionML=ENU=F&unctions }
+      { 1240520024;2 ;Action    ;
+                      ShortCutKey=F9;
+                      CaptionML=ENU=Update Summary Permissions;
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123573;
+                      Promoted=Yes;
+                      Image=Refresh;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520001;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520002;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 1240520004;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Code;
+                ImplicitType=Code50 }
+
+    { 1   ;2   ;Field     ;
+                CaptionML=ENU=Reference;
+                ApplicationArea=#ALL;
+                SourceExpr=UpdateCode;
+                OnLookup=BEGIN
+                           OpenFromReference;
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 1240520006;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Company Name";
+                ImplicitType=Text30 }
+
+    { 1240520008;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Summary Calculation Type";
+                ImplicitType=Option }
+
+    { 1240520010;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Summary Calculation Code";
+                ImplicitType=Code20 }
+
+    { 1240520012;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Access Complete";
+                ImplicitType=Boolean }
+
+    { 1240520014;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Access Percentage";
+                ImplicitType=Integer }
+
+    { 1240520016;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Description;
+                ImplicitType=Text250 }
+
+    { 1240520025;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Created Date Time";
+                Visible=FALSE;
+                ImplicitType=DateTime }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1904330707;1;Part   ;
+                ApplicationArea=#ALL;
+                SubPageLink=Type=FIELD(Type),
+                            Code=FIELD(Code),
+                            Company Name=FIELD(Company Name),
+                            Summary Calculation Type=FIELD(Summary Calculation Type),
+                            Summary Calculation Code=FIELD(Summary Calculation Code);
+                PagePartID=Page14123706;
+                Visible=TRUE;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      ESSecuritySetup@1240520001 : Record 14123521;
+
+    BEGIN
+    END.
+  }
+}
+

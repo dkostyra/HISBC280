@@ -1,0 +1,79 @@
+OBJECT Codeunit 50400 Check Performance Date
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      SalesSetup@50000 : Record 311;
+      C_ProceedWithoutEfficiencyPeriodQst@50001 : TextConst 'DEU=In %1 %2 wurde kein %3 angegeben. Wollen Sie trotzdem fortfahren?;ENU=In %1 %2, no %3 has been entered. Do you want to continue nonetheless?';
+
+    [EventSubscriber(Table,36,OnCheckSalesReleaseRestrictions)]
+    LOCAL PROCEDURE CheckPerformanceDateOnRelease@50001(VAR Sender@50000 : Record 36);
+    BEGIN
+      SalesSetup.GET;
+      IF SalesSetup."Performance Date Necessary" <> SalesSetup."Performance Date Necessary"::Release THEN BEGIN
+        EXIT;
+      END;
+
+      IF (Sender."Document Type" IN
+          [Sender."Document Type"::Invoice,
+           Sender."Document Type"::"Credit Memo"]) OR
+         (Sender.Invoice)
+      THEN BEGIN
+        AskUser(Sender);
+      END;
+    END;
+
+    [EventSubscriber(Table,36,OnCheckSalesPostRestrictions)]
+    LOCAL PROCEDURE CheckPerformanceDateOnPost@50003(VAR Sender@50000 : Record 36);
+    BEGIN
+      SalesSetup.GET;
+      IF SalesSetup."Performance Date Necessary" = SalesSetup."Performance Date Necessary"::No THEN BEGIN
+        EXIT;
+      END;
+
+      // If an order is already released, it should be check on posting^
+
+      IF Sender.Invoice THEN BEGIN
+        AskUser(Sender);
+      END;
+    END;
+
+    LOCAL PROCEDURE AskUser@50006(SalesHeaderPar@50000 : Record 36);
+    BEGIN
+      WITH SalesHeaderPar DO BEGIN
+        IF "Efficiency Period" <> '' THEN BEGIN
+          EXIT;
+        END;
+
+        IF CONFIRM(C_ProceedWithoutEfficiencyPeriodQst,FALSE,"Document Type","No.",FIELDCAPTION("Efficiency Period")) THEN BEGIN
+          EXIT;
+        END;
+        TESTFIELD("Efficiency Period");
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     537          created
+    }
+    END.
+  }
+}
+

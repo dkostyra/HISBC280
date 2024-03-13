@@ -1,0 +1,48 @@
+OBJECT Table 5048968 UPG Payment Method
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.06.21;
+    Time=01:00:00;
+    Version List=ZPEUPG14.00.00;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 5048750;;ZUGFeRD Code        ;Integer       ;InitValue=1;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ZUGFeRD Code;
+                                                              ENU=ZUGFeRD Code] }
+    { 5048751;;ZUGFeRD Default Code;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ZUGFeRD Standard Code;
+                                                              ENU=ZUGFeRD Default Code] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      --------------------------------------------------------------
+      000 2019-05-25  tme 0590  created for Upgrade BC14
+    }
+    END.
+  }
+}
+

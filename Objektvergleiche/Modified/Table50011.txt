@@ -1,0 +1,110 @@
+OBJECT Table 50011 Location Document Text
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Standort BelegtextÅbersetzung;
+               ENU=Location Document Text];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Company Location Code;Code10       ;CaptionML=[DEU=Firmenstandort Code;
+                                                              ENU=Company Location Code] }
+    { 2   ;   ;Language Code       ;Code10        ;TableRelation=Language.Code;
+                                                   CaptionML=[DEU=Sprachcode;
+                                                              ENU=Language Code] }
+    { 3   ;   ;Standard            ;Boolean       ;CaptionML=[DEU=Standard;
+                                                              ENU=Standard] }
+    { 100 ;   ;Footer Text Left 1  ;Text100       ;CaptionML=[DEU=Fu·text Links 1;
+                                                              ENU=Footer Text Left 1] }
+    { 101 ;   ;Footer Text Left 2  ;Text100       ;CaptionML=[DEU=Fu·text Links 2;
+                                                              ENU=Footer Text Left 2] }
+    { 102 ;   ;Footer Text Left 3  ;Text100       ;CaptionML=[DEU=Fu·text Links 3;
+                                                              ENU=Footer Text Left 3] }
+    { 103 ;   ;Footer Text Left 4  ;Text100       ;CaptionML=[DEU=Fu·text Links 4;
+                                                              ENU=Footer Text Left 4] }
+    { 104 ;   ;Footer Text Left 5  ;Text100       ;CaptionML=[DEU=Fu·text Links 5;
+                                                              ENU=Footer Text Left 5] }
+    { 105 ;   ;Footer Text Left 6  ;Text100       ;CaptionML=[DEU=Fu·text Links 6;
+                                                              ENU=Footer Text Left 6] }
+    { 106 ;   ;Footer Text Left 7  ;Text100       ;CaptionML=[DEU=Fu·text Links 7;
+                                                              ENU=Footer Text Left 7] }
+    { 107 ;   ;Footer Text Left 8  ;Text100       ;CaptionML=[DEU=Fu·text links 8;
+                                                              ENU=Footer Text Left 8] }
+    { 108 ;   ;Footer Text Left 9  ;Text100       ;CaptionML=[DEU=Fu·text links 9;
+                                                              ENU=Footer Text Left 9] }
+    { 110 ;   ;Footer Text Center-Left 1;Text50   ;CaptionML=[DEU=Fu·text Mitte-Links 1;
+                                                              ENU=Footer Text Center-Left 1] }
+    { 111 ;   ;Footer Text Center-Left 2;Text50   ;CaptionML=[DEU=Fu·text Mitte-Links 2;
+                                                              ENU=Footer Text Center-Left 2] }
+    { 112 ;   ;Footer Text Center-Left 3;Text50   ;CaptionML=[DEU=Fu·text Mitte-Links 3;
+                                                              ENU=Footer Text Center-Left 3] }
+    { 113 ;   ;Footer Text Center-Left 4;Text50   ;CaptionML=[DEU=Fu·text Mitte-Links 4;
+                                                              ENU=Footer Text Center-Left 4] }
+    { 114 ;   ;Footer Text Center-Left 5;Text50   ;CaptionML=[DEU=Fu·text Mitte-Links 5;
+                                                              ENU=Footer Text Center-Left 5] }
+    { 115 ;   ;Footer Text Center-Left 6;Text50   ;CaptionML=[DEU=Fu·text Mitte-Links 6;
+                                                              ENU=Footer Text Center-Left 6] }
+    { 116 ;   ;Footer Text Center-Left 7;Text50   ;CaptionML=[DEU=Fu·text Mitte-Links 7;
+                                                              ENU=Footer Text Center-Left 7] }
+    { 120 ;   ;Footer Text Center-Right 1;Text50  ;CaptionML=[DEU=Fu·text Mitte-Rechts 1;
+                                                              ENU=Footer Text Center-Right 1] }
+    { 121 ;   ;Footer Text Center-Right 2;Text50  ;CaptionML=[DEU=Fu·text Mitte-Rechts 2;
+                                                              ENU=Footer Text Center-Right 2] }
+    { 122 ;   ;Footer Text Center-Right 3;Text50  ;CaptionML=[DEU=Fu·text Mitte-Rechts 3;
+                                                              ENU=Footer Text Center-Right 3] }
+    { 123 ;   ;Footer Text Center-Right 4;Text50  ;CaptionML=[DEU=Fu·text Mitte-Rechts 4;
+                                                              ENU=Footer Text Center-Right 4] }
+    { 124 ;   ;Footer Text Center-Right 5;Text50  ;CaptionML=[DEU=Fu·text Mitte-Rechts 5;
+                                                              ENU=Footer Text Center-Right 5] }
+    { 125 ;   ;Footer Text Center-Right 6;Text50  ;CaptionML=[DEU=Fu·text Mitte-Rechts 6;
+                                                              ENU=Footer Text Center-Right 6] }
+    { 126 ;   ;Footer Text Center-Right 7;Text50  ;CaptionML=[DEU=Fu·text Mitte-Rechts 7;
+                                                              ENU=Footer Text Center-Right 7] }
+    { 130 ;   ;Footer Text Right 1 ;Text150       ;CaptionML=[DEU=Fu·text Rechts 1;
+                                                              ENU=Footer Text Right 1] }
+    { 131 ;   ;Footer Text Right 2 ;Text150       ;CaptionML=[DEU=Fu·text Rechts 2;
+                                                              ENU=Footer Text Right 2] }
+    { 132 ;   ;Footer Text Right 3 ;Text150       ;CaptionML=[DEU=Fu·text Rechts 3;
+                                                              ENU=Footer Text Right 3] }
+    { 133 ;   ;Footer Text Right 4 ;Text150       ;CaptionML=[DEU=Fu·text Rechts 4;
+                                                              ENU=Footer Text Right 4] }
+    { 134 ;   ;Footer Text Right 5 ;Text150       ;CaptionML=[DEU=Fu·text Rechts 5;
+                                                              ENU=Footer Text Right 5] }
+    { 135 ;   ;Footer Text Right 6 ;Text150       ;CaptionML=[DEU=Fu·text Rechts 6;
+                                                              ENU=Footer Text Right 6] }
+    { 136 ;   ;Footer Text Right 7 ;Text150       ;CaptionML=[DEU=Fu·text Rechts 7;
+                                                              ENU=Footer Text Right 7] }
+    { 137 ;   ;Footer Text Right 8 ;Text150       ;CaptionML=[DEU=Fu·text rechts 8;
+                                                              ENU=Footer Text Right 8] }
+    { 138 ;   ;Footer Text Right 9 ;Text150       ;CaptionML=[DEU=Fu·text rechts 9;
+                                                              ENU=Footer Text Right 9] }
+  }
+  KEYS
+  {
+    {    ;Company Location Code,Language Code     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS109  2020-08-12  DAKO    100057653    New Object.
+    }
+    END.
+  }
+}
+

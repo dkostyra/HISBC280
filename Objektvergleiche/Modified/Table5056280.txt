@@ -1,0 +1,185 @@
+OBJECT Table 5056280 EmployeeComplaint/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.05.19;
+    Time=13:01:42;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               NewLineNumber;
+               Rec."Line No." := GiLineNo;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnRename=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Personal Beschwerden;
+               ENU=Employee Complaint];
+    Description=GrEmplComplaint;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Employee No.        ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Personalnr.;
+                                                              ENU=Employee No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Name                ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Employee No.)));
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   Editable=No }
+    { 5100;   ;DimensionCode       ;Code20        ;TableRelation=DimensionCode/TM.No.;
+                                                   CaptionML=[DEU=Dimension Code;
+                                                              ENU=DimensionCode] }
+    { 5101;   ;DimensionValue      ;Code20        ;TableRelation=DimensionValue/TM.DimensionValue WHERE (DimensionCode=FIELD(DimensionCode),
+                                                                                                         DimensionValue=FIELD(DimensionValue));
+                                                   CaptionML=[DEU=Dimension Wert;
+                                                              ENU=DimensionValue] }
+    { 5103;   ;DimensionValueDescription;Text250  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionValue/TM.DimensionDescription WHERE (DimensionCode=FIELD(DimensionCode),
+                                                                                                                    DimensionValue=FIELD(DimensionValue)));
+                                                   CaptionML=[DEU=Dimension Wert Beschreibung;
+                                                              ENU=DimensionValueDescription];
+                                                   Editable=No }
+    { 5110;   ;DimensionFromDate   ;Date          ;CaptionML=[DEU=Dimension Von Datum;
+                                                              ENU=DimensionFromDate] }
+    { 5111;   ;DimensionToDate     ;Date          ;CaptionML=[DEU=Dimension Bis Datum;
+                                                              ENU=DimensionToDate] }
+    { 5130;   ;Comment             ;Text250       ;CaptionML=[DEU=Kommentar;
+                                                              ENU=Comment] }
+    { 8100;   ;FiledByEmplNo       ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=eingereicht von Personal Nr.;
+                                                              ENU=FiledByEmplNo] }
+    { 8101;   ;FiledByEmplName     ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(FiledByEmplNo)));
+                                                   CaptionML=[DEU=eingereicht von Personal Name;
+                                                              ENU=FiledByEmplName];
+                                                   Editable=No }
+    { 8110;   ;WitnessedByEmplNo1  ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=bezeugt von Personal Nr. 1;
+                                                              ENU=WitnessedByEmplNo1] }
+    { 8111;   ;WitnessedByEmplName1;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(WitnessedByEmplNo1)));
+                                                   CaptionML=[DEU=bezeugt von Personal Name 1;
+                                                              ENU=WitnessedByEmplName1];
+                                                   Editable=No }
+    { 8120;   ;WitnessedByEmplNo2  ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=bezeugt von Personal Nr. 2;
+                                                              ENU=WitnessedByEmplNo2] }
+    { 8121;   ;WitnessedByEmplName2;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(WitnessedByEmplNo2)));
+                                                   CaptionML=[DEU=bezeugt von Personal Name 2;
+                                                              ENU=WitnessedByEmplName2];
+                                                   Editable=No }
+    { 8130;   ;ReportedToEmplNo    ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=berichtet an Personal Nr.;
+                                                              ENU=ReportedToEmplNo] }
+    { 8131;   ;ReportedToEmplName  ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(ReportedToEmplNo)));
+                                                   CaptionML=[DEU=berichtet an Personal Name;
+                                                              ENU=ReportedToEmplName];
+                                                   Editable=No }
+    { 8200;   ;EntryDate           ;Date          ;CaptionML=[DEU=Datum Eingang;
+                                                              ENU=EntryDate] }
+    { 8210;   ;ProcessingDate      ;Date          ;CaptionML=[DEU=Datum Bearbeitung;
+                                                              ENU=ProcessingDate] }
+    { 8220;   ;TerminationDate     ;Date          ;CaptionML=[DEU=Datum Erledigung;
+                                                              ENU=TerminationDate] }
+    { 8300;   ;IssueNo             ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(General Info));
+                                                   CaptionML=[DEU=Sachverhalt Nr.;
+                                                              ENU=IssueNo] }
+    { 8301;   ;IssueLineNo         ;Integer       ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(IssueNo));
+                                                   CaptionML=[DEU=Sachverhalt Zeile Nr.;
+                                                              ENU=IssueLineNo];
+                                                   BlankZero=Yes }
+    { 8303;   ;IssueDescr          ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(IssueNo),
+                                                                                                             Line No.=FIELD(IssueLineNo)));
+                                                   CaptionML=[DEU=Sachverhalt Beschreibung;
+                                                              ENU=IssueDescr];
+                                                   Editable=No }
+    { 8310;   ;MeasureNo           ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(General Info));
+                                                   CaptionML=[DEU=Massnahme Nr.;
+                                                              ENU=MeasureNo] }
+    { 8311;   ;MeasureLineNo       ;Integer       ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(MeasureNo));
+                                                   CaptionML=[DEU=Massnahme Zeile Nr.;
+                                                              ENU=MeasureLineNo];
+                                                   BlankZero=Yes }
+    { 8313;   ;MeasureDescr        ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(MeasureNo),
+                                                                                                             Line No.=FIELD(MeasureLineNo)));
+                                                   CaptionML=[DEU=Massnahme Beschreibung;
+                                                              ENU=MeasureDescr];
+                                                   Editable=No }
+    { 8320;   ;ConsequenceNo       ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(General Info));
+                                                   CaptionML=[DEU=Konsequenz Nr.;
+                                                              ENU=ConsequenceNo] }
+    { 8321;   ;ConsequenceLineNo   ;Integer       ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(ConsequenceNo));
+                                                   CaptionML=[DEU=Konsequenz Zeile Nr.;
+                                                              ENU=ConsequenceLineNo];
+                                                   BlankZero=Yes }
+    { 8323;   ;ConsequenceDescr    ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(ConsequenceNo),
+                                                                                                             Line No.=FIELD(ConsequenceLineNo)));
+                                                   CaptionML=[DEU=Konsequenz Beschreibung;
+                                                              ENU=ConsequenceDescr];
+                                                   Editable=No }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte Žnderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte Žnderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte Žnderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Employee No.,Line No.                   ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GrEmployee@1113500003 : Record 5056260;
+      GrUserLineTM@1000000001 : Record 5056261;
+      GrEmplComplaint@1113500000 : Record 5056280;
+      GiLineNo@1113500001 : Integer;
+
+    PROCEDURE NewLineNumber@1();
+    BEGIN
+      GiLineNo := 1;
+      GrEmplComplaint.RESET;
+      GrEmplComplaint.SETRANGE(GrEmplComplaint."Employee No.","Employee No.");
+      IF GrEmplComplaint.FINDLAST THEN BEGIN
+        GiLineNo := GrEmplComplaint."Line No." + 1;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

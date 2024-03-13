@@ -1,0 +1,470 @@
+OBJECT Report 5048872 Create Quote Requests
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=ZPE13.00.30,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Preisanfragen erstellen;
+               ENU=Create Quote Requests];
+    ProcessingOnly=Yes;
+    OnPreReport=VAR
+                  reqLineLoc@5048758 : Record 246;
+                  chooseForQuoteReqLoc@5048757 : Record 5048783;
+                  purchHeaderLoc@5048756 : Record 38;
+                  chooseLineExistLoc@5048755 : Boolean;
+                  showWarningQuteRequestExistLoc@5048750 : Boolean;
+                  C_KFW001Loc@5048787 : TextConst 'DEU=Zu den Artikeln in einigen markierten Zeilen existieren bereits Preisspiegel. \Mîchten Sie fortfahren?;ENU=There are any marked  lines, its items has already a Quote Request. \Do you want to continue?';
+                  C_KFW002Loc@5048751 : TextConst 'DEU=Der Vorgang wurde abgebrochen.;ENU=The job has been interrupted.';
+                BEGIN
+                  // start KFW05.MS
+                  showWarningQuteRequestExistLoc := FALSE;
+                  reqLineLoc.RESET;
+                  reqLineLoc.SETRANGE("Worksheet Template Name", WorksheetTemplateName);
+                  reqLineLoc.SETRANGE("Journal Batch Name", JournalBatchName);
+                  reqLineLoc.SETRANGE("Generate Quote Request", TRUE);
+                  IF reqLineLoc.FINDSET THEN
+                    REPEAT
+                      reqLineLoc.CALCFIELDS("Quote Requests exist");
+                      IF (reqLineLoc.Type = reqLineLoc.Type::Item) AND (reqLineLoc."No." <> '') AND
+                         reqLineLoc."Quote Requests exist"
+                      THEN
+                        showWarningQuteRequestExistLoc := TRUE;
+                    UNTIL (reqLineLoc.NEXT = 0) OR showWarningQuteRequestExistLoc;
+                  IF showWarningQuteRequestExistLoc THEN BEGIN
+                    IF NOT CONFIRM(C_KFW001Loc, FALSE) THEN
+                      ERROR(C_KFW002Loc);
+                  END;
+                  // stop KFW05.MS
+
+                  //DAKO++
+                  IF rJobsSetup.GET THEN
+                    bUseHLGJobFields := rJobsSetup."Use HLG Job Fields";
+                  //DAKO--
+
+                  PurchOrderType.RESET;
+                  PurchOrderType.SETRANGE(Type, PurchOrderType.Type::"Quote Request");
+                  IF NOT PurchOrderType.FINDFIRST THEN
+                    CLEAR(PurchOrderType);
+
+                  PurchHeaderTemp.RESET;
+                  PurchHeaderTemp.DELETEALL;       // global variable with all inserted purchase headers
+
+                  Window.OPEN(
+                    Text000 +  '\' +
+                    Text001);
+
+                  // get vendors from item vendors:
+
+                  IF GetVendorsFromItemVendors THEN BEGIN
+                    reqLineLoc.RESET;
+                    // Start ZPE002.tme
+                    reqLineLoc.COPY(ReqLine);
+                    // Stop ZPE002.tme
+                    reqLineLoc.SETRANGE("Worksheet Template Name", WorksheetTemplateName);
+                    reqLineLoc.SETRANGE("Journal Batch Name", JournalBatchName);
+                    reqLineLoc.SETRANGE("Generate Quote Request", TRUE);
+                    IF reqLineLoc.FINDSET THEN
+                      REPEAT
+                        chooseLineExistLoc := FALSE;
+                        chooseForQuoteReqLoc.RESET;
+                        chooseForQuoteReqLoc.SETRANGE("Worksheet Template Name", reqLineLoc."Worksheet Template Name");
+                        chooseForQuoteReqLoc.SETRANGE("Journal Batch Name", reqLineLoc."Journal Batch Name");
+                        chooseForQuoteReqLoc.SETRANGE("Journal Line No.", reqLineLoc."Line No.");
+                        IF chooseForQuoteReqLoc.FINDSET THEN
+                          REPEAT
+                            IF NOT chooseForQuoteReqLoc.EmptyLine() THEN BEGIN
+                              chooseLineExistLoc := TRUE;
+                            END;
+                          UNTIL chooseForQuoteReqLoc.NEXT = 0;
+                        IF NOT chooseLineExistLoc THEN BEGIN
+                          chooseForQuoteReqLoc.INIT;
+                          chooseForQuoteReqLoc."Worksheet Template Name" :=  reqLineLoc."Worksheet Template Name";
+                          chooseForQuoteReqLoc."Journal Batch Name" := reqLineLoc."Journal Batch Name";
+                          chooseForQuoteReqLoc."Journal Line No." := reqLineLoc."Line No.";
+                          chooseForQuoteReqLoc.TransferItemVendors();
+                        END;
+                      UNTIL reqLineLoc.NEXT = 0;
+                  END;
+
+                  // checking
+
+                  reqLineLoc.RESET;
+                  // Start ZPE002.tme
+                  reqLineLoc.COPY(ReqLine);
+                  // Stop ZPE002.tme
+                  reqLineLoc.SETRANGE("Worksheet Template Name", WorksheetTemplateName);
+                  reqLineLoc.SETRANGE("Journal Batch Name", JournalBatchName);
+                  reqLineLoc.SETRANGE("Generate Quote Request", TRUE);
+                  IF reqLineLoc.FINDSET THEN
+                    REPEAT
+                      Window.UPDATE(1, STRSUBSTNO('%1 %2', FORMAT(reqLineLoc.Type), reqLineLoc."No."));
+                      chooseLineExistLoc := FALSE;
+                      chooseForQuoteReqLoc.RESET;
+                      chooseForQuoteReqLoc.SETRANGE("Worksheet Template Name", reqLineLoc."Worksheet Template Name");
+                      chooseForQuoteReqLoc.SETRANGE("Journal Batch Name", reqLineLoc."Journal Batch Name");
+                      chooseForQuoteReqLoc.SETRANGE("Journal Line No.", reqLineLoc."Line No.");
+                      IF chooseForQuoteReqLoc.FINDSET THEN REPEAT
+                        IF NOT chooseForQuoteReqLoc.EmptyLine() THEN BEGIN
+                          CheckLine(reqLineLoc, chooseForQuoteReqLoc);
+                          chooseLineExistLoc := TRUE;
+                        END;
+                      UNTIL chooseForQuoteReqLoc.NEXT = 0;
+                      IF NOT chooseLineExistLoc THEN
+                        ERROR(Text010, FORMAT(reqLineLoc.Type), reqLineLoc."No.", chooseForQuoteReqLoc.TABLECAPTION);
+                    UNTIL reqLineLoc.NEXT = 0;
+
+                  // generate purchase headers and lines:
+                  Counter := 0;
+
+                  reqLineLoc.RESET;
+                  // Start ZPE002.tme
+                  reqLineLoc.COPY(ReqLine);
+                  // Stop ZPE002.tme
+                  reqLineLoc.SETRANGE("Worksheet Template Name", WorksheetTemplateName);
+                  reqLineLoc.SETRANGE("Journal Batch Name", JournalBatchName);
+                  reqLineLoc.SETRANGE("Generate Quote Request", TRUE);
+                  IF reqLineLoc.FINDSET THEN REPEAT
+                    Window.UPDATE(2, STRSUBSTNO('%1 %2', FORMAT(reqLineLoc.Type), reqLineLoc."No."));
+                    chooseForQuoteReqLoc.RESET;
+                    chooseForQuoteReqLoc.SETRANGE("Worksheet Template Name", reqLineLoc."Worksheet Template Name");
+                    chooseForQuoteReqLoc.SETRANGE("Journal Batch Name", reqLineLoc."Journal Batch Name");
+                    chooseForQuoteReqLoc.SETRANGE("Journal Line No.", reqLineLoc."Line No.");
+                    IF chooseForQuoteReqLoc.FINDSET THEN
+                      REPEAT
+                        IF (chooseForQuoteReqLoc."Vendor No." <> '') OR (chooseForQuoteReqLoc."Contact No." <> '') THEN BEGIN
+                          IF NOT FindHeader(chooseForQuoteReqLoc, purchHeaderLoc) THEN BEGIN
+                            CreateHeader(chooseForQuoteReqLoc, purchHeaderLoc);
+                            Counter := Counter + 1;
+                          END;
+                          CreateLine(reqLineLoc, purchHeaderLoc);
+                          // DAKO++
+                          IF bUseHLGJobFields THEN BEGIN
+                            IF (purchHeaderLoc."Job No." = '') AND (reqLineLoc."Job No." <> '') THEN BEGIN
+                              purchHeaderLoc.VALIDATE("Job No.",reqLineLoc."Job No.");
+                              purchHeaderLoc.VALIDATE("Customer Reference",reqLineLoc."Customer Reference");
+                            END;
+                            IF (purchHeaderLoc."Requested Receipt Date" = 0D) AND (reqLineLoc."Demand Date" <> 0D) THEN
+                              purchHeaderLoc.VALIDATE("Requested Receipt Date",reqLineLoc."Demand Date");
+
+                            purchHeaderLoc.MODIFY;
+                          END;
+                          // DAKO--
+                        END;
+                      UNTIL chooseForQuoteReqLoc.NEXT = 0;
+                  UNTIL reqLineLoc.NEXT = 0;
+
+                  // printing:
+
+                  COMMIT;
+
+                  IF PrintQuoteRequests THEN BEGIN
+                    PurchHeaderTemp.RESET;
+                    IF PurchHeaderTemp.FINDSET THEN REPEAT
+                      PrintReport(PurchHeaderTemp);
+                    UNTIL PurchHeaderTemp.NEXT = 0;
+                  END;
+
+                  MESSAGE(
+                    STRSUBSTNO(Text005, Counter));
+                END;
+
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 5048755;2;Field     ;
+                  CaptionML=[DEU=Alternativ Kreditoren aus Artikel/Lieferanten Katalog Åbernehmen;
+                             ENU=Get Vendors from item/Vendor Catalog alternative];
+                  ApplicationArea=#KVSBasic;
+                  SourceExpr=GetVendorsFromItemVendors;
+                  MultiLine=Yes }
+
+      { 5048757;2;Field     ;
+                  CaptionML=[DEU=Preisanfragen drucken;
+                             ENU=Print Quote Requests];
+                  ApplicationArea=#KVSBasic;
+                  SourceExpr=PrintQuoteRequests }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      PurchHeaderTemp@5048757 : TEMPORARY Record 38;
+      ReportSelection@5048765 : Record 77;
+      ReqLine@5487185 : Record 246;
+      PurchOrderType@5048769 : Record 5048754;
+      Window@5048758 : Dialog;
+      WorksheetTemplateName@5048756 : Code[10];
+      JournalBatchName@5048755 : Code[10];
+      Text000@5048759 : TextConst 'DEU="Vorschalgszeilen prÅfen #1####### ";ENU=Checking workshheetlines #1#######';
+      Text001@5048760 : TextConst 'DEU=Anfragezeilen generieren #2#######;ENU=Creating Quote lines #2#######';
+      Text005@5048767 : TextConst 'DEU=Es wurden %1 Preisanfragen generiert.;ENU=%1 Quote Requests have been created.';
+      Text010@5048761 : TextConst 'DEU=Der Vorschlagszeile mit %1 %2 wurden keine %3 zugewiesen.;ENU=There are no %3 for the worksheetline with %1 %2';
+      Text011@5048762 : TextConst 'DEU=Der Vorschlagszeile mit %1 %2 wurde eine %3 zugewiesen, die weder einen Kreditor noch einen Kontakt enthÑlt.;ENU=There are a %3 for the worksheetline with %1 %2, but it have no vendor and no contact.';
+      Text012@5048763 : TextConst 'DEU=Der Vorschlagszeile mit %1 %2 wurde eine %3 zugewiesen, die einen Kontakt, aber keine Kreditorvorlage enthÑlt.;ENU=There are a %3 for the worksheetline with %1 %2, but it have a contact and no vendor template..';
+      GetVendorsFromItemVendors@5048768 : Boolean;
+      PrintQuoteRequests@5048764 : Boolean;
+      Counter@5048766 : Integer;
+      DocPrint@5048750 : Codeunit 229;
+      _HISV_@50002 : Boolean;
+      rJobsSetup@50000 : Record 315;
+      bUseHLGJobFields@50001 : Boolean;
+
+    [External]
+    PROCEDURE SetTemplate@5048755(WorksheetTemplateNamePar@5048755 : Code[10];JournalBatchNamePar@5048756 : Code[10]);
+    BEGIN
+      WorksheetTemplateName := WorksheetTemplateNamePar;
+      JournalBatchName := JournalBatchNamePar;
+    END;
+
+    [External]
+    PROCEDURE SetReqLine@5026350(VAR ReqLineVAR@5026350 : Record 246);
+    BEGIN
+      // Start ZPE002.tme
+      ReqLine.COPY(ReqLineVAR);
+      // Stop ZPE002.tme
+    END;
+
+    PROCEDURE CheckLine@5048756(reqLinePar@5048755 : Record 246;chooseForQuoteReqPar@5048756 : Record 5048783);
+    VAR
+      gLAccLoc@5048758 : Record 15;
+      itemLoc@5048759 : Record 27;
+      vendLoc@5048757 : Record 23;
+      contactLoc@5048760 : Record 5050;
+      venderTemplateLoc@5048761 : Record 5048781;
+    BEGIN
+      IF reqLinePar."No." <> '' THEN BEGIN
+        CASE reqLinePar.Type OF
+          reqLinePar.Type::"G/L Account":
+            BEGIN
+              gLAccLoc.GET(reqLinePar."No.");
+              gLAccLoc.CheckGLAcc()
+            END;
+          reqLinePar.Type::Item:
+            BEGIN
+              itemLoc.GET(reqLinePar."No.");
+              itemLoc.TESTFIELD(Blocked, FALSE);
+              // Start ZPE001.tme
+              itemLoc.TESTFIELD("Purchasing Blocked", FALSE);
+              // Stop ZPE001.tme
+              itemLoc.TESTFIELD("Inventory Posting Group");
+              itemLoc.TESTFIELD("Gen. Prod. Posting Group");
+              itemLoc.TESTFIELD("VAT Prod. Posting Group");
+            END;
+        END;
+
+        IF chooseForQuoteReqPar."Vendor No." <> '' THEN BEGIN
+          vendLoc.GET(chooseForQuoteReqPar."Vendor No.");
+          vendLoc.CheckBlockedVendOnDocs(vendLoc, FALSE);
+          vendLoc.TESTFIELD("Vendor Posting Group");
+          vendLoc.TESTFIELD("Gen. Bus. Posting Group");
+          vendLoc.TESTFIELD("VAT Bus. Posting Group");
+        END ELSE BEGIN
+          IF chooseForQuoteReqPar."Contact No." = '' THEN
+            ERROR(Text011, FORMAT(reqLinePar.Type), reqLinePar."No.", chooseForQuoteReqPar.TABLECAPTION);
+          contactLoc.GET(chooseForQuoteReqPar."Contact No.");
+          IF chooseForQuoteReqPar."Vendor Template Code" = '' THEN
+            ERROR(Text012, FORMAT(reqLinePar.Type), reqLinePar."No.", chooseForQuoteReqPar.TABLECAPTION);
+          venderTemplateLoc.GET(chooseForQuoteReqPar."Vendor Template Code");
+          venderTemplateLoc.TESTFIELD("Vendor Posting Group");
+          venderTemplateLoc.TESTFIELD("Gen. Bus. Posting Group");
+          venderTemplateLoc.TESTFIELD("VAT Bus. Posting Group");
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE FindHeader@5048758(chooseForQuoteReqPar@5048755 : Record 5048783;VAR purchHeaderVar@5048756 : Record 38) : Boolean;
+    BEGIN
+      // find a PurchHeader on the base of ChooseForQuotePar
+
+      IF PurchHeaderTemp.FINDSET THEN
+        REPEAT
+          IF (PurchHeaderTemp."Buy-from Vendor No." = chooseForQuoteReqPar."Vendor No.") AND
+             (PurchHeaderTemp."Buy-from Contact No." = chooseForQuoteReqPar."Contact No.") AND
+             (PurchHeaderTemp."Buy-from Vendor Template Code" = chooseForQuoteReqPar."Vendor Template Code")
+          THEN BEGIN
+            purchHeaderVar := PurchHeaderTemp;
+            EXIT(TRUE);
+          END;
+        UNTIL PurchHeaderTemp.NEXT = 0;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE CreateHeader@5048759(chooseForQuoteReqPar@5048756 : Record 5048783;VAR purchHeaderVar@5048755 : Record 38);
+    BEGIN
+      // create a new purchHeaderVar on the base of ChooseForQuotePar
+
+      purchHeaderVar.INIT;
+      purchHeaderVar."Document Type" := purchHeaderVar."Document Type"::Quote;
+      purchHeaderVar."No." := '';
+      purchHeaderVar.INSERT(TRUE);
+
+      purchHeaderVar.SetHideValidationDialog(TRUE);
+
+      IF chooseForQuoteReqPar."Vendor No." <> '' THEN BEGIN
+        purchHeaderVar.VALIDATE("Buy-from Vendor No.", chooseForQuoteReqPar."Vendor No.");
+        purchHeaderVar.VALIDATE("Buy-from Contact No.", chooseForQuoteReqPar."Contact No.");
+      END ELSE BEGIN
+        purchHeaderVar.VALIDATE("Buy-from Contact No.", chooseForQuoteReqPar."Contact No.");
+        purchHeaderVar.VALIDATE("Buy-from Vendor Template Code", chooseForQuoteReqPar."Vendor Template Code");
+      END;
+      IF NOT bUseHLGJobFields THEN  // HIS.DAKO++
+        purchHeaderVar.VALIDATE("Purchase Order Type", PurchOrderType.Code);
+
+      purchHeaderVar.MODIFY(TRUE);
+      PurchHeaderTemp := purchHeaderVar;
+      PurchHeaderTemp.INSERT;
+    END;
+
+    LOCAL PROCEDURE CreateLine@5048760(reqLinePar@5048756 : Record 246;purchHeaderPar@5048755 : Record 38);
+    VAR
+      purchLineLoc@5048757 : Record 39;
+      transferExtendedTextLoc@5048759 : Codeunit 378;
+      nextLineNoLoc@5048758 : Integer;
+    BEGIN
+      // create a new purchLineLoc for purchHeaderPar on the base of reqLinePar
+
+      purchLineLoc.RESET;
+      purchLineLoc.SETRANGE("Document Type", purchHeaderPar."Document Type");
+      purchLineLoc.SETRANGE("Document No.", purchHeaderPar."No.");
+      IF purchLineLoc.FINDLAST THEN
+        nextLineNoLoc := purchLineLoc."Line No." + 10000
+      ELSE
+        nextLineNoLoc := 10000;
+
+      purchLineLoc.INIT;
+      purchLineLoc."Document Type" := purchHeaderPar."Document Type";
+      purchLineLoc."Document No." := purchHeaderPar."No.";
+      purchLineLoc."Line No." := nextLineNoLoc;
+      purchLineLoc.INSERT(TRUE);
+
+      purchLineLoc.Type := reqLinePar.Type;
+      purchLineLoc.VALIDATE("No.", reqLinePar."No.");
+      purchLineLoc.VALIDATE("Variant Code", reqLinePar."Variant Code");
+
+      purchLineLoc.VALIDATE("Location Code", reqLinePar."Location Code");
+      purchLineLoc.VALIDATE("Unit of Measure Code", reqLinePar."Unit of Measure Code");
+
+      // start KFW03.MS
+      purchLineLoc.VALIDATE(Description, reqLinePar.Description);
+      purchLineLoc.VALIDATE("Description 2", reqLinePar."Description 2");
+      // stop KFW03.MS
+
+      purchLineLoc.VALIDATE(Quantity, reqLinePar.Quantity);
+      purchLineLoc.VALIDATE("Direct Unit Cost", 0);
+      // DAKO++
+      IF bUseHLGJobFields THEN BEGIN
+        purchLineLoc.VALIDATE("Job No.",reqLinePar."Job No.");
+        purchLineLoc.VALIDATE("Work Package Code",reqLinePar."Work Package Code");
+        purchLineLoc.VALIDATE("To-Do No.",reqLinePar."To-Do No.");
+      END;
+      // HIS.DAKO--
+
+      // Start ZPE002.tme
+      OnCreateLineOnBeforePurchLineModify(purchLineLoc,reqLinePar,purchHeaderPar);
+      // Start ZPE002.tme
+      purchLineLoc.MODIFY(TRUE);
+      // Start ZPE002.tme
+      OnCreateLineOnAfterPurchLineModify(purchLineLoc,reqLinePar,purchHeaderPar);
+      // Start ZPE002.tme
+
+      // start kfw02.MS
+      // insert Extended Text Lines:
+      IF transferExtendedTextLoc.PurchCheckIfAnyExtText(purchLineLoc, FALSE) THEN BEGIN
+        transferExtendedTextLoc.InsertPurchExtText(purchLineLoc);
+      END;
+      // stop kfw02.MS
+    END;
+
+    LOCAL PROCEDURE PrintReport@1(purchHeaderPar@1000 : Record 38);
+    BEGIN
+      purchHeaderPar.SETRECFILTER;
+
+      ReportSelection.RESET;
+      ReportSelection.SETRANGE(Usage, ReportSelection.Usage::"P.Quote");
+      IF ReportSelection.FINDSET THEN
+        REPEAT
+          IF ReportSelection."Report ID" <> 0 THEN BEGIN
+            // start kfw007.tmi
+            //REPORT.RUN(ReportSelection."Report ID", FALSE,FALSE, purchHeaderPar);
+            DocPrint.KFWReportRun(ReportSelection."Report ID", FALSE,FALSE, purchHeaderPar);
+            // stop kfw007.tmi
+          END;
+        UNTIL ReportSelection.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateLineOnBeforePurchLineModify@5487185(VAR PurchLineVar@5487185 : Record 39;ReqLinePar@5487186 : Record 246;PurchHeaderPar@5487187 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreateLineOnAfterPurchLineModify@5487186(VAR PurchLineVar@5487185 : Record 39;ReqLinePar@5487186 : Record 246;PurchHeaderPar@5487187 : Record 38);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Modul : KUMAVISION Framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      MS   Matthias Schubert
+      DM   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      01  2008-06-15  MS   42-05        created
+      02  2009-10-15  MS   42-05.KuQS01 After the PurchLine has been inserted transfer also the "Extended Text Lines" into the lines
+      03  2010-07-15  MS   42-05.KuQS02 transfer field Desciption from reqLineLoc to purchLineLoc corrected
+      04  2010-05-25  MS   00-02.02     Corrections to transfer the object to RTC by Tif-Tool
+                                        - CaptionML of items in Requestform changed
+      ---------------------------------------------------------------
+      05  2011-10-21  MS   42-05.03     OnPreReport:
+                                        - Warning, if already lines with Quote Request exist
+      006 2017-12-06  dm   50200        Extraction of KFW from TRD
+                           1707         OMA Tool suggestions applied
+      007 2018-03-28  tmi  273          Printing extensions for KFW reports added.
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No.  Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2018-11-02   tme 0492  Use Standard Field "Purchasing Blocked"
+      002 2019-01-14   tme 0515  New Publisher OnCreateLineOnBeforePurchLineModify, OnCreateLineOnAfterPurchLineModify
+                                 new Function: SetReqLine
+
+      HIS: If Use HLG Job Fields in Jobs Setup activated, small logic changes
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

@@ -1,0 +1,253 @@
+OBJECT Page 5026016 PSA Job Account Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA7.10.01,KVS14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Projektkontoposten;
+               ENU=Job Account Entries];
+    SourceTable=Table5026272;
+    DataCaptionFields=Job No.;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 IF RunOnTempRec THEN
+                   RESET;
+               END;
+
+    OnFindRecord=VAR
+                   Found@1109600000 : Boolean;
+                 BEGIN
+                   IF RunOnTempRec THEN BEGIN
+                     TempJobAccountEntry.COPY(Rec);
+                     Found := TempJobAccountEntry.FIND(Which);
+                     IF Found THEN
+                       Rec := TempJobAccountEntry;
+                     EXIT(Found);
+                   END ELSE
+                     EXIT(FIND(Which));
+                 END;
+
+    OnNextRecord=VAR
+                   ResultSteps@1109600000 : Integer;
+                 BEGIN
+                   IF RunOnTempRec THEN BEGIN
+                     TempJobAccountEntry.COPY(Rec);
+                     ResultSteps := TempJobAccountEntry.NEXT(Steps);
+                     IF ResultSteps <> 0 THEN
+                       Rec := TempJobAccountEntry;
+                     EXIT(ResultSteps);
+                   END ELSE
+                     EXIT(NEXT(Steps));
+                 END;
+
+    ActionList=ACTIONS
+    {
+      { 5025852 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5025851 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=&Entry];
+                      Image=Entry }
+      { 5025850 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=&Dimensionen;
+                                 ENU=Dimensions];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // START PSA002.stw
+                                 ShowDimensions;
+                                 // STOP PSA002.stw
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 16  ;2   ;Field     ;
+                SourceExpr=Date;
+                ImplicitType=Date }
+
+    { 1109600006;2;Field  ;
+                SourceExpr="Job Account No.";
+                ImplicitType=Code20 }
+
+    { 1109600008;2;Field  ;
+                SourceExpr="Sales Job Account No.";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Job No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025853;2;Field     ;
+                SourceExpr="Responsibility Center";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 1109600010;2;Field  ;
+                SourceExpr="Work Package Code";
+                ImplicitType=Code20 }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr="Phase Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 12  ;2   ;Field     ;
+                SourceExpr="Task Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 14  ;2   ;Field     ;
+                SourceExpr="Step Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr=Type;
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 29  ;2   ;Field     ;
+                SourceExpr="Variant Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 18  ;2   ;Field     ;
+                SourceExpr="Resource Group No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1109600002;2;Field  ;
+                SourceExpr="Global Dimension 1 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1109600004;2;Field  ;
+                SourceExpr="Global Dimension 2 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 20  ;2   ;Field     ;
+                Name=Quantity;
+                SourceExpr="Quantity (Base)";
+                ImplicitType=Decimal }
+
+    { 22  ;2   ;Field     ;
+                Name=TotalCost;
+                SourceExpr="Total Cost (LCY)";
+                ImplicitType=Decimal }
+
+    { 24  ;2   ;Field     ;
+                Name=Total Price;
+                SourceExpr="Total Price (LCY)";
+                ImplicitType=Decimal }
+
+    { 50006;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50005;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50003;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Administration Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50004;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50001;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50000;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Total Cost with Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="Entry No.";
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+    VAR
+      AnalysisViewEntry@1109600001 : Record 5025976;
+      TempJobAccountEntry@1109600003 : TEMPORARY Record 5026272;
+      RunOnTempRec@1109600002 : Boolean;
+
+    PROCEDURE SetAnalysisViewEntry@1109600000(VAR NewAnalysisViewEntry@1000 : Record 5025976);
+    VAR
+      AnalysisViewEntryToJobEntries@1001 : Codeunit 5025880;
+    BEGIN
+      AnalysisViewEntry := NewAnalysisViewEntry;
+      RunOnTempRec := TRUE;
+      AnalysisViewEntryToJobEntries.GetJobAccountEntries(AnalysisViewEntry,TempJobAccountEntry);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : PSA 7.00
+      ---------------------------------------------------------------
+      Job Account Entries
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dg   Dirk Grigutsch
+      rd
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2002-10-02  dg                Created
+      01  2008-10-10  rd   3144         removed unused variables.
+      002 2012-07-16  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet
+      003 2014-03-27  stw  357          Show "Responsibility Center"
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-26  stw     54           Add New Fields for Addition
+    }
+    END.
+  }
+}
+

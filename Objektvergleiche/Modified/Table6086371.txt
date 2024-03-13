@@ -1,0 +1,69 @@
+OBJECT Table 6086371 CEM Comment Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=EMW16.00.10.6.50,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kommentarzeile (CEM);
+               ENU=Comment Line (CEM)];
+    Description=KVS TableCaption Unique;
+    LookupPageID=Page125;
+    DrillDownPageID=Page125;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Table Name          ;Option        ;CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name];
+                                                   OptionCaptionML=[DEU=Abrechnung;
+                                                                    ENU=Settlement];
+                                                   OptionString=Expense Header }
+    { 2   ;   ;No.                 ;Code20        ;TableRelation=IF (Table Name=CONST(Expense Header)) "CEM Expense Header".No. WHERE (Document Type=CONST(Settlement));
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 4   ;   ;Date                ;Date          ;CaptionML=[DEU=Daum;
+                                                              ENU=Date] }
+    { 5   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 6   ;   ;Comment             ;Text80        ;CaptionML=[DEU=Kommentar;
+                                                              ENU=Comment] }
+  }
+  KEYS
+  {
+    {    ;Table Name,No.,Line No.                 ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE SetUpNewLine@1();
+    VAR
+      EMCommentLine@1000 : Record 6086371;
+    BEGIN
+      EMCommentLine.SETRANGE("Table Name","Table Name");
+      EMCommentLine.SETRANGE("No.","No.");
+      EMCommentLine.SETRANGE(Date,WORKDATE);
+      IF EMCommentLine.ISEMPTY THEN
+        Date := WORKDATE;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          Change Table Caption (Unique Captions)
+    }
+    END.
+  }
+}
+

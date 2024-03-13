@@ -1,0 +1,542 @@
+OBJECT Page 50600 Job Forecast Detail Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table50600;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnAfterGetRecord=BEGIN
+                       // START HIS001.dako
+                       UsgTotalCostwoOh := CalcUsgTotalCostwoOH;
+                       // STOP HIS001.dako
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           GetForecastHdr;
+                           EditableForUnreleasedFC := JobForecastHeader."Forecast Status" <> JobForecastHeader."Forecast Status"::Released;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 50007   ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50003   ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 50005   ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      Image=ViewComments;
+                      OnAction=BEGIN
+                                 ShowCommentLines;
+                               END;
+                                }
+      { 50006   ;2   ;ActionGroup;
+                      CaptionML=[DEU=Posten;
+                                 ENU=Entries];
+                      Image=Entries }
+      { 50004   ;3   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Projektposten;
+                                 ENU=Job ledger Entry];
+                      Image=JobLedger;
+                      OnAction=BEGIN
+                                 ActJobLedgEntrPSA;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 50008;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50060;1  ;Group     ;
+                IndentationControls=Description;
+                GroupType=Repeater }
+
+    { 50059;2  ;Field     ;
+                SourceExpr="Job No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50000;2  ;Field     ;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 50001;2  ;Field     ;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 50064;2  ;Field     ;
+                SourceExpr="Effort Type Code";
+                ImplicitType=Code20 }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="To-Do No.";
+                ImplicitType=Code20 }
+
+    { 50042;2  ;Field     ;
+                SourceExpr=Description;
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 50055;2  ;Field     ;
+                SourceExpr="Work Package Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50058;2  ;Field     ;
+                SourceExpr="Phase Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50057;2  ;Field     ;
+                SourceExpr="Task Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50056;2  ;Field     ;
+                SourceExpr="Step Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Starting Date";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Ending date";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 50021;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="H EAC Prev. Version";
+                ImplicitType=Decimal }
+
+    { 50054;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="H Expected";
+                ImplicitType=Decimal }
+
+    { 50046;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="H Actual";
+                ImplicitType=Decimal }
+
+    { 50032;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="H Commitment";
+                ImplicitType=Decimal }
+
+    { 50053;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="H Confirmation";
+                ImplicitType=Decimal }
+
+    { 50044;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="H Forecast";
+                Editable=EditableForUnreleasedFC;
+                Style=StrongAccent;
+                StyleExpr=TRUE;
+                OnValidate=BEGIN
+                             UpdatePage;
+                           END;
+
+                ShowMandatory=EditableForUnreleasedFC;
+                ImplicitType=Decimal }
+
+    { 50033;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="H Forecast %";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50016;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="H EAC";
+                ImplicitType=Decimal }
+
+    { 50015;2  ;Field     ;
+                CaptionML=[DEU=Std.-Satz;
+                           ENU=Hourly Rate];
+                BlankZero=Yes;
+                SourceExpr=JobForecastFunc.GetUnitCostLcyHForecast(Rec) }
+
+    { 50020;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="PC EAC Prev. Version";
+                ImplicitType=Decimal }
+
+    { 50052;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="PC Expected";
+                ImplicitType=Decimal }
+
+    { 50047;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="PC Actual";
+                ImplicitType=Decimal }
+
+    { 50027;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="PC Commitment";
+                ImplicitType=Decimal }
+
+    { 50063;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="PC Purch. Comm.";
+                ImplicitType=Decimal }
+
+    { 50051;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="PC Confirmation";
+                ImplicitType=Decimal }
+
+    { 50043;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="PC Forecast";
+                Editable=FALSE;
+                OnValidate=BEGIN
+                             UpdatePage;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 50018;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="PC EAC";
+                ImplicitType=Decimal }
+
+    { 50022;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="PC Earned Value (data date)";
+                ImplicitType=Decimal }
+
+    { 50011;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Difference PC";
+                ImplicitType=Decimal }
+
+    { 50019;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="MC EAC Prev. Version";
+                ImplicitType=Decimal }
+
+    { 50050;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="MC Expected";
+                ImplicitType=Decimal }
+
+    { 50048;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="MC Actual";
+                ImplicitType=Decimal }
+
+    { 50062;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="MC PrePayment";
+                ImplicitType=Decimal }
+
+    { 50026;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="MC Commitment";
+                ImplicitType=Decimal }
+
+    { 50061;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="MC Stock Commitment";
+                ImplicitType=Decimal }
+
+    { 50049;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="MC Confirmation";
+                ImplicitType=Decimal }
+
+    { 50045;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="MC Forecast";
+                Editable=EditableForUnreleasedFC;
+                Style=StrongAccent;
+                StyleExpr=TRUE;
+                OnValidate=BEGIN
+                             UpdatePage;
+                           END;
+
+                ShowMandatory=EditableForUnreleasedFC;
+                ImplicitType=Decimal }
+
+    { 50017;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="MC EAC";
+                ImplicitType=Decimal }
+
+    { 50024;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="MC Earned Value (data date)";
+                ImplicitType=Decimal }
+
+    { 50010;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Difference MC";
+                ImplicitType=Decimal }
+
+    { 50014;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Total Cost Prev. Version";
+                ImplicitType=Decimal }
+
+    { 50041;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Total Cost Expected";
+                ImplicitType=Decimal }
+
+    { 50040;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Total Cost Actual";
+                ImplicitType=Decimal }
+
+    { 50025;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Total Cost Commitment";
+                ImplicitType=Decimal }
+
+    { 50039;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Total Cost Confirmation";
+                ImplicitType=Decimal }
+
+    { 50038;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Total Cost Forecast";
+                OnValidate=BEGIN
+                             UpdatePage;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 50031;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Total EAC";
+                ImplicitType=Decimal }
+
+    { 50023;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Total Earned Value (Data date)";
+                ImplicitType=Decimal }
+
+    { 50009;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Difference Total";
+                ImplicitType=Decimal }
+
+    { 50035;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Sales Profit EAC Prev. Version";
+                ImplicitType=Decimal }
+
+    { 50030;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Sales Profit Expected";
+                ImplicitType=Decimal }
+
+    { 50029;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Sales Profit Actual";
+                ImplicitType=Decimal }
+
+    { 50028;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Sales Profit Forecast";
+                Editable=EditableForUnreleasedFC;
+                Style=StrongAccent;
+                StyleExpr=TRUE;
+                OnValidate=BEGIN
+                             UpdatePage;
+                           END;
+
+                ShowMandatory=EditableForUnreleasedFC;
+                ImplicitType=Decimal }
+
+    { 50034;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Sales Profit EAC";
+                ImplicitType=Decimal }
+
+    { 50037;2  ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="To-Do Progress";
+                ImplicitType=Decimal }
+
+    { 50036;2  ;Field     ;
+                SourceExpr=Comment;
+                OnDrillDown=BEGIN
+                              UpdatePage;
+                              ShowCommentLines;
+                              CurrPage.UPDATE(FALSE);
+                            END;
+
+                ImplicitType=Boolean }
+
+    { 50065;2  ;Field     ;
+                SourceExpr="FC Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50066;2  ;Field     ;
+                SourceExpr="FC Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50067;2  ;Field     ;
+                SourceExpr="FC Administration Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50068;2  ;Field     ;
+                SourceExpr="FC Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50069;2  ;Field     ;
+                SourceExpr="FC Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50070;2  ;Field     ;
+                SourceExpr="FC Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50071;2  ;Field     ;
+                SourceExpr="FC Total Cost with Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50072;2  ;Field     ;
+                SourceExpr="Usg. Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50073;2  ;Field     ;
+                SourceExpr="Usg. Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50074;2  ;Field     ;
+                SourceExpr="Usg. Administration Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50075;2  ;Field     ;
+                SourceExpr="Usg. Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50076;2  ;Field     ;
+                SourceExpr="Usg. Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50077;2  ;Field     ;
+                SourceExpr="Usg. Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50078;2  ;Field     ;
+                SourceExpr="Usg. Total Cost with Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 60000;2  ;Field     ;
+                Name=Usg. Total Cost wo. Oh;
+                CaptionML=[DEU=Verbrauch Gesamtkosten ohne GK;
+                           ENU=Usage Total Cost Without Overhead];
+                BlankZero=Yes;
+                SourceExpr=UsgTotalCostwoOh;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+    VAR
+      JobForecastHeader@50008 : Record 5026100;
+      JobForecastFunc@50007 : Codeunit 50601;
+      EditableForUnreleasedFC@50000 : Boolean INDATASET;
+      UsgTotalCostwoOh@60000 : Decimal;
+
+    LOCAL PROCEDURE ActJobLedgEntrPSA@50001();
+    VAR
+      JobLedgerEntryLoc@50001 : Record 169;
+      JobForecastHeaderLoc@50000 : Record 5026100;
+    BEGIN
+      JobLedgerEntryLoc.SETRANGE("Job No.","Job No.");
+      JobLedgerEntryLoc.SETRANGE("Work Package Code","Work Package Code");
+      JobLedgerEntryLoc.SETRANGE("Phase Code","Phase Code");
+      JobLedgerEntryLoc.SETRANGE("Task Code","Task Code");
+      JobLedgerEntryLoc.SETRANGE("Step Code","Step Code");
+      JobLedgerEntryLoc.SETRANGE("Budget Line No.","Budget Line No.");
+      TESTFIELD("Job Forecast No.");
+      JobForecastHeaderLoc.GET("Job Forecast No.");
+      JobLedgerEntryLoc.SETRANGE("Entry No.",0,JobForecastHeaderLoc."Last Job L.Entry No. Ref. Date");
+
+      PAGE.RUNMODAL(0,JobLedgerEntryLoc);
+    END;
+
+    LOCAL PROCEDURE GetForecastHdr@50002();
+    BEGIN
+      IF "Job Forecast No." <> '' THEN BEGIN
+        JobForecastHeader.GET("Job Forecast No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE ShowCommentLines@50003();
+    VAR
+      PSPJobCommentLineTextLoc@50000 : Record 5026263;
+      PSPCommentSheetLoc@50001 : Page 5026267;
+    BEGIN
+      CLEAR(PSPJobCommentLineTextLoc);
+      PSPJobCommentLineTextLoc.FILTERGROUP(2);
+      PSPJobCommentLineTextLoc.SETRANGE("Table Name",PSPJobCommentLineTextLoc."Table Name"::"Job Forecast");
+      PSPJobCommentLineTextLoc.SETRANGE("No.","Job Forecast No.");
+      PSPJobCommentLineTextLoc.SETRANGE("Table Line","Job Forecast Line No.");
+      PSPJobCommentLineTextLoc.SETRANGE("Budget Line No.","Detail Line No.");
+      PSPJobCommentLineTextLoc.FILTERGROUP(0);
+
+      PSPCommentSheetLoc.SETTABLEVIEW(PSPJobCommentLineTextLoc);
+      PSPCommentSheetLoc.RUNMODAL;
+    END;
+
+    LOCAL PROCEDURE UpdatePage@50000();
+    BEGIN
+      GetForecastHdr;
+      CurrPage.UPDATE(JobForecastHeader."Forecast Status" = JobForecastHeader."Forecast Status"::Open);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     50           Forecast Budget Ebene
+                              652          Field added: "Work Type Code"
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS021  2019-10-08  DAKO    100046521:943 Field "Usg.Total Cost wo. Oh. (LCY)" added
+      002 HIS021  2019-12-16  DAKO                  Field Usg.Total Cost wo. Oh. (LCY) removed, call function instead and store value in variable.
+    }
+    END.
+  }
+}
+

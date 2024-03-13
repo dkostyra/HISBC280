@@ -1,0 +1,721 @@
+OBJECT Page 5026270 PSA Job PSP-Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.02.19;
+    Time=12:00:00;
+    Version List=PSA13.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5026262=rimd;
+    CaptionML=[DEU=Projekt PSP-Kopf;
+               ENU=Job PSP-Header];
+    SourceTable=Table5026266;
+    DataCaptionFields=Job No.;
+    PageType=Document;
+    OnClosePage=BEGIN
+                  // START PSA076.stw
+                  // PSPLine.CalculatePrecursors("Job No.","Job Budget Name","Version No.");
+                  CalculatePrecursor;
+                  // STOP PSA076.stw
+                END;
+
+    OnNewRecord=BEGIN
+                  PSAJobBudgetName.SETRANGE("Standard Budget Name",TRUE);
+                  IF PSAJobBudgetName.FINDFIRST THEN BEGIN
+                    "Job Budget Name" := PSAJobBudgetName.Name;
+                    CreateNew;
+                  END;
+                END;
+
+    OnInsertRecord=BEGIN
+                     IF "Version No." = '' THEN
+                       CreateNew;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 5025903 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5025898 ;1   ;Action    ;
+                      ShortCutKey=Shift+F9;
+                      CaptionML=[DEU=PSP mit Budget&ansicht;
+                                 ENU=PSP with budget &view];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=ProdBOMMatrixPerVersion;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OpenPSPWithBudget;
+                               END;
+                                }
+      { 5025901 ;1   ;Separator  }
+      { 5025876 ;1   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026276;
+                      RunPageLink=Version No.=FIELD(Version No.),
+                                  Job No.=FIELD(Job No.),
+                                  Job Budget Name=FIELD(Job Budget Name);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 5025874 ;1   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026267;
+                      RunPageView=ORDER(Ascending)
+                                  WHERE(Table Name=CONST(Job PSP-Header));
+                      RunPageLink=No.=FIELD(Job No.),
+                                  Version No.=FIELD(Version No.),
+                                  Job Budget Name=FIELD(Job Budget Name);
+                      Image=ViewComments }
+      { 5025890 ;1   ;Action    ;
+                      CaptionML=[DEU=Belege;
+                                 ENU=Documents];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // START PSA079.stw
+                                 DocumentNavigate;
+                                 // STOP PSA079.stw
+                               END;
+                                }
+      { 5025878 ;1   ;Separator  }
+      { 5025858 ;1   ;Action    ;
+                      CaptionML=[DEU=PSP Terminplanung;
+                                 ENU=PSP Scheduling];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=CalculateSimulation;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // START PSA079.stw
+                                 StartPSPPlanning;
+                                 // STOP PSA079.stw
+                               END;
+                                }
+      { 5025879 ;1   ;Action    ;
+                      CaptionML=[DEU=Projekt Soll / &Ist Vergleich;
+                                 ENU=&Job Budget / Actual Comparison];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026277;
+                      RunPageLink=Job No.=FIELD(Job No.),
+                                  Job Budget Name=FIELD(Job Budget Name),
+                                  Version No.=FIELD(Version No.);
+                      Promoted=Yes;
+                      Image=CalculatePlan;
+                      PromotedCategory=Process }
+      { 5025906 ;1   ;Action    ;
+                      CaptionML=[DEU=BudgetzeilenÅbersicht;
+                                 ENU=Budget Lines List];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=EditList;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 BudgetLinesLoc@5025851 : Record 5026261;
+                                 BudLineMgtLoc@5025850 : Page 5025976;
+                               BEGIN
+                                 BudgetLinesLoc.FILTERGROUP(2);
+                                 BudgetLinesLoc.SETRANGE("Job No.","Job No.");
+                                 BudgetLinesLoc.SETRANGE("Job Budget Name","Job Budget Name");
+                                 BudgetLinesLoc.SETRANGE("Version No.","Version No.");
+                                 BudgetLinesLoc.FILTERGROUP(0);
+                                 BudLineMgtLoc.SETTABLEVIEW(BudgetLinesLoc);
+                                 BudLineMgtLoc.RUNMODAL;
+                               END;
+                                }
+      { 5025893 ;1   ;Action    ;
+                      CaptionML=[DEU=P&rojektkontoposten;
+                                 ENU=Job Account Entries];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026016;
+                      RunPageView=SORTING(Job No.,Job Budget Name,Version No.);
+                      RunPageLink=Job No.=FIELD(Job No.),
+                                  Job Budget Name=FIELD(Job Budget Name),
+                                  Version No.=FIELD(Version No.);
+                      Image=Entries }
+      { 5025909 ;1   ;Action    ;
+                      CaptionML=[DEU=Budgetierte Ressourcen;
+                                 ENU=Budget Resources];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=ListPage;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 BudgetOverviewLoc@5025850 : Record 5025906;
+                                 BudgetOverviewPageLoc@5025851 : Page 5025906;
+                               BEGIN
+                                 // Start PSA083.dde
+                                 TESTFIELD("Job No.");
+
+                                 BudgetOverviewLoc.RESET;
+                                 BudgetOverviewLoc.SETRANGE("Job No.","Job No.");
+                                 BudgetOverviewLoc.SETRANGE("Job Budget Name","Job Budget Name");
+                                 BudgetOverviewLoc.SETRANGE("Version No.","Version No.");
+                                 BudgetOverviewPageLoc.SETTABLEVIEW(BudgetOverviewLoc);
+                                 BudgetOverviewPageLoc.RUNMODAL;
+                                 // Stop PSA083.dde
+                               END;
+                                }
+      { 5025904 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5025908 ;1   ;ActionGroup;
+                      CaptionML=[DEU=PSP Funktionen;
+                                 ENU=PSP Funktions] }
+      { 5025900 ;2   ;Action    ;
+                      CaptionML=[DEU=PSP &kopieren;
+                                 ENU=Copy PSP];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=CopyDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PSPHeaderLoc@5025850 : Record 5026266;
+                               BEGIN
+                                 // Start psa75.mr
+                                 IF NOT PSPHeaderLoc.GET("Job No.","Job Budget Name","Version No.") THEN
+                                   ERROR(C_PSA001,PSPHeaderLoc.TABLECAPTION);
+                                 // Stop psa75.mr
+
+                                 // start PSA072.stw
+                                 CopyFromPSPIntoThis;
+                                 //PSPCopy.DefTarget(Rec);
+                                 //PSPCopy.RUNMODAL;
+                                 //CLEAR(PSPCopy);
+                                 // stop PSA072.stw
+                                 // Start psa48.mr
+                                 //CurrPage.PSPLine.FORM.InitTempTable(Rec);
+                                 // Stop psa48.mr
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 5025897 ;2   ;Action    ;
+                      CaptionML=[DEU=Neue Projektvorlage einfÅgen;
+                                 ENU=Insert New Template];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=GetLines;
+                      OnAction=BEGIN
+                                 // START PSA082.stw
+                                 TESTFIELD("Job No.");
+                                 AddNewPSPPartsFromTemplate;
+                                 // STOP PSA082.stw
+                               END;
+                                }
+      { 5025875 ;2   ;Action    ;
+                      CaptionML=[DEU=P&ositionsnummerierung durchfÅhren;
+                                 ENU=Carry Out Po&sition Numbering];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=Indent;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Subtotals.EvaluatePSPLine(Rec,TRUE);
+                                 // START PSA076.stw
+                                 // PSPLine.CalculatePrecursors("Job No.","Job Budget Name","Version No.");
+                                 CalculatePrecursor;
+                                 // STOP PSA076.stw
+                               END;
+                                }
+      { 5025891 ;2   ;Action    ;
+                      CaptionML=[DEU=Zeilen neu n&ummerieren;
+                                 ENU=Renumber Lines];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=NumberSetup;
+                      OnAction=BEGIN
+                                 // START PSA077.stw
+                                 RenumberPSPLines;
+                                 // STOP PSA077.stw
+                                 Subtotals.EvaluatePSPLine(Rec,FALSE);
+                               END;
+                                }
+      { 5025885 ;2   ;Action    ;
+                      CaptionML=[DEU=Werte aus Budget &Åbertragen;
+                                 ENU=Transfer Cost from budget];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=TraceOppositeLine;
+                      OnAction=BEGIN
+                                 // START PSA077.stw
+                                 UpdateBudgetLinesFromPSPLines;
+                                 CurrPage.UPDATE;
+                                 // STOP PSA077.stw
+                               END;
+                                }
+      { 5025872 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 5025850 ;2   ;Action    ;
+                      CaptionML=[DEU=&Summen + nicht abger. Leist. aktualisieren;
+                                 ENU=Update &Sums + not invoiced Amounts];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // Start psa085.mr
+                                 SETFILTER("Date Filter",CurrPage.PSPLine.PAGE.GetDateFilter);
+                                 Subtotals.UpdateSumLines(Rec);
+                                 // Stop psa085.mr
+                               END;
+                                }
+      { 5025894 ;2   ;Action    ;
+                      CaptionML=[DEU=Projektkontoposten &aktualisieren;
+                                 ENU=Calc. Job Account Entries];
+                      ApplicationArea=#KVSPSAJobAcc;
+                      Image=RefreshLines;
+                      OnAction=BEGIN
+                                 // START PSA079.stw
+                                 UpdateJobAccountEntry;
+                                 // STOP PSA079.stw
+                               END;
+                                }
+      { 5025899 ;2   ;Action    ;
+                      CaptionML=[DEU=IC-Zuweisung;
+                                 ENU=IC Definition];
+                      ApplicationArea=#KVSPSAIC;
+                      Image=Intercompany;
+                      OnAction=BEGIN
+                                 SetICPartnerInPSPLines;
+                               END;
+                                }
+      { 5025921 ;1   ;ActionGroup;
+                      CaptionML=[DEU=(An)ZahlungsplÑne;
+                                 ENU=(Advance) Payment Plans] }
+      { 5025919 ;2   ;Action    ;
+                      Name=PSA_CompareSalesPlanAmt;
+                      CaptionML=[DEU=Verkaufsbetrag/Zahlungsplan vergleichen;
+                                 ENU=Compare Sales Amount/Payment Plan];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=CompareCost;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // START PSA086.stw
+                                 CheckPaymentPlanTotal(2); // Verbose
+                                 // STOP PSA086.stw
+                               END;
+                                }
+      { 5025917 ;2   ;Action    ;
+                      Name=PSA_CreatePayPlan;
+                      AccessByPermission=TableData 5025881=IM;
+                      CaptionML=[DEU=Zahlungsplan aktualisieren;
+                                 ENU=Update Payment Plan];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=CalculatePlanChange;
+                      OnAction=BEGIN
+                                 // START PSA086.stw
+                                 CalcPSPLinePaymentPlans(FALSE);
+                                 // STOP PSA086.stw
+                               END;
+                                }
+      { 5025915 ;2   ;Action    ;
+                      Name=PSA_ShowPmtPlan;
+                      AccessByPermission=TableData 5025881=R;
+                      CaptionML=[DEU=&Zahlungsplan;
+                                 ENU=Payment Plan];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=PaymentDays;
+                      OnAction=BEGIN
+                                 // START PSA086.stw
+                                 ShowJobPaymentPlan;
+                                 // STOP PSA086.stw
+                               END;
+                                }
+      { 5025913 ;2   ;Action    ;
+                      Name=PSA_CreateAdvancePayPlan;
+                      AccessByPermission=TableData 67420=IM;
+                      CaptionML=[DEU=Anzahlungsplan aktualisieren;
+                                 ENU=Update Advance Payment Plan];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=CalculatePlanChange;
+                      OnAction=BEGIN
+                                 // START KVS002.stw
+                                 CalcPSPLinePaymentPlans(TRUE);
+                                 // STOP KVS002.stw
+                               END;
+                                }
+      { 5025910 ;2   ;Action    ;
+                      Name=PSA_ShowAdvancePmtPlan;
+                      AccessByPermission=TableData 67420=R;
+                      CaptionML=[DEU=Anzahlungsplan;
+                                 ENU=Advance Payment Plan];
+                      ApplicationArea=#KVSAZBase;
+                      Image=PaymentDays;
+                      OnAction=BEGIN
+                                 // START PSA086.stw
+                                 ShowAdvPaymentPlan;
+                                 // STOP PSA086.stw
+                               END;
+                                }
+      { 5025881 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Belege erstellen;
+                                 ENU=Create Documents];
+                      ActionContainerType=NewDocumentItems }
+      { 5025888 ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsbeleg erstellen;
+                                 ENU=Create Sales Document];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=NewOrder;
+                      OnAction=BEGIN
+                                 // START PSA077.stw
+                                 CreateSalesDoc;
+                                 // STOP PSA077.stw
+                               END;
+                                }
+      { 5025889 ;2   ;Action    ;
+                      CaptionML=[DEU=Einkaufsbeleg erstellen;
+                                 ENU=Create Purchase Document];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=NewOrder;
+                      OnAction=BEGIN
+                                 // START PSA077.stw
+                                 CreatePurchaseDoc;
+                                 // STOP PSA077.stw
+                               END;
+                                }
+      { 5025892 ;2   ;Action    ;
+                      CaptionML=[DEU=Projekt&lieferschein erstellen;
+                                 ENU=Create Job Shipment];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=NewShipment;
+                      OnAction=BEGIN
+                                 // START PSA077.stw
+                                 CreateJobShipment;
+                                 // STOP PSA077.stw
+                               END;
+                                }
+      { 5025880 ;2   ;Action    ;
+                      CaptionML=[DEU=Projekt&beistellung erstellen;
+                                 ENU=Create Job Vendor Shipment];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=NewShipment;
+                      OnAction=BEGIN
+                                 // START PSA077.stw
+                                 CreateJobVendorShipment;
+                                 // STOP PSA077.stw
+                               END;
+                                }
+      { 5025887 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Schnittstellen;
+                                 ENU=Interfaces] }
+      { 5025895 ;2   ;Action    ;
+                      CaptionML=[DEU=Vor&gÑnger berechnen;
+                                 ENU=Calculate &Precursors];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=Relationship;
+                      OnAction=BEGIN
+                                 // START PSA076.stw
+                                 CalculatePrecursor;
+                                 // PSPLine.CalculatePrecursors("Job No.","Job Budget Name","Version No.");
+                                 // STOP PSA076.stw
+                               END;
+                                }
+      { 5025886 ;2   ;Action    ;
+                      CaptionML=[DEU=MS Project E&xport;
+                                 ENU=MS Project E&xport];
+                      ApplicationArea=#KVSPSAMSP;
+                      Image=Export;
+                      OnAction=BEGIN
+                                 // START PSA077.stw
+                                 ExportToMSProject;
+                                 // STOP PSA077.stw
+                               END;
+                                }
+      { 5025896 ;2   ;Action    ;
+                      CaptionML=[DEU=MS Project &Import;
+                                 ENU=MS Project &Import];
+                      ApplicationArea=#KVSPSAMSP;
+                      Image=Import;
+                      OnAction=BEGIN
+                                 // START PSA077.stw
+                                 ImportFromMSProject;
+                                 // STOP PSA077.stw
+                               END;
+                                }
+      { 5025911 ;2   ;Action    ;
+                      CaptionML=[DEU=Grafische Projektplanung;
+                                 ENU=Graphical Job Planning];
+                      ApplicationArea=#KVSPSAVJS;
+                      Image=PlanningWorksheet;
+                      OnAction=VAR
+                                 JobLoc@5025851 : Record 167;
+                                 NETRONICVJSLoc@5025850 : Page 5416100;
+                               BEGIN
+                                 // Start PSA084.dde
+                                 CLEAR(NETRONICVJSLoc);
+                                 TESTFIELD("Job No.");
+                                 TESTFIELD(Active);
+                                 JobLoc.RESET;
+                                 JobLoc.GET("Job No.");
+                                 JobLoc.SETRANGE("No.","Job No.");
+                                 NETRONICVJSLoc.SetJobFilter(JobLoc);
+                                 NETRONICVJSLoc.RUN;
+                                 // Stop PSA084.dde
+                               END;
+                                }
+      { 5025854 ;0   ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 5025877 ;1   ;Action    ;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 // START PSA077.stw
+                                 PrintPSP;
+                                 // STOP PSA077.stw
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5025902;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025864;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5025867;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job Budget Name";
+                ImplicitType=Code10 }
+
+    { 5025865;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Version No.";
+                Importance=Promoted;
+                ImplicitType=Code20 }
+
+    { 5025866;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Description (Job)";
+                Importance=Additional;
+                ImplicitType=Text100 }
+
+    { 5025868;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Description;
+                Importance=Promoted;
+                ImplicitType=Text50 }
+
+    { 5025869;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Blocked;
+                ImplicitType=Boolean }
+
+    { 5025852;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Sales Budget Blocked";
+                Importance=Additional;
+                ImplicitType=Boolean }
+
+    { 5025870;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Active;
+                Importance=Promoted;
+                ImplicitType=Boolean }
+
+    { 5025882;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Budgetstatus;
+                ImplicitType=Option }
+
+    { 5025883;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Released by";
+                Importance=Additional;
+                Editable=FALSE;
+                ImplicitType=Code50 }
+
+    { 5025884;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Released at";
+                Importance=Additional;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 5025871;1;Part      ;
+                Name=PSPLine;
+                CaptionML=[DEU=PSP Zeilen;
+                           ENU=PSP-Lines];
+                ApplicationArea=#KVSPSABasic;
+                SubPageLink=Job No.=FIELD(Job No.),
+                            Version No.=FIELD(Version No.),
+                            Job Budget Name=FIELD(Job Budget Name);
+                PagePartID=Page5025874 }
+
+    { 5025905;1;Group     ;
+                CaptionML=[DEU=Abrechnung;
+                           ENU=Invoicing] }
+
+    { 5025855;2;Field     ;
+                Lookup=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job Invoice Currency Code";
+                Importance=Promoted;
+                ImplicitType=Code10 }
+
+    { 5025851;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Invoice Currency Factor";
+                Importance=Promoted;
+                OnAssistEdit=VAR
+                               ChangeExchangeRateLoc@5025850 : Page 511;
+                             BEGIN
+                               IF "Job Invoice Currency Code" = '' THEN
+                                 EXIT;
+                               CLEAR(ChangeExchangeRateLoc);
+                               IF "Invoice Currency Date" = 0D THEN
+                                 "Invoice Currency Date" := WORKDATE;
+                               ChangeExchangeRateLoc.SetParameter("Job Invoice Currency Code","Invoice Currency Factor","Invoice Currency Date");
+                               IF ChangeExchangeRateLoc.RUNMODAL = ACTION::OK THEN BEGIN
+                                 VALIDATE("Invoice Currency Factor",ChangeExchangeRateLoc.GetParameter);
+                                 CurrPage.UPDATE;
+                               END;
+                               CLEAR(ChangeExchangeRateLoc);
+                             END;
+
+                ImplicitType=Decimal }
+
+    { 5025853;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Invoice Currency Date";
+                ImplicitType=Date }
+
+    { 5025863;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5025862;1;Part      ;
+                CaptionML=[DEU=PSP-Zeilentexte;
+                           ENU=PSP-Line Texts];
+                ApplicationArea=#KVSPSABasic;
+                SubPageLink=Table Name=CONST(PSA Job PSP Line),
+                            Job No.=FIELD(Job No.),
+                            Job Budget Name=FIELD(Job Budget Name),
+                            Version No.=FIELD(Version No.),
+                            Table Line=FIELD(Line No.);
+                PagePartID=Page5026058;
+                ProviderID=5025871;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 5025861;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                SubPageLink=Table Name=CONST(Job PSP Line),
+                            No.=FIELD(Job No.),
+                            Job Budget Name=FIELD(Job Budget Name),
+                            Version No.=FIELD(Version No.),
+                            Table Line=FIELD(Line No.);
+                PagePartID=Page5026059;
+                ProviderID=5025871;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 5025860;1;Part      ;
+                Name=PSPLineFactBox2;
+                ApplicationArea=#KVSPSABasic;
+                SubPageLink=Job No.=FIELD(Job No.),
+                            Version No.=FIELD(Version No.),
+                            Job Budget Name=FIELD(Job Budget Name),
+                            Line No.=FIELD(Line No.);
+                PagePartID=Page5025973;
+                ProviderID=5025871 }
+
+    { 5025859;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                SubPageLink=Job No.=FIELD(Job No.),
+                            Version No.=FIELD(Version No.),
+                            Job Budget Name=FIELD(Job Budget Name),
+                            Line No.=FIELD(Line No.);
+                PagePartID=Page5025972;
+                ProviderID=5025871 }
+
+    { 5025857;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                SubPageLink=Job No.=FIELD(Job No.),
+                            Version No.=FIELD(Version No.),
+                            Job Budget Name=FIELD(Job Budget Name),
+                            Line No.=FIELD(Line No.);
+                PagePartID=Page5025979;
+                ProviderID=5025871 }
+
+    { 5025856;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      PSAJobBudgetName@5025853 : Record 5026265;
+      Subtotals@5025852 : Codeunit 5025948;
+      C_PSA001@5025850 : TextConst 'DEU=%1 wurde noch nicht errichtet. Dazu z.B. auf das Feld Beschreibung klicken.;ENU=%1 has not be inserted. For this click on field description.';
+
+    PROCEDURE GetActivePSPVersion@5025850();
+    BEGIN
+      IF GETFILTER("Job No.") <> '' THEN BEGIN
+        IF FINDLAST THEN BEGIN
+          SETRANGE(Active,TRUE);
+          IF FINDFIRST THEN;
+          SETRANGE(Active);
+        END ELSE BEGIN
+          "Job Budget Name" := FindStandardBudget;
+          "Version No." := '1';
+          Budgetstatus := Budgetstatus::"in check";
+          INSERT(TRUE);
+        END;
+      END ELSE BEGIN
+        IF NOT FINDLAST THEN
+          "Job Budget Name" := FindStandardBudget;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION Project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dde  Daniel Detzel
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      ...             mr                old Descriptions deleted
+      74  2013-07-09  mr   191          New function "IC Definition"
+      75  2014-01-27  mr                Test if PSPHeader has been inserted before using the CopyFunction
+      76  2014-07-21  stw  522          Precursor Management
+      77  2014-07-22  stw  520          Standardization of PSP Pages
+      78  2014-09-11  mr   563          Orderbase MB deleted
+      079 2015-05-20  stw  619          Show PSP Planning
+      080 2015-07-16  mr   828          New MenuItem "Budget Lines List"
+      081 2015-07-22  mr   521          New MenuItem CreatePayPlan
+      082 2015-01-15  stw  959          New Action Add PSP Lines From Template
+      083 2016-03-16  dde  1140         new Action "Overview Budg. Res. and Res.- Groups"
+      084 2016-03-17  dde  1141         new Action "Graphical Job Planning"
+      085 2016-10-21  mr   1340         Get DateFilter from SubPage to refresh SumLines
+      086 2017-07-19  stw  1579         Update of (Advance) Payment Planning Lines
+      087 2018-01-18  mr   1752         New VJS Version in PageAction "Graphical Job Planning"
+      088 2018-08-16  stw  2016         Add Tooltips
+    }
+    END.
+  }
+}
+

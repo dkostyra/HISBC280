@@ -1,0 +1,101 @@
+OBJECT Page 14123831 ES Copy Data Between Companies
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Daten zwischen Mandanten kopieren;
+               ENU=Copy Data Between Companies];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table14123801;
+    PageType=Card;
+    UsageCategory=Tasks;
+    OnOpenPage=BEGIN
+                 GET;
+               END;
+
+    OnQueryClosePage=BEGIN
+                       IF NOT CopiedData THEN
+                         EXIT(CONFIRM(Text001,FALSE));
+
+                       EXIT(TRUE);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1240520005;1 ;Action    ;
+                      CaptionML=[DEU=&Kopieren von Daten zwischen Mandanten;
+                                 ENU=Copy &Data Between Companies];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CopyLedgerToBudget;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CopyDataToOtherCompanies(ShowDetails,TRUE);
+
+                                 CopiedData := TRUE;
+                               END;
+                                }
+      { 1240520001;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1240520015;2 ;Action    ;
+                      CaptionML=[DEU=NAS Prozesseintr„ge;
+                                 ENU=NAS Process Entries];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123575;
+                      Promoted=No;
+                      Image=ExplodeBOM;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1240520042;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Install Allowed";
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 1240520056;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Copy From Company Name";
+                Editable=FALSE;
+                ImplicitType=Text30 }
+
+    { 1240520002;2;Field  ;
+                CaptionML=[DEU=Details anzeigen;
+                           ENU=Show Details];
+                ApplicationArea=#ALL;
+                SourceExpr=ShowDetails;
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+    VAR
+      CopiedData@1240520001 : Boolean;
+      Text001@1240520002 : TextConst 'DEU=Beenden, ohne Daten zu kopieren?;ENU=Exit without copying data?';
+      ShowDetails@1240520003 : Boolean;
+
+    BEGIN
+    END.
+  }
+}
+

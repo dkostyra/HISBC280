@@ -1,0 +1,471 @@
+OBJECT Page 99000867 Finished Production Order
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=NAVW114.22,ZPE11.00.30,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Beendeter FA;
+               ENU=Finished Production Order];
+    InsertAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5405;
+    SourceTableView=WHERE(Status=CONST(Finished));
+    PageType=Document;
+    RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Auftrag;
+                                ENU=New,Process,Report,Order];
+    OnInit=BEGIN
+             DateAndTimeFieldVisible := FALSE;
+           END;
+
+    OnOpenPage=BEGIN
+                 DateAndTimeFieldVisible := FALSE;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       GetStartingEndingDateAndTime(StartingTime,StartingDate,EndingTime,EndingDate);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 54      ;1   ;ActionGroup;
+                      CaptionML=[DEU=A&uftrag;
+                                 ENU=O&rder];
+                      Image=Order }
+      { 48      ;2   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=E&ntries];
+                      Image=Entries }
+      { 49      ;3   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Artikelposten;
+                                 ENU=Item Ledger E&ntries];
+                      ToolTipML=[DEU=Zeigt die Artikelposten des Artikels im Beleg oder der Buchungsblattzeile an.;
+                                 ENU=View the item ledger entries of the item on the document or journal line.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 38;
+                      RunPageView=SORTING(Order Type,Order No.);
+                      RunPageLink=Order Type=CONST(Production),
+                                  Order No.=FIELD(No.);
+                      Image=ItemLedger }
+      { 66      ;3   ;Action    ;
+                      CaptionML=[DEU=KapazitÑtsposten;
+                                 ENU=Capacity Ledger Entries];
+                      ToolTipML=[DEU=Zeigt die KapazitÑtsposten des betreffenden Fertigungsauftrags an. Die KapazitÑt wird entweder als Zeit (Laufzeit, Stillstandzeit oder RÅstzeit) oder als Menge (Ausschussmenge oder fertig gestellte Menge) erfasst.;
+                                 ENU=View the capacity ledger entries of the involved production order. Capacity is recorded either as time (run time, stop time, or setup time) or as quantity (scrap quantity or output quantity).];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 5832;
+                      RunPageView=SORTING(Order Type,Order No.);
+                      RunPageLink=Order Type=CONST(Production),
+                                  Order No.=FIELD(No.);
+                      Image=CapacityLedger }
+      { 76      ;3   ;Action    ;
+                      CaptionML=[DEU=Wertposten;
+                                 ENU=Value Entries];
+                      ToolTipML=[DEU=Zeigt die Wertposten des Artikels im Beleg oder der Buchungsblattzeile an.;
+                                 ENU=View the value entries of the item on the document or journal line.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 5802;
+                      RunPageView=SORTING(Order Type,Order No.);
+                      RunPageLink=Order Type=CONST(Production),
+                                  Order No.=FIELD(No.);
+                      Image=ValueLedger }
+      { 7300    ;3   ;Action    ;
+                      CaptionML=[DEU=&Lagerplatzposten;
+                                 ENU=&Warehouse Entries];
+                      ToolTipML=[DEU="Zeigt die Historie der Mengen an, die fÅr den Artikel in LageraktivitÑten registriert werden. ";
+                                 ENU="View the history of quantities that are registered for the item in warehouse activities. "];
+                      ApplicationArea=#Warehouse;
+                      RunObject=Page 7318;
+                      RunPageView=SORTING(Source Type,Source Subtype,Source No.);
+                      RunPageLink=Source Type=FILTER(83|5407),
+                                  Source Subtype=FILTER(3|4|5),
+                                  Source No.=FIELD(No.);
+                      Image=BinLedger }
+      { 50001   ;2   ;Action    ;
+                      Name=Excel Export/Import;
+                      CaptionML=[DEU=Excel Export/Import;
+                                 ENU=Excel Export/Import];
+                      Image=Excel;
+                      OnAction=VAR
+                                 irExcelMapHeader@50000 : Record 50017;
+                                 iExcelMapList@50001 : Page 50022;
+                               BEGIN
+                                 // HIS114.DAKO++
+                                 irExcelMapHeader.FILTERGROUP(0);
+                                 irExcelMapHeader.SETRANGE("Page ID",PAGE::"Finished Production Order");
+                                 irExcelMapHeader.SETRANGE(Status,irExcelMapHeader.Status::Released);
+                                 irExcelMapHeader.FILTERGROUP(2);
+                                 IF NOT irExcelMapHeader.FINDFIRST THEN
+                                   ERROR(TextErrExcelMap);
+                                 iExcelMapList.SETTABLEVIEW(irExcelMapHeader);
+                                 iExcelMapList.RUNMODAL;
+                                 // HIS114.DAKO--
+                               END;
+                                }
+      { 69      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fÅgen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 99000838;
+                      RunPageLink=Status=FIELD(Status),
+                                  Prod. Order No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
+      { 162     ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen kînnen, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 ShowDocDim;
+                               END;
+                                }
+      { 71      ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen fÅr den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 99000816;
+                      RunPageLink=Status=FIELD(Status),
+                                  No.=FIELD(No.),
+                                  Date Filter=FIELD(Date Filter);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Category4 }
+      { 7301    ;2   ;Action    ;
+                      CaptionML=[DEU=&Registrierte Kommissionierzeilen;
+                                 ENU=Registered P&ick Lines];
+                      ToolTipML=[DEU=Zeigt die Liste der Kommissionierungen an, die fÅr den Auftrag gestellt wurden.;
+                                 ENU=View the list of warehouse picks that have been made for the order.];
+                      ApplicationArea=#Warehouse;
+                      RunObject=Page 7364;
+                      RunPageView=SORTING(Source Type,Source Subtype,Source No.,Source Line No.,Source Subline No.);
+                      RunPageLink=Source Type=CONST(5407),
+                                  Source Subtype=CONST(3),
+                                  Source No.=FIELD(No.);
+                      Image=RegisteredDocs }
+      { 2       ;2   ;Action    ;
+                      Name=<Action2>;
+                      CaptionML=[DEU=Registrierte Lagerbestandsu&mlagerungszeilen;
+                                 ENU=Registered Invt. M&ovement Lines];
+                      ToolTipML=[DEU=Zeigt die Liste der Lagerbestandsumlagerungen an, die fÅr den Auftrag gestellt wurden.;
+                                 ENU=View the list of inventory movements that have been made for the order.];
+                      ApplicationArea=#Warehouse;
+                      RunObject=Page 7387;
+                      RunPageView=SORTING(Source Type,Source Subtype,Source No.,Source Line No.,Source Subline No.);
+                      RunPageLink=Source Type=CONST(5407),
+                                  Source Subtype=CONST(3),
+                                  Source No.=FIELD(No.);
+                      Image=RegisteredDocs }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 16  ;2   ;Field     ;
+                Lookup=No;
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="No.";
+                Importance=Promoted;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung des Fertigungsauftrags an.;
+                           ENU=Specifies the description of the production order.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr=Description;
+                Importance=Promoted;
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen zusÑtzlichen Teil der Beschreibung des Fertigungsauftrags an.;
+                           ENU=Specifies an additional part of the production order description.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Description 2";
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Herkunftsart des Fertigungsauftrags an.;
+                           ENU=Specifies the source type of the production order.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Source Type";
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Quellbelegs an, von dem der Posten stammt.;
+                           ENU=Specifies the number of the source document that the entry originates from.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Source No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Suchbegriff an.;
+                           ENU=Specifies the search description.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Search Description";
+                Editable=FALSE;
+                ImplicitType=Code100 }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Artikeleinheiten oder Fertigungsfamilien an, die Sie produzieren mîchten (Fertigungsmenge).;
+                           ENU=Specifies how many units of the item or the family to produce (production quantity).];
+                ApplicationArea=#Manufacturing;
+                SourceExpr=Quantity;
+                Importance=Promoted;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das FÑlligkeitsdatum des Fertigungsauftrags an.;
+                           ENU=Specifies the due date of the production order.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Due Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 5487185;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Prod. Order Type";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 45  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die Fertigungsauftragskarte zuletzt geÑndert wurde.;
+                           ENU=Specifies when the production order card was last modified.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Last Date Modified";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 5487260;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr=Canceled;
+                ImplicitType=Boolean }
+
+    { 26  ;1   ;Part      ;
+                Name=ProdOrderLines;
+                ApplicationArea=#Manufacturing;
+                SubPageLink=Prod. Order No.=FIELD(No.);
+                PagePartID=Page99000868;
+                PartType=Page }
+
+    { 1907170701;1;Group  ;
+                CaptionML=[DEU=Plan;
+                           ENU=Schedule] }
+
+    { 28  ;2   ;Field     ;
+                Name=Starting Time;
+                CaptionML=[DEU=Startzeit;
+                           ENU=Starting Time];
+                ToolTipML=[DEU=Gibt die Startzeit des Fertigungsauftrags an.;
+                           ENU=Specifies the starting time of the production order.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr=StartingTime;
+                Importance=Promoted;
+                Visible=DateAndTimeFieldVisible;
+                Editable=FALSE;
+                ImplicitType=Time }
+
+    { 30  ;2   ;Field     ;
+                Name=Starting Date;
+                CaptionML=[DEU=Startdatum;
+                           ENU=Starting Date];
+                ToolTipML=[DEU=Gibt das Startdatum des Fertigungsauftrags an.;
+                           ENU=Specifies the starting date of the production order.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr=StartingDate;
+                Importance=Promoted;
+                Visible=DateAndTimeFieldVisible;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 32  ;2   ;Field     ;
+                Name=Ending Time;
+                CaptionML=[DEU=Endzeit;
+                           ENU=Ending Time];
+                ToolTipML=[DEU=Gibt die Endzeit des Fertigungsauftrags an.;
+                           ENU=Specifies the ending time of the production order.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr=EndingTime;
+                Importance=Promoted;
+                Visible=DateAndTimeFieldVisible;
+                Editable=FALSE;
+                ImplicitType=Time }
+
+    { 34  ;2   ;Field     ;
+                Name=Ending Date;
+                CaptionML=[DEU=Enddatum;
+                           ENU=Ending Date];
+                ToolTipML=[DEU=Gibt das Enddatum des Fertigungsauftrags an.;
+                           ENU=Specifies the ending date of the production order.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr=EndingDate;
+                Importance=Promoted;
+                Visible=DateAndTimeFieldVisible;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Startdatum und die Startzeit des Fertigungsauftrags an.;
+                           ENU=Specifies the starting date and starting time of the production order.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Starting Date-Time";
+                Importance=Promoted;
+                Editable=FALSE;
+                ImplicitType=DateTime }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Enddatum und die Endzeit des Fertigungsauftrags an.;
+                           ENU=Specifies the ending date and ending time of the production order.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Ending Date-Time";
+                Importance=Promoted;
+                Editable=FALSE;
+                ImplicitType=DateTime }
+
+    { 1904784501;1;Group  ;
+                CaptionML=[DEU=Buchung;
+                           ENU=Posting] }
+
+    { 81  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt VerknÅpfungen zwischen den GeschÑftstransaktionen, die fÅr den Artikel gebucht wurden, und einem Lagerkonto in der Finanzbuchhaltung an, um BetrÑge fÅr diese Artikelart zu gruppieren.;
+                           ENU=Specifies links between business transactions made for the item and an inventory account in the general ledger, to group amounts for that item type.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Inventory Posting Group";
+                Importance=Promoted;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 83  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen fÅr diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknÅpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Gen. Prod. Posting Group";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 85  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen fÅr diesen GeschÑftspartner mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknÅpfen.;
+                           ENU=Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Gen. Bus. Posting Group";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code fÅr Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code fÅr Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code fÅr den Lagerort an, an dem die zu produzierenden Artikel gelagert werden sollen.;
+                           ENU=Specifies the location code to which you want to post the finished product from this production order.];
+                ApplicationArea=#Location;
+                SourceExpr="Location Code";
+                Importance=Promoted;
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      StartingTime@1003 : Time;
+      EndingTime@1002 : Time;
+      StartingDate@1001 : Date;
+      EndingDate@1000 : Date;
+      DateAndTimeFieldVisible@1004 : Boolean;
+      TextErrExcelMap@50000 : TextConst 'DEU=Es wurden keine Excel - Mappings gefunden.;ENU=No Excel Mapping Definitions found.';
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Modul : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      USC  Ulrich Schmitt
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      01  2007-07-14  USC  01-05        Added fields (Editable = No)
+                                       - Page General: "Prod. Order Type"
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2017-08-21  CJ    61  Added field "Canceled"
+      002 2018-10-02  stw       Correct IDs, Add ApplicationAreas
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS114  2020-08-19  DAKO    100057719    New Page Action "Excel Export/Import"
+    }
+    END.
+  }
+}
+

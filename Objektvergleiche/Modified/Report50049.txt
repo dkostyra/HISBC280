@@ -1,0 +1,74 @@
+OBJECT Report 50049 TE-Account to ECM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVSECM14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=RK-Abr. in ECM archivieren;
+               ENU=TE-Account to ECM];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;CRK Account         ;
+               DataItemTable=Table5050254;
+               DataItemTableView=SORTING(No.)
+                                 WHERE(Account State=FILTER(Finish Entry|Factual Proofed),
+                                       Barcode=FILTER(<>''),
+                                       Archived in ECM=CONST(No));
+               OnAfterGetRecord=BEGIN
+                                  IF TEAccount2.GET("No.") THEN BEGIN
+                                    ECMManagement.CreateBarcodeFlag(TEAccount2.Barcode, TEAccount2.TABLENAME, TEAccount2.GETPOSITION(FALSE));
+                                    TEPartAccount.SETRANGE("Account No.", TEAccount2."No.");
+                                    IF TEPartAccount.FIND('-') THEN
+                                      REPEAT
+                                        ECMManagement.CreateBarcodeFlag(TEPartAccount.Barcode, TEPartAccount.TABLENAME, TEPartAccount.GETPOSITION(FALSE));
+                                      UNTIL TEPartAccount.NEXT = 0;
+
+                                    TEAccount2."Archived in ECM" := TRUE;
+                                    TEAccount2.MODIFY;
+                                  END;
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      TEAccount2@50002 : Record 5050254;
+      TEPartAccount@50001 : Record 5050255;
+      ECMManagement@50000 : Codeunit 50052;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-20  stw     1594         Implemented ECM Back Again
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

@@ -1,0 +1,172 @@
+OBJECT Codeunit 71150 G/L Module Integration
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.09.21;
+    Time=15:26:37;
+    Modified=Yes;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      InvAmtDifferingErr@50000 : TextConst 'DEU=Der Rechnungsbetrag des %1 %2 (%3) stimmt nicht mit dem Betrag inkl. MwSt der %4 %5 (%6) Åberein.;ENU=The invoice amount of %1 %2 (%3) is different to the \amount incl. VAT of %4 %5 (%6).';
+
+    [EventSubscriber(Table,17,OnAfterCopyGLEntryFromGenJnlLine)]
+    LOCAL PROCEDURE TransferInvRecNoAfterCopyGLEntryFromGenJnlLine@50001(VAR GLEntry@50000 : Record 17;VAR GenJournalLine@50001 : Record 81);
+    BEGIN
+      GLEntry."Invoice Receipt No.":= GenJournalLine."Invoice Receipt No.";
+    END;
+
+    [EventSubscriber(Table,38,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE UnlinkInvoiceReceiptAfterDeletePurchaseHeader@50004(VAR Rec@50000 : Record 38;RunTrigger@50001 : Boolean);
+    BEGIN
+      IF NOT RunTrigger THEN BEGIN
+        EXIT;
+      END;
+
+      UnlinkInvoiceReceipt(Rec."Invoice Receipt No.");
+    END;
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,"Posting Date")]
+    LOCAL PROCEDURE FillReceiptDateAfterValidatePostingDateInPurchaseHeader@50006(VAR Rec@50000 : Record 38);
+    BEGIN
+      IF Rec."Receipt Date" <> 0D THEN BEGIN
+        EXIT;
+      END;
+      Rec.VALIDATE("Receipt Date",Rec."Posting Date");
+    END;
+
+    [EventSubscriber(Table,81,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE UnlinkInvoiceReceiptAfterDeleteGenJournalLine@50000(VAR Rec@50000 : Record 81;RunTrigger@50001 : Boolean);
+    BEGIN
+      IF NOT RunTrigger THEN BEGIN
+        EXIT;
+      END;
+      UnlinkInvoiceReceipt(Rec."Invoice Receipt No.");
+    END;
+
+    LOCAL PROCEDURE UnlinkInvoiceReceipt@50005(DocumentNo@50000 : Code[20]);
+    VAR
+      InvoiceReceipt@50001 : Record 71157;
+    BEGIN
+      IF DocumentNo = '' THEN BEGIN
+        EXIT;
+      END;
+
+      InvoiceReceipt.GET(DocumentNo);
+      IF InvoiceReceipt."Forwarded to" <> '' THEN BEGIN
+        InvoiceReceipt.Status := InvoiceReceipt.Status::Forwarded;
+      END ELSE BEGIN
+        InvoiceReceipt.Status := InvoiceReceipt.Status::Registered;
+      END;
+      InvoiceReceipt."Document No." := '';
+      InvoiceReceipt.MODIFY(FALSE);
+    END;
+
+    [EventSubscriber(Table,25,OnAfterCopyVendLedgerEntryFromGenJnlLine)]
+    LOCAL PROCEDURE CheckInvReceiptAfterCopyVendLedgerEntryFromGenJnlLine@50011(VAR VendorLedgerEntry@50000 : Record 25;GenJournalLine@50001 : Record 81);
+    VAR
+      InvoiceReceipt@50002 : Record 71157;
+    BEGIN
+      IF GenJournalLine."Invoice Receipt No." = '' THEN BEGIN
+        EXIT;
+      END;
+
+      GenJournalLine.TESTFIELD("Invoice Amount");
+      IF ABS(GenJournalLine.Amount) <> ABS(GenJournalLine."Invoice Amount") THEN
+        ERROR(InvAmtDifferingErr,InvoiceReceipt.TABLECAPTION,GenJournalLine."Invoice Receipt No.",GenJournalLine."Invoice Amount",
+              GenJournalLine."Document Type",GenJournalLine."Document No.",ABS(GenJournalLine.Amount));
+      InvoiceReceipt.GET(GenJournalLine."Invoice Receipt No.");
+    END;
+
+    [EventSubscriber(Codeunit,12,OnAfterInsertGlobalGLEntry)]
+    LOCAL PROCEDURE SetInvReceiptToPostedAfterInsertGlobalGLEntry@50014(VAR GLEntry@50000 : Record 17);
+    VAR
+      InvoiceReceipt@50001 : Record 71157;
+    BEGIN
+      IF GLEntry."Invoice Receipt No." = '' THEN BEGIN
+        EXIT;
+      END;
+
+      InvoiceReceipt.GET(GLEntry."Invoice Receipt No.");
+      InvoiceReceipt.Status := InvoiceReceipt.Status::"Document posted";
+      InvoiceReceipt."Posted Document No." := GLEntry."Document No.";
+      InvoiceReceipt."Posting Date" := GLEntry."Posting Date";
+      InvoiceReceipt.MODIFY(FALSE);
+    END;
+
+    [EventSubscriber(Codeunit,90,OnAfterCheckPurchDoc)]
+    LOCAL PROCEDURE CheckGlInvoiceReceiptAfterCheckPurchDocPurchPost@50002(PurchHeader@50000 : Record 38);
+    VAR
+      InvoiceReceipt@50007 : Record 71157;
+      PurchaseLine@50002 : Record 39;
+      TotalPurchaseLine@50003 : Record 39;
+      TotalLCYPurchaseLine@50004 : Record 39;
+      PurchPost@50001 : Codeunit 90;
+      VATAmount@50005 : Decimal;
+      VATAmountText@50006 : Text;
+    BEGIN
+      IF NOT (PurchHeader."Document Type" IN [PurchHeader."Document Type"::Invoice,PurchHeader."Document Type"::"Credit Memo"]) THEN BEGIN
+        EXIT;
+      END;
+      IF PurchHeader."Invoice Receipt No." = '' THEN BEGIN
+        EXIT;
+      END;
+
+      PurchHeader.TESTFIELD("Invoice Amount");
+      PurchaseLine.RESET;
+      PurchPost.SumPurchLinesTemp(PurchHeader,PurchaseLine,0,TotalPurchaseLine,TotalLCYPurchaseLine,VATAmount,VATAmountText);
+      IF (TotalPurchaseLine.Amount + VATAmount) <> PurchHeader."Invoice Amount" THEN BEGIN
+        ERROR(InvAmtDifferingErr,InvoiceReceipt.TABLECAPTION,PurchHeader."Invoice Receipt No.",
+                      FORMAT(PurchHeader."Invoice Amount",0,'<Sign><Integer><Decimals,3>'),
+                      PurchHeader."Document Type",
+                      PurchHeader."No.",FORMAT((TotalPurchaseLine.Amount + VATAmount),0,'<Sign><Integer><Decimals,3>'));
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,90,OnAfterInsertPostedHeaders)]
+    LOCAL PROCEDURE SetInvReceiptToPostedAfterInsertPostedHeaders@50008(VAR PurchaseHeader@50000 : Record 38;VAR PurchInvHeader@50003 : Record 122;VAR PurchCrMemoHdr@50004 : Record 124);
+    VAR
+      InvoiceReceipt@50001 : Record 71157;
+    BEGIN
+      IF NOT PurchaseHeader.Invoice THEN BEGIN
+        EXIT;
+      END;
+
+      IF PurchaseHeader."Invoice Receipt No." = '' THEN BEGIN
+        EXIT;
+      END;
+
+      InvoiceReceipt.GET(PurchaseHeader."Invoice Receipt No.");
+      InvoiceReceipt.Status := InvoiceReceipt.Status::"Document posted";
+
+      IF PurchaseHeader."Document Type" IN [PurchaseHeader."Document Type"::Order,PurchaseHeader."Document Type"::Invoice] THEN BEGIN
+        InvoiceReceipt."Posted Document No." := PurchInvHeader."No.";
+        InvoiceReceipt."Posting Date" := PurchInvHeader."Posting Date";
+      END ELSE BEGIN
+        InvoiceReceipt."Posted Document No." := PurchCrMemoHdr."No.";
+        InvoiceReceipt."Posting Date" := PurchCrMemoHdr."Posting Date";
+      END;
+      InvoiceReceipt.MODIFY(FALSE);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-09-09  stw     1593         Created for G/L Integration, Subscribes to several codeunits/tables
+    }
+    END.
+  }
+}
+

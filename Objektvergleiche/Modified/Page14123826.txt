@@ -1,0 +1,234 @@
+OBJECT Page 14123826 ES FLADS Group Members
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Feldebene und Datensicherheitsgruppenmitglieder;
+               ENU=Field Level and Data Security Group Members];
+    ApplicationArea=#All;
+    SourceTable=Table14123817;
+    PageType=List;
+    UsageCategory=Lists;
+    OnOpenPage=BEGIN
+                 ESFLADSSetup.GET;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1240520025;1 ;ActionGroup;
+                      CaptionML=[DEU=&Mitglied;
+                                 ENU=&Member];
+                      Visible=FALSE }
+      { 1240520009;2 ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Benutzerstatistiken;
+                                 ENU=User Statistics];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123818;
+                      RunPageLink=User ID=FIELD(Member User ID);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 1240520019;2 ;Action    ;
+                      ShortCutKey=Shift+F11;
+                      CaptionML=[DEU=Alle Benutzerstatistiken;
+                                 ENU=All User Statistics];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123818;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 1240520008;2 ;Action    ;
+                      ShortCutKey=Ctrl+F11;
+                      CaptionML=[DEU=Benutzergruppen Statistik;
+                                 ENU=Group User Statistics];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123818;
+                      RunPageLink=User ID=FIELD(Group User ID);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 1240520026;2 ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Windows Gruppenmitglied;
+                                 ENU=Windows Group Member];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123571;
+                      RunPageLink=Group Login User ID=FIELD(Group User ID),
+                                  Member Login User ID=FIELD(Member User ID);
+                      Promoted=Yes;
+                      Visible=FALSE;
+                      Image=TeamSales;
+                      PromotedCategory=Process }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1240520023;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 1240520010;2 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Gruppenmitglieder hinzufÅgen;
+                                 ENU=Add Group Members];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AddAction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 AddMultipleUsers(TRUE);
+                               END;
+                                }
+      { 1240520024;2 ;Action    ;
+                      CaptionML=[DEU=Windows Gruppenmitglieder aktualisieren;
+                                 ENU=Update Windows Group Members];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Visible=FALSE;
+                      PromotedIsBig=Yes;
+                      Image=SuggestLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CopyFromESWindowsGroupMember(TRUE,TRUE);
+
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 1240520016;2 ;Action    ;
+                      ShortCutKey=F9;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Daten zwischen Mandanten kopieren;
+                                 ENU=Copy Data Between Companies];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123831;
+                      Promoted=Yes;
+                      Image=CopyLedgerToBudget;
+                      PromotedCategory=Process }
+      { 1240520011;2 ;ActionGroup;
+                      CaptionML=[DEU=Importieren/Exportieren;
+                                 ENU=Import/Export];
+                      Image=ImportExport }
+      { 1240520017;3 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Exportieren;
+                                 ENU=Export];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ExportFLADSGroupMember(TRUE,TRUE,FALSE,'',TRUE);
+                               END;
+                                }
+      { 1240520018;3 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Export ausgewÑhlt;
+                                 ENU=Export Selected];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ESFLADSGroupMember@1240520001 : Record 14123817;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ESFLADSGroupMember);
+                                 ExportMultiFLADSGroupMembers(ESFLADSGroupMember,TRUE,'');
+                               END;
+                                }
+      { 1240520029;3 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Importieren;
+                                 ENU=Import];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ImportFLADSGroupMember(TRUE,'',FALSE);
+                               END;
+                                }
+      { 1240520030;3 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Importieren (Existierende öberschreiben);
+                                 ENU=Import (Overwrite Existing)];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ImportFLADSGroupMember(TRUE,'',TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520001;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520002;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Group User ID";
+                ImplicitType=Code50 }
+
+    { 1240520004;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Member User ID";
+                ImplicitType=Code50 }
+
+    { 1240520006;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Priority;
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520027;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Do Not Use";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1240520012;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Created By User";
+                Visible=FALSE;
+                ImplicitType=Code50 }
+
+    { 1240520014;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Created Date Time";
+                Visible=FALSE;
+                ImplicitType=DateTime }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1904802607;1;Part   ;
+                ApplicationArea=#ALL;
+                SubPageLink=Group User ID=FIELD(Group User ID);
+                PagePartID=Page14123839;
+                Visible=TRUE;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      ESFLADSSetup@1240520001 : Record 14123801;
+
+    BEGIN
+    END.
+  }
+}
+

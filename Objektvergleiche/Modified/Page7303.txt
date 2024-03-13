@@ -1,0 +1,244 @@
+OBJECT Page 7303 Bin List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=NAVW114.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Lagerplatzbersicht;
+               ENU=Bin List];
+    SourceTable=Table7354;
+    DataCaptionFields=Zone Code;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 29      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Lagerplatz;
+                                 ENU=&Bin];
+                      Image=Bins }
+      { 7380    ;2   ;Action    ;
+                      CaptionML=[DEU=&Inhalt;
+                                 ENU=&Contents];
+                      ToolTipML=[DEU=Zeigt den Lagerplatzinhalt an. Ein Lagerplatz kann mehrere verschiedene Artikel enthalten. Jeder Artikel, der mit dem Lagerplatz verknpft wurde, am Lagerplatz eingelagert wurde oder fr den der Lagerplatz der Standardlagerplatz ist, wird in diesem Fenster in einer separaten Zeile angezeigt. Einige der Felder in den Zeilen enthalten Informationen ber den Lagerplatz, fr den Sie Lagerplatzinhalt wie etwa die Lagerplatzpriorit„t erstellen, und Sie k”nnen diese Werte nicht „ndern.;
+                                 ENU=View the bin content. A bin can hold several different items. Each item that has been fixed to the bin, placed in the bin, or for which the bin is the default bin appears in this window as a separate line. Some of the fields on the lines contain information about the bin for which you are creating bin content, for example, the bin ranking, and you cannot change these values.];
+                      ApplicationArea=#Warehouse;
+                      RunObject=Page 7305;
+                      RunPageLink=Location Code=FIELD(Location Code),
+                                  Zone Code=FIELD(Zone Code),
+                                  Bin Code=FIELD(Code);
+                      Image=BinContent }
+      { 50001   ;    ;ActionContainer;
+                      Description=HIS New;
+                      ActionContainerType=ActionItems }
+      { 50000   ;1   ;Action    ;
+                      Name=Filter on Avail. Items;
+                      CaptionML=[DEU=Auf Bestand Filtern;
+                                 ENU=Filter on Avail. Items];
+                      Description=His NEw;
+                      Promoted=Yes;
+                      Image=FilterLines;
+                      OnAction=BEGIN
+                                 // HIS077.DAKO++
+                                 SETRANGE(Code);
+                                 FilterOnAvailableItem;
+                                 CurrPage.UPDATE;
+                                 // HIS077.DAKO--
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort an, von dem aus Sie das Fenster "Lagerpl„tze" ge”ffnet haben.;
+                           ENU=Specifies the location from which you opened the Bins window.];
+                ApplicationArea=#Location;
+                SourceExpr="Location Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Zone an, in der sich der Lagerplatz befindet.;
+                           ENU=Specifies the code of the zone in which the bin is located.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Zone Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code an, der den Lagerplatz eindeutig beschreibt.;
+                           ENU=Specifies a code that uniquely describes the bin.];
+                ApplicationArea=#Warehouse;
+                SourceExpr=Code;
+                ImplicitType=Code20 }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Lagerplatzes an.;
+                           ENU=Specifies a description of the bin.];
+                ApplicationArea=#Warehouse;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Lagerplatz keine Artikel enth„lt.;
+                           ENU=Specifies that the bin Specifies no items.];
+                ApplicationArea=#Warehouse;
+                SourceExpr=Empty;
+                ImplicitType=Boolean }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Lagerplatz der Standardlagerplatz fr einen Artikel ist.;
+                           ENU=Specifies if the bin is the default bin for an item.];
+                ApplicationArea=#Warehouse;
+                SourceExpr=Default;
+                ImplicitType=Boolean }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Lagerplatzart an, die fr den Lagerplatz gilt.;
+                           ENU=Specifies the code of the bin type that applies to the bin.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Bin Type Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Lagerklasse an, die sich auf den Lagerplatz bezieht.;
+                           ENU=Specifies the code of the warehouse class that applies to the bin.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Warehouse Class Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Umlagerung eines Artikels oder Lagerplatzinhalts in oder von diesem Lagerplatz gesperrt ist.;
+                           ENU=Specifies how the movement of an item, or bin content, into or out of this bin, is blocked.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Block Movement";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Hilfsmittels an, das bei der Arbeit in diesem Lagerplatz erforderlich ist.;
+                           ENU=Specifies the code of the equipment needed when working in the bin.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Special Equipment Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Priorit„t des Lagerplatzes an. Artikel in Lagerpl„tzen mit der h”chsten Priorit„t (also diejenigen mit der h”chsten Zahl im Feld) werden somit zuerst in die Kommissionierung einbezogen.;
+                           ENU=Specifies the ranking of the bin. Items in the highest-ranking bins (with the highest number in the field) will be picked first.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Bin Ranking";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das maximale Volumen an, das sich an diesem Lagerplatz befinden kann.;
+                           ENU=Specifies the maximum cubage (volume) that the bin can hold.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Maximum Cubage";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das maximale Gewicht an, das sich an diesem Lagerplatz befinden kann.;
+                           ENU=Specifies the maximum weight that this bin can hold.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Maximum Weight";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass Mengen im Lagerplatz vor der Kommissionierung fr andere Bedarfsanforderungen geschtzt sind.;
+                           ENU=Specifies that quantities in the bin are protected from being picked for other demands.];
+                ApplicationArea=#Warehouse;
+                SourceExpr=Dedicated;
+                ImplicitType=Boolean }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE _HISf_@50003();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE FilterOnAvailableItem@50004();
+    VAR
+      BinCont@50003 : Record 7302;
+      Item@50002 : Record 27;
+      lBin@50001 : Record 7354;
+      lBinFilter@50000 : Text[500];
+    BEGIN
+      // HIS077.DAKO++
+      IF NOT Item.GET(GETFILTER("Item Filter")) THEN BEGIN
+        EXIT;
+      END;
+      lBin.SETRANGE("Location Code",GETFILTER("Location Code"));
+      lBin.SETFILTER("Item Filter",Item."No.");
+      IF NOT lBin.FINDSET THEN BEGIN
+        EXIT;
+      END;
+      BinCont.SETAUTOCALCFIELDS("Quantity (Base)");
+
+      REPEAT
+        BinCont.SETRANGE("Location Code",GETFILTER("Location Code"));
+        BinCont.SETRANGE("Bin Code",lBin.Code);
+        BinCont.SETRANGE("Item No.",Item."No.");
+        IF BinCont.FINDSET THEN
+          REPEAT
+            IF BinCont."Quantity (Base)" > 0 THEN BEGIN
+              IF lBinFilter = '' THEN BEGIN
+                lBinFilter := BinCont."Bin Code"
+              END ELSE
+                IF STRPOS(lBinFilter,BinCont."Bin Code") = 0 THEN
+                  lBinFilter := lBinFilter + '|' + BinCont."Bin Code";
+            END;
+          UNTIL BinCont.NEXT = 0;
+      UNTIL lBin.NEXT = 0;
+      SETRANGE(Code);
+      SETFILTER(Code,lBinFilter);
+      // HIS077.DAKO--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS077  2020-04-29  DAKO                 New Action to put a filter on Bins with Qty.
+    }
+    END.
+  }
+}
+

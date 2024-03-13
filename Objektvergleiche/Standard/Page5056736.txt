@@ -1,0 +1,92 @@
+OBJECT Page 5056736 UserCockpitSub/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.01.14;
+    Time=16:03:48;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Benutzer Cockpit Sub;
+               ENU=User Cockpit Sub];
+    SourceTable=Table5056410;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnOpenPage=BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056736');
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1113500027;2;Field  ;
+                Name=CockpitControlNo;
+                CaptionML=[DEU=Nr.;
+                           ENU=No];
+                SourceExpr=CockpitControlNo;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.CockpitControlDescr);
+                             IF Rec.CockpitControlNo <> '' THEN BEGIN
+                               GrUserCockLine.RESET;
+                               GrUserCockLine.SETRANGE(GrUserCockLine."User No.",Rec."User No.");
+                               GrUserCockLine.SETRANGE(GrUserCockLine.CockpitControlNo,Rec.CockpitControlNo);
+                               IF GrUserCockLine.FIND('-') THEN BEGIN
+                                 Rec.CockpitControlNo := '';
+                                 Rec.CALCFIELDS(Rec.CockpitControlDescr);
+                                 MESSAGE(TgText001);
+                               END;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrCockControl.RESET;
+                           CLEAR(GfCockControlList);
+                           GfCockControlList.SETTABLEVIEW(GrCockControl);
+                           GfCockControlList.LOOKUPMODE(TRUE);
+                           IF GfCockControlList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfCockControlList.GETRECORD(GrCockControl);
+                             Rec.CockpitControlNo := GrCockControl."No.";
+                             Rec.CALCFIELDS(Rec.CockpitControlDescr);
+                             GrUserCockLine.RESET;
+                             GrUserCockLine.SETRANGE(GrUserCockLine."User No.",Rec."User No.");
+                             GrUserCockLine.SETRANGE(GrUserCockLine.CockpitControlNo,Rec.CockpitControlNo);
+                             IF GrUserCockLine.FIND('-') THEN BEGIN
+                               Rec.CockpitControlNo := '';
+                               Rec.CALCFIELDS(Rec.CockpitControlDescr);
+                               MESSAGE(TgText001);
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1113500026;2;Field  ;
+                Name=CockpitControlDescr;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr=CockpitControlDescr;
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+    VAR
+      GfCockControlList@1113500015 : Page 5056734;
+      GuApplServices@1113500011 : Codeunit 5056255;
+      GrUserCockLine@1000000000 : Record 5056410;
+      GrCockControl@1113500002 : Record 5056409;
+      TgText001@1000000001 : TextConst 'DEU=Diese Cockpit-Steuerung wurde bereits zugeordnet;ENU=This Cockpit-Control has already been assigned';
+
+    BEGIN
+    END.
+  }
+}
+

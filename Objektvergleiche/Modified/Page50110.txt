@@ -1,0 +1,141 @@
+OBJECT Page 50110 aWf To-Do Cockpit
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.07.23;
+    Time=11:23:24;
+    Modified=Yes;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table5128078;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 GetToDo('');
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 50014   ;    ;ActionContainer;
+                      Name=Action;
+                      ActionContainerType=NewDocumentItems }
+      { 50015   ;1   ;Action    ;
+                      Name=ControlAssignto;
+                      CaptionML=[DEU=&Zugeordnet zu;
+                                 ENU=&Show Source];
+                      ToolTipML=[DEU=Zeigt den zugeh”rigen Datensatz an.;
+                                 ENU=Shows the related source record.];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Delegate;
+                      PromotedCategory=Process;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 WorkflowReferenceType@1118100001 : Record 5128000;
+                                 Workflow@1118100000 : Record 5128007;
+                                 TodoManagement@1118100003 : Codeunit 5128002;
+                                 RecRef@5127900 : RecordRef;
+                                 ToDoNoEditingAssign@50000 : Code[20];
+                               BEGIN
+                                 ToDoNoEditingAssign := "No.";
+                                 IF "To-do Type" = "To-do Type"::"Follow-up" THEN BEGIN
+                                   TodoManagement.ShowResubmissionURL2009(Rec);
+                                 END ELSE BEGIN
+                                   RecRef.GETTABLE(Rec);
+                                   WorkflowReferenceType.EditingAssignTo(RecRef);
+                                 END;
+                               END;
+
+                      Gesture=LeftSwipe }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr=Date;
+                ImplicitType=Date }
+
+    { 50004;2  ;Field     ;
+                SourceExpr=Status;
+                ImplicitType=Option }
+
+    { 50005;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Employee Code";
+                ImplicitType=Code50 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr=Priority;
+                ImplicitType=Option }
+
+    { 50008;2  ;Field     ;
+                SourceExpr=Comment;
+                ImplicitType=Boolean }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Contact Name";
+                ImplicitType=Text50 }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Team Name";
+                ImplicitType=Text50 }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Employee Name";
+                ImplicitType=Text90 }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Contact Company No.";
+                ImplicitType=Code20 }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Contact Company Name";
+                ImplicitType=Text50 }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE GetToDo@50001(pCompName@50000 : Text[100]);
+    VAR
+      lToDo@50001 : Record 5128078;
+      Comp@50002 : Record 2000000006;
+      NextNo@50003 : Integer;
+    BEGIN
+      NextNo := 0;
+      DELETEALL;
+      IF pCompName <> '' THEN
+        Comp.SETFILTER(Name,pCompName);
+      IF Comp.FINDSET THEN REPEAT
+        lToDo.CHANGECOMPANY(Comp.Name);
+        IF lToDo.FINDSET THEN REPEAT
+          NextNo += 1;
+          INIT;
+          TRANSFERFIELDS(lToDo);
+          "No." := FORMAT(NextNo);
+          INSERT;
+        UNTIL lToDo.NEXT = 0;
+      UNTIL Comp.NEXT = 0;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

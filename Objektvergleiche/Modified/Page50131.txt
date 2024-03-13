@@ -1,0 +1,103 @@
+OBJECT Page 50131 RecLink
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.07.23;
+    Time=11:23:03;
+    Modified=Yes;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    SourceTable=Table2000000068;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 FILTERGROUP(2);
+                 SETFILTER(Company,'%1|%2',COMPANYNAME,'');
+                 FILTERGROUP(0);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 60000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 60001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 60002;2  ;Field     ;
+                SourceExpr="Link ID";
+                ImplicitType=Integer }
+
+    { 60016;2  ;Field     ;
+                Name=FormattedLinkID;
+                SourceExpr=FORMAT("Link ID",0,1) }
+
+    { 60003;2  ;Field     ;
+                SourceExpr="Record ID";
+                ImplicitType=RecordID }
+
+    { 60017;2  ;Field     ;
+                Name=FormattedREcordID;
+                SourceExpr=FORMAT("Record ID",0,1) }
+
+    { 60004;2  ;Field     ;
+                SourceExpr=URL1;
+                ImplicitType=Text2048 }
+
+    { 60005;2  ;Field     ;
+                SourceExpr=URL2;
+                ImplicitType=Text250 }
+
+    { 60006;2  ;Field     ;
+                SourceExpr=URL3;
+                ImplicitType=Text250 }
+
+    { 60007;2  ;Field     ;
+                SourceExpr=URL4;
+                ImplicitType=Text250 }
+
+    { 60008;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text250 }
+
+    { 60009;2  ;Field     ;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 60010;2  ;Field     ;
+                SourceExpr=Note;
+                ImplicitType=BLOB }
+
+    { 60011;2  ;Field     ;
+                SourceExpr=Created;
+                ImplicitType=DateTime }
+
+    { 60012;2  ;Field     ;
+                SourceExpr="User ID";
+                ImplicitType=Text132 }
+
+    { 60013;2  ;Field     ;
+                SourceExpr=Company;
+                ImplicitType=Text30 }
+
+    { 60014;2  ;Field     ;
+                SourceExpr=Notify;
+                ImplicitType=Boolean }
+
+    { 60015;2  ;Field     ;
+                SourceExpr="To User ID";
+                ImplicitType=Text132 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

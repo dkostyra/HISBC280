@@ -1,0 +1,88 @@
+OBJECT XMLport 50001 Export Object List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Export Objektliste;
+               ENU=Export Object List];
+    Direction=Export;
+    Format/Evaluate=XML Format/Evaluate;
+    Format=Variable Text;
+    FieldDelimiter=|;
+    FieldSeparator=~;
+  }
+  ELEMENTS
+  {
+    { [{BFEBA286-D369-42CB-95AB-A1F18FFFDE59}];  ;Root                ;Element ;Text     }
+
+    { [{9045B4D5-61A6-4EB5-A8AD-ED433703C3B2}];1 ;Root                ;Element ;Table   ;
+                                                  SourceTable=Table2000000001;
+                                                  SourceTableView=SORTING(Field1,Field2,Field3)
+                                                                  WHERE(Field1=FILTER(1..9)) }
+
+    { [{88D181D6-0561-44A8-B509-B1A13D2388FE}];2 ;Type                ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Object::Type }
+
+    { [{79B72FD2-2686-45E0-8EC6-F9ACCCC7F113}];2 ;ID                  ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Object::ID }
+
+    { [{8555C88B-6633-4200-A744-6742E64D5DD8}];2 ;Name                ;Element ;Field   ;
+                                                  DataType=OemText;
+                                                  SourceField=Object::Name }
+
+    { [{4DDA56A7-F6DC-44DB-AE18-9342C549C8F3}];2 ;Modifiied           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Object::Modified }
+
+    { [{6EE4A927-AD7D-4C28-BD8A-DAD4BCEC6C64}];2 ;Compilied           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Object::Compiled }
+
+    { [{4D712A1A-1FD1-4252-A1F4-F35861E70257}];2 ;Date                ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=Object::Date }
+
+    { [{7E311779-5D7A-46D8-B8B9-1EE7A256588F}];2 ;Time                ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=Object::Time }
+
+    { [{6755A22C-8E59-4DB3-99F4-AEA457188B0E}];2 ;VersionList         ;Element ;Field   ;
+                                                  DataType=OemText;
+                                                  SourceField=Object::Version List }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-09  stw     1594         created
+    }
+    END.
+  }
+}
+

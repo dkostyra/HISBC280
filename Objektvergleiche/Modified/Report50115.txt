@@ -1,0 +1,61 @@
+OBJECT Report 50115 Set Job Closing Invoice Date
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.10.23;
+    Time=10:04:30;
+    Version List=KVS14.37;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+    UseRequestPage=No;
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;SalesInv            ;
+               DataItemTable=Table112;
+               DataItemTableView=SORTING(Job No.)
+                                 WHERE(Post ClosingInvoice=CONST(SR erstellen),
+                                       Job No.=FILTER(<>''),
+                                       Correction=CONST(No));
+               OnAfterGetRecord=VAR
+                                  Job@50000 : Record 167;
+                                BEGIN
+                                  IF Job.GET(SalesInv."Job No.") THEN BEGIN
+                                    IF Job."Postings Allowed Until" = 0D THEN BEGIN
+                                      Job.VALIDATE("Postings Allowed Until",SalesInv."Posting Date");
+                                      Job.MODIFY;
+                                    END ELSE
+                                      CurrReport.SKIP;
+                                  END;
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      HIS.DAKO 2023-10-23  New Object for JQ
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

@@ -1,0 +1,238 @@
+OBJECT Page 50050 EPlan Item Im-/Export
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table50020;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 50018   ;    ;ActionContainer;
+                      Name=Action;
+                      ActionContainerType=NewDocumentItems }
+      { 50019   ;1   ;Action    ;
+                      Name=Import EPlan Items;
+                      CaptionML=[DEU=Import EPlan Artikel;
+                                 ENU=Import EPlan Items];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 tFilename@50000 : Text[250];
+                               BEGIN
+                                 tFilename := FileMgt.OpenFileDialog('Select Eplan Item File','','xml Files (*.xml)|*.xml');
+                                 IF tFilename <> '' THEN
+                                   EplanMgt.ImportEPlanItemXMLFile(tFilename);
+                               END;
+                                }
+      { 50024   ;1   ;Action    ;
+                      Name=Check Eplan Items;
+                      CaptionML=[DEU=PrÅfung EPlan Import;
+                                 ENU=Check Eplan Import];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Check;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 EplanMgt.CheckItems;
+                               END;
+                                }
+      { 50025   ;1   ;Action    ;
+                      Name=Create Eplan Items;
+                      CaptionML=[DEU=Erstelle EPlan Artikel;
+                                 ENU=Create EPlan Items];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=UpdateDescription;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 EplanMgt.CreateItems;
+                               END;
+                                }
+      { 50020   ;1   ;Action    ;
+                      Name=Export all EPlan Items;
+                      CaptionML=[DEU=Alle EPlan Artikel;
+                                 ENU=All EPlan Items];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ExportFile;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 tFilename@50000 : Text[250];
+                               BEGIN
+                                 //tFilename := FileMgt.SaveFileDialog('Save Eplan Item File','','xml Files (*.xml)|*.xml');
+                                 EplanMgt.CreateEplanItemXMLFile('');
+                               END;
+                                }
+      { 50029   ;1   ;Action    ;
+                      Name=Export changed EPlan Items;
+                      CaptionML=[DEU=GeÑnderte EPlan Artikel;
+                                 ENU=Changed EPlan Items];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Export;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 //tFilename := FileMgt.SaveFileDialog('Save Eplan Item File','','xml Files (*.xml)|*.xml');
+                                 EplanMgt.BuildChangedEPlanItemXMLFile('');
+                               END;
+                                }
+      { 50030   ;1   ;Action    ;
+                      Name=Create Export xml File;
+                      CaptionML=[DEU=XML Datei erstellen;
+                                 ENU=Create XML File];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Save;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 tFilename@50000 : Text[250];
+                               BEGIN
+                                 tFilename := FileMgt.SaveFileDialog('Save Eplan Item File','','xml Files (*.xml)|*.xml');
+                                 EplanMgt.WriteEplanXmlFile(tFilename);
+                               END;
+                                }
+      { 50021   ;1   ;Action    ;
+                      Name=View Log;
+                      CaptionML=[DEU=Protokoll;
+                                 ENU=View Log];
+                      RunObject=Page 50052;
+                      RunPageView=SORTING(Entry No.)
+                                  ORDER(Ascending);
+                      Image=Log;
+                      PromotedCategory=Category4 }
+      { 50022   ;1   ;Action    ;
+                      Name=Eplan Field Mapping;
+                      CaptionML=[DEU=EPlan Feldmapping;
+                                 ENU=EPlan Fieldmapping];
+                      Image=Map;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 rMap@50000 : Record 50016;
+                                 pMap@50001 : Page 50051;
+                               BEGIN
+
+                                 rMap.SETRANGE(Type,rMap.Type::Item);
+                                 pMap.Set(0);
+                                 pMap.SETTABLEVIEW(rMap);
+                                 pMap.RUNMODAL;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Entry No.";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="EPlan No.";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Code250 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Item No.";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Vendor Item No.";
+                ImplicitType=Code250 }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Description 2";
+                ImplicitType=Text250 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Vendor Short";
+                ImplicitType=Text250 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr=Vendor;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Text250 }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="EPlan Description";
+                ImplicitType=Text250 }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="EPlan Description ENU";
+                ImplicitType=Text250 }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Eplan Description 2";
+                ImplicitType=Text250 }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Eplan Description 2 ENU";
+                ImplicitType=Text250 }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Spare Part";
+                ImplicitType=Text100 }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Unit of Measure";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Text30 }
+
+    { 50015;2  ;Field     ;
+                SourceExpr=Blocked;
+                ImplicitType=Boolean }
+
+    { 50023;2  ;Field     ;
+                SourceExpr="No. of Errors";
+                ImplicitType=Integer }
+
+    { 50026;2  ;Field     ;
+                SourceExpr="Ignore Error";
+                ImplicitType=Boolean }
+
+    { 50016;2  ;Field     ;
+                SourceExpr=Direction;
+                ImplicitType=Option }
+
+    { 50017;2  ;Field     ;
+                SourceExpr=Treated;
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+    VAR
+      EplanMgt@50000 : Codeunit 50006;
+      FileMgt@50001 : Codeunit 419;
+
+    BEGIN
+    END.
+  }
+}
+

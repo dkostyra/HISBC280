@@ -1,0 +1,538 @@
+OBJECT Page 5056849 Permission Role Card/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.02.21;
+    Time=10:40:06;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Berechtigung Rollenkarte;
+               ENU=Permission Role Card];
+    SourceTable=Table5056451;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+               END;
+
+    OnClosePage=BEGIN
+                  GrVarRec.RESET;
+                  IF GrVarRec.FIND('-') THEN BEGIN
+                    GrVarRec.DELETEALL;
+                  END;
+                END;
+
+    OnModifyRecord=BEGIN
+                     IF "Permission Role No." = 'TEMPVISION DEFAULT' THEN BEGIN
+                       ERROR(TgError001);
+                     END;
+
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF "Permission Role No." = 'TEMPVISION DEFAULT' THEN BEGIN
+                       ERROR(TgError001);
+                     END;
+
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000000;  ;ActionContainer;
+                      Name=<Action1900000000>;
+                      ActionContainerType=ActionItems }
+      { 10      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1000000014;2 ;Action    ;
+                      Name=<Action6851>;
+                      CaptionML=[DEU=Pages lesen/schreiben;
+                                 ENU=Pages read/write];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF "Permission Role No." = 'TEMPVISION DEFAULT' THEN BEGIN
+                                   ERROR(TgError001);
+                                 END;
+
+                                 GoPermission := GoPermission::"read/write";
+                                 PermissionChangePage;
+                               END;
+                                }
+      { 1000000013;2 ;Action    ;
+                      Name=<Action6852>;
+                      CaptionML=[DEU=Pages lesen;
+                                 ENU=Pages read];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Confirm;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF "Permission Role No." = 'TEMPVISION DEFAULT' THEN BEGIN
+                                   ERROR(TgError001);
+                                 END;
+
+                                 GoPermission := GoPermission::read;
+                                 PermissionChangePage;
+                               END;
+                                }
+      { 1000000012;2 ;Action    ;
+                      Name=<Action6853>;
+                      CaptionML=[DEU=Pages gesperrt;
+                                 ENU=Pages blocked];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Reject;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF "Permission Role No." = 'TEMPVISION DEFAULT' THEN BEGIN
+                                   ERROR(TgError001);
+                                 END;
+
+                                 GoPermission := GoPermission::blocked;
+                                 PermissionChangePage;
+                               END;
+                                }
+      { 1000000005;2 ;Action    ;
+                      Name=<Action6854>;
+                      CaptionML=[DEU=Reports lesen/schreiben;
+                                 ENU=Reports read/write];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF "Permission Role No." = 'TEMPVISION DEFAULT' THEN BEGIN
+                                   ERROR(TgError001);
+                                 END;
+
+                                 GoPermission := GoPermission::"read/write";
+                                 PermissionChangeReport;
+                               END;
+                                }
+      { 1000000003;2 ;Action    ;
+                      Name=<Action6865>;
+                      CaptionML=[DEU=Reports gesperrt;
+                                 ENU=Reports blocked];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Reject;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF "Permission Role No." = 'TEMPVISION DEFAULT' THEN BEGIN
+                                   ERROR(TgError001);
+                                 END;
+
+                                 GoPermission := GoPermission::blocked;
+                                 PermissionChangeReport;
+                               END;
+                                }
+      { 1000000004;2 ;Action    ;
+                      Name=<Action6866>;
+                      CaptionML=[DEU=ZurÅcksetzung Gruppierung;
+                                 ENU=Reset Grouping];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Default;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF "Permission Role No." = 'TEMPVISION DEFAULT' THEN BEGIN
+                                   ERROR(TgError001);
+                                 END;
+
+                                 PermissionDefault;
+                               END;
+                                }
+      { 1000000010;2 ;Action    ;
+                      Name=<Action6867>;
+                      CaptionML=[DEU=Synchronisation Benutzer;
+                                 ENU=Synchronization User];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF "Permission Role No." = 'TEMPVISION DEFAULT' THEN BEGIN
+                                   ERROR(TgError001);
+                                 END;
+
+                                 IF CONFIRM(TgText004,FALSE) THEN BEGIN
+                                   PermissionSyncToUser;
+                                 END;
+                               END;
+                                }
+      { 1000000011;2 ;Action    ;
+                      Name=<Action6868>;
+                      CaptionML=[DEU=Transfer auf Berechtigungsrollen;
+                                 ENU=Transfer to Permission Role];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF "Permission Role No." = 'TEMPVISION DEFAULT' THEN BEGIN
+                                   ERROR(TgError001);
+                                 END;
+
+                                 IF CONFIRM(TgText005,FALSE) THEN BEGIN
+                                   TransferToPermissionRole;
+                                 END;
+                               END;
+                                }
+      { 1000000015;2 ;Action    ;
+                      ShortCutKey=Ctrl+K;
+                      CaptionML=[DEU=&Kopieren nach;
+                                 ENU=&Copy to];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF Rec."Permission Role No." <> '' THEN BEGIN
+                                   CLEAR(GfCopyTo);
+                                   IF GfCopyTo.RUNMODAL = ACTION::OK THEN BEGIN
+                                     IF GfCopyTo.CopyBack <> '' THEN BEGIN
+                                       IF GrPermRole.GET(GfCopyTo.CopyBack) THEN BEGIN
+                                         ERROR(TgText002);
+                                       END ELSE BEGIN
+                                         GrPermRole.COPY(Rec);
+                                         GrPermRole."Permission Role No." := GfCopyTo.CopyBack;
+                                         GrPermRole.INSERT;
+                                         GrPermRoleLine.RESET;
+                                         GrPermRoleLine.SETRANGE(GrPermRoleLine."Permission Role No.",Rec."Permission Role No.");
+                                         IF GrPermRoleLine.FIND('-') THEN BEGIN
+                                           REPEAT
+                                             GrPermRoleLine1.COPY(GrPermRoleLine);
+                                             GrPermRoleLine1."Permission Role No." := GfCopyTo.CopyBack;
+                                             GrPermRoleLine1.INSERT;
+                                           UNTIL GrPermRoleLine.NEXT = 0;
+                                         END;
+                                         Rec.RESET;
+                                         Rec.SETRANGE(Rec."Permission Role No.",GfCopyTo.CopyBack);
+                                         IF Rec.FIND('-') THEN;
+                                       END;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1000000000;2;Field  ;
+                Name=Permission Role No.;
+                CaptionML=[DEU=Berechtigung Rollennr.;
+                           ENU=Permission Role No.];
+                ApplicationArea=#All;
+                SourceExpr="Permission Role No.";
+                ImplicitType=Code20 }
+
+    { 1000000001;2;Field  ;
+                Name=Description;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                OnValidate=BEGIN
+                             IF Rec.Description2 = '' THEN BEGIN
+                               IF (STRLEN(Rec.Description) > 0) AND  (STRLEN(Rec.Description) <= 30) THEN BEGIN
+                                 Rec.Description2 := PADSTR(Rec.Description,STRLEN(Rec.Description));
+                               END ELSE BEGIN
+                                 Rec.Description2 := PADSTR(Rec.Description,30);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Text250 }
+
+    { 1000000002;2;Field  ;
+                Name=Description2;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description2];
+                ApplicationArea=#All;
+                SourceExpr=Description2;
+                ImplicitType=Text30 }
+
+    { 1000000009;1;Group  ;
+                Name=Parameter;
+                CaptionML=[DEU=Parameter;
+                           ENU=Parameter];
+                GroupType=Group }
+
+    { 1000000008;2;Field  ;
+                Name=RecordDateModify;
+                CaptionML=[DEU=Datensatz Datum letzte énderung;
+                           ENU=Record Date Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordDateModify;
+                ImplicitType=Date }
+
+    { 1000000007;2;Field  ;
+                Name=RecordTimeModify;
+                CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                           ENU=Record Time Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordTimeModify;
+                ImplicitType=Time }
+
+    { 1000000006;2;Field  ;
+                Name=RecordUserNoModify;
+                CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                           ENU=Record UserNo Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordUserNoModify;
+                ImplicitType=Code50 }
+
+    { 9   ;1   ;Part      ;
+                ApplicationArea=#All;
+                SubPageLink=Permission Role No.=FIELD(Permission Role No.);
+                PagePartID=Page5056851 }
+
+  }
+  CODE
+  {
+    VAR
+      GfDiagAnal@1113500000 : Page 5056251;
+      GfCopyTo@1113500001 : Page 5056503;
+      GuStdServices@1113500002 : Codeunit 5056250;
+      GuToolServices@1000000014 : Codeunit 5056403;
+      GrUserLine@1000000013 : Record 5056251;
+      GrUserLineTM@1000000012 : Record 5056261;
+      GrPermUserLine@1000000009 : Record 5056450;
+      GrPermRole@1000000000 : Record 5056451;
+      GrPermRoleLine@1000000001 : Record 5056452;
+      GrPermRoleLine1@1000000002 : Record 5056452;
+      GrVarRec@1113500009 : Record 5056327;
+      GoPermissionType@1000000006 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000005 : Boolean;
+      GcUserID@1113500010 : Code[50];
+      GiRecCount@1113500011 : Integer;
+      TgText001@1113500012 : TextConst 'DEU=Keine DatensÑtze innerhalb der Funktion <Diagnose> gefunden;ENU=No records found in function <Diagnostics>';
+      TgText002@1113500013 : TextConst 'DEU=Kopieren nicht erfolgreich - Ziel-Nummer bereits vorhanden;ENU=Copying not successful - number already exists.';
+      GoPermission@1000000003 : 'read/write,read,blocked';
+      TgText003@1000000008 : TextConst 'DEU=Sollen alle Benutzer-bezogenen Berechtigungszeilen ebenfalls geÑndert werden?;ENU=Do you want to change all user-related permission lines too?';
+      TgText004@1000000010 : TextConst 'DEU=Sollen alle Benutzer-bezogenen Berechtigungszeilen synchronisiert werden? ACHTUNG! Hierbei werden alle Benutzer-bezogenen Berechtigungszeilen Åberschrieben!;ENU=Do you want to synchronize all user-related permission lines? ATTENTION! All user-related permission lines will be overwritten!';
+      TgText005@1000000016 : TextConst 'DEU=Mîchten Sie alle individuellen Berechtigungszeilen als allgemeine Berechtigungsrolle anlegen?;ENU=Do you want to create general permission roles from the individual permission lines?';
+      TgError001@1000000004 : TextConst 'DEU=Diese Berechtigungsrolle darf nicht verÑndert werden;ENU=This permission role cannot be modified';
+      TgError999@1000000007 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE PermissionChangePage@1000000000();
+    BEGIN
+      GrPermRoleLine.RESET;
+      GrPermRoleLine.SETRANGE(GrPermRoleLine."Permission Role No.",Rec."Permission Role No.");
+      GrPermRoleLine.SETRANGE(GrPermRoleLine."Object Type",GrPermRoleLine."Object Type"::Page);
+      IF GrPermRoleLine.FIND('-') THEN BEGIN
+        REPEAT
+          GrPermRoleLine."Permission Type" := GoPermission;
+          GrPermRoleLine.MODIFY(TRUE);
+        UNTIL GrPermRoleLine.NEXT = 0;
+      END;
+      PermissionTransferToUser;
+    END;
+
+    PROCEDURE PermissionChangeReport@1000000001();
+    BEGIN
+      GrPermRoleLine.RESET;
+      GrPermRoleLine.SETRANGE(GrPermRoleLine."Permission Role No.",Rec."Permission Role No.");
+      GrPermRoleLine.SETRANGE(GrPermRoleLine."Object Type",GrPermRoleLine."Object Type"::Report);
+      IF GrPermRoleLine.FIND('-') THEN BEGIN
+        REPEAT
+          GrPermRoleLine."Permission Type" := GoPermission;
+          GrPermRoleLine.MODIFY(TRUE);
+        UNTIL GrPermRoleLine.NEXT = 0;
+      END;
+      PermissionTransferToUser;
+    END;
+
+    PROCEDURE PermissionDefault@1000000002();
+    BEGIN
+      GrPermRoleLine.RESET;
+      GrPermRoleLine.SETRANGE(GrPermRoleLine."Permission Role No.",Rec."Permission Role No.");
+      IF GrPermRoleLine.FIND('-') THEN BEGIN
+        REPEAT
+          GrPermRoleLine."Object Grouping" := GrPermRoleLine."Object Grouping Proposal";
+          GrPermRoleLine.MODIFY(TRUE);
+        UNTIL GrPermRoleLine.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE PermissionTransferToUser@1000000003();
+    BEGIN
+      IF CONFIRM(TgText003,FALSE) THEN BEGIN
+        GrUserLine.RESET;
+        GrUserLine.SETRANGE(GrUserLine."Transfer from Permission Role",Rec."Permission Role No.");
+        IF GrUserLine.FIND('-') THEN BEGIN
+          REPEAT
+            GrPermUserLine.RESET;
+            GrPermUserLine.SETRANGE(GrPermUserLine."User No.",GrUserLine."User No.");
+            IF GrPermUserLine.FIND('-') THEN BEGIN
+              REPEAT
+                GrPermUserLine."Permission Type" := GoPermission;
+                GrPermUserLine.MODIFY(TRUE);
+              UNTIL GrPermUserLine.NEXT = 0;
+            END;
+          UNTIL GrUserLine.NEXT = 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE PermissionSyncToUser@1000000004();
+    VAR
+      LiLineNumber@1000000000 : Integer;
+    BEGIN
+      GrUserLine.RESET;
+      GrUserLine.SETRANGE(GrUserLine."Transfer from Permission Role",Rec."Permission Role No.");
+      IF GrUserLine.FIND('-') THEN BEGIN
+        REPEAT
+          GrPermUserLine.RESET;
+          GrPermUserLine.SETRANGE(GrPermUserLine."User No.",GrUserLine."User No.");
+          IF GrPermUserLine.FIND('-') THEN BEGIN
+            GrPermUserLine.DELETEALL;
+          END;
+
+          GrPermRoleLine.RESET;
+          GrPermRoleLine.SETRANGE(GrPermRoleLine."Permission Role No.",Rec."Permission Role No.");
+          IF GrPermRoleLine.FIND('-') THEN BEGIN
+            REPEAT
+              GrPermUserLine.RESET;
+              GrPermUserLine.SETRANGE(GrPermUserLine."User No.",GrUserLine."User No.");
+              GrPermUserLine.SETRANGE(GrPermUserLine."Object Type",GrPermRoleLine."Object Type");
+              GrPermUserLine.SETRANGE(GrPermUserLine."Object ID",GrPermRoleLine."Object ID");
+              IF NOT GrPermUserLine.FIND('-') THEN BEGIN
+                GrPermUserLine.RESET;
+                GrPermUserLine.SETRANGE(GrPermUserLine."User No.",GrUserLine."User No.");
+                IF GrPermUserLine.FINDLAST THEN BEGIN
+                  LiLineNumber := GrPermUserLine."Line No." + 10000;
+                END ELSE BEGIN
+                  LiLineNumber := 10000;
+                END;
+                GrPermUserLine.INIT;
+                GrPermUserLine."User No." := GrUserLine."User No.";
+                GrPermUserLine."Line No." := LiLineNumber;
+                GrPermUserLine.INSERT(TRUE);
+              END;
+              GrPermUserLine."Object Type" := GrPermRoleLine."Object Type";
+              GrPermUserLine."Object ID" := GrPermRoleLine."Object ID";
+              GrPermUserLine."Object Name" := GrPermRoleLine."Object Name";
+              GrPermUserLine."Object Caption" := GrPermRoleLine."Object Caption";
+              GrPermUserLine."Object Grouping" := GrPermRoleLine."Object Grouping";
+              GrPermUserLine."Object Grouping Proposal" := GrPermRoleLine."Object Grouping Proposal";
+              GrPermUserLine."Permission Type" := GrPermRoleLine."Permission Type";
+              GrPermUserLine.Source := GrPermRoleLine.Source;
+              GrPermUserLine."Object Grouping Old DEU" := GrPermRoleLine."Object Grouping Old DEU";
+              GrPermUserLine."Object Grouping Old ENU" := GrPermRoleLine."Object Grouping Old ENU";
+              GrPermUserLine.MODIFY(TRUE);
+            UNTIL GrPermRoleLine.NEXT = 0;
+          END;
+        UNTIL GrUserLine.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE TransferToPermissionRole@1000000005();
+    VAR
+      LiLineNumber@1000000000 : Integer;
+      LcUserID@1000000001 : Code[50];
+    BEGIN
+      GrUserLine.RESET;
+      GrUserLine.SETFILTER(GrUserLine."Transfer from Permission Role",'=%1','');
+      IF GrUserLine.FIND('-') THEN BEGIN
+        REPEAT
+          GrPermUserLine.RESET;
+          GrPermUserLine.SETRANGE(GrPermUserLine."User No.",GrUserLine."User No.");
+          IF GrPermUserLine.FIND('-') THEN BEGIN
+
+            LcUserID := GrUserLine."User No.";
+            GuToolServices.MakeKeyPermissionRole(LcUserID);
+
+            IF LcUserID <> '' THEN BEGIN
+              GrPermRole.RESET;
+              GrPermRole.SETRANGE(GrPermRole."Permission Role No.",LcUserID);
+              IF NOT GrPermRole.FIND('-') THEN BEGIN
+                GrPermRole.INIT;
+                GrPermRole."Permission Role No." := LcUserID;
+                GrPermRole.INSERT(TRUE);
+                GrPermRole.Description := LcUserID;
+                GrPermRole.Description2 := LcUserID;
+                GrPermRole.MODIFY(TRUE);
+
+                GrPermUserLine.RESET;
+                GrPermUserLine.SETRANGE(GrPermUserLine."User No.",GrUserLine."User No.");
+                IF GrPermUserLine.FIND('-') THEN BEGIN
+                  REPEAT
+                    GrPermRoleLine.RESET;
+                    GrPermRoleLine.SETRANGE(GrPermRoleLine."Permission Role No.",LcUserID);
+                    GrPermRoleLine.SETRANGE(GrPermRoleLine."Line No.",GrPermUserLine."Line No.");
+                    IF NOT GrPermRoleLine.FIND('-') THEN BEGIN
+                      GrPermRoleLine.INIT;
+                      GrPermRoleLine."Permission Role No." := LcUserID;
+                      GrPermRoleLine."Line No." := GrPermUserLine."Line No.";
+                      GrPermRoleLine.INSERT(TRUE);
+                      GrPermRoleLine."Object Type" := GrPermUserLine."Object Type";
+                      GrPermRoleLine."Object ID" := GrPermUserLine."Object ID";
+                      GrPermRoleLine."Object Name" := GrPermUserLine."Object Name";
+                      GrPermRoleLine."Object Caption" := GrPermUserLine."Object Caption";
+                      GrPermRoleLine."Object Grouping" := GrPermUserLine."Object Grouping";
+                      GrPermRoleLine."Object Grouping Proposal" := GrPermUserLine."Object Grouping Proposal";
+                      GrPermRoleLine."Permission Type" := GrPermUserLine."Permission Type";
+                      GrPermRoleLine.Source := GrPermUserLine.Source;
+                      GrPermRoleLine."Object Grouping Old DEU" := GrPermUserLine."Object Grouping Old DEU";
+                      GrPermRoleLine."Object Grouping Old ENU" := GrPermUserLine."Object Grouping Old ENU";
+                      GrPermRoleLine.MODIFY(TRUE);
+                    END;
+                  UNTIL GrPermUserLine.NEXT = 0;
+                END;
+              END;
+              GrUserLine."Transfer from Permission Role" := LcUserID;
+              GrUserLine.MODIFY;
+            END;
+          END;
+        UNTIL GrUserLine.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

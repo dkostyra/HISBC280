@@ -1,0 +1,41 @@
+OBJECT Codeunit 5048960 UPG ZPE14.00.20
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.02.20;
+    Time=12:00:00;
+    Version List=ZPEUPG14.00.20 ** Upgrade disabled **;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DataUpgradeMgt@5487185 : Codeunit 9900;
+
+    PROCEDURE SynchSetup@100000000(VAR TableSynchSetupVar@5157102 : Record 2000000135);
+    BEGIN
+      DataUpgradeMgt.SetTableSyncSetup(DATABASE::"Production Order",5048958,TableSynchSetupVar.Mode::Copy);
+      DataUpgradeMgt.SetTableSyncSetup(DATABASE::"Marketing Setup",5048956,TableSynchSetupVar.Mode::Copy);
+      DataUpgradeMgt.SetTableSyncSetup(DATABASE::"Human Resources Setup",5048957,TableSynchSetupVar.Mode::Copy);
+      DataUpgradeMgt.SetTableSyncSetup(DATABASE::"Posted Phys. Invt. Order Line",0,TableSynchSetupVar.Mode::Check);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      --------------------------------------------------------------
+      000 2019-09-24  tme 0667  created for Upgrade BC14.00.20
+      001 2020-02-26  mr        enlarged to Posted Phys. Invt. Order Line
+    }
+    END.
+  }
+}
+

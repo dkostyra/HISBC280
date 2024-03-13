@@ -1,0 +1,250 @@
+OBJECT Page 50032 Audit Subpage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.07.23;
+    Time=11:51:09;
+    Version List=HIS14.00,KVS14.35;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Audit Zeilen;
+               ENU=Audit Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table50025;
+    PageType=ListPart;
+    OnAfterGetRecord=BEGIN
+                       GenerateProgressBar;
+                     END;
+
+    OnModifyRecord=VAR
+                     rAuditHeader@50000 : Record 50024;
+                   BEGIN
+                     rAuditHeader.GET("Audit No.");
+                     rAuditHeader.TestStatusOpen;
+                   END;
+
+    OnDeleteRecord=VAR
+                     rAuditHeader@50000 : Record 50024;
+                   BEGIN
+                     rAuditHeader.GET("Audit No.");
+                     rAuditHeader.TestStatusOpen;
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Audit No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Audit Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr=Question;
+                Editable=FALSE;
+                OnAssistEdit=VAR
+                               rAuditCode@50000 : Record 50023;
+                               fAuditHelp@50001 : Page 50038;
+                             BEGIN
+                               rAuditCode.SETRANGE("Audit Type","Audit Type");
+                               rAuditCode.SETRANGE(Code,"Audit Code");
+                               IF rAuditCode.FINDFIRST THEN BEGIN
+                                 fAuditHelp.SETTABLEVIEW(rAuditCode);
+                                 fAuditHelp.RUNMODAL;
+                               END;
+                             END;
+
+                ImplicitType=Text250 }
+
+    { 50005;2  ;Field     ;
+                DecimalPlaces=0:2;
+                SourceExpr=Rating;
+                Importance=Promoted;
+                Visible=NOT bIsBool;
+                Style=Strong;
+                StyleExpr=TRUE;
+                OnValidate=BEGIN
+                             GenerateProgressBar;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 50015;2  ;Field     ;
+                CaptionML=DEU=Volle Punktzahl;
+                SourceExpr="Full Points";
+                Visible=NOT bIsBool;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 50016;2  ;Field     ;
+                Name=YesNo;
+                CaptionML=[DEU=Ja/Nein;
+                           ENU=Yes/No];
+                SourceExpr="Yes-No";
+                Visible=bIsBool;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Option }
+
+    { 50010;2  ;Field     ;
+                SourceExpr=Comment;
+                ImplicitType=Text250 }
+
+    { 50013;2  ;Field     ;
+                SourceExpr=Indicator;
+                Visible=FALSE;
+                ImplicitType=Text5 }
+
+    { 50011;2  ;Field     ;
+                Lookup=No;
+                CaptionML=[DEU=M”glicher Wert von;
+                           ENU=Min. Value];
+                SourceExpr="Min. Value";
+                Visible=NOT bIsBool;
+                ImplicitType=Decimal }
+
+    { 50012;2  ;Field     ;
+                Lookup=No;
+                CaptionML=[DEU=M”glicher Wert bis;
+                           ENU=Max. Value];
+                SourceExpr="Max. Value";
+                Visible=NOT bIsBool;
+                ImplicitType=Decimal }
+
+    { 50006;2  ;Field     ;
+                CaptionML=[DEU=Prozent;
+                           ENU=Percent];
+                DecimalPlaces=0:2;
+                SourceExpr=Percent;
+                Visible=FALSE;
+                Editable=FALSE;
+                OnValidate=BEGIN
+                             GenerateProgressBar;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 50007;2  ;Field     ;
+                DecimalPlaces=0:2;
+                SourceExpr="Weightning Factor";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 50009;2  ;Field     ;
+                DecimalPlaces=0:2;
+                SourceExpr="Weightning Value";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Relevant to Assessment";
+                Editable=TRUE;
+                ImplicitType=Boolean }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Progress Bar";
+                Editable=FALSE;
+                ImplicitType=BLOB }
+
+    { 50017;2  ;Field     ;
+                SourceExpr="Relevance definable";
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+    VAR
+      dPercent@50000 : Decimal;
+      bIsBool@50001 : Boolean;
+      tBoolCaption@50004 : Text[50];
+
+    LOCAL PROCEDURE GenerateProgressBar@50000();
+    VAR
+      XPosition@50000 : Integer;
+      YPosition@50001 : Integer;
+      Width@50002 : Integer;
+      Height@50003 : Integer;
+      DrawingBitmap@50004 : DotNet "'System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Drawing.Bitmap";
+      DrawingGraphics@50005 : DotNet "'System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Drawing.Graphics";
+      DrawingPen@50006 : DotNet "'System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Drawing.Pen";
+      DrawingSolidBrush@50007 : DotNet "'System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Drawing.SolidBrush";
+      DrawingColor@50008 : DotNet "'System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Drawing.Color";
+      DrawingImageFormat@50009 : DotNet "'System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Drawing.Imaging.ImageFormat";
+      DrawingFont@50010 : DotNet "'System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Drawing.Font";
+      DrawingInStream@50011 : InStream;
+    BEGIN
+      XPosition := 0;
+      YPosition := 0;
+      Width := 200;
+      Height := 20;
+
+      // Create bitmap
+      DrawingBitmap := DrawingBitmap.Bitmap(Width, Height);   // Bitmap size
+      DrawingGraphics := DrawingGraphics.FromImage(DrawingBitmap);
+
+      // Draw a filled rectangle representing the progress (different colors because we can :-))
+      IF Percent <= 30 THEN
+        DrawingSolidBrush := DrawingSolidBrush.SolidBrush(DrawingColor.Red);
+      IF Percent > 30 THEN
+        DrawingSolidBrush := DrawingSolidBrush.SolidBrush(DrawingColor.Orange);
+      IF Percent > 50 THEN
+        DrawingSolidBrush := DrawingSolidBrush.SolidBrush(DrawingColor.Yellow);
+      IF Percent > 70 THEN
+        DrawingSolidBrush := DrawingSolidBrush.SolidBrush(DrawingColor.Green);
+      IF Percent > 90 THEN
+        DrawingSolidBrush := DrawingSolidBrush.SolidBrush(DrawingColor.LightBlue);
+      DrawingGraphics.FillRectangle(DrawingSolidBrush, XPosition, YPosition, (Percent * 2) - 1, Height - 1);
+
+      // Draw a rectangle for the entire bar
+      DrawingPen := DrawingPen.Pen(DrawingColor.Black, 1);
+      DrawingGraphics.DrawRectangle(DrawingPen, XPosition, YPosition, Width - 1, Height - 1);
+
+      // Add Progress as Text
+      DrawingFont := DrawingFont.Font('Arial', 10);
+      DrawingSolidBrush := DrawingSolidBrush.SolidBrush(DrawingColor.Black);
+      DrawingGraphics.DrawString(FORMAT(ROUND(Percent,0.1)) + ' %', DrawingFont, DrawingSolidBrush, 5, 2);
+
+      // Stream the bitmap back for presentation to the user
+      "Progress Bar".CREATEINSTREAM(DrawingInStream);
+      DrawingBitmap.Save(DrawingInStream, DrawingImageFormat.Png);
+    END;
+
+    PROCEDURE SetPagelayout@50001(pIsBool@50000 : Boolean);
+    BEGIN
+      bIsBool := pIsBool;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 ?       ?           DAKO    ?            ?
+    }
+    END.
+  }
+}
+

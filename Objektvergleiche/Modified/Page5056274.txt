@@ -1,0 +1,4016 @@
+OBJECT Page 5056274 Employee Field Lines/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.10.21;
+    Time=15:21:15;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Personalfelderzeilen;
+               ENU=Employee Field Lines];
+    SourceTable=Table5056262;
+    DataCaptionExpr=GtTitle;
+    PageType=List;
+    OnOpenPage=VAR
+                 LbFilterPers@1113500000 : Boolean;
+               BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetup.GET('1');
+                 GrSetup2.GET('1');
+                 GbHistoryEdit := GrSetup."GE/History editable";
+                 GbProtectedArea := FALSE;
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLine.RESET;
+                   GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                   IF GrUserLine.FIND('-') THEN BEGIN
+                     IF NOT GbHistoryEdit THEN BEGIN
+                       GbHistoryEdit := GrUserLine."EM/History editable";
+                     END;
+                     GbProtectedArea := GrUserLine."Access protected area";
+                   END;
+                 END;
+                 IF GcID = 'HIST' THEN BEGIN
+                   IF UPPERCASE(USERID) <> '' THEN BEGIN
+                     GrUserLineTM.RESET;
+                     GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                     IF GrUserLineTM.FIND('-') THEN BEGIN
+                       IF GrUserLineTM.EmplHistory = GrUserLineTM.EmplHistory::blocked THEN BEGIN
+                         ERROR(TgError999);
+                       END;
+                     END;
+                   END;
+                 END;
+
+                 APPR1Visible := FALSE;
+                 APPR2Visible := FALSE;
+                 APPR3Visible := FALSE;
+                 APPR4Visible := FALSE;
+                 APPR5Visible := FALSE;
+                 APPR6Visible := FALSE;
+                 APPR7Visible := FALSE;
+                 APPR8Visible := FALSE;
+                 APPR9Visible := FALSE;
+                 APPR10Visible := FALSE;
+                 APPR11Visible := FALSE;
+                 APPR12Visible := FALSE;
+                 APPR13Visible := FALSE;
+                 APPR14Visible := FALSE;
+                 APPR15Visible := FALSE;
+                 APPR16Visible := FALSE;
+                 APPR17Visible := FALSE;
+                 APPR18Visible := FALSE;
+                 APPR19Visible := FALSE;
+                 APPR20Visible := FALSE;
+                 APPR21Visible := FALSE;
+                 APPR22Visible := FALSE;
+                 APPR23Visible := FALSE;
+                 APPR24Visible := FALSE;
+                 APPR25Visible := FALSE;
+                 APPR26Visible := FALSE;
+                 APPR27Visible := FALSE;
+                 APPR29Visible := FALSE;
+                 APPR30Visible := FALSE;
+                 APPR31Visible := FALSE;
+                 APPR33Visible := FALSE;
+                 APPR34Visible := FALSE;
+                 APPR35Visible := FALSE;
+                 APPR37Visible := FALSE;
+                 APPR38Visible := FALSE;
+                 APPR39Visible := FALSE;
+                 APPR41Visible := FALSE;
+                 APPR42Visible := FALSE;
+                 APPR43Visible := FALSE;
+                 APPR45Visible := FALSE;
+                 APPR46Visible := FALSE;
+                 APPR47Visible := FALSE;
+                 APPR49Visible := FALSE;
+                 APPR50Visible := FALSE;
+                 APPR51Visible := FALSE;
+                 APPR53Visible := FALSE;
+                 APPR54Visible := FALSE;
+                 APPR55Visible := FALSE;
+                 APPR57Visible := FALSE;
+                 APPR58Visible := FALSE;
+                 TREF1Visible := FALSE;
+                 TREF2Visible := FALSE;
+                 TREF3Visible := FALSE;
+                 TREF4Visible := FALSE;
+                 TREF5Visible := FALSE;
+                 TREF6Visible := FALSE;
+                 TREF7Visible := FALSE;
+                 TREF8Visible := FALSE;
+                 TREF9Visible := FALSE;
+                 TREF10Visible := FALSE;
+                 TREF11Visible := FALSE;
+                 TREF12Visible := FALSE;
+                 TREF13Visible := FALSE;
+                 TREF14Visible := FALSE;
+                 TREF15Visible := FALSE;
+                 TREF16Visible := FALSE;
+                 TREF17Visible := FALSE;
+                 TREF18Visible := FALSE;
+                 APPL1Visible := FALSE;
+                 APPL2Visible := FALSE;
+                 APPL3Visible := FALSE;
+                 APPL4Visible := FALSE;
+                 APPL5Visible := FALSE;
+                 APPL6Visible := FALSE;
+                 APPL7Visible := FALSE;
+                 APPL8Visible := FALSE;
+                 APPL9Visible := FALSE;
+                 APPL10Visible := FALSE;
+                 APPL11Visible := FALSE;
+                 APPL12Visible := FALSE;
+                 APPL13Visible := FALSE;
+                 APPL14Visible := FALSE;
+                 APPL15Visible := FALSE;
+                 APPL16Visible := FALSE;
+                 APPL17Visible := FALSE;
+                 APPL18Visible := FALSE;
+                 APPL19Visible := FALSE;
+                 APPL20Visible := FALSE;
+                 APPL21Visible := FALSE;
+                 APPL22Visible := FALSE;
+                 APPL23Visible := FALSE;
+                 APPL24Visible := FALSE;
+                 APPL25Visible := FALSE;
+                 APPL26Visible := FALSE;
+                 APPL27Visible := FALSE;
+                 APPL28Visible := FALSE;
+                 APPL29Visible := FALSE;
+                 APPL30Visible := FALSE;
+                 APPL31Visible := FALSE;
+                 APPL32Visible := FALSE;
+                 APPL33Visible := FALSE;
+                 APPL34Visible := FALSE;
+                 APPL35Visible := FALSE;
+                 APPL36Visible := FALSE;
+                 APPL37Visible := FALSE;
+                 APPL38Visible := FALSE;
+                 APPL39Visible := FALSE;
+                 APPL40Visible := FALSE;
+                 APPL41Visible := FALSE;
+                 APPL42Visible := FALSE;
+                 APPL43Visible := FALSE;
+                 APPL44Visible := FALSE;
+                 APPL45Visible := FALSE;
+                 APPL46Visible := FALSE;
+                 APPL47Visible := FALSE;
+                 APPL48Visible := FALSE;
+                 APPL49Visible := FALSE;
+                 APPL50Visible := FALSE;
+                 TERM1Visible := FALSE;
+                 TERM2Visible := FALSE;
+                 TERM3Visible := FALSE;
+                 TERM4Visible := FALSE;
+                 TERM5Visible := FALSE;
+                 TERM6Visible := FALSE;
+                 TERM7Visible := FALSE;
+                 TERM8Visible := FALSE;
+                 TERM9Visible := FALSE;
+                 TERM10Visible := FALSE;
+                 TERM11Visible := FALSE;
+                 TERM12Visible := FALSE;
+                 TERM13Visible := FALSE;
+                 TERM14Visible := FALSE;
+                 TERM15Visible := FALSE;
+                 TERM16Visible := FALSE;
+                 INDI1Visible := FALSE;
+                 INDI2Visible := FALSE;
+                 INDI3Visible := FALSE;
+                 INDI4Visible := FALSE;
+                 INDI5Visible := FALSE;
+                 INDI6Visible := FALSE;
+                 COMP1Visible := FALSE;
+                 COMP2Visible := FALSE;
+                 COMP3Visible := FALSE;
+                 PLAN1Visible := FALSE;
+                 PLAN2Visible := FALSE;
+                 PLAN3Visible := FALSE;
+                 PLAN4Visible := FALSE;
+                 PLAN5Visible := FALSE;
+                 PLAN6Visible := FALSE;
+                 PLAN7Visible := FALSE;
+                 PLAN8Visible := FALSE;
+                 QUAL1Visible := FALSE;
+                 QUAL2Visible := FALSE;
+                 QUAL3Visible := FALSE;
+                 QUAL4Visible := FALSE;
+                 QUAL5Visible := FALSE;
+                 QUAL6Visible := FALSE;
+                 DEPT1Visible := FALSE;
+                 DEPT2Visible := FALSE;
+                 DEPT3Visible := FALSE;
+                 DEPT4Visible := FALSE;
+                 DEPT5Visible := FALSE;
+                 DEPT6Visible := FALSE;
+                 DEPT7Visible := FALSE;
+                 DEPT8Visible := FALSE;
+                 HIST1Visible := FALSE;
+                 HIST2Visible := FALSE;
+                 HIST3Visible := FALSE;
+                 HIST4Visible := FALSE;
+                 HIST5Visible := FALSE;
+                 HIST6Visible := FALSE;
+                 HIST7Visible := FALSE;
+                 HIST8Visible := FALSE;
+                 HIST9Visible := FALSE;
+                 HIST10Visible := FALSE;
+                 HIST11Visible := FALSE;
+                 HIST12Visible := FALSE;
+                 HIST13Visible := FALSE;
+                 HIST14Visible := FALSE;
+                 HIST15Visible := FALSE;
+                 HIST16Visible := FALSE;
+                 HIST17Visible := FALSE;
+                 HIST18Visible := FALSE;
+                 HIST19Visible := FALSE;
+                 HIST20Visible := FALSE;
+                 HIST21Visible := FALSE;
+                 HIST22Visible := FALSE;
+                 HIST23Visible := FALSE;
+                 HIST24Visible := FALSE;
+                 HIST25Visible := FALSE;
+                 HIST26Visible := FALSE;
+                 HIST27Visible := FALSE;
+                 HIST28Visible := FALSE;
+                 HIST1Editable := FALSE;
+                 HIST2Editable := FALSE;
+                 HIST3Editable := FALSE;
+                 HIST4Editable := FALSE;
+                 HIST5Editable := FALSE;
+                 HIST6Editable := FALSE;
+                 HIST7Editable := FALSE;
+                 HIST8Editable := FALSE;
+                 HIST9Editable := FALSE;
+                 HIST10Editable := FALSE;
+                 HIST11Editable := FALSE;
+                 HIST12Editable := FALSE;
+                 HIST13Editable := FALSE;
+                 HIST14Editable := FALSE;
+                 HIST15Editable := FALSE;
+                 HIST16Editable := FALSE;
+                 HIST17Editable := FALSE;
+                 HIST18Editable := FALSE;
+                 HIST19Editable := FALSE;
+                 HIST20Editable := FALSE;
+                 HIST21Editable := FALSE;
+                 HIST22Editable := FALSE;
+                 HIST23Editable := FALSE;
+                 HIST24Editable := FALSE;
+                 HIST25Editable := FALSE;
+                 HIST26Editable := FALSE;
+                 HIST27Editable := FALSE;
+                 HIST28Editable := FALSE;
+                 IF GbHistoryEdit THEN BEGIN
+                   HIST1Editable := TRUE;
+                   HIST2Editable := TRUE;
+                   HIST3Editable := TRUE;
+                   HIST4Editable := TRUE;
+                   HIST5Editable := TRUE;
+                   HIST6Editable := TRUE;
+                   HIST7Editable := TRUE;
+                   HIST8Editable := TRUE;
+                   HIST9Editable := TRUE;
+                   HIST10Editable := TRUE;
+                   HIST11Editable := TRUE;
+                   HIST12Editable := TRUE;
+                   HIST13Editable := TRUE;
+                   HIST14Editable := TRUE;
+                   HIST15Editable := TRUE;
+                   HIST16Editable := TRUE;
+                   HIST17Editable := TRUE;
+                   HIST18Editable := TRUE;
+                   HIST19Editable := TRUE;
+                   HIST20Editable := TRUE;
+                   HIST21Editable := TRUE;
+                   HIST22Editable := TRUE;
+                   HIST23Editable := TRUE;
+                   HIST24Editable := TRUE;
+                   HIST25Editable := TRUE;
+                   HIST26Editable := TRUE;
+                   HIST27Editable := TRUE;
+                   HIST28Editable := TRUE;
+                 END;
+                 FILESENDVisible := FALSE;
+
+                 LbFilterPers := FALSE;
+                 CASE GcID OF
+                   TgConstAPPR:
+                     BEGIN
+                       APPR1Visible := TRUE;
+                       APPR2Visible := TRUE;
+                       APPR3Visible := TRUE;
+                       APPR4Visible := TRUE;
+                       APPR5Visible := TRUE;
+                       APPR6Visible := TRUE;
+                       APPR7Visible := TRUE;
+                       APPR8Visible := TRUE;
+                       APPR9Visible := TRUE;
+                       APPR10Visible := TRUE;
+                       APPR11Visible := TRUE;
+                       APPR12Visible := TRUE;
+                       APPR13Visible := TRUE;
+                       APPR14Visible := TRUE;
+                       APPR15Visible := TRUE;
+                       APPR16Visible := TRUE;
+                       APPR17Visible := TRUE;
+                       APPR18Visible := TRUE;
+                       APPR19Visible := TRUE;
+                       APPR20Visible := TRUE;
+                       APPR21Visible := TRUE;
+                       APPR22Visible := TRUE;
+                       APPR23Visible := TRUE;
+                       APPR24Visible := TRUE;
+                       APPR25Visible := TRUE;
+                       APPR26Visible := TRUE;
+                       APPR27Visible := TRUE;
+                       APPR29Visible := TRUE;
+                       APPR30Visible := TRUE;
+                       APPR31Visible := TRUE;
+                       APPR33Visible := TRUE;
+                       APPR34Visible := TRUE;
+                       APPR35Visible := TRUE;
+                       APPR37Visible := TRUE;
+                       APPR38Visible := TRUE;
+                       APPR39Visible := TRUE;
+                       APPR41Visible := TRUE;
+                       APPR42Visible := TRUE;
+                       APPR43Visible := TRUE;
+                       APPR45Visible := TRUE;
+                       APPR46Visible := TRUE;
+                       APPR47Visible := TRUE;
+                       APPR49Visible := TRUE;
+                       APPR50Visible := TRUE;
+                       APPR51Visible := TRUE;
+                       APPR53Visible := TRUE;
+                       APPR54Visible := TRUE;
+                       APPR55Visible := TRUE;
+                       APPR57Visible := TRUE;
+                       APPR58Visible := TRUE;
+                       RESET;
+                       IF GcEmplNo <> '' THEN BEGIN
+                         FILTERGROUP(4);
+                         SETRANGE("Employee No.",GcEmplNo);
+                         SETRANGE("Empl. Field No.",GcEmplFieldNo);
+                         SETFILTER("W/Status Appl. Management",GtStatusFilter);
+                         FILTERGROUP(0);
+                         LbFilterPers := TRUE;
+                       END;
+                     END;
+                   TgConstTREF:
+                     BEGIN
+                       TREF1Visible := TRUE;
+                       TREF2Visible := TRUE;
+                       TREF3Visible := TRUE;
+                       TREF4Visible := TRUE;
+                       TREF5Visible := TRUE;
+                       TREF6Visible := TRUE;
+                       TREF7Visible := TRUE;
+                       TREF8Visible := TRUE;
+                       TREF9Visible := TRUE;
+                       TREF10Visible := TRUE;
+                       TREF11Visible := TRUE;
+                       TREF12Visible := TRUE;
+                       TREF13Visible := TRUE;
+                       TREF14Visible := TRUE;
+                       TREF15Visible := TRUE;
+                       TREF16Visible := TRUE;
+                       TREF17Visible := TRUE;
+                       TREF18Visible := TRUE;
+                       RESET;
+                       FILESENDVisible := TRUE;
+                       FILTERGROUP(4);
+                       SETRANGE("Empl. Field No.",TgConstTERMINALS);
+                       FILTERGROUP(0);
+                     END;
+                   TgConstAPPL:
+                     BEGIN
+                       APPL1Visible := TRUE;
+                       APPL2Visible := TRUE;
+                       APPL3Visible := TRUE;
+                       APPL4Visible := TRUE;
+                       APPL5Visible := TRUE;
+                       APPL6Visible := TRUE;
+                       APPL7Visible := TRUE;
+                       APPL8Visible := TRUE;
+                       APPL9Visible := TRUE;
+                       APPL10Visible := TRUE;
+                       APPL11Visible := TRUE;
+                       APPL12Visible := TRUE;
+                       APPL13Visible := TRUE;
+                       APPL14Visible := TRUE;
+                       APPL15Visible := TRUE;
+                       APPL16Visible := TRUE;
+                       APPL17Visible := TRUE;
+                       APPL18Visible := TRUE;
+                       APPL19Visible := TRUE;
+                       APPL20Visible := TRUE;
+                       APPL21Visible := TRUE;
+                       APPL22Visible := TRUE;
+                       APPL23Visible := TRUE;
+                       APPL24Visible := TRUE;
+                       APPL25Visible := TRUE;
+                       APPL26Visible := TRUE;
+                       APPL27Visible := TRUE;
+                       APPL28Visible := TRUE;
+                       APPL29Visible := TRUE;
+                       APPL30Visible := TRUE;
+                       APPL31Visible := TRUE;
+                       APPL32Visible := TRUE;
+                       APPL33Visible := TRUE;
+                       APPL34Visible := TRUE;
+                       APPL35Visible := TRUE;
+                       APPL36Visible := TRUE;
+                       APPL37Visible := TRUE;
+                       APPL38Visible := TRUE;
+                       APPL39Visible := TRUE;
+                       APPL40Visible := TRUE;
+                       APPL41Visible := TRUE;
+                       APPL42Visible := TRUE;
+                       APPL43Visible := TRUE;
+                       APPL44Visible := TRUE;
+                       APPL45Visible := TRUE;
+                       APPL46Visible := TRUE;
+                       APPL47Visible := TRUE;
+                       APPL48Visible := TRUE;
+                       APPL49Visible := TRUE;
+                       APPL50Visible := TRUE;
+                       RESET;
+                       FILTERGROUP(4);
+                       SETRANGE("Employee No.",GcEmplNo);
+                       SETRANGE("Empl. Field No.",TgConstWORKFLOW);
+                       FILTERGROUP(0);
+                       LbFilterPers := TRUE;
+                     END;
+                   TgConstTERM:
+                     BEGIN
+                       TERM1Visible := TRUE;
+                       TERM2Visible := TRUE;
+                       TERM3Visible := TRUE;
+                       TERM4Visible := TRUE;
+                       TERM5Visible := TRUE;
+                       TERM6Visible := TRUE;
+                       TERM7Visible := TRUE;
+                       TERM8Visible := TRUE;
+                       TERM9Visible := TRUE;
+                       TERM10Visible := TRUE;
+                       TERM11Visible := TRUE;
+                       TERM12Visible := TRUE;
+                       TERM13Visible := TRUE;
+                       TERM14Visible := TRUE;
+                       TERM15Visible := TRUE;
+                       TERM16Visible := TRUE;
+                       FILESENDVisible := TRUE;
+                       RESET;
+                       FILTERGROUP(4);
+                       SETRANGE("Employee No.",GcEmplNo);
+                       SETRANGE("Empl. Field No.",TgConstTERMINALS);
+                       FILTERGROUP(0);
+                       LbFilterPers := TRUE;
+                     END;
+                   TgConstCOMP:
+                     BEGIN
+                       COMP1Visible := TRUE;
+                       COMP2Visible := TRUE;
+                       COMP3Visible := TRUE;
+                       RESET;
+                       FILTERGROUP(4);
+                       SETRANGE("Employee No.",GcEmplNo);
+                       SETRANGE("Empl. Field No.",TgConstCOMPANY);
+                       FILTERGROUP(0);
+                       LbFilterPers := TRUE;
+                     END;
+                   TgConstPLAN:
+                     BEGIN
+                       PLAN1Visible := TRUE;
+                       PLAN2Visible := TRUE;
+                       PLAN3Visible := TRUE;
+                       PLAN4Visible := TRUE;
+                       PLAN5Visible := TRUE;
+                       PLAN6Visible := TRUE;
+                       PLAN7Visible := TRUE;
+                       PLAN8Visible := TRUE;
+                       RESET;
+                       FILTERGROUP(4);
+                       SETRANGE("Empl. Field No.",TgConstPLAN);
+                       IF (GdDefFrDate <> 0D) AND (GdDefToDate <> 0D) THEN BEGIN
+                         SETRANGE("From Date",010101D,GdDefToDate);
+                         SETRANGE("To Date",GdDefFrDate,31122099D);
+                       END;
+                       FILTERGROUP(0);
+                     END;
+                   TgConstQUAL:
+                     BEGIN
+                       QUAL1Visible := TRUE;
+                       QUAL2Visible := TRUE;
+                       QUAL3Visible := TRUE;
+                       QUAL4Visible := TRUE;
+                       QUAL5Visible := TRUE;
+                       QUAL6Visible := TRUE;
+                       RESET;
+                       FILTERGROUP(4);
+                       SETRANGE("Employee No.",GcEmplNo);
+                       SETRANGE("Empl. Field No.",TgConstQUALIFY);
+                       FILTERGROUP(0);
+                       LbFilterPers := TRUE;
+                     END;
+                   TgConstDEPT:
+                     BEGIN
+                       DEPT1Visible := TRUE;
+                       DEPT2Visible := TRUE;
+                       DEPT3Visible := TRUE;
+                       DEPT4Visible := TRUE;
+                       DEPT5Visible := TRUE;
+                       DEPT6Visible := TRUE;
+                       DEPT7Visible := TRUE;
+                       DEPT8Visible := TRUE;
+                       RESET;
+                       FILTERGROUP(4);
+                       SETRANGE("Employee No.",GcEmplNo);
+                       SETRANGE("Empl. Field No.",TgConstDEPARTMENT);
+                       FILTERGROUP(0);
+                       LbFilterPers := TRUE;
+                     END;
+                   'HIST':
+                     BEGIN
+                       HIST1Visible := TRUE;
+                       HIST2Visible := TRUE;
+                       HIST3Visible := TRUE;
+                       HIST4Visible := TRUE;
+                       HIST5Visible := TRUE;
+                       HIST6Visible := TRUE;
+                       HIST7Visible := TRUE;
+                       HIST8Visible := TRUE;
+                       HIST9Visible := TRUE;
+                       HIST10Visible := TRUE;
+                       HIST11Visible := TRUE;
+                       HIST12Visible := TRUE;
+                       HIST13Visible := TRUE;
+                       HIST14Visible := TRUE;
+                       HIST15Visible := TRUE;
+                       HIST16Visible := TRUE;
+                       HIST17Visible := TRUE;
+                       HIST18Visible := TRUE;
+                       HIST19Visible := TRUE;
+                       HIST20Visible := TRUE;
+                       HIST21Visible := TRUE;
+                       HIST22Visible := TRUE;
+                       HIST23Visible := TRUE;
+                       HIST24Visible := TRUE;
+                       HIST25Visible := TRUE;
+                       HIST26Visible := TRUE;
+                       HIST27Visible := TRUE;
+                       HIST28Visible := TRUE;
+                       RESET;
+                       FILTERGROUP(4);
+                       SETRANGE("Employee No.",GcEmplNo);
+                       SETRANGE("Empl. Field No.",TgConstHISTORY);
+                       FILTERGROUP(0);
+                       LbFilterPers := TRUE;
+                     END;
+                   ELSE
+                     BEGIN
+                       INDI1Visible := TRUE;
+                       INDI2Visible := TRUE;
+                       INDI3Visible := TRUE;
+                       INDI4Visible := TRUE;
+                       INDI5Visible := TRUE;
+                       INDI6Visible := TRUE;
+                     END;
+                 END;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       GtEmplFieldDescr := '';
+                       IF GrEmplField.GET(Rec."Empl. Field No.",10) THEN BEGIN
+                         GtEmplFieldDescr := GrEmplField."Description 2";
+                       END;
+                     END;
+
+    OnInsertRecord=BEGIN
+                     IF (GcID = TgConstPLAN) THEN BEGIN
+                       GrEmplFieldLine.RESET;
+                       GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Employee No.",Rec."Employee No.");
+                       GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Empl. Field No.",TgConstPLAN);
+                       IF GrEmplFieldLine.FIND('-') THEN BEGIN
+                         REPEAT
+                           IF (GrEmplFieldLine."Line No." <> Rec."Line No.") THEN BEGIN
+                             IF NOT (((GrEmplFieldLine."From Date" < Rec."From Date") AND (GrEmplFieldLine."To Date" < Rec."From Date")) OR
+                                 ((GrEmplFieldLine."From Date" > Rec."To Date") AND (GrEmplFieldLine."To Date" > Rec."To Date"))) THEN BEGIN
+                               GrEmplFieldLine.CALCFIELDS(GrEmplFieldLine.Name);
+                               ERROR(TgError008,GrEmplFieldLine.Name,GrEmplFieldLine."From Date",GrEmplFieldLine."To Date",GrEmplFieldLine."To Org-Form",GrEmplFieldLine."To Org-Value");
+                             END;
+                           END;
+                         UNTIL GrEmplFieldLine.NEXT = 0;
+                       END;
+                     END;
+                   END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+
+                     IF (GcID = TgConstPLAN) THEN BEGIN
+                       GrEmplFieldLine.RESET;
+                       GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Employee No.",Rec."Employee No.");
+                       GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Empl. Field No.",TgConstPLAN);
+                       IF GrEmplFieldLine.FIND('-') THEN BEGIN
+                         REPEAT
+                           IF (GrEmplFieldLine."Line No." <> Rec."Line No.") THEN BEGIN
+                             IF NOT (((GrEmplFieldLine."From Date" < Rec."From Date") AND (GrEmplFieldLine."To Date" < Rec."From Date")) OR
+                                 ((GrEmplFieldLine."From Date" > Rec."To Date") AND (GrEmplFieldLine."To Date" > Rec."To Date"))) THEN BEGIN
+                               GrEmplFieldLine.CALCFIELDS(GrEmplFieldLine.Name);
+                               ERROR(TgError008,GrEmplFieldLine.Name,GrEmplFieldLine."From Date",GrEmplFieldLine."To Date",GrEmplFieldLine."To Org-Form",GrEmplFieldLine."To Org-Value");
+                             END;
+                           END;
+                         UNTIL GrEmplFieldLine.NEXT = 0;
+                       END;
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+
+                     IF (GcID = 'HIST') AND NOT GbHistoryEdit THEN BEGIN
+                       EXIT(FALSE);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000001;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 93      ;1   ;Action    ;
+                      Name=FILESEND;
+                      CaptionML=[DEU=&Personaldaten senden;
+                                 ENU=Transfer Employee Data];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=FILESENDVisible;
+                      Enabled=GbPermissionEnabled;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF CONFIRM(TgText001,FALSE) THEN BEGIN
+                                   GuTermServices.TerminalServicesFilesend;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000002;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 65  ;2   ;Field     ;
+                Name=APPR1;
+                CaptionML=[DEU=Status;
+                           ENU=Status];
+                ApplicationArea=#All;
+                SourceExpr="W/Status Appl. Management";
+                Visible=APPR1Visible;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 12  ;2   ;Field     ;
+                Name=APPR2;
+                CaptionML=[DEU=PersNr;
+                           ENU=Empl.No.];
+                ApplicationArea=#All;
+                SourceExpr="W/Employee No.";
+                Visible=APPR2Visible;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 18  ;2   ;Field     ;
+                Name=APPR3;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ApplicationArea=#All;
+                SourceExpr="W/Name";
+                Visible=APPR3Visible;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 14  ;2   ;Field     ;
+                Name=APPR4;
+                CaptionML=[DEU=Von Datum;
+                           ENU=From Date];
+                ApplicationArea=#All;
+                SourceExpr="W/From Date";
+                Visible=APPR4Visible;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 16  ;2   ;Field     ;
+                Name=APPR5;
+                CaptionML=[DEU=Bis Datum;
+                           ENU=To Date];
+                ApplicationArea=#All;
+                SourceExpr="W/To Date";
+                Visible=APPR5Visible;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 23  ;2   ;Field     ;
+                Name=APPR6;
+                CaptionML=[DEU=1.HÑlfte;
+                           ENU=1.Half];
+                ApplicationArea=#All;
+                SourceExpr="W/Time Acc. No. - Miss. Day 1";
+                Visible=APPR6Visible;
+                Editable=FALSE;
+                OnValidate=BEGIN
+                             CALCFIELDS("W/Time Acc. Des. - Miss. Day 1");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 25  ;2   ;Field     ;
+                Name=APPR7;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr="W/Time Acc. Des. - Miss. Day 1";
+                Visible=APPR7Visible;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 27  ;2   ;Field     ;
+                Name=APPR8;
+                CaptionML=[DEU=2.HÑlfte;
+                           ENU=2.Half];
+                ApplicationArea=#All;
+                SourceExpr="W/Time Acc. No. - Miss. Day 2";
+                Visible=APPR8Visible;
+                Editable=FALSE;
+                OnValidate=BEGIN
+                             CALCFIELDS("W/Time Acc. Des. - Miss. Day 2");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 29  ;2   ;Field     ;
+                Name=APPR9;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr="W/Time Acc. Des. - Miss. Day 2";
+                Visible=APPR9Visible;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 4   ;2   ;Field     ;
+                Name=APPR10;
+                CaptionML=[DEU=Bemerkung;
+                           ENU=Comment];
+                ApplicationArea=#All;
+                SourceExpr="W/Comment";
+                Visible=APPR10Visible;
+                Editable=FALSE;
+                ImplicitType=Text80 }
+
+    { 31  ;2   ;Field     ;
+                Name=APPR11;
+                CaptionML=[DEU=Vert. 1;
+                           ENU=Stand-In1];
+                ApplicationArea=#All;
+                SourceExpr="W/Stand-In No. 1";
+                Visible=APPR11Visible;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 33  ;2   ;Field     ;
+                Name=APPR12;
+                CaptionML=[DEU=Vertretername 1;
+                           ENU=Stand-In Name 1];
+                ApplicationArea=#All;
+                SourceExpr="W/Stand-In Name 1";
+                Visible=APPR12Visible;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 35  ;2   ;Field     ;
+                Name=APPR13;
+                CaptionML=[DEU=Ja;
+                           ENU=Yes];
+                ApplicationArea=#All;
+                SourceExpr="W/Stand-In Confirmation y 1";
+                Visible=APPR13Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 37  ;2   ;Field     ;
+                Name=APPR14;
+                CaptionML=[DEU=Nein;
+                           ENU=No];
+                ApplicationArea=#All;
+                SourceExpr="W/Stand-In Confirmation n 1";
+                Visible=APPR14Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 41  ;2   ;Field     ;
+                Name=APPR15;
+                CaptionML=[DEU=Vert. 2;
+                           ENU=Stand-In2];
+                ApplicationArea=#All;
+                SourceExpr="W/Stand-In No. 2";
+                Visible=APPR15Visible;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 43  ;2   ;Field     ;
+                Name=APPR16;
+                CaptionML=[DEU=Vertretername 2;
+                           ENU=Stand-In Name 2];
+                ApplicationArea=#All;
+                SourceExpr="W/Stand-In Name 2";
+                Visible=APPR16Visible;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 45  ;2   ;Field     ;
+                Name=APPR17;
+                CaptionML=[DEU=Ja;
+                           ENU=Yes];
+                ApplicationArea=#All;
+                SourceExpr="W/Stand-In Confirmation y 2";
+                Visible=APPR17Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 47  ;2   ;Field     ;
+                Name=APPR18;
+                CaptionML=[DEU=Nein;
+                           ENU=No];
+                ApplicationArea=#All;
+                SourceExpr="W/Stand-In Confirmation n 2";
+                Visible=APPR18Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 49  ;2   ;Field     ;
+                Name=APPR19;
+                CaptionML=[DEU=Vorg. 1;
+                           ENU=Super.1];
+                ApplicationArea=#All;
+                SourceExpr="W/Superior No. 1";
+                Visible=APPR19Visible;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 51  ;2   ;Field     ;
+                Name=APPR20;
+                CaptionML=[DEU=Vorgesetztenname 1;
+                           ENU=Superior Name 1];
+                ApplicationArea=#All;
+                SourceExpr="W/Superior Name 1";
+                Visible=APPR20Visible;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 53  ;2   ;Field     ;
+                Name=APPR21;
+                CaptionML=[DEU=Ja;
+                           ENU=Yes];
+                ApplicationArea=#All;
+                SourceExpr="W/Superior Confirmation y 1";
+                Visible=APPR21Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 55  ;2   ;Field     ;
+                Name=APPR22;
+                CaptionML=[DEU=Nein;
+                           ENU=No];
+                ApplicationArea=#All;
+                SourceExpr="W/Superior Confirmation n 1";
+                Visible=APPR22Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 57  ;2   ;Field     ;
+                Name=APPR23;
+                CaptionML=[DEU=Vorg. 2;
+                           ENU=Super.2];
+                ApplicationArea=#All;
+                SourceExpr="W/Superior No. 2";
+                Visible=APPR23Visible;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 59  ;2   ;Field     ;
+                Name=APPR24;
+                CaptionML=[DEU=Vorgesetztenname 2;
+                           ENU=Superior Name 2];
+                ApplicationArea=#All;
+                SourceExpr="W/Superior Name 2";
+                Visible=APPR24Visible;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 61  ;2   ;Field     ;
+                Name=APPR25;
+                CaptionML=[DEU=Ja;
+                           ENU=Yes];
+                ApplicationArea=#All;
+                SourceExpr="W/Superior Confirmation y 2";
+                Visible=APPR25Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 63  ;2   ;Field     ;
+                Name=APPR26;
+                CaptionML=[DEU=Nein;
+                           ENU=No];
+                ApplicationArea=#All;
+                SourceExpr="W/Superior Confirmation n 2";
+                Visible=APPR26Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 230 ;2   ;Field     ;
+                Name=APPR27;
+                CaptionML=[DEU=Vert. 3;
+                           ENU=Stand-In3];
+                ApplicationArea=#All;
+                SourceExpr="W/Stand-In No. 3";
+                Visible=APPR27Visible;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 234 ;2   ;Field     ;
+                Name=APPR29;
+                CaptionML=[DEU=Ja;
+                           ENU=Yes];
+                ApplicationArea=#All;
+                SourceExpr="W/Stand-In Confirmation y 3";
+                Visible=APPR29Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 236 ;2   ;Field     ;
+                Name=APPR30;
+                CaptionML=[DEU=Nein;
+                           ENU=No];
+                ApplicationArea=#All;
+                SourceExpr="W/Stand-In Confirmation n 3";
+                Visible=APPR30Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 238 ;2   ;Field     ;
+                Name=APPR31;
+                CaptionML=[DEU=Vert. 4;
+                           ENU=Stand-In4];
+                ApplicationArea=#All;
+                SourceExpr="W/Stand-In No. 4";
+                Visible=APPR31Visible;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 242 ;2   ;Field     ;
+                Name=APPR33;
+                CaptionML=[DEU=Ja;
+                           ENU=Yes];
+                ApplicationArea=#All;
+                SourceExpr="W/Stand-In Confirmation y 4";
+                Visible=APPR33Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 244 ;2   ;Field     ;
+                Name=APPR34;
+                CaptionML=[DEU=Nein;
+                           ENU=No];
+                ApplicationArea=#All;
+                SourceExpr="W/Stand-In Confirmation n 4";
+                Visible=APPR34Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 246 ;2   ;Field     ;
+                Name=APPR35;
+                CaptionML=[DEU=Vert. 5 (Storno);
+                           ENU=Stand-In5 (Cancel)];
+                ApplicationArea=#All;
+                SourceExpr="W/Stand-In No. 5";
+                Visible=APPR35Visible;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 250 ;2   ;Field     ;
+                Name=APPR37;
+                CaptionML=[DEU=Ja;
+                           ENU=Yes];
+                ApplicationArea=#All;
+                SourceExpr="W/Stand-In Confirmation y 5";
+                Visible=APPR37Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 252 ;2   ;Field     ;
+                Name=APPR38;
+                CaptionML=[DEU=Nein;
+                           ENU=No];
+                ApplicationArea=#All;
+                SourceExpr="W/Stand-In Confirmation n 5";
+                Visible=APPR38Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 254 ;2   ;Field     ;
+                Name=APPR39;
+                CaptionML=[DEU=Vert. 6 (Storno);
+                           ENU=Stand-In6 (Cancel)];
+                ApplicationArea=#All;
+                SourceExpr="W/Stand-In No. 6";
+                Visible=APPR39Visible;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 258 ;2   ;Field     ;
+                Name=APPR41;
+                CaptionML=[DEU=Ja;
+                           ENU=Yes];
+                ApplicationArea=#All;
+                SourceExpr="W/Stand-In Confirmation y 6";
+                Visible=APPR41Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 260 ;2   ;Field     ;
+                Name=APPR42;
+                CaptionML=[DEU=Nein;
+                           ENU=No];
+                ApplicationArea=#All;
+                SourceExpr="W/Stand-In Confirmation n 6";
+                Visible=APPR42Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 294 ;2   ;Field     ;
+                Name=APPR43;
+                CaptionML=[DEU=Vorg. 3;
+                           ENU=Super.3];
+                ApplicationArea=#All;
+                SourceExpr="W/Superior No. 3";
+                Visible=APPR43Visible;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 298 ;2   ;Field     ;
+                Name=APPR45;
+                CaptionML=[DEU=Ja;
+                           ENU=Yes];
+                ApplicationArea=#All;
+                SourceExpr="W/Superior Confirmation y 3";
+                Visible=APPR45Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 300 ;2   ;Field     ;
+                Name=APPR46;
+                CaptionML=[DEU=Nein;
+                           ENU=No];
+                ApplicationArea=#All;
+                SourceExpr="W/Superior Confirmation n 3";
+                Visible=APPR46Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 302 ;2   ;Field     ;
+                Name=APPR47;
+                CaptionML=[DEU=Vorg. 4;
+                           ENU=Super.4];
+                ApplicationArea=#All;
+                SourceExpr="W/Superior No. 4";
+                Visible=APPR47Visible;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 306 ;2   ;Field     ;
+                Name=APPR49;
+                CaptionML=[DEU=Ja;
+                           ENU=Yes];
+                ApplicationArea=#All;
+                SourceExpr="W/Superior Confirmation y 4";
+                Visible=APPR49Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 308 ;2   ;Field     ;
+                Name=APPR50;
+                CaptionML=[DEU=Nein;
+                           ENU=No];
+                ApplicationArea=#All;
+                SourceExpr="W/Superior Confirmation n 4";
+                Visible=APPR50Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 310 ;2   ;Field     ;
+                Name=APPR51;
+                CaptionML=[DEU=Vorg. 5 (Storno);
+                           ENU=Super.5 (Cancel)];
+                ApplicationArea=#All;
+                SourceExpr="W/Superior No. 5";
+                Visible=APPR51Visible;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 314 ;2   ;Field     ;
+                Name=APPR53;
+                CaptionML=[DEU=Ja;
+                           ENU=Yes];
+                ApplicationArea=#All;
+                SourceExpr="W/Superior Confirmation y 5";
+                Visible=APPR53Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 316 ;2   ;Field     ;
+                Name=APPR54;
+                CaptionML=[DEU=Nein;
+                           ENU=No];
+                ApplicationArea=#All;
+                SourceExpr="W/Superior Confirmation n 5";
+                Visible=APPR54Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 318 ;2   ;Field     ;
+                Name=APPR55;
+                CaptionML=[DEU=Vorg. 6 (Storno);
+                           ENU=Super.6 (Cancel)];
+                ApplicationArea=#All;
+                SourceExpr="W/Superior No. 6";
+                Visible=APPR55Visible;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 322 ;2   ;Field     ;
+                Name=APPR57;
+                CaptionML=[DEU=Ja;
+                           ENU=Yes];
+                ApplicationArea=#All;
+                SourceExpr="W/Superior Confirmation y 6";
+                Visible=APPR57Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 324 ;2   ;Field     ;
+                Name=APPR58;
+                CaptionML=[DEU=Nein;
+                           ENU=No];
+                ApplicationArea=#All;
+                SourceExpr="W/Superior Confirmation n 6";
+                Visible=APPR58Visible;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 10  ;2   ;Field     ;
+                Name=TREF1;
+                CaptionML=[DEU=Personalnr.;
+                           ENU=Employee No.];
+                ApplicationArea=#All;
+                SourceExpr="Employee No.";
+                Visible=TREF1Visible;
+                OnValidate=BEGIN
+                             IF GrEmployee1.GET("Employee No.") THEN BEGIN
+                               IF (UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee1,TRUE) = FALSE) THEN BEGIN
+                                 "Employee No." := '';
+                               END;
+                               IF GrEmployee1."All Modules Inactive" THEN BEGIN
+                                 "Employee No." := '';
+                                 ERROR(TgError001);
+                               END;
+                             END;
+                             CALCFIELDS(Name);
+                           END;
+
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 "Employee No." := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               "Employee No." := LcEmplNo;
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 20  ;2   ;Field     ;
+                Name=TREF2;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                Visible=TREF2Visible;
+                ImplicitType=Text50 }
+
+    { 39  ;2   ;Field     ;
+                Name=TREF3;
+                CaptionML=[DEU=P-Feldnr.;
+                           ENU=Empl. Field No.];
+                ApplicationArea=#All;
+                SourceExpr="Empl. Field No.";
+                Visible=TREF3Visible;
+                ImplicitType=Code20 }
+
+    { 67  ;2   ;Field     ;
+                Name=TREF4;
+                CaptionML=[DEU=Terminalnr.;
+                           ENU=Terminal No.];
+                ApplicationArea=#All;
+                SourceExpr="Terminal No.";
+                Visible=TREF4Visible;
+                OnValidate=BEGIN
+                             IF GrTerminal.GET("Terminal No.",8) THEN BEGIN
+                               IF GrTerminal."Access protected area" THEN BEGIN
+                                 IF NOT GbProtectedArea THEN BEGIN
+                                   MESSAGE(TgError007);
+                                   "Terminal No." := '';
+                                 END;
+                               END;
+                             END;
+                             CALCFIELDS("Terminal Description");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 69  ;2   ;Field     ;
+                Name=TREF5;
+                CaptionML=[DEU=Terminalbeschr.;
+                           ENU=Terminal Description];
+                ApplicationArea=#All;
+                SourceExpr="Terminal Description";
+                Visible=TREF5Visible;
+                ImplicitType=Text10 }
+
+    { 71  ;2   ;Field     ;
+                Name=TREF6;
+                CaptionML=[DEU=Zeitprofilnr.;
+                           ENU=Time Profile No.];
+                ApplicationArea=#All;
+                SourceExpr="Time Profile No.";
+                Visible=TREF6Visible;
+                ImplicitType=Text2 }
+
+    { 296 ;2   ;Field     ;
+                Name=TREF18;
+                CaptionML=[DEU=Zeitprofil aus Tagesobjekt;
+                           ENU=Time Profile No. Day Object];
+                ApplicationArea=#All;
+                SourceExpr="Time Profile No. Day Object";
+                Visible=TREF18Visible;
+                ImplicitType=Code10 }
+
+    { 73  ;2   ;Field     ;
+                Name=TREF7;
+                CaptionML=[DEU=Lîschstatus;
+                           ENU=Deletion Status];
+                ApplicationArea=#All;
+                SourceExpr="Terminal Deletion Status";
+                Visible=TREF7Visible;
+                ImplicitType=Boolean }
+
+    { 75  ;2   ;Field     ;
+                Name=TREF8;
+                CaptionML=[DEU=Version;
+                           ENU=Version];
+                ApplicationArea=#All;
+                SourceExpr=Version;
+                Visible=TREF8Visible;
+                ImplicitType=Text1 }
+
+    { 77  ;2   ;Field     ;
+                Name=TREF9;
+                CaptionML=[DEU=Dienstgang berechtigt;
+                           ENU=Permission for Errands];
+                ApplicationArea=#All;
+                SourceExpr="Permission for Errands";
+                Visible=TREF9Visible;
+                ImplicitType=Boolean }
+
+    { 79  ;2   ;Field     ;
+                Name=TREF10;
+                CaptionML=[DEU=Korrektur berechtigt;
+                           ENU=Permission for Corrections];
+                ApplicationArea=#All;
+                SourceExpr="Permission for Corrections";
+                Visible=TREF10Visible;
+                ImplicitType=Boolean }
+
+    { 81  ;2   ;Field     ;
+                Name=TREF11;
+                CaptionML=[DEU=Stammsatz sperren;
+                           ENU=Lock File Record];
+                ApplicationArea=#All;
+                SourceExpr="Lock File Record";
+                Visible=TREF11Visible;
+                ImplicitType=Boolean }
+
+    { 83  ;2   ;Field     ;
+                Name=TREF12;
+                CaptionML=[DEU=PrÅfung 1. Buchung nicht;
+                           ENU=Do not check 1st clocking];
+                ApplicationArea=#All;
+                SourceExpr="Do not check 1st clocking";
+                Visible=TREF12Visible;
+                ImplicitType=Boolean }
+
+    { 85  ;2   ;Field     ;
+                Name=TREF13;
+                CaptionML=[DEU=PrÅfung Buchung generell nicht;
+                           ENU=No clocking check];
+                ApplicationArea=#All;
+                SourceExpr="No clocking check";
+                Visible=TREF13Visible;
+                ImplicitType=Boolean }
+
+    { 89  ;2   ;Field     ;
+                Name=TREF14;
+                CaptionML=[DEU=Pin-Code;
+                           ENU=Pin Code];
+                ApplicationArea=#All;
+                SourceExpr="Pin Code";
+                Visible=TREF14Visible;
+                ImplicitType=Text4 }
+
+    { 170 ;2   ;Field     ;
+                Name=TREF16;
+                CaptionML=[DEU=Fingerprint und 2. Leser;
+                           ENU=Fingerprint and 2. Reader];
+                ApplicationArea=#All;
+                SourceExpr="Fingerprint and 2. Reader";
+                Visible=TREF16Visible;
+                ImplicitType=Boolean }
+
+    { 240 ;2   ;Field     ;
+                Name=TREF17;
+                CaptionML=[DEU=Finger ID;
+                           ENU=Finger ID];
+                ApplicationArea=#All;
+                SourceExpr="Fingerprint ID No.";
+                Visible=TREF17Visible;
+                ImplicitType=Boolean }
+
+    { 91  ;2   ;Field     ;
+                Name=TREF15;
+                CaptionML=[DEU=Mailbox-Text;
+                           ENU=Mailbox Text];
+                ApplicationArea=#All;
+                SourceExpr="Mailbox Text";
+                Visible=TREF15Visible;
+                ImplicitType=Text1 }
+
+    { 6   ;2   ;Field     ;
+                Name=APPL1;
+                CaptionML=[DEU=P-Feldnr.;
+                           ENU=Empl. Field No.];
+                ApplicationArea=#All;
+                SourceExpr="Empl. Field No.";
+                Visible=APPL1Visible;
+                ImplicitType=Code20 }
+
+    { 174 ;2   ;Field     ;
+                Name=APPL18;
+                CaptionML=[DEU=Workflow-Steuerung;
+                           ENU=Workflow-Control];
+                ApplicationArea=#All;
+                SourceExpr="Workflow-Control";
+                Visible=APPL18Visible;
+                OnValidate=BEGIN
+                             IF "Workflow-Control" = "Workflow-Control"::"Time Corrections (only Superiors)" THEN BEGIN
+                               IF ("Stand-In No. 1" <> '') OR ("Stand-In No. 2" <> '') THEN BEGIN
+                                 "Stand-In No. 1" := '';
+                                 "Stand-In No. 2" := '';
+                                 MESSAGE(TgError006);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Option }
+
+    { 8   ;2   ;Field     ;
+                Name=APPL2;
+                CaptionML=[DEU=Vert. 1;
+                           ENU=Stand-In1];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In No. 1";
+                Visible=APPL2Visible;
+                OnValidate=BEGIN
+                             IF GrEmployee1.GET("Stand-In No. 1") THEN BEGIN
+                               IF (UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee1,TRUE) = FALSE) THEN BEGIN
+                                 "Stand-In No. 1" := '';
+                               END;
+                               IF GrEmployee1."All Modules Inactive" THEN BEGIN
+                                 "Stand-In No. 1" := '';
+                                 ERROR(TgError001);
+                               END;
+                             END;
+                             IF "Stand-In No. 1" <> '' THEN BEGIN
+                               IF ("Stand-In No. 1" = "Superior No. 1") OR ("Stand-In No. 1" = "Superior No. 2") OR
+                                  ("Stand-In No. 1" = "Superior No. 3") OR ("Stand-In No. 1" = "Superior No. 4") OR
+                                  ("Stand-In No. 1" = "Superior No. 5") OR ("Stand-In No. 1" = "Superior No. 6") THEN BEGIN
+                                 "Stand-In No. 1" := '';
+                                 ERROR(TgError003);
+                               END;
+                               IF ("Stand-In No. 1" = "Stand-In No. 2") OR ("Stand-In No. 1" = "Stand-In No. 3") OR
+                                  ("Stand-In No. 1" = "Stand-In No. 4") OR ("Stand-In No. 1" = "Stand-In No. 5") OR
+                                  ("Stand-In No. 1" = "Stand-In No. 6") THEN BEGIN
+                                 "Stand-In No. 1" := '';
+                                 ERROR(TgError005);
+                               END;
+                             END;
+                             CALCFIELDS("Stand-In Name 1");
+                           END;
+
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 "Stand-In No. 1" := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               "Stand-In No. 1" := LcEmplNo;
+                             END;
+                           END;
+                           CALCFIELDS("Stand-In Name 1");
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 87  ;2   ;Field     ;
+                Name=APPL3;
+                CaptionML=[DEU=Vertretername 1;
+                           ENU=Stand-In Name 1];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In Name 1";
+                Visible=APPL3Visible;
+                ImplicitType=Text50 }
+
+    { 94  ;2   ;Field     ;
+                Name=APPL4;
+                CaptionML=[DEU=Muss;
+                           ENU=Mandat.];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In No. 1 mandatory";
+                Visible=APPL4Visible;
+                ImplicitType=Boolean }
+
+    { 96  ;2   ;Field     ;
+                Name=APPL5;
+                CaptionML=[DEU=Kann;
+                           ENU=Option.];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In No. 1 optional";
+                Visible=APPL5Visible;
+                ImplicitType=Boolean }
+
+    { 98  ;2   ;Field     ;
+                Name=APPL6;
+                CaptionML=[DEU=Vert. 2;
+                           ENU=Stand-In2];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In No. 2";
+                Visible=APPL6Visible;
+                OnValidate=BEGIN
+                             IF GrEmployee1.GET("Stand-In No. 2") THEN BEGIN
+                               IF (UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee1,TRUE) = FALSE) THEN BEGIN
+                                 "Stand-In No. 2" := '';
+                               END;
+                               IF GrEmployee1."All Modules Inactive" THEN BEGIN
+                                 "Stand-In No. 2" := '';
+                                 ERROR(TgError001);
+                               END;
+                             END;
+                             IF "Stand-In No. 2" <> '' THEN BEGIN
+                               IF ("Stand-In No. 2" = "Superior No. 1") OR ("Stand-In No. 2" = "Superior No. 2") OR
+                                  ("Stand-In No. 2" = "Superior No. 3") OR ("Stand-In No. 2" = "Superior No. 4") OR
+                                  ("Stand-In No. 2" = "Superior No. 5") OR ("Stand-In No. 2" = "Superior No. 6") THEN BEGIN
+                                 "Stand-In No. 2" := '';
+                                 ERROR(TgError003);
+                               END;
+                               IF ("Stand-In No. 2" = "Stand-In No. 1") OR ("Stand-In No. 2" = "Stand-In No. 3") OR
+                                  ("Stand-In No. 2" = "Stand-In No. 4") OR ("Stand-In No. 2" = "Stand-In No. 5") OR
+                                  ("Stand-In No. 2" = "Stand-In No. 6") THEN BEGIN
+                                 "Stand-In No. 2" := '';
+                                 ERROR(TgError005);
+                               END;
+                             END;
+                             CALCFIELDS("Stand-In Name 2");
+                           END;
+
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 "Stand-In No. 2" := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               "Stand-In No. 2" := LcEmplNo;
+                             END;
+                           END;
+                           CALCFIELDS("Stand-In Name 2");
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 100 ;2   ;Field     ;
+                Name=APPL7;
+                CaptionML=[DEU=Vertretername 2;
+                           ENU=Stand-In Name 2];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In Name 2";
+                Visible=APPL7Visible;
+                ImplicitType=Text50 }
+
+    { 102 ;2   ;Field     ;
+                Name=APPL8;
+                CaptionML=[DEU=Muss;
+                           ENU=Mandat.];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In No. 2 mandatory";
+                Visible=APPL8Visible;
+                ImplicitType=Boolean }
+
+    { 104 ;2   ;Field     ;
+                Name=APPL9;
+                CaptionML=[DEU=Kann;
+                           ENU=Option.];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In No. 2 optional";
+                Visible=APPL9Visible;
+                ImplicitType=Boolean }
+
+    { 106 ;2   ;Field     ;
+                Name=APPL10;
+                CaptionML=[DEU=Vorg. 1;
+                           ENU=Super.1];
+                ApplicationArea=#All;
+                SourceExpr="Superior No. 1";
+                Visible=APPL10Visible;
+                OnValidate=BEGIN
+                             IF GrEmployee1.GET("Superior No. 1") THEN BEGIN
+                               IF (UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee1,TRUE) = FALSE) THEN BEGIN
+                                 "Superior No. 1" := '';
+                               END;
+                               IF GrEmployee1."All Modules Inactive" THEN BEGIN
+                                 "Superior No. 1" := '';
+                                 ERROR(TgError001);
+                               END;
+                             END;
+                             IF "Superior No. 1" <> '' THEN BEGIN
+                               IF ("Superior No. 1" = "Stand-In No. 1") OR ("Superior No. 1" = "Stand-In No. 2") OR
+                                  ("Superior No. 1" = "Stand-In No. 3") OR ("Superior No. 1" = "Stand-In No. 4") OR
+                                  ("Superior No. 1" = "Stand-In No. 5") OR ("Superior No. 1" = "Stand-In No. 6") THEN BEGIN
+                                 "Superior No. 1" := '';
+                                 ERROR(TgError002);
+                               END;
+                               IF ("Superior No. 1" = "Superior No. 2") OR ("Superior No. 1" = "Superior No. 3") OR
+                                  ("Superior No. 1" = "Superior No. 4") OR ("Superior No. 1" = "Superior No. 5") OR
+                                  ("Superior No. 1" = "Superior No. 6") THEN BEGIN
+                                 "Superior No. 1" := '';
+                                 ERROR(TgError004);
+                               END;
+                             END;
+                             CALCFIELDS("Superior Name 1");
+                           END;
+
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 "Superior No. 1" := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               "Superior No. 1" := LcEmplNo;
+                             END;
+                           END;
+                           CALCFIELDS("Superior Name 1");
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 108 ;2   ;Field     ;
+                Name=APPL11;
+                CaptionML=[DEU=Vorgesetztenname 1;
+                           ENU=Superior Name 1];
+                ApplicationArea=#All;
+                SourceExpr="Superior Name 1";
+                Visible=APPL11Visible;
+                ImplicitType=Text50 }
+
+    { 110 ;2   ;Field     ;
+                Name=APPL12;
+                CaptionML=[DEU=Muss;
+                           ENU=Mandat.];
+                ApplicationArea=#All;
+                SourceExpr="Superior No. 1 mandatory";
+                Visible=APPL12Visible;
+                ImplicitType=Boolean }
+
+    { 112 ;2   ;Field     ;
+                Name=APPL13;
+                CaptionML=[DEU=Kann;
+                           ENU=Option.];
+                ApplicationArea=#All;
+                SourceExpr="Superior No. 1 optional";
+                Visible=APPL13Visible;
+                ImplicitType=Boolean }
+
+    { 114 ;2   ;Field     ;
+                Name=APPL14;
+                CaptionML=[DEU=Vorg. 2;
+                           ENU=Super.2];
+                ApplicationArea=#All;
+                SourceExpr="Superior No. 2";
+                Visible=APPL14Visible;
+                OnValidate=BEGIN
+                             IF GrEmployee1.GET("Superior No. 2") THEN BEGIN
+                               IF (UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee1,TRUE) = FALSE) THEN BEGIN
+                                 "Superior No. 2" := '';
+                               END;
+                               IF GrEmployee1."All Modules Inactive" THEN BEGIN
+                                 "Superior No. 2" := '';
+                                 ERROR(TgError001);
+                               END;
+                             END;
+                             IF "Superior No. 2" <> '' THEN BEGIN
+                               IF ("Superior No. 2" = "Stand-In No. 1") OR ("Superior No. 2" = "Stand-In No. 2") OR
+                                  ("Superior No. 2" = "Stand-In No. 3") OR ("Superior No. 2" = "Stand-In No. 4") OR
+                                  ("Superior No. 2" = "Stand-In No. 5") OR ("Superior No. 2" = "Stand-In No. 6") THEN BEGIN
+                                 "Superior No. 2" := '';
+                                 ERROR(TgError002);
+                               END;
+                               IF ("Superior No. 2" = "Superior No. 1") OR ("Superior No. 2" = "Superior No. 3") OR
+                                  ("Superior No. 2" = "Superior No. 4") OR ("Superior No. 2" = "Superior No. 5") OR
+                                  ("Superior No. 2" = "Superior No. 6") THEN BEGIN
+                                 "Superior No. 2" := '';
+                                 ERROR(TgError004);
+                               END;
+                             END;
+                             CALCFIELDS("Superior Name 2");
+                           END;
+
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 "Superior No. 2" := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               "Superior No. 2" := LcEmplNo;
+                             END;
+                           END;
+                           CALCFIELDS("Superior Name 2");
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 116 ;2   ;Field     ;
+                Name=APPL15;
+                CaptionML=[DEU=Vorgesetztenname 2;
+                           ENU=Superior Name 2];
+                ApplicationArea=#All;
+                SourceExpr="Superior Name 2";
+                Visible=APPL15Visible;
+                ImplicitType=Text50 }
+
+    { 118 ;2   ;Field     ;
+                Name=APPL16;
+                CaptionML=[DEU=Muss;
+                           ENU=Mandat.];
+                ApplicationArea=#All;
+                SourceExpr="Superior No. 2 mandatory";
+                Visible=APPL16Visible;
+                ImplicitType=Boolean }
+
+    { 122 ;2   ;Field     ;
+                Name=APPL17;
+                CaptionML=[DEU=Kann;
+                           ENU=Option.];
+                ApplicationArea=#All;
+                SourceExpr="Superior No. 2 optional";
+                Visible=APPL17Visible;
+                ImplicitType=Boolean }
+
+    { 326 ;2   ;Field     ;
+                Name=APPL19;
+                CaptionML=[DEU=Vert. 3;
+                           ENU=Stand-In3];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In No. 3";
+                Visible=APPL19Visible;
+                OnValidate=BEGIN
+                             IF GrEmployee1.GET("Stand-In No. 3") THEN BEGIN
+                               IF (UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee1,TRUE) = FALSE) THEN BEGIN
+                                 "Stand-In No. 3" := '';
+                               END;
+                               IF GrEmployee1."All Modules Inactive" THEN BEGIN
+                                 "Stand-In No. 3" := '';
+                                 ERROR(TgError001);
+                               END;
+                             END;
+                             IF "Stand-In No. 3" <> '' THEN BEGIN
+                               IF ("Stand-In No. 3" = "Superior No. 1") OR ("Stand-In No. 3" = "Superior No. 2") OR
+                                  ("Stand-In No. 3" = "Superior No. 3") OR ("Stand-In No. 3" = "Superior No. 4") OR
+                                  ("Stand-In No. 3" = "Superior No. 5") OR ("Stand-In No. 3" = "Superior No. 6") THEN BEGIN
+                                 "Stand-In No. 3" := '';
+                                 ERROR(TgError003);
+                               END;
+                               IF ("Stand-In No. 3" = "Stand-In No. 1") OR ("Stand-In No. 3" = "Stand-In No. 2") OR
+                                  ("Stand-In No. 3" = "Stand-In No. 4") OR ("Stand-In No. 3" = "Stand-In No. 5") OR
+                                  ("Stand-In No. 3" = "Stand-In No. 6") THEN BEGIN
+                                 "Stand-In No. 3" := '';
+                                 ERROR(TgError005);
+                               END;
+                             END;
+                             CALCFIELDS("Stand-In Name 3");
+                           END;
+
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 "Stand-In No. 3" := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               "Stand-In No. 3" := LcEmplNo;
+                             END;
+                           END;
+                           CALCFIELDS("Stand-In Name 3");
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 328 ;2   ;Field     ;
+                Name=APPL20;
+                CaptionML=[DEU=Vertretername 3;
+                           ENU=Stand-In Name 3];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In Name 3";
+                Visible=APPL20Visible;
+                ImplicitType=Text50 }
+
+    { 330 ;2   ;Field     ;
+                Name=APPL21;
+                CaptionML=[DEU=Muss;
+                           ENU=Mandat.];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In No. 3 mandatory";
+                Visible=APPL21Visible;
+                ImplicitType=Boolean }
+
+    { 332 ;2   ;Field     ;
+                Name=APPL22;
+                CaptionML=[DEU=Kann;
+                           ENU=Option.];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In No. 3 optional";
+                Visible=APPL22Visible;
+                ImplicitType=Boolean }
+
+    { 334 ;2   ;Field     ;
+                Name=APPL23;
+                CaptionML=[DEU=Vert. 4;
+                           ENU=Stand-In4];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In No. 4";
+                Visible=APPL23Visible;
+                OnValidate=BEGIN
+                             IF GrEmployee1.GET("Stand-In No. 4") THEN BEGIN
+                               IF (UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee1,TRUE) = FALSE) THEN BEGIN
+                                 "Stand-In No. 4" := '';
+                               END;
+                               IF GrEmployee1."All Modules Inactive" THEN BEGIN
+                                 "Stand-In No. 4" := '';
+                                 ERROR(TgError001);
+                               END;
+                             END;
+                             IF "Stand-In No. 4" <> '' THEN BEGIN
+                               IF ("Stand-In No. 4" = "Superior No. 1") OR ("Stand-In No. 4" = "Superior No. 2") OR
+                                  ("Stand-In No. 4" = "Superior No. 3") OR ("Stand-In No. 4" = "Superior No. 4") OR
+                                  ("Stand-In No. 4" = "Superior No. 5") OR ("Stand-In No. 4" = "Superior No. 6") THEN BEGIN
+                                 "Stand-In No. 4" := '';
+                                 ERROR(TgError003);
+                               END;
+                               IF ("Stand-In No. 4" = "Stand-In No. 1") OR ("Stand-In No. 4" = "Stand-In No. 2") OR
+                                  ("Stand-In No. 4" = "Stand-In No. 3") OR ("Stand-In No. 4" = "Stand-In No. 5") OR
+                                  ("Stand-In No. 4" = "Stand-In No. 6") THEN BEGIN
+                                 "Stand-In No. 4" := '';
+                                 ERROR(TgError005);
+                               END;
+                             END;
+                             CALCFIELDS("Stand-In Name 4");
+                           END;
+
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 "Stand-In No. 4" := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               "Stand-In No. 4" := LcEmplNo;
+                             END;
+                           END;
+                           CALCFIELDS("Stand-In Name 4");
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 336 ;2   ;Field     ;
+                Name=APPL24;
+                CaptionML=[DEU=Vertretername 4;
+                           ENU=Stand-In Name 4];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In Name 4";
+                Visible=APPL24Visible;
+                ImplicitType=Text50 }
+
+    { 338 ;2   ;Field     ;
+                Name=APPL25;
+                CaptionML=[DEU=Muss;
+                           ENU=Mandat.];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In No. 4 mandatory";
+                Visible=APPL25Visible;
+                ImplicitType=Boolean }
+
+    { 340 ;2   ;Field     ;
+                Name=APPL26;
+                CaptionML=[DEU=Kann;
+                           ENU=Option.];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In No. 4 optional";
+                Visible=APPL26Visible;
+                ImplicitType=Boolean }
+
+    { 342 ;2   ;Field     ;
+                Name=APPL27;
+                CaptionML=[DEU=Vert. 5 (Storno);
+                           ENU=Stand-In5 (Cancel)];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In No. 5";
+                Visible=APPL27Visible;
+                OnValidate=BEGIN
+                             IF GrEmployee1.GET("Stand-In No. 5") THEN BEGIN
+                               IF (UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee1,TRUE) = FALSE) THEN BEGIN
+                                 "Stand-In No. 5" := '';
+                               END;
+                               IF GrEmployee1."All Modules Inactive" THEN BEGIN
+                                 "Stand-In No. 5" := '';
+                                 ERROR(TgError001);
+                               END;
+                             END;
+                             IF "Stand-In No. 5" <> '' THEN BEGIN
+                               IF ("Stand-In No. 5" = "Superior No. 1") OR ("Stand-In No. 5" = "Superior No. 2") OR
+                                  ("Stand-In No. 5" = "Superior No. 3") OR ("Stand-In No. 5" = "Superior No. 4") OR
+                                  ("Stand-In No. 5" = "Superior No. 5") OR ("Stand-In No. 5" = "Superior No. 6") THEN BEGIN
+                                 "Stand-In No. 5" := '';
+                                 ERROR(TgError003);
+                               END;
+                               IF ("Stand-In No. 5" = "Stand-In No. 1") OR ("Stand-In No. 5" = "Stand-In No. 2") OR
+                                  ("Stand-In No. 5" = "Stand-In No. 3") OR ("Stand-In No. 5" = "Stand-In No. 4") OR
+                                  ("Stand-In No. 5" = "Stand-In No. 6") THEN BEGIN
+                                 "Stand-In No. 5" := '';
+                                 ERROR(TgError005);
+                               END;
+                             END;
+                             CALCFIELDS("Stand-In Name 5");
+                           END;
+
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 "Stand-In No. 5" := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               "Stand-In No. 5" := LcEmplNo;
+                             END;
+                           END;
+                           CALCFIELDS("Stand-In Name 5");
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 344 ;2   ;Field     ;
+                Name=APPL28;
+                CaptionML=[DEU=Vertretername 5 (Storno);
+                           ENU=Stand-In Name 5 (Cancel)];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In Name 5";
+                Visible=APPL28Visible;
+                ImplicitType=Text50 }
+
+    { 346 ;2   ;Field     ;
+                Name=APPL29;
+                CaptionML=[DEU=Muss;
+                           ENU=Mandat.];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In No. 5 mandatory";
+                Visible=APPL29Visible;
+                ImplicitType=Boolean }
+
+    { 348 ;2   ;Field     ;
+                Name=APPL30;
+                CaptionML=[DEU=Kann;
+                           ENU=Option.];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In No. 5 optional";
+                Visible=APPL30Visible;
+                ImplicitType=Boolean }
+
+    { 350 ;2   ;Field     ;
+                Name=APPL31;
+                CaptionML=[DEU=Vert. 6 (Storno);
+                           ENU=Stand-In6 (Cancel)];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In No. 6";
+                Visible=APPL31Visible;
+                OnValidate=BEGIN
+                             IF GrEmployee1.GET("Stand-In No. 6") THEN BEGIN
+                               IF (UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee1,TRUE) = FALSE) THEN BEGIN
+                                 "Stand-In No. 6" := '';
+                               END;
+                               IF GrEmployee1."All Modules Inactive" THEN BEGIN
+                                 "Stand-In No. 6" := '';
+                                 ERROR(TgError001);
+                               END;
+                             END;
+                             IF "Stand-In No. 6" <> '' THEN BEGIN
+                               IF ("Stand-In No. 6" = "Superior No. 1") OR ("Stand-In No. 6" = "Superior No. 2") OR
+                                  ("Stand-In No. 6" = "Superior No. 3") OR ("Stand-In No. 6" = "Superior No. 4") OR
+                                  ("Stand-In No. 6" = "Superior No. 5") OR ("Stand-In No. 6" = "Superior No. 6") THEN BEGIN
+                                 "Stand-In No. 6" := '';
+                                 ERROR(TgError003);
+                               END;
+                               IF ("Stand-In No. 6" = "Stand-In No. 1") OR ("Stand-In No. 6" = "Stand-In No. 2") OR
+                                  ("Stand-In No. 6" = "Stand-In No. 3") OR ("Stand-In No. 6" = "Stand-In No. 4") OR
+                                  ("Stand-In No. 6" = "Stand-In No. 5") THEN BEGIN
+                                 "Stand-In No. 6" := '';
+                                 ERROR(TgError005);
+                               END;
+                             END;
+                             CALCFIELDS("Stand-In Name 6");
+                           END;
+
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 "Stand-In No. 6" := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               "Stand-In No. 6" := LcEmplNo;
+                             END;
+                           END;
+                           CALCFIELDS("Stand-In Name 6");
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 352 ;2   ;Field     ;
+                Name=APPL32;
+                CaptionML=[DEU=Vertretername 6 (Storno);
+                           ENU=Stand-In Name 6 (Cancel)];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In Name 6";
+                Visible=APPL32Visible;
+                ImplicitType=Text50 }
+
+    { 358 ;2   ;Field     ;
+                Name=APPL33;
+                CaptionML=[DEU=Muss;
+                           ENU=Mandat.];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In No. 6 mandatory";
+                Visible=APPL33Visible;
+                ImplicitType=Boolean }
+
+    { 360 ;2   ;Field     ;
+                Name=APPL34;
+                CaptionML=[DEU=Kann;
+                           ENU=Option.];
+                ApplicationArea=#All;
+                SourceExpr="Stand-In No. 6 optional";
+                Visible=APPL34Visible;
+                ImplicitType=Boolean }
+
+    { 262 ;2   ;Field     ;
+                Name=APPL35;
+                CaptionML=[DEU=Vorg. 3;
+                           ENU=Super.3];
+                ApplicationArea=#All;
+                SourceExpr="Superior No. 3";
+                Visible=APPL35Visible;
+                OnValidate=BEGIN
+                             IF GrEmployee1.GET("Superior No. 3") THEN BEGIN
+                               IF (UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee1,TRUE) = FALSE) THEN BEGIN
+                                 "Superior No. 3" := '';
+                               END;
+                               IF GrEmployee1."All Modules Inactive" THEN BEGIN
+                                 "Superior No. 3" := '';
+                                 ERROR(TgError001);
+                               END;
+                             END;
+                             IF "Superior No. 3" <> '' THEN BEGIN
+                               IF ("Superior No. 3" = "Stand-In No. 1") OR ("Superior No. 3" = "Stand-In No. 2") OR
+                                  ("Superior No. 3" = "Stand-In No. 3") OR ("Superior No. 3" = "Stand-In No. 4") OR
+                                  ("Superior No. 3" = "Stand-In No. 5") OR ("Superior No. 3" = "Stand-In No. 6") THEN BEGIN
+                                 "Superior No. 3" := '';
+                                 ERROR(TgError002);
+                               END;
+                               IF ("Superior No. 3" = "Superior No. 1") OR ("Superior No. 3" = "Superior No. 2") OR
+                                  ("Superior No. 3" = "Superior No. 4") OR ("Superior No. 3" = "Superior No. 5") OR
+                                  ("Superior No. 3" = "Superior No. 6") THEN BEGIN
+                                 "Superior No. 3" := '';
+                                 ERROR(TgError004);
+                               END;
+                             END;
+                             CALCFIELDS("Superior Name 3");
+                           END;
+
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 "Superior No. 3" := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               "Superior No. 3" := LcEmplNo;
+                             END;
+                           END;
+                           CALCFIELDS("Superior Name 3");
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 264 ;2   ;Field     ;
+                Name=APPL36;
+                CaptionML=[DEU=Vorgesetztenname 3;
+                           ENU=Superior Name 3];
+                ApplicationArea=#All;
+                SourceExpr="Superior Name 3";
+                Visible=APPL36Visible;
+                ImplicitType=Text50 }
+
+    { 266 ;2   ;Field     ;
+                Name=APPL37;
+                CaptionML=[DEU=Muss;
+                           ENU=Mandat.];
+                ApplicationArea=#All;
+                SourceExpr="Superior No. 3 mandatory";
+                Visible=APPL37Visible;
+                ImplicitType=Boolean }
+
+    { 268 ;2   ;Field     ;
+                Name=APPL38;
+                CaptionML=[DEU=Kann;
+                           ENU=Option.];
+                ApplicationArea=#All;
+                SourceExpr="Superior No. 3 optional";
+                Visible=APPL38Visible;
+                ImplicitType=Boolean }
+
+    { 270 ;2   ;Field     ;
+                Name=APPL39;
+                CaptionML=[DEU=Vorg. 4;
+                           ENU=Super.4];
+                ApplicationArea=#All;
+                SourceExpr="Superior No. 4";
+                Visible=APPL39Visible;
+                OnValidate=BEGIN
+                             IF GrEmployee1.GET("Superior No. 4") THEN BEGIN
+                               IF (UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee1,TRUE) = FALSE) THEN BEGIN
+                                 "Superior No. 4" := '';
+                               END;
+                               IF GrEmployee1."All Modules Inactive" THEN BEGIN
+                                 "Superior No. 4" := '';
+                                 ERROR(TgError001);
+                               END;
+                             END;
+                             IF "Superior No. 4" <> '' THEN BEGIN
+                               IF ("Superior No. 4" = "Stand-In No. 1") OR ("Superior No. 4" = "Stand-In No. 2") OR
+                                  ("Superior No. 4" = "Stand-In No. 3") OR ("Superior No. 4" = "Stand-In No. 4") OR
+                                  ("Superior No. 4" = "Stand-In No. 5") OR ("Superior No. 4" = "Stand-In No. 6") THEN BEGIN
+                                 "Superior No. 4" := '';
+                                 ERROR(TgError002);
+                               END;
+                               IF ("Superior No. 4" = "Superior No. 1") OR ("Superior No. 4" = "Superior No. 2") OR
+                                  ("Superior No. 4" = "Superior No. 3") OR ("Superior No. 4" = "Superior No. 5") OR
+                                  ("Superior No. 4" = "Superior No. 6") THEN BEGIN
+                                 "Superior No. 4" := '';
+                                 ERROR(TgError004);
+                               END;
+                             END;
+                             CALCFIELDS("Superior Name 4");
+                           END;
+
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 "Superior No. 4" := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               "Superior No. 4" := LcEmplNo;
+                             END;
+                           END;
+                           CALCFIELDS("Superior Name 4");
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 272 ;2   ;Field     ;
+                Name=APPL40;
+                CaptionML=[DEU=Vorgesetztenname 4;
+                           ENU=Superior Name 4];
+                ApplicationArea=#All;
+                SourceExpr="Superior Name 4";
+                Visible=APPL40Visible;
+                ImplicitType=Text50 }
+
+    { 274 ;2   ;Field     ;
+                Name=APPL41;
+                CaptionML=[DEU=Muss;
+                           ENU=Mandat.];
+                ApplicationArea=#All;
+                SourceExpr="Superior No. 4 mandatory";
+                Visible=APPL41Visible;
+                ImplicitType=Boolean }
+
+    { 276 ;2   ;Field     ;
+                Name=APPL42;
+                CaptionML=[DEU=Kann;
+                           ENU=Option.];
+                ApplicationArea=#All;
+                SourceExpr="Superior No. 4 optional";
+                Visible=APPL42Visible;
+                ImplicitType=Boolean }
+
+    { 278 ;2   ;Field     ;
+                Name=APPL43;
+                CaptionML=[DEU=Vorg. 5 (Storno);
+                           ENU=Super.5 (Cancel)];
+                ApplicationArea=#All;
+                SourceExpr="Superior No. 5";
+                Visible=APPL43Visible;
+                OnValidate=BEGIN
+                             IF GrEmployee1.GET("Superior No. 5") THEN BEGIN
+                               IF (UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee1,TRUE) = FALSE) THEN BEGIN
+                                 "Superior No. 5" := '';
+                               END;
+                               IF GrEmployee1."All Modules Inactive" THEN BEGIN
+                                 "Superior No. 5" := '';
+                                 ERROR(TgError001);
+                               END;
+                             END;
+                             IF "Superior No. 5" <> '' THEN BEGIN
+                               IF ("Superior No. 5" = "Stand-In No. 1") OR ("Superior No. 5" = "Stand-In No. 2") OR
+                                  ("Superior No. 5" = "Stand-In No. 3") OR ("Superior No. 5" = "Stand-In No. 4") OR
+                                  ("Superior No. 5" = "Stand-In No. 5") OR ("Superior No. 5" = "Stand-In No. 6") THEN BEGIN
+                                 "Superior No. 5" := '';
+                                 ERROR(TgError002);
+                               END;
+                               IF ("Superior No. 5" = "Superior No. 1") OR ("Superior No. 5" = "Superior No. 2") OR
+                                  ("Superior No. 5" = "Superior No. 3") OR ("Superior No. 5" = "Superior No. 4") OR
+                                  ("Superior No. 5" = "Superior No. 6") THEN BEGIN
+                                 "Superior No. 5" := '';
+                                 ERROR(TgError004);
+                               END;
+                             END;
+                             CALCFIELDS("Superior Name 5");
+                           END;
+
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 "Superior No. 5" := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               "Superior No. 5" := LcEmplNo;
+                             END;
+                           END;
+                           CALCFIELDS("Superior Name 5");
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 280 ;2   ;Field     ;
+                Name=APPL44;
+                CaptionML=[DEU=Vorgesetztenname 5 (Storno);
+                           ENU=Superior Name 5 (Cancel)];
+                ApplicationArea=#All;
+                SourceExpr="Superior Name 5";
+                Visible=APPL44Visible;
+                ImplicitType=Text50 }
+
+    { 282 ;2   ;Field     ;
+                Name=APPL45;
+                CaptionML=[DEU=Muss;
+                           ENU=Mandat.];
+                ApplicationArea=#All;
+                SourceExpr="Superior No. 5 mandatory";
+                Visible=APPL45Visible;
+                ImplicitType=Boolean }
+
+    { 284 ;2   ;Field     ;
+                Name=APPL46;
+                CaptionML=[DEU=Kann;
+                           ENU=Option.];
+                ApplicationArea=#All;
+                SourceExpr="Superior No. 5 optional";
+                Visible=APPL46Visible;
+                ImplicitType=Boolean }
+
+    { 286 ;2   ;Field     ;
+                Name=APPL47;
+                CaptionML=[DEU=Vorg. 6 (Storno);
+                           ENU=Super.6 (Cancel)];
+                ApplicationArea=#All;
+                SourceExpr="Superior No. 6";
+                Visible=APPL47Visible;
+                OnValidate=BEGIN
+                             IF GrEmployee1.GET("Superior No. 6") THEN BEGIN
+                               IF (UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee1,TRUE) = FALSE) THEN BEGIN
+                                 "Superior No. 6" := '';
+                               END;
+                               IF GrEmployee1."All Modules Inactive" THEN BEGIN
+                                 "Superior No. 6" := '';
+                                 ERROR(TgError001);
+                               END;
+                             END;
+                             IF "Superior No. 6" <> '' THEN BEGIN
+                               IF ("Superior No. 6" = "Stand-In No. 1") OR ("Superior No. 6" = "Stand-In No. 2") OR
+                                  ("Superior No. 6" = "Stand-In No. 3") OR ("Superior No. 6" = "Stand-In No. 4") OR
+                                  ("Superior No. 6" = "Stand-In No. 5") OR ("Superior No. 6" = "Stand-In No. 6") THEN BEGIN
+                                 "Superior No. 6" := '';
+                                 ERROR(TgError002);
+                               END;
+                               IF ("Superior No. 6" = "Superior No. 1") OR ("Superior No. 6" = "Superior No. 2") OR
+                                  ("Superior No. 6" = "Superior No. 3") OR ("Superior No. 6" = "Superior No. 4") OR
+                                  ("Superior No. 6" = "Superior No. 5") THEN BEGIN
+                                 "Superior No. 6" := '';
+                                 ERROR(TgError004);
+                               END;
+                             END;
+                             CALCFIELDS("Superior Name 6");
+                           END;
+
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 "Superior No. 6" := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               "Superior No. 6" := LcEmplNo;
+                             END;
+                           END;
+                           CALCFIELDS("Superior Name 6");
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 288 ;2   ;Field     ;
+                Name=APPL48;
+                CaptionML=[DEU=Vorgesetztenname 6 (Storno);
+                           ENU=Superior Name 6 (Cancel)];
+                ApplicationArea=#All;
+                SourceExpr="Superior Name 6";
+                Visible=APPL48Visible;
+                ImplicitType=Text50 }
+
+    { 290 ;2   ;Field     ;
+                Name=APPL49;
+                CaptionML=[DEU=Muss;
+                           ENU=Mandat.];
+                ApplicationArea=#All;
+                SourceExpr="Superior No. 6 mandatory";
+                Visible=APPL49Visible;
+                ImplicitType=Boolean }
+
+    { 292 ;2   ;Field     ;
+                Name=APPL50;
+                CaptionML=[DEU=Kann;
+                           ENU=Option.];
+                ApplicationArea=#All;
+                SourceExpr="Superior No. 6 optional";
+                Visible=APPL50Visible;
+                ImplicitType=Boolean }
+
+    { 124 ;2   ;Field     ;
+                Name=TERM1;
+                CaptionML=[DEU=P-Feldnr.;
+                           ENU=Empl. Field No.];
+                ApplicationArea=#All;
+                SourceExpr="Empl. Field No.";
+                Visible=TERM1Visible;
+                ImplicitType=Code20 }
+
+    { 126 ;2   ;Field     ;
+                Name=TERM2;
+                CaptionML=[DEU=Terminalnr.;
+                           ENU=Terminal No.];
+                ApplicationArea=#All;
+                SourceExpr="Terminal No.";
+                Visible=TERM2Visible;
+                OnValidate=BEGIN
+                             IF GrTerminal.GET("Terminal No.",8) THEN BEGIN
+                               IF GrTerminal."Access protected area" THEN BEGIN
+                                 IF NOT GbProtectedArea THEN BEGIN
+                                   MESSAGE(TgError007);
+                                   "Terminal No." := '';
+                                 END;
+                               END;
+                             END;
+                             CALCFIELDS("Terminal Description");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 128 ;2   ;Field     ;
+                Name=TERM3;
+                CaptionML=[DEU=Terminalbeschr.;
+                           ENU=Terminal Description];
+                ApplicationArea=#All;
+                SourceExpr="Terminal Description";
+                Visible=TERM3Visible;
+                ImplicitType=Text10 }
+
+    { 130 ;2   ;Field     ;
+                Name=TERM4;
+                CaptionML=[DEU=Zeitprofilnr.;
+                           ENU=Time Profile No.];
+                ApplicationArea=#All;
+                SourceExpr="Time Profile No.";
+                Visible=TERM4Visible;
+                ImplicitType=Text2 }
+
+    { 304 ;2   ;Field     ;
+                Name=TERM16;
+                CaptionML=[DEU=Zeitprofil aus Tagesobjekt;
+                           ENU=Time Profile No. Day Object];
+                ApplicationArea=#All;
+                SourceExpr="Time Profile No. Day Object";
+                Visible=TERM16Visible;
+                ImplicitType=Code10 }
+
+    { 132 ;2   ;Field     ;
+                Name=TERM5;
+                CaptionML=[DEU=Lîschstatus;
+                           ENU=Deletion Status];
+                ApplicationArea=#All;
+                SourceExpr="Terminal Deletion Status";
+                Visible=TERM5Visible;
+                ImplicitType=Boolean }
+
+    { 134 ;2   ;Field     ;
+                Name=TERM6;
+                CaptionML=[DEU=Version;
+                           ENU=Version];
+                ApplicationArea=#All;
+                SourceExpr=Version;
+                Visible=TERM6Visible;
+                ImplicitType=Text1 }
+
+    { 136 ;2   ;Field     ;
+                Name=TERM7;
+                CaptionML=[DEU=Dienstgang berechtigt;
+                           ENU=Permission for Errands];
+                ApplicationArea=#All;
+                SourceExpr="Permission for Errands";
+                Visible=TERM7Visible;
+                ImplicitType=Boolean }
+
+    { 138 ;2   ;Field     ;
+                Name=TERM8;
+                CaptionML=[DEU=Korrektur berechtigt;
+                           ENU=Permission for Corrections];
+                ApplicationArea=#All;
+                SourceExpr="Permission for Corrections";
+                Visible=TERM8Visible;
+                ImplicitType=Boolean }
+
+    { 140 ;2   ;Field     ;
+                Name=TERM9;
+                CaptionML=[DEU=Stammsatz sperren;
+                           ENU=Lock File Record];
+                ApplicationArea=#All;
+                SourceExpr="Lock File Record";
+                Visible=TERM9Visible;
+                ImplicitType=Boolean }
+
+    { 142 ;2   ;Field     ;
+                Name=TERM10;
+                CaptionML=[DEU=PrÅfung 1. Buchung nicht;
+                           ENU=Do not check 1st clocking];
+                ApplicationArea=#All;
+                SourceExpr="Do not check 1st clocking";
+                Visible=TERM10Visible;
+                ImplicitType=Boolean }
+
+    { 144 ;2   ;Field     ;
+                Name=TERM11;
+                CaptionML=[DEU=PrÅfung Buchung generell nicht;
+                           ENU=No clocking check];
+                ApplicationArea=#All;
+                SourceExpr="No clocking check";
+                Visible=TERM11Visible;
+                ImplicitType=Boolean }
+
+    { 146 ;2   ;Field     ;
+                Name=TERM12;
+                CaptionML=[DEU=Mailbox-Text;
+                           ENU=Mailbox Text];
+                ApplicationArea=#All;
+                SourceExpr="Mailbox Text";
+                Visible=TERM12Visible;
+                ImplicitType=Text1 }
+
+    { 148 ;2   ;Field     ;
+                Name=TERM13;
+                CaptionML=[DEU=Pin-Code;
+                           ENU=Pin Code];
+                ApplicationArea=#All;
+                SourceExpr="Pin Code";
+                Visible=TERM13Visible;
+                ImplicitType=Text4 }
+
+    { 172 ;2   ;Field     ;
+                Name=TERM14;
+                CaptionML=[DEU=Fingerprint und 2. Leser;
+                           ENU=Fingerprint and 2. Reader];
+                ApplicationArea=#All;
+                SourceExpr="Fingerprint and 2. Reader";
+                Visible=TERM14Visible;
+                ImplicitType=Boolean }
+
+    { 232 ;2   ;Field     ;
+                Name=TERM15;
+                CaptionML=[DEU=Finger ID;
+                           ENU=Finger ID];
+                ApplicationArea=#All;
+                SourceExpr="Fingerprint ID No.";
+                Visible=TERM15Visible;
+                ImplicitType=Boolean }
+
+    { 120 ;2   ;Field     ;
+                Name=INDI1;
+                CaptionML=[DEU=P-Feldnr.;
+                           ENU=Empl. Field No.];
+                ApplicationArea=#All;
+                SourceExpr="Empl. Field No.";
+                Visible=INDI1Visible;
+                ImplicitType=Code20 }
+
+    { 1000000000;2;Field  ;
+                Name=INDI6;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr=GtEmplFieldDescr;
+                Editable=FALSE;
+                ImplicitType=Text10 }
+
+    { 152 ;2   ;Field     ;
+                Name=INDI2;
+                CaptionML=[DEU=Dezimalwert (Std/Tag/WÑhrung);
+                           ENU=Decimal Value (Hrs/Day/Curr)];
+                ApplicationArea=#All;
+                SourceExpr="Decimal Value (Hrs/Day/Curr)";
+                Visible=INDI2Visible;
+                ImplicitType=Decimal }
+
+    { 184 ;2   ;Field     ;
+                Name=INDI3;
+                CaptionML=[DEU=Periodenbeginn;
+                           ENU=Period Begin];
+                ApplicationArea=#All;
+                SourceExpr="Period Begin";
+                Visible=INDI3Visible;
+                ImplicitType=Date }
+
+    { 216 ;2   ;Field     ;
+                Name=INDI5;
+                CaptionML=[DEU=Periodenende;
+                           ENU=End of Period];
+                ApplicationArea=#All;
+                SourceExpr="Period End";
+                Visible=INDI5Visible;
+                ImplicitType=Date }
+
+    { 186 ;2   ;Field     ;
+                Name=INDI4;
+                CaptionML=[DEU=Soft-Terminal Message;
+                           ENU=Soft-Terminal Message];
+                ApplicationArea=#All;
+                SourceExpr="Soft-Terminal Message";
+                Visible=INDI4Visible;
+                ImplicitType=Text250 }
+
+    { 150 ;2   ;Field     ;
+                Name=COMP1;
+                CaptionML=[DEU=P-Feldnr.;
+                           ENU=Empl. Field No.];
+                ApplicationArea=#All;
+                SourceExpr="Empl. Field No.";
+                Visible=COMP1Visible;
+                ImplicitType=Code20 }
+
+    { 154 ;2   ;Field     ;
+                Name=COMP2;
+                CaptionML=[DEU=Mandant;
+                           ENU=Company];
+                ApplicationArea=#All;
+                SourceExpr=Company;
+                Visible=COMP2Visible;
+                ImplicitType=Text30 }
+
+    { 156 ;2   ;Field     ;
+                Name=COMP3;
+                CaptionML=[DEU=Mandant Personalnummer;
+                           ENU=Company Employee No.];
+                ApplicationArea=#All;
+                SourceExpr="Company Employee No.";
+                Visible=COMP3Visible;
+                ImplicitType=Code20 }
+
+    { 158 ;2   ;Field     ;
+                Name=PLAN1;
+                CaptionML=[DEU=Pers-Nr.;
+                           ENU=Employee No.];
+                ApplicationArea=#All;
+                SourceExpr="Employee No.";
+                Visible=PLAN1Visible;
+                OnValidate=BEGIN
+                             IF GrEmployee1.GET("Employee No.") THEN BEGIN
+                               IF (UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee1,TRUE) = FALSE) THEN BEGIN
+                                 "Employee No." := '';
+                               END;
+                               IF GrEmployee1."All Modules Inactive" THEN BEGIN
+                                 "Employee No." := '';
+                                 ERROR(TgError001);
+                               END;
+                             END;
+                             CALCFIELDS(Name);
+                             IF ("To Org-Form" = 0) AND (GrSetup2."DS/Def. Org-Form" <> 0) THEN BEGIN
+                               "To Org-Form" := GrSetup2."DS/Def. Org-Form";
+                             END;
+                           END;
+
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 "Employee No." := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               "Employee No." := LcEmplNo;
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 160 ;2   ;Field     ;
+                Name=PLAN2;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                Visible=PLAN2Visible;
+                ImplicitType=Text50 }
+
+    { 162 ;2   ;Field     ;
+                Name=PLAN3;
+                CaptionML=[DEU=Von Datum;
+                           ENU=From Date];
+                ApplicationArea=#All;
+                SourceExpr="From Date";
+                Visible=PLAN3Visible;
+                OnValidate=BEGIN
+                             IF "To Date" = 0D THEN BEGIN
+                               "To Date" := "From Date";
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 164 ;2   ;Field     ;
+                Name=PLAN4;
+                CaptionML=[DEU=Bis Datum;
+                           ENU=To Date];
+                ApplicationArea=#All;
+                SourceExpr="To Date";
+                Visible=PLAN4Visible;
+                ImplicitType=Date }
+
+    { 166 ;2   ;Field     ;
+                Name=PLAN5;
+                CaptionML=[DEU=An Org-Form;
+                           ENU=To Org-Form];
+                ApplicationArea=#All;
+                SourceExpr="To Org-Form";
+                Visible=PLAN5Visible;
+                OnValidate=BEGIN
+                             IF "To Org-Form" > 0 THEN BEGIN
+                               IF GrEmployee.GET("Employee No.") THEN BEGIN
+                                 "From Org-Form" := "To Org-Form";
+                                 CASE "To Org-Form" OF
+                                   "To Org-Form"::Department:
+                                     BEGIN
+                                       "From Org-Value" := GrEmployee."Department No.";
+                                     END;
+                                   "To Org-Form"::Division:
+                                     BEGIN
+                                       "From Org-Value" := GrEmployee."Division No.";
+                                     END;
+                                   "To Org-Form"::Activity:
+                                     BEGIN
+                                       "From Org-Value" := GrEmployee."Activity No.";
+                                     END;
+                                   "To Org-Form"::Company:
+                                     BEGIN
+                                       "From Org-Value" := GrEmployee."Company No.";
+                                     END;
+                                   "To Org-Form"::"Pay Group":
+                                     BEGIN
+                                       "From Org-Value" := GrEmployee."Pay Group No.";
+                                     END;
+                                   "To Org-Form"::"Group 1":
+                                     BEGIN
+                                       "From Org-Value" := GrEmployee."Group No. 1";
+                                     END;
+                                   "To Org-Form"::"Group 2":
+                                     BEGIN
+                                       "From Org-Value" := GrEmployee."Group No. 2";
+                                     END;
+                                   "To Org-Form"::"Group 3":
+                                     BEGIN
+                                       "From Org-Value" := GrEmployee."Group No. 3";
+                                     END;
+                                   "To Org-Form"::"Time Object":
+                                     BEGIN
+                                       "From Org-Value" := GrEmployee."Time Object No.";
+                                     END;
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Option }
+
+    { 168 ;2   ;Field     ;
+                Name=PLAN6;
+                CaptionML=[DEU=An Org-Wert;
+                           ENU=To Org-Value];
+                ApplicationArea=#All;
+                SourceExpr="To Org-Value";
+                Visible=PLAN6Visible;
+                OnValidate=BEGIN
+                             IF ("To Org-Form" > 0) AND ("To Org-Value" <> '') THEN BEGIN
+                               IF GrEmployee.GET("Employee No.") THEN BEGIN
+                                 "From Org-Form" := "To Org-Form";
+                                 CASE "To Org-Form" OF
+                                   "To Org-Form"::Department:
+                                     BEGIN
+                                       "From Org-Value" := GrEmployee."Department No.";
+                                     END;
+                                   "To Org-Form"::Division:
+                                     BEGIN
+                                       "From Org-Value" := GrEmployee."Division No.";
+                                     END;
+                                   "To Org-Form"::Activity:
+                                     BEGIN
+                                       "From Org-Value" := GrEmployee."Activity No.";
+                                     END;
+                                   "To Org-Form"::Company:
+                                     BEGIN
+                                       "From Org-Value" := GrEmployee."Company No.";
+                                     END;
+                                   "To Org-Form"::"Pay Group":
+                                     BEGIN
+                                       "From Org-Value" := GrEmployee."Pay Group No.";
+                                     END;
+                                   "To Org-Form"::"Group 1":
+                                     BEGIN
+                                       "From Org-Value" := GrEmployee."Group No. 1";
+                                     END;
+                                   "To Org-Form"::"Group 2":
+                                     BEGIN
+                                       "From Org-Value" := GrEmployee."Group No. 2";
+                                     END;
+                                   "To Org-Form"::"Group 3":
+                                     BEGIN
+                                       "From Org-Value" := GrEmployee."Group No. 3";
+                                     END;
+                                   "To Org-Form"::"Time Object":
+                                     BEGIN
+                                       "From Org-Value" := GrEmployee."Time Object No.";
+                                     END;
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 196 ;2   ;Field     ;
+                Name=PLAN7;
+                CaptionML=[DEU=Von Org-Form;
+                           ENU=From Org-Form];
+                ApplicationArea=#All;
+                SourceExpr="From Org-Form";
+                Visible=PLAN7Visible;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 206 ;2   ;Field     ;
+                Name=PLAN8;
+                CaptionML=[DEU=Von Org-Wert;
+                           ENU=From Org-Value];
+                ApplicationArea=#All;
+                SourceExpr="From Org-Value";
+                Visible=PLAN8Visible;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 182 ;2   ;Field     ;
+                Name=QUAL1;
+                CaptionML=[DEU=P-Feldnr.;
+                           ENU=Empl. Field No.];
+                ApplicationArea=#All;
+                SourceExpr="Empl. Field No.";
+                Visible=QUAL1Visible;
+                ImplicitType=Code20 }
+
+    { 176 ;2   ;Field     ;
+                Name=QUAL2;
+                CaptionML=[DEU=TÑtig-Nr.;
+                           ENU=Activ-No.];
+                ApplicationArea=#All;
+                SourceExpr="Activity No.";
+                Visible=QUAL2Visible;
+                OnValidate=BEGIN
+                             CALCFIELDS("Activity Descr.");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 178 ;2   ;Field     ;
+                Name=QUAL3;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr="Activity Descr.";
+                Visible=QUAL3Visible;
+                ImplicitType=Text10 }
+
+    { 180 ;2   ;Field     ;
+                Name=QUAL4;
+                CaptionML=[DEU=Prozent;
+                           ENU=Percent];
+                ApplicationArea=#All;
+                SourceExpr="Qualification in Percent";
+                Visible=QUAL4Visible;
+                ImplicitType=Decimal }
+
+    { 1113500016;2;Field  ;
+                Name=QUAL5;
+                CaptionML=[DEU=Org-Form/Einsatzpl.;
+                           ENU=Org-Form/Duty Sched.];
+                ApplicationArea=#All;
+                SourceExpr="Org-Form/Duty Sched.";
+                Visible=QUAL5Visible;
+                ImplicitType=Option }
+
+    { 1113500017;2;Field  ;
+                Name=QUAL6;
+                CaptionML=[DEU=Org-Wert/Einsatzpl.;
+                           ENU=Org-Value/Duty Sched.];
+                ApplicationArea=#All;
+                SourceExpr="Org-Value/Duty Sched.";
+                Visible=QUAL6Visible;
+                ImplicitType=Code10 }
+
+    { 218 ;2   ;Field     ;
+                Name=DEPT1;
+                CaptionML=[DEU=P-Feldnr.;
+                           ENU=Empl. Field No.];
+                ApplicationArea=#All;
+                SourceExpr="Empl. Field No.";
+                Visible=DEPT1Visible;
+                ImplicitType=Code20 }
+
+    { 222 ;2   ;Field     ;
+                Name=DEPT2;
+                CaptionML=[DEU=Kost-Nr.;
+                           ENU=Dept. No.];
+                ApplicationArea=#All;
+                SourceExpr="Department No.";
+                Visible=DEPT2Visible;
+                OnValidate=BEGIN
+                             CALCFIELDS("Department Description");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 220 ;2   ;Field     ;
+                Name=DEPT3;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr="Department Description";
+                Visible=DEPT3Visible;
+                ImplicitType=Text10 }
+
+    { 224 ;2   ;Field     ;
+                Name=DEPT4;
+                CaptionML=[DEU=Prozent;
+                           ENU=Percent];
+                ApplicationArea=#All;
+                SourceExpr="Dept-Splitting in Percent";
+                Visible=DEPT4Visible;
+                ImplicitType=Decimal }
+
+    { 248 ;2   ;Field     ;
+                Name=DEPT7;
+                CaptionML=[DEU=von Datum;
+                           ENU=From Date];
+                ApplicationArea=#All;
+                SourceExpr="Dept. from Date";
+                Visible=DEPT7Visible;
+                ImplicitType=Date }
+
+    { 256 ;2   ;Field     ;
+                Name=DEPT8;
+                CaptionML=[DEU=bis Datum;
+                           ENU=To Date];
+                ApplicationArea=#All;
+                SourceExpr="Dept. to Date";
+                Visible=DEPT8Visible;
+                ImplicitType=Date }
+
+    { 226 ;2   ;Field     ;
+                Name=DEPT5;
+                CaptionML=[DEU=Tagesobjektnr.;
+                           ENU=Day Object No.];
+                ApplicationArea=#All;
+                SourceExpr="Dept. Day Object No. planned";
+                Visible=DEPT5Visible;
+                ImplicitType=Code10 }
+
+    { 228 ;2   ;Field     ;
+                Name=DEPT6;
+                CaptionML=[DEU=Alternativennr.;
+                           ENU=Alternative No.];
+                ApplicationArea=#All;
+                SourceExpr="Dept. Alternative No.";
+                Visible=DEPT6Visible;
+                ImplicitType=Code10 }
+
+    { 214 ;2   ;Field     ;
+                Name=HIST1;
+                CaptionML=[DEU=P-Feldnr.;
+                           ENU=Empl. Field No.];
+                ApplicationArea=#All;
+                SourceExpr="Empl. Field No.";
+                Visible=HIST1Visible;
+                Editable=HIST1Editable;
+                ImplicitType=Code20 }
+
+    { 188 ;2   ;Field     ;
+                Name=HIST2;
+                CaptionML=[DEU=Org-Form;
+                           ENU=Org-Form];
+                ApplicationArea=#All;
+                SourceExpr="Org-Form History";
+                Visible=HIST2Visible;
+                Editable=HIST2Editable;
+                ImplicitType=Option }
+
+    { 190 ;2   ;Field     ;
+                Name=HIST3;
+                CaptionML=[DEU=Wert;
+                           ENU=Value];
+                ApplicationArea=#All;
+                SourceExpr="Org-Value History";
+                Visible=HIST3Visible;
+                Editable=HIST3Editable;
+                ImplicitType=Code20 }
+
+    { 192 ;2   ;Field     ;
+                Name=HIST4;
+                CaptionML=[DEU=geÑndert am;
+                           ENU=modified at];
+                ApplicationArea=#All;
+                SourceExpr="Org-Value from Date";
+                Visible=HIST4Visible;
+                Editable=HIST4Editable;
+                ImplicitType=Date }
+
+    { 194 ;2   ;Field     ;
+                Name=HIST5;
+                CaptionML=[DEU=bis;
+                           ENU=until];
+                ApplicationArea=#All;
+                SourceExpr="Org-Value to Date";
+                Visible=HIST5Visible;
+                Editable=HIST5Editable;
+                ImplicitType=Date }
+
+    { 198 ;2   ;Field     ;
+                Name=HIST6;
+                CaptionML=[DEU=Urlaub;
+                           ENU=Vacation];
+                ApplicationArea=#All;
+                SourceExpr="Vacation Field";
+                Visible=HIST6Visible;
+                Editable=HIST6Editable;
+                ImplicitType=Option }
+
+    { 200 ;2   ;Field     ;
+                Name=HIST7;
+                CaptionML=[DEU=Wert;
+                           ENU=Value];
+                ApplicationArea=#All;
+                SourceExpr="Vacation Value";
+                Visible=HIST7Visible;
+                Editable=HIST7Editable;
+                ImplicitType=Decimal }
+
+    { 202 ;2   ;Field     ;
+                Name=HIST8;
+                CaptionML=[DEU=geÑndert am;
+                           ENU=modified at];
+                ApplicationArea=#All;
+                SourceExpr="Vacation Value from Date";
+                Visible=HIST8Visible;
+                Editable=HIST8Editable;
+                ImplicitType=Date }
+
+    { 204 ;2   ;Field     ;
+                Name=HIST9;
+                CaptionML=[DEU=bis;
+                           ENU=until];
+                ApplicationArea=#All;
+                SourceExpr="Vacation Value to Date";
+                Visible=HIST9Visible;
+                Editable=HIST9Editable;
+                ImplicitType=Date }
+
+    { 1113500001;2;Field  ;
+                Name=HIST10;
+                CaptionML=[DEU=Datumsfeld;
+                           ENU=Date Field];
+                ApplicationArea=#All;
+                SourceExpr="Date Field";
+                Visible=HIST10Visible;
+                Editable=HIST10Editable;
+                ImplicitType=Option }
+
+    { 1113500002;2;Field  ;
+                Name=HIST11;
+                CaptionML=[DEU=Wert;
+                           ENU=Value];
+                ApplicationArea=#All;
+                SourceExpr="Date Value";
+                Visible=HIST11Visible;
+                Editable=HIST11Editable;
+                ImplicitType=Date }
+
+    { 1113500003;2;Field  ;
+                Name=HIST12;
+                CaptionML=[DEU=geÑndert am;
+                           ENU=modified at];
+                ApplicationArea=#All;
+                SourceExpr="Date Value from Date";
+                Visible=HIST12Visible;
+                Editable=HIST12Editable;
+                ImplicitType=Date }
+
+    { 1113500004;2;Field  ;
+                Name=HIST13;
+                CaptionML=[DEU=bis;
+                           ENU=until];
+                ApplicationArea=#All;
+                SourceExpr="Date Value to Date";
+                Visible=HIST13Visible;
+                Editable=HIST13Editable;
+                ImplicitType=Date }
+
+    { 1113500000;2;Field  ;
+                Name=HIST14;
+                CaptionML=[DEU=Textfeld;
+                           ENU=Text Field];
+                ApplicationArea=#All;
+                SourceExpr="Text Field";
+                Visible=HIST14Visible;
+                Editable=HIST14Editable;
+                ImplicitType=Option }
+
+    { 1113500005;2;Field  ;
+                Name=HIST15;
+                CaptionML=[DEU=Wert;
+                           ENU=Value];
+                ApplicationArea=#All;
+                SourceExpr="Text Value";
+                Visible=HIST15Visible;
+                Editable=HIST15Editable;
+                ImplicitType=Text80 }
+
+    { 1113500006;2;Field  ;
+                Name=HIST16;
+                CaptionML=[DEU=geÑndert am;
+                           ENU=modified at];
+                ApplicationArea=#All;
+                SourceExpr="Text Value from Date";
+                Visible=HIST16Visible;
+                Editable=HIST16Editable;
+                ImplicitType=Date }
+
+    { 1113500007;2;Field  ;
+                Name=HIST17;
+                CaptionML=[DEU=bis;
+                           ENU=until];
+                ApplicationArea=#All;
+                SourceExpr="Text Value to Date";
+                Visible=HIST17Visible;
+                Editable=HIST17Editable;
+                ImplicitType=Date }
+
+    { 1113500008;2;Field  ;
+                Name=HIST18;
+                CaptionML=[DEU=Dezimalfeld;
+                           ENU=Decimal Field];
+                ApplicationArea=#All;
+                SourceExpr="Decimal Field";
+                Visible=HIST18Visible;
+                Editable=HIST18Editable;
+                ImplicitType=Option }
+
+    { 1113500009;2;Field  ;
+                Name=HIST19;
+                CaptionML=[DEU=Wert;
+                           ENU=Value];
+                ApplicationArea=#All;
+                SourceExpr="Decimal Value";
+                Visible=HIST19Visible;
+                Editable=HIST19Editable;
+                ImplicitType=Decimal }
+
+    { 1113500010;2;Field  ;
+                Name=HIST20;
+                CaptionML=[DEU=geÑndert am;
+                           ENU=modified at];
+                ApplicationArea=#All;
+                SourceExpr="Decimal Value from Date";
+                Visible=HIST20Visible;
+                Editable=HIST20Editable;
+                ImplicitType=Date }
+
+    { 1113500011;2;Field  ;
+                Name=HIST21;
+                CaptionML=[DEU=bis;
+                           ENU=until];
+                ApplicationArea=#All;
+                SourceExpr="Decimal Value to Date";
+                Visible=HIST21Visible;
+                Editable=HIST21Editable;
+                ImplicitType=Date }
+
+    { 1113500012;2;Field  ;
+                Name=HIST22;
+                CaptionML=[DEU=Codefeld;
+                           ENU=Code Field];
+                ApplicationArea=#All;
+                SourceExpr="Code Field";
+                Visible=HIST22Visible;
+                Editable=HIST22Editable;
+                ImplicitType=Option }
+
+    { 1113500013;2;Field  ;
+                Name=HIST23;
+                CaptionML=[DEU=Wert;
+                           ENU=Value];
+                ApplicationArea=#All;
+                SourceExpr="Code Value";
+                Visible=HIST23Visible;
+                Editable=HIST23Editable;
+                ImplicitType=Code50 }
+
+    { 1113500014;2;Field  ;
+                Name=HIST24;
+                CaptionML=[DEU=geÑndert am;
+                           ENU=modified at];
+                ApplicationArea=#All;
+                SourceExpr="Code Value from Date";
+                Visible=HIST24Visible;
+                Editable=HIST24Editable;
+                ImplicitType=Date }
+
+    { 1113500015;2;Field  ;
+                Name=HIST25;
+                CaptionML=[DEU=bis;
+                           ENU=until];
+                ApplicationArea=#All;
+                SourceExpr="Code Value to Date";
+                Visible=HIST25Visible;
+                Editable=HIST25Editable;
+                ImplicitType=Date }
+
+    { 208 ;2   ;Field     ;
+                Name=HIST26;
+                CaptionML=[DEU=Datum letzte énderung;
+                           ENU=Date of Last Change];
+                ApplicationArea=#All;
+                SourceExpr="Date of Last Change";
+                Visible=HIST26Visible;
+                Editable=HIST26Editable;
+                ImplicitType=Date }
+
+    { 210 ;2   ;Field     ;
+                Name=HIST27;
+                CaptionML=[DEU=Uhrzeit letzte énderung;
+                           ENU=Time of Last Change];
+                ApplicationArea=#All;
+                SourceExpr="Time of Last Change";
+                Visible=HIST27Visible;
+                Editable=HIST27Editable;
+                ImplicitType=Time }
+
+    { 212 ;2   ;Field     ;
+                Name=HIST28;
+                CaptionML=[DEU=Benutzernr. letzte énderung;
+                           ENU=User No. of Last Change];
+                ApplicationArea=#All;
+                SourceExpr="User No. of Last Change";
+                Visible=HIST28Visible;
+                Editable=HIST28Editable;
+                ImplicitType=Code50 }
+
+  }
+  CODE
+  {
+    VAR
+      GfEmployeeList1@1113500000 : Page 5056276;
+      GfEmployeeList2@1113500001 : Page 5056291;
+      GuStdServices@1113500002 : Codeunit 5056250;
+      GuTermServices@1113500003 : Codeunit 5056253;
+      GrInteger@1113500004 : Record 2000000026;
+      GrSetup@1113500005 : Record 5056250;
+      GrSetup2@1113500006 : Record 5056318;
+      GrUserLine@1113500007 : Record 5056251;
+      GrEmployee@1113500008 : Record 5056260;
+      GrEmployee1@1113500009 : Record 5056260;
+      GvEmployee@1113500010 : TEMPORARY Record 5056260;
+      GrEmplFieldLine@1000000000 : Record 5056262;
+      GrOrgGrLine@1113500011 : Record 5056279;
+      GrTerminal@1113500012 : Record 5056316;
+      GrEmplField@1000000021 : Record 5056316;
+      GrUserLineTM@1113500250 : Record 5056261;
+      GoPermissionType@1000000005 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000004 : Boolean;
+      GtTitle@1113500013 : Text[250];
+      GcID@1113500014 : Code[10];
+      GcEmplNo@1113500015 : Code[20];
+      GcEmplFieldNo@1113500016 : Code[20];
+      GtStatusFilter@1113500017 : Text[30];
+      TgText001@1113500018 : TextConst 'DEU=Wollen Sie die Personaldaten an die Terminals senden?;ENU=Do you want to start the terminal transfer of the employee data?';
+      TgError001@1113500019 : TextConst 'DEU=FÅr diesen Mitarbeiter sind alle Module inaktiv;ENU=For this employee all modules are disabled.';
+      TgError002@1113500020 : TextConst 'DEU=Ein Vorgesetzter darf nicht gleichzeitig als Vertreter angelegt werden;ENU=It is not possible to create an employee as stand-in and superior at the same time';
+      TgError003@1113500021 : TextConst 'DEU=Ein Vertreter darf nicht gleichzeitig als Vorgesetzter angelegt werden;ENU=It is not possible to create an employee as stand-in and superior at the same time';
+      TgError004@1113500022 : TextConst 'DEU=Ein Mitarbeiter darf nur einmal als Vorgesetzter angelegt werden;ENU=It is only possible to create an employee as superior just once';
+      TgError005@1113500023 : TextConst 'DEU=Ein Mitarbeiter darf nur einmal als Vertreter angelegt werden;ENU=It is only possible to create an employee as stand-in just once';
+      GtEmplFieldDescr@1000000022 : Text[10];
+      GbHistoryEdit@1113500024 : Boolean;
+      TgError006@1113500025 : TextConst 'DEU=Bei der Workflow-Steuerung fÅr Zeitkorrekturen ist die Definition von Vertretern nicht vorgesehen;ENU=Substitutes are not provided for the Time Corrections-Workflow';
+      GbProtectedArea@1113500026 : Boolean;
+      TgError007@1113500027 : TextConst 'DEU=Zuordnung von Terminals im geschÅtzten Bereich nicht gestattet;ENU=Allocation of Terminals in the protected area not allowed';
+      GdDefFrDate@1000000001 : Date;
+      GdDefToDate@1000000002 : Date;
+      APPR1Visible@1113500029 : Boolean INDATASET;
+      APPR2Visible@1113500030 : Boolean INDATASET;
+      APPR3Visible@1113500031 : Boolean INDATASET;
+      APPR4Visible@1113500032 : Boolean INDATASET;
+      APPR5Visible@1113500033 : Boolean INDATASET;
+      APPR6Visible@1113500034 : Boolean INDATASET;
+      APPR7Visible@1113500035 : Boolean INDATASET;
+      APPR8Visible@1113500036 : Boolean INDATASET;
+      APPR9Visible@1113500037 : Boolean INDATASET;
+      APPR10Visible@1113500038 : Boolean INDATASET;
+      APPR11Visible@1113500039 : Boolean INDATASET;
+      APPR12Visible@1113500040 : Boolean INDATASET;
+      APPR13Visible@1113500041 : Boolean INDATASET;
+      APPR14Visible@1113500042 : Boolean INDATASET;
+      APPR15Visible@1113500043 : Boolean INDATASET;
+      APPR16Visible@1113500044 : Boolean INDATASET;
+      APPR17Visible@1113500045 : Boolean INDATASET;
+      APPR18Visible@1113500046 : Boolean INDATASET;
+      APPR19Visible@1113500047 : Boolean INDATASET;
+      APPR20Visible@1113500048 : Boolean INDATASET;
+      APPR21Visible@1113500049 : Boolean INDATASET;
+      APPR22Visible@1113500050 : Boolean INDATASET;
+      APPR23Visible@1113500051 : Boolean INDATASET;
+      APPR24Visible@1113500052 : Boolean INDATASET;
+      APPR25Visible@1113500053 : Boolean INDATASET;
+      APPR26Visible@1113500054 : Boolean INDATASET;
+      APPR27Visible@1113500055 : Boolean INDATASET;
+      APPR29Visible@1113500056 : Boolean INDATASET;
+      APPR30Visible@1113500057 : Boolean INDATASET;
+      APPR31Visible@1113500058 : Boolean INDATASET;
+      APPR33Visible@1113500059 : Boolean INDATASET;
+      APPR34Visible@1113500060 : Boolean INDATASET;
+      APPR35Visible@1113500061 : Boolean INDATASET;
+      APPR37Visible@1113500062 : Boolean INDATASET;
+      APPR38Visible@1113500063 : Boolean INDATASET;
+      APPR39Visible@1113500064 : Boolean INDATASET;
+      APPR41Visible@1113500065 : Boolean INDATASET;
+      APPR42Visible@1113500066 : Boolean INDATASET;
+      APPR43Visible@1113500067 : Boolean INDATASET;
+      APPR45Visible@1113500068 : Boolean INDATASET;
+      APPR46Visible@1113500069 : Boolean INDATASET;
+      APPR47Visible@1113500070 : Boolean INDATASET;
+      APPR49Visible@1113500071 : Boolean INDATASET;
+      APPR50Visible@1113500072 : Boolean INDATASET;
+      APPR51Visible@1113500073 : Boolean INDATASET;
+      APPR53Visible@1113500074 : Boolean INDATASET;
+      APPR54Visible@1113500075 : Boolean INDATASET;
+      APPR55Visible@1113500076 : Boolean INDATASET;
+      APPR57Visible@1113500077 : Boolean INDATASET;
+      APPR58Visible@1113500078 : Boolean INDATASET;
+      TREF1Visible@1113500079 : Boolean INDATASET;
+      TREF2Visible@1113500080 : Boolean INDATASET;
+      TREF3Visible@1113500081 : Boolean INDATASET;
+      TREF4Visible@1113500082 : Boolean INDATASET;
+      TREF5Visible@1113500083 : Boolean INDATASET;
+      TREF6Visible@1113500084 : Boolean INDATASET;
+      TREF7Visible@1113500085 : Boolean INDATASET;
+      TREF8Visible@1113500086 : Boolean INDATASET;
+      TREF9Visible@1113500087 : Boolean INDATASET;
+      TREF10Visible@1113500088 : Boolean INDATASET;
+      TREF11Visible@1113500089 : Boolean INDATASET;
+      TREF12Visible@1113500090 : Boolean INDATASET;
+      TREF13Visible@1113500091 : Boolean INDATASET;
+      TREF14Visible@1113500092 : Boolean INDATASET;
+      TREF15Visible@1113500093 : Boolean INDATASET;
+      TREF16Visible@1113500094 : Boolean INDATASET;
+      TREF17Visible@1113500095 : Boolean INDATASET;
+      TREF18Visible@1113500096 : Boolean INDATASET;
+      APPL1Visible@1113500097 : Boolean INDATASET;
+      APPL2Visible@1113500098 : Boolean INDATASET;
+      APPL3Visible@1113500099 : Boolean INDATASET;
+      APPL4Visible@1113500100 : Boolean INDATASET;
+      APPL5Visible@1113500101 : Boolean INDATASET;
+      APPL6Visible@1113500102 : Boolean INDATASET;
+      APPL7Visible@1113500103 : Boolean INDATASET;
+      APPL8Visible@1113500104 : Boolean INDATASET;
+      APPL9Visible@1113500105 : Boolean INDATASET;
+      APPL10Visible@1113500106 : Boolean INDATASET;
+      APPL11Visible@1113500107 : Boolean INDATASET;
+      APPL12Visible@1113500108 : Boolean INDATASET;
+      APPL13Visible@1113500109 : Boolean INDATASET;
+      APPL14Visible@1113500110 : Boolean INDATASET;
+      APPL15Visible@1113500111 : Boolean INDATASET;
+      APPL16Visible@1113500112 : Boolean INDATASET;
+      APPL17Visible@1113500113 : Boolean INDATASET;
+      APPL18Visible@1113500114 : Boolean INDATASET;
+      APPL19Visible@1113500115 : Boolean INDATASET;
+      APPL20Visible@1113500116 : Boolean INDATASET;
+      APPL21Visible@1113500117 : Boolean INDATASET;
+      APPL22Visible@1113500118 : Boolean INDATASET;
+      APPL23Visible@1113500119 : Boolean INDATASET;
+      APPL24Visible@1113500120 : Boolean INDATASET;
+      APPL25Visible@1113500121 : Boolean INDATASET;
+      APPL26Visible@1113500122 : Boolean INDATASET;
+      APPL27Visible@1113500123 : Boolean INDATASET;
+      APPL28Visible@1113500124 : Boolean INDATASET;
+      APPL29Visible@1113500125 : Boolean INDATASET;
+      APPL30Visible@1113500126 : Boolean INDATASET;
+      APPL31Visible@1113500127 : Boolean INDATASET;
+      APPL32Visible@1113500128 : Boolean INDATASET;
+      APPL33Visible@1113500129 : Boolean INDATASET;
+      APPL34Visible@1113500130 : Boolean INDATASET;
+      APPL35Visible@1113500131 : Boolean INDATASET;
+      APPL36Visible@1113500132 : Boolean INDATASET;
+      APPL37Visible@1113500133 : Boolean INDATASET;
+      APPL38Visible@1113500134 : Boolean INDATASET;
+      APPL39Visible@1113500135 : Boolean INDATASET;
+      APPL40Visible@1113500136 : Boolean INDATASET;
+      APPL41Visible@1113500137 : Boolean INDATASET;
+      APPL42Visible@1113500138 : Boolean INDATASET;
+      APPL43Visible@1113500139 : Boolean INDATASET;
+      APPL44Visible@1113500140 : Boolean INDATASET;
+      APPL45Visible@1113500141 : Boolean INDATASET;
+      APPL46Visible@1113500142 : Boolean INDATASET;
+      APPL47Visible@1113500143 : Boolean INDATASET;
+      APPL48Visible@1113500144 : Boolean INDATASET;
+      APPL49Visible@1113500145 : Boolean INDATASET;
+      APPL50Visible@1113500146 : Boolean INDATASET;
+      TERM1Visible@1113500147 : Boolean INDATASET;
+      TERM2Visible@1113500148 : Boolean INDATASET;
+      TERM3Visible@1113500149 : Boolean INDATASET;
+      TERM4Visible@1113500150 : Boolean INDATASET;
+      TERM5Visible@1113500151 : Boolean INDATASET;
+      TERM6Visible@1113500152 : Boolean INDATASET;
+      TERM7Visible@1113500153 : Boolean INDATASET;
+      TERM8Visible@1113500154 : Boolean INDATASET;
+      TERM9Visible@1113500155 : Boolean INDATASET;
+      TERM10Visible@1113500156 : Boolean INDATASET;
+      TERM11Visible@1113500157 : Boolean INDATASET;
+      TERM12Visible@1113500158 : Boolean INDATASET;
+      TERM13Visible@1113500159 : Boolean INDATASET;
+      TERM14Visible@1113500160 : Boolean INDATASET;
+      TERM15Visible@1113500161 : Boolean INDATASET;
+      TERM16Visible@1113500162 : Boolean INDATASET;
+      INDI1Visible@1113500163 : Boolean INDATASET;
+      INDI2Visible@1113500164 : Boolean INDATASET;
+      INDI3Visible@1113500165 : Boolean INDATASET;
+      INDI4Visible@1113500166 : Boolean INDATASET;
+      INDI5Visible@1113500167 : Boolean INDATASET;
+      INDI6Visible@1000000020 : Boolean INDATASET;
+      COMP1Visible@1113500168 : Boolean INDATASET;
+      COMP2Visible@1113500169 : Boolean INDATASET;
+      COMP3Visible@1113500170 : Boolean INDATASET;
+      PLAN1Visible@1113500171 : Boolean INDATASET;
+      PLAN2Visible@1113500172 : Boolean INDATASET;
+      PLAN3Visible@1113500173 : Boolean INDATASET;
+      PLAN4Visible@1113500174 : Boolean INDATASET;
+      PLAN5Visible@1113500175 : Boolean INDATASET;
+      PLAN6Visible@1113500176 : Boolean INDATASET;
+      PLAN7Visible@1113500177 : Boolean INDATASET;
+      PLAN8Visible@1113500178 : Boolean INDATASET;
+      QUAL1Visible@1113500179 : Boolean INDATASET;
+      QUAL2Visible@1113500180 : Boolean INDATASET;
+      QUAL3Visible@1113500181 : Boolean INDATASET;
+      QUAL4Visible@1113500182 : Boolean INDATASET;
+      QUAL5Visible@1113500249 : Boolean INDATASET;
+      QUAL6Visible@1113500248 : Boolean INDATASET;
+      DEPT1Visible@1113500183 : Boolean INDATASET;
+      DEPT2Visible@1113500184 : Boolean INDATASET;
+      DEPT3Visible@1113500185 : Boolean INDATASET;
+      DEPT4Visible@1113500186 : Boolean INDATASET;
+      DEPT5Visible@1113500187 : Boolean INDATASET;
+      DEPT6Visible@1113500188 : Boolean INDATASET;
+      DEPT7Visible@1113500189 : Boolean INDATASET;
+      DEPT8Visible@1113500190 : Boolean INDATASET;
+      HIST1Visible@1113500191 : Boolean INDATASET;
+      HIST2Visible@1113500192 : Boolean INDATASET;
+      HIST3Visible@1113500193 : Boolean INDATASET;
+      HIST4Visible@1113500194 : Boolean INDATASET;
+      HIST5Visible@1113500195 : Boolean INDATASET;
+      HIST6Visible@1113500196 : Boolean INDATASET;
+      HIST7Visible@1113500197 : Boolean INDATASET;
+      HIST8Visible@1113500198 : Boolean INDATASET;
+      HIST9Visible@1113500199 : Boolean INDATASET;
+      HIST10Visible@1113500200 : Boolean INDATASET;
+      HIST11Visible@1113500201 : Boolean INDATASET;
+      HIST12Visible@1113500202 : Boolean INDATASET;
+      HIST13Visible@1113500231 : Boolean INDATASET;
+      HIST14Visible@1113500230 : Boolean INDATASET;
+      HIST15Visible@1113500229 : Boolean INDATASET;
+      HIST16Visible@1113500228 : Boolean INDATASET;
+      HIST17Visible@1113500227 : Boolean INDATASET;
+      HIST18Visible@1113500226 : Boolean INDATASET;
+      HIST19Visible@1113500225 : Boolean INDATASET;
+      HIST20Visible@1113500224 : Boolean INDATASET;
+      HIST21Visible@1113500223 : Boolean INDATASET;
+      HIST22Visible@1113500222 : Boolean INDATASET;
+      HIST23Visible@1113500221 : Boolean INDATASET;
+      HIST24Visible@1113500220 : Boolean INDATASET;
+      HIST25Visible@1113500219 : Boolean INDATASET;
+      HIST26Visible@1113500218 : Boolean INDATASET;
+      HIST27Visible@1113500217 : Boolean INDATASET;
+      HIST28Visible@1113500216 : Boolean INDATASET;
+      FILESENDVisible@1113500203 : Boolean INDATASET;
+      HIST1Editable@1113500204 : Boolean INDATASET;
+      HIST2Editable@1113500205 : Boolean INDATASET;
+      HIST3Editable@1113500206 : Boolean INDATASET;
+      HIST4Editable@1113500207 : Boolean INDATASET;
+      HIST5Editable@1113500208 : Boolean INDATASET;
+      HIST6Editable@1113500209 : Boolean INDATASET;
+      HIST7Editable@1113500210 : Boolean INDATASET;
+      HIST8Editable@1113500211 : Boolean INDATASET;
+      HIST9Editable@1113500212 : Boolean INDATASET;
+      HIST10Editable@1113500213 : Boolean INDATASET;
+      HIST11Editable@1113500214 : Boolean INDATASET;
+      HIST12Editable@1113500215 : Boolean INDATASET;
+      HIST13Editable@1113500247 : Boolean INDATASET;
+      HIST14Editable@1113500246 : Boolean INDATASET;
+      HIST15Editable@1113500245 : Boolean INDATASET;
+      HIST16Editable@1113500244 : Boolean INDATASET;
+      HIST17Editable@1113500243 : Boolean INDATASET;
+      HIST18Editable@1113500242 : Boolean INDATASET;
+      HIST19Editable@1113500241 : Boolean INDATASET;
+      HIST20Editable@1113500240 : Boolean INDATASET;
+      HIST21Editable@1113500239 : Boolean INDATASET;
+      HIST22Editable@1113500238 : Boolean INDATASET;
+      HIST23Editable@1113500237 : Boolean INDATASET;
+      HIST24Editable@1113500236 : Boolean INDATASET;
+      HIST25Editable@1113500235 : Boolean INDATASET;
+      HIST26Editable@1113500234 : Boolean INDATASET;
+      HIST27Editable@1113500233 : Boolean INDATASET;
+      HIST28Editable@1113500232 : Boolean INDATASET;
+      TgError008@1000000003 : TextConst 'DEU=Mitarbeiter %1 ist bereits vom %2 bis %3 an %4 %5 ausgeliehen.;ENU=Employees %1 is already lent from %2 to %3 to %4 %5.';
+      TgError999@1113500251 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+      TgConstAPPL@1000000013 : TextConst 'DEU=APPL;ENU=APPL';
+      TgConstAPPR@1000000011 : TextConst 'DEU=APPR;ENU=APPR';
+      TgConstCOMP@1000000015 : TextConst 'DEU=COMP;ENU=COMP';
+      TgConstCOMPANY@1000000008 : TextConst 'DEU=COMPANY;ENU=COMPANY';
+      TgConstDEPARTMENT@1000000019 : TextConst 'DEU=DEPARTMENT;ENU=DEPARTMENT';
+      TgConstDEPT@1000000018 : TextConst 'DEU=DEPT;ENU=DEPT';
+      TgConstHISTORY@1000000010 : TextConst 'DEU=HISTORY;ENU=HISTORY';
+      TgConstPLAN@1000000009 : TextConst 'DEU=PLAN;ENU=PLAN';
+      TgConstQUAL@1000000016 : TextConst 'DEU=QUAL;ENU=QUAL';
+      TgConstQUALIFY@1000000017 : TextConst 'DEU=QUALIFY;ENU=QUALIFY';
+      TgConstTERM@1000000014 : TextConst 'DEU=TERM;ENU=TERM';
+      TgConstTERMINALS@1000000006 : TextConst 'DEU=TERMINALS;ENU=TERMINALS';
+      TgConstTREF@1000000012 : TextConst 'DEU=TREF;ENU=TREF';
+      TgConstWORKFLOW@1000000007 : TextConst 'DEU=WORKFLOW;ENU=WORKFLOW';
+
+    PROCEDURE Def@2(PtTitle@1113500001 : Text[250];PcID@1113500002 : Code[10];PcEmplNo@1113500000 : Code[20];PcEmplFieldNo@1113500003 : Code[20];PtStatusFilter@1113500004 : Text[30]);
+    BEGIN
+      GtTitle := PtTitle;
+      GcID := PcID;
+      GcEmplNo := PcEmplNo;
+      GcEmplFieldNo := PcEmplFieldNo;
+      GtStatusFilter := PtStatusFilter;
+    END;
+
+    PROCEDURE Def1@1000000000(PdFrDate@1000000000 : Date;PdToDate@1000000001 : Date);
+    BEGIN
+      GdDefFrDate := PdFrDate;
+      GdDefToDate := PdToDate;
+    END;
+
+    PROCEDURE Back@1(VAR BcEmplNo@1113500000 : Code[20];VAR BcEmplFieldNo@1113500001 : Code[20];VAR BiLineNo@1113500002 : Integer);
+    BEGIN
+      BcEmplNo := "Employee No.";
+      BcEmplFieldNo := "Empl. Field No.";
+      BiLineNo := "Line No.";
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

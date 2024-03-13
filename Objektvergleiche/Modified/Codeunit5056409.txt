@@ -1,0 +1,31 @@
+OBJECT Codeunit 5056409 UpgradeServices/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.10.20;
+    Time=15:58:58;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            CallRun;
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE CallRun@56();
+    VAR
+      LiI@1113500000 : Integer;
+      LiNum@1113500001 : Integer;
+      LiSeconds@1113500002 : Integer;
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

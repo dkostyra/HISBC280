@@ -1,0 +1,42 @@
+OBJECT Codeunit 50122 Ext. PSA Job PSP-Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,5026266,OnAfterValidateEvent,Blocked)]
+    LOCAL PROCEDURE CheckUserPermissionOnAfterValidateBlocked@50001(VAR Rec@50000 : Record 5026266;VAR xRec@50001 : Record 5026266;CurrFieldNo@50002 : Integer);
+    VAR
+      JobLoc@50003 : Record 167;
+      UserSetupLoc@50004 : Record 91;
+    BEGIN
+      IF JobLoc.GET(Rec."Job No.") AND JobLoc."Closing Invoice created" THEN BEGIN
+        UserSetupLoc.GET(USERID);
+        UserSetupLoc.TESTFIELD("Edit Job Sales Correction",TRUE);
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-15  stw     922          change Blocked: Check User "Edit Job Sales correction"
+    }
+    END.
+  }
+}
+

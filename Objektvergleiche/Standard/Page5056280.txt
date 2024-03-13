@@ -1,0 +1,213 @@
+OBJECT Page 5056280 Employee FactBox/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.05.15;
+    Time=15:55:25;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Personal Zeitposten;
+               ENU=Employee Time Entries];
+    SourceTable=Table5056260;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 GrSetup.GET('1');
+
+                 GtCurrentPeriod := FORMAT(GrSetup."GE/Begin of Current Period") + ' - ' + FORMAT(GrSetup."GE/End of Current Period");
+                 SETRANGE(Rec."Date Filter",GrSetup."GE/Begin of Current Period",GrSetup."GE/End of Current Period");
+
+                 IF "Pay Group No." <> '' THEN BEGIN
+                   IF GrPayGroup.GET("Pay Group No.",4) THEN BEGIN
+                     IF (GrPayGroup."Begin current Period" <> 0D) AND
+                        (GrPayGroup."End current Period" <> 0D) THEN BEGIN
+                       GtCurrentPeriod := FORMAT(GrPayGroup."Begin current Period") + ' - ' + FORMAT(GrPayGroup."End current Period");
+                       SETRANGE(Rec."Date Filter",GrPayGroup."Begin current Period",GrPayGroup."End current Period");
+                     END;
+                   END;
+                 END;
+
+                 IF TODAY <= GrSetup."GE/End of Current Year" THEN BEGIN
+                   SETRANGE("Vacation Taken - Filter",GrSetup."GE/Begin of Current Year",TODAY);
+                 END ELSE BEGIN
+                   SETRANGE("Vacation Taken - Filter",GrSetup."GE/Begin of Current Year",GrSetup."GE/End of Current Year");
+                 END;
+                 SETRANGE("Vacation Planned - Filter",GrSetup."GE/Begin of Current Year",GrSetup."GE/End of Current Year");
+
+                 IF (GrSetup."TP/Vacation in Hours" = TRUE) OR ("Vacation in Hours" = TRUE) THEN BEGIN
+                   GnVacEntitle := "Standard Vac. Entitlement Hrs." + "Handic. Vac.1 Entitlement Hrs." +
+                     "Special Vac.2 Entitlement (H)" + "Adaptation Vacation Hours" +
+                     "Std. Vac.Car.Fwd.Prev.Y.(H)" + "Handic. Vac.1 Hours Car. Fwd." +
+                     "Spec. Vac.2 Hours Car. Fwd.";
+                 END ELSE BEGIN
+                   GnVacEntitle := "Std. Vac. Entitlem. Days" + "Handic. Vac. Entitlem. Days" +
+                     "Vacation Payed Days" + "Spec. Vac.3 Entitlem. Days" +
+                     "Std.Vac.Days Car.Fwd.Prev.Y." + "Handic. Vac.1 Days Car. Fwd." +
+                     "Vacation Expired Days" + "Vacation Add. Limited Days";
+                 END;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       SETRANGE(Rec."Date Filter",GrSetup."GE/Begin of Current Period",GrSetup."GE/End of Current Period");
+
+                       IF "Pay Group No." <> '' THEN BEGIN
+                         IF GrPayGroup.GET("Pay Group No.",4) THEN BEGIN
+                           IF (GrPayGroup."Begin current Period" <> 0D) AND
+                              (GrPayGroup."End current Period" <> 0D) THEN BEGIN
+                             GtCurrentPeriod := FORMAT(GrPayGroup."Begin current Period") + ' - ' + FORMAT(GrPayGroup."End current Period");
+                             SETRANGE(Rec."Date Filter",GrPayGroup."Begin current Period",GrPayGroup."End current Period");
+                           END;
+                         END;
+                       END;
+
+                       IF TODAY <= GrSetup."GE/End of Current Year" THEN BEGIN
+                         SETRANGE("Vacation Taken - Filter",GrSetup."GE/Begin of Current Year",TODAY);
+                       END ELSE BEGIN
+                         SETRANGE("Vacation Taken - Filter",GrSetup."GE/Begin of Current Year",GrSetup."GE/End of Current Year");
+                       END;
+
+                       SETRANGE("Vacation Planned - Filter",GrSetup."GE/Begin of Current Year",GrSetup."GE/End of Current Year");
+
+                       IF (GrSetup."TP/Vacation in Hours" = TRUE) OR ("Vacation in Hours" = TRUE) THEN BEGIN
+                         GnVacEntitle := "Standard Vac. Entitlement Hrs." + "Handic. Vac.1 Entitlement Hrs." +
+                           "Special Vac.2 Entitlement (H)" + "Adaptation Vacation Hours" +
+                           "Std. Vac.Car.Fwd.Prev.Y.(H)" + "Handic. Vac.1 Hours Car. Fwd." +
+                           "Spec. Vac.2 Hours Car. Fwd.";
+                       END ELSE BEGIN
+                         GnVacEntitle := "Std. Vac. Entitlem. Days" + "Handic. Vac. Entitlem. Days" +
+                           "Vacation Payed Days" + "Spec. Vac.3 Entitlem. Days" +
+                           "Std.Vac.Days Car.Fwd.Prev.Y." + "Handic. Vac.1 Days Car. Fwd." +
+                           "Vacation Expired Days" + "Vacation Add. Limited Days";
+                       END;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1113500000;;Container;
+                ContainerType=ContentArea }
+
+    { 1113500026;1;Group  ;
+                CaptionML=[DEU=Aktuelle Periode;
+                           ENU=Current Period];
+                GroupType=Group }
+
+    { 1113500027;2;Field  ;
+                SourceExpr=GtCurrentPeriod;
+                ImplicitType=Text30 }
+
+    { 1113500001;1;Group  ;
+                CaptionML=[DEU=Salden;
+                           ENU=Balances];
+                GroupType=Group }
+
+    { 1113500002;2;Field  ;
+                CaptionML=[DEU=Vortr„ge;
+                           ENU=Values Car. Fwd.];
+                SourceExpr="Values Car. Fwd.";
+                ImplicitType=Decimal }
+
+    { 1113500003;2;Field  ;
+                CaptionML=[DEU=Salden Periode;
+                           ENU=Balances Period];
+                SourceExpr="Balances Period";
+                ImplicitType=Decimal }
+
+    { 1113500004;2;Field  ;
+                CaptionML=[DEU=Salden Gesamt;
+                           ENU=Balances Total];
+                SourceExpr="Balances Total";
+                ImplicitType=Decimal }
+
+    { 1113500007;1;Group  ;
+                CaptionML=[DEU=Urlaub;
+                           ENU=Vacation];
+                GroupType=Group }
+
+    { 1113500022;2;Field  ;
+                CaptionML=[DEU=Urlaubsanspruch;
+                           ENU=Vacation Entitlement];
+                SourceExpr=GnVacEntitle;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 1113500021;2;Field  ;
+                CaptionML=[DEU=Resturlaub aktuell;
+                           ENU=Current Remaining Vacation];
+                SourceExpr="Rem. Vac. Days taken";
+                ImplicitType=Decimal }
+
+    { 1113500019;2;Field  ;
+                CaptionML=[DEU=Resturlaub Jahresende;
+                           ENU=Rem. Vac. End of Year];
+                SourceExpr="Rem. Vac. Days planned";
+                ImplicitType=Decimal }
+
+    { 1113500005;1;Group  ;
+                CaptionML=[DEU=Statistiken;
+                           ENU=Statistics];
+                GroupType=Group }
+
+    { 1113500006;2;Field  ;
+                CaptionML=[DEU=Anwesenheitszeiten;
+                           ENU=Presence Times];
+                SourceExpr="Presence Times";
+                ImplicitType=Decimal }
+
+    { 1113500008;2;Field  ;
+                CaptionML=[DEU=genehmigte Mehrarbeiten;
+                           ENU=Approved Overtime];
+                SourceExpr="Approved Overtime";
+                ImplicitType=Decimal }
+
+    { 1113500009;2;Field  ;
+                CaptionML=[DEU=ungenehmigte Mehrarbeiten;
+                           ENU=unapproved Overtime];
+                SourceExpr="unapproved Overtime";
+                ImplicitType=Decimal }
+
+    { 1113500011;2;Field  ;
+                CaptionML=[DEU=ungenehmigte Fehlzeiten;
+                           ENU=Not approved Absences];
+                SourceExpr="Not approved Absences";
+                ImplicitType=Decimal }
+
+    { 1113500012;2;Field  ;
+                CaptionML=[DEU=Arztbesuche;
+                           ENU=Medical Appointments];
+                SourceExpr="Medical Appointments";
+                ImplicitType=Decimal }
+
+    { 1113500013;2;Field  ;
+                CaptionML=[DEU=Dienstg„nge;
+                           ENU=Errands];
+                SourceExpr=Errands;
+                ImplicitType=Decimal }
+
+    { 1113500014;2;Field  ;
+                CaptionML=[DEU=Pausenberschreitungen;
+                           ENU=Break Exceedings];
+                SourceExpr="Break Exceedings";
+                ImplicitType=Decimal }
+
+    { 1113500015;2;Field  ;
+                CaptionML=[DEU=Kernzeitabweichungen;
+                           ENU=Core Time Violation];
+                SourceExpr="Core Time Violation";
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+    VAR
+      GrSetup@1113500000 : Record 5056250;
+      GrPayGroup@1000000000 : Record 5056316;
+      GtCurrentPeriod@1113500001 : Text[30];
+      GnVacEntitle@1113500002 : Decimal;
+
+    BEGIN
+    END.
+  }
+}
+

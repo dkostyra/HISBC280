@@ -1,0 +1,167 @@
+OBJECT Page 5025986 Job Evaluation Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.02.19;
+    Time=12:00:00;
+    Version List=PSA13.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektbewertungsvorlage;
+               ENU=Job Evaluation Template];
+    SourceTable=Table5025986;
+    DataCaptionFields=Job No.,Evaluation Book Code;
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 5025856 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5025855 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Pro&jektvorlage;
+                                 ENU=&Job Template];
+                      Image=Template }
+      { 5025854 ;2   ;Action    ;
+                      CaptionML=[DEU=Buchungsstat&istik;
+                                 ENU=Evaluation Statistics];
+                      ApplicationArea=#KVSPSAEval;
+                      RunObject=Page 5026238;
+                      RunPageLink=No.=FIELD(Job No.),
+                                  Evaluationfilter=FIELD(Evaluation Book Code);
+                      Image=EntryStatistics }
+      { 5025853 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5025852 ;1   ;Action    ;
+                      CaptionML=[DEU=&Berechnen;
+                                 ENU=&Calculate];
+                      ApplicationArea=#KVSPSAEval;
+                      Promoted=Yes;
+                      Image=Calculate;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Window@5025850 : Dialog;
+                                 C_PSA001@5025854 : TextConst 'DEU=Projektbewertungsvorlagen berechnen... \;ENU=Calculate Job Evaluation Templates... \';
+                                 C_PSA002@5025853 : TextConst 'DEU=Projektnr.        #1################## \;ENU=Job No.           #1################## \';
+                                 C_PSA003@5025852 : TextConst 'DEU=Bewertungsbuch    #2########\;ENU=Evaluation Book   #2########\';
+                                 C_PSA004@5025851 : TextConst 'DEU=Rubrik   #3#####  #4########################################;ENU=Column   #3#####  #4########################################';
+                               BEGIN
+                                 Window.OPEN(C_PSA001 + C_PSA002 + C_PSA003 + C_PSA004);
+
+                                 Window.UPDATE(1,"Job No.");
+                                 Window.UPDATE(2,"Evaluation Book Code");
+
+                                 JobEvalTemplLine.SETRANGE("Job No.","Job No.");
+                                 JobEvalTemplLine.SETRANGE("Evaluation Book Code","Evaluation Book Code");
+                                 JobEvalTemplLine.SETRANGE("Posting Period","Posting Period");
+                                 IF JobEvalTemplLine.FINDSET THEN
+                                   REPEAT
+                                     Window.UPDATE(3,JobEvalTemplLine."Row No.");
+                                     Window.UPDATE(4,JobEvalTemplLine.Description);
+
+                                     JobEvalTemplLine."Input Amount" := JobEvalTemplMgt.CalcCell(JobEvalTemplLine);
+                                     JobEvalTemplLine."Amount Posted Previous" := 0;
+                                     JobEvalTemplLine."Amount to Post" := 0;
+
+                                     IF JobEvalTemplLine."G/L Integration" <> '' THEN BEGIN
+                                       JobEvalTemplLine."Amount Posted Previous" := JobEvalTemplMgt.GetPrevValues(JobEvalTemplLine);
+                                       JobEvalTemplLine."Amount to Post" := JobEvalTemplLine."Input Amount" - JobEvalTemplLine."Amount Posted Previous";
+                                     END;
+                                     JobEvalTemplLine."Evaluation Amount" := JobEvalTemplLine."Input Amount";
+
+                                     JobEvalTemplLine.MODIFY;
+                                   UNTIL JobEvalTemplLine.NEXT = 0;
+                                 CLEAR(JobEvalTemplMgt);
+                                 Window.CLOSE;
+                               END;
+                                }
+      { 5025851 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bu&chen;
+                                 ENU=&Posting];
+                      Image=Post }
+      { 5025850 ;2   ;Action    ;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=Bu&chen;
+                                 ENU=&Post];
+                      ApplicationArea=#KVSPSAEval;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostOrder;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CODEUNIT.RUN(CODEUNIT::"Post Job Evaluation Template",Rec);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5025863;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025857;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5025858;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Job No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025859;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Evaluation Book Code";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025860;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Posting Period";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 5025862;2;Field     ;
+                ApplicationArea=#KVSPSAEval;
+                SourceExpr="Mark as Posted";
+                ImplicitType=Boolean }
+
+    { 5025861;1;Part      ;
+                ApplicationArea=#KVSPSAEval;
+                SubPageView=SORTING(Job No.,Evaluation Book Code,Posting Period,Line No.);
+                SubPageLink=Job No.=FIELD(Job No.),
+                            Evaluation Book Code=FIELD(Evaluation Book Code),
+                            Posting Period=FIELD(Posting Period);
+                PagePartID=Page5025987 }
+
+  }
+  CODE
+  {
+    VAR
+      JobEvalTemplLine@5025850 : Record 5025987;
+      JobEvalTemplMgt@5025851 : Codeunit 5025913;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : Project 500
+      ---------------------------------------------------------------
+      Extended Job Evaluation
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      stw Stephan Weidmann
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  25.07.08    stw  3128         created
+      01  17.11.11    mr   3390         local Text changed C_PSA001
+      002 2017-09-11  dm   1694         OMA Tool suggestions applied
+      003 2019-01-17  stw  2144         Change PageType to Document ?
+    }
+    END.
+  }
+}
+

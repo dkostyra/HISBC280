@@ -1,0 +1,1377 @@
+OBJECT Page 5056402 TP.Clockings/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.07.16;
+    Time=10:09:35;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ZV.Buchungen;
+               ENU=TP Clockings];
+    DataCaptionExpr=GtTitle;
+    PageType=Card;
+    SourceTableTemporary=Yes;
+    ActionList=ACTIONS
+    {
+      { 1113500027;  ;ActionContainer;
+                      Name=<Action1900000001>;
+                      CaptionML=DEU=<Action1900000001>;
+                      ActionContainerType=ActionItems }
+      { 1113500026;1 ;ActionGroup;
+                      Name=<Action1113500002>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1113500028;2 ;Action    ;
+                      Name=<Action47>;
+                      CaptionML=[DEU=&Sollwerte;
+                                 ENU=Target Values];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Edit;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF GzmClock[1] = 0T THEN BEGIN
+                                   IF GoClockFunction = GoClockFunction::Einfgen THEN BEGIN
+                                     CASE GoClock OF
+                                       GoClock::Kommen:
+                                         BEGIN
+                                           GzmClock[1] := GzTarBegCloc;
+                                           GcmRef[1] := GcTarBegBez;
+                                         END;
+                                     END;
+                                     CASE GoClock OF
+                                       GoClock::Gehen:
+                                         BEGIN
+                                           GzmClock[1] := GzTarEndCloc;
+                                           GcmRef[1] := GcTarEndBez;
+                                         END;
+                                     END;
+                                     CASE GoClock OF
+                                       GoClock::Pause:
+                                         BEGIN
+                                           GzmClock[1] := GzmBreTarBegCloc[1];
+                                           GcmRef[1] := GcmBreTarBegBez[1];
+                                           GzmClock[2] := GzmBreTarEndCloc[2];
+                                           GcmRef[2] := GcmBreTarEndBez[2];
+                                         END;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000002;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 3   ;2   ;Field     ;
+                Name=GoClockFunction;
+                CaptionML=[DEU=Funktion;
+                           ENU=Functions];
+                OptionCaptionML=[DEU=Einfgen,L”schen,Žndern,Vorschl„ge,Alle l”schen,Kom.l”schen,Geh.l”schen,Pau.l”schen,Abw.,Rckgg.,Paarigkeit,Egalisieren,Kom./Geh.Tausch,Kom./Geh.->Pau.,Kom./Geh.->Dienstg.,Zum Vortag,Zum Folgetag;
+                                 ENU=Insert,Delete,Modify,Default,All delete,Com.delete,Leav.delete,Breaks delete,Missing Time,Recall,Make Paired,Equalize,Com./Leav.->Swap,Com./Leav.->Break,Com./Leav.->Errand,To Day before,To following Day];
+                ApplicationArea=#All;
+                SourceExpr=GoClockFunction;
+                OnValidate=BEGIN
+                             IF GzmClock[1] = 0T THEN BEGIN
+                               IF (GoClockFunction = GoClockFunction::Žndern) OR (GoClockFunction = GoClockFunction::L”schen) THEN BEGIN
+                                 CASE GoClock OF
+                                   GoClock::Kommen:
+                                     BEGIN
+                                       GzmClock[1] := GzmClockOrig[1,1];
+                                       GcmRef[1] := GcmBezOrig[1,1];
+                                     END;
+                                 END;
+                                 CASE GoClock OF
+                                   GoClock::Gehen:
+                                     BEGIN
+                                       GzmClock[1] := GzmClockOrig[2,1];
+                                       GcmRef[1] := GcmBezOrig[2,1];
+                                     END;
+                                 END;
+                                 CASE GoClock OF
+                                   GoClock::Dienstgang:
+                                     BEGIN
+                                       GzmClock[1] := GzmClockOrig[3,1];
+                                       GcmRef[1] := GcmBezOrig[3,1];
+                                     END;
+                                 END;
+                                 CASE GoClock OF
+                                   GoClock::Pause:
+                                     BEGIN
+                                       GzmClock[1] := GzmClockOrig[5,1];
+                                       GcmRef[1] := GcmBezOrig[5,1];
+                                     END;
+                                 END;
+                               END;
+                             END;
+                           END;
+                            }
+
+    { 5   ;2   ;Field     ;
+                Name=GoClock;
+                CaptionML=[DEU=Ereignis;
+                           ENU=Event];
+                OptionCaptionML=[DEU=" ,Kommen,Gehen,Dienstgang,Pause,Info,Kommen+Gehen,Kommen+Dienstgang,Gehen+Dienstgang,Kommen+Auftrag";
+                                 ENU=" ,Coming,Leaving,Errand,Break,Info,Coming+Leaving,Coming+Errand,Leaving+Errand,Coming+Order"];
+                ApplicationArea=#All;
+                SourceExpr=GoClock;
+                OnValidate=BEGIN
+                             IF GzmClock[1] = 0T THEN BEGIN
+                               IF (GoClockFunction = GoClockFunction::Žndern) OR (GoClockFunction = GoClockFunction::L”schen) THEN BEGIN
+                                 CASE GoClock OF
+                                   GoClock::Kommen:
+                                     BEGIN
+                                       GzmClock[1] := GzmClockOrig[1,1];
+                                       GcmRef[1] := GcmBezOrig[1,1];
+                                     END;
+                                 END;
+                                 CASE GoClock OF
+                                   GoClock::Gehen:
+                                     BEGIN
+                                       GzmClock[1] := GzmClockOrig[2,1];
+                                       GcmRef[1] := GcmBezOrig[2,1];
+                                     END;
+                                 END;
+                                 CASE GoClock OF
+                                   GoClock::Dienstgang:
+                                     BEGIN
+                                       GzmClock[1] := GzmClockOrig[3,1];
+                                       GcmRef[1] := GcmBezOrig[3,1];
+                                     END;
+                                 END;
+                                 CASE GoClock OF
+                                   GoClock::Pause:
+                                     BEGIN
+                                       GzmClock[1] := GzmClockOrig[5,1];
+                                       GcmRef[1] := GcmBezOrig[5,1];
+                                     END;
+                                 END;
+                               END;
+                             END;
+                           END;
+                            }
+
+    { 32  ;2   ;Field     ;
+                Name=GzmClock1;
+                CaptionML=[DEU=Eingabe Buch.1/Bezug;
+                           ENU=Entry Clock.1/Ref.];
+                ApplicationArea=#All;
+                SourceExpr=GzmClock[1] }
+
+    { 37  ;2   ;Field     ;
+                Name=GcmRef1;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmRef[1] }
+
+    { 35  ;2   ;Field     ;
+                Name=GzmClock2;
+                CaptionML=[DEU=Eingabe Buch.2/Bezug;
+                           ENU=Entry Clock.2/Ref.];
+                ApplicationArea=#All;
+                SourceExpr=GzmClock[2] }
+
+    { 36  ;2   ;Field     ;
+                Name=GcmRef2;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmRef[2] }
+
+    { 48  ;2   ;Field     ;
+                Name=GcmTimeAcc1;
+                CaptionML=[DEU=Zeitkonto 1;
+                           ENU=Time Account 1];
+                ApplicationArea=#All;
+                SourceExpr=GcmTimeAcc[1];
+                TableRelation="Time Account/T".No.;
+                OnValidate=BEGIN
+                             IF (GoClock = GoClock::Kommen) OR
+                                (GoClock = GoClock::Gehen) OR
+                                (GoClock = GoClock::"Kommen+Gehen") OR
+                                (GoClock = GoClock::Info) THEN BEGIN
+                               GcmInfoDescr[1] := '';
+                               IF GcmTimeAcc[1] <> '' THEN BEGIN
+                                 IF NOT GrTimeAcc.GET(GcmTimeAcc[1]) THEN BEGIN
+                                   GcmTimeAcc[1] := '';
+                                   MESSAGE(TgError001);
+                                 END ELSE BEGIN
+                                   GcmInfoDescr[1] := GrTimeAcc."Description 2";
+                                   IF NOT GrTimeAcc."TP/Status Info Clocking" THEN BEGIN
+                                     GcmTimeAcc[1] := '';
+                                     GcmInfoDescr[1] := '';
+                                     MESSAGE(TgError001);
+                                   END;
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           IF (GoClock = GoClock::Kommen) OR
+                              (GoClock = GoClock::Gehen) OR
+                              (GoClock = GoClock::"Kommen+Gehen") OR
+                              (GoClock = GoClock::Info) THEN BEGIN
+                             GrTimeAcc.RESET;
+                             GrTimeAcc.SETRANGE(GrTimeAcc."TP/Status Info Clocking",TRUE);
+                             CLEAR(GfTimeAcc);
+                             GfTimeAcc.SETTABLEVIEW(GrTimeAcc);
+                             GfTimeAcc.LOOKUPMODE(TRUE);
+                             IF GfTimeAcc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfTimeAcc.GETRECORD(GrTimeAcc);
+                               GcmTimeAcc[1] := GrTimeAcc."No.";
+                               GcmInfoDescr[1] := GrTimeAcc."Description 2";
+                             END;
+                           END;
+                         END;
+                          }
+
+    { 1113500007;2;Field  ;
+                Name=GcmInfoDescr1;
+                CaptionML=[DEU=Info Beschr.1;
+                           ENU=Info Descr.1];
+                ApplicationArea=#All;
+                SourceExpr=GcmInfoDescr[1];
+                Editable=false }
+
+    { 135 ;2   ;Field     ;
+                Name=GzmClock3;
+                CaptionML=[DEU=Eingabe Buch.3/Bezug;
+                           ENU=Entry Clock.3/Ref.];
+                ApplicationArea=#All;
+                SourceExpr=GzmClock[3] }
+
+    { 136 ;2   ;Field     ;
+                Name=GcmRef3;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmRef[3] }
+
+    { 133 ;2   ;Field     ;
+                Name=GzmClock4;
+                CaptionML=[DEU=Eingabe Buch.4/Bezug;
+                           ENU=Entry Clock.4/Ref.];
+                ApplicationArea=#All;
+                SourceExpr=GzmClock[4] }
+
+    { 134 ;2   ;Field     ;
+                Name=GcmRef4;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmRef[4] }
+
+    { 132 ;2   ;Field     ;
+                Name=GcmTimeAcc2;
+                CaptionML=[DEU=Zeitkonto 2;
+                           ENU=Time Account 2];
+                ApplicationArea=#All;
+                SourceExpr=GcmTimeAcc[2];
+                TableRelation="Time Account/T".No.;
+                OnValidate=BEGIN
+                             IF (GoClock = GoClock::Kommen) OR
+                                (GoClock = GoClock::Gehen) OR
+                                (GoClock = GoClock::"Kommen+Gehen") OR
+                                (GoClock = GoClock::Info) THEN BEGIN
+                               GcmInfoDescr[2] := '';
+                               IF GcmTimeAcc[2] <> '' THEN BEGIN
+                                 IF NOT GrTimeAcc.GET(GcmTimeAcc[2]) THEN BEGIN
+                                   GcmTimeAcc[2] := '';
+                                   MESSAGE(TgError001);
+                                 END ELSE BEGIN
+                                   GcmInfoDescr[2] := GrTimeAcc."Description 2";
+                                   IF NOT GrTimeAcc."TP/Status Info Clocking" THEN BEGIN
+                                     GcmTimeAcc[2] := '';
+                                     GcmInfoDescr[2] := '';
+                                     MESSAGE(TgError001);
+                                   END;
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           IF (GoClock = GoClock::Kommen) OR
+                              (GoClock = GoClock::Gehen) OR
+                              (GoClock = GoClock::"Kommen+Gehen") OR
+                              (GoClock = GoClock::Info) THEN BEGIN
+                             GrTimeAcc.RESET;
+                             GrTimeAcc.SETRANGE(GrTimeAcc."TP/Status Info Clocking",TRUE);
+                             CLEAR(GfTimeAcc);
+                             GfTimeAcc.SETTABLEVIEW(GrTimeAcc);
+                             GfTimeAcc.LOOKUPMODE(TRUE);
+                             IF GfTimeAcc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfTimeAcc.GETRECORD(GrTimeAcc);
+                               GcmTimeAcc[2] := GrTimeAcc."No.";
+                               GcmInfoDescr[2] := GrTimeAcc."Description 2";
+                             END;
+                           END;
+                         END;
+                          }
+
+    { 1113500008;2;Field  ;
+                Name=GcmInfoDescr2;
+                CaptionML=[DEU=Info Beschr.2;
+                           ENU=Info Descr.2];
+                ApplicationArea=#All;
+                SourceExpr=GcmInfoDescr[2];
+                Editable=false }
+
+    { 143 ;2   ;Field     ;
+                Name=GzmClock5;
+                CaptionML=[DEU=Eingabe Buch.5/Bezug;
+                           ENU=Entry Clock.5/Ref.];
+                ApplicationArea=#All;
+                SourceExpr=GzmClock[5] }
+
+    { 144 ;2   ;Field     ;
+                Name=GcmRef5;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmRef[5] }
+
+    { 141 ;2   ;Field     ;
+                Name=GzmClock6;
+                CaptionML=[DEU=Eingabe Buch.6/Bezug;
+                           ENU=Entry Clock.6/Ref.];
+                ApplicationArea=#All;
+                SourceExpr=GzmClock[6] }
+
+    { 142 ;2   ;Field     ;
+                Name=GcmRef6;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmRef[6] }
+
+    { 140 ;2   ;Field     ;
+                Name=GcmTimeAcc3;
+                CaptionML=[DEU=Zeitkonto 3;
+                           ENU=Time Account 3];
+                ApplicationArea=#All;
+                SourceExpr=GcmTimeAcc[3];
+                TableRelation="Time Account/T".No.;
+                OnValidate=BEGIN
+                             IF (GoClock = GoClock::Kommen) OR
+                                (GoClock = GoClock::Gehen) OR
+                                (GoClock = GoClock::"Kommen+Gehen") OR
+                                (GoClock = GoClock::Info) THEN BEGIN
+                               GcmInfoDescr[3] := '';
+                               IF GcmTimeAcc[3] <> '' THEN BEGIN
+                                 IF NOT GrTimeAcc.GET(GcmTimeAcc[3]) THEN BEGIN
+                                   GcmTimeAcc[3] := '';
+                                   MESSAGE(TgError001);
+                                 END ELSE BEGIN
+                                   GcmInfoDescr[3] := GrTimeAcc."Description 2";
+                                   IF NOT GrTimeAcc."TP/Status Info Clocking" THEN BEGIN
+                                     GcmTimeAcc[3] := '';
+                                     GcmInfoDescr[3] := '';
+                                     MESSAGE(TgError001);
+                                   END;
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           IF (GoClock = GoClock::Kommen) OR
+                              (GoClock = GoClock::Gehen) OR
+                              (GoClock = GoClock::"Kommen+Gehen") OR
+                              (GoClock = GoClock::Info) THEN BEGIN
+                             GrTimeAcc.RESET;
+                             GrTimeAcc.SETRANGE(GrTimeAcc."TP/Status Info Clocking",TRUE);
+                             CLEAR(GfTimeAcc);
+                             GfTimeAcc.SETTABLEVIEW(GrTimeAcc);
+                             GfTimeAcc.LOOKUPMODE(TRUE);
+                             IF GfTimeAcc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfTimeAcc.GETRECORD(GrTimeAcc);
+                               GcmTimeAcc[3] := GrTimeAcc."No.";
+                               GcmInfoDescr[3] := GrTimeAcc."Description 2";
+                             END;
+                           END;
+                         END;
+                          }
+
+    { 1113500009;2;Field  ;
+                Name=GcmInfoDescr3;
+                CaptionML=[DEU=Info Beschr.3;
+                           ENU=Info Descr.3];
+                ApplicationArea=#All;
+                SourceExpr=GcmInfoDescr[3];
+                Editable=false }
+
+    { 1113500016;2;Field  ;
+                Name=GbClockSort;
+                CaptionML=[DEU=Buchungen sortieren;
+                           ENU=Clocking Sort];
+                ApplicationArea=#All;
+                SourceExpr=GbClockSort }
+
+    { 1113500000;1;Group  ;
+                CaptionML=[DEU=Buchungen;
+                           ENU=Clockings];
+                GroupType=Group }
+
+    { 1113500034;2;Field  ;
+                Name=GzTarBegCloc;
+                CaptionML=[DEU=Kommen Soll Buchung;
+                           ENU=Coming Target Clocking];
+                ApplicationArea=#All;
+                SourceExpr=GzTarBegCloc;
+                Editable=FALSE }
+
+    { 1113500033;2;Field  ;
+                Name=GcTarBegBez;
+                CaptionML=[DEU=Kommen Soll Bezug;
+                           ENU=Coming Target Ref.];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcTarBegBez;
+                Editable=FALSE }
+
+    { 1113500036;2;Field  ;
+                Name=GzTarEndCloc;
+                CaptionML=[DEU=Gehen Soll Buchung;
+                           ENU=Leaving Target Clocking];
+                ApplicationArea=#All;
+                SourceExpr=GzTarEndCloc;
+                Editable=FALSE }
+
+    { 1113500035;2;Field  ;
+                Name=GcTarEndBez;
+                CaptionML=[DEU=Gehen Soll Bezug;
+                           ENU=Leaving Target Ref.];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcTarEndBez;
+                Editable=FALSE }
+
+    { 1113500015;2;Field  ;
+                Name=GzmBreTarBegCloc1;
+                CaptionML=[DEU=Pause Soll Beginn Buchung 1;
+                           ENU=Break Target Begin Clocking 1];
+                ApplicationArea=#All;
+                SourceExpr=GzmBreTarBegCloc[1];
+                Editable=FALSE }
+
+    { 1113500014;2;Field  ;
+                Name=GcmBreTarBegBez1;
+                CaptionML=[DEU=Pause Soll Beginn Bezug 1;
+                           ENU=Break Target Begin Ref. 1];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBreTarBegBez[1];
+                Editable=FALSE }
+
+    { 1113500013;2;Field  ;
+                Name=GzmBreTarEndCloc1;
+                CaptionML=[DEU=Pause Soll Ende Buchung 1;
+                           ENU=Break Target End Clocking 1];
+                ApplicationArea=#All;
+                SourceExpr=GzmBreTarEndCloc[1];
+                Editable=FALSE }
+
+    { 1113500012;2;Field  ;
+                Name=GcmBreTarEndBez1;
+                CaptionML=[DEU=Pause Soll Ende Bezug 1;
+                           ENU=Break Target End Ref. 1];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBreTarEndBez[1];
+                Editable=FALSE }
+
+    { 1113500011;2;Field  ;
+                Name=GzmBreTarBegCloc2;
+                CaptionML=[DEU=Pause Soll Beginn Buchung 2;
+                           ENU=Break Target Begin Clocking 2];
+                ApplicationArea=#All;
+                SourceExpr=GzmBreTarBegCloc[2];
+                Editable=FALSE }
+
+    { 1113500010;2;Field  ;
+                Name=GcmBreTarBegBez2;
+                CaptionML=[DEU=Pause Soll Beginn Bezug 2;
+                           ENU=Break Target Begin Ref. 2];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBreTarBegBez[2];
+                Editable=FALSE }
+
+    { 1113500006;2;Field  ;
+                Name=GzmBreTarEndCloc2;
+                CaptionML=[DEU=Pause Soll Ende Buchung 2;
+                           ENU=Break Target End Clocking 2];
+                ApplicationArea=#All;
+                SourceExpr=GzmBreTarEndCloc[2];
+                Editable=FALSE }
+
+    { 1113500005;2;Field  ;
+                Name=GcmBreTarEndBez2;
+                CaptionML=[DEU=Pause Soll Ende Bezug 2;
+                           ENU=Break Target End Ref. 2];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBreTarEndBez[2];
+                Editable=FALSE }
+
+    { 12  ;2   ;Field     ;
+                Name=GzmClockOrigK1;
+                CaptionML=[DEU=Kommen Buchung 1;
+                           ENU=Coming Clocking 1];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[1,1];
+                Editable=FALSE }
+
+    { 11  ;2   ;Field     ;
+                Name=GcmBezOrigK1;
+                CaptionML=[DEU=Kommen Bezug 1;
+                           ENU=Coming Ref. 1];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[1,1];
+                Editable=FALSE }
+
+    { 15  ;2   ;Field     ;
+                Name=GzmClockOrigK2;
+                CaptionML=[DEU=Kommen Buchung 2;
+                           ENU=Coming Clocking 2];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[1,2];
+                Editable=FALSE }
+
+    { 14  ;2   ;Field     ;
+                Name=GcmBezOrigK2;
+                CaptionML=[DEU=Kommen Bezug 2;
+                           ENU=Coming Ref. 2];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[1,2];
+                Editable=FALSE }
+
+    { 18  ;2   ;Field     ;
+                Name=GzmClockOrigK3;
+                CaptionML=[DEU=Kommen Buchung 3;
+                           ENU=Coming Clocking 3];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[1,3];
+                Editable=FALSE }
+
+    { 17  ;2   ;Field     ;
+                Name=GcmBezOrigK3;
+                CaptionML=[DEU=Kommen Bezug 3;
+                           ENU=Coming Ref. 3];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[1,3];
+                Editable=FALSE }
+
+    { 21  ;2   ;Field     ;
+                Name=GzmClockOrigK4;
+                CaptionML=[DEU=Kommen Buchung 4;
+                           ENU=Coming Clocking 4];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[1,4];
+                Editable=FALSE }
+
+    { 20  ;2   ;Field     ;
+                Name=GcmBezOrigK4;
+                CaptionML=[DEU=Kommen Bezug 4;
+                           ENU=Coming Ref. 4];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[1,4];
+                Editable=FALSE }
+
+    { 182 ;2   ;Field     ;
+                Name=GzmClockOrigK5;
+                CaptionML=[DEU=Kommen Buchung 5;
+                           ENU=Coming Clocking 5];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[1,5];
+                Editable=FALSE }
+
+    { 181 ;2   ;Field     ;
+                Name=GcmBezOrigK5;
+                CaptionML=[DEU=Kommen Bezug 5;
+                           ENU=Coming Ref. 5];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[1,5];
+                Editable=FALSE }
+
+    { 186 ;2   ;Field     ;
+                Name=GzmClockOrigK6;
+                CaptionML=[DEU=Kommen Buchung 6;
+                           ENU=Coming Clocking 6];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[1,6];
+                Editable=FALSE }
+
+    { 185 ;2   ;Field     ;
+                Name=GcmBezOrigK6;
+                CaptionML=[DEU=Kommen Bezug 6;
+                           ENU=Coming Ref. 6];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[1,6];
+                Editable=FALSE }
+
+    { 190 ;2   ;Field     ;
+                Name=GzmClockOrigK7;
+                CaptionML=[DEU=Kommen Buchung 7;
+                           ENU=Coming Clocking 7];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[1,7];
+                Editable=FALSE }
+
+    { 189 ;2   ;Field     ;
+                Name=GcmBezOrigK7;
+                CaptionML=[DEU=Kommen Bezug 7;
+                           ENU=Coming Ref. 7];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[1,7];
+                Editable=FALSE }
+
+    { 1113500045;2;Field  ;
+                Name=GzmClockOrigP1;
+                CaptionML=[DEU=Pause Buchung 1;
+                           ENU=Break Clocking 1];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[5,1];
+                Editable=FALSE }
+
+    { 1113500044;2;Field  ;
+                Name=GcmBezOrigP1;
+                CaptionML=[DEU=Pause Bezug 1;
+                           ENU=Break Ref. 1];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[5,1];
+                Editable=FALSE }
+
+    { 1113500043;2;Field  ;
+                Name=GzmClockOrigP2;
+                CaptionML=[DEU=Pause Buchung 2;
+                           ENU=Break Clocking 2];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[5,2];
+                Editable=FALSE }
+
+    { 1113500042;2;Field  ;
+                Name=GcmBezOrigP2;
+                CaptionML=[DEU=Pause Bezug 2;
+                           ENU=Break Ref. 2];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[5,2];
+                Editable=FALSE }
+
+    { 1113500041;2;Field  ;
+                Name=GzmClockOrigP3;
+                CaptionML=[DEU=Pause Buchung 3;
+                           ENU=Break Clocking 3];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[5,3];
+                Editable=FALSE }
+
+    { 1113500040;2;Field  ;
+                Name=GcmBezOrigP3;
+                CaptionML=[DEU=Pause Bezug 3;
+                           ENU=Break Ref. 3];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[5,3];
+                Editable=FALSE }
+
+    { 1113500039;2;Field  ;
+                Name=GzmClockOrigP4;
+                CaptionML=[DEU=Pause Buchung 4;
+                           ENU=Break Clocking 4];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[5,4];
+                Editable=FALSE }
+
+    { 1113500038;2;Field  ;
+                Name=GcmBezOrigP4;
+                CaptionML=[DEU=Pause Bezug 4;
+                           ENU=Break Ref. 4];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[5,4];
+                Editable=FALSE }
+
+    { 1113500031;2;Field  ;
+                Name=GzmClockOrigP5;
+                CaptionML=[DEU=Pause Buchung 5;
+                           ENU=Break Clocking 5];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[5,5];
+                Editable=FALSE }
+
+    { 1113500030;2;Field  ;
+                Name=GcmBezOrigP5;
+                CaptionML=[DEU=Pause Bezug 5;
+                           ENU=Break Ref. 5];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[5,5];
+                Editable=FALSE }
+
+    { 1113500029;2;Field  ;
+                Name=GzmClockOrigP6;
+                CaptionML=[DEU=Pause Buchung 6;
+                           ENU=Break Clocking 6];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[5,6];
+                Editable=FALSE }
+
+    { 1113500025;2;Field  ;
+                Name=GcmBezOrigP6;
+                CaptionML=[DEU=Pause Bezug 6;
+                           ENU=Break Ref. 6];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[5,6];
+                Editable=FALSE }
+
+    { 1113500024;2;Field  ;
+                Name=GzmClockOrigP7;
+                CaptionML=[DEU=Pause Buchung 7;
+                           ENU=Break Clocking 7];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[5,7];
+                Editable=FALSE }
+
+    { 1113500023;2;Field  ;
+                Name=GcmBezOrigP7;
+                CaptionML=[DEU=Pause Bezug 7;
+                           ENU=Break Ref. 7];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[5,7];
+                Editable=FALSE }
+
+    { 1113500022;2;Field  ;
+                Name=GzmClockOrigP8;
+                CaptionML=[DEU=Pause Buchung 8;
+                           ENU=Break Clocking 8];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[5,8];
+                Editable=FALSE }
+
+    { 1113500021;2;Field  ;
+                Name=GcmBezOrigP8;
+                CaptionML=[DEU=Pause Bezug 8;
+                           ENU=Break Ref. 8];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[5,8];
+                Editable=FALSE }
+
+    { 1113500020;2;Field  ;
+                Name=GzmClockOrigP9;
+                CaptionML=[DEU=Pause Buchung 9;
+                           ENU=Break Clocking 9];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[5,9];
+                Editable=FALSE }
+
+    { 1113500019;2;Field  ;
+                Name=GcmBezOrigP9;
+                CaptionML=[DEU=Pause Bezug 9;
+                           ENU=Break Ref. 9];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[5,9];
+                Editable=FALSE }
+
+    { 1113500018;2;Field  ;
+                Name=GzmClockOrigP10;
+                CaptionML=[DEU=Pause Buchung 10;
+                           ENU=Break Clocking 10];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[5,10];
+                Editable=FALSE }
+
+    { 1113500017;2;Field  ;
+                Name=GcmBezOrigP10;
+                CaptionML=[DEU=Pause Bezug 10;
+                           ENU=Break Ref. 10];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[5,10];
+                Editable=FALSE }
+
+    { 1113500053;2;Field  ;
+                Name=GzmClockOrigD1;
+                CaptionML=[DEU=Dienstgang Buchung 1;
+                           ENU=Errand Clocking 1];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[3,1];
+                Editable=FALSE }
+
+    { 1113500052;2;Field  ;
+                Name=GcmBezOrigD1;
+                CaptionML=[DEU=Dienstgang Bezug 1;
+                           ENU=Errand Ref. 1];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[3,1];
+                Editable=FALSE }
+
+    { 1113500051;2;Field  ;
+                Name=GzmClockOrigD2;
+                CaptionML=[DEU=Dienstgang Buchung 2;
+                           ENU=Errand Clocking 2];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[3,2];
+                Editable=FALSE }
+
+    { 1113500050;2;Field  ;
+                Name=GcmBezOrigD2;
+                CaptionML=[DEU=Dienstgang Bezug 2;
+                           ENU=Errand Ref. 2];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[3,2];
+                Editable=FALSE }
+
+    { 39  ;2   ;Field     ;
+                Name=GzmClockOrigG1;
+                CaptionML=[DEU=Gehen Buchung 1;
+                           ENU=Leaving Clocking 1];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[2,1];
+                Editable=FALSE }
+
+    { 38  ;2   ;Field     ;
+                Name=GcmBezOrigG1;
+                CaptionML=[DEU=Gehen Bezug 1;
+                           ENU=Leaving Ref. 1];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[2,1];
+                Editable=FALSE }
+
+    { 33  ;2   ;Field     ;
+                Name=GzmClockOrigG2;
+                CaptionML=[DEU=Gehen Buchung 2;
+                           ENU=Leaving Clocking 2];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[2,2];
+                Editable=FALSE }
+
+    { 29  ;2   ;Field     ;
+                Name=GcmBezOrigG2;
+                CaptionML=[DEU=Gehen Bezug 2;
+                           ENU=Leaving Ref. 2];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[2,2];
+                Editable=FALSE }
+
+    { 26  ;2   ;Field     ;
+                Name=GzmClockOrigG3;
+                CaptionML=[DEU=Gehen Buchung 3;
+                           ENU=Leaving Clocking 3];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[2,3];
+                Editable=FALSE }
+
+    { 25  ;2   ;Field     ;
+                Name=GcmBezOrigG3;
+                CaptionML=[DEU=Gehen Bezug 3;
+                           ENU=Leaving Ref. 3];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[2,3];
+                Editable=FALSE }
+
+    { 24  ;2   ;Field     ;
+                Name=GzmClockOrigG4;
+                CaptionML=[DEU=Gehen Buchung 4;
+                           ENU=Leaving Clocking 4];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[2,4];
+                Editable=FALSE }
+
+    { 23  ;2   ;Field     ;
+                Name=GcmBezOrigG4;
+                CaptionML=[DEU=Gehen Bezug 4;
+                           ENU=Leaving Ref. 4];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[2,4];
+                Editable=FALSE }
+
+    { 194 ;2   ;Field     ;
+                Name=GzmClockOrigG5;
+                CaptionML=[DEU=Gehen Buchung 5;
+                           ENU=Leaving Clocking 5];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[2,5];
+                Editable=FALSE }
+
+    { 193 ;2   ;Field     ;
+                Name=GcmBezOrigG5;
+                CaptionML=[DEU=Gehen Bezug 5;
+                           ENU=Leaving Ref. 5];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[2,5];
+                Editable=FALSE }
+
+    { 201 ;2   ;Field     ;
+                Name=GzmClockOrigG6;
+                CaptionML=[DEU=Gehen Buchung 6;
+                           ENU=Leaving Clocking 6];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[2,6];
+                Editable=FALSE }
+
+    { 200 ;2   ;Field     ;
+                Name=GcmBezOrigG6;
+                CaptionML=[DEU=Gehen Bezug 6;
+                           ENU=Leaving Ref. 6];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[2,6];
+                Editable=FALSE }
+
+    { 198 ;2   ;Field     ;
+                Name=GzmClockOrigG7;
+                CaptionML=[DEU=Gehen Buchung 7;
+                           ENU=Leaving Clocking 7];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[2,7];
+                Editable=FALSE }
+
+    { 197 ;2   ;Field     ;
+                Name=GcmBezOrigG7;
+                CaptionML=[DEU=Gehen Bezug 7;
+                           ENU=Leaving Ref. 7];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[2,7];
+                Editable=FALSE }
+
+    { 98  ;2   ;Field     ;
+                Name=GzmClockOrigP11;
+                CaptionML=[DEU=Pause Buchung 11;
+                           ENU=Break Clocking 11];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[5,11];
+                Editable=FALSE }
+
+    { 99  ;2   ;Field     ;
+                Name=GcmBezOrigP11;
+                CaptionML=[DEU=Pause Bezug 11;
+                           ENU=Break Ref. 11];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[5,11];
+                Editable=FALSE }
+
+    { 96  ;2   ;Field     ;
+                Name=GzmClockOrigP12;
+                CaptionML=[DEU=Pause Buchung 12;
+                           ENU=Break Clocking 12];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[5,12];
+                Editable=FALSE }
+
+    { 97  ;2   ;Field     ;
+                Name=GcmBezOrigP12;
+                CaptionML=[DEU=Pause Bezug 12;
+                           ENU=Break Ref. 12];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[5,12];
+                Editable=FALSE }
+
+    { 118 ;2   ;Field     ;
+                Name=GzmClockOrigP13;
+                CaptionML=[DEU=Pause Buchung 13;
+                           ENU=Break Clocking 13];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[5,13];
+                Editable=FALSE }
+
+    { 117 ;2   ;Field     ;
+                Name=GcmBezOrigP13;
+                CaptionML=[DEU=Pause Bezug 13;
+                           ENU=Break Ref. 13];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[5,13];
+                Editable=FALSE }
+
+    { 115 ;2   ;Field     ;
+                Name=GzmClockOrigP14;
+                CaptionML=[DEU=Pause Buchung 14;
+                           ENU=Break Clocking 14];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[5,14];
+                Editable=FALSE }
+
+    { 114 ;2   ;Field     ;
+                Name=GcmBezOrigP14;
+                CaptionML=[DEU=Pause Bezug 14;
+                           ENU=Break Ref. 14];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[5,14];
+                Editable=FALSE }
+
+    { 110 ;2   ;Field     ;
+                Name=GzmClockOrigP15;
+                CaptionML=[DEU=Pause Buchung 15;
+                           ENU=Break Clocking 15];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[5,15];
+                Editable=FALSE }
+
+    { 111 ;2   ;Field     ;
+                Name=GcmBezOrigP15;
+                CaptionML=[DEU=Pause Bezug 15;
+                           ENU=Break Ref. 15];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[5,15];
+                Editable=FALSE }
+
+    { 108 ;2   ;Field     ;
+                Name=GzmClockOrigP16;
+                CaptionML=[DEU=Pause Buchung 16;
+                           ENU=Break Clocking 16];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[5,16];
+                Editable=FALSE }
+
+    { 109 ;2   ;Field     ;
+                Name=GcmBezOrigP16;
+                CaptionML=[DEU=Pause Bezug 16;
+                           ENU=Break Ref. 16];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[5,16];
+                Editable=FALSE }
+
+    { 130 ;2   ;Field     ;
+                Name=GzmClockOrigP17;
+                CaptionML=[DEU=Pause Buchung 17;
+                           ENU=Break Clocking 17];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[5,17];
+                Editable=FALSE }
+
+    { 129 ;2   ;Field     ;
+                Name=GcmBezOrigP17;
+                CaptionML=[DEU=Pause Bezug 17;
+                           ENU=Break Ref. 17];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[5,17];
+                Editable=FALSE }
+
+    { 127 ;2   ;Field     ;
+                Name=GzmClockOrigP18;
+                CaptionML=[DEU=Pause Buchung 18;
+                           ENU=Break Clocking 18];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[5,18];
+                Editable=FALSE }
+
+    { 126 ;2   ;Field     ;
+                Name=GcmBezOrigP18;
+                CaptionML=[DEU=Pause Bezug 18;
+                           ENU=Break Ref. 18];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[5,18];
+                Editable=FALSE }
+
+    { 122 ;2   ;Field     ;
+                Name=GzmClockOrigP19;
+                CaptionML=[DEU=Pause Buchung 19;
+                           ENU=Break Clocking 19];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[5,19];
+                Editable=FALSE }
+
+    { 123 ;2   ;Field     ;
+                Name=GcmBezOrigP19;
+                CaptionML=[DEU=Pause Bezug 19;
+                           ENU=Break Ref. 19];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[5,19];
+                Editable=FALSE }
+
+    { 120 ;2   ;Field     ;
+                Name=GzmClockOrigP20;
+                CaptionML=[DEU=Pause Buchung 20;
+                           ENU=Break Clocking 20];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[5,20];
+                Editable=FALSE }
+
+    { 121 ;2   ;Field     ;
+                Name=GcmBezOrigP20;
+                CaptionML=[DEU=Pause Bezug 20;
+                           ENU=Break Ref. 20];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[5,20];
+                Editable=FALSE }
+
+    { 1113500003;2;Field  ;
+                Name=GzmClockOrigD3;
+                CaptionML=[DEU=Dienstgang Buchung 3;
+                           ENU=Errand Clocking 3];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[3,3];
+                Editable=FALSE }
+
+    { 1113500004;2;Field  ;
+                Name=GcmBezOrigD3;
+                CaptionML=[DEU=Dienstgang Bezug 3;
+                           ENU=Errand Ref. 3];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[3,3];
+                Editable=FALSE }
+
+    { 1113500001;2;Field  ;
+                Name=GzmClockOrigD4;
+                CaptionML=[DEU=Dienstgang Buchung 4;
+                           ENU=Errand Clocking 4];
+                ApplicationArea=#All;
+                SourceExpr=GzmClockOrig[3,4];
+                Editable=FALSE }
+
+    { 1113500002;2;Field  ;
+                Name=GcmBezOrigD4;
+                CaptionML=[DEU=Dienstgang Bezug 4;
+                           ENU=Errand Ref. 4];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOrig[3,4];
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      GfTimeAcc@1113500017 : Page 5056321;
+      GrTimeAcc@1113500016 : Record 5056290;
+      GtTitle@1113500000 : Text[80];
+      GoClockFunction@1113500001 : 'Einfgen,L”schen,Žndern,Vorschl„ge,Alle l”schen,Kom.l”schen,Geh.l”schen,Pau.l”schen,Abw.,Rckgg.,Paarigkeit,Egalisieren,Kom./Geh.Tausch,Kom./Geh.->Pau.,Kom./Geh.->Dienstg.,Zum Vortag,Zum Folgetag';
+      GoClock@1113500002 : ' ,Kommen,Gehen,Dienstgang,Pause,Info,Kommen+Gehen,Kommen+Dienstgang,Gehen+Dienstgang,Kommen+Auftrag';
+      GzmClock@1113500003 : ARRAY [6] OF Time;
+      GcmRef@1113500004 : ARRAY [6] OF Code[1];
+      GcmTimeAcc@1113500005 : ARRAY [3] OF Code[10];
+      GcmInfoDescr@1113500018 : ARRAY [3] OF Code[10];
+      GzmClockOrig@1113500006 : ARRAY [20,400] OF Time;
+      GcmBezOrig@1113500007 : ARRAY [20,400] OF Code[1];
+      GbClockSort@1113500020 : Boolean;
+      GzTarBegCloc@1113500008 : Time;
+      GcTarBegBez@1113500009 : Code[1];
+      GzTarEndCloc@1113500010 : Time;
+      GcTarEndBez@1113500011 : Code[1];
+      GzmBreTarBegCloc@1113500012 : ARRAY [2] OF Time;
+      GcmBreTarBegBez@1113500013 : ARRAY [2] OF Code[1];
+      GzmBreTarEndCloc@1113500014 : ARRAY [2] OF Time;
+      GcmBreTarEndBez@1113500015 : ARRAY [2] OF Code[1];
+      TgError001@1113500019 : TextConst 'DEU=Zeitkonto ungltig;ENU=Entry Finished not correct';
+
+    PROCEDURE Title@1(PtTitle@1113500000 : Text[80]);
+    VAR
+      LiI@1113500001 : Integer;
+      LiJ@1113500002 : Integer;
+    BEGIN
+      GtTitle := PtTitle;
+    END;
+
+    PROCEDURE Def@3(PoClockFunction@1113500000 : 'Einfgen,L”schen,Žndern,Vorschl„ge,Alle l”schen,Kom.l”schen,Geh.l”schen,Pau.l”schen,Abw.,Rckgg.,Paarigkeit,Egalisieren,Kom./Geh.Tausch,Kom./Geh.->Pau.,Kom./Geh.->Dienstg.,Zum Vortag,Zum Folgetag';PoClock@1113500001 : ' ,Kommen,Gehen,Dienstgang,Pause,Info,Kommen+Gehen,Kommen+Dienstgang,Gehen+Dienstgang,Kommen+Auftrag';PzmClock@1113500002 : ARRAY [6] OF Time;PcmRef@1113500003 : ARRAY [6] OF Code[1];PcmTimeAcc@1113500004 : ARRAY [3] OF Code[10];PzmClockOrig@1113500005 : ARRAY [20,400] OF Time;PcmBezOrig@1113500006 : ARRAY [20,400] OF Code[1];PzTarBegCloc@1113500007 : Time;PcTarBegBez@1113500008 : Code[1];PzTarEndCloc@1113500009 : Time;PcTarEndBez@1113500010 : Code[1];PzmBreTarBegCloc@1113500011 : ARRAY [2] OF Time;PcmBreTarBegBez@1113500012 : ARRAY [2] OF Code[1];PzmBreTarEndCloc@1113500013 : ARRAY [2] OF Time;PcmBreTarEndBez@1113500014 : ARRAY [2] OF Code[1]);
+    VAR
+      LiI@1113500015 : Integer;
+      LiJ@1113500016 : Integer;
+    BEGIN
+      GoClockFunction := PoClockFunction;
+      GoClock := PoClock;
+      FOR LiI := 1 TO 6 DO BEGIN
+        GzmClock[LiI] := PzmClock[LiI];
+        GcmRef[LiI] := PcmRef[LiI];
+      END;
+      FOR LiI := 1 TO 3 DO BEGIN
+        GcmTimeAcc[LiI] := PcmTimeAcc[LiI];
+      END;
+      FOR LiI := 1 TO 20 DO BEGIN
+        FOR LiJ := 1 TO 400 DO BEGIN
+          GzmClockOrig[LiI,LiJ] := PzmClockOrig[LiI,LiJ];
+          GcmBezOrig[LiI,LiJ] := PcmBezOrig[LiI,LiJ];
+        END;
+      END;
+      GzTarBegCloc := PzTarBegCloc;
+      GcTarBegBez := PcTarBegBez;
+      GzTarEndCloc := PzTarEndCloc;
+      GcTarEndBez := PcTarEndBez;
+      GzmBreTarBegCloc[1] := PzmBreTarBegCloc[1];
+      GcmBreTarBegBez[1] := PcmBreTarBegBez[1];
+      GzmBreTarEndCloc[1] := PzmBreTarEndCloc[1];
+      GcmBreTarEndBez[1] := PcmBreTarEndBez[1];
+      GzmBreTarBegCloc[2] := PzmBreTarBegCloc[2];
+      GcmBreTarBegBez[2] := PcmBreTarBegBez[2];
+      GzmBreTarEndCloc[2] := PzmBreTarEndCloc[2];
+      GcmBreTarEndBez[2] := PcmBreTarEndBez[2];
+    END;
+
+    PROCEDURE Back@2(VAR BoClockFunc@1113500000 : 'Einfgen,L”schen,Žndern,Vorschl„ge,Alle l”schen,Kom.l”schen,Geh.l”schen,Pau.l”schen,Abw.,Rckgg.,Paarigkeit,Egalisieren,Kom./Geh.Tausch,Kom./Geh.->Pau.,Kom./Geh.->Dienstg.,Zum Vortag,Zum Folgetag';VAR BoClock@1113500001 : ' ,Kommen,Gehen,Dienstgang,Pause,Info,Kommen+Gehen,Kommen+Dienstgang,Gehen+Dienstgang,Kommen+Auftrag';VAR BzmClock@1113500002 : ARRAY [6] OF Time;VAR BcmRef@1113500003 : ARRAY [6] OF Code[1];VAR BcmTimeAcc@1113500004 : ARRAY [3] OF Code[10];VAR BzmClockOrig@1113500005 : ARRAY [20,400] OF Time;VAR BcmBezOrig@1113500006 : ARRAY [20,400] OF Code[1];VAR BbClockSort@1113500009 : Boolean);
+    VAR
+      LiI@1113500007 : Integer;
+      LiJ@1113500008 : Integer;
+    BEGIN
+      BoClockFunc := GoClockFunction;
+      BoClock := GoClock;
+      FOR LiI := 1 TO 6 DO BEGIN
+        BzmClock[LiI] := GzmClock[LiI];
+        BcmRef[LiI] := GcmRef[LiI];
+      END;
+      FOR LiI := 1 TO 3 DO BEGIN
+        BcmTimeAcc[LiI] := GcmTimeAcc[LiI];
+      END;
+      FOR LiI := 1 TO 20 DO BEGIN
+        FOR LiJ := 1 TO 400 DO BEGIN
+          BzmClockOrig[LiI,LiJ] := GzmClockOrig[LiI,LiJ];
+          BcmBezOrig[LiI,LiJ] := GcmBezOrig[LiI,LiJ];
+        END;
+      END;
+      BbClockSort := GbClockSort;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

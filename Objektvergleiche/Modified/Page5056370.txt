@@ -1,0 +1,1746 @@
+OBJECT Page 5056370 Calendar/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.12.20;
+    Time=19:48:39;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kalendarium;
+               ENU=Calendar];
+    ApplicationArea=#All;
+    SourceTable=Table5056322;
+    PageType=ListPlus;
+    UsageCategory=Administration;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetup.GET('1');
+                 GdFrDate := GrSetup."GE/Begin of Current Year";
+                 GdToDate := GrSetup."GE/End of Current Year";
+                 GoRegion := GrSetup."GE/State No.";
+                 GbCreateRegion := TRUE;
+                 GiCreateFromYear := DATE2DMY(GrSetup."GE/Begin of Current Year",3);
+                 GiCreateToYear := GiCreateFromYear + 40;
+                 RESET;
+                 SETRANGE("Current Date",GdFrDate,GdToDate);
+                 SETRANGE("State No.",GoRegion);
+                 GrTimeAcc.RESET;
+                 GrTimeAcc.SETRANGE(GrTimeAcc."Class (Account Default)",GrTimeAcc."Class (Account Default)"::"Public Holiday");
+                 IF GrTimeAcc.FIND('-') THEN BEGIN
+                   GcHoliday := GrTimeAcc."No.";
+                 END ELSE BEGIN
+                   MESSAGE(TgError003,GrTimeAcc."Class (Account Default)"::"Public Holiday");
+                 END;
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000000;  ;ActionContainer;
+                      Name=<Action1900000000>;
+                      ActionContainerType=ActionItems }
+      { 50      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1113500002;2 ;Action    ;
+                      Name=<Action66>;
+                      CaptionML=[DEU=Vorheriges Jahr;
+                                 ENU=Previous Year];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=PreviousSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GdFrDate := GuStdServices.TvGoYear(GdFrDate,-1,FALSE,FALSE);
+                                 GdToDate := GuStdServices.TvGoYear(GdToDate,-1,FALSE,FALSE);
+                                 RESET;
+                                 SETRANGE("Current Date",GdFrDate,GdToDate);
+                                 SETRANGE("State No.",GoRegion);
+                               END;
+                                }
+      { 1000000001;2 ;Action    ;
+                      Name=<Action56>;
+                      CaptionML=[DEU=NÑchstes Jahr;
+                                 ENU=Next Year];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GdFrDate := GuStdServices.TvGoYear(GdFrDate,1,FALSE,FALSE);
+                                 GdToDate := GuStdServices.TvGoYear(GdToDate,1,FALSE,FALSE);
+                                 RESET;
+                                 SETRANGE("Current Date",GdFrDate,GdToDate);
+                                 SETRANGE("State No.",GoRegion);
+                               END;
+                                }
+      { 1113500004;2 ;Separator  }
+      { 51      ;2   ;Action    ;
+                      Name=<Action51>;
+                      CaptionML=[DEU=&Erzeugen Kalendarium;
+                                 ENU=Standard Calendar];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=ImportExport;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GiMode := 1;
+                                 GiYearCount := GiCreateFromYear;
+                                 REPEAT
+                                   IF GbCreateRegion THEN BEGIN
+                                     GiRegionCount := 1;
+                                     REPEAT
+                                       IF GbDeleteRegion THEN BEGIN
+                                         Rec.RESET;
+                                         Rec.SETRANGE(Rec."State No.",GiRegionCount);
+                                         Rec.SETRANGE(Rec."Current Date",DMY2DATE(1,1,GiYearCount),DMY2DATE(31,12,GiYearCount));
+                                         IF Rec.FIND('-') THEN BEGIN
+                                           REPEAT
+                                             Rec.DELETE;
+                                           UNTIL Rec.NEXT = 0;
+                                         END;
+                                       END;
+                                       RegionCreate(GiRegionCount,GiYearCount);
+                                       GiRegionCount := GiRegionCount + 1;
+                                     UNTIL GiRegionCount = 51;
+                                   END ELSE BEGIN
+                                     IF GbDeleteRegion THEN BEGIN
+                                       Rec.RESET;
+                                       Rec.SETRANGE(Rec."State No.",GoCreateRegion);
+                                       Rec.SETRANGE(Rec."Current Date",DMY2DATE(1,1,GiYearCount),DMY2DATE(31,12,GiYearCount));
+                                       IF Rec.FIND('-') THEN BEGIN
+                                         REPEAT
+                                           Rec.DELETE;
+                                         UNTIL Rec.NEXT = 0;
+                                       END;
+                                     END;
+
+                                     RegionCreate(GoCreateRegion,GiYearCount);
+                                   END;
+                                   GiYearCount := GiYearCount + 1;
+                                 UNTIL GiYearCount = GiCreateToYear;
+
+                                 RESET;
+                                 SETRANGE("Current Date",GdFrDate,GdToDate);
+                                 SETRANGE("State No.",GoRegion);
+                               END;
+                                }
+      { 1113500000;2 ;Action    ;
+                      Name=<Action77>;
+                      CaptionML=[DEU=Basiskalender;
+                                 ENU=Base Calendar];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=ImportExport;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF CONFIRM(TgText001,FALSE) THEN BEGIN
+                                   FillBaseCalendarChange;
+                                 END;
+                               END;
+                                }
+      { 73      ;2   ;Separator ;
+                      CaptionML=DEU="" }
+      { 74      ;2   ;Action    ;
+                      Name=<Action74>;
+                      CaptionML=[DEU=&Manuelle Fortschreibung (Festdatum);
+                                 ENU=&Manual Continuation Fix Date];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Edit;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LtHolidayName@1000000002 : Text[50];
+                                 LiI@1000000001 : Integer;
+                               BEGIN
+                                 IF (GcManHoliday = '') OR (GdManDate = 0D) THEN BEGIN
+                                   ERROR(TgError002);
+                                 END;
+                                 RESET;
+                                 IF NOT FIND('-') THEN BEGIN
+                                   ERROR(TgError005);
+                                 END;
+
+                                 GiMode := 1;
+                                 LtHolidayName := '';
+                                 IF GbManRegion THEN BEGIN
+                                   GiManFrRegion := 1;
+                                   GiManToRegion := 50;
+                                 END ELSE BEGIN
+                                   GiManFrRegion := GoManRegion;
+                                   GiManToRegion := GoManRegion;
+
+                                   GrCalendar.RESET;
+                                   GrCalendar.SETRANGE(GrCalendar."State No.",GoManRegion);
+                                   GrCalendar.SETRANGE(GrCalendar."Current Date",GdManDate);
+                                   IF GrCalendar.FIND('-') THEN BEGIN
+                                     LtHolidayName := GrCalendar.Holidayname;
+                                   END;
+                                 END;
+
+                                 FOR GiRegionCount := GiManFrRegion TO GiManToRegion DO BEGIN
+                                   LiI := 0;
+                                   GiYearCount := GiCreateFromYear;
+
+                                   REPEAT
+                                     RegionManInsert(GiRegionCount,GuStdServices.TvGoYear(GdManDate,LiI,FALSE,FALSE),GcManHoliday,LtHolidayName,GomHolidaytype::fix);
+                                     LiI := LiI + 1;
+                                     GiYearCount := GiYearCount + 1;
+                                   UNTIL GiYearCount = GiCreateToYear;
+                                 END;
+
+                                 RESET;
+                                 SETRANGE("Current Date",GdFrDate,GdToDate);
+                                 SETRANGE("State No.",GoRegion);
+                               END;
+                                }
+      { 86      ;2   ;Action    ;
+                      Name=<Action86>;
+                      CaptionML=[DEU=M&anuelle Fortschreibung (Beweglicher Feiertag);
+                                 ENU=M&anual Continuation Ref. Year];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Edit;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LiI@1000000005 : Integer;
+                                 LiJ@1000000004 : Integer;
+                                 LdEasterSunday@1000000003 : Date;
+                                 LiDiffDays@1000000002 : Integer;
+                                 LtHolidayName@1000000001 : Text[50];
+                               BEGIN
+                                 IF (GcManHoliday = '') OR (GdManDate = 0D) THEN BEGIN
+                                   ERROR(TgError002);
+                                 END;
+                                 RESET;
+                                 IF NOT FIND('-') THEN BEGIN
+                                   ERROR(TgError005);
+                                 END;
+
+                                 GiMode := 1;
+                                 LtHolidayName := '';
+                                 IF GbManRegion THEN BEGIN
+                                   GiManFrRegion := 1;
+                                   GiManToRegion := 50;
+                                 END ELSE BEGIN
+                                   GiManFrRegion := GoManRegion;
+                                   GiManToRegion := GoManRegion;
+
+                                   GrCalendar.RESET;
+                                   GrCalendar.SETRANGE(GrCalendar."State No.",GoManRegion);
+                                   GrCalendar.SETRANGE(GrCalendar."Current Date",GdManDate);
+                                   IF GrCalendar.FIND('-') THEN BEGIN
+                                     LtHolidayName := GrCalendar.Holidayname;
+                                   END;
+                                 END;
+                                 LdEasterSunday := GetEasterSunday(DATE2DMY(GdManDate,3));
+                                 LiDiffDays := GdManDate - LdEasterSunday;
+
+                                 GiYearCount := GiCreateFromYear;
+                                 REPEAT
+                                   FOR GiRegionCount := GiManFrRegion TO GiManToRegion DO BEGIN
+                                     LdEasterSunday := GetEasterSunday(GiYearCount);
+                                     RegionManInsert(GiRegionCount,LdEasterSunday + LiDiffDays,GcManHoliday,LtHolidayName,GomHolidaytype::moving);
+                                   END;
+                                   GiYearCount := GiYearCount + 1;
+                                 UNTIL GiYearCount = GiCreateToYear;
+
+                                 RESET;
+                                 SETRANGE("Current Date",GdFrDate,GdToDate);
+                                 SETRANGE("State No.",GoRegion);
+                               END;
+                                }
+      { 1000000004;2 ;Action    ;
+                      Name=<Action87>;
+                      CaptionML=[DEU=Ma&nuelle Fortschreibung (nach Referenzjahr);
+                                 ENU=M&anual Continuation Ref. Year];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Edit;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LdEasterSunday@1000000003 : Date;
+                                 LdEasterSundayRef@1000000002 : Date;
+                                 LiDiffDays@1000000001 : Integer;
+                                 LiI@1000000000 : Integer;
+                               BEGIN
+                                 IF GiRefYear = 0 THEN BEGIN
+                                   ERROR(TgError004);
+                                 END;
+                                 RESET;
+                                 IF NOT FIND('-') THEN BEGIN
+                                   ERROR(TgError005);
+                                 END;
+                                 GvCalendar.RESET;
+                                 IF GvCalendar.FIND('-') THEN BEGIN
+                                   GvCalendar.DELETEALL;
+                                 END;
+
+                                 GiMode := 2;
+                                 IF GbManRegion THEN BEGIN
+                                   GiManFrRegion := 1;
+                                   GiManToRegion := 50;
+                                 END ELSE BEGIN
+                                   GiManFrRegion := GoManRegion;
+                                   GiManToRegion := GoManRegion;
+                                 END;
+
+                                 FOR GiRegionCount := GiManFrRegion TO GiManToRegion DO BEGIN
+                                   RegionCreate(GiRegionCount,GiRefYear);
+                                 END;
+
+                                 LdEasterSunday := GetEasterSunday(GiRefYear);
+                                 GiMode := 1;
+                                 GvCalendar.RESET;
+                                 IF GvCalendar.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     LiI := 0;
+                                     GiYearCount := GiCreateFromYear;
+
+                                     REPEAT
+                                       IF GvCalendar.Holidaytype <> GvCalendar.Holidaytype::moving THEN BEGIN
+                                         RegionManInsert(GvCalendar."State No.",GuStdServices.TvGoYear(GvCalendar."Current Date",LiI,FALSE,FALSE),
+                                             GvCalendar."TA No. Public Holiday",GvCalendar.Holidayname,GvCalendar.Holidaytype);
+                                       END ELSE BEGIN
+                                         LiDiffDays := GvCalendar."Current Date" - LdEasterSunday;
+                                         LdEasterSundayRef := GetEasterSunday(GiYearCount);
+                                         RegionManInsert(GvCalendar."State No.",LdEasterSundayRef + LiDiffDays,GvCalendar."TA No. Public Holiday",
+                                             GvCalendar.Holidayname,GvCalendar.Holidaytype);
+                                       END;
+                                       LiI := LiI + 1;
+                                       GiYearCount := GiYearCount + 1;
+                                     UNTIL GiYearCount = GiCreateToYear;
+                                   UNTIL GvCalendar.NEXT = 0;
+                                 END;
+
+                                 RESET;
+                                 SETRANGE("Current Date",GdFrDate,GdToDate);
+                                 SETRANGE("State No.",GoRegion);
+                               END;
+                                }
+      { 1000000000;2 ;Action    ;
+                      Name=<Action88>;
+                      CaptionML=[DEU=Kalendarium &kopieren;
+                                 ENU=M&anual Continuation Ref. Year];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Edit;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 RESET;
+                                 IF NOT FIND('-') THEN BEGIN
+                                   ERROR(TgError005);
+                                 END;
+
+                                 GiMode := 1;
+                                 IF (GoRegionCopyFr > 0) AND (GoRegionCopyFr <= 16) AND
+                                    (GoRegionCopyTo >= 17) AND (GoRegionCopyTo <= 20) THEN BEGIN
+                                   GrCalendar.RESET;
+                                   GrCalendar.SETRANGE(GrCalendar."State No.",GoRegionCopyFr);
+                                   IF GrCalendar.FIND('-') THEN BEGIN
+                                     REPEAT
+                                       IF NOT GET(GoRegionCopyTo,GrCalendar."Current Date") THEN BEGIN
+                                         INIT;
+                                         "State No." := GoRegionCopyTo;
+                                         "Current Date" := GrCalendar."Current Date";
+                                         INSERT;
+                                         "TA No. Public Holiday" := GrCalendar."TA No. Public Holiday";
+                                         IF GrCalendar.Holidayname <> '' THEN BEGIN
+                                           Holidayname := GrCalendar.Holidayname;
+                                         END;
+                                         MODIFY;
+                                       END ELSE BEGIN
+                                         "TA No. Public Holiday" := GrCalendar."TA No. Public Holiday";
+                                         IF GrCalendar.Holidayname <> '' THEN BEGIN
+                                           Holidayname := GrCalendar.Holidayname;
+                                         END;
+                                         MODIFY;
+                                       END;
+                                     UNTIL GrCalendar.NEXT = 0;
+                                   END;
+                                 END;
+
+                                 RESET;
+                                 SETRANGE("Current Date",GdFrDate,GdToDate);
+                                 SETRANGE("State No.",GoRegion);
+                               END;
+                                }
+      { 79      ;2   ;Separator ;
+                      CaptionML=DEU="" }
+      { 65      ;2   ;Action    ;
+                      CaptionML=[DEU=&Lîschen gesamtes Kalendarium;
+                                 ENU=&Deleting complete calendar];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Delete;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 RESET;
+                                 IF FIND('-') THEN BEGIN
+                                   REPEAT
+                                     DELETE;
+                                   UNTIL NEXT = 0;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000003;0;Container;
+                ContainerType=ContentArea }
+
+    { 53  ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 57  ;2   ;Field     ;
+                CaptionML=[DEU=Alle Regionen;
+                           ENU=All Regions];
+                ApplicationArea=#All;
+                SourceExpr=GbRegion;
+                OnValidate=BEGIN
+                             GbRegionOnAfterValidate;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 59  ;2   ;Field     ;
+                CaptionML=[DEU=Region;
+                           ENU=State No.];
+                OptionCaptionML=[DEU=" ,RLP,NRW,N-SAC,B-WöR,BAY,HES,SAAR,HAMB,BREM,S-HOL,BER,BRAND,SACHS,S-ANH,M-POM,THöR,INDIV1,INDIV2,INDIV3,INDIV4,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,RUS,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50";
+                                 ENU=" ,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,RUS,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50"];
+                ApplicationArea=#All;
+                SourceExpr=GoRegion;
+                OnValidate=BEGIN
+                             GoRegionOnAfterValidate;
+                           END;
+
+                ImplicitType=Option }
+
+    { 54  ;2   ;Field     ;
+                CaptionML=[DEU=Von Datum;
+                           ENU=From Date];
+                ApplicationArea=#All;
+                SourceExpr=GdFrDate;
+                OnValidate=BEGIN
+                             RESET;
+                             SETRANGE("Current Date",GdFrDate,GdToDate);
+                             SETRANGE("State No.",GoRegion);
+                           END;
+
+                ImplicitType=Date }
+
+    { 58  ;2   ;Field     ;
+                CaptionML=[DEU=Bis Datum;
+                           ENU=To Date];
+                ApplicationArea=#All;
+                SourceExpr=GdToDate;
+                OnValidate=BEGIN
+                             RESET;
+                             SETRANGE("Current Date",GdFrDate,GdToDate);
+                             SETRANGE("State No.",GoRegion);
+                           END;
+
+                ImplicitType=Date }
+
+    { 80  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto Vorfeiertag;
+                           ENU=Time Account Day bef. Pub. Holiday];
+                ApplicationArea=#All;
+                SourceExpr=GcPreHoliday;
+                TableRelation="Time Account/T".No. WHERE (Class (General)=CONST(Public Holiday));
+                ImplicitType=Code10 }
+
+    { 81  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto Doppelfeiertag;
+                           ENU=Time Account Double Pub. Holiday];
+                ApplicationArea=#All;
+                SourceExpr=GcDoubleHoliday;
+                TableRelation="Time Account/T".No. WHERE (Class (General)=CONST(Public Holiday));
+                ImplicitType=Code10 }
+
+    { 76  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto Nachfeiertag;
+                           ENU=Time Account Next Pub. Holiday];
+                ApplicationArea=#All;
+                SourceExpr=GcAftHoliday;
+                TableRelation="Time Account/T".No. WHERE (Class (General)=CONST(Public Holiday));
+                ImplicitType=Code10 }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Region;
+                           ENU=State No.];
+                ApplicationArea=#All;
+                SourceExpr="State No.";
+                ImplicitType=Option }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Tagesdatum;
+                           ENU=Current Date];
+                ApplicationArea=#All;
+                SourceExpr="Current Date";
+                ImplicitType=Date }
+
+    { 78  ;2   ;Field     ;
+                CaptionML=[DEU=Wochentag;
+                           ENU=Weekday];
+                ApplicationArea=#All;
+                SourceExpr=Weekday;
+                ImplicitType=Text31 }
+
+    { 1000000002;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Holidayname;
+                ImplicitType=Text50 }
+
+    { 1000000003;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Holidaytype;
+                ImplicitType=Option }
+
+    { 63  ;2   ;Field     ;
+                CaptionML=[DEU=Herkunft;
+                           ENU=Source];
+                ApplicationArea=#All;
+                SourceExpr=Source;
+                ImplicitType=Option }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Feiertag;
+                           ENU=Public Holiday];
+                ApplicationArea=#All;
+                SourceExpr="TA No. Public Holiday";
+                OnValidate=BEGIN
+                             CALCFIELDS("TA Descr. Public Holiday");
+                             CALCFIELDS("TA Char. Public Holiday");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr="TA Descr. Public Holiday";
+                ImplicitType=Text10 }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontenzeichen Feiertag;
+                           ENU=TA Char. Public Holiday];
+                ApplicationArea=#All;
+                SourceExpr="TA Char. Public Holiday";
+                ImplicitType=Text1 }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Individual;
+                           ENU=Individual];
+                ApplicationArea=#All;
+                SourceExpr="TA No. Public Holiday Indiv.";
+                OnValidate=BEGIN
+                             CALCFIELDS("TA Descr. Pub. Holiday Indiv.");
+                             CALCFIELDS("TA Char. Public Holiday Indiv.");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr="TA Descr. Pub. Holiday Indiv.";
+                ImplicitType=Text10 }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontenzeichen Feiertag In.;
+                           ENU=TA Char. Public Holiday Indiv.];
+                ApplicationArea=#All;
+                SourceExpr="TA Char. Public Holiday Indiv.";
+                ImplicitType=Text1 }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Pseudo;
+                           ENU=Dummy];
+                ApplicationArea=#All;
+                SourceExpr="TA No. Pub. Holiday Dummy";
+                OnValidate=BEGIN
+                             CALCFIELDS("TA Descr. Pub. Holiday Dummy");
+                             CALCFIELDS("TA Char. Pub. Holiday Dummy");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr="TA Descr. Pub. Holiday Dummy";
+                ImplicitType=Text10 }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontenzeichen Feiertag Ps.;
+                           ENU=TA Char. Pub. Holiday Dummy];
+                ApplicationArea=#All;
+                SourceExpr="TA Char. Pub. Holiday Dummy";
+                ImplicitType=Text1 }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=Sond 1;
+                           ENU=Spec 1];
+                ApplicationArea=#All;
+                SourceExpr="TA No. Special Day 1";
+                OnValidate=BEGIN
+                             CALCFIELDS("Description 1");
+                             CALCFIELDS("TA Char. Special Day 1");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 26  ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr="Description 1";
+                ImplicitType=Text10 }
+
+    { 28  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontenzeichen Sondertag 1;
+                           ENU=TA Char. Special Day 1];
+                ApplicationArea=#All;
+                SourceExpr="TA Char. Special Day 1";
+                ImplicitType=Text1 }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=Sond 2;
+                           ENU=Spec 2];
+                ApplicationArea=#All;
+                SourceExpr="TA No. Special Day 2";
+                OnValidate=BEGIN
+                             CALCFIELDS("Description 2");
+                             CALCFIELDS("TA Char. Special Day 2");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 32  ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr="Description 2";
+                ImplicitType=Text10 }
+
+    { 34  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontenzeichen Sondertag 2;
+                           ENU=TA Char. Special Day 2];
+                ApplicationArea=#All;
+                SourceExpr="TA Char. Special Day 2";
+                ImplicitType=Text1 }
+
+    { 36  ;2   ;Field     ;
+                CaptionML=[DEU=Sond 3;
+                           ENU=Spec 3];
+                ApplicationArea=#All;
+                SourceExpr="TA No. Special Day 3";
+                OnValidate=BEGIN
+                             CALCFIELDS("Description 3");
+                             CALCFIELDS("TA Char. Special Day 3");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 38  ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr="Description 3";
+                ImplicitType=Text10 }
+
+    { 40  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontenzeichen Sondertag 3;
+                           ENU=TA Char. Special Day 3];
+                ApplicationArea=#All;
+                SourceExpr="TA Char. Special Day 3";
+                ImplicitType=Text1 }
+
+    { 45  ;2   ;Field     ;
+                CaptionML=[DEU=Ferien;
+                           ENU=Vacations];
+                ApplicationArea=#All;
+                SourceExpr="TA No. Vac. Day";
+                OnValidate=BEGIN
+                             CALCFIELDS("TA Descr. Vac. Day");
+                             CALCFIELDS("TA Char. Vac. Day");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 47  ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr="TA Descr. Vac. Day";
+                ImplicitType=Text10 }
+
+    { 49  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontenzeichen Ferientag;
+                           ENU=TA Char. Vac. Day];
+                ApplicationArea=#All;
+                SourceExpr="TA Char. Vac. Day";
+                ImplicitType=Text1 }
+
+    { 1900000002;1;Group  ;
+                CaptionML=[DEU=Manuelle Fortschreibung;
+                           ENU=Manual Plan Continuation] }
+
+    { 42  ;2   ;Field     ;
+                CaptionML=[DEU=Alle Regionen;
+                           ENU=All Regions];
+                ApplicationArea=#All;
+                SourceExpr=GbManRegion;
+                OnValidate=BEGIN
+                             GbManRegionOnAfterValidate;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 71  ;2   ;Field     ;
+                CaptionML=[DEU=Region;
+                           ENU=State No.];
+                OptionCaptionML=[DEU=" ,RLP,NRW,N-SAC,B-WöR,BAY,HES,SAAR,HAMB,BREM,S-HOL,BER,BRAND,SACHS,S-ANH,M-POM,THöR,INDIV1,INDIV2,INDIV3,INDIV4,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,RUS,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50";
+                                 ENU=" ,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,RUS,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50"];
+                ApplicationArea=#All;
+                SourceExpr=GoManRegion;
+                ImplicitType=Option }
+
+    { 67  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto Feiertag manuell;
+                           ENU=Time Account Pub. Holiday manual];
+                ApplicationArea=#All;
+                SourceExpr=GcManHoliday;
+                TableRelation="Time Account/T".No. WHERE (Class (General)=CONST(Public Holiday));
+                ImplicitType=Code10 }
+
+    { 69  ;2   ;Field     ;
+                CaptionML=[DEU=an Festdatum;
+                           ENU=Fix Date];
+                ApplicationArea=#All;
+                SourceExpr=GdManDate;
+                ImplicitType=Date }
+
+    { 84  ;2   ;Field     ;
+                CaptionML=[DEU=Referenz-Jahr;
+                           ENU=Reference Year];
+                ApplicationArea=#All;
+                SourceExpr=GiRefYear;
+                ImplicitType=Integer }
+
+    { 1113500001;2;Field  ;
+                CaptionML=[DEU=Region Kopieren von;
+                           ENU=Region copy from];
+                OptionCaptionML=[DEU=" ,RLP,NRW,N-SAC,B-WöR,BAY,HES,SAAR,HAMB,BREM,S-HOL,BER,BRAND,SACHS,S-ANH,M-POM,THöR,INDIV1,INDIV2,INDIV3,INDIV4,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,RUS,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50";
+                                 ENU=" ,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,RUS,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50"];
+                ApplicationArea=#All;
+                Description=[ ,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,RUS,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50];
+                SourceExpr=GoRegionCopyFr;
+                ImplicitType=Option }
+
+    { 1113500005;2;Field  ;
+                CaptionML=[DEU=Kopieren nach Indiv 1-4;
+                           ENU=Copy to Indiv 1-4];
+                OptionCaptionML=[DEU=" ,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,RUS,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50";
+                                 ENU=" ,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,RUS,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50"];
+                ApplicationArea=#All;
+                SourceExpr=GoRegionCopyTo;
+                ImplicitType=Option }
+
+    { 1000000007;1;Group  ;
+                CaptionML=[DEU=Kalendarium Erzeugen;
+                           ENU=Create Calendar] }
+
+    { 1000000006;2;Field  ;
+                CaptionML=[DEU=Alle Regionen;
+                           ENU=All Regions];
+                ApplicationArea=#All;
+                SourceExpr=GbCreateRegion;
+                OnValidate=BEGIN
+                             GbManRegionOnAfterValidate;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000005;2;Field  ;
+                CaptionML=[DEU=Region;
+                           ENU=State No.];
+                OptionCaptionML=[DEU=" ,RLP,NRW,N-SAC,B-WöR,BAY,HES,SAAR,HAMB,BREM,S-HOL,BER,BRAND,SACHS,S-ANH,M-POM,THöR,INDIV1,INDIV2,INDIV3,INDIV4,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,RUS,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50";
+                                 ENU=" ,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,RUS,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50"];
+                ApplicationArea=#All;
+                SourceExpr=GoCreateRegion;
+                ImplicitType=Option }
+
+    { 1000000009;2;Field  ;
+                CaptionML=[DEU=Von Jahr;
+                           ENU=From Year];
+                ApplicationArea=#All;
+                SourceExpr=GiCreateFromYear;
+                ImplicitType=Integer }
+
+    { 1000000008;2;Field  ;
+                CaptionML=[DEU=Bis Jahr;
+                           ENU=To Year];
+                ApplicationArea=#All;
+                SourceExpr=GiCreateToYear;
+                ImplicitType=Integer }
+
+    { 1000000010;2;Field  ;
+                CaptionML=[DEU=Vorab lîschen;
+                           ENU=Delete in advance];
+                ApplicationArea=#All;
+                SourceExpr=GbDeleteRegion;
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1000000034 : Codeunit 5056250;
+      GrSetup@1000000033 : Record 5056250;
+      GrCalendar@1000000032 : Record 5056322;
+      GvCalendar@1000000031 : TEMPORARY Record 5056322;
+      GrTimeAcc@1000000030 : Record 5056290;
+      GrDate@1000000029 : Record 2000000007;
+      GrBaseCalendar@1000000059 : Record 7600;
+      GrBaseCalendarChange@1000000058 : Record 7601;
+      GoPermissionType@1000000062 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000061 : Boolean;
+      GdFrDate@1000000028 : Date;
+      GdToDate@1000000027 : Date;
+      GbRegion@1000000026 : Boolean;
+      GoRegion@1000000025 : ' ,RLP,NRW,N-SAC,B-WöR,BAY,HES,SAAR,HAMB,BREM,S-HOL,BER,BRAND,SACHS,S-ANH,M-POM,THöR,INDIV1,INDIV2,INDIV3,INDIV4,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,RUS,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50';
+      GoRegionCopyFr@1000000024 : ' ,RLP,NRW,N-SAC,B-WöR,BAY,HES,SAAR,HAMB,BREM,S-HOL,BER,BRAND,SACHS,S-ANH,M-POM,THöR,INDIV1,INDIV2,INDIV3,INDIV4,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,RUS,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50';
+      GoRegionCopyTo@1000000023 : ' ,RLP,NRW,N-SAC,B-WöR,BAY,HES,SAAR,HAMB,BREM,S-HOL,BER,BRAND,SACHS,S-ANH,M-POM,THöR,INDIV1,INDIV2,INDIV3,INDIV4,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,RUS,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50';
+      GiYearCount@1000000022 : Integer;
+      GiRegionCount@1000000021 : Integer;
+      GdDate@1000000020 : Date;
+      GdPreDate@1000000019 : Date;
+      GdAtDate@1000000018 : Date;
+      GcHoliday@1000000017 : Code[10];
+      GcPreHoliday@1000000016 : Code[10];
+      GcDoubleHoliday@1000000015 : Code[10];
+      GcAftHoliday@1000000014 : Code[10];
+      GcManHoliday@1000000013 : Code[10];
+      GdManDate@1000000012 : Date;
+      GoManRegion@1000000011 : ' ,RLP,NRW,N-SAC,B-WöR,BAY,HES,SAAR,HAMB,BREM,S-HOL,BER,BRAND,SACHS,S-ANH,M-POM,THöR,INDIV1,INDIV2,INDIV3,INDIV4,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,RUS,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50';
+      GbManRegion@1000000010 : Boolean;
+      GiManFrRegion@1000000009 : Integer;
+      GiManToRegion@1000000008 : Integer;
+      GoCreateRegion@1000000007 : ' ,RLP,NRW,N-SAC,B-WöR,BAY,HES,SAAR,HAMB,BREM,S-HOL,BER,BRAND,SACHS,S-ANH,M-POM,THöR,INDIV1,INDIV2,INDIV3,INDIV4,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,USA,RUS,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50';
+      GbCreateRegion@1000000006 : Boolean;
+      GiCreateFromYear@1000000005 : Integer;
+      GiCreateToYear@1000000004 : Integer;
+      GiRefYear@1000000003 : Integer;
+      GiRefCount@1000000002 : Integer;
+      GiMode@1000000001 : Integer;
+      GomHolidaytype@1000000000 : ' ,fix,moving';
+      TgText001@1000000057 : TextConst 'DEU=Neujahr;ENU=New Year';
+      TgText002@1000000056 : TextConst 'DEU=Heilige Drei Kînige;ENU=Epiphany';
+      TgText003@1000000055 : TextConst 'DEU=Karfreitag;ENU=Good Friday';
+      TgText004@1000000054 : TextConst 'DEU=Ostersonntag;ENU=Easter Sunday';
+      TgText005@1000000053 : TextConst 'DEU=Ostermontag;ENU=Easter Monday';
+      TgText006@1000000052 : TextConst 'DEU=Tag der Arbeit;ENU=Labor Day';
+      TgText007@1000000051 : TextConst 'DEU=Christi Himmelfahrt;ENU=Ascension Day';
+      TgText008@1000000050 : TextConst 'DEU=Pfingstsonntag;ENU=Whit Sunday';
+      TgText009@1000000049 : TextConst 'DEU=Pfingstmontag;ENU=Whit Monday';
+      TgText010@1000000048 : TextConst 'DEU=Fronleichnam;ENU=Corpus Christi';
+      TgText011@1000000047 : TextConst 'DEU=MariÑ Himmelfahrt;ENU=Assumption Day';
+      TgText012@1000000046 : TextConst 'DEU=Tag der Deutschen Einheit;ENU=German Unity Day';
+      TgText013@1000000045 : TextConst 'DEU=Reformationstag;ENU=Reformation Day';
+      TgText014@1000000044 : TextConst 'DEU=Allerheiligen;ENU=All Hollows';
+      TgText015@1000000043 : TextConst 'DEU=Bu·- und Bettag;ENU=Penance Day';
+      TgText016@1000000042 : TextConst 'DEU=1. Weihnachtstag;ENU=1. Chrismas Day';
+      TgText017@1000000041 : TextConst 'DEU=2. Weihnachtstag;ENU=1. Chrismas Day';
+      TgText018@1000000040 : TextConst 'DEU=Nationalfeiertag;ENU=National Day';
+      TgText019@1000000066 : TextConst 'DEU=Weltfrauentag;ENU=International Women''s Day';
+      TgText020@1000000065 : TextConst 'DEU=Weltkindertag;ENU=International Children''s Day';
+      TgText021@1000000064 : TextConst 'DEU=Tag der Befreiung;ENU=Liberation Day';
+      TgError001@1000000039 : TextConst 'DEU=Sie mÅssen ein gÅltiges Jahr angeben;ENU=You have to enter a valid year.';
+      TgError002@1000000038 : TextConst 'DEU=Sie mÅssen ein Zeitkonto und ein Datum angeben;ENU=You have to enter a time account and a date.';
+      TgError003@1000000037 : TextConst 'DEU=Kontenvorbelegung %1 fehlerhaft !;ENU=Account default %1 incorrect!';
+      TgError004@1000000036 : TextConst 'DEU=Sie mÅssen ein Referenz-Jahr angeben;ENU=You have to enter a reference year!';
+      TgError005@1000000035 : TextConst 'DEU=Erzeugung des Kalendariums notwendig;ENU=Generation of Calendar required';
+      GbDeleteRegion@1000000060 : Boolean;
+      TgError999@1000000063 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE RegionCreate@1(PiRegion@1113500000 : Integer;PiYear@1113500001 : Integer);
+    VAR
+      LdEasterSunday@1000000000 : Date;
+    BEGIN
+      RegionSelect(PiRegion,PiYear);
+
+      LdEasterSunday := GetEasterSunday(PiYear);
+      RegionPrepare1(PiRegion,PiYear,0,0,LdEasterSunday - 2,TgText003,GomHolidaytype::moving);
+      RegionPrepare1(PiRegion,PiYear,0,0,LdEasterSunday,TgText004,GomHolidaytype::moving);
+      RegionPrepare2(PiRegion,PiYear,0,0,LdEasterSunday + 1,TgText005,GomHolidaytype::moving);
+      RegionPrepare1(PiRegion,PiYear,0,0,LdEasterSunday + 39,TgText007,GomHolidaytype::moving);
+      RegionPrepare1(PiRegion,PiYear,0,0,LdEasterSunday + 49,TgText008,GomHolidaytype::moving);
+      RegionPrepare2(PiRegion,PiYear,0,0,LdEasterSunday + 50,TgText009,GomHolidaytype::moving);
+      IF (PiRegion = 1) OR (PiRegion = 2) OR (PiRegion = 4) OR (PiRegion = 5) OR (PiRegion = 6) OR (PiRegion = 7) OR (PiRegion = 22) THEN BEGIN
+        RegionPrepare1(PiRegion,PiYear,0,0,LdEasterSunday + 60,TgText010,GomHolidaytype::moving);
+      END;
+
+      IF (PiRegion = 13) THEN BEGIN
+        RegionPrepare1(PiRegion,PiYear,0,0,GetPenanceDay(PiYear),TgText015,GomHolidaytype::moving);
+      END;
+    END;
+
+    PROCEDURE RegionSelect@23(PiRegion@1113500000 : Integer;PiYear@1113500001 : Integer);
+    BEGIN
+      IF PiRegion < 21 THEN BEGIN
+        RegionPrepare1(PiRegion,PiYear,1,1,0D,TgText001,GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,1,5,0D,TgText006,GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,3,10,0D,TgText012,GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,25,12,0D,TgText016,GomHolidaytype::fix);
+        RegionPrepare2(PiRegion,PiYear,26,12,0D,TgText017,GomHolidaytype::fix);
+      END;
+      IF (PiRegion = 1) OR (PiRegion = 2) THEN BEGIN
+        RegionPrepare1(PiRegion,PiYear,1,11,0D,TgText014,GomHolidaytype::fix);
+      END;
+      IF PiRegion = 4 THEN BEGIN
+        RegionPrepare1(PiRegion,PiYear,6,1,0D,TgText002,GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,1,11,0D,TgText014,GomHolidaytype::fix);
+      END;
+      IF PiRegion = 5 THEN BEGIN
+        RegionPrepare1(PiRegion,PiYear,6,1,0D,TgText002,GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,15,8,0D,TgText011,GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,1,11,0D,TgText014,GomHolidaytype::fix);
+      END;
+      IF PiRegion = 7 THEN BEGIN
+        RegionPrepare1(PiRegion,PiYear,15,8,0D,TgText011,GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,1,11,0D,TgText014,GomHolidaytype::fix);
+      END;
+      IF PiYear = 2017 THEN BEGIN
+        RegionPrepare1(PiRegion,PiYear,31,10,0D,TgText013,GomHolidaytype::fix);
+      END ELSE BEGIN
+        IF (PiRegion = 12) OR (PiRegion = 13) OR (PiRegion = 14) OR (PiRegion = 15) OR
+           (PiRegion = 16) THEN BEGIN
+          RegionPrepare1(PiRegion,PiYear,31,10,0D,TgText013,GomHolidaytype::fix);
+        END ELSE BEGIN
+          IF ((PiRegion = 3) OR (PiRegion = 8) OR (PiRegion = 9) OR (PiRegion = 10)) AND
+             (PiYear >= 2018) THEN BEGIN
+            RegionPrepare1(PiRegion,PiYear,31,10,0D,TgText013,GomHolidaytype::fix);
+          END;
+        END;
+      END;
+      IF PiRegion = 11 THEN BEGIN
+        IF PiYear >= 2019 THEN BEGIN
+          RegionPrepare1(PiRegion,PiYear,8,3,0D,TgText019,GomHolidaytype::fix);
+        END;
+        IF PiYear = 2020 THEN BEGIN
+          RegionPrepare1(PiRegion,PiYear,8,5,0D,TgText021,GomHolidaytype::fix);
+        END;
+      END;
+      IF PiRegion = 14 THEN BEGIN
+        RegionPrepare1(PiRegion,PiYear,6,1,0D,TgText002,GomHolidaytype::fix);
+      END;
+      IF PiRegion = 16 THEN BEGIN
+        IF PiYear >= 2019 THEN BEGIN
+          RegionPrepare1(PiRegion,PiYear,20,9,0D,TgText020,GomHolidaytype::fix);
+        END;
+      END;
+      IF PiRegion = 21 THEN BEGIN
+        RegionPrepare1(PiRegion,PiYear,1,1,0D,TgText001,GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,1,8,0D,TgText018,GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,25,12,0D,TgText016,GomHolidaytype::fix);
+        RegionPrepare2(PiRegion,PiYear,26,12,0D,TgText017,GomHolidaytype::fix);
+      END;
+      IF PiRegion = 22 THEN BEGIN
+        RegionPrepare1(PiRegion,PiYear,1,1,0D,TgText001,GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,6,1,0D,TgText002,GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,1,5,0D,TgText006,GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,15,8,0D,TgText011,GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,26,10,0D,TgText018,GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,1,11,0D,TgText014,GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,8,12,0D,'',GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,25,12,0D,TgText016,GomHolidaytype::fix);
+        RegionPrepare2(PiRegion,PiYear,26,12,0D,TgText017,GomHolidaytype::fix);
+      END;
+      IF PiRegion = 23 THEN BEGIN
+        RegionPrepare1(PiRegion,PiYear,1,1,0D,TgText001,GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,1,5,0D,TgText006,GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,3,5,0D,'',GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,15,8,0D,TgText011,GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,1,11,0D,TgText014,GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,11,11,0D,'',GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,25,12,0D,TgText016,GomHolidaytype::fix);
+        RegionPrepare2(PiRegion,PiYear,26,12,0D,TgText017,GomHolidaytype::fix);
+      END;
+      IF PiRegion = 29 THEN BEGIN
+        RegionPrepare1(PiRegion,PiYear,1,1,0D,TgText001,GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,1,5,0D,'',GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,8,5,0D,'',GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,5,7,0D,'',GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,6,7,0D,'',GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,28,9,0D,'',GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,28,10,0D,'',GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,17,11,0D,'',GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,24,12,0D,'',GomHolidaytype::fix);
+        RegionPrepare1(PiRegion,PiYear,25,12,0D,TgText016,GomHolidaytype::fix);
+        RegionPrepare2(PiRegion,PiYear,26,12,0D,TgText017,GomHolidaytype::fix);
+      END;
+    END;
+
+    PROCEDURE RegionPrepare1@22(PiRegion@1113500000 : Integer;PiYear@1113500001 : Integer;PiDay@1000000001 : Integer;PiMonth@1000000000 : Integer;PdDate@1113500003 : Date;PtHolidayname@1000000002 : Text[50];PomHolidaytype@1000000003 : ' ,fix,moving');
+    BEGIN
+      IF PdDate <> 0D THEN BEGIN
+        GdDate := PdDate;
+      END ELSE BEGIN
+        GdDate := DMY2DATE(PiDay,PiMonth,PiYear);
+      END;
+      RegionInsert(PiRegion,GdDate,GcHoliday,PtHolidayname,PomHolidaytype);
+      IF GcPreHoliday <> '' THEN BEGIN
+        GdPreDate := GdDate - 1;
+        RegionInsert(PiRegion,GdPreDate,GcPreHoliday,'',PomHolidaytype);
+      END;
+      IF GcAftHoliday <> '' THEN BEGIN
+        GdAtDate := GdDate + 1;
+        RegionInsert(PiRegion,GdAtDate,GcAftHoliday,'',PomHolidaytype);
+      END;
+    END;
+
+    PROCEDURE RegionPrepare2@21(PiRegion@1113500000 : Integer;PiYear@1113500001 : Integer;PiDay@1000000001 : Integer;PiMonth@1000000000 : Integer;PdDate@1113500003 : Date;PtHolidayname@1000000002 : Text[50];PomHolidaytype@1000000003 : ' ,fix,moving');
+    BEGIN
+      IF PdDate <> 0D THEN BEGIN
+        GdDate := PdDate;
+      END ELSE BEGIN
+        GdDate := DMY2DATE(PiDay,PiMonth,PiYear);
+      END;
+
+      RegionInsert(PiRegion,GdDate,GcHoliday,PtHolidayname,PomHolidaytype);
+      IF GcAftHoliday <> '' THEN BEGIN
+        GdAtDate := GdDate + 1;
+        RegionInsert(PiRegion,GdAtDate,GcAftHoliday,'',PomHolidaytype);
+      END;
+      IF GcDoubleHoliday <> '' THEN BEGIN
+        GdDate := GdDate - 1;
+        RegionInsert(PiRegion,GdDate,GcDoubleHoliday,'',PomHolidaytype);
+      END;
+    END;
+
+    PROCEDURE RegionInsert@20(PiRegion@1113500000 : Integer;PdDate@1113500001 : Date;PcHoliday@1113500002 : Code[10];PtHolidayname@1000000000 : Text[50];PomHolidaytype@1000000001 : ' ,fix,moving');
+    BEGIN
+      IF GiMode = 1 THEN BEGIN
+        IF NOT GET(PiRegion,PdDate) THEN BEGIN
+          INIT;
+          "State No." := PiRegion;
+          "Current Date" := PdDate;
+          INSERT;
+          "TA No. Public Holiday" := PcHoliday;
+          IF PtHolidayname <> '' THEN BEGIN
+            Holidayname := PtHolidayname;
+          END;
+          Holidaytype := PomHolidaytype;
+          MODIFY;
+        END ELSE BEGIN
+          "TA No. Public Holiday" := PcHoliday;
+          IF PtHolidayname <> '' THEN BEGIN
+            Holidayname := PtHolidayname;
+          END;
+          Holidaytype := PomHolidaytype;
+          MODIFY;
+        END;
+      END ELSE BEGIN
+        IF GET(PiRegion,PdDate) THEN BEGIN
+          GvCalendar.INIT;
+          GvCalendar."State No." := PiRegion;
+          GvCalendar."Current Date" := PdDate;
+          GvCalendar.INSERT;
+          GvCalendar."TA No. Public Holiday" := "TA No. Public Holiday";
+          GvCalendar.Holidayname := Holidayname;
+          GvCalendar.Holidaytype := PomHolidaytype;
+          GvCalendar.MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE RegionManInsert@19(PiRegion@1113500000 : Integer;PdDate@1113500001 : Date;PcHoliday@1113500002 : Code[10];PtHolidayname@1000000000 : Text[50];PomHolidaytype@1000000001 : ' ,fix,moving');
+    BEGIN
+      IF NOT GET(PiRegion,PdDate) THEN BEGIN
+        RESET;
+        INIT;
+        "State No." := PiRegion;
+        "Current Date" := PdDate;
+        INSERT;
+        "TA No. Public Holiday" := PcHoliday;
+        IF PtHolidayname <> '' THEN BEGIN
+          Holidayname := PtHolidayname;
+        END;
+        Holidaytype := PomHolidaytype;
+        Source := Source::Manual;
+        MODIFY;
+      END ELSE BEGIN
+        IF ("TA No. Public Holiday" <> PcHoliday) OR (Holidayname <> PtHolidayname) THEN BEGIN
+          "TA No. Public Holiday" := PcHoliday;
+          IF PtHolidayname <> '' THEN BEGIN
+            Holidayname := PtHolidayname;
+          END;
+          Holidaytype := PomHolidaytype;
+          Source := Source::Manual;
+          MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetEasterSunday@1000000007(PiYear@1113500001 : Integer) : Date;
+    VAR
+      LiA@1000000000 : Integer;
+      LiB@1000000002 : Integer;
+      LiC@1000000001 : Integer;
+      LiD@1000000003 : Integer;
+      LiE@1000000004 : Integer;
+      LiF@1000000005 : Integer;
+      LiMonth@1000000006 : Integer;
+      LiDay@1000000007 : Integer;
+    BEGIN
+      LiA := PiYear MOD 4;
+      LiB := PiYear MOD 7;
+      LiC := PiYear MOD 19;
+      LiD := (19 * LiC + 24) MOD 30;
+      LiE := (2 * LiA + 4 * LiB + 6 * LiD + 5) MOD 7;
+      LiF := ROUND((LiC + 11 * LiD + 22 * LiE) / 451,1,'<');
+
+      LiMonth := 3;
+      LiDay := 22 + LiD + LiE - (7 * LiF);
+      IF LiDay > 31 THEN BEGIN
+        LiMonth := 4;
+        LiDay := 22 + LiD + LiE - (7 * LiF) - 31;
+      END;
+
+      EXIT(DMY2DATE(LiDay,LiMonth,PiYear));
+    END;
+
+    PROCEDURE GetPenanceDay@1000000000(PiYear@1113500001 : Integer) : Date;
+    VAR
+      LdDate@1000000000 : Date;
+      LiWeekday@1000000001 : Integer;
+    BEGIN
+      LdDate := DMY2DATE(31,12,PiYear) - 42;
+      LiWeekday := DATE2DWY(LdDate,1);
+      IF LiWeekday = 7 THEN BEGIN
+        LiWeekday := 0;
+      END;
+
+      IF (LiWeekday <> 3) THEN BEGIN
+        LdDate := LdDate + (3 - LiWeekday);
+      END;
+
+      EXIT(LdDate);
+    END;
+
+    LOCAL PROCEDURE GoRegionOnAfterValidate@1113500049();
+    BEGIN
+      RESET;
+      SETRANGE("Current Date",GdFrDate,GdToDate);
+      SETRANGE("State No.",GoRegion);
+      CALCFIELDS("TA Descr. Public Holiday");
+      CALCFIELDS("TA Char. Public Holiday");
+      CALCFIELDS("TA Descr. Pub. Holiday Indiv.");
+      CALCFIELDS("TA Char. Public Holiday Indiv.");
+      CALCFIELDS("TA Descr. Pub. Holiday Dummy");
+      CALCFIELDS("TA Char. Pub. Holiday Dummy");
+      CALCFIELDS("Description 1");
+      CALCFIELDS("TA Char. Special Day 1");
+      CALCFIELDS("Description 2");
+      CALCFIELDS("TA Char. Special Day 2");
+      CALCFIELDS("Description 3");
+      CALCFIELDS("TA Char. Special Day 3");
+      CALCFIELDS("TA Descr. Vac. Day");
+      CALCFIELDS("TA Char. Vac. Day");
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE GbRegionOnAfterValidate@1113500050();
+    BEGIN
+      RESET;
+      SETRANGE("Current Date",GdFrDate,GdToDate);
+      IF NOT GbRegion THEN
+        SETRANGE("State No.",GoRegion);
+      CALCFIELDS("TA Descr. Public Holiday");
+      CALCFIELDS("TA Char. Public Holiday");
+      CALCFIELDS("TA Descr. Pub. Holiday Indiv.");
+      CALCFIELDS("TA Char. Public Holiday Indiv.");
+      CALCFIELDS("TA Descr. Pub. Holiday Dummy");
+      CALCFIELDS("TA Char. Pub. Holiday Dummy");
+      CALCFIELDS("Description 1");
+      CALCFIELDS("TA Char. Special Day 1");
+      CALCFIELDS("Description 2");
+      CALCFIELDS("TA Char. Special Day 2");
+      CALCFIELDS("Description 3");
+      CALCFIELDS("TA Char. Special Day 3");
+      CALCFIELDS("TA Descr. Vac. Day");
+      CALCFIELDS("TA Char. Vac. Day");
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE GbManRegionOnAfterValidate@1113500051();
+    BEGIN
+      RESET;
+      SETRANGE("Current Date",GdFrDate,GdToDate);
+      IF NOT GbRegion THEN
+        SETRANGE("State No.",GoRegion);
+      CALCFIELDS("TA Descr. Public Holiday");
+      CALCFIELDS("TA Char. Public Holiday");
+      CALCFIELDS("TA Descr. Pub. Holiday Indiv.");
+      CALCFIELDS("TA Char. Public Holiday Indiv.");
+      CALCFIELDS("TA Descr. Pub. Holiday Dummy");
+      CALCFIELDS("TA Char. Pub. Holiday Dummy");
+      CALCFIELDS("Description 1");
+      CALCFIELDS("TA Char. Special Day 1");
+      CALCFIELDS("Description 2");
+      CALCFIELDS("TA Char. Special Day 2");
+      CALCFIELDS("Description 3");
+      CALCFIELDS("TA Char. Special Day 3");
+      CALCFIELDS("TA Descr. Vac. Day");
+      CALCFIELDS("TA Char. Vac. Day");
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE FillBaseCalendarChange@1113500000();
+    BEGIN
+      GrBaseCalendar.RESET;
+      IF NOT GrBaseCalendar.GET('DE-BB') THEN BEGIN
+        GrBaseCalendar.INIT;
+        GrBaseCalendar.Code := 'DE-BB';
+        GrBaseCalendar.INSERT;
+        GrBaseCalendar.Name := 'Germany, Brandenburg';
+        GrBaseCalendar.MODIFY;
+      END;
+      IF NOT GrBaseCalendar.GET('DE-BE') THEN BEGIN
+        GrBaseCalendar.INIT;
+        GrBaseCalendar.Code := 'DE-BE';
+        GrBaseCalendar.INSERT;
+        GrBaseCalendar.Name := 'Germany, Berlin';
+        GrBaseCalendar.MODIFY;
+      END;
+      IF NOT GrBaseCalendar.GET('DE-BW') THEN BEGIN
+        GrBaseCalendar.INIT;
+        GrBaseCalendar.Code := 'DE-BW';
+        GrBaseCalendar.INSERT;
+        GrBaseCalendar.Name := 'Germany, Baden-WÅrttemberg';
+        GrBaseCalendar.MODIFY;
+      END;
+      IF NOT GrBaseCalendar.GET('DE-BY') THEN BEGIN
+        GrBaseCalendar.INIT;
+        GrBaseCalendar.Code := 'DE-BY';
+        GrBaseCalendar.INSERT;
+        GrBaseCalendar.Name := 'Germany, Bayern';
+        GrBaseCalendar.MODIFY;
+      END;
+      IF NOT GrBaseCalendar.GET('DE-HB') THEN BEGIN
+        GrBaseCalendar.INIT;
+        GrBaseCalendar.Code := 'DE-HB';
+        GrBaseCalendar.INSERT;
+        GrBaseCalendar.Name := 'Germany, Bremen';
+        GrBaseCalendar.MODIFY;
+      END;
+      IF NOT GrBaseCalendar.GET('DE-HE') THEN BEGIN
+        GrBaseCalendar.INIT;
+        GrBaseCalendar.Code := 'DE-HE';
+        GrBaseCalendar.INSERT;
+        GrBaseCalendar.Name := 'Germany, Hessen';
+        GrBaseCalendar.MODIFY;
+      END;
+      IF NOT GrBaseCalendar.GET('DE-HH') THEN BEGIN
+        GrBaseCalendar.INIT;
+        GrBaseCalendar.Code := 'DE-HH';
+        GrBaseCalendar.INSERT;
+        GrBaseCalendar.Name := 'Germany, Hamburg';
+        GrBaseCalendar.MODIFY;
+      END;
+      IF NOT GrBaseCalendar.GET('DE-MV') THEN BEGIN
+        GrBaseCalendar.INIT;
+        GrBaseCalendar.Code := 'DE-MV';
+        GrBaseCalendar.INSERT;
+        GrBaseCalendar.Name := 'Germany, Mecklenb.-Vorpommern';
+        GrBaseCalendar.MODIFY;
+      END;
+      IF NOT GrBaseCalendar.GET('DE-NI') THEN BEGIN
+        GrBaseCalendar.INIT;
+        GrBaseCalendar.Code := 'DE-NI';
+        GrBaseCalendar.INSERT;
+        GrBaseCalendar.Name := 'Germany, Niedersachsen';
+        GrBaseCalendar.MODIFY;
+      END;
+      IF NOT GrBaseCalendar.GET('DE-NW') THEN BEGIN
+        GrBaseCalendar.INIT;
+        GrBaseCalendar.Code := 'DE-NW';
+        GrBaseCalendar.INSERT;
+        GrBaseCalendar.Name := 'Germany, Nordrhein-Westfalen';
+        GrBaseCalendar.MODIFY;
+      END;
+      IF NOT GrBaseCalendar.GET('DE-RP') THEN BEGIN
+        GrBaseCalendar.INIT;
+        GrBaseCalendar.Code := 'DE-RP';
+        GrBaseCalendar.INSERT;
+        GrBaseCalendar.Name := 'Germany, Rheinland-Pfalz';
+        GrBaseCalendar.MODIFY;
+      END;
+      IF NOT GrBaseCalendar.GET('DE-SH') THEN BEGIN
+        GrBaseCalendar.INIT;
+        GrBaseCalendar.Code := 'DE-SH';
+        GrBaseCalendar.INSERT;
+        GrBaseCalendar.Name := 'Germany, Schleswig-Holstein';
+        GrBaseCalendar.MODIFY;
+      END;
+      IF NOT GrBaseCalendar.GET('DE-SL') THEN BEGIN
+        GrBaseCalendar.INIT;
+        GrBaseCalendar.Code := 'DE-SL';
+        GrBaseCalendar.INSERT;
+        GrBaseCalendar.Name := 'Germany, Saarland';
+        GrBaseCalendar.MODIFY;
+      END;
+      IF NOT GrBaseCalendar.GET('DE-SN') THEN BEGIN
+        GrBaseCalendar.INIT;
+        GrBaseCalendar.Code := 'DE-SN';
+        GrBaseCalendar.INSERT;
+        GrBaseCalendar.Name := 'Germany, Sachsen';
+        GrBaseCalendar.MODIFY;
+      END;
+      IF NOT GrBaseCalendar.GET('DE-ST') THEN BEGIN
+        GrBaseCalendar.INIT;
+        GrBaseCalendar.Code := 'DE-ST';
+        GrBaseCalendar.INSERT;
+        GrBaseCalendar.Name := 'Germany, Sachsen-Anhalt';
+        GrBaseCalendar.MODIFY;
+      END;
+      IF NOT GrBaseCalendar.GET('DE-TH') THEN BEGIN
+        GrBaseCalendar.INIT;
+        GrBaseCalendar.Code := 'DE-TH';
+        GrBaseCalendar.INSERT;
+        GrBaseCalendar.Name := 'Germany, ThÅringen';
+        GrBaseCalendar.MODIFY;
+      END;
+      IF NOT GrBaseCalendar.GET('FR') THEN BEGIN
+        GrBaseCalendar.INIT;
+        GrBaseCalendar.Code := 'FR';
+        GrBaseCalendar.INSERT;
+        GrBaseCalendar.Name := 'France';
+        GrBaseCalendar.MODIFY;
+      END;
+      IF NOT GrBaseCalendar.GET('US') THEN BEGIN
+        GrBaseCalendar.INIT;
+        GrBaseCalendar.Code := 'US';
+        GrBaseCalendar.INSERT;
+        GrBaseCalendar.Name := 'USA';
+        GrBaseCalendar.MODIFY;
+      END;
+      IF NOT GrBaseCalendar.GET('SAMSTAG') THEN BEGIN
+        GrBaseCalendar.INIT;
+        GrBaseCalendar.Code := 'SAMSTAG';
+        GrBaseCalendar.INSERT;
+        GrBaseCalendar.Name := 'Samstag';
+        GrBaseCalendar.MODIFY;
+      END;
+      IF NOT GrBaseCalendar.GET('SONNTAG') THEN BEGIN
+        GrBaseCalendar.INIT;
+        GrBaseCalendar.Code := 'SONNTAG';
+        GrBaseCalendar.INSERT;
+        GrBaseCalendar.Name := 'Sonntag';
+        GrBaseCalendar.MODIFY;
+      END;
+
+      GrBaseCalendarChange.RESET;
+      IF GrBaseCalendarChange.FIND('-') THEN BEGIN
+        REPEAT
+          IF GrBaseCalendarChange."Base Calendar Code" = 'DE-BB' THEN BEGIN
+            GrBaseCalendarChange.DELETE;
+          END;
+          IF GrBaseCalendarChange."Base Calendar Code" = 'DE-BE' THEN BEGIN
+            GrBaseCalendarChange.DELETE;
+          END;
+          IF GrBaseCalendarChange."Base Calendar Code" = 'DE-BW' THEN BEGIN
+            GrBaseCalendarChange.DELETE;
+          END;
+          IF GrBaseCalendarChange."Base Calendar Code" = 'DE-BY' THEN BEGIN
+            GrBaseCalendarChange.DELETE;
+          END;
+          IF GrBaseCalendarChange."Base Calendar Code" = 'DE-HB' THEN BEGIN
+            GrBaseCalendarChange.DELETE;
+          END;
+          IF GrBaseCalendarChange."Base Calendar Code" = 'DE-HE' THEN BEGIN
+            GrBaseCalendarChange.DELETE;
+          END;
+          IF GrBaseCalendarChange."Base Calendar Code" = 'DE-HH' THEN BEGIN
+            GrBaseCalendarChange.DELETE;
+          END;
+          IF GrBaseCalendarChange."Base Calendar Code" = 'DE-MV' THEN BEGIN
+            GrBaseCalendarChange.DELETE;
+          END;
+          IF GrBaseCalendarChange."Base Calendar Code" = 'DE-NI' THEN BEGIN
+            GrBaseCalendarChange.DELETE;
+          END;
+          IF GrBaseCalendarChange."Base Calendar Code" = 'DE-NW' THEN BEGIN
+            GrBaseCalendarChange.DELETE;
+          END;
+          IF GrBaseCalendarChange."Base Calendar Code" = 'DE-RP' THEN BEGIN
+            GrBaseCalendarChange.DELETE;
+          END;
+          IF GrBaseCalendarChange."Base Calendar Code" = 'DE-SH' THEN BEGIN
+            GrBaseCalendarChange.DELETE;
+          END;
+          IF GrBaseCalendarChange."Base Calendar Code" = 'DE-SL' THEN BEGIN
+            GrBaseCalendarChange.DELETE;
+          END;
+          IF GrBaseCalendarChange."Base Calendar Code" = 'DE-SN' THEN BEGIN
+            GrBaseCalendarChange.DELETE;
+          END;
+          IF GrBaseCalendarChange."Base Calendar Code" = 'DE-ST' THEN BEGIN
+            GrBaseCalendarChange.DELETE;
+          END;
+          IF GrBaseCalendarChange."Base Calendar Code" = 'DE-TH' THEN BEGIN
+            GrBaseCalendarChange.DELETE;
+          END;
+          IF GrBaseCalendarChange."Base Calendar Code" = 'FR' THEN BEGIN
+            GrBaseCalendarChange.DELETE;
+          END;
+          IF GrBaseCalendarChange."Base Calendar Code" = 'US' THEN BEGIN
+            GrBaseCalendarChange.DELETE;
+          END;
+        UNTIL GrBaseCalendarChange.NEXT = 0;
+      END;
+
+      Rec.RESET;
+      Rec.SETRANGE(Rec."Current Date",010112D,311229D);
+      Rec.SETRANGE(Rec."TA No. Public Holiday",'900');
+      IF Rec.FIND('-') THEN BEGIN
+        REPEAT
+          IF Rec."TA No. Public Holiday" <> '' THEN BEGIN
+            IF GrTimeAcc.GET(Rec."TA No. Public Holiday") THEN BEGIN
+              IF GrTimeAcc."Target Time/Pub. Holiday ina." THEN BEGIN
+                CASE Rec."State No." OF
+                  Rec."State No."::"1":
+                    BEGIN
+                      //RLP
+                      GrBaseCalendarChange.INIT;
+                      GrBaseCalendarChange."Base Calendar Code" := 'DE-RP';
+                      GrBaseCalendarChange."Recurring System" := 0;
+                      GrBaseCalendarChange.Date := Rec."Current Date";
+                      GrBaseCalendarChange.Day := 0;
+                      GrBaseCalendarChange.INSERT;
+                      GrBaseCalendarChange.Description := 'Feiertag';
+                      GrBaseCalendarChange.Nonworking := TRUE;
+                      GrBaseCalendarChange.MODIFY;
+                    END;
+                  Rec."State No."::"2":
+                    BEGIN
+                      //NRW
+                      GrBaseCalendarChange.INIT;
+                      GrBaseCalendarChange."Base Calendar Code" := 'DE-NW';
+                      GrBaseCalendarChange."Recurring System" := 0;
+                      GrBaseCalendarChange.Date := Rec."Current Date";
+                      GrBaseCalendarChange.Day := 0;
+                      GrBaseCalendarChange.INSERT;
+                      GrBaseCalendarChange.Description := 'Feiertag';
+                      GrBaseCalendarChange.Nonworking := TRUE;
+                      GrBaseCalendarChange.MODIFY;
+                    END;
+                  Rec."State No."::"3":
+                    BEGIN
+                      //N-SAC
+                      GrBaseCalendarChange.INIT;
+                      GrBaseCalendarChange."Base Calendar Code" := 'DE-NI';
+                      GrBaseCalendarChange."Recurring System" := 0;
+                      GrBaseCalendarChange.Date := Rec."Current Date";
+                      GrBaseCalendarChange.Day := 0;
+                      GrBaseCalendarChange.INSERT;
+                      GrBaseCalendarChange.Description := 'Feiertag';
+                      GrBaseCalendarChange.Nonworking := TRUE;
+                      GrBaseCalendarChange.MODIFY;
+                    END;
+                  Rec."State No."::"4":
+                    BEGIN
+                      //B-WöR
+                      GrBaseCalendarChange.INIT;
+                      GrBaseCalendarChange."Base Calendar Code" := 'DE-BW';
+                      GrBaseCalendarChange."Recurring System" := 0;
+                      GrBaseCalendarChange.Date := Rec."Current Date";
+                      GrBaseCalendarChange.Day := 0;
+                      GrBaseCalendarChange.INSERT;
+                      GrBaseCalendarChange.Description := 'Feiertag';
+                      GrBaseCalendarChange.Nonworking := TRUE;
+                      GrBaseCalendarChange.MODIFY;
+                    END;
+                  Rec."State No."::"5":
+                    BEGIN
+                      //BAY
+                      GrBaseCalendarChange.INIT;
+                      GrBaseCalendarChange."Base Calendar Code" := 'DE-BY';
+                      GrBaseCalendarChange."Recurring System" := 0;
+                      GrBaseCalendarChange.Date := Rec."Current Date";
+                      GrBaseCalendarChange.Day := 0;
+                      GrBaseCalendarChange.INSERT;
+                      GrBaseCalendarChange.Description := 'Feiertag';
+                      GrBaseCalendarChange.Nonworking := TRUE;
+                      GrBaseCalendarChange.MODIFY;
+                    END;
+                  Rec."State No."::"6":
+                    BEGIN
+                      //HES
+                      GrBaseCalendarChange.INIT;
+                      GrBaseCalendarChange."Base Calendar Code" := 'DE-HE';
+                      GrBaseCalendarChange."Recurring System" := 0;
+                      GrBaseCalendarChange.Date := Rec."Current Date";
+                      GrBaseCalendarChange.Day := 0;
+                      GrBaseCalendarChange.INSERT;
+                      GrBaseCalendarChange.Description := 'Feiertag';
+                      GrBaseCalendarChange.Nonworking := TRUE;
+                      GrBaseCalendarChange.MODIFY;
+                    END;
+                  Rec."State No."::"7":
+                    BEGIN
+                      //SAAR
+                      GrBaseCalendarChange.INIT;
+                      GrBaseCalendarChange."Base Calendar Code" := 'DE-SL';
+                      GrBaseCalendarChange."Recurring System" := 0;
+                      GrBaseCalendarChange.Date := Rec."Current Date";
+                      GrBaseCalendarChange.Day := 0;
+                      GrBaseCalendarChange.INSERT;
+                      GrBaseCalendarChange.Description := 'Feiertag';
+                      GrBaseCalendarChange.Nonworking := TRUE;
+                      GrBaseCalendarChange.MODIFY;
+                    END;
+                  Rec."State No."::"8":
+                    BEGIN
+                      //HAMB
+                      GrBaseCalendarChange.INIT;
+                      GrBaseCalendarChange."Base Calendar Code" := 'DE-HH';
+                      GrBaseCalendarChange."Recurring System" := 0;
+                      GrBaseCalendarChange.Date := Rec."Current Date";
+                      GrBaseCalendarChange.Day := 0;
+                      GrBaseCalendarChange.INSERT;
+                      GrBaseCalendarChange.Description := 'Feiertag';
+                      GrBaseCalendarChange.Nonworking := TRUE;
+                      GrBaseCalendarChange.MODIFY;
+                    END;
+                  Rec."State No."::"9":
+                    BEGIN
+                      //BREM
+                      GrBaseCalendarChange.INIT;
+                      GrBaseCalendarChange."Base Calendar Code" := 'DE-HB';
+                      GrBaseCalendarChange."Recurring System" := 0;
+                      GrBaseCalendarChange.Date := Rec."Current Date";
+                      GrBaseCalendarChange.Day := 0;
+                      GrBaseCalendarChange.INSERT;
+                      GrBaseCalendarChange.Description := 'Feiertag';
+                      GrBaseCalendarChange.Nonworking := TRUE;
+                      GrBaseCalendarChange.MODIFY;
+                    END;
+                  Rec."State No."::"10":
+                    BEGIN
+                      //S-HOL
+                      GrBaseCalendarChange.INIT;
+                      GrBaseCalendarChange."Base Calendar Code" := 'DE-SH';
+                      GrBaseCalendarChange."Recurring System" := 0;
+                      GrBaseCalendarChange.Date := Rec."Current Date";
+                      GrBaseCalendarChange.Day := 0;
+                      GrBaseCalendarChange.INSERT;
+                      GrBaseCalendarChange.Description := 'Feiertag';
+                      GrBaseCalendarChange.Nonworking := TRUE;
+                      GrBaseCalendarChange.MODIFY;
+                    END;
+                  Rec."State No."::"11":
+                    BEGIN
+                      //BER
+                      GrBaseCalendarChange.INIT;
+                      GrBaseCalendarChange."Base Calendar Code" := 'DE-BE';
+                      GrBaseCalendarChange."Recurring System" := 0;
+                      GrBaseCalendarChange.Date := Rec."Current Date";
+                      GrBaseCalendarChange.Day := 0;
+                      GrBaseCalendarChange.INSERT;
+                      GrBaseCalendarChange.Description := 'Feiertag';
+                      GrBaseCalendarChange.Nonworking := TRUE;
+                      GrBaseCalendarChange.MODIFY;
+                    END;
+                  Rec."State No."::"12":
+                    BEGIN
+                      //BRAND
+                      GrBaseCalendarChange.INIT;
+                      GrBaseCalendarChange."Base Calendar Code" := 'DE-BB';
+                      GrBaseCalendarChange."Recurring System" := 0;
+                      GrBaseCalendarChange.Date := Rec."Current Date";
+                      GrBaseCalendarChange.Day := 0;
+                      GrBaseCalendarChange.INSERT;
+                      GrBaseCalendarChange.Description := 'Feiertag';
+                      GrBaseCalendarChange.Nonworking := TRUE;
+                      GrBaseCalendarChange.MODIFY;
+                    END;
+                  Rec."State No."::"13":
+                    BEGIN
+                      //SACHS
+                      GrBaseCalendarChange.INIT;
+                      GrBaseCalendarChange."Base Calendar Code" := 'DE-SN';
+                      GrBaseCalendarChange."Recurring System" := 0;
+                      GrBaseCalendarChange.Date := Rec."Current Date";
+                      GrBaseCalendarChange.Day := 0;
+                      GrBaseCalendarChange.INSERT;
+                      GrBaseCalendarChange.Description := 'Feiertag';
+                      GrBaseCalendarChange.Nonworking := TRUE;
+                      GrBaseCalendarChange.MODIFY;
+                    END;
+                  Rec."State No."::"14":
+                    BEGIN
+                      //S-ANH
+                      GrBaseCalendarChange.INIT;
+                      GrBaseCalendarChange."Base Calendar Code" := 'DE-ST';
+                      GrBaseCalendarChange."Recurring System" := 0;
+                      GrBaseCalendarChange.Date := Rec."Current Date";
+                      GrBaseCalendarChange.Day := 0;
+                      GrBaseCalendarChange.INSERT;
+                      GrBaseCalendarChange.Description := 'Feiertag';
+                      GrBaseCalendarChange.Nonworking := TRUE;
+                      GrBaseCalendarChange.MODIFY;
+                    END;
+                  Rec."State No."::"15":
+                    BEGIN
+                      //M-POM
+                      GrBaseCalendarChange.INIT;
+                      GrBaseCalendarChange."Base Calendar Code" := 'DE-MV';
+                      GrBaseCalendarChange."Recurring System" := 0;
+                      GrBaseCalendarChange.Date := Rec."Current Date";
+                      GrBaseCalendarChange.Day := 0;
+                      GrBaseCalendarChange.INSERT;
+                      GrBaseCalendarChange.Description := 'Feiertag';
+                      GrBaseCalendarChange.Nonworking := TRUE;
+                      GrBaseCalendarChange.MODIFY;
+                    END;
+                  Rec."State No."::"16":
+                    BEGIN
+                      //THöR
+                      GrBaseCalendarChange.INIT;
+                      GrBaseCalendarChange."Base Calendar Code" := 'DE-TH';
+                      GrBaseCalendarChange."Recurring System" := 0;
+                      GrBaseCalendarChange.Date := Rec."Current Date";
+                      GrBaseCalendarChange.Day := 0;
+                      GrBaseCalendarChange.INSERT;
+                      GrBaseCalendarChange.Description := 'Feiertag';
+                      GrBaseCalendarChange.Nonworking := TRUE;
+                      GrBaseCalendarChange.MODIFY;
+                    END;
+                  Rec."State No."::FRA:
+                    BEGIN
+                      //FRA
+                      GrBaseCalendarChange.INIT;
+                      GrBaseCalendarChange."Base Calendar Code" := 'FR';
+                      GrBaseCalendarChange."Recurring System" := 0;
+                      GrBaseCalendarChange.Date := Rec."Current Date";
+                      GrBaseCalendarChange.Day := 0;
+                      GrBaseCalendarChange.INSERT;
+                      GrBaseCalendarChange.Description := 'Feiertag';
+                      GrBaseCalendarChange.Nonworking := TRUE;
+                      GrBaseCalendarChange.MODIFY;
+                    END;
+                  Rec."State No."::USA:
+                    BEGIN
+                      //USA
+                      GrBaseCalendarChange.INIT;
+                      GrBaseCalendarChange."Base Calendar Code" := 'US';
+                      GrBaseCalendarChange."Recurring System" := 0;
+                      GrBaseCalendarChange.Date := Rec."Current Date";
+                      GrBaseCalendarChange.Day := 0;
+                      GrBaseCalendarChange.INSERT;
+                      GrBaseCalendarChange.Description := 'Feiertag';
+                      GrBaseCalendarChange.Nonworking := TRUE;
+                      GrBaseCalendarChange.MODIFY;
+                    END;
+                END;
+              END;
+            END;
+          END;
+        UNTIL Rec.NEXT = 0;
+      END;
+      FillBaseCalendarChangeSatSun('DE-RP');
+      FillBaseCalendarChangeSatSun('DE-NW');
+      FillBaseCalendarChangeSatSun('DE-NI');
+      FillBaseCalendarChangeSatSun('DE-BW');
+      FillBaseCalendarChangeSatSun('DE-BY');
+      FillBaseCalendarChangeSatSun('DE-HE');
+      FillBaseCalendarChangeSatSun('DE-SL');
+      FillBaseCalendarChangeSatSun('DE-HH');
+      FillBaseCalendarChangeSatSun('DE-HB');
+      FillBaseCalendarChangeSatSun('DE-SH');
+      FillBaseCalendarChangeSatSun('DE-BE');
+      FillBaseCalendarChangeSatSun('DE-BB');
+      FillBaseCalendarChangeSatSun('DE-SN');
+      FillBaseCalendarChangeSatSun('DE-ST');
+      FillBaseCalendarChangeSatSun('DE-MV');
+      FillBaseCalendarChangeSatSun('DE-TH');
+      FillBaseCalendarChangeSatSun('FR');
+      FillBaseCalendarChangeSatSun('US');
+    END;
+
+    PROCEDURE FillBaseCalendarChangeSatSun@1113500001(PcCode@1113500000 : Code[10]);
+    BEGIN
+      GrBaseCalendarChange.INIT;
+      GrBaseCalendarChange."Base Calendar Code" := PcCode;
+      GrBaseCalendarChange."Recurring System" := GrBaseCalendarChange."Recurring System"::"Weekly Recurring";
+      GrBaseCalendarChange.Date := 0D;
+      GrBaseCalendarChange.Day := GrBaseCalendarChange.Day::Saturday;
+      GrBaseCalendarChange.INSERT;
+      GrBaseCalendarChange.Description := 'Samstag';
+      GrBaseCalendarChange.Nonworking := TRUE;
+      GrBaseCalendarChange.MODIFY;
+      GrBaseCalendarChange.INIT;
+      GrBaseCalendarChange."Base Calendar Code" := PcCode;
+      GrBaseCalendarChange."Recurring System" := GrBaseCalendarChange."Recurring System"::"Weekly Recurring";
+      GrBaseCalendarChange.Date := 0D;
+      GrBaseCalendarChange.Day := GrBaseCalendarChange.Day::Sunday;
+      GrBaseCalendarChange.INSERT;
+      GrBaseCalendarChange.Description := 'Sonntag';
+      GrBaseCalendarChange.Nonworking := TRUE;
+      GrBaseCalendarChange.MODIFY;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

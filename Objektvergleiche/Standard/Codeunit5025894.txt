@@ -1,0 +1,25 @@
+OBJECT Codeunit 5025894 Used for UPG PSA9.00.10
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.08.18;
+    Time=12:00:00;
+    Version List=UPG PSA9.00.10;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Reserved for Upgrade
+    }
+    END.
+  }
+}
+

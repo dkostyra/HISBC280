@@ -1,0 +1,1117 @@
+OBJECT Page 5056309 PropertySelect/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=21:35:26;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Eigenschaft Verteiler;
+               ENU=Property Select];
+    ApplicationArea=#All;
+    PageType=Card;
+    UsageCategory=Tasks;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetupTM.GET('1');
+
+                 GbNumEmplProp := FALSE;
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1113500029;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1113500034;1 ;ActionGroup;
+                      Name=<Action124>;
+                      CaptionML=[DEU=&Eigenschaften;
+                                 ENU=E&mployee] }
+      { 1113500075;2 ;Action    ;
+                      Name=<Action011113500121>;
+                      CaptionML=[DEU=Stelle;
+                                 ENU=Job];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText001;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Job,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500004;2 ;Action    ;
+                      Name=<Action021113500018>;
+                      CaptionML=[DEU=Stellenmatrix;
+                                 ENU=Job Matrix];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText033;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"Job Matrix",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500055;2 ;Action    ;
+                      Name=<Action031113500122>;
+                      CaptionML=[DEU=Position;
+                                 ENU=Position];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText002;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Position,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500041;2 ;Action    ;
+                      Name=<Action041113500123>;
+                      CaptionML=[DEU=Funktion;
+                                 ENU=Function];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText003;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"Function",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500072;2 ;Action    ;
+                      Name=<Action051113500335>;
+                      CaptionML=[DEU=Aufgabe;
+                                 ENU=Task];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText020;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Task,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500026;2 ;Action    ;
+                      Name=<Action061366>;
+                      CaptionML=[DEU=TÑtigkeit;
+                                 ENU=&Activity];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText013;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Activity,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500060;2 ;Action    ;
+                      Name=<Action071566>;
+                      CaptionML=[DEU=Vertrag;
+                                 ENU=Contract];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText015;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Contract,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500039;2 ;Action    ;
+                      Name=<Action081666>;
+                      CaptionML=[DEU=Status Historie;
+                                 ENU=Status History];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText016;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"Status History",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500018;2 ;Action    ;
+                      Name=<Action091113500127>;
+                      CaptionML=[DEU=Ausstattung/Sachbezug;
+                                 ENU=Equipment/Payment in Kind];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText008;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"Equipment/Payment in Kind",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500031;2 ;Action    ;
+                      Name=<Action101113500338>;
+                      CaptionML=[DEU=Favoriten;
+                                 ENU=Favourites];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText025;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Favourites,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500047;2 ;Action    ;
+                      Name=<Action111113500136>;
+                      CaptionML=[DEU=Allgemeine Info Art;
+                                 ENU=General Info Type];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText028;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"General Info Type",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500030;2 ;Action    ;
+                      Name=<Action1212751>;
+                      CaptionML=[DEU=Allgemeine Info;
+                                 ENU=General Info];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText032;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"General Info",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500042;2 ;Action    ;
+                      Name=<Action131113500134>;
+                      CaptionML=[DEU=Vorlage;
+                                 ENU=Template];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText018;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Template,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500001;2 ;Action    ;
+                      Name=<Action141113500133>;
+                      CaptionML=[DEU=Anhang;
+                                 ENU=Attachment];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText017;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Attachment,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500007;2 ;Action    ;
+                      Name=<Action151275>;
+                      CaptionML=[DEU=GesprÑch;
+                                 ENU=Interview];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText031;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Interview,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500038;2 ;Action    ;
+                      Name=<Action161268>;
+                      CaptionML=[DEU=Qualifikation;
+                                 ENU=Qualification];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText011;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Qualification,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500006;2 ;Action    ;
+                      Name=<Action171267>;
+                      CaptionML=[DEU=Ausbildung;
+                                 ENU=Training];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText010;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Education,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500040;2 ;Action    ;
+                      Name=<Action181113500238>;
+                      CaptionML=[DEU=Arbeitsplan;
+                                 ENU=Working Program];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText024;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"Working Program",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500036;2 ;Action    ;
+                      Name=<Action191113500125>;
+                      CaptionML=[DEU=Beruf;
+                                 ENU=Profession];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText005;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Profession,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500037;2 ;Action    ;
+                      Name=<Action201113500138>;
+                      CaptionML=[DEU=Berufserfahrung;
+                                 ENU=Professional Experience];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText023;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"Professional Experience",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500028;2 ;Action    ;
+                      Name=<Action211113500124>;
+                      CaptionML=[DEU=Titel;
+                                 ENU=Title];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText004;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Title,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500049;2 ;Action    ;
+                      Name=<Action221466>;
+                      CaptionML=[DEU=Institut;
+                                 ENU=Institute];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText014;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Institute,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500051;2 ;Action    ;
+                      Name=<Action231269>;
+                      CaptionML=[DEU=Zertifikat;
+                                 ENU=Certificate];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText012;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Certificate,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500043;2 ;Action    ;
+                      Name=<Action241271>;
+                      CaptionML=[DEU=Auszeichnung;
+                                 ENU=Award];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText027;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Award,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500076;2 ;Action    ;
+                      Name=<Action251113500126>;
+                      CaptionML=[DEU=Besondere Kenntnis/Projekt;
+                                 ENU=Special Skill/Project];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText007;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"Special Skill/Project",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500053;2 ;Action    ;
+                      Name=<Action261113500128>;
+                      CaptionML=[DEU=Individuelle Perspektive;
+                                 ENU=Individual Perspective];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText009;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"Individual Perspective",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500015;2 ;Action    ;
+                      Name=<Action271273>;
+                      CaptionML=[DEU=Mitgliedschaft;
+                                 ENU=Membership];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText026;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Membership,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500005;2 ;Action    ;
+                      Name=<Action281113500225>;
+                      CaptionML=[DEU=Konfession;
+                                 ENU=Denomination];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText006;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Denomination,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500054;2 ;Action    ;
+                      Name=<Action291270>;
+                      CaptionML=[DEU=Sprache;
+                                 ENU=Language];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText022;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Language,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500048;2 ;Action    ;
+                      Name=<Action301113500137>;
+                      CaptionML=[DEU=Budget/VergÅtung;
+                                 ENU=Budget/Compensation];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText029;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"Budget/Compensation",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500058;2 ;Action    ;
+                      Name=<Action311113500335>;
+                      CaptionML=[DEU=Ort;
+                                 ENU=Location];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText021;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Location,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500002;2 ;Action    ;
+                      Name=<Action321274>;
+                      CaptionML=[DEU=Grund;
+                                 ENU=Reason];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText030;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Reason,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500033;2 ;Action    ;
+                      Name=<Action331113500135>;
+                      CaptionML=[DEU=Bewertungsgrad;
+                                 ENU=Assessment Level];
+                      ApplicationArea=#All;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText019;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"Assessment Level",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500085;  ;ActionContainer;
+                      Name=<Action1113500001>;
+                      CaptionML=DEU=<Action1113500001>;
+                      ActionContainerType=ActionItems }
+      { 1113500155;1 ;ActionGroup;
+                      Name=<Action36>;
+                      CaptionML=[DEU=Funktionen;
+                                 ENU=Functions] }
+      { 1113500044;2 ;Action    ;
+                      Name=<Action3411135001211>;
+                      CaptionML=[DEU=Stelle;
+                                 ENU=Job];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Period;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText001;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Job,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500014;2 ;Action    ;
+                      Name=<Action3511276>;
+                      CaptionML=[DEU=Stellenmatrix;
+                                 ENU=Job Matrix];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText033;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"Job Matrix",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500052;2 ;Action    ;
+                      Name=<Action3611113500122>;
+                      CaptionML=[DEU=Position;
+                                 ENU=Position];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Period;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText002;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Position,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500056;2 ;Action    ;
+                      Name=<Action3711113500123>;
+                      CaptionML=[DEU=Funktion;
+                                 ENU=Function];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Period;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText003;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"Function",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500045;2 ;Action    ;
+                      Name=<Action3811113500191>;
+                      CaptionML=[DEU=Aufgabe;
+                                 ENU=Task];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=NewSparkle;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText020;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Task,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500003;2 ;Action    ;
+                      Name=<Action3911266>;
+                      CaptionML=[DEU=TÑtigkeit;
+                                 ENU=Activity];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=CalculateRemainingUsage;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText013;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Activity,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500012;2 ;Action    ;
+                      Name=<Action4015662>;
+                      CaptionML=[DEU=Vertrag;
+                                 ENU=Contract];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Note;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText015;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Contract,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500027;2 ;Action    ;
+                      Name=<Action4116663>;
+                      CaptionML=[DEU=Status Historie;
+                                 ENU=Status History];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText016;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"Status History",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500019;2 ;Action    ;
+                      Name=<Action4211113500127>;
+                      CaptionML=[DEU=Ausstattung;
+                                 ENU=Equipment/Payment in Kind];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Bins;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText008;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"Equipment/Payment in Kind",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500065;2 ;Action    ;
+                      Name=<Action4311113500182>;
+                      CaptionML=[DEU=Favoriten;
+                                 ENU=Favourites];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=NewSparkle;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText025;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Favourites,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500050;2 ;Action    ;
+                      Name=<Action4411113500136>;
+                      CaptionML=[DEU=Allg. Info Art;
+                                 ENU=General Info Type];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText028;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"General Info Type",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500017;2 ;Action    ;
+                      Name=<Action45112751>;
+                      CaptionML=[DEU=Allgemeine Info;
+                                 ENU=General Info];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText032;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"General Info",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500073;2 ;Action    ;
+                      Name=<Action4611113500134>;
+                      CaptionML=[DEU=Vorlage;
+                                 ENU=Template];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText018;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Template,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500057;2 ;Action    ;
+                      Name=<Action4711113500133>;
+                      CaptionML=[DEU=Anhang;
+                                 ENU=Attachment];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText017;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Attachment,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500009;2 ;Action    ;
+                      Name=<Action4811275>;
+                      CaptionML=[DEU=GesprÑch;
+                                 ENU=Interview];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=TeamSales;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText031;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Interview,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500032;2 ;Action    ;
+                      Name=<Action4911268>;
+                      CaptionML=[DEU=Qualifikation;
+                                 ENU=Qualification];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=ExportSalesPerson;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText011;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Qualification,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500061;2 ;Action    ;
+                      Name=<Action5011267>;
+                      CaptionML=[DEU=Ausbildung;
+                                 ENU=Training];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=ExportSalesPerson;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText010;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Education,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500067;2 ;Action    ;
+                      Name=<Action5111113500181>;
+                      CaptionML=[DEU=Arbeitsplan;
+                                 ENU=Working Program];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=ExportSalesPerson;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText024;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"Working Program",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500064;2 ;Action    ;
+                      Name=<Action5211113500125>;
+                      CaptionML=[DEU=Beruf;
+                                 ENU=Profession];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Note;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText005;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Profession,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500063;2 ;Action    ;
+                      Name=<Action5311113500180>;
+                      CaptionML=[DEU=Berufserfahrung;
+                                 ENU=Professional Experience];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Note;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText023;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"Professional Experience",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500066;2 ;Action    ;
+                      Name=<Action5411113500124>;
+                      CaptionML=[DEU=Titel;
+                                 ENU=Title];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Note;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText004;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Title,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500062;2 ;Action    ;
+                      Name=<Action5511113500126>;
+                      CaptionML=[DEU=Besondere Kenntnis;
+                                 ENU=Special Skill/Project];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Note;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText007;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"Special Skill/Project",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500068;2 ;Action    ;
+                      Name=<Action5611269>;
+                      CaptionML=[DEU=Zertifikat;
+                                 ENU=Certificate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Note;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText012;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Certificate,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500077;2 ;Action    ;
+                      Name=<Action5711271>;
+                      CaptionML=[DEU=Auszeichnung;
+                                 ENU=Award];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Note;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText027;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Award,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500069;2 ;Action    ;
+                      Name=<Action5814661>;
+                      CaptionML=[DEU=Institut;
+                                 ENU=Institute];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Note;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText014;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Institute,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500010;2 ;Action    ;
+                      Name=<Action5911273>;
+                      CaptionML=[DEU=Mitgliedschaft;
+                                 ENU=Membership];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=TeamSales;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText026;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Membership,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500013;2 ;Action    ;
+                      Name=<Action6011113500128>;
+                      CaptionML=[DEU=Indiv. Perspektive;
+                                 ENU=Individual Perspective];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Find;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText009;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"Individual Perspective",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500078;2 ;Action    ;
+                      Name=<Action6111135002251>;
+                      CaptionML=[DEU=Konfession;
+                                 ENU=Denomination];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=TeamSales;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText006;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Denomination,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500008;2 ;Action    ;
+                      Name=<Action6211270>;
+                      CaptionML=[DEU=Sprache;
+                                 ENU=Language];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Dimensions;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText022;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Language,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500059;2 ;Action    ;
+                      Name=<Action6311113500137>;
+                      CaptionML=[DEU=Budget/VergÅtung;
+                                 ENU=Budget/Compensation];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=InsertTravelFee;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText029;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"Budget/Compensation",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500035;2 ;Action    ;
+                      Name=<Action6411135003351>;
+                      CaptionML=[DEU=Ort;
+                                 ENU=Location];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=AdjustExchangeRates;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText021;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Location,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500011;2 ;Action    ;
+                      Name=<Action6511274>;
+                      CaptionML=[DEU=Grund;
+                                 ENU=Reason];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText030;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::Reason,'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+      { 1113500016;2 ;Action    ;
+                      Name=<Action661113500135>;
+                      CaptionML=[DEU=Bewertungsgrad;
+                                 ENU=Assessment Level];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Balance;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfProperty);
+                                 GfProperty.CAPTION := TgText019;
+                                 GfProperty.Def(GbNumEmplProp,GoRelatedInformation::"Assessment Level",'','');
+                                 GfProperty.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1113500025;0;Container;
+                ContainerType=ContentArea }
+
+    { 1113500020;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1113500000;2;Field  ;
+                Name=NumberResourcesProperty;
+                CaptionML=[DEU=Anzeige Anzahl Ressourcen pro Eigenschaft;
+                           ENU=Show Number Resources/Property];
+                ApplicationArea=#All;
+                SourceExpr=GbNumEmplProp }
+
+  }
+  CODE
+  {
+    VAR
+      TgText001@1113500001 : TextConst 'DEU=Stelle;ENU=Job';
+      GfProperty@1113500004 : Page 5056507;
+      GuStdServices@1000000000 : Codeunit 5056250;
+      GuApplServices@1113500017 : Codeunit 5056255;
+      GrSetupTM@1113500016 : Record 5056275;
+      GoPermissionType@1000000002 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000001 : Boolean;
+      GoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      TgText002@1113500023 : TextConst 'DEU=Position;ENU=Position';
+      TgText003@1113500024 : TextConst 'DEU=Funktion;ENU=Function';
+      TgText004@1113500025 : TextConst 'DEU=Titel;ENU=Title';
+      TgText005@1113500026 : TextConst 'DEU=Beruf;ENU=Profession';
+      TgText006@1113500006 : TextConst 'DEU=Konfession;ENU=Denomination';
+      TgText007@1113500027 : TextConst 'DEU=Besondere Kenntnis/Projekt;ENU=Special Skill/Project';
+      TgText008@1113500028 : TextConst 'DEU=Ausstattung/Sachbezug;ENU=Equipment/Payment in Kind';
+      TgText009@1113500029 : TextConst 'DEU=Individuelle Perspektive;ENU=Individual Perspective';
+      TgText010@1113500030 : TextConst 'DEU=Ausbildung;ENU=Education';
+      TgText011@1113500031 : TextConst 'DEU=Qualifikation;ENU=Qualification';
+      TgText012@1113500032 : TextConst 'DEU=Zertifikat;ENU=Certificate';
+      TgText013@1113500002 : TextConst 'DEU=TÑtigkeit;ENU=Activity';
+      TgText014@1113500022 : TextConst 'DEU=Institut;ENU=Institute';
+      TgText015@1113500013 : TextConst 'DEU=Vertrag;ENU=Contract';
+      TgText016@1113500009 : TextConst 'DEU=Status Historie;ENU=Status History';
+      TgText017@1113500033 : TextConst 'DEU=Anhang;ENU=Attachment';
+      TgText018@1113500034 : TextConst 'DEU=Vorlage;ENU=Template';
+      TgText019@1113500037 : TextConst 'DEU=Bewertungsgrad;ENU=Assessment Level';
+      TgText020@1113500035 : TextConst 'DEU=Aufgabe;ENU=Task';
+      TgText021@1113500041 : TextConst 'DEU=Ort;ENU=Location';
+      TgText022@1113500007 : TextConst 'DEU=Sprache;ENU=Language';
+      TgText023@1113500021 : TextConst 'DEU=Berufserfahrung;ENU=Professional Experience';
+      TgText024@1113500020 : TextConst 'DEU=Arbeitsplan;ENU=Working Program';
+      TgText025@1113500019 : TextConst 'DEU=Favoriten;ENU=Favourites';
+      TgText026@1113500036 : TextConst 'DEU=Mitgliedschaft;ENU=Membership';
+      TgText027@1113500008 : TextConst 'DEU=Auszeichnung;ENU=Award';
+      TgText028@1113500003 : TextConst 'DEU=Allgemeine Info Art;ENU=General Info Type';
+      TgText029@1113500005 : TextConst 'DEU=Budget/VergÅtung;ENU=Budget/Compensation';
+      TgText030@1113500011 : TextConst 'DEU=Grund;ENU=Reason';
+      TgText031@1113500012 : TextConst 'DEU=GesprÑch;ENU=Interview';
+      TgText032@1113500014 : TextConst 'DEU=Allgemeine Info;ENU=General Info';
+      TgText033@1113500010 : TextConst 'DEU=Stellenmatrix;ENU=Job Matrix';
+      GbNumEmplProp@1113500015 : Boolean;
+      TgError999@1000000003 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    BEGIN
+    END.
+  }
+}
+

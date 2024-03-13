@@ -1,0 +1,48 @@
+OBJECT Codeunit 50064 Ext. Retrieve Time Ledger Entr
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.03.23;
+    Time=12:10:30;
+    Version List=KVS14.26;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Report,5025854,OnBeforeInsertJobJnlLineForJobTimeEntry)]
+    LOCAL PROCEDURE TransferOriginalDimensionsBeforeInsertJobJnlLineForJobTimeEntry@50001(VAR JobJournalLineVar@50000 : Record 210;JobTimeLedgerEntryPar@50001 : Record 5025854);
+    BEGIN
+      JobJournalLineVar."Dimension Set ID" := JobTimeLedgerEntryPar."Dimension Set ID";
+      JobJournalLineVar."Shortcut Dimension 1 Code" := JobTimeLedgerEntryPar."Shortcut Dimension 1 Code";
+      JobJournalLineVar."Shortcut Dimension 2 Code" := JobTimeLedgerEntryPar."Shortcut Dimension 2 Code";
+    END;
+
+    [EventSubscriber(Table,952,OnAfterCopyFromTimeSheetLine)]
+    LOCAL PROCEDURE TransferWorkPackageFromTimeSheetToTimeSheetDetail@50000(VAR TimeSheetDetail@50000 : Record 952;TimeSheetLine@50001 : Record 951);
+    BEGIN
+      // HIS.DAKO++
+      TimeSheetDetail."Work Package Code" := TimeSheetLine."Work Package Code";
+      // HIS.DAKO--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-18  stw     1593         Use Publisher to reduce Object changes
+
+      HIS.DAKO  2023-03-20  Copy WorkPackage from Time Sheet Line to Time Sheet Detail OnAfterCopyFromTimeSheetLine
+    }
+    END.
+  }
+}
+

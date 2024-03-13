@@ -1,0 +1,148 @@
+OBJECT Page 5128137 aWF - Workflow Comment Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.11.17;
+    Time=12:00:00;
+    Version List=WKFL5.14;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Workflowtextzeilen Archiv;
+               ENU=Workflow Comment Sheet Archive];
+    SourceTable=Table5128114;
+    DataCaptionFields=Type,Text Type,Code,Version No.,Doc. No. Occurrence;
+    PageType=List;
+    OnInit=BEGIN
+             UseInEmailNotificationVisible := FALSE;
+           END;
+
+    OnOpenPage=VAR
+                 WorkflowCommentLine@5127900 : Record 5128012;
+               BEGIN
+                 FILTERGROUP(3);
+
+                 WorkflowCommentLine.Type := Type::Workflow;
+                 IF GETFILTER(Type) = FORMAT(WorkflowCommentLine.Type) THEN
+                   UseInEmailNotificationVisible := TRUE;
+
+                 WorkflowCommentLine.Type := Type::"To-do Group";
+                 IF GETFILTER(Type) = FORMAT(WorkflowCommentLine.Type) THEN
+                   UseInEmailNotificationVisible := TRUE;
+
+                 WorkflowCommentLine.Type := Type::"To-do";
+                 IF GETFILTER(Type) = FORMAT(WorkflowCommentLine.Type) THEN
+                   UseInEmailNotificationVisible := TRUE;
+
+                 FILTERGROUP(0);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5128002;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5128003;1;Group     ;
+                GroupType=Repeater }
+
+    { 5128004;2;Field     ;
+                SourceExpr="Workflow Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5128005;2;Field     ;
+                SourceExpr=Type;
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 5128006;2;Field     ;
+                SourceExpr=Code;
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5128007;2;Field     ;
+                SourceExpr=Date;
+                ImplicitType=Date }
+
+    { 5128008;2;Field     ;
+                SourceExpr=Text;
+                ImplicitType=Text250 }
+
+    { 5128009;2;Field     ;
+                SourceExpr="Public Comment";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5128010;2;Field     ;
+                SourceExpr="Comment Copied From Template";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5128011;2;Field     ;
+                SourceExpr="Use in E-mail Notification";
+                Visible=UseInEmailNotificationVisible;
+                ImplicitType=Boolean }
+
+    { 5128000;2;Field     ;
+                SourceExpr="Version No.";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 5128001;2;Field     ;
+                SourceExpr="Doc. No. Occurrence";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 5128012;2;Field     ;
+                SourceExpr="Created By";
+                Visible=FALSE;
+                ImplicitType=Code50 }
+
+    { 5128013;2;Field     ;
+                SourceExpr="Created On";
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 5128014;2;Field     ;
+                SourceExpr="Created At";
+                Visible=FALSE;
+                ImplicitType=Time }
+
+    { 5128015;2;Field     ;
+                SourceExpr="Changed By";
+                Visible=FALSE;
+                ImplicitType=Code50 }
+
+    { 5128016;2;Field     ;
+                SourceExpr="Changed On";
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 5128017;2;Field     ;
+                SourceExpr="Changed At";
+                Visible=FALSE;
+                ImplicitType=Time }
+
+  }
+  CODE
+  {
+    VAR
+      UseInEmailNotificationVisible@5127900 : Boolean INDATASET;
+
+    BEGIN
+    {
+      ####
+      ## Minor Release 14
+      ####
+
+      No. Proj.To-do   Dev Date   Typ Description
+      ====================================================================
+      001 WKF6.00-050  SHe 250817 NEW - Created
+                                        + Copy from 5128021 / "aWF - Workflow Comment Sheet"
+    }
+    END.
+  }
+}
+

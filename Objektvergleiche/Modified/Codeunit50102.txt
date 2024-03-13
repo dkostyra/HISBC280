@@ -1,0 +1,219 @@
+OBJECT Codeunit 50102 Ext. Purchase Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.05.23;
+    Time=11:44:30;
+    Version List=KVS14.34;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      HISManagement@50000 : Codeunit 50005;
+      C_HISNoDeletionReleasedPurchOrderErr@50001 : TextConst 'DEU=Eine freigegebene Bestellung darf nicht gelîscht werden.;ENU=It is not allowed to delete released Purchase Orders.';
+      ChangeVendorInDMSQst@50002 : TextConst 'DEU=Soll fÅr Beleg %3 der Kreditor von %1 auf %2 fÅr alle DMS-Dokumente geÑndert werden?;ENU=Should the vendor for document %3 be changed from %1 to %2 for all DMS documents?';
+      SuccessDocChangesMsg@50003 : TextConst 'DEU=%1 von %2 Dokumente wurde aktualisiert.;ENU=%1 from %2 documents updated.';
+
+    [EventSubscriber(Table,38,OnBeforeDeleteEvent)]
+    LOCAL PROCEDURE CheckPurchOrderStatusBeforeDeletePurchaseHeader@50001(VAR Rec@50000 : Record 38;RunTrigger@50001 : Boolean);
+    BEGIN
+      IF NOT RunTrigger THEN BEGIN
+        EXIT;
+      END;
+
+      // HIS073.DAKO++
+      IF Rec."Document Type" = Rec."Document Type"::Order THEN
+        IF NOT HISManagement.CheckPurchOrderStatusOnDelete(Rec) THEN
+          ERROR(C_HISNoDeletionReleasedPurchOrderErr);
+      // HIS073.DAKO--
+    END;
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,"Buy-from Vendor No.")]
+    LOCAL PROCEDURE ReindexECMDocAfterValidateBuyFromVendorNoInPurchaseHeader@50002(VAR Rec@50000 : Record 38;VAR xRec@50001 : Record 38;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF xRec."Buy-from Vendor No." <> '' THEN BEGIN
+        IF xRec."Buy-from Vendor No." <> Rec."Buy-from Vendor No." THEN BEGIN
+          ReIndexEcmDocs(Rec,xRec);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,"Pay-to Vendor No.")]
+    LOCAL PROCEDURE GetPurchaserAfterValidatePayToVendorNoInPurchaseHeader@50000(VAR Rec@50000 : Record 38;VAR xRec@50001 : Record 38;CurrFieldNo@50002 : Integer);
+    VAR
+      PurchasesPayablesSetupLoc@50003 : Record 312;
+    BEGIN
+      IF Rec."Purchaser Code" = '' THEN BEGIN
+        EXIT;
+      END;
+
+      IF NOT (Rec."Document Type" IN [Rec."Document Type"::Order,Rec."Document Type"::Quote]) THEN BEGIN
+        EXIT;
+      END;
+      PurchasesPayablesSetupLoc.GET;
+      IF NOT PurchasesPayablesSetupLoc."Set Purchaser in Purch. Doc." THEN BEGIN
+        EXIT;
+      END;
+
+      Rec."Purchaser Code" := HISManagement.GetPurchaserFromUserID(USERID);
+      Rec."Assigned User ID" := USERID;
+    END;
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,"Requested Receipt Date")]
+    LOCAL PROCEDURE FillReceiptNotLaterThanAfterValidateRequestedReceiptDate@50007(VAR Rec@50000 : Record 38;VAR xRec@50001 : Record 38;CurrFieldNo@50002 : Integer);
+    BEGIN
+      // HIS399.DAKO++
+      Rec.VALIDATE("Receipt not later than", Rec."Requested Receipt Date");
+      // HIS399.DAKO--
+    END;
+
+    [EventSubscriber(Table,38,OnAfterInitRecord)]
+    LOCAL PROCEDURE GetDefaultPurchaseOrderTypeAfterInitRecordInPurchaseHeader@50003(VAR PurchHeader@50000 : Record 38);
+    VAR
+      PurchasesPayablesSetupLoc@50001 : Record 312;
+    BEGIN
+      PurchasesPayablesSetupLoc.GET;
+      IF PurchasesPayablesSetupLoc."Initial Purchase Order Type" <> '' THEN
+        PurchHeader."Purchase Order Type" := PurchasesPayablesSetupLoc."Initial Purchase Order Type";
+    END;
+
+    [EventSubscriber(Table,38,OnAfterTransferSavedFields)]
+    LOCAL PROCEDURE TransferJobFieldsAfterTransferSavedFields@50004(VAR DestinationPurchaseLine@50000 : Record 39;SourcePurchaseLine@50001 : Record 39);
+    BEGIN
+      DestinationPurchaseLine."Work Package Code" := SourcePurchaseLine."Work Package Code";
+      DestinationPurchaseLine."Phase Code" := SourcePurchaseLine."Phase Code";
+      DestinationPurchaseLine."Step Code" := SourcePurchaseLine."Step Code";
+      DestinationPurchaseLine."Task Code" := SourcePurchaseLine."Task Code";
+      DestinationPurchaseLine."To-Do No." := SourcePurchaseLine."To-Do No.";
+      DestinationPurchaseLine."Budget Line No." := SourcePurchaseLine."Budget Line No.";
+      DestinationPurchaseLine."Work Type Code" := SourcePurchaseLine."Work Type Code";
+      DestinationPurchaseLine."Invoicing Type" := SourcePurchaseLine."Invoicing Type";
+      DestinationPurchaseLine."Job Invoicing Qty." := SourcePurchaseLine."Job Invoicing Qty.";
+      DestinationPurchaseLine."Job Account No." := SourcePurchaseLine."Job Account No.";
+    END;
+
+    LOCAL PROCEDURE ReIndexEcmDocs@50005(PurchaseHeader@50002 : Record 38;xRec@50003 : Record 38);
+    VAR
+      QtyLoc@50006 : Integer;
+      AnswerLoc@50007 : Boolean;
+      OldVendorNoLoc@50008 : Code[20];
+      NewVendorNoLoc@50009 : Code[20];
+      DocumentNoLoc@50010 : Code[20];
+      exBelegNoLoc@50011 : Code[35];
+      countDocsChanged@50001 : Integer;
+      categoryLoc@50012 : Text;
+      ArchPostedDocperNASLoc@50000 : Codeunit 50051;
+    BEGIN
+      OldVendorNoLoc := xRec."Buy-from Vendor No.";
+      NewVendorNoLoc := PurchaseHeader."Buy-from Vendor No.";
+      DocumentNoLoc := PurchaseHeader."No.";
+
+      IF NOT CONFIRM(ChangeVendorInDMSQst,FALSE,OldVendorNoLoc,NewVendorNoLoc,DocumentNoLoc) THEN BEGIN
+        EXIT;
+      END;
+
+      ArchPostedDocperNASLoc.ReIndexEcmDocs(xRec, PurchaseHeader, countDocsChanged, QtyLoc, OldVendorNoLoc, NewVendorNoLoc);
+
+      MESSAGE(SuccessDocChangesMsg, countDocsChanged, QtyLoc);
+    END;
+
+    PROCEDURE CheckPostingGroupsForInvoice@50006(pPurchHeader@50000 : Record 38);
+    VAR
+      OrderHeader@50001 : Record 38;
+      OrderLine@50002 : Record 39;
+      InvoiceLine@50003 : Record 39;
+      Relation@50004 : Record 6085702;
+    BEGIN
+      // HIS218.DAKO++
+      IF pPurchHeader."Document Type" <> pPurchHeader."Document Type"::Invoice THEN
+        EXIT;
+
+      InvoiceLine.SETRANGE("Document Type",pPurchHeader."Document Type");
+      InvoiceLine.SETRANGE("Document No.",pPurchHeader."No.");
+      IF InvoiceLine.FINDSET THEN REPEAT
+        Relation.RESET;
+        IF Relation.GET(InvoiceLine."Document Type",InvoiceLine."Document No.",InvoiceLine."Line No.") THEN
+          IF OrderHeader.GET(Relation."Related Document Type",Relation."Related Document No.") THEN BEGIN
+            IF pPurchHeader."Gen. Bus. Posting Group" <> OrderHeader."Gen. Bus. Posting Group" THEN
+              pPurchHeader.TESTFIELD("Gen. Bus. Posting Group",OrderHeader."Gen. Bus. Posting Group");
+            IF OrderLine.GET(Relation."Related Document Type",Relation."Related Document No.",Relation."Related Line No.") THEN BEGIN
+              OrderLine.TESTFIELD("Gen. Prod. Posting Group",InvoiceLine."Gen. Prod. Posting Group");
+              OrderLine.TESTFIELD("Gen. Bus. Posting Group",InvoiceLine."Gen. Bus. Posting Group");
+            END;
+          END;
+
+      UNTIL InvoiceLine.NEXT = 0;
+      // HIS218.DAKO--
+    END;
+
+    PROCEDURE RemoveBarcode@5048780(VAR PurchaseHeaderVar@50000 : Record 38);
+    VAR
+      C_ECMDeleteBarcodeQst@5048750 : TextConst 'DEU=Beleg wurde bereits archiviert. Durch einen falschen Barcode geht die Referenzierung ins Archiv verloren. Wollen Sie den Barcode wirklich lîschen?;ENU=Document has been archived already. With a wrong Bar code the reference to the archive is lost. Do you really want to delete the Bar code?';
+      C_ECM_DeleteDocInECMMsg@5048751 : TextConst 'DEU=Hinweis: Das falsch archivierte Dokument muss noch manuell aus dem ECM-Aktenordner gelîscht werden.;ENU=Attention: The wrong achrchived Dokument has to be deleted out of the ECM.';
+    BEGIN
+      // START ECM001.stw
+      IF PurchaseHeaderVar."Archived ECM" THEN BEGIN
+        IF CONFIRM(C_ECMDeleteBarcodeQst,TRUE) THEN BEGIN
+          PurchaseHeaderVar.Barcode := '';
+          PurchaseHeaderVar."Archived ECM" := FALSE;
+          MESSAGE(C_ECM_DeleteDocInECMMsg);
+        END;
+      END;
+      // STOP ECM001.stw
+    END;
+
+    PROCEDURE BarCodeArchive@5048761(VAR PurchaseHeaderVar@50000 : Record 38);
+    VAR
+      ECMBridgeSetupLoc@5048751 : Record 5408911;
+      ECMManagementLoc@5048752 : Codeunit 50052;
+    BEGIN
+      // START ECM001.stw
+      ECMBridgeSetupLoc.GET;
+      IF PurchaseHeaderVar."Document Type" = PurchaseHeaderVar."Document Type"::"Credit Memo" THEN
+        ECMManagementLoc.CreateBarcodeFlagIncDoc(PurchaseHeaderVar.Barcode, PurchaseHeaderVar.TABLENAME, PurchaseHeaderVar.GETPOSITION(FALSE),ECMBridgeSetupLoc.FieldMapCrMemoIncDoc)
+      ELSE
+        ECMManagementLoc.CreateBarcodeFlagIncDoc(PurchaseHeaderVar.Barcode, PurchaseHeaderVar.TABLENAME, PurchaseHeaderVar.GETPOSITION(FALSE),ECMBridgeSetupLoc.FieldMapInvIncDoc);
+      PurchaseHeaderVar."Archived ECM" := TRUE;
+      PurchaseHeaderVar.MODIFY(FALSE);
+      // STOP ECM001.stw
+    END;
+
+    [EventSubscriber(Codeunit,415,OnBeforeManualReleasePurchaseDoc)]
+    LOCAL PROCEDURE ArchivePurchDocOnBeforeManualRelease@50008(VAR PurchaseHeader@50000 : Record 38;PreviewMode@50001 : Boolean);
+    VAR
+      LogInteraction@50002 : Boolean;
+      ArchiveManagement@50003 : Codeunit 5063;
+      PurchSetup@50004 : Record 312;
+    BEGIN
+      // HIS.DAKO++
+      IF PreviewMode THEN
+        EXIT;
+      PurchSetup.GET;
+      IF PurchSetup."Archive Order on Release" THEN
+        ArchiveManagement.StorePurchDocument(PurchaseHeader,LogInteraction);
+      // HIS.DAKO--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS017  2019-11-04  DAKO    100044966   Check Permission for Document Release
+      002 HIS060  2020-02-06  DAKO    100050268   Fill "aWF Amount"
+      003 HIS087  2020-05-27  DAKO    100054960   New Function "CheckRemainPmtDiscount"
+      004 HIS220  2021-03-04  DAKO    200044362   Check min. Order Value
+      005 HIS     2023-05-26  DAKO                Arch. Purch. Order in Release Document
+    }
+    END.
+  }
+}
+

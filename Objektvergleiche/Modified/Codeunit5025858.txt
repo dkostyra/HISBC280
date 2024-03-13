@@ -1,0 +1,346 @@
+OBJECT Codeunit 5025858 Job-Time Transfer Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.04.23;
+    Time=13:51:06;
+    Version List=PSA14.00.20,KVS14.31;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      JobAccountSetup@5025850 : Record 5025979;
+
+    [External]
+    PROCEDURE FromJobTimeJnlLineToJobTimeLedgerEntry@5025850(JobTimeJournalLinePar@5025850 : Record 5025850;VAR JobTimeLedgerEntryVar@5025851 : Record 5025854);
+    VAR
+      JobTimeLedgerEntryLoc@5025852 : Record 5025854;
+      ResourceLoc@5025853 : Record 156;
+      JobLoc@5025854 : Record 167;
+      DummyAccountNoLoc@5025855 : Code[20];
+    BEGIN
+      JobLoc.GET(JobTimeJournalLinePar."Job No.");
+      ResourceLoc.GET(JobTimeJournalLinePar."Resource No.");
+
+      JobTimeLedgerEntryVar."Resource No." := JobTimeJournalLinePar."Resource No.";
+      JobTimeLedgerEntryVar."Posting Date" := JobTimeJournalLinePar."Posting Date";
+
+      JobTimeLedgerEntryVar."Document No." := JobTimeJournalLinePar."Document No.";
+
+      JobTimeLedgerEntryVar."Job No." := JobTimeJournalLinePar."Job No.";
+      JobTimeLedgerEntryVar."Work Type Code" := JobTimeJournalLinePar."Work Type Code";
+      JobTimeLedgerEntryVar."Work Package Code" := JobTimeJournalLinePar."Work Package Code";
+      JobTimeLedgerEntryVar."Phase Code" := JobTimeJournalLinePar."Phase Code";
+      JobTimeLedgerEntryVar."Task Code" := JobTimeJournalLinePar."Task Code";
+      JobTimeLedgerEntryVar."Step Code" := JobTimeJournalLinePar."Step Code";
+      JobTimeLedgerEntryVar."Budget Line No." := JobTimeJournalLinePar."Budget Line No.";
+      JobTimeLedgerEntryVar."Invoicing Type" := JobTimeJournalLinePar."Invoicing Type";
+      JobTimeLedgerEntryVar.Chargeable := JobTimeJournalLinePar.Chargeable;
+      JobTimeLedgerEntryVar."To-Do No." := JobTimeJournalLinePar."To-Do No.";
+      JobTimeLedgerEntryVar."Resource Group No." := JobTimeJournalLinePar."Resource Group No.";
+      JobTimeLedgerEntryVar."Person Responsible" := JobTimeJournalLinePar.GetActualJobResponsible;
+      JobTimeLedgerEntryVar.Description := JobTimeJournalLinePar.Description;
+      JobTimeLedgerEntryVar."Description 2" := JobTimeJournalLinePar."Description 2";
+
+      JobTimeLedgerEntryVar."Quantity (Base)" := JobTimeJournalLinePar.Quantity;
+      JobTimeLedgerEntryVar."Invoicing Quantity (Base)" := JobTimeJournalLinePar."Invoicing Quantity";
+
+      JobTimeLedgerEntryVar."Journal Batch Name" := JobTimeJournalLinePar."Journal Batch Name";
+      JobTimeLedgerEntryVar."Source Code" := JobTimeJournalLinePar."Source Code";
+      JobTimeLedgerEntryVar."Reason Code" := JobTimeJournalLinePar."Reason Code";
+      JobTimeLedgerEntryVar.Systemdate := TODAY;
+      JobTimeLedgerEntryVar."User ID" := USERID;
+      JobTimeLedgerEntryVar.Correction := JobTimeJournalLinePar.Correction;
+      JobTimeLedgerEntryVar."Correction of Entry No." := JobTimeJournalLinePar."Correction of Entry No.";
+
+      JobTimeLedgerEntryVar."Service Document Type" := JobTimeJournalLinePar."Service Document Type";
+      JobTimeLedgerEntryVar."Service Document No." := JobTimeJournalLinePar."Service Document No.";
+      JobTimeLedgerEntryVar."Service Line No." := JobTimeJournalLinePar."Service Line No.";
+
+      JobTimeLedgerEntryVar."Start Time" := JobTimeJournalLinePar."Start Time";
+      JobTimeLedgerEntryVar."End Time" := JobTimeJournalLinePar."End Time";
+      JobTimeLedgerEntryVar."Transfer To TempVision" := JobTimeJournalLinePar."Transfer To TempVision";
+      JobTimeLedgerEntryVar."Transferred To TempVision" := 0DT;
+
+      JobTimeLedgerEntryVar."Shortcut Dimension 1 Code" := JobTimeJournalLinePar."Shortcut Dimension 1 Code";
+      JobTimeLedgerEntryVar."Shortcut Dimension 2 Code" := JobTimeJournalLinePar."Shortcut Dimension 2 Code";
+      JobTimeLedgerEntryVar."Dimension Set ID" := JobTimeJournalLinePar."Dimension Set ID";
+
+      IF JobTimeJournalLinePar."Correction of Entry No." <> 0 THEN BEGIN
+        JobTimeLedgerEntryLoc.GET(JobTimeJournalLinePar."Correction of Entry No.");
+        JobTimeLedgerEntryVar."Job Account No." := JobTimeLedgerEntryLoc."Job Account No.";
+        JobTimeLedgerEntryVar."Source Code" := JobTimeLedgerEntryLoc."Source Code";
+      END ELSE BEGIN
+        JobAccountSetup.FindJobAccount(
+          ResourceLoc."Gen. Prod. Posting Group",
+          JobLoc."Job Type",JobTimeLedgerEntryVar."Work Package Code",DummyAccountNoLoc,JobTimeLedgerEntryVar."Job Account No.");
+      END;
+
+      // START PSA001.stw
+      OnAfterCopyFieldsFromJobTimeJnlLineToJobTimeLedgerEntry(JobTimeJournalLinePar,JobTimeLedgerEntryVar);
+      // STOP PSA001.stw
+    END;
+
+    [External]
+    PROCEDURE FromJobTimeLedgerEntryToJobTimeJournalLine@5025851(JobTimeLedgerEntryPar@5025850 : Record 5025854;VAR JobTimeJournalLineVar@5025851 : Record 5025850);
+    BEGIN
+      WITH JobTimeJournalLineVar DO BEGIN
+        "Job No." := JobTimeLedgerEntryPar."Job No.";
+        "Posting Date" := JobTimeLedgerEntryPar."Posting Date";
+        "Document No." := JobTimeLedgerEntryPar."Document No.";
+        "Resource No." := JobTimeLedgerEntryPar."Resource No.";
+        "Resource Group No." := JobTimeLedgerEntryPar."Resource Group No.";
+        Description := JobTimeLedgerEntryPar.Description;
+        VALIDATE(Quantity,-JobTimeLedgerEntryPar."Quantity (Base)");
+        "Work Package Code" := JobTimeLedgerEntryPar."Work Package Code";
+        "Phase Code" := JobTimeLedgerEntryPar."Phase Code";
+        "Task Code" := JobTimeLedgerEntryPar."Task Code";
+        "Step Code" := JobTimeLedgerEntryPar."Step Code";
+        "To-Do No." := JobTimeLedgerEntryPar."To-Do No.";
+        "Budget Line No." := JobTimeLedgerEntryPar."Budget Line No.";
+        "Source Code" := JobTimeLedgerEntryPar."Source Code";
+        "Reason Code" := JobTimeLedgerEntryPar."Reason Code";
+        "Unit Cost" := JobTimeLedgerEntryPar."Unit Cost (LCY)";
+        Correction := TRUE;
+        "Correction of Entry No." := JobTimeLedgerEntryPar."Entry No.";
+        "Work Type Code" := JobTimeLedgerEntryPar."Work Type Code";
+        "Invoicing Type" := JobTimeLedgerEntryPar."Invoicing Type";
+        "Invoicing Quantity" := - JobTimeLedgerEntryPar."Invoicing Quantity (Base)";
+        "Person Responsible" := JobTimeLedgerEntryPar."Person Responsible";
+        "Service Document Type" := JobTimeLedgerEntryPar."Service Document Type";
+        "Service Document No." := JobTimeLedgerEntryPar."Service Document No.";
+        "Service Line No." := JobTimeLedgerEntryPar."Service Line No.";
+        IF NOT IsTVTimeNecessary THEN BEGIN
+          CLEAR("Start Time");
+          CLEAR("End Time");
+          CLEAR("Break");
+        END ELSE BEGIN
+          "Start Time" := JobTimeLedgerEntryPar."Start Time";
+          "End Time" := JobTimeLedgerEntryPar."End Time";
+          "Break" := 0;
+        END;
+
+        "Shortcut Dimension 1 Code" := JobTimeLedgerEntryPar."Shortcut Dimension 1 Code";
+        "Shortcut Dimension 2 Code" := JobTimeLedgerEntryPar."Shortcut Dimension 2 Code";
+        "Dimension Set ID" := JobTimeLedgerEntryPar."Dimension Set ID";
+      END;
+
+      OnAfterCopyFieldsFromJobTimeLedgerEntryToJobTimeJournalLine(JobTimeLedgerEntryPar,JobTimeJournalLineVar);
+    END;
+
+    [External]
+    PROCEDURE FromJobDocumentLineToJobTimeJournalLine@5025852(JobDocumentLinePar@5025851 : Record 5025921;JobDocumentHeaderPar@5025852 : Record 5025920;PostedJobDocumentHeaderPar@5025853 : Record 5025923;VAR JobTimeJournalLineVar@5025850 : Record 5025850);
+    BEGIN
+      // used in CU Post Job Document
+      WITH JobTimeJournalLineVar DO BEGIN
+
+        "Posting Date" := JobDocumentHeaderPar."Posting Date";
+
+        "Document No." := PostedJobDocumentHeaderPar."No.";
+
+        "Reason Code" := JobDocumentHeaderPar."Reason Code";
+        "Posting No. Series" := JobDocumentHeaderPar."No. Series";
+        VALIDATE("Resource No.",JobDocumentLinePar."No.");
+        Description := JobDocumentLinePar.Description;
+        "Job No." := JobDocumentLinePar."Job No.";
+
+        "Work Package Code" := JobDocumentLinePar."Work Package Code";
+        "Phase Code" := JobDocumentLinePar."Phase Code";
+        "Task Code" := JobDocumentLinePar."Task Code";
+        "Step Code" := JobDocumentLinePar."Step Code";
+        // Start PSA003.dm
+        "To-Do No." := JobDocumentLinePar."To-Do No.";
+        // Stop PSA003.dm
+        "Budget Line No." := JobDocumentLinePar."Budget Line No.";
+        Quantity := JobDocumentLinePar."Quantity to perform (Base)";
+        "Job Document Type" := JobDocumentLinePar."Document Type";
+        "Job Document No." := JobDocumentLinePar."Document No.";
+        "Job Document Line No." := JobDocumentLinePar."Line No.";
+        IF JobDocumentLinePar."Qty. per Unit of Measure" = 0 THEN BEGIN
+          JobDocumentLinePar."Qty. per Unit of Measure" := 1;
+        END;
+        "Unit Cost" := JobDocumentLinePar."Unit Cost (LCY)" / JobDocumentLinePar."Qty. per Unit of Measure";
+        "Invoicing Type" := JobDocumentLinePar."Invoicing Type";
+        Chargeable := JobDocumentLinePar.Chargeable;
+        "Invoicing Quantity" := JobDocumentLinePar."Invoicing Quantity (Base)";
+        "Work Type Code" := JobDocumentLinePar."Work Type Code";
+        "Dimension Set ID" := JobDocumentLinePar."Dimension Set ID";
+        "Shortcut Dimension 1 Code" := JobDocumentLinePar."Shortcut Dimension 1 Code";
+        "Shortcut Dimension 2 Code" := JobDocumentLinePar."Shortcut Dimension 2 Code";
+      END;
+      OnAfterCopyFieldsFromJobDocumentLineToJobTimeJournalLine(JobDocumentLinePar,JobTimeJournalLineVar);
+    END;
+
+    [External]
+    PROCEDURE FromZDELineToJobTimeJournalLine@5025853(ZDELinePar@5025851 : Record 5026243;ZDEHeaderPar@5025852 : Record 5026244;VAR JobTimeJournalLineVar@5025850 : Record 5025850);
+    BEGIN
+      WITH JobTimeJournalLineVar DO BEGIN
+        "Posting Date" := ZDEHeaderPar.Date;
+        "Document No." := '';
+        VALIDATE("Resource No.",ZDELinePar."Res.-No.");
+        Description := ZDELinePar.Description;
+        "Description 2" := ZDELinePar."Description 2";
+        "Job No." := ZDELinePar."Job No.";
+        "Work Package Code" := ZDELinePar."Work Package Code";
+        "Phase Code" := ZDELinePar."Phase Code";
+        "Task Code" := ZDELinePar."Task Code";
+        "Step Code" := ZDELinePar."Step Code";
+        "Budget Line No." := ZDELinePar."Budget Line No.";
+        Quantity := ZDELinePar.Quantity;
+        "Job Document No." := ZDELinePar."Job Document No.";
+        "Job Document Line No." := ZDELinePar."Job Document Line No.";
+        "Work Type Code" := ZDELinePar."Work Type Code";
+        "Service Document Type" := ZDELinePar."Service Document Type";
+        "Service Document No." := ZDELinePar."Service Document No.";
+        "Service Line No." := ZDELinePar."Service Line No.";
+        "To-Do No." := ZDELinePar."To-Do No.";
+        "To-Do Invoicing %" := ZDELinePar."To-Do Invoicing %";
+        "Qty. to Complete" := ZDELinePar."Qty. to Complete";
+        "To-Do Progress" := ZDELinePar."To-Do Progress";
+        "Person Responsible" := ZDELinePar."Person Responsible";
+        Chargeable := ZDELinePar.Chargeable;
+        "Invoicing Quantity" := ZDELinePar."Invoicing Quantity";
+        "Invoicing Type" := ZDELinePar."Invoicing Type";
+        IF ZDELinePar."Job Document Line No." > 0 THEN
+          "Unit Cost" := ZDELinePar."Unit Cost";
+
+        "Start Time" := ZDELinePar."Start Time";
+        "End Time" := ZDELinePar."End Time";
+        InitTransferToTempVision;
+        "Dimension Set ID" := ZDELinePar."Dimension Set ID";
+        "Shortcut Dimension 1 Code" := ZDELinePar."Shortcut Dimension 1 Code";
+        "Shortcut Dimension 2 Code" := ZDELinePar."Shortcut Dimension 2 Code";
+      END;
+      OnAfterCopyFieldsFromZDELineToJobTimeJournalLine(ZDELinePar,ZDEHeaderPar,JobTimeJournalLineVar);
+    END;
+
+    [External]
+    PROCEDURE FromTimeSheetToJobTimeJournalLine@5025858(TimeSheetLinePar@5025850 : Record 951;TimeSheetDetailPar@5025851 : Record 952;VAR JobTimeJournalLineVar@5025852 : Record 5025850);
+    VAR
+      ResourceLoc@5025853 : Record 156;
+      ResourceGroupLoc@5025854 : Record 152;
+      SourceCodeSetupLoc@5025855 : Record 242;
+      WorkPackage@60000 : Record 5026269;
+    BEGIN
+      // START PSA002.stw
+      SourceCodeSetupLoc.GET;
+
+      WITH JobTimeJournalLineVar DO BEGIN
+        // HIS.DAKO++
+        IF WorkPackage.GET(TimeSheetLinePar."Work Package Code") THEN
+          IF WorkPackage."Gen. Prod. Posting Group" <> '' THEN
+            SetSkipTestTimeBudget(TRUE);
+        // HIS.DAKO--
+        VALIDATE("Resource No.",TimeSheetLinePar."Resource No.");
+        VALIDATE("Posting Date",TimeSheetDetailPar.Date);
+        VALIDATE("Job No.",TimeSheetLinePar."Job No.");
+
+        // Validation of Work Package before filling PTS-Fields makes no sense, so code has to be adapted
+        "Work Package Code" := TimeSheetLinePar."Work Package Code";
+        "Phase Code" := TimeSheetLinePar."Phase Code";
+        "Task Code" := TimeSheetLinePar."Task Code";
+        "Step Code" := TimeSheetLinePar."Step Code";
+
+        IF TimeSheetLinePar."To-Do No." <> '' THEN BEGIN
+          VALIDATE("To-Do No.",TimeSheetLinePar."To-Do No.");
+        END ELSE BEGIN
+          VALIDATE("Work Package Code");
+        END;
+        IF (TimeSheetLinePar."Work Type Code" <> '') AND (TimeSheetLinePar."Work Type Code" <> "Work Type Code") THEN
+          VALIDATE("Work Type Code",TimeSheetLinePar."Work Type Code");
+
+        VALIDATE("Invoicing Type",TimeSheetLinePar."Invoicing Type");
+
+        CreateDim(
+          DATABASE::"Work Package","Work Package Code",
+          DATABASE::Job,"Job No.",
+          DATABASE::Resource,"Resource No.",
+          DATABASE::"Resource Group","Resource Group No.");
+
+        IF "Person Responsible" = '' THEN BEGIN
+          IF ResourceLoc.GET(TimeSheetLinePar."Resource No.") THEN BEGIN
+            IF ResourceGroupLoc.GET(ResourceLoc."Resource Group No.") THEN BEGIN
+              "Person Responsible" := ResourceGroupLoc."Person in Charge";
+            END;
+          END;
+        END;
+
+        Description := TimeSheetLinePar.Description;
+        "Qty. to Complete" := TimeSheetLinePar."Qty. to Complete";
+        "To-Do Progress" := TimeSheetLinePar."To-Do Progress";
+        // START KVS001.stw
+        SetSkipTestTimeBudget(TRUE);
+        // STOP KVS001.stw
+        VALIDATE(Quantity,TimeSheetDetailPar.Quantity);
+        // START KVS001.stw
+        SetSkipTestTimeBudget(FALSE);
+        // STOP KVS001.stw
+        "Source Code" := SourceCodeSetupLoc."Time Sheet Posting";
+        "Reason Code" := 'TIMESHEET';
+      END;
+
+      OnAfterCopyFieldsFromTimeSheetToJobTimeJournalLine(TimeSheetLinePar,TimeSheetDetailPar,JobTimeJournalLineVar);
+      // STOP PSA002.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFieldsFromJobTimeJnlLineToJobTimeLedgerEntry@5025856(JobTimeJournalLinePar@5025851 : Record 5025850;VAR JobTimeLedgerEntryVar@5025850 : Record 5025854);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFieldsFromJobTimeLedgerEntryToJobTimeJournalLine@5025857(JobTimeLedgerEntryPar@5025851 : Record 5025854;VAR JobTimeJournalLineVar@5025850 : Record 5025850);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFieldsFromJobDocumentLineToJobTimeJournalLine@5025855(JobDocumentLinePar@5025851 : Record 5025921;VAR JobTimeJournalLineVar@5025850 : Record 5025850);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFieldsFromZDELineToJobTimeJournalLine@5025854(ZDELinePar@5025852 : Record 5026243;ZDEHeaderPar@5025851 : Record 5026244;VAR JobTimeJournalLineVar@5025850 : Record 5025850);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyFieldsFromTimeSheetToJobTimeJournalLine@5025860(TimeSheetLinePar@5025852 : Record 951;TimeSheetDetailPar@5025851 : Record 952;VAR JobTimeJournalLineVar@5025850 : Record 5025850);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Job-Time Transfer Line
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2017-09-29  stw  1717         created
+      001 2017-10-16  stw  1717/BF      Missing Parameters
+      002 2018-02-16  stw  1851         New Function: FromTimeSheetToJobTimeJournalLine
+      003 2019-11-13  dm   2380         Transfer To-Do No.
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2023-02-08  stw     BF           Skip BudgetOverrunCheck
+    }
+    END.
+  }
+}
+

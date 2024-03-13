@@ -1,0 +1,81 @@
+OBJECT Page 14123825 ES FLADS Copy Setups
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Feldebene und Datensicherheitskopie Einrichtungen;
+               ENU=Field Level and Data Security Copy Setups];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    SourceTable=Table14123816;
+    PageType=List;
+    UsageCategory=Lists;
+    OnOpenPage=BEGIN
+                 ESFLADSSetup.GET;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520001;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520002;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Table ID";
+                ImplicitType=Integer }
+
+    { 1240520017;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Table Caption";
+                ImplicitType=Text249 }
+
+    { 1240520004;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Source Table ID";
+                ImplicitType=Integer }
+
+    { 1240520019;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Source Table Caption";
+                ImplicitType=Text249 }
+
+    { 1240520006;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Code;
+                ImplicitType=Code50 }
+
+    { 1240520008;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="From Setup Company";
+                ImplicitType=Boolean }
+
+    { 1240520010;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Created Date Time";
+                ImplicitType=DateTime }
+
+    { 1240520012;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Last Copy Date Time";
+                ImplicitType=DateTime }
+
+  }
+  CODE
+  {
+    VAR
+      ESFLADSSetup@1240520001 : Record 14123801;
+
+    BEGIN
+    END.
+  }
+}
+

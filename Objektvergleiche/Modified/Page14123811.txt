@@ -1,0 +1,173 @@
+OBJECT Page 14123811 ES FLADS Controls
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Feldebene und Datensicherheitssteuerungen;
+               ENU=Field Level and Data Security Controls];
+    ApplicationArea=#All;
+    SourceTable=Table14123814;
+    PageType=List;
+    UsageCategory=Lists;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1240520039;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1240520040;2 ;Action    ;
+                      CaptionML=[DEU=Als CodeÑnderungen nicht implementieren einfÅgen;
+                                 ENU=Insert as Do not Implement Code Changes];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AddAction;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ESFLADSControl@1240520001 : Record 14123814;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ESFLADSControl);
+                                 AddNoCodeImplemented(ESFLADSControl);
+                               END;
+                                }
+      { 1240520041;2 ;Action    ;
+                      CaptionML=[DEU=Steuerungen lîschen;
+                                 ENU=Delete Controls];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Delete;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ESFLADSControl@1240520001 : Record 14123814;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ESFLADSControl);
+                                 DeleteControls(ESFLADSControl);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Type";
+                ImplicitType=Option }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object ID";
+                ImplicitType=Integer }
+
+    { 1240520013;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Control ID";
+                ImplicitType=Integer }
+
+    { 1240520015;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Control Type";
+                ImplicitType=Option }
+
+    { 1240520036;2;Field  ;
+                CaptionML=[DEU=Titel;
+                           ENU=Caption];
+                ApplicationArea=#ALL;
+                SourceExpr=GetCaption;
+                ImplicitType=Text250 }
+
+    { 1240520017;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Control Name";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 1240520019;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Field ID";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520021;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Field Caption";
+                Visible=FALSE;
+                ImplicitType=Text250 }
+
+    { 1240520023;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="SourceExpr Code";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 1240520025;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="RunObject Code";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 1240520030;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Run Object Type";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 1240520032;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Run Object ID";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520034;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Run Object Caption";
+                Visible=FALSE;
+                ImplicitType=Text250 }
+
+    { 1240520001;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Visible Code";
+                ImplicitType=Text50 }
+
+    { 1240520003;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Editable Code";
+                ImplicitType=Text50 }
+
+    { 1240520005;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="HideValue Code";
+                ImplicitType=Text50 }
+
+    { 1240520007;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Enabled Code";
+                ImplicitType=Text50 }
+
+    { 1240520042;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Conflicting Code";
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

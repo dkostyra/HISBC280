@@ -1,0 +1,2845 @@
+OBJECT XMLport 5056403 TempVision DataDefaults XML/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.04.15;
+    Time=18:27:44;
+    Version List=TempVision16.3.8;
+  }
+  PROPERTIES
+  {
+    Encoding=UTF-8;
+    DefaultFieldsValidation=No;
+    Format=Variable Text;
+    FieldDelimiter=ø;
+    FieldSeparator=~;
+  }
+  ELEMENTS
+  {
+    { [{546204A7-D4D9-4642-A8B4-921D9065627C}];  ;TempVisionImportExportXMLTM;Element;Text }
+
+    { [{AF06229C-8176-4731-B89F-E6A389980E93}];1 ;TempVisionSetupTM   ;Element ;Table   ;
+                                                  SourceTable=Table5056275;
+                                                  AutoReplace=Yes;
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                COMMIT;
+                                                                              END;
+                                                                               }
+
+    { [{0D36E35D-03EB-4C5B-A460-81D705B39885}];2 ;No                  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=TempVisionSetup/TM::No. }
+
+    { [{DAE769AA-25D6-4843-ABB6-B815C83F2F01}];2 ;Description         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=TempVisionSetup/TM::Description }
+
+    { [{FD0B0845-5605-4779-A74E-BC01C8F4DA1C}];2 ;BeginOfCurrentPeriod;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=TempVisionSetup/TM::BeginOfCurrentPeriod }
+
+    { [{695162C7-30AF-4DBB-AD09-AB92EB030EC0}];2 ;EndOfCurrentPeriod  ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=TempVisionSetup/TM::EndOfCurrentPeriod }
+
+    { [{3BB14F82-012A-4F7E-A9C3-8B8063A14568}];2 ;BeginOfCurrentYear  ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=TempVisionSetup/TM::BeginOfCurrentYear }
+
+    { [{AF773A83-BDDA-4C37-9528-63EA995E96AE}];2 ;EndOfCurrentYear    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=TempVisionSetup/TM::EndOfCurrentYear }
+
+    { [{51DF71AF-486B-4A91-9B96-6BC53014BB48}];2 ;TMAccessOnlyForTMUser;Element;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::TMAccessOnlyForTMUser }
+
+    { [{ECA60CB3-0174-4FD3-A808-698C48590756}];2 ;DocumentsStoragePlace;Element;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=TempVisionSetup/TM::DocumentsStoragePlace }
+
+    { [{EBD990CB-0CAB-4EC8-AD7D-369109ED7E67}];2 ;AutoTransferCGPPGroupsJobEmpl;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AutoTransferCGPPGroupsJobEmpl }
+
+    { [{D9C7B4F9-D973-4409-8213-0A1C90762061}];2 ;ModeTransferCGPPGroupsJobEmpl;Element;Field;
+                                                  DataType=Option;
+                                                  SourceField=TempVisionSetup/TM::ModeTransferCGPPGroupsJobEmpl }
+
+    { [{4047EC03-C2E4-4803-973D-B1FF2FFC45A1}];2 ;AutoDeleteCockRemLogNumDays;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=TempVisionSetup/TM::AutoDeleteCockRemLogNumDays }
+
+    { [{9D024C30-0D21-4864-AD65-95F31D49239D}];2 ;AutoDeleteApplAttachNumDays;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=TempVisionSetup/TM::AutoDeleteApplAttachNumDays }
+
+    { [{10702539-43FD-4928-8E56-1E9EA4FE3A25}];2 ;AutoDeleteApplicationNumDays;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=TempVisionSetup/TM::AutoDeleteApplicationNumDays }
+
+    { [{5CB08564-3EEE-4ADD-916C-2BE47FF37FD7}];2 ;SortingApplication  ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=TempVisionSetup/TM::SortingApplication }
+
+    { [{1175975A-38AE-47C0-AF61-13C9C39408D5}];2 ;ApplAutoUserToProcessEmplNo;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::ApplAutoUserToProcessEmplNo }
+
+    { [{7F63E4F2-2E57-452B-AB9A-A73FCECDE405}];2 ;ApplAutoUserToSignLeftEmplNo;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::ApplAutoUserToSignLeftEmplNo }
+
+    { [{768773C9-0AFD-4F1B-B83A-86352BA76B8E}];2 ;ApplProcessNoPrefix ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=TempVisionSetup/TM::ApplProcessNoPrefix }
+
+    { [{8EC0869F-1E31-415A-82E9-208A56D5E231}];2 ;ApplProcessNoNumberSeries;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=TempVisionSetup/TM::ApplProcessNoNumberSeries }
+
+    { [{787E83E0-3E6F-49C8-B8EE-8604CFF43D28}];2 ;SortingProperty     ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=TempVisionSetup/TM::SortingProperty }
+
+    { [{DF6A73E1-6DB4-4721-9DBF-5670D0D860A4}];2 ;SortingEmployeeControl;Element;Field  ;
+                                                  DataType=Option;
+                                                  SourceField=TempVisionSetup/TM::SortingEmployeeControl }
+
+    { [{96902DD6-8EC5-4D19-A2D2-5B813B584FBA}];2 ;ApplicantNoPrefix   ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=TempVisionSetup/TM::ApplicantNoPrefix }
+
+    { [{55D49FD8-8E8D-4C8B-9FFD-FAEEE087CD99}];2 ;ApplicantNoNumberSeries;Element;Field ;
+                                                  DataType=Integer;
+                                                  SourceField=TempVisionSetup/TM::ApplicantNoNumberSeries }
+
+    { [{DD535A63-193B-4B0C-97DA-BEE9DEACFA2F}];2 ;LookupInclDimensionBlocked;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::LookupInclDimensionBlocked }
+
+    { [{44D9B48C-0418-4D73-8C9B-EF9D1D06FA3D}];2 ;NumOfResourcesBalance;Element;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=TempVisionSetup/TM::NumOfResourcesBalance }
+
+    { [{40BD946B-ADB8-4C91-AC51-7F9C73C5B8EB}];2 ;EmplLineJobGroupCreate;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::EmplLineJobGroupCreate }
+
+    { [{1122255C-E00C-4FA4-A62E-54E0937AEF74}];2 ;SyncResourceModule  ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::SyncResourceModule }
+
+    { [{7E9EC4B6-16F9-4FFC-95D6-1AA27B019433}];2 ;SyncResourceGroupDimCode;Element;Field;
+                                                  DataType=Code;
+                                                  SourceField=TempVisionSetup/TM::SyncResourceGroupDimCode }
+
+    { [{360D8C04-2B00-45B3-86D3-9AFFEADC724D}];2 ;CustomerParameter   ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=TempVisionSetup/TM::CustomerParameter }
+
+    { [{D73FB348-BC09-44BA-B97C-3FFDE678E731}];2 ;SyncEmplFieldLineWorkflow;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::SyncEmplFieldLineWorkflow }
+
+    { [{55656D69-B24A-411D-ABCF-B630D14AE235}];2 ;PropertiesRunRecPointer;Element;Field ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::PropertiesRunRecPointer }
+
+    { [{09B6A3E2-9002-4A26-99F6-4266696D5820}];2 ;EmployeeToDoInactive;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::EmployeeToDoInactive }
+
+    { [{EE8C24DB-8D54-4F3D-B546-D1B6AFA15C37}];2 ;DropZoneInactive    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::DropZoneInactive }
+
+    { [{A5D49C13-4151-4857-B930-60A7D6EEDFBA}];2 ;AutoGenCompByQuali  ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=TempVisionSetup/TM::AutoGenerateCompGroupByQuali }
+
+    { [{C58FA203-420F-45CC-9F40-705229892F5E}];2 ;AutoGenCertByQuali  ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=TempVisionSetup/TM::AutoGenerateCertificateByQuali }
+
+    { [{E2B8ED90-6EDB-449A-BA9B-C4D12EE3FC96}];2 ;AutoFillUserToAssessor;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AutoFillUserToAssessor }
+
+    { [{7CBCB6FD-82BD-43CC-9DC9-AED62E93B2AE}];2 ;JobComplTimeLineIna ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::JobComplTimeLineIna }
+
+    { [{A69F0751-BA13-4BE1-8457-FE1823EA7983}];2 ;PositionComplTimeLineIna;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::PositionComplTimeLineIna }
+
+    { [{D0F1B37C-FAA2-43ED-8E71-DC6593EC72B2}];2 ;FunctionComplTimeLineIna;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::FunctionComplTimeLineIna }
+
+    { [{25F47007-30B1-432F-9E18-8F3BD8FCCA94}];2 ;TitleComplTimeLineIna;Element;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::TitleComplTimeLineIna }
+
+    { [{67E91B81-D02A-499B-A4F1-7EC5571F8C6C}];2 ;ProfessionComplTimeLineIna;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::ProfessionComplTimeLineIna }
+
+    { [{1DA2D4AE-EA3A-4AEB-A8CD-0147E7E7BD24}];2 ;SpecialSkillComplTimeLineIna;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::SpecialSkillComplTimeLineIna }
+
+    { [{20771D9C-D71A-44DC-BAB2-219482D442CB}];2 ;EquipmentComplTimeLineIna;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::EquipmentComplTimeLineIna }
+
+    { [{1C440AA9-609B-447E-85BC-54CBF851C94B}];2 ;IndivPerspectComplTimeLineIna;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::IndivPerspectComplTimeLineIna }
+
+    { [{FFD7A067-16BD-43A0-A25B-E5EB758CDA27}];2 ;EducationComplTimeLineIna;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::EducationComplTimeLineIna }
+
+    { [{F89C5F59-F517-453A-9BB4-83D94BC4469E}];2 ;QualificationComplTimeLineIna;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::QualificationComplTimeLineIna }
+
+    { [{2910A6A0-E178-4C48-9984-5CF248FDACFE}];2 ;CertificateComplTimeLineIna;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::CertificateComplTimeLineIna }
+
+    { [{399FA19B-699F-4C28-B9CC-9E3F3360C805}];2 ;ActivityComplTimeLineIna;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::ActivityComplTimeLineIna }
+
+    { [{49208FFF-C998-4A0F-B978-2CD99722A6FA}];2 ;ContractComplTimeLineIna;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::ContractComplTimeLineIna }
+
+    { [{4946FF63-250B-4BAD-AAC6-D1713FC5A3EA}];2 ;StatusHistoryComplTimeLineIna;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::StatusHistoryComplTimeLineIna }
+
+    { [{702E1C03-5231-4B8A-ABFF-4E02DF3A47C2}];2 ;TaskComplTimeLineIna;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::TaskComplTimeLineIna }
+
+    { [{9B4B1B35-EAEE-4202-A358-AA965B63360A}];2 ;LanguageComplTimeLineIna;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::LanguageComplTimeLineIna }
+
+    { [{58C818F6-2D77-43F0-883B-26139BE98A4A}];2 ;ProfExperienceComplTimeLineIna;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::ProfExperienceComplTimeLineIna }
+
+    { [{FE8F8FEA-D5FC-4E2D-A86A-71BA50B3085A}];2 ;WorkingProgramComplTimeLineIna;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::WorkingProgramComplTimeLineIna }
+
+    { [{9E41624D-04E1-4255-842F-47E79B05365B}];2 ;MembershipComplTimeLineIna;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::MembershipComplTimeLineIna }
+
+    { [{5098A4CE-9F07-491F-97BE-1ED56501DFAB}];2 ;AwardComplTimeLineIna;Element;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AwardComplTimeLineIna }
+
+    { [{1A508550-AAB7-4209-9E3C-38BBC1871122}];2 ;BudgetComplTimeLineIna;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::BudgetComplTimeLineIna }
+
+    { [{8A7D3D7A-7DD6-462C-A34B-C3864AC1E205}];2 ;InterviewComplTimeLineIna;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::InterviewComplTimeLineIna }
+
+    { [{BB10077B-A930-4ADA-8BC1-FAFC7ABD4465}];2 ;GeneralInfoComplTimeLineIna;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::GeneralInfoComplTimeLineIna }
+
+    { [{B1A29B2D-59BC-4203-AF02-137B27281374}];2 ;DimensionComplTimeLineIna;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::DimensionComplTimeLineIna }
+
+    { [{73B3DBA5-1E5B-46D9-B31F-73DBF457F757}];2 ;EmplRelMatrixComplTimeLineIna;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::EmplRelMatrixComplTimeLineIna }
+
+    { [{4F71AEDE-A1B7-40F1-800E-3E1E271DEEBD}];2 ;SelfServiceURL      ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=TempVisionSetup/TM::SelfServiceURL }
+
+    { [{C36CDEC7-587F-4BC4-8D78-05EE5A77EE47}];2 ;CompGoalPotNumStructureLevels;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=TempVisionSetup/TM::CompGoalPotNumStructureLevels }
+
+    { [{BCF5C910-B971-4AA9-BBF7-0E568D452B08}];2 ;CompGoalPotGroupDescrInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::CompGoalPotGroupDescrInactive }
+
+    { [{D9AA9CFE-061C-4B9A-A0C1-9186FD8DD05E}];2 ;CompGoalPotGroupDescr2Inactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::CompGoalPotGroupDescr2Inactive }
+
+    { [{F47A5D76-53FB-46D5-8044-1C30BB0EDEC4}];2 ;CompGoalPotGroupPercInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::CompGoalPotGroupPercInactive }
+
+    { [{7506E68C-FC48-41E6-AD26-2D70A561B9CB}];2 ;CompGoalPotTreeDescrInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::CompGoalPotTreeDescrInactive }
+
+    { [{D9A2A7C0-D2A7-47DC-A1FC-3FFF535038AB}];2 ;CompGoalPotTreeDescr2Inactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::CompGoalPotTreeDescr2Inactive }
+
+    { [{4CE4D64D-0455-4C16-9F6A-A2DF2823FCAB}];2 ;CompGoalPotTempDescrInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::CompGoalPotTempDescrInactive }
+
+    { [{232474F0-E721-46D5-A3C2-B0E98C05A5C5}];2 ;CompGoalPotTempDescr2Inactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::CompGoalPotTempDescr2Inactive }
+
+    { [{CBB843F4-8AF3-4443-9669-A65C1892DC89}];2 ;CompGoalPotJobDescrInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::CompGoalPotJobDescrInactive }
+
+    { [{3E8C8C5E-7FE7-4A72-B198-6413FD723491}];2 ;CompGoalPotJobDescr2Inactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::CompGoalPotJobDescr2Inactive }
+
+    { [{7F3EFF89-71AF-4C29-9CA8-686830601DC4}];2 ;CompGoalPotEmplDescrInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::CompGoalPotEmplDescrInactive }
+
+    { [{13B40CF6-1D2C-4FF1-88AF-8627916B78CA}];2 ;CompGoalPotEmplDescr2Inactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::CompGoalPotEmplDescr2Inactive }
+
+    { [{0F9D6C7B-37F0-4F54-BF86-D9DCEF22D527}];2 ;CompGoalPotEmplPercInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::CompGoalPotEmplPercInactive }
+
+    { [{92128825-D919-43CA-B10F-155AD3AD830D}];2 ;CompGoalPotEmplResultInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::CompGoalPotEmplResultInactive }
+
+    { [{75B3FC07-B70C-4B4B-BB43-C8495C1D394B}];2 ;InputAssessScaleGroupTemp;Element;Field;
+                                                  DataType=Option;
+                                                  SourceField=TempVisionSetup/TM::InputAssessScaleGroupTemp }
+
+    { [{72B531B8-63BF-405D-8DD8-5CAD1D982420}];2 ;InputAssessScaleJobEmpl;Element;Field ;
+                                                  DataType=Option;
+                                                  SourceField=TempVisionSetup/TM::InputAssessScaleJobEmpl }
+
+    { [{EBA29C9A-B418-4666-B7E1-D6B52DB5A97F}];2 ;DimChartNumStructureLevels;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=TempVisionSetup/TM::DimChartNumStructureLevels }
+
+    { [{BDD91A64-BD37-4CCE-A21E-FDBA00B332F3}];2 ;EmplChartNumStructureLevels;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=TempVisionSetup/TM::EmplChartNumStructureLevels }
+
+    { [{B6A55100-E3F1-465A-81EA-2153CA71FD27}];2 ;JobChartNumStructureLevels;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=TempVisionSetup/TM::JobChartNumStructureLevels }
+
+    { [{D39A80D5-810C-4BC7-95CD-F7BDACF622C4}];2 ;PropertyEmplDescrInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::PropertyEmplDescrInactive }
+
+    { [{EC70B40B-D31A-4820-ACC1-A02E19BFC414}];2 ;PropertyEmplDescr2Inactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::PropertyEmplDescr2Inactive }
+
+    { [{B01594EB-E924-4346-8D5C-5B48F8956437}];2 ;AssessmentLevelDescrInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessmentLevelDescrInactive }
+
+    { [{ADB3AB5A-FB91-4A72-8A06-DA603CB2486D}];2 ;PerformAssessLookupCompGoalPot;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::PerformAssessLookupCompGoalPot }
+
+    { [{F4A70889-4DA1-4430-AC65-F2110B25B1B0}];2 ;PerformAssessCompActive;Element;Field ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::PerformAssessCompActive }
+
+    { [{5933FD3C-58B8-490F-B48A-195B5F077AFD}];2 ;PerformAssessCompWeighting;Element;Field;
+                                                  DataType=Decimal;
+                                                  SourceField=TempVisionSetup/TM::PerformAssessCompWeighting }
+
+    { [{7EA68D13-D2F4-48BA-A2B9-66B6C28F3587}];2 ;PerformAssessGoalActive;Element;Field ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::PerformAssessGoalActive }
+
+    { [{4F3B1909-B5C7-4E05-BC74-8243F12D51B3}];2 ;PerformAssessGoalWeighting;Element;Field;
+                                                  DataType=Decimal;
+                                                  SourceField=TempVisionSetup/TM::PerformAssessGoalWeighting }
+
+    { [{D04A6C99-6A4F-496A-8821-7F4B6875A59D}];2 ;PerformAssessPotentActive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::PerformAssessPotentActive }
+
+    { [{DEE77D8C-4D1E-4800-B040-8F557E70348A}];2 ;PerformAssessPotentWeighting;Element;Field;
+                                                  DataType=Decimal;
+                                                  SourceField=TempVisionSetup/TM::PerformAssessPotentWeighting }
+
+    { [{03DCBAD7-3AE2-4D43-9C08-E420B33E9DFE}];2 ;CompAssessProfessionActive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::CompAssessProfessionActive }
+
+    { [{00C7B750-9A5B-4AE1-9DC5-5FFAD35EB03D}];2 ;CompAssessProfessionWeighting2;Element;Field;
+                                                  DataType=Decimal;
+                                                  SourceField=TempVisionSetup/TM::CompAssessProfessionWeighting }
+
+    { [{C042BB4B-04FA-4D8A-A264-43324F9CA9F5}];2 ;CompAssessMethodActive;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::CompAssessMethodActive }
+
+    { [{14056A7D-1676-4570-A7EE-9E93FF9726A6}];2 ;CompAssessMethodWeighting;Element;Field;
+                                                  DataType=Decimal;
+                                                  SourceField=TempVisionSetup/TM::CompAssessMethodWeighting }
+
+    { [{C814C303-3427-4785-80B1-D285E03AC124}];2 ;CompAssessSocialActive;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::CompAssessSocialActive }
+
+    { [{0B932C8A-7E72-47F0-B33C-A59466AC12A9}];2 ;CompAssessSocialWeighting;Element;Field;
+                                                  DataType=Decimal;
+                                                  SourceField=TempVisionSetup/TM::CompAssessSocialWeighting }
+
+    { [{A7D81F3B-44E1-4EFA-A62B-29ADE500862E}];2 ;CompAssessPersonalActive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::CompAssessPersonalActive }
+
+    { [{7DBEFFA6-6101-466E-A731-5A8D0B686ACD}];2 ;CompAssessPersonalWeighting;Element;Field;
+                                                  DataType=Decimal;
+                                                  SourceField=TempVisionSetup/TM::CompAssessPersonalWeighting }
+
+    { [{253BDEB7-CAEC-4049-9939-C51AFC4F3A7D}];2 ;CompAssessLeadershipActive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::CompAssessLeadershipActive }
+
+    { [{CF404A43-91EF-4733-9EF7-56492EA97F67}];2 ;CompAssessLeadershipWeighting2;Element;Field;
+                                                  DataType=Decimal;
+                                                  SourceField=TempVisionSetup/TM::CompAssessLeadershipWeighting }
+
+    { [{309D928D-7CFE-417B-A1CB-9594526B38EA}];2 ;EmplProcStatusFilterActive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::EmplProcStatusFilterActive }
+
+    { [{FADED6B2-71CA-45E0-A241-F80FD74F6C6E}];2 ;EmplProcStatusFilterStd;Element;Field ;
+                                                  DataType=Text;
+                                                  SourceField=TempVisionSetup/TM::EmplProcStatusFilterStd }
+
+    { [{9A2D0D59-3AD8-4918-91B3-52E12A800C7D}];2 ;EmplProcStatusFilterAppl;Element;Field;
+                                                  DataType=Text;
+                                                  SourceField=TempVisionSetup/TM::EmplProcStatusFilterAppl }
+
+    { [{8FEF97F0-C2C4-41A2-9210-EB4DB58F54C0}];2 ;FilterLookupPropertyType1;Element;Field;
+                                                  DataType=Option;
+                                                  SourceField=TempVisionSetup/TM::FilterLookupPropertyType1 }
+
+    { [{7AD2ABCB-8E4C-4F2C-B700-C2CF1705F98B}];2 ;FilterLookupPropertyType2;Element;Field;
+                                                  DataType=Option;
+                                                  SourceField=TempVisionSetup/TM::FilterLookupPropertyType2 }
+
+    { [{587FC8F1-CC12-4300-85B2-3096508971C4}];2 ;FilterLookupPropertyType3;Element;Field;
+                                                  DataType=Option;
+                                                  SourceField=TempVisionSetup/TM::FilterLookupPropertyType3 }
+
+    { [{E6615E9E-8CF4-4BDB-9202-D6BFEC79A680}];2 ;FilterLookupPropertyType4;Element;Field;
+                                                  DataType=Option;
+                                                  SourceField=TempVisionSetup/TM::FilterLookupPropertyType4 }
+
+    { [{705C12ED-0EBC-4770-8FAB-942890C60A40}];2 ;FilterLookupDimensionValue;Element;Field;
+                                                  DataType=Option;
+                                                  SourceField=TempVisionSetup/TM::FilterLookupDimensionValue }
+
+    { [{8B042F25-A3B5-42A3-B5B3-5DC8CDCA81F5}];2 ;DimensionCodeAccess1;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=TempVisionSetup/TM::DimensionCodeAccess1 }
+
+    { [{2ABE3F5D-A3C8-4975-8E15-5A3E0BE1ACF1}];2 ;DimensionCodeAccess2;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=TempVisionSetup/TM::DimensionCodeAccess2 }
+
+    { [{7ACDEC6E-E494-44A8-9BBB-3A5ED10A90DD}];2 ;DimensionCodeAccess3;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=TempVisionSetup/TM::DimensionCodeAccess3 }
+
+    { [{EA575040-0221-4D8A-9BBD-B6A8A60F7ACC}];2 ;DimensionCodeAccess4;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=TempVisionSetup/TM::DimensionCodeAccess4 }
+
+    { [{67A4F979-87C4-4430-A3FC-7A04FE1FC000}];2 ;DateEndOfDays       ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=TempVisionSetup/TM::DateEndOfDays }
+
+    { [{36BA124F-8571-4A59-914E-6828306E4E7B}];2 ;PassEndOfDays       ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=TempVisionSetup/TM::PassEndOfDays }
+
+    { [{260BEF9C-BE30-4D5C-9029-12F5BCA6F33A}];2 ;AssessCalculationModel;Element;Field  ;
+                                                  DataType=Option;
+                                                  SourceField=TempVisionSetup/TM::AssessCalculationModel }
+
+    { [{EFD5A019-159E-41DF-A2A8-994AB7DEABD0}];2 ;AssessorTypeInactive;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessorTypeInactive }
+
+    { [{AAFEB0AD-E8D6-4A99-8B85-61D27FFBF6FB}];2 ;AssessorEmplNoInactive;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessorEmplNoInactive }
+
+    { [{93A598A8-86E3-4184-9012-05EC2E4C00A4}];2 ;AssessorEmplNameInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessorEmplNameInactive }
+
+    { [{E9898086-7B2F-49C9-A043-5C7A278DAFC1}];2 ;AssessorDateInactive;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessorDateInactive }
+
+    { [{1568D304-4A2C-48FE-B1BC-C05E45EEFDB5}];2 ;AssessDeviatingMinusInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessDeviatingMinusInactive }
+
+    { [{F40BA7DE-78CF-47E4-9C06-54ACF4402A97}];2 ;AssessNeutralInactive;Element;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessNeutralInactive }
+
+    { [{88407C72-E7E7-4C13-9D22-18BCAFF841BD}];2 ;AssessDeviatingPlusInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessDeviatingPlusInactive }
+
+    { [{59366B06-2B0E-4E64-BA70-4FC064C6E5F0}];2 ;AssessDefinitionInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessDefinitionInactive }
+
+    { [{93EC07D9-CCC5-4874-BCE9-7A4020D94B53}];2 ;AssessFactorInactive;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessFactorInactive }
+
+    { [{9647A227-1D5B-454C-B1B7-10E9EF7A9517}];2 ;AssessPercentageInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessPercentageInactive }
+
+    { [{B8683B5B-41BC-4311-8F8A-7025856DD8BF}];2 ;AssessResultInactive;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessResultInactive }
+
+    { [{734E0453-7478-49B6-80F0-8C4CCD163936}];2 ;AssessMarkingInactive;Element;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessMarkingInactive }
+
+    { [{3B5125EF-661C-4E16-9999-D7FC419A0F5C}];2 ;AssessCompleteInactive;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessCompleteInactive }
+
+    { [{03479031-DC48-4892-8F24-ADCBE2205B14}];2 ;AssessRequirementTypeInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessRequirementTypeInactive }
+
+    { [{98842FE2-1588-45D3-8A0A-02D968381B71}];2 ;AssessLevelSourceInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessLevelSourceInactive }
+
+    { [{33A2A2B6-40C0-4AD0-98F5-845A4AB85929}];2 ;AssessCommentInactive;Element;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessCommentInactive }
+
+    { [{66EF0C0B-9851-421B-A2E7-000EA069C75E}];2 ;DimensionFromDateInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::DimensionFromDateInactive }
+
+    { [{DD79BB81-3DB1-46E8-9F5F-25131F8D85E2}];2 ;DimensionToDateInactive;Element;Field ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::DimensionToDateInactive }
+
+    { [{D31438F3-A6FB-426A-A6B4-7D662A0783A8}];2 ;DimensionCodeInactive;Element;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::DimensionCodeInactive }
+
+    { [{AFEE1B3E-8B10-47A5-A3BC-6581EE721220}];2 ;DimensionValueInactive;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::DimensionValueInactive }
+
+    { [{39A4F65E-CD83-4C1D-9AF2-66816668BCE5}];2 ;DimensionValueDescrInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::DimensionValueDescrInactive }
+
+    { [{FF591514-EE2C-4E3D-9AE1-8179C09CB315}];2 ;AssessmentDefaultInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessmentDefaultInactive }
+
+    { [{E2651DD9-564F-418E-B622-1C3F1A119687}];2 ;OutputAssessQualiInterInactive;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::OutputAssessQualiInterInactive }
+
+    { [{8E1FDB74-2039-49BC-9B54-E951D9F33EC7}];2 ;AssessorDuplicate   ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessorDuplicate }
+
+    { [{43AB38F2-21B5-4E5D-809B-BE170743DCF3}];2 ;AssessWeightingDuplicate;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessFactorDuplicate }
+
+    { [{D451600D-797F-4B8D-AC81-AD85DBAC78C7}];2 ;AssessRequirementTypeDuplicate;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessRequirementTypeDuplicate }
+
+    { [{9E921A85-188C-4241-AB3D-A1BB2ACEA32F}];2 ;AssessCommentDuplicate;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AssessCommentDuplicate }
+
+    { [{84A01CB5-9AA1-4170-9A16-018338997F1A}];2 ;DimensionFromDateDuplicate;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::DimensionFromDateDuplicate }
+
+    { [{0945A5DC-3586-492F-A589-2E3C8931618A}];2 ;DimensionToDateDuplicate;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::DimensionToDateDuplicate }
+
+    { [{559796F3-D6AB-41D0-BF97-7E271653E2B5}];2 ;DimensionDuplicate  ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::DimensionDuplicate }
+
+    { [{158CE65A-A3EC-4A53-BBFB-4B09685A2F10}];2 ;AllCGPPGroupsDuplicate;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AllCGPPGroupsDuplicate }
+
+    { [{A38833D6-80CA-41AC-AD39-5B2D6BAAA2D2}];2 ;AutoSyncQualiCardToSubPage;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=TempVisionSetup/TM::AutoSyncQualiCardToSubPage }
+
+    { [{F5E5104C-D23F-4E1C-A247-B6534FC702DD}];2 ;RecordDateModify    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=TempVisionSetup/TM::RecordDateModify }
+
+    { [{DAAD4AA8-8133-45A4-A138-660B6827A2DE}];2 ;RecordTimeModify    ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=TempVisionSetup/TM::RecordTimeModify }
+
+    { [{F491908E-87D2-44EE-9A2B-FCA74A36CF89}];2 ;RecordUserNoModify  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=TempVisionSetup/TM::RecordUserNoModify }
+
+    { [{0BAED303-41BD-406F-BF8F-98A326A3F66B}];1 ;DimensionCodeTM     ;Element ;Table   ;
+                                                  SourceTable=Table5056270;
+                                                  AutoReplace=Yes;
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                COMMIT;
+                                                                              END;
+                                                                               }
+
+    { [{79CB1FE7-B5D8-48B8-B9CE-53C39D1046CF}];2 ;No                  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=DimensionCode/TM::No. }
+
+    { [{661C7897-9367-4ED3-B24C-EC341E4A00BB}];2 ;Description         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=DimensionCode/TM::Description }
+
+    { [{5E0E794A-A256-4FE7-B7BF-1CBF63CCAA69}];2 ;Description2        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=DimensionCode/TM::Description2 }
+
+    { [{7FE6F543-947E-49EF-BBE3-8BF554FDFEDB}];2 ;DimensionRefEmployeeTableOpt;Element;Field;
+                                                  DataType=Option;
+                                                  SourceField=DimensionCode/TM::DimensionRefEmployeeTableOpt }
+
+    { [{1568B123-E193-46C3-BC4D-76E8C1E77724}];2 ;DimensionRefOrgFormTV;Element;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=DimensionCode/TM::DimensionRefOrgFormTV }
+
+    { [{4DC53702-D241-4304-A890-D2AFE22C5EF1}];2 ;RecordDateModify    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=DimensionCode/TM::RecordDateModify }
+
+    { [{82677822-B492-47C3-B50F-47755DA3D7ED}];2 ;RecordTimeModify    ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=DimensionCode/TM::RecordTimeModify }
+
+    { [{C44CFDA9-1EE8-40F2-99D2-F114873DDE05}];2 ;RecordUserNoModify  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=DimensionCode/TM::RecordUserNoModify }
+
+    { [{7EDF5B16-B75D-4D16-9953-BFD49D90FA14}];1 ;DimensionValueTM    ;Element ;Table   ;
+                                                  SourceTable=Table5056315;
+                                                  AutoReplace=Yes;
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                COMMIT;
+                                                                              END;
+                                                                               }
+
+    { [{E1C69546-5CBA-442F-8C09-F59A5C3FA592}];2 ;DimensionCode       ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=DimensionValue/TM::DimensionCode }
+
+    { [{E7F1DEC0-91DA-49B8-8570-47B2B6F7B614}];2 ;DimensionValue      ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=DimensionValue/TM::DimensionValue }
+
+    { [{3EB104CD-3723-4C42-92FF-AAC2078DF237}];2 ;DimensionDescription;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=DimensionValue/TM::DimensionDescription }
+
+    { [{B201167A-C376-40A1-997D-565D529B9EC3}];2 ;DimensionDescription2;Element;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=DimensionValue/TM::DimensionDescription2 }
+
+    { [{20F2F40B-BDCF-4301-A34F-9C88BBE5885F}];2 ;DimensionBlocked    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=DimensionValue/TM::DimensionBlocked }
+
+    { [{F5196F9A-78B2-447A-9B14-7D6AECF4331F}];2 ;DimensionStructureType;Element;Field  ;
+                                                  DataType=Option;
+                                                  SourceField=DimensionValue/TM::DimensionStructureType }
+
+    { [{77C69AF5-FCF5-42C2-B17E-75F8E98ADBD4}];2 ;DimensionCodeStructure;Element;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=DimensionValue/TM::DimensionCodeStructure }
+
+    { [{52F83983-D92C-47B8-87C1-6A4AAB8F9859}];2 ;DimensionValueStructure;Element;Field ;
+                                                  DataType=Code;
+                                                  SourceField=DimensionValue/TM::DimensionValueStructure }
+
+    { [{D91BF5D2-727B-4352-8DBA-5E880136A2DD}];2 ;DimensionMainGroup  ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=DimensionValue/TM::DimensionMainGroup }
+
+    { [{67A58818-6596-4FD5-AF57-6EC9EA1599FE}];2 ;DimensionCodeGrouping;Element;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=DimensionValue/TM::DimensionCodeGrouping }
+
+    { [{096D14ED-7B49-43D4-B321-F5CB1823F8F9}];2 ;DimensionValueGrouping;Element;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=DimensionValue/TM::DimensionValueGrouping }
+
+    { [{96F95585-36B7-4F73-A989-41D291936351}];2 ;DimensionOrgStructureInvisible;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=DimensionValue/TM::DimensionOrgStructureInvisible }
+
+    { [{243FC71C-4789-4A80-88ED-32150EC47A0B}];2 ;DimensionFromDate   ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=DimensionValue/TM::DimensionFromDate }
+
+    { [{FF10B4C3-A26B-4EBA-813B-C32678F887BF}];2 ;DimensionToDate     ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=DimensionValue/TM::DimensionToDate }
+
+    { [{37473FFC-9AF8-4A3C-8649-D0D54A6C53AC}];2 ;DimensionProcessingType;Element;Field ;
+                                                  DataType=Option;
+                                                  SourceField=DimensionValue/TM::DimensionProcessingType }
+
+    { [{54351872-C6AE-4D1C-B41A-E428AE240FA5}];2 ;NumberOfDimUnitsPlanned;Element;Field ;
+                                                  DataType=Decimal;
+                                                  SourceField=DimensionValue/TM::NumberOfDimUnitsPlanned }
+
+    { [{69F538F6-07AD-443A-AD90-948B477E6344}];2 ;NumberOfDimUnitsFilled;Element;Field  ;
+                                                  DataType=Decimal;
+                                                  SourceField=DimensionValue/TM::NumberOfDimUnitsFilled }
+
+    { [{643CF385-DFD8-4B55-BC47-635D1493967B}];2 ;NumberOfDimUnitsUnfilled;Element;Field;
+                                                  DataType=Decimal;
+                                                  SourceField=DimensionValue/TM::NumberOfDimUnitsUnfilled }
+
+    { [{88A2F2AB-C6D8-4ADD-A3D5-CF491352B220}];2 ;NumberOfDimUnitsOverstaffed;Element;Field;
+                                                  DataType=Decimal;
+                                                  SourceField=DimensionValue/TM::NumberOfDimUnitsOverstaffed }
+
+    { [{474A5EBB-73FF-43A2-BACB-32015A080C02}];2 ;RecordDateModify    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=DimensionValue/TM::RecordDateModify }
+
+    { [{B525D52B-B3A7-457A-9624-33CA5851EFFD}];2 ;RecordTimeModify    ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=DimensionValue/TM::RecordTimeModify }
+
+    { [{9A16BED0-9E5E-4069-BFBE-1629457C170F}];2 ;RecordUserNoModify  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=DimensionValue/TM::RecordUserNoModify }
+
+    { [{C0831E45-90D1-4385-8E3D-6E469B65C33F}];1 ;PropertyTM          ;Element ;Table   ;
+                                                  SourceTable=Table5056400;
+                                                  AutoReplace=Yes;
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                COMMIT;
+                                                                              END;
+                                                                               }
+
+    { [{19144C27-FEA5-42F7-9F92-4DADF42F2D96}];2 ;No                  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::No. }
+
+    { [{B4E1299A-7C79-4453-B27D-15F043682A3D}];2 ;LineNo              ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Property/TM::Line No. }
+
+    { [{751D12DC-868E-49AB-A62C-79C69D3B7419}];2 ;PropertyType        ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Property/TM::PropertyType }
+
+    { [{769F6916-C0CF-4BC0-B030-F6B32E3DCB67}];2 ;PropertyDescription ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Property/TM::PropertyDescription }
+
+    { [{B7103DF4-0163-43A6-B97A-6D3C6553386A}];2 ;PropertyDescription2;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Property/TM::PropertyDescription2 }
+
+    { [{052FF24A-A6FD-412A-B6B7-F1E4CCD39E00}];2 ;GeneralInfoEmplGroupNoSender;Element;Field;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::GeneralInfoEmplGroupNoSend }
+
+    { [{C3C6A95F-BD39-4B83-8981-6595A4E2BAD8}];2 ;GeneralInfoSenderEmplNo;Element;Field ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::GeneralInfoSendEmplNo }
+
+    { [{E395E49B-24AB-404A-AFFF-559124521596}];2 ;GeneralInfoEmplGroupNoRecip;Element;Field;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::GeneralInfoEmplGroupNoRecip }
+
+    { [{C7815442-D9FB-42B2-B40B-F89525797745}];2 ;GeneralInfoRecipientEmplNo;Element;Field;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::GeneralInfoRecipEmplNo }
+
+    { [{2B74FD0A-02D0-4C75-9F54-40D51C5D41A2}];2 ;GeneralInfoTypeNo   ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::GeneralInfoTypeNo }
+
+    { [{7EFC9369-559A-44F0-B6A4-B3BDF6D0039B}];2 ;GeneralInfoTypeLineNo;Element;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Property/TM::GeneralInfoTypeLineNo }
+
+    { [{D4991EBD-3529-44FA-B5BE-5B8AC2CCF129}];2 ;GeneralInfoDefault  ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Property/TM::GeneralInfoDefault }
+
+    { [{2F7D200F-4666-4E79-95D7-966D082C0878}];2 ;GeneralInfoClassPropertyType;Element;Field;
+                                                  DataType=Option;
+                                                  SourceField=Property/TM::GeneralInfoClassPropertyType }
+
+    { [{A852C074-FA40-4470-B88D-4D9C10954364}];2 ;GeneralInfoApplCurrProcStatus;Element;Field;
+                                                  DataType=Option;
+                                                  SourceField=Property/TM::GeneralInfoApplCurrProcStatus }
+
+    { [{8085E361-C882-4FD8-840A-8244D5659C05}];2 ;PositionLeading     ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Property/TM::PositionLeading }
+
+    { [{8D467B75-ED6A-42B6-A14F-7FA3E3C664AF}];2 ;AttachmentRefApplicantNo;Element;Field;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::AttachmentRefApplicantNo }
+
+    { [{15E9B733-CF30-4225-B109-ADF359EA4709}];2 ;AttachmentRefApplicantLineNo;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=Property/TM::AttachmentRefApplicantLineNo }
+
+    { [{AE22FF34-ECAA-4EB5-A82F-3092743F0B52}];2 ;AttachmentRefPropertyType;Element;Field;
+                                                  DataType=Option;
+                                                  SourceField=Property/TM::AttachmentRefPropertyType }
+
+    { [{EE31B680-A804-4992-80AF-94C6A48E0027}];2 ;AttachmentRefPropertyNo;Element;Field ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::AttachmentRefPropertyNo }
+
+    { [{E222E77B-2BC1-4FCB-9E8E-C07663D301A2}];2 ;AttachmentRefPropertyLineNo;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=Property/TM::AttachmentRefPropertyLineNo }
+
+    { [{0A83AAE8-0C1C-4C5B-9616-2E3B2730760C}];2 ;AttachmentRefCGPType;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Property/TM::AttachmentRefCGPType }
+
+    { [{12CD80F4-0134-451F-96D0-CB79D8A77766}];2 ;AttachmentRefCGPGroupNo;Element;Field ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::AttachmentRefCGPGroupNo }
+
+    { [{9166F73D-75C1-4A92-8094-8D5855C01147}];2 ;AttachmentTemplateFilename;Element;Field;
+                                                  DataType=Text;
+                                                  SourceField=Property/TM::AttachmentTemplateFilename }
+
+    { [{6C7C3EC7-61A9-4F16-B5E7-8AA692F53A6F}];2 ;AttachmentTemplateExtension;Element;Field;
+                                                  DataType=Text;
+                                                  SourceField=Property/TM::AttachmentTemplateExtension }
+
+    { [{B4D8471B-053E-4E68-B9F5-0DA450C9179B}];2 ;AttachmentReferenceEmplNo;Element;Field;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::AttachmentReferenceEmplNo }
+
+    { [{6C6F5BAF-D970-4B99-B5C3-92E8B4BADCA7}];2 ;AssessmentLevelSource;Element;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Property/TM::AssessmentLevelSource }
+
+    { [{E5D283A8-92AD-4C9B-A83B-1D59783029EF}];2 ;AssessmentFactor    ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=Property/TM::AssessmentFactor }
+
+    { [{B96071E2-4C91-40E4-A065-C05B97258E5F}];2 ;AssessmentMinValueMarking;Element;Field;
+                                                  DataType=Decimal;
+                                                  SourceField=Property/TM::AssessmentMinValueMarking }
+
+    { [{6B59730D-D5BC-4E65-AA94-CA37EF4572BA}];2 ;AssessmentMaxValueMarking;Element;Field;
+                                                  DataType=Decimal;
+                                                  SourceField=Property/TM::AssessmentMaxValueMarking }
+
+    { [{2D6E2E8D-765C-443B-8FBC-5370E5253F30}];2 ;NumberOfYears       ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=Property/TM::NumberOfYears }
+
+    { [{0CEFF07C-F9D7-4511-9139-BDE5EAECAFD4}];2 ;OutputOfficialDocuments;Element;Field ;
+                                                  DataType=Boolean;
+                                                  SourceField=Property/TM::OutputOfficialDocuments }
+
+    { [{CCAC9691-DE75-44A8-A9D3-D6425973D666}];2 ;ClassPropertyNo     ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::ClassPropertyNo }
+
+    { [{B0E34CDD-6A50-4167-AFE3-12EF5B95727B}];2 ;ClassPropertyLineNo ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Property/TM::ClassPropertyLineNo }
+
+    { [{F4CA8DBE-48FF-434E-B87A-B06C331D67F3}];2 ;QualiType           ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Property/TM::QualiType }
+
+    { [{83A8AF70-ED32-49F9-A202-7C8A5AEEE0D2}];2 ;QualiInstituteNo    ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::QualiInstituteNo }
+
+    { [{1673CCD4-E5EE-476C-BEEE-45E077A1AB04}];2 ;QualiInstituteLineNo;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Property/TM::QualiInstituteLineNo }
+
+    { [{4C8A78AC-872B-4015-A96D-586D1128DFAA}];2 ;QualiStatus         ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Property/TM::QualiStatus }
+
+    { [{889CFBB1-B07D-42F8-8856-11942076F091}];2 ;QualiPriority       ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Property/TM::QualiPriority }
+
+    { [{78AC8909-892E-4AB0-BF3F-665974608AB4}];2 ;QualiCostsAttendant ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=Property/TM::QualiCostsAttendant }
+
+    { [{07EE282E-6120-4CBF-B912-911C9523F3D4}];2 ;QualiRequiredCompGroupNo;Element;Field;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::QualiRequiredCompGroupNo }
+
+    { [{BEEEC074-7B46-480E-B4E3-E6FEF6C4D7E8}];2 ;QualiAttainCompGroupNo;Element;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::QualiAttainCompGroupNo }
+
+    { [{74F3C1A1-3393-4C9B-92C8-66BCDE8A2846}];2 ;QualiAttainCertificateNo;Element;Field;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::QualiAttainCertificateNo }
+
+    { [{E4016F28-BFCB-4167-B4DC-CB43937EE423}];2 ;QualiAttainCertificateLineNo;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=Property/TM::QualiAttainCertificateLineNo }
+
+    { [{99216CC4-0A7F-4A3D-95B0-CD8371916C3E}];2 ;QualiLocationNo     ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::QualiLocationNo }
+
+    { [{12897D56-797F-47F0-BA98-921E658C23EA}];2 ;QualiLocationLineNo ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Property/TM::QualiLocationLineNo }
+
+    { [{D2EC146F-2080-4949-9FD0-32C661E44F3E}];2 ;QualiInternalExternal;Element;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Property/TM::QualiInternalExternal }
+
+    { [{83CE78C9-190E-412E-A1A5-A4D06D4784B4}];2 ;QualiInstructorEmplNoInt;Element;Field;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::QualiInstructorEmplNoInt }
+
+    { [{E9F9A1E4-EF2C-4557-B384-C8FB0AE12096}];2 ;QualiInstructorEmplNameExt;Element;Field;
+                                                  DataType=Text;
+                                                  SourceField=Property/TM::QualiInstructorEmplNameExt }
+
+    { [{B723C620-F7CF-4847-AA6D-81A8EE45B36E}];2 ;QualiCostsTotal     ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=Property/TM::QualiCostsTotal }
+
+    { [{2D1B520D-BB3D-4EA0-B1CA-E7FABA84C594}];2 ;LocationType        ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Property/TM::LocationType }
+
+    { [{A34A63C7-CFE2-4126-84F0-7902DD06B250}];2 ;ReasonType          ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Property/TM::ReasonType }
+
+    { [{B19F61B1-3985-4EF9-97A3-35B909E22AF8}];2 ;InstituteType       ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Property/TM::InstituteType }
+
+    { [{BAD7A309-9FD4-4C89-8915-0C24DCCE88AE}];2 ;EquipPayManufacturer;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Property/TM::EquipPayManufacturer }
+
+    { [{139C8EBC-D8FF-4436-B90D-C6A86894E59B}];2 ;EquipPayModel       ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Property/TM::EquipPayModel }
+
+    { [{84BCB555-C627-4AD1-A6FD-385F4938EF88}];2 ;EquipPaySerialNo    ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Property/TM::EquipPaySerialNo }
+
+    { [{1C03EB47-B33B-47BD-B613-CFD5B8670D3B}];2 ;EquipPayLicenseNo   ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Property/TM::EquipPayLicenseNo }
+
+    { [{70D21021-9108-408D-AA52-4549127ACDFA}];2 ;EquipPayInventoryNo ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Property/TM::EquipPayInventoryNo }
+
+    { [{42007E7D-C915-4C24-BBB5-61322E81AA77}];2 ;EquipPayPINCode     ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::EquipPayPINCode }
+
+    { [{387FDF79-9D63-40DC-AC86-C04B2D544543}];2 ;EquipPayPUKCode     ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::EquipPayPUKCode }
+
+    { [{CDA94C40-73CC-4263-9A63-D0B0D9012DC3}];2 ;EquipPayPINCode2    ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::EquipPayPINCode2 }
+
+    { [{DC2CC905-BC3B-4918-B0D3-D052A646B210}];2 ;EquipPayPUKCode2    ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::EquipPayPUKCode2 }
+
+    { [{D5AFC33D-DBE3-45F6-B7F4-07B083B4D8E0}];2 ;EquipPayFixedAssetNo;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::EquipPayFixedAssetNo }
+
+    { [{8F4AA2B9-B8FC-43C1-A613-EE3651E4FBC0}];2 ;EquipPayStatusNo    ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::EquipPayStatusNo }
+
+    { [{CACEF1F8-459F-44A3-B8FA-0757213814C5}];2 ;EquipPayStatusLineNo;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Property/TM::EquipPayStatusLineNo }
+
+    { [{2ACCF120-434B-45F1-85D1-2950764180E5}];2 ;EquipPayLocationNo  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::EquipPayLocationNo }
+
+    { [{1A317E41-FE0D-4C2C-8749-06ACFC5EA920}];2 ;EquipPayLocationLineNo;Element;Field  ;
+                                                  DataType=Integer;
+                                                  SourceField=Property/TM::EquipPayLocationLineNo }
+
+    { [{BEEB2D61-6BFB-40C0-969F-D44AB244A179}];2 ;EquipPayPurchaseDate;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=Property/TM::EquipPayPurchaseDate }
+
+    { [{0AE67CA1-22C4-46B3-8F58-43971DD6F0DA}];2 ;EquipPayWarrantyExpiryDate;Element;Field;
+                                                  DataType=Date;
+                                                  SourceField=Property/TM::EquipPayWarrantyExpiryDate }
+
+    { [{79ADB362-464C-402D-BF02-FFBCB45AEEDC}];2 ;EquipPayVendorNo    ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::EquipPayVendorNo }
+
+    { [{404EA942-9F8C-486C-9692-8336939423F6}];2 ;EquipPayExclusiveAssignment;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=Property/TM::EquipPayExclusiveAssignment }
+
+    { [{357183F5-3059-4647-8C11-A2C50F4CF893}];2 ;WorkingProgType     ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Property/TM::WorkingProgType }
+
+    { [{6B01D457-8A2F-46DA-9257-941CE900089D}];2 ;WorkingProgSupervisorNo;Element;Field ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::WorkingProgSupervisorNo }
+
+    { [{E2301924-B689-49A8-AA59-A61125777B0E}];2 ;WorkingProgStandInNo;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::WorkingProgStandInNo }
+
+    { [{D250A720-043E-4129-984D-9C2FD7BBCE7F}];2 ;WorkingProgPropGroupNo;Element;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::WorkingProgPropGroupNo }
+
+    { [{8A3BBF6B-F775-4988-82CA-92BF55EBFCD5}];2 ;WorkingProgReqCompGroupNo;Element;Field;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::WorkingProgReqCompGroupNo }
+
+    { [{6D89AD81-BB29-4ED5-9B82-03EFCC867E65}];2 ;WorkingProgAttCompGroupNo;Element;Field;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::WorkingProgAttCompGroupNo }
+
+    { [{66B215BD-84B4-4FAB-BFB8-F4E7B088E50D}];2 ;ContractWorkTimeFactorPercent2;Element;Field;
+                                                  DataType=Decimal;
+                                                  SourceField=Property/TM::ContractWorkTimeFactorPercent }
+
+    { [{0AEDA40C-FE76-4BE6-9934-D4922EB572E9}];2 ;ContractType        ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Property/TM::ContractType }
+
+    { [{02BC06A6-5A15-4B70-8A74-46A983B086AA}];2 ;JobType             ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Property/TM::JobType }
+
+    { [{CFD164F7-38E0-49E8-93DC-D12950830445}];2 ;JobDescrJobGroup    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Property/TM::JobDescrJobGroup }
+
+    { [{EAE76023-5051-46B5-B2CC-844ACB9063E7}];2 ;JobDescrRefJobGroupNo;Element;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::JobDescrRefJobGroupNo }
+
+    { [{AF881B88-13A8-413E-8C8C-B80CF97F9C2F}];2 ;JobDescrRefJobGroupLineNo;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=Property/TM::JobDescrRefJobGroupLineNo }
+
+    { [{774B79E1-6095-4F5F-AE88-38469D42A925}];2 ;PropertyDimensionCode;Element;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::PropertyDimensionCode }
+
+    { [{498FC0A3-FEE0-4808-85C7-D0127569903D}];2 ;PropertyDimensionValue;Element;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::PropertyDimensionValue }
+
+    { [{00A08EBA-E28A-4E8E-9203-7BD011550386}];2 ;PropertyDimensionFromDate;Element;Field;
+                                                  DataType=Date;
+                                                  SourceField=Property/TM::PropertyDimensionFromDate }
+
+    { [{D41BDF7A-3B55-467E-AF20-3607D79BC8E9}];2 ;PropertyDimensionToDate;Element;Field ;
+                                                  DataType=Date;
+                                                  SourceField=Property/TM::PropertyDimensionToDate }
+
+    { [{B238E815-B6C2-42EC-BEE6-B5649E216696}];2 ;JobMatrixJobStructureType;Element;Field;
+                                                  DataType=Option;
+                                                  SourceField=Property/TM::JobMatrixJobStructureType }
+
+    { [{8A1231B7-7335-40EF-BA87-D844C7198DF7}];2 ;JobMatrixJobNoRelated;Element;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::JobMatrixJobNoRelated }
+
+    { [{E55F4518-66D8-4D35-B1BE-D5F75C929FD3}];2 ;JobMatrixJobLineNoRelated;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=Property/TM::JobMatrixJobLineNoRelated }
+
+    { [{BEFB2EFC-0537-4C14-87F3-8B62AF142021}];2 ;RecordDateModify    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=Property/TM::RecordDateModify }
+
+    { [{85C31B51-5BCD-406B-8B1E-F1B8AF6BB950}];2 ;RecordTimeModify    ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=Property/TM::RecordTimeModify }
+
+    { [{486836A3-778E-45D8-902A-335C321247D2}];2 ;RecordUserNoModify  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Property/TM::RecordUserNoModify }
+
+    { [{E22D5E0D-11A1-4663-ACC6-A14C6E6F1C72}];1 ;CompGoalPotStructElementTM;Element;Table;
+                                                  SourceTable=Table5056271;
+                                                  AutoReplace=Yes;
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                COMMIT;
+                                                                              END;
+                                                                               }
+
+    { [{05E1F8CC-9546-472B-BAE2-479004E267B8}];2 ;StructureNo         ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotStructElement/TM::StructureNo }
+
+    { [{41229AED-6AA0-4179-9CE7-7433DB6C363A}];2 ;StructureType       ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=CompGoalPotStructElement/TM::StructureType }
+
+    { [{11F3F35C-5F97-45F3-AFF8-FFA428527879}];2 ;CompGoalPotType     ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=CompGoalPotStructElement/TM::CompGoalPotType }
+
+    { [{F3BB43A8-D20D-4389-8A01-AF0F1905ABFB}];2 ;CompetenceType      ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=CompGoalPotStructElement/TM::CompetenceType }
+
+    { [{06BFF365-AE59-4520-88E5-086D6F03478C}];2 ;Description         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=CompGoalPotStructElement/TM::Description }
+
+    { [{C774790F-FEB3-4C64-93BB-F13D74902CDB}];2 ;Description2        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=CompGoalPotStructElement/TM::Description2 }
+
+    { [{88259974-4CEE-4511-A7CF-E3036972CE26}];2 ;RequirementProfileDescription;Element;Field;
+                                                  DataType=Text;
+                                                  SourceField=CompGoalPotStructElement/TM::RequirementProfileDescription }
+
+    { [{C5855EC8-6FC8-474C-A4BF-FE7BCB533FCE}];2 ;RecordDateModify    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=CompGoalPotStructElement/TM::RecordDateModify }
+
+    { [{E01331E3-9770-4A0E-A1B0-D407FAE3F278}];2 ;RecordTimeModify    ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=CompGoalPotStructElement/TM::RecordTimeModify }
+
+    { [{20AB8D83-7D5D-4350-8878-30F217B8DF18}];2 ;RecordUserNoModify  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotStructElement/TM::RecordUserNoModify }
+
+    { [{B0735DF2-24D7-445D-B64D-55715AF1D0D7}];1 ;CompGoalPotGroupTM  ;Element ;Table   ;
+                                                  SourceTable=Table5056273;
+                                                  AutoReplace=Yes;
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                COMMIT;
+                                                                              END;
+                                                                               }
+
+    { [{6F53E20E-5D51-4D42-BE00-9D80F6CEC40A}];2 ;CompGoalPotGroupNo  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotGroup/TM::CompGoalPotGroupNo }
+
+    { [{B9B547A1-142D-49BC-80E5-3AEBF7C104F0}];2 ;Type                ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=CompGoalPotGroup/TM::Type }
+
+    { [{7C1B245F-0D30-4ED5-A483-03DECBF52B8B}];2 ;Description         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=CompGoalPotGroup/TM::Description }
+
+    { [{5B9A996E-72AD-41E8-B93D-54668BFB81F7}];2 ;Description2        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=CompGoalPotGroup/TM::Description2 }
+
+    { [{43A57361-AB2F-490B-89FF-860576AB8615}];2 ;RecordDateModify    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=CompGoalPotGroup/TM::RecordDateModify }
+
+    { [{4E64D2A4-A0C5-487B-93AA-BDAB372C19F0}];2 ;RecordTimeModify    ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=CompGoalPotGroup/TM::RecordTimeModify }
+
+    { [{C134C669-ED35-44BD-8709-76CBADC85283}];2 ;RecordUserNoModify  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotGroup/TM::RecordUserNoModify }
+
+    { [{697FA2DE-B1A8-457C-8F3E-10AF62060A8A}];1 ;CompGoalPotGroupLineTM;Element;Table  ;
+                                                  SourceTable=Table5056274;
+                                                  AutoReplace=Yes;
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                COMMIT;
+                                                                              END;
+                                                                               }
+
+    { [{952C9649-6EA4-4758-94AA-FEF7F4203552}];2 ;CompGoalPotGroupNo  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotGroupLine/TM::CompGoalPotGroupNo }
+
+    { [{D9987C0D-9101-423A-AF50-B4E955DC9158}];2 ;LineNo              ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=CompGoalPotGroupLine/TM::LineNo }
+
+    { [{3DE18672-CEE8-4456-8491-6C0036075121}];2 ;Type                ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=CompGoalPotGroupLine/TM::Type }
+
+    { [{FF0DB9F6-9844-4C35-B1B9-1F3DF695EF93}];2 ;StructureNo1        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotGroupLine/TM::StructureNo1 }
+
+    { [{AC42452B-2E70-405A-9406-0F8EF7A82A5D}];2 ;StructureNo2        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotGroupLine/TM::StructureNo2 }
+
+    { [{3BDD7E32-9ACF-4ED0-B325-1EC2E6ACF8D2}];2 ;StructureNo3        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotGroupLine/TM::StructureNo3 }
+
+    { [{420B3A56-4CAC-4C21-8C79-C434A064A02C}];2 ;StructureNo4        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotGroupLine/TM::StructureNo4 }
+
+    { [{6DCD3C28-86C6-4960-92C1-957ED3610432}];2 ;StructureNo5        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotGroupLine/TM::StructureNo5 }
+
+    { [{23B033F9-D1A6-4DB5-8D67-3308C66182B3}];2 ;StructureNo6        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotGroupLine/TM::StructureNo6 }
+
+    { [{5F9D2C60-A7EE-4BD9-9001-17FD4D103B2C}];2 ;StructureNo7        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotGroupLine/TM::StructureNo7 }
+
+    { [{045B0EC6-F3BD-48F6-807F-2C4B9CEEC183}];2 ;StructureNo8        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotGroupLine/TM::StructureNo8 }
+
+    { [{0707BA87-C340-4FC9-864B-83D3FC2EE914}];2 ;Structure1AssPercent;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=CompGoalPotGroupLine/TM::Structure1AssessmentPercentage }
+
+    { [{522B3B93-FC17-4E21-A17A-5CB2077C3B28}];2 ;Structure2AssPercent;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=CompGoalPotGroupLine/TM::Structure2AssessmentPercentage }
+
+    { [{765664F7-C42F-4AFD-BBB6-CEE1BC6748E1}];2 ;Structure3AssPercent;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=CompGoalPotGroupLine/TM::Structure3AssessmentPercentage }
+
+    { [{DFA23742-F127-48F6-AA05-70DCEA25401C}];2 ;Structure4AssPercent;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=CompGoalPotGroupLine/TM::Structure4AssessmentPercentage }
+
+    { [{1B1CE83F-9423-4F9E-AEB4-7161C875DABE}];2 ;Structure5AssPercent;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=CompGoalPotGroupLine/TM::Structure5AssessmentPercentage }
+
+    { [{97C89355-3C67-464E-AAA7-E5AEBE0317A5}];2 ;Structure6AssPercent;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=CompGoalPotGroupLine/TM::Structure6AssessmentPercentage }
+
+    { [{E80097D6-9B89-4A7D-8E6E-0BB10A24F9BE}];2 ;Structure7AssPercent;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=CompGoalPotGroupLine/TM::Structure7AssessmentPercentage }
+
+    { [{507C297E-5174-4DBE-9F37-291D03EB3B97}];2 ;Structure8AssPercent;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=CompGoalPotGroupLine/TM::Structure8AssessmentPercentage }
+
+    { [{122E2492-DB6B-446E-A012-CA4CE1143457}];2 ;AssessmentLevelNo   ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotGroupLine/TM::AssessmentLevelNo }
+
+    { [{81C19F0A-E878-47E7-ABB9-0BE9758F852E}];2 ;AssessmentLevelLineNo;Element;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=CompGoalPotGroupLine/TM::AssessmentLevelLineNo }
+
+    { [{0A81087B-C2F6-4145-9D0D-F6AC71552287}];2 ;AssessmentRequirementType;Element;Field;
+                                                  DataType=Option;
+                                                  SourceField=CompGoalPotGroupLine/TM::AssessmentRequirementType }
+
+    { [{F1B3DB5B-BC3D-4380-9B4D-8F98E07F8A11}];2 ;AssessmentScale1    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CompGoalPotGroupLine/TM::AssessmentScale1 }
+
+    { [{379D52B6-B8AF-468D-9BF3-5F77F6BA51CE}];2 ;AssessmentScale2    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CompGoalPotGroupLine/TM::AssessmentScale2 }
+
+    { [{ADA4EAAB-56DA-4D79-AE87-AA602397866C}];2 ;AssessmentScale3    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CompGoalPotGroupLine/TM::AssessmentScale3 }
+
+    { [{FD1EC5CF-FF17-4BB5-9788-3B328EF270A8}];2 ;AssessmentScale4    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CompGoalPotGroupLine/TM::AssessmentScale4 }
+
+    { [{EBDE55F6-D63A-4ED7-AD85-03E2927D71D4}];2 ;AssessmentScale5    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CompGoalPotGroupLine/TM::AssessmentScale5 }
+
+    { [{3C491B68-4245-4B68-97AF-E68BC52374B7}];2 ;AssessmentScale6    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CompGoalPotGroupLine/TM::AssessmentScale6 }
+
+    { [{7152A320-4281-4701-A0F8-7BE125FDDD81}];2 ;AssessmentScale7    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CompGoalPotGroupLine/TM::AssessmentScale7 }
+
+    { [{4471CD05-2897-4BE2-ABB8-88651B653116}];2 ;AssessmentScale8    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CompGoalPotGroupLine/TM::AssessmentScale8 }
+
+    { [{35E161CF-71AC-4160-B39F-E61BD858F15B}];2 ;AssessmentScale9    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CompGoalPotGroupLine/TM::AssessmentScale9 }
+
+    { [{7072488E-6FF7-453B-80FD-6A69AAE5841C}];2 ;AssessmentScale10   ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CompGoalPotGroupLine/TM::AssessmentScale10 }
+
+    { [{BDB335EC-5A9A-4F77-97F0-54AFC7790634}];2 ;RecordDateModify    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=CompGoalPotGroupLine/TM::RecordDateModify }
+
+    { [{26017B2E-8476-41D0-BB63-184ECBD99CC1}];2 ;RecordTimeModify    ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=CompGoalPotGroupLine/TM::RecordTimeModify }
+
+    { [{ED2F734E-CE81-49BB-A483-ACBB22DA4ECC}];2 ;RecordUserNoModify  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotGroupLine/TM::RecordUserNoModify }
+
+    { [{3C4F3116-D7F1-4C03-B512-C44B0935009D}];1 ;CompGoalPotStructTreeTM;Element;Table ;
+                                                  SourceTable=Table5056402;
+                                                  AutoReplace=Yes;
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                COMMIT;
+                                                                              END;
+                                                                               }
+
+    { [{845D8ED5-6A11-4622-8BF5-1362A242B072}];2 ;StructureNo1        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotStructTree/TM::StructureNo1 }
+
+    { [{280BC771-90FE-4796-B349-BA4DF34ABB95}];2 ;StructureNo2        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotStructTree/TM::StructureNo2 }
+
+    { [{B471754A-F13D-4BB5-87F7-A2B77C6DE5F9}];2 ;StructureNo3        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotStructTree/TM::StructureNo3 }
+
+    { [{27C51DD6-28A4-4F07-AFA3-39A2D7934309}];2 ;StructureNo4        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotStructTree/TM::StructureNo4 }
+
+    { [{C3AB54E5-1936-4C88-888F-61AB153636A3}];2 ;StructureNo5        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotStructTree/TM::StructureNo5 }
+
+    { [{88FF6710-6DBE-4849-B267-257A656E46AC}];2 ;StructureNo6        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotStructTree/TM::StructureNo6 }
+
+    { [{A75EAF3B-BE10-4CC3-A47D-B9F7E57C4970}];2 ;StructureNo7        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotStructTree/TM::StructureNo7 }
+
+    { [{FD7C59EE-9720-4E4A-999E-AA2F29EE4584}];2 ;StructureNo8        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotStructTree/TM::StructureNo8 }
+
+    { [{D91AD592-D580-429A-92A9-83E2F06BEA9D}];2 ;CompGoalPotType     ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=CompGoalPotStructTree/TM::CompGoalPotType }
+
+    { [{3026F133-C73B-47F5-97B4-174BCB6FA7B3}];2 ;Description         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=CompGoalPotStructTree/TM::Description }
+
+    { [{DA21B373-8C50-414D-8703-77B579C1490F}];2 ;Description2        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=CompGoalPotStructTree/TM::Description2 }
+
+    { [{B3FE2195-57A2-4B66-9E43-34186DDC9AA3}];2 ;RecordDateModify    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=CompGoalPotStructTree/TM::RecordDateModify }
+
+    { [{9888C7BA-088E-4923-A2BA-397E45A4A59D}];2 ;RecordTimeModify    ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=CompGoalPotStructTree/TM::RecordTimeModify }
+
+    { [{06F48A0A-9466-4E24-A4D7-94C6E5B1FC8E}];2 ;RecordUserNoModify  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotStructTree/TM::RecordUserNoModify }
+
+    { [{D132F6FC-13F5-438F-AB8A-7D1B1DD66EC6}];1 ;CompGoalPotAssessTemplateTM;Element;Table;
+                                                  SourceTable=Table5056403;
+                                                  AutoReplace=Yes;
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                COMMIT;
+                                                                              END;
+                                                                               }
+
+    { [{266CE673-3392-42CA-8A51-91BE1E0C893A}];2 ;StructureNo1        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::StructureNo1 }
+
+    { [{B4DFD9A9-575F-418F-9145-A1757C1D723A}];2 ;StructureNo2        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::StructureNo2 }
+
+    { [{5506EC94-141F-4D24-939D-A05FCBB8C5B8}];2 ;StructureNo3        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::StructureNo3 }
+
+    { [{DF7190DF-B29D-4609-89C4-156330F43B5A}];2 ;StructureNo4        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::StructureNo4 }
+
+    { [{B8BF870E-6449-4707-85B9-E9DA60299040}];2 ;StructureNo5        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::StructureNo5 }
+
+    { [{8DB7C3D8-5AAB-4DD8-8CE4-57E17FE4ACD0}];2 ;StructureNo6        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::StructureNo6 }
+
+    { [{F02EF6CD-677B-4E8E-87EC-A02B82D5D339}];2 ;StructureNo7        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::StructureNo7 }
+
+    { [{CA0D75E7-503D-4AE4-A959-E645FDD587CE}];2 ;StructureNo8        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::StructureNo8 }
+
+    { [{7840B5AE-C19B-4EC1-8DC4-5AFADA44467A}];2 ;CompGoalPotType     ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::CompGoalPotType }
+
+    { [{C75612CF-1431-43AE-8DAF-EF3B091C7BE6}];2 ;LineNo              ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::LineNo }
+
+    { [{D5813589-6E5F-4DF2-8FDD-37DC9E3B9965}];2 ;AssessmentLevelNo   ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::AssessmentLevelNo }
+
+    { [{3D535794-8918-4C45-8BEC-EC9658B234AF}];2 ;AssessmentLevelLineNo;Element;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::AssessmentLevelLineNo }
+
+    { [{D36FCED8-138A-438E-A670-B865A8F1F188}];2 ;AssessmentFactor    ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::AssessmentFactor }
+
+    { [{E5445E71-7C58-4A59-A301-AEC8216B4580}];2 ;AssessmentDefinition;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::AssessmentDefinition }
+
+    { [{23D1DCD6-297B-4EB8-89D7-1D3DAE401F5A}];2 ;AssessmentScale1    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::AssessmentScale1 }
+
+    { [{F00A22A5-FDC4-4FDB-A7ED-8139D2655C5A}];2 ;AssessmentScale2    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::AssessmentScale2 }
+
+    { [{D0E0A49F-2930-4E38-9EE3-D1FDB5DF80F1}];2 ;AssessmentScale3    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::AssessmentScale3 }
+
+    { [{85F09B3B-998C-4201-81AD-F98F18AFD9D8}];2 ;AssessmentScale4    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::AssessmentScale4 }
+
+    { [{36396E56-3697-4AE8-9C11-CF9D2BABB3BD}];2 ;AssessmentScale5    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::AssessmentScale5 }
+
+    { [{E35B2470-CD7C-4DB7-900B-C7D54E86EFC2}];2 ;AssessmentScale6    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::AssessmentScale6 }
+
+    { [{306032D8-21C4-4944-8615-2C375D6D0510}];2 ;AssessmentScale7    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::AssessmentScale7 }
+
+    { [{B12DF161-6AD9-4254-A9F3-B75CED23301F}];2 ;AssessmentScale8    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::AssessmentScale8 }
+
+    { [{3676FA4F-47AF-478A-8353-9DDB743E37FE}];2 ;AssessmentScale9    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::AssessmentScale9 }
+
+    { [{F2302008-1EFF-4EB8-BCFF-B8E3462C97BD}];2 ;AssessmentScale10   ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::AssessmentScale10 }
+
+    { [{C23565E4-ED6F-4150-A660-290646BA8C3A}];2 ;RecordDateModify    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::RecordDateModify }
+
+    { [{819569E9-C3ED-4529-8164-8EB37A019AE4}];2 ;RecordTimeModify    ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::RecordTimeModify }
+
+    { [{85307F40-1FA8-4F14-B47D-FC30545E30B5}];2 ;RecordUserNoModify  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CompGoalPotAssessTemplate/TM::RecordUserNoModify }
+
+    { [{DF62EEF9-3012-4541-A17E-486B510F6F04}];1 ;WorkflowTM          ;Element ;Table   ;
+                                                  SourceTable=Table5056406;
+                                                  AutoReplace=Yes;
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                COMMIT;
+                                                                              END;
+                                                                               }
+
+    { [{7146E593-9D5A-48A0-8D45-D0C07C99A805}];2 ;WorkflowNo          ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Workflow/TM::WorkflowNo }
+
+    { [{84114BBC-8EE7-4364-9B24-D87395CA800D}];2 ;Description         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Workflow/TM::Description }
+
+    { [{21BBC4AD-A97D-4E02-A7FE-74A7CBD21460}];2 ;Description2        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Workflow/TM::Description2 }
+
+    { [{6072D38A-707D-4777-9DC6-B77C46EB4453}];2 ;RecordDateModify    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=Workflow/TM::RecordDateModify }
+
+    { [{8573FA72-2CDF-4BF4-91AC-7926FB29D9F7}];2 ;RecordTimeModify    ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=Workflow/TM::RecordTimeModify }
+
+    { [{95B4D0AD-DDDC-403E-8A49-9F8BCE4C20E2}];2 ;RecordUserNoModify  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Workflow/TM::RecordUserNoModify }
+
+    { [{FCB287FF-ACEA-4EBD-BC38-3A0785D3A172}];1 ;WorkflowLineTM      ;Element ;Table   ;
+                                                  SourceTable=Table5056435;
+                                                  AutoReplace=Yes;
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                COMMIT;
+                                                                              END;
+                                                                               }
+
+    { [{9384CB81-1872-42C7-839A-2BE4EDEA631D}];2 ;WorkflowNo          ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=WorkflowLine/TM::WorkflowNo }
+
+    { [{47315001-C562-4916-9D8B-75229BE59C7F}];2 ;LineNo              ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=WorkflowLine/TM::LineNo }
+
+    { [{D70D79A1-764B-4916-B9EF-47ECEEE4DF5F}];2 ;EmployeeGroupNo     ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=WorkflowLine/TM::EmployeeGroupNo }
+
+    { [{D467289E-EBBF-47D6-87FE-6A6D0034B91F}];2 ;RecordDateModify    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=WorkflowLine/TM::RecordDateModify }
+
+    { [{8C8EF3A6-CAC4-402E-824A-B57E8E5E86D6}];2 ;RecordTimeModify    ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=WorkflowLine/TM::RecordTimeModify }
+
+    { [{3A7DE02B-5DF1-4C76-A313-B88A359591AB}];2 ;RecordUserNoModify  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=WorkflowLine/TM::RecordUserNoModify }
+
+    { [{97AB6241-BB15-4A57-B45F-AAC5F4163E37}];1 ;DimensionGroupTM    ;Element ;Table   ;
+                                                  SourceTable=Table5056407;
+                                                  AutoReplace=Yes;
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                COMMIT;
+                                                                              END;
+                                                                               }
+
+    { [{B7A410F4-0A67-427E-9801-2362EC0420A5}];2 ;No                  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=DimensionGroup/TM::No. }
+
+    { [{D1AAE8B3-E1FB-4FEF-B9A0-D61E2A1EBC14}];2 ;Description         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=DimensionGroup/TM::Description }
+
+    { [{B402EE49-23C4-437D-AA14-D07938C63FA4}];2 ;Description2        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=DimensionGroup/TM::Description2 }
+
+    { [{AD85C383-1E75-4469-9477-01FA2100BD34}];2 ;RecordDateModify    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=DimensionGroup/TM::RecordDateModify }
+
+    { [{19DB1174-E41C-491E-B2AC-D5EB547CA768}];2 ;RecordTimeModify    ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=DimensionGroup/TM::RecordTimeModify }
+
+    { [{D928C9B0-B23C-42FB-8A59-E39FA74E92E1}];2 ;RecordUserNoModify  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=DimensionGroup/TM::RecordUserNoModify }
+
+    { [{AD00D733-53A0-405C-9DDB-D31C50CCE583}];1 ;DimensionGroupLineTM;Element ;Table   ;
+                                                  SourceTable=Table5056408;
+                                                  AutoReplace=Yes;
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                COMMIT;
+                                                                              END;
+                                                                               }
+
+    { [{FF4B8992-6421-45D6-87A2-B2B195BBCFB2}];2 ;DimensionGroupNo    ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=DimensionGroupLine/TM::Dimension Group No. }
+
+    { [{18C5F6E7-FB5E-4415-846A-E4A3E4FA0A33}];2 ;LineNo              ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=DimensionGroupLine/TM::Line No. }
+
+    { [{1D524500-9E1E-42EB-88FF-B4211D7B7233}];2 ;DimensionCode       ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=DimensionGroupLine/TM::DimensionCode }
+
+    { [{65F736B8-BB49-43C4-B082-8ADD2C0C9C61}];2 ;DimensionValue      ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=DimensionGroupLine/TM::DimensionValue }
+
+    { [{64F0D979-A0D0-4254-AE5D-DD8730ECD327}];2 ;RecordDateModify    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=DimensionGroupLine/TM::RecordDateModify }
+
+    { [{CDD74ACC-D708-44F7-BFDD-C158FABEA3CB}];2 ;RecordTimeModify    ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=DimensionGroupLine/TM::RecordTimeModify }
+
+    { [{08AAA555-1F41-4309-BD7E-D9490C5F2BA5}];2 ;RecordUserNoModify  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=DimensionGroupLine/TM::RecordUserNoModify }
+
+    { [{E0C1387A-7B55-4117-B692-8D3CDA6C8EB1}];1 ;CockpitControlTM    ;Element ;Table   ;
+                                                  SourceTable=Table5056409;
+                                                  AutoReplace=Yes;
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                COMMIT;
+                                                                              END;
+                                                                               }
+
+    { [{0D7F4F09-A898-42AE-8D14-E73FF3255986}];2 ;No                  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CockpitControl/TM::No. }
+
+    { [{3BFB4C9B-75CD-416D-B580-A47AA88180FB}];2 ;Description         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=CockpitControl/TM::Description }
+
+    { [{71150F1E-3102-49DD-9611-3AEC021006FB}];2 ;Description2        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=CockpitControl/TM::Description2 }
+
+    { [{3D173B50-182B-48E3-AF5F-9021A1F5A535}];2 ;EmployeeDateType    ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=CockpitControl/TM::EmployeeDateType }
+
+    { [{E73B55D7-EAB7-4677-96E0-8196B3FDA7E5}];2 ;EmployeeDatePriority;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=CockpitControl/TM::EmployeeDatePriority }
+
+    { [{1C307CE8-1C6D-4514-8959-59CCA1304992}];2 ;BirthdayProcessing  ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=CockpitControl/TM::BirthdayProcessing }
+
+    { [{25F3A556-F5B7-4E0A-86BA-17DC5F3E3B86}];2 ;JubileeType         ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=CockpitControl/TM::JubileeType }
+
+    { [{3FBCBE1A-F496-4369-A6B3-409AD582BEB8}];2 ;JubileeNumberYears1 ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=CockpitControl/TM::JubileeNumberYears1 }
+
+    { [{8C495C74-9EC9-4705-A0D5-CE59E6FE79EB}];2 ;JubileeNumberYears2 ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=CockpitControl/TM::JubileeNumberYears2 }
+
+    { [{36BA0936-B86E-4557-8598-1871BFA96CAC}];2 ;JubileeNumberYears3 ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=CockpitControl/TM::JubileeNumberYears3 }
+
+    { [{93E6C4EB-8F63-491D-8AAA-4C14A8FBCD50}];2 ;JubileeNumberYears4 ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=CockpitControl/TM::JubileeNumberYears4 }
+
+    { [{C69E0A81-FB71-41A6-91F3-2B0D2F973977}];2 ;JubileeNumberYears5 ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=CockpitControl/TM::JubileeNumberYears5 }
+
+    { [{4F6CC99C-0D6D-4D8A-9334-0D652CEDE8B0}];2 ;JubileeNumberYears6 ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=CockpitControl/TM::JubileeNumberYears6 }
+
+    { [{5E743334-383C-4D07-BA0C-93C1B00B1369}];2 ;PropertyAll         ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CockpitControl/TM::PropertyAll }
+
+    { [{228D3252-05CE-4073-989B-FAA5AEF5DBB1}];2 ;PropertyType        ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=CockpitControl/TM::PropertyType }
+
+    { [{D4606772-7437-41C7-9333-D8F3285B86C6}];2 ;PropertySubType     ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=CockpitControl/TM::PropertySubType }
+
+    { [{CE446707-B33F-4DB0-90F5-61F4B8CDE39E}];2 ;PropertyPriority    ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=CockpitControl/TM::PropertyPriority }
+
+    { [{91F4C3C1-B6A6-4854-B778-471350655629}];2 ;PropertyProcessing  ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=CockpitControl/TM::PropertyProcessing }
+
+    { [{80E26F20-C9A7-4F42-8D3F-77BB1C5F4227}];2 ;CockpitToDoNo       ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CockpitControl/TM::CockpitToDoNo }
+
+    { [{A6C72B27-C54C-44F9-8879-13777F7A7719}];2 ;Recipient1EmployeeNo;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CockpitControl/TM::Recipient1EmployeeNo }
+
+    { [{C0927684-10AC-4849-BC74-9F40685F869C}];2 ;Recipient2EmployeeNo;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CockpitControl/TM::Recipient2EmployeeNo }
+
+    { [{6038A05B-6630-455D-A656-684A974CCDFA}];2 ;RecipientAutoCreateMessage14;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=CockpitControl/TM::RecipientAutoCreateMessage }
+
+    { [{74819439-2593-4F08-B7D2-4F604C8FD243}];2 ;IndividualDateYearlyChecked;Element;Field;
+                                                  DataType=Date;
+                                                  SourceField=CockpitControl/TM::IndividualDateYearlyChecked }
+
+    { [{DF5990D0-61CE-4CB0-8E81-1C43F3424DDF}];2 ;ProcessingToday     ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=CockpitControl/TM::ProcessingToday }
+
+    { [{418B1D4A-360C-45C1-AE64-0D5119BBFF5D}];2 ;ProcessingPastInterval3From;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=CockpitControl/TM::ProcessingPastInterval3From }
+
+    { [{66D6845D-BC36-43DA-B681-E1C7B56FA734}];2 ;ProcessingPastInterval3To;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=CockpitControl/TM::ProcessingPastInterval3To }
+
+    { [{768CFC1D-50E4-48B2-ABF5-BD494FA791E9}];2 ;ProcessingPastInterval2From;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=CockpitControl/TM::ProcessingPastInterval2From }
+
+    { [{328515E9-54E5-4609-ACFE-D4AE3742EDC9}];2 ;ProcessingPastInterval2To;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=CockpitControl/TM::ProcessingPastInterval2To }
+
+    { [{50DF6022-9D6D-4520-A167-309D82FAC956}];2 ;ProcessingPastInterval1From;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=CockpitControl/TM::ProcessingPastInterval1From }
+
+    { [{04A88C4A-C8C0-42BB-A972-29B703FC1275}];2 ;ProcessingPastInterval1To;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=CockpitControl/TM::ProcessingPastInterval1To }
+
+    { [{08671B91-E602-4985-B762-0E6A452DF54D}];2 ;ProcessingFutureInterval1From;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=CockpitControl/TM::ProcessingFutureInterval1From }
+
+    { [{FB2D057C-5609-4761-97E6-66EFD58C932F}];2 ;ProcessingFutureInterval1To;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=CockpitControl/TM::ProcessingFutureInterval1To }
+
+    { [{0B3FEA29-A88F-41D9-9BF0-72F16659E745}];2 ;ProcessingFutureInterval2From;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=CockpitControl/TM::ProcessingFutureInterval2From }
+
+    { [{B88D41BC-1BE4-4C63-A70F-76231496A422}];2 ;ProcessingFutureInterval2To;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=CockpitControl/TM::ProcessingFutureInterval2To }
+
+    { [{004B2697-EBF8-43AB-B8F7-EB2484700C38}];2 ;ProcessingFutureInterval3From;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=CockpitControl/TM::ProcessingFutureInterval3From }
+
+    { [{BD668C56-5B5E-4FA9-9179-E0988E8CF675}];2 ;ProcessingFutureInterval3To;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=CockpitControl/TM::ProcessingFutureInterval3To }
+
+    { [{26EAB4D0-7DFB-440D-B79E-0A03E3A61B23}];2 ;RecordDateModify    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=CockpitControl/TM::RecordDateModify }
+
+    { [{A690B580-967D-4A18-8CE0-B560B08E465D}];2 ;RecordTimeModify    ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=CockpitControl/TM::RecordTimeModify }
+
+    { [{CC87C5B2-E40E-42B6-A294-377399204B47}];2 ;RecordUserNoModify  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=CockpitControl/TM::RecordUserNoModify }
+
+    { [{AB580C51-B852-4200-A72D-634E6BEC60F2}];1 ;SetupCockpitTM      ;Element ;Table   ;
+                                                  SourceTable=Table5056429;
+                                                  AutoReplace=Yes;
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                COMMIT;
+                                                                              END;
+                                                                               }
+
+    { [{CCCA4995-5451-4BA6-8CEB-E272A7EB0120}];2 ;No                  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=SetupCockpit/TM::No. }
+
+    { [{B1CAB45C-F21D-4187-B521-14EEC28CEAF3}];2 ;INSenderEmployeeNo  ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::INSenderEmployeeNo }
+
+    { [{68524B2F-80DF-4CD5-9D1D-81FD6CCB9469}];2 ;INSenderEmployeeName;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::INSenderEmployeeName }
+
+    { [{80859CFA-D2BF-46C0-935F-B725B3978CBB}];2 ;INSenderCreatedDate ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::INSenderCreatedDate }
+
+    { [{B93A3B10-B814-48A5-A44D-FF2091B7C5EB}];2 ;INSenderCreatedTime ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::INSenderCreatedTime }
+
+    { [{D1FC3D69-8EF1-40BD-9226-08274B42591C}];2 ;INSenderMessage     ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::INSenderMessage }
+
+    { [{13D6C21C-96AB-4F56-A9EC-7345E20B55C4}];2 ;INSenderPriority    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::INSenderPriority }
+
+    { [{D5529327-9623-480D-A987-A94AF7A00565}];2 ;INSenderToFinishToDate;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::INSenderToFinishToDate }
+
+    { [{1F74617A-91C4-4707-8309-ED078A0CC40B}];2 ;INSenderToFinishToTime;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::INSenderToFinishToTime }
+
+    { [{0E5EDDC4-C266-418E-ADD0-2164EFC115A6}];2 ;INRecipientProcessingType;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::INRecipientProcessingType }
+
+    { [{57B40A89-D031-4105-9EA7-95EE34B176E6}];2 ;INRecipientRead     ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::INRecipientRead }
+
+    { [{BAD5A4B0-DD07-41AA-AB62-6D8484C4A53F}];2 ;INRecipientInProcessing;Element;Field ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::INRecipientInProcessing }
+
+    { [{07A02434-0B75-4C1A-90BC-BF336FFCB89E}];2 ;INRecipientComment  ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::INRecipientComment }
+
+    { [{1F9E3906-CBF4-4B02-92A7-8EEC214AB376}];2 ;INRecipientFinished ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::INRecipientFinished }
+
+    { [{435F6CD6-6A57-4781-AFBF-0CD63E0B4B9E}];2 ;INRecipientDeleted  ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::INRecipientDeleted }
+
+    { [{1740D9F4-628E-4E67-8CBE-1FFAD9CCEBE3}];2 ;INRecipientDeletedShown;Element;Field ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::INRecipientDeletedShown }
+
+    { [{47ABE4EF-1A61-41F1-8CC6-268AA300ECBD}];2 ;INRecipientAutoCreateMessage6;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::INRecipientAutoCreateMessage }
+
+    { [{FFB9D496-AD68-42C1-AF34-D73123E513E3}];2 ;INProcessingEmployeeNo;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::INProcessingEmployeeNo }
+
+    { [{C7AF16E4-A6A5-4CFA-867E-0E91F033D0A3}];2 ;INProcessingEmployeeName;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::INProcessingEmployeeName }
+
+    { [{811B1867-86ED-44DF-9160-EA0561DB2800}];2 ;OUTRecipientEmployeeNo;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::OUTRecipientEmployeeNo }
+
+    { [{C4191E7D-DAF3-4DEB-A8B0-34224C1328F7}];2 ;OUTSenderProcessingType;Element;Field ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::OUTSenderProcessingType }
+
+    { [{BB029DC5-6E85-4B5B-B1F0-FFA13D0795E5}];2 ;OUTSenderCreatedDate;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::OUTSenderCreatedDate }
+
+    { [{CF6865D4-685E-4BE8-9423-9D7F730CC755}];2 ;OUTSenderCreatedTime;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::OUTSenderCreatedTime }
+
+    { [{B75DA9F0-B0F0-4711-B8FD-37FEB31B507C}];2 ;OUTSenderMessage    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::OUTSenderMessage }
+
+    { [{DFE1D3CE-679D-4D2D-93F0-76145C70E8FD}];2 ;OUTSenderPriority   ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::OUTSenderPriority }
+
+    { [{A507035B-A742-49CE-9BDF-15747D786EC1}];2 ;OUTSenderToFinishToDate;Element;Field ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::OUTSenderToFinishToDate }
+
+    { [{8BF47B8B-7417-45F2-B92F-AF06FDC8BE6D}];2 ;OUTSenderToFinishToTime;Element;Field ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::OUTSenderToFinishToTime }
+
+    { [{EC7C5108-C94D-4AA6-A399-A535C79668C0}];2 ;OUTRecipientEmployeeName;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::OUTRecipientEmployeeName }
+
+    { [{E384D4C6-0B49-4F68-848B-392B71DF701B}];2 ;OUTRecipientRead    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::OUTRecipientRead }
+
+    { [{43AC9FFA-9EBE-4885-9EC5-4004434FE46B}];2 ;OUTRecipientInProcessing;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::OUTRecipientInProcessing }
+
+    { [{64CA631A-1481-4BE0-A292-00CEBD03F635}];2 ;OUTRecipientComment ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::OUTRecipientComment }
+
+    { [{C0ABDCA4-0B9E-482F-B7A6-6E3EEE5E43A6}];2 ;OUTRecipientFinished;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::OUTRecipientFinished }
+
+    { [{12CA9CBB-2824-4530-A567-47E9B9BB3C68}];2 ;OUTRecipientDeleted ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::OUTRecipientDeleted }
+
+    { [{65CF3FFB-73A2-4E56-A5E4-1BE640050A02}];2 ;OUTRecipientDeletedShown;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::OUTRecipientDeletedShown }
+
+    { [{EB7A129C-CA9B-421B-8D80-C25FC93109B2}];2 ;REProcessingEmployeeNo;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REProcessingEmployeeNo }
+
+    { [{283DA393-BC95-41BE-92CD-7371B08D5076}];2 ;REProcessingEmployeeName;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REProcessingEmployeeName }
+
+    { [{D0F90DC0-0FE2-4667-8082-891A9533D70B}];2 ;REEmployeeDateType  ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REEmployeeDateType }
+
+    { [{6EF017BA-F61C-4F1E-863E-72BCB9011113}];2 ;REEmployeeDatePriority;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REEmployeeDatePriority }
+
+    { [{A8E780D7-FCF2-4213-BD42-738D9BA487E2}];2 ;REEmployeeDateCheck ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REEmployeeDateCheck }
+
+    { [{1363ACDD-97B2-4912-BBD5-5BFC862D4CC6}];2 ;REEmployeeDateYears ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REEmployeeDateYears }
+
+    { [{8C9B517D-4EE4-479B-96DA-0D85BDC7B1BC}];2 ;REEmployeeDateComment;Element;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REEmployeeDateComment }
+
+    { [{166D8516-061A-46EF-A4F9-0033E5137C93}];2 ;RERecipient1EmployeeNo;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RERecipient1EmployeeNo }
+
+    { [{B33424D3-327B-437A-A372-C5808A324C5A}];2 ;RERecipient1EmployeeName;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RERecipient1EmployeeName }
+
+    { [{4524E1F4-7920-436F-AE5F-4FBDA9BF6474}];2 ;RERecipient2EmployeeNo;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RERecipient2EmployeeNo }
+
+    { [{9E286F3A-EA2C-4FAB-885A-C7241BC40128}];2 ;RERecipient2EmployeeName;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RERecipient2EmployeeName }
+
+    { [{77DCFC92-35F8-43D5-9620-A3387DF83F10}];2 ;RERecipientAutoCreateMessage7;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RERecipientAutoCreateMessage }
+
+    { [{E3B51A45-FB0C-4EBB-BD04-44A94503297B}];2 ;RECockpitToDoNo     ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RECockpitToDoNo }
+
+    { [{4E84048B-CFDE-4D3E-878C-535697B6449B}];2 ;REShowToday         ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REShowToday }
+
+    { [{C9FA1CA6-9D00-47B2-9CAD-0FDDD9C932A8}];2 ;REShowPastInterval3 ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REShowPastInterval3 }
+
+    { [{4F024409-701A-4B21-B78B-1A1F9EFB5C66}];2 ;REShowPastInterval2 ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REShowPastInterval2 }
+
+    { [{5D8C2F81-65C6-4E29-8D4D-F249B0E551C8}];2 ;REShowPastInterval1 ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REShowPastInterval1 }
+
+    { [{734EA9B0-118C-4DC0-877F-518A91AFB4B9}];2 ;REShowFutureInterval1;Element;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REShowFutureInterval1 }
+
+    { [{A9D83DD4-A203-49B0-B973-C79C810E31DA}];2 ;REShowFutureInterval2;Element;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REShowFutureInterval2 }
+
+    { [{4C45C348-74EA-4812-9BFC-AAAE09CEA64E}];2 ;REShowFutureInterval3;Element;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REShowFutureInterval3 }
+
+    { [{DB2508C6-593B-497B-B2D7-3926366F61E2}];2 ;REGeneralDeleted    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REGeneralDeleted }
+
+    { [{F8607995-882D-426B-BFB6-FBC19118F80F}];2 ;REUserOnlyDeleted   ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REUserOnlyDeleted }
+
+    { [{BFC92D61-D93F-4C69-B4FA-AED5DE5F9CE3}];2 ;RPRecipient1EmployeeNo;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPRecipient1EmployeeNo }
+
+    { [{B4B00289-8C48-4319-98CC-7AE480448770}];2 ;RPRecipient1EmployeeName;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPRecipient1EmployeeName }
+
+    { [{91900604-5E34-42DD-A3F0-E65B408A0099}];2 ;RPRecipient2EmployeeNo;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPRecipient2EmployeeNo }
+
+    { [{BA0EA02A-2A52-481D-9341-E72CFF42B106}];2 ;RPRecipient2EmployeeName;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPRecipient2EmployeeName }
+
+    { [{78349E85-A4FF-4045-BC3C-356C06D255AD}];2 ;RPRecipientAutoCreateMessage8;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPRecipientAutoCreateMessage }
+
+    { [{B6B607A1-094E-4F9A-B653-38CE392F49A9}];2 ;RPPropertyType      ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPPropertyType }
+
+    { [{F40B0743-74E7-4E9A-8007-E9141CE81D70}];2 ;RPPropertySubType   ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPPropertySubType }
+
+    { [{5F784B39-D170-43DF-A2D5-7704334ECEB7}];2 ;RPPropertyPriority  ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPPropertyPriority }
+
+    { [{937102FB-6569-430E-8325-CA588C75107F}];2 ;RPPropertyNo        ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPPropertyNo }
+
+    { [{D602AB3C-1F89-48B4-98CD-B95F00469A27}];2 ;RPPropertyLineNo    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPPropertyLineNo }
+
+    { [{4CFE33B7-0CF7-43BF-9A42-699451857A54}];2 ;RPPropertyDescr     ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPPropertyDescr }
+
+    { [{83C5A4D8-6450-463C-B4F0-A89E53DC4C7E}];2 ;RPPropertyDateCheck ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPPropertyDateCheck }
+
+    { [{36141DEE-05CC-473B-A08E-B56B3EE5A53A}];2 ;RPPropertyComment   ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPPropertyComment }
+
+    { [{12529B7A-D018-435B-BF3F-2F2842CAD691}];2 ;RPCockpitToDoNo     ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPCockpitToDoNo }
+
+    { [{5A019C0F-9E37-4EAF-9A35-2BCF94628BD4}];2 ;RPShowToday         ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPShowToday }
+
+    { [{0D9B9EFC-DD69-4E22-A173-9793A2EEA34F}];2 ;RPShowPastInterval3 ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPShowPastInterval3 }
+
+    { [{02A97CA6-DA81-4B2D-8B99-96FB200E434F}];2 ;RPShowPastInterval2 ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPShowPastInterval2 }
+
+    { [{063DA104-0CB1-4078-B639-3F740720B58E}];2 ;RPShowPastInterval1 ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPShowPastInterval1 }
+
+    { [{49F81F29-61CC-47AA-B608-B1A12862B94C}];2 ;RPShowFutureInterval1;Element;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPShowFutureInterval1 }
+
+    { [{A7E2C16C-B9F8-4151-AE96-DFFE4BCA5D9A}];2 ;RPShowFutureInterval2;Element;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPShowFutureInterval2 }
+
+    { [{C6CE02C1-1CEE-419D-B49A-F76CD19D30BC}];2 ;RPShowFutureInterval3;Element;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPShowFutureInterval3 }
+
+    { [{7E271A5C-43A5-43C0-B588-341618AE05AC}];2 ;RPGeneralDeleted    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPGeneralDeleted }
+
+    { [{D9EA9EFE-4350-4AD1-8CED-74E5A9163FD3}];2 ;RPUserOnlyDeleted   ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RPUserOnlyDeleted }
+
+    { [{C4FC4368-9DA6-41BB-B4EB-B9847BB2B7C4}];2 ;REPProcessingEmployeeNo;Element;Field ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPProcessingEmployeeNo }
+
+    { [{4A179198-5E47-44E9-B22B-3A2DD6366434}];2 ;REPProcessingEmployeeName;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPProcessingEmployeeName }
+
+    { [{67245533-AF69-4F48-9DF8-30045746D354}];2 ;REPRecipient1EmployeeNo;Element;Field ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPRecipient1EmployeeNo }
+
+    { [{D4DFE858-5959-4D04-B43C-815598B12995}];2 ;REPRecipient1EmployeeName;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPRecipient1EmployeeName }
+
+    { [{3C4D9674-81A8-4CFC-BA16-E63D40C79B5C}];2 ;REPRecipient2EmployeeNo;Element;Field ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPRecipient2EmployeeNo }
+
+    { [{9A196EC9-F342-465B-BF01-966F560132FB}];2 ;REPRecipient2EmployeeName;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPRecipient2EmployeeName }
+
+    { [{5058734B-AFA6-4E0B-ACC4-E06D0618C68F}];2 ;REPRecipientAutoCreateMessage9;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPRecipientAutoCreateMessage }
+
+    { [{40D080FA-8CED-4A5D-BF54-3CD3AB536F90}];2 ;REPPropertyType     ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPPropertyType }
+
+    { [{4D2054AD-DE4B-4E44-B6AC-6A7D59AFB2A6}];2 ;REPPropertySubType  ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPPropertySubType }
+
+    { [{207B99CC-F162-4643-B007-93B7DF1C3627}];2 ;REPPropertyPriority ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPPropertyPriority }
+
+    { [{1F6CE416-3ED8-4C23-8614-F2DE8D08BE1B}];2 ;REPPropertyNo       ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPPropertyNo }
+
+    { [{259BFEF1-340B-49AC-9E63-CB0909FD0E57}];2 ;REPPropertyLineNo   ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPPropertyLineNo }
+
+    { [{C36B0800-68D7-4471-BFD8-9768DCAB307C}];2 ;REPPropertyDescr    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPPropertyDescr }
+
+    { [{54B58084-5100-46D1-83DC-5A86EB9222D2}];2 ;REPPropertyDateCheck;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPPropertyDateCheck }
+
+    { [{64E9583B-36D6-4A3E-8359-AB7CDDA18C67}];2 ;REPPropertyComment  ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPPropertyComment }
+
+    { [{1D428A58-EE5B-484B-BCC9-E931A6C3C1BE}];2 ;REPCockpitToDoNo    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPCockpitToDoNo }
+
+    { [{083B412C-5BC0-49E0-B93C-A6E49FA90C11}];2 ;REPShowToday        ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPShowToday }
+
+    { [{6A2857F6-39AC-4810-BD3C-AE75E5979170}];2 ;REPShowPastInterval3;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPShowPastInterval3 }
+
+    { [{6D062DB3-8C45-4AED-AFD1-AE9A613F6837}];2 ;REPShowPastInterval2;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPShowPastInterval2 }
+
+    { [{D0901EB1-5364-4CBD-BE51-4F72F4EB8C85}];2 ;REPShowPastInterval1;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPShowPastInterval1 }
+
+    { [{79BE6354-EDA5-43E8-9732-154DF13B11E4}];2 ;REPShowFutureInterval1;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPShowFutureInterval1 }
+
+    { [{80C851B4-8DF1-4A57-B5B6-E7E0118009D1}];2 ;REPShowFutureInterval2;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPShowFutureInterval2 }
+
+    { [{C96A6E29-10DE-4A62-903A-3988A8DCF415}];2 ;REPShowFutureInterval3;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPShowFutureInterval3 }
+
+    { [{189C4EB0-F437-4EE0-B92F-56A34C03117A}];2 ;REPGeneralDeleted   ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPGeneralDeleted }
+
+    { [{0C8806BB-6689-42A9-B084-39AAE19ABD3E}];2 ;REPUserOnlyDeleted  ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::REPUserOnlyDeleted }
+
+    { [{72A5E8F2-4B50-4194-BE8D-55561FD37ADD}];2 ;RemSortingEmplProperty;Element;Field  ;
+                                                  DataType=Option;
+                                                  SourceField=SetupCockpit/TM::RemSortingEmplProperty }
+
+    { [{8C772C3D-943E-45D2-B2E7-621290B9CFB3}];2 ;RemFilterEStatActive;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RemFilterEStatActive }
+
+    { [{0BB91394-8F02-4A40-833A-8EDB24621C88}];2 ;RemFilterEStatParental;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::Field9312 }
+
+    { [{3002663E-B572-4B96-AA4B-9A711875B51B}];2 ;RemFilterEStatMaternity;Element;Field ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::Field9314 }
+
+    { [{33ECF7CF-B51F-428B-A800-7F214F42F7BE}];2 ;RemFilterEmplEmpl   ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RemFilterEmplEmpl }
+
+    { [{EF09ECBA-6B30-4254-BB1B-4C23F4A4BE55}];2 ;RemFilterEmplSub    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RemFilterEmplSub }
+
+    { [{FE0A4D01-19C7-431A-81A4-EB81C280A9CE}];2 ;RemFilterEmplLeased ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RemFilterEmplLeased }
+
+    { [{C0F43372-9C36-4569-82C8-45F4908495B0}];2 ;RemFilterEmplAppl   ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RemFilterEmplAppl }
+
+    { [{B85BDE06-E3A3-4ED5-8BF8-431D9FA0D4E4}];2 ;RemFilterEmplService;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RemFilterEmplService }
+
+    { [{8D0A5870-2A76-4177-A397-56996A2B23C1}];2 ;RemFilterEmplTrainee;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RemFilterEmplTrainee }
+
+    { [{7527552C-5D18-4D85-8FE0-E63463EEE431}];2 ;RemFilterEmplAppr   ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RemFilterEmplAppr }
+
+    { [{323ECCF6-7699-4D9F-AA7A-0EB836D9429D}];2 ;RemFilterEmplStud   ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RemFilterEmplStud }
+
+    { [{AE5166F4-A2D4-4B88-822C-350781B5A6C0}];2 ;RemFilterEmplIndi   ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RemFilterEmplIndi }
+
+    { [{2DE1E2BE-9654-4BEB-8BC3-5E0556F72B7F}];2 ;AbsDayPlannedTAGroup;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=SetupCockpit/TM::AbsDayPlannedTAGroup }
+
+    { [{FC8BD369-35FD-4852-8609-117DD0B04220}];2 ;AbsDayUnplannedTAGroup;Element;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=SetupCockpit/TM::AbsDayUnplannedTAGroup }
+
+    { [{797209B8-AF19-442A-92FC-A4AFE33572E1}];2 ;AbsDayIndiv1TAGroup ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=SetupCockpit/TM::AbsDayIndiv1TAGroup }
+
+    { [{D0438A7E-68EC-4552-AB68-90C47D521F3B}];2 ;AbsDayIndiv2TAGroup ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=SetupCockpit/TM::AbsDayIndiv2TAGroup }
+
+    { [{2264D97D-3BED-4435-AA95-2ED52820003D}];2 ;FilterEmplStatActive;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::FilterEmplStatusActive }
+
+    { [{3C78D1FA-1208-4A4B-B336-0E126760523A}];2 ;FilterEmplStatParental;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::Field9442 }
+
+    { [{ABCD4369-DF8A-4209-A9E9-52BE1C19E487}];2 ;FilterEmplStatMaternity;Element;Field ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::Field9444 }
+
+    { [{26632A3A-817E-4588-9E32-25D11B6BA4EA}];2 ;NumEmplTotalFiltEmpl;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::NumEmplTotalFiltEmpl }
+
+    { [{DAE29F38-93EC-478D-B43F-0FF7F305D283}];2 ;NumEmplTotalFiltSub ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::NumEmplTotalFiltSub }
+
+    { [{D4B30E44-7184-4CFD-B9D4-417D36927E56}];2 ;NumEmplTotalFiltLeased;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::NumEmplTotalFiltLeased }
+
+    { [{7CBACCBF-5360-4D0C-AA06-AC941C6C2637}];2 ;NumEmplTotalFiltAppl;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::NumEmplTotalFiltAppl }
+
+    { [{56400F81-F110-4658-82D2-EBC25C800475}];2 ;NumEmplTotalFiltService;Element;Field ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::NumEmplTotalFiltService }
+
+    { [{278F9D82-7C78-4E17-8AB9-90D8653F078B}];2 ;NumEmplTotalFiltTrainee;Element;Field ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::NumEmplTotalFiltTrainee }
+
+    { [{60C06370-DF6B-4D6F-A12F-7E658BFEF5A0}];2 ;NumEmplTotalFiltAppr;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::NumEmplTotalFiltAppr }
+
+    { [{854866F3-3D86-459B-B497-5304FCDA62CF}];2 ;NumEmplTotalFiltStud;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::NumEmplTotalFiltStud }
+
+    { [{0D806636-9C0D-4BFB-9A14-FA38B3EC6B8F}];2 ;NumEmplTotalFiltIndi;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::NumEmplTotalFiltIndi }
+
+    { [{B7F4044D-8B31-4552-9A6D-A2E2139A2ABE}];2 ;NumEmplTotal        ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::NumEmplTotal }
+
+    { [{7AD78873-7E61-46E4-BD75-A7BB7E28BBEC}];2 ;NumEmplEmpl         ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::NumEmplEmpl }
+
+    { [{D2985FA9-B3B8-4352-855F-7C92FE0FEAA0}];2 ;NumEmplSub          ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::NumEmplSub }
+
+    { [{CC3B40F5-7354-42DD-8331-0FE649A4252F}];2 ;NumEmplLeased       ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::NumEmplLeased }
+
+    { [{67D05ACF-E447-4A70-825A-87A1602AF461}];2 ;NumEmplAppl         ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::NumEmplAppl }
+
+    { [{0DACFFB7-39DD-476B-8625-D71B6548F2A4}];2 ;NumEmplService      ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::NumEmplService }
+
+    { [{70E027C0-8D2C-46AF-9018-D1FB9E1A4A90}];2 ;NumEmplTrainee      ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::NumEmplTrainee }
+
+    { [{586007F3-3400-4F7C-90C4-4CC2B2E6428F}];2 ;NumEmplAppr         ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::NumEmplAppr }
+
+    { [{B7F57FA6-D963-415D-8106-48587ED629DF}];2 ;NumEmplStud         ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::NumEmplStud }
+
+    { [{11F0CC6D-D00C-4CD1-9603-29AE7D49E930}];2 ;NumEmplIndi         ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::NumEmplIndi }
+
+    { [{163F41C5-A4FF-45AB-B9DF-BBBA0D030A3F}];2 ;NumEmplFullTime     ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::NumEmplHrsWeek }
+
+    { [{78C5E34F-012B-445F-9711-1A2CEAB650C8}];2 ;NumEmplFullTimeHrsWeek;Element;Field  ;
+                                                  DataType=Decimal;
+                                                  SourceField=SetupCockpit/TM::NumEmplHrsWeekThreshold }
+
+    { [{3F5CE1FC-AC9A-45C6-9410-F9B20D41FEC7}];2 ;NumEmplPartTime     ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::Field9505 }
+
+    { [{C4314849-BA2C-4C59-BDDF-D239EA58AA7D}];2 ;NumEmplPartTimeHrsWeek;Element;Field  ;
+                                                  DataType=Decimal;
+                                                  SourceField=SetupCockpit/TM::Field9507 }
+
+    { [{0979257A-DF41-4C04-A954-BC1963CAC3D2}];2 ;RelFemaleMale       ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RelFemaleMale }
+
+    { [{82411012-33F7-4E11-96E2-CDA55EFC5235}];2 ;AverageAge          ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::AverageAge }
+
+    { [{FAB552A4-F52A-47B4-9F1B-8AE5BCF639EE}];2 ;AverageSeniority    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::AverageSeniority }
+
+    { [{E235F26A-F42B-4325-BA64-431558489008}];2 ;RelSalariedCommercial;Element;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::RelSalariedCommercial }
+
+    { [{20B6F092-29DA-4049-9EB7-30B6EE37F497}];2 ;EducationRate       ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::EducationRate }
+
+    { [{BDFC461F-D615-455F-8ADE-449F88A7B062}];2 ;EngagementRate      ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::EngagementRate }
+
+    { [{0CFA69F3-917F-46E1-ABBA-A0A7DF37E737}];2 ;AverageApplProcessingTime;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::AverageApplProcTime }
+
+    { [{60613642-4C2D-4ADB-BDAA-D99A3F57FBE5}];2 ;JobsUnfilled        ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::JobsUnfilled }
+
+    { [{0B882E0F-47F2-4058-B93F-F38F97872DFC}];2 ;ContractsLimited    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::ContractsLimited }
+
+    { [{F4689B2D-57E4-4001-A2DC-ED8857932643}];2 ;ContractsUnlimited  ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::ContractsUnlimited }
+
+    { [{B0B56BA0-7E00-4459-AD1D-AADC42C08253}];2 ;NumDaysOpenEntriesTime;Element;Field  ;
+                                                  DataType=Integer;
+                                                  SourceField=SetupCockpit/TM::Field9700 }
+
+    { [{08B02060-CFEB-4470-B263-AD9BD70977A5}];2 ;ProcessingType      ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::ProcessingType }
+
+    { [{C7D02300-33FA-4997-BABF-C76B1AD78273}];2 ;ApplicationEmployeeNo;Element;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::ApplicationEmployeeNo }
+
+    { [{F20ABCBD-3041-4925-B92A-55ECD9E6C169}];2 ;ApplicationLineNo   ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::ApplicationLineNo }
+
+    { [{A8B8535C-3B7C-4B54-BDA0-423E706F5C10}];2 ;ApplicationProcessNo;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::ApplicationProcessNo }
+
+    { [{D7484802-83A3-4D4E-A036-6A3D49987D42}];2 ;ApplicationDateCheck;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::ApplicationDateCheck }
+
+    { [{C8D5A2DB-45EF-47AB-A7C4-D88D29C4F6D4}];2 ;DimensionCode       ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::DimensionCode }
+
+    { [{BEEA9C4B-76C5-4924-96B4-E1A5F858C2CB}];2 ;DimensionValue      ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::DimensionValue }
+
+    { [{7DBB969B-F272-499A-9A9D-8B53177D65FC}];2 ;Comment             ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::Comment }
+
+    { [{10EB3598-25C3-4057-A267-6FE124786D72}];2 ;Type                ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::Type }
+
+    { [{EA15F63D-56AF-418A-900C-A1997E9EE985}];2 ;EntryDate           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::EntryDate }
+
+    { [{6A008CB0-F271-47D2-94DB-403E58D1B105}];2 ;JobAdvertNo         ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::JobAdvertNo }
+
+    { [{8EFFF656-4691-4E7C-835C-63AF38ED7B22}];2 ;JobAdvertLineNo     ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::JobAdvertLineNo }
+
+    { [{472336E1-1B7F-411B-B712-E0FE8581479E}];2 ;SpeculativeJobDescrNo;Element;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::SpeculativeJobDescrNo }
+
+    { [{82B89CDD-3CAA-4A77-8DC2-8FF269A86F25}];2 ;SpeculativeJobDescrLineNo;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::SpeculativeJobDescrLineNo }
+
+    { [{9A7C2845-B22C-4CE8-A429-16D53B7FD3B8}];2 ;AptitudeDegreeAssLevelNo;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::AptitudeDegreeAssLevelNo }
+
+    { [{0B76BB77-E781-4F6E-99D6-EB8DE685505D}];2 ;AptitudeDegreeAssLevelLineNo;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::AptitudeDegreeAssLevelLineNo }
+
+    { [{38292A26-01F3-42F1-A518-D84B322257EF}];2 ;OurInterestEngAssLevelNo;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::OurInterestEngAssLevelNo }
+
+    { [{5D285D8D-D647-4418-A625-8E2DAC77746C}];2 ;OurInterestEngAssLevelLineNo;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::OurInterestEngAssLevelLineNo }
+
+    { [{F4BB87E9-E400-4693-A579-E87B04F84867}];2 ;CurrentProcessingStatus;Element;Field ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::CurrentProcessingStatus }
+
+    { [{A209A4AF-EF45-4E11-A094-8396AEAD8CAA}];2 ;CurrentProcStatusPerDate;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::CurrentProcessingStatusPerDate }
+
+    { [{33B67AB1-A84E-4FC5-9FAE-4F021AE4A062}];2 ;WhereIsTheProcessEmplGrpNo;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::WhereIsTheProcessEmplGrpNo }
+
+    { [{32C3810F-B913-48C8-BF44-A236B2B4DA10}];2 ;WhereIsTheProcessFromWhen;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::WhereIsTheProcessFromWhen }
+
+    { [{7FF3F2E7-C5E7-4B18-BEAA-24BF7C65C067}];2 ;CurrentTendencyAssLevelNo;Element;Field;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::CurrentTendencyAssLevelNo }
+
+    { [{81E5C70B-418E-40A6-BFB2-C10FAD593519}];2 ;DateReminder        ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::DateReminder }
+
+    { [{DD51A113-442B-46AD-8EE1-9C8DF330205C}];2 ;FeedbackExpectedToDate;Element;Field  ;
+                                                  DataType=Boolean;
+                                                  SourceField=SetupCockpit/TM::FeedbackExpectedToDate }
+
+    { [{683B2BAD-952B-43D2-837A-DE8B0FCB6116}];2 ;RecordDateModify    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=SetupCockpit/TM::RecordDateModify }
+
+    { [{49D0524B-658D-46F6-B14B-6C700E4CA5A2}];2 ;RecordTimeModify    ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=SetupCockpit/TM::RecordTimeModify }
+
+    { [{04F1CF4C-5272-4AD9-AA2F-B6D2EC70C2D7}];2 ;RecordUserNoModify  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=SetupCockpit/TM::RecordUserNoModify }
+
+    { [{31300BD6-B3D0-4542-B748-ED95BC93F3F5}];1 ;SetupCockpitLineTM  ;Element ;Table   ;
+                                                  SourceTable=Table5056411;
+                                                  AutoReplace=Yes;
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                COMMIT;
+                                                                              END;
+                                                                               }
+
+    { [{62289EEE-684B-40E4-87E4-32C04494687F}];2 ;SetupNo             ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=SetupCockpitLine/TM::Setup No. }
+
+    { [{336921E8-783D-4ACA-88FF-E99A6027F3C0}];2 ;LineNo              ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=SetupCockpitLine/TM::Line No. }
+
+    { [{DFF5EDB3-0A9A-4358-A7DA-6ED76F99A696}];2 ;CockpitControlNo    ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=SetupCockpitLine/TM::CockpitControlNo }
+
+    { [{45A927F5-BB9C-408A-B33A-3EE26D3E26EC}];2 ;RecordDateModify    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=SetupCockpitLine/TM::RecordDateModify }
+
+    { [{00A7B100-769E-4D6A-8D1F-C2C3B6A93D30}];2 ;RecordTimeModify    ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=SetupCockpitLine/TM::RecordTimeModify }
+
+    { [{AFEE162D-9A7A-420D-A28A-340A518BB3F7}];2 ;RecordUserNoModify  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=SetupCockpitLine/TM::RecordUserNoModify }
+
+    { [{FA785E7E-B0E9-4E7A-9596-550EC62D4C5B}];1 ;TextProcessingTM    ;Element ;Table   ;
+                                                  SourceTable=Table5056418;
+                                                  AutoReplace=Yes;
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                COMMIT;
+                                                                              END;
+                                                                               }
+
+    { [{02ED0A2E-CAEA-4DFF-9486-433E6B1C013B}];2 ;No                  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=TextProcessing/TM::No. }
+
+    { [{8724E3D3-60CD-4843-A6E2-0A2457A8DC5B}];2 ;Description         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=TextProcessing/TM::Description }
+
+    { [{52C1D775-03BF-4849-89F7-6CD22238B7FB}];2 ;ApplStatusSetBatchProcessing;Element;Field;
+                                                  DataType=Option;
+                                                  SourceField=TextProcessing/TM::ApplStatusSetBatchProcessing }
+
+    { [{473EF3AE-8612-45D9-9E21-5A3C6387E001}];2 ;RecordDateModify    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=TextProcessing/TM::RecordDateModify }
+
+    { [{63E8BE74-191F-4E60-A727-B3128858BC8E}];2 ;RecordTimeModify    ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=TextProcessing/TM::RecordTimeModify }
+
+    { [{AE0CA518-8471-4C1D-9D64-69959D3E5850}];2 ;RecordUserNoModify  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=TextProcessing/TM::RecordUserNoModify }
+
+    { [{97D5441E-04C9-477B-87F2-ED04407F0509}];1 ;TextProcessingLineTM;Element ;Table   ;
+                                                  SourceTable=Table5056421;
+                                                  AutoReplace=Yes;
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                COMMIT;
+                                                                              END;
+                                                                               }
+
+    { [{98B50DCA-7740-435D-9E3C-40F9DA52FB55}];2 ;TextProcessingNo    ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=TextProcessingLine/TM::Text Processing No. }
+
+    { [{34650095-B28D-4549-8C34-10624D4CB7EA}];2 ;LineNo              ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=TextProcessingLine/TM::Line No. }
+
+    { [{ED74FB42-8C37-4261-9875-25768B1E274D}];2 ;TextLine            ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=TextProcessingLine/TM::TextLine }
+
+    { [{5A0127ED-CD5D-4E53-887E-B0C90A57C608}];2 ;RecordDateModify    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=TextProcessingLine/TM::RecordDateModify }
+
+    { [{6F28BF65-67AF-4E76-BFDF-F9132EA6B6A5}];2 ;RecordTimeModify    ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=TextProcessingLine/TM::RecordTimeModify }
+
+    { [{2F89AA7C-809C-480A-BD5A-89BEB2EC4B01}];2 ;RecordUserNoModify  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=TextProcessingLine/TM::RecordUserNoModify }
+
+    { [{EF2B5B2F-823B-42AA-99B7-A3881F01B994}];1 ;PropertyGroupTM     ;Element ;Table   ;
+                                                  SourceTable=Table5056425;
+                                                  AutoReplace=Yes;
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                COMMIT;
+                                                                              END;
+                                                                               }
+
+    { [{FD02BF95-A381-4596-A29D-74CB87949E04}];2 ;PropertyGroupNo     ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=PropertyGroup/TM::PropertyGroupNo }
+
+    { [{131C7BF7-F724-41BD-AEA9-91500CFC33D9}];2 ;Description         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=PropertyGroup/TM::Description }
+
+    { [{BD4A2CEE-BA3F-44EC-A036-71BF75C939F2}];2 ;Description2        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=PropertyGroup/TM::Description2 }
+
+    { [{A733FE31-AA5E-4978-A396-8C2DAE818D09}];2 ;RecordDateModify    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=PropertyGroup/TM::RecordDateModify }
+
+    { [{4A419DF3-B23B-4985-A3AA-38E0C4BA5D34}];2 ;RecordTimeModify    ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=PropertyGroup/TM::RecordTimeModify }
+
+    { [{E29AB613-79E6-4DBF-9804-3071B4A7D00D}];2 ;RecordUserNoModify  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=PropertyGroup/TM::RecordUserNoModify }
+
+    { [{B49D0204-3058-4153-B441-C4435E1F4978}];1 ;PropertyGroupLineTM ;Element ;Table   ;
+                                                  SourceTable=Table5056426;
+                                                  AutoReplace=Yes;
+                                                  Import::OnAfterInsertRecord=BEGIN
+                                                                                COMMIT;
+                                                                              END;
+                                                                               }
+
+    { [{DE0B356B-001D-4937-9B23-21312FADA188}];2 ;PropertyGroupNo     ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=PropertyGroupLine/TM::PropertyGroupNo }
+
+    { [{6F7D3760-D51C-42B2-9655-A72165A9354F}];2 ;LineNo              ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=PropertyGroupLine/TM::LineNo }
+
+    { [{E2BA9EF2-7B02-48FB-A69C-9FE976E4159B}];2 ;PropertyType        ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=PropertyGroupLine/TM::PropertyType }
+
+    { [{27B6E4BE-605B-4182-A96E-338C60045BFE}];2 ;PropertyNo          ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=PropertyGroupLine/TM::PropertyNo }
+
+    { [{1B246ADE-104E-4209-BB96-790F0E303291}];2 ;PropertyLineNo      ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=PropertyGroupLine/TM::PropertyLineNo }
+
+    { [{9992C433-F508-4369-9DE2-CDB4FFAB6016}];2 ;AssessmentPercentage;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=PropertyGroupLine/TM::AssessmentPercentage }
+
+    { [{5D822C32-4D21-4EA0-89F7-DF3C0191080C}];2 ;AssessmentLevelNo   ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=PropertyGroupLine/TM::AssessmentLevelNo }
+
+    { [{29E89FB6-D2B7-4B44-83E6-89BE497E32CD}];2 ;AssessmentLevelLineNo;Element;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=PropertyGroupLine/TM::AssessmentLevelLineNo }
+
+    { [{DE4BC78B-5B69-4FFA-9F1D-49B4E149FF25}];2 ;AssessmentRequirementType;Element;Field;
+                                                  DataType=Option;
+                                                  SourceField=PropertyGroupLine/TM::AssessmentRequirementType }
+
+    { [{44BD74B7-C5F1-433E-838B-90E5FBAF72F5}];2 ;AssessmentScale1    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=PropertyGroupLine/TM::AssessmentScale1 }
+
+    { [{67F15C4B-BE14-41F3-A977-CB9BDBBC1E6D}];2 ;AssessmentScale2    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=PropertyGroupLine/TM::AssessmentScale2 }
+
+    { [{C30275F1-6B09-4B22-AED5-011981D0E612}];2 ;AssessmentScale3    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=PropertyGroupLine/TM::AssessmentScale3 }
+
+    { [{60F2A4A8-950E-462F-95A8-1F1A79030365}];2 ;AssessmentScale4    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=PropertyGroupLine/TM::AssessmentScale4 }
+
+    { [{E6E7C526-5DD5-4C38-A6F6-6FB97E170561}];2 ;AssessmentScale5    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=PropertyGroupLine/TM::AssessmentScale5 }
+
+    { [{2B5B56E5-22CC-49C2-9395-A8892E142D9A}];2 ;AssessmentScale6    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=PropertyGroupLine/TM::AssessmentScale6 }
+
+    { [{CCE8B484-5743-43F9-A291-36F69EEE3323}];2 ;AssessmentScale7    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=PropertyGroupLine/TM::AssessmentScale7 }
+
+    { [{ABFED8B4-095D-4539-AAB3-8ECBB15B430D}];2 ;AssessmentScale8    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=PropertyGroupLine/TM::AssessmentScale8 }
+
+    { [{92EAA896-B364-4FB4-B68E-233F8BD78C96}];2 ;AssessmentScale9    ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=PropertyGroupLine/TM::AssessmentScale9 }
+
+    { [{9B6C217B-B759-4E4D-BBF0-3FE54C6D076D}];2 ;AssessmentScale10   ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=PropertyGroupLine/TM::AssessmentScale10 }
+
+    { [{431E9607-E855-4D3D-B137-65B4BC55C5DC}];2 ;RecordDateModify    ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=PropertyGroupLine/TM::RecordDateModify }
+
+    { [{30A2221D-2184-447D-AB42-2AAA8487D6B6}];2 ;RecordTimeModify    ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=PropertyGroupLine/TM::RecordTimeModify }
+
+    { [{01EDFB7D-8781-4F65-9C7F-0785353F1C04}];2 ;RecordUserNoModify  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=PropertyGroupLine/TM::RecordUserNoModify }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

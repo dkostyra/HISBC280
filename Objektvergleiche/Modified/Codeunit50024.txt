@@ -1,0 +1,394 @@
+OBJECT Codeunit 50024 Order Confirm. - Mgt
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LastDocNo@50000 : Code[20];
+      LastDocIsOrderConfirmation@50001 : Boolean;
+      ManualPurchDocMatchLineNo@50002 : Integer;
+      PurchLineForManuallMatch@50003 : Record 39;
+      IsAutoMatchForOrderConfirmation@50004 : Boolean;
+
+    LOCAL PROCEDURE ___Subscriber___@50004();
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,6085700,OnBeforeInsertEvent,"",Skip)]
+    LOCAL PROCEDURE CheckAndUpdatePurchDocMatchForOrderConfirmationPurchDocMatchOnInsert@50000(VAR Rec@50000 : Record 6085700;RunTrigger@50001 : Boolean);
+    VAR
+      DocumentLoc@50003 : Record 6085590;
+      PurchDocMgtLoc@50004 : Codeunit 6085709;
+      IsOrderConfirmationLoc@50002 : Boolean;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF NOT DocumentLoc.GET(Rec."Document No.") THEN
+        EXIT;
+      IsOrderConfirmationLoc := IsDocumentOrderConfirmationByDoc(DocumentLoc);
+
+      // Forbid Match to anything of order confirmations with anything that's not an order
+      IF IsOrderConfirmationLoc THEN
+        Rec.TESTFIELD("Purch. Doc. Type",Rec."Purch. Doc. Type"::Order); // Enforce error
+
+      // Update Document Type
+      IF IsOrderConfirmationLoc THEN BEGIN
+        Rec."Document Type" := Rec."Document Type"::"Order Confirmation";
+      END;
+
+      // Update Line No. for manual matches
+      IF ManualPurchDocMatchLineNo = 0 THEN
+        EXIT;
+
+      IF IsOrderConfirmationLoc AND
+        (Rec."Purch. Doc. Type" = Rec."Purch. Doc. Type"::Order) AND
+        (Rec."Document Line No." = 0) AND
+        (Rec."Purch. Doc. No." = PurchLineForManuallMatch."Document No.") AND
+        (Rec."Purch. Line No." = PurchLineForManuallMatch."Line No.")
+      THEN BEGIN
+        Rec."Document Line No." := ManualPurchDocMatchLineNo;
+        Rec."Direct Unit Cost" := PurchDocMgtLoc.GetLineUnitCost(DocumentLoc,ManualPurchDocMatchLineNo);
+        Rec."Line Discount %" := PurchDocMgtLoc.GetLineDiscPct(DocumentLoc,ManualPurchDocMatchLineNo);
+        Rec.Quantity := PurchDocMgtLoc.GetLineQuantity(DocumentLoc,ManualPurchDocMatchLineNo);
+      END;
+
+      ClearManualMatchVariables;
+    END;
+
+    [EventSubscriber(Codeunit,6085709,OnAfterSetPurchLineFilters,"",Skip)]
+    LOCAL PROCEDURE AllowMatchForReceivedPurchLinesPurchDocMgtOnAfterSetPurchLineFilters@50006(Document@50000 : Record 6085590;VAR PurchLine@50001 : Record 39;PurchDocType@50002 : 'Receipt,Return Shipment,Order,Return Order');
+    BEGIN
+      IsAutoMatchForOrderConfirmation := FALSE;
+      IF NOT IsDocumentOrderConfirmation(Document."No.") THEN
+        EXIT;
+
+      PurchLine.SETRANGE("Outstanding Quantity");
+      ClearManualMatchVariables;
+      IsAutoMatchForOrderConfirmation := TRUE;
+    END;
+
+    [EventSubscriber(Codeunit,6085709,OnFindOpenPurchLinesAllowReceiveRequired,"",Skip)]
+    LOCAL PROCEDURE AllowRequireReceiveMatchesPurchDocMgtOnFindOpenPurchLinesAllowReceiveRequired@50005(DocumentNo@50000 : Code[20];VAR PurchLine@50001 : Record 39;PurchDocType@50002 : 'Receipt,Return Shipment,Order,Return Order';VAR AllowRequireReceive@50003 : Boolean);
+    BEGIN
+      IF NOT IsDocumentOrderConfirmation(DocumentNo) THEN
+        EXIT;
+
+      AllowRequireReceive := TRUE;
+    END;
+
+    [EventSubscriber(Codeunit,6085709,OnFindOpenPurchLinesCalcAvailableQty,"",Skip)]
+    LOCAL PROCEDURE MatchFullQtyPurchDocMgtOnFindOpenPurchLinesCalcAvailableQty@50007(DocumentNo@50000 : Code[20];VAR PurchLine@50001 : Record 39;VAR AvailableQty@50002 : Decimal);
+    BEGIN
+      IF NOT IsDocumentOrderConfirmation(DocumentNo) THEN
+        EXIT;
+
+      AvailableQty := AvailableQty - PurchLine."Outstanding Quantity" + PurchLine.Quantity;
+    END;
+
+    [EventSubscriber(Codeunit,6085709,OnAfterSetFiltersAutoMatchOpenPurchDoc,"",Skip)]
+    LOCAL PROCEDURE AllowMatchForReceivedPurchLinesPurchDocMgtOnAfterSetFiltersAutoMatchOpenPurchDoc@50008(Document@50000 : Record 6085590;DocumentLine@50001 : TEMPORARY Record 6085596;Template@50002 : Record 6085579;OrderNo@50003 : Code[20];PurchDocType@50004 : 'Receipt,Return Shipment,Order,Return Order';VAR PurchLine@50005 : Record 39;VAR Stop@50006 : Boolean);
+    BEGIN
+      IF NOT IsDocumentOrderConfirmation(Document."No.") THEN
+        EXIT;
+
+      PurchLine.SETRANGE("Outstanding Quantity");
+    END;
+
+    [EventSubscriber(Codeunit,6085709,OnAutoMatchOpenPurchDocAllowReceiveRequired,"",Skip)]
+    LOCAL PROCEDURE AllowRequireReceiveMatchesPurchDocMgtOnAutoMatchOpenPurchDocAllowReceiveRequired@50011(Document@50000 : Record 6085590;VAR PurchLine@50001 : Record 39;VAR AllowRequireReceive@50002 : Boolean);
+    BEGIN
+      IF NOT IsDocumentOrderConfirmationByDoc(Document) THEN
+        EXIT;
+
+      AllowRequireReceive := TRUE;
+    END;
+
+    [EventSubscriber(Codeunit,6085709,OnAfterCalcAvailMatchQtyAutoMatchOpenPurchDoc,"",Skip)]
+    LOCAL PROCEDURE MatchFullQtyPurchDocMgtOnAfterCalcAvailMatchQtyAutoMatchOpenPurchDoc@50010(Document@50000 : Record 6085590;DocumentLine@50001 : TEMPORARY Record 6085596;Template@50002 : Record 6085579;PurchLine@50003 : Record 39;VAR AvailableMatchQty@50004 : Decimal);
+    VAR
+      PurchDocManagementLoc@50005 : Codeunit 6085709;
+    BEGIN
+      IF NOT IsDocumentOrderConfirmationByDoc(Document) THEN
+        EXIT;
+
+      IF PurchDocManagementLoc.GetPurchLineMatchedQty(PurchLine) = 0 THEN BEGIN
+        // First match -> we'll allow overdelivery undefinetely
+        AvailableMatchQty := 2000000000;
+      END ELSE BEGIN
+        // Successive match -> we'll allod match till the fully original order qty is reached
+        AvailableMatchQty := AvailableMatchQty - PurchLine."Outstanding Quantity" + PurchLine.Quantity;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,6085709,OnUpdateMatchedQuantityBeforeCheckOvermatch,"",Skip)]
+    LOCAL PROCEDURE AllowManualOverMatchPurchDocMgtOnUpdateMatchedQuantityBeforeCheckOvermatch@50012(VAR Document@50000 : Record 6085590;PurchLine@50001 : Record 39;MatchedToQuantity@50002 : Decimal;QtyAvailableOnMatchedToLine@50003 : Decimal;TotalMatchedQty@50004 : Decimal;PrevMatchedQty@50005 : Decimal;VAR Handled@50006 : Boolean);
+    BEGIN
+      IF MatchedToQuantity = 0 THEN
+        EXIT;
+      IF NOT IsDocumentOrderConfirmationByDoc(Document) THEN
+        EXIT;
+
+      Handled := TRUE;
+
+      SelectLineNoForManualOrderMatch(Document,PurchLine);
+    END;
+
+    [EventSubscriber(Codeunit,6085709,OnUpdateMatchedQuanitityAfterAutoCalcMatchedQuantity,"",Skip)]
+    LOCAL PROCEDURE MatchFullQtyPurchDocMgtOnUpdateMatchedQuanitityAfterAutoCalcMatchedQuantity@50013(VAR Document@50000 : Record 6085590;PurchLine@50001 : Record 39;VAR MatchedQuantity@50002 : Decimal;MatchedToQuantity@50003 : Decimal;QtyAvailableOnMatchedToLine@50004 : Decimal;TotalMatchedQty@50005 : Decimal;PrevMatchedQty@50006 : Decimal);
+    BEGIN
+      IF NOT IsDocumentOrderConfirmationByDoc(Document) THEN
+        EXIT;
+
+      MatchedQuantity := MatchedQuantity - QtyAvailableOnMatchedToLine + MatchedToQuantity;
+    END;
+
+    [EventSubscriber(Codeunit,6085709,OnBeforeShowToleranceWarnings,"",Skip)]
+    LOCAL PROCEDURE SupressToleranceMessagesForOrderConfirmationPurchDocMgtOnBeforeShowToleranceWarnings@50001(VAR Document@50000 : Record 6085590;Template@50001 : Record 6085579;VAR ShowTolerenceMsg@50002 : Boolean;VAR ShowRequireReceiveMsg@50003 : Boolean;VAR ShowPOFullyReceivedMsg@50004 : Boolean;VAR ShowNoReceiptExistMsg@50005 : Boolean;VAR ShowReturnShptExistMsg@50006 : Boolean;VAR ShowPOFullyReceivedAndInvoiMsg@50007 : Boolean);
+    BEGIN
+      IF NOT IsDocumentOrderConfirmation(Document."No.") THEN
+        EXIT;
+
+      ShowTolerenceMsg := FALSE;
+      ShowRequireReceiveMsg := FALSE;
+      ShowPOFullyReceivedMsg := FALSE;
+      ShowNoReceiptExistMsg := FALSE;
+      ShowReturnShptExistMsg := FALSE;
+      ShowPOFullyReceivedAndInvoiMsg := FALSE;
+    END;
+
+    [EventSubscriber(Codeunit,6085709,OnCalculateMatchedQtyOnAfterSetFilter,"",Skip)]
+    LOCAL PROCEDURE AddDocumentTypeFilterPurchDocManagementOnCalculateMatchedQtyOnAfterSetFilter@50022(DCDocumentNo@50000 : Code[20];MatchedToDocType@50001 : 'Receipt,Return Shipment,Order,Return Order';MatchedToDocNo@50002 : Code[20];MatchedToLineNo@50003 : Integer;ForDCDocOnly@50004 : Boolean;VAR PurchDocMatch@50005 : Record 6085700);
+    BEGIN
+      IF DCDocumentNo <> '' THEN BEGIN
+        IF IsDocumentOrderConfirmation(DCDocumentNo) THEN BEGIN
+          PurchDocMatch.SETRANGE("Document Type",PurchDocMatch."Document Type"::"Order Confirmation");
+        END ELSE BEGIN
+          PurchDocMatch.SETRANGE("Document Type",PurchDocMatch."Document Type"::Default);
+        END;
+        EXIT;
+      END;
+
+      IF IsAutoMatchForOrderConfirmation THEN BEGIN
+        PurchDocMatch.SETRANGE("Document Type",PurchDocMatch."Document Type"::"Order Confirmation");
+      END ELSE BEGIN
+        PurchDocMatch.SETRANGE("Document Type",PurchDocMatch."Document Type"::Default);
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,6085705,OnBeforeValidateAmtAccounts,"",Skip)]
+    LOCAL PROCEDURE SupressAmtAccountValidationPurchDocValidationOnBeforeValidateAmtAccounts@50016(VAR Document@50000 : Record 6085590;Template@50001 : Record 6085579;VAR IsValid@50002 : Boolean;VAR IsHandled@50003 : Boolean);
+    BEGIN
+      IF NOT IsDocumentOrderConfirmationByDoc(Document) THEN
+        EXIT;
+
+      IsValid := TRUE;
+      IsHandled := TRUE;
+    END;
+
+    [EventSubscriber(Codeunit,6085709,OnAfterAutoMatch,"",Skip)]
+    LOCAL PROCEDURE UpdateSingleInstanceVariablesPurchDocManagementOnAfterAutoMatch@50019(VAR Document@50000 : Record 6085590);
+    BEGIN
+      IsAutoMatchForOrderConfirmation := FALSE;
+    END;
+
+    [EventSubscriber(Codeunit,6085709,OnCheckMatchedToQtyAfterSetFilterPurchDocMatch,"",Skip)]
+    LOCAL PROCEDURE ExcludeOrderConfirmationMatchPurchDocManagementOnCheckMatchedToQtyAfterSetFilterPurchDocMatch@50020(PurchaseLine@50000 : Record 39;OnTrigger@50001 : 'OnDelete,OnValidateQty';VAR PurchDocMatch@50002 : Record 6085700);
+    BEGIN
+      PurchDocMatch.SETRANGE("Document Type",PurchDocMatch."Document Type"::Default);
+    END;
+
+    LOCAL PROCEDURE ___HelperFunctions___@50003();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE IsDocumentOrderConfirmation@50002(DocNoPar@50000 : Code[20]) : Boolean;
+    VAR
+      DocumentLoc@50002 : Record 6085590;
+      DCDocumentCategoryLoc@50001 : Record 6085575;
+    BEGIN
+      IF DocNoPar = LastDocNo THEN
+        EXIT(LastDocIsOrderConfirmation);
+      IF NOT DocumentLoc.GET(DocNoPar) THEN
+        EXIT(FALSE);
+      EXIT(IsDocumentOrderConfirmationByDoc(DocumentLoc));
+    END;
+
+    LOCAL PROCEDURE IsDocumentOrderConfirmationByDoc@50009(DocumentPar@50002 : Record 6085590) : Boolean;
+    VAR
+      DCDocumentCategoryLoc@50001 : Record 6085575;
+    BEGIN
+      IF DocumentPar."No." = LastDocNo THEN
+        EXIT(LastDocIsOrderConfirmation);
+      IF NOT DCDocumentCategoryLoc.GET(DocumentPar."Document Category Code") THEN
+        EXIT(FALSE);
+
+      LastDocNo := DocumentPar."No.";
+      LastDocIsOrderConfirmation := DCDocumentCategoryLoc."Document Type" = DCDocumentCategoryLoc."Document Type"::"Order Confirmation";
+      EXIT(LastDocIsOrderConfirmation);
+    END;
+
+    LOCAL PROCEDURE ClearManualMatchVariables@50017();
+    BEGIN
+      CLEAR(PurchLineForManuallMatch);
+      CLEAR(ManualPurchDocMatchLineNo);
+    END;
+
+    LOCAL PROCEDURE SelectLineNoForManualOrderMatch@50018(VAR Document@50006 : Record 6085590;PurchLine@50005 : Record 39);
+    VAR
+      TempDocumentLineLoc@50000 : TEMPORARY Record 6085596;
+      PurchDocMatchLoc@50003 : Record 6085700;
+      SelectDocCaptLineLoc@50002 : Page 50073;
+      MatchingLineNoLoc@50001 : Integer;
+    BEGIN
+      ClearManualMatchVariables;
+
+      // Is already matched?
+      PurchDocMatchLoc.SETRANGE("Purch. Doc. Type",PurchDocMatchLoc."Purch. Doc. Type"::Order);
+      PurchDocMatchLoc.SETRANGE("Purch. Doc. No.",PurchLine."Document No.");
+      PurchDocMatchLoc.SETRANGE("Purch. Line No.",PurchLine."Line No.");
+      PurchDocMatchLoc.SETRANGE("Document Type",PurchDocMatchLoc."Document Type"::"Order Confirmation");
+      PurchDocMatchLoc.SETRANGE("Document No.",Document."No.");
+      IF PurchDocMatchLoc.FINDFIRST THEN BEGIN
+        PurchLineForManuallMatch := PurchLine;
+        ManualPurchDocMatchLineNo := PurchDocMatchLoc."Document Line No.";
+        EXIT;
+      END;
+
+      // Build Document Lines to find the best fitting one
+      Document.BuildTempLinesTable(TempDocumentLineLoc);
+      IF NOT TempDocumentLineLoc.FINDSET(TRUE,FALSE) THEN
+        EXIT;
+      REPEAT
+        TempDocumentLineLoc.UpdateTranslInfo;
+        TempDocumentLineLoc.MODIFY(FALSE);
+      UNTIL TempDocumentLineLoc.NEXT = 0;
+
+      // Try to automatically identify the correct document line
+      PurchLineForManuallMatch := PurchLine;
+
+      // Only one line exists
+      IF TempDocumentLineLoc.COUNT = 1 THEN BEGIN
+        TempDocumentLineLoc.FINDFIRST;
+        ManualPurchDocMatchLineNo := TempDocumentLineLoc."Line No.";
+        EXIT;
+      END;
+
+      // Only one line with matching item exists
+      TempDocumentLineLoc.SETRANGE("Translate to Type",PurchLine.Type);
+      TempDocumentLineLoc.SETRANGE("Translate to No.",PurchLine."No.");
+      IF TempDocumentLineLoc.COUNT = 1 THEN BEGIN
+        TempDocumentLineLoc.FINDFIRST;
+        ManualPurchDocMatchLineNo := TempDocumentLineLoc."Line No.";
+        EXIT;
+      END;
+
+      // Only one line with matching item and no matches yet exist
+      IF FindSingleTempDocLineWithoutMatch(Document."No.",TempDocumentLineLoc,MatchingLineNoLoc) THEN BEGIN
+        ManualPurchDocMatchLineNo := MatchingLineNoLoc;
+        EXIT;
+      END;
+
+      // Only one line with no matches yet exist
+      TempDocumentLineLoc.SETRANGE("Translate to Type");
+      TempDocumentLineLoc.SETRANGE("Translate to No.");
+      IF FindSingleTempDocLineWithoutMatch(Document."No.",TempDocumentLineLoc,MatchingLineNoLoc) THEN BEGIN
+        ManualPurchDocMatchLineNo := MatchingLineNoLoc;
+        EXIT;
+      END;
+
+      // Manually select line by user
+      SelectDocCaptLineLoc.SetVariables(PurchLine,Document);
+      SelectDocCaptLineLoc.LOOKUPMODE(TRUE);
+      IF SelectDocCaptLineLoc.RUNMODAL <> ACTION::LookupOK THEN
+        ERROR('');
+
+      ManualPurchDocMatchLineNo := SelectDocCaptLineLoc.GetSelectedLineNo;
+    END;
+
+    LOCAL PROCEDURE FindSingleTempDocLineWithoutMatch@50014(DocumentNoPar@50003 : Code[20];VAR TempDocumentLineVar@50002 : TEMPORARY Record 6085596;VAR DocLineNoVar@50004 : Integer) : Boolean;
+    VAR
+      PurchDocMatchLoc@50000 : Record 6085700;
+    BEGIN
+      PurchDocMatchLoc.SETRANGE("Document No.",DocumentNoPar);
+      DocLineNoVar := 0;
+
+      IF NOT TempDocumentLineVar.FINDSET(FALSE,FALSE) THEN
+        EXIT(FALSE);
+
+      REPEAT
+        PurchDocMatchLoc.SETRANGE("Document Line No.",TempDocumentLineVar."Line No.");
+        IF PurchDocMatchLoc.ISEMPTY THEN BEGIN
+          IF DocLineNoVar <> 0 THEN // Already found another line
+            EXIT(FALSE);
+
+          DocLineNoVar := TempDocumentLineVar."Line No.";
+        END;
+      UNTIL TempDocumentLineVar.NEXT = 0;
+
+      EXIT(DocLineNoVar <> 0);
+    END;
+
+    PROCEDURE GetOrderNoFilter@50015(VAR DocumentVar@50000 : Record 6085590;VAR IsValidVar@50007 : Boolean;AddErrorAsCommentPar@50008 : Boolean) Result : Text;
+    VAR
+      PurchDocMatchLoc@50003 : Record 6085700;
+      DocumentCommentLoc@50004 : Record 6085594;
+      TemplateFieldLoc@50006 : Record 6085580;
+      PurchDocMgtLoc@50002 : Codeunit 6085709;
+      NoOrderCouldBeenFoundErrLoc@50005 : TextConst 'DEU=Es konnte weder eine Bestellnummer von der AB eingelesen werden noch konnte eine passende Bestellnummer durch einen Bestellabgleich identifiziert werden.;ENU=Neither could a Order No. be captured from the OC nor could a fitting Order No. be identified through Order Match.';
+    BEGIN
+      // By order match
+      PurchDocMatchLoc.SETRANGE("Document No.",DocumentVar."No.");
+      IF PurchDocMatchLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          IF STRPOS(Result,PurchDocMatchLoc."Purch. Doc. No.") = 0 THEN BEGIN
+            IF Result <> '' THEN
+              Result += '|';
+            Result += PurchDocMatchLoc."Purch. Doc. No.";
+          END;
+        UNTIL PurchDocMatchLoc.NEXT = 0;
+
+        EXIT(Result);
+      END;
+
+      // By captured value
+      Result := PurchDocMgtLoc.GetOurDocumentNo(DocumentVar);
+      IF Result <> '' THEN
+        EXIT(CONVERTSTR(Result,',','|'));
+
+      // Throw Error
+      IF AddErrorAsCommentPar THEN BEGIN
+        DocumentCommentLoc.Add(DocumentVar,TemplateFieldLoc,0,DocumentCommentLoc.Area::Validation,DocumentCommentLoc."Comment Type"::Error,NoOrderCouldBeenFoundErrLoc);
+        IsValidVar := FALSE;
+        EXIT('');
+      END ELSE BEGIN
+        ERROR(NoOrderCouldBeenFoundErrLoc);
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2022-02-16  PSC   HOER46-5    Object created
+
+      HINT: Codeunit is SingleInstanceStorage!
+    }
+    END.
+  }
+}
+

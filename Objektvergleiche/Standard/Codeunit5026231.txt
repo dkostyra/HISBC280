@@ -1,0 +1,94 @@
+OBJECT Codeunit 5026231 HR Cockpit / Agiles Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.06.19;
+    Time=12:00:00;
+    Version List=PSA13.00.10;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      GeneralFunctionsPSA@5025850 : Codeunit 5025948;
+
+    [EventSubscriber(Table,5025891,OnUpsertData)]
+    LOCAL PROCEDURE UpdateAwfEmployeeOnUpdateData@5025850(VAR HRCockpitVar@5025850 : Record 5025891;EmployeePar@5025851 : Record 5200);
+    BEGIN
+      UpsertAwfEmployee(HRCockpitVar);
+    END;
+
+    LOCAL PROCEDURE UpsertAwfEmployee@5025911(VAR HRCockpitVar@5025852 : Record 5025891);
+    VAR
+      HumanResourcesSetupLoc@5025853 : Record 5218;
+      AWFEmployeeLoc@5025850 : Record 5128075;
+      NewRecordLoc@5025851 : Boolean;
+    BEGIN
+      HumanResourcesSetupLoc.GET;
+      IF NOT HumanResourcesSetupLoc."Maintain Workflow Employee" OR
+         NOT GeneralFunctionsPSA.AgilesWorkflowIsLicensed
+      THEN BEGIN
+        EXIT;
+      END;
+
+      WITH HRCockpitVar DO BEGIN
+        IF "User ID" <> '' THEN BEGIN
+          NewRecordLoc := FALSE;
+          IF NOT AWFEmployeeLoc.GET("Salesperson Code") THEN BEGIN
+            NewRecordLoc := TRUE;
+            AWFEmployeeLoc.INIT;
+            AWFEmployeeLoc.Code := "Salesperson Code";
+            AWFEmployeeLoc."Created By" := USERID;
+            AWFEmployeeLoc."Created On" := TODAY;
+            AWFEmployeeLoc."Created At" := TIME;
+            AWFEmployeeLoc.INSERT(FALSE);
+          END;
+          AWFEmployeeLoc.Name := "First Name" + ' ' + "Last Name";
+          AWFEmployeeLoc."Salesperson/Purchaser Code" := "Salesperson Code";
+          AWFEmployeeLoc."Employee No." := "Employee No.";
+          AWFEmployeeLoc."Resource No." := "Resource No.";
+          AWFEmployeeLoc."E-Mail" := "E-Mail Business";
+          AWFEmployeeLoc."User ID" := "User ID";
+          AWFEmployeeLoc."E-mail about Team To-do Chgs." := AWFEmployeeLoc."E-Mail" <> '';
+          IF NOT NewRecordLoc THEN BEGIN
+            AWFEmployeeLoc."Changed By" := USERID;
+            AWFEmployeeLoc."Changed On" := TODAY;
+            AWFEmployeeLoc."Changed At" := TIME;
+          END;
+          OnUpsertAwfEmployee(HRCockpitVar,AWFEmployeeLoc);
+          AWFEmployeeLoc.MODIFY(FALSE);
+        END;
+      END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpsertAwfEmployee@5025928(VAR HRCockpitVar@5025852 : Record 5025891;VAR aWFEmployeeVar@5025853 : Record 5128075);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      HR Cockpit (Agiles)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2018-10-29  stw  1851         created (Make Comparison PSA onPrem / PSA 365 easier.)
+      001 2019-03-22  dm   2203         Function moved to PSA object
+    }
+    END.
+  }
+}
+

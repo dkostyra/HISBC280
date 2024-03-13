@@ -1,0 +1,44 @@
+OBJECT Table 5048966 UPG Incoming Document
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.06.21;
+    Time=01:00:00;
+    Version List=ZPEUPG14.00.00;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 5048750;;Is ZUGFeRD Document ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ZUGFeRD Dokument;
+                                                              ENU=ZUGFeRD Document] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      --------------------------------------------------------------
+      000 2019-05-25  tme 0590  created for Upgrade BC14
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,2072 @@
+OBJECT Page 5056776 SetupCockpit/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.02.18;
+    Time=21:42:00;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Einrichtung Cockpit;
+               ENU=Setup Cockpit];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5056429;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056776');
+
+                 Rec.RESET;
+                 Rec.SETRANGE(Rec."No.",'1');
+                 IF NOT Rec.FIND('-') THEN BEGIN
+                   Rec.INIT;
+                   Rec."No." := '1';
+                   Rec.INSERT;
+                 END;
+               END;
+
+    OnModifyRecord=BEGIN
+                     FILTERGROUP(4);
+                     RESET;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000108;  ;ActionContainer;
+                      Name=<Action1113500000>;
+                      CaptionML=DEU=<Action1113500000>;
+                      ActionContainerType=ActionItems }
+      { 1000000107;1 ;ActionGroup;
+                      Name=<Action1113500001>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      ActionContainerType=NewDocumentItems }
+      { 1000000106;2 ;Action    ;
+                      Name=<Action4511113500182>;
+                      CaptionML=[DEU=Alle Cockpit-Steuerungen Åbernehmen;
+                                 ENU=Assign all Cockpit-Controls];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LiLineNo@1000000000 : Integer;
+                               BEGIN
+                                 IF NOT CONFIRM(TgText001,FALSE) THEN BEGIN
+                                   EXIT;
+                                 END;
+
+                                 GrCockControl.RESET;
+                                 IF GrCockControl.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     GrSetupCockLine.RESET;
+                                     GrSetupCockLine.SETRANGE(GrSetupCockLine."Setup No.",Rec."No.");
+                                     GrSetupCockLine.SETRANGE(GrSetupCockLine.CockpitControlNo,GrCockControl."No.");
+                                     IF NOT GrSetupCockLine.FIND('-') THEN BEGIN
+                                       LiLineNo := 1;
+                                       GrSetupCockLine.RESET;
+                                       GrSetupCockLine.SETRANGE(GrSetupCockLine."Setup No.",Rec."No.");
+                                       IF GrSetupCockLine.FIND('+') THEN BEGIN
+                                         LiLineNo := GrSetupCockLine."Line No." + 1;
+                                       END;
+                                       GrSetupCockLine.INIT;
+                                       GrSetupCockLine."Setup No." := Rec."No.";
+                                       GrSetupCockLine."Line No." := LiLineNo;
+                                       GrSetupCockLine.INSERT(TRUE);
+                                       GrSetupCockLine.CockpitControlNo := GrCockControl."No.";
+                                       GrSetupCockLine.MODIFY(TRUE);
+                                     END;
+                                   UNTIL GrCockControl.NEXT = 0;
+                                 END;
+                               END;
+                                }
+      { 1000000219;2 ;Action    ;
+                      Name=<Action6851>;
+                      CaptionML=[DEU=Nach.-Eingang aktiv;
+                                 ENU=Msg.-In-Box active];
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.INSenderEmployeeNo := TRUE;
+                                 Rec.INSenderEmployeeName := TRUE;
+                                 Rec.INSenderCreatedDate := TRUE;
+                                 Rec.INSenderCreatedTime := TRUE;
+                                 Rec.INSenderMessage := TRUE;
+                                 Rec.INSenderPriority := TRUE;
+                                 Rec.INSenderToFinishToDate := TRUE;
+                                 Rec.INSenderToFinishToTime := TRUE;
+                                 Rec.INRecipientProcessingType := TRUE;
+                                 Rec.INRecipientRead := TRUE;
+                                 Rec.INRecipientInProcessing := TRUE;
+                                 Rec.INRecipientComment := TRUE;
+                                 Rec.INRecipientFinished := TRUE;
+                                 Rec.INRecipientDeleted := TRUE;
+                                 Rec.INRecipientDeletedShown := TRUE;
+                                 Rec.INRecipientAutoCreateMessage := TRUE;
+                                 Rec.INProcessingEmployeeNo := TRUE;
+                                 Rec.INProcessingEmployeeName := TRUE;
+                               END;
+                                }
+      { 1000000218;2 ;Action    ;
+                      Name=<Action6852>;
+                      CaptionML=[DEU=Nach.-Eingang deaktiv;
+                                 ENU=Msg.-In-Box inactive];
+                      Promoted=Yes;
+                      Image=Reject;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.INSenderEmployeeNo := FALSE;
+                                 Rec.INSenderEmployeeName := FALSE;
+                                 Rec.INSenderCreatedDate := FALSE;
+                                 Rec.INSenderCreatedTime := FALSE;
+                                 Rec.INSenderMessage := FALSE;
+                                 Rec.INSenderPriority := FALSE;
+                                 Rec.INSenderToFinishToDate := FALSE;
+                                 Rec.INSenderToFinishToTime := FALSE;
+                                 Rec.INRecipientProcessingType := FALSE;
+                                 Rec.INRecipientRead := FALSE;
+                                 Rec.INRecipientInProcessing := FALSE;
+                                 Rec.INRecipientComment := FALSE;
+                                 Rec.INRecipientFinished := FALSE;
+                                 Rec.INRecipientDeleted := FALSE;
+                                 Rec.INRecipientDeletedShown := FALSE;
+                                 Rec.INRecipientAutoCreateMessage := FALSE;
+                                 Rec.INProcessingEmployeeNo := FALSE;
+                                 Rec.INProcessingEmployeeName := FALSE;
+                               END;
+                                }
+      { 1000000217;2 ;Action    ;
+                      Name=<Action6853>;
+                      CaptionML=[DEU=Nach.-Ausgang aktiv;
+                                 ENU=Msg.-Outgoing active];
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.OUTRecipientEmployeeNo := TRUE;
+                                 Rec.OUTSenderProcessingType := TRUE;
+                                 Rec.OUTSenderCreatedDate := TRUE;
+                                 Rec.OUTSenderCreatedTime := TRUE;
+                                 Rec.OUTSenderMessage := TRUE;
+                                 Rec.OUTSenderPriority := TRUE;
+                                 Rec.OUTSenderToFinishToDate := TRUE;
+                                 Rec.OUTSenderToFinishToTime := TRUE;
+                                 Rec.OUTRecipientEmployeeName := TRUE;
+                                 Rec.OUTRecipientRead := TRUE;
+                                 Rec.OUTRecipientInProcessing := TRUE;
+                                 Rec.OUTRecipientComment := TRUE;
+                                 Rec.OUTRecipientFinished := TRUE;
+                                 Rec.OUTRecipientDeleted := TRUE;
+                                 Rec.OUTRecipientDeletedShown := TRUE;
+                               END;
+                                }
+      { 1000000216;2 ;Action    ;
+                      Name=<Action6854>;
+                      CaptionML=[DEU=Nach.-Ausgang deaktiv;
+                                 ENU=Msg.-Outgoing inactive];
+                      Promoted=Yes;
+                      Image=Reject;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.OUTRecipientEmployeeNo := FALSE;
+                                 Rec.OUTSenderProcessingType := FALSE;
+                                 Rec.OUTSenderCreatedDate := FALSE;
+                                 Rec.OUTSenderCreatedTime := FALSE;
+                                 Rec.OUTSenderMessage := FALSE;
+                                 Rec.OUTSenderPriority := FALSE;
+                                 Rec.OUTSenderToFinishToDate := FALSE;
+                                 Rec.OUTSenderToFinishToTime := FALSE;
+                                 Rec.OUTRecipientEmployeeName := FALSE;
+                                 Rec.OUTRecipientRead := FALSE;
+                                 Rec.OUTRecipientInProcessing := FALSE;
+                                 Rec.OUTRecipientComment := FALSE;
+                                 Rec.OUTRecipientFinished := FALSE;
+                                 Rec.OUTRecipientDeleted := FALSE;
+                                 Rec.OUTRecipientDeletedShown := FALSE;
+                               END;
+                                }
+      { 1000000215;2 ;Action    ;
+                      Name=<Action6855>;
+                      CaptionML=[DEU=Kennzahlen aktiv;
+                                 ENU=Key Data active];
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.FilterEmplStatusActive := TRUE;
+                                 Rec.NumEmplTotalFiltEmpl := TRUE;
+                                 Rec.NumEmplTotalFiltSub := TRUE;
+                                 Rec.NumEmplTotalFiltLeased := TRUE;
+                                 Rec.NumEmplTotalFiltAppl := TRUE;
+                                 Rec.NumEmplTotalFiltService := TRUE;
+                                 Rec.NumEmplTotalFiltTrainee := TRUE;
+                                 Rec.NumEmplTotalFiltAppr := TRUE;
+                                 Rec.NumEmplTotal := TRUE;
+                                 Rec.NumEmplEmpl := TRUE;
+                                 Rec.NumEmplSub := TRUE;
+                                 Rec.NumEmplLeased := TRUE;
+                                 Rec.NumEmplAppl := TRUE;
+                                 Rec.NumEmplService := TRUE;
+                                 Rec.NumEmplTrainee := TRUE;
+                                 Rec.NumEmplAppr := TRUE;
+                                 Rec.NumEmplHrsWeek := TRUE;
+                                 Rec.RelFemaleMale := TRUE;
+                                 Rec.AverageAge := TRUE;
+                                 Rec.AverageSeniority := TRUE;
+                                 Rec.RelSalariedCommercial := TRUE;
+                                 Rec.EducationRate := TRUE;
+                                 Rec.EngagementRate := TRUE;
+                                 Rec.AverageApplProcTime := TRUE;
+                                 Rec.JobsUnfilled := TRUE;
+                                 Rec.ContractsLimited := TRUE;
+                                 Rec.ContractsUnlimited := TRUE;
+                               END;
+                                }
+      { 1000000214;2 ;Action    ;
+                      Name=<Action6856>;
+                      CaptionML=[DEU=Kennzahlen deaktiv;
+                                 ENU=Key Data inactive];
+                      Promoted=Yes;
+                      Image=Reject;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.FilterEmplStatusActive := FALSE;
+                                 Rec.NumEmplTotalFiltEmpl := FALSE;
+                                 Rec.NumEmplTotalFiltSub := FALSE;
+                                 Rec.NumEmplTotalFiltLeased := FALSE;
+                                 Rec.NumEmplTotalFiltAppl := FALSE;
+                                 Rec.NumEmplTotalFiltService := FALSE;
+                                 Rec.NumEmplTotalFiltTrainee := FALSE;
+                                 Rec.NumEmplTotalFiltAppr := FALSE;
+                                 Rec.NumEmplTotal := FALSE;
+                                 Rec.NumEmplEmpl := FALSE;
+                                 Rec.NumEmplSub := FALSE;
+                                 Rec.NumEmplLeased := FALSE;
+                                 Rec.NumEmplAppl := FALSE;
+                                 Rec.NumEmplService := FALSE;
+                                 Rec.NumEmplTrainee := FALSE;
+                                 Rec.NumEmplAppr := FALSE;
+                                 Rec.NumEmplHrsWeek := FALSE;
+                                 Rec.RelFemaleMale := FALSE;
+                                 Rec.AverageAge := FALSE;
+                                 Rec.AverageSeniority := FALSE;
+                                 Rec.RelSalariedCommercial := FALSE;
+                                 Rec.EducationRate := FALSE;
+                                 Rec.EngagementRate := FALSE;
+                                 Rec.AverageApplProcTime := FALSE;
+                                 Rec.JobsUnfilled := FALSE;
+                                 Rec.ContractsLimited := FALSE;
+                                 Rec.ContractsUnlimited := FALSE;
+                               END;
+                                }
+      { 1000000213;2 ;Action    ;
+                      Name=<Action6857>;
+                      CaptionML=[DEU=Erinner. Personal aktiv;
+                                 ENU=Reminder Empl. active];
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.REProcessingEmployeeNo := TRUE;
+                                 Rec.REProcessingEmployeeName := TRUE;
+                                 Rec.REEmployeeDateType := TRUE;
+                                 Rec.REEmployeeDatePriority := TRUE;
+                                 Rec.REEmployeeDateCheck := TRUE;
+                                 Rec.REEmployeeDateYears := TRUE;
+                                 Rec.REEmployeeDateComment := TRUE;
+                                 Rec.RERecipient1EmployeeNo := TRUE;
+                                 Rec.RERecipient1EmployeeName := TRUE;
+                                 Rec.RERecipient2EmployeeNo := TRUE;
+                                 Rec.RERecipient2EmployeeName := TRUE;
+                                 Rec.RERecipientAutoCreateMessage := TRUE;
+                                 Rec.RECockpitToDoNo := TRUE;
+                                 Rec.REShowToday := TRUE;
+                                 Rec.REShowPastInterval3 := TRUE;
+                                 Rec.REShowPastInterval2 := TRUE;
+                                 Rec.REShowPastInterval1 := TRUE;
+                                 Rec.REShowFutureInterval1 := TRUE;
+                                 Rec.REShowFutureInterval2 := TRUE;
+                                 Rec.REShowFutureInterval3 := TRUE;
+                                 Rec.REGeneralDeleted := TRUE;
+                                 Rec.REUserOnlyDeleted := TRUE;
+                               END;
+                                }
+      { 1000000212;2 ;Action    ;
+                      Name=<Action6858>;
+                      CaptionML=[DEU=Erinner. Personal deaktiv;
+                                 ENU=Reminder Empl. inactive];
+                      Promoted=Yes;
+                      Image=Reject;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.REProcessingEmployeeNo := FALSE;
+                                 Rec.REProcessingEmployeeName := FALSE;
+                                 Rec.REEmployeeDateType := FALSE;
+                                 Rec.REEmployeeDatePriority := FALSE;
+                                 Rec.REEmployeeDateCheck := FALSE;
+                                 Rec.REEmployeeDateYears := FALSE;
+                                 Rec.REEmployeeDateComment := FALSE;
+                                 Rec.RERecipient1EmployeeNo := FALSE;
+                                 Rec.RERecipient1EmployeeName := FALSE;
+                                 Rec.RERecipient2EmployeeNo := FALSE;
+                                 Rec.RERecipient2EmployeeName := FALSE;
+                                 Rec.RERecipientAutoCreateMessage := FALSE;
+                                 Rec.RECockpitToDoNo := FALSE;
+                                 Rec.REShowToday := FALSE;
+                                 Rec.REShowPastInterval3 := FALSE;
+                                 Rec.REShowPastInterval2 := FALSE;
+                                 Rec.REShowPastInterval1 := FALSE;
+                                 Rec.REShowFutureInterval1 := FALSE;
+                                 Rec.REShowFutureInterval2 := FALSE;
+                                 Rec.REShowFutureInterval3 := FALSE;
+                                 Rec.REGeneralDeleted := FALSE;
+                                 Rec.REUserOnlyDeleted := FALSE;
+                               END;
+                                }
+      { 1000000211;2 ;Action    ;
+                      Name=<Action6859>;
+                      CaptionML=[DEU=Erinner. Eigen. aktiv;
+                                 ENU=Reminder Prop. active];
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.RPRecipient1EmployeeNo := TRUE;
+                                 Rec.RPRecipient1EmployeeName := TRUE;
+                                 Rec.RPRecipient2EmployeeNo := TRUE;
+                                 Rec.RPRecipient2EmployeeName := TRUE;
+                                 Rec.RPRecipientAutoCreateMessage := TRUE;
+                                 Rec.RPPropertyType := TRUE;
+                                 Rec.RPPropertySubType := TRUE;
+                                 Rec.RPPropertyPriority := TRUE;
+                                 Rec.RPPropertyNo := TRUE;
+                                 Rec.RPPropertyLineNo := TRUE;
+                                 Rec.RPPropertyDescr := TRUE;
+                                 Rec.RPPropertyDateCheck := TRUE;
+                                 Rec.RPPropertyComment := TRUE;
+                                 Rec.RPCockpitToDoNo := TRUE;
+                                 Rec.RPShowToday := TRUE;
+                                 Rec.RPShowPastInterval3 := TRUE;
+                                 Rec.RPShowPastInterval2 := TRUE;
+                                 Rec.RPShowPastInterval1 := TRUE;
+                                 Rec.RPShowFutureInterval1 := TRUE;
+                                 Rec.RPShowFutureInterval2 := TRUE;
+                                 Rec.RPShowFutureInterval3 := TRUE;
+                                 Rec.RPGeneralDeleted := TRUE;
+                                 Rec.RPUserOnlyDeleted := TRUE;
+                               END;
+                                }
+      { 1000000210;2 ;Action    ;
+                      Name=<Action6860>;
+                      CaptionML=[DEU=Erinner. Eigen. deaktiv;
+                                 ENU=Reminder Prop. inactive];
+                      Promoted=Yes;
+                      Image=Reject;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.RPRecipient1EmployeeNo := FALSE;
+                                 Rec.RPRecipient1EmployeeName := FALSE;
+                                 Rec.RPRecipient2EmployeeNo := FALSE;
+                                 Rec.RPRecipient2EmployeeName := FALSE;
+                                 Rec.RPRecipientAutoCreateMessage := FALSE;
+                                 Rec.RPPropertyType := FALSE;
+                                 Rec.RPPropertySubType := FALSE;
+                                 Rec.RPPropertyPriority := FALSE;
+                                 Rec.RPPropertyNo := FALSE;
+                                 Rec.RPPropertyLineNo := FALSE;
+                                 Rec.RPPropertyDescr := FALSE;
+                                 Rec.RPPropertyDateCheck := FALSE;
+                                 Rec.RPPropertyComment := FALSE;
+                                 Rec.RPCockpitToDoNo := FALSE;
+                                 Rec.RPShowToday := FALSE;
+                                 Rec.RPShowPastInterval3 := FALSE;
+                                 Rec.RPShowPastInterval2 := FALSE;
+                                 Rec.RPShowPastInterval1 := FALSE;
+                                 Rec.RPShowFutureInterval1 := FALSE;
+                                 Rec.RPShowFutureInterval2 := FALSE;
+                                 Rec.RPShowFutureInterval3 := FALSE;
+                                 Rec.RPGeneralDeleted := FALSE;
+                                 Rec.RPUserOnlyDeleted := FALSE;
+                               END;
+                                }
+      { 1000000209;2 ;Action    ;
+                      Name=<Action6861>;
+                      CaptionML=[DEU=Erinner. Pers./Eigen. aktiv;
+                                 ENU=Reminder Empl./Prop. active];
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.REPProcessingEmployeeNo := TRUE;
+                                 Rec.REPProcessingEmployeeName := TRUE;
+                                 Rec.REPRecipient1EmployeeNo := TRUE;
+                                 Rec.REPRecipient1EmployeeName := TRUE;
+                                 Rec.REPRecipient2EmployeeNo := TRUE;
+                                 Rec.REPRecipient2EmployeeName := TRUE;
+                                 Rec.REPRecipientAutoCreateMessage := TRUE;
+                                 Rec.REPPropertyType := TRUE;
+                                 Rec.REPPropertySubType := TRUE;
+                                 Rec.REPPropertyPriority := TRUE;
+                                 Rec.REPPropertyNo := TRUE;
+                                 Rec.REPPropertyLineNo := TRUE;
+                                 Rec.REPPropertyDescr := TRUE;
+                                 Rec.REPPropertyDateCheck := TRUE;
+                                 Rec.REPPropertyComment := TRUE;
+                                 Rec.REPCockpitToDoNo := TRUE;
+                                 Rec.REPShowToday := TRUE;
+                                 Rec.REPShowPastInterval3 := TRUE;
+                                 Rec.REPShowPastInterval2 := TRUE;
+                                 Rec.REPShowPastInterval1 := TRUE;
+                                 Rec.REPShowFutureInterval1 := TRUE;
+                                 Rec.REPShowFutureInterval2 := TRUE;
+                                 Rec.REPShowFutureInterval3 := TRUE;
+                                 Rec.REPGeneralDeleted := TRUE;
+                                 Rec.REPUserOnlyDeleted := TRUE;
+                               END;
+                                }
+      { 1000000208;2 ;Action    ;
+                      Name=<Action6862>;
+                      CaptionML=[DEU=Erinner. Pers./Eigen. deaktiv;
+                                 ENU=Reminder Empl./Prop. inactive];
+                      Promoted=Yes;
+                      Image=Reject;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.REPProcessingEmployeeNo := FALSE;
+                                 Rec.REPProcessingEmployeeName := FALSE;
+                                 Rec.REPRecipient1EmployeeNo := FALSE;
+                                 Rec.REPRecipient1EmployeeName := FALSE;
+                                 Rec.REPRecipient2EmployeeNo := FALSE;
+                                 Rec.REPRecipient2EmployeeName := FALSE;
+                                 Rec.REPRecipientAutoCreateMessage := FALSE;
+                                 Rec.REPPropertyType := FALSE;
+                                 Rec.REPPropertySubType := FALSE;
+                                 Rec.REPPropertyPriority := FALSE;
+                                 Rec.REPPropertyNo := FALSE;
+                                 Rec.REPPropertyLineNo := FALSE;
+                                 Rec.REPPropertyDescr := FALSE;
+                                 Rec.REPPropertyDateCheck := FALSE;
+                                 Rec.REPPropertyComment := FALSE;
+                                 Rec.REPCockpitToDoNo := FALSE;
+                                 Rec.REPShowToday := FALSE;
+                                 Rec.REPShowPastInterval3 := FALSE;
+                                 Rec.REPShowPastInterval2 := FALSE;
+                                 Rec.REPShowPastInterval1 := FALSE;
+                                 Rec.REPShowFutureInterval1 := FALSE;
+                                 Rec.REPShowFutureInterval2 := FALSE;
+                                 Rec.REPShowFutureInterval3 := FALSE;
+                                 Rec.REPGeneralDeleted := FALSE;
+                                 Rec.REPUserOnlyDeleted := FALSE;
+                               END;
+                                }
+      { 1000000207;2 ;Action    ;
+                      Name=<Action6863>;
+                      CaptionML=[DEU=Bewerbungen aktiv;
+                                 ENU=Applications active];
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.ProcessingType := TRUE;
+                                 Rec.ApplicationEmployeeNo := TRUE;
+                                 Rec.ApplicationLineNo := TRUE;
+                                 Rec.ApplicationEmployeeName := TRUE;
+                                 Rec.ApplicationProcessNo := TRUE;
+                                 Rec.ApplicationProcessDescription := TRUE;
+                                 Rec.ApplicationDateCheck := TRUE;
+                                 Rec.DimensionCode := TRUE;
+                                 Rec.DimensionValue := TRUE;
+                                 Rec.DimensionValueDescription := TRUE;
+                                 Rec.Comment := TRUE;
+                                 Rec.Type := TRUE;
+                                 Rec.EntryDate := TRUE;
+                                 Rec.JobAdvertNo := TRUE;
+                                 Rec.JobAdvertLineNo := TRUE;
+                                 Rec.JobAdvertDescr := TRUE;
+                                 Rec.SpeculativeJobDescrNo := TRUE;
+                                 Rec.SpeculativeJobDescrLineNo := TRUE;
+                                 Rec.SpeculativeJobDescrDescr := TRUE;
+                                 Rec.AptitudeDegreeAssLevelNo := TRUE;
+                                 Rec.AptitudeDegreeAssLevelLineNo := TRUE;
+                                 Rec.AptitudeDegreeAssLevelDescr := TRUE;
+                                 Rec.OurInterestEngAssLevelNo := TRUE;
+                                 Rec.OurInterestEngAssLevelLineNo := TRUE;
+                                 Rec.OurInterestEngAssLevelDescr := TRUE;
+                                 Rec.CurrentProcessingStatus := TRUE;
+                                 Rec.CurrentProcessingStatusPerDate := TRUE;
+                                 Rec.WhereIsTheProcessEmplGrpNo := TRUE;
+                                 Rec.WhereIsTheProcessEmplGrpDescr := TRUE;
+                                 Rec.WhereIsTheProcessFromWhen := TRUE;
+                                 Rec.CurrentTendencyAssLevelNo := TRUE;
+                                 Rec.CurrentTendencyAssLevelLineNo := TRUE;
+                                 Rec.CurrentTendencyAssLevelDescr := TRUE;
+                                 Rec.DateReminder := TRUE;
+                                 Rec.FeedbackExpectedToDate := TRUE;
+                                 Rec.ShowToday := TRUE;
+                                 Rec.ShowPastInterval3 := TRUE;
+                                 Rec.ShowPastInterval2 := TRUE;
+                                 Rec.ShowPastInterval1 := TRUE;
+                                 Rec.ShowFutureInterval1 := TRUE;
+                                 Rec.ShowFutureInterval2 := TRUE;
+                                 Rec.ShowFutureInterval3 := TRUE;
+                               END;
+                                }
+      { 1000000206;2 ;Action    ;
+                      Name=<Action6864>;
+                      CaptionML=[DEU=Bewerbungen deaktiv;
+                                 ENU=Applications inactive];
+                      Promoted=Yes;
+                      Image=Reject;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.ProcessingType := FALSE;
+                                 Rec.ApplicationEmployeeNo := FALSE;
+                                 Rec.ApplicationLineNo := FALSE;
+                                 Rec.ApplicationEmployeeName := FALSE;
+                                 Rec.ApplicationProcessNo := FALSE;
+                                 Rec.ApplicationProcessDescription := FALSE;
+                                 Rec.ApplicationDateCheck := FALSE;
+                                 Rec.DimensionCode := FALSE;
+                                 Rec.DimensionValue := FALSE;
+                                 Rec.DimensionValueDescription := FALSE;
+                                 Rec.Comment := FALSE;
+                                 Rec.Type := FALSE;
+                                 Rec.EntryDate := FALSE;
+                                 Rec.JobAdvertNo := FALSE;
+                                 Rec.JobAdvertLineNo := FALSE;
+                                 Rec.JobAdvertDescr := FALSE;
+                                 Rec.SpeculativeJobDescrNo := FALSE;
+                                 Rec.SpeculativeJobDescrLineNo := FALSE;
+                                 Rec.SpeculativeJobDescrDescr := FALSE;
+                                 Rec.AptitudeDegreeAssLevelNo := FALSE;
+                                 Rec.AptitudeDegreeAssLevelLineNo := FALSE;
+                                 Rec.AptitudeDegreeAssLevelDescr := FALSE;
+                                 Rec.OurInterestEngAssLevelNo := FALSE;
+                                 Rec.OurInterestEngAssLevelLineNo := FALSE;
+                                 Rec.OurInterestEngAssLevelDescr := FALSE;
+                                 Rec.CurrentProcessingStatus := FALSE;
+                                 Rec.CurrentProcessingStatusPerDate := FALSE;
+                                 Rec.WhereIsTheProcessEmplGrpNo := FALSE;
+                                 Rec.WhereIsTheProcessEmplGrpDescr := FALSE;
+                                 Rec.WhereIsTheProcessFromWhen := FALSE;
+                                 Rec.CurrentTendencyAssLevelNo := FALSE;
+                                 Rec.CurrentTendencyAssLevelLineNo := FALSE;
+                                 Rec.CurrentTendencyAssLevelDescr := FALSE;
+                                 Rec.DateReminder := FALSE;
+                                 Rec.FeedbackExpectedToDate := FALSE;
+                                 Rec.ShowToday := FALSE;
+                                 Rec.ShowPastInterval3 := FALSE;
+                                 Rec.ShowPastInterval2 := FALSE;
+                                 Rec.ShowPastInterval1 := FALSE;
+                                 Rec.ShowFutureInterval1 := FALSE;
+                                 Rec.ShowFutureInterval2 := FALSE;
+                                 Rec.ShowFutureInterval3 := FALSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000012;0;Container;
+                ContainerType=ContentArea }
+
+    { 1113500019;1;Group  ;
+                CaptionML=[DEU=Steuerung Allgemein;
+                           ENU=Control General];
+                GroupType=Group }
+
+    { 1113500193;2;Field  ;
+                Name=RemSortingEmplProperty;
+                CaptionML=[DEU=Sortierung Personal/Eigenschaften;
+                           ENU=Sorting Employee/Property];
+                SourceExpr=RemSortingEmplProperty;
+                ImplicitType=Option }
+
+    { 1113500018;2;Field  ;
+                Name=RemFilterEStatActive;
+                CaptionML=[DEU=Filter Mitarbeiterstatus aktiv;
+                           ENU=Filter Empl Stat Active];
+                SourceExpr=RemFilterEStatActive;
+                ImplicitType=Boolean }
+
+    { 1113500167;2;Field  ;
+                Name=RemFilterEmplEmpl;
+                CaptionML=[DEU=Filter Personal Mitarbeiter;
+                           ENU=" Filter Empl Employees"];
+                SourceExpr=RemFilterEmplEmpl;
+                ImplicitType=Boolean }
+
+    { 1113500166;2;Field  ;
+                Name=RemFilterEmplSub;
+                CaptionML=[DEU=Filter Personal externe Mitarbeiter;
+                           ENU=Filter Empl Sub Contractors];
+                SourceExpr=RemFilterEmplSub;
+                ImplicitType=Boolean }
+
+    { 1113500165;2;Field  ;
+                Name=RemFilterEmplLeased;
+                CaptionML=[DEU=Filter Personal Leiharbeiter;
+                           ENU=Filter Empl Leased Labourers];
+                SourceExpr=RemFilterEmplLeased;
+                ImplicitType=Boolean }
+
+    { 1113500164;2;Field  ;
+                Name=RemFilterEmplAppl;
+                CaptionML=[DEU=Filter Personal Bewerber;
+                           ENU=Filter Empl Applicants];
+                SourceExpr=RemFilterEmplAppl;
+                ImplicitType=Boolean }
+
+    { 1113500163;2;Field  ;
+                Name=RemFilterEmplService;
+                CaptionML=[DEU=Filter Personal Dienstleister;
+                           ENU=Filter Empl Service Providers];
+                SourceExpr=RemFilterEmplService;
+                ImplicitType=Boolean }
+
+    { 1113500156;2;Field  ;
+                Name=RemFilterEmplTrainee;
+                CaptionML=[DEU=Filter Personal Praktikanten;
+                           ENU=Filter Empl Trainees];
+                SourceExpr=RemFilterEmplTrainee;
+                ImplicitType=Boolean }
+
+    { 1113500016;2;Field  ;
+                Name=RemFilterEmplAppr;
+                CaptionML=[DEU=Filter Personal Auszubildende;
+                           ENU=Filter Empl Apprentices];
+                SourceExpr=RemFilterEmplAppr;
+                ImplicitType=Boolean }
+
+    { 1000000120;2;Field  ;
+                Name=RemFilterEmplStud;
+                CaptionML=[DEU=Filter Personal Studenten;
+                           ENU=Filter Empl Students];
+                SourceExpr=RemFilterEmplStud;
+                ImplicitType=Boolean }
+
+    { 1000000119;2;Field  ;
+                Name=RemFilterEmplIndi;
+                CaptionML=[DEU=Filter Personal Individual;
+                           ENU=Filter Empl Individuals];
+                SourceExpr=RemFilterEmplIndi;
+                ImplicitType=Boolean }
+
+    { 1000000125;1;Group  ;
+                Name=<Control1000000105>;
+                CaptionML=[DEU=Anzeige-Aktivierung Nachrichten Eingang;
+                           ENU=Display-Activate In-Box];
+                GroupType=Group }
+
+    { 1000000009;2;Field  ;
+                Name=INSenderEmployeeNo;
+                CaptionML=[DEU=Personal Nr. Sender;
+                           ENU=Employee No Sender];
+                SourceExpr=INSenderEmployeeNo;
+                ImplicitType=Boolean }
+
+    { 1000000010;2;Field  ;
+                Name=INSenderEmployeeName;
+                CaptionML=[DEU=Personal Name Sender;
+                           ENU=Employee Name Sender];
+                SourceExpr=INSenderEmployeeName;
+                ImplicitType=Boolean }
+
+    { 1000000011;2;Field  ;
+                Name=INSenderCreatedDate;
+                CaptionML=[DEU=Erstellung Datum Sender;
+                           ENU=Created Date Sender];
+                SourceExpr=INSenderCreatedDate;
+                ImplicitType=Boolean }
+
+    { 1000000012;2;Field  ;
+                Name=INSenderCreatedTime;
+                CaptionML=[DEU=Erstellung Uhrzeit Sender;
+                           ENU=Created Time Sender];
+                SourceExpr=INSenderCreatedTime;
+                ImplicitType=Boolean }
+
+    { 1000000013;2;Field  ;
+                Name=INSenderMessage;
+                CaptionML=[DEU=Nachricht Sender;
+                           ENU=Message Sender];
+                SourceExpr=INSenderMessage;
+                ImplicitType=Boolean }
+
+    { 1000000014;2;Field  ;
+                Name=INSenderPriority;
+                CaptionML=[DEU=PrioritÑt Sender;
+                           ENU=Priority Sender];
+                SourceExpr=INSenderPriority;
+                ImplicitType=Boolean }
+
+    { 1000000015;2;Field  ;
+                Name=INSenderToFinishToDate;
+                CaptionML=[DEU=Zu erledigen bis Datum Sender;
+                           ENU=To Finish To Date Sender];
+                SourceExpr=INSenderToFinishToDate;
+                ImplicitType=Boolean }
+
+    { 1000000016;2;Field  ;
+                Name=INSenderToFinishToTime;
+                CaptionML=[DEU=Zu erledigen bis Uhrzeit Sender;
+                           ENU=To Finish To Time Sender];
+                SourceExpr=INSenderToFinishToTime;
+                ImplicitType=Boolean }
+
+    { 1000000017;2;Field  ;
+                Name=INRecipientProcessingType;
+                CaptionML=[DEU=Verarbeitung Art EmpfÑnger;
+                           ENU=Processing Type Recipient];
+                SourceExpr=INRecipientProcessingType;
+                ImplicitType=Boolean }
+
+    { 1000000018;2;Field  ;
+                Name=INRecipientRead;
+                CaptionML=[DEU=Gelesen EmpfÑnger;
+                           ENU=Read Recipient];
+                SourceExpr=INRecipientRead;
+                ImplicitType=Boolean }
+
+    { 1000000019;2;Field  ;
+                Name=INRecipientInProcessing;
+                CaptionML=[DEU=In Bearbeitung EmpfÑnger;
+                           ENU=In Processing Recipient];
+                SourceExpr=INRecipientInProcessing;
+                ImplicitType=Boolean }
+
+    { 1000000020;2;Field  ;
+                Name=INRecipientComment;
+                CaptionML=[DEU=Kommentar EmpfÑnger;
+                           ENU=Comment Recipient];
+                SourceExpr=INRecipientComment;
+                ImplicitType=Boolean }
+
+    { 1000000021;2;Field  ;
+                Name=INRecipientFinished;
+                CaptionML=[DEU=Erledigt EmpfÑnger;
+                           ENU=Finished Recipient];
+                SourceExpr=INRecipientFinished;
+                ImplicitType=Boolean }
+
+    { 1000000022;2;Field  ;
+                Name=INRecipientDeleted;
+                CaptionML=[DEU=Gelîscht EmpfÑnger;
+                           ENU=Deleted Recipient];
+                SourceExpr=INRecipientDeleted;
+                ImplicitType=Boolean }
+
+    { 1000000023;2;Field  ;
+                Name=INRecipientDeletedShown;
+                CaptionML=[DEU=Gelîscht eingeblendet EmpfÑnger;
+                           ENU=Deleted Shown Recipient];
+                SourceExpr=INRecipientDeletedShown;
+                ImplicitType=Boolean }
+
+    { 1000000024;2;Field  ;
+                Name=INRecipientAutoCreateMessage;
+                CaptionML=[DEU=EmpfÑnger automatische Nachricht generieren;
+                           ENU=Recipient Auto Create Message];
+                SourceExpr=INRecipientAutoCreateMessage;
+                ImplicitType=Boolean }
+
+    { 1000000025;2;Field  ;
+                Name=INProcessingEmployeeNo;
+                CaptionML=[DEU=Verarbeitung Personal Nr.;
+                           ENU=Processing Employee No];
+                SourceExpr=INProcessingEmployeeNo;
+                ImplicitType=Boolean }
+
+    { 1000000026;2;Field  ;
+                Name=INProcessingEmployeeName;
+                CaptionML=[DEU=Verarbeitung Personal Name;
+                           ENU=Processing Employee Name];
+                SourceExpr=INProcessingEmployeeName;
+                ImplicitType=Boolean }
+
+    { 1000000004;1;Group  ;
+                Name=<Control1000000086>;
+                CaptionML=[DEU=Anzeige-Aktivierung Nachrichten Ausgang;
+                           ENU=Display-Activate Outgoing];
+                GroupType=Group }
+
+    { 1000000027;2;Field  ;
+                Name=OUTRecipientEmployeeNo;
+                CaptionML=[DEU=Personal Nr. EmpfÑnger;
+                           ENU=Employee No Recipient];
+                SourceExpr=OUTRecipientEmployeeNo;
+                ImplicitType=Boolean }
+
+    { 1000000028;2;Field  ;
+                Name=OUTSenderProcessingType;
+                CaptionML=[DEU=Verarbeitung Art Sender;
+                           ENU=Processing Type Sender];
+                SourceExpr=OUTSenderProcessingType;
+                ImplicitType=Boolean }
+
+    { 1000000029;2;Field  ;
+                Name=OUTSenderCreatedDate;
+                CaptionML=[DEU=Erstellung Datum Sender;
+                           ENU=Created Date Sender];
+                SourceExpr=OUTSenderCreatedDate;
+                ImplicitType=Boolean }
+
+    { 1000000030;2;Field  ;
+                Name=OUTSenderCreatedTime;
+                CaptionML=[DEU=Erstellung Uhrzeit Sender;
+                           ENU=Created Time Sender];
+                SourceExpr=OUTSenderCreatedTime;
+                ImplicitType=Boolean }
+
+    { 1000000031;2;Field  ;
+                Name=OUTSenderMessage;
+                CaptionML=[DEU=Nachricht Sender;
+                           ENU=Message Sender];
+                SourceExpr=OUTSenderMessage;
+                ImplicitType=Boolean }
+
+    { 1000000032;2;Field  ;
+                Name=OUTSenderPriority;
+                CaptionML=[DEU=PrioritÑt Sender;
+                           ENU=Priority Sender];
+                SourceExpr=OUTSenderPriority;
+                ImplicitType=Boolean }
+
+    { 1000000033;2;Field  ;
+                Name=OUTSenderToFinishToDate;
+                CaptionML=[DEU=Zu erledigen bis Datum Sender;
+                           ENU=To Finish To Date Sender];
+                SourceExpr=OUTSenderToFinishToDate;
+                ImplicitType=Boolean }
+
+    { 1000000034;2;Field  ;
+                Name=OUTSenderToFinishToTime;
+                CaptionML=[DEU=Zu erledigen bis Uhrzeit Sender;
+                           ENU=To Finish To Time Sender];
+                SourceExpr=OUTSenderToFinishToTime;
+                ImplicitType=Boolean }
+
+    { 1000000035;2;Field  ;
+                Name=OUTRecipientEmployeeName;
+                CaptionML=[DEU=Personal Name EmpfÑnger;
+                           ENU=Employee Name Recipient];
+                SourceExpr=OUTRecipientEmployeeName;
+                ImplicitType=Boolean }
+
+    { 1000000036;2;Field  ;
+                Name=OUTRecipientRead;
+                CaptionML=[DEU=Gelesen EmpfÑnger;
+                           ENU=Read Recipient];
+                SourceExpr=OUTRecipientRead;
+                ImplicitType=Boolean }
+
+    { 1000000037;2;Field  ;
+                Name=OUTRecipientInProcessing;
+                CaptionML=[DEU=In Bearbeitung EmpfÑnger;
+                           ENU=In Processing Recipient];
+                SourceExpr=OUTRecipientInProcessing;
+                ImplicitType=Boolean }
+
+    { 1000000038;2;Field  ;
+                Name=OUTRecipientComment;
+                CaptionML=[DEU=Kommentar EmpfÑnger;
+                           ENU=Comment Recipient];
+                SourceExpr=OUTRecipientComment;
+                ImplicitType=Boolean }
+
+    { 1000000039;2;Field  ;
+                Name=OUTRecipientFinished;
+                CaptionML=[DEU=Erledigt EmpfÑnger;
+                           ENU=Finished Recipient];
+                SourceExpr=OUTRecipientFinished;
+                ImplicitType=Boolean }
+
+    { 1000000040;2;Field  ;
+                Name=OUTRecipientDeleted;
+                CaptionML=[DEU=Gelîscht EmpfÑnger;
+                           ENU=Deleted Recipient];
+                SourceExpr=OUTRecipientDeleted;
+                ImplicitType=Boolean }
+
+    { 1000000041;2;Field  ;
+                Name=OUTRecipientDeletedShown;
+                CaptionML=[DEU=Gelîscht eingeblendet EmpfÑnger;
+                           ENU=Deleted Shown Recipient];
+                SourceExpr=OUTRecipientDeletedShown;
+                ImplicitType=Boolean }
+
+    { 1000000165;1;Group  ;
+                CaptionML=[DEU=Anzeige-Aktivierung Steuerung Kennzahlen;
+                           ENU=Display-Activate Control Key Data];
+                GroupType=Group }
+
+    { 1000000164;2;Field  ;
+                Name=FilterEmplStatActive;
+                CaptionML=[DEU=Filter Mitarbeiterstatus aktiv;
+                           ENU=Filter Empl Stat Active];
+                SourceExpr=FilterEmplStatusActive;
+                ImplicitType=Boolean }
+
+    { 1000000161;2;Field  ;
+                Name=NumEmplTotalFiltEmpl;
+                CaptionML=[DEU=Anzahl Personal Gesamt Filter Mitarbeiter;
+                           ENU=Number Empl Total Filter Employees];
+                SourceExpr=NumEmplTotalFiltEmpl;
+                ImplicitType=Boolean }
+
+    { 1000000160;2;Field  ;
+                Name=NumEmplTotalFiltSub;
+                CaptionML=[DEU=Anzahl Personal Gesamt Filter externer Mitarbeiter;
+                           ENU=Number Empl Total Filter Sub Contractors];
+                SourceExpr=NumEmplTotalFiltSub;
+                ImplicitType=Boolean }
+
+    { 1000000159;2;Field  ;
+                Name=NumEmplTotalFiltLeased;
+                CaptionML=[DEU=Anzahl Personal Gesamt Filter Leiharbeiter;
+                           ENU=Number Empl Total Filter Leased Labourers];
+                SourceExpr=NumEmplTotalFiltLeased;
+                ImplicitType=Boolean }
+
+    { 1000000158;2;Field  ;
+                Name=NumEmplTotalFiltAppl;
+                CaptionML=[DEU=Anzahl Personal Gesamt Filter Bewerber;
+                           ENU=Number Empl Total Filter Applicants];
+                SourceExpr=NumEmplTotalFiltAppl;
+                ImplicitType=Boolean }
+
+    { 1000000157;2;Field  ;
+                Name=NumEmplTotalFiltService;
+                CaptionML=[DEU=Anzahl Personal Gesamt Filter Dienstleister;
+                           ENU=Number Empl Total Filter Service Providers];
+                SourceExpr=NumEmplTotalFiltService;
+                ImplicitType=Boolean }
+
+    { 1000000156;2;Field  ;
+                Name=NumEmplTotalFiltTrainee;
+                CaptionML=[DEU=Anzahl Personal Gesamt Filter Praktikant;
+                           ENU=Number Empl Total Filter Trainees];
+                SourceExpr=NumEmplTotalFiltTrainee;
+                ImplicitType=Boolean }
+
+    { 1000000155;2;Field  ;
+                Name=NumEmplTotalFiltAppr;
+                CaptionML=[DEU=Anzahl Personal Gesamt Filter Auszubildender;
+                           ENU=Number Empl Total Filter Apprentices];
+                SourceExpr=NumEmplTotalFiltAppr;
+                ImplicitType=Boolean }
+
+    { 1000000110;2;Field  ;
+                Name=NumEmplTotalFiltStud;
+                CaptionML=[DEU=Anzahl Personal Gesamt Filter Student;
+                           ENU=Number Empl Total Filter Students];
+                SourceExpr=NumEmplTotalFiltStud;
+                ImplicitType=Boolean }
+
+    { 1000000109;2;Field  ;
+                Name=NumEmplTotalFiltIndi;
+                CaptionML=[DEU=Anzahl Personal Gesamt Filter Individual;
+                           ENU=Number Empl Total Filter Individuals];
+                SourceExpr=NumEmplTotalFiltIndi;
+                ImplicitType=Boolean }
+
+    { 1000000154;2;Field  ;
+                Name=NumEmplTotal;
+                CaptionML=[DEU=Anzahl Personal Gesamt;
+                           ENU=Number Empl Total];
+                SourceExpr=NumEmplTotal;
+                ImplicitType=Boolean }
+
+    { 1000000153;2;Field  ;
+                Name=NumEmplEmpl;
+                CaptionML=[DEU=Anzahl Personal Mitarbeiter;
+                           ENU=Number Empl Employees];
+                SourceExpr=NumEmplEmpl;
+                ImplicitType=Boolean }
+
+    { 1000000152;2;Field  ;
+                Name=NumEmplSub;
+                CaptionML=[DEU=Anzahl Personal externer Mitarbeiter;
+                           ENU=Number Empl Sub Contractors];
+                SourceExpr=NumEmplSub;
+                ImplicitType=Boolean }
+
+    { 1000000151;2;Field  ;
+                Name=NumEmplLeased;
+                CaptionML=[DEU=Anzahl Personal Leiharbeiter;
+                           ENU=Number Empl Leased Labourers];
+                SourceExpr=NumEmplLeased;
+                ImplicitType=Boolean }
+
+    { 1000000150;2;Field  ;
+                Name=NumEmplAppl;
+                CaptionML=[DEU=Anzahl Personal Bewerber;
+                           ENU=Number Empl Applicants];
+                SourceExpr=NumEmplAppl;
+                ImplicitType=Boolean }
+
+    { 1000000149;2;Field  ;
+                Name=NumEmplService;
+                CaptionML=[DEU=Anzahl Personal Dienstleister;
+                           ENU=Number Empl Service Providers];
+                SourceExpr=NumEmplService;
+                ImplicitType=Boolean }
+
+    { 1000000148;2;Field  ;
+                Name=NumEmplTrainee;
+                CaptionML=[DEU=Anzahl Personal Praktikant;
+                           ENU=Number Empl Trainees];
+                SourceExpr=NumEmplTrainee;
+                ImplicitType=Boolean }
+
+    { 1000000147;2;Field  ;
+                Name=NumEmplAppr;
+                CaptionML=[DEU=Anzahl Personal Auszubildender;
+                           ENU=Number Empl Apprentices];
+                SourceExpr=NumEmplAppr;
+                ImplicitType=Boolean }
+
+    { 1000000118;2;Field  ;
+                Name=NumEmplStud;
+                CaptionML=[DEU=Anzahl Personal Student;
+                           ENU=Number Empl Students];
+                SourceExpr=NumEmplStud;
+                ImplicitType=Boolean }
+
+    { 1000000117;2;Field  ;
+                Name=NumEmplIndi;
+                CaptionML=[DEU=Anzahl Personal Individual;
+                           ENU=Number Empl Individuals];
+                SourceExpr=NumEmplIndi;
+                ImplicitType=Boolean }
+
+    { 1000000146;2;Field  ;
+                Name=NumEmplHrsWeek;
+                CaptionML=[DEU=Anzahl Personal Wochenstunden;
+                           ENU=Number Empl Hrs Week];
+                SourceExpr=NumEmplHrsWeek;
+                ImplicitType=Boolean }
+
+    { 1000000145;2;Field  ;
+                Name=NumEmplHrsWeekThreshold;
+                CaptionML=[DEU=Anzahl Personal Wochenstunden Schwellwert;
+                           ENU=Number Empl Hrs Week Threshold];
+                SourceExpr=NumEmplHrsWeekThreshold;
+                ImplicitType=Decimal }
+
+    { 1000000142;2;Field  ;
+                Name=RelFemaleMale;
+                CaptionML=[DEU=VerhÑltnis Weiblich/MÑnnlich;
+                           ENU=Relation Female Male];
+                SourceExpr=RelFemaleMale;
+                ImplicitType=Boolean }
+
+    { 1000000141;2;Field  ;
+                Name=AverageAge;
+                CaptionML=[DEU=Alter Durchschnitt;
+                           ENU=Average Age];
+                SourceExpr=AverageAge;
+                ImplicitType=Boolean }
+
+    { 1000000140;2;Field  ;
+                Name=AverageSeniority;
+                CaptionML=[DEU=Betriebszugehîrigkeit Durchschnitt;
+                           ENU=Average Seniority];
+                SourceExpr=AverageSeniority;
+                ImplicitType=Boolean }
+
+    { 1000000139;2;Field  ;
+                Name=RelSalariedCommercial;
+                CaptionML=[DEU=VerhÑltnis Angestellte/Gewerbliche;
+                           ENU=Relation Salary Commercial];
+                SourceExpr=RelSalariedCommercial;
+                ImplicitType=Boolean }
+
+    { 1000000138;2;Field  ;
+                Name=EducationRate;
+                CaptionML=[DEU=Ausbildungsquote;
+                           ENU=Education Rate];
+                SourceExpr=EducationRate;
+                ImplicitType=Boolean }
+
+    { 1000000137;2;Field  ;
+                Name=EngagementRate;
+                CaptionML=[DEU=Einstellungsquote;
+                           ENU=Engagement Rate];
+                SourceExpr=EngagementRate;
+                ImplicitType=Boolean }
+
+    { 1000000136;2;Field  ;
+                Name=AverageApplProcessingTime;
+                CaptionML=[DEU=Bewerbungen Durchlaufzeit Durchschnitt;
+                           ENU=Average Appl Processing Time];
+                SourceExpr=AverageApplProcTime;
+                ImplicitType=Boolean }
+
+    { 1000000135;2;Field  ;
+                Name=JobsUnfilled;
+                CaptionML=[DEU=Unbesetzte Stellen;
+                           ENU=Jobs Unfilled];
+                SourceExpr=JobsUnfilled;
+                ImplicitType=Boolean }
+
+    { 1000000134;2;Field  ;
+                Name=ContractsLimited;
+                CaptionML=[DEU=ArbeitsvertrÑge befristet;
+                           ENU=Contracts Limited];
+                SourceExpr=ContractsLimited;
+                ImplicitType=Boolean }
+
+    { 1000000133;2;Field  ;
+                Name=ContractsUnlimited;
+                CaptionML=[DEU=ArbeitsvertrÑge unbefristet;
+                           ENU=Contracts Unlimited];
+                SourceExpr=ContractsUnlimited;
+                ImplicitType=Boolean }
+
+    { 1000000132;2;Field  ;
+                Name=AbsDayPlannedTAGroup;
+                CaptionML=[DEU=Fehltage geplant Zeitkonten-Gruppe;
+                           ENU=Absent Days Planned TA Group];
+                SourceExpr=AbsDayPlannedTAGroup;
+                ImplicitType=Code10 }
+
+    { 1000000131;2;Field  ;
+                Name=AbsDayUnplannedTAGroup;
+                CaptionML=[DEU=Fehltage ungeplant Zeitkonten-Gruppe;
+                           ENU=Absent Days Unplanned TA Group];
+                SourceExpr=AbsDayUnplannedTAGroup;
+                ImplicitType=Code10 }
+
+    { 1000000124;2;Field  ;
+                Name=AbsDayIndiv1TAGroup;
+                CaptionML=[DEU=Fehltage individual 1 Zeitkonten-Gruppe;
+                           ENU=Absent Days Indiv1 TA Group];
+                SourceExpr=AbsDayIndiv1TAGroup;
+                ImplicitType=Code10 }
+
+    { 1000000123;2;Field  ;
+                Name=AbsDayIndiv2TAGroup;
+                CaptionML=[DEU=Fehltage individual 2 Zeitkonten-Gruppe;
+                           ENU=Absent Days Indiv1 TA Group];
+                SourceExpr=AbsDayIndiv2TAGroup;
+                ImplicitType=Code10 }
+
+    { 1000000006;1;Group  ;
+                CaptionML=[DEU=Anzeige-Aktivierung Erinnerungen Personal;
+                           ENU=Display-Activate Reminder Employee];
+                GroupType=Group }
+
+    { 1000000042;2;Field  ;
+                Name=REProcessingEmployeeNo;
+                CaptionML=[DEU=Verarbeitung Personal Nr.;
+                           ENU=Processing Employee No];
+                SourceExpr=REProcessingEmployeeNo;
+                ImplicitType=Boolean }
+
+    { 1000000043;2;Field  ;
+                Name=REProcessingEmployeeName;
+                CaptionML=[DEU=Verarbeitung Personal Name;
+                           ENU=Processing Employee Name];
+                SourceExpr=REProcessingEmployeeName;
+                ImplicitType=Boolean }
+
+    { 1000000044;2;Field  ;
+                Name=REEmployeeDateType;
+                CaptionML=[DEU=Personal Datum Typ;
+                           ENU=Employee Date Type];
+                SourceExpr=REEmployeeDateType;
+                ImplicitType=Boolean }
+
+    { 1000000045;2;Field  ;
+                Name=REEmployeeDatePriority;
+                CaptionML=[DEU=Personal Datum PrioritÑt;
+                           ENU=Employee Date Priority];
+                SourceExpr=REEmployeeDatePriority;
+                ImplicitType=Boolean }
+
+    { 1000000046;2;Field  ;
+                Name=REEmployeeDateCheck;
+                CaptionML=[DEU=Personal Datum Check;
+                           ENU=Employee Date Check];
+                SourceExpr=REEmployeeDateCheck;
+                ImplicitType=Boolean }
+
+    { 1000000047;2;Field  ;
+                Name=REEmployeeDateYears;
+                CaptionML=[DEU=Personal Datum Jahre;
+                           ENU=Employee Date Years];
+                SourceExpr=REEmployeeDateYears;
+                ImplicitType=Boolean }
+
+    { 1000000048;2;Field  ;
+                Name=REEmployeeDateComment;
+                CaptionML=[DEU=Personal Datum Kommentar;
+                           ENU=Employee Date Comment];
+                SourceExpr=REEmployeeDateComment;
+                ImplicitType=Boolean }
+
+    { 1000000049;2;Field  ;
+                Name=RERecipient1EmployeeNo;
+                CaptionML=[DEU=1. EmpfÑnger Personal Nr.;
+                           ENU=Recipient1 Employee No];
+                SourceExpr=RERecipient1EmployeeNo;
+                ImplicitType=Boolean }
+
+    { 1000000050;2;Field  ;
+                Name=RERecipient1EmployeeName;
+                CaptionML=[DEU=1. EmpfÑnger Personal Name;
+                           ENU=Recipient1 Employee Name];
+                SourceExpr=RERecipient1EmployeeName;
+                ImplicitType=Boolean }
+
+    { 1000000051;2;Field  ;
+                Name=RERecipient2EmployeeNo;
+                CaptionML=[DEU=2. EmpfÑnger Personal Nr.;
+                           ENU=Recipient2 Employee No];
+                SourceExpr=RERecipient2EmployeeNo;
+                ImplicitType=Boolean }
+
+    { 1000000052;2;Field  ;
+                Name=RERecipient2EmployeeName;
+                CaptionML=[DEU=2. EmpfÑnger Personal Name;
+                           ENU=Recipient2 Employee Name];
+                SourceExpr=RERecipient2EmployeeName;
+                ImplicitType=Boolean }
+
+    { 1000000053;2;Field  ;
+                Name=RERecipientAutoCreateMessage;
+                CaptionML=[DEU=EmpfÑnger automatische Nachricht generieren;
+                           ENU=Recipient Auto Create Message];
+                SourceExpr=RERecipientAutoCreateMessage;
+                ImplicitType=Boolean }
+
+    { 1000000054;2;Field  ;
+                Name=RECockpitToDoNo;
+                CaptionML=[DEU=Cockpit To-Do Nr.;
+                           ENU=Cockpit ToDo No];
+                SourceExpr=RECockpitToDoNo;
+                ImplicitType=Boolean }
+
+    { 1000000055;2;Field  ;
+                Name=REShowToday;
+                CaptionML=[DEU=Anzeige heute;
+                           ENU=Show Today];
+                SourceExpr=REShowToday;
+                ImplicitType=Boolean }
+
+    { 1000000056;2;Field  ;
+                Name=REShowPastInterval3;
+                CaptionML=[DEU=Anzeige Vergangenheit Intervall 3;
+                           ENU=Show Past Interval3];
+                SourceExpr=REShowPastInterval3;
+                ImplicitType=Boolean }
+
+    { 1000000057;2;Field  ;
+                Name=REShowPastInterval2;
+                CaptionML=[DEU=Anzeige Vergangenheit Intervall 2;
+                           ENU=Show Past Interval2];
+                SourceExpr=REShowPastInterval2;
+                ImplicitType=Boolean }
+
+    { 1000000058;2;Field  ;
+                Name=REShowPastInterval1;
+                CaptionML=[DEU=Anzeige Vergangenheit Intervall 1;
+                           ENU=Show Past Interval1];
+                SourceExpr=REShowPastInterval1;
+                ImplicitType=Boolean }
+
+    { 1000000059;2;Field  ;
+                Name=REShowFutureInterval1;
+                CaptionML=[DEU=Anzeige Zukunft Intervall 1;
+                           ENU=Show Future Interval1];
+                SourceExpr=REShowFutureInterval1;
+                ImplicitType=Boolean }
+
+    { 1000000060;2;Field  ;
+                Name=REShowFutureInterval2;
+                CaptionML=[DEU=Anzeige Zukunft Intervall 2;
+                           ENU=Show Future Interval2];
+                SourceExpr=REShowFutureInterval2;
+                ImplicitType=Boolean }
+
+    { 1000000061;2;Field  ;
+                Name=REShowFutureInterval3;
+                CaptionML=[DEU=Anzeige Zukunft Intervall 3;
+                           ENU=Show Future Interval3];
+                SourceExpr=REShowFutureInterval3;
+                ImplicitType=Boolean }
+
+    { 1000000111;2;Field  ;
+                Name=REGeneralDeleted;
+                CaptionML=[DEU=Generell gelîscht;
+                           ENU=General Deleted];
+                SourceExpr=REGeneralDeleted;
+                ImplicitType=Boolean }
+
+    { 1000000112;2;Field  ;
+                Name=REUserOnlyDeleted;
+                CaptionML=[DEU=FÅr User gelîscht;
+                           ENU=For User Deleted];
+                SourceExpr=REUserOnlyDeleted;
+                ImplicitType=Boolean }
+
+    { 1000000005;1;Group  ;
+                Name=<Control1000000049>;
+                CaptionML=[DEU=Anzeige-Aktivierung Erinnerungen Eigenschaften;
+                           ENU=Display-Activate Reminder Properties];
+                GroupType=Group }
+
+    { 1000000062;2;Field  ;
+                Name=RPRecipient1EmployeeNo;
+                CaptionML=[DEU=1. EmpfÑnger Personal Nr.;
+                           ENU=Recipient1 Employee No];
+                SourceExpr=RPRecipient1EmployeeNo;
+                ImplicitType=Boolean }
+
+    { 1000000063;2;Field  ;
+                Name=RPRecipient1EmployeeName;
+                CaptionML=[DEU=1. EmpfÑnger Personal Name;
+                           ENU=Recipient1 Employee Name];
+                SourceExpr=RPRecipient1EmployeeName;
+                ImplicitType=Boolean }
+
+    { 1000000064;2;Field  ;
+                Name=RPRecipient2EmployeeNo;
+                CaptionML=[DEU=2. EmpfÑnger Personal Nr.;
+                           ENU=Recipient2 Employee No];
+                SourceExpr=RPRecipient2EmployeeNo;
+                ImplicitType=Boolean }
+
+    { 1000000065;2;Field  ;
+                Name=RPRecipient2EmployeeName;
+                CaptionML=[DEU=2. EmpfÑnger Personal Name;
+                           ENU=Recipient2 Employee Name];
+                SourceExpr=RPRecipient2EmployeeName;
+                ImplicitType=Boolean }
+
+    { 1000000066;2;Field  ;
+                Name=RPRecipientAutoCreateMessage;
+                CaptionML=[DEU=EmpfÑnger automatische Nachricht generieren;
+                           ENU=Recipient Auto Create Message];
+                SourceExpr=RPRecipientAutoCreateMessage;
+                ImplicitType=Boolean }
+
+    { 1000000067;2;Field  ;
+                Name=RPPropertyType;
+                CaptionML=[DEU=Eigenschaft Art;
+                           ENU=Property Type];
+                SourceExpr=RPPropertyType;
+                ImplicitType=Boolean }
+
+    { 1000000068;2;Field  ;
+                Name=RPPropertySubType;
+                CaptionML=[DEU=Eigenschaft Sub-Art;
+                           ENU=Property Sub Type];
+                SourceExpr=RPPropertySubType;
+                ImplicitType=Boolean }
+
+    { 1000000069;2;Field  ;
+                Name=RPPropertyPriority;
+                CaptionML=[DEU=Eigenschaft PrioritÑt;
+                           ENU=Property Priority];
+                SourceExpr=RPPropertyPriority;
+                ImplicitType=Boolean }
+
+    { 1000000070;2;Field  ;
+                Name=RPPropertyNo;
+                CaptionML=[DEU=Eigenschaft Nr.;
+                           ENU=Property No];
+                SourceExpr=RPPropertyNo;
+                ImplicitType=Boolean }
+
+    { 1000000071;2;Field  ;
+                Name=RPPropertyLineNo;
+                CaptionML=[DEU=Eigenschaft Zeile Nr.;
+                           ENU=Property LineNo];
+                SourceExpr=RPPropertyLineNo;
+                ImplicitType=Boolean }
+
+    { 1000000072;2;Field  ;
+                Name=RPPropertyDescr;
+                CaptionML=[DEU=Eigenschaft Beschreibung;
+                           ENU=Property Descr];
+                SourceExpr=RPPropertyDescr;
+                ImplicitType=Boolean }
+
+    { 1000000121;2;Field  ;
+                Name=RPClassPropertyNo;
+                CaptionML=[DEU=Kategorie Eigenschaft Nr.;
+                           ENU=Class Property No];
+                SourceExpr=RPClassPropertyNo;
+                ImplicitType=Boolean }
+
+    { 1000000122;2;Field  ;
+                Name=RPClassPropertyLineNo;
+                CaptionML=[DEU=Kategorie Eigenschaft Zeile Nr.;
+                           ENU=Class Property LineNo];
+                SourceExpr=RPClassPropertyLineNo;
+                ImplicitType=Boolean }
+
+    { 1000000126;2;Field  ;
+                Name=RPClassPropertyDescr;
+                CaptionML=[DEU=Kategorie Eigenschaft Beschreibung;
+                           ENU=Class Property Descr];
+                SourceExpr=RPClassPropertyDescr;
+                ImplicitType=Boolean }
+
+    { 1000000073;2;Field  ;
+                Name=RPPropertyDateCheck;
+                CaptionML=[DEU=Eigenschaft Datum Check;
+                           ENU=Property Date Check];
+                SourceExpr=RPPropertyDateCheck;
+                ImplicitType=Boolean }
+
+    { 1000000074;2;Field  ;
+                Name=RPPropertyComment;
+                CaptionML=[DEU=Eigenschaft Kommentar;
+                           ENU=Property Comment];
+                SourceExpr=RPPropertyComment;
+                ImplicitType=Boolean }
+
+    { 1000000075;2;Field  ;
+                Name=RPCockpitToDoNo;
+                CaptionML=[DEU=Cockpit To-Do Nr.;
+                           ENU=Cockpit ToDo No];
+                SourceExpr=RPCockpitToDoNo;
+                ImplicitType=Boolean }
+
+    { 1000000076;2;Field  ;
+                Name=RPShowToday;
+                CaptionML=[DEU=Anzeige heute;
+                           ENU=Show Today];
+                SourceExpr=RPShowToday;
+                ImplicitType=Boolean }
+
+    { 1000000077;2;Field  ;
+                Name=RPShowPastInterval3;
+                CaptionML=[DEU=Anzeige Vergangenheit Intervall 3;
+                           ENU=Show Past Interval3];
+                SourceExpr=RPShowPastInterval3;
+                ImplicitType=Boolean }
+
+    { 1000000078;2;Field  ;
+                Name=RPShowPastInterval2;
+                CaptionML=[DEU=Anzeige Vergangenheit Intervall 2;
+                           ENU=Show Past Interval2];
+                SourceExpr=RPShowPastInterval2;
+                ImplicitType=Boolean }
+
+    { 1000000079;2;Field  ;
+                Name=RPShowPastInterval1;
+                CaptionML=[DEU=Anzeige Vergangenheit Intervall 1;
+                           ENU=Show Past Interval1];
+                SourceExpr=RPShowPastInterval1;
+                ImplicitType=Boolean }
+
+    { 1000000080;2;Field  ;
+                Name=RPShowFutureInterval1;
+                CaptionML=[DEU=Anzeige Zukunft Intervall 1;
+                           ENU=Show Future Interval1];
+                SourceExpr=RPShowFutureInterval1;
+                ImplicitType=Boolean }
+
+    { 1000000081;2;Field  ;
+                Name=RPShowFutureInterval2;
+                CaptionML=[DEU=Anzeige Zukunft Intervall 2;
+                           ENU=Show Future Interval2];
+                SourceExpr=RPShowFutureInterval2;
+                ImplicitType=Boolean }
+
+    { 1000000082;2;Field  ;
+                Name=RPShowFutureInterval3;
+                CaptionML=[DEU=Anzeige Zukunft Intervall 3;
+                           ENU=Show Future Interval3];
+                SourceExpr=RPShowFutureInterval3;
+                ImplicitType=Boolean }
+
+    { 1000000113;2;Field  ;
+                Name=RPGeneralDeleted;
+                CaptionML=[DEU=Generell gelîscht;
+                           ENU=General Deleted];
+                SourceExpr=RPGeneralDeleted;
+                ImplicitType=Boolean }
+
+    { 1000000114;2;Field  ;
+                Name=RPUserOnlyDeleted;
+                CaptionML=[DEU=FÅr User gelîscht;
+                           ENU=For User Deleted];
+                SourceExpr=RPUserOnlyDeleted;
+                ImplicitType=Boolean }
+
+    { 1000000007;1;Group  ;
+                Name=<Control1000000027>;
+                CaptionML=[DEU=Anzeige-Aktivierung Erinnerungen Personal Eigenschaften;
+                           ENU=Display-Activate Reminder Empl/Prop];
+                GroupType=Group }
+
+    { 1000000083;2;Field  ;
+                Name=REPProcessingEmployeeNo;
+                CaptionML=[DEU=Verarbeitung Personal Nr.;
+                           ENU=Processing Employee No];
+                SourceExpr=REPProcessingEmployeeNo;
+                ImplicitType=Boolean }
+
+    { 1000000084;2;Field  ;
+                Name=REPProcessingEmployeeName;
+                CaptionML=[DEU=Verarbeitung Personal Name;
+                           ENU=Processing Employee Name];
+                SourceExpr=REPProcessingEmployeeName;
+                ImplicitType=Boolean }
+
+    { 1000000085;2;Field  ;
+                Name=REPRecipient1EmployeeNo;
+                CaptionML=[DEU=1. EmpfÑnger Personal Nr.;
+                           ENU=Recipient1 Employee No];
+                SourceExpr=REPRecipient1EmployeeNo;
+                ImplicitType=Boolean }
+
+    { 1000000086;2;Field  ;
+                Name=REPRecipient1EmployeeName;
+                CaptionML=[DEU=1. EmpfÑnger Personal Name;
+                           ENU=Recipient1 Employee Name];
+                SourceExpr=REPRecipient1EmployeeName;
+                ImplicitType=Boolean }
+
+    { 1000000087;2;Field  ;
+                Name=REPRecipient2EmployeeNo;
+                CaptionML=[DEU=2. EmpfÑnger Personal Nr.;
+                           ENU=Recipient2 Employee No];
+                SourceExpr=REPRecipient2EmployeeNo;
+                ImplicitType=Boolean }
+
+    { 1000000088;2;Field  ;
+                Name=REPRecipient2EmployeeName;
+                CaptionML=[DEU=2. EmpfÑnger Personal Name;
+                           ENU=Recipient2 Employee Name];
+                SourceExpr=REPRecipient2EmployeeName;
+                ImplicitType=Boolean }
+
+    { 1000000089;2;Field  ;
+                Name=REPRecipientAutoCreateMessage;
+                CaptionML=[DEU=EmpfÑnger automatische Nachricht generieren;
+                           ENU=Recipient Auto Create Message];
+                SourceExpr=REPRecipientAutoCreateMessage;
+                ImplicitType=Boolean }
+
+    { 1000000090;2;Field  ;
+                Name=REPPropertyType;
+                CaptionML=[DEU=Eigenschaft Art;
+                           ENU=Property Type];
+                SourceExpr=REPPropertyType;
+                ImplicitType=Boolean }
+
+    { 1000000091;2;Field  ;
+                Name=REPPropertySubType;
+                CaptionML=[DEU=Eigenschaft Sub-Art;
+                           ENU=Property Sub Type];
+                SourceExpr=REPPropertySubType;
+                ImplicitType=Boolean }
+
+    { 1000000092;2;Field  ;
+                Name=REPPropertyPriority;
+                CaptionML=[DEU=Eigenschaft PrioritÑt;
+                           ENU=Property Priority];
+                SourceExpr=REPPropertyPriority;
+                ImplicitType=Boolean }
+
+    { 1000000093;2;Field  ;
+                Name=REPPropertyNo;
+                CaptionML=[DEU=Eigenschaft Nr.;
+                           ENU=Property No];
+                SourceExpr=REPPropertyNo;
+                ImplicitType=Boolean }
+
+    { 1000000094;2;Field  ;
+                Name=REPPropertyLineNo;
+                CaptionML=[DEU=Eigenschaft Zeile Nr.;
+                           ENU=Property LineNo];
+                SourceExpr=REPPropertyLineNo;
+                ImplicitType=Boolean }
+
+    { 1000000095;2;Field  ;
+                Name=REPPropertyDescr;
+                CaptionML=[DEU=Eigenschaft Beschreibung;
+                           ENU=Property Descr];
+                SourceExpr=REPPropertyDescr;
+                ImplicitType=Boolean }
+
+    { 1000000143;2;Field  ;
+                Name=REPClassPropertyNo;
+                CaptionML=[DEU=Kategorie Eigenschaft Nr.;
+                           ENU=Class Property No];
+                SourceExpr=REPClassPropertyNo;
+                ImplicitType=Boolean }
+
+    { 1000000128;2;Field  ;
+                Name=REPClassPropertyLineNo;
+                CaptionML=[DEU=Kategorie Eigenschaft Zeile Nr.;
+                           ENU=Class Property LineNo];
+                SourceExpr=REPClassPropertyLineNo;
+                ImplicitType=Boolean }
+
+    { 1000000127;2;Field  ;
+                Name=REPClassPropertyDescr;
+                CaptionML=[DEU=Kategorie Eigenschaft Beschreibung;
+                           ENU=Class Property Descr];
+                SourceExpr=REPClassPropertyDescr;
+                ImplicitType=Boolean }
+
+    { 1000000096;2;Field  ;
+                Name=REPPropertyDateCheck;
+                CaptionML=[DEU=Eigenschaft Datum Check;
+                           ENU=Property Date Check];
+                SourceExpr=REPPropertyDateCheck;
+                ImplicitType=Boolean }
+
+    { 1000000097;2;Field  ;
+                Name=REPPropertyComment;
+                CaptionML=[DEU=Eigenschaft Kommentar;
+                           ENU=Property Comment];
+                SourceExpr=REPPropertyComment;
+                ImplicitType=Boolean }
+
+    { 1000000098;2;Field  ;
+                Name=REPCockpitToDoNo;
+                CaptionML=[DEU=Cockpit To-Do Nr.;
+                           ENU=Cockpit ToDo No];
+                SourceExpr=REPCockpitToDoNo;
+                ImplicitType=Boolean }
+
+    { 1000000099;2;Field  ;
+                Name=REPShowToday;
+                CaptionML=[DEU=Anzeige heute;
+                           ENU=Show Today];
+                SourceExpr=REPShowToday;
+                ImplicitType=Boolean }
+
+    { 1000000100;2;Field  ;
+                Name=REPShowPastInterval3;
+                CaptionML=[DEU=Anzeige Vergangenheit Intervall 3;
+                           ENU=Show Past Interval3];
+                SourceExpr=REPShowPastInterval3;
+                ImplicitType=Boolean }
+
+    { 1000000101;2;Field  ;
+                Name=REPShowPastInterval2;
+                CaptionML=[DEU=Anzeige Vergangenheit Intervall 2;
+                           ENU=Show Past Interval2];
+                SourceExpr=REPShowPastInterval2;
+                ImplicitType=Boolean }
+
+    { 1000000102;2;Field  ;
+                Name=REPShowPastInterval1;
+                CaptionML=[DEU=Anzeige Vergangenheit Intervall 1;
+                           ENU=Show Past Interval1];
+                SourceExpr=REPShowPastInterval1;
+                ImplicitType=Boolean }
+
+    { 1000000103;2;Field  ;
+                Name=REPShowFutureInterval1;
+                CaptionML=[DEU=Anzeige Zukunft Intervall 1;
+                           ENU=Show Future Interval1];
+                SourceExpr=REPShowFutureInterval1;
+                ImplicitType=Boolean }
+
+    { 1000000104;2;Field  ;
+                Name=REPShowFutureInterval2;
+                CaptionML=[DEU=Anzeige Zukunft Intervall 2;
+                           ENU=Show Future Interval2];
+                SourceExpr=REPShowFutureInterval2;
+                ImplicitType=Boolean }
+
+    { 1000000105;2;Field  ;
+                Name=REPShowFutureInterval3;
+                CaptionML=[DEU=Anzeige Zukunft Intervall 3;
+                           ENU=Show Future Interval3];
+                SourceExpr=REPShowFutureInterval3;
+                ImplicitType=Boolean }
+
+    { 1000000115;2;Field  ;
+                Name=REPGeneralDeleted;
+                CaptionML=[DEU=Generell gelîscht;
+                           ENU=General Deleted];
+                SourceExpr=REPGeneralDeleted;
+                ImplicitType=Boolean }
+
+    { 1000000116;2;Field  ;
+                Name=REPUserOnlyDeleted;
+                CaptionML=[DEU=FÅr User gelîscht;
+                           ENU=For User Deleted];
+                SourceExpr=REPUserOnlyDeleted;
+                ImplicitType=Boolean }
+
+    { 1000000205;1;Group  ;
+                Name=<Control1000000028>;
+                CaptionML=[DEU=Anzeige-Aktivierung Bewerbungen;
+                           ENU=Display-Activate Applications];
+                GroupType=Group }
+
+    { 1000000204;2;Field  ;
+                Name=ProcessingType;
+                CaptionML=[DEU=Verarbeitung Art;
+                           ENU=Processing Type];
+                SourceExpr=ProcessingType;
+                ImplicitType=Boolean }
+
+    { 1000000203;2;Field  ;
+                Name=ApplicationEmployeeNo;
+                CaptionML=[DEU=Bewerbung Personal Nr.;
+                           ENU=Application Employee No];
+                SourceExpr=ApplicationEmployeeNo;
+                ImplicitType=Boolean }
+
+    { 1000000202;2;Field  ;
+                Name=ApplicationLineNo;
+                CaptionML=[DEU=Bewerbung Zeilennr.;
+                           ENU=Application LineNo];
+                SourceExpr=ApplicationLineNo;
+                ImplicitType=Boolean }
+
+    { 1000000201;2;Field  ;
+                Name=ApplicationEmployeeName;
+                CaptionML=[DEU=Bewerbung Name;
+                           ENU=Application Name];
+                SourceExpr=ApplicationEmployeeName;
+                ImplicitType=Boolean }
+
+    { 1000000200;2;Field  ;
+                Name=ApplicationProcessNo;
+                CaptionML=[DEU=Bewerbungsvorgang Nr.;
+                           ENU=Application Process No];
+                SourceExpr=ApplicationProcessNo;
+                ImplicitType=Boolean }
+
+    { 1000000199;2;Field  ;
+                Name=ApplicationProcessDescription;
+                CaptionML=[DEU=Bewerbungsvorgang Beschreibung;
+                           ENU=Application Process Description];
+                SourceExpr=ApplicationProcessDescription;
+                ImplicitType=Boolean }
+
+    { 1000000198;2;Field  ;
+                Name=ApplicationDateCheck;
+                CaptionML=[DEU=Bewerbung Datum Check;
+                           ENU=Application Date Check];
+                SourceExpr=ApplicationDateCheck;
+                ImplicitType=Boolean }
+
+    { 1000000197;2;Field  ;
+                Name=DimensionCode;
+                CaptionML=[DEU=Dimension Code;
+                           ENU=Dimension Code];
+                SourceExpr=DimensionCode;
+                ImplicitType=Boolean }
+
+    { 1000000196;2;Field  ;
+                Name=DimensionValue;
+                CaptionML=[DEU=Dimension Wert;
+                           ENU=Dimension Value];
+                SourceExpr=DimensionValue;
+                ImplicitType=Boolean }
+
+    { 1000000195;2;Field  ;
+                Name=DimensionValueDescription;
+                CaptionML=[DEU=Dimension Wert Beschreibung;
+                           ENU=Dimension Value Description];
+                SourceExpr=DimensionValueDescription;
+                ImplicitType=Boolean }
+
+    { 1000000194;2;Field  ;
+                Name=Comment;
+                CaptionML=[DEU=Kommentar;
+                           ENU=Comment];
+                SourceExpr=Comment;
+                ImplicitType=Boolean }
+
+    { 1000000193;2;Field  ;
+                Name=Type;
+                CaptionML=[DEU=Art;
+                           ENU=Type];
+                SourceExpr=Type;
+                ImplicitType=Boolean }
+
+    { 1000000192;2;Field  ;
+                Name=EntryDate;
+                CaptionML=[DEU=Datum Eingang;
+                           ENU=Entry Date];
+                SourceExpr=EntryDate;
+                ImplicitType=Boolean }
+
+    { 1000000191;2;Field  ;
+                Name=JobAdvertNo;
+                CaptionML=[DEU=auf Stellenausschreibung Nr.;
+                           ENU=on Job Advert No];
+                SourceExpr=JobAdvertNo;
+                ImplicitType=Boolean }
+
+    { 1000000190;2;Field  ;
+                Name=JobAdvertLineNo;
+                CaptionML=[DEU=auf Stellenausschreibung Zeile Nr.;
+                           ENU=on Job Advert LineNo];
+                SourceExpr=JobAdvertLineNo;
+                ImplicitType=Boolean }
+
+    { 1000000189;2;Field  ;
+                Name=JobAdvertDescr;
+                CaptionML=[DEU=auf Stellenausschreibung Beschreibung;
+                           ENU=on Job Advert Descr];
+                SourceExpr=JobAdvertDescr;
+                ImplicitType=Boolean }
+
+    { 1000000188;2;Field  ;
+                Name=SpeculativeJobDescrNo;
+                CaptionML=[DEU=Initiativ-Bewerbung auf Stellenbeschreibung Nr.;
+                           ENU=Speculative Job Descr No];
+                SourceExpr=SpeculativeJobDescrNo;
+                ImplicitType=Boolean }
+
+    { 1000000187;2;Field  ;
+                Name=SpeculativeJobDescrLineNo;
+                CaptionML=[DEU=Initiativ-Bewerbung auf Stellenbeschreibung Zeile Nr.;
+                           ENU=Speculative Job Descr LineNo];
+                SourceExpr=SpeculativeJobDescrLineNo;
+                ImplicitType=Boolean }
+
+    { 1000000186;2;Field  ;
+                Name=SpeculativeJobDescrDescr;
+                CaptionML=[DEU=Initiativ-Bewerbung auf Stellenbeschreibung Beschreibung;
+                           ENU=Speculative Job Descr Descr];
+                SourceExpr=SpeculativeJobDescrDescr;
+                ImplicitType=Boolean }
+
+    { 1000000185;2;Field  ;
+                Name=AptitudeDegreeAssLevelNo;
+                CaptionML=[DEU=Eignungsgrad Bewertungsgrad Nr.;
+                           ENU=Aptitude Degree Ass Level No];
+                SourceExpr=AptitudeDegreeAssLevelNo;
+                ImplicitType=Boolean }
+
+    { 1000000184;2;Field  ;
+                Name=AptitudeDegreeAssLevelLineNo;
+                CaptionML=[DEU=Eignungsgrad Bewertungsgrad Zeile Nr.;
+                           ENU=Aptitude Degree Ass Level LineNo];
+                SourceExpr=AptitudeDegreeAssLevelLineNo;
+                ImplicitType=Boolean }
+
+    { 1000000183;2;Field  ;
+                Name=AptitudeDegreeAssLevelDescr;
+                CaptionML=[DEU=Eignungsgrad Bewertungsgrad Beschreibung;
+                           ENU=Aptitude Degree Ass Level Descr];
+                SourceExpr=AptitudeDegreeAssLevelDescr;
+                ImplicitType=Boolean }
+
+    { 1000000182;2;Field  ;
+                Name=OurInterestEngAssLevelNo;
+                CaptionML=[DEU=Unser Interesse an Personaleinstellung Bewertungsgrad Nr.;
+                           ENU=Our Interest Engage Ass Level No];
+                SourceExpr=OurInterestEngAssLevelNo;
+                ImplicitType=Boolean }
+
+    { 1000000181;2;Field  ;
+                Name=OurInterestEngAssLevelLineNo;
+                CaptionML=[DEU=Unser Interesse an Personaleinstellung Zeile Nr.;
+                           ENU=Our Interest Engage Ass Level LineNo];
+                SourceExpr=OurInterestEngAssLevelLineNo;
+                ImplicitType=Boolean }
+
+    { 1000000180;2;Field  ;
+                Name=OurInterestEngAssLevelDescr;
+                CaptionML=[DEU=Unser Interesse an Personaleinstellung Beschreibung;
+                           ENU=Our Interest Engage Ass Level Descr];
+                SourceExpr=OurInterestEngAssLevelDescr;
+                ImplicitType=Boolean }
+
+    { 1000000179;2;Field  ;
+                Name=CurrentProcessingStatus;
+                CaptionML=[DEU=aktueller Status Bearbeitung;
+                           ENU=Current Processing Status];
+                SourceExpr=CurrentProcessingStatus;
+                ImplicitType=Boolean }
+
+    { 1000000178;2;Field  ;
+                Name=CurrentProcessingStatusPerDate;
+                CaptionML=[DEU=aktueller Status Bearbeitung per Datum;
+                           ENU=Current Processing Status Per Date];
+                SourceExpr=CurrentProcessingStatusPerDate;
+                ImplicitType=Boolean }
+
+    { 1000000177;2;Field  ;
+                Name=WhereIsTheProcessEmplGrpNo;
+                CaptionML=[DEU=wo liegt der Vorgang aktuell / Personal Gruppe Nr.;
+                           ENU=Where Is The Process / Employee Group No];
+                SourceExpr=WhereIsTheProcessEmplGrpNo;
+                ImplicitType=Boolean }
+
+    { 1000000176;2;Field  ;
+                Name=WhereIsTheProcessEmplGrpDescr;
+                CaptionML=[DEU=wo liegt der Vorgang aktuell / Personal Gruppe Beschreibung;
+                           ENU=Where Is The Process / Employee Group Descr];
+                SourceExpr=WhereIsTheProcessEmplGrpDescr;
+                ImplicitType=Boolean }
+
+    { 1000000175;2;Field  ;
+                Name=WhereIsTheProcessFromWhen;
+                CaptionML=[DEU=wo liegt der Vorgang aktuell / seit wann;
+                           ENU=Where Is The Process / From When];
+                SourceExpr=WhereIsTheProcessFromWhen;
+                ImplicitType=Boolean }
+
+    { 1000000174;2;Field  ;
+                Name=CurrentTendencyAssLevelNo;
+                CaptionML=[DEU=aktuelle Tendenz Bewertungsgrad Nr.;
+                           ENU=Current Tendency Ass Level No];
+                SourceExpr=CurrentTendencyAssLevelNo;
+                ImplicitType=Boolean }
+
+    { 1000000173;2;Field  ;
+                Name=CurrentTendencyAssLevelLineNo;
+                CaptionML=[DEU=aktuelle Tendenz Bewertungsgrad Zeile Nr.;
+                           ENU=Current Tendency Ass Level LineNo];
+                SourceExpr=CurrentTendencyAssLevelLineNo;
+                ImplicitType=Boolean }
+
+    { 1000000172;2;Field  ;
+                Name=CurrentTendencyAssLevelDescr;
+                CaptionML=[DEU=aktuelle Tendenz Bewertungsgrad Beschreibung;
+                           ENU=Current Tendency Ass Level Descr];
+                SourceExpr=CurrentTendencyAssLevelDescr;
+                ImplicitType=Boolean }
+
+    { 1000000171;2;Field  ;
+                Name=DateReminder;
+                CaptionML=[DEU=Datum Wiedervorlage;
+                           ENU=Date Reminder];
+                SourceExpr=DateReminder;
+                ImplicitType=Boolean }
+
+    { 1000000008;2;Field  ;
+                Name=FeedbackExpectedToDate;
+                CaptionML=[DEU=RÅckmeldung erwartet bis Datum;
+                           ENU=Feedback Expected To Date];
+                SourceExpr=FeedbackExpectedToDate;
+                ImplicitType=Boolean }
+
+    { 1000000170;2;Field  ;
+                Name=ShowToday;
+                CaptionML=[DEU=Anzeige heute;
+                           ENU=Show Today];
+                SourceExpr=ShowToday;
+                ImplicitType=Boolean }
+
+    { 1000000169;2;Field  ;
+                Name=ShowPastInterval3;
+                CaptionML=[DEU=Anzeige Vergangenheit Intervall 3;
+                           ENU=Show Past Interval3];
+                SourceExpr=ShowPastInterval3;
+                ImplicitType=Boolean }
+
+    { 1000000168;2;Field  ;
+                Name=ShowPastInterval2;
+                CaptionML=[DEU=Anzeige Vergangenheit Intervall 2;
+                           ENU=Show Past Interval2];
+                SourceExpr=ShowPastInterval2;
+                ImplicitType=Boolean }
+
+    { 1000000167;2;Field  ;
+                Name=ShowPastInterval1;
+                CaptionML=[DEU=Anzeige Vergangenheit Intervall 1;
+                           ENU=Show Past Interval1];
+                SourceExpr=ShowPastInterval1;
+                ImplicitType=Boolean }
+
+    { 1000000166;2;Field  ;
+                Name=ShowFutureInterval1;
+                CaptionML=[DEU=Anzeige Zukunft Intervall 1;
+                           ENU=Show Future Interval1];
+                SourceExpr=ShowFutureInterval1;
+                ImplicitType=Boolean }
+
+    { 1000000130;2;Field  ;
+                Name=ShowFutureInterval2;
+                CaptionML=[DEU=Anzeige Zukunft Intervall 2;
+                           ENU=Show Future Interval2];
+                SourceExpr=ShowFutureInterval2;
+                ImplicitType=Boolean }
+
+    { 1000000129;2;Field  ;
+                Name=ShowFutureInterval3;
+                CaptionML=[DEU=Anzeige Zukunft Intervall 3;
+                           ENU=Show Future Interval3];
+                SourceExpr=ShowFutureInterval3;
+                ImplicitType=Boolean }
+
+    { 1000000003;1;Group  ;
+                Name=Parameter;
+                CaptionML=[DEU=Parameter;
+                           ENU=Parameter];
+                GroupType=Group }
+
+    { 1000000002;2;Field  ;
+                Name=RecordDateModify;
+                CaptionML=[DEU=Datensatz Datum letzte énderung;
+                           ENU=Record Date Modify];
+                SourceExpr=RecordDateModify;
+                ImplicitType=Date }
+
+    { 1000000001;2;Field  ;
+                Name=RecordTimeModify;
+                CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                           ENU=Record Time Modify];
+                SourceExpr=RecordTimeModify;
+                ImplicitType=Time }
+
+    { 1000000000;2;Field  ;
+                Name=RecordUserNoModify;
+                CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                           ENU=Record UserNo Modify];
+                SourceExpr=RecordUserNoModify;
+                ImplicitType=Code50 }
+
+    { 1113500026;1;Part   ;
+                Name=<SetupCockpitSub/TM>;
+                SubPageLink=Setup No.=FIELD(No.);
+                PagePartID=Page5056737;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      GfCheckAnal@1113500019 : Page 5056251;
+      GfCopyTo@1113500018 : Page 5056503;
+      GfDimCodeList@1113500017 : Page 5056394;
+      GfDimValueList@1113500016 : Page 5056250;
+      GuApplServices@1113500015 : Codeunit 5056255;
+      GrEmplFieldLine@1113500013 : Record 5056262;
+      GrVarRec@1113500012 : Record 5056327;
+      GrSetupTM@1113500014 : Record 5056275;
+      GrSetupCockLine@1000000003 : Record 5056411;
+      GrUserLineTM@1113500020 : Record 5056261;
+      GrCockControl@1000000002 : Record 5056409;
+      GrDimCode@1113500011 : Record 5056270;
+      GrDimCode1@1113500010 : Record 5056270;
+      GrDimValue@1113500009 : Record 5056315;
+      GrProperty@1113500008 : Record 5056400;
+      GrEmplControl@1113500007 : Record 5056317;
+      GrEmplControlAdditive@1113500006 : Record 5056276;
+      GrEmplComplaint@1113500005 : Record 5056280;
+      GrEmplSetupAssSums@1113500004 : Record 5056277;
+      GrEmployee@1113500003 : Record 5056260;
+      GcUserID@1113500002 : Code[50];
+      GiRecordCounter@1113500001 : Integer;
+      TgText001@1000000000 : TextConst 'DEU=Mîchten Sie alle Cockpit-Steuerungen Åbernehmen?;ENU=Do you want to assign all Cockpit-Controls?';
+      GrUserCockLine@1000000001 : Record 5056410;
+
+    BEGIN
+    END.
+  }
+}
+

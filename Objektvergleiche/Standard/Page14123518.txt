@@ -1,0 +1,140 @@
+OBJECT Page 14123518 ES Restore Point Objects
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=ENU=Restore Point Objects;
+    ApplicationArea=#All;
+    SourceTable=Table14123518;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1240520038;1 ;ActionGroup;
+                      CaptionML=ENU=O&bject }
+      { 1240520040;2 ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=ENU=Object Where-Used;
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Where-Used;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ObjectWhereUsed;
+                               END;
+                                }
+      { 1240520039;2 ;Action    ;
+                      CaptionML=ENU=Comments;
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=ViewComments;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Comment(2,'');
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520033;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Version Code";
+                ImplicitType=Code20 }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Company Name";
+                Visible=FALSE;
+                ImplicitType=Text30 }
+
+    { 1240520013;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=ID;
+                ImplicitType=Integer }
+
+    { 1240520015;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Name;
+                ImplicitType=Text30 }
+
+    { 1240520017;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Modified;
+                ImplicitType=Boolean }
+
+    { 1240520029;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Version List";
+                ImplicitType=Text250 }
+
+    { 1240520025;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Date;
+                ImplicitType=Date }
+
+    { 1240520027;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Time;
+                ImplicitType=Time }
+
+    { 1240520021;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="BLOB Size";
+                ImplicitType=Integer }
+
+    { 1240520019;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Compiled;
+                ImplicitType=Boolean }
+
+    { 1240520023;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="DBM Table No.";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520031;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Caption;
+                Visible=FALSE;
+                ImplicitType=Text250 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1906771507;1;Part   ;
+                ApplicationArea=#ALL;
+                SubPageLink=Object Type=FIELD(Type),
+                            Object ID=FIELD(ID);
+                PagePartID=Page14123584;
+                Visible=TRUE;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,86 @@
+OBJECT Report 50097 Release Vendor Customer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.01.23;
+    Time=13:14:56;
+    Version List=KVS14.15;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 60000;   ;DataItem;Vendor              ;
+               DataItemTable=Table23;
+               OnPreDataItem=BEGIN
+                               IF NOT bVend THEN
+                                 CurrReport.BREAK;
+                               IF Vendor.GETFILTERS = '' THEN
+                                 IF NOT CONFIRM('Sie haben keinen Filter fÅr Kreditoren eingetragen. Sollen alle Kreditoren abgeschlossen werden?',FALSE) THEN
+                                   CurrReport.BREAK;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  MandFieldsLibLoc.FinishVend(Vendor);
+                                END;
+
+               ReqFilterFields=No. }
+
+    { 60001;0  ;DataItem;Customer            ;
+               DataItemTable=Table18;
+               OnPreDataItem=BEGIN
+                               IF NOT bCust THEN
+                                 CurrReport.BREAK;
+                               IF Customer.GETFILTERS = '' THEN
+                                 IF NOT CONFIRM('Sie haben keinen Filter fÅr Debitoren eingetragen. Sollen alle Debitoren abgeschlossen werden?',FALSE) THEN
+                                   CurrReport.BREAK;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  MandFieldsLibLoc.FinishCust(Customer);
+                                END;
+
+               ReqFilterFields=No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 60000;   ;Container ;
+                  Name=Cust/Vend;
+                  ContainerType=ContentArea }
+
+      { 60002;1  ;Field     ;
+                  Name=Kreditoren freigeben;
+                  SourceExpr=bVend }
+
+      { 60001;1  ;Field     ;
+                  Name=Debitoren Freigeben;
+                  SourceExpr=bCust }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      MandFieldsLibLoc@60000 : Codeunit 5048783;
+      bCust@60001 : Boolean;
+      bVend@60002 : Boolean;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

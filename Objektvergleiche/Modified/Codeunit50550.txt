@@ -1,0 +1,90 @@
+OBJECT Codeunit 50550 Job Statistic Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OutlineAgreementSetup@50000 : Record 50800;
+      HasGotOutlineAgreementSetup@50002 : Boolean;
+
+    PROCEDURE CalcOrderValueLCY@50006(JobPar@50000 : Record 167;AmountTypePar@50002 : 'Base,Addendum,Both';DateFilterPar@50003 : Text) : Decimal;
+    VAR
+      PSAJobPSPLineLoc@50001 : Record 5026264;
+    BEGIN
+      // Used in Rep. 50610 and 50600
+      GetOutLineAgreementSetup;
+      PSAJobPSPLineLoc.RESET;
+      PSAJobPSPLineLoc.SETRANGE("Job No.",JobPar."No.");
+      PSAJobPSPLineLoc.SETRANGE(Active,TRUE);
+      CASE AmountTypePar OF
+        AmountTypePar::Base:
+          PSAJobPSPLineLoc.SETRANGE(Addendum,FALSE);
+        AmountTypePar::Addendum:
+          PSAJobPSPLineLoc.SETRANGE(Addendum,TRUE);
+      END;
+      PSAJobPSPLineLoc.SETRANGE(Type,PSAJobPSPLineLoc.Type::"Work Package");
+      IF DateFilterPar <> '' THEN BEGIN
+        PSAJobPSPLineLoc.SETFILTER("Starting Date",DateFilterPar);
+      END;
+      IF OutlineAgreementSetup."Work Package Accruals" <> '' THEN BEGIN
+        PSAJobPSPLineLoc.SETFILTER("No.",'<>%1',OutlineAgreementSetup."Work Package Accruals");
+      END;
+      PSAJobPSPLineLoc.CALCSUMS("Total Price (LCY)");
+      EXIT(PSAJobPSPLineLoc."Total Price (LCY)");
+    END;
+
+    PROCEDURE CalcActualOrderValue@50003(JobPar@50000 : Record 167;DateFilterPar@50002 : Text;WithOutlineMgtAccrualsPar@50003 : Boolean) : Decimal;
+    VAR
+      JobLedgerEntryLoc@50001 : Record 169;
+    BEGIN
+      // Used in Rep. 50610
+      IF NOT WithOutlineMgtAccrualsPar THEN BEGIN
+        GetOutLineAgreementSetup;
+      END;
+      JobLedgerEntryLoc.RESET;
+      JobLedgerEntryLoc.SETRANGE("Job No.",JobPar."No.");
+      JobLedgerEntryLoc.SETRANGE("Entry Type",JobLedgerEntryLoc."Entry Type"::Sale);
+      JobLedgerEntryLoc.SETFILTER("Posting Date",DateFilterPar);
+      IF NOT WithOutlineMgtAccrualsPar THEN BEGIN
+        IF OutlineAgreementSetup."Work Package Accruals" <> '' THEN BEGIN
+          JobLedgerEntryLoc.SETFILTER("Work Package Code",'<>%1',OutlineAgreementSetup."Work Package Accruals");
+        END;
+      END;
+      JobLedgerEntryLoc.CALCSUMS("Total Price (LCY)");
+      EXIT(JobLedgerEntryLoc."Total Price (LCY)");
+    END;
+
+    LOCAL PROCEDURE GetOutLineAgreementSetup@50001();
+    BEGIN
+      IF HasGotOutlineAgreementSetup THEN BEGIN
+        EXIT;
+      END;
+
+      OutlineAgreementSetup.GET;
+      HasGotOutlineAgreementSetup := TRUE;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     154          Created
+    }
+    END.
+  }
+}
+

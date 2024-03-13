@@ -1,0 +1,859 @@
+OBJECT Page 5056840 AssessmentCGPGroupCard/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.09.19;
+    Time=19:38:58;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bewertung Kompetenz/Ziel/Potenzial Gruppe Karte;
+               ENU=Assessment Competence/Goal/Potential Group Card];
+    SourceTable=Table5056431;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetupTM.GET('1');
+
+                 IF (GcEmplNo <> '') AND (GcAssessmentGroup <> '') AND (GiLineNumber > 0) THEN BEGIN
+                   FILTERGROUP(4);
+                   Rec.SETRANGE(Rec."Employee No.",GcEmplNo);
+                   Rec.SETRANGE(Rec.CompGoalPotGroupNo,GcAssessmentGroup);
+                   Rec.SETRANGE(Rec.CompGoalPotGroupLineNo,GiLineNumber);
+                   FILTERGROUP(0);
+                 END;
+
+                 GtAssessmentDeviating := '||||||||||';
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnQueryClosePage=VAR
+                       LiLineNumber@1000000000 : Integer;
+                     BEGIN
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000022;  ;ActionContainer;
+                      Name=<Action1900000000>;
+                      ActionContainerType=ActionItems }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1000000005;2;Field  ;
+                Name=Employee No.;
+                CaptionML=[DEU=Personalnr.;
+                           ENU=Employee No.];
+                ApplicationArea=#All;
+                SourceExpr="Employee No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 1000000006;2;Field  ;
+                Name=Name;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                ImplicitType=Text50 }
+
+    { 1000000003;2;Field  ;
+                Name=CompGoalPotGroupNo;
+                CaptionML=[DEU=Kompetenz/Ziel/Potenzial Gruppennr.;
+                           ENU=Comp Goal Pot Group No];
+                ApplicationArea=#All;
+                SourceExpr=CompGoalPotGroupNo;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 1000000004;2;Field  ;
+                Name=CompGoalPotGroupLineNo;
+                CaptionML=[DEU=Kompetenz/Ziel/Potenzial Gruppe Zeilennr.;
+                           ENU=Comp Goal Pot Group LineNo];
+                ApplicationArea=#All;
+                SourceExpr=CompGoalPotGroupLineNo;
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 1113500001;2;Field  ;
+                Name=Description;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                Editable=FALSE;
+                ImplicitType=Text250 }
+
+    { 1113500003;2;Field  ;
+                Name=Description2;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description2];
+                ApplicationArea=#All;
+                SourceExpr=Description2;
+                Editable=FALSE;
+                ImplicitType=Text30 }
+
+    { 1000000001;2;Field  ;
+                Name=DimensionFromDate;
+                CaptionML=[DEU=Dimension Von Datum;
+                           ENU=Dimension From Date];
+                ApplicationArea=#All;
+                SourceExpr=DimensionFromDate;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 1000000000;2;Field  ;
+                Name=DimensionToDate;
+                CaptionML=[DEU=Dimension Bis Datum;
+                           ENU=Dimension To Date];
+                ApplicationArea=#All;
+                SourceExpr=DimensionToDate;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 1113500007;1;Group  ;
+                Name=Parameter;
+                CaptionML=[DEU=Parameter;
+                           ENU=Parameter];
+                GroupType=Group }
+
+    { 1113500006;2;Field  ;
+                Name=RecordDateModify;
+                CaptionML=[DEU=Datensatz Datum letzte Žnderung;
+                           ENU=Record Date Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordDateModify;
+                ImplicitType=Date }
+
+    { 1113500005;2;Field  ;
+                Name=RecordTimeModify;
+                CaptionML=[DEU=Datensatz Uhrzeit letzte Žnderung;
+                           ENU=Record Time Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordTimeModify;
+                ImplicitType=Time }
+
+    { 1113500004;2;Field  ;
+                Name=RecordUserNoModify;
+                CaptionML=[DEU=Datensatz Benutzernr. letzte Žnderung;
+                           ENU=Record UserNo Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordUserNoModify;
+                ImplicitType=Code50 }
+
+    { 11  ;1   ;Part      ;
+                Name=<AssessmentCGPGroupSub/TM>;
+                CaptionML=[DEU=Sollvorgaben Kompetenz/Ziel/Potenzial;
+                           ENU=Target Competence/Goal/Potential];
+                ApplicationArea=#All;
+                SubPageLink=Employee No.=FIELD(Employee No.),
+                            CompGoalPotGroupNo=FIELD(CompGoalPotGroupNo),
+                            CompGoalPotGroupLineNo=FIELD(CompGoalPotGroupLineNo);
+                PagePartID=Page5056841;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      TgText002@1113500014 : TextConst 'DEU=Kopieren nicht erfolgreich - Ziel-Nummer bereits vorhanden;ENU=Copying not successful - number already exists.';
+      GfPropertyList@1000000017 : Page 5056361;
+      GfEmplControlAdditiveList@1000000043 : Page 5056273;
+      GfDimCodeList@1000000007 : Page 5056394;
+      GfDimValueList@1000000006 : Page 5056250;
+      GfCGPGroupList@1000000001 : Page 5056392;
+      GfCheckAnal@1113500008 : Page 5056251;
+      GfAssScaleCard@1000000041 : Page 5056785;
+      GfCopyTo@1113500012 : Page 5056503;
+      GuStdServices@1000000051 : Codeunit 5056250;
+      GuApplServices@1113500017 : Codeunit 5056255;
+      GrVarRec@1113500015 : Record 5056327;
+      GrSetupTM@1113500018 : Record 5056275;
+      GrUserLineTM@1113500019 : Record 5056261;
+      GrDimCode@1000000009 : Record 5056270;
+      GrDimValue@1000000008 : Record 5056315;
+      GrCGPGroup@1000000000 : Record 5056273;
+      GrCGPGroupLine@1000000005 : Record 5056274;
+      GrProperty@1000000020 : Record 5056400;
+      GrProperty1@1000000046 : Record 5056400;
+      GrEmplControlAdditive@1000000044 : Record 5056276;
+      GrEmplCGPGroup@1000000002 : Record 5056431;
+      GrEmplCGPGroupLine@1000000004 : Record 5056432;
+      GrCGPAssTemp@1000000048 : Record 5056403;
+      GoPermissionType@1000000053 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000052 : Boolean;
+      GcUserID@1113500001 : Code[50];
+      GiRecordCounter@1113500000 : Integer;
+      TgText003@1000000011 : TextConst 'DEU=Sollen die erzeugten Daten der aktuellen Periode zugeordnet werden?;ENU=Do you want to assign the data to the current period?';
+      TgText004@1000000013 : TextConst 'DEU=Sollen alle Elemente nur fr die aktuelle Periode %1 bis %2 zurckgesetzt werden?;ENU=Do you want to reset all elements only for the current period from %1 to %2?';
+      TgText005@1000000012 : TextConst 'DEU=Sollen alle tats„chlich fr alle Perioden zurckgesetzt werden?;ENU=Do you want to reset all elements for all periods indeed?';
+      TgText006@1000000047 : TextConst 'DEU=Die Qualifikation kann nur EINER Kompetenz/Ziel/Potenzial-Gruppe zugeordnet werden;ENU=The Qualification can only be assigned to ONE Competence/Goal/Potential-Group';
+      TgText007@1000000022 : TextConst 'DEU=Das Gespr„ch kann nur EINER Kompetenz/Ziel/Potenzial-Gruppe zugeordnet werden;ENU=The Interview can only be assigned to ONE Competence/Goal/Potential-Group';
+      TgError001@1000000042 : TextConst 'DEU=So geht''s nicht!;ENU=No go!';
+      TgError998@1000000010 : TextConst 'DEU=Ungltige Datumseingabe;ENU=Date invalid';
+      GcEmplNo@1000000015 : Code[20];
+      GcAssessmentGroup@1000000049 : Code[10];
+      GiLineNumber@1000000050 : Integer;
+      GcCompGoalPotGroupNo@1000000014 : Code[20];
+      GiCompGoalPotGroupLineNo@1000000003 : Integer;
+      GiAssessmentCount@1000000021 : Integer;
+      GbChangeElementsAll@1000000019 : Boolean;
+      GbChangeElementsPeriod@1000000018 : Boolean;
+      GoScaleDef@1000000040 : ' ,Employee Competence/Goal/Potential/Property,Employee Competence/Goal/Potential,Employee Property,Job Description Competence/Goal/Potential/Property,Job Description Competence/Goal/Potential,Job Description Property';
+      GbCompGoalPotAll@1000000039 : Boolean;
+      GbCompGoalPotCurrentPeriod@1000000038 : Boolean;
+      GbCompGoalPotEvaluationTarget@1000000037 : Boolean;
+      GbCompGoalPotTargetScaleMax@1000000036 : Boolean;
+      GiCompGoalPotTargetScaleNum@1000000035 : Integer;
+      GbCompGoalPotPerformAssessment@1000000034 : Boolean;
+      GbCompGoalPotAssessScaleMax@1000000033 : Boolean;
+      GiCompGoalPotAssessScaleNum@1000000032 : Integer;
+      GbPropertyAll@1000000031 : Boolean;
+      GbPropertyCurrentPeriod@1000000030 : Boolean;
+      GbPropertyEvaluationTarget@1000000029 : Boolean;
+      GbPropertyTargetScaleMax@1000000028 : Boolean;
+      GiPropertyTargetScaleNum@1000000027 : Integer;
+      GbPropertyPerformAssessment@1000000026 : Boolean;
+      GbPropertyAssessScaleMax@1000000025 : Boolean;
+      GiPropertyAssessScaleNum@1000000024 : Integer;
+      GtAssessmentDeviating@1000000023 : Text[20];
+      GoRelatedInformation@1000000045 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      GoRelatedInformation1@1000000016 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      TgError999@1000000054 : TextConst 'DEU=Bearbeitung des Datensatzes fr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE Def@1000000001(PcEmplNo@1000000000 : Code[20];PcAssessmentGroup@1000000001 : Code[10];PiLineNumber@1000000002 : Integer);
+    BEGIN
+      GcEmplNo := PcEmplNo;
+      GcAssessmentGroup := PcAssessmentGroup;
+      GiLineNumber := PiLineNumber;
+    END;
+
+    PROCEDURE ReadCGPAssessmentTarSet@1000000004(PiPos@1000000000 : Integer);
+    VAR
+      LiI@1000000001 : Integer;
+      LiCount@1000000003 : Integer;
+      LbExit@1000000002 : Boolean;
+    BEGIN
+    END;
+
+    PROCEDURE FillCGPAssessmentTarSet@1000000003(PiPos@1000000000 : Integer);
+    VAR
+      LiI@1000000001 : Integer;
+      LiCount@1000000003 : Integer;
+      LbExit@1000000002 : Boolean;
+    BEGIN
+      IF PiPos = 0 THEN BEGIN
+        EXIT;
+      END;
+
+      CASE PiPos OF
+        1:
+          BEGIN
+            GrEmplCGPGroupLine.AssessmentScale1Def := TRUE;
+            GrEmplCGPGroupLine.AssessmentScale2Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale3Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale4Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale5Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale6Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale7Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale8Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale9Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale10Def := FALSE;
+          END;
+        2:
+          BEGIN
+            GrEmplCGPGroupLine.AssessmentScale1Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale2Def := TRUE;
+            GrEmplCGPGroupLine.AssessmentScale3Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale4Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale5Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale6Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale7Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale8Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale9Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale10Def := FALSE;
+          END;
+        3:
+          BEGIN
+            GrEmplCGPGroupLine.AssessmentScale1Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale2Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale3Def := TRUE;
+            GrEmplCGPGroupLine.AssessmentScale4Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale5Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale6Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale7Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale8Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale9Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale10Def := FALSE;
+          END;
+        4:
+          BEGIN
+            GrEmplCGPGroupLine.AssessmentScale1Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale2Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale3Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale4Def := TRUE;
+            GrEmplCGPGroupLine.AssessmentScale5Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale6Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale7Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale8Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale9Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale10Def := FALSE;
+          END;
+        5:
+          BEGIN
+            GrEmplCGPGroupLine.AssessmentScale1Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale2Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale3Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale4Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale5Def := TRUE;
+            GrEmplCGPGroupLine.AssessmentScale6Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale7Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale8Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale9Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale10Def := FALSE;
+          END;
+        6:
+          BEGIN
+            GrEmplCGPGroupLine.AssessmentScale1Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale2Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale3Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale4Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale5Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale6Def := TRUE;
+            GrEmplCGPGroupLine.AssessmentScale7Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale8Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale9Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale10Def := FALSE;
+          END;
+        7:
+          BEGIN
+            GrEmplCGPGroupLine.AssessmentScale1Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale2Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale3Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale4Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale5Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale6Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale7Def := TRUE;
+            GrEmplCGPGroupLine.AssessmentScale8Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale9Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale10Def := FALSE;
+          END;
+        8:
+          BEGIN
+            GrEmplCGPGroupLine.AssessmentScale1Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale2Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale3Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale4Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale5Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale6Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale7Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale8Def := TRUE;
+            GrEmplCGPGroupLine.AssessmentScale9Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale10Def := FALSE;
+          END;
+        9:
+          BEGIN
+            GrEmplCGPGroupLine.AssessmentScale1Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale2Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale3Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale4Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale5Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale6Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale7Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale8Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale9Def := TRUE;
+            GrEmplCGPGroupLine.AssessmentScale10Def := FALSE;
+          END;
+        10:
+          BEGIN
+            GrEmplCGPGroupLine.AssessmentScale1Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale2Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale3Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale4Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale5Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale6Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale7Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale8Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale9Def := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale10Def := TRUE;
+          END;
+      END;
+
+      LiI := 0;
+      LbExit := FALSE;
+      GrProperty.RESET;
+      GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+      GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Perform Ass Property (Alter)");
+      LiCount := GrProperty.COUNT;
+      IF LiCount > 0 THEN BEGIN
+        GrProperty.RESET;
+        GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+        GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Perform Ass Property (Alter)");
+        IF GrProperty.FIND('-') THEN BEGIN
+          REPEAT
+            LiI := LiI + 1;
+            IF LiI = PiPos THEN BEGIN
+              GrEmplCGPGroupLine.AssessmentLevelNoDef := GrProperty."No.";
+              GrEmplCGPGroupLine.AssessmentLevelLineNoDef := GrProperty."Line No.";
+              LbExit := TRUE;
+            END;
+          UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+        END;
+      END ELSE BEGIN
+        GrProperty.RESET;
+        GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+        GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Performance Assessment");
+        LiCount := GrProperty.COUNT;
+        IF LiCount > 0 THEN BEGIN
+          GrProperty.RESET;
+          GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+          GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Performance Assessment");
+          IF GrProperty.FIND('-') THEN BEGIN
+            REPEAT
+              LiI := LiI + 1;
+              IF LiI = PiPos THEN BEGIN
+                GrEmplCGPGroupLine.AssessmentLevelNoDef := GrProperty."No.";
+                GrEmplCGPGroupLine.AssessmentLevelLineNoDef := GrProperty."Line No.";
+                LbExit := TRUE;
+              END;
+            UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+          END;
+        END ELSE BEGIN
+          GrProperty.RESET;
+          GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+          GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+          LiCount := GrProperty.COUNT;
+          IF LiCount > 0 THEN BEGIN
+            GrProperty.RESET;
+            GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+            GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+            IF GrProperty.FIND('-') THEN BEGIN
+              REPEAT
+                LiI := LiI + 1;
+                IF LiI = PiPos THEN BEGIN
+                  GrEmplCGPGroupLine.AssessmentLevelNoDef := GrProperty."No.";
+                  GrEmplCGPGroupLine.AssessmentLevelLineNoDef := GrProperty."Line No.";
+                  LbExit := TRUE;
+                END;
+              UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE ReadCGPAssessmentAssSet@1000000005(PiPos@1000000000 : Integer);
+    VAR
+      LiI@1000000001 : Integer;
+      LiCount@1000000003 : Integer;
+      LbExit@1000000002 : Boolean;
+    BEGIN
+      IF (GbCompGoalPotAll = TRUE) OR (GbCompGoalPotCurrentPeriod = TRUE) THEN BEGIN
+        IF Rec."Employee No." <> '' THEN BEGIN
+          GrEmplCGPGroupLine.RESET;
+          GrEmplCGPGroupLine.SETRANGE(GrEmplCGPGroupLine."Employee No.",Rec."Employee No.");
+          IF GbCompGoalPotCurrentPeriod THEN BEGIN
+            GrEmplCGPGroupLine.SETRANGE(GrEmplCGPGroupLine.DimensionFromDate,GrSetupTM.BeginOfCurrentPeriod);
+          END;
+          IF GrEmplCGPGroupLine.FIND('-') THEN BEGIN
+            REPEAT
+              FillCGPAssessmentAssSet(PiPos);
+              FillAssessmentDefinition;
+              GrEmplCGPGroupLine.MODIFY;
+            UNTIL GrEmplCGPGroupLine.NEXT = 0;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE FillCGPAssessmentAssSet@1000000006(PiPos@1000000000 : Integer);
+    VAR
+      LiI@1000000001 : Integer;
+      LiCount@1000000003 : Integer;
+      LbExit@1000000002 : Boolean;
+      LbFound@1000000004 : Boolean;
+    BEGIN
+      IF PiPos = 0 THEN BEGIN
+        EXIT;
+      END;
+
+      CASE PiPos OF
+        1:
+          BEGIN
+            GrEmplCGPGroupLine.AssessmentScale1Ass := TRUE;
+            GrEmplCGPGroupLine.AssessmentScale2Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale3Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale4Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale5Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale6Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale7Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale8Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale9Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale10Ass := FALSE;
+          END;
+        2:
+          BEGIN
+            GrEmplCGPGroupLine.AssessmentScale1Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale2Ass := TRUE;
+            GrEmplCGPGroupLine.AssessmentScale3Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale4Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale5Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale6Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale7Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale8Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale9Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale10Ass := FALSE;
+          END;
+        3:
+          BEGIN
+            GrEmplCGPGroupLine.AssessmentScale1Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale2Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale3Ass := TRUE;
+            GrEmplCGPGroupLine.AssessmentScale4Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale5Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale6Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale7Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale8Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale9Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale10Ass := FALSE;
+          END;
+        4:
+          BEGIN
+            GrEmplCGPGroupLine.AssessmentScale1Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale2Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale3Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale4Ass := TRUE;
+            GrEmplCGPGroupLine.AssessmentScale5Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale6Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale7Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale8Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale9Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale10Ass := FALSE;
+          END;
+        5:
+          BEGIN
+            GrEmplCGPGroupLine.AssessmentScale1Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale2Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale3Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale4Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale5Ass := TRUE;
+            GrEmplCGPGroupLine.AssessmentScale6Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale7Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale8Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale9Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale10Ass := FALSE;
+          END;
+        6:
+          BEGIN
+            GrEmplCGPGroupLine.AssessmentScale1Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale2Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale3Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale4Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale5Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale6Ass := TRUE;
+            GrEmplCGPGroupLine.AssessmentScale7Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale8Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale9Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale10Ass := FALSE;
+          END;
+        7:
+          BEGIN
+            GrEmplCGPGroupLine.AssessmentScale1Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale2Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale3Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale4Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale5Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale6Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale7Ass := TRUE;
+            GrEmplCGPGroupLine.AssessmentScale8Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale9Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale10Ass := FALSE;
+          END;
+        8:
+          BEGIN
+            GrEmplCGPGroupLine.AssessmentScale1Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale2Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale3Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale4Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale5Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale6Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale7Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale8Ass := TRUE;
+            GrEmplCGPGroupLine.AssessmentScale9Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale10Ass := FALSE;
+          END;
+        9:
+          BEGIN
+            GrEmplCGPGroupLine.AssessmentScale1Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale2Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale3Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale4Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale5Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale6Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale7Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale8Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale9Ass := TRUE;
+            GrEmplCGPGroupLine.AssessmentScale10Ass := FALSE;
+          END;
+        10:
+          BEGIN
+            GrEmplCGPGroupLine.AssessmentScale1Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale2Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale3Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale4Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale5Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale6Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale7Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale8Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale9Ass := FALSE;
+            GrEmplCGPGroupLine.AssessmentScale10Ass := TRUE;
+          END;
+      END;
+
+      LiI := 0;
+      LbExit := FALSE;
+      LbFound := FALSE;
+
+      GrProperty.RESET;
+      GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+      GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Perform Ass CGP (Alter)");
+      LiCount := GrProperty.COUNT;
+      IF LiCount > 0 THEN BEGIN
+        GrProperty.RESET;
+        GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+        GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Perform Ass CGP (Alter)");
+        IF GrProperty.FIND('-') THEN BEGIN
+          LbFound := TRUE;
+          REPEAT
+            LiI := LiI + 1;
+            IF LiI = PiPos THEN BEGIN
+              GrEmplCGPGroupLine.AssessmentLevelNoAss := GrProperty."No.";
+              GrEmplCGPGroupLine.AssessmentLevelLineNoAss := GrProperty."Line No.";
+              LbExit := TRUE;
+            END;
+          UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+        END;
+      END ELSE BEGIN
+        GrProperty.RESET;
+        GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+        GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Performance Assessment");
+        LiCount := GrProperty.COUNT;
+        IF LiCount > 0 THEN BEGIN
+          GrProperty.RESET;
+          GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+          GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::"Performance Assessment");
+          IF GrProperty.FIND('-') THEN BEGIN
+            LbFound := TRUE;
+            REPEAT
+              LiI := LiI + 1;
+              IF LiI = PiPos THEN BEGIN
+                GrEmplCGPGroupLine.AssessmentLevelNoAss := GrProperty."No.";
+                GrEmplCGPGroupLine.AssessmentLevelLineNoAss := GrProperty."Line No.";
+                LbExit := TRUE;
+              END;
+            UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+          END;
+        END ELSE BEGIN
+          GrProperty.RESET;
+          GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+          GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+          LiCount := GrProperty.COUNT;
+          IF LiCount > 0 THEN BEGIN
+            GrProperty.RESET;
+            GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::"Assessment Level");
+            GrProperty.SETRANGE(GrProperty.AssessmentLevelSource,GrProperty.AssessmentLevelSource::Standard);
+            IF GrProperty.FIND('-') THEN BEGIN
+              LbFound := TRUE;
+              REPEAT
+                LiI := LiI + 1;
+                IF LiI = PiPos THEN BEGIN
+                  GrEmplCGPGroupLine.AssessmentLevelNoAss := GrProperty."No.";
+                  GrEmplCGPGroupLine.AssessmentLevelLineNoAss := GrProperty."Line No.";
+                  LbExit := TRUE;
+                END;
+              UNTIL (LbExit = TRUE) OR (GrProperty.NEXT = 0);
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE ReadCGPAssessmentDeviating@1000000014();
+    BEGIN
+      IF Rec."Employee No." <> '' THEN BEGIN
+        GrEmplCGPGroupLine.RESET;
+        GrEmplCGPGroupLine.SETRANGE(GrEmplCGPGroupLine."Employee No.",Rec."Employee No.");
+        IF GbCompGoalPotCurrentPeriod THEN BEGIN
+          GrEmplCGPGroupLine.SETRANGE(GrEmplCGPGroupLine.DimensionFromDate,GrSetupTM.BeginOfCurrentPeriod);
+        END;
+        IF GrEmplCGPGroupLine.FIND('-') THEN BEGIN
+          REPEAT
+            FillCGPAssessmentDeviating;
+            GrEmplCGPGroupLine.MODIFY;
+          UNTIL GrEmplCGPGroupLine.NEXT = 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE FillCGPAssessmentDeviating@1000000013();
+    VAR
+      LiScaleDef@1000000000 : Integer;
+      LiScaleAss@1000000001 : Integer;
+    BEGIN
+      GrEmplCGPGroupLine.AssessmentDeviatingMinus := '';
+      GrEmplCGPGroupLine.AssessmentNeutral := '';
+      GrEmplCGPGroupLine.AssessmentDeviatingPlus := '';
+
+      LiScaleDef := 0;
+      IF GrEmplCGPGroupLine.AssessmentScale1Def THEN BEGIN
+        LiScaleDef := 1;
+      END;
+      IF GrEmplCGPGroupLine.AssessmentScale2Def THEN BEGIN
+        LiScaleDef := 2;
+      END;
+      IF GrEmplCGPGroupLine.AssessmentScale3Def THEN BEGIN
+        LiScaleDef := 3;
+      END;
+      IF GrEmplCGPGroupLine.AssessmentScale4Def THEN BEGIN
+        LiScaleDef := 4;
+      END;
+      IF GrEmplCGPGroupLine.AssessmentScale5Def THEN BEGIN
+        LiScaleDef := 5;
+      END;
+      IF GrEmplCGPGroupLine.AssessmentScale6Def THEN BEGIN
+        LiScaleDef := 6;
+      END;
+      IF GrEmplCGPGroupLine.AssessmentScale7Def THEN BEGIN
+        LiScaleDef := 7;
+      END;
+      IF GrEmplCGPGroupLine.AssessmentScale8Def THEN BEGIN
+        LiScaleDef := 8;
+      END;
+      IF GrEmplCGPGroupLine.AssessmentScale9Def THEN BEGIN
+        LiScaleDef := 9;
+      END;
+      IF GrEmplCGPGroupLine.AssessmentScale10Def THEN BEGIN
+        LiScaleDef := 10;
+      END;
+
+      LiScaleAss := 0;
+      IF GrEmplCGPGroupLine.AssessmentScale1Ass THEN BEGIN
+        LiScaleAss := 1;
+      END;
+      IF GrEmplCGPGroupLine.AssessmentScale2Ass THEN BEGIN
+        LiScaleAss := 2;
+      END;
+      IF GrEmplCGPGroupLine.AssessmentScale3Ass THEN BEGIN
+        LiScaleAss := 3;
+      END;
+      IF GrEmplCGPGroupLine.AssessmentScale4Ass THEN BEGIN
+        LiScaleAss := 4;
+      END;
+      IF GrEmplCGPGroupLine.AssessmentScale5Ass THEN BEGIN
+        LiScaleAss := 5;
+      END;
+      IF GrEmplCGPGroupLine.AssessmentScale6Ass THEN BEGIN
+        LiScaleAss := 6;
+      END;
+      IF GrEmplCGPGroupLine.AssessmentScale7Ass THEN BEGIN
+        LiScaleAss := 7;
+      END;
+      IF GrEmplCGPGroupLine.AssessmentScale8Ass THEN BEGIN
+        LiScaleAss := 8;
+      END;
+      IF GrEmplCGPGroupLine.AssessmentScale9Ass THEN BEGIN
+        LiScaleAss := 9;
+      END;
+      IF GrEmplCGPGroupLine.AssessmentScale10Ass THEN BEGIN
+        LiScaleAss := 10;
+      END;
+
+      IF (LiScaleDef > 0) AND (LiScaleAss > 0) THEN BEGIN
+        IF (LiScaleDef > LiScaleAss) THEN BEGIN
+          GrEmplCGPGroupLine.AssessmentDeviatingMinus := GtAssessmentDeviating;
+        END;
+        IF (LiScaleDef = LiScaleAss) THEN BEGIN
+          GrEmplCGPGroupLine.AssessmentNeutral := GtAssessmentDeviating;
+        END;
+        IF (LiScaleDef < LiScaleAss) THEN BEGIN
+          GrEmplCGPGroupLine.AssessmentDeviatingPlus := GtAssessmentDeviating;
+        END;
+      END;
+    END;
+
+    PROCEDURE FillAssessmentDefinition@1000000009();
+    BEGIN
+      GrEmplCGPGroupLine.AssessmentDefinition := '';
+      GrCGPAssTemp.RESET;
+      IF GrEmplCGPGroupLine.StructureNo1 <> '' THEN BEGIN
+        GrCGPAssTemp.SETRANGE(GrCGPAssTemp.StructureNo1,GrEmplCGPGroupLine.StructureNo1);
+      END;
+      IF GrEmplCGPGroupLine.StructureNo2 <> '' THEN BEGIN
+        GrCGPAssTemp.SETRANGE(GrCGPAssTemp.StructureNo2,GrEmplCGPGroupLine.StructureNo2);
+      END;
+      IF GrEmplCGPGroupLine.StructureNo3 <> '' THEN BEGIN
+        GrCGPAssTemp.SETRANGE(GrCGPAssTemp.StructureNo3,GrEmplCGPGroupLine.StructureNo3);
+      END;
+      IF GrEmplCGPGroupLine.StructureNo4 <> '' THEN BEGIN
+        GrCGPAssTemp.SETRANGE(GrCGPAssTemp.StructureNo4,GrEmplCGPGroupLine.StructureNo4);
+      END;
+      IF GrEmplCGPGroupLine.StructureNo5 <> '' THEN BEGIN
+        GrCGPAssTemp.SETRANGE(GrCGPAssTemp.StructureNo5,GrEmplCGPGroupLine.StructureNo5);
+      END;
+      IF GrEmplCGPGroupLine.StructureNo6 <> '' THEN BEGIN
+        GrCGPAssTemp.SETRANGE(GrCGPAssTemp.StructureNo6,GrEmplCGPGroupLine.StructureNo6);
+      END;
+      IF GrEmplCGPGroupLine.StructureNo7 <> '' THEN BEGIN
+        GrCGPAssTemp.SETRANGE(GrCGPAssTemp.StructureNo7,GrEmplCGPGroupLine.StructureNo7);
+      END;
+      IF GrEmplCGPGroupLine.StructureNo8 <> '' THEN BEGIN
+        GrCGPAssTemp.SETRANGE(GrCGPAssTemp.StructureNo8,GrEmplCGPGroupLine.StructureNo8);
+      END;
+      GrCGPAssTemp.SETRANGE(GrCGPAssTemp.AssessmentScale1,GrEmplCGPGroupLine.AssessmentScale1Ass);
+      GrCGPAssTemp.SETRANGE(GrCGPAssTemp.AssessmentScale2,GrEmplCGPGroupLine.AssessmentScale2Ass);
+      GrCGPAssTemp.SETRANGE(GrCGPAssTemp.AssessmentScale3,GrEmplCGPGroupLine.AssessmentScale3Ass);
+      GrCGPAssTemp.SETRANGE(GrCGPAssTemp.AssessmentScale4,GrEmplCGPGroupLine.AssessmentScale4Ass);
+      GrCGPAssTemp.SETRANGE(GrCGPAssTemp.AssessmentScale5,GrEmplCGPGroupLine.AssessmentScale5Ass);
+      GrCGPAssTemp.SETRANGE(GrCGPAssTemp.AssessmentScale6,GrEmplCGPGroupLine.AssessmentScale6Ass);
+      GrCGPAssTemp.SETRANGE(GrCGPAssTemp.AssessmentScale7,GrEmplCGPGroupLine.AssessmentScale7Ass);
+      GrCGPAssTemp.SETRANGE(GrCGPAssTemp.AssessmentScale8,GrEmplCGPGroupLine.AssessmentScale8Ass);
+      GrCGPAssTemp.SETRANGE(GrCGPAssTemp.AssessmentScale9,GrEmplCGPGroupLine.AssessmentScale9Ass);
+      GrCGPAssTemp.SETRANGE(GrCGPAssTemp.AssessmentScale10,GrEmplCGPGroupLine.AssessmentScale10Ass);
+      IF GrCGPAssTemp.FIND('-') THEN BEGIN
+        GrEmplCGPGroupLine.AssessmentFactor := GrCGPAssTemp.AssessmentFactor;
+        GrEmplCGPGroupLine.AssessmentDefinition := GrCGPAssTemp.AssessmentDefinition;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

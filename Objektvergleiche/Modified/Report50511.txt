@@ -1,0 +1,90 @@
+OBJECT Report 50511 Update Blocked on finish. Jobs
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Gesperrt Kennzeichen auf Projekten aktualisieren;
+               ENU=Update Blocked on finish. Jobs];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Job                 ;
+               DataItemTable=Table167;
+               DataItemTableView=SORTING(No.)
+                                 WHERE(Final Invoice Created=CONST(Yes),
+                                       Closing Invoice created=CONST(No));
+               OnPreDataItem=BEGIN
+                               SETFILTER("Postings Allowed Until",'<>%1',0D);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF (TODAY > "Postings Allowed Until") AND
+                                     ("Blocked (User)" <> "Blocked (User)"::All)
+                                  THEN BEGIN
+                                    IF NOT (TRUE IN [PurchLinesExist("No."),TravelAccountExist("No.")]) THEN BEGIN
+                                      "Blocked (User)" := "Blocked (User)"::All;
+                                      MODIFY(FALSE);
+                                    END;
+                                  END;
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE PurchLinesExist@50001(JobNoPar@50000 : Code[20]) : Boolean;
+    VAR
+      PurchaseLineLoc@50001 : Record 39;
+    BEGIN
+      PurchaseLineLoc.RESET;
+      PurchaseLineLoc.SETRANGE("Job No.",JobNoPar);
+      PurchaseLineLoc.SETRANGE("Document Type",PurchaseLineLoc."Document Type"::Order);
+      PurchaseLineLoc.SETFILTER("Outstanding Quantity",'<>0');
+      EXIT(NOT PurchaseLineLoc.ISEMPTY);
+    END;
+
+    LOCAL PROCEDURE TravelAccountExist@50002(JobNoPar@50000 : Code[20]) : Boolean;
+    VAR
+      CRKAccountLoc@50001 : Record 5050254;
+    BEGIN
+      CRKAccountLoc.RESET;
+      CRKAccountLoc.SETRANGE("Job No./ Customer",JobNoPar);
+      CRKAccountLoc.SETRANGE("Account State",CRKAccountLoc."Account State"::Entry,CRKAccountLoc."Account State"::"Finish Entry");
+      EXIT(NOT CRKAccountLoc.ISEMPTY);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-18  stw     540          Created
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

@@ -1,0 +1,80 @@
+OBJECT Codeunit 50016 Guarantee - Validation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.03.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    TableNo=6085590;
+    OnRun=VAR
+            DocumentLine@50004 : TEMPORARY Record 6085596;
+            Field@50000 : Record 6085580;
+            Template@50001 : Record 6085579;
+            DocumentComment@1000000008 : Record 6085594;
+            Vendor@50003 : Record 23;
+            CaptureMgt@1000000009 : Codeunit 6085576;
+            VendDocNo@50002 : Code[250];
+            IsValid@50006 : Boolean;
+            Customer@50005 : Record 18;
+          BEGIN
+            CODEUNIT.RUN(CODEUNIT::"CDC Doc. - Field Validation",Rec);
+
+            Template.GET("Template No.");
+
+            IsValid := OK;
+
+            IF Template."Source Record Table ID" = DATABASE::Vendor THEN BEGIN
+              Vendor.GET(GetSourceID);
+              IF Vendor.Blocked = Vendor.Blocked::All THEN BEGIN
+                DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,
+                  STRSUBSTNO(Text007,Vendor.FIELDCAPTION(Blocked),Vendor.Blocked,Vendor.TABLECAPTION,Vendor."No."));
+                IsValid := FALSE;
+              END;
+            END ELSE BEGIN
+              Customer.GET(GetSourceID);
+              IF Customer.Blocked = Customer.Blocked::All THEN BEGIN
+                DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,
+                  STRSUBSTNO(Text007,Customer.FIELDCAPTION(Blocked),Customer.Blocked,Customer.TABLECAPTION,Vendor."No."));
+                IsValid := FALSE;
+              END;
+            END;
+
+            IF IsValid <> OK THEN BEGIN
+              OK := IsValid;
+              MODIFY;
+            END;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text002@50001 : TextConst 'DEU=Eine oder mehrere Zeilen sind fehlerhaft.;ENU=One or more lines have errors.';
+      Text006@1000000005 : TextConst 'DEU=Eine oder mehrere Zeilen sind nicht abgeglichen.;ENU=One or more lines are unmatched.';
+      PurchDocMgt@1000000006 : Codeunit 6085709;
+      Text007@50002 : TextConst 'DEU=%1 darf nicht %2 sein auf %3 %4;ENU=%1 cannot be ''%2'' on %3 %4';
+      Text018@50000 : TextConst 'DEU=Keine Zeilen gefunden.;ENU=No lines recognized.';
+      DocNoExistOnEntryMsg@6085573 : TextConst 'DEU="%1 %2 existiert bereits (auf %3, %4 = %5).";ENU="%1 %2 already exists (on %3, %4 = %5)."';
+      C_RequireReceiveMismatchLbl@50003 : TextConst 'DEU=Dem Beleg sind Bestellungen zugeordnet, die teilweise einen Wareneingang erfordern und teilweise keinen Wareneingang erfordern. Alle zugeordneten Positionen mÅssen diesbezÅglich einheitlich sein.;ENU=The Document is matched to Orders which partially require a Receive and partially don''t. All matched Positions need to identical regarding this.';
+      C_InvalidMatchedPurchDocTypesLbl@50004 : TextConst 'DEU=Lieferscheinen dÅrfen im Rahmen des Bestellabgleichs keine Belege der Art %1 oder %2 zugewiesen werden.;ENU=Receipts must not be matched to Documents of the Type %1 or %2 within the Order Match functionality.';
+      C_AllPositionsMatchedLbl@50005 : TextConst 'DEU=Alle Positionen wurden erfolgreich abgeglichen.;ENU=All Positions were successfully matched.';
+      C_OverUnderDeliveryInPurchLineLbl@50006 : TextConst 'DEU=In der Bestellposition %1 %2 %3 wurde eine %4 im erlaubten Rahmen festgestellt. Restbestellmenge: %5, Zugeordnete Menge: %6.;ENU=Within the Order Position %1 %2 %3 an %4 within the allowed range was determined. Outstanding Qty.: %5, Assigned Qty.: %6';
+      C_OverdeliveryLbl@50007 : TextConst 'DEU=öberlieferung;ENU=Overdelivery';
+      C_UnderdeliveryLbl@50008 : TextConst 'DEU=Unterlieferung;ENU=Underdelivery';
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2022-02-01  TEN   1622        Guarantee Statements: Object created
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,115 @@
+OBJECT Table 5048978 UPG Sanction Check Entity
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.01.19;
+    Time=01:00:00;
+    Version List=ZPEUPG13.00.20;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               SanctionCheckEntityLineLoc@5048750 : Record 5048769;
+             BEGIN
+             END;
+
+    CaptionML=[DEU=SanktionsprÅfung EntitÑt;
+               ENU=Sanction Check Entity];
+    LookupPageID=Page5048762;
+    DrillDownPageID=Page5048762;
+  }
+  FIELDS
+  {
+    { 1   ;   ;ID                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 10  ;   ;Source Table        ;Integer       ;CaptionML=[DEU=Herkunftstabelle;
+                                                              ENU=Source Table] }
+    { 11  ;   ;Address Type        ;Option        ;CaptionML=[DEU=Adressart;
+                                                              ENU=Address Type];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9;
+                                                                    ENU=0,1,2,3,4,5,6,7,8,9];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9;
+                                                   Description=Sales|Purch.: [Sell-to|Buy-from],[Bill-to|Pay-to],[Ship-to|<INVALID>] }
+    { 12  ;   ;Source No.          ;Code20        ;TableRelation=IF (Source Table=CONST(18)) Customer
+                                                                 ELSE IF (Source Table=CONST(23)) Vendor
+                                                                 ELSE IF (Source Table=CONST(36)) "Sales Header".No. WHERE (Document Type=FIELD(Source Document Type))
+                                                                 ELSE IF (Source Table=CONST(38)) "Purchase Header".No. WHERE (Document Type=FIELD(Source Document Type))
+                                                                 ELSE IF (Source Table=CONST(5050)) Contact
+                                                                 ELSE IF (Source Table=CONST(5200)) Employee
+                                                                 ELSE IF (Source Table=CONST(5740)) "Transfer Header"
+                                                                 ELSE IF (Source Table=CONST(5900)) "Service Header".No. WHERE (Document Type=FIELD(Source Document Type))
+                                                                 ELSE IF (Source Table=CONST(5965)) "Service Contract Header"."Contract No." WHERE (Contract Type=FIELD(Source Document Type));
+                                                   CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.] }
+    { 13  ;   ;Checked at          ;DateTime      ;CaptionML=[DEU=GeprÅft am;
+                                                              ENU=Checked at] }
+    { 14  ;   ;Checked             ;Boolean       ;CaptionML=[DEU=GeprÅft;
+                                                              ENU=Checked] }
+    { 15  ;   ;Request             ;BLOB          ;CaptionML=[DEU=Anfrage;
+                                                              ENU=Request];
+                                                   SubType=Memo }
+    { 16  ;   ;Response            ;BLOB          ;CaptionML=[DEU=RÅckgabe;
+                                                              ENU=Response];
+                                                   SubType=Memo }
+    { 17  ;   ;Result              ;Option        ;CaptionML=[DEU=Ergebnis;
+                                                              ENU=Result];
+                                                   OptionCaptionML=[DEU=Keines,Ok,Unentschieden,Sperren;
+                                                                    ENU=None,Ok,Undecided,Block];
+                                                   OptionString=None,Ok,Undecided,Block }
+    { 18  ;   ;Source Document Type;Option        ;CaptionML=[DEU=Herkunftsbelegart;
+                                                              ENU=Source Document Type];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9;
+                                                                    ENU=0,1,2,3,4,5,6,7,8,9];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9 }
+    { 19  ;   ;Source Table Caption;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Table),
+                                                                                                                Object ID=FIELD(Source Table)));
+                                                   CaptionML=[DEU=Herkunftstabelle Name;
+                                                              ENU=Source Table Caption];
+                                                   Editable=No }
+    { 20  ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 21  ;   ;Address             ;Text250       ;CaptionML=[DEU=Adresse;
+                                                              ENU=Address];
+                                                   Description=Address + Address 2 from NAV }
+    { 22  ;   ;Zip                 ;Code20        ;CaptionML=[DEU=PLZ;
+                                                              ENU=Zip];
+                                                   Description=Post Code from NAV }
+    { 23  ;   ;City                ;Text30        ;CaptionML=[DEU=Ort;
+                                                              ENU=City] }
+    { 24  ;   ;Country             ;Text50        ;CaptionML=[DEU=Land;
+                                                              ENU=Country] }
+    { 25  ;   ;EntityType          ;Option        ;CaptionML=[DEU=EntitÑtstyp;
+                                                              ENU=EntityType];
+                                                   OptionCaptionML=[DEU=Debitor,Kreditor,Mitarbeiter,Konsument,EmpfÑnger;
+                                                                    ENU=Customer,Vendor,Employee,Consumer,Recipient];
+                                                   OptionString=Customer,Vendor,Employee,Consumer,Recipient }
+    { 26  ;   ;Message 1           ;Text250       ;CaptionML=[DEU=Nachricht;
+                                                              ENU=Message] }
+    { 27  ;   ;Message 2           ;Text250       ;CaptionML=[DEU=Nachricht 2;
+                                                              ENU=Message 2] }
+    { 50  ;   ;Address Hits        ;Integer       ;CaptionML=[DEU=Trefferzahl;
+                                                              ENU=Address Hits] }
+    { 51  ;   ;Hit Type            ;Text30        ;CaptionML=[DEU=Treffertyp;
+                                                              ENU=Hit Type] }
+    { 52  ;   ;State               ;Text30        ;CaptionML=[DEU=Status;
+                                                              ENU=State] }
+  }
+  KEYS
+  {
+    {    ;ID                                      ;Clustered=Yes }
+    {    ;Checked,Checked at,Name,Address,Zip,City,Country,EntityType }
+    {    ;Name,Address,Zip,City,Country,Checked,Checked at }
+    {    ;Source No.,Source Table,Source Document Type,Address Type,Checked,Checked at }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

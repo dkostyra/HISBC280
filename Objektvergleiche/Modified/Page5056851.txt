@@ -1,0 +1,422 @@
+OBJECT Page 5056851 Permission Role Lines Sub/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.03.21;
+    Time=16:31:17;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Berechtigung Rollenzeilen Sub;
+               ENU=Permission Role Lines Sub];
+    SourceTable=Table5056452;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 Rec.SETCURRENTKEY("Object Grouping","Object Type","Object ID");
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000022;  ;ActionContainer;
+                      Name=<Action1900000000>;
+                      ActionContainerType=ActionItems }
+      { 1000000021;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1000000012;2 ;Action    ;
+                      Name=<Action1000000021>;
+                      CaptionML=[DEU=Transfer einzelne Zeile auf alle Berechtigungsrollen;
+                                 ENU=Transfer single line to all Permission Roles];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF "Permission Role No." = 'TEMPVISION DEFAULT' THEN BEGIN
+                                   ERROR(TgError001);
+                                 END;
+
+                                 IF CONFIRM(TgText004,FALSE) THEN BEGIN
+                                   TransferLineToPermissionUserLine;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1000000000;2;Field  ;
+                Name=Object Type;
+                CaptionML=[DEU=Objekt Art;
+                           ENU=Object Type];
+                ApplicationArea=#All;
+                SourceExpr="Object Type";
+                OnLookup=BEGIN
+                           GrPermRoleLine.RESET;
+                           GrPermRoleLine.SETRANGE(GrPermRoleLine."Permission Role No.",'TEMPVISION DEFAULT');
+                           CLEAR(GfPermRoleLineList);
+                           GfPermRoleLineList.SETTABLEVIEW(GrPermRoleLine);
+                           GfPermRoleLineList.LOOKUPMODE(TRUE);
+                           IF GfPermRoleLineList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfPermRoleLineList.GETRECORD(GrPermRoleLine);
+                             IF (GrPermRoleLine."Permission Role No." = 'TEMPVISION DEFAULT') AND (GrPermRoleLine."Object ID" > 0) THEN BEGIN
+                               IF (GrPermRoleLine."Object Type" = GrPermRoleLine."Object Type"::Page) OR (GrPermRoleLine."Object Type" = GrPermRoleLine."Object Type"::Report) THEN BEGIN
+                                 GrPermRoleLine1.RESET;
+                                 GrPermRoleLine1.SETRANGE(GrPermRoleLine1."Permission Role No.",Rec."Permission Role No.");
+                                 GrPermRoleLine1.SETRANGE(GrPermRoleLine1."Object Type",GrPermRoleLine."Object Type");
+                                 GrPermRoleLine1.SETRANGE(GrPermRoleLine1."Object ID",GrPermRoleLine."Object ID");
+                                 IF NOT GrPermRoleLine1.FIND('-') THEN BEGIN
+                                   Rec."Object Type" := GrPermRoleLine."Object Type";
+                                   Rec."Object ID" := GrPermRoleLine."Object ID";
+                                   Rec."Object Name" := GrPermRoleLine."Object Name";
+                                   Rec."Object Caption" := GrPermRoleLine."Object Caption";
+                                   Rec."Object Grouping" := GrPermRoleLine."Object Grouping";
+                                   Rec."Object Grouping Proposal" := GrPermRoleLine."Object Grouping Proposal";
+                                   Rec."Permission Type" := GrPermRoleLine."Permission Type";
+                                   Rec.Source := GrPermRoleLine.Source;
+                                   Rec."Object Grouping Old DEU" := GrPermRoleLine."Object Grouping Old DEU";
+                                   Rec."Object Grouping Old ENU" := GrPermRoleLine."Object Grouping Old ENU";
+                                 END ELSE BEGIN
+                                   MESSAGE(TgError002);
+                                 END;
+                               END;
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Option }
+
+    { 1000000001;2;Field  ;
+                Name=Object ID;
+                CaptionML=[DEU=Objekt ID;
+                           ENU=Object ID];
+                ApplicationArea=#All;
+                SourceExpr="Object ID";
+                OnValidate=VAR
+                             LtName@1000000000 : Text[250];
+                             LtCaption@1000000001 : Text[250];
+                           BEGIN
+                             IF (Rec."Object Type" > 0) AND (Rec."Object ID" > 0) THEN BEGIN
+                               GrPermRoleLine.RESET;
+                               GrPermRoleLine.SETRANGE(GrPermRoleLine."Permission Role No.",Rec."Permission Role No.");
+                               GrPermRoleLine.SETRANGE(GrPermRoleLine."Object Type",Rec."Object Type");
+                               GrPermRoleLine.SETRANGE(GrPermRoleLine."Object ID",Rec."Object ID");
+                               IF GrPermRoleLine.FIND('-') THEN BEGIN
+                                 Rec."Object ID" := 0;
+                                 Rec."Object Name" := '';
+                                 Rec."Object Caption" := '';
+                                 Rec."Object Grouping" := '';
+                                 Rec."Permission Type" := 0;
+                                 MESSAGE(TgError002);
+                                 EXIT;
+                               END;
+                               GrObject.RESET;
+                               GrObject.SETRANGE(GrObject.Type,Rec."Object Type");
+                               GrObject.SETRANGE(GrObject.ID,"Object ID");
+                               IF GrObject.FIND('-') THEN BEGIN
+                                 Rec."Object Name" := GrObject.Name;
+                                 GrObject.CALCFIELDS(GrObject.Caption);
+                                 Rec."Object Caption" := GrObject.Caption;
+                               END ELSE BEGIN
+                                 Rec."Object ID" := 0;
+                                 Rec."Object Name" := '';
+                                 Rec."Object Caption" := '';
+                                 Rec."Object Grouping" := '';
+                                 Rec."Permission Type" := 0;
+                                 MESSAGE(TgError003);
+                                 EXIT;
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 1000000002;2;Field  ;
+                Name=Object Name;
+                CaptionML=[DEU=Objekt Name;
+                           ENU=Object Name];
+                ApplicationArea=#All;
+                SourceExpr="Object Name";
+                ImplicitType=Text250 }
+
+    { 1000000003;2;Field  ;
+                Name=Object Caption;
+                CaptionML=[DEU=Objekt Caption;
+                           ENU=Object Caption];
+                ApplicationArea=#All;
+                SourceExpr="Object Caption";
+                ImplicitType=Text250 }
+
+    { 1000000005;2;Field  ;
+                Name=Object Grouping;
+                CaptionML=[DEU=Objekt Gruppierung;
+                           ENU=Object Grouping];
+                ApplicationArea=#All;
+                SourceExpr="Object Grouping";
+                Style=StrongAccent;
+                StyleExpr=TRUE;
+                OnValidate=VAR
+                             LbGroup@1000000001 : Boolean;
+                           BEGIN
+                             IF Rec."Permission Role No." = 'TEMPVISION DEFAULT' THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             IF (Rec."Object Grouping" <> '') AND (xRec."Object Grouping" <> '') AND (Rec."Object Grouping" <> xRec."Object Grouping") THEN BEGIN
+                               LbGroup := FALSE;
+                               IF CONFIRM(TgText001,FALSE) THEN BEGIN
+                                 LbGroup := TRUE;
+                                 GrPermRoleLine.RESET;
+                                 GrPermRoleLine.SETRANGE(GrPermRoleLine."Object Grouping",xRec."Object Grouping");
+                                 IF GrPermRoleLine.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     IF (GrPermRoleLine."Permission Role No." <> Rec."Permission Role No.") OR (GrPermRoleLine."Object Type" <> Rec."Object Type") OR
+                                        (GrPermRoleLine."Object ID" <> Rec."Object ID") THEN BEGIN
+                                       GrPermRoleLine."Object Grouping" := Rec."Object Grouping";
+                                       GrPermRoleLine.MODIFY(TRUE);
+                                     END;
+                                   UNTIL GrPermRoleLine.NEXT = 0;
+                                 END;
+                               END;
+                               IF CONFIRM(TgText003,FALSE) THEN BEGIN
+                                 GrUserLine.RESET;
+                                 GrUserLine.SETRANGE(GrUserLine."Transfer from Permission Role",Rec."Permission Role No.");
+                                 IF GrUserLine.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     GrPermUserLine.RESET;
+                                     GrPermUserLine.SETRANGE(GrPermUserLine."User No.",GrUserLine."User No.");
+                                     GrPermUserLine.SETRANGE(GrPermUserLine."Object Type",Rec."Object Type");
+                                     GrPermUserLine.SETRANGE(GrPermUserLine."Object ID",Rec."Object ID");
+                                     IF GrPermUserLine.FIND('-') THEN BEGIN
+                                       GrPermUserLine."Object Grouping" := Rec."Object Grouping";
+                                       GrPermUserLine.MODIFY(TRUE);
+                                     END;
+                                     IF LbGroup THEN BEGIN
+                                       GrPermUserLine.RESET;
+                                       GrPermUserLine.SETRANGE(GrPermUserLine."User No.",GrUserLine."User No.");
+                                       GrPermUserLine.SETRANGE(GrPermUserLine."Object Grouping",xRec."Object Grouping");
+                                       IF GrPermUserLine.FIND('-') THEN BEGIN
+                                         REPEAT
+                                           GrPermUserLine."Object Grouping" := Rec."Object Grouping";
+                                           GrPermUserLine.MODIFY(TRUE);
+                                         UNTIL GrPermUserLine.NEXT = 0;
+                                       END;
+                                     END;
+                                   UNTIL GrUserLine.NEXT = 0;
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Code80 }
+
+    { 1000000004;2;Field  ;
+                Name=Permission Type;
+                CaptionML=[DEU=Berechtigung Art;
+                           ENU=Permission Type];
+                ApplicationArea=#All;
+                SourceExpr="Permission Type";
+                Style=StrongAccent;
+                StyleExpr=TRUE;
+                OnValidate=VAR
+                             LbGroup@1000000001 : Boolean;
+                           BEGIN
+                             IF Rec."Permission Role No." = 'TEMPVISION DEFAULT' THEN BEGIN
+                               ERROR(TgError001);
+                             END;
+
+                             LbGroup := FALSE;
+                             IF CONFIRM(TgText002,FALSE) THEN BEGIN
+                               LbGroup := TRUE;
+                               GrPermRoleLine.RESET;
+                               GrPermRoleLine.SETRANGE(GrPermRoleLine."Permission Role No.",Rec."Permission Role No.");
+                               GrPermRoleLine.SETRANGE(GrPermRoleLine."Object Grouping",Rec."Object Grouping");
+                               IF GrPermRoleLine.FIND('-') THEN BEGIN
+                                 REPEAT
+                                   IF (GrPermRoleLine."Object Type" <> Rec."Object Type") OR (GrPermRoleLine."Object ID" <> Rec."Object ID") THEN BEGIN
+                                     GrPermRoleLine."Permission Type" := Rec."Permission Type";
+                                     GrPermRoleLine.MODIFY(TRUE);
+                                   END;
+                                 UNTIL GrPermRoleLine.NEXT = 0;
+                               END;
+                             END;
+                             IF CONFIRM(TgText003,FALSE) THEN BEGIN
+                               GrUserLine.RESET;
+                               GrUserLine.SETRANGE(GrUserLine."Transfer from Permission Role",Rec."Permission Role No.");
+                               IF GrUserLine.FIND('-') THEN BEGIN
+                                 REPEAT
+                                   GrPermUserLine.RESET;
+                                   GrPermUserLine.SETRANGE(GrPermUserLine."User No.",GrUserLine."User No.");
+                                   GrPermUserLine.SETRANGE(GrPermUserLine."Object Type",Rec."Object Type");
+                                   GrPermUserLine.SETRANGE(GrPermUserLine."Object ID",Rec."Object ID");
+                                   IF GrPermUserLine.FIND('-') THEN BEGIN
+                                     GrPermUserLine."Permission Type" := Rec."Permission Type";
+                                     GrPermUserLine.MODIFY(TRUE);
+                                   END;
+                                   IF LbGroup THEN BEGIN
+                                     GrPermUserLine.RESET;
+                                     GrPermUserLine.SETRANGE(GrPermUserLine."User No.",GrUserLine."User No.");
+                                     GrPermUserLine.SETRANGE(GrPermUserLine."Object Grouping",xRec."Object Grouping");
+                                     IF GrPermUserLine.FIND('-') THEN BEGIN
+                                       REPEAT
+                                         GrPermUserLine."Permission Type" := Rec."Permission Type";
+                                         GrPermUserLine.MODIFY(TRUE);
+                                       UNTIL GrPermUserLine.NEXT = 0;
+                                     END;
+                                   END;
+                                 UNTIL GrUserLine.NEXT = 0;
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Option }
+
+    { 1000000006;2;Field  ;
+                Name=Source;
+                CaptionML=[DEU=Quelle;
+                           ENU=Source];
+                ApplicationArea=#All;
+                SourceExpr=Source;
+                Style=Unfavorable;
+                StyleExpr=TRUE;
+                ImplicitType=Option }
+
+    { 1000000007;2;Field  ;
+                Name=Object Grouping Proposal;
+                CaptionML=[DEU=Objekt Gruppierung Vorschlag;
+                           ENU=Object Grouping Proposal];
+                ApplicationArea=#All;
+                SourceExpr="Object Grouping Proposal";
+                ImplicitType=Code80 }
+
+    { 1000000008;2;Field  ;
+                Name=Object Grouping Old DEU;
+                CaptionML=[DEU=Objekt Gruppierung Alt DEU;
+                           ENU=Object Grouping Old DEU];
+                ApplicationArea=#All;
+                SourceExpr="Object Grouping Old DEU";
+                ImplicitType=Text250 }
+
+    { 1000000009;2;Field  ;
+                Name=Object Grouping Old ENU;
+                CaptionML=[DEU=Objekt Gruppierung Alt ENU;
+                           ENU=Object Grouping Old ENU];
+                ApplicationArea=#All;
+                SourceExpr="Object Grouping Old ENU";
+                ImplicitType=Text250 }
+
+    { 1000000010;2;Field  ;
+                Name=Ignore Access only TV-User;
+                CaptionML=[DEU=Ignorieren Zugriff nur TV-User;
+                           ENU=Ignore Access only TV-User];
+                ApplicationArea=#All;
+                SourceExpr="Ignore Access only TV-User";
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+    VAR
+      GfPermRoleLineList@1000000004 : Page 5056853;
+      GuStdServices@1000000003 : Codeunit 5056250;
+      GuToolServices@1000000016 : Codeunit 5056403;
+      GrObject@1000000018 : Record 2000000001;
+      GrUserLine@1000000013 : Record 5056251;
+      GrUserLineTM@1000000011 : Record 5056261;
+      GrPermRole@1000000017 : Record 5056451;
+      GrPermRoleLine@1000000000 : Record 5056452;
+      TgText001@1000000001 : TextConst 'DEU=Sollen alle Rollen der Gruppierung ebenfalls geÑndert werden?;ENU=Do you want to change all roles of this grouping too?';
+      TgText002@1000000002 : TextConst 'DEU=Sollen alle Arten der Gruppierung ebenfalls geÑndert werden?;ENU=Do you want to change all types of this grouping too?';
+      TgText003@1000000012 : TextConst 'DEU=Sollen alle Benutzer-bezogenen Berechtigungszeilen ebenfalls geÑndert werden?;ENU=Do you want to change all user-related permission lines too?';
+      TgText004@1000000015 : TextConst 'DEU=Mîchten Sie diese Zeile auf alle individuellen Berechtigungszeilen Åbertragen?;ENU=Do you want to transfer this line to all individual permission lines?';
+      TgError001@1000000005 : TextConst 'DEU=Diese Berechtigungsrolle darf nicht verÑndert werden;ENU=This permission role cannot be modified';
+      TgError002@1000000006 : TextConst 'DEU=Datensatz bereits vorhanden;ENU=Record already existing';
+      GrPermRoleLine1@1000000007 : Record 5056452;
+      GrPermUserLine@1000000014 : Record 5056450;
+      GrPermUserLine1@1000000020 : Record 5056450;
+      GoPermissionType@1000000009 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000008 : Boolean;
+      TgError003@1000000019 : TextConst 'DEU=Datensatz nicht vorhanden;ENU=Record not existing';
+      TgError999@1000000010 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE TransferLineToPermissionUserLine@1000000006();
+    VAR
+      LiLineNumber@1000000000 : Integer;
+      LcUserID@1000000001 : Code[50];
+    BEGIN
+      GrUserLine.RESET;
+      IF GrUserLine.FIND('-') THEN BEGIN
+        REPEAT
+          GrPermUserLine.RESET;
+          GrPermUserLine.SETRANGE(GrPermUserLine."User No.",GrUserLine."User No.");
+          GrPermUserLine.SETRANGE(GrPermUserLine."Object Type",Rec."Object Type");
+          GrPermUserLine.SETRANGE(GrPermUserLine."Object ID",Rec."Object ID");
+          IF GrPermUserLine.FIND('-') THEN BEGIN
+            REPEAT
+              GrPermUserLine."Permission Type" := Rec."Permission Type";
+              GrPermUserLine.MODIFY;
+            UNTIL GrPermUserLine.NEXT = 0;
+          END ELSE BEGIN
+            GrPermUserLine1.RESET;
+            GrPermUserLine1.SETRANGE(GrPermUserLine1."User No.",GrUserLine."User No.");
+            IF GrPermUserLine1.FINDLAST THEN BEGIN
+              LiLineNumber := GrPermUserLine1."Line No." + 10000;
+            END ELSE BEGIN
+              LiLineNumber := 10000;
+            END;
+            GrPermUserLine1.INIT;
+            GrPermUserLine1."User No." := GrUserLine."User No.";
+            GrPermUserLine1."Line No." := LiLineNumber;
+            GrPermUserLine1.INSERT(TRUE);
+          END;
+          GrPermUserLine1."Object Type" := Rec."Object Type";
+          GrPermUserLine1."Object ID" := Rec."Object ID";
+          GrPermUserLine1."Object Name" := Rec."Object Name";
+          GrPermUserLine1."Object Caption" := Rec."Object Caption";
+          GrPermUserLine1."Object Grouping" := Rec."Object Grouping";
+          GrPermUserLine1."Object Grouping Proposal" := Rec."Object Grouping Proposal";
+          GrPermUserLine1."Permission Type" := Rec."Permission Type";
+          GrPermUserLine1.Source := Rec.Source;
+          GrPermUserLine1."Object Grouping Old DEU" := Rec."Object Grouping Old DEU";
+          GrPermUserLine1."Object Grouping Old ENU" := Rec."Object Grouping Old ENU";
+          GrPermUserLine1.MODIFY(TRUE);
+        UNTIL GrUserLine.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

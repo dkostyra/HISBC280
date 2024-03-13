@@ -1,0 +1,37 @@
+OBJECT Page 5048763 5048763
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.01.19;
+    Time=01:00:00;
+    Version List=ZPE13.00.20;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=SanktionsprÅfung EntitÑt;
+               ENU=Sanction Check Entity];
+    SourceTable=Table5048764;
+  }
+  CONTROLS
+  {
+    { 5048750;0;Container ;
+                ContainerType=ContentArea }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      000 2018-12-10  gte 0513  Old Page Sanction Check Checks no longer needed
+    }
+    END.
+  }
+}
+

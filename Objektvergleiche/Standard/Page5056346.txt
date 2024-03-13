@@ -1,0 +1,104 @@
+OBJECT Page 5056346 Time Grid Sub/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.03.09;
+    Time=23:06:16;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeitrasterzeilen Sub;
+               ENU=Time Grid Lines Sub];
+    SourceTable=Table5056308;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Beginn Buchung;
+                           ENU=Begin Clocking];
+                SourceExpr="Begin Clocking";
+                ImplicitType=Time }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Beginn Bezug;
+                           ENU=Begin Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Begin Reference";
+                ImplicitType=Code1 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Ende Buchung;
+                           ENU=End Clocking];
+                SourceExpr="End Clocking";
+                ImplicitType=Time }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Ende Bezug;
+                           ENU=End Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="End Reference";
+                ImplicitType=Code1 }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontennr.;
+                           ENU=Time Account No.];
+                SourceExpr="Time Account No.";
+                OnValidate=BEGIN
+                             IF Rec."Time Account No." <> '' THEN BEGIN
+                               IF (STRLEN(Rec."Time Grid No.") >= 2) AND (PADSTR(Rec."Time Grid No.",2) = 'DS') THEN BEGIN
+                                 IF GrTimeAcc.GET(Rec."Time Account No.") THEN BEGIN
+                                   IF NOT GrTimeAcc."For Plannig Stuff only" THEN BEGIN
+                                     Rec."Time Account No." := '';
+                                     MESSAGE(TgError001);
+                                   END;
+                                 END;
+                               END;
+                             END;
+                             CALCFIELDS("Time Account Descr.");
+                             CALCFIELDS("Time Account Descr. 2");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontenbeschr.;
+                           ENU=Time Account Descr.];
+                SourceExpr="Time Account Descr.";
+                ImplicitType=Text50 }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontenbeschr.2;
+                           ENU=Time Account Descr. 2];
+                SourceExpr="Time Account Descr. 2";
+                ImplicitType=Text10 }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Bemerkung;
+                           ENU=Comment];
+                SourceExpr=Comment;
+                ImplicitType=Text80 }
+
+  }
+  CODE
+  {
+    VAR
+      TgError001@1113500000 : TextConst 'DEU=Dieses Zeitkonto ist fÅr diesen Benutzer gesperrt!;ENU=The time account is blocked for this user!';
+      GrTimeAcc@1113500001 : Record 5056290;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,175 @@
+OBJECT Table 5050289 CRK External Payroll Transfer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.01.22;
+    Time=12:00:00;
+    Version List=CRK13.13.03.07;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Account No.,Posting Date;
+    CaptionML=[DEU=öbertragung externer Lohn;
+               ENU=External Payroll Transfer];
+    LookupPageID=Page5050362;
+    DrillDownPageID=Page5050362;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;BigInteger    ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.];
+                                                   NotBlank=Yes }
+    { 100 ;   ;Account No.         ;Code20        ;CaptionML=[DEU=Abrechnung Nr.;
+                                                              ENU=Account No.];
+                                                   NotBlank=Yes }
+    { 110 ;   ;Account Date        ;Date          ;CaptionML=[DEU=Abrechnung Datum;
+                                                              ENU=Account Date] }
+    { 120 ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 130 ;   ;Pay Date            ;Date          ;CaptionML=[DEU=Auszahlungsdatum;
+                                                              ENU=Pay Date] }
+    { 140 ;   ;External Document No.;Code35       ;CaptionML=[DEU=Externe Belegnr.;
+                                                              ENU=External Document No.] }
+    { 150 ;   ;Account Postdescription;Text50     ;CaptionML=[DEU=Buchungsbeschreibung Abrechnung;
+                                                              ENU=Account Postdescription] }
+    { 160 ;   ;Employee No.        ;Code20        ;TableRelation="CRK Employee";
+                                                   CaptionML=[DEU=Mitarbeiternr.;
+                                                              ENU=Employee No.] }
+    { 170 ;   ;Employee No.(Payroll);Code20       ;CaptionML=[DEU=Mitarbeiternr.(Lohn);
+                                                              ENU=Employee No. (Payroll)] }
+    { 180 ;   ;Branch No.          ;Code20        ;CaptionML=[DEU=Niederlassungs-Nr.;
+                                                              ENU=Branch No.];
+                                                   Description=aus Mitarbeiter }
+    { 200 ;   ;Voucher Type        ;Code20        ;TableRelation="CRK Voucher Type";
+                                                   CaptionML=[DEU=Belegart;
+                                                              ENU=Voucher Type] }
+    { 210 ;   ;Voucher Category    ;Option        ;CaptionML=[DEU=Belegart Kategorie;
+                                                              ENU=Voucher Category];
+                                                   OptionCaptionML=[DEU=" ,Fahrtkosten,Verpflegung,öbernachtung,Bewirtung,Sonstiges,Vorschuss,Dienstwagen,Arztkosten";
+                                                                    ENU=" ,Driving Expenses,Boarding,Lodging,Entertainment,Miscellaneous,Payment in advance,Staff Car,Medical Costs"];
+                                                   OptionString=[ ,Driving Expenses,Boarding,Lodging,Entertainment,miscellaneous,payment in advance,Staff Car,Medical Costs] }
+    { 220 ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date] }
+    { 230 ;   ;Voucher Postdescription;Text50     ;CaptionML=[DEU=Buchungsbeschreibung Belegart;
+                                                              ENU=Voucher Postdescription] }
+    { 240 ;   ;Pay Type            ;Code20        ;CaptionML=[DEU=Lohnart;
+                                                              ENU=Pay Type];
+                                                   NotBlank=Yes }
+    { 250 ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 400 ;   ;Days                ;Decimal       ;CaptionML=[DEU=Tage;
+                                                              ENU=Days];
+                                                   DecimalPlaces=2:2 }
+    { 410 ;   ;Aggregation         ;Text50        ;CaptionML=[DEU=Verdichtung;
+                                                              ENU=Aggregation] }
+    { 460 ;   ;Global Dimension 1 Code;Code20     ;CaptionML=[DEU=Globaler Dimensionscode 1;
+                                                              ENU=Global Dimension 1 Code];
+                                                   CaptionClass='1,2,1' }
+    { 470 ;   ;Global Dimension 2 Code;Code20     ;CaptionML=[DEU=Globaler Dimensionscode 1;
+                                                              ENU=Dimension Code 2];
+                                                   CaptionClass='1,2,2' }
+    { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Editable=No }
+    { 500 ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=WÑhrungscode;
+                                                              ENU=Currency Code] }
+    { 510 ;   ;Currency Factor     ;Decimal       ;CaptionML=[DEU=WÑhrungsfaktor;
+                                                              ENU=Currency Factor];
+                                                   DecimalPlaces=0:15;
+                                                   MinValue=0;
+                                                   Editable=No }
+    { 520 ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:2 }
+    { 530 ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 540 ;   ;Amount (LCY)        ;Decimal       ;CaptionML=[DEU=Betrag (MW);
+                                                              ENU=Amount (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 545 ;   ;Liable To Tax       ;Boolean       ;CaptionML=[DEU=Steuerpflichtig relevant;
+                                                              ENU=Liable To Tax];
+                                                   Editable=Yes }
+    { 550 ;   ;Taxfree Amount      ;Decimal       ;CaptionML=[DEU=Steuerfreier Betrag;
+                                                              ENU=Tax Free Amount];
+                                                   AutoFormatType=1 }
+    { 560 ;   ;Taxfree Amount (LCY);Decimal       ;CaptionML=[DEU=Steuerfreier Betrag (MW);
+                                                              ENU=Tax Free Amount (LCY)];
+                                                   AutoFormatType=1 }
+    { 570 ;   ;Amount Payment      ;Decimal       ;CaptionML=[DEU=Betrag Auszahlung;
+                                                              ENU=Amount Payment] }
+    { 580 ;   ;Amount Payment (LCY);Decimal       ;CaptionML=[DEU=Betrag Auszahlung (MW);
+                                                              ENU=Amount Payment (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 590 ;   ;Amount Liable Tax   ;Decimal       ;CaptionML=[DEU=Steuerpfl. Betrag;
+                                                              ENU=Amount Liable Tax];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 600 ;   ;Amount Liable Tax (LCY);Decimal    ;CaptionML=[DEU=Steuerpfl. Betrag (MW);
+                                                              ENU=Amount Liable Tax (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 610 ;   ;VAT %               ;Decimal       ;CaptionML=[DEU=MWSt %;
+                                                              ENU=VAT %];
+                                                   DecimalPlaces=0:2;
+                                                   Editable=No }
+    { 620 ;   ;VAT Amount          ;Decimal       ;CaptionML=DEU=MwSt Betrag }
+    { 630 ;   ;VAT Amount (LCY)    ;Decimal       ;CaptionML=[DEU=MWSt Betrag (MW);
+                                                              ENU=VAT Amount (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 640 ;   ;Tax Flat (LCY)      ;Decimal       ;CaptionML=[DEU=Steuer pauschal (MW);
+                                                              ENU=Tax Flat (LCY)] }
+    { 650 ;   ;Tax Regular (LCY)   ;Decimal       ;CaptionML=[DEU=Steuer Normal (MW);
+                                                              ENU=Tax Regular (LCY)] }
+    { 660 ;   ;Taxfree not Utilised (LCY);Decimal ;CaptionML=[DEU=Steuerfrei nicht ausgeschîpft (MW);
+                                                              ENU=Taxfree not Utilised (LCY)] }
+    { 3000;   ;ISV Job No.         ;Code20        ;CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   Description=fÅr Anbindung von Branchen-Projektlîsungen }
+    { 3010;   ;ISV Job Task        ;Code20        ;CaptionML=[DEU=Projekt Aufgabe;
+                                                              ENU=Job Task];
+                                                   Description=fÅr Anbindung von Branchen-Projektlîsungen }
+    { 3020;   ;ISV Job Task Line No.;Integer      ;CaptionML=[DEU=Projekt Aufgabe Zeilennr.;
+                                                              ENU=Job Task Line No.];
+                                                   Description=fÅr Anbindung von Branchen-Projektlîsungen }
+    { 5000;   ;Date first Transfer ;Date          ;CaptionML=[DEU=Datum erste öbertragung;
+                                                              ENU=Date First Transfered];
+                                                   Editable=No }
+    { 5010;   ;Date last Transfer  ;Date          ;CaptionML=[DEU=Datum letzte öbertragung;
+                                                              ENU=Date last Transfer];
+                                                   Editable=No }
+    { 5020;   ;No Of Transfers     ;Integer       ;CaptionML=[DEU=Anzahl öbertragungen;
+                                                              ENU=No of Transfers];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Account No.,Posting Date                 }
+    {    ;Employee No.                             }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE ShowDimensions@6();
+    VAR
+      DimMgt@1000 : Codeunit 408;
+    BEGIN
+      DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"Entry No."));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

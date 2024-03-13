@@ -1,0 +1,678 @@
+OBJECT Codeunit 5050284 CRK Validation Hooks
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.05.21;
+    Time=12:00:00;
+    Version List=CRK13.13.03.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5050285=ri,
+                TableData 5050286=ri;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      UserHasNoNameErr@1113400000 : TextConst 'DEU=Bitte bei Benutzer "%1" einen Namen eintragen.;ENU=Please specify a name at user "%1".';
+      ApprovalStepNotImplementedErr@1113400001 : TextConst 'DEU=Genehmigungsstufe %1 noch nicht implementiert;ENU=Approval-step %1 not implemented yet';
+      ReportErr@1113400002 : TextConst 'DEU=In der Einrichtung ist im Feld "Report ID RK-Abrechnung" nichts eingetragen. Der PDF-Mailanhang kann nicht erstellt werden. Bitte Einrichtung prÅfen.;ENU=Field "Report ID TE-Account" in setup is empty. It is not possible to create PDF-mail attachment. Please check setup.';
+
+    PROCEDURE LogValidationState@1113400001(pAccount@1113400000 : Record 5050254;pLevel@1113400001 : Integer;pExaminationState@1113400004 : ' ,Factual Correct,Postprocessing';pExaminedBy@1113400003 : Code[50];pExaminationDate@1113400005 : Date;pExaminationComplete@1113400006 : Boolean);
+    VAR
+      lValidationEntry@1113400002 : Record 5050285;
+    BEGIN
+      IF NOT lValidationEntry.WRITEPERMISSION() THEN
+        EXIT;
+
+      CLEAR(lValidationEntry);
+      lValidationEntry."Entry Type" := lValidationEntry."Entry Type"::Examination;
+      lValidationEntry."Account No." := pAccount."No.";
+      lValidationEntry."Examination Level" := pLevel;
+      lValidationEntry."Examination  State" := pExaminationState;
+      CASE pExaminationState OF
+        pExaminationState::" ": lValidationEntry.Action := lValidationEntry.Action::reset;
+        pExaminationState::"Factual Correct": lValidationEntry.Action := lValidationEntry.Action::approved;
+        pExaminationState::Postprocessing: lValidationEntry.Action := lValidationEntry.Action::rejected;
+      END;
+      lValidationEntry."Examined By" := pExaminedBy;
+      lValidationEntry."Date Examined" := pExaminationDate;
+      IF pExaminationDate = 0D THEN
+        lValidationEntry."Time Examined" := 0T
+      ELSE
+        lValidationEntry."Time Examined" := TIME;
+      lValidationEntry."Examination Complete" := pExaminationComplete;
+      pAccount.CALCFIELDS("Total Amount (LCY)","Proposed Pay Amount","Proposed Transfer","Proposed Hotel","Proposed Others");
+      lValidationEntry."Total Amount (LCY)" := pAccount."Total Amount (LCY)";
+      lValidationEntry."Proposed Pay Amount" := pAccount."Proposed Pay Amount";
+      lValidationEntry."Proposed Transfer" := pAccount."Proposed Transfer";
+      lValidationEntry."Proposed Hotel" := pAccount."Proposed Hotel";
+      lValidationEntry."Proposed Others" := pAccount."Proposed Others";
+      lValidationEntry.INSERT(TRUE);
+    END;
+
+    PROCEDURE GetLastEntryForLevel@1113400000(pAccountNo@1113400000 : Code[20];pLevel@1113400001 : Integer;VAR pEntry@1113400002 : Record 5050285) rEntryFound : Boolean;
+    BEGIN
+      CLEAR(pEntry);
+      pEntry.SETRANGE("Account No.",pAccountNo);
+      pEntry.SETRANGE("Examination Level",pLevel);
+      rEntryFound := pEntry.FINDLAST;
+    END;
+
+    PROCEDURE SetFilterExamined@1113400006(VAR pTEAccount@1113400000 : Record 5050254);
+    BEGIN
+      SetExaminationFilter(pTEAccount,FALSE,TRUE);
+    END;
+
+    PROCEDURE SetFilterNotExamined@1113400002(VAR pTEAccount@1113400000 : Record 5050254);
+    BEGIN
+      SetExaminationFilter(pTEAccount,FALSE,FALSE);
+    END;
+
+    PROCEDURE SetFilterNotExaminedVice@1113400005(VAR pTEAccount@1113400000 : Record 5050254);
+    BEGIN
+      SetExaminationFilter(pTEAccount,TRUE,FALSE);
+    END;
+
+    PROCEDURE SendExaminationMail@1113400007(pAccount@1113400000 : Record 5050254;pMailType@1113400007 : 'SachlichePrÅfung,Nachbearbeitung,Genehmigt');
+    VAR
+      lTESetup@1113400002 : Record 5050253;
+      lTEEmployee@1113400003 : Record 5050250;
+      lAttachmentTempBlob@1113400015 : TEMPORARY Record 99008535;
+      lMailHandler@1113400001 : Codeunit 5050260;
+      lServerFilename@1113400004 : Text;
+      lClientFilename@1113400005 : Text;
+      lAttachmentFileName@1113400006 : Text;
+      lToAddress@1113400010 : Text;
+      lCCAddress@1113400011 : Text;
+      lSubject@1113400013 : Text;
+      lMailBody@1113400014 : Text;
+      lOpenMailForEdit@1113400009 : Boolean;
+      lMailSent@1113400012 : Boolean;
+      lOutStream@1113400016 : OutStream;
+      lRecRef@1113400017 : RecordRef;
+    BEGIN
+      lTESetup.GET();
+      IF NOT lTESetup."E-Mail Authorization" THEN
+        EXIT;
+
+      lTEEmployee.GET(pAccount."Employee-No.");
+      IF (NOT lTEEmployee."Permission by E-Mail") OR (lTEEmployee."E-Mail" = '') THEN
+        EXIT;
+
+      CASE pMailType OF
+        pMailType::SachlichePrÅfung:
+          IF lTESetup."Mail Genehmiger PrÅfung" = lTESetup."Mail Genehmiger PrÅfung"::Keine THEN
+            EXIT;
+        pMailType::Nachbearbeitung:
+          IF lTESetup."Mail Reisender Nachbearbeitung" = lTESetup."Mail Reisender Nachbearbeitung"::Keine THEN
+            EXIT;
+        pMailType::Genehmigt:
+          IF lTESetup."Mail Reisender PrÅfung" <> lTESetup."Mail Reisender PrÅfung"::Mail THEN
+            EXIT;
+      END;
+
+      IF (NOT lTESetup."Email To Grant") OR (lTESetup."Mail Genehmiger PrÅfung" = lTESetup."Mail Genehmiger PrÅfung"::Keine) THEN
+        EXIT;
+
+      //Mail-Adressen einsammeln...
+      lToAddress := '';
+      lCCAddress := '';  //wird derzeit noch nicht verwendet
+      IF pMailType = pMailType::SachlichePrÅfung THEN BEGIN
+        IF NOT GetExaminantEmailForAccount(pAccount,1,FALSE,lToAddress) THEN
+          EXIT;
+      END ELSE
+        IF lTEEmployee.GET(pAccount."Employee-No.") THEN
+          lToAddress := lTEEmployee."E-Mail";
+
+      //Attachment erstellen...
+      lAttachmentFileName := '';
+      IF lTESetup."Email with PDF" THEN
+        IF ((lTESetup."Mail Genehmiger PrÅfung" = lTESetup."Mail Genehmiger PrÅfung"::"Mail mit Anhang Outlook") OR
+            (lTESetup."Mail Genehmiger PrÅfung" = lTESetup."Mail Genehmiger PrÅfung"::"Mail mit Anhang direkt")) AND
+           (pMailType = pMailType::SachlichePrÅfung)
+        THEN BEGIN
+          IF lTESetup."Report ID TE-Account" = 0 THEN
+            ERROR(ReportErr);
+          lServerFilename := STRSUBSTNO('%1A%2.pdf',TEMPORARYPATH,pAccount."No.");
+          lClientFilename := STRSUBSTNO('%1A%2.pdf',lTESetup."PDF File",pAccount."No.");
+          IF lTESetup."Mail Client" = lTESetup."Mail Client"::SMTP THEN
+            lClientFilename := STRSUBSTNO('A%1.pdf',pAccount."No.");
+          lAttachmentFileName := '';
+          pAccount.SETRECFILTER();
+          lAttachmentTempBlob.Blob.CREATEOUTSTREAM(lOutStream);
+          IF lRecRef.GET(pAccount.RECORDID) THEN BEGIN
+            lRecRef.SETRECFILTER();
+            REPORT.SAVEAS(lTESetup."Report ID TE-Account",'',REPORTFORMAT::Pdf,lOutStream,lRecRef);
+            IF lAttachmentTempBlob.Blob.LENGTH <> 0 THEN
+              lAttachmentFileName := lClientFilename;
+          END;
+        END;
+
+      lOpenMailForEdit := (lTESetup."Mail Genehmiger PrÅfung" = lTESetup."Mail Genehmiger PrÅfung"::"Mail mit Anhang Outlook") OR
+                          (lTESetup."Mail Genehmiger PrÅfung" = lTESetup."Mail Genehmiger PrÅfung"::"Mail ohne Anhang Outlook");
+      IF pMailType = pMailType::Nachbearbeitung THEN
+        lOpenMailForEdit := lTESetup."Mail Reisender Nachbearbeitung" <> lTESetup."Mail Reisender Nachbearbeitung"::"Mail direkt";
+
+      lMailSent := lMailHandler.EMailFactualExamination(pAccount,pMailType,lToAddress,lCCAddress,lOpenMailForEdit,lAttachmentFileName,lAttachmentTempBlob,lSubject,lMailBody);
+      LogExaminationEMail(pAccount,lToAddress,lCCAddress,lSubject,lMailBody,lAttachmentFileName,lMailSent,pMailType);
+    END;
+
+    PROCEDURE FillExaminationTempTable@1113400008(pFilterType@1113400013 : 'examined,rejected,to work on,substitute,all examinations';pType@1113400004 : 'grant,proof';pCompanyName@1113400003 : Text;VAR pTEAccountTemp@1113400002 : TEMPORARY Record 5050254) rNoOfAcc : Integer;
+    VAR
+      lTESetup@1113400012 : Record 5050253;
+      lTEEmployee@1113400011 : Record 5050250;
+      lTEAccount@1113400008 : Record 5050254;
+      lTEPartAccount@1113400007 : Record 5050255;
+      lTETraveltype@1113400006 : Record 5050263;
+      lTEPermissionGroupM@1113400005 : Record 5050268;
+      lTempApproverUserId@1113400018 : TEMPORARY Record 91;
+      lApprovalHooks@1113400019 : Codeunit 5050279;
+      lViceFilter@1113400001 : Boolean;
+      lExaminationComplete@1113400000 : Boolean;
+      lRejected@1113400016 : Boolean;
+      lEmployeeNo@1113400010 : Code[20];
+      lAGFilter@1113400009 : Code[20];
+      lNoOfRuns@1113400014 : Integer;
+      i@1113400015 : Integer;
+      j@1113400017 : Integer;
+    BEGIN
+      //Auflîsung des FilterType in einzelne Flags...
+      lNoOfRuns := 1;
+      CASE pFilterType OF
+        pFilterType::examined:
+          BEGIN
+            lViceFilter := FALSE;
+            lExaminationComplete := TRUE;
+            lRejected := FALSE;
+          END;
+        pFilterType::rejected:
+          BEGIN
+            lViceFilter := FALSE;
+            lExaminationComplete := FALSE;
+            lRejected := TRUE;
+          END;
+        pFilterType::"to work on":
+          BEGIN
+            lViceFilter := FALSE;
+            lExaminationComplete := FALSE;
+            lRejected := FALSE;
+          END;
+        pFilterType::substitute:
+          BEGIN
+            lViceFilter := TRUE;
+            lExaminationComplete := FALSE;
+            lRejected := FALSE;
+          END;
+        pFilterType::"all examinations":  //Kombination aus "to work on" und "substitute" => 2 DurchlÑufe notwendig
+          BEGIN
+            lViceFilter := TRUE;
+            lExaminationComplete := FALSE;
+            lRejected := FALSE;
+            lNoOfRuns := 2;
+          END;
+      END;
+
+      //fÅr mandantenÅbergreifende Berechnung...
+      IF COMPANYNAME <> pCompanyName THEN BEGIN
+        lTESetup.CHANGECOMPANY(pCompanyName);
+        IF lTESetup.GET THEN BEGIN
+          lTEEmployee.CHANGECOMPANY(pCompanyName);
+          lTEEmployee.SETRANGE("User ID",USERID);
+          lTETraveltype.CHANGECOMPANY(pCompanyName);
+          lTEPartAccount.CHANGECOMPANY(pCompanyName);
+          lTEPermissionGroupM.CHANGECOMPANY(pCompanyName);
+        END;
+      END;
+
+      pTEAccountTemp.DELETEALL;
+      lTESetup.GET;
+      lTEEmployee.Permit(lEmployeeNo,lAGFilter,pType);
+      IF lTESetup."Account View" = lTESetup."Account View"::"All finish entry" THEN
+        lTEAccount.SETFILTER("Account State",'%1|%2',pTEAccountTemp."Account State"::"Finish Entry",pTEAccountTemp."Account State"::"Factual Proofed")
+      ELSE
+        lTEAccount.SETRANGE("Account State",pTEAccountTemp."Account State"::"Factual Proofed");
+      lTEAccount.SETRANGE("Examination Complete",lExaminationComplete);
+      IF lRejected THEN BEGIN
+        lTEAccount.SETRANGE("Examination State",lTEAccount."Examination State"::Postprocessing);
+        lTEAccount.SETRANGE("Account State",pTEAccountTemp."Account State"::Entry);
+      END;
+      IF lTESetup."Permission Steps Grant" <= 1 THEN
+        lTEAccount.SETRANGE("Step Filter",pTEAccountTemp."Step Filter"::Step1);
+
+      FOR i := 1 TO lNoOfRuns DO BEGIN
+        IF pFilterType = pFilterType::"all examinations" THEN
+          lViceFilter := i = 1;  //einmal "lViceFilter = FALSE" und einmal "lViceFilter = TRUE"
+
+        IF (NOT lExaminationComplete) AND (NOT lRejected) THEN
+          lTEAccount.SETRANGE("Vice Filter",lViceFilter);
+        lTEAccount.SETRANGE("Authorization Group Filter",lAGFilter);
+        lTEAccount.SETFILTER("Permission Group Filter",'%1|%2',pTEAccountTemp."Permission Group Filter"::Both,pTEAccountTemp."Permission Group Filter"::Proof);
+        lTEAccount.CALCFIELDS("Not Authorized");
+        lTEAccount.CALCFIELDS("Permission Group Authorization");
+        lTEAccount.SETRANGE("Permission Group Authorization",TRUE);
+
+        IF lTEAccount.FINDSET THEN
+          REPEAT
+            lTEPermissionGroupM.SETRANGE(Code,lAGFilter);
+            lTEPermissionGroupM.SETRANGE("TE-Employee",lTEAccount."Employee-No.");
+            lTEPartAccount.SETRANGE("Account No.",lTEAccount."No.");
+            IF lTEPartAccount.FINDFIRST() THEN
+              IF (lTEPartAccount.COUNT = 1) AND (lTESetup."Permission Steps Grant" > 1) THEN BEGIN
+                IF lTETraveltype.GET(lTEPartAccount."Travel-Type") THEN BEGIN
+                  IF lTETraveltype."Examination Step 1" THEN BEGIN
+                    lTEPermissionGroupM.SETRANGE(Step,lTEPermissionGroupM.Step::"Step 1");
+                    IF lTEPermissionGroupM.FINDFIRST THEN
+                      InsertAccountTemp(lTESetup,lTEPartAccount,lTEAccount,pTEAccountTemp);
+                  END;
+                  IF (lTETraveltype."Examination Step 2") AND (lTESetup."Permission Steps Grant" = 2) THEN BEGIN
+                    lTEPermissionGroupM.SETRANGE(Step,lTEPermissionGroupM.Step::"Step 2");
+                    IF lTEPermissionGroupM.FINDFIRST THEN
+                      InsertAccountTemp(lTESetup,lTEPartAccount,lTEAccount,pTEAccountTemp);
+                  END;
+                  IF (lTETraveltype."Examination Step 3") AND (lTESetup."Permission Steps Grant" = 3) THEN BEGIN
+                    lTEPermissionGroupM.SETRANGE(Step,lTEPermissionGroupM.Step::"Step 3");
+                    IF lTEPermissionGroupM.FINDFIRST THEN
+                      InsertAccountTemp(lTESetup,lTEPartAccount,lTEAccount,pTEAccountTemp);
+                  END;
+                  IF (lTETraveltype."Examination Step 4") AND (lTESetup."Permission Steps Grant" = 4) THEN BEGIN
+                    lTEPermissionGroupM.SETRANGE(Step,lTEPermissionGroupM.Step::"Step 4");
+                    IF lTEPermissionGroupM.FINDFIRST THEN
+                      InsertAccountTemp(lTESetup,lTEPartAccount,lTEAccount,pTEAccountTemp);
+                  END;
+                END;
+              END ELSE BEGIN
+                IF lTESetup."Permission Steps Grant" <= 1 THEN BEGIN
+                  lTEPermissionGroupM.SETRANGE(Step,lTEPermissionGroupM.Step::"Step 1");
+                  IF lTEPermissionGroupM.FINDFIRST THEN
+                    InsertAccountTemp(lTESetup,lTEPartAccount,lTEAccount,pTEAccountTemp);
+                END;
+                IF lTESetup."Permission Steps Grant" = 2 THEN BEGIN
+                  lTEPermissionGroupM.SETRANGE(Step,lTEPermissionGroupM.Step::"Step 2");
+                  IF lTEPermissionGroupM.FINDFIRST THEN
+                    InsertAccountTemp(lTESetup,lTEPartAccount,lTEAccount,pTEAccountTemp);
+                END;
+                IF lTESetup."Permission Steps Grant" = 3 THEN BEGIN
+                  lTEPermissionGroupM.SETRANGE(Step,lTEPermissionGroupM.Step::"Step 3");
+                  IF lTEPermissionGroupM.FINDFIRST THEN
+                    InsertAccountTemp(lTESetup,lTEPartAccount,lTEAccount,pTEAccountTemp);
+                END;
+                IF lTESetup."Permission Steps Grant" = 4 THEN BEGIN
+                  lTEPermissionGroupM.SETRANGE(Step,lTEPermissionGroupM.Step::"Step 4");
+                  IF lTEPermissionGroupM.FINDFIRST THEN
+                    InsertAccountTemp(lTESetup,lTEPartAccount,lTEAccount,pTEAccountTemp);
+                END;
+              END;
+          UNTIL lTEAccount.NEXT = 0;
+      END;  //FOR i := 1 TO lNoOfRuns
+
+      lTESetup.GET();
+      IF lTESetup.ApprovalByJobManager THEN
+        FOR i := 1 TO lNoOfRuns DO BEGIN
+          IF pFilterType = pFilterType::"all examinations" THEN
+            lViceFilter := i = 1;  //einmal "lViceFilter = FALSE" und einmal "lViceFilter = TRUE"
+
+          lTEAccount.RESET();
+          IF lTESetup."Account View" = lTESetup."Account View"::"All finish entry" THEN
+            lTEAccount.SETFILTER("Account State",'%1|%2',pTEAccountTemp."Account State"::"Finish Entry",pTEAccountTemp."Account State"::"Factual Proofed")
+          ELSE
+            lTEAccount.SETRANGE("Account State",pTEAccountTemp."Account State"::"Factual Proofed");
+          lTEAccount.SETRANGE("Examination Complete",lExaminationComplete);
+          IF lRejected THEN BEGIN
+            lTEAccount.SETRANGE("Examination State",lTEAccount."Examination State"::Postprocessing);
+            lTEAccount.SETRANGE("Account State",pTEAccountTemp."Account State"::Entry);
+          END;
+          IF (NOT lExaminationComplete) AND (NOT lRejected) THEN
+            lTEAccount.SETRANGE("Vice Filter",lViceFilter);
+
+          IF lTEAccount.FINDSET() THEN
+            REPEAT
+              lTEPartAccount.SETRANGE("Account No.",lTEAccount."No.");
+              lTEPartAccount.SETFILTER("Job No./Customer",'<>%1','');
+              IF lTEPartAccount.FINDSET() THEN
+                REPEAT
+                  FOR j := 1 TO lTESetup."Permission Steps Approval" DO  //Projekt-Genehmiger fÅr alle Steps suchen
+                    IF lApprovalHooks.GetApproverUserIdsForPartAccount(lTEPartAccount,j,lViceFilter,lTempApproverUserId) THEN
+                      IF lTempApproverUserId."User ID" = USERID() THEN
+                        InsertAccountTempForJobManager(lTESetup,lTEPartAccount,lTEAccount,pTEAccountTemp);
+                UNTIL lTEPartAccount.NEXT() = 0;
+            UNTIL lTEAccount.NEXT() = 0;
+        END;  //FOR i = 1 TO lNoOfRuns
+
+      rNoOfAcc := pTEAccountTemp.COUNT;
+    END;
+
+    PROCEDURE ExamineTravel@1113400010(VAR pTempAccount@1113400008 : TEMPORARY Record 5050254;pExamineState@1113400000 : 'genehmigt,abgelehnt,zuruecksetzen');
+    VAR
+      lTEAccount@1113400001 : Record 5050254;
+      lTEPartAccount@1113400002 : Record 5050255;
+      lTEEmployee@1113400003 : Record 5050250;
+      lTETraveltype@1113400004 : Record 5050263;
+      lTEPermissionGroupM@1113400005 : Record 5050268;
+      lTESetup@1113400007 : Record 5050253;
+      lActualStepsGrant@1113400011 : Integer;
+      lFinishapproval@1113400010 : Boolean;
+      lStateChanged@1113400009 : Boolean;
+    BEGIN
+      lTEAccount.GET(pTempAccount."No.");
+      lTEAccount."Change with Proof" := lTEAccount."Change with Proof"::"w/o Verification";
+
+      lTESetup.GET();
+      lTEEmployee.GetEmployeeFromActiveUser(lTEEmployee);
+
+      lStateChanged := FALSE;
+      lFinishapproval := FALSE;
+      lTEPartAccount.SETRANGE("Account No.",lTEAccount."No.");
+      IF lTEPartAccount.FINDFIRST() THEN BEGIN
+        lTEPermissionGroupM.SETRANGE(Code,lTEEmployee."Permission Group");
+        lTEPermissionGroupM.SETRANGE("TE-Employee",lTEPartAccount."Employee No.");
+        IF lTETraveltype.GET(lTEPartAccount."Travel-Type") THEN BEGIN
+          IF (lTETraveltype."Examination Step 1") OR (lTETraveltype."Grant Steps Factual Examin" <= 1) THEN BEGIN
+            lTEPermissionGroupM.SETRANGE(Step,lTEPermissionGroupM.Step::"Step 1");
+            IF lTEPermissionGroupM.FINDFIRST() THEN BEGIN
+              CASE pExamineState OF
+                pExamineState::genehmigt:
+                  lTEAccount.VALIDATE("Examination State",lTEAccount."Examination State"::"Factual Correct");
+                pExamineState::abgelehnt:
+                  lTEAccount.VALIDATE("Examination State",lTEAccount."Examination State"::Postprocessing);
+                pExamineState::zuruecksetzen:
+                  lTEAccount.VALIDATE("Examination State",lTEAccount."Examination State"::" ");
+              END;
+              lStateChanged := TRUE;
+              lActualStepsGrant := lTESetup."Permission Steps Grant";
+              IF lTETraveltype."Grant Steps Factual Examin" <> 0 THEN
+                lActualStepsGrant := lTETraveltype."Grant Steps Factual Examin";
+              IF lActualStepsGrant <= 1 THEN
+                lFinishapproval := TRUE;
+            END;
+          END;
+          IF lTETraveltype."Examination Step 2" AND NOT lFinishapproval THEN BEGIN
+            lTEPermissionGroupM.SETRANGE(Step,lTEPermissionGroupM.Step::"Step 2");
+            IF lTEPermissionGroupM.FINDFIRST() THEN BEGIN
+              CASE pExamineState OF
+                pExamineState::genehmigt:
+                  lTEAccount.VALIDATE("Examination State 2",lTEAccount."Examination State 2"::"factual correct");
+                pExamineState::abgelehnt:
+                  lTEAccount.VALIDATE("Examination State 2",lTEAccount."Examination State 2"::reworking);
+                pExamineState::zuruecksetzen:
+                  lTEAccount.VALIDATE("Examination State 2",lTEAccount."Examination State 2"::" ");
+              END;
+              lStateChanged := TRUE;
+              lActualStepsGrant := lTESetup."Permission Steps Grant";
+              IF lTETraveltype."Grant Steps Factual Examin" <> 0 THEN
+                lActualStepsGrant := lTETraveltype."Grant Steps Factual Examin";
+              IF lActualStepsGrant <= 2 THEN
+                lFinishapproval := TRUE;
+            END;
+          END;
+          IF lTETraveltype."Examination Step 3" AND NOT lFinishapproval THEN BEGIN
+            lTEPermissionGroupM.SETRANGE(Step,lTEPermissionGroupM.Step::"Step 3");
+            IF lTEPermissionGroupM.FINDFIRST() THEN BEGIN
+              CASE pExamineState OF
+                pExamineState::genehmigt:
+                  lTEAccount.VALIDATE("Examination State 3",lTEAccount."Examination State 3"::"factual correct");
+                pExamineState::abgelehnt:
+                  lTEAccount.VALIDATE("Examination State 3",lTEAccount."Examination State 3"::reworking);
+                pExamineState::zuruecksetzen:
+                  lTEAccount.VALIDATE("Examination State 3",lTEAccount."Examination State 3"::" ");
+              END;
+              lStateChanged := TRUE;
+              lActualStepsGrant := lTESetup."Permission Steps Grant";
+              IF lTETraveltype."Grant Steps Factual Examin" <> 0 THEN
+                lActualStepsGrant := lTETraveltype."Grant Steps Factual Examin";
+              IF lActualStepsGrant <= 3 THEN
+                lFinishapproval := TRUE;
+            END;
+          END;
+          IF lTETraveltype."Examination Step 4" AND NOT lFinishapproval THEN BEGIN
+            lTEPermissionGroupM.SETRANGE(Step,lTEPermissionGroupM.Step::"Step 4");
+            IF lTEPermissionGroupM.FINDFIRST() THEN BEGIN
+              CASE pExamineState OF
+                pExamineState::genehmigt:
+                  lTEAccount.VALIDATE("Examination State 4",lTEAccount."Examination State 4"::"factual correct");
+                pExamineState::abgelehnt:
+                  lTEAccount.VALIDATE("Examination State 4",lTEAccount."Examination State 4"::reworking);
+                pExamineState::zuruecksetzen:
+                  lTEAccount.VALIDATE("Examination State 4",lTEAccount."Examination State 4"::" ");
+              END;
+              lStateChanged := TRUE;
+              lActualStepsGrant := lTESetup."Permission Steps Grant";
+              IF lTETraveltype."Grant Steps Factual Examin" <> 0 THEN
+                lActualStepsGrant := lTETraveltype."Grant Steps Factual Examin";
+              IF lActualStepsGrant <= 4 THEN
+                lFinishapproval := TRUE;
+            END;
+          END;
+        END;
+      END;
+
+      //jetzt das Ganze noch fÅr Projekt-Genehmigung (hier geht derzeit nur Step1)...
+      IF NOT lFinishapproval THEN
+        IF lTESetup.ApprovalByJobManager THEN BEGIN
+          lTEPartAccount.SETRANGE("Account No.",lTEAccount."No.");
+          IF lTEPartAccount.FINDFIRST() THEN
+            IF lTETraveltype.GET(lTEPartAccount."Travel-Type") THEN
+              IF (lTETraveltype."Examination Step 1") OR (lTETraveltype."Grant Steps Travel Request" <= 1) THEN BEGIN
+                CASE pExamineState OF
+                  pExamineState::genehmigt:
+                    lTEAccount.VALIDATE("Examination State",lTEAccount."Examination State"::"Factual Correct");
+                  pExamineState::abgelehnt:
+                    lTEAccount.VALIDATE("Examination State",lTEAccount."Examination State"::Postprocessing);
+                  pExamineState::zuruecksetzen:
+                    lTEAccount.VALIDATE("Examination State",lTEAccount."Examination State"::" ");
+                END;
+                lStateChanged := TRUE;
+              END;
+        END;
+
+      IF lStateChanged THEN BEGIN
+        lTEAccount.MODIFY();
+        pTempAccount.DELETE();
+      END;
+    END;
+
+    PROCEDURE CurrentUserIsExaminantForAccount@1113400013(pAccountNo@1113400000 : Code[20]) rIsExaminant : Boolean;
+    VAR
+      lAccount@1113400003 : Record 5050254;
+      lTempExaminantUserId@1113400002 : TEMPORARY Record 91;
+      lDummyText@1113400001 : Text;
+    BEGIN
+      rIsExaminant := FALSE;
+      IF NOT lAccount.GET(pAccountNo) THEN
+        EXIT;
+
+      GetExaminantForAccount(lAccount,0,FALSE,lDummyText,lDummyText,lTempExaminantUserId); //ohne Stellvertreter
+      GetExaminantForAccount(lAccount,0,TRUE,lDummyText,lDummyText,lTempExaminantUserId);  //mit Stellvertreter
+      lTempExaminantUserId.RESET();
+      IF lTempExaminantUserId.COUNT() = 0 THEN
+        EXIT;
+
+      lTempExaminantUserId.SETRANGE("User ID",USERID());
+      rIsExaminant := NOT lTempExaminantUserId.ISEMPTY();
+    END;
+
+    LOCAL PROCEDURE "-- local Functions"@1113400003();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetExaminationFilter@1113400004(VAR pTEAccount@1113400000 : Record 5050254;pViceFilter@1113400002 : Boolean;pExaminationComplete@1113400001 : Boolean);
+    VAR
+      lSetup@1113400003 : Record 5050253;
+      lEmployee@1113400004 : Record 5050250;
+      lEmployeeNo@1113400006 : Code[20];
+      lAuthGroupFilter@1113400007 : Code[20];
+      lType@1113400005 : 'grant,proof';
+    BEGIN
+      lSetup.GET();
+      lType := lType::proof;
+      lEmployee.Permit(lEmployeeNo,lAuthGroupFilter,lType);
+
+      pTEAccount.RESET();
+      pTEAccount.FILTERGROUP(2);
+      IF lSetup."Account View" = lSetup."Account View"::"All finish entry" THEN
+        pTEAccount.SETFILTER("Account State",'%1|%2',pTEAccount."Account State"::"Finish Entry",pTEAccount."Account State"::"Factual Proofed")
+      ELSE
+        pTEAccount.SETFILTER ("Account State",'%1',pTEAccount."Account State"::"Factual Proofed");
+      pTEAccount.SETRANGE("Examination Complete",pExaminationComplete);
+      IF lSetup."Permission Steps Grant" < 1 THEN
+        pTEAccount.SETRANGE("Step Filter",pTEAccount."Step Filter"::Step1);
+      IF NOT pExaminationComplete THEN
+        pTEAccount.SETRANGE("Vice Filter",pViceFilter);
+
+      pTEAccount.SETRANGE("Authorization Group Filter",lAuthGroupFilter);
+      pTEAccount.SETFILTER("Permission Group Filter",'%1|%2',pTEAccount."Permission Group Filter"::Both,pTEAccount."Permission Group Filter"::Proof);
+      pTEAccount.CALCFIELDS("Not Authorized");
+      pTEAccount.CALCFIELDS("Permission Group Authorization");
+      pTEAccount.SETRANGE("Permission Group Authorization",TRUE);
+      pTEAccount.FILTERGROUP(0);
+    END;
+
+    LOCAL PROCEDURE InsertAccountTemp@1113400009(pTESetup@1113400002 : Record 5050253;pTEPartAccount@1113400003 : Record 5050255;pTEAccount@1113400000 : Record 5050254;VAR pTEAccountTemp@1113400001 : TEMPORARY Record 5050254);
+    BEGIN
+      pTEAccountTemp := pTEAccount;
+
+      IF pTESetup.ApprovalByJobManager THEN BEGIN
+        IF pTEPartAccount.JobIndependent AND (pTEPartAccount."Job No./Customer" = pTESetup.DummyJobNo) THEN
+          IF pTEAccountTemp.INSERT() THEN;
+      END ELSE
+        IF pTEAccountTemp.INSERT() THEN;
+    END;
+
+    LOCAL PROCEDURE InsertAccountTempForJobManager@1113400011(pTESetup@1113400002 : Record 5050253;pTEPartAccount@1113400003 : Record 5050255;pTEAccount@1113400000 : Record 5050254;VAR pTEAccountTemp@1113400001 : TEMPORARY Record 5050254);
+    BEGIN
+      pTEAccountTemp := pTEAccount;
+
+      IF pTESetup.ApprovalByJobManager THEN
+        IF (NOT pTEPartAccount.JobIndependent) AND (pTEPartAccount."Job No./Customer" <> pTESetup.DummyJobNo) THEN
+          IF pTEAccountTemp.INSERT() THEN;
+    END;
+
+    LOCAL PROCEDURE GetExaminantEmailForAccount@1113400018(pAccount@1113400003 : Record 5050254;pStep@1113400002 : Integer;pSubstitute@1113400001 : Boolean;VAR pExaminantEmail@1113400000 : Text) rExaminantFound : Boolean;
+    VAR
+      lTempExaminantUserId@1113400004 : TEMPORARY Record 91;
+      lDummyText@1113400005 : Text;
+    BEGIN
+      rExaminantFound := GetExaminantForAccount(pAccount,pStep,pSubstitute,lDummyText,pExaminantEmail,lTempExaminantUserId);
+    END;
+
+    LOCAL PROCEDURE GetExaminantForAccount@1113400017(pAccount@1113400000 : Record 5050254;pStep@1113400001 : Integer;pSubstitute@1113400002 : Boolean;VAR pExaminantName@1113400012 : Text;VAR pExaminantEmail@1113400003 : Text;VAR pTempExaminantUserId@1113400011 : TEMPORARY Record 91) rExaminantFound : Boolean;
+    VAR
+      lTESetup@1113400010 : Record 5050253;
+      lTEEmployee@1113400009 : Record 5050250;
+      lTEPartAccount@1113400013 : Record 5050255;
+      lPermGroupMember@1113400008 : Record 5050268;
+      lJob@1113400007 : Record 167;
+      lUserSetup@1113400006 : Record 91;
+      lUser@1113400005 : Record 2000000120;
+      lHandled@1113400004 : Boolean;
+    BEGIN
+      rExaminantFound := FALSE;
+      pExaminantName := '';
+      pExaminantEmail := '';
+
+      lTESetup.GET();
+      //Genehmiger Åber Projekt suchen...
+      IF lTESetup.ApprovalByJobManager THEN BEGIN
+        lTEPartAccount.SETRANGE("Account No.",pAccount."No.");
+        IF lTEPartAccount.FINDFIRST() THEN
+          IF (NOT lTEPartAccount.JobIndependent) AND (lTEPartAccount."Job No./Customer" <> lTESetup.DummyJobNo) THEN BEGIN
+            lHandled := FALSE;
+            OnBeforeFindExaminantByJob(pAccount,pSubstitute,pExaminantName,pExaminantEmail,pTempExaminantUserId,lHandled);
+            rExaminantFound := pTempExaminantUserId.COUNT() <> 0;
+            IF lHandled THEN
+              EXIT;
+            IF pSubstitute THEN  //kann im Standard nicht ermittelt werden, weil es kein Stellvertreter-Feld im Projekt gibt
+              EXIT;
+            lTEPartAccount.SETRANGE("Account No.",pAccount."No.");
+            IF lTEPartAccount.FINDFIRST() THEN
+              IF lJob.GET(lTEPartAccount."Job No./Customer") THEN BEGIN
+                IF lUserSetup.GET(lJob."Project Manager") THEN BEGIN
+                  lUser.SETCURRENTKEY("User Name");
+                  lUser.SETRANGE("User Name",lUserSetup."User ID");
+                  lUser.FINDFIRST();
+                  IF lUser."Full Name" = '' THEN
+                    ERROR(UserHasNoNameErr,lUserSetup."User ID");
+                  pExaminantName := lUser."Full Name";
+                  pExaminantEmail := lUserSetup."E-Mail";
+                  pTempExaminantUserId."User ID" := lUserSetup."User ID";
+                  IF pTempExaminantUserId.INSERT() THEN;
+                  rExaminantFound := pTempExaminantUserId.COUNT() <> 0;
+                END;
+                EXIT;
+              END;
+          END;
+      END;
+
+      //Genehmiger "normal" suchen...
+      lPermGroupMember.SETRANGE("TE-Employee",pAccount."Employee-No.");
+      CASE pStep OF
+        0: lPermGroupMember.SETRANGE(Step);  //kein Filter auf Steps
+        1: lPermGroupMember.SETRANGE(Step,lPermGroupMember.Step::"Step 1");
+        2: lPermGroupMember.SETRANGE(Step,lPermGroupMember.Step::"Step 2");
+        3: lPermGroupMember.SETRANGE(Step,lPermGroupMember.Step::"Step 3");
+        4: lPermGroupMember.SETRANGE(Step,lPermGroupMember.Step::"Step 4");
+        ELSE
+          ERROR(ApprovalStepNotImplementedErr,pStep);
+      END;
+      lPermGroupMember.SETFILTER(Range,'%1|%2',lPermGroupMember.Range::Both,lPermGroupMember.Range::Proof);
+      lPermGroupMember.SETRANGE(Vice,pSubstitute);
+      IF lPermGroupMember.FINDFIRST() THEN BEGIN
+        lTEEmployee.SETRANGE("Permission Group",lPermGroupMember.Code);
+        IF lTEEmployee.FINDSET() THEN
+          REPEAT
+            IF (lTEEmployee."E-Mail" <> '') AND (lTEEmployee."Permission by E-Mail") THEN BEGIN
+              pExaminantName += lTEEmployee.Name + ';';
+              pExaminantEmail += lTEEmployee."E-Mail" + ';';
+              pTempExaminantUserId."User ID" := lTEEmployee."User ID";
+              IF pTempExaminantUserId.INSERT() THEN;
+            END;
+          UNTIL lTEEmployee.NEXT() = 0;
+        pExaminantName := DELCHR(pExaminantName,'>',';');
+        pExaminantEmail := DELCHR(pExaminantEmail,'>',';');
+        rExaminantFound := pTempExaminantUserId.COUNT() <> 0;
+      END;
+    END;
+
+    PROCEDURE LogExaminationEMail@1113400012(pAccount@1113400002 : Record 5050254;pToAddress@1113400005 : Text;pCCAddress@1113400001 : Text;pSubject@1113400003 : Text;pMailBody@1113400008 : Text;pAttachmentFilename@1113400000 : Text;pMailSent@1113400004 : Boolean;pMailType@1113400006 : 'SachlichePrÅfung,Nachbearbeitung,Genehmigt');
+    VAR
+      lValidationEntry@1113400007 : Record 5050285;
+    BEGIN
+      IF NOT lValidationEntry.WRITEPERMISSION() THEN
+        EXIT;
+
+      CLEAR(lValidationEntry);
+      lValidationEntry."Entry Type" := lValidationEntry."Entry Type"::EMail;
+      lValidationEntry."Account No." := pAccount."No.";
+      pAccount.CALCFIELDS("Total Amount (LCY)","Proposed Pay Amount","Proposed Transfer","Proposed Hotel","Proposed Others");
+      lValidationEntry."Total Amount (LCY)" := pAccount."Total Amount (LCY)";
+      lValidationEntry."Proposed Pay Amount" := pAccount."Proposed Pay Amount";
+      lValidationEntry."Proposed Transfer" := pAccount."Proposed Transfer";
+      lValidationEntry."Proposed Hotel" := pAccount."Proposed Hotel";
+      lValidationEntry."Proposed Others" := pAccount."Proposed Others";
+      lValidationEntry.ToAddress := COPYSTR(pToAddress,1,MAXSTRLEN(lValidationEntry.ToAddress));
+      lValidationEntry.CCAddress := COPYSTR(pCCAddress,1,MAXSTRLEN(lValidationEntry.CCAddress));
+      lValidationEntry.Subject := COPYSTR(pSubject,1,MAXSTRLEN(lValidationEntry.Subject));
+      lValidationEntry.MailBody := COPYSTR(pMailBody,1,MAXSTRLEN(lValidationEntry.MailBody));
+      lValidationEntry.Attachment := COPYSTR(pAttachmentFilename,1,MAXSTRLEN(lValidationEntry.Attachment));
+      lValidationEntry.SentSuccessful := pMailSent;
+      lValidationEntry.EMailType := pMailType;
+      lValidationEntry.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE "-- Publisher"@1113400019();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeFindExaminantByJob@1113400020(CRKAccount@1113400005 : Record 5050254;SubstituteYN@1113400003 : Boolean;VAR ExaminantName@1113400002 : Text;VAR ExaminantEmail@1113400001 : Text;VAR TempExaminantUserId@1113400000 : TEMPORARY Record 91;VAR Handled@1113400004 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

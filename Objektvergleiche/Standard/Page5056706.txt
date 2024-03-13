@@ -1,0 +1,1273 @@
+OBJECT Page 5056706 System Setup/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.08.17;
+    Time=15:23:57;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Systemeinrichtung;
+               ENU=System Setup];
+    PageType=Card;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Dynamisch,XMLPorts;
+                                ENU=New,Process,Report,Dynamic,XMLPorts];
+    OnOpenPage=VAR
+                 LbNot@1113500000 : Boolean;
+               BEGIN
+                 GaTab := 9;
+                 GaCR := 10;
+                 GaLF := 13;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000001;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1000000008;1 ;ActionGroup;
+                      Name=<Action1113500001>;
+                      CaptionML=[DEU=&Dynamisch;
+                                 ENU=&Dynamic] }
+      { 1000000009;2 ;Action    ;
+                      Name=<Action1000000008>;
+                      CaptionML=[DEU=Export;
+                                 ENU=Export];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ImportExport;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 IF GcPassword <> 'TOUAREG' THEN BEGIN
+                                   MESSAGE(TgText150);
+                                   EXIT;
+                                 END;
+
+                                 DynamicExport;
+                               END;
+                                }
+      { 1000000007;2 ;Action    ;
+                      Name=<Action1000000009>;
+                      CaptionML=[DEU=Import;
+                                 ENU=Import];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ImportExport;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 IF GcPassword <> 'TOUAREG' THEN BEGIN
+                                   MESSAGE(TgText150);
+                                   EXIT;
+                                 END;
+
+                                 DynamicImport;
+                               END;
+                                }
+      { 1113500001;1 ;ActionGroup;
+                      CaptionML=[DEU=&XMLPorts;
+                                 ENU=&XMLPorts] }
+      { 1000000003;2 ;Action    ;
+                      Name=<Action1000000003>;
+                      CaptionML=[DEU=Rollen;
+                                 ENU=Role Data];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ImportExport;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+                                 IF GcPassword <> 'TOUAREG' THEN BEGIN
+                                   MESSAGE(TgText150);
+                                   EXIT;
+                                 END;
+
+                                 CLEAR(GxmlRoleData);
+                                 GxmlRoleData.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000003;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 63  ;2   ;Field     ;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Passwort;
+                           ENU=Password];
+                SourceExpr=GcPassword }
+
+    { 1000000005;1;Group  ;
+                Name=<Control2>;
+                CaptionML=[DEU=Export Dynamisch;
+                           ENU=Export Dynamic];
+                GroupType=Group }
+
+    { 1000000006;2;Field  ;
+                CaptionML=[DEU=Org-Gruppe;
+                           ENU=Org-Group];
+                SourceExpr=GcOrgGroup;
+                TableRelation="Organization Group/T".No. }
+
+    { 1000000000;2;Field  ;
+                CaptionML=[DEU=Export nach Mandant;
+                           ENU=Export per company];
+                SourceExpr=GbExportPerCompany }
+
+    { 1000000014;2;Field  ;
+                CaptionML=[DEU=Anonymisieren;
+                           ENU=Anonym];
+                SourceExpr=GbAnonym }
+
+    { 1000000010;2;Field  ;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Export BLOB;
+                           ENU=Export BLOB];
+                SourceExpr=GbExportBLOB;
+                Enabled=FALSE }
+
+    { 1000000013;2;Field  ;
+                CaptionML=[DEU=Filter Personal;
+                           ENU=Filter Employee];
+                SourceExpr=GtFilterEmployee;
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               REPEAT
+                                 GvEmployee.DELETEALL;
+                               UNTIL GvEmployee.NEXT = 0;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 GtFilterEmployee := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             CLEAR(GfEmployeeList1);
+                             IF GfEmployeeList1.RUNMODAL = ACTION::OK THEN BEGIN
+                               GfEmployeeList1.Back(LcEmplNo);
+                               GtFilterEmployee := LcEmplNo;
+                             END;
+                           END;
+                         END;
+                          }
+
+    { 1000000015;2;Field  ;
+                CaptionML=[DEU=Filter Von Datum;
+                           ENU=Filter From Date];
+                SourceExpr=GdFilterFromDate }
+
+    { 1000000016;2;Field  ;
+                CaptionML=[DEU=Filter Bis Datum;
+                           ENU=Filter To Date];
+                SourceExpr=GdFilterToDate }
+
+    { 1000000012;1;Group  ;
+                Name=<Control3>;
+                CaptionML=[DEU=Import Dynamisch;
+                           ENU=Import Dynamic];
+                GroupType=Group }
+
+    { 1000000011;2;Field  ;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Tabellen initialisieren;
+                           ENU=Table initialization];
+                SourceExpr=GbInitTable }
+
+  }
+  CODE
+  {
+    VAR
+      GxmlRoleData@1000000003 : XMLport 5056402;
+      GfEmployeeList1@1000000033 : Page 5056276;
+      GfEmployeeList2@1000000032 : Page 5056291;
+      GfDiagAnal@1000000020 : Page 5056251;
+      GuStdServices@1000000030 : Codeunit 5056250;
+      Gu3TAutoMgt@1000000014 : Codeunit 419;
+      GrCompany@1000000051 : Record 2000000006;
+      GrSetup@1000000052 : Record 5056250;
+      GrEmployee1@1000000034 : Record 5056260;
+      GvEmployee@1000000031 : TEMPORARY Record 5056260;
+      GrInteger@1000000035 : Record 2000000026;
+      GrOrgGrLine@1000000009 : Record 5056279;
+      GrObject@1000000012 : Record 2000000001;
+      GrField@1000000008 : Record 2000000041;
+      GrVarRec@1000000019 : Record 5056327;
+      GrRecRef@1000000011 : RecordRef;
+      GcPassword@1113500147 : Code[20];
+      TgField001@1000000054 : TextConst 'DEU=Mandant    #1#################\;ENU=Company    #1#################\';
+      TgField002@1000000016 : TextConst 'DEU=Tabellen-Name       #2#################\\;ENU=Name      #1#################\\';
+      TgField003@1000000015 : TextConst 'DEU=Tabelle    #3###### @4@@@@@@@@\\;ENU=Table     #2###### @3@@@@@@@@\\';
+      TgField004@1000000017 : TextConst 'DEU=Datensatz  #5###### @6@@@@@@@@;ENU=Record    #4###### @5@@@@@@@@';
+      TgField005@1000000037 : TextConst 'DEU=Datensatz  #5######;ENU=Record    #4###### @5@@@@@@@@';
+      TgField100@1000000040 : TextConst 'DEU=[HEADER];ENU=[HEADER]';
+      TgField101@1000000043 : TextConst 'DEU=[FIELDS];ENU=[FIELDS]';
+      TgField102@1000000041 : TextConst 'DEU=[RECORDS];ENU=[RECORDS]';
+      TgField110@1000000044 : TextConst 'DEU=TABLEID;ENU=TABLEID';
+      TgField111@1000000045 : TextConst 'DEU=TABLENAME;ENU=TABLENAME';
+      TgField112@1000000046 : TextConst 'DEU=VERSION;ENU=VERSION';
+      TgField120@1000000042 : TextConst 'DEU=ANONYM;ENU=ANONYM';
+      TgText150@1000000004 : TextConst 'DEU=Falsches Passwort - So nicht!;ENU=Wrong Password - No you do not!';
+      GcOrgGroup@1000000006 : Code[20];
+      TgText200@1000000007 : TextConst 'DEU=Bitte eine Org-Gruppe auswÑhlen;ENU=Please select an Org-Group';
+      GbExportBLOB@1000000021 : Boolean;
+      GbInitTable@1000000022 : Boolean;
+      GbAnonym@1000000025 : Boolean;
+      GtFilterEmployee@1000000027 : Text[1024];
+      GdFilterFromDate@1000000028 : Date;
+      GdFilterToDate@1000000029 : Date;
+      GtDynFilter@1000000010 : Text[1024];
+      GwWindow@1000000013 : Dialog;
+      TgText201@1000000036 : TextConst 'DEU=Sie mÅssen ein Von- und Bis-Datum auswÑhlen;ENU=You have to enter from and to date';
+      TgText202@1000000038 : TextConst 'DEU=Tabelle %1 wurde nicht gefunden und wird Åbersprungen;ENU=Table %1 was not found and will be skipped';
+      TgText203@1000000039 : TextConst 'DEU=Tabelle %1 Feld %2 wurde nicht gefunden und wird Åbersprungen;ENU=Table %1 Field %2 was not found and will be skipped';
+      TgText204@1000000047 : TextConst 'DEU=Der Feldname stimmt nicht Åberein und wird Åbersprungen\\Feld Nr. %1\Feld Name: %2;ENU=Field Name doesn''t match.\Field No. %1\Field Name: %2';
+      TgText205@1000000048 : TextConst 'DEU=Der Feldtyp stimmt nicht Åberein und wird Åbersprungen\\Feld Nr. %1\Feldtyp: %2;ENU=Field Type doesn''t match.\Field No. %1\Field Type: %2';
+      TgText206@1000000061 : TextConst 'DEU=Verzeichnis zum Mandanten-Namen %1 wurde nicht gefunden. Der Import fÅr diesen Mandanten wird Åbersprungen.;ENU=A directory equal to company name %1 was not found. The import for this company will be skipped.';
+      TgText210@1000000023 : TextConst 'DEU=Der Dateninhalt ist anonymisiert. Mîchten Sie die Daten trotzdem importieren?;ENU=The files contains anonymous data. Do you want to start the import anyway?';
+      TgText211@1000000024 : TextConst 'DEU=Im gewÑhlten Pfad gibt es bereits ein Export-Verzeichnis, welches Åberschrieben wird. Mîchten Sie den Export trotzdem starten?;ENU=There is already an export folder. The export will overwrite this folder. Do you want to continue anyway?';
+      TgText212@1000000026 : TextConst 'DEU=Mîchten Sie die gewÑhlten Tabellen wirklich -VOLLSTéNDIG- initialisieren?;ENU=Do you really want to initialize the selected tables -completely-?';
+      TgText220@1000000018 : TextConst 'DEU=Beendet;ENU=Done';
+      GtUsedCompanies@1000000057 : Text[1024];
+      GaTab@1000000058 : Char;
+      GaCR@1000000059 : Char;
+      GaLF@1000000060 : Char;
+      GbExportPerCompany@1000000063 : Boolean;
+      TgText221@1000000055 : TextConst 'DEU=Folgende Mandanten wurden exportiert:%1;ENU=The follwoing Companes have been exportet:\%1';
+      TgText222@1000000056 : TextConst 'DEU=Export wurde abgebrochen.;ENU=Export has been canceled.';
+      TgText230@1000000062 : TextConst 'DEU=ca. %1 Gesamt;ENU=appr. 1% in total';
+
+    PROCEDURE DynamicExport@1000000001();
+    VAR
+      FSO@1000000016 : Automation "{F935DC20-1CF0-11D0-ADB9-00C04FD58A0B} 1.0:{0D43FE01-F093-11CF-8940-00A0C9054228}:'Windows Script Host Object Model'.FileSystemObject";
+      LxFileDat@1000000008 : File;
+      LtTargetFolder@1000000018 : Text[250];
+      LtMagicPath@1000000015 : Text[250];
+      LiFieldIndex@1000000000 : Integer;
+      LimFieldNo@1000000001 : ARRAY [1024] OF Integer;
+      LimFieldType@1000000009 : ARRAY [1024] OF Integer;
+      LbmFieldAnonym@1000000003 : ARRAY [1024] OF Boolean;
+      LiI@1000000002 : Integer;
+      LiTableMax@1000000011 : Integer;
+      LiRecMax@1000000012 : Integer;
+      LiTableCount@1000000013 : Integer;
+      LiRecCount@1000000014 : Integer;
+      LtValue@1000000004 : Text[1024];
+      IStream@1000000010 : InStream;
+      LbLoop@1000000017 : Boolean;
+      LbtRec@1000000006 : BigText;
+      LFieldRef@1000000007 : FieldRef;
+      LbExportCompany@1000000005 : Boolean;
+    BEGIN
+      //DynamicExport
+
+      IF GcOrgGroup = '' THEN BEGIN
+        MESSAGE(TgText200);
+        EXIT;
+      END;
+
+      IF (GdFilterFromDate <> 0D) AND (GdFilterToDate = 0D) THEN BEGIN
+        MESSAGE(TgText201);
+        EXIT;
+      END;
+
+      IF (GdFilterFromDate = 0D) AND (GdFilterToDate <> 0D) THEN BEGIN
+        MESSAGE(TgText201);
+        EXIT;
+      END;
+
+      GtDynFilter := '';
+      GrOrgGrLine.RESET;
+      GrOrgGrLine.SETRANGE(GrOrgGrLine."Organization Group No.",GcOrgGroup);
+      IF GrOrgGrLine.FIND('-') THEN BEGIN
+        REPEAT
+          IF GrOrgGrLine."Organization Value" <> '' THEN BEGIN
+            IF STRLEN(GtDynFilter + '|' + GrOrgGrLine."Organization Value") <= 1024 THEN BEGIN
+              IF GtDynFilter = '' THEN BEGIN
+                GtDynFilter := GrOrgGrLine."Organization Value";
+              END ELSE BEGIN
+                GtDynFilter := GtDynFilter + '|' + GrOrgGrLine."Organization Value";
+              END;
+            END;
+          END;
+        UNTIL GrOrgGrLine.NEXT = 0;
+      END;
+
+      LtTargetFolder := '';
+      IF NOT BrowseForFolder(LtTargetFolder,'Export') THEN BEGIN
+        EXIT;
+      END;
+      LtTargetFolder := LtTargetFolder + '\export';
+
+      IF ISCLEAR(FSO) THEN BEGIN
+        CREATE(FSO,FALSE,TRUE);
+      END;
+
+      IF FSO.FolderExists(LtTargetFolder) THEN BEGIN
+        IF NOT CONFIRM(TgText211,FALSE) THEN BEGIN
+          CLEAR(FSO);
+          EXIT;
+        END;
+      END;
+      IF FSO.FolderExists(LtTargetFolder) THEN BEGIN
+        FSO.DeleteFolder(LtTargetFolder);
+      END;
+      FSO.CreateFolder(LtTargetFolder);
+
+      GrVarRec.RESET;
+      GrVarRec.SETRANGE(GrVarRec."Code 3",UPPERCASE(USERID));
+      IF GrVarRec.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.DELETEALL;
+        UNTIL GrVarRec.NEXT = 0;
+      END;
+
+      LiRecCount := 100000;
+      GrCompany.RESET;
+      IF GrCompany.FIND('-') THEN BEGIN
+        REPEAT
+          GrSetup.CHANGECOMPANY(GrCompany.Name);
+
+          LiRecCount := LiRecCount + 1;
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GrVarRec."Code 1" := PADSTR((UPPERCASE(USERID)+'..................................................'),50)+FORMAT(LiRecCount);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := UPPERCASE(USERID);
+          GrVarRec."Longtext 1" := GrCompany.Name;
+          GrVarRec."Integer 2" := LiI;
+          IF GrCompany.Name = COMPANYNAME THEN BEGIN
+            GrVarRec."Boolean 1" := TRUE;
+          END;
+          GrVarRec.MODIFY;
+        UNTIL GrCompany.NEXT = 0;
+      END;
+      GrSetup.CHANGECOMPANY(COMPANYNAME);
+
+      COMMIT;
+
+      GrCompany.RESET;
+      IF NOT GbExportPerCompany THEN BEGIN
+        GrCompany.SETRANGE(GrCompany.Name,COMPANYNAME);
+      END ELSE BEGIN
+        IF GrVarRec.FIND('-') THEN BEGIN
+          CLEAR(GfDiagAnal);
+          GfDiagAnal.Def(5056706);
+          GfDiagAnal.LOOKUPMODE(TRUE);
+          IF GfDiagAnal.RUNMODAL <> ACTION::LookupOK THEN BEGIN
+            ERROR(TgText222);
+          END;
+        END;
+      END;
+
+      GtUsedCompanies := '';
+      LiTableMax := 0;
+      GwWindow.OPEN(TgField001 + TgField002 + TgField003 + TgField004);
+      IF GrCompany.FIND('-') THEN BEGIN
+        REPEAT
+          LbExportCompany := TRUE;
+          IF GbExportPerCompany THEN BEGIN
+            GrVarRec.RESET;
+            GrVarRec.SETRANGE(GrVarRec."Code 3",UPPERCASE(USERID));
+            GrVarRec.SETRANGE(GrVarRec."Longtext 1",GrCompany.Name);
+            GrVarRec.SETRANGE(GrVarRec."Boolean 1",TRUE);
+            IF NOT GrVarRec.FIND('-') THEN BEGIN
+              LbExportCompany := FALSE;
+            END;
+          END;
+          IF LbExportCompany THEN BEGIN
+            GwWindow.UPDATE(1,GrCompany.Name);
+
+            IF STRLEN(GtUsedCompanies + FORMAT(GaCR) + '- ' + GrCompany.Name) <= 1024 THEN BEGIN
+              GtUsedCompanies := GtUsedCompanies + FORMAT(GaCR) + '- ' + GrCompany.Name;
+            END;
+
+            LiTableCount := 0;
+            IF FSO.FolderExists(LtTargetFolder + '\' + GrCompany.Name) THEN BEGIN
+              FSO.DeleteFolder(LtTargetFolder + '\' + GrCompany.Name);
+            END;
+            FSO.CreateFolder(LtTargetFolder + '\' + GrCompany.Name);
+
+            GrObject.CHANGECOMPANY(GrCompany.Name);
+            GrField.CHANGECOMPANY(GrCompany.Name);
+
+            GrObject.RESET;
+            GrObject.SETRANGE(GrObject.Type,GrObject.Type::Table);
+            GrObject.SETFILTER(GrObject.ID,GtDynFilter);
+            IF GrObject.FIND('-') THEN BEGIN
+              LiTableMax := GrObject.COUNT;
+
+              REPEAT
+                LiTableCount := LiTableCount + 1;
+                GwWindow.UPDATE(2,GrObject.Name);
+                GwWindow.UPDATE(3,FORMAT(LiTableCount) + '/' + FORMAT(LiTableMax));
+                GwWindow.UPDATE(4,(LiTableCount * (9999 / LiTableMax)) DIV 1);
+
+                LiFieldIndex := 0;
+                CLEAR(LimFieldNo);
+                CLEAR(LimFieldType);
+                CLEAR(LbmFieldAnonym);
+
+                LxFileDat.CREATETEMPFILE;
+                LxFileDat.TEXTMODE(TRUE);
+
+                LxFileDat.WRITE(TgField100);
+                LxFileDat.WRITE(TgField110 + '=' + FORMAT(GrObject.ID));
+                LxFileDat.WRITE(TgField111 + '=' + FORMAT(GrObject.Name));
+                LxFileDat.WRITE(TgField112 + '=' + FORMAT(GrObject."Version List"));
+                IF GbAnonym THEN BEGIN
+                  LxFileDat.WRITE(TgField120 + '=TRUE');
+                END ELSE BEGIN
+                  LxFileDat.WRITE(TgField120 + '=FALSE');
+                END;
+
+                LxFileDat.WRITE('');
+                LxFileDat.WRITE(TgField101);
+
+                GrField.RESET;
+                GrField.SETRANGE(GrField.TableNo,GrObject.ID);
+                IF GrField.FIND('-') THEN BEGIN
+                  REPEAT
+                    LbLoop := FALSE;
+                    IF (GrField.Enabled = FALSE) THEN BEGIN
+                      LbLoop := TRUE;
+                    END;
+                    IF (GrField.Class <> GrField.Class::Normal) THEN BEGIN
+                      LbLoop := TRUE;
+                    END;
+                    IF (GrField.Type = GrField.Type::BLOB) AND NOT GbExportBLOB THEN BEGIN
+                      LbLoop := TRUE;
+                    END;
+                    IF NOT LbLoop THEN BEGIN
+                      LiFieldIndex := LiFieldIndex + 1;
+                      LimFieldNo[LiFieldIndex] := GrField."No.";
+                      LimFieldType[LiFieldIndex] := GrField.Type;
+                      LbmFieldAnonym[LiFieldIndex] := FALSE;
+
+                      IF GbAnonym THEN BEGIN
+                        LbmFieldAnonym[LiFieldIndex] := CheckFieldAnonym(GrObject.ID,GrField."No.",GrField.FieldName);
+                      END;
+
+                      LtValue := '';
+                      LtValue := LtValue + FORMAT(GrField."No.") + FORMAT(GaTab);
+                      LtValue := LtValue + FORMAT(GrField.FieldName) + FORMAT(GaTab);
+                      LtValue := LtValue + FORMAT(GrField.Type);
+                      LxFileDat.WRITE(LtValue);
+                    END;
+                  UNTIL GrField.NEXT = 0;
+                END;
+
+                LiRecMax := 0;
+                LiRecCount := 0;
+
+                GwWindow.UPDATE(5,FORMAT(0) + '/' + FORMAT(0));
+                GwWindow.UPDATE(6,0);
+
+                CLEAR(GrRecRef);
+                GrRecRef.OPEN(GrObject.ID,FALSE,GrCompany.Name);
+
+                IF (GrObject.ID = 5056260) THEN BEGIN
+                  IF (GtFilterEmployee <> '') THEN BEGIN
+                    LFieldRef := GrRecRef.FIELD(1);
+                    LFieldRef.SETFILTER(GtFilterEmployee);
+                  END;
+                END;
+                IF (GrObject.ID = 5056320) THEN BEGIN
+                  IF (GtFilterEmployee <> '') THEN BEGIN
+                    LFieldRef := GrRecRef.FIELD(1);
+                    LFieldRef.SETFILTER(GtFilterEmployee);
+                  END;
+                  IF (GdFilterFromDate <> 0D) AND (GdFilterToDate <> 0D) THEN BEGIN
+                    LFieldRef := GrRecRef.FIELD(2);
+                    LFieldRef.SETRANGE(GdFilterFromDate,GdFilterToDate);
+                  END;
+                END;
+                IF (GrObject.ID = 5056321) THEN BEGIN
+                  IF (GtFilterEmployee <> '') THEN BEGIN
+                    LFieldRef := GrRecRef.FIELD(1);
+                    LFieldRef.SETFILTER(GtFilterEmployee);
+                  END;
+                  IF (GdFilterFromDate <> 0D) AND (GdFilterToDate <> 0D) THEN BEGIN
+                    LFieldRef := GrRecRef.FIELD(2);
+                    LFieldRef.SETRANGE(GdFilterFromDate,GdFilterToDate);
+                  END;
+                END;
+                IF (GrObject.ID = 5056323) THEN BEGIN
+                  IF (GtFilterEmployee <> '') THEN BEGIN
+                    LFieldRef := GrRecRef.FIELD(1);
+                    LFieldRef.SETFILTER(GtFilterEmployee);
+                  END;
+                  IF (GdFilterFromDate <> 0D) AND (GdFilterToDate <> 0D) THEN BEGIN
+                    LFieldRef := GrRecRef.FIELD(2);
+                    LFieldRef.SETRANGE(GdFilterFromDate,GdFilterToDate);
+                  END;
+                END;
+                IF (GrObject.ID = 5056324) THEN BEGIN
+                  IF (GtFilterEmployee <> '') THEN BEGIN
+                    LFieldRef := GrRecRef.FIELD(1);
+                    LFieldRef.SETFILTER(GtFilterEmployee);
+                  END;
+                  IF (GdFilterFromDate <> 0D) AND (GdFilterToDate <> 0D) THEN BEGIN
+                    LFieldRef := GrRecRef.FIELD(2);
+                    LFieldRef.SETRANGE(GdFilterFromDate,GdFilterToDate);
+                  END;
+                END;
+                IF (GrObject.ID = 5056325) THEN BEGIN
+                  IF (GtFilterEmployee <> '') THEN BEGIN
+                    LFieldRef := GrRecRef.FIELD(1);
+                    LFieldRef.SETFILTER(GtFilterEmployee);
+                  END;
+                  IF (GdFilterFromDate <> 0D) AND (GdFilterToDate <> 0D) THEN BEGIN
+                    LFieldRef := GrRecRef.FIELD(3);
+                    LFieldRef.SETRANGE(GdFilterFromDate,GdFilterToDate);
+                  END;
+                END;
+                IF (GrObject.ID = 5056330) THEN BEGIN
+                  IF (GtFilterEmployee <> '') THEN BEGIN
+                    LFieldRef := GrRecRef.FIELD(10);
+                    LFieldRef.SETFILTER(GtFilterEmployee);
+                  END;
+                  IF (GdFilterFromDate <> 0D) AND (GdFilterToDate <> 0D) THEN BEGIN
+                    LFieldRef := GrRecRef.FIELD(20);
+                    LFieldRef.SETRANGE(GdFilterFromDate,GdFilterToDate);
+                  END;
+                END;
+
+                LxFileDat.WRITE('');
+                LxFileDat.WRITE(TgField102);
+
+                IF GrRecRef.FIND('-') THEN BEGIN
+                  LiRecMax := GrRecRef.COUNT;
+                  REPEAT
+                    LiRecCount := LiRecCount + 1;
+
+                    GwWindow.UPDATE(5,FORMAT(LiRecCount) + '/' + FORMAT(LiRecMax));
+                    GwWindow.UPDATE(6,(LiRecCount * (9999 / LiRecMax)) DIV 1);
+
+                    CLEAR(LbtRec);
+                    LiI := 1;
+                    WHILE LiI <= LiFieldIndex DO BEGIN
+                      LtValue := ExportField(GrRecRef,LimFieldNo[LiI],LimFieldType[LiI],LbmFieldAnonym[LiI]);
+
+                      IF LiI < LiFieldIndex THEN BEGIN
+                        LtValue := LtValue + FORMAT(GaTab);
+                      END;
+
+                      LiI := LiI + 1;
+                      LbtRec.ADDTEXT(LtValue);
+                    END;
+
+                    LxFileDat.WRITE(FORMAT(LbtRec));
+                  UNTIL GrRecRef.NEXT = 0;
+                END;
+                GrRecRef.CLOSE;
+
+                LxFileDat.CREATEINSTREAM(IStream);
+                DOWNLOADFROMSTREAM(IStream,'',Gu3TAutoMgt.Magicpath,'',LtMagicPath);
+                LxFileDat.CLOSE;
+
+                FSO.MoveFile(LtMagicPath,LtTargetFolder + '\' + GrCompany.Name + '\' + FORMAT(GrObject.ID));
+              UNTIL GrObject.NEXT = 0;
+            END;
+
+          END;
+        UNTIL GrCompany.NEXT = 0;
+      END;
+      GwWindow.CLOSE;
+
+      GrObject.CHANGECOMPANY(COMPANYNAME);
+      GrField.CHANGECOMPANY(COMPANYNAME);
+
+      CLEAR(FSO);
+
+      MESSAGE(TgText221,GtUsedCompanies);
+    END;
+
+    PROCEDURE ExportField@1000000015(PrRecRef@1000000000 : RecordRef;PiFieldNo@1000000001 : Integer;PiFieldType@1000000002 : Integer;PbFieldAnonym@1000000003 : Boolean) RtText : Text[1024];
+    BEGIN
+      //ExportField
+
+      IF PiFieldNo = 0 THEN BEGIN
+        EXIT;
+      END;
+
+      RtText := '';
+
+      IF PbFieldAnonym THEN BEGIN
+        CASE PiFieldType OF
+          GrField.Type::Option:
+            BEGIN
+              RtText := FORMAT(0);
+            END;
+          GrField.Type::Decimal:
+            BEGIN
+              RtText := FORMAT(0);
+            END;
+          GrField.Type::Integer:
+            BEGIN
+              RtText := FORMAT(0);
+            END;
+          ELSE
+            BEGIN
+              RtText := '';
+          END;
+        END;
+
+        EXIT(RtText);
+      END;
+
+      CASE PiFieldType OF
+        GrField.Type::BLOB:
+          BEGIN
+            //do stuff with BLOBs
+          END;
+        GrField.Type::Option:
+          BEGIN
+            RtText := FORMAT(PrRecRef.FIELD(PiFieldNo),0,2);
+          END;
+        ELSE
+          BEGIN
+            RtText := FORMAT(PrRecRef.FIELD(PiFieldNo));
+            RtText := DELCHR(RtText,'=',FORMAT(GaTab));
+            RtText := DELCHR(RtText,'=',FORMAT(GaCR));
+            RtText := DELCHR(RtText,'=',FORMAT(GaLF));
+          END;
+      END;
+
+      EXIT(RtText);
+    END;
+
+    PROCEDURE CheckFieldAnonym@1000000002(PiTableNo@1000000000 : Integer;PiFieldNo@1000000001 : Integer;PtFieldName@1000000002 : Text[30]) : Boolean;
+    BEGIN
+      //CheckFieldAnonym
+
+      IF STRPOS(PtFieldName,'Name') > 0 THEN BEGIN
+        EXIT(TRUE);
+      END;
+
+      IF PiTableNo = 5056260 THEN BEGIN
+        IF PiFieldNo = 3 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 4 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 5 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 6 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 7 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 8 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 9 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 10 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 11 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 12 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 13 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 14 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 15 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 30 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 31 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 32 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 35 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 36 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 37 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 38 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 39 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 40 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 157 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 158 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 213 THEN BEGIN
+          EXIT(TRUE);
+        END;
+        IF PiFieldNo = 214 THEN BEGIN
+          EXIT(TRUE);
+        END;
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE DynamicImport@1000000000();
+    VAR
+      FSO@1000000002 : Automation "{F935DC20-1CF0-11D0-ADB9-00C04FD58A0B} 1.0:{0D43FE01-F093-11CF-8940-00A0C9054228}:'Windows Script Host Object Model'.FileSystemObject";
+      Folder@1000000016 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Directory" RUNONCLIENT;
+      Obj@1000000009 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Object" RUNONCLIENT;
+      Lst@1000000019 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.List`1" RUNONCLIENT;
+      LtTargetFolder@1000000018 : Text[250];
+      LtFilename@1000000003 : Text[250];
+      LtFileCopy@1000000005 : Text[250];
+      LiI@1000000000 : Integer;
+      LiRecCount@1000000001 : Integer;
+      LiTableCount@1000000006 : Integer;
+      LiTableMax@1000000007 : Integer;
+      LiTableNo@1000000004 : Integer;
+    BEGIN
+      //DynamicImport
+
+      LtTargetFolder := '';
+      IF NOT BrowseForFolder(LtTargetFolder,'Import') THEN BEGIN
+        EXIT;
+      END;
+
+      IF ISCLEAR(FSO) THEN BEGIN
+        CREATE(FSO,FALSE,TRUE);
+      END;
+
+      Obj := Folder.GetFiles(LtTargetFolder,'*.*');
+      Lst := Lst.List;
+      Lst.AddRange(Obj);
+
+      IF GbInitTable THEN BEGIN
+        IF NOT CONFIRM(TgText212,FALSE) THEN BEGIN
+          CLEAR(FSO);
+          EXIT;
+        END;
+      END;
+
+      GrVarRec.RESET;
+      GrVarRec.SETRANGE(GrVarRec."Code 3",UPPERCASE(USERID));
+      IF GrVarRec.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.DELETEALL;
+        UNTIL GrVarRec.NEXT = 0;
+      END;
+
+      LiRecCount := 100000;
+      FOR LiI := 0 TO Lst.Count - 1 DO BEGIN
+        LtFilename := FSO.GetFileName(Lst.Item(LiI));
+        IF EVALUATE(LiTableNo,LtFilename) THEN BEGIN
+          GrObject.RESET;
+          GrObject.SETRANGE(GrObject.Type,GrObject.Type::Table);
+          GrObject.SETRANGE(GrObject.ID,LiTableNo);
+          IF GrObject.FIND('-') THEN BEGIN
+            LiRecCount := LiRecCount + 1;
+            GrVarRec.RESET;
+            GrVarRec.INIT;
+            GrVarRec."Code 1" := PADSTR((UPPERCASE(USERID)+'..................................................'),50)+FORMAT(LiRecCount);
+            GrVarRec.INSERT;
+            GrVarRec."Code 3" := UPPERCASE(USERID);
+            GrVarRec."Integer 1" := GrObject.ID;
+            GrVarRec."Integer 2" := LiI;
+            GrObject.CALCFIELDS(GrObject.Caption);
+            GrVarRec."Longtext 1" := GrObject.Caption;
+            GrVarRec."Boolean 1" := TRUE;
+            GrVarRec.MODIFY;
+          END ELSE BEGIN
+            MESSAGE(TgText202,LiTableNo);
+          END;
+        END;
+      END;
+
+      COMMIT;
+      IF GrVarRec.FIND('-') THEN BEGIN
+        CLEAR(GfDiagAnal);
+        GfDiagAnal.Def(5056706);
+        GfDiagAnal.LOOKUPMODE(TRUE);
+        IF GfDiagAnal.RUNMODAL = ACTION::LookupOK THEN BEGIN
+          GrVarRec.RESET;
+          GrVarRec.SETRANGE(GrVarRec."Code 3",UPPERCASE(USERID));
+          GrVarRec.SETRANGE(GrVarRec."Boolean 1",TRUE);
+          IF GrVarRec.FIND('-') THEN BEGIN
+            LiTableMax := GrVarRec.COUNT;
+            GwWindow.OPEN(TgField002 + TgField003 + TgField005);
+
+            REPEAT
+              GrObject.RESET;
+              GrObject.SETRANGE(GrObject.Type,GrObject.Type::Table);
+              GrObject.SETRANGE(GrObject.ID,GrVarRec."Integer 1");
+              IF GrObject.FIND('-') THEN BEGIN
+                LiTableCount := LiTableCount + 1;
+                GwWindow.UPDATE(2,GrObject.Name);
+                GwWindow.UPDATE(3,FORMAT(LiTableCount) + '/' + FORMAT(LiTableMax));
+                GwWindow.UPDATE(4,(LiTableCount * (9999 / LiTableMax)) DIV 1);
+                GwWindow.UPDATE(5,FORMAT(0));
+
+                LtFilename := Lst.Item(GrVarRec."Integer 2");
+                IF FSO.FileExists(LtFilename) THEN BEGIN
+                  //NAV2009 -->
+                  //LtFileCopy := Gu3TAutoMgt.ServerTempFileName('','');
+                  //IF Gu3TAutoMgt.SilentUpload(LtFilename,LtFileCopy) THEN BEGIN
+                  //  ImportTable(LtFileCopy,GrObject.ID);
+                  //END;
+                  //NAV2009<--
+
+                  //NAV2013 -->
+                  LtFileCopy := Gu3TAutoMgt.UploadFileSilent(LtFilename);
+                  IF LtFileCopy <> '' THEN BEGIN
+                    ImportTable(LtFileCopy,GrObject.ID);
+                  END;
+                  //NAV2013 <--
+                END;
+              END;
+            UNTIL GrVarRec.NEXT = 0;
+
+            GwWindow.CLOSE;
+          END;
+
+          MESSAGE(TgText220);
+        END;
+      END;
+
+      GrVarRec.RESET;
+      GrVarRec.SETRANGE(GrVarRec."Code 3",UPPERCASE(USERID));
+      IF GrVarRec.FIND('-') THEN BEGIN
+        GrVarRec.DELETEALL;
+      END;
+
+      CLEAR(FSO);
+    END;
+
+    PROCEDURE ImportTable@1000000008(PtFilename@1000000000 : Text[250];PiTableNo@1000000020 : Integer);
+    VAR
+      LxFileDat@1000000005 : File;
+      LiFieldIndex@1000000002 : Integer;
+      LiIndex@1000000007 : Integer;
+      LimFieldNo@1000000001 : ARRAY [1024] OF Integer;
+      LtmFieldName@1000000025 : ARRAY [1024] OF Text[30];
+      LtmFieldType@1000000026 : ARRAY [1024] OF Text[30];
+      LbmKeyField@1000000016 : ARRAY [1024] OF Boolean;
+      LbmSkipField@1000000029 : ARRAY [1024] OF Boolean;
+      LtmValues@1000000019 : ARRAY [1024] OF Text[1024];
+      LiFieldNo@1000000006 : Integer;
+      LtFieldName@1000000027 : Text[30];
+      LtFieldType@1000000028 : Text[30];
+      LiI@1000000004 : Integer;
+      LiJ@1000000021 : Integer;
+      LbSectionHeader@1000000014 : Boolean;
+      LbSectionFields@1000000023 : Boolean;
+      LbSectionRecords@1000000024 : Boolean;
+      LiRecCount@1000000022 : Integer;
+      LaByte@1000000010 : Char;
+      LaLastByte@1000000015 : Char;
+      LtByte@1000000012 : Text[1024];
+      LtRec@1000000009 : Text[1024];
+      IStream@1000000011 : InStream;
+      LFieldRef@1000000018 : FieldRef;
+      LKeyRef@1000000017 : KeyRef;
+      LtTableName@1000000031 : Text[30];
+      LtTableVersion@1000000030 : Text[80];
+    BEGIN
+      //ImportTable
+
+      IF NOT LxFileDat.OPEN(PtFilename) THEN BEGIN
+        EXIT;
+      END;
+
+      IF GbInitTable THEN BEGIN
+        CLEAR(GrRecRef);
+        GrRecRef.OPEN(PiTableNo);
+        IF GrRecRef.FIND('-') THEN BEGIN
+          GrRecRef.DELETEALL;
+        END;
+        GrRecRef.CLOSE;
+      END;
+
+      LiFieldIndex := 0;
+      LiIndex := 0;
+      LiRecCount := 0;
+
+      CLEAR(LimFieldNo);
+      CLEAR(LtmFieldName);
+      CLEAR(LtmFieldType);
+      CLEAR(LbmKeyField);
+      CLEAR(LbmSkipField);
+      CLEAR(LtmValues);
+
+      LbSectionHeader := FALSE;
+      LbSectionFields := FALSE;
+      LbSectionRecords := FALSE;
+      LtTableName := '';
+      LtTableVersion := '';
+      LtRec := '';
+
+      CLEAR(GrRecRef);
+      GrRecRef.OPEN(PiTableNo);
+
+      CLEAR(IStream);
+      LxFileDat.CREATEINSTREAM(IStream);
+      WHILE NOT IStream.EOS DO BEGIN
+        IStream.READ(LtByte,1);
+
+        IF EVALUATE(LaByte,LtByte) THEN BEGIN
+          CASE LaByte OF
+            GaTab:
+              BEGIN
+                LiIndex := LiIndex + 1;
+                LtmValues[LiIndex] := LtRec;
+                LtRec := '';
+              END;
+            GaCR:
+              BEGIN
+                //Skip CR
+              END;
+            GaLF:
+              BEGIN
+                LiIndex := LiIndex + 1;
+                LtmValues[LiIndex] := LtRec;
+                LtRec := '';
+
+                IF LbSectionHeader THEN BEGIN
+                  IF LiIndex >= 1 THEN BEGIN
+                    IF STRPOS(LtmValues[1],TgField111) > 0 THEN BEGIN
+                      LtTableName := COPYSTR(LtmValues[1],STRPOS(LtmValues[1],'=') + 1);
+                    END;
+                    IF STRPOS(LtmValues[1],TgField112) > 0 THEN BEGIN
+                      LtTableVersion := COPYSTR(LtmValues[1],STRPOS(LtmValues[1],'=') + 1);
+                    END;
+                  END;
+                END;
+
+                IF LbSectionFields THEN BEGIN
+                  IF LiIndex > 1 THEN BEGIN
+                    LiFieldIndex := LiFieldIndex + 1;
+
+                    EVALUATE(LiFieldNo,LtmValues[1]);
+                    LimFieldNo[LiFieldIndex] := LiFieldNo;
+
+                    LKeyRef := GrRecRef.KEYINDEX(1);
+                    FOR LiJ := 1 TO LKeyRef.FIELDCOUNT DO BEGIN
+                      LFieldRef := LKeyRef.FIELDINDEX(LiJ);
+                      IF (LFieldRef.NUMBER = LiFieldNo) THEN BEGIN
+                        LbmKeyField[LiFieldIndex] := TRUE;
+                      END;
+                    END;
+
+                    EVALUATE(LtFieldName,LtmValues[2]);
+                    LtmFieldName[LiFieldIndex] := LtFieldName;
+
+                    EVALUATE(LtFieldType,LtmValues[3]);
+                    LtmFieldType[LiFieldIndex] := LtFieldType;
+                  END;
+                END;
+
+                IF LbSectionRecords THEN BEGIN
+                  IF LiFieldIndex > 1 THEN BEGIN
+                    LiRecCount := LiRecCount + 1;
+                    GwWindow.UPDATE(5,FORMAT(LiRecCount));
+
+                    IF GbInitTable THEN BEGIN
+                      GrRecRef.RESET;
+                      GrRecRef.INIT;
+                      FOR LiI := 1 TO LiFieldIndex DO BEGIN
+                        IF (LbmSkipField[LiI] = FALSE) THEN BEGIN
+                          ImportField(GrRecRef,PiTableNo,LimFieldNo[LiI],LtmFieldName[LiI],LtmFieldType[LiI],LtmValues[LiI]);
+                        END;
+                      END;
+                      GrRecRef.INSERT;
+                      COMMIT;
+                    END ELSE BEGIN
+                      GrRecRef.RESET;
+                      FOR LiI := 1 TO LiFieldIndex DO BEGIN
+                        IF (LbmKeyField[LiI] = TRUE) THEN BEGIN
+                          LFieldRef := GrRecRef.FIELD(LimFieldNo[LiI]);
+                          IF (LtmFieldType[LiI] = 'Code') OR (LtmFieldType[LiI] = 'Text') THEN BEGIN
+                            LFieldRef.SETRANGE(LtmValues[LiI]);
+                          END ELSE BEGIN
+                            LFieldRef.SETFILTER(LtmValues[LiI]);
+                          END;
+                        END;
+                      END;
+                      IF GrRecRef.FINDFIRST THEN BEGIN
+                        FOR LiI := 1 TO LiFieldIndex DO BEGIN
+                          IF (LbmKeyField[LiI] = FALSE) THEN BEGIN
+                            IF (LbmSkipField[LiI] = FALSE) THEN BEGIN
+                              ImportField(GrRecRef,PiTableNo,LimFieldNo[LiI],LtmFieldName[LiI],LtmFieldType[LiI],LtmValues[LiI]);
+                            END;
+                          END;
+                        END;
+                        GrRecRef.MODIFY;
+                        COMMIT;
+                      END ELSE BEGIN
+                        GrRecRef.RESET;
+                        GrRecRef.INIT;
+                        FOR LiI := 1 TO LiFieldIndex DO BEGIN
+                          IF (LbmSkipField[LiI] = FALSE) THEN BEGIN
+                            ImportField(GrRecRef,PiTableNo,LimFieldNo[LiI],LtmFieldName[LiI],LtmFieldType[LiI],LtmValues[LiI]);
+                          END;
+                        END;
+                        GrRecRef.INSERT;
+                        COMMIT;
+                      END;
+                    END;
+                  END;
+                END;
+
+                IF LtmValues[1] = TgField100 THEN BEGIN
+                  LbSectionHeader := TRUE;
+                  LbSectionFields := FALSE;
+                  LbSectionRecords := FALSE;
+                END;
+                IF LtmValues[1] = TgField101 THEN BEGIN
+                  LbSectionHeader := FALSE;
+                  LbSectionFields := TRUE;
+                  LbSectionRecords := FALSE;
+                END;
+                IF LtmValues[1] = TgField102 THEN BEGIN
+
+                  FOR LiI := 1 TO LiFieldIndex DO BEGIN
+                    LbmSkipField[LiI] := CheckField(PiTableNo,LimFieldNo[LiI],LtmFieldName[LiI],LtmFieldType[LiI]);
+                  END;
+
+                  LbSectionHeader := FALSE;
+                  LbSectionFields := FALSE;
+                  LbSectionRecords := TRUE;
+                END;
+
+                CLEAR(LtmValues);
+                LiIndex := 0;
+              END;
+            ELSE
+              BEGIN
+                LtRec := LtRec + LtByte;
+              END;
+          END;
+        END;
+      END;
+
+      GrRecRef.CLOSE;
+
+      LxFileDat.CLOSE;
+      FILE.ERASE(PtFilename);
+    END;
+
+    PROCEDURE ImportField@1000000057(PrRecRef@1000000002 : RecordRef;PiTableNo@1000000010 : Integer;PiFieldNo@1000000001 : Integer;PtFieldName@1000000011 : Text[30];PtFieldType@1000000012 : Text[30];PtValue@1000000003 : Text[1024]);
+    VAR
+      LrFieldRef@1000000004 : FieldRef;
+      LiOption@1000000000 : Integer;
+      LbBoolean@1000000005 : Boolean;
+      LdDate@1000000006 : Date;
+      LzTime@1000000008 : Time;
+      LnDecimal@1000000007 : Decimal;
+      LiInteger@1000000009 : Integer;
+      LdtDateTime@1000000013 : DateTime;
+    BEGIN
+      //ImportField
+
+      IF PiFieldNo = 0 THEN BEGIN
+        EXIT;
+      END;
+
+      CASE PtFieldType OF
+        'BLOB':
+          BEGIN
+            //do stuff with BLOBs
+          END;
+        'Option':
+          BEGIN
+            LiOption := 0;
+            IF (PtValue <> '') AND (PtValue <> ' ') THEN BEGIN
+              EVALUATE(LiOption,PtValue);
+            END;
+
+            LrFieldRef := PrRecRef.FIELD(PiFieldNo);
+            LrFieldRef.VALUE(LiOption);
+          END;
+        'Boolean':
+          BEGIN
+            LbBoolean := FALSE;
+            IF (PtValue <> '') AND (PtValue <> ' ') THEN BEGIN
+              EVALUATE(LbBoolean,PtValue);
+            END;
+
+            LrFieldRef := PrRecRef.FIELD(PiFieldNo);
+            LrFieldRef.VALUE(LbBoolean);
+          END;
+        'Decimal':
+          BEGIN
+            LnDecimal := 0;
+            IF (PtValue <> '') AND (PtValue <> ' ') THEN BEGIN
+              EVALUATE(LnDecimal,PtValue);
+            END;
+
+            LrFieldRef := PrRecRef.FIELD(PiFieldNo);
+            LrFieldRef.VALUE(LnDecimal);
+          END;
+        'Date':
+          BEGIN
+            LdDate := 0D;
+            IF (PtValue <> '') AND (PtValue <> ' ') THEN BEGIN
+              EVALUATE(LdDate,PtValue);
+            END;
+
+            LrFieldRef := PrRecRef.FIELD(PiFieldNo);
+            LrFieldRef.VALUE(LdDate);
+          END;
+        'Time':
+          BEGIN
+            LzTime := 0T;
+            IF (PtValue <> '') AND (PtValue <> ' ') THEN BEGIN
+              EVALUATE(LzTime,PtValue);
+            END;
+
+            LrFieldRef := PrRecRef.FIELD(PiFieldNo);
+            LrFieldRef.VALUE(LzTime);
+          END;
+        'DateTime':
+          BEGIN
+            LdtDateTime := CREATEDATETIME(0D, 0T);
+            IF (PtValue <> '') AND (PtValue <> ' ') THEN BEGIN
+              EVALUATE(LdtDateTime,PtValue);
+            END;
+
+            LrFieldRef := PrRecRef.FIELD(PiFieldNo);
+            LrFieldRef.VALUE(LdtDateTime);
+          END;
+        'Integer':
+          BEGIN
+            LiInteger := 0;
+            IF (PtValue <> '') AND (PtValue <> ' ') THEN BEGIN
+              EVALUATE(LiInteger,PtValue);
+            END;
+
+            LrFieldRef := PrRecRef.FIELD(PiFieldNo);
+            LrFieldRef.VALUE(LiInteger);
+          END;
+        ELSE
+          BEGIN
+            LrFieldRef := PrRecRef.FIELD(PiFieldNo);
+            LrFieldRef.VALUE(PtValue);
+          END;
+      END;
+    END;
+
+    PROCEDURE CheckField@1000000042(PiTableNo@1000000010 : Integer;PiFieldNo@1000000001 : Integer;PtFieldName@1000000011 : Text[30];PtFieldType@1000000012 : Text[30]) : Boolean;
+    VAR
+      LrFieldRef@1000000004 : FieldRef;
+      LtFieldName@1000000013 : Text[30];
+      LtFieldType@1000000009 : Text[30];
+    BEGIN
+      //CheckField
+
+      IF PiFieldNo = 0 THEN BEGIN
+        EXIT(TRUE);
+      END;
+
+      LtFieldName := '';
+      LtFieldType := '';
+
+      GrField.RESET;
+      GrField.SETRANGE(GrField.TableNo,PiTableNo);
+      GrField.SETRANGE(GrField."No.",PiFieldNo);
+      IF GrField.FIND('-') THEN BEGIN
+        LtFieldName := GrField.FieldName;
+        LtFieldType := FORMAT(GrField.Type);
+      END ELSE BEGIN
+        MESSAGE(TgText203,PiTableNo,PiFieldNo);
+        EXIT(TRUE);
+      END;
+
+      IF PtFieldName <> LtFieldName THEN BEGIN
+        MESSAGE(TgText204,PiFieldNo,PtFieldName);
+        EXIT(TRUE);
+      END;
+
+      IF PtFieldType <> LtFieldType THEN BEGIN
+        MESSAGE(TgText205,PiFieldNo,PtFieldType);
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE BrowseForFolder@1000000006(VAR FolderName@1000000000 : Text[250];Description@1000000001 : Text[250]) : Boolean;
+    VAR
+      FolderBrowserDialog@1000000002 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.FolderBrowserDialog" RUNONCLIENT;
+      DialogResult@1000000003 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.DialogResult" RUNONCLIENT;
+    BEGIN
+      //BrowseForFolder
+
+      FolderBrowserDialog := FolderBrowserDialog.FolderBrowserDialog;
+      FolderBrowserDialog.Description := Description;
+      FolderBrowserDialog.SelectedPath := FolderName;
+      DialogResult := FolderBrowserDialog.ShowDialog;
+
+      IF (DialogResult.ToString = 'OK') THEN BEGIN
+        FolderName := FolderBrowserDialog.SelectedPath;
+        EXIT(TRUE);
+      END;
+      EXIT(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

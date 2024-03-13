@@ -1,0 +1,1511 @@
+OBJECT Page 5050 Contact Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.05.20;
+    Time=12:00:00;
+    Version List=NAVW114.14,ZPE13.00.20;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kontaktkarte;
+               ENU=Contact Card];
+    SourceTable=Table5050;
+    PageType=ListPlus;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Navigieren;
+                                ENU=New,Process,Report,Navigate];
+    OnInit=VAR
+             ClientTypeManagement@1000 : Codeunit 4030;
+           BEGIN
+             OrganizationalLevelCodeEnable := TRUE;
+             CompanyNameEnable := TRUE;
+             VATRegistrationNoEnable := TRUE;
+             CurrencyCodeEnable := TRUE;
+             ActionVisible := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Windows;
+             // Start kfw017.wme
+             CommunicationAllowedEnabled := TRUE;
+             PhoneNoEnabled := TRUE;
+             EMailEnabled := TRUE;
+             FaxNoEnabled := TRUE;
+             // Stop kfw017.wme
+           END;
+
+    OnOpenPage=VAR
+                 OfficeManagement@1002 : Codeunit 1630;
+                 _KFWLoc_@5048750 : Boolean;
+                 RecRefLoc@5048751 : RecordRef;
+               BEGIN
+                 IsOfficeAddin := OfficeManagement.IsAvailable;
+                 CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
+                 SetNoFieldVisible;
+                 SetParentalConsentReceivedEnable;
+
+                 // start zpe-001.mkl
+                 CallsVisible := ModuleMgtZPE.CallsVisible;
+                 // stop zpe-001.mkl
+               END;
+
+    OnNewRecord=VAR
+                  Contact@1001 : Record 5050;
+                BEGIN
+                  IF GETFILTER("Company No.") <> '' THEN BEGIN
+                    "Company No." := GETRANGEMAX("Company No.");
+                    Type := Type::Person;
+                    Contact.GET("Company No.");
+                    InheritCompanyToPersonData(Contact);
+                  END;
+                END;
+
+    OnInsertRecord=VAR
+                     _KFWLoc_@5048750 : Boolean;
+                     recRefLoc@5048751 : RecordRef;
+                   BEGIN
+                     // START KFW018.stw
+                     INSERT(TRUE); // Is necessary, else the RecordID is not correct, because OnInsert Of Trigger is called Later.
+                     // STOP KFW018.stw
+
+                     // START KFW018.stw
+                     SetRecordIDInFactBoxes;
+                     EXIT(FALSE);  // Necessary because insert(true) above
+                     // STOP KFW018.stw
+                   END;
+
+    OnAfterGetCurrRecord=VAR
+                           CRMCouplingManagement@1001 : Codeunit 5331;
+                           _KFWLoc_@5048750 : Boolean;
+                           recRefLoc@5048751 : RecordRef;
+                         BEGIN
+                           IF CRMIntegrationEnabled THEN BEGIN
+                             CRMIsCoupledToRecord := CRMCouplingManagement.IsRecordCoupledToCRM(RECORDID);
+                             IF "No." <> xRec."No." THEN
+                               CRMIntegrationManagement.SendResultNotification(Rec);
+                           END;
+
+                           xRec := Rec;
+                           EnableFields;
+
+                           IF Type = Type::Person THEN
+                             IntegrationFindCustomerNo
+                           ELSE
+                             IntegrationCustomerNo := '';
+
+                           // START KFW018.stw
+                           SetRecordIDInFactBoxes;
+                           // STOP KFW018.stw
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 76      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Ko&ntakt;
+                                 ENU=C&ontact];
+                      Image=ContactPerson }
+      { 82      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Un&ternehmen;
+                                 ENU=Comp&any];
+                      Enabled=CompanyGroupEnabled;
+                      Image=Company }
+      { 85      ;3   ;Action    ;
+                      CaptionML=[DEU=GeschÑftsbeziehungen;
+                                 ENU=Business Relations];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet die geschÑftlichen Kontakte des Kontakts, wie etwa Debitoren, Kreditoren, Banken, RechtsanwÑlte, Berater, Konkurrenten usw.;
+                                 ENU=View or edit the contact's business relations, such as customers, vendors, banks, lawyers, consultants, competitors, and so on.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Image=BusinessRelation;
+                      OnAction=VAR
+                                 ContactBusinessRelationRec@1000 : Record 5054;
+                               BEGIN
+                                 TESTFIELD(Type,Type::Company);
+                                 ContactBusinessRelationRec.SETRANGE("Contact No.","Company No.");
+                                 PAGE.RUN(PAGE::"Contact Business Relations",ContactBusinessRelationRec);
+                               END;
+                                }
+      { 83      ;3   ;Action    ;
+                      CaptionML=[DEU=Branchen;
+                                 ENU=Industry Groups];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet die Branchengruppen, wie etwa Einzelhandel oder Automobil, zu der der Kontakt gehîrt.;
+                                 ENU=View or edit the industry groups, such as Retail or Automobile, that the contact belongs to.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Image=IndustryGroups;
+                      OnAction=VAR
+                                 ContactIndustryGroupRec@1001 : Record 5058;
+                               BEGIN
+                                 TESTFIELD(Type,Type::Company);
+                                 ContactIndustryGroupRec.SETRANGE("Contact No.","Company No.");
+                                 PAGE.RUN(PAGE::"Contact Industry Groups",ContactIndustryGroupRec);
+                               END;
+                                }
+      { 84      ;3   ;Action    ;
+                      CaptionML=[DEU=Internetfavoriten;
+                                 ENU=Web Sources];
+                      ToolTipML=[DEU=Zeigt eine Liste der Websites mit Informationen Åber den Kontakt an.;
+                                 ENU=View a list of the web sites with information about the contact.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Image=Web;
+                      OnAction=VAR
+                                 ContactWebSourceRec@1001 : Record 5060;
+                               BEGIN
+                                 TESTFIELD(Type,Type::Company);
+                                 ContactWebSourceRec.SETRANGE("Contact No.","Company No.");
+                                 PAGE.RUN(PAGE::"Contact Web Sources",ContactWebSourceRec);
+                               END;
+                                }
+      { 80      ;2   ;ActionGroup;
+                      CaptionML=[DEU=&Person;
+                                 ENU=P&erson];
+                      Enabled=PersonGroupEnabled;
+                      Image=User }
+      { 81      ;3   ;Action    ;
+                      CaptionML=[DEU=Verantwortlichkeiten;
+                                 ENU=Job Responsibilities];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet die Verantwortlichkeiten des Kontakts an.;
+                                 ENU=View or edit the contact's job responsibilities.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Image=Job;
+                      OnAction=VAR
+                                 ContJobResp@1001 : Record 5067;
+                               BEGIN
+                                 TESTFIELD(Type,Type::Person);
+                                 ContJobResp.SETRANGE("Contact No.","No.");
+                                 PAGE.RUNMODAL(PAGE::"Contact Job Responsibilities",ContJobResp);
+                               END;
+                                }
+      { 5048753 ;2   ;Action    ;
+                      Name=Nearby;
+                      CaptionML=[DEU=In der NÑhe;
+                                 ENU=Nearby];
+                      ApplicationArea=#KVSBasic;
+                      RunObject=Page 5048793;
+                      RunPageLink=No.=FIELD(No.);
+                      Image=Map }
+      { 87      ;2   ;Action    ;
+                      CaptionML=[DEU=Pr&ofile;
+                                 ENU=Pro&files];
+                      ToolTipML=[DEU=ôffnet das Fenster "Profilbefragungen".;
+                                 ENU=Open the Profile Questionnaires window.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Image=Answers;
+                      OnAction=VAR
+                                 ProfileManagement@1001 : Codeunit 5059;
+                               BEGIN
+                                 ProfileManagement.ShowContactQuestionnaireCard(Rec,'',0);
+                               END;
+                                }
+      { 89      ;2   ;Action    ;
+                      CaptionML=[DEU=Bi&ld;
+                                 ENU=&Picture];
+                      ToolTipML=[DEU=Zeigt ein Bild der Kontaktperson oder beispielsweise das Unternehmenslogo an oder fÅgt es hinzu.;
+                                 ENU=View or add a picture of the contact person or, for example, the company's logo.];
+                      ApplicationArea=#Suite,#RelationshipMgmt;
+                      RunObject=Page 5104;
+                      RunPageLink=No.=FIELD(No.);
+                      Visible=ActionVisible;
+                      Image=Picture }
+      { 90      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fÅgen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Comments;
+                      RunObject=Page 5072;
+                      RunPageLink=Table Name=CONST(Contact),
+                                  No.=FIELD(No.),
+                                  Sub No.=CONST(0);
+                      Image=ViewComments }
+      { 91      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Al&ternative Adressen;
+                                 ENU=Alternati&ve Address];
+                      Image=Addresses }
+      { 92      ;3   ;Action    ;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      ToolTipML=[DEU=Zeigen Sie detaillierte Informationen Åber den Kontakt an, oder Ñndern Sie sie.;
+                                 ENU=View or change detailed information about the contact.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 5057;
+                      RunPageLink=Contact No.=FIELD(No.);
+                      Image=EditLines }
+      { 93      ;3   ;Action    ;
+                      CaptionML=[DEU=GÅltigkeiten;
+                                 ENU=Date Ranges];
+                      ToolTipML=[DEU=Gibt GÅltigkeiten fÅr die alternative Adresse des Kontakts an.;
+                                 ENU=Specify date ranges that apply to the contact's alternate address.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 5059;
+                      RunPageLink=Contact No.=FIELD(No.);
+                      Image=DateRange }
+      { 23      ;1   ;ActionGroup;
+                      Name=ActionGroupCRM;
+                      CaptionML=[DEU=Dynamics 365 for Sales;
+                                 ENU=Dynamics 365 for Sales];
+                      Visible=CRMIntegrationEnabled;
+                      Enabled=(Type <> Type::Company) AND ("Company No." <> '') }
+      { 21      ;2   ;Action    ;
+                      Name=CRMGotoContact;
+                      CaptionML=[DEU=Kontakt;
+                                 ENU=Contact];
+                      ToolTipML=[DEU=ôffnet den gekoppelten Dynamics 365 for Sales-Kontakt.;
+                                 ENU=Open the coupled Dynamics 365 for Sales contact.];
+                      ApplicationArea=#Suite;
+                      Image=CoupledContactPerson;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.ShowCRMEntityFromRecordID(RECORDID);
+                               END;
+                                }
+      { 29      ;2   ;Action    ;
+                      Name=CRMSynchronizeNow;
+                      AccessByPermission=TableData 5331=IM;
+                      CaptionML=[DEU=Synchronisieren;
+                                 ENU=Synchronize];
+                      ToolTipML=[DEU=Sendet aktualisierte Daten an Dynamics 365 for Sales, oder ruft diese ab.;
+                                 ENU=Send or get updated data to or from Dynamics 365 for Sales.];
+                      ApplicationArea=#Suite;
+                      Image=Refresh;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1001 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.UpdateOneNow(RECORDID);
+                               END;
+                                }
+      { 27      ;2   ;ActionGroup;
+                      Name=Coupling;
+                      CaptionML=[@@@=Coupling is a noun;
+                                 DEU=Kopplung;
+                                 ENU=Coupling];
+                      ToolTipML=[DEU=Erstellt, Ñndert oder lîscht eine Kopplung zwischen dem Business Central-Datensatz und einem Dynamics 365 for Sales-Datensatz.;
+                                 ENU=Create, change, or delete a coupling between the Business Central record and a Dynamics 365 for Sales record.];
+                      Image=LinkAccount }
+      { 25      ;3   ;Action    ;
+                      Name=ManageCRMCoupling;
+                      AccessByPermission=TableData 5331=IM;
+                      CaptionML=[DEU=Kopplung einrichten;
+                                 ENU=Set Up Coupling];
+                      ToolTipML=[DEU=Erstellt oder Ñndert die Kopplung mit einem Dynamics 365 for Sales-Kontakt.;
+                                 ENU=Create or modify the coupling to a Dynamics 365 for Sales contact.];
+                      ApplicationArea=#Suite;
+                      Image=LinkAccount;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.DefineCoupling(RECORDID);
+                               END;
+                                }
+      { 19      ;3   ;Action    ;
+                      Name=DeleteCRMCoupling;
+                      AccessByPermission=TableData 5331=IM;
+                      CaptionML=[DEU=Kopplung lîschen;
+                                 ENU=Delete Coupling];
+                      ToolTipML=[DEU=Lîscht die Kopplung mit einem Dynamics 365 for Sales-Kontakt.;
+                                 ENU=Delete the coupling to a Dynamics 365 for Sales contact.];
+                      ApplicationArea=#Suite;
+                      Enabled=CRMIsCoupledToRecord;
+                      Image=UnLinkAccount;
+                      OnAction=VAR
+                                 CRMCouplingManagement@1000 : Codeunit 5331;
+                               BEGIN
+                                 CRMCouplingManagement.RemoveCoupling(RECORDID);
+                               END;
+                                }
+      { 5048766 ;2   ;Action    ;
+                      CaptionML=[DEU=Ko&mmunikationsprotokollposten;
+                                 ENU=Co&mmunication Log Entries];
+                      ApplicationArea=#KVSBasic;
+                      RunObject=Page 5049015;
+                      RunPageView=SORTING(Contact No.,Entry No.);
+                      RunPageLink=Contact No.=FIELD(No.);
+                      Image=Comment }
+      { 45      ;2   ;Action    ;
+                      Name=ShowLog;
+                      CaptionML=[DEU=Synchronisierungsprotokoll;
+                                 ENU=Synchronization Log];
+                      ToolTipML=[DEU=Zeigt die IntegrationssynchronisierungsauftrÑge fÅr die Kontakttabelle an.;
+                                 ENU=View integration synchronization jobs for the contact table.];
+                      ApplicationArea=#Suite;
+                      Image=Log;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.ShowLog(RECORDID);
+                               END;
+                                }
+      { 5       ;1   ;ActionGroup;
+                      CaptionML=[DEU=VerknÅpfte Informationen;
+                                 ENU=Related Information];
+                      Image=Users }
+      { 79      ;2   ;Action    ;
+                      CaptionML=[DEU=Zugehîrige Ko&ntakte;
+                                 ENU=Relate&d Contacts];
+                      ToolTipML=[DEU=Zeigen Sie eine Liste aller Kontakte an.;
+                                 ENU=View a list of all contacts.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 5052;
+                      RunPageLink=Company No.=FIELD(Company No.);
+                      Image=Users }
+      { 100     ;2   ;Action    ;
+                      CaptionML=[DEU=S&egmente;
+                                 ENU=Segmen&ts];
+                      ToolTipML=[DEU=Zeigt die Segmente an, die mit dem Kontakt in Verbindung stehen.;
+                                 ENU=View the segments that are related to the contact.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 5150;
+                      RunPageView=SORTING(Contact No.,Segment No.);
+                      RunPageLink=Contact Company No.=FIELD(Company No.),
+                                  Contact No.=FILTER(<>''),
+                                  Contact No.=FIELD(FILTER(Lookup Contact No.));
+                      Image=Segment }
+      { 86      ;2   ;Action    ;
+                      CaptionML=[DEU=&Verteiler;
+                                 ENU=Mailing &Groups];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet die Verteiler, denen der Kontakt zugewiesen ist, beispielsweise zum Senden von Preislisten oder Weihnachtskarten.;
+                                 ENU=View or edit the mailing groups that the contact is assigned to, for example, for sending price lists or Christmas cards.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 5064;
+                      RunPageLink=Contact No.=FIELD(No.);
+                      Image=DistributionGroup }
+      { 99      ;2   ;Action    ;
+                      CaptionML=[DEU=&Debitor/Kreditor/Bankkonto;
+                                 ENU=C&ustomer/Vendor/Bank Acc.];
+                      ToolTipML=[DEU=Zeigen Sie das entsprechende Debitor-, Kreditor- oder Bankkonto an, das mit dem aktuellen Datensatz verknÅpft ist.;
+                                 ENU=View the related customer, vendor, or bank account that is associated with the current record.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ContactReference;
+                      OnAction=BEGIN
+                                 ShowCustVendBank;
+                               END;
+                                }
+      { 63      ;2   ;Action    ;
+                      CaptionML=[DEU=Online Map;
+                                 ENU=Online Map];
+                      ToolTipML=[DEU=Zeigt die Adresse auf einer Onlinekarte an.;
+                                 ENU=View the address on an online map.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Map;
+                      OnAction=BEGIN
+                                 DisplayMap;
+                               END;
+                                }
+      { 13      ;2   ;Action    ;
+                      Name=Office Customer/Vendor;
+                      CaptionML=[DEU=Debitor/Kreditor;
+                                 ENU=Customer/Vendor];
+                      ToolTipML=[DEU=Zeigt das zugehîrige Debitor-, Kreditor- oder Bankkonto an.;
+                                 ENU=View the related customer, vendor, or bank account.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=IsOfficeAddin;
+                      Image=ContactReference;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 ShowCustVendBank;
+                               END;
+                                }
+      { 5048790 ;2   ;Action    ;
+                      CaptionML=[DEU=énderungsprotokoll;
+                                 ENU=Change Log];
+                      ApplicationArea=#KVSBasic;
+                      Image=ChangeLog;
+                      OnAction=BEGIN
+                                 // Start KFW01.sf
+                                 ChangeLogLib.ShowContactChgLogEntries(Rec);
+                                 // Stop KFW01.sf
+                               END;
+                                }
+      { 5048755 ;2   ;Separator  }
+      { 5048794 ;2   ;Action    ;
+                      CaptionML=[DEU=Hierarchie - Gehîrt zu Kontakt;
+                                 ENU=Hierarchy - Related to Contact];
+                      ApplicationArea=#KVSHierar;
+                      RunObject=Page 5048750;
+                      RunPageView=SORTING(Target Key Field 1 Value,Target Table No.,Source Table No.,Hierarchy Type);
+                      RunPageLink=Target Key Field 1 Value=FIELD(No.),
+                                  Target Table No.=CONST(5050);
+                      Promoted=Yes;
+                      Image=Relationship;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes }
+      { 5048757 ;2   ;Action    ;
+                      CaptionML=[DEU=Hi&erarchie - Zugehîrige Kontakte;
+                                 ENU=Hi&erarchy - Related Contacts];
+                      ApplicationArea=#KVSHierar;
+                      RunObject=Page 5048755;
+                      RunPageView=SORTING(Source Key Field 1 Value,Source Table No.,Target Table No.,Hierarchy Type)
+                                  ORDER(Ascending);
+                      RunPageLink=Source Key Field 1 Value=FIELD(No.),
+                                  Source Table No.=CONST(5050);
+                      Promoted=Yes;
+                      Image=Hierarchy;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes }
+      { 5048758 ;2   ;Action    ;
+                      CaptionML=[DEU=Hierarchie&verwendung;
+                                 ENU=Hierarchy &Usage];
+                      ApplicationArea=#KVSHierar;
+                      RunObject=Page 5048758;
+                      RunPageLink=Source Table No.=CONST(5050),
+                                  Source Key Field 1 Value=FIELD(No.);
+                      Promoted=No;
+                      Image=Relatives }
+      { 7       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Aufgaben;
+                                 ENU=Tasks];
+                      Image=Task }
+      { 96      ;2   ;Action    ;
+                      CaptionML=[DEU=A&ufgaben;
+                                 ENU=T&asks];
+                      ToolTipML=[DEU=Zeigt alle Marketingaufgaben an, die die Kontaktperson betreffen.;
+                                 ENU=View all marketing tasks that involve the contact person.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 5096;
+                      RunPageView=SORTING(Contact Company No.,Date,Contact No.,Closed);
+                      RunPageLink=Contact Company No.=FIELD(Company No.),
+                                  Contact No.=FIELD(FILTER(Lookup Contact No.)),
+                                  System To-do Type=FILTER(Contact Attendee);
+                      Image=TaskList }
+      { 3       ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufs&chancen;
+                                 ENU=Oppo&rtunities];
+                      ToolTipML=[DEU=Zeigt die Verkaufschancen fÅr den Kontakt an, die von VerkÑufern bearbeitet werden. Verkaufschancen benîtigen einen Kontakt und kînnen mit Kampagnen verbunden werden.;
+                                 ENU=View the sales opportunities that are handled by salespeople for the contact. Opportunities must involve a contact and can be linked to campaigns.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 5123;
+                      RunPageView=SORTING(Contact Company No.,Contact No.);
+                      RunPageLink=Contact Company No.=FIELD(Company No.),
+                                  Contact No.=FILTER(<>''),
+                                  Contact No.=FIELD(FILTER(Lookup Contact No.));
+                      Image=OpportunityList }
+      { 42      ;2   ;Action    ;
+                      CaptionML=[DEU=ZurÅckgestellte &AktivitÑten;
+                                 ENU=Postponed &Interactions];
+                      ToolTipML=[DEU=Zeigt zurÅckgestellte AktivitÑten fÅr den Kontakt an.;
+                                 ENU=View postponed interactions for the contact.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 5082;
+                      RunPageView=SORTING(Contact Company No.,Date,Contact No.,Canceled,Initiated By,Attempt Failed);
+                      RunPageLink=Contact Company No.=FIELD(Company No.),
+                                  Contact No.=FILTER(<>''),
+                                  Contact No.=FIELD(FILTER(Lookup Contact No.));
+                      Visible=ActionVisible;
+                      Image=PostponedInteractions }
+      { 9       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Belege;
+                                 ENU=Documents];
+                      Image=Documents }
+      { 116     ;2   ;Action    ;
+                      Name=SalesQuotes;
+                      CaptionML=[DEU=&Angebote;
+                                 ENU=Sales &Quotes];
+                      ToolTipML=[DEU=Zeigen Sie Verkaufsangebote fÅr den Kontakt an.;
+                                 ENU=View sales quotes that exist for the contact.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9300;
+                      RunPageView=SORTING(Document Type,Sell-to Contact No.);
+                      RunPageLink=Sell-to Contact No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Quote;
+                      PromotedCategory=Process }
+      { 11      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Historie;
+                                 ENU=History];
+                      Image=History }
+      { 95      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Aktivit&Ñtenprotokollposten;
+                                 ENU=Interaction Log E&ntries];
+                      ToolTipML=[DEU=Zeigt eine Liste der AktivitÑten an, die Sie protokolliert haben, z. B. wenn Sie eine AktivitÑt erstellen, ein Deckblatt oder einen Auftrag drucken usw.;
+                                 ENU=View a list of the interactions that you have logged, for example, when you create an interaction, print a cover sheet, a sales order, and so on.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 5076;
+                      RunPageView=SORTING(Contact Company No.,Date,Contact No.,Canceled,Initiated By,Attempt Failed);
+                      RunPageLink=Contact Company No.=FIELD(Company No.),
+                                  Contact No.=FILTER(<>''),
+                                  Contact No.=FIELD(FILTER(Lookup Contact No.));
+                      Image=InteractionLog }
+      { 88      ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen fÅr den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 5053;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 5048780 ;2   ;Action    ;
+                      CaptionML=[DEU=&Werbegruppen;
+                                 ENU=Advertising Groups];
+                      ApplicationArea=#KVSBasic;
+                      Description=TRD Promoted;
+                      RunObject=Page 5048860;
+                      RunPageView=SORTING(Source Table,No.)
+                                  WHERE(Source Table=CONST(Contact));
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=JobLedger;
+                      PromotedCategory=Category4 }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 75      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 102     ;2   ;Action    ;
+                      CaptionML=[DEU=&Internetfavorit aufrufen;
+                                 ENU=Launch &Web Source];
+                      ToolTipML=[DEU=Sucht online nach Informationen Åber den Kontakt.;
+                                 ENU=Search for information about the contact online.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Visible=ActionVisible;
+                      Image=LaunchWeb;
+                      OnAction=VAR
+                                 ContactWebSource@1001 : Record 5060;
+                               BEGIN
+                                 ContactWebSource.SETRANGE("Contact No.","Company No.");
+                                 IF PAGE.RUNMODAL(PAGE::"Web Source Launch",ContactWebSource) = ACTION::LookupOK THEN
+                                   ContactWebSource.Launch;
+                               END;
+                                }
+      { 103     ;2   ;Action    ;
+                      CaptionML=[DEU=&Deckblatt drucken;
+                                 ENU=Print Cover &Sheet];
+                      ToolTipML=[DEU=Zeigt DeckblÑtter, die an Ihren Kontakt gesendet werden.;
+                                 ENU=View cover sheets to send to your contact.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Image=PrintCover;
+                      OnAction=VAR
+                                 Cont@1001 : Record 5050;
+                               BEGIN
+                                 Cont := Rec;
+                                 Cont.SETRECFILTER;
+                                 REPORT.RUN(REPORT::"Contact - Cover Sheet",TRUE,FALSE,Cont);
+                               END;
+                                }
+      { 105     ;2   ;ActionGroup;
+                      CaptionML=[DEU=Erstellen als;
+                                 ENU=Create as];
+                      Image=CustomerContact }
+      { 106     ;3   ;Action    ;
+                      Name=CreateCustomer;
+                      CaptionML=[DEU=Debitor;
+                                 ENU=Customer];
+                      ToolTipML=[DEU=Erstellen Sie den Kontakt als Debitor.;
+                                 ENU=Create the contact as a customer.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Customer;
+                      OnAction=BEGIN
+                                 CreateCustomer(ChooseCustomerTemplate);
+                               END;
+                                }
+      { 107     ;3   ;Action    ;
+                      Name=CreateVendor;
+                      CaptionML=[DEU=Kreditor;
+                                 ENU=Vendor];
+                      ToolTipML=[DEU=Erstellen Sie den Kontakt als Kreditor.;
+                                 ENU=Create the contact as a vendor.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Vendor;
+                      OnAction=BEGIN
+                                 // start kfw03.ms
+                                 // CreateVendor;
+                                 CreateVendor(ChooseVendorTemplate);
+                                 // stop kfw03.ms
+                               END;
+                                }
+      { 108     ;3   ;Action    ;
+                      Name=CreateBank;
+                      AccessByPermission=TableData 270=R;
+                      CaptionML=[DEU=Bankkonto;
+                                 ENU=Bank];
+                      ToolTipML=[DEU=Erstellen Sie den Kontakt als Bank.;
+                                 ENU=Create the contact as a bank.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Bank;
+                      OnAction=BEGIN
+                                 CreateBankAccount;
+                               END;
+                                }
+      { 109     ;2   ;ActionGroup;
+                      CaptionML=[DEU=VerknÅpfen mit;
+                                 ENU=Link with existing];
+                      Visible=ActionVisible;
+                      Image=Links }
+      { 110     ;3   ;Action    ;
+                      CaptionML=[DEU=Debitor;
+                                 ENU=Customer];
+                      ToolTipML=[DEU=VerknÅpfen Sie den Kontakt mit einem vorhandenen Debitor.;
+                                 ENU=Link the contact to an existing customer.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Customer;
+                      OnAction=BEGIN
+                                 CreateCustomerLink;
+                               END;
+                                }
+      { 111     ;3   ;Action    ;
+                      CaptionML=[DEU=Kreditor;
+                                 ENU=Vendor];
+                      ToolTipML=[DEU=VerknÅpfen Sie den Kontakt mit einem vorhandenen Kreditor.;
+                                 ENU=Link the contact to an existing vendor.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Vendor;
+                      OnAction=BEGIN
+                                 CreateVendorLink;
+                               END;
+                                }
+      { 112     ;3   ;Action    ;
+                      AccessByPermission=TableData 270=R;
+                      CaptionML=[DEU=Bankkonto;
+                                 ENU=Bank];
+                      ToolTipML=[DEU=VerknÅpfen Sie den Kontakt mit einer vorhandenen Bank.;
+                                 ENU=Link the contact to an existing bank.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Bank;
+                      OnAction=BEGIN
+                                 CreateBankAccountLink;
+                               END;
+                                }
+      { 153     ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Vorlage anwenden;
+                                 ENU=Apply Template];
+                      ToolTipML=[DEU=WÑhlen Sie eine definierte Vorlage aus, um schnell einen neuen Datensatz zu erstellen.;
+                                 ENU=Select a defined template to quickly create a new record.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=ApplyTemplate;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ConfigTemplateMgt@1000 : Codeunit 8612;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 ConfigTemplateMgt.UpdateFromTemplateSelection(RecRef);
+                               END;
+                                }
+      { 47      ;2   ;Action    ;
+                      Name=MergeDuplicate;
+                      AccessByPermission=TableData 64=RIMD;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=ZusammenfÅhren mit;
+                                 ENU=Merge With];
+                      ToolTipML=[DEU=FÅhren Sie zwei KontaktdatensÑtze zu einem zusammen. öberprÅfen Sie vor dem ZusammenfÅhren, welche Feldwerte Sie behalten oder au·er Kraft setzen mîchten. Die ZusammenfÅhrung kann nicht rÅckgÑngig gemacht werden.;
+                                 ENU=Merge two contact records into one. Before merging, review which field values you want to keep or override. The merge action cannot be undone.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ItemSubstitution;
+                      OnAction=VAR
+                                 TempMergeDuplicatesBuffer@1000 : TEMPORARY Record 64;
+                               BEGIN
+                                 TempMergeDuplicatesBuffer.Show(DATABASE::Contact,"No.");
+                               END;
+                                }
+      { 17      ;2   ;Action    ;
+                      Name=CreateAsCustomer;
+                      CaptionML=[DEU=Als Debitor erstellen;
+                                 ENU=Create as Customer];
+                      ToolTipML=[DEU=Erstellen Sie einen neuen Debitor auf Grundlage dieses Kontakts.;
+                                 ENU=Create a new customer based on this contact.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=IsOfficeAddin;
+                      Image=Customer;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateCustomer(ChooseCustomerTemplate);
+                               END;
+                                }
+      { 15      ;2   ;Action    ;
+                      Name=CreateAsVendor;
+                      CaptionML=[DEU=Als Kreditor erstellen;
+                                 ENU=Create as Vendor];
+                      ToolTipML=[DEU=Erstellen Sie einen neuen Kreditor auf Grundlage dieses Kontakts.;
+                                 ENU=Create a new vendor based on this contact.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=IsOfficeAddin;
+                      Image=Vendor;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // start kfw016.mr
+                                 CreateVendor('');
+                                 // stop kfw016.mr
+                               END;
+                                }
+      { 77      ;1   ;Action    ;
+                      AccessByPermission=TableData 5062=R;
+                      CaptionML=[DEU=Akt&ivitÑt erstellen;
+                                 ENU=Create &Interaction];
+                      ToolTipML=[DEU=Erstellt eine AktivitÑt mit einem bestimmten Kontakt.;
+                                 ENU=Create an interaction with a specified contact.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Promoted=Yes;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateInteraction;
+                               END;
+                                }
+      { 6       ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufschance erstellen;
+                                 ENU=Create Opportunity];
+                      ToolTipML=[DEU=Registrieren Sie eine Verkaufschance fÅr den Kontakt.;
+                                 ENU=Register a sales opportunity for the contact.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 5124;
+                      RunPageLink=Contact No.=FIELD(No.),
+                                  Contact Company No.=FIELD(Company No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NewOpportunity;
+                      PromotedCategory=Process;
+                      RunPageMode=Create }
+      { 5048765 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Calls;
+                                 ENU=Customer Service] }
+      { 5048763 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+Alt+N;
+                      CaptionML=[DEU=Neuer Call;
+                                 ENU=New Call];
+                      ApplicationArea=#KVSCCM;
+                      Promoted=Yes;
+                      Visible=CallsVisible;
+                      PromotedIsBig=Yes;
+                      Image=Calls;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // start zpe-001.mkl
+                                 CallMgt.CreateCallFromContact(Rec,TRUE);
+                                 // stop zpe-001.mkl
+                               END;
+                                }
+      { 5048762 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+Alt+C;
+                      CaptionML=[DEU=Calls;
+                                 ENU=Calls];
+                      ApplicationArea=#KVSCCM;
+                      Promoted=Yes;
+                      Visible=CallsVisible;
+                      PromotedIsBig=Yes;
+                      Image=OpportunityList;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // start zpe-001.mkl
+                                 CallMgt.ShowCallListContact(Rec);
+                                 // stop zpe-001.mkl
+                               END;
+                                }
+      { 5048754 ;2   ;Action    ;
+                      CaptionML=[DEU=Beendete Calls;
+                                 ENU=Finished Calls];
+                      ApplicationArea=#KVSCCM;
+                      Promoted=Yes;
+                      Visible=CallsVisible;
+                      PromotedIsBig=Yes;
+                      Image=Archive;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // start zpe-001.mkl
+                                 CallMgt.ShowCallListArchiveContact(Rec);
+                                 // stop zpe-001.mkl
+                               END;
+                                }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1907415106;1 ;Action    ;
+                      Name=ContactCoverSheet;
+                      CaptionML=[DEU=Kontakt Deckblatt;
+                                 ENU=Contact Cover Sheet];
+                      ToolTipML=[DEU=Druckt oder speichert DeckblÑtter, die an mindestens einen Ihrer Kontakte gesendet werden.;
+                                 ENU=Print or save cover sheets to send to one or more of your contacts.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 Contact@1001 : Record 5050;
+                                 ContactCoverSheetReportID@1000 : Integer;
+                               BEGIN
+                                 Contact := Rec;
+                                 Contact.SETRECFILTER;
+                                 ContactCoverSheetReportID := REPORT::"Contact Cover Sheet";
+                                 OnBeforePrintContactCoverSheet(ContactCoverSheetReportID);
+                                 REPORT.RUN(ContactCoverSheetReportID,TRUE,FALSE,Contact);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                Importance=Standard;
+                Visible=NoFieldVisible;
+                OnValidate=BEGIN
+                             // START KFW018.stw
+                             SetRecordIDInFactBoxes;
+                             // STOP KFW018.stw
+                           END;
+
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+
+                ImplicitType=Code20 }
+
+    { 10  ;2   ;Field     ;
+                AssistEdit=Yes;
+                ToolTipML=[DEU=Gibt den Namen des Kontakts an. Wenn es sich bei dem Kontakt um eine Person handelt, kînnen Sie auf das Feld klicken, um das Fenster "Namensdetails" anzuzeigen.;
+                           ENU=Specifies the name of the contact. If the contact is a person, you can click the field to see the Name Details window.];
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                Importance=Promoted;
+                OnAssistEdit=VAR
+                               Contact@1000 : Record 5050;
+                             BEGIN
+                               CurrPage.SAVERECORD;
+                               COMMIT;
+
+                               Contact := Rec;
+                               Contact.SETRECFILTER;
+                               IF Contact.Type = Contact.Type::Person THEN BEGIN
+                                 CLEAR(NameDetails);
+                                 NameDetails.SETTABLEVIEW(Contact);
+                                 NameDetails.SETRECORD(Contact);
+                                 NameDetails.RUNMODAL;
+                               END ELSE BEGIN
+                                 CLEAR(CompanyDetails);
+                                 CompanyDetails.SETTABLEVIEW(Contact);
+                                 CompanyDetails.SETRECORD(Contact);
+                                 CompanyDetails.RUNMODAL;
+                               END;
+                               Rec := Contact;
+                               CurrPage.UPDATE(FALSE);
+                             END;
+
+                ShowMandatory=TRUE;
+                ImplicitType=Text100 }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Kontakts an, entweder Unternehmen oder Person.;
+                           ENU=Specifies the type of contact, either company or person.];
+                ApplicationArea=#All;
+                SourceExpr=Type;
+                OnValidate=BEGIN
+                             TypeOnAfterValidate;
+                           END;
+
+                ImplicitType=Option }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer fÅr das Unternehmen des Kontakts an.;
+                           ENU=Specifies the number for the contact's company.];
+                ApplicationArea=#All;
+                SourceExpr="Company No.";
+                Importance=Additional;
+                ImplicitType=Code20 }
+
+    { 8   ;2   ;Field     ;
+                AssistEdit=Yes;
+                ToolTipML=[DEU=Gibt den Namen des Unternehmens an. Wenn es sich bei dem Kontakt um eine Person handelt, wird der Name des Unternehmens angegeben, fÅr das der Kontakt arbeitet. Dieses Feld kann nicht bearbeitet werden.;
+                           ENU=Specifies the name of the company. If the contact is a person, Specifies the name of the company for which this contact works. This field is not editable.];
+                ApplicationArea=#All;
+                SourceExpr="Company Name";
+                Importance=Promoted;
+                Enabled=CompanyNameEnable;
+                OnAssistEdit=BEGIN
+                               CurrPage.SAVERECORD;
+                               COMMIT;
+                               LookupCompany;
+                               CurrPage.UPDATE(FALSE);
+                             END;
+
+                ImplicitType=Text100 }
+
+    { 125 ;2   ;Field     ;
+                CaptionML=[DEU=Debitorennr. fÅr Integration;
+                           ENU=Integration Customer No.];
+                ToolTipML=[DEU=Gibt die Nummer eines Debitors an, der Åber Dynamics 365 for Sales integriert ist.;
+                           ENU=Specifies the number of a customer that is integrated through Dynamics 365 for Sales.];
+                ApplicationArea=#All;
+                SourceExpr=IntegrationCustomerNo;
+                Visible=FALSE;
+                OnValidate=VAR
+                             Customer@1000 : Record 18;
+                             ContactBusinessRelation@1001 : Record 5054;
+                           BEGIN
+                             IF NOT (IntegrationCustomerNo = '') THEN BEGIN
+                               Customer.GET(IntegrationCustomerNo);
+                               ContactBusinessRelation.SETCURRENTKEY("Link to Table","No.");
+                               ContactBusinessRelation.SETRANGE("Link to Table",ContactBusinessRelation."Link to Table"::Customer);
+                               ContactBusinessRelation.SETRANGE("No.",Customer."No.");
+                               IF ContactBusinessRelation.FINDFIRST THEN
+                                 VALIDATE("Company No.",ContactBusinessRelation."Contact No.");
+                             END ELSE
+                               VALIDATE("Company No.",'');
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen alternativen Namen an, den Sie zur Suche nach dem fraglichen Datensatz verwenden kînnen, wenn Sie sich nicht an den Wert im Feld "Name" erinnern kînnen.;
+                           ENU=Specifies an alternate name that you can use to search for the record in question when you cannot remember the value in the Name field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Search Name";
+                Importance=Additional;
+                ImplicitType=Code100 }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des VerkÑufers an, der normalerweise diesen Kontakt bearbeitet.;
+                           ENU=Specifies the code of the salesperson who normally handles this contact.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Salesperson Code";
+                Importance=Additional;
+                ImplicitType=Code20 }
+
+    { 117 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Anredecode an, der bei einer AktivitÑt mit dem Kontakt verwendet wird. Der Anredecode wird nur in Word-Dokumenten verwendet. Klicken Sie auf das Feld, um eine Liste der bereits definierten Anredecodes anzuzeigen.;
+                           ENU=Specifies the salutation code that will be used when you interact with the contact. The salutation code is only used in Word documents. To see a list of the salutation codes already defined, click the field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Salutation Code";
+                Importance=Additional;
+                ImplicitType=Code10 }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Positionscode fÅr den Kontakt an, z. B. Topmanagement. Dieses Feld ist nur fÅr Personen gÅltig.;
+                           ENU=Specifies the organizational code for the contact, for example, top management. This field is valid for persons only.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Organizational Level Code";
+                Importance=Additional;
+                Enabled=OrganizationalLevelCodeEnable;
+                ImplicitType=Code10 }
+
+    { 26  ;2   ;Field     ;
+                Name=Last Date Modified;
+                CaptionML=[DEU=DateTime der letzten énderung;
+                           ENU=Last DateTime Modified];
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Kontaktkarte zuletzt geÑndert wurde. Dieses Feld kann nicht bearbeitet werden.;
+                           ENU=Specifies the date and time when the contact card was last modified. This field is not editable.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=GetLastDateTimeModified;
+                Importance=Additional;
+                ImplicitType=DateTime }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum der letzten AktivitÑt mit dem Kontakt an, z. B. ein erhaltener oder gesendeter Brief, eine E-Mail oder ein Telefonanruf. Dieses Feld kann nicht bearbeitet werden.;
+                           ENU=Specifies the date of the last interaction involving the contact, for example, a received or sent mail, e-mail, or phone call. This field is not editable.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Date of Last Interaction";
+                Importance=Additional;
+                OnDrillDown=VAR
+                              InteractionLogEntry@1000 : Record 5065;
+                            BEGIN
+                              InteractionLogEntry.SETCURRENTKEY("Contact Company No.",Date,"Contact No.",Canceled,"Initiated By","Attempt Failed");
+                              InteractionLogEntry.SETRANGE("Contact Company No.","Company No.");
+                              InteractionLogEntry.SETFILTER("Contact No.","Lookup Contact No.");
+                              InteractionLogEntry.SETRANGE("Attempt Failed",FALSE);
+                              IF InteractionLogEntry.FINDLAST THEN
+                                PAGE.RUN(0,InteractionLogEntry);
+                            END;
+
+                ImplicitType=Date }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Kontakt zuletzt kontaktiert wurde, z. B. als Sie erfolgreich oder erfolglos versucht haben, ihn anzurufen. Dieses Feld kann nicht bearbeitet werden.;
+                           ENU=Specifies the date when the contact was last contacted, for example, when you tried to call the contact, with or without success. This field is not editable.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Last Date Attempted";
+                Importance=Additional;
+                OnDrillDown=VAR
+                              InteractionLogEntry@1000 : Record 5065;
+                            BEGIN
+                              InteractionLogEntry.SETCURRENTKEY("Contact Company No.",Date,"Contact No.",Canceled,"Initiated By","Attempt Failed");
+                              InteractionLogEntry.SETRANGE("Contact Company No.","Company No.");
+                              InteractionLogEntry.SETFILTER("Contact No.","Lookup Contact No.");
+                              InteractionLogEntry.SETRANGE("Initiated By",InteractionLogEntry."Initiated By"::Us);
+                              IF InteractionLogEntry.FINDLAST THEN
+                                PAGE.RUN(0,InteractionLogEntry);
+                            END;
+
+                ImplicitType=Date }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum der nÑchsten Aufgabe mit dem Kontakt an.;
+                           ENU=Specifies the date of the next task involving the contact.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Next Task Date";
+                Importance=Additional;
+                ImplicitType=Date }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Kontakt nicht segmentiert werden soll.;
+                           ENU=Specifies if the contact should be excluded from segments:];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Exclude from Segment";
+                Importance=Additional;
+                ImplicitType=Boolean }
+
+    { 195 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Zugriff auf Daten des Datensubjekts im tÑglichen Betrieb beschrÑnkt werden soll. Dies empfiehlt sich beispielsweise, um Daten vor énderungen zu schÅtzen, wenn sie datenschutzrechtlich ÅberprÅft werden.;
+                           ENU=Specifies whether to limit access to data for the data subject during daily operations. This is useful, for example, when protecting data from changes while it is under privacy review.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Privacy Blocked";
+                Importance=Additional;
+                ImplicitType=Boolean }
+
+    { 196 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die Person noch nicht die gesetzlich definierte VolljÑhrigkeit erreicht hat. Daten von MinderjÑhrigen werden gesperrt, bis ein Elternteil oder Vormund des MinderjÑhrigen eine EinverstÑndniserklÑrung bereitstellt. Entsperren Sie die Daten, indem Sie das KontrollkÑstchen "Zustimmung eines Erziehungsberechtigten erhalten" aktivieren.;
+                           ENU=Specifies that the person's age is below the definition of adulthood as recognized by law. Data for minors is blocked until a parent or guardian of the minor provides parental consent. You unblock the data by choosing the Parental Consent Received check box.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Minor;
+                Importance=Additional;
+                OnValidate=BEGIN
+                             SetParentalConsentReceivedEnable;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 197 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass ein Erziehungsberechtigter des MinderjÑhrigen seine Zustimmung zur Nutzung dieses Diensts durch den MinderjÑhrigen bereitgestellt hat. Wenn dieses KontrollkÑstchen aktiviert ist, kînnen Daten fÅr den MinderjÑhrigen verarbeitet werden.;
+                           ENU=Specifies that a parent or guardian of the minor has provided their consent to allow the minor to use this service. When this check box is selected, data for the minor can be processed.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Parental Consent Received";
+                Importance=Additional;
+                Enabled=ParentalConsentReceivedEnable;
+                ImplicitType=Boolean }
+
+    { 5048767;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr=Internal;
+                ImplicitType=Boolean }
+
+    { 1902768601;1;Group  ;
+                CaptionML=[DEU=Kommunikation;
+                           ENU=Communication] }
+
+    { 37  ;2   ;Group     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
+                GroupType=Group }
+
+    { 34  ;3   ;Field     ;
+                Name=Address;
+                ToolTipML=[DEU=Gibt die Adresse des Kontakts an.;
+                           ENU=Specifies the contact's address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Address;
+                ImplicitType=Text100 }
+
+    { 16  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt zusÑtzliche Adressinformationen an.;
+                           ENU=Specifies additional address information.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Address 2";
+                ImplicitType=Text50 }
+
+    { 12  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Country/Region Code";
+                ImplicitType=Code10 }
+
+    { 18  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Post Code";
+                Importance=Promoted;
+                ImplicitType=Code20 }
+
+    { 14  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort an, an dem sich der Kontakt befindet.;
+                           ENU=Specifies the city where the contact is located.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=City;
+                ImplicitType=Text30 }
+
+    { 43  ;3   ;Field     ;
+                Name=ShowMap;
+                ToolTipML=[DEU=Gibt die Adresse des Kontakts auf Ihrer bevorzugten Kartenwebsite an.;
+                           ENU=Specifies the contact's address on your preferred map website.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ShowMapLbl;
+                Editable=FALSE;
+                Style=StrongAccent;
+                StyleExpr=TRUE;
+                OnDrillDown=BEGIN
+                              CurrPage.UPDATE(TRUE);
+                              DisplayMap;
+                            END;
+
+                ShowCaption=No;
+                ImplicitType=TextConst }
+
+    { 39  ;2   ;Group     ;
+                Name=ContactDetails;
+                CaptionML=[DEU=Kontakt;
+                           ENU=Contact];
+                GroupType=Group }
+
+    { 35  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Telefonnummer des Kontakts an.;
+                           ENU=Specifies the contact's phone number.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Phone No.";
+                Enabled=PhoneNoEnabled;
+                ImplicitType=Text30 }
+
+    { 36  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Mobiltelefonnummer des Kontakts an.;
+                           ENU=Specifies the contact's mobile telephone number.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Mobile Phone No.";
+                Enabled=PhoneNoEnabled;
+                ImplicitType=Text30 }
+
+    { 46  ;3   ;Field     ;
+                ExtendedDatatype=E-Mail;
+                ToolTipML=[DEU=Gibt die E-Mail-Adresse des Kontakts an.;
+                           ENU=Specifies the email address of the contact.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="E-Mail";
+                Importance=Promoted;
+                Enabled=EMailEnabled;
+                ImplicitType=Text80 }
+
+    { 38  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Faxnummer des Kontakts an.;
+                           ENU=Specifies the contact's fax number.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Fax No.";
+                Importance=Additional;
+                Enabled=FaxNoEnabled;
+                ImplicitType=Text30 }
+
+    { 48  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Website des Kontakts an.;
+                           ENU=Specifies the contact's web site.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Home Page";
+                ImplicitType=Text80 }
+
+    { 126 ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die bevorzugte Korrespondenzart fÅr die AktivitÑt an. HINWEIS: Bei Verwendung des Webclients dÅrfen Sie nicht die Option "Brief" auswÑhlen, da der Druck Åber den Webclient nicht mîglich ist.;
+                           ENU=Specifies the preferred type of correspondence for the interaction. NOTE: If you use the Web client, you must not select the Hard Copy option because printing is not possible from the web client.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Correspondence Type";
+                Importance=Additional;
+                ImplicitType=Option }
+
+    { 5048761;3;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Fax Allowed";
+                ImplicitType=Option }
+
+    { 5048797;3;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="E-Mail Allowed";
+                ImplicitType=Option }
+
+    { 5048796;3;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Phone Allowed";
+                ImplicitType=Option }
+
+    { 5048764;3;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Letter Allowed";
+                ImplicitType=Option }
+
+    { 33  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Sprache an, die verwendet wird, wenn der angegebene Text auf Belegen fÅr auslÑndische GeschÑftspartner Åbersetzt wird, z. B. eine Beschreibung des Artikels auf einer AuftragsbestÑtigung.;
+                           ENU=Specifies the language that is used when translating specified text on documents to foreign business partner, such as an item description on an order confirmation.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Language Code";
+                Importance=Promoted;
+                ImplicitType=Code10 }
+
+    { 1907468901;1;Group  ;
+                CaptionML=[DEU=Au·enhandel;
+                           ENU=Foreign Trade] }
+
+    { 64  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den WÑhrungscode fÅr den Kontakt an.;
+                           ENU=Specifies the currency code for the contact.];
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code";
+                Importance=Promoted;
+                Enabled=CurrencyCodeEnable;
+                ImplicitType=Code10 }
+
+    { 68  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gebietscode fÅr den Kontakt an.;
+                           ENU=Specifies the territory code for the contact.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Territory Code";
+                Importance=Additional;
+                ImplicitType=Code10 }
+
+    { 66  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die USt-IdNr. des Kontakts an. Dieses Feld ist nur fÅr Unternehmen gÅltig.;
+                           ENU=Specifies the contact's VAT registration number. This field is valid for companies only.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Registration No.";
+                Importance=Additional;
+                Enabled=VATRegistrationNoEnable;
+                OnDrillDown=VAR
+                              VATRegistrationLogMgt@1000 : Codeunit 249;
+                            BEGIN
+                              VATRegistrationLogMgt.AssistEditContactVATReg(Rec);
+                            END;
+
+                ImplicitType=Text20 }
+
+    { 72  ;1   ;Part      ;
+                CaptionML=[DEU=Profilbefragung;
+                           ENU=Profile Questionnaire];
+                ApplicationArea=#RelationshipMgmt;
+                SubPageLink=Contact No.=FIELD(No.);
+                PagePartID=Page5051;
+                PartType=Page }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 5048760;1;Part      ;
+                Name=RecLinkDropBox;
+                ApplicationArea=#KVSBasic;
+                Description=KFW;
+                PagePartID=Page5049005;
+                PartType=Page }
+
+    { 5048759;1;Part      ;
+                Name=RecLinkList;
+                ApplicationArea=#KVSBasic;
+                Description=KFW;
+                PagePartID=Page5049004;
+                PartType=Page }
+
+    { 41  ;1   ;Part      ;
+                ApplicationArea=#Basic,#Suite;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page5104;
+                Visible=NOT IsOfficeAddin;
+                PartType=Page }
+
+    { 31  ;1   ;Part      ;
+                ApplicationArea=#RelationshipMgmt;
+                SubPageLink=No.=FIELD(No.),
+                            Date Filter=FIELD(Date Filter);
+                PagePartID=Page9130;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
+                Description=KFW: Visible FALSE;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      CRMIntegrationManagement@1011 : Codeunit 5330;
+      CompanyDetails@1001 : Page 5054;
+      NameDetails@1002 : Page 5055;
+      IntegrationCustomerNo@1003 : Code[20];
+      CurrencyCodeEnable@19025310 : Boolean INDATASET;
+      VATRegistrationNoEnable@19054634 : Boolean INDATASET;
+      CompanyNameEnable@19044404 : Boolean INDATASET;
+      OrganizationalLevelCodeEnable@19070485 : Boolean INDATASET;
+      CompanyGroupEnabled@1004 : Boolean;
+      PersonGroupEnabled@1005 : Boolean;
+      CRMIntegrationEnabled@1006 : Boolean;
+      CRMIsCoupledToRecord@1007 : Boolean;
+      IsOfficeAddin@1008 : Boolean;
+      ActionVisible@1009 : Boolean;
+      ShowMapLbl@1010 : TextConst 'DEU=Karte anzeigen;ENU=Show Map';
+      NoFieldVisible@1012 : Boolean;
+      ParentalConsentReceivedEnable@1013 : Boolean;
+      _KFW_@5048750 : Boolean;
+      ChangeLogLib@5048751 : Codeunit 5048751;
+      CommunicationAllowedEnabled@5048760 : Boolean;
+      EMailEnabled@5048754 : Boolean;
+      PhoneNoEnabled@5048755 : Boolean;
+      FaxNoEnabled@5048756 : Boolean;
+      __ZPEV__@5048762 : Integer;
+      ModuleMgtZPE@5048761 : Codeunit 5487274;
+      CallMgt@5048758 : Codeunit 5487183;
+      CallsVisible@5048753 : Boolean;
+
+    LOCAL PROCEDURE EnableFields@1();
+    BEGIN
+      CompanyGroupEnabled := Type = Type::Company;
+      PersonGroupEnabled := Type = Type::Person;
+      CurrencyCodeEnable := Type = Type::Company;
+      VATRegistrationNoEnable := Type = Type::Company;
+      CompanyNameEnable := Type = Type::Person;
+      OrganizationalLevelCodeEnable := Type = Type::Person;
+      // start TKFW08.mba + kfw017.wme
+      CommunicationAllowedEnabled := Type = Type::Person;
+      PhoneNoEnabled := CheckCommunicationAllowed(Rec,FALSE,FALSE,FALSE,TRUE,FALSE);
+      EMailEnabled := CheckCommunicationAllowed(Rec,FALSE,FALSE,TRUE,FALSE,FALSE);
+      FaxNoEnabled := CheckCommunicationAllowed(Rec,FALSE,TRUE,FALSE,FALSE,FALSE);
+      // stop TKFW08.mba + kfw017.wme
+    END;
+
+    LOCAL PROCEDURE IntegrationFindCustomerNo@2();
+    VAR
+      ContactBusinessRelation@1000 : Record 5054;
+    BEGIN
+      ContactBusinessRelation.SETCURRENTKEY("Link to Table","Contact No.");
+      ContactBusinessRelation.SETRANGE("Link to Table",ContactBusinessRelation."Link to Table"::Customer);
+      ContactBusinessRelation.SETRANGE("Contact No.","Company No.");
+      IF ContactBusinessRelation.FINDFIRST THEN BEGIN
+        IntegrationCustomerNo := ContactBusinessRelation."No.";
+      END ELSE
+        IntegrationCustomerNo := '';
+    END;
+
+    LOCAL PROCEDURE TypeOnAfterValidate@19069045();
+    BEGIN
+      EnableFields;
+    END;
+
+    LOCAL PROCEDURE SetNoFieldVisible@13();
+    VAR
+      DocumentNoVisibility@1000 : Codeunit 1400;
+    BEGIN
+      NoFieldVisible := DocumentNoVisibility.ContactNoIsVisible;
+    END;
+
+    LOCAL PROCEDURE SetParentalConsentReceivedEnable@20();
+    BEGIN
+      IF Minor THEN
+        ParentalConsentReceivedEnable := TRUE
+      ELSE BEGIN
+        "Parental Consent Received" := FALSE;
+        ParentalConsentReceivedEnable := FALSE;
+      END;
+    END;
+
+    LOCAL PROCEDURE _KFWF_@5048750();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetRecordIDInFactBoxes@5048751();
+    BEGIN
+      // START KFW018.stw
+      CurrPage.RecLinkDropBox.PAGE.SetRecordID(RECORDID);
+      CurrPage.RecLinkList.PAGE.SetRecordID(RECORDID);
+      // STOP KFW018.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePrintContactCoverSheet@3(VAR ContactCoverSheetReportID@1000 : Integer);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      Module : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      CBL  Christoph Blank
+      DDE  Daniel Detzel
+      DM   David Maravic
+      MBR  Marcel Braun
+      MKL  Michael Kahlert
+      MS   Matthias Schubert
+      SF   Stephan Fichtel
+      SJ   Sebastian Jenkner
+      SM   Stefan Martin
+      stw  Stephan Weidmann
+      WME  Walter Melchior
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      01  2007-05-08  SF   01-01        call codeunit ChangeLogLib to show changelogentries
+      02  2007-05-15  MKL  01-02        Added fields
+                                        - "Name 2", "Name 3", "Name 4"
+      03  2008-03-21  MS   42-02        MenuItem to Create a Vendor: Code in OnPush has been canged because
+                                        function CreateVendor in Table Contact has now a parameter
+      04  2009-08-17  SM   01-04.01     New menu items "Hierarchy Relations Source",
+                                        "Hierarchy Relations Destination", "Hierarchy Usage"
+      05  2011-09-27  she  01-17        2 new Factboxes added (Record Links TKFW ...), OnFindRecord modified
+      06  2011-11-09  she  01-17        Code moved from OnFindRecord to OnAfterGetRecord-Trigger
+      07  2011-12-16  she  01-17        Standard-Factbox "RecordLinks" set to Visible=FALSE
+      08  2012-08-13  mba  43-12        new fields
+                                        Fax Allowed
+                                        E-Mail Allowed
+                                        Telephone Allowed
+                                        Letter Allowed
+                                        new action Co&mmunication Log Entries
+      009 2012-12-05  sj   00-04        added images for various actions
+      010 2014-08-11  mr   539          ECM Bridge
+      011 2014-09-25  mr   579          new function ECMActive
+      012 2015-01-16  mr   661          ECM-Bridge Parts visible=FALSE, because the dynamic setting of visability is not working in WEB-Client
+      013 2015-08-14  stw  867          Delete Name-4 Fields
+      015 2015-12-11  cbl  943          SanctionCheck factbox
+      016 2016-05-18  wme  1211         Page action "Communication Log Entries": Set sorting.
+      017 2016-05-19  wme  1213         Setting PhoneNoEnabled, EMailEnabled, and FaxNoEnabled moved from OnAfterGetRecord
+                                        to function EnableFields.
+                                        Initialize these fields (in OnInit).
+                                        OnValidate of "Fax Allowed", "E-Mail Allowed", and "Phone Allowed", enable/disable
+                                        corresponding fields.
+                                        Disable fields "Fax Allowed", "E-Mail Allowed", "Phone Allowed", and "Letter Allowed"
+                                        if "Type" = "Company".
+                                        Global variables renamed:
+                                        - EMailAllowed -> EMailEnabled
+                                        - PhoneAllowed -> PhoneNoEnabled
+                                        - FaxAllowed -> FaxNoEnabled
+      018 2016-10-04  dde  1292         new Action "Advertising Groups"
+      019 2016-12-08  stw  1337         RecordLink-KFW-Redesign
+      020 2017-07-17  mbr  1065         added action "Nearby" from list
+      021 2017-11-14  dm   50200        Extraction of KFW from TRD
+      022 2018-01-26  wme  263          Page actions:
+                                        - Group "Hierarchy" deleted.
+                                        - "Hierarchy - Related Contacts":
+                                            PromotedCategory -> Category4.
+                                            PromotedOnly -> Yes.
+                                        - "Hierarchy Usage": Promoted -> No.
+                                        - New: "Hierarchy - Related to Contact".
+                                        - "Advertising Groups": PromotedCategory -> Category4.
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2017-07-10  MKL 0230  Added call actions
+      002 2018-02-08  MKL 234   Added field "Internal"
+      003 2018-09-17  stw 0465  Delete Unused Variables
+      004 2018-12-10  gte 0513  Delete Sanction Checks no longer needed
+    }
+    END.
+  }
+}
+

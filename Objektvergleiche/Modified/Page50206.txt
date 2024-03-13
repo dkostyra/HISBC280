@@ -1,0 +1,61 @@
+OBJECT Page 50206 SAP Inc. G/L Data Error Log
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=SAP Eingehende Fibudaten Fehler Liste;
+               ENU=SAP Inc. G/L Data Error Log];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table50207;
+    PageType=List;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="G/L Data Transaction No.";
+                ImplicitType=Code10 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="G/L Data Line No.";
+                ImplicitType=Integer }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Line No.";
+                ImplicitType=Integer }
+
+    { 50010;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     134          Created
+    }
+    END.
+  }
+}
+

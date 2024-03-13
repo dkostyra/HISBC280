@@ -1,0 +1,123 @@
+OBJECT Page 50503 Job Addition Rates
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektzuschlagss„tze;
+               ENU=Job Addition Rates];
+    SourceTable=Table50502;
+    SourceTableView=WHERE(Job No.=FILTER(<>''));
+    PageType=List;
+    OnOpenPage=VAR
+                 JobNoCodeLoc@50000 : Text;
+               BEGIN
+                 JobNoCodeLoc := GETFILTER("Job No.");
+                 FILTERGROUP(2);
+                 SETFILTER("Job No.",JobNoCodeLoc);
+                 FILTERGROUP(0);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 50010   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50013   ;1   ;Action    ;
+                      Name=CreateJobSpecLines;
+                      CaptionML=[DEU=Projektspezifische Zuschl„ge erstellen;
+                                 ENU=Create Job Specific Additions];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SuggestLines;
+                      PromotedCategory=New;
+                      OnAction=BEGIN
+                                 AdditionMgt.InsertJobSpecificRates("Job No.");
+                               END;
+                                }
+      { 50011   ;1   ;Action    ;
+                      CaptionML=[DEU=Aktualisierung Zuschl„ge;
+                                 ENU=Update Additions];
+                      RunObject=Report 50500;
+                      Promoted=Yes;
+                      Image=ExecuteBatch;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                GroupType=Repeater }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Job No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50015;2  ;Field     ;
+                SourceExpr="Responsibility Center";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Addition Code";
+                ImplicitType=Code10 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Gen. Product Posting Group";
+                ImplicitType=Code20 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Starting Date";
+                ImplicitType=Date }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Ending Date";
+                ImplicitType=Date }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Addition %";
+                ImplicitType=Decimal }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Default Addition %";
+                ImplicitType=Decimal }
+
+    { 50007;0  ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 50008;1  ;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 50009;1  ;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      AdditionMgt@50000 : Codeunit 50501;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     112          created
+                              156          Add Resp. Center
+    }
+    END.
+  }
+}
+

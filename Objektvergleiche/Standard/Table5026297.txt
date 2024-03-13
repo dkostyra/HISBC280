@@ -1,0 +1,285 @@
+OBJECT Table 5026297 Post. Purch. Inv. Ledger Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.07.19;
+    Time=12:00:00;
+    Version List=PSA14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Geb. Eink. Abrechnungsposten;
+               ENU=Post. Purch. Inv. Ledger Entry];
+    LookupPageID=Page5025873;
+    DrillDownPageID=Page5025873;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;TableRelation="Job Ledger Entry"."Entry No.";
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.] }
+    { 3   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 4   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 5   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Ressource,Artikel,Sachkonto;
+                                                                    ENU=Resource,Item,G/L Account];
+                                                   OptionString=Resource,Item,G/L Account }
+    { 7   ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(Resource)) Resource
+                                                                 ELSE IF (Type=CONST(Item)) Item
+                                                                 ELSE IF (Type=CONST(G/L Account)) "G/L Account";
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 8   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 9   ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:5 }
+    { 11  ;   ;Direct Unit Cost (LCY);Decimal     ;CaptionML=[DEU=EK-Preis (MW);
+                                                              ENU=Direct Unit Cost (LCY)];
+                                                   AutoFormatType=2 }
+    { 12  ;   ;Unit Cost (LCY)     ;Decimal       ;CaptionML=[DEU=Einstandspreis (MW);
+                                                              ENU=Unit Cost (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=2 }
+    { 13  ;   ;Total Cost (LCY)    ;Decimal       ;CaptionML=[DEU=Einstandsbetrag (MW);
+                                                              ENU=Total Cost (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 14  ;   ;Unit Price (LCY)    ;Decimal       ;CaptionML=[DEU=VK-Preis (MW);
+                                                              ENU=Unit Price (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=2;
+                                                   AutoFormatExpr="Currency Code" }
+    { 15  ;   ;Total Price (LCY)   ;Decimal       ;CaptionML=[DEU=Verkaufsbetrag (MW);
+                                                              ENU=Total Price (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 16  ;   ;Resource Group No.  ;Code20        ;TableRelation="Resource Group";
+                                                   CaptionML=[DEU=Res.-Gruppennr.;
+                                                              ENU=Resource Group No.];
+                                                   Editable=No }
+    { 17  ;   ;Unit of Measure Code;Code10        ;TableRelation=IF (Type=CONST(Item)) "Item Unit of Measure".Code WHERE (Item No.=FIELD(No.))
+                                                                 ELSE IF (Type=CONST(Resource)) "Resource Unit of Measure".Code WHERE (Resource No.=FIELD(No.));
+                                                   CaptionML=[DEU=Einheitencode;
+                                                              ENU=Unit of Measure Code] }
+    { 29  ;   ;Job Posting Group   ;Code20        ;TableRelation=IF (Type=CONST(Item)) "Inventory Posting Group"
+                                                                 ELSE IF (Type=CONST(G/L Account)) "G/L Account";
+                                                   CaptionML=[DEU=Projektbuchungsgruppe;
+                                                              ENU=Job Posting Group] }
+    { 30  ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Globaler Dimensionscode 1;
+                                                              ENU=Global Dimension 1 Code];
+                                                   CaptionClass='1,1,1' }
+    { 31  ;   ;Global Dimension 2 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Globaler Dimensionscode 2;
+                                                              ENU=Global Dimension 2 Code];
+                                                   CaptionClass='1,1,2' }
+    { 32  ;   ;Work Type Code      ;Code10        ;TableRelation="Work Type";
+                                                   CaptionML=[DEU=Arbeitstypencode;
+                                                              ENU=Work Type Code] }
+    { 64  ;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postentyp;
+                                                              ENU=Entry Type];
+                                                   OptionCaptionML=[DEU=Verbrauch,Verkauf;
+                                                                    ENU=Usage,Sale];
+                                                   OptionString=Usage,Sale }
+    { 83  ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date] }
+    { 200 ;   ;Add. Qty. Purch. Entry;Integer     ;TableRelation="Job Ledger Entry";
+                                                   CaptionML=[DEU=Zus„tzl. Proj. EK Ress.Posten;
+                                                              ENU=Add. Ress. Purch. Entry];
+                                                   Description=welcher Posten ist als Mengenkorrektur noch hinzugebucht worden? }
+    { 201 ;   ;Add. Value Purch Entry;Integer     ;TableRelation="Job Ledger Entry";
+                                                   CaptionML=[DEU=Zus. Ress. EK Wertkorrektur;
+                                                              ENU=Add. Value Purch Entry];
+                                                   Description=welcher Posten ist als Wertkorrektur noch hinzugebucht worden? }
+    { 1001;   ;Line Amount (LCY)   ;Decimal       ;CaptionML=[DEU=Zeilenbetrag (MW);
+                                                              ENU=Line Amount (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 1002;   ;Unit Cost           ;Decimal       ;CaptionML=[DEU=Einstandspreis;
+                                                              ENU=Unit Cost];
+                                                   AutoFormatType=2;
+                                                   AutoFormatExpr="Currency Code" }
+    { 1003;   ;Total Cost          ;Decimal       ;CaptionML=[DEU=Einstandsbetrag;
+                                                              ENU=Total Cost];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 1004;   ;Unit Price          ;Decimal       ;CaptionML=[DEU=VK-Preis;
+                                                              ENU=Unit Price];
+                                                   AutoFormatType=2;
+                                                   AutoFormatExpr="Currency Code" }
+    { 1005;   ;Total Price         ;Decimal       ;CaptionML=[DEU=Verkaufsbetrag;
+                                                              ENU=Total Price];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 1006;   ;Line Amount         ;Decimal       ;CaptionML=[DEU=Zeilenbetrag;
+                                                              ENU=Line Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 1007;   ;Line Discount Amount;Decimal       ;CaptionML=[DEU=Zeilenrabattbetrag;
+                                                              ENU=Line Discount Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 1008;   ;Line Discount Amount (LCY);Decimal ;CaptionML=[DEU=Zeilenrabattbetrag (MW);
+                                                              ENU=Line Discount Amount (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 1009;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=W„hrungscode;
+                                                              ENU=Currency Code] }
+    { 1010;   ;Currency Factor     ;Decimal       ;CaptionML=[DEU=W„hrungsfaktor;
+                                                              ENU=Currency Factor] }
+    { 1016;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+    { 1017;   ;Ledger Entry Type   ;Option        ;CaptionML=[DEU=Postenart;
+                                                              ENU=Ledger Entry Type];
+                                                   OptionCaptionML=[DEU=" ,Ressource,Artikel,Sachkonto";
+                                                                    ENU=" ,Resource,Item,G/L Account"];
+                                                   OptionString=[ ,Resource,Item,G/L Account] }
+    { 1018;   ;Ledger Entry No.    ;Integer       ;TableRelation=IF (Ledger Entry Type=CONST(Resource)) "Res. Ledger Entry"
+                                                                 ELSE IF (Ledger Entry Type=CONST(Item)) "Item Ledger Entry"
+                                                                 ELSE IF (Ledger Entry Type=CONST(G/L Account)) "G/L Entry";
+                                                   CaptionML=[DEU=Postennr.;
+                                                              ENU=Ledger Entry No.];
+                                                   BlankZero=Yes }
+    { 1021;   ;Line Discount %     ;Decimal       ;CaptionML=[DEU=Zeilenrabatt %;
+                                                              ENU=Line Discount %];
+                                                   DecimalPlaces=0:5 }
+    { 5404;   ;Qty. per Unit of Measure;Decimal   ;CaptionML=[DEU=Menge pro Einheit;
+                                                              ENU=Qty. per Unit of Measure];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 5405;   ;Quantity (Base)     ;Decimal       ;CaptionML=[DEU=Menge (Basis);
+                                                              ENU=Quantity (Base)] }
+    { 6000;   ;Purch. Doc. Type    ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Rechnung,Gutschrift;
+                                                                    ENU=Invoice,Credit Memo];
+                                                   OptionString=Invoice,Credit Memo;
+                                                   Editable=No }
+    { 6001;   ;Purch. Doc. No.     ;Code20        ;TableRelation=IF (Purch. Doc. Type=CONST(Invoice)) "Purch. Inv. Header".No.
+                                                                 ELSE IF (Purch. Doc. Type=CONST(Credit Memo)) "Purch. Cr. Memo Hdr.".No.;
+                                                   CaptionML=[DEU=Einkaufbeleg Nr.;
+                                                              ENU=Purch. Doc. No.];
+                                                   Editable=No }
+    { 6002;   ;Purch. Doc. Line No.;Integer       ;CaptionML=[DEU=Einkaufsbelegzeilennr.;
+                                                              ENU=Purch. Doc. Line No.];
+                                                   Editable=No }
+    { 6004;   ;Reopened by Credit Memo;Boolean    ;CaptionML=[DEU=Durch GS wieder offen;
+                                                              ENU=Reopened by Credit Memo] }
+    { 6005;   ;Reopened by Credit Memo No.;Code20 ;CaptionML=[DEU=Durch GS-Nr. wieder offen;
+                                                              ENU=Reopened by Credit Memo No.] }
+    { 5025850;;Budget Line No.     ;Integer       ;CaptionML=[DEU=Budgetzeilennr.;
+                                                              ENU=Budget Line No.];
+                                                   Editable=No }
+    { 5025870;;Entry No. Time Ledger;Integer      ;TableRelation="Job-Time Ledger Entry"."Entry No.";
+                                                   CaptionML=[DEU=Lfd.Nr.Zeitposten;
+                                                              ENU=Entry No. Time Ledger];
+                                                   Editable=No }
+    { 5025874;;Invoicing Type      ;Option        ;CaptionML=[DEU=Abrechnungsart;
+                                                              ENU=Invoicing Type];
+                                                   OptionCaptionML=[DEU=" ,nach Aufwand,Festpreis,ohne Berech.";
+                                                                    ENU=" ,on Cost,Fixed Price,without Calc."];
+                                                   OptionString=[ ,on Cost,Fixed Price,without Calc.] }
+    { 5025875;;Person Responsible  ;Code20        ;TableRelation=Resource;
+                                                   CaptionML=[DEU=Verantwortlich;
+                                                              ENU=Person Responsible] }
+    { 5025877;;Invoicing Quantity  ;Decimal       ;OnValidate=BEGIN
+                                                                //start psa44.mr
+                                                                IF ("Invoicing Quantity" >0) AND ("Entry Type" = "Entry Type"::Usage) THEN
+                                                                  Chargeable := TRUE;
+                                                                //stop psa44.mr
+                                                              END;
+
+                                                   CaptionML=[DEU=Abrechnungsmenge;
+                                                              ENU=Invoicing Quantity];
+                                                   DecimalPlaces=0:5 }
+    { 5025880;;Work Package Code   ;Code20        ;TableRelation="Work Package";
+                                                   CaptionML=[DEU=Arbeitspaketcode;
+                                                              ENU=Work Package Code];
+                                                   Editable=No }
+    { 5025883;No;Job To-Do No.     ;Code20        ;CaptionML=[DEU=Projektaufgabennr.;
+                                                              ENU=Job To-Do No.];
+                                                   Description=Enable For Historical Reasons;
+                                                   Editable=No }
+    { 5025905;;Invoice Currency Code;Code10       ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Abrech.-W„hrungscode;
+                                                              ENU=Invoice Currency Code];
+                                                   Editable=No }
+    { 5025906;;Invoice Currency Factor;Decimal    ;CaptionML=[DEU=Abrech.-W„hrungsfaktor;
+                                                              ENU=Invoice Currency Factor];
+                                                   DecimalPlaces=0:15;
+                                                   Editable=No }
+    { 5026021;;Chargeable          ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Fakturierbar;
+                                                              ENU=Chargeable] }
+    { 5026044;;Phase Code          ;Code10        ;TableRelation=Phase;
+                                                   CaptionML=[DEU=Hauptaktivit„tscode;
+                                                              ENU=Phase Code];
+                                                   Editable=No }
+    { 5026045;;Task Code           ;Code10        ;TableRelation=Task;
+                                                   CaptionML=[DEU=Unteraktivit„tscode;
+                                                              ENU=Task Code];
+                                                   Editable=No }
+    { 5026046;;Step Code           ;Code10        ;TableRelation=Step.Code WHERE (Job No.=FIELD(Job No.));
+                                                   CaptionML=[DEU=Teilaktivit„tscode;
+                                                              ENU=Step Code];
+                                                   Editable=No }
+    { 5026055;;Inv. Discount Amount;Decimal       ;CaptionML=[DEU=Rechnungsrabattbetrag;
+                                                              ENU=Inv. Discount Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 5026056;;Inv. Discount Amount (LCY);Decimal ;CaptionML=[DEU=Rechnungsrabattbetrag (MW);
+                                                              ENU=Inv. Discount Amount (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+  }
+  KEYS
+  {
+    {    ;Entry No.,Purch. Doc. Type,Purch. Doc. No.,Purch. Doc. Line No.;
+                                                   Clustered=Yes }
+    {    ;Purch. Doc. Type,Purch. Doc. No.,Purch. Doc. Line No. }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Entry No.,Job No.,Posting Date,Document No. }
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Post. Purch. Inv. Ledger Entry
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dde  Daniel Detzel
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2010-09-21  mr   3328         created
+      01  2012-04-10  mr   35           new fields
+                                        6004 Reopened by Credit Memo
+                                        6005 Reopened by Credit Memo No.
+                                        PrimKey enlarged
+      002 2014-02-26  stw  397          Delete Job To-Do
+      003 2016-02-04  dde  1077         increase field length from Code10 to Code20 for field 5025880 "Work Package Code"
+      004 2019-06-14  dm   2238         Increased field length for fields:
+                                        - Description: Text50 -> Text100
+    }
+    END.
+  }
+}
+

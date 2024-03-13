@@ -1,0 +1,62 @@
+OBJECT Table 50613 Effort Range
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               PSAJobPSPLineLoc@50000 : Record 5026264;
+             BEGIN
+               PSAJobPSPLineLoc.RESET;
+               PSAJobPSPLineLoc.SETRANGE("Effort Range Code",Code);
+               IF NOT PSAJobPSPLineLoc.ISEMPTY THEN BEGIN
+                 ERROR(C_KVS_RecordUsedErr,TABLECAPTION,Code);
+               END;
+             END;
+
+    CaptionML=[DEU=Leistungsbereich;
+               ENU=Effort Range];
+    LookupPageID=Page50612;
+    DrillDownPageID=Page50612;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 10  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 12  ;   ;Sequence            ;Integer       ;CaptionML=[DEU=Reihenfolge;
+                                                              ENU=Sequence];
+                                                   MinValue=0 }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Code,Description,Sequence                }
+  }
+  CODE
+  {
+    VAR
+      C_KVS_RecordUsedErr@50000 : TextConst 'DEU=%1 %2 ist in Gebrauch und darf nicht gel”scht werden.;ENU=%1 %2 is used and must not be deleted.';
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw     51,185       created
+    }
+    END.
+  }
+}
+

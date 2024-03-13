@@ -1,0 +1,244 @@
+OBJECT Page 5050265 CRK Ledger Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.09.22;
+    Time=12:00:00;
+    Version List=CRK13.13.03.00,PSA13.00.10;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=RK-Posten;
+               ENU=TE-Ledger Entries];
+    ApplicationArea=#All;
+    SourceTable=Table5050257;
+    PageType=List;
+    UsageCategory=History;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Posten,Allgemein;
+                                ENU=New,Process,Report,Entry,General];
+    OnOpenPage=BEGIN
+                 //Returncode Warranty
+                 //1 no filter
+                 //2 Employee
+                 // 3 Calculate warranty employee
+                 // 4 calculate warranty group
+
+                 FILTERGROUP(2);
+                 CASE TEEmployee.AuthorizationAccAndEntry("Employee No.","Authorization Group Filter") OF
+                    2: SETRANGE("Employee No.","Employee No.");
+                    3: SETRANGE("Authorization Employee",TRUE);
+                    4: SETRANGE("Authorization Group",TRUE);
+                 END;
+                 FILTERGROUP(0);
+                 SETFILTER("Authorization Group Filter","Authorization Group Filter");
+                 CALCFIELDS("Authorization Group");
+                 CALCFIELDS("Authorization Employee");
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CALCFIELDS("Authorization Group");
+                       CALCFIELDS("Authorization Employee");
+                       CALCFIELDS(DetailedEntries);
+                       HasDetailedEntries := DetailedEntries > 0;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1113400002;1 ;ActionGroup;
+                      CaptionML=[DEU=Posten;
+                                 ENU=Entry] }
+      { 34      ;2   ;Action    ;
+                      CaptionML=[DEU=Belegzeilen;
+                                 ENU=Part Account Lines];
+                      ToolTipML=[DEU=Zeigt die gebuchten Belegzeilen zur Belegart an;
+                                 ENU=Shows posted voucher-lines for voucher-type];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Line;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 PartAccountLines@1000 : Record 5050266;
+                               BEGIN
+                                 PartAccountLines.SETCURRENTKEY("Voucher Type");
+                                 PartAccountLines.SETRANGE("Voucher Type","TE-Voucher Type");
+                                 PartAccountLines.SETRANGE("Account No.","Account No.");
+                                 PAGE.RUN(PAGE::"CRK Voucher List",PartAccountLines);
+                               END;
+                                }
+      { 1113400000;2 ;Action    ;
+                      CaptionML=[DEU=Detaillierte Posten;
+                                 ENU=Detailed Entries];
+                      ToolTipML=[DEU=Detail-Posten zum Reisekosten-Posten;
+                                 ENU=Detail-entries related to entry];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=HasDetailedEntries;
+                      Image=ViewDetails;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 Rec.ShowDetailedEntries();
+                               END;
+                                }
+      { 1113400003;2 ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ApplicationArea=#All;
+                      Image=Dimensions;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 Rec.ShowDimensions();
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 23      ;1   ;Action    ;
+                      CaptionML=[DEU=Navigate;
+                                 ENU=Navigate];
+                      ApplicationArea=#All;
+                      Image=Navigate;
+                      PromotedCategory=Category5;
+                      OnAction=VAR
+                                 lNavigate@1113400000 : Page 344;
+                               BEGIN
+                                 lNavigate.SetDoc("Post Date","External Document No.");
+                                 lNavigate.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 24  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Employee No.";
+                ImplicitType=Code20 }
+
+    { 8   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Account No.";
+                ImplicitType=Code20 }
+
+    { 21  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="TE-Voucher Type";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                ImplicitType=Text80 }
+
+    { 26  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Quantity;
+                ImplicitType=Decimal }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Amount (LCY)";
+                ImplicitType=Decimal }
+
+    { 29  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Amount Payment (LCY)";
+                ImplicitType=Decimal }
+
+    { 31  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Charged Amount Job (LCY)";
+                ImplicitType=Decimal }
+
+    { 10  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Period Start Date";
+                ImplicitType=Date }
+
+    { 12  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Period Final Date";
+                ImplicitType=Date }
+
+    { 14  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="External Document No.";
+                ImplicitType=Code35 }
+
+    { 16  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Postdescription;
+                ImplicitType=Text50 }
+
+    { 1113400004;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 1 Code";
+                ImplicitType=Code20 }
+
+    { 1113400005;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 2 Code";
+                ImplicitType=Code20 }
+
+    { 5025850;2;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Projektes an, das mit dem Posten belastet wurde.;
+                           ENU=Specifies the number of the job, which was accounted with the entry.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 5025851;2;Field     ;
+                ToolTipML=[DEU=Gibt das Arbeitspaket des Projektes an, das mit dem Posten belastet wurde.;
+                           ENU=Specifies the work package of the job, which was accounted with the entry.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Work Package Code";
+                ImplicitType=Code20 }
+
+    { 2   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Entry No.";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1113400001;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Dimension Set ID";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+    VAR
+      TEEmployee@1001 : Record 5050250;
+      HasDetailedEntries@1113400001 : Boolean;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      CRK Ledger Entries
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2019-05-31  stw  2237         Fields added: Job No., Work PAckage Code
+    }
+    END.
+  }
+}
+

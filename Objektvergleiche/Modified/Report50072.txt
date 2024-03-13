@@ -1,0 +1,91 @@
+OBJECT Report 50072 Add Resources To Inventory
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  TestType.SETRANGE("Document Test",TRUE);
+                  IF NOT TestType.FINDFIRST THEN
+                    ERROR('Sie mÅssen eine PrÅfungsart als DokumentenprÅfung markieren!');
+                  IF NOT ManualMode THEN
+                    Equipment.SETRANGE(Equipment."Auto Resource Insert",TRUE);
+                END;
+
+    UseRequestPage=No;
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Equipment           ;
+               DataItemTable=Table50012;
+               DataItemTableView=WHERE(Type=CONST(Document));
+               OnAfterGetRecord=BEGIN
+                                  IF NOT ManualMode THEN
+                                    IF NOT  Equipment."Auto Resource Insert" THEN
+                                      CurrReport.SKIP;
+                                END;
+
+               ReqFilterFields=Equipment No. }
+
+    { 50001;1  ;DataItem;Resource            ;
+               DataItemTable=Table156;
+               DataItemTableView=WHERE(Blocked=CONST(No),
+                                       Type=CONST(Person));
+               OnAfterGetRecord=VAR
+                                  irEqEntry@50000 : Record 50013;
+                                BEGIN
+                                  irEqEntry.SETRANGE("Equipment No.",Equipment."Equipment No.");
+                                  irEqEntry.SETRANGE("Test Responsibility",Resource."No.");
+                                  IF NOT irEqEntry.FINDFIRST THEN BEGIN
+                                    irEqEntry.INIT;
+                                    irEqEntry."Equipment No." := Equipment."Equipment No.";
+                                    irEqEntry.VALIDATE("Entry Type",irEqEntry."Entry Type"::test);
+                                    irEqEntry."Internal Test" := TRUE;
+                                    irEqEntry."Entry Date" := TODAY;
+                                    irEqEntry.Date := TODAY;
+                                    irEqEntry.VALIDATE("Test Type", TestType.Code);
+                                    irEqEntry.Open := TRUE;
+                                    irEqEntry.VALIDATE("Test Responsibility", Resource."No.");
+                                    irEqEntry.INSERT(TRUE);
+                                  END;
+                                END;
+
+               ReqFilterFields=No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      TestType@50000 : Record 50014;
+      ManualMode@50001 : Boolean;
+
+    PROCEDURE SetManualMode@50000();
+    BEGIN
+      ManualMode := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

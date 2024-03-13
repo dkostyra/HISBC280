@@ -1,0 +1,226 @@
+OBJECT Page 5056803 Mail Entry List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.12.20;
+    Time=23:54:59;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Mail Posten öbersicht;
+               ENU=Mail Entry List];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    SourceTable=Table5056419;
+    PageType=List;
+    UsageCategory=Administration;
+    CardPageID=MailEntryCard/TM;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1113500000;2;Field  ;
+                Name=Mail No.;
+                CaptionML=[DEU=Mail Nr.;
+                           ENU=Mail No.];
+                ApplicationArea=#All;
+                SourceExpr="Mail No.";
+                ImplicitType=Integer }
+
+    { 1113500001;2;Field  ;
+                Name=Type;
+                CaptionML=[DEU=Art;
+                           ENU=Type];
+                ApplicationArea=#All;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 1113500002;2;Field  ;
+                Name=Sender Employee No.;
+                CaptionML=[DEU=Absender Personal Nr.;
+                           ENU=Sender Employee No.];
+                ApplicationArea=#All;
+                SourceExpr="Sender Employee No.";
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1113500003;2;Field  ;
+                Name=Sender Name;
+                CaptionML=[DEU=Absender Name;
+                           ENU=Sender Name];
+                ApplicationArea=#All;
+                SourceExpr="Sender Name";
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text80 }
+
+    { 1113500004;2;Field  ;
+                Name=Sender Mail;
+                CaptionML=[DEU=Absender Mail;
+                           ENU=Sender Mail];
+                ApplicationArea=#All;
+                SourceExpr="Sender Mail";
+                ImplicitType=Text80 }
+
+    { 1113500005;2;Field  ;
+                Name=Recipient Employee No.;
+                CaptionML=[DEU=EmpfÑnger Personal Nr.;
+                           ENU=Recipient Employee No.];
+                ApplicationArea=#All;
+                SourceExpr="Recipient Employee No.";
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1113500006;2;Field  ;
+                Name=Recipient Name;
+                CaptionML=[DEU=EmpfÑnger Name;
+                           ENU=Recipient Name];
+                ApplicationArea=#All;
+                SourceExpr="Recipient Name";
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text80 }
+
+    { 1113500007;2;Field  ;
+                Name=Recipient Mail;
+                CaptionML=[DEU=EmpfÑnger Mail;
+                           ENU=Recipient Mail];
+                ApplicationArea=#All;
+                SourceExpr="Recipient Mail";
+                ImplicitType=Text80 }
+
+    { 1113500008;2;Field  ;
+                Name=Subject;
+                CaptionML=[DEU=Betreff;
+                           ENU=Subject];
+                ApplicationArea=#All;
+                SourceExpr=Subject;
+                ImplicitType=Text250 }
+
+    { 1113500009;2;Field  ;
+                Name=Reference;
+                CaptionML=[DEU=Referenz;
+                           ENU=Reference];
+                ApplicationArea=#All;
+                SourceExpr=Reference;
+                ImplicitType=Text80 }
+
+    { 1000000002;2;Field  ;
+                Name=Processed;
+                CaptionML=[DEU=Verarbeitet;
+                           ENU=Processed];
+                ApplicationArea=#All;
+                SourceExpr=Processed;
+                ImplicitType=Boolean }
+
+    { 1000000000;2;Field  ;
+                Name=Status;
+                CaptionML=[DEU=Status;
+                           ENU=Status];
+                ApplicationArea=#All;
+                SourceExpr=Status;
+                ImplicitType=Option }
+
+    { 1000000001;2;Field  ;
+                Name=Last Error;
+                CaptionML=[DEU=Letzter Fehler;
+                           ENU=Last Error];
+                ApplicationArea=#All;
+                SourceExpr="Last Error";
+                ImplicitType=Text250 }
+
+    { 1113500011;2;Field  ;
+                Name=Delivery Date;
+                CaptionML=[DEU=Datum Versand;
+                           ENU=Delivery Date];
+                ApplicationArea=#All;
+                SourceExpr="Delivery Date";
+                ImplicitType=Date }
+
+    { 1113500012;2;Field  ;
+                Name=Delivery Time;
+                CaptionML=[DEU=Uhrzeit Versand;
+                           ENU=Delivery Time];
+                ApplicationArea=#All;
+                SourceExpr="Delivery Time";
+                ImplicitType=Time }
+
+    { 1113500013;2;Field  ;
+                Name=Delivery User No;
+                CaptionML=[DEU=Benutzernr. Versand;
+                           ENU=Delivery User No];
+                ApplicationArea=#All;
+                SourceExpr="Delivery User No";
+                ImplicitType=Code50 }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500007 : Codeunit 5056250;
+      GoPermissionType@1000000001 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000000 : Boolean;
+      TgError999@1000000002 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    BEGIN
+    END.
+  }
+}
+

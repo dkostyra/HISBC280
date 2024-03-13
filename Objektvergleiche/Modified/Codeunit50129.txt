@@ -1,0 +1,115 @@
+OBJECT Codeunit 50129 Ext. Sales-Post
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.04.23;
+    Time=14:19:18;
+    Version List=HIS14.02,KVS14.31;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,80,OnRunOnBeforeFinalizePosting)]
+    LOCAL PROCEDURE HIS_OnRunOnBeforeFinalizePosting@60000(VAR SalesHeader@60000 : Record 36;VAR SalesShipmentHeader@60001 : Record 110;VAR SalesInvoiceHeader@60002 : Record 112;VAR SalesCrMemoHeader@60003 : Record 114;VAR ReturnReceiptHeader@60004 : Record 6660;VAR GenJnlPostLine@60005 : Codeunit 12;CommitIsSuppressed@60006 : Boolean);
+    VAR
+      lSalesLine@60010 : Record 37;
+      lSalesInvLine@60009 : Record 113;
+      lSalesCrMemoLine@60008 : Record 115;
+      AdvancePlanVar@60011 : Record 67420;
+    BEGIN
+      // Updates References in AdvancePlan
+      EXIT; // !!!
+      lSalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+      lSalesLine.SETRANGE("Document No.",SalesHeader."No.");
+      lSalesLine.SETFILTER("Entry No. Planning Entry",'<>%1',0);
+      IF NOT lSalesLine.FINDSET THEN
+        EXIT;
+      REPEAT
+        IF AdvancePlanVar.GET(lSalesLine."Entry No. Planning Entry") THEN BEGIN
+          IF lSalesLine."Document Type" = lSalesLine."Document Type"::Invoice THEN BEGIN
+            AdvancePlanVar."Advance Invoice No." := SalesInvoiceHeader."No.";
+            AdvancePlanVar.MODIFY;
+          END;
+          IF lSalesLine."Document Type" = lSalesLine."Document Type"::"Credit Memo" THEN BEGIN
+            AdvancePlanVar."Advance Credit Memo No." := SalesCrMemoHeader."No.";
+            AdvancePlanVar.MODIFY;
+          END;
+        END;
+      UNTIL lSalesLine.NEXT = 0;
+    END;
+
+    [EventSubscriber(Codeunit,80,OnAfterPostSalesDoc)]
+    LOCAL PROCEDURE HIS_OnAfterPostSalesDoc@50000(VAR SalesHeader@50000 : Record 36;VAR GenJnlPostLine@50001 : Codeunit 12;SalesShptHdrNo@50002 : Code[20];RetRcpHdrNo@50003 : Code[20];SalesInvHdrNo@50004 : Code[20];SalesCrMemoHdrNo@50005 : Code[20];CommitIsSuppressed@50006 : Boolean;InvtPickPutaway@50007 : Boolean);
+    VAR
+      lSalesLine@50011 : Record 37;
+      lSalesInvLine@50010 : Record 113;
+      lSalesCrMemoLine@50009 : Record 115;
+      AdvancePlanVar@50008 : Record 67420;
+    BEGIN
+      IF SalesInvHdrNo <> '' THEN BEGIN
+        lSalesInvLine.SETRANGE("Document No.",SalesInvHdrNo);
+        lSalesInvLine.SETFILTER("Entry No. Planning Entry",'<>%1',0);
+        lSalesInvLine.SETFILTER(Quantity,'<>%1',0);
+
+        IF lSalesInvLine.FINDSET THEN BEGIN
+          REPEAT
+            IF AdvancePlanVar.GET(lSalesInvLine."Entry No. Planning Entry") THEN BEGIN
+              AdvancePlanVar."Advance Invoice No." := SalesInvHdrNo;
+              AdvancePlanVar.MODIFY;
+            END;
+
+          UNTIL lSalesLine.NEXT = 0;
+        END;
+      END;
+      IF SalesCrMemoHdrNo <> '' THEN BEGIN
+        lSalesCrMemoLine.SETRANGE("Document No.",SalesCrMemoHdrNo);
+        lSalesCrMemoLine.SETFILTER("Entry No. Planning Entry",'<>%1',0);
+        lSalesCrMemoLine.SETFILTER(Quantity,'<>%1',0);
+        IF lSalesCrMemoLine.FINDSET THEN BEGIN
+          REPEAT
+            IF AdvancePlanVar.GET(lSalesCrMemoLine."Entry No. Planning Entry") THEN BEGIN
+              AdvancePlanVar."Advance Credit Memo No." := SalesCrMemoHdrNo;
+              AdvancePlanVar.MODIFY;
+            END;
+          UNTIL lSalesCrMemoLine.NEXT = 0;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,80,OnBeforePostSalesDoc)]
+    LOCAL PROCEDURE HIS_OnBeforeSalesPost@50001(VAR Sender@50000 : Codeunit 80;VAR SalesHeader@50001 : Record 36;CommitIsSuppressed@50002 : Boolean;PreviewMode@50003 : Boolean;VAR HideProgressWindow@50004 : Boolean);
+    VAR
+      AuditHeader@50005 : Record 50024;
+    BEGIN
+      AuditHeader.SETRANGE("Document Type",AuditHeader."Document Type"::"Sales Invoice");
+      AuditHeader.SETRANGE("Document No.",SalesHeader."No.");
+      AuditHeader.SETRANGE(Mandatory,TRUE);
+      AuditHeader.SETRANGE(Status,AuditHeader.Status::Open);
+      IF AuditHeader.FINDLAST THEN
+        AuditHeader.TESTFIELD(Status,AuditHeader.Status::Released);
+    END;
+
+    [EventSubscriber(Codeunit,81,OnBeforeConfirmSalesPost)]
+    LOCAL PROCEDURE HIS_OnBeforeConfSalesPost@50002(VAR SalesHeader@50000 : Record 36;VAR HideDialog@50001 : Boolean;VAR IsHandled@50002 : Boolean;VAR DefaultOption@50003 : Integer;VAR PostAndSend@50004 : Boolean);
+    VAR
+      HisMgt@50005 : Codeunit 50005;
+    BEGIN
+      // HIS.DAKO++
+      HisMgt.CheckSalesAmtwithPSP(SalesHeader);
+      // HIS.DAKO--
+    END;
+
+    BEGIN
+    {
+      HIS.DAKO  2022-10-27  New EventSubscriber "HIS_OnRunOnBeforeFinalizePosting" On CU80 Sales-Post
+    }
+    END.
+  }
+}
+

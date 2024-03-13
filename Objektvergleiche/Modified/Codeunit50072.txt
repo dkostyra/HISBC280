@@ -1,0 +1,60 @@
+OBJECT Codeunit 50072 Ext. Job Transfer Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.03.23;
+    Time=15:18:10;
+    Version List=KVS14.26;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,1004,OnAfterFoundActivePsplineInCopyFieldsFromJnlLineToLedgEntry)]
+    LOCAL PROCEDURE TransferOutlineAgreementNo@50001(VAR PSAJobPSPLineVar@50000 : Record 5026264;VAR JobLedgerEntryVar@50003 : Record 169);
+    BEGIN
+      // Fill on Posting only, not in Job Journal Line.
+      // This Search will be made regardless of other info;
+      // But so a lot of filling in job journal line does not have to be made, with many more changes
+
+      JobLedgerEntryVar."Outline Agreement No." := PSAJobPSPLineVar."Outline Agreement No.";
+    END;
+
+    [EventSubscriber(Codeunit,1004,OnAfterCopyFieldsFromZDELineToJobJnlLine)]
+    LOCAL PROCEDURE TransferGenProdPostGrpFromWorkPackageToJournalLine@50000(ZDELinePar@50000 : Record 5026243;ZDEHeaderPar@50001 : Record 5026244;VAR JobJournalLineVar@50002 : Record 210);
+    VAR
+      WorkPackage@50003 : Record 5026269;
+    BEGIN
+      // HIS.DAKO++
+
+      // Get Gen. Prod. Posting Group from Work Package.
+      // Try to skip Addition for JobTime Transfer to Tempvision in Case of "Spesen"
+
+      //IF WorkPackage.GET(JobJournalLineVar."Work Package Code") THEN
+      //  IF WorkPackage."Gen. Prod. Posting Group" <> '' THEN
+      //    JobJournalLineVar."Gen. Prod. Posting Group" := WorkPackage."Gen. Prod. Posting Group" ;
+
+      // HIS.DAKO--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-13  stw     39           Add "Outline Agreement No."
+
+
+      HIS.DAKO  2023-03-20   Get Gen. Prod. Posting Group from Work Package
+    }
+    END.
+  }
+}
+

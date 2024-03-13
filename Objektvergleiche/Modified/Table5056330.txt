@@ -1,0 +1,741 @@
+OBJECT Table 5056330 Transfer/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.05.20;
+    Time=23:56:20;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Transfer;
+               ENU=Transfer];
+    Description=GrTransfer;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   NotBlank=Yes;
+                                                   Description=Time Clockings,Absent Times-Workflow,Time Correction-Workflow,Time Processing,amProject,ExternalTP }
+    { 2   ;   ;Processing Type     ;Option        ;CaptionML=[DEU=Verarbeitungsart;
+                                                              ENU=Processing Type];
+                                                   OptionCaptionML=[DEU=Zeitbuchungen,Fehlzeiten-Workflow,Zeitkorrektur-Workflow,Zeitverarbeitung,amProject,ExternalTP,Zeitkorrektur Genehmigung;
+                                                                    ENU=Time Clockings,Absent Times-Workflow,Time Correction-Workflow,Time Processing,amProject,ExternalTP,Time Correction Approve];
+                                                   OptionString=Time Clockings,Absent Times-Workflow,Time Correction-Workflow,Time Processing,amProject,ExternalTP,Time Correction Approve;
+                                                   Description=Time Clockings,Absent Times-Workflow,Time Correction-Workflow,Time Processing,amProject,ExternalTP }
+    { 5   ;   ;Processed           ;Boolean       ;CaptionML=[DEU=Verarbeitet;
+                                                              ENU=Processed];
+                                                   Description=Time Clockings,Absent Times-Workflow,Time Correction-Workflow,Time Processing,amProject,ExternalTP }
+    { 6   ;   ;Date of Last Change ;Date          ;CaptionML=[DEU=Datum letzte énderung;
+                                                              ENU=Date of Last Change];
+                                                   Description=Time Clockings,Absent Times-Workflow,Time Correction-Workflow,Time Processing,amProject,ExternalTP;
+                                                   Editable=No }
+    { 7   ;   ;Time of Last Change ;Time          ;CaptionML=[DEU=Uhrzeit letzte énderung;
+                                                              ENU=Time of Last Change];
+                                                   Description=Time Clockings,Absent Times-Workflow,Time Correction-Workflow,Time Processing,amProject,ExternalTP;
+                                                   Editable=No }
+    { 8   ;   ;User No. of Last Change;Code50     ;TableRelation="User Line Vol.1/T"."User No.";
+                                                   CaptionML=[DEU=Benutzernr. letzte énderung;
+                                                              ENU=User No. of Last Change];
+                                                   Description=Time Clockings,Absent Times-Workflow,Time Correction-Workflow,Time Processing,amProject,ExternalTP;
+                                                   Editable=No }
+    { 10  ;   ;Employee No.        ;Code20        ;CaptionML=[DEU=Personalnr.;
+                                                              ENU=Employee No.];
+                                                   Description=Time Clockings,Absent Times-Workflow,Time Correction-Workflow,Time Processing,amProject,ExternalTP }
+    { 20  ;   ;Current Date        ;Date          ;CaptionML=[DEU=Tagesdatum;
+                                                              ENU=Current Date];
+                                                   Description=Time Clockings,Time Processing,amProject,ExternalTP }
+    { 21  ;   ;Record Type         ;Option        ;CaptionML=[DEU=Satzart;
+                                                              ENU=Record Type];
+                                                   OptionCaptionML=[DEU=" ,Kommen,Gehen,Dienstgang,Kostenstelle,Pause,Zugang,Abfrage,Info,Auftragsbeginn Seriell,Auftragsbeginn Parallel,Auftragsende Parallel,Auftragsbeginn Sammel,Auftragsende Sammel,Auftrag begonnen,Auftrag beendet,Menge,Ausschuss,Ausschuss Code,Seriennummer,Chargennummer,Anwesenheit";
+                                                                    ENU=" ,Coming,Leaving,Errand,Department,Break,Access,Inquiry,Info,Order Begin Serial,Order Begin Parallel,Order End Parallel,Order Begin Collect,Order End Collect,Order startet,Order finished,Quantity,Scrap,Scrap Code,Serial No.,Lot No.,Presence Time"];
+                                                   OptionString=[ ,Coming,Leaving,Errand,Department,Break,Access,Inquiry,Info,Order Begin Serial,Order Begin Parallel,Order End Parallel,Order Begin Collect,Order End Collect,Order startet,Order finished,Quantity,Scrap,Scrap Code,Serial No.,Lot No.,Presence Time];
+                                                   Description=Time Clockings,ExternalTP }
+    { 25  ;   ;From Clocking       ;Time          ;CaptionML=[DEU=Von Buchung;
+                                                              ENU=From Clocking];
+                                                   Description=Time Clockings }
+    { 26  ;   ;From Reference      ;Code1         ;CaptionML=[DEU=Von Bezug;
+                                                              ENU=From Reference];
+                                                   CharAllowed=VVFFvvff;
+                                                   Description=Time Clockings }
+    { 27  ;   ;To Clocking         ;Time          ;CaptionML=[DEU=Bis Buchung;
+                                                              ENU=To Clocking];
+                                                   Description=Time Clockings }
+    { 28  ;   ;To Reference        ;Code1         ;CaptionML=[DEU=Bis Bezug;
+                                                              ENU=To Reference];
+                                                   CharAllowed=VVFFvvff;
+                                                   Description=Time Clockings }
+    { 29  ;   ;Terminal Key        ;Text80        ;CaptionML=[DEU=Terminaltaste;
+                                                              ENU=Terminal Key];
+                                                   Description=Time Clockings,ExternalTP }
+    { 30  ;   ;Entry               ;Code10        ;CaptionML=[DEU=Eingabe;
+                                                              ENU=Entry];
+                                                   Description=Time Clockings }
+    { 31  ;   ;Department          ;Code10        ;CaptionML=[DEU=Kostenstelle;
+                                                              ENU=Department];
+                                                   Description=Time Clockings }
+    { 35  ;   ;Order               ;Code20        ;CaptionML=[DEU=Auftrag;
+                                                              ENU=Order];
+                                                   Description=Time Clockings }
+    { 36  ;   ;Task                ;Code20        ;CaptionML=[DEU=Arbeitsgang;
+                                                              ENU=Task];
+                                                   Description=Time Clockings }
+    { 37  ;   ;Dimension 1         ;Code20        ;CaptionML=[DEU=Dimension 1;
+                                                              ENU=Dimension 1];
+                                                   Description=Time Clockings }
+    { 38  ;   ;Dimension 2         ;Code20        ;CaptionML=[DEU=Dimension 2;
+                                                              ENU=Dimension 2];
+                                                   Description=Time Clockings }
+    { 39  ;   ;Dimension 3         ;Code20        ;CaptionML=[DEU=Dimension 3;
+                                                              ENU=Dimension 3];
+                                                   Description=Time Clockings }
+    { 40  ;   ;Dimension 4         ;Code20        ;CaptionML=[DEU=Dimension 4;
+                                                              ENU=Dimension 4];
+                                                   Description=Time Clockings }
+    { 50  ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   Description=Time Clockings }
+    { 51  ;   ;Scrap               ;Decimal       ;CaptionML=[DEU=Ausschuss;
+                                                              ENU=Scrap];
+                                                   Description=Time Clockings }
+    { 52  ;   ;Scrap Code          ;Code20        ;CaptionML=[DEU=Ausschuss Code;
+                                                              ENU=Scrap Code];
+                                                   Description=Time Clockings }
+    { 53  ;   ;Finished            ;Boolean       ;CaptionML=[DEU=Beendet;
+                                                              ENU=Finished];
+                                                   Description=Time Clockings }
+    { 54  ;   ;Serial No.          ;Code20        ;CaptionML=[DEU=Seriennr.;
+                                                              ENU=Serial No.];
+                                                   Description=Time Clockings }
+    { 55  ;   ;Lot No.             ;Code20        ;CaptionML=[DEU=Chargennr.;
+                                                              ENU=Lot No.];
+                                                   Description=Time Clockings }
+    { 70  ;   ;From Date           ;Date          ;CaptionML=[DEU=Von Datum;
+                                                              ENU=From Date];
+                                                   Description=Time Clockings,Absent Times-Workflow }
+    { 71  ;   ;To Date             ;Date          ;CaptionML=[DEU=Bis Datum;
+                                                              ENU=To Date];
+                                                   Description=Time Clockings,Absent Times-Workflow }
+    { 72  ;   ;TA No. Absent Day 1 ;Code10        ;CaptionML=[DEU=Zeitkontennr. Fehltag 1;
+                                                              ENU=TA No. Absent Day 1];
+                                                   Description=Time Clockings }
+    { 73  ;   ;TA No. Absent Day 2 ;Code10        ;CaptionML=[DEU=Zeitkontennr. Fehltag 2;
+                                                              ENU=TA No. Absent Day 2];
+                                                   Description=Time Clockings }
+    { 74  ;   ;Function Selection  ;Option        ;CaptionML=[DEU=Auswahl Funktion;
+                                                              ENU=Function Selection];
+                                                   OptionCaptionML=[DEU=EinfÅgen,Lîschen;
+                                                                    ENU=Insert,Delete];
+                                                   OptionString=Insert,Delete;
+                                                   Description=Time Clockings }
+    { 80  ;   ;M/TA No. Absent Day 1;Code10       ;CaptionML=[DEU=A/Zeitkontennr. Fehltag 1;
+                                                              ENU=M/TA No. Absent Day 1];
+                                                   Description=Absent Times-Workflow make }
+    { 81  ;   ;M/TA No. Absent Day 2;Code10       ;CaptionML=[DEU=A/Zeitkontennr. Fehltag 2;
+                                                              ENU=M/TA No. Absent Day 2];
+                                                   Description=Absent Times-Workflow make }
+    { 82  ;   ;M/Stand-In 1        ;Code20        ;CaptionML=[DEU=A/Vertreter 1;
+                                                              ENU=M/Stand-In 1];
+                                                   Description=Absent Times-Workflow make }
+    { 83  ;   ;M/Stand-In No. 1 mandatory;Boolean ;CaptionML=[DEU=A/Vertreternr. 1 Muss;
+                                                              ENU=M/Stand-In No. 1 mandatory];
+                                                   Description=Absent Times-Workflow make }
+    { 84  ;   ;M/Stand-In No. 1 optional;Boolean  ;CaptionML=[DEU=A/Vertreternr. 1 Kann;
+                                                              ENU=M/Stand-In No. 1 optional];
+                                                   Description=Absent Times-Workflow make }
+    { 85  ;   ;M/Superior 1        ;Code20        ;CaptionML=[DEU=A/Vorgesetzter 1;
+                                                              ENU=M/Superior 1];
+                                                   Description=Absent Times-Workflow make }
+    { 86  ;   ;M/Superior No. 1 mandatory;Boolean ;CaptionML=[DEU=A/Vorgesetztennr. 1 Muss;
+                                                              ENU=M/Superior No. 1 mandatory];
+                                                   Description=Absent Times-Workflow make }
+    { 87  ;   ;M/Superior No. 1 optional;Boolean  ;CaptionML=[DEU=A/Vorgesetztennr. 1 Kann;
+                                                              ENU=M/Superior No. 1 optional];
+                                                   Description=Absent Times-Workflow make }
+    { 88  ;   ;M/Stand-In 2        ;Code20        ;CaptionML=[DEU=A/Vertreter 2;
+                                                              ENU=M/Stand-In 2];
+                                                   Description=Absent Times-Workflow make }
+    { 89  ;   ;M/Stand-In No. 2 mandatory;Boolean ;CaptionML=[DEU=A/Vertreternr. 2 Muss;
+                                                              ENU=M/Stand-In No. 2 mandatory];
+                                                   Description=Absent Times-Workflow make }
+    { 90  ;   ;M/Stand-In No. 2 optional;Boolean  ;CaptionML=[DEU=A/Vertreternr. 2 Kann;
+                                                              ENU=M/Stand-In No. 2 optional];
+                                                   Description=Absent Times-Workflow make }
+    { 91  ;   ;M/Superior 2        ;Code20        ;CaptionML=[DEU=A/Vorgesetzter 2;
+                                                              ENU=M/Superior 2];
+                                                   Description=Absent Times-Workflow make }
+    { 92  ;   ;M/Superior No. 2 mandatory;Boolean ;CaptionML=[DEU=A/Vorgesetztennr. 2 Muss;
+                                                              ENU=M/Superior No. 2 mandatory];
+                                                   Description=Absent Times-Workflow make }
+    { 93  ;   ;M/Superior No. 2 optional;Boolean  ;CaptionML=[DEU=A/Vorgesetztennr. 2 Kann;
+                                                              ENU=M/Superior No. 2 optional];
+                                                   Description=Absent Times-Workflow make }
+    { 94  ;   ;M/Stand-In 3        ;Code20        ;CaptionML=[DEU=A/Vertreter 3;
+                                                              ENU=M/Stand-In 3];
+                                                   Description=Absent Times-Workflow make }
+    { 95  ;   ;M/Stand-In No. 3 mandatory;Boolean ;CaptionML=[DEU=A/Vertreternr. 3 Muss;
+                                                              ENU=M/Stand-In No. 3 mandatory];
+                                                   Description=Absent Times-Workflow make }
+    { 96  ;   ;M/Stand-In No. 3 optional;Boolean  ;CaptionML=[DEU=A/Vertreternr. 3 Kann;
+                                                              ENU=M/Stand-In No. 3 optional];
+                                                   Description=Absent Times-Workflow make }
+    { 97  ;   ;M/Superior 3        ;Code20        ;CaptionML=[DEU=A/Vorgesetzter 3;
+                                                              ENU=M/Superior 3];
+                                                   Description=Absent Times-Workflow make }
+    { 98  ;   ;M/Superior No. 3 mandatory;Boolean ;CaptionML=[DEU=A/Vorgesetztennr. 3 Muss;
+                                                              ENU=M/Superior No. 3 mandatory];
+                                                   Description=Absent Times-Workflow make }
+    { 99  ;   ;M/Superior No. 3 optional;Boolean  ;CaptionML=[DEU=A/Vorgesetztennr. 3 Kann;
+                                                              ENU=M/Superior No. 3 optional];
+                                                   Description=Absent Times-Workflow make }
+    { 100 ;   ;M/Stand-In 4        ;Code20        ;CaptionML=[DEU=A/Vertreter 4;
+                                                              ENU=M/Stand-In 4];
+                                                   Description=Absent Times-Workflow make }
+    { 101 ;   ;M/Stand-In No. 4 mandatory;Boolean ;CaptionML=[DEU=A/Vertreternr. 4 Muss;
+                                                              ENU=M/Stand-In No. 4 mandatory];
+                                                   Description=Absent Times-Workflow make }
+    { 102 ;   ;M/Stand-In No. 4 optional;Boolean  ;CaptionML=[DEU=A/Vertreternr. 4 Kann;
+                                                              ENU=M/Stand-In No. 4 optional];
+                                                   Description=Absent Times-Workflow make }
+    { 103 ;   ;M/Superior 4        ;Code20        ;CaptionML=[DEU=A/Vorgesetzter 4;
+                                                              ENU=M/Superior 4];
+                                                   Description=Absent Times-Workflow make }
+    { 104 ;   ;M/Superior No. 4 mandatory;Boolean ;CaptionML=[DEU=A/Vorgesetztennr. 4 Muss;
+                                                              ENU=M/Superior No. 4 mandatory];
+                                                   Description=Absent Times-Workflow make }
+    { 105 ;   ;M/Superior No. 4 optional;Boolean  ;CaptionML=[DEU=A/Vorgesetztennr. 4 Kann;
+                                                              ENU=M/Superior No. 4 optional];
+                                                   Description=Absent Times-Workflow make }
+    { 106 ;   ;M/Stand-In 5        ;Code20        ;CaptionML=[DEU=A/Vertreter 5;
+                                                              ENU=M/Stand-In 5];
+                                                   Description=Absent Times-Workflow make }
+    { 107 ;   ;M/Stand-In No. 5 mandatory;Boolean ;CaptionML=[DEU=A/Vertreternr. 5 Muss;
+                                                              ENU=M/Stand-In No. 5 mandatory];
+                                                   Description=Absent Times-Workflow make }
+    { 108 ;   ;M/Stand-In No. 5 optional;Boolean  ;CaptionML=[DEU=A/Vertreternr. 5 Kann;
+                                                              ENU=M/Stand-In No. 5 optional];
+                                                   Description=Absent Times-Workflow make }
+    { 109 ;   ;M/Superior 5        ;Code20        ;CaptionML=[DEU=A/Vorgesetzter 5;
+                                                              ENU=M/Superior 5];
+                                                   Description=Absent Times-Workflow make }
+    { 110 ;   ;M/Superior No. 5 mandatory;Boolean ;CaptionML=[DEU=A/Vorgesetztennr. 5 Muss;
+                                                              ENU=M/Superior No. 5 mandatory];
+                                                   Description=Absent Times-Workflow make }
+    { 111 ;   ;M/Superior No. 5 optional;Boolean  ;CaptionML=[DEU=A/Vorgesetztennr. 5 Kann;
+                                                              ENU=M/Superior No. 5 optional];
+                                                   Description=Absent Times-Workflow make }
+    { 112 ;   ;M/Stand-In 6        ;Code20        ;CaptionML=[DEU=A/Vertreter 6;
+                                                              ENU=M/Stand-In 6];
+                                                   Description=Absent Times-Workflow make }
+    { 113 ;   ;M/Stand-In No. 6 mandatory;Boolean ;CaptionML=[DEU=A/Vertreternr. 6 Muss;
+                                                              ENU=M/Stand-In No. 6 mandatory];
+                                                   Description=Absent Times-Workflow make }
+    { 114 ;   ;M/Stand-In No. 6 optional;Boolean  ;CaptionML=[DEU=A/Vertreternr. 6 Kann;
+                                                              ENU=M/Stand-In No. 6 optional];
+                                                   Description=Absent Times-Workflow make }
+    { 115 ;   ;M/Superior 6        ;Code20        ;CaptionML=[DEU=A/Vorgesetzter 6;
+                                                              ENU=M/Superior 6];
+                                                   Description=Absent Times-Workflow make }
+    { 116 ;   ;M/Superior No. 6 mandatory;Boolean ;CaptionML=[DEU=A/Vorgesetztennr. 6 Muss;
+                                                              ENU=M/Superior No. 6 mandatory];
+                                                   Description=Absent Times-Workflow make }
+    { 117 ;   ;M/Superior No. 6 optional;Boolean  ;CaptionML=[DEU=A/Vorgesetztennr. 6 Kann;
+                                                              ENU=M/Superior No. 6 optional];
+                                                   Description=Absent Times-Workflow make }
+    { 118 ;   ;M/Cancel            ;Boolean       ;CaptionML=[DEU=A/Storno;
+                                                              ENU=M/Cancel];
+                                                   Description=Absent Times-Workflow make }
+    { 119 ;   ;M/Comment           ;Text80        ;CaptionML=[DEU=A/Kommentar;
+                                                              ENU=M/Comment];
+                                                   Description=Absent Times-Workflow make }
+    { 120 ;   ;M/Process No.       ;Integer       ;CaptionML=[DEU=A/Vorgangsnr.;
+                                                              ENU=M/Process No.];
+                                                   Description=Absent Times-Workflow make }
+    { 150 ;   ;A/TA No. Absent Day 1;Code10       ;CaptionML=[DEU=G/Zeitkontennr. Fehltag 1;
+                                                              ENU=A/TA No. Absent Day 1];
+                                                   Description=Absent Times-Workflow approve }
+    { 151 ;   ;A/TA No. Absent Day 2;Code10       ;CaptionML=[DEU=G/Zeitkontennr. Fehltag 2;
+                                                              ENU=A/TA No. Absent Day 2];
+                                                   Description=Absent Times-Workflow approve }
+    { 152 ;   ;A/Stand-In 1        ;Code20        ;CaptionML=[DEU=G/Vertreter 1;
+                                                              ENU=A/Stand-In 1];
+                                                   Description=Absent Times-Workflow approve }
+    { 153 ;   ;A/Stand-In Confirmation y 1;Boolean;CaptionML=[DEU=G/VertreterbestÑtigung j 1;
+                                                              ENU=A/Stand-In Confirmation y 1];
+                                                   Description=Absent Times-Workflow approve }
+    { 154 ;   ;A/Stand-In Confirmation n 1;Boolean;CaptionML=[DEU=G/VertreterbestÑtigung n 1;
+                                                              ENU=A/Stand-In Confirmation n 1];
+                                                   Description=Absent Times-Workflow approve }
+    { 155 ;   ;A/Comment on Stand-In 1;Text80     ;CaptionML=[DEU=G/Vertreterkommentar 1;
+                                                              ENU=A/Comment on Stand-In 1];
+                                                   Description=Absent Times-Workflow approve }
+    { 156 ;   ;A/Stand-In Date 1   ;Date          ;CaptionML=[DEU=G/Vertreterdatum 1;
+                                                              ENU=A/Stand-In Date 1];
+                                                   Description=Absent Times-Workflow approve;
+                                                   Editable=No }
+    { 157 ;   ;A/Superior 1        ;Code20        ;CaptionML=[DEU=G/Vorgesetzter 1;
+                                                              ENU=A/Superior 1];
+                                                   Description=Absent Times-Workflow approve }
+    { 158 ;   ;A/Superior Confirmation y 1;Boolean;CaptionML=[DEU=G/VorgesetztenbestÑtigung j 1;
+                                                              ENU=A/Superior Confirmation y 1];
+                                                   Description=Absent Times-Workflow approve }
+    { 159 ;   ;A/Superior Confirmation n 1;Boolean;CaptionML=[DEU=G/VorgesetztenbestÑtigung n 1;
+                                                              ENU=A/Superior Confirmation n 1];
+                                                   Description=Absent Times-Workflow approve }
+    { 160 ;   ;A/Comment on Superior 1;Text80     ;CaptionML=[DEU=G/Vorgesetztenkommentar 1;
+                                                              ENU=A/Comment on Superior 1];
+                                                   Description=Absent Times-Workflow approve }
+    { 161 ;   ;A/Superior Date 1   ;Date          ;CaptionML=[DEU=G/Vorgesetztendatum 1;
+                                                              ENU=A/Superior Date 1];
+                                                   Description=Absent Times-Workflow approve;
+                                                   Editable=No }
+    { 162 ;   ;A/Stand-In 2        ;Code20        ;CaptionML=[DEU=G/Vertreter 2;
+                                                              ENU=A/Stand-In 2];
+                                                   Description=Absent Times-Workflow approve }
+    { 163 ;   ;A/Stand-In Confirmation y 2;Boolean;CaptionML=[DEU=G/VertreterbestÑtigung j 2;
+                                                              ENU=A/Stand-In Confirmation y 2];
+                                                   Description=Absent Times-Workflow approve }
+    { 164 ;   ;A/Stand-In Confirmation n 2;Boolean;CaptionML=[DEU=G/VertreterbestÑtigung n 2;
+                                                              ENU=A/Stand-In Confirmation n 2];
+                                                   Description=Absent Times-Workflow approve }
+    { 165 ;   ;A/Comment on Stand-In 2;Text80     ;CaptionML=[DEU=G/Vertreterkommentar 2;
+                                                              ENU=A/Comment on Stand-In 2];
+                                                   Description=Absent Times-Workflow approve }
+    { 166 ;   ;A/Stand-In Date 2   ;Date          ;CaptionML=[DEU=G/Vertreterdatum 2;
+                                                              ENU=A/Stand-In Date 2];
+                                                   Description=Absent Times-Workflow approve;
+                                                   Editable=No }
+    { 167 ;   ;A/Superior 2        ;Code20        ;CaptionML=[DEU=G/Vorgesetzter 2;
+                                                              ENU=A/Superior 2];
+                                                   Description=Absent Times-Workflow approve }
+    { 168 ;   ;A/Superior Confirmation y 2;Boolean;CaptionML=[DEU=G/VorgesetztenbestÑtigung j 2;
+                                                              ENU=A/Superior Confirmation y 2];
+                                                   Description=Absent Times-Workflow approve }
+    { 169 ;   ;A/Superior Confirmation n 2;Boolean;CaptionML=[DEU=G/VorgesetztenbestÑtigung n 2;
+                                                              ENU=A/Superior Confirmation n 2];
+                                                   Description=Absent Times-Workflow approve }
+    { 170 ;   ;A/Comment on Superior 2;Text80     ;CaptionML=[DEU=G/Vorgesetztenkommentar 2;
+                                                              ENU=A/Comment on Superior 2];
+                                                   Description=Absent Times-Workflow approve }
+    { 171 ;   ;A/Superior Date 2   ;Date          ;CaptionML=[DEU=G/Vorgesetztendatum 2;
+                                                              ENU=A/Superior Date 2];
+                                                   Description=Absent Times-Workflow approve;
+                                                   Editable=No }
+    { 172 ;   ;A/Stand-In 3        ;Code20        ;CaptionML=[DEU=G/Vertreter 3;
+                                                              ENU=A/Stand-In 3];
+                                                   Description=Absent Times-Workflow approve }
+    { 173 ;   ;A/Stand-In Confirmation y 3;Boolean;CaptionML=[DEU=G/VertreterbestÑtigung j 3;
+                                                              ENU=A/Stand-In Confirmation y 3];
+                                                   Description=Absent Times-Workflow approve }
+    { 174 ;   ;A/Stand-In Confirmation n 3;Boolean;CaptionML=[DEU=G/VertreterbestÑtigung n 3;
+                                                              ENU=A/Stand-In Confirmation n 3];
+                                                   Description=Absent Times-Workflow approve }
+    { 175 ;   ;A/Comment on Stand-In 3;Text80     ;CaptionML=[DEU=G/Vertreterkommentar 3;
+                                                              ENU=A/Comment on Stand-In 3];
+                                                   Description=Absent Times-Workflow approve }
+    { 176 ;   ;A/Stand-In Date 3   ;Date          ;CaptionML=[DEU=G/Vertreterdatum 3;
+                                                              ENU=A/Stand-In Date 3];
+                                                   Description=Absent Times-Workflow approve;
+                                                   Editable=No }
+    { 177 ;   ;A/Superior 3        ;Code20        ;CaptionML=[DEU=G/Vorgesetzter 3;
+                                                              ENU=A/Superior 3];
+                                                   Description=Absent Times-Workflow approve }
+    { 178 ;   ;A/Superior Confirmation y 3;Boolean;CaptionML=[DEU=G/VorgesetztenbestÑtigung j 3;
+                                                              ENU=A/Superior Confirmation y 3];
+                                                   Description=Absent Times-Workflow approve }
+    { 179 ;   ;A/Superior Confirmation n 3;Boolean;CaptionML=[DEU=G/VorgesetztenbestÑtigung n 3;
+                                                              ENU=A/Superior Confirmation n 3];
+                                                   Description=Absent Times-Workflow approve }
+    { 180 ;   ;A/Comment on Superior 3;Text80     ;CaptionML=[DEU=G/Vorgesetztenkommentar 3;
+                                                              ENU=A/Comment on Superior 3];
+                                                   Description=Absent Times-Workflow approve }
+    { 181 ;   ;A/Superior Date 3   ;Date          ;CaptionML=[DEU=G/Vorgesetztendatum 3;
+                                                              ENU=A/Superior Date 3];
+                                                   Description=Absent Times-Workflow approve;
+                                                   Editable=No }
+    { 182 ;   ;A/Stand-In 4        ;Code20        ;CaptionML=[DEU=G/Vertreter 4;
+                                                              ENU=A/Stand-In 4];
+                                                   Description=Absent Times-Workflow approve }
+    { 183 ;   ;A/Stand-In Confirmation y 4;Boolean;CaptionML=[DEU=G/VertreterbestÑtigung j 4;
+                                                              ENU=A/Stand-In Confirmation y 4];
+                                                   Description=Absent Times-Workflow approve }
+    { 184 ;   ;A/Stand-In Confirmation n 4;Boolean;CaptionML=[DEU=G/VertreterbestÑtigung n 4;
+                                                              ENU=A/Stand-In Confirmation n 4];
+                                                   Description=Absent Times-Workflow approve }
+    { 185 ;   ;A/Comment on Stand-In 4;Text80     ;CaptionML=[DEU=G/Vertreterkommentar 4;
+                                                              ENU=A/Comment on Stand-In 4];
+                                                   Description=Absent Times-Workflow approve }
+    { 186 ;   ;A/Stand-In Date 4   ;Date          ;CaptionML=[DEU=G/Vertreterdatum 4;
+                                                              ENU=A/Stand-In Date 4];
+                                                   Description=Absent Times-Workflow approve;
+                                                   Editable=No }
+    { 187 ;   ;A/Superior 4        ;Code20        ;CaptionML=[DEU=G/Vorgesetzter 4;
+                                                              ENU=A/Superior 4];
+                                                   Description=Absent Times-Workflow approve }
+    { 188 ;   ;A/Superior Confirmation y 4;Boolean;CaptionML=[DEU=G/VorgesetztenbestÑtigung j 4;
+                                                              ENU=A/Superior Confirmation y 4];
+                                                   Description=Absent Times-Workflow approve }
+    { 189 ;   ;A/Superior Confirmation n 4;Boolean;CaptionML=[DEU=G/VorgesetztenbestÑtigung n 4;
+                                                              ENU=A/Superior Confirmation n 4];
+                                                   Description=Absent Times-Workflow approve }
+    { 190 ;   ;A/Comment on Superior 4;Text80     ;CaptionML=[DEU=G/Vorgesetztenkommentar 4;
+                                                              ENU=A/Comment on Superior 4];
+                                                   Description=Absent Times-Workflow approve }
+    { 191 ;   ;A/Superior Date 4   ;Date          ;CaptionML=[DEU=G/Vorgesetztendatum 4;
+                                                              ENU=A/Superior Date 4];
+                                                   Description=Absent Times-Workflow approve;
+                                                   Editable=No }
+    { 192 ;   ;A/Stand-In 5        ;Code20        ;CaptionML=[DEU=G/Vertreter 5;
+                                                              ENU=A/Stand-In 5];
+                                                   Description=Absent Times-Workflow approve }
+    { 193 ;   ;A/Stand-In Confirmation y 5;Boolean;CaptionML=[DEU=G/VertreterbestÑtigung j 5;
+                                                              ENU=A/Stand-In Confirmation y 5];
+                                                   Description=Absent Times-Workflow approve }
+    { 194 ;   ;A/Stand-In Confirmation n 5;Boolean;CaptionML=[DEU=G/VertreterbestÑtigung n 5;
+                                                              ENU=A/Stand-In Confirmation n 5];
+                                                   Description=Absent Times-Workflow approve }
+    { 195 ;   ;A/Comment on Stand-In 5;Text80     ;CaptionML=[DEU=G/Vertreterkommentar 5;
+                                                              ENU=A/Comment on Stand-In 5];
+                                                   Description=Absent Times-Workflow approve }
+    { 196 ;   ;A/Stand-In Date 5   ;Date          ;CaptionML=[DEU=G/Vertreterdatum 5;
+                                                              ENU=A/Stand-In Date 5];
+                                                   Description=Absent Times-Workflow approve;
+                                                   Editable=No }
+    { 197 ;   ;A/Superior 5        ;Code20        ;CaptionML=[DEU=G/Vorgesetzter 5;
+                                                              ENU=A/Superior 5];
+                                                   Description=Absent Times-Workflow approve }
+    { 198 ;   ;A/Superior Confirmation y 5;Boolean;CaptionML=[DEU=G/VorgesetztenbestÑtigung j 5;
+                                                              ENU=A/Superior Confirmation y 5];
+                                                   Description=Absent Times-Workflow approve }
+    { 199 ;   ;A/Superior Confirmation n 5;Boolean;CaptionML=[DEU=G/VorgesetztenbestÑtigung n 5;
+                                                              ENU=A/Superior Confirmation n 5];
+                                                   Description=Absent Times-Workflow approve }
+    { 200 ;   ;A/Comment on Superior 5;Text80     ;CaptionML=[DEU=G/Vorgesetztenkommentar 5;
+                                                              ENU=A/Comment on Superior 5];
+                                                   Description=Absent Times-Workflow approve }
+    { 201 ;   ;A/Superior Date 5   ;Date          ;CaptionML=[DEU=G/Vorgesetztendatum 5;
+                                                              ENU=A/Superior Date 5];
+                                                   Description=Absent Times-Workflow approve;
+                                                   Editable=No }
+    { 202 ;   ;A/Stand-In 6        ;Code20        ;CaptionML=[DEU=G/Vertreter 6;
+                                                              ENU=A/Stand-In 6];
+                                                   Description=Absent Times-Workflow approve }
+    { 203 ;   ;A/Stand-In Confirmation y 6;Boolean;CaptionML=[DEU=G/VertreterbestÑtigung j 6;
+                                                              ENU=A/Stand-In Confirmation y 6];
+                                                   Description=Absent Times-Workflow approve }
+    { 204 ;   ;A/Stand-In Confirmation n 6;Boolean;CaptionML=[DEU=G/VertreterbestÑtigung n 6;
+                                                              ENU=A/Stand-In Confirmation n 6];
+                                                   Description=Absent Times-Workflow approve }
+    { 205 ;   ;A/Comment on Stand-In 6;Text80     ;CaptionML=[DEU=G/Vertreterkommentar 6;
+                                                              ENU=A/Comment on Stand-In 6];
+                                                   Description=Absent Times-Workflow approve }
+    { 206 ;   ;A/Stand-In Date 6   ;Date          ;CaptionML=[DEU=G/Vertreterdatum 6;
+                                                              ENU=A/Stand-In Date 6];
+                                                   Description=Absent Times-Workflow approve;
+                                                   Editable=No }
+    { 207 ;   ;A/Superior 6        ;Code20        ;CaptionML=[DEU=G/Vorgesetzter 6;
+                                                              ENU=A/Superior 6];
+                                                   Description=Absent Times-Workflow approve }
+    { 208 ;   ;A/Superior Confirmation y 6;Boolean;CaptionML=[DEU=G/VorgesetztenbestÑtigung j 6;
+                                                              ENU=A/Superior Confirmation y 6];
+                                                   Description=Absent Times-Workflow approve }
+    { 209 ;   ;A/Superior Confirmation n 6;Boolean;CaptionML=[DEU=G/VorgesetztenbestÑtigung n 6;
+                                                              ENU=A/Superior Confirmation n 6];
+                                                   Description=Absent Times-Workflow approve }
+    { 210 ;   ;A/Comment on Superior 6;Text80     ;CaptionML=[DEU=G/Vorgesetztenkommentar 6;
+                                                              ENU=A/Comment on Superior 6];
+                                                   Description=Absent Times-Workflow approve }
+    { 211 ;   ;A/Superior Date 6   ;Date          ;CaptionML=[DEU=G/Vorgesetztendatum 6;
+                                                              ENU=A/Superior Date 6];
+                                                   Description=Absent Times-Workflow approve;
+                                                   Editable=No }
+    { 212 ;   ;A/Process No.       ;Integer       ;CaptionML=[DEU=G/Vorgangsnr.;
+                                                              ENU=A/Process No.];
+                                                   Description=Absent Times-Workflow approve }
+    { 300 ;   ;TP/Coming Clocking  ;Time          ;CaptionML=[DEU=ZV/Kommen Buchung;
+                                                              ENU=TP/Coming Clocking];
+                                                   Description=Time Processing / Prod. Begin,amProject,ExternalTP }
+    { 301 ;   ;TP/Coming Reference ;Code1         ;CaptionML=[DEU=ZV/Kommen Bezug;
+                                                              ENU=TP/Coming Reference];
+                                                   CharAllowed=VVFFvvff;
+                                                   Description=Time Processing / Prod. Begin,amProject,ExternalTP }
+    { 302 ;   ;TP/Leaving Clocking ;Time          ;CaptionML=[DEU=ZV/Gehen Buchung;
+                                                              ENU=TP/Leaving Clocking];
+                                                   Description=Time Processing / Prod. End,amProject,ExternalTP }
+    { 303 ;   ;TP/Leaving Reference;Code1         ;CaptionML=[DEU=ZV/Gehen Bezug;
+                                                              ENU=TP/Leaving Reference];
+                                                   CharAllowed=VVFFvvff;
+                                                   Description=Time Processing / Prod. End,amProject,ExternalTP }
+    { 310 ;   ;TP/Break Begin Clocking 1;Time     ;CaptionML=[DEU=ZV/Pause Beginn Buchung 1;
+                                                              ENU=TP/Break Begin Clocking 1];
+                                                   Description=Time Processing / Break 1 Begin,ExternalTP }
+    { 311 ;   ;TP/Break Begin Reference 1;Code1   ;CaptionML=[DEU=ZV/Pause Beginn Bezug 1;
+                                                              ENU=TP/Break Begin Reference 1];
+                                                   CharAllowed=VVFFvvff;
+                                                   Description=Time Processing / Break 1 Begin,ExternalTP }
+    { 312 ;   ;TP/Break End Clocking 1;Time       ;CaptionML=[DEU=ZV/Pause Ende Buchung 1;
+                                                              ENU=TP/Break End Clocking 1];
+                                                   Description=Time Processing / Break 1 End,ExternalTP }
+    { 313 ;   ;TP/Break End Reference 1;Code1     ;CaptionML=[DEU=ZV/Pause Ende Bezug 1;
+                                                              ENU=TP/Break End Reference 1];
+                                                   CharAllowed=VVFFvvff;
+                                                   Description=Time Processing / Break 1 End,ExternalTP }
+    { 315 ;   ;TP/Break Begin Clocking 2;Time     ;CaptionML=[DEU=ZV/Pause Beginn Buchung 2;
+                                                              ENU=TP/Break Begin Clocking 2];
+                                                   Description=Time Processing / Break 2 Begin,ExternalTP }
+    { 316 ;   ;TP/Break Begin Reference 2;Code1   ;CaptionML=[DEU=ZV/Pause Beginn Bezug 2;
+                                                              ENU=TP/Break Begin Reference 2];
+                                                   CharAllowed=VVFFvvff;
+                                                   Description=Time Processing / Break 2 Begin,ExternalTP }
+    { 317 ;   ;TP/Break End Clocking 2;Time       ;CaptionML=[DEU=ZV/Pause Ende Buchung 2;
+                                                              ENU=TP/Break End Clocking 2];
+                                                   Description=Time Processing / Break 2 End,ExternalTP }
+    { 318 ;   ;TP/Break End Reference 2;Code1     ;CaptionML=[DEU=ZV/Pause Ende Bezug 2;
+                                                              ENU=TP/Break End Reference 2];
+                                                   CharAllowed=VVFFvvff;
+                                                   Description=Time Processing / Break 2 End,ExternalTP }
+    { 320 ;   ;TP/Department Clocking;Time        ;CaptionML=[DEU=ZV/Kostenstelle Buchung;
+                                                              ENU=TP/Department Clocking];
+                                                   Description=Time Processing,ExternalTP }
+    { 321 ;   ;TP/Department Reference;Code1      ;CaptionML=[DEU=ZV/Kostenstelle Bezug;
+                                                              ENU=TP/Department Reference];
+                                                   CharAllowed=VVFFvvff;
+                                                   Description=Time Processing,ExternalTP }
+    { 322 ;   ;TP/Dept. Entry      ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=ZV/Kostenstelle Eingabe;
+                                                              ENU=TP/Dept. Entry];
+                                                   Description=Time Processing,ExternalTP }
+    { 330 ;   ;TP/Errand Begin Clocking;Time      ;CaptionML=[DEU=ZV/Dienstgang Beginn Buchung;
+                                                              ENU=TP/Errand Begin Clocking];
+                                                   Description=Time Processing,ExternalTP }
+    { 331 ;   ;TP/Errand Begin Reference;Code1    ;CaptionML=[DEU=ZV/Dienstgang Beginn Bezug;
+                                                              ENU=TP/Errand Begin Reference];
+                                                   CharAllowed=VVFFvvff;
+                                                   Description=Time Processing,ExternalTP }
+    { 332 ;   ;TP/Errand End Clocking;Time        ;CaptionML=[DEU=ZV/Dienstgang Ende Buchung;
+                                                              ENU=TP/Errand End Clocking];
+                                                   Description=Time Processing,ExternalTP }
+    { 333 ;   ;TP/Errand End Reference;Code1      ;CaptionML=[DEU=ZV/Dienstgang Ende Bezug;
+                                                              ENU=TP/Errand End Reference];
+                                                   CharAllowed=VVFFvvff;
+                                                   Description=Time Processing,ExternalTP }
+    { 340 ;   ;TP/Info Begin Clocking 1;Time      ;CaptionML=[DEU=ZV/Info Beginn Buchung 1;
+                                                              ENU=TP/Info Begin Clocking 1];
+                                                   Description=Time Processing / Travel Hours Start Begin }
+    { 341 ;   ;TP/Info Begin Reference 1;Code1    ;CaptionML=[DEU=ZV/Info Beginn Bezug 1;
+                                                              ENU=TP/Info Begin Reference 1];
+                                                   CharAllowed=VVFFvvff;
+                                                   Description=Time Processing / Travel Hours Start Begin }
+    { 342 ;   ;TP/Info End Clocking 1;Time        ;CaptionML=[DEU=ZV/Info Ende Buchung 1;
+                                                              ENU=TP/Info End Clocking 1];
+                                                   Description=Time Processing / Travel Hours Start End }
+    { 343 ;   ;TP/Info End Reference 1;Code1      ;CaptionML=[DEU=ZV/Info Ende Bezug 1;
+                                                              ENU=TP/Info End Reference 1];
+                                                   CharAllowed=VVFFvvff;
+                                                   Description=Time Processing / Travel Hours Start End }
+    { 344 ;   ;TP/Info Entry 1     ;Code10        ;TableRelation="Time Account/T".No.;
+                                                   CaptionML=[DEU=ZV/Info Eingabe 1;
+                                                              ENU=TP/Info Entry 1];
+                                                   Description=Time Processing / Travel Hours Start }
+    { 345 ;   ;TP/Info Begin Clocking 2;Time      ;CaptionML=[DEU=ZV/Info Beginn Buchung 2;
+                                                              ENU=TP/Info Begin Clocking 2];
+                                                   Description=Time Processing / Travel Hours Finished Begin }
+    { 346 ;   ;TP/Info Begin Reference 2;Code1    ;CaptionML=[DEU=ZV/Info Beginn Bezug 2;
+                                                              ENU=TP/Info Begin Reference 2];
+                                                   CharAllowed=VVFFvvff;
+                                                   Description=Time Processing / Travel Hours Finished Begin }
+    { 347 ;   ;TP/Info End Clocking 2;Time        ;CaptionML=[DEU=ZV/Info Ende Buchung 2;
+                                                              ENU=TP/Info End Clocking 2];
+                                                   Description=Time Processing / Travel Hours Finished End }
+    { 348 ;   ;TP/Info End Reference 2;Code1      ;CaptionML=[DEU=ZV/Info Ende Bezug 2;
+                                                              ENU=TP/Info End Reference 2];
+                                                   CharAllowed=VVFFvvff;
+                                                   Description=Time Processing / Travel Hours Finished End }
+    { 349 ;   ;TP/Info Entry 2     ;Code10        ;TableRelation="Time Account/T".No.;
+                                                   CaptionML=[DEU=ZV/Info Eingabe 2;
+                                                              ENU=TP/Info Entry 2];
+                                                   Description=Time Processing / Travel Hours Finished }
+    { 350 ;   ;TP/Order Begin Clock. Orig.;Time   ;CaptionML=[DEU=ZV/Auftragsbeginn Buch. Orig.;
+                                                              ENU=TP/Order Begin Clock. Orig.];
+                                                   Description=Time Processing }
+    { 351 ;   ;TP/Order Begin Ref. Orig.;Code1    ;CaptionML=[DEU=ZV/Auftragsbeginn Bez. Orig.;
+                                                              ENU=TP/Order Begin Ref. Orig.];
+                                                   CharAllowed=VVFFvvff;
+                                                   Description=Time Processing }
+    { 352 ;   ;TP/Order Begin Entry;Code20        ;CaptionML=[DEU=ZV/Auftragsbeginn Eingabe;
+                                                              ENU=TP/Order Begin Entry];
+                                                   Description=Time Processing / Job No. / Projektnr.,amProject }
+    { 353 ;   ;TP/Task Begin Entry ;Code20        ;CaptionML=[DEU=ZV/Arbeitsgangbeginn Eingabe;
+                                                              ENU=TP/Task Begin Entry];
+                                                   Description=Time Processing / Job Structure Line / Projektstrukturzeile (PSP-Code),amProject }
+    { 354 ;   ;TP/Dimension 1 Begin Entry;Code20  ;CaptionML=[DEU=ZV/Dimension 1 Beginn Eingabe;
+                                                              ENU=TP/Dimension 1 Begin Entry];
+                                                   Description=Time Processing / Work Package Code / Arbeitspaketcode,amProject }
+    { 355 ;   ;TP/Dimension 2 Begin Entry;Code20  ;CaptionML=[DEU=ZV/Dimension 2 Beginn Eingabe;
+                                                              ENU=TP/Dimension 2 Begin Entry];
+                                                   Description=Time Processing / Phase Code / HauptaktivitÑtscode }
+    { 356 ;   ;TP/Dimension 3 Begin Entry;Code20  ;CaptionML=[DEU=ZV/Dimension 3 Beginn Eingabe;
+                                                              ENU=TP/Dimension 3 Begin Entry];
+                                                   Description=Time Processing / Task Code / UnteraktivitÑtscode }
+    { 357 ;   ;TP/Dimension 4 Begin Entry;Code20  ;CaptionML=[DEU=ZV/Dimension 4 Beginn Eingabe;
+                                                              ENU=TP/Dimension 4 Begin Entry];
+                                                   Description=Time Processing / Step Code / TeilaktivitÑtscode }
+    { 370 ;   ;TP/Individual 1     ;Decimal       ;CaptionML=[DEU=ZV/Individual 1;
+                                                              ENU=TP/Individual 1];
+                                                   Description=Time Processing / Daily Allowance }
+    { 371 ;   ;TP/Individual 2     ;Decimal       ;CaptionML=[DEU=ZV/Individual 2;
+                                                              ENU=TP/Individual 2];
+                                                   Description=Time Processing / Hotel Costs }
+    { 372 ;   ;TP/Individual 3     ;Decimal       ;CaptionML=[DEU=ZV/Individual 3;
+                                                              ENU=TP/Individual 3];
+                                                   Description=Time Processing,amProject }
+    { 373 ;   ;TP/Individual 4     ;Decimal       ;CaptionML=[DEU=ZV/Individual 4;
+                                                              ENU=TP/Individual 4];
+                                                   Description=Time Processing }
+    { 374 ;   ;TP/Individual 5     ;Decimal       ;CaptionML=[DEU=ZV/Individual 5;
+                                                              ENU=TP/Individual 5];
+                                                   Description=Time Processing }
+    { 375 ;   ;TP/Individual 6     ;Decimal       ;CaptionML=[DEU=ZV/Individual 6;
+                                                              ENU=TP/Individual 6];
+                                                   Description=Time Processing }
+    { 376 ;   ;TP/Individual 7     ;Decimal       ;CaptionML=[DEU=ZV/Individual 7;
+                                                              ENU=TP/Individual 7];
+                                                   Description=Time Processing }
+    { 377 ;   ;TP/Individual 8     ;Decimal       ;CaptionML=[DEU=ZV/Individual 8;
+                                                              ENU=TP/Individual 8];
+                                                   Description=Time Processing }
+    { 378 ;   ;TP/Individual 9     ;Decimal       ;CaptionML=[DEU=ZV/Individual 9;
+                                                              ENU=TP/Individual 9];
+                                                   Description=Time Processing }
+    { 379 ;   ;TP/Individual 10    ;Decimal       ;CaptionML=[DEU=ZV/Individual 10;
+                                                              ENU=TP/Individual 10];
+                                                   Description=Time Processing }
+    { 390 ;   ;TP/TA No. Absent Day 1;Code10      ;CaptionML=[DEU=ZV/Zeitkontennr. Fehltag 1;
+                                                              ENU=TP/TA No. Absent Day 1];
+                                                   Description=Time Processing / Absent Day 1,ExternalTP }
+    { 391 ;   ;TP/TA No. Absent Day 2;Code10      ;CaptionML=[DEU=ZV/Zeitkontennr. Fehltag 2;
+                                                              ENU=TP/TA No. Absent Day 2];
+                                                   Description=Time Processing / Absent Day 2,ExternalTP }
+    { 392 ;   ;TP/Present Time     ;Decimal       ;CaptionML=[DEU=ZV/Anwesenheit;
+                                                              ENU=TP/Present Time];
+                                                   Description=Time Processing / Productive Time,amProject }
+    { 400 ;   ;TC/Preprocessing    ;Boolean       ;CaptionML=[DEU=ZK/Vorverarbeitung;
+                                                              ENU=TC/Preprocessing];
+                                                   Description=Time Correction-Workflow }
+    { 401 ;   ;TP/Released         ;Boolean       ;CaptionML=[DEU=ZV/freigegeben;
+                                                              ENU=TP/Released];
+                                                   Description=Time Processing / Released for processing,amProject }
+    { 402 ;   ;TP/Job Description  ;Text50        ;CaptionML=[DEU=ZV/Projektbeschreibung;
+                                                              ENU=TP/Job Description];
+                                                   Description=Time Processing / amProject }
+    { 410 ;   ;M/Old Clocking      ;Time          ;CaptionML=[DEU=Alte Buchung;
+                                                              ENU=Old Clocking];
+                                                   Description=Time Correction-Workflow make }
+    { 411 ;   ;M/Old Clocking Ref. ;Code1         ;CaptionML=[DEU=Alte Buchung Ref.;
+                                                              ENU=Old Clocking Ref.];
+                                                   CharAllowed=VVFFvvff;
+                                                   Description=Time Correction-Workflow make }
+    { 412 ;   ;M/New Clocking      ;Time          ;CaptionML=[DEU=Neue Buchung;
+                                                              ENU=New Clocking];
+                                                   Description=Time Correction-Workflow make }
+    { 413 ;   ;M/New Clocking Ref. ;Code1         ;CaptionML=[DEU=Neue Buchung Ref.;
+                                                              ENU=New Clocking Ref.];
+                                                   CharAllowed=VVFFvvff;
+                                                   Description=Time Correction-Workflow make }
+    { 414 ;   ;M/Clocking Type     ;Option        ;CaptionML=[DEU=Satzart;
+                                                              ENU=Clocking Type];
+                                                   OptionCaptionML=[DEU=" ,Kommen,Gehen,Dienstgang,Kostenstelle,Pause,Zugang,Abfrage,Info,Auftragsbeginn Seriell";
+                                                                    ENU=" ,Coming,Leaving,Errand,Department,Break,Access,Inquiry,Info,Order Begin Serial"];
+                                                   OptionString=[ ,Coming,Leaving,Errand,Department,Break,Access,Inquiry,Info,Order Begin Serial];
+                                                   Description=Time Correction-Workflow make }
+    { 415 ;   ;M/Clocking Function ;Option        ;CaptionML=[DEU=Buchung Funktion;
+                                                              ENU=Clocking Function];
+                                                   OptionCaptionML=[DEU=" ,EinfÅgen,éndern,Lîschen";
+                                                                    ENU=" ,Insert,Change,Delete"];
+                                                   OptionString=[ ,Insert,Change,Delete];
+                                                   Description=Time Correction-Workflow make }
+    { 420 ;   ;A/Old Clocking      ;Time          ;CaptionML=[DEU=Alte Buchung;
+                                                              ENU=Old Clocking];
+                                                   Description=Time Correction-Workflow approve }
+    { 421 ;   ;A/Old Clocking Ref. ;Code1         ;CaptionML=[DEU=Alte Buchung Ref.;
+                                                              ENU=Old Clocking Ref.];
+                                                   CharAllowed=VVFFvvff;
+                                                   Description=Time Correction-Workflow approve }
+    { 422 ;   ;A/New Clocking      ;Time          ;CaptionML=[DEU=Neue Buchung;
+                                                              ENU=New Clocking];
+                                                   Description=Time Correction-Workflow approve }
+    { 423 ;   ;A/New Clocking Ref. ;Code1         ;CaptionML=[DEU=Neue Buchung Ref.;
+                                                              ENU=New Clocking Ref.];
+                                                   CharAllowed=VVFFvvff;
+                                                   Description=Time Correction-Workflow approve }
+    { 424 ;   ;A/Clocking Type     ;Option        ;CaptionML=[DEU=Satzart;
+                                                              ENU=Clocking Type];
+                                                   OptionCaptionML=[DEU=" ,Kommen,Gehen,Dienstgang,Kostenstelle,Pause,Zugang,Abfrage,Info,Auftragsbeginn Seriell";
+                                                                    ENU=" ,Coming,Leaving,Errand,Department,Break,Access,Inquiry,Info,Order Begin Serial"];
+                                                   OptionString=[ ,Coming,Leaving,Errand,Department,Break,Access,Inquiry,Info,Order Begin Serial];
+                                                   Description=Time Correction-Workflow approve }
+    { 425 ;   ;A/Clocking Function ;Option        ;CaptionML=[DEU=Buchung Funktion;
+                                                              ENU=Clocking Function];
+                                                   OptionCaptionML=[DEU=" ,EinfÅgen,éndern,Lîschen";
+                                                                    ENU=" ,Insert,Change,Delete"];
+                                                   OptionString=[ ,Insert,Change,Delete];
+                                                   Description=Time Correction-Workflow approve }
+    { 430 ;   ;M/Old Input         ;Code20        ;CaptionML=[DEU=Alte Eingabe;
+                                                              ENU=Old Input];
+                                                   Description=Time Correction-Workflow make }
+    { 431 ;   ;M/New Input         ;Code20        ;CaptionML=[DEU=Neue Eingabe;
+                                                              ENU=New Input];
+                                                   Description=Time Correction-Workflow make }
+    { 432 ;   ;M/Old Order No.     ;Code20        ;CaptionML=[DEU=Alte Auftragsnr.;
+                                                              ENU=Old Order No.];
+                                                   Description=Time Correction-Workflow make }
+    { 433 ;   ;M/Old Task No.      ;Code20        ;CaptionML=[DEU=Alte Arbeitsgangnr.;
+                                                              ENU=Old Task No.];
+                                                   Description=Time Correction-Workflow make }
+    { 434 ;   ;M/Old Dim.1         ;Code20        ;CaptionML=[DEU=Alte Dim.1;
+                                                              ENU=Old Dim.1];
+                                                   Description=Time Correction-Workflow make }
+    { 435 ;   ;M/Old Dim.2         ;Code20        ;CaptionML=[DEU=Alte Dim.2;
+                                                              ENU=Old Dim.2];
+                                                   Description=Time Correction-Workflow make }
+    { 436 ;   ;M/Old Dim.3         ;Code20        ;CaptionML=[DEU=Alte Dim.3;
+                                                              ENU=Old Dim.3];
+                                                   Description=Time Correction-Workflow make }
+    { 437 ;   ;M/Old Dim.4         ;Code20        ;CaptionML=[DEU=Alte Dim.4;
+                                                              ENU=Old Dim.4];
+                                                   Description=Time Correction-Workflow make }
+    { 438 ;   ;M/New Order No.     ;Code20        ;CaptionML=[DEU=Neue Auftragsnr.;
+                                                              ENU=New Order No.];
+                                                   Description=Time Correction-Workflow make }
+    { 439 ;   ;M/New Task No.      ;Code20        ;CaptionML=[DEU=Neue Arbeitsgangnr.;
+                                                              ENU=New Task No.];
+                                                   Description=Time Correction-Workflow make }
+    { 440 ;   ;M/New Dim.1         ;Code20        ;CaptionML=[DEU=Neue Dim.1;
+                                                              ENU=New Dim.1];
+                                                   Description=Time Correction-Workflow make }
+    { 441 ;   ;M/New Dim.2         ;Code20        ;CaptionML=[DEU=Neue Dim.2;
+                                                              ENU=New Dim.2];
+                                                   Description=Time Correction-Workflow make }
+    { 442 ;   ;M/New Dim.3         ;Code20        ;CaptionML=[DEU=Neue Dim.3;
+                                                              ENU=New Dim.3];
+                                                   Description=Time Correction-Workflow make }
+    { 443 ;   ;M/New Dim.4         ;Code20        ;CaptionML=[DEU=Neue Dim.4;
+                                                              ENU=New Dim.4];
+                                                   Description=Time Correction-Workflow make }
+  }
+  KEYS
+  {
+    {    ;Line No.,Employee No.                   ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

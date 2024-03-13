@@ -1,0 +1,38 @@
+OBJECT Codeunit 50071 Ext. Job Jnl.-Check Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,1011,OnAfterRunCheck)]
+    LOCAL PROCEDURE CheckJobJnlLineAccrualWPPostingAfterRunCheckJobJournalLine@50001(VAR JobJnlLine@50000 : Record 210);
+    VAR
+      OutlineAgreementAccrualMgt@50001 : Codeunit 50801;
+    BEGIN
+      OutlineAgreementAccrualMgt.CheckJobJnlLineAccrualWPPosting(JobJnlLine);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     39           Outline Agreement Accrual Check
+    }
+    END.
+  }
+}
+

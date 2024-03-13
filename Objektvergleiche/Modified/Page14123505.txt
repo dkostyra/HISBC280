@@ -1,0 +1,631 @@
+OBJECT Page 14123505 ES Roles
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ZugriffsrechtsÑtze;
+               ENU=Permission Sets];
+    ApplicationArea=#All;
+    SourceTable=Table14123505;
+    PageType=List;
+    UsageCategory=Lists;
+    CardPageID=ES Role Card;
+    OnOpenPage=BEGIN
+                 ESSecuritySetup.TestPublishCompany;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1240520016;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zugriffsrechtsatz;
+                                 ENU=&Permission Set];
+                      Image=EntriesList }
+      { 1240520051;2 ;Action    ;
+                      CaptionML=[DEU=Aufzeichnungen;
+                                 ENU=Recordings];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123655;
+                      RunPageLink=Role ID=FIELD(Role ID);
+                      Promoted=Yes;
+                      Image=TaskList;
+                      PromotedCategory=Process }
+      { 1240520057;2 ;Action    ;
+                      CaptionML=[DEU=Builder Zugriffsrechte;
+                                 ENU=Builder Permissions];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123656;
+                      RunPageLink=Role ID=FIELD(Role ID);
+                      Promoted=Yes;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520017;2 ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Zugriffsrechte;
+                                 ENU=Permissions];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123506;
+                      RunPageLink=Role ID=FIELD(Role ID);
+                      Promoted=Yes;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520068;2 ;Action    ;
+                      CaptionML=[DEU=Details;
+                                 ENU=Details];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123667;
+                      RunPageLink=Role ID=FIELD(Role ID);
+                      Promoted=Yes;
+                      Image=ListPage;
+                      PromotedCategory=Process }
+      { 1240520047;2 ;Action    ;
+                      CaptionML=[DEU=Bemerkungen;
+                                 ENU=Comments];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=ViewComments;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Comment(2,'');
+                               END;
+                                }
+      { 1240520001;2 ;ActionGroup;
+                      CaptionML=[DEU=Erweitert;
+                                 ENU=Advanced];
+                      Image=Setup }
+      { 1240520056;3 ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Zugriffsrechtsatzverwendung;
+                                 ENU=Permission Set Where-Used];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=Where-Used;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 RoleWhereUsed;
+                               END;
+                                }
+      { 1240520050;3 ;Action    ;
+                      CaptionML=[DEU=Summenzugriffsrechte;
+                                 ENU=Summary Permissions];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123569;
+                      RunPageLink=Type=CONST(Role),
+                                  Code=FIELD(Role ID);
+                      Promoted=No;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520087;3 ;Action    ;
+                      CaptionML=[DEU=Summenergebnisse;
+                                 ENU=Summary Results];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123704;
+                      RunPageLink=Type=CONST(Role),
+                                  Code=FIELD(Role ID);
+                      Promoted=No;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1240520038;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 1240520077;2 ;Action    ;
+                      CaptionML=[DEU=Neue ZugriffsrechtsÑtze vom Live Åbernehmen;
+                                 ENU=Get New Permission Sets from Live];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=GetEntries;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GetNewRoles(TRUE);
+                               END;
+                                }
+      { 1240520091;2 ;Action    ;
+                      CaptionML=[DEU=Neue Daten vom Live Åbernehmen;
+                                 ENU=Get New Data from Live];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=GetEntries;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GetNewData(TRUE);
+                               END;
+                                }
+      { 1240520069;2 ;Action    ;
+                      ShortCutKey=F9;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Zugriffsrechte verîffentlichen;
+                                 ENU=Publish Permissions];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123568;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process }
+      { 1240520074;2 ;Action    ;
+                      ShortCutKey=Shift+F9;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=AusgewÑhlte in Live verîffentlichen;
+                                 ENU=Publish Selected to Live];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ESRole@1240520008 : Record 14123505;
+                                 ESMgt@1240520009 : Codeunit 14123501;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ESRole);
+                                 ESMgt.UpdateRolePermissionsES2Live(ESRole,TRUE);
+                               END;
+                                }
+      { 1240520067;2 ;Action    ;
+                      CaptionML=[DEU=Neue Aufzeichnung hinzufÅgen;
+                                 ENU=Add New Recording];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AddAction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 AddNewRecording;
+                               END;
+                                }
+      { 1240520058;2 ;Action    ;
+                      CaptionML=[DEU=Zugriffsrechtsatz aktualisieren;
+                                 ENU=Update Permission Set];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 UpdateFromRoleDetail(TRUE);
+                               END;
+                                }
+      { 1240520090;2 ;Action    ;
+                      CaptionML=[DEU=Von Zugriffsrechtsatzdetail kopieren;
+                                 ENU=Copy from Permission Set Detail];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=Copy;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CopyFromRoleDetail(TRUE);
+                               END;
+                                }
+      { 1240520152;2 ;ActionGroup;
+                      CaptionML=[DEU=Importieren/Exportieren;
+                                 ENU=Import/Export];
+                      Image=ImportExport }
+      { 1240520136;3 ;Action    ;
+                      CaptionML=[DEU=Exportieren;
+                                 ENU=Export];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ExportRole;
+                               END;
+                                }
+      { 1240520102;3 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Export ausgewÑhlt;
+                                 ENU=Export Selected];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ESRole@1240520001 : Record 14123505;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ESRole);
+                                 ExportMultipleRoles(ESRole);
+                               END;
+                                }
+      { 1240520137;3 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Importieren;
+                                 ENU=Import];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ImportRole;
+                               END;
+                                }
+      { 1240520101;3 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Importieren (Existierende öberschreiben);
+                                 ENU=Import (Overwrite Existing)];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ImportRoleOverwrite;
+                               END;
+                                }
+      { 1240520086;3 ;Action    ;
+                      CaptionML=[DEU=Importieren (Neue Aufzeichnungen HinzufÅgen);
+                                 ENU=Import (Add New Recordings)];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ImportRoleAddNewRecordings;
+                               END;
+                                }
+      { 1240520151;2 ;ActionGroup;
+                      CaptionML=[DEU=Objekte starten;
+                                 ENU=Launch Objects];
+                      Image=Start }
+      { 1240520166;3 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Objekte starten;
+                                 ENU=Launch Objects];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 LaunchObjects('');
+                               END;
+                                }
+      { 1240520167;3 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Objekte starten (Fehler anzeigen);
+                                 ENU=Launch Objects (Show Errors)];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 LaunchObjectsShowErrors('');
+                               END;
+                                }
+      { 1240520002;2 ;ActionGroup;
+                      CaptionML=[DEU=Erweitert;
+                                 ENU=Advanced];
+                      Image=Setup }
+      { 1240520040;3 ;Action    ;
+                      CaptionML=[DEU=Alle ZugriffsrechtsÑtze aktualisieren;
+                                 ENU=Update All Permission Sets];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 UpdateAllFromRoleDetail(TRUE);
+                               END;
+                                }
+      { 1240520083;3 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Im Live aktualisieren (Direkte Integration);
+                                 ENU=Update in Live (Direct Integration)];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=Delegate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 UpdateRoleInLive(TRUE);
+                               END;
+                                }
+      { 1240520006;3 ;Action    ;
+                      CaptionML=[DEU=Bestehende im öbergeordneten Zugriffsrechtsatz aktualisieren;
+                                 ENU=Update Exists in Parent Permission Set];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 UpdateExistsInParentRole(TRUE);
+                               END;
+                                }
+      { 1240520007;3 ;Action    ;
+                      CaptionML=[DEU=Alle Bestehende im öbergeordneten Zugriffsrechtsatz aktualisieren;
+                                 ENU=Update All Exists in Parent Permission Set];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 UpdateAllExistsInParentRole(TRUE);
+                               END;
+                                }
+      { 1240520092;3 ;Action    ;
+                      CaptionML=ENU=Update Summary Permissions;
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 UpdateSummaryPermissions(TRUE,TRUE);
+                               END;
+                                }
+      { 1240520039;3 ;Action    ;
+                      CaptionML=[DEU=Neue Objekte vom Live holen;
+                                 ENU=Get New Objects from Live];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=GetEntries;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GetNewObjects(TRUE);
+                               END;
+                                }
+      { 1240520052;3 ;Action    ;
+                      CaptionML=[DEU=Zugriffsrechtsatzdetail Erstellen;
+                                 ENU=Create Permission Set Detail];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=AddAction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateRoleDetail(TRUE);
+                               END;
+                                }
+      { 1240520082;3 ;Action    ;
+                      CaptionML=[DEU=ZÑhle eingeschrÑnkte Benutzerzugriffe;
+                                 ENU=Count Limited User Access];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=CalculateSimulation;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CountLimitedUserAccess;
+                               END;
+                                }
+      { 1240520048;1 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Vergleich;
+                                 ENU=&Compare];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PrintTextLines;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Role ID";
+                ImplicitType=Code20 }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Name;
+                ImplicitType=Text30 }
+
+    { 1240520053;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Role Detail Exists";
+                ImplicitType=Boolean }
+
+    { 1240520063;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="No Permissions";
+                ImplicitType=Boolean }
+
+    { 1240520049;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Remove ALL Permissions";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1240520065;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Remove BASIC Permissions";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1240520078;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Parent Role ID";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1240520059;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Role Builder Permissions";
+                ImplicitType=Integer }
+
+    { 1240520061;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Role Recordings";
+                ImplicitType=Integer }
+
+    { 1240520041;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Role Permissions";
+                ImplicitType=Integer }
+
+    { 1240520080;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Not in Parent Role Permissions";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520018;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="TableData Role Permissions";
+                ImplicitType=Integer }
+
+    { 1240520020;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Table Role Permissions";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520024;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Report Role Permissions";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520028;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Codeunit Role Permissions";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520030;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="XMLPort Role Permissions";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520032;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="MenuSuite Role Permissions";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520034;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Page Role Permissions";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520004;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Query Role Permissions";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520084;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Role Permissions";
+                ImplicitType=Integer }
+
+    { 1240520036;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="System Role Permissions";
+                ImplicitType=Integer }
+
+    { 1240520072;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Role Groups";
+                ImplicitType=Integer }
+
+    { 1240520070;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Login Access Controls";
+                ImplicitType=Integer }
+
+    { 1240520045;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Windows Access Controls";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520075;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Summary Permissions";
+                ImplicitType=Integer }
+
+    { 1240520088;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Summary Results";
+                ImplicitType=Integer }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1903223507;1;Part   ;
+                ApplicationArea=#ALL;
+                SubPageLink=Type=FILTER(Role),
+                            Code=FIELD(Role ID);
+                PagePartID=Page14123708;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1905605307;1;Part   ;
+                ApplicationArea=#ALL;
+                SubPageLink=Role ID=FIELD(Role ID);
+                PagePartID=Page14123529;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1907420907;1;Part   ;
+                ApplicationArea=#ALL;
+                SubPageLink=Role ID=FIELD(Role ID);
+                PagePartID=Page14123660;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1901810807;1;Part   ;
+                ApplicationArea=#ALL;
+                SubPageLink=Role ID=FIELD(Role ID);
+                PagePartID=Page14123657;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1900217207;1;Part   ;
+                ApplicationArea=#ALL;
+                SubPageLink=Role ID=FIELD(Role ID);
+                PagePartID=Page14123658;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1901496507;1;Part   ;
+                ApplicationArea=#ALL;
+                SubPageLink=Table ID=CONST(14123505),
+                            Role ID=FIELD(Role ID);
+                PagePartID=Page14123526;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#ALL;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ESSecuritySetup@1240520001 : Record 14123521;
+
+    PROCEDURE GetSelection@1240520008(VAR ESRole@1240520008 : Record 14123505);
+    VAR
+      ESRoleLocal@1240520009 : Record 14123505;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(ESRoleLocal);
+
+      IF ESRoleLocal.FIND('-') THEN
+        REPEAT
+          ESRole := ESRoleLocal;
+          ESRole.INSERT;
+        UNTIL ESRoleLocal.NEXT = 0;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

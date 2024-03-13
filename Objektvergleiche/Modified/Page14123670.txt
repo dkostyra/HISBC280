@@ -1,0 +1,93 @@
+OBJECT Page 14123670 ES Role Recordings Lookup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zugriffsrechtsatzaufzeichnungen;
+               ENU=Permission Set Recordings];
+    ApplicationArea=#All;
+    SourceTable=Table14123654;
+    PopulateAllFields=Yes;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1240520022;1 ;ActionGroup;
+                      CaptionML=[DEU=A&ufzeichnung;
+                                 ENU=&Recording];
+                      Image=TaskList }
+      { 1240520024;2 ;Action    ;
+                      CaptionML=[DEU=Aufzeichnungszugriffsrechte;
+                                 ENU=Recording Permissions];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123653;
+                      RunPageLink=Recording Code=FIELD(Recording Code);
+                      Promoted=Yes;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1240520023;2 ;Action    ;
+                      CaptionML=[DEU=Bemerkungen;
+                                 ENU=Comments];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=ViewComments;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Comment(2,'');
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Role ID";
+                ImplicitType=Code20 }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Recording Code";
+                ImplicitType=Code30 }
+
+    { 1240520025;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Recording Description";
+                ImplicitType=Text250 }
+
+    { 1240520013;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Extend Insert Permissions";
+                ImplicitType=Boolean }
+
+    { 1240520015;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Add Related Permissions";
+                ImplicitType=Boolean }
+
+    { 1240520017;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Role for Both Clients";
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

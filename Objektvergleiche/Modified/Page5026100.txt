@@ -1,0 +1,479 @@
+OBJECT Page 5026100 Job Forecast Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA10.00.60,KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projekt Prognose;
+               ENU=Job Forecast];
+    SourceTable=Table5026100;
+    PageType=Document;
+    OnAfterGetRecord=BEGIN
+                       // HIS.DAKO++
+                       StyleBudget := GetStyleText("Budget Status");
+                       StyleAppointment := GetStyleText("Appointment Status");
+                       StyleQuality := GetStyleText("Quality Status");
+                       StyleResource := GetStyleText("Resource Status");
+                       StyleRisk := GetStyleText("Risk Status");
+                       // HIS.DAKO--
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5025884 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5025883 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Pro&jektprognose;
+                                 ENU=&Job Forecast];
+                      Image=Forecast }
+      { 5025882 ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ApplicationArea=#KVSPSAFC;
+                      Image=ViewComments;
+                      OnAction=BEGIN
+                                 ShowCommentLines;
+                               END;
+                                }
+      { 5025881 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5025880 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 5025879 ;2   ;Action    ;
+                      CaptionML=[DEU=Prognose erstellen;
+                                 ENU=Create Forecast];
+                      ApplicationArea=#KVSPSAFC;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CalculatePlan;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 JobForecastFunction@5025850 : Codeunit 5026100;
+                               BEGIN
+                                 CLEAR(JobForecastFunction);
+                                 JobForecastFunction.CreateForecast(Rec);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 50011   ;2   ;Action    ;
+                      Name=KVS_CreationBatch;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Erzeuge Forecast Stapel;
+                                 ENU=Create Forecast Batch];
+                      Description=KVS New;
+                      RunObject=Report 50600;
+                      Image=CreateLinesFromJob }
+      { 50010   ;2   ;Action    ;
+                      Name=KVS_DeleteBatch#;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Lîsche offene Forecasts;
+                                 ENU=Delete Open Forecasts];
+                      Description=KVS New;
+                      RunObject=Report 50601;
+                      Image=Delete }
+      { 5025878 ;2   ;Action    ;
+                      CaptionML=[DEU=Summen akt&ualisieren;
+                                 ENU=Update Totales];
+                      ApplicationArea=#KVSPSAFC;
+                      Image=Refresh;
+                      OnAction=VAR
+                                 JobForecastFunctionsLoc@5025850 : Codeunit 5026100;
+                               BEGIN
+                                 CLEAR(JobForecastFunctionsLoc);
+                                 TESTFIELD("Forecast Status","Forecast Status"::Open);
+                                 JobForecastFunctionsLoc.CalculatTotaling(Rec);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5025877 ;2   ;Separator  }
+      { 5025856 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F9;
+                      CaptionML=[DEU=Status Freigeben;
+                                 ENU=Release Status];
+                      ApplicationArea=#KVSPSAFC;
+                      Promoted=Yes;
+                      Image=ReleaseDoc;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 JobForecastFunctionsLoc@5025850 : Codeunit 5026100;
+                               BEGIN
+                                 CLEAR(JobForecastFunctionsLoc);
+                                 JobForecastFunctionsLoc.ReleaseForecast(Rec);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5025854 ;2   ;Action    ;
+                      CaptionML=[DEU=Status ZurÅcksetzen;
+                                 ENU=Reopen Status];
+                      ApplicationArea=#KVSPSAFC;
+                      Promoted=Yes;
+                      Image=ReOpen;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 JobForecastFunctionsLoc@5025850 : Codeunit 5026100;
+                               BEGIN
+                                 CLEAR(JobForecastFunctionsLoc);
+                                 JobForecastFunctionsLoc.ReopenForecast(Rec);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5025852 ;0   ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 5025851 ;1   ;Action    ;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      ApplicationArea=#KVSPSAFC;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Print;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 fCHeaderLoc@5025850 : Record 5026100;
+                               BEGIN
+                                 fCHeaderLoc.SETRANGE("No.","No.");
+                                 REPORT.RUNMODAL(5025872,TRUE,FALSE,fCHeaderLoc);
+                               END;
+                                }
+      { 50014   ;1   ;Action    ;
+                      Name=Excel Export/Import;
+                      CaptionML=[DEU=Excel Export/Import;
+                                 ENU=Excel Export/Import];
+                      Description=HIS New;
+                      Image=Excel;
+                      OnAction=VAR
+                                 irExcelMapHeader@50000 : Record 50017;
+                                 iExcelMapList@50001 : Page 50022;
+                               BEGIN
+                                 // HIS105.DAKO++
+                                 irExcelMapHeader.FILTERGROUP(0);
+                                 irExcelMapHeader.SETRANGE("Page ID",PAGE::"Job Forecast Card");
+                                 irExcelMapHeader.SETRANGE(Status,irExcelMapHeader.Status::Released);
+                                 irExcelMapHeader.FILTERGROUP(2);
+                                 IF NOT irExcelMapHeader.FINDFIRST THEN
+                                   ERROR(C_HIS_NoExcelMappingErr);
+                                 iExcelMapList.SETTABLEVIEW(irExcelMapHeader);
+                                 iExcelMapList.RUNMODAL;
+                                 // HIS105.DAKO--
+                               END;
+                                }
+      { 50013   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Hîrmann;
+                                 ENU=Hîrmann];
+                      Description=KVS New }
+      { 50012   ;2   ;Action    ;
+                      Name=JobReporting;
+                      CaptionML=[DEU=Projektauswertung;
+                                 ENU=Job Reporting];
+                      Description=KVS New;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 5025876;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025875;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5025874;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+
+                ImplicitType=Code20 }
+
+    { 5025873;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 5025872;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="Based on Forecast No.";
+                ImplicitType=Code20 }
+
+    { 5025871;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="PSP Version No.";
+                ImplicitType=Code20 }
+
+    { 5025870;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="Job Budget Name";
+                ImplicitType=Code10 }
+
+    { 5025869;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="Job Description";
+                ImplicitType=Text100 }
+
+    { 5025868;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="PSP Description";
+                ImplicitType=Text50 }
+
+    { 5025867;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="FC Description";
+                ImplicitType=Text50 }
+
+    { 50019;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Job Responsibility Center";
+                ImplicitType=Code10 }
+
+    { 50018;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Job Person Responsible";
+                ImplicitType=Code20 }
+
+    { 50017;2  ;Field     ;
+                DrillDown=No;
+                Description=KVS New;
+                SourceExpr="Job Responsible Name";
+                ImplicitType=Text100 }
+
+    { 50016;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Job Person Responsible Subst.";
+                ImplicitType=Code20 }
+
+    { 50015;2  ;Field     ;
+                DrillDown=No;
+                Description=KVS New;
+                SourceExpr="Job Responsible Subst. Name";
+                ImplicitType=Text100 }
+
+    { 5025866;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="Forecast Status";
+                Importance=Promoted;
+                ImplicitType=Option }
+
+    { 5025865;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="Created By";
+                ImplicitType=Code50 }
+
+    { 5025864;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="Creating Date";
+                ImplicitType=Date }
+
+    { 5025863;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="Creating Time";
+                ImplicitType=Time }
+
+    { 5025862;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="Released By";
+                ImplicitType=Code50 }
+
+    { 5025861;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="Release Date";
+                ImplicitType=Date }
+
+    { 5025860;2;Field     ;
+                ApplicationArea=#KVSPSAFC;
+                SourceExpr="Release Time";
+                ImplicitType=Time }
+
+    { 50009;1  ;Group     ;
+                CaptionML=[DEU=Status;
+                           ENU=Status];
+                Description=HIS New;
+                GroupType=Group }
+
+    { 50008;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Degree of Completion";
+                ImplicitType=Integer }
+
+    { 50007;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Project Phase";
+                ImplicitType=Text50 }
+
+    { 50006;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Status Summary";
+                MultiLine=Yes;
+                RowSpan=2;
+                ColumnSpan=2;
+                ImplicitType=Text250 }
+
+    { 50005;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Acceptance Date";
+                ImplicitType=Date }
+
+    { 50004;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Budget Status";
+                StyleExpr=StyleBudget;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Option }
+
+    { 50003;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Appointment Status";
+                StyleExpr=StyleAppointment;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Option }
+
+    { 50002;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Quality Status";
+                StyleExpr=StyleQuality;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Option }
+
+    { 50001;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Resource Status";
+                StyleExpr=StyleResource;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Option }
+
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Risk Status";
+                StyleExpr=StyleRisk;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Option }
+
+    { 5025859;1;Part      ;
+                Name=JobForecastLines;
+                ApplicationArea=#KVSPSAFC;
+                SubPageView=SORTING(Job Forecast No.,Line No.);
+                SubPageLink=Job Forecast No.=FIELD(No.);
+                PagePartID=Page5026101 }
+
+    { 50020;1  ;Part      ;
+                Name=KVS_BudgetLines;
+                CaptionML=[DEU=Budgetzeilen;
+                           ENU=Budget Lines];
+                SubPageView=SORTING(Job Forecast No.,Job Forecast Line No.,Detail Line No.);
+                SubPageLink=Job Forecast No.=FIELD(Job Forecast No.),
+                            Job Forecast Line No.=FIELD(Line No.);
+                PagePartID=Page50600;
+                ProviderID=5025859;
+                PartType=Page }
+
+    { 5025858;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5025857;1;Part      ;
+                ApplicationArea=#KVSPSAFC;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      _KVS_@50006 : Boolean;
+      StyleBudget@50004 : Text[50] INDATASET;
+      StyleAppointment@50003 : Text[50] INDATASET;
+      StyleQuality@50002 : Text[50] INDATASET;
+      StyleResource@50001 : Text[50] INDATASET;
+      StyleRisk@50000 : Text[50] INDATASET;
+      C_HIS_NoExcelMappingErr@50005 : TextConst 'DEU=Es wurden keine Excel - Mappings gefunden.;ENU=No Excel Mapping Definitions found.';
+
+    LOCAL PROCEDURE ShowCommentLines@5025851();
+    VAR
+      PsaCommentLineLoc@5025850 : Record 5026263;
+    BEGIN
+      CLEAR(PsaCommentLineLoc);
+      PsaCommentLineLoc.FILTERGROUP(2);
+      PsaCommentLineLoc.SETRANGE("Table Name",PsaCommentLineLoc."Table Name"::"Job Forecast");
+      PsaCommentLineLoc.SETRANGE("No.","No.");
+      PsaCommentLineLoc.SETRANGE("Table Line",0);
+      PAGE.RUNMODAL(PAGE::"PSP Comment Sheet",PsaCommentLineLoc);
+      PsaCommentLineLoc.FILTERGROUP(0);
+    END;
+
+    LOCAL PROCEDURE GetStyleText@50002(pStatus@50000 : Integer) : Text[50];
+    BEGIN
+      CASE pStatus OF
+        0: EXIT('Favorable');
+        1: EXIT('Ambiguous');
+        2: EXIT('Attention');
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Job Forecast Card
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2010-08-05  mr   3293         created
+      001 2017-06-13  stw  QA           Corrected IDs
+      002 2017-09-12  dm   1694         OMA Tool suggestions applied
+      003 2018-01-29  stw  QA           Importance Promoted for Status
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-26  stw     50           Added Budget Line Subpage
+                              100          New Action to Print Job Report from Forecast
+                              154          Add Creation Batch, Add Delete Forecast-Action, Add New Fields with Job Infos
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSTECHNIK GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS233  2021-03-22  DAKO    HIS233       New Fields "Degree of Completion","Project Phase","Status Summary","Budget Status",
+                                                              "Appointment Status","Quality Status","Resource Status","Risk Status"
+      002 HIS315  2021-08-04  DAKO    200054352    New Field "Acceptance Date"
+    }
+    END.
+  }
+}
+

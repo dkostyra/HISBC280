@@ -1,0 +1,471 @@
+OBJECT Page 5056739 CockpitMessageInBox/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.11.14;
+    Time=14:16:43;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Cockpit Nachrichten Eingang;
+               ENU=Cockpit Message In-Box];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5056412;
+    PageType=ListPart;
+    OnOpenPage=VAR
+                 LbRecipientDeletedShown@1113500000 : Boolean;
+               BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056739');
+
+                 GrSetupTM.GET('1');
+
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLineTM.RESET;
+                   GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                   IF NOT GrUserLineTM.FIND('-') THEN BEGIN
+                     ERROR(TgError997);
+                   END;
+                 END ELSE BEGIN
+                   ERROR(TgError997);
+                 END;
+
+                 GrEmployee.RESET;
+                 GrEmployee.SETRANGE(GrEmployee."Employee User ID",GrUserLineTM."User No.");
+                 IF NOT GrEmployee.FIND('-') THEN BEGIN
+                   ERROR(TgError998);
+                 END;
+
+                 LbRecipientDeletedShown := FALSE;
+                 GrCockMessage.RESET;
+                 GrCockMessage.SETRANGE(GrCockMessage.RecipientEmployeeNo,GrEmployee."No.");
+                 GrCockMessage.SETRANGE(GrCockMessage.RecipientDeletedShown,TRUE);
+                 IF GrCockMessage.FIND('-') THEN BEGIN
+                   LbRecipientDeletedShown := TRUE;
+                 END;
+
+                 Rec.FILTERGROUP(4);
+                 Rec.SETRANGE(Rec.RecipientEmployeeNo,GrEmployee."No.");
+                 IF NOT LbRecipientDeletedShown THEN BEGIN
+                   Rec.SETRANGE(Rec.RecipientDeleted,FALSE);
+                 END;
+                 Rec.FILTERGROUP(0);
+
+                 VarSetupUser;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1113500009;2;Field  ;
+                Name=RecipientProcessingType;
+                CaptionML=[DEU=Art;
+                           ENU=Type];
+                SourceExpr=RecipientProcessingType;
+                Visible=GbINRecipientProcessingType;
+                Editable=FALSE;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms1;
+                             END;
+
+                ImplicitType=Option }
+
+    { 1113500000;2;Field  ;
+                Name=SenderEmployeeNo;
+                CaptionML=[DEU=Von Personal Nr.;
+                           ENU=From Employee No];
+                SourceExpr=SenderEmployeeNo;
+                Visible=GbINSenderEmployeeNo;
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           AccessLinkedPrograms1;
+                         END;
+
+                OnDrillDown=BEGIN
+                              AccessLinkedPrograms1;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms1;
+                             END;
+
+                ImplicitType=Code20 }
+
+    { 1113500001;2;Field  ;
+                Name=SenderEmployeeName;
+                CaptionML=[DEU=Personal Name Sender;
+                           ENU=Employee Name Sender];
+                SourceExpr=SenderEmployeeName;
+                Visible=GbINSenderEmployeeName;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms1;
+                             END;
+
+                ImplicitType=Text50 }
+
+    { 1113500027;2;Field  ;
+                Name=SenderCreatedDate;
+                CaptionML=[DEU=Erstellung Datum Sender;
+                           ENU=Created Date Sender];
+                SourceExpr=SenderCreatedDate;
+                Visible=GbINSenderCreatedDate;
+                Editable=FALSE;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms1;
+                             END;
+
+                ImplicitType=Date }
+
+    { 1113500025;2;Field  ;
+                Name=SenderCreatedTime;
+                CaptionML=[DEU=Erstellung Uhrzeit Sender;
+                           ENU=Created Time Sender];
+                SourceExpr=SenderCreatedTime;
+                Visible=GbINSenderCreatedTime;
+                Editable=FALSE;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms1;
+                             END;
+
+                ImplicitType=Time }
+
+    { 1113500007;2;Field  ;
+                Name=SenderMessage;
+                CaptionML=[DEU=Nachricht Sender;
+                           ENU=Message Sender];
+                SourceExpr=SenderMessage;
+                Visible=GbINSenderMessage;
+                Editable=FALSE;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms1;
+                             END;
+
+                ImplicitType=Text250 }
+
+    { 1113500008;2;Field  ;
+                Name=SenderPriority;
+                CaptionML=[DEU=PrioritÑt Sender;
+                           ENU=Priority Sender];
+                SourceExpr=SenderPriority;
+                Visible=GbINSenderPriority;
+                Editable=FALSE;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms1;
+                             END;
+
+                ImplicitType=Option }
+
+    { 1113500006;2;Field  ;
+                Name=SenderToFinishToDate;
+                CaptionML=[DEU=Bis Datum zu erledigen Sender;
+                           ENU=To Finish To Date Sender];
+                SourceExpr=SenderToFinishToDate;
+                Visible=GbINSenderToFinishToDate;
+                Editable=FALSE;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms1;
+                             END;
+
+                ImplicitType=Date }
+
+    { 1113500005;2;Field  ;
+                Name=SenderToFinishToTime;
+                CaptionML=[DEU=Bis Uhrzeit zu erledigen Sender;
+                           ENU=To Finish To Time Sender];
+                SourceExpr=SenderToFinishToTime;
+                Visible=GbINSenderToFinishToTime;
+                Editable=FALSE;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms1;
+                             END;
+
+                ImplicitType=Time }
+
+    { 1113500014;2;Field  ;
+                Name=RecipientRead;
+                CaptionML=[DEU=Gelesen EmpfÑnger;
+                           ENU=Read Recipient];
+                SourceExpr=RecipientRead;
+                Visible=GbINRecipientRead;
+                Style=Standard;
+                StyleExpr=TRUE;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms2;
+                             END;
+
+                ImplicitType=Boolean }
+
+    { 1113500017;2;Field  ;
+                Name=RecipientInProcessing;
+                CaptionML=[DEU=In Bearbeitung;
+                           ENU=In Processing];
+                SourceExpr=RecipientInProcessing;
+                Visible=GbINRecipientInProcessing;
+                Style=Standard;
+                StyleExpr=TRUE;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms2;
+                             END;
+
+                ImplicitType=Boolean }
+
+    { 1113500020;2;Field  ;
+                Name=RecipientComment;
+                CaptionML=[DEU=Kommentar EmpfÑnger;
+                           ENU=Comment Recipient];
+                SourceExpr=RecipientComment;
+                Visible=GbINRecipientComment;
+                Style=Standard;
+                StyleExpr=TRUE;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms2;
+                             END;
+
+                ImplicitType=Text250 }
+
+    { 1113500023;2;Field  ;
+                Name=RecipientFinished;
+                CaptionML=[DEU=Erledigt EmpfÑnger;
+                           ENU=Finished Recipient];
+                SourceExpr=RecipientFinished;
+                Visible=GbINRecipientFinished;
+                Style=Standard;
+                StyleExpr=TRUE;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms2;
+                             END;
+
+                ImplicitType=Boolean }
+
+    { 1113500026;2;Field  ;
+                Name=RecipientDeleted;
+                CaptionML=[DEU=Gelîscht EmpfÑnger;
+                           ENU=Deleted Recipient];
+                SourceExpr=RecipientDeleted;
+                Visible=GbINRecipientDeleted;
+                Style=Standard;
+                StyleExpr=TRUE;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms2;
+                             END;
+
+                ImplicitType=Boolean }
+
+    { 1113500029;2;Field  ;
+                Name=RecipientDeletedShown;
+                CaptionML=[DEU=Gelîscht eingeblendet EmpfÑnger;
+                           ENU=Deleted Shown Recipient];
+                SourceExpr=RecipientDeletedShown;
+                Visible=GbINRecipientDeletedShown;
+                Style=Standard;
+                StyleExpr=TRUE;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms2;
+                             END;
+
+                ImplicitType=Boolean }
+
+    { 1113500003;2;Field  ;
+                Name=RecipientAutoCreateMessage;
+                CaptionML=[DEU=auto. Nachricht generieren;
+                           ENU=Auto Create Message Recipient];
+                SourceExpr=RecipientAutoCreateMessage;
+                Visible=GbINRecipientAutoCreateMessage;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms2;
+                             END;
+
+                ImplicitType=Boolean }
+
+    { 1113500002;2;Field  ;
+                Name=ProcessingEmployeeNo;
+                CaptionML=[DEU=Verarbeitung Personal Nr.;
+                           ENU=Processing Employee No];
+                SourceExpr=ProcessingEmployeeNo;
+                Visible=GbINProcessingEmployeeNo;
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           AccessLinkedPrograms1;
+                         END;
+
+                OnDrillDown=BEGIN
+                              AccessLinkedPrograms1;
+                            END;
+
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms1;
+                             END;
+
+                ImplicitType=Code20 }
+
+    { 1113500004;2;Field  ;
+                Name=ProcessingEmployeeName;
+                CaptionML=[DEU=Verarbeitung Personal Name;
+                           ENU=Processing Employee Name];
+                SourceExpr=ProcessingEmployeeName;
+                Visible=GbINProcessingEmployeeName;
+                OnAssistEdit=BEGIN
+                               AccessLinkedPrograms1;
+                             END;
+
+                ImplicitType=Text50 }
+
+  }
+  CODE
+  {
+    VAR
+      GfCockMsgInBoxList@1113500015 : Page 5056749;
+      GuApplServices@1113500003 : Codeunit 5056255;
+      GrEmployee@1113500002 : Record 5056260;
+      GrSetupTM@1113500001 : Record 5056275;
+      GrSetupCock@1000000018 : Record 5056429;
+      GrUserLineTM@1113500000 : Record 5056261;
+      TgError995@1113500008 : TextConst 'DEU=Es muss ein gÅltiger EmpfÑnger erfasst werden;ENU=Recipient invalid';
+      TgError996@1113500007 : TextConst 'DEU=Es muss ein gÅltige Zeilennummer erfasst werden;ENU=Line-No. invalid';
+      TgError997@1113500006 : TextConst 'DEU=Bearbeitung nur mîglich, wenn dieser Benutzer in TempVision angelegt wurde!;ENU=Processing only possible, if this user has been created in TempVision';
+      TgError998@1113500005 : TextConst 'DEU=Bearbeitung nur mîglich, wenn dieser Benutzer in TempVision einem Personal-Stammsatz zugewiesen wurde!;ENU=Processing only possible, if this user has been assigned to an employee-record within TempVision';
+      GrUserCock@1000000019 : Record 5056430;
+      GrCockMessage@1113500009 : Record 5056412;
+      GbNoAccessLinkedPrograms@1000000020 : Boolean;
+      GbINSenderEmployeeNo@1000000000 : Boolean INDATASET;
+      GbINSenderEmployeeName@1000000001 : Boolean INDATASET;
+      GbINSenderCreatedDate@1000000002 : Boolean INDATASET;
+      GbINSenderCreatedTime@1000000003 : Boolean INDATASET;
+      GbINSenderMessage@1000000007 : Boolean INDATASET;
+      GbINSenderPriority@1000000006 : Boolean INDATASET;
+      GbINSenderToFinishToDate@1000000005 : Boolean INDATASET;
+      GbINSenderToFinishToTime@1000000004 : Boolean INDATASET;
+      GbINRecipientProcessingType@1000000011 : Boolean INDATASET;
+      GbINRecipientRead@1000000010 : Boolean INDATASET;
+      GbINRecipientInProcessing@1000000009 : Boolean INDATASET;
+      GbINRecipientComment@1000000008 : Boolean INDATASET;
+      GbINRecipientFinished@1000000015 : Boolean INDATASET;
+      GbINRecipientDeleted@1000000014 : Boolean INDATASET;
+      GbINRecipientDeletedShown@1000000013 : Boolean INDATASET;
+      GbINRecipientAutoCreateMessage@1000000012 : Boolean INDATASET;
+      GbINProcessingEmployeeNo@1000000016 : Boolean INDATASET;
+      GbINProcessingEmployeeName@1000000017 : Boolean INDATASET;
+
+    PROCEDURE VarSetupUser@1113500008();
+    BEGIN
+      GbNoAccessLinkedPrograms := FALSE;
+      GbINSenderEmployeeNo := FALSE;
+      GbINSenderEmployeeName := FALSE;
+      GbINSenderCreatedDate := FALSE;
+      GbINSenderCreatedTime := FALSE;
+      GbINSenderMessage := FALSE;
+      GbINSenderPriority := FALSE;
+      GbINSenderToFinishToDate := FALSE;
+      GbINSenderToFinishToTime := FALSE;
+      GbINRecipientProcessingType := FALSE;
+      GbINRecipientRead := FALSE;
+      GbINRecipientInProcessing := FALSE;
+      GbINRecipientComment := FALSE;
+      GbINRecipientFinished := FALSE;
+      GbINRecipientDeleted := FALSE;
+      GbINRecipientDeletedShown := FALSE;
+      GbINRecipientAutoCreateMessage := FALSE;
+      GbINProcessingEmployeeNo := FALSE;
+      GbINProcessingEmployeeName := FALSE;
+
+      IF GrSetupCock.GET('1') THEN BEGIN
+        GbINSenderEmployeeNo := GrSetupCock.INSenderEmployeeNo;
+        GbINSenderEmployeeName := GrSetupCock.INSenderEmployeeName;
+        GbINSenderCreatedDate := GrSetupCock.INSenderCreatedDate;
+        GbINSenderCreatedTime := GrSetupCock.INSenderCreatedTime;
+        GbINSenderMessage := GrSetupCock.INSenderMessage;
+        GbINSenderPriority := GrSetupCock.INSenderPriority;
+        GbINSenderToFinishToDate := GrSetupCock.INSenderToFinishToDate;
+        GbINSenderToFinishToTime := GrSetupCock.INSenderToFinishToTime;
+        GbINRecipientProcessingType := GrSetupCock.INRecipientProcessingType;
+        GbINRecipientRead := GrSetupCock.INRecipientRead;
+        GbINRecipientInProcessing := GrSetupCock.INRecipientInProcessing;
+        GbINRecipientComment := GrSetupCock.INRecipientComment;
+        GbINRecipientFinished := GrSetupCock.INRecipientFinished;
+        GbINRecipientDeleted := GrSetupCock.INRecipientDeleted;
+        GbINRecipientDeletedShown := GrSetupCock.INRecipientDeletedShown;
+        GbINRecipientAutoCreateMessage := GrSetupCock.INRecipientAutoCreateMessage;
+        GbINProcessingEmployeeNo := GrSetupCock.INProcessingEmployeeNo;
+        GbINProcessingEmployeeName := GrSetupCock.INProcessingEmployeeName;
+      END;
+
+      IF UPPERCASE(USERID) <> '' THEN BEGIN
+        GrUserCock.RESET;
+        GrUserCock.SETRANGE(GrUserCock."User No.",UPPERCASE(USERID));
+        IF GrUserCock.FIND('-') THEN BEGIN
+          IF GrUserCock.ControlActive THEN BEGIN
+            GbNoAccessLinkedPrograms := GrUserCock.NoAccessLinkedPrograms;
+            GbINSenderEmployeeNo := GrUserCock.INSenderEmployeeNo;
+            GbINSenderEmployeeName := GrUserCock.INSenderEmployeeName;
+            GbINSenderCreatedDate := GrUserCock.INSenderCreatedDate;
+            GbINSenderCreatedTime := GrUserCock.INSenderCreatedTime;
+            GbINSenderMessage := GrUserCock.INSenderMessage;
+            GbINSenderPriority := GrUserCock.INSenderPriority;
+            GbINSenderToFinishToDate := GrUserCock.INSenderToFinishToDate;
+            GbINSenderToFinishToTime := GrUserCock.INSenderToFinishToTime;
+            GbINRecipientProcessingType := GrUserCock.INRecipientProcessingType;
+            GbINRecipientRead := GrUserCock.INRecipientRead;
+            GbINRecipientInProcessing := GrUserCock.INRecipientInProcessing;
+            GbINRecipientComment := GrUserCock.INRecipientComment;
+            GbINRecipientFinished := GrUserCock.INRecipientFinished;
+            GbINRecipientDeleted := GrUserCock.INRecipientDeleted;
+            GbINRecipientDeletedShown := GrUserCock.INRecipientDeletedShown;
+            GbINRecipientAutoCreateMessage := GrUserCock.INRecipientAutoCreateMessage;
+            GbINProcessingEmployeeNo := GrUserCock.INProcessingEmployeeNo;
+            GbINProcessingEmployeeName := GrUserCock.INProcessingEmployeeName;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE SetFilterDeleted@1113500000();
+    VAR
+      LbRecipientDeletedShown@1113500000 : Boolean;
+    BEGIN
+      LbRecipientDeletedShown := FALSE;
+      GrCockMessage.RESET;
+      GrCockMessage.SETRANGE(GrCockMessage.RecipientEmployeeNo,GrEmployee."No.");
+      GrCockMessage.SETRANGE(GrCockMessage.RecipientDeletedShown,TRUE);
+      IF GrCockMessage.FIND('-') THEN BEGIN
+        LbRecipientDeletedShown := TRUE;
+      END;
+
+      Rec.RESET;
+      Rec.FILTERGROUP(4);
+      Rec.SETRANGE(Rec.RecipientEmployeeNo,GrEmployee."No.");
+      IF NOT LbRecipientDeletedShown THEN BEGIN
+        Rec.SETRANGE(Rec.RecipientDeleted,FALSE);
+      END;
+      Rec.FILTERGROUP(0);
+    END;
+
+    PROCEDURE AccessLinkedPrograms1@1000000000();
+    BEGIN
+      IF NOT GbNoAccessLinkedPrograms THEN BEGIN
+        CLEAR(GfCockMsgInBoxList);
+        GfCockMsgInBoxList.RUNMODAL;
+      END;
+    END;
+
+    PROCEDURE AccessLinkedPrograms2@1000000001();
+    BEGIN
+      IF NOT GbNoAccessLinkedPrograms THEN BEGIN
+        CLEAR(GfCockMsgInBoxList);
+        GfCockMsgInBoxList.RUNMODAL;
+        SetFilterDeleted;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,152 @@
+OBJECT Page 67427 Sales Advance Planning Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.06.18;
+    Time=12:00:00;
+    Version List=AZ11.00,PSA11.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Verkaufsanzahlungsplanposten;
+               ENU=Sales Advance Planning Entries];
+    SourceTable=Table67420;
+    DataCaptionFields=Source No.;
+    PageType=List;
+    OnQueryClosePage=BEGIN
+                       IF CloseAction = ACTION::LookupOK THEN
+                           LookupOKOnPush;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 67420;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 67421;1  ;Group     ;
+                GroupType=Repeater }
+
+    { 67422;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Entry No.";
+                ImplicitType=Integer }
+
+    { 67423;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Date of Invoice";
+                ImplicitType=Date }
+
+    { 67424;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 67425;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Adv. Amount";
+                ImplicitType=Decimal }
+
+    { 67426;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Cumulative Advance";
+                ImplicitType=Boolean }
+
+    { 67427;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 1109600000;2;Field  ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Work Package Code";
+                ImplicitType=Code20 }
+
+    { 1109600002;2;Field  ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Phase Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 1109600004;2;Field  ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Task Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 1109600006;2;Field  ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Step Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 67428;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Refer to Sales";
+                ImplicitType=Boolean }
+
+    { 67429;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Advance Invoice No.";
+                ImplicitType=Code20 }
+
+  }
+  CODE
+  {
+    VAR
+      AdvPlanEntry@67420 : Record 67420;
+      SalesHeader@67421 : Record 36;
+      SalesInvHeader@67422 : Record 112;
+      TotalUnitPrice@67423 : Decimal;
+
+    PROCEDURE DefSalesHeader@67420(SalesHeaderPar@67420 : Record 36);
+    BEGIN
+      SalesHeader := SalesHeaderPar;
+    END;
+
+    LOCAL PROCEDURE LookupOKOnPush@67421();
+    VAR
+      AdvMgtLoc@67423 : Codeunit 67420;
+      InvCounterLoc@67424 : Integer;
+    BEGIN
+      // start az003.mz
+      CurrPage.SETSELECTIONFILTER(Rec);
+      CLEAR(AdvMgtLoc);
+
+      AdvMgtLoc.CreateSalesInvoicesForAdvPlan(Rec,SalesHeader."No.",InvCounterLoc);
+      // stop az003.mz
+    END;
+
+    BEGIN
+    {
+      --------------------------------------------------------
+      KUMAvision AG: Modul PrePayment (Anzahlungen)
+      --------------------------------------------------------
+      Nr.   Date       Sign      Description
+      --------------------------------------------------------
+      00    10.04.03   KVS.TR    Created
+      01    28.04.03   kvs.mr    Field "Job No." + DataCaptionField inserted
+      02    30.11.10   mr        Selection for RTC
+                                           new functions
+                                              DefSalesHeader
+                                              LookupOKOnPush
+                                              TransferAdvanceToSalesLine
+      003   2018-03-26 mz        changed OnLookupAction
+                                 delete TransferAdvanceToSalesLine
+
+      ----------------------------------------------
+      Kumavision AG : project (PSA)
+      ----------------------------------------------
+      No. Date     Sign   Description
+      ----------------------------------------------
+      01  15.07.05 mr     New Fields
+                            5025880 Work Paket Code
+                            5025881 Phase Code
+                            5025882 Task Code
+                            5025883 Step Code
+    }
+    END.
+  }
+}
+

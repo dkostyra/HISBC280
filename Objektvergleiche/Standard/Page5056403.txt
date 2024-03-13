@@ -1,0 +1,670 @@
+OBJECT Page 5056403 TP.Overtime/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.10.13;
+    Time=14:29:07;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ZV.Mehrarbeit;
+               ENU=TP Overtime];
+    DataCaptionExpr=GtTitle;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000001;  ;ActionContainer;
+                      Name=<Action1900000001>;
+                      CaptionML=DEU=<Action1900000001>;
+                      ActionContainerType=RelatedInformation }
+      { 1113500000;1 ;ActionGroup;
+                      Name=<Action1113500016>;
+                      CaptionML=[DEU=Verzweigen;
+                                 ENU=Branch];
+                      ActionContainerType=NewDocumentItems }
+      { 51      ;2   ;Action    ;
+                      Name=<Action51>;
+                      CaptionML=[DEU=&Mehrarbeits-Objekt;
+                                 ENU=Overtime-Object];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AddAction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(GfTimeGrid);
+                                 IF GcGridOver <> '' THEN BEGIN
+                                   GfTimeGrid.Def(GcGridOver);
+                                 END;
+                                 GfTimeGrid.RUNMODAL;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000002;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 33  ;2   ;Field     ;
+                CaptionML=[DEU=Gesamte Mehrarbeit;
+                           ENU=Total Overtime];
+                SourceExpr=GcOvertime;
+                OnValidate=BEGIN
+                             IF GcOvertime <> '' THEN BEGIN
+                               IF NOT GrTimeAcc.GET(GcOvertime) THEN BEGIN
+                                 GcOvertime := '';
+                                 MESSAGE(TgError001);
+                               END ELSE BEGIN
+                                 IF GrTimeAcc."Class (General)" <> GrTimeAcc."Class (General)"::Overtime THEN BEGIN
+                                   GcOvertime := '';
+                                   MESSAGE(TgError001);
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrTimeAcc.RESET;
+                           GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::Overtime);
+                           CLEAR(GfTimeAcc);
+                           GfTimeAcc.SETTABLEVIEW(GrTimeAcc);
+                           GfTimeAcc.LOOKUPMODE(TRUE);
+                           IF GfTimeAcc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfTimeAcc.GETRECORD(GrTimeAcc);
+                             GcOvertime := GrTimeAcc."No.";
+                           END;
+                         END;
+                          }
+
+    { 1113500002;2;Field  ;
+                CaptionML=[DEU=Mehrarbeit vor Beginn;
+                           ENU=Overtime before Begin];
+                SourceExpr=GcOvertimePre;
+                OnValidate=BEGIN
+                             IF GcOvertimePre <> '' THEN BEGIN
+                               IF NOT GrTimeAcc.GET(GcOvertimePre) THEN BEGIN
+                                 GcOvertimePre := '';
+                                 MESSAGE(TgError001);
+                               END ELSE BEGIN
+                                 IF GrTimeAcc."Class (General)" <> GrTimeAcc."Class (General)"::Overtime THEN BEGIN
+                                   GcOvertimePre := '';
+                                   MESSAGE(TgError001);
+                                 END;
+                               END;
+                             END;
+                             IF GcOvertimePre <> '' THEN BEGIN
+                               IF (GzTarBegCloc <> 0T) AND (GzTarEndCloc <> 0T) THEN BEGIN
+                                 IF GzmClocOverFr[1] <> 0T THEN BEGIN
+                                   GzmInpClocOverSplit[1] := GzmClocOverFr[1];
+                                   GcmInpBezOverSplit[1] := GcmBezOverFr[1];
+                                 END ELSE BEGIN
+                                   GzmInpClocOverSplit[1] := 000000T;
+                                   GcmInpBezOverSplit[1] := 'V';
+                                 END;
+                                 GcmInpTAOverSplit[1] := GcOvertimePre;
+                               END;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrTimeAcc.RESET;
+                           GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::Overtime);
+                           CLEAR(GfTimeAcc);
+                           GfTimeAcc.SETTABLEVIEW(GrTimeAcc);
+                           GfTimeAcc.LOOKUPMODE(TRUE);
+                           IF GfTimeAcc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfTimeAcc.GETRECORD(GrTimeAcc);
+                             GcOvertimePre := GrTimeAcc."No.";
+                             IF GcOvertimePre <> '' THEN BEGIN
+                               IF (GzTarBegCloc <> 0T) AND (GzTarEndCloc <> 0T) THEN BEGIN
+                                 IF GzmClocOverFr[1] <> 0T THEN BEGIN
+                                   GzmInpClocOverSplit[1] := GzmClocOverFr[1];
+                                   GcmInpBezOverSplit[1] := GcmBezOverFr[1];
+                                 END ELSE BEGIN
+                                   GzmInpClocOverSplit[1] := 000000T;
+                                   GcmInpBezOverSplit[1] := 'V';
+                                 END;
+                                 GcmInpTAOverSplit[1] := GcOvertimePre;
+                               END;
+                             END;
+                           END;
+                         END;
+                          }
+
+    { 1113500001;2;Field  ;
+                CaptionML=[DEU=Mehrarbeit nach Ende;
+                           ENU=Overtime after End];
+                SourceExpr=GcOvertimeFoll;
+                OnValidate=BEGIN
+                             IF GcOvertimeFoll <> '' THEN BEGIN
+                               IF NOT GrTimeAcc.GET(GcOvertimeFoll) THEN BEGIN
+                                 GcOvertimeFoll := '';
+                                 MESSAGE(TgError001);
+                               END ELSE BEGIN
+                                 IF GrTimeAcc."Class (General)" <> GrTimeAcc."Class (General)"::Overtime THEN BEGIN
+                                   GcOvertimeFoll := '';
+                                   MESSAGE(TgError001);
+                                 END;
+                               END;
+                             END;
+                             IF GcOvertimeFoll <> '' THEN BEGIN
+                               IF (GzTarBegCloc <> 0T) AND (GzTarEndCloc <> 0T) THEN BEGIN
+                                 GzmInpClocOverSplit[2] := GzTarEndCloc;
+                                 GcmInpBezOverSplit[2] := GcTarEndBez;
+                                 GcmInpTAOverSplit[2] := GcOvertimeFoll;
+                               END;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrTimeAcc.RESET;
+                           GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::Overtime);
+                           CLEAR(GfTimeAcc);
+                           GfTimeAcc.SETTABLEVIEW(GrTimeAcc);
+                           GfTimeAcc.LOOKUPMODE(TRUE);
+                           IF GfTimeAcc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfTimeAcc.GETRECORD(GrTimeAcc);
+                             GcOvertimeFoll := GrTimeAcc."No.";
+                             IF GcOvertimeFoll <> '' THEN BEGIN
+                               IF (GzTarBegCloc <> 0T) AND (GzTarEndCloc <> 0T) THEN BEGIN
+                                 GzmInpClocOverSplit[2] := GzTarEndCloc;
+                                 GcmInpBezOverSplit[2] := GcTarEndBez;
+                                 GcmInpTAOverSplit[2] := GcOvertimeFoll;
+                               END;
+                             END;
+                           END;
+                         END;
+                          }
+
+    { 1113500003;2;Field  ;
+                CaptionML=[DEU=Karenzierung deaktiv;
+                           ENU=Rounding Inactive];
+                SourceExpr=GbRoundDea }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Mehrarbeitsobjekt;
+                           ENU=Overtime Object];
+                SourceExpr=GcGridOver;
+                OnValidate=BEGIN
+                             IF GcGridOver <> '' THEN BEGIN
+                               IF NOT GrTimeGrid.GET(GcGridOver) THEN BEGIN
+                                 GcGridOver := '';
+                                 MESSAGE(TgError002);
+                               END ELSE BEGIN
+                                 IF GrTimeGrid."Object Class" <> GrTimeGrid."Object Class"::"Overtime Object 2000-2999" THEN BEGIN
+                                   GcGridOver := '';
+                                   MESSAGE(TgError002);
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrTimeGrid.RESET;
+                           GrTimeGrid.SETRANGE(GrTimeGrid."Object Class",GrTimeGrid."Object Class"::"Overtime Object 2000-2999");
+                           CLEAR(GfTimeGrid);
+                           GfTimeGrid.SETTABLEVIEW(GrTimeGrid);
+                           GfTimeGrid.LOOKUPMODE(TRUE);
+                           IF GfTimeGrid.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfTimeGrid.GETRECORD(GrTimeGrid);
+                             GcGridOver := GrTimeGrid."No.";
+                           END;
+                         END;
+                          }
+
+    { 34  ;2   ;Field     ;
+                CaptionML=[DEU=Buchung 1. Splitpunkt;
+                           ENU=Clock./Ref. 1. Split Point];
+                SourceExpr=GzmInpClocOverSplit[1] }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmInpBezOverSplit[1] }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto 1. Splitpunkt;
+                           ENU=Time Account 1. Split Point];
+                SourceExpr=GcmInpTAOverSplit[1];
+                OnValidate=BEGIN
+                             IF GcmInpTAOverSplit[1] <> '' THEN BEGIN
+                               IF NOT GrTimeAcc.GET(GcmInpTAOverSplit[1]) THEN BEGIN
+                                 GcmInpTAOverSplit[1] := '';
+                                 MESSAGE(TgError001);
+                               END ELSE BEGIN
+                                 IF GrTimeAcc."Class (General)" <> GrTimeAcc."Class (General)"::Overtime THEN BEGIN
+                                   GcmInpTAOverSplit[1] := '';
+                                   MESSAGE(TgError001);
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrTimeAcc.RESET;
+                           GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::Overtime);
+                           CLEAR(GfTimeAcc);
+                           GfTimeAcc.SETTABLEVIEW(GrTimeAcc);
+                           GfTimeAcc.LOOKUPMODE(TRUE);
+                           IF GfTimeAcc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfTimeAcc.GETRECORD(GrTimeAcc);
+                             GcmInpTAOverSplit[1] := GrTimeAcc."No.";
+                           END;
+                         END;
+                          }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Stunden 1. Splitpunkt;
+                           ENU=Hours 1. Split Point];
+                SourceExpr=GnmInpValOverSplit[1];
+                OnValidate=VAR
+                             LiTim@1113500001 : Integer;
+                           BEGIN
+                             IF GnmInpValOverSplit[1] > 0 THEN BEGIN
+                               IF GzmInpClocOverSplit[1] <> 0T THEN BEGIN
+                                 LiTim := GuStdServices.TvTimeAbs(GzmInpClocOverSplit[1],GcmInpBezOverSplit[1]);
+                                 LiTim := LiTim + ROUND((GnmInpValOverSplit[1] * 60),1);
+                                 GzmInpClocOverSplit[2] := GuStdServices.TvAbsTime(LiTim);
+                                 GcmInpBezOverSplit[2] := GuStdServices.TvAbsRef(LiTim);
+                               END;
+                             END;
+                           END;
+                            }
+
+    { 35  ;2   ;Field     ;
+                CaptionML=[DEU=Buchung 2. Splitpunkt;
+                           ENU=Clock./Ref. 2. Split Point];
+                SourceExpr=GzmInpClocOverSplit[2] }
+
+    { 31  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmInpBezOverSplit[2] }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto 2. Splitpunkt;
+                           ENU=Time Account 2. Split Point];
+                SourceExpr=GcmInpTAOverSplit[2];
+                OnValidate=BEGIN
+                             IF GcmInpTAOverSplit[2] <> '' THEN BEGIN
+                               IF NOT GrTimeAcc.GET(GcmInpTAOverSplit[2]) THEN BEGIN
+                                 GcmInpTAOverSplit[2] := '';
+                                 MESSAGE(TgError001);
+                               END ELSE BEGIN
+                                 IF GrTimeAcc."Class (General)" <> GrTimeAcc."Class (General)"::Overtime THEN BEGIN
+                                   GcmInpTAOverSplit[2] := '';
+                                   MESSAGE(TgError001);
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrTimeAcc.RESET;
+                           GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::Overtime);
+                           CLEAR(GfTimeAcc);
+                           GfTimeAcc.SETTABLEVIEW(GrTimeAcc);
+                           GfTimeAcc.LOOKUPMODE(TRUE);
+                           IF GfTimeAcc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfTimeAcc.GETRECORD(GrTimeAcc);
+                             GcmInpTAOverSplit[2] := GrTimeAcc."No.";
+                           END;
+                         END;
+                          }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Stunden 2. Splitpunkt;
+                           ENU=Hours 2. Split Point];
+                SourceExpr=GnmInpValOverSplit[2];
+                OnValidate=VAR
+                             LiTim@1113500001 : Integer;
+                           BEGIN
+                             IF GnmInpValOverSplit[2] > 0 THEN BEGIN
+                               IF GzmInpClocOverSplit[2] <> 0T THEN BEGIN
+                                 LiTim := GuStdServices.TvTimeAbs(GzmInpClocOverSplit[2],GcmInpBezOverSplit[2]);
+                                 LiTim := LiTim + ROUND((GnmInpValOverSplit[2] * 60),1);
+                                 GzmInpClocOverSplit[3] := GuStdServices.TvAbsTime(LiTim);
+                                 GcmInpBezOverSplit[3] := GuStdServices.TvAbsRef(LiTim);
+                               END;
+                             END;
+                           END;
+                            }
+
+    { 36  ;2   ;Field     ;
+                CaptionML=[DEU=Buchung 3. Splitpunkt;
+                           ENU=Clock./Ref. 3. Split Point];
+                SourceExpr=GzmInpClocOverSplit[3] }
+
+    { 32  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmInpBezOverSplit[3] }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto 3. Splitpunkt;
+                           ENU=Time Account 3. Split Point];
+                SourceExpr=GcmInpTAOverSplit[3];
+                OnValidate=BEGIN
+                             IF GcmInpTAOverSplit[3] <> '' THEN BEGIN
+                               IF NOT GrTimeAcc.GET(GcmInpTAOverSplit[3]) THEN BEGIN
+                                 GcmInpTAOverSplit[3] := '';
+                                 MESSAGE(TgError001);
+                               END ELSE BEGIN
+                                 IF GrTimeAcc."Class (General)" <> GrTimeAcc."Class (General)"::Overtime THEN BEGIN
+                                   GcmInpTAOverSplit[3] := '';
+                                   MESSAGE(TgError001);
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrTimeAcc.RESET;
+                           GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::Overtime);
+                           CLEAR(GfTimeAcc);
+                           GfTimeAcc.SETTABLEVIEW(GrTimeAcc);
+                           GfTimeAcc.LOOKUPMODE(TRUE);
+                           IF GfTimeAcc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfTimeAcc.GETRECORD(GrTimeAcc);
+                             GcmInpTAOverSplit[3] := GrTimeAcc."No.";
+                           END;
+                         END;
+                          }
+
+    { 23  ;2   ;Field     ;
+                CaptionML=[DEU=Stunden 3. Splitpunkt;
+                           ENU=Hours 3. Split Point];
+                SourceExpr=GnmInpValOverSplit[3];
+                OnValidate=VAR
+                             LiTim@1113500001 : Integer;
+                           BEGIN
+                             IF GnmInpValOverSplit[3] > 0 THEN BEGIN
+                               IF GzmInpClocOverSplit[3] <> 0T THEN BEGIN
+                                 LiTim := GuStdServices.TvTimeAbs(GzmInpClocOverSplit[3],GcmInpBezOverSplit[3]);
+                                 LiTim := LiTim + ROUND((GnmInpValOverSplit[3] * 60),1);
+                                 GzmInpClocOverSplit[4] := GuStdServices.TvAbsTime(LiTim);
+                                 GcmInpBezOverSplit[4] := GuStdServices.TvAbsRef(LiTim);
+                               END;
+                             END;
+                           END;
+                            }
+
+    { 44  ;2   ;Field     ;
+                CaptionML=[DEU=Buchung 4. Splitpunkt;
+                           ENU=Clock./Ref. 4. Split Point];
+                SourceExpr=GzmInpClocOverSplit[4] }
+
+    { 43  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmInpBezOverSplit[4] }
+
+    { 42  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto 4. Splitpunkt;
+                           ENU=Time Account 4. Split Point];
+                SourceExpr=GcmInpTAOverSplit[4];
+                OnValidate=BEGIN
+                             IF GcmInpTAOverSplit[4] <> '' THEN BEGIN
+                               IF NOT GrTimeAcc.GET(GcmInpTAOverSplit[4]) THEN BEGIN
+                                 GcmInpTAOverSplit[4] := '';
+                                 MESSAGE(TgError001);
+                               END ELSE BEGIN
+                                 IF GrTimeAcc."Class (General)" <> GrTimeAcc."Class (General)"::Overtime THEN BEGIN
+                                   GcmInpTAOverSplit[4] := '';
+                                   MESSAGE(TgError001);
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrTimeAcc.RESET;
+                           GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::Overtime);
+                           CLEAR(GfTimeAcc);
+                           GfTimeAcc.SETTABLEVIEW(GrTimeAcc);
+                           GfTimeAcc.LOOKUPMODE(TRUE);
+                           IF GfTimeAcc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfTimeAcc.GETRECORD(GrTimeAcc);
+                             GcmInpTAOverSplit[4] := GrTimeAcc."No.";
+                           END;
+                         END;
+                          }
+
+    { 41  ;2   ;Field     ;
+                CaptionML=[DEU=Stunden 4. Splitpunkt;
+                           ENU=Hours 4. Split Point];
+                SourceExpr=GnmInpValOverSplit[4] }
+
+    { 11  ;2   ;Field     ;
+                CaptionML=[DEU=Buchung Mehr.Von 1;
+                           ENU=Clock./Ref. Overt. from 1];
+                SourceExpr=GzmClocOverFr[1];
+                Editable=FALSE }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOverFr[1];
+                Editable=FALSE }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Buchung Mehr.Bis 1;
+                           ENU=Clock./Ref. Overt. to 1];
+                SourceExpr=GzmClocOverTo[1];
+                Editable=FALSE }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOverTo[1];
+                Editable=FALSE }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto Mehrarbeit 1;
+                           ENU=Time Account Overtime 1];
+                SourceExpr=GcmTAOverSplit[1];
+                TableRelation="Time Account/T".No.;
+                Editable=FALSE }
+
+    { 19  ;2   ;Field     ;
+                CaptionML=[DEU=Buchung Mehr.Von 2;
+                           ENU=Clock./Ref. Overt. from 2];
+                SourceExpr=GzmClocOverFr[2];
+                Editable=FALSE }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOverFr[2];
+                Editable=FALSE }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=Buchung Mehr.Bis 2;
+                           ENU=Clock./Ref. Overt. to 2];
+                SourceExpr=GzmClocOverTo[2];
+                Editable=FALSE }
+
+    { 15  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOverTo[2];
+                Editable=FALSE }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto Mehrarbeit 2;
+                           ENU=Time Account Overtime 2];
+                SourceExpr=GcmTAOverSplit[2];
+                TableRelation="Time Account/T".No.;
+                Editable=FALSE }
+
+    { 29  ;2   ;Field     ;
+                CaptionML=[DEU=Buchung Mehr.Von 3;
+                           ENU=Clock./Ref. Overt. from 3];
+                SourceExpr=GzmClocOverFr[3];
+                Editable=FALSE }
+
+    { 28  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOverFr[3];
+                Editable=FALSE }
+
+    { 25  ;2   ;Field     ;
+                CaptionML=[DEU=Buchung Mehr.Bis 3;
+                           ENU=Clock./Ref. Overt. to 1];
+                SourceExpr=GzmClocOverTo[3];
+                Editable=FALSE }
+
+    { 26  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOverTo[3];
+                Editable=FALSE }
+
+    { 27  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto Mehrarbeit 3;
+                           ENU=Time Account Overtime 3];
+                SourceExpr=GcmTAOverSplit[3];
+                TableRelation="Time Account/T".No.;
+                Editable=FALSE }
+
+    { 48  ;2   ;Field     ;
+                CaptionML=[DEU=Buchung Mehr.Von 4;
+                           ENU=Clock./Ref. Overt. from 4];
+                SourceExpr=GzmClocOverFr[4];
+                Editable=FALSE }
+
+    { 46  ;2   ;Field     ;
+                CaptionML=[DEU=Buchung Mehr.Bis 4;
+                           ENU=Clock./Ref. Overt. to 4];
+                SourceExpr=GzmClocOverTo[4];
+                Editable=FALSE }
+
+    { 47  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOverFr[4];
+                Editable=FALSE }
+
+    { 49  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug;
+                           ENU=Reference];
+                CharAllowed=VVFFvvff;
+                SourceExpr=GcmBezOverTo[4];
+                Editable=FALSE }
+
+    { 50  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto Mehrarbeit 4;
+                           ENU=Time Account Overtime 4];
+                SourceExpr=GcmTAOverSplit[4];
+                TableRelation="Time Account/T".No.;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      GfTimeAcc@1113500025 : Page 5056321;
+      GfTimeGrid@1113500020 : Page 5056344;
+      GuStdServices@1113500019 : Codeunit 5056250;
+      GrTimeAcc@1113500024 : Record 5056290;
+      GrTimeGrid@1113500023 : Record 5056307;
+      GtTitle@1113500018 : Text[80];
+      GcOvertime@1113500017 : Code[10];
+      GcOvertimePre@1113500016 : Code[10];
+      GcOvertimeFoll@1113500015 : Code[10];
+      GbRoundDea@1113500014 : Boolean;
+      GcGridOver@1113500013 : Code[10];
+      GzmInpClocOverSplit@1113500012 : ARRAY [4] OF Time;
+      GcmInpBezOverSplit@1113500011 : ARRAY [4] OF Code[1];
+      GcmInpTAOverSplit@1113500010 : ARRAY [4] OF Code[10];
+      GnmInpValOverSplit@1113500009 : ARRAY [4] OF Decimal;
+      GzmClocOverFr@1113500008 : ARRAY [12] OF Time;
+      GcmBezOverFr@1113500007 : ARRAY [12] OF Code[1];
+      GzmClocOverTo@1113500006 : ARRAY [12] OF Time;
+      GcmBezOverTo@1113500005 : ARRAY [12] OF Code[1];
+      GcmTAOverSplit@1113500004 : ARRAY [12] OF Code[10];
+      GzTarBegCloc@1113500003 : Time;
+      GcTarBegBez@1113500002 : Code[1];
+      GzTarEndCloc@1113500001 : Time;
+      GcTarEndBez@1113500000 : Code[1];
+      TgError001@1113500021 : TextConst 'DEU=Zeitkonto ungÅltig;ENU=Time Account not correct';
+      TgError002@1113500022 : TextConst 'DEU=Zeitraster ungÅltig;ENU=Time Grid not correct';
+
+    PROCEDURE Title@3(PtTitle@1113500000 : Text[80]);
+    VAR
+      LiI@1113500001 : Integer;
+      LiJ@1113500002 : Integer;
+    BEGIN
+      GtTitle := PtTitle;
+    END;
+
+    PROCEDURE Def@1(PcOvertime@1113500016 : Code[10];PbRoundDea@1113500015 : Boolean;PcGridOver@1113500014 : Code[10];PzmInpClocOverSplit@1113500013 : ARRAY [4] OF Time;PcmInpBezOverSplit@1113500012 : ARRAY [4] OF Code[1];PcmInpTAOverSplit@1113500010 : ARRAY [4] OF Code[10];PnmInpValOverSplit@1113500009 : ARRAY [4] OF Decimal;PzmClocOverFr@1113500008 : ARRAY [12] OF Time;PcmBezOverFr@1113500007 : ARRAY [12] OF Code[1];PzmClocOverTo@1113500006 : ARRAY [12] OF Time;PcmBezOverTo@1113500005 : ARRAY [12] OF Code[1];PcmTAOverSplit@1113500004 : ARRAY [12] OF Code[10];PzTarBegCloc@1113500003 : Time;PcTarBegBez@1113500002 : Code[1];PzTarEndCloc@1113500001 : Time;PcTarEndBez@1113500000 : Code[1]);
+    VAR
+      LiI@1113500011 : Integer;
+    BEGIN
+      GcOvertime := PcOvertime;
+      GbRoundDea := PbRoundDea;
+      GcGridOver := PcGridOver;
+      FOR LiI := 1 TO 4 DO BEGIN
+        GzmInpClocOverSplit[LiI] := PzmInpClocOverSplit[LiI];
+        GcmInpBezOverSplit[LiI] := PcmInpBezOverSplit[LiI];
+        GcmInpTAOverSplit[LiI] := PcmInpTAOverSplit[LiI];
+        GnmInpValOverSplit[LiI] := PnmInpValOverSplit[LiI];
+      END;
+      FOR LiI := 1 TO 12 DO BEGIN
+        GzmClocOverFr[LiI] := PzmClocOverFr[LiI];
+        GcmBezOverFr[LiI] := PcmBezOverFr[LiI];
+        GzmClocOverTo[LiI] := PzmClocOverTo[LiI];
+        GcmBezOverTo[LiI] := PcmBezOverTo[LiI];
+        GcmTAOverSplit[LiI] := PcmTAOverSplit[LiI];
+      END;
+      GzTarBegCloc := PzTarBegCloc;
+      GcTarBegBez := PcTarBegBez;
+      GzTarEndCloc := PzTarEndCloc;
+      GcTarEndBez := PcTarEndBez;
+    END;
+
+    PROCEDURE Back@2(VAR BcOvertime@1113500012 : Code[10];VAR BbRoundDea@1113500010 : Boolean;VAR BcGridOver@1113500009 : Code[10];VAR BzmInpClocOverSplit@1113500008 : ARRAY [4] OF Time;VAR BcmInpBezOverSplit@1113500007 : ARRAY [4] OF Code[1];VAR BcmInpTAOverSplit@1113500006 : ARRAY [4] OF Code[10];VAR BnmInpValOverSplit@1113500005 : ARRAY [4] OF Decimal;VAR BzmClocOverFr@1113500004 : ARRAY [12] OF Time;VAR BcmBezOverFr@1113500003 : ARRAY [12] OF Code[1];VAR BzmClocOverTo@1113500002 : ARRAY [12] OF Time;VAR BcmBezOverTo@1113500001 : ARRAY [12] OF Code[1];VAR BcmTAOverSplit@1113500000 : ARRAY [12] OF Code[10]);
+    VAR
+      LiI@1113500011 : Integer;
+    BEGIN
+      BcOvertime := GcOvertime;
+      BbRoundDea := GbRoundDea;
+      BcGridOver := GcGridOver;
+      FOR LiI := 1 TO 4 DO BEGIN
+        BzmInpClocOverSplit[LiI] := GzmInpClocOverSplit[LiI];
+        BcmInpBezOverSplit[LiI] := GcmInpBezOverSplit[LiI];
+        BcmInpTAOverSplit[LiI] := GcmInpTAOverSplit[LiI];
+        BnmInpValOverSplit[LiI] := GnmInpValOverSplit[LiI];
+      END;
+      FOR LiI := 1 TO 12 DO BEGIN
+        BzmClocOverFr[LiI] := GzmClocOverFr[LiI];
+        BcmBezOverFr[LiI] := GcmBezOverFr[LiI];
+        BzmClocOverTo[LiI] := GzmClocOverTo[LiI];
+        BcmBezOverTo[LiI] := GcmBezOverTo[LiI];
+        BcmTAOverSplit[LiI] := GcmTAOverSplit[LiI];
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

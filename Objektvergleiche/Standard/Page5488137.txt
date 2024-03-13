@@ -1,0 +1,354 @@
+OBJECT Page 5488137 Order Quote Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.10.18;
+    Time=01:00:00;
+    Version List=ZPE11.00.30;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Order Quote Lines];
+    SourceTable=Table246;
+    SourceTableView=WHERE(Worksheet Template Name=CONST(''));
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnInit=BEGIN
+             BANF := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       ShowShortcutDimCode(ShortcutDimCode);
+                     END;
+
+    OnNewRecord=BEGIN
+                  BANF := TRUE;
+                END;
+
+    OnInsertRecord=BEGIN
+                     BANF := TRUE;
+                     OrderQuoteSetup.GET();
+                     //"Purchase Order Type" := OrderQuoteSetup."Purchase Order Type";
+                     "Requester ID" := USERID;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     //start zpe-003.mmi
+                     VALIDATE(Quantity);
+                     //stop zpe-003.mmi
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 5007202 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50033   ;1   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ApplicationArea=#KVSBANF;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                                 CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 5007203 ;1   ;Action    ;
+                      Name=Open URL;
+                      CaptionML=[DEU=URL ”ffnen;
+                                 ENU=Open URL];
+                      ApplicationArea=#KVSBANF;
+                      Image=Web;
+                      OnAction=BEGIN
+                                 HYPERLINK("BANF URL");
+                               END;
+                                }
+      { 5007204 ;1   ;Action    ;
+                      Name=Zeile kopieren;
+                      CaptionML=[DEU=Zeile kopieren;
+                                 ENU=Copy Line];
+                      ApplicationArea=#KVSBANF;
+                      Image=CopyDocument;
+                      OnAction=VAR
+                                 CopyOrderQuoteLinesLoc@5007200 : Report 5488139;
+                                 OrderQuoteLoc@5007201 : Record 5488139;
+                               BEGIN
+                                 //start zpe-003.mmi
+                                 OrderQuoteLoc.GET(Rec."Journal Batch Name");
+                                 CopyOrderQuoteLinesLoc.SetOrderQuoteHeader(OrderQuoteLoc);
+                                 CopyOrderQuoteLinesLoc.RUN;
+                                 VALIDATE(Quantity);
+                                 //stop zpe-003.mmi
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                GroupType=Repeater }
+
+    { 50040;2  ;Field     ;
+                OptionCaptionML=[DEU=" ,Sachkonto,Artikel,,WG/Anlage";
+                                 ENU=" ,G/L Account,Item,,Fixed Asset"];
+                ApplicationArea=#KVSBANF;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 50039;2  ;Field     ;
+                Name=No.;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                ApplicationArea=#KVSBANF;
+                SourceExpr="BANF No. with Filter";
+                OnValidate=BEGIN
+                             ShowShortcutDimCode(ShortcutDimCode);
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 5007201;2;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Pseudo Item No.";
+                ImplicitType=Code20 }
+
+    { 50037;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Accept Action Message";
+                ImplicitType=Boolean }
+
+    { 50036;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Variant Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50035;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Location Code";
+                ImplicitType=Code10 }
+
+    { 50034;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 50032;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr=Quantity;
+                ImplicitType=Decimal }
+
+    { 50031;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="BANF URL";
+                ImplicitType=Text250 }
+
+    { 50030;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Reserved Quantity";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50029;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Description 2";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 50028;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Unit of Measure Code";
+                ImplicitType=Code10 }
+
+    { 50027;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Direct Unit Cost";
+                ImplicitType=Decimal }
+
+    { 50026;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Cost Amount";
+                ImplicitType=Decimal }
+
+    { 50023;2  ;Field     ;
+                AssistEdit=Yes;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Currency Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50022;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Line Discount %";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50021;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Due Date";
+                ImplicitType=Date }
+
+    { 50020;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Order Date";
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 50019;2  ;Field     ;
+                Name=VendorNo;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Vendor No.";
+                ImplicitType=Code20 }
+
+    { 50018;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Vendor Item No.";
+                ImplicitType=Text20 }
+
+    { 50016;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Order Address Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 50015;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Requester ID";
+                Visible=FALSE;
+                ImplicitType=Code50 }
+
+    { 50014;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr=Confirmed;
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5007200;2;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Last Modify from";
+                ImplicitType=Code50 }
+
+    { 50011;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Last Modify on";
+                Editable=false;
+                ImplicitType=DateTime }
+
+    { 50010;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Shortcut Dimension 1 Code";
+                ImplicitType=Code20 }
+
+    { 50009;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr="Shortcut Dimension 2 Code";
+                ImplicitType=Code20 }
+
+    { 50008;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr=ShortcutDimCode[3];
+                CaptionClass='1,2,3';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+                           END;
+                            }
+
+    { 50007;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr=ShortcutDimCode[4];
+                CaptionClass='1,2,4';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+                           END;
+                            }
+
+    { 50005;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr=ShortcutDimCode[5];
+                CaptionClass='1,2,5';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+                           END;
+                            }
+
+    { 50004;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr=ShortcutDimCode[6];
+                CaptionClass='1,2,6';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+                           END;
+                            }
+
+    { 50003;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr=ShortcutDimCode[7];
+                CaptionClass='1,2,7';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+                           END;
+                            }
+
+    { 50002;2  ;Field     ;
+                ApplicationArea=#KVSBANF;
+                SourceExpr=ShortcutDimCode[8];
+                CaptionClass='1,2,8';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      ShortcutDimCode@50000 : ARRAY [8] OF Code[20];
+      OrderQuoteSetup@50001 : Record 5488136;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      MMI Marcel Mihm
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2017-08-17  mmi  65           Create
+      002 2018-06-10  mmi  422          change Propertie DelayedInsert to no
+                                        add empty Type Option
+      003 2018-06-15  mmi  422          add PageAction copyLine
+    }
+    END.
+  }
+}
+

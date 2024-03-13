@@ -1,0 +1,557 @@
+OBJECT Codeunit 415 Release Purchase Document
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=NAVW114.22,ZPE13.00.31,KVS14.00;
+  }
+  PROPERTIES
+  {
+    TableNo=38;
+    Permissions=TableData 38=rm;
+    OnRun=BEGIN
+            PurchaseHeader.COPY(Rec);
+            Code;
+            Rec := PurchaseHeader;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001@1010 : TextConst 'DEU=Fr den Beleg vom Typ ''%1'' mit der Nummer %2 sind keine freizugebenden Elemente vorhanden.;ENU=There is nothing to release for the document of type %1 with the number %2.';
+      PurchSetup@1002 : Record 312;
+      InvtSetup@1000 : Record 313;
+      PurchaseHeader@1007 : Record 38;
+      WhsePurchRelease@1004 : Codeunit 5772;
+      Text002@1005 : TextConst 'DEU=Dieses Dokument kann nur freigegeben werden, wenn der Genehmigungsprozess abgeschlossen ist.;ENU=This document can only be released when the approval process is complete.';
+      Text003@1006 : TextConst 'DEU=Zum erneuten ™ffnen dieses Dokuments muss der Genehmigungsprozess abgebrochen oder abgeschlossen werden.;ENU=The approval process must be cancelled or completed to reopen this document.';
+      Text005@1001 : TextConst 'DEU=Fr den Beleg vom Typ %1 mit der Nummer %2 sind unbezahlte Vorauszahlungsrechnungen vorhanden.;ENU=There are unpaid prepayment invoices that are related to the document of type %1 with the number %2.';
+      UnpostedPrepaymentAmountsErr@1003 : TextConst '@@@="%1 - Document Type; %2 - Document No.";DEU=Fr den Beleg vom Typ ''%1'' mit der Nummer %2 sind ungebuchte Vorauszahlungsbetr„ge vorhanden.;ENU=There are unposted prepayment amounts on the document of type %1 with the number %2.';
+      PreviewMode@1008 : Boolean;
+      _KFW_@5048750 : Boolean;
+      PurchaseLib@5048751 : Codeunit 5048883;
+      MandFieldLib@5048753 : Codeunit 5048783;
+      C_KFW001@5048760 : TextConst 'DEU=Der Beleg konnte aufgrund der Ergebnisse der Pflichtfeldprfung nicht freigegeben werden.;ENU=The document cannot be released because of the results of checking mandatory fields.';
+      CalledOnSendingApprovalRequest@5048754 : Boolean;
+      ItemLib@5048755 : Codeunit 5048752;
+      SkipCheckReleaseRestrictions@1009 : Boolean;
+
+    LOCAL PROCEDURE Code@11() LinesWereModified : Boolean;
+    VAR
+      PurchLine@1006 : Record 39;
+      PrepaymentMgt@1003 : Codeunit 441;
+      NotOnlyDropShipment@1002 : Boolean;
+      PostingDate@1001 : Date;
+      PrintPostedDocuments@1000 : Boolean;
+      _KFWLoc_@5048750 : Integer;
+      PurchLineLoc@5048751 : Record 39;
+      IsHandled@1004 : Boolean;
+    BEGIN
+      WITH PurchaseHeader DO BEGIN
+        IF Status = Status::Released THEN
+          EXIT;
+
+        OnBeforeReleasePurchaseDoc(PurchaseHeader,PreviewMode);
+        IF NOT (PreviewMode OR SkipCheckReleaseRestrictions) THEN
+          CheckPurchaseReleaseRestrictions;
+
+        // Start kfw009.wme
+        // TESTFIELD("Buy-from Vendor No.");
+        // Stop kfw009.wme
+
+        PurchLine.SETRANGE("Document Type","Document Type");
+        PurchLine.SETRANGE("Document No.","No.");
+        PurchLine.SETFILTER(Type,'>0');
+        PurchLine.SETFILTER(Quantity,'<>0');
+        IF NOT PurchLine.FIND('-') THEN
+          ERROR(Text001,"Document Type","No.");
+        InvtSetup.GET;
+        IF InvtSetup."Location Mandatory" THEN BEGIN
+          PurchLine.SETRANGE(Type,PurchLine.Type::Item);
+          IF PurchLine.FIND('-') THEN
+            REPEAT
+              IF PurchLine.IsInventoriableItem THEN
+                PurchLine.TESTFIELD("Location Code");
+            UNTIL PurchLine.NEXT = 0;
+          PurchLine.SETFILTER(Type,'>0');
+        END;
+
+        OnCodeOnAfterCheck(PurchaseHeader,PurchLine,LinesWereModified);
+
+        PurchLine.SETRANGE("Drop Shipment",FALSE);
+        NotOnlyDropShipment := PurchLine.FIND('-');
+        PurchLine.RESET;
+
+        OnBeforeCalcInvDiscount(PurchaseHeader,PreviewMode);
+
+        PurchSetup.GET;
+
+      // Start kfw014.dm
+      PurchLineLoc.RESET;
+      PurchLineLoc.SETRANGE("Document Type","Document Type");
+      PurchLineLoc.SETRANGE("Document No.","No.");
+      PurchLineLoc.SETFILTER(Type,'<>%1',PurchLineLoc.Type::" ");
+      PurchLineLoc.SETFILTER(Quantity,'<>0');
+      // Purchase line must exist (see above)
+      PurchLineLoc.FINDSET(FALSE);
+      REPEAT
+        IF PurchLineLoc.Type = PurchLineLoc.Type::Item THEN BEGIN
+          PurchLineLoc.TESTFIELD("No.");
+          IF PurchLineLoc."Variant Code" = '' THEN BEGIN
+            IF ItemLib.IsVariantCodeMandatory(PurchLineLoc."No.",PurchLineLoc.Quantity) THEN
+              PurchLineLoc.FIELDERROR(
+                "Variant Code",
+                ItemLib.GetErrorTextByVariantMandatory(PurchLineLoc."No."));
+          END ELSE BEGIN
+            ItemLib.CheckItemVariantBlockedTab39(PurchLineLoc);
+          END;
+        END; // Type = Item
+      UNTIL PurchLineLoc.NEXT = 0;
+      // Stop kfw014.dm
+
+        // start kfw03.MS + kfw04.MS
+        PurchaseLib.CheckTotalStructureInPurchLine(
+          PurchaseHeader,
+          TRUE);            // TRUE: Also check field Totaling in the lines
+
+        // Start ZPE001.tme
+        IF PurchSetup."Check Pos.-No. In Purch. Lines" <> PurchSetup."Check Pos.-No. In Purch. Lines"::" " THEN BEGIN
+        // Stop ZPE001.tme
+
+          PurchaseLib.CheckPosNoNotEmptyInPurchLine(PurchaseHeader);
+        END;
+        PurchaseLib.CheckPostingCodeInPurchLines(
+          PurchaseHeader);
+        // stop kfw03.MS + kfw04.MS
+
+        // Start ZPE004.tme
+        // NOTE:
+        // On sending approval request for purchase document, first part of OnRun trigger is run
+        // including all checks, but without modifying document.
+        // Therefore, do not implement record modifications before this point.
+        IF CalledOnSendingApprovalRequest THEN
+          EXIT;
+        // Stop ZPE04.tme
+
+        IF PurchSetup."Calc. Inv. Discount" THEN BEGIN
+          PostingDate := "Posting Date";
+          PrintPostedDocuments := "Print Posted Documents";
+          CODEUNIT.RUN(CODEUNIT::"Purch.-Calc.Discount",PurchLine);
+          LinesWereModified := TRUE;
+          GET("Document Type","No.");
+          "Print Posted Documents" := PrintPostedDocuments;
+          IF PostingDate <> "Posting Date" THEN
+            VALIDATE("Posting Date",PostingDate);
+        END;
+
+        IsHandled := FALSE;
+        OnBeforeModifyPurchDoc(PurchaseHeader,PreviewMode,IsHandled);
+        IF IsHandled THEN
+          EXIT;
+
+        IF PrepaymentMgt.TestPurchasePrepayment(PurchaseHeader) AND ("Document Type" = "Document Type"::Order) THEN BEGIN
+          Status := Status::"Pending Prepayment";
+          MODIFY(TRUE);
+          OnAfterReleasePurchaseDoc(PurchaseHeader,PreviewMode,LinesWereModified);
+          EXIT;
+        END;
+        Status := Status::Released;
+
+        LinesWereModified := LinesWereModified OR CalcAndUpdateVATOnLines(PurchaseHeader,PurchLine);
+
+        OnCodeOnBeforeModifyHeader(PurchaseHeader,PurchLine,PreviewMode,LinesWereModified);
+
+        MODIFY(TRUE);
+
+        IF NotOnlyDropShipment THEN
+          IF "Document Type" IN ["Document Type"::Order,"Document Type"::"Return Order"] THEN
+            WhsePurchRelease.Release(PurchaseHeader);
+
+        OnAfterReleasePurchaseDoc(PurchaseHeader,PreviewMode,LinesWereModified);
+      END;
+    END;
+
+    [External]
+    PROCEDURE Reopen@1(VAR PurchHeader@1000 : Record 38);
+    BEGIN
+      OnBeforeReopenPurchaseDoc(PurchHeader,PreviewMode);
+
+      WITH PurchHeader DO BEGIN
+        IF Status = Status::Open THEN
+          EXIT;
+        IF "Document Type" IN ["Document Type"::Order,"Document Type"::"Return Order"] THEN
+          WhsePurchRelease.Reopen(PurchHeader);
+        Status := Status::Open;
+
+        MODIFY(TRUE);
+      END;
+
+      OnAfterReopenPurchaseDoc(PurchHeader,PreviewMode);
+    END;
+
+    [External]
+    PROCEDURE PerformManualRelease@2(VAR PurchHeader@1002 : Record 38);
+    VAR
+      PrepaymentMgt@1001 : Codeunit 441;
+    BEGIN
+      OnPerformManualReleaseOnBeforeTestPurchasePrepayment(PurchHeader,PreviewMode);
+      // Start TKFW05.MS + kfw008.wme + kfw011.wme
+      OnManualReleaseOrSendForApproval(PurchHeader,FALSE); // FALSE = Not called on sending for approval
+      // Stop TKFW05.MS + kfw008.wme + kfw011.wme
+
+      IF PrepaymentMgt.TestPurchasePrepayment(PurchHeader) THEN
+        ERROR(UnpostedPrepaymentAmountsErr,PurchHeader."Document Type",PurchHeader."No.");
+
+      OnBeforeManualReleasePurchaseDoc(PurchHeader,PreviewMode);
+      PerformManualCheckAndRelease(PurchHeader);
+      OnAfterManualReleasePurchaseDoc(PurchHeader,PreviewMode);
+    END;
+
+    [External]
+    PROCEDURE PerformManualCheckAndRelease@13(VAR PurchHeader@1002 : Record 38);
+    VAR
+      PrepaymentMgt@1001 : Codeunit 441;
+      ApprovalsMgmt@1000 : Codeunit 1535;
+      IsHandled@1003 : Boolean;
+    BEGIN
+      OnBeforePerformManualCheckAndRelease(PurchHeader,PreviewMode);
+
+      WITH PurchHeader DO
+        IF ("Document Type" = "Document Type"::Order) AND PrepaymentMgt.TestPurchasePayment(PurchHeader) THEN BEGIN
+          IF Status <> Status::"Pending Prepayment" THEN BEGIN
+            Status := Status::"Pending Prepayment";
+            MODIFY;
+            COMMIT;
+          END;
+          ERROR(Text005,"Document Type","No.");
+        END;
+
+      IF ApprovalsMgmt.IsPurchaseHeaderPendingApproval(PurchHeader) THEN
+        ERROR(Text002);
+
+      IsHandled := FALSE;
+      OnBeforePerformManualRelease(PurchHeader,PreviewMode,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      CODEUNIT.RUN(CODEUNIT::"Release Purchase Document",PurchHeader);
+    END;
+
+    [External]
+    PROCEDURE PerformManualReopen@3(VAR PurchHeader@1002 : Record 38);
+    BEGIN
+      IF PurchHeader.Status = PurchHeader.Status::"Pending Approval" THEN
+        ERROR(Text003);
+
+      OnBeforeManualReopenPurchaseDoc(PurchHeader,PreviewMode);
+      Reopen(PurchHeader);
+      OnAfterManualReopenPurchaseDoc(PurchHeader,PreviewMode);
+    END;
+
+    [External]
+    PROCEDURE ReleasePurchaseHeader@8(VAR PurchHdr@1000 : Record 38;Preview@1001 : Boolean) LinesWereModified : Boolean;
+    BEGIN
+      PreviewMode := Preview;
+      PurchaseHeader.COPY(PurchHdr);
+      LinesWereModified := Code;
+      PurchHdr := PurchaseHeader;
+    END;
+
+    [External]
+    PROCEDURE CalcAndUpdateVATOnLines@9(VAR PurchaseHeader@1003 : Record 38;VAR PurchLine@1002 : Record 39) LinesWereModified : Boolean;
+    VAR
+      TempVATAmountLine0@1001 : TEMPORARY Record 290;
+      TempVATAmountLine1@1000 : TEMPORARY Record 290;
+    BEGIN
+      PurchLine.SetPurchHeader(PurchaseHeader);
+      PurchLine.CalcVATAmountLines(0,PurchaseHeader,PurchLine,TempVATAmountLine0);
+      PurchLine.CalcVATAmountLines(1,PurchaseHeader,PurchLine,TempVATAmountLine1);
+      LinesWereModified :=
+        PurchLine.UpdateVATOnLines(0,PurchaseHeader,PurchLine,TempVATAmountLine0) OR
+        PurchLine.UpdateVATOnLines(1,PurchaseHeader,PurchLine,TempVATAmountLine1);
+    END;
+
+    [External]
+    PROCEDURE SetSkipCheckReleaseRestrictions@17();
+    BEGIN
+      SkipCheckReleaseRestrictions := TRUE;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcInvDiscount@18(VAR PurchaseHeader@1000 : Record 38;PreviewMode@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeManualReleasePurchaseDoc@10(VAR PurchaseHeader@1000 : Record 38;PreviewMode@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePerformManualCheckAndRelease@29(VAR PurchHeader@1000 : Record 38;PreviewMode@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReleasePurchaseDoc@5(VAR PurchaseHeader@1000 : Record 38;PreviewMode@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterReleasePurchaseDoc@4(VAR PurchaseHeader@1000 : Record 38;PreviewMode@1001 : Boolean;VAR LinesWereModified@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterManualReleasePurchaseDoc@14(VAR PurchaseHeader@1000 : Record 38;PreviewMode@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeManualReopenPurchaseDoc@12(VAR PurchaseHeader@1000 : Record 38;PreviewMode@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReopenPurchaseDoc@6(VAR PurchaseHeader@1000 : Record 38;PreviewMode@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeModifyPurchDoc@22(VAR PurchaseHeader@1000 : Record 38;PreviewMode@1001 : Boolean;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePerformManualRelease@19(VAR PurchaseHeader@1000 : Record 38;PreviewMode@1002 : Boolean;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterReopenPurchaseDoc@7(VAR PurchaseHeader@1000 : Record 38;PreviewMode@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterManualReopenPurchaseDoc@15(VAR PurchaseHeader@1000 : Record 38;PreviewMode@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCodeOnAfterCheck@16(PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39;VAR LinesWereModified@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCodeOnBeforeModifyHeader@20(VAR PurchaseHeader@1000 : Record 38;VAR PurchaseLine@1001 : Record 39;PreviewMode@1002 : Boolean;VAR LinesWereModified@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPerformManualReleaseOnBeforeTestPurchasePrepayment@21(VAR PurchaseHeader@1000 : Record 38;PreviewMode@1001 : Boolean);
+    BEGIN
+    END;
+
+    PROCEDURE _KFWF_@5048750();
+    BEGIN
+    END;
+
+    PROCEDURE OnManualReleaseOrSendForApproval@5048751(VAR PurchHeaderVar@5048750 : Record 38;CalledOnSendingForApprovalPar@5048751 : Boolean);
+    VAR
+      OldPurchHeaderLoc@5487191 : Record 38;
+      PurchLineLoc@5487190 : Record 39;
+      PurchPriceCalcLibLoc@5487189 : Codeunit 5048888;
+      PurchCalcDiscByTypeLoc@5487188 : Codeunit 66;
+      OldInvDiscAmtLoc@5487187 : Decimal;
+      PostingDateLoc@5487186 : Date;
+      PrintPostedDocumentsLoc@5487185 : Boolean;
+    BEGIN
+      // This function is called in PerformManualRelease (CalledOnSendingForApprovalPar = FALSE) and
+      // on sending approval request (codeunit 1535 "Approvals Mgmt."; CalledOnSendingForApprovalPar = TRUE)
+
+      // Start kfw008.wme
+      WITH PurchHeaderVar DO BEGIN
+        // Start kfw010.wme
+        PurchSetup.GET;
+        // Stop kfw010.wme
+
+        IF Status IN [Status::Open,Status::"Pending Prepayment"] THEN BEGIN
+          // Because of COMMIT, this code must not be called if Status = "Pending Approval"
+          // (because PerformManualRelease is called when approval is finished)
+          IF PurchaseLib.RunCalcPosNoInPurchLines(PurchHeaderVar,TRUE) THEN BEGIN
+            COMMIT;
+          END;
+
+          // Start kfw010.wme + zpe002.wme
+          IF (Status = Status::Open) AND
+             (NOT ("Document Type" IN ["Document Type"::"Return Order","Document Type"::"Credit Memo"]))
+          THEN BEGIN
+            CALCFIELDS("Invoice Discount Amount");
+            OldInvDiscAmtLoc := "Invoice Discount Amount";
+            OldPurchHeaderLoc := PurchHeaderVar;
+
+            IF PurchPriceCalcLibLoc.UpdatePurchDocLinesDirectUnitCost(
+                 PurchHeaderVar,FALSE,FALSE) // FALSE = No CONFIRM; FALSE = No MESSAGE
+            THEN BEGIN
+              COMMIT;
+
+              CALCFIELDS("Recalculate Invoice Disc.");
+              IF "Recalculate Invoice Disc." THEN BEGIN
+                IF PurchSetup."Calc. Inv. Discount" THEN BEGIN
+                  // Invoice discount must be calculated here, so that field
+                  // Recalculate Invoice Disc." is FALSE in all purchase lines
+                  PurchLineLoc.RESET;
+                  PurchLineLoc.SETRANGE("Document Type","Document Type");
+                  PurchLineLoc.SETRANGE("Document No.","No.");
+                  PurchLineLoc.SETFILTER(Type,'<>%1',PurchLineLoc.Type::" ");
+                  PurchLineLoc.SETFILTER(Quantity,'<>0');
+                  IF NOT PurchLineLoc.FINDFIRST THEN
+                    ERROR(Text001,"Document Type","No.");
+
+                  PostingDateLoc := "Posting Date";
+                  PrintPostedDocumentsLoc := "Print Posted Documents";
+                  CODEUNIT.RUN(CODEUNIT::"Purch.-Calc.Discount",PurchLineLoc);
+
+                  GET("Document Type","No.");
+                  PurchCalcDiscByTypeLoc.ResetRecalculateInvoiceDisc(PurchHeaderVar);
+
+                  "Print Posted Documents" := PrintPostedDocumentsLoc;
+                  IF PostingDateLoc <> "Posting Date" THEN BEGIN
+                    VALIDATE("Posting Date",PostingDateLoc);
+                  END;
+                  MODIFY(TRUE);
+
+                  COMMIT;
+                END; // PurchSetup."Calc. Inv. Discount" = TRUE
+
+                IF ("Invoice Discount Calculation" = "Invoice Discount Calculation"::Amount) AND
+                   (OldPurchHeaderLoc."Invoice Discount Calculation" = OldPurchHeaderLoc."Invoice Discount Calculation"::Amount) AND
+                   (OldInvDiscAmtLoc <> 0)
+                THEN BEGIN
+                  // Restore manual invoice discount
+                  // (In PurchPriceCalcLibLoc.UpdatePurchDocLinesDirectUnitCost, for each item, "Inv. Discount Amount"
+                  // is deleted in first purchase line because of VALIDATE("Direct Unit Cost") in UpdateDirectUnitCost.)
+                  PurchCalcDiscByTypeLoc.ApplyInvDiscBasedOnAmt(OldInvDiscAmtLoc,PurchHeaderVar);
+                  GET("Document Type","No.");
+                  COMMIT;
+                END; // Manual invoice discount
+              END; // Lines exist with "Recalculate Invoice Disc." = TRUE
+            END; //  Direct unit costs and line discounts were updated
+          END; // Status = "Open", not return order or credit memo
+          // Stop kfw010.wme + zpe002.wme
+
+
+          // START KVS001.stw
+          PurchSetup.GET;
+          IF PurchSetup."Check Mandatory Fields Vendor" AND
+             NOT PurchHeaderVar."Finish Entry"
+          THEN BEGIN
+          // STOP KVS001.stw
+            // Start KFW007.dde + kfw012.dm
+            IF NOT MandFieldLib.CheckMandatoryFieldsPurchDoc(
+              PurchHeaderVar,
+              TRUE) // TRUE: Show found fields in a page
+            THEN
+              ERROR(C_KFW001);
+            // Stop KFW007.dde  + kfw012.dm
+          // START KVS001.stw
+          END;
+          // STOP KVS001.stw
+
+          // Start ZPE003.tme
+          OnAfterManualReleaseOrSendForApproval(PurchHeaderVar);
+          // Stop ZPE003.tme
+
+        END; // Status = Open or "Pending Prepayment"
+      END; // WITH PurchHeaderVar DO
+      // Stop kfw008.wme
+    END;
+
+    PROCEDURE SetCalledOnSendingApprovalRequest@5048752(CalledOnSendingApprovalReqPar@5157102 : Boolean);
+    BEGIN
+      // Start ZPE004.tme
+      CalledOnSendingApprovalRequest := CalledOnSendingApprovalReqPar;
+      // Stop ZPE004.tme
+      // Start ZPE005.tme
+      IF CalledOnSendingApprovalRequest THEN BEGIN
+        SkipCheckReleaseRestrictions := TRUE;
+      END;
+      // Stop ZPE005.tme
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterManualReleaseOrSendForApproval@5487185(VAR PurchaseHeader@5487185 : Record 38);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      DDE  Daniel Detzel
+      MS   Matthias Schubert
+      SM   Stefan Martin
+      WME  Walter Melchior
+      DM   David Maravic
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      01  2008-03-21  MS   42-02        check of created Vendor in case of document type is Quote
+      02  2008-08-17  SM   00-05        Call KFW-Function Release/Reopen Purchase Header
+      03  2009-10-30  MS   01-06.KuQS05 Check of Total Sttructure and not empty Pos.No. in the lines
+      04  2010-01-21  MS   40-13.02     Check PostingCode in all PurchLines
+      05  2011-07-14  MS   01-06.08     run calculation of Position No. in Purchase Lines at first in fct. PerformManualRelease
+                                        Note: this call contains finish with a COMMIT !
+      006 2016-04-06  wme  943          OnRun:
+                                        Test that sanction check was performed and returned OK, and that check result
+                                        is still valid.
+                                        NOTE:
+                                        Sanction check is not performed in OnRun trigger of this codeunit,
+                                        but in page actions running PerformManualRelease.
+      007 2016-08-01  dde  1233         Mandatory field check transferred from TRD to KFW
+      008 2016-11-09  wme  1332         Filling of position nos. moved to new function OnManualReleaseOrSendForApproval
+                                        which is called in PerformManualRelease and on sending approval request.
+      009 2016-11-18  wme  1360         Undo kfw01.MS: Do not create vendor.
+                                        Check that contact no. and vendor template code are filled, if vendor
+                                        no. is blank and document type is quote.
+      010 2017-01-04  wme  545          Update "Direct Unit Cost" and "Line Discount %" of all item purch. document lines not
+                                        excluded from summing up quantity in finding direct unit cost or line discount %.
+      011 2017-09-26  wme  1712         Merge error corrected:
+                                        Call OnManualReleaseOrSendForApproval at the beginning of function PerformManualRelease
+                                        because of COMMITs.
+      012 2017-11-09  dm   123          Extraction of KFW from TRD
+      013 2017-12-26  dm   226          Merge of KFW to NAV2018
+      014 2018-02-05  dm   280          Variant blocked transfer to KFW
+      015 2018-03-22  dm   340          Multiple lines of code moved to subscriber object (CU 5048880)
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2018-06-11  tme  382          Use new Option Check at Field PurchSetup."Check Pos.-No. In Purch. Lines"
+      002 2018-11-27  wme  504          Restore manual invoice discount after updating "Direct Unit Cost" or "Line Discount %".
+                                        Update "Direct Unit Cost" or "Line Discount %" only if "Status" = "Open", not
+                                        "Pending Prepayment". (See KFW010.)
+      003 2019-02-06  tme  0515         new Publisher OnAfterManualReleaseOrSendForApproval
+      004 2019-02-08  tme  0489         On sending approval request for purchase document, first part of OnRun trigger
+                                        is run including all checks, but without modifying document.
+      005 2019-02-22  tme  0562         Set SkipCheckReleaseRestrictions at Setting CalledOnSendingApprovalRequest, because CheckPurchaseReleaseRestrictions
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     619          check mandatory fields on validate "Finish Entry"
+    }
+    END.
+  }
+}
+

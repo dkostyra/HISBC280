@@ -1,0 +1,78 @@
+OBJECT Table 5026139 UPG PSA Resource-Job Pl Arch
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.18;
+    Time=12:00:00;
+    Version List=PSA11.00.20;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               ERROR(C_PSA001);
+             END;
+
+    OnModify=BEGIN
+               ERROR(C_PSA001);
+             END;
+
+    OnDelete=BEGIN
+               ERROR(C_PSA001);
+             END;
+
+    OnRename=BEGIN
+               ERROR(C_PSA001);
+             END;
+
+    CaptionML=[DEU=Ressource & Projekt Archiv;
+               ENU=Resource & Job Archive];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Description         ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 40  ;   ;Requesting Resource ;Code20        ;TableRelation=Resource;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Anfrage von;
+                                                              ENU=Requesting Resource] }
+    { 90  ;   ;Absent Time Application Line;Text250;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Fehlzeitenantragszeile;
+                                                              ENU=Absent Time Application Line] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      C_PSA001@5025850 : TextConst 'DEU=Archivdaten dÅrfen nicht manuell geÑndert/gelîscht/eingefÅgt werden.;ENU=Data in Archive must not be manually changed or deleted or inserted.';
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Upg PSA Resource-Job Planning Archive
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2018-09-04  stw  2063         created (for renumbering)
+    }
+    END.
+  }
+}
+

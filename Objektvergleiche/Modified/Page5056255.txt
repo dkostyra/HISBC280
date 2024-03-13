@@ -1,0 +1,1177 @@
+OBJECT Page 5056255 EmployeeControlSub/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=20:09:06;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Personal Steuerung Sub;
+               ENU=Employee Control Sub];
+    SourceTable=Table5056317;
+    SourceTableView=SORTING(Employee No.,Line No.)
+                    ORDER(Ascending);
+    PageType=ListPart;
+    OnOpenPage=VAR
+                 LiLineNumber@1113500000 : Integer;
+                 LbFlag@1113500001 : Boolean;
+                 LbExit@1113500002 : Boolean;
+                 LiI@1113500006 : Integer;
+                 LoProcessingType@1113500005 : ' ,Employee Competence/Goal/Potential/Property,Employee Dimension,Employee Relation Matrix,Employee Property';
+                 LoDimensionRefEmployeeTableOpt@1113500004 : ' ,Company,Department,Organization Unit 1,Organization Unit 2,Organization Unit 3,Organization Unit 4,Organization Unit 5,Organization Unit 6,Organization Unit 7,Organization Unit 8,Organization Unit 9,Organization Unit 10';
+                 LoPropertyType@1113500003 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info';
+               BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetupTM.GET('1');
+
+                 Rec.RESET;
+                 IF (GrSetupTM.SortingEmployeeControl = 0) OR
+                    (GrSetupTM.SortingEmployeeControl = GrSetupTM.SortingEmployeeControl::Ascending) THEN BEGIN
+                   IF (GoRelatedInformation = GoRelatedInformation::Dimension) OR
+                      (GoRelatedInformation = GoRelatedInformation::All) THEN BEGIN
+                     Rec.SETCURRENTKEY(Rec."Employee No.",Rec.ProcessingType,Rec.PropertyType,
+                       Rec.DimensionRefEmployeeTableOpt,Rec."Line No.");
+                   END ELSE BEGIN
+                     Rec.SETCURRENTKEY(Rec."Employee No.",Rec.ProcessingType,Rec.PropertyType,Rec."Line No.");
+                   END;
+                 END ELSE BEGIN
+                   IF GrSetupTM.SortingEmployeeControl = GrSetupTM.SortingEmployeeControl::Descending THEN BEGIN
+                     IF (GoRelatedInformation = GoRelatedInformation::Dimension) OR
+                        (GoRelatedInformation = GoRelatedInformation::All) THEN BEGIN
+                       Rec.SETCURRENTKEY(Rec."Employee No.",Rec.ProcessingType,Rec.PropertyType,
+                         Rec.DimensionRefEmployeeTableOpt,Rec.InternalDescendingLineNo);
+                     END ELSE BEGIN
+                       Rec.SETCURRENTKEY(Rec."Employee No.",Rec.ProcessingType,Rec.PropertyType,Rec.InternalDescendingLineNo);
+                     END;
+                   END ELSE BEGIN
+                     IF GrSetupTM.SortingEmployeeControl = GrSetupTM.SortingEmployeeControl::"Date Ascending" THEN BEGIN
+                       IF (GoRelatedInformation = GoRelatedInformation::Dimension) OR
+                          (GoRelatedInformation = GoRelatedInformation::All) THEN BEGIN
+                         Rec.SETCURRENTKEY(Rec."Employee No.",Rec.ProcessingType,Rec.PropertyType,
+                           Rec.DimensionRefEmployeeTableOpt,Rec.DimensionFromDate,Rec."Line No.");
+                       END ELSE BEGIN
+                         Rec.SETCURRENTKEY(Rec."Employee No.",Rec.ProcessingType,Rec.PropertyType,
+                           Rec.DimensionFromDate,Rec."Line No.");
+                       END;
+                     END ELSE BEGIN
+                       IF GrSetupTM.SortingEmployeeControl = GrSetupTM.SortingEmployeeControl::"Date Descending" THEN BEGIN
+                         IF GoRelatedInformation = GoRelatedInformation::All THEN BEGIN
+                           Rec.SETCURRENTKEY(Rec."Employee No.",Rec.ProcessingType,Rec.PropertyType,
+                             Rec.DimensionRefEmployeeTableOpt,Rec.InternalDescendingLineNo);
+                         END ELSE BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Dimension THEN BEGIN
+                             Rec.SETCURRENTKEY(Rec."Employee No.",Rec.ProcessingType,Rec.PropertyType,
+                               Rec.DimensionRefEmployeeTableOpt,Rec.DimensionFromDate,Rec."Line No.");
+                           END ELSE BEGIN
+                             Rec.SETCURRENTKEY(Rec."Employee No.",Rec.ProcessingType,Rec.PropertyType,
+                               Rec.DimensionFromDate,Rec."Line No.");
+                           END;
+                           Rec.ASCENDING(FALSE);
+                         END;
+                       END;
+                     END;
+                   END;
+                 END;
+               END;
+
+    OnClosePage=VAR
+                  LiI@1113500003 : Integer;
+                  LoProcessingType@1113500002 : ' ,Employee Competence/Goal/Potential/Property,Employee Dimension,Employee Relation Matrix,Employee Property';
+                  LoDimensionRefEmployeeTableOpt@1113500001 : ' ,Company,Department,Organization Unit 1,Organization Unit 2,Organization Unit 3,Organization Unit 4,Organization Unit 5,Organization Unit 6,Organization Unit 7,Organization Unit 8,Organization Unit 9,Organization Unit 10';
+                  LoPropertyType@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info';
+                BEGIN
+                  GvEmployee.RESET;
+                  IF GvEmployee.FIND('-') THEN BEGIN
+                    REPEAT
+                      IF GrSetupTM.AutoTransferCGPPGroupsJobEmpl THEN BEGIN
+                        GuApplServices.AutoTransferCGPPGroupsJobEmpl(GvEmployee."No.",0);
+                      END;
+                    UNTIL GvEmployee.NEXT = 0;
+                  END;
+                END;
+
+    OnInsertRecord=VAR
+                     LoRelatedInformation@1113500001 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+                     LbError@1113500002 : Boolean;
+                     LbExit@1113500003 : Boolean;
+                     LiLineNumber@1113500004 : Integer;
+                   BEGIN
+                     LbExit := FALSE;
+                     IF UPPERCASE(USERID) <> '' THEN BEGIN
+                       GrUserLineTM.RESET;
+                       GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                       IF GrUserLineTM.FIND('-') THEN BEGIN
+                         IF GrUserLineTM.EmplAll <> GrUserLineTM.EmplAll::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::All THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplFavourites <> GrUserLineTM.EmplFavourites::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Favourites THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplDimension <> GrUserLineTM.EmplDimension::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Dimension THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplJob <> GrUserLineTM.EmplJob::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Job THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplRelationMatrix <> GrUserLineTM.EmplRelationMatrix::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Employee Relation Matrix" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplPosition <> GrUserLineTM.EmplPosition::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Position THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplFunction <> GrUserLineTM.EmplFunction::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Function" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplTask <> GrUserLineTM.EmplTask::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Task THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplActivity <> GrUserLineTM.EmplActivity::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Activity THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplContract <> GrUserLineTM.EmplContract::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Contract THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplStatusHistory <> GrUserLineTM.EmplStatusHistory::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Status History" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplEquipmentPayment <> GrUserLineTM.EmplEquipmentPayment::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Equipment/Payment in Kind" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplLanguage <> GrUserLineTM.EmplLanguage::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Language THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplReason <> GrUserLineTM.EmplReason::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Reason THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplGeneralInfo <> GrUserLineTM.EmplGeneralInfo::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"General Info" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplBudgetCompensation <> GrUserLineTM.EmplBudgetCompensation::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Budget/Compensation" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplAttachment <> GrUserLineTM.EmplAttachment::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Attachment THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplInterview <> GrUserLineTM.EmplInterview::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Interview THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplQualification <> GrUserLineTM.EmplQualification::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Qualification THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplEducation <> GrUserLineTM.EmplEducation::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Education THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplWorkingProgram <> GrUserLineTM.EmplWorkingProgram::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Working Program" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplProfession <> GrUserLineTM.EmplProfession::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Profession THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplProfessionalExperience <> GrUserLineTM.EmplProfessionalExperience::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Professional Experience" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplTitle <> GrUserLineTM.EmplTitle::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Title THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplSpecialSkillProject <> GrUserLineTM.EmplSpecialSkillProject::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Special Skill/Project" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplCertificate <> GrUserLineTM.EmplCertificate::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Certificate THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplAward <> GrUserLineTM.EmplAward::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Award THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplMembership <> GrUserLineTM.EmplMembership::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Membership THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplIndividualPerspective <> GrUserLineTM.EmplIndividualPerspective::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Individual Perspective" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplCompetenceGroup <> GrUserLineTM.EmplCompetenceGroup::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Competence-Group" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplGoalGroup <> GrUserLineTM.EmplGoalGroup::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Goal-Group" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplPotentialGroup <> GrUserLineTM.EmplPotentialGroup::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Potential-Group" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplPropertyGroup <> GrUserLineTM.EmplPropertyGroup::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Property-Group" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                       END;
+                     END;
+                     IF LbExit THEN BEGIN
+                       ERROR(TgError997);
+                     END;
+
+                     IF Rec."Employee No." = '' THEN BEGIN
+                       ERROR(TgError050);
+                     END;
+                     IF (GoRelatedInformation = 0) OR (GcPropertyNo = '') OR (GiPropertyLineNo = 0) THEN BEGIN
+                       ERROR(TgError052);
+                     END;
+                     Rec.ProcessingType := Rec.ProcessingType::"Employee Property";
+                     Rec.PropertyType := GoRelatedInformation;
+                     Rec.PropertyNo := GcPropertyNo;
+                     Rec.PropertyLineNo := GiPropertyLineNo;
+
+                     LiLineNumber := 1;
+                     GrEmplControl.RESET;
+                     GrEmplControl.SETRANGE(GrEmplControl."Employee No.",Rec."Employee No.");
+                     IF GrEmplControl.FINDLAST THEN BEGIN
+                       LiLineNumber := GrEmplControl."Line No." + 1;
+                     END;
+                     Rec."Line No." := LiLineNumber;
+                     IF Rec.DateOfEntry = 0D THEN BEGIN
+                       Rec.DateOfEntry := TODAY;
+                     END;
+
+                     IF GoRelatedInformation = GoRelatedInformation::Job THEN BEGIN
+                       IF Rec."Employee No." <> '' THEN BEGIN
+                         IF NOT GvEmployee.GET(Rec."Employee No.") THEN BEGIN
+                           GvEmployee.RESET;
+                           GvEmployee.INIT;
+                           GvEmployee."No." := Rec."Employee No.";
+                           GvEmployee.INSERT;
+                         END;
+                       END;
+                     END;
+                   END;
+
+    OnModifyRecord=VAR
+                     LoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+                     LbExit@1113500001 : Boolean;
+                   BEGIN
+                     LbExit := FALSE;
+                     IF UPPERCASE(USERID) <> '' THEN BEGIN
+                       GrUserLineTM.RESET;
+                       GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                       IF GrUserLineTM.FIND('-') THEN BEGIN
+                         IF GrUserLineTM.EmplAll <> GrUserLineTM.EmplAll::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::All THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplFavourites <> GrUserLineTM.EmplFavourites::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Favourites THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplDimension <> GrUserLineTM.EmplDimension::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Dimension THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplJob <> GrUserLineTM.EmplJob::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Job THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplRelationMatrix <> GrUserLineTM.EmplRelationMatrix::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Employee Relation Matrix" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplPosition <> GrUserLineTM.EmplPosition::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Position THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplFunction <> GrUserLineTM.EmplFunction::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Function" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplTask <> GrUserLineTM.EmplTask::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Task THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplActivity <> GrUserLineTM.EmplActivity::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Activity THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplContract <> GrUserLineTM.EmplContract::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Contract THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplStatusHistory <> GrUserLineTM.EmplStatusHistory::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Status History" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplEquipmentPayment <> GrUserLineTM.EmplEquipmentPayment::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Equipment/Payment in Kind" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplLanguage <> GrUserLineTM.EmplLanguage::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Language THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplReason <> GrUserLineTM.EmplReason::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Reason THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplGeneralInfo <> GrUserLineTM.EmplGeneralInfo::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"General Info" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplBudgetCompensation <> GrUserLineTM.EmplBudgetCompensation::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Budget/Compensation" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplAttachment <> GrUserLineTM.EmplAttachment::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Attachment THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplInterview <> GrUserLineTM.EmplInterview::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Interview THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplQualification <> GrUserLineTM.EmplQualification::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Qualification THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplEducation <> GrUserLineTM.EmplEducation::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Education THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplWorkingProgram <> GrUserLineTM.EmplWorkingProgram::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Working Program" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplProfession <> GrUserLineTM.EmplProfession::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Profession THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplProfessionalExperience <> GrUserLineTM.EmplProfessionalExperience::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Professional Experience" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplTitle <> GrUserLineTM.EmplTitle::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Title THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplSpecialSkillProject <> GrUserLineTM.EmplSpecialSkillProject::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Special Skill/Project" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplCertificate <> GrUserLineTM.EmplCertificate::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Certificate THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplAward <> GrUserLineTM.EmplAward::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Award THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplMembership <> GrUserLineTM.EmplMembership::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Membership THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplIndividualPerspective <> GrUserLineTM.EmplIndividualPerspective::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Individual Perspective" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplCompetenceGroup <> GrUserLineTM.EmplCompetenceGroup::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Competence-Group" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplGoalGroup <> GrUserLineTM.EmplGoalGroup::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Goal-Group" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplPotentialGroup <> GrUserLineTM.EmplPotentialGroup::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Potential-Group" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplPropertyGroup <> GrUserLineTM.EmplPropertyGroup::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Property-Group" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                       END;
+                     END;
+                     IF LbExit THEN BEGIN
+                       ERROR(TgError997);
+                     END;
+
+                     IF (GoRelatedInformation = 0) OR (GcPropertyNo = '') OR (GiPropertyLineNo = 0) THEN BEGIN
+                       ERROR(TgError052);
+                     END;
+                     Rec.ProcessingType := Rec.ProcessingType::"Employee Property";
+                     Rec.PropertyType := GoRelatedInformation;
+                     Rec.PropertyNo := GcPropertyNo;
+                     Rec.PropertyLineNo := GiPropertyLineNo;
+
+                     IF Rec.DateOfEntry = 0D THEN BEGIN
+                       Rec.DateOfEntry := TODAY;
+                     END;
+
+                     IF GoRelatedInformation = GoRelatedInformation::Job THEN BEGIN
+                       IF Rec."Employee No." <> '' THEN BEGIN
+                         IF NOT GvEmployee.GET(Rec."Employee No.") THEN BEGIN
+                           GvEmployee.RESET;
+                           GvEmployee.INIT;
+                           GvEmployee."No." := Rec."Employee No.";
+                           GvEmployee.INSERT;
+                         END;
+                       END;
+                     END;
+                   END;
+
+    OnDeleteRecord=VAR
+                     LoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+                     LbExit@1113500001 : Boolean;
+                   BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+
+                     LbExit := FALSE;
+                     IF UPPERCASE(USERID) <> '' THEN BEGIN
+                       GrUserLineTM.RESET;
+                       GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                       IF GrUserLineTM.FIND('-') THEN BEGIN
+                         IF GrUserLineTM.EmplAll <> GrUserLineTM.EmplAll::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::All THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplFavourites <> GrUserLineTM.EmplFavourites::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Favourites THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplDimension <> GrUserLineTM.EmplDimension::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Dimension THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplJob <> GrUserLineTM.EmplJob::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Job THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplRelationMatrix <> GrUserLineTM.EmplRelationMatrix::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Employee Relation Matrix" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplPosition <> GrUserLineTM.EmplPosition::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Position THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplFunction <> GrUserLineTM.EmplFunction::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Function" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplTask <> GrUserLineTM.EmplTask::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Task THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplActivity <> GrUserLineTM.EmplActivity::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Activity THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplContract <> GrUserLineTM.EmplContract::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Contract THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplStatusHistory <> GrUserLineTM.EmplStatusHistory::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Status History" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplEquipmentPayment <> GrUserLineTM.EmplEquipmentPayment::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Equipment/Payment in Kind" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplLanguage <> GrUserLineTM.EmplLanguage::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Language THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplReason <> GrUserLineTM.EmplReason::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Reason THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplGeneralInfo <> GrUserLineTM.EmplGeneralInfo::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"General Info" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplBudgetCompensation <> GrUserLineTM.EmplBudgetCompensation::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Budget/Compensation" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplAttachment <> GrUserLineTM.EmplAttachment::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Attachment THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplInterview <> GrUserLineTM.EmplInterview::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Interview THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplQualification <> GrUserLineTM.EmplQualification::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Qualification THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplEducation <> GrUserLineTM.EmplEducation::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Education THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplWorkingProgram <> GrUserLineTM.EmplWorkingProgram::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Working Program" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplProfession <> GrUserLineTM.EmplProfession::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Profession THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplProfessionalExperience <> GrUserLineTM.EmplProfessionalExperience::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Professional Experience" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplTitle <> GrUserLineTM.EmplTitle::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Title THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplSpecialSkillProject <> GrUserLineTM.EmplSpecialSkillProject::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Special Skill/Project" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplCertificate <> GrUserLineTM.EmplCertificate::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Certificate THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplAward <> GrUserLineTM.EmplAward::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Award THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplMembership <> GrUserLineTM.EmplMembership::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::Membership THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplIndividualPerspective <> GrUserLineTM.EmplIndividualPerspective::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Individual Perspective" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplCompetenceGroup <> GrUserLineTM.EmplCompetenceGroup::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Competence-Group" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplGoalGroup <> GrUserLineTM.EmplGoalGroup::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Goal-Group" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplPotentialGroup <> GrUserLineTM.EmplPotentialGroup::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Potential-Group" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                         IF GrUserLineTM.EmplPropertyGroup <> GrUserLineTM.EmplPropertyGroup::"read/write" THEN BEGIN
+                           IF GoRelatedInformation = GoRelatedInformation::"Property-Group" THEN BEGIN
+                             LbExit := TRUE;
+                           END;
+                         END;
+                       END;
+                     END;
+                     IF LbExit THEN BEGIN
+                       ERROR(TgError997);
+                     END;
+
+                     IF GoRelatedInformation = GoRelatedInformation::Job THEN BEGIN
+                       IF Rec."Employee No." <> '' THEN BEGIN
+                         IF NOT GvEmployee.GET(Rec."Employee No.") THEN BEGIN
+                           GvEmployee.RESET;
+                           GvEmployee.INIT;
+                           GvEmployee."No." := Rec."Employee No.";
+                           GvEmployee.INSERT;
+                         END;
+                       END;
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000003;  ;ActionContainer;
+                      Name=<Action1113500001>;
+                      CaptionML=DEU=<Action1113500001>;
+                      ActionContainerType=ActionItems }
+      { 1000000002;1 ;ActionGroup;
+                      Name=<Action1113500135>;
+                      CaptionML=[DEU=Funktionen;
+                                 ENU=F&unctions] }
+      { 1000000000;2 ;Action    ;
+                      Name=<Action1113500166>;
+                      CaptionML=[DEU=KZPE-Gruppen an Mitarbeiter Åbertragen (Neue Zeilen hinzufÅgen);
+                                 ENU=Transfer CGPP-Groups to Employees (Add new Lines)];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=ExportSalesPerson;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+                               BEGIN
+                                 GvEmplControl.DELETEALL;
+                                 CurrPage.SETSELECTIONFILTER(GrEmplControl);
+                                 IF GrEmplControl.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     IF (GrEmplControl."Employee No." <> '') AND (GrEmplControl."Line No." > 0) AND
+                                        (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Job) AND
+                                        (GrEmplControl.PropertyNo <> '') AND (GrEmplControl.PropertyLineNo > 0) THEN BEGIN
+                                       GvEmplControl := GrEmplControl;
+                                       GvEmplControl.INSERT;
+                                     END;
+                                   UNTIL GrEmplControl.NEXT = 0;
+                                 END;
+
+                                 GvEmplControl.RESET;
+                                 IF GvEmplControl.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     IF (GrEmplControl."Employee No." <> '') AND (GrEmplControl."Line No." > 0) AND
+                                        (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Job) AND
+                                        (GrEmplControl.PropertyNo <> '') AND (GrEmplControl.PropertyLineNo > 0) THEN BEGIN
+                                       GoModeTransCGPPGroupsJobEmpl := GoModeTransCGPPGroupsJobEmpl::"Add new Lines";
+                                       GuApplServices.AutoTransferCGPPGroupsJobEmpl(GvEmplControl."Employee No.",GoModeTransCGPPGroupsJobEmpl);
+                                     END;
+                                   UNTIL GvEmplControl.NEXT = 0;
+                                 END;
+                                 MESSAGE(TgText001);
+                               END;
+                                }
+      { 1000000004;2 ;Action    ;
+                      Name=<Action1113500167>;
+                      CaptionML=[DEU=KZPE-Gruppen an Mitarbeiter Åbertragen (Alle Åberschreiben);
+                                 ENU=Transfer CGPP-Groups to Employees (Overwrite all)];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=ExportSalesPerson;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+                               BEGIN
+                                 GvEmplControl.DELETEALL;
+                                 CurrPage.SETSELECTIONFILTER(GrEmplControl);
+                                 IF GrEmplControl.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     IF (GrEmplControl."Employee No." <> '') AND (GrEmplControl."Line No." > 0) AND
+                                        (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Job) AND
+                                        (GrEmplControl.PropertyNo <> '') AND (GrEmplControl.PropertyLineNo > 0) THEN BEGIN
+                                       GvEmplControl := GrEmplControl;
+                                       GvEmplControl.INSERT;
+                                     END;
+                                   UNTIL GrEmplControl.NEXT = 0;
+                                 END;
+
+                                 GvEmplControl.RESET;
+                                 IF GvEmplControl.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     IF (GrEmplControl."Employee No." <> '') AND (GrEmplControl."Line No." > 0) AND
+                                        (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Job) AND
+                                        (GrEmplControl.PropertyNo <> '') AND (GrEmplControl.PropertyLineNo > 0) THEN BEGIN
+                                       GoModeTransCGPPGroupsJobEmpl := GoModeTransCGPPGroupsJobEmpl::"Overwrite all";
+                                       GuApplServices.AutoTransferCGPPGroupsJobEmpl(GvEmplControl."Employee No.",GoModeTransCGPPGroupsJobEmpl);
+                                     END;
+                                   UNTIL GvEmplControl.NEXT = 0;
+                                 END;
+                                 MESSAGE(TgText001);
+                               END;
+                                }
+      { 1000000005;2 ;Action    ;
+                      Name=<Action1113500168>;
+                      CaptionML=[DEU=KZPE-Gruppen an Mitarbeiter Åbertragen (Alle Åberschreiben au·er Bewertungen);
+                                 ENU=Transfer CGPP-Groups to Employees (Overwrite all w/o Assessments)];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=ExportSalesPerson;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+                               BEGIN
+                                 GvEmplControl.DELETEALL;
+                                 CurrPage.SETSELECTIONFILTER(GrEmplControl);
+                                 IF GrEmplControl.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     IF (GrEmplControl."Employee No." <> '') AND (GrEmplControl."Line No." > 0) AND
+                                        (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Job) AND
+                                        (GrEmplControl.PropertyNo <> '') AND (GrEmplControl.PropertyLineNo > 0) THEN BEGIN
+                                       GvEmplControl := GrEmplControl;
+                                       GvEmplControl.INSERT;
+                                     END;
+                                   UNTIL GrEmplControl.NEXT = 0;
+                                 END;
+
+                                 GvEmplControl.RESET;
+                                 IF GvEmplControl.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     IF (GrEmplControl."Employee No." <> '') AND (GrEmplControl."Line No." > 0) AND
+                                        (GrEmplControl.PropertyType = GrEmplControl.PropertyType::Job) AND
+                                        (GrEmplControl.PropertyNo <> '') AND (GrEmplControl.PropertyLineNo > 0) THEN BEGIN
+                                       GoModeTransCGPPGroupsJobEmpl := GoModeTransCGPPGroupsJobEmpl::"Overwrite all w/o Assessments";
+                                       GuApplServices.AutoTransferCGPPGroupsJobEmpl(GvEmplControl."Employee No.",GoModeTransCGPPGroupsJobEmpl);
+                                     END;
+                                   UNTIL GvEmplControl.NEXT = 0;
+                                 END;
+                                 MESSAGE(TgText001);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1113500638;;Container;
+                ContainerType=ContentArea }
+
+    { 1113500637;1;Group  ;
+                GroupType=Repeater }
+
+    { 1113500035;2;Field  ;
+                Name=Employee No.;
+                CaptionML=[DEU=Personalnr.;
+                           ENU=Employee No.];
+                ApplicationArea=#All;
+                SourceExpr="Employee No.";
+                OnValidate=BEGIN
+                             IF Rec."Employee No." <> '' THEN BEGIN
+                               GrEmplControl.RESET;
+                               GrEmplControl.SETRANGE(GrEmplControl."Employee No.",Rec."Employee No.");
+                               GrEmplControl.SETRANGE(GrEmplControl.PropertyNo,GcPropertyNo);
+                               GrEmplControl.SETRANGE(GrEmplControl.PropertyLineNo,GiPropertyLineNo);
+                               IF GrEmplControl.FIND('-') THEN BEGIN
+                                 MESSAGE(TgError008);
+                               END;
+                               Rec.CALCFIELDS(Rec.Name);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           CLEAR(GfEmployeeList1TM);
+                           GfEmployeeList1TM.Def(TRUE,TRUE,FALSE,FALSE);
+                           GfEmployeeList1TM.LOOKUPMODE(TRUE);
+                           IF GfEmployeeList1TM.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfEmployeeList1TM.GETRECORD(GrEmployee);
+                             Rec."Employee No." := GrEmployee."No.";
+                             IF Rec."Employee No." <> '' THEN BEGIN
+                               GrEmplControl.RESET;
+                               GrEmplControl.SETRANGE(GrEmplControl."Employee No.",Rec."Employee No.");
+                               GrEmplControl.SETRANGE(GrEmplControl.PropertyNo,GcPropertyNo);
+                               GrEmplControl.SETRANGE(GrEmplControl.PropertyLineNo,GiPropertyLineNo);
+                               IF GrEmplControl.FIND('-') THEN BEGIN
+                                 MESSAGE(TgError008);
+                               END;
+                               Rec.CALCFIELDS(Rec.Name);
+                             END;
+                           END;
+                         END;
+
+                OnAssistEdit=BEGIN
+                               IF Rec."Employee No." <> '' THEN BEGIN
+                                 IF GbAccessLinkedPrograms THEN BEGIN
+                                   AccessLinkedPrograms;
+                                 END;
+                               END;
+                             END;
+
+                ImplicitType=Code20 }
+
+    { 1113500025;2;Field  ;
+                Name=Line No.;
+                CaptionML=[DEU=Zeile Nr.;
+                           ENU=Line No.];
+                ApplicationArea=#All;
+                SourceExpr="Line No.";
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 1113500024;2;Field  ;
+                Name=Name;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1000000001;2;Field  ;
+                Name=JobStatusType;
+                CaptionML=[DEU=Stellen-Status Art;
+                           ENU=Job Status Type];
+                ApplicationArea=#All;
+                SourceExpr=JobStatusType;
+                ImplicitType=Option }
+
+    { 1113500721;2;Field  ;
+                Name=DimensionFromDate1;
+                CaptionML=[DEU=Von Datum;
+                           ENU=Dimension From Date];
+                ApplicationArea=#All;
+                SourceExpr=DimensionFromDate;
+                OnValidate=VAR
+                             LoRelatedInformation@1113500001 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+                           BEGIN
+                             IF (Rec.DimensionFromDate <> 0D) AND (Rec.DimensionToDate <> 0D) AND
+                                (Rec.DimensionFromDate > Rec.DimensionToDate) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1113500675;2;Field  ;
+                Name=DimensionToDate1;
+                CaptionML=[DEU=Bis Datum;
+                           ENU=Dimension To Date];
+                ApplicationArea=#All;
+                SourceExpr=DimensionToDate;
+                OnValidate=VAR
+                             LoRelatedInformation@1113500002 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+                           BEGIN
+                             IF (Rec.DimensionFromDate <> 0D) AND (Rec.DimensionToDate <> 0D) AND
+                                (Rec.DimensionFromDate > Rec.DimensionToDate) THEN BEGIN
+                               ERROR(TgError998);
+                             END;
+                           END;
+
+                ImplicitType=Date }
+
+    { 1113500631;2;Field  ;
+                Name=DimensionCode1;
+                CaptionML=[DEU=Dim.Code;
+                           ENU=Dimension Code];
+                ApplicationArea=#All;
+                SourceExpr=DimensionCode;
+                OnValidate=BEGIN
+                             IF GoRelatedInformation = GoRelatedInformation::All THEN BEGIN
+                               IF (Rec.PropertyType = Rec.PropertyType::Qualification) OR
+                                  (Rec.PropertyType = Rec.PropertyType::"Special Skill/Project") OR
+                                  (Rec.PropertyType = Rec.PropertyType::"Working Program") OR
+                                  (Rec.PropertyType = Rec.PropertyType::Interview) OR
+                                  (Rec.ProcessingType = Rec.ProcessingType::"Employee Relation Matrix") THEN BEGIN
+                                 ERROR(TgError108);
+                               END;
+                             END;
+
+                             IF Rec.DimensionCode <> xRec.DimensionCode THEN BEGIN
+                               Rec.DimensionValue := '';
+                               Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GrDimCode.RESET;
+                           CLEAR(GfDimCodeList);
+                           GfDimCodeList.SETTABLEVIEW(GrDimCode);
+                           GfDimCodeList.LOOKUPMODE(TRUE);
+                           IF GfDimCodeList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfDimCodeList.GETRECORD(GrDimCode);
+                             Rec.DimensionCode := GrDimCode."No.";
+                             Rec.DimensionValue := '';
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1113500630;2;Field  ;
+                Name=DimensionValue1;
+                CaptionML=[DEU=Dim.Wert;
+                           ENU=Dimension Value];
+                ApplicationArea=#All;
+                SourceExpr=DimensionValue;
+                OnValidate=BEGIN
+                             IF GoRelatedInformation = GoRelatedInformation::All THEN BEGIN
+                               IF (Rec.PropertyType = Rec.PropertyType::Qualification) OR
+                                  (Rec.PropertyType = Rec.PropertyType::"Special Skill/Project") OR
+                                  (Rec.PropertyType = Rec.PropertyType::"Working Program") OR
+                                  (Rec.PropertyType = Rec.PropertyType::Interview) OR
+                                  (Rec.ProcessingType = Rec.ProcessingType::"Employee Relation Matrix") THEN BEGIN
+                                 ERROR(TgError108);
+                               END;
+                             END;
+
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+
+                OnLookup=BEGIN
+                           GrDimValue.RESET;
+                           IF Rec.DimensionCode <> '' THEN BEGIN
+                             GrDimValue.SETRANGE(GrDimValue.DimensionCode,Rec.DimensionCode);
+                           END;
+                           IF NOT GrSetupTM.LookupInclDimensionBlocked THEN BEGIN
+                             GrDimValue.SETRANGE(GrDimValue.DimensionBlocked,FALSE);
+                           END;
+                           CLEAR(GfDimValueList);
+                           GfDimValueList.SETTABLEVIEW(GrDimValue);
+                           GfDimValueList.LOOKUPMODE(TRUE);
+                           IF GfDimValueList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfDimValueList.GETRECORD(GrDimValue);
+                             Rec.DimensionCode := GrDimValue.DimensionCode;
+                             Rec.DimensionValue := GrDimValue.DimensionValue;
+                             Rec.CALCFIELDS(Rec.DimensionValueDescription);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1113500629;2;Field  ;
+                Name=DimensionValueDescription1;
+                CaptionML=[DEU=Beschreibung (Dim);
+                           ENU=Dimension Value Description];
+                ApplicationArea=#All;
+                SourceExpr=DimensionValueDescription;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1113500001;2;Field  ;
+                Name=Comment;
+                CaptionML=[DEU=Kommentar;
+                           ENU=Comment];
+                ApplicationArea=#All;
+                SourceExpr=Comment;
+                ImplicitType=Text250 }
+
+    { 1113500720;2;Field  ;
+                Name=DateOfEntry;
+                CaptionML=[DEU=Erfassungsdatum;
+                           ENU=Date Of Entry];
+                ApplicationArea=#All;
+                SourceExpr=DateOfEntry;
+                ImplicitType=Date }
+
+    { 1113500563;2;Field  ;
+                Name=RecordDateModify;
+                CaptionML=[DEU=Datensatz Datum letzte énderung;
+                           ENU=Record Date Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordDateModify;
+                ImplicitType=Date }
+
+    { 1113500564;2;Field  ;
+                Name=RecordTimeModify;
+                CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                           ENU=Record Time Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordTimeModify;
+                ImplicitType=Time }
+
+    { 1113500565;2;Field  ;
+                Name=RecordUserNoModify;
+                CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                           ENU=Record UserNo Modify];
+                ApplicationArea=#All;
+                SourceExpr=RecordUserNoModify;
+                ImplicitType=Code50 }
+
+  }
+  CODE
+  {
+    VAR
+      GfEmployeeList1TM@1000000007 : Page 5056800;
+      GfEmplAssCard@1000000001 : Page 5056705;
+      GfDimCodeList@1113500120 : Page 5056394;
+      GfDimValueList@1113500119 : Page 5056250;
+      GfProperty@1113500071 : Page 5056507;
+      GuStdServices@1113500115 : Codeunit 5056250;
+      GuApplServices@1113500139 : Codeunit 5056255;
+      GrEmployee@1000000008 : Record 5056260;
+      GvEmployee@1000000000 : TEMPORARY Record 5056260;
+      GrSetupTM@1113500132 : Record 5056275;
+      GrUserLineTM@1113500156 : Record 5056261;
+      GrDimCode@1113500123 : Record 5056270;
+      GrDimValue@1113500122 : Record 5056315;
+      GrProperty@1113500114 : Record 5056400;
+      GrEmplControl@1113500070 : Record 5056317;
+      GvEmplControl@1000000003 : TEMPORARY Record 5056317;
+      GoPermissionType@1000000010 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000009 : Boolean;
+      GoRelatedInformation@1113500023 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+      GcPropertyNo@1113500135 : Code[20];
+      GiPropertyLineNo@1113500136 : Integer;
+      TgText001@1000000004 : TextConst 'DEU=öbertragung beendet;ENU=Transfer completed';
+      TgError001@1113500166 : TextConst 'DEU=Eine persînliche Signatur zu vergeben ist nur bei Zugriff Åber das Soft-Terminal gestattet;ENU=To assign a Personal Signature is only allowed when accessing via Soft-Terminal';
+      TgError002@1113500164 : TextConst 'DEU=Neuanlage nicht gestattet fÅr Zugriff Åber Personalakte;ENU=Insert not allowed for Employee-File Access';
+      TgError003@1113500163 : TextConst 'DEU=éndern nicht gestattet fÅr Zugriff Åber Personalakte;ENU=Modify not allowed for Employee-File Access';
+      TgError004@1113500162 : TextConst 'DEU=Lîschen nicht gestattet fÅr Zugriff Åber Personalakte;ENU=Delete not allowed for Employee-File Access';
+      TgError005@1113500168 : TextConst 'DEU=Lesen Personalstamm nicht erfolgreich;ENU=Reading Employee-Table not successfully';
+      TgError006@1113500169 : TextConst 'DEU=Sie verfÅgen nicht Åber eine Authorisierung zur Vergabe einer persînlichen Signatur;ENU=You are not allowed to assign a personal signature';
+      TgError007@1113500171 : TextConst 'DEU=Eine persînliche Signatur ist nicht erforderlich;ENU=To assign a Personal Signature is not necessary';
+      TgError008@1000000005 : TextConst 'DEU=Der Mitarbeiter wurde bereits zugewiesen;ENU=The Employee already has been assigned';
+      TgError050@1113500177 : TextConst 'DEU=Personalnummer ungÅltig;ENU=Employee-No. invalid';
+      TgError051@1113500116 : TextConst 'DEU=Der Datensatz enthÑlt keine Datei zum exportieren!;ENU=Record contains no exportable file!';
+      TgError052@1113500178 : TextConst 'DEU=Eigenschaft ungÅltig;ENU=Property invalid';
+      TgError105@1113500113 : TextConst 'DEU=Auswahl nicht zulÑssig;ENU=Selection invalid';
+      TgError106@1113500121 : TextConst 'DEU=Kein Datensatz im Zugriff;ENU=Invalid Record';
+      TgError107@1113500142 : TextConst 'DEU=Auswahl nicht zulÑssig;ENU=Selection invalid';
+      TgError108@1113500155 : TextConst 'DEU=Bearbeitung dieser Eigenschaft an dieser Stelle nicht gestattet;ENU=It is not allowed to modify this property at this point';
+      TgError997@1113500157 : TextConst 'DEU=Bearbeitung der Eigenschaft fÅr diesen Benutzer nicht gestattet!;ENU=Modifying this property not allowed for this user';
+      TgError998@1113500141 : TextConst 'DEU=UngÅltige Datumseingabe;ENU=Date invalid';
+      GbAccessLinkedPrograms@1000000006 : Boolean;
+      GoModeTransCGPPGroupsJobEmpl@1000000002 : ' ,Add new Lines,Overwrite all,Overwrite all w/o Assessments';
+      TgError999@1000000011 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE Def1@1113500013(PcPropertyNo@1113500001 : Code[20];PiPropertyLineNo@1113500002 : Integer;PoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';PbAccessLinkedPrograms@1113500003 : Boolean);
+    BEGIN
+      GcPropertyNo := PcPropertyNo;
+      GiPropertyLineNo := PiPropertyLineNo;
+      GoRelatedInformation := PoRelatedInformation;
+      GbAccessLinkedPrograms := PbAccessLinkedPrograms;
+    END;
+
+    PROCEDURE AccessLinkedPrograms@1000000000();
+    BEGIN
+      CLEAR(GfEmplAssCard);
+      GfEmplAssCard.CAPTION := FORMAT(Rec."Employee No.") + ' ' + Rec.Name;
+      GfEmplAssCard.Def(Rec."Employee No.");
+      GfEmplAssCard.RUN;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

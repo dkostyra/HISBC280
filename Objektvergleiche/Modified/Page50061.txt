@@ -1,0 +1,677 @@
+OBJECT Page 50061 Purchase Order List Edit
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVSECM14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=Bestellungen;
+               ENU=Purchase Orders];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table38;
+    SourceTableView=WHERE(Document Type=CONST(Order));
+    PageType=List;
+    CardPageID=Purchase Order;
+    OnOpenPage=VAR
+                 PurchasesPayablesSetup@1000 : Record 312;
+                 _ECMLoc_@50000 : Boolean;
+                 ECMManagementLoc@50001 : Codeunit 50052;
+               BEGIN
+                 SetSecurityFilterOnRespCenter;
+
+                 JobQueueActive := PurchasesPayablesSetup.JobQueueActive;
+
+                 // START ECM001.stw
+                 FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header",2);
+                 // STOP ECM001.stw
+               END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           SetControlAppearance;
+                           CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
+
+                           // START ECM001.stw
+                           IF FilePlanActive THEN BEGIN
+                             CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,0,TRUE,CurrPage.OBJECTID);
+                             CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+                           END;
+                           // STOP ECM001.stw
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1102601026;1 ;ActionGroup;
+                      CaptionML=[DEU=Be&stellung;
+                                 ENU=O&rder];
+                      Image=Order }
+      { 1102601035;2 ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Promoted=No;
+                      PromotedIsBig=No;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDocDim;
+                               END;
+                                }
+      { 1102601028;2 ;Action    ;
+                      Name=Statistics;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OpenPurchaseOrderStatistics;
+                               END;
+                                }
+      { 18      ;2   ;Action    ;
+                      CaptionML=[DEU=Genehmigungen;
+                                 ENU=Approvals];
+                      Promoted=No;
+                      PromotedIsBig=No;
+                      Image=Approvals;
+                      OnAction=VAR
+                                 ApprovalEntries@1001 : Page 658;
+                               BEGIN
+                                 ApprovalEntries.Setfilters(DATABASE::"Purchase Header","Document Type","No.");
+                                 ApprovalEntries.RUN;
+                               END;
+                                }
+      { 1102601030;2 ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 66;
+                      RunPageLink=Document Type=FIELD(Document Type),
+                                  No.=FIELD(No.),
+                                  Document Line No.=CONST(0);
+                      Image=ViewComments }
+      { 7       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Belege;
+                                 ENU=Documents];
+                      Image=Documents }
+      { 1102601031;2 ;Action    ;
+                      CaptionML=[DEU=Wareneing„nge;
+                                 ENU=Receipts];
+                      RunObject=Page 145;
+                      RunPageView=SORTING(Order No.);
+                      RunPageLink=Order No.=FIELD(No.);
+                      Promoted=No;
+                      PromotedIsBig=No;
+                      Image=PostedReceipts }
+      { 1102601032;2 ;Action    ;
+                      Name=PostedPurchaseInvoices;
+                      CaptionML=[DEU=Rechnungen;
+                                 ENU=Invoices];
+                      RunObject=Page 146;
+                      RunPageView=SORTING(Order No.);
+                      RunPageLink=Order No.=FIELD(No.);
+                      Promoted=No;
+                      PromotedIsBig=No;
+                      Image=Invoice }
+      { 1102601033;2 ;Action    ;
+                      Name=PostedPurchasePrepmtInvoices;
+                      CaptionML=[DEU=&Vorauszahlungsrechnungen;
+                                 ENU=Prepa&yment Invoices];
+                      RunObject=Page 146;
+                      RunPageView=SORTING(Prepayment Order No.);
+                      RunPageLink=Prepayment Order No.=FIELD(No.);
+                      Image=PrepaymentInvoice }
+      { 1102601034;2 ;Action    ;
+                      CaptionML=[DEU=Vorauszahlungsgu&tschriften;
+                                 ENU=Prepayment Credi&t Memos];
+                      RunObject=Page 147;
+                      RunPageView=SORTING(Prepayment Order No.);
+                      RunPageLink=Prepayment Order No.=FIELD(No.);
+                      Image=PrepaymentCreditMemo }
+      { 1102601037;2 ;Separator  }
+      { 8       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Lager;
+                                 ENU=Warehouse];
+                      Image=Warehouse }
+      { 1102601039;2 ;Action    ;
+                      CaptionML=[DEU=Lager&belegzeilen;
+                                 ENU=In&vt. Put-away/Pick Lines];
+                      RunObject=Page 5774;
+                      RunPageView=SORTING(Source Document,Source No.,Location Code);
+                      RunPageLink=Source Document=CONST(Purchase Order),
+                                  Source No.=FIELD(No.);
+                      Image=PickLines }
+      { 1102601038;2 ;Action    ;
+                      CaptionML=[DEU=Wareneingangszeilen;
+                                 ENU=Whse. Receipt Lines];
+                      RunObject=Page 7342;
+                      RunPageView=SORTING(Source Type,Source Subtype,Source No.,Source Line No.);
+                      RunPageLink=Source Type=CONST(39),
+                                  Source Subtype=FIELD(Document Type),
+                                  Source No.=FIELD(No.);
+                      Image=ReceiptLines }
+      { 1102601040;2 ;Separator  }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 9       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Allgemein;
+                                 ENU=General];
+                      Image=Print }
+      { 55      ;2   ;Action    ;
+                      Name=Print;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PurchaseHeader@50000 : Record 38;
+                               BEGIN
+                                 PurchaseHeader := Rec;
+                                 CurrPage.SETSELECTIONFILTER(PurchaseHeader);
+                                 PurchaseHeader.PrintRecords(TRUE);
+                               END;
+                                }
+      { 10      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Freigeben;
+                                 ENU=Release];
+                      Image=ReleaseDoc }
+      { 1102601021;2 ;Action    ;
+                      Name=Release;
+                      ShortCutKey=Ctrl+F9;
+                      CaptionML=[DEU=&Freigeben;
+                                 ENU=Re&lease];
+                      Image=ReleaseDoc;
+                      OnAction=VAR
+                                 ReleasePurchDoc@1000 : Codeunit 415;
+                               BEGIN
+                                 ReleasePurchDoc.PerformManualRelease(Rec);
+                               END;
+                                }
+      { 1102601022;2 ;Action    ;
+                      Name=Reopen;
+                      ShortCutKey=Ctrl+F8;
+                      CaptionML=[DEU=Stat&us zurcksetzen;
+                                 ENU=Re&open];
+                      Image=ReOpen;
+                      OnAction=VAR
+                                 ReleasePurchDoc@1001 : Codeunit 415;
+                               BEGIN
+                                 ReleasePurchDoc.PerformManualReopen(Rec);
+                               END;
+                                }
+      { 1102601023;2 ;Separator  }
+      { 1102601000;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 1102601025;2 ;Action    ;
+                      AccessByPermission=TableData 410=R;
+                      CaptionML=[DEU=IC-Bestellung senden;
+                                 ENU=Send IC Purchase Order];
+                      Image=IntercompanyOrder;
+                      OnAction=VAR
+                                 ICInOutboxMgt@1000 : Codeunit 427;
+                                 ApprovalsMgmt@1003 : Codeunit 1535;
+                               BEGIN
+                                 IF ApprovalsMgmt.PrePostApprovalCheckPurch(Rec) THEN
+                                   ICInOutboxMgt.SendPurchDoc(Rec,FALSE);
+                               END;
+                                }
+      { 19      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Genehmigungsanforderung;
+                                 ENU=Request Approval] }
+      { 1102601018;2 ;Action    ;
+                      Name=SendApprovalRequest;
+                      CaptionML=[DEU=&Genehmigungsanforderung senden;
+                                 ENU=Send A&pproval Request];
+                      Enabled=NOT OpenApprovalEntriesExist;
+                      Image=SendApprovalRequest;
+                      OnAction=VAR
+                                 ApprovalsMgmt@1001 : Codeunit 1535;
+                               BEGIN
+                                 IF ApprovalsMgmt.CheckPurchaseApprovalPossible(Rec) THEN
+                                   ApprovalsMgmt.OnSendPurchaseDocForApproval(Rec);
+                               END;
+                                }
+      { 1102601019;2 ;Action    ;
+                      Name=CancelApprovalRequest;
+                      CaptionML=[DEU=&Genehmigungsanforderung stornieren;
+                                 ENU=Cancel Approval Re&quest];
+                      Enabled=OpenApprovalEntriesExist;
+                      Image=Cancel;
+                      OnAction=VAR
+                                 ApprovalsMgmt@1001 : Codeunit 1535;
+                               BEGIN
+                                 ApprovalsMgmt.OnCancelPurchaseApprovalRequest(Rec);
+                               END;
+                                }
+      { 12      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Lager;
+                                 ENU=Warehouse];
+                      Image=Warehouse }
+      { 1102601015;2 ;Action    ;
+                      AccessByPermission=TableData 7316=R;
+                      CaptionML=[DEU=&Wareneingang erstellen;
+                                 ENU=Create &Whse. Receipt];
+                      Image=NewReceipt;
+                      OnAction=VAR
+                                 GetSourceDocInbound@1001 : Codeunit 5751;
+                               BEGIN
+                                 GetSourceDocInbound.CreateFromPurchOrder(Rec);
+
+                                 IF NOT FIND('=><') THEN
+                                   INIT;
+                               END;
+                                }
+      { 1102601016;2 ;Action    ;
+                      AccessByPermission=TableData 7340=R;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=La&gerbelege erstellen;
+                                 ENU=Create Inventor&y Put-away/Pick];
+                      Image=CreatePutawayPick;
+                      OnAction=BEGIN
+                                 CreateInvtPutAwayPick;
+
+                                 IF NOT FIND('=><') THEN
+                                   INIT;
+                               END;
+                                }
+      { 1102601017;2 ;Separator  }
+      { 50      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bu&chung;
+                                 ENU=P&osting];
+                      Image=Post }
+      { 51      ;2   ;Action    ;
+                      Name=TestReport;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Testbericht;
+                                 ENU=Test Report];
+                      Image=TestReport;
+                      OnAction=BEGIN
+                                 ReportPrint.PrintPurchHeader(Rec);
+                               END;
+                                }
+      { 52      ;2   ;Action    ;
+                      Name=Post;
+                      ShortCutKey=F9;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Bu&chen;
+                                 ENU=P&ost];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostOrder;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SendToPosting(CODEUNIT::"Purch.-Post (Yes/No)");
+                               END;
+                                }
+      { 16      ;2   ;Action    ;
+                      Name=Preview;
+                      CaptionML=[DEU=Buchungsvorschau;
+                                 ENU=Preview Posting];
+                      Image=ViewPostedOrder;
+                      OnAction=VAR
+                                 PurchPostYesNo@1001 : Codeunit 91;
+                               BEGIN
+                                 PurchPostYesNo.Preview(Rec);
+                               END;
+                                }
+      { 53      ;2   ;Action    ;
+                      Name=PostAndPrint;
+                      ShortCutKey=Shift+F9;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Buchen und d&rucken;
+                                 ENU=Post and &Print];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostPrint;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SendToPosting(CODEUNIT::"Purch.-Post + Print");
+                               END;
+                                }
+      { 54      ;2   ;Action    ;
+                      Name=PostBatch;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Stapelbuchen;
+                                 ENU=Post &Batch];
+                      Promoted=Yes;
+                      Image=PostBatch;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 REPORT.RUNMODAL(REPORT::"Batch Post Purchase Orders",TRUE,TRUE,Rec);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 3       ;2   ;Action    ;
+                      Name=RemoveFromJobQueue;
+                      CaptionML=[DEU=Aus Aufgabenwarteschlange entfernen;
+                                 ENU=Remove From Job Queue];
+                      Visible=JobQueueActive;
+                      Image=RemoveLine;
+                      OnAction=BEGIN
+                                 CancelBackgroundPosting;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Buy-from Vendor No.";
+                ImplicitType=Code20 }
+
+    { 13  ;2   ;Field     ;
+                SourceExpr="Order Address Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Buy-from Vendor Name";
+                ImplicitType=Text100 }
+
+    { 5025850;2;Field     ;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 5025851;2;Field     ;
+                DrillDown=No;
+                SourceExpr="Job Description";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 60003;2  ;Field     ;
+                SourceExpr="Posting Description";
+                ImplicitType=Text100 }
+
+    { 60005;2  ;Field     ;
+                SourceExpr="Vendor Posting Group";
+                ImplicitType=Code20 }
+
+    { 15  ;2   ;Field     ;
+                SourceExpr="Vendor Authorization No.";
+                ImplicitType=Code35 }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Customer Reference";
+                ImplicitType=Code30 }
+
+    { 27  ;2   ;Field     ;
+                SourceExpr="Buy-from Post Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 23  ;2   ;Field     ;
+                SourceExpr="Buy-from Country/Region Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 35  ;2   ;Field     ;
+                SourceExpr="Buy-from Contact";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 163 ;2   ;Field     ;
+                SourceExpr="Pay-to Vendor No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 161 ;2   ;Field     ;
+                SourceExpr="Pay-to Name";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 33  ;2   ;Field     ;
+                SourceExpr="Pay-to Post Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 29  ;2   ;Field     ;
+                SourceExpr="Pay-to Country/Region Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 151 ;2   ;Field     ;
+                SourceExpr="Pay-to Contact";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 147 ;2   ;Field     ;
+                SourceExpr="Ship-to Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 145 ;2   ;Field     ;
+                SourceExpr="Ship-to Name";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 21  ;2   ;Field     ;
+                SourceExpr="Ship-to Post Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 17  ;2   ;Field     ;
+                SourceExpr="Ship-to Country/Region Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 135 ;2   ;Field     ;
+                SourceExpr="Ship-to Contact";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 131 ;2   ;Field     ;
+                SourceExpr="Posting Date";
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Promised Receipt Date";
+                ImplicitType=Date }
+
+    { 113 ;2   ;Field     ;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 111 ;2   ;Field     ;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 115 ;2   ;Field     ;
+                SourceExpr="Location Code";
+                Visible=TRUE;
+                ImplicitType=Code10 }
+
+    { 99  ;2   ;Field     ;
+                SourceExpr="Purchaser Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 60004;2  ;Field     ;
+                SourceExpr="Purchase Order Type";
+                ImplicitType=Code10 }
+
+    { 5048888;2;Field     ;
+                Description=Use field 5048888 "Assigned UserID" instead field 9000 "Assigned User ID";
+                SourceExpr="Assigned User ID";
+                ImplicitType=Code50 }
+
+    { 11  ;2   ;Field     ;
+                SourceExpr="Currency Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 1102601001;2;Field  ;
+                SourceExpr="Document Date";
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 1102601003;2;Field  ;
+                SourceExpr=Status;
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="aWF Status Name";
+                ImplicitType=Text30 }
+
+    { 1102601005;2;Field  ;
+                SourceExpr="Payment Terms Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 1102601007;2;Field  ;
+                SourceExpr="Due Date";
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 1102601009;2;Field  ;
+                SourceExpr="Payment Discount %";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 1102601011;2;Field  ;
+                SourceExpr="Payment Method Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 1102601013;2;Field  ;
+                SourceExpr="Shipment Method Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 1102601027;2;Field  ;
+                SourceExpr="Requested Receipt Date";
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 5   ;2   ;Field     ;
+                SourceExpr="Job Queue Status";
+                Visible=JobQueueActive;
+                ImplicitType=Option }
+
+    { 50000;2  ;Field     ;
+                SourceExpr=Amount;
+                ImplicitType=Decimal }
+
+    { 50001;2  ;Field     ;
+                SourceExpr="Amount Including VAT";
+                ImplicitType=Decimal }
+
+    { 60000;2  ;Field     ;
+                SourceExpr="Outst. Amt. w. OH Lvl 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 60001;2  ;Field     ;
+                SourceExpr="Outst. Amt. w. OH Lvl 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 60002;2  ;Field     ;
+                SourceExpr="Outst. Amt. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Finish Entry";
+                ImplicitType=Boolean }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Created By";
+                ImplicitType=Code50 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 14  ;1   ;Part      ;
+                Name=IncomingDocAttachFactBox;
+                PagePartID=Page193;
+                Visible=FALSE;
+                PartType=Page;
+                ShowFilter=No }
+
+    { 1901138007;1;Part   ;
+                SubPageLink=No.=FIELD(Buy-from Vendor No.),
+                            Date Filter=FIELD(Date Filter);
+                PagePartID=Page9093;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 50004;1  ;Part      ;
+                Name=FilePlan;
+                CaptionML=[DEU=Aktenplan;
+                           ENU=File Plan];
+                Description=ECM;
+                PagePartID=Page5408929;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      ReportPrint@1102601001 : Codeunit 228;
+      DocPrint@1102601000 : Codeunit 229;
+      JobQueueActive@1003 : Boolean INDATASET;
+      OpenApprovalEntriesExist@1002 : Boolean;
+      C_KFW_ReleaseSanctionCheckFailedErr@5048752 : TextConst 'DEU=Der Beleg konnte wegen der Sanktionsprfung nicht freigegeben werden.;ENU=Due to sanction check results, the document cannot be released.';
+      _ECM_@50002 : Boolean;
+      FilePlanActive@50001 : Boolean;
+
+    LOCAL PROCEDURE SetControlAppearance@5();
+    VAR
+      ApprovalsMgmt@1000 : Codeunit 1535;
+    BEGIN
+      OpenApprovalEntriesExist := ApprovalsMgmt.HasOpenApprovalEntries(RECORDID);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     1594         Implemented ECM Back Again
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 ?       ?           DAKO    ?            ?
+    }
+    END.
+  }
+}
+

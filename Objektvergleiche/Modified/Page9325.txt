@@ -1,0 +1,481 @@
+OBJECT Page 9325 Firm Planned Prod. Orders
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=NAVW114.22,HIS14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Fest geplante FA;
+               ENU=Firm Planned Prod. Orders];
+    ApplicationArea=#Manufacturing;
+    SourceTable=Table5405;
+    SourceTableView=WHERE(Status=CONST(Firm Planned));
+    PageType=List;
+    UsageCategory=Lists;
+    CardPageID=Firm Planned Prod. Order;
+    OnInit=BEGIN
+             DateAndTimeFieldVisible := FALSE;
+           END;
+
+    OnOpenPage=BEGIN
+                 DateAndTimeFieldVisible := FALSE;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       GetStartingEndingDateAndTime(StartingTime,StartingDate,EndingTime,EndingDate);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 10      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&ert.-Auftrag;
+                                 ENU=Pro&d. Order];
+                      Image=Order }
+      { 12      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Poste&n;
+                                 ENU=E&ntries];
+                      Image=Entries }
+      { 13      ;3   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Artikelposten;
+                                 ENU=Item Ledger E&ntries];
+                      ToolTipML=[DEU=Zeigt die Artikelposten des Artikels im Beleg oder der Buchungsblattzeile an.;
+                                 ENU=View the item ledger entries of the item on the document or journal line.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 38;
+                      RunPageView=SORTING(Order Type,Order No.);
+                      RunPageLink=Order Type=CONST(Production),
+                                  Order No.=FIELD(No.);
+                      Image=ItemLedger }
+      { 27      ;3   ;Action    ;
+                      CaptionML=[DEU=KapazitÑtsposten;
+                                 ENU=Capacity Ledger Entries];
+                      ToolTipML=[DEU=Zeigt die KapazitÑtsposten des betreffenden Fertigungsauftrags an. Die KapazitÑt wird entweder als Zeit (Laufzeit, Stillstandzeit oder RÅstzeit) oder als Menge (Ausschussmenge oder fertig gestellte Menge) erfasst.;
+                                 ENU=View the capacity ledger entries of the involved production order. Capacity is recorded either as time (run time, stop time, or setup time) or as quantity (scrap quantity or output quantity).];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 5832;
+                      RunPageView=SORTING(Order Type,Order No.);
+                      RunPageLink=Order Type=CONST(Production),
+                                  Order No.=FIELD(No.);
+                      Image=CapacityLedger }
+      { 28      ;3   ;Action    ;
+                      CaptionML=[DEU=Wertposten;
+                                 ENU=Value Entries];
+                      ToolTipML=[DEU=Zeigt die Wertposten des Artikels im Beleg oder der Buchungsblattzeile an.;
+                                 ENU=View the value entries of the item on the document or journal line.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 5802;
+                      RunPageView=SORTING(Order Type,Order No.);
+                      RunPageLink=Order Type=CONST(Production),
+                                  Order No.=FIELD(No.);
+                      Image=ValueLedger }
+      { 33      ;3   ;Action    ;
+                      CaptionML=[DEU=&Lagerplatzposten;
+                                 ENU=&Warehouse Entries];
+                      ToolTipML=[DEU="Zeigt die Historie der Mengen an, die fÅr den Artikel in LageraktivitÑten registriert werden. ";
+                                 ENU="View the history of quantities that are registered for the item in warehouse activities. "];
+                      ApplicationArea=#Warehouse;
+                      RunObject=Page 7318;
+                      RunPageView=SORTING(Source Type,Source Subtype,Source No.);
+                      RunPageLink=Source Type=FILTER(83|5407),
+                                  Source Subtype=FILTER(3|4|5),
+                                  Source No.=FIELD(No.);
+                      Image=BinLedger }
+      { 29      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fÅgen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 99000838;
+                      RunPageLink=Status=FIELD(Status),
+                                  Prod. Order No.=FIELD(No.);
+                      Image=ViewComments }
+      { 30      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen kînnen, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDocDim;
+                                 CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 32      ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen fÅr den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 99000816;
+                      RunPageLink=Status=FIELD(Status),
+                                  No.=FIELD(No.),
+                                  Date Filter=FIELD(Date Filter);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 150     ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 152     ;2   ;Action    ;
+                      CaptionML=[DEU=S&tatus Ñndern;
+                                 ENU=Change &Status];
+                      ToolTipML=[DEU=Den Status des Fertigungsauftrags Ñndern, z. B. "Freigegeben".;
+                                 ENU=Change the production order to another status, such as Released.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Codeunit 5407;
+                      Promoted=Yes;
+                      Image=ChangeStatus;
+                      PromotedCategory=Process }
+      { 151     ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Einstan&dspreis aktualisieren;
+                                 ENU=&Update Unit Cost];
+                      ToolTipML=[DEU=Aktualisiert die Kosten des Åbergeordneten Artikels mit den énderungen der FertigungsstÅckliste oder des Arbeitsplans.;
+                                 ENU=Update the cost of the parent item per changes to the production BOM or routing.];
+                      ApplicationArea=#Manufacturing;
+                      Promoted=Yes;
+                      Image=UpdateUnitCost;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ProdOrder@1001 : Record 5405;
+                               BEGIN
+                                 ProdOrder.SETRANGE(Status,Status);
+                                 ProdOrder.SETRANGE("No.","No.");
+
+                                 REPORT.RUNMODAL(REPORT::"Update Unit Cost",TRUE,TRUE,ProdOrder);
+                               END;
+                                }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1903759606;1 ;Action    ;
+                      CaptionML=[DEU=FA-Detailkalkulation;
+                                 ENU=Prod. Order - Detail Calc.];
+                      ToolTipML=[DEU=Eine öbersicht der FertigungsauftrÑge anzeige. Die öbersicht enthÑlt die Soll-Kosten und die Menge je Fertigungsauftrag oder je Arbeitsgang eines Fertigungsauftrags.;
+                                 ENU=View a list of the production orders. This list contains the expected costs and the quantity per production order or per operation of a production order.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Report 99000768;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1905556906;1 ;Action    ;
+                      CaptionML=[DEU=FA-Arbeitsplan/StÅckliste;
+                                 ENU=Prod. Order - Precalc. Time];
+                      ToolTipML=[DEU=Eine öbersicht Åber die Informationen zu KapazitÑtsbedarf, Start- und Endzeit je Arbeitsgang, je Fertigungsauftrag, je Arbeitsplan oder je Fertigungsauftragszeile anzeigen.;
+                                 ENU=View a list of information about capacity requirement, starting and ending time, etc. per operation, per production order, or per production order line.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Report 99000764;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1906587906;1 ;Action    ;
+                      CaptionML=[DEU=FA-Komponente und Arbeitsplan;
+                                 ENU=Production Order - Comp. and Routing];
+                      ToolTipML=[DEU=Informationen Åber Komponenten und ArbeitsgÑnge in FertigungsauftrÑgen anzeigen. FÅr freigegebene FertigungsauftrÑge zeigt der Bericht die Restmenge aus, wenn Teile der Menge als Ausgabe gebucht wurden.;
+                                 ENU=View information about components and operations in production orders. For released production orders, the report shows the remaining quantity if parts of the quantity have been posted as output.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Report 5500;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1903594306;1 ;Action    ;
+                      Name=ProdOrderJobCard;
+                      CaptionML=[DEU=FA-Projektkarte;
+                                 ENU=Production Order Job Card];
+                      ToolTipML=[DEU=Eine öbersicht der ArbeitsgÑnge eines Fertigungsauftrags anzeigen. Fertig gestellte Menge, Ausschussmenge und die Vorlaufzeit werden angezeigt oder gedruckt, je nach Arbeitsgang.;
+                                 ENU=View a list of the work in progress of a production order. Output, Scrapped Quantity and Production Lead Time are shown or printed depending on the operation.];
+                      ApplicationArea=#Manufacturing;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 ManuPrintReport.PrintProductionOrder(Rec,0);
+                               END;
+                                }
+      { 1902917606;1 ;Action    ;
+                      Name=ProdOrderMaterialRequisition;
+                      CaptionML=[DEU=FA-Materialbedarf;
+                                 ENU=Production Order - Material Requisition];
+                      ToolTipML=[DEU=Eine öbersicht des Materialbedarfs pro Fertigungsauftrag anzeigen. Der Bericht enthÑlt den Status des Fertigungsauftrags, die Menge der Fertigprodukte und die Komponenten mit der benîtigten Menge. FÅr jede Komponente werden das FÑlligkeitsdatum und der Lagerortcode angezeigt.;
+                                 ENU=View a list of material requirements per production order. The report shows you the status of the production order, the quantity of end items and components with the corresponding required quantity. You can view the due date and location code of each component.];
+                      ApplicationArea=#Manufacturing;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 ManuPrintReport.PrintProductionOrder(Rec,1);
+                               END;
+                                }
+      { 1906372006;1 ;Action    ;
+                      CaptionML=[DEU=FertigungsauftragsÅbersicht;
+                                 ENU=Production Order List];
+                      ToolTipML=[DEU=Eine öbersicht der vorhandenen FertigungsauftrÑge anzeigen. Informationen, wie z. B. die Auftragsnummer, die Nummer des zu fertigenden Artikels, Start- und Enddatum und weitere Daten, werden angezeigt oder gedruckt.;
+                                 ENU=View a list of the production orders contained in the system. Information such as order number, number of the item to be produced, starting/ending date and other data are shown or printed.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Report 99000763;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1903746906;1 ;Action    ;
+                      Name=ProdOrderShortageList;
+                      CaptionML=[DEU=Fertigungsauftrag - Fehlteilliste;
+                                 ENU=Production Order - Shortage List];
+                      ToolTipML=[DEU=Eine öbersicht "Fehlteile je Fertigungsauftrag" anzeigen. Angezeigt wird die Entwicklung des Lagerbestands ab heute bis zum angegebenen Tag - zum Beispiel, ob Bestellungen noch offen sind.;
+                                 ENU=View a list of the missing quantity per production order. You are shown how the inventory development is planned from today until the set day - for example whether orders are still open.];
+                      ApplicationArea=#Manufacturing;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 ManuPrintReport.PrintProductionOrder(Rec,2);
+                               END;
+                                }
+      { 1901854406;1 ;Action    ;
+                      CaptionML=[DEU=FA-Statistik;
+                                 ENU=Production Order Statistics];
+                      ToolTipML=[DEU=Statistische Informationen Åber die direkten Material und KapazitÑtskosten und Gemeinkosten des Fertigungsauftrags sowie seinen KapazitÑtsbedarf im Zeiteinheitencode anzeigen.;
+                                 ENU=View statistical information about the production order's direct material and capacity costs and overhead as well as its capacity need in the time unit of measure.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Report 99000791;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                Lookup=No;
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung des Fertigungsauftrags an.;
+                           ENU=Specifies the description of the production order.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Description 2";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Quellbelegs an, von dem der Posten stammt.;
+                           ENU=Specifies the number of the source document that the entry originates from.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Source No.";
+                ImplicitType=Code20 }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die fÅr diesen Fertigungsauftrag verwendete Arbeitsplannummer an.;
+                           ENU=Specifies the routing number used for this production order.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Routing No.";
+                ImplicitType=Code20 }
+
+    { 45  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Artikeleinheiten oder Fertigungsfamilien an, die Sie produzieren mîchten (Fertigungsmenge).;
+                           ENU=Specifies how many units of the item or the family to produce (production quantity).];
+                ApplicationArea=#Manufacturing;
+                SourceExpr=Quantity;
+                ImplicitType=Decimal }
+
+    { 49  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code fÅr Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 51  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code fÅr Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 53  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code fÅr den Lagerort an, an dem die zu produzierenden Artikel gelagert werden sollen.;
+                           ENU=Specifies the location code to which you want to post the finished product from this production order.];
+                ApplicationArea=#Location;
+                SourceExpr="Location Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 14  ;2   ;Field     ;
+                Name=Starting Time;
+                CaptionML=[DEU=Startzeit;
+                           ENU=Starting Time];
+                ToolTipML=[DEU=Gibt die Startzeit des Fertigungsauftrags an.;
+                           ENU=Specifies the starting time of the production order.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr=StartingTime;
+                Visible=DateAndTimeFieldVisible;
+                ImplicitType=Time }
+
+    { 16  ;2   ;Field     ;
+                Name=Starting Date;
+                CaptionML=[DEU=Startdatum;
+                           ENU=Starting Date];
+                ToolTipML=[DEU=Gibt das Startdatum des Fertigungsauftrags an.;
+                           ENU=Specifies the starting date of the production order.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr=StartingDate;
+                Visible=DateAndTimeFieldVisible;
+                ImplicitType=Date }
+
+    { 18  ;2   ;Field     ;
+                Name=Ending Time;
+                CaptionML=[DEU=Endzeit;
+                           ENU=Ending Time];
+                ToolTipML=[DEU=Gibt die Endzeit des Fertigungsauftrags an.;
+                           ENU=Specifies the ending time of the production order.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr=EndingTime;
+                Visible=DateAndTimeFieldVisible;
+                ImplicitType=Time }
+
+    { 20  ;2   ;Field     ;
+                Name=Ending Date;
+                CaptionML=[DEU=Enddatum;
+                           ENU=Ending Date];
+                ToolTipML=[DEU=Gibt das Enddatum des Fertigungsauftrags an.;
+                           ENU=Specifies the ending date of the production order.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr=EndingDate;
+                Visible=DateAndTimeFieldVisible;
+                ImplicitType=Date }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Startdatum und die Startzeit des Fertigungsauftrags an.;
+                           ENU=Specifies the starting date and starting time of the production order.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Starting Date-Time";
+                ImplicitType=DateTime }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Enddatum und die Endzeit des Fertigungsauftrags an.;
+                           ENU=Specifies the ending date and ending time of the production order.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Ending Date-Time";
+                ImplicitType=DateTime }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das FÑlligkeitsdatum des Fertigungsauftrags an.;
+                           ENU=Specifies the due date of the production order.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Due Date";
+                ImplicitType=Date }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der fÅr den Beleg verantwortlich ist.;
+                           ENU=Specifies the ID of the user who is responsible for the document.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Assigned User ID";
+                ImplicitType=Code50 }
+
+    { 41  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das tatsÑchliche Enddatum eines beendeten Fertigungsauftrags an.;
+                           ENU=Specifies the actual finishing date of a finished production order.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Finished Date";
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 43  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status des Fertigungsauftrags an.;
+                           ENU=Specifies the status of the production order.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr=Status;
+                ImplicitType=Option }
+
+    { 65  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Suchbegriff an.;
+                           ENU=Specifies the search description.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Search Description";
+                ImplicitType=Code100 }
+
+    { 1102601000;2;Field  ;
+                ToolTipML=[DEU=Gibt an, wann die Fertigungsauftragskarte zuletzt geÑndert wurde.;
+                           ENU=Specifies when the production order card was last modified.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Last Date Modified";
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 1102601002;2;Field  ;
+                ToolTipML=[DEU=Gibt einen Lagerplatzcode fÅr die Buchung der fertig gestellten Artikel an.;
+                           ENU=Specifies a bin to which you want to post the finished items.];
+                ApplicationArea=#Warehouse;
+                SourceExpr="Bin Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ManuPrintReport@1000 : Codeunit 99000817;
+      StartingTime@1004 : Time;
+      EndingTime@1003 : Time;
+      StartingDate@1002 : Date;
+      EndingDate@1001 : Date;
+      DateAndTimeFieldVisible@1005 : Boolean;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS204  2021-02-09  DAKO    200043574    New Field "Description 2"
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,901 @@
+OBJECT Table 5107 Sales Header Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=NAVW114.03,ZPE14.00.00,OPP365.17.00,PSA14.00,KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.,Sell-to Customer Name,Version No.;
+    OnDelete=VAR
+               SalesLineArchive@1000 : Record 5108;
+               DeferralHeaderArchive@1001 : Record 5127;
+               CatalogItemMgt@1002 : Codeunit 5703;
+               DeferralUtilities@1003 : Codeunit 1720;
+             BEGIN
+               SalesLineArchive.SETRANGE("Document Type","Document Type");
+               SalesLineArchive.SETRANGE("Document No.","No.");
+               SalesLineArchive.SETRANGE("Doc. No. Occurrence","Doc. No. Occurrence");
+               SalesLineArchive.SETRANGE("Version No.","Version No.");
+               SalesLineArchive.SETRANGE(Nonstock,TRUE);
+               IF SalesLineArchive.FINDSET(TRUE) THEN
+                 REPEAT
+                   CatalogItemMgt.DelNonStockSalesArch(SalesLineArchive);
+                 UNTIL SalesLineArchive.NEXT = 0;
+               SalesLineArchive.SETRANGE(Nonstock);
+               SalesLineArchive.DELETEALL;
+
+               SalesCommentLineArch.SETRANGE("Document Type","Document Type");
+               SalesCommentLineArch.SETRANGE("No.","No.");
+               SalesCommentLineArch.SETRANGE("Doc. No. Occurrence","Doc. No. Occurrence");
+               SalesCommentLineArch.SETRANGE("Version No.","Version No.");
+               SalesCommentLineArch.DELETEALL;
+
+               DeferralHeaderArchive.SETRANGE("Deferral Doc. Type",DeferralUtilities.GetSalesDeferralDocType);
+               DeferralHeaderArchive.SETRANGE("Document Type","Document Type");
+               DeferralHeaderArchive.SETRANGE("Document No.","No.");
+               DeferralHeaderArchive.SETRANGE("Doc. No. Occurrence","Doc. No. Occurrence");
+               DeferralHeaderArchive.SETRANGE("Version No.","Version No.");
+               DeferralHeaderArchive.DELETEALL(TRUE);
+             END;
+
+    CaptionML=[DEU=Verkaufskopfarchiv;
+               ENU=Sales Header Archive];
+    LookupPageID=Page5161;
+    DrillDownPageID=Page5161;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation;
+                                                                    ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order];
+                                                   OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order }
+    { 2   ;   ;Sell-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Verk. an Deb.-Nr.;
+                                                              ENU=Sell-to Customer No.] }
+    { 3   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 4   ;   ;Bill-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Rech. an Deb.-Nr.;
+                                                              ENU=Bill-to Customer No.];
+                                                   NotBlank=Yes }
+    { 5   ;   ;Bill-to Name        ;Text100       ;CaptionML=[DEU=Rech. an Name;
+                                                              ENU=Bill-to Name] }
+    { 6   ;   ;Bill-to Name 2      ;Text50        ;CaptionML=[DEU=Rech. an Name 2;
+                                                              ENU=Bill-to Name 2] }
+    { 7   ;   ;Bill-to Address     ;Text100       ;CaptionML=[DEU=Rech. an Adresse;
+                                                              ENU=Bill-to Address] }
+    { 8   ;   ;Bill-to Address 2   ;Text50        ;CaptionML=[DEU=Rech. an Adresse 2;
+                                                              ENU=Bill-to Address 2] }
+    { 9   ;   ;Bill-to City        ;Text30        ;TableRelation="Post Code".City;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Rech. an Ort;
+                                                              ENU=Bill-to City] }
+    { 10  ;   ;Bill-to Contact     ;Text100       ;CaptionML=[DEU=Rech. an Kontakt;
+                                                              ENU=Bill-to Contact] }
+    { 11  ;   ;Your Reference      ;Text35        ;CaptionML=[DEU=Ihre Referenz;
+                                                              ENU=Your Reference] }
+    { 12  ;   ;Ship-to Code        ;Code10        ;TableRelation="Ship-to Address".Code WHERE (Customer No.=FIELD(Sell-to Customer No.));
+                                                   CaptionML=[DEU=Lief. an Code;
+                                                              ENU=Ship-to Code] }
+    { 13  ;   ;Ship-to Name        ;Text100       ;CaptionML=[DEU=Lief. an Name;
+                                                              ENU=Ship-to Name] }
+    { 14  ;   ;Ship-to Name 2      ;Text50        ;CaptionML=[DEU=Lief. an Name 2;
+                                                              ENU=Ship-to Name 2] }
+    { 15  ;   ;Ship-to Address     ;Text100       ;CaptionML=[DEU=Lief. an Adresse;
+                                                              ENU=Ship-to Address] }
+    { 16  ;   ;Ship-to Address 2   ;Text50        ;CaptionML=[DEU=Lief. an Adresse 2;
+                                                              ENU=Ship-to Address 2] }
+    { 17  ;   ;Ship-to City        ;Text30        ;TableRelation="Post Code".City;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Lief. an Ort;
+                                                              ENU=Ship-to City] }
+    { 18  ;   ;Ship-to Contact     ;Text100       ;CaptionML=[DEU=Lief. an Kontakt;
+                                                              ENU=Ship-to Contact] }
+    { 19  ;   ;Order Date          ;Date          ;CaptionML=[DEU=Auftragsdatum;
+                                                              ENU=Order Date] }
+    { 20  ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 21  ;   ;Shipment Date       ;Date          ;CaptionML=[DEU=Warenausg.-Datum;
+                                                              ENU=Shipment Date] }
+    { 22  ;   ;Posting Description ;Text100       ;CaptionML=[DEU=Buchungsbeschreibung;
+                                                              ENU=Posting Description] }
+    { 23  ;   ;Payment Terms Code  ;Code10        ;TableRelation="Payment Terms";
+                                                   CaptionML=[DEU=Zlg.-Bedingungscode;
+                                                              ENU=Payment Terms Code] }
+    { 24  ;   ;Due Date            ;Date          ;CaptionML=[DEU=FÑlligkeitsdatum;
+                                                              ENU=Due Date] }
+    { 25  ;   ;Payment Discount %  ;Decimal       ;CaptionML=[DEU=Skonto %;
+                                                              ENU=Payment Discount %];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 26  ;   ;Pmt. Discount Date  ;Date          ;CaptionML=[DEU=Skontodatum;
+                                                              ENU=Pmt. Discount Date] }
+    { 27  ;   ;Shipment Method Code;Code10        ;TableRelation="Shipment Method";
+                                                   CaptionML=[DEU=Lieferbedingungscode;
+                                                              ENU=Shipment Method Code] }
+    { 28  ;   ;Location Code       ;Code10        ;TableRelation=Location WHERE (Use As In-Transit=CONST(No));
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 29  ;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Shortcutdimensionscode 1;
+                                                              ENU=Shortcut Dimension 1 Code];
+                                                   CaptionClass='1,2,1' }
+    { 30  ;   ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Shortcutdimensionscode 2;
+                                                              ENU=Shortcut Dimension 2 Code];
+                                                   CaptionClass='1,2,2' }
+    { 31  ;   ;Customer Posting Group;Code20      ;TableRelation="Customer Posting Group";
+                                                   CaptionML=[DEU=Debitorenbuchungsgruppe;
+                                                              ENU=Customer Posting Group] }
+    { 32  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=WÑhrungscode;
+                                                              ENU=Currency Code] }
+    { 33  ;   ;Currency Factor     ;Decimal       ;CaptionML=[DEU=WÑhrungsfaktor;
+                                                              ENU=Currency Factor];
+                                                   DecimalPlaces=0:15;
+                                                   MinValue=0 }
+    { 34  ;   ;Price Group Code    ;Code10        ;TableRelation="Customer Price Group";
+                                                   CaptionML=[DEU=Preisgruppencode;
+                                                              ENU=Price Group Code] }
+    { 35  ;   ;Prices Including VAT;Boolean       ;CaptionML=[DEU=Preise inkl. MwSt.;
+                                                              ENU=Prices Including VAT] }
+    { 37  ;   ;Invoice Disc. Code  ;Code20        ;CaptionML=[DEU=Rechnungsrabattcode;
+                                                              ENU=Invoice Disc. Code] }
+    { 40  ;   ;Cust./Item Disc. Gr.;Code20        ;TableRelation="Customer Discount Group";
+                                                   CaptionML=[DEU=Deb.-/Artikelrabattgr.;
+                                                              ENU=Cust./Item Disc. Gr.] }
+    { 41  ;   ;Language Code       ;Code10        ;TableRelation=Language;
+                                                   CaptionML=[DEU=Sprachcode;
+                                                              ENU=Language Code] }
+    { 43  ;   ;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=VerkÑufercode;
+                                                              ENU=Salesperson Code] }
+    { 45  ;   ;Order Class         ;Code10        ;CaptionML=[DEU=Auftragsgruppe;
+                                                              ENU=Order Class] }
+    { 46  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Sales Comment Line Archive" WHERE (Document Type=FIELD(Document Type),
+                                                                                                         No.=FIELD(No.),
+                                                                                                         Document Line No.=CONST(0),
+                                                                                                         Doc. No. Occurrence=FIELD(Doc. No. Occurrence),
+                                                                                                         Version No.=FIELD(Version No.)));
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment];
+                                                   Editable=No }
+    { 47  ;   ;No. Printed         ;Integer       ;CaptionML=[DEU=Anzahl gedruckt;
+                                                              ENU=No. Printed] }
+    { 51  ;   ;On Hold             ;Code3         ;CaptionML=[DEU=Abwarten;
+                                                              ENU=On Hold] }
+    { 52  ;   ;Applies-to Doc. Type;Option        ;CaptionML=[DEU=Ausgleich mit Belegart;
+                                                              ENU=Applies-to Doc. Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
+    { 53  ;   ;Applies-to Doc. No. ;Code20        ;CaptionML=[DEU=Ausgleich mit Belegnr.;
+                                                              ENU=Applies-to Doc. No.] }
+    { 55  ;   ;Bal. Account No.    ;Code20        ;TableRelation=IF (Bal. Account Type=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Bal. Account Type=CONST(Bank Account)) "Bank Account";
+                                                   CaptionML=[DEU=Gegenkontonr.;
+                                                              ENU=Bal. Account No.] }
+    { 57  ;   ;Ship                ;Boolean       ;CaptionML=[DEU=Warenausgang;
+                                                              ENU=Ship] }
+    { 58  ;   ;Invoice             ;Boolean       ;CaptionML=[DEU=Rechnung;
+                                                              ENU=Invoice] }
+    { 60  ;   ;Amount              ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Sales Line Archive".Amount WHERE (Document Type=FIELD(Document Type),
+                                                                                                      Document No.=FIELD(No.),
+                                                                                                      Doc. No. Occurrence=FIELD(Doc. No. Occurrence),
+                                                                                                      Version No.=FIELD(Version No.)));
+                                                   CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 61  ;   ;Amount Including VAT;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Sales Line Archive"."Amount Including VAT" WHERE (Document Type=FIELD(Document Type),
+                                                                                                                      Document No.=FIELD(No.),
+                                                                                                                      Doc. No. Occurrence=FIELD(Doc. No. Occurrence),
+                                                                                                                      Version No.=FIELD(Version No.)));
+                                                   CaptionML=[DEU=Betrag inkl. MwSt.;
+                                                              ENU=Amount Including VAT];
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 62  ;   ;Shipping No.        ;Code20        ;CaptionML=[DEU=Lieferungsnr.;
+                                                              ENU=Shipping No.] }
+    { 63  ;   ;Posting No.         ;Code20        ;CaptionML=[DEU=Buchungsnr.;
+                                                              ENU=Posting No.] }
+    { 64  ;   ;Last Shipping No.   ;Code20        ;TableRelation="Sales Shipment Header";
+                                                   CaptionML=[DEU=Letzte Lieferscheinnr.;
+                                                              ENU=Last Shipping No.] }
+    { 65  ;   ;Last Posting No.    ;Code20        ;TableRelation="Sales Invoice Header";
+                                                   CaptionML=[DEU=Letzte Buchungsnr.;
+                                                              ENU=Last Posting No.] }
+    { 66  ;   ;Prepayment No.      ;Code20        ;CaptionML=[DEU=Vorauszahlungsnr.;
+                                                              ENU=Prepayment No.] }
+    { 67  ;   ;Last Prepayment No. ;Code20        ;TableRelation="Sales Invoice Header";
+                                                   CaptionML=[DEU=Letzte Vorauszahlungsnr.;
+                                                              ENU=Last Prepayment No.] }
+    { 68  ;   ;Prepmt. Cr. Memo No.;Code20        ;CaptionML=[DEU=Vorauszahlungs-Gutschriftnr.;
+                                                              ENU=Prepmt. Cr. Memo No.] }
+    { 69  ;   ;Last Prepmt. Cr. Memo No.;Code20   ;TableRelation="Sales Invoice Header";
+                                                   CaptionML=[DEU=Letzte Vorauszahlungs-Gutschriftnr.;
+                                                              ENU=Last Prepmt. Cr. Memo No.] }
+    { 70  ;   ;VAT Registration No.;Text20        ;CaptionML=[DEU=USt-IdNr.;
+                                                              ENU=VAT Registration No.] }
+    { 71  ;   ;Combine Shipments   ;Boolean       ;CaptionML=[DEU=Sammelrechnung;
+                                                              ENU=Combine Shipments] }
+    { 73  ;   ;Reason Code         ;Code10        ;TableRelation="Reason Code";
+                                                   CaptionML=[DEU=Ursachencode;
+                                                              ENU=Reason Code] }
+    { 74  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
+                                                   CaptionML=[DEU=GeschÑftsbuchungsgruppe;
+                                                              ENU=Gen. Bus. Posting Group] }
+    { 75  ;   ;EU 3-Party Trade    ;Boolean       ;CaptionML=[DEU=EU-DreiecksgeschÑft;
+                                                              ENU=EU 3-Party Trade] }
+    { 76  ;   ;Transaction Type    ;Code10        ;TableRelation="Transaction Type";
+                                                   CaptionML=[DEU=Art des GeschÑftes;
+                                                              ENU=Transaction Type] }
+    { 77  ;   ;Transport Method    ;Code10        ;TableRelation="Transport Method";
+                                                   CaptionML=[DEU=Verkehrszweig;
+                                                              ENU=Transport Method] }
+    { 78  ;   ;VAT Country/Region Code;Code10     ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=MwSt.-LÑnder-/Regionscode;
+                                                              ENU=VAT Country/Region Code] }
+    { 79  ;   ;Sell-to Customer Name;Text100      ;CaptionML=[DEU=Verk. an Name;
+                                                              ENU=Sell-to Customer Name] }
+    { 80  ;   ;Sell-to Customer Name 2;Text50     ;CaptionML=[DEU=Verk. an Name 2;
+                                                              ENU=Sell-to Customer Name 2] }
+    { 81  ;   ;Sell-to Address     ;Text100       ;CaptionML=[DEU=Verk. an Adresse;
+                                                              ENU=Sell-to Address] }
+    { 82  ;   ;Sell-to Address 2   ;Text50        ;CaptionML=[DEU=Verk. an Adresse 2;
+                                                              ENU=Sell-to Address 2] }
+    { 83  ;   ;Sell-to City        ;Text30        ;TableRelation="Post Code".City;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Verk. an Ort;
+                                                              ENU=Sell-to City] }
+    { 84  ;   ;Sell-to Contact     ;Text100       ;CaptionML=[DEU=Verk. an Kontakt;
+                                                              ENU=Sell-to Contact] }
+    { 85  ;   ;Bill-to Post Code   ;Code20        ;TableRelation="Post Code";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Rech. an PLZ-Code;
+                                                              ENU=Bill-to Post Code] }
+    { 86  ;   ;Bill-to County      ;Text30        ;CaptionML=[DEU=Rech. an Bundesregion;
+                                                              ENU=Bill-to County];
+                                                   CaptionClass='5,1,' + "Bill-to Country/Region Code" }
+    { 87  ;   ;Bill-to Country/Region Code;Code10 ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Rech. an LÑnder-/Regionscode;
+                                                              ENU=Bill-to Country/Region Code] }
+    { 88  ;   ;Sell-to Post Code   ;Code20        ;TableRelation="Post Code";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Verk. an PLZ-Code;
+                                                              ENU=Sell-to Post Code] }
+    { 89  ;   ;Sell-to County      ;Text30        ;CaptionML=[DEU=Verk. an Bundesregion;
+                                                              ENU=Sell-to County];
+                                                   CaptionClass='5,1,' + "Sell-to Country/Region Code" }
+    { 90  ;   ;Sell-to Country/Region Code;Code10 ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Verk. an LÑnder-/Regionscode;
+                                                              ENU=Sell-to Country/Region Code] }
+    { 91  ;   ;Ship-to Post Code   ;Code20        ;TableRelation="Post Code";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Lief. an PLZ-Code;
+                                                              ENU=Ship-to Post Code] }
+    { 92  ;   ;Ship-to County      ;Text30        ;CaptionML=[DEU=Lief. an Bundesregion;
+                                                              ENU=Ship-to County];
+                                                   CaptionClass='5,1,' + "Ship-to Country/Region Code" }
+    { 93  ;   ;Ship-to Country/Region Code;Code10 ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Lief. an LÑnder-/Regionscode;
+                                                              ENU=Ship-to Country/Region Code] }
+    { 94  ;   ;Bal. Account Type   ;Option        ;CaptionML=[DEU=Gegenkontoart;
+                                                              ENU=Bal. Account Type];
+                                                   OptionCaptionML=[DEU=Sachkonto,Bankkonto;
+                                                                    ENU=G/L Account,Bank Account];
+                                                   OptionString=G/L Account,Bank Account }
+    { 97  ;   ;Exit Point          ;Code10        ;TableRelation="Entry/Exit Point";
+                                                   CaptionML=[DEU=Einladehafen;
+                                                              ENU=Exit Point] }
+    { 98  ;   ;Correction          ;Boolean       ;CaptionML=[DEU=Storno;
+                                                              ENU=Correction] }
+    { 99  ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date] }
+    { 100 ;   ;External Document No.;Code35       ;CaptionML=[DEU=Externe Belegnummer;
+                                                              ENU=External Document No.] }
+    { 101 ;   ;Area                ;Code10        ;TableRelation=Area;
+                                                   CaptionML=[DEU=Ursprungsregion;
+                                                              ENU=Area] }
+    { 102 ;   ;Transaction Specification;Code10   ;TableRelation="Transaction Specification";
+                                                   CaptionML=[DEU=Verfahren;
+                                                              ENU=Transaction Specification] }
+    { 104 ;   ;Payment Method Code ;Code10        ;TableRelation="Payment Method";
+                                                   CaptionML=[DEU=Zahlungsformcode;
+                                                              ENU=Payment Method Code] }
+    { 105 ;   ;Shipping Agent Code ;Code10        ;TableRelation="Shipping Agent";
+                                                   AccessByPermission=TableData 5790=R;
+                                                   CaptionML=[DEU=Zustellercode;
+                                                              ENU=Shipping Agent Code] }
+    { 106 ;   ;Package Tracking No.;Text30        ;CaptionML=[DEU=Paketverfolgungsnr.;
+                                                              ENU=Package Tracking No.] }
+    { 107 ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series] }
+    { 108 ;   ;Posting No. Series  ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Buchungsnr.-Serie;
+                                                              ENU=Posting No. Series] }
+    { 109 ;   ;Shipping No. Series ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Lieferungsnr.-Serie;
+                                                              ENU=Shipping No. Series] }
+    { 114 ;   ;Tax Area Code       ;Code20        ;TableRelation="Tax Area";
+                                                   CaptionML=[DEU=Steuergebietscode;
+                                                              ENU=Tax Area Code] }
+    { 115 ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
+                                                              ENU=Tax Liable] }
+    { 116 ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
+                                                   CaptionML=[DEU=MwSt.-GeschÑftsbuchungsgruppe;
+                                                              ENU=VAT Bus. Posting Group] }
+    { 117 ;   ;Reserve             ;Option        ;CaptionML=[DEU=Reservieren;
+                                                              ENU=Reserve];
+                                                   OptionCaptionML=[DEU=Nie,Optional,Immer;
+                                                                    ENU=Never,Optional,Always];
+                                                   OptionString=Never,Optional,Always }
+    { 118 ;   ;Applies-to ID       ;Code50        ;CaptionML=[DEU=Ausgleichs-ID;
+                                                              ENU=Applies-to ID] }
+    { 119 ;   ;VAT Base Discount % ;Decimal       ;CaptionML=[DEU=MwSt.-Bemessungsgr. Skonto %;
+                                                              ENU=VAT Base Discount %];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 120 ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Freigegeben,Genehmigung ausstehend,Vorauszahlung ausstehend;
+                                                                    ENU=Open,Released,Pending Approval,Pending Prepayment];
+                                                   OptionString=Open,Released,Pending Approval,Pending Prepayment }
+    { 121 ;   ;Invoice Discount Calculation;Option;CaptionML=[DEU=Rechnungsrab.-Berechnung;
+                                                              ENU=Invoice Discount Calculation];
+                                                   OptionCaptionML=[DEU=Kein,%,Betrag;
+                                                                    ENU=None,%,Amount];
+                                                   OptionString=None,%,Amount }
+    { 122 ;   ;Invoice Discount Value;Decimal     ;CaptionML=[DEU=Rechnungsrab.-Wert;
+                                                              ENU=Invoice Discount Value];
+                                                   AutoFormatType=1 }
+    { 123 ;   ;Send IC Document    ;Boolean       ;CaptionML=[DEU=IC-Beleg senden;
+                                                              ENU=Send IC Document] }
+    { 124 ;   ;IC Status           ;Option        ;CaptionML=[DEU=IC-Status;
+                                                              ENU=IC Status];
+                                                   OptionCaptionML=[DEU=Neu,Offen,Gesendet;
+                                                                    ENU=New,Pending,Sent];
+                                                   OptionString=New,Pending,Sent }
+    { 125 ;   ;Sell-to IC Partner Code;Code20     ;TableRelation="IC Partner";
+                                                   CaptionML=[DEU=Verk. an IC-Partnercode;
+                                                              ENU=Sell-to IC Partner Code];
+                                                   Editable=No }
+    { 126 ;   ;Bill-to IC Partner Code;Code20     ;TableRelation="IC Partner";
+                                                   CaptionML=[DEU=Rech. an IC-Partnercode;
+                                                              ENU=Bill-to IC Partner Code];
+                                                   Editable=No }
+    { 129 ;   ;IC Direction        ;Option        ;CaptionML=[DEU=IC-Richtung;
+                                                              ENU=IC Direction];
+                                                   OptionCaptionML=[DEU=Ausgehend,Eingehend;
+                                                                    ENU=Outgoing,Incoming];
+                                                   OptionString=Outgoing,Incoming }
+    { 130 ;   ;Prepayment %        ;Decimal       ;CaptionML=[DEU=Vorauszahlung %;
+                                                              ENU=Prepayment %];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 131 ;   ;Prepayment No. Series;Code20       ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Vorauszahlung Nummernserie;
+                                                              ENU=Prepayment No. Series] }
+    { 132 ;   ;Compress Prepayment ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Vorauszahlung komprimieren;
+                                                              ENU=Compress Prepayment] }
+    { 133 ;   ;Prepayment Due Date ;Date          ;CaptionML=[DEU=FÑlligkeitsdatum Vorauszahlung;
+                                                              ENU=Prepayment Due Date] }
+    { 134 ;   ;Prepmt. Cr. Memo No. Series;Code20 ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Vorauszahlungsgutschrift Nummernserie;
+                                                              ENU=Prepmt. Cr. Memo No. Series] }
+    { 135 ;   ;Prepmt. Posting Description;Text100;CaptionML=[DEU=Vorauszahlungs-Buchungsbeschreibung;
+                                                              ENU=Prepmt. Posting Description] }
+    { 138 ;   ;Prepmt. Pmt. Discount Date;Date    ;CaptionML=[DEU=Skontodatum Vorauszahlung;
+                                                              ENU=Prepmt. Pmt. Discount Date] }
+    { 139 ;   ;Prepmt. Payment Terms Code;Code10  ;TableRelation="Payment Terms";
+                                                   CaptionML=[DEU=Zlg.-Bedingungscode Vorauszahlung;
+                                                              ENU=Prepmt. Payment Terms Code] }
+    { 140 ;   ;Prepmt. Payment Discount %;Decimal ;CaptionML=[DEU=Skonto % Vorauszahlung;
+                                                              ENU=Prepmt. Payment Discount %];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 145 ;   ;No. of Archived Versions;Integer   ;FieldClass=FlowField;
+                                                   CalcFormula=Max("Sales Header Archive"."Version No." WHERE (Document Type=FIELD(Document Type),
+                                                                                                               No.=FIELD(No.),
+                                                                                                               Doc. No. Occurrence=FIELD(Doc. No. Occurrence)));
+                                                   CaptionML=[DEU=Anz. archivierter Versionen;
+                                                              ENU=No. of Archived Versions];
+                                                   Editable=No }
+    { 151 ;   ;Sales Quote No.     ;Code20        ;TableRelation="Sales Header".No. WHERE (Document Type=CONST(Quote),
+                                                                                           No.=FIELD(Sales Quote No.));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Verkaufsangebotnr.;
+                                                              ENU=Sales Quote No.];
+                                                   Editable=No }
+    { 152 ;   ;Quote Valid Until Date;Date        ;CaptionML=[DEU=GÅltig bis-Datum fÅr Angebot;
+                                                              ENU=Quote Valid To Date] }
+    { 153 ;   ;Quote Sent to Customer;DateTime    ;CaptionML=[DEU=Angebot an Debitor gesendet;
+                                                              ENU=Quote Sent to Customer] }
+    { 154 ;   ;Quote Accepted      ;Boolean       ;CaptionML=[DEU=Angebot angenommen;
+                                                              ENU=Quote Accepted] }
+    { 155 ;   ;Quote Accepted Date ;Date          ;CaptionML=[DEU=Datum der Angebotsannahme;
+                                                              ENU=Quote Accepted Date];
+                                                   Editable=No }
+    { 171 ;   ;Sell-to Phone No.   ;Text30        ;ExtendedDatatype=Phone No.;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Verk. an Telefonnr.;
+                                                              ENU=Sell-to Phone No.] }
+    { 172 ;   ;Sell-to E-Mail      ;Text80        ;ExtendedDatatype=E-Mail;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Verk. an E-Mail;
+                                                              ENU=Sell-to E-Mail] }
+    { 200 ;   ;Work Description    ;BLOB          ;CaptionML=[DEU=Arbeitsbeschreibung;
+                                                              ENU=Work Description] }
+    { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnLookup=BEGIN
+                                                              ShowDimensions;
+                                                            END;
+
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Editable=No }
+    { 827 ;   ;Credit Card No.     ;Code20        ;ObsoleteState=Removed;
+                                                   ObsoleteReason=This field is not needed and it is not used anymore.;
+                                                   CaptionML=[DEU=Kreditkartennr.;
+                                                              ENU=Credit Card No.] }
+    { 5043;   ;Interaction Exist   ;Boolean       ;CaptionML=[DEU=AktivitÑt vorhanden;
+                                                              ENU=Interaction Exist] }
+    { 5044;   ;Time Archived       ;Time          ;CaptionML=[DEU=Archiviert um;
+                                                              ENU=Time Archived] }
+    { 5045;   ;Date Archived       ;Date          ;CaptionML=[DEU=Archiviert am;
+                                                              ENU=Date Archived] }
+    { 5046;   ;Archived By         ;Code50        ;TableRelation=User."User Name";
+                                                   OnLookup=VAR
+                                                              UserMgt@1000 : Codeunit 418;
+                                                            BEGIN
+                                                              UserMgt.LookupUserID("Archived By");
+                                                            END;
+
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Archiviert von;
+                                                              ENU=Archived By];
+                                                   Editable=No }
+    { 5047;   ;Version No.         ;Integer       ;CaptionML=[DEU=Versionsnr.;
+                                                              ENU=Version No.] }
+    { 5048;   ;Doc. No. Occurrence ;Integer       ;CaptionML=[DEU=Belegnr.-HÑufigkeit;
+                                                              ENU=Doc. No. Occurrence] }
+    { 5050;   ;Campaign No.        ;Code20        ;TableRelation=Campaign;
+                                                   CaptionML=[DEU=Kampagnennr.;
+                                                              ENU=Campaign No.] }
+    { 5051;   ;Sell-to Customer Template Code;Code10;
+                                                   TableRelation="Customer Template";
+                                                   CaptionML=[DEU=Verk. an Deb.-Vorlagencode;
+                                                              ENU=Sell-to Customer Template Code] }
+    { 5052;   ;Sell-to Contact No. ;Code20        ;TableRelation=Contact;
+                                                   CaptionML=[DEU=Verk. an Kontaktnr.;
+                                                              ENU=Sell-to Contact No.] }
+    { 5053;   ;Bill-to Contact No. ;Code20        ;TableRelation=Contact;
+                                                   CaptionML=[DEU=Rech. an Kontaktnr.;
+                                                              ENU=Bill-to Contact No.] }
+    { 5054;   ;Bill-to Customer Template Code;Code10;
+                                                   CaptionML=[DEU=Rech. an Deb.-Vorlagencode;
+                                                              ENU=Bill-to Customer Template Code] }
+    { 5055;   ;Opportunity No.     ;Code20        ;TableRelation=Opportunity.No. WHERE (Contact No.=FIELD(Sell-to Contact No.),
+                                                                                        Closed=CONST(No));
+                                                   CaptionML=[DEU=Verkaufschancennr.;
+                                                              ENU=Opportunity No.] }
+    { 5700;   ;Responsibility Center;Code10       ;TableRelation="Responsibility Center";
+                                                   CaptionML=[DEU=ZustÑndigkeitseinheitencode;
+                                                              ENU=Responsibility Center] }
+    { 5750;   ;Shipping Advice     ;Option        ;AccessByPermission=TableData 110=R;
+                                                   CaptionML=[DEU=Versandanweisung;
+                                                              ENU=Shipping Advice];
+                                                   OptionCaptionML=[DEU=Teillieferung,Komplettlieferung;
+                                                                    ENU=Partial,Complete];
+                                                   OptionString=Partial,Complete }
+    { 5752;   ;Completely Shipped  ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Min("Sales Line Archive"."Completely Shipped" WHERE (Document Type=FIELD(Document Type),
+                                                                                                                    Document No.=FIELD(No.),
+                                                                                                                    Version No.=FIELD(Version No.),
+                                                                                                                    Shipment Date=FIELD(Date Filter),
+                                                                                                                    Location Code=FIELD(Location Filter)));
+                                                   CaptionML=[DEU=Komplettlieferung (Ausgang);
+                                                              ENU=Completely Shipped];
+                                                   Editable=No }
+    { 5753;   ;Posting from Whse. Ref.;Integer    ;CaptionML=[DEU=Buchung von Lagerref.-Nr.;
+                                                              ENU=Posting from Whse. Ref.] }
+    { 5754;   ;Location Filter     ;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortfilter;
+                                                              ENU=Location Filter] }
+    { 5790;   ;Requested Delivery Date;Date       ;CaptionML=[DEU=GewÅnschtes Lieferdatum;
+                                                              ENU=Requested Delivery Date] }
+    { 5791;   ;Promised Delivery Date;Date        ;CaptionML=[DEU=Zugesagtes Lieferdatum;
+                                                              ENU=Promised Delivery Date] }
+    { 5792;   ;Shipping Time       ;DateFormula   ;CaptionML=[DEU=Transportzeit;
+                                                              ENU=Shipping Time] }
+    { 5793;   ;Outbound Whse. Handling Time;DateFormula;
+                                                   AccessByPermission=TableData 14=R;
+                                                   CaptionML=[DEU=Ausgeh. Lagerdurchlaufzeit;
+                                                              ENU=Outbound Whse. Handling Time] }
+    { 5794;   ;Shipping Agent Service Code;Code10 ;TableRelation="Shipping Agent Services".Code WHERE (Shipping Agent Code=FIELD(Shipping Agent Code));
+                                                   CaptionML=[DEU=Zustellertransportartencode;
+                                                              ENU=Shipping Agent Service Code] }
+    { 5795;   ;Late Order Shipping ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Sales Line Archive" WHERE (Document Type=FIELD(Document Type),
+                                                                                                 Sell-to Customer No.=FIELD(Sell-to Customer No.),
+                                                                                                 Document No.=FIELD(No.),
+                                                                                                 Doc. No. Occurrence=FIELD(Doc. No. Occurrence),
+                                                                                                 Version No.=FIELD(Version No.),
+                                                                                                 Shipment Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=FÑllige Lieferung;
+                                                              ENU=Late Order Shipping];
+                                                   Editable=No }
+    { 5796;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 5800;   ;Receive             ;Boolean       ;CaptionML=[DEU=Wareneingang;
+                                                              ENU=Receive] }
+    { 5801;   ;Return Receipt No.  ;Code20        ;CaptionML=[DEU=RÅcksendungsnr.;
+                                                              ENU=Return Receipt No.] }
+    { 5802;   ;Return Receipt No. Series;Code20   ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=RÅcksendungsnr.-Serie;
+                                                              ENU=Return Receipt No. Series] }
+    { 5803;   ;Last Return Receipt No.;Code20     ;TableRelation="Return Receipt Header";
+                                                   CaptionML=[DEU=Letzte RÅcksendungsnr.;
+                                                              ENU=Last Return Receipt No.] }
+    { 7001;   ;Allow Line Disc.    ;Boolean       ;CaptionML=[DEU=Zeilenrabatt zulassen;
+                                                              ENU=Allow Line Disc.] }
+    { 7200;   ;Get Shipment Used   ;Boolean       ;CaptionML=[DEU=Verwendete Lieferung abrufen;
+                                                              ENU=Get Shipment Used];
+                                                   Editable=No }
+    { 9000;   ;Assigned User ID    ;Code50        ;TableRelation="User Setup";
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Zugewiesene Benutzer-ID;
+                                                              ENU=Assigned User ID] }
+    { 50010;  ;Company Contact No. ;Code20        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Firmenkontaktnr.;
+                                                              ENU=Company Contact No.];
+                                                   Description=HIS468 }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales Header Archive"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 5025851;;Bill-to Code        ;Code10        ;TableRelation="Bill-to Address".Code WHERE (Customer No.=FIELD(Bill-to Customer No.));
+                                                   CaptionML=[DEU=Rech. an Code;
+                                                              ENU=Bill-to Code];
+                                                   Description=PSA008.stw;
+                                                   Editable=No }
+    { 5025852;;Job Description     ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Job.Description WHERE (No.=FIELD(Job No.)));
+                                                   AccessByPermission=TableData 167=R;
+                                                   CaptionML=[DEU=Projekt Beschreibung;
+                                                              ENU=Job Description];
+                                                   Description=PSA005.stw;
+                                                   Editable=No }
+    { 5025856;;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.] }
+    { 5025871;;Print Working Hours ;Boolean       ;CaptionML=[DEU=Ausgabe Stunden geleistet;
+                                                              ENU=Print Working Hours];
+                                                   Description=PSA004 }
+    { 5025872;;Print Null Position ;Boolean       ;CaptionML=[DEU=Ausgabe Nullposition;
+                                                              ENU=Print Null Position];
+                                                   Description=PSA004 }
+    { 5025873;;Print Document No.  ;Boolean       ;CaptionML=[DEU=Ausgabe Belegnr.;
+                                                              ENU=Print Document No.];
+                                                   Description=PSA004 }
+    { 5025874;;Print Attachement   ;Boolean       ;CaptionML=[DEU=Ausgabe Anlage;
+                                                              ENU=Print Attachement];
+                                                   Description=PSA004 }
+    { 5025875;;Print Grouping Resource;Boolean    ;CaptionML=[DEU=Ausgabe Gruppierung Ressource;
+                                                              ENU=Print Grouping Resource];
+                                                   Description=PSA004 }
+    { 5025876;;Print Item Lines    ;Boolean       ;CaptionML=[DEU=Ausgabe Artikelzeilen;
+                                                              ENU=Print Item Lines];
+                                                   Description=PSA004 }
+    { 5025877;;Print Resource Name ;Boolean       ;CaptionML=[DEU=Ausgabe Mitarbeiter Name;
+                                                              ENU=Print Resource Name];
+                                                   Description=PSA004 }
+    { 5025878;;Print Grouping      ;Option        ;CaptionML=[DEU=Ausgabe Gruppierung;
+                                                              ENU=Print Grouping];
+                                                   OptionCaptionML=[DEU=" ,Ressource,Ressource/BA,BA,BA/Ressource";
+                                                                    ENU=" ,Resource,Resource/ToDo,ToDo,ToDo/Resource"];
+                                                   OptionString=[ ,Resource,Resource/ToDo,ToDo,ToDo/Resource];
+                                                   Description=PSA010 }
+    { 5025880;;Efficiency Period   ;Text30        ;CaptionML=[DEU=Leistungszeitraum;
+                                                              ENU=Efficiency Period];
+                                                   Editable=No }
+    { 5025881;;Latest Efficiency Date;Date        ;FieldClass=FlowField;
+                                                   CalcFormula=Max("Invoice Ledger Entry"."Efficiency Date" WHERE (Sales Document Type=FIELD(Document Type),
+                                                                                                                   Sales Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Grî·tes Leistungsdatum;
+                                                              ENU=Latest Efficiency Date];
+                                                   Editable=No }
+    { 5025882;;Oldest Efficiency Date;Date        ;FieldClass=FlowField;
+                                                   CalcFormula=Min("Invoice Ledger Entry"."Efficiency Date" WHERE (Sales Document Type=FIELD(Document Type),
+                                                                                                                   Sales Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Kleinstes Leistungsdatum;
+                                                              ENU=Oldest Efficiency Date];
+                                                   Editable=No }
+    { 5048750;;Bill-to Name 3      ;Text50        ;CaptionML=[DEU=Rech. an Name 3;
+                                                              ENU=Bill-to Name 3] }
+    { 5048752;;Ship-to Name 3      ;Text50        ;CaptionML=[DEU=Lief. an Name 3;
+                                                              ENU=Ship-to Name 3] }
+    { 5048754;;Sell-to Customer Name 3;Text50     ;CaptionML=[DEU=Verk. an Name 3;
+                                                              ENU=Sell-to Customer Name 3] }
+    { 5048756;;Sales Order Type    ;Code10        ;TableRelation="Sales Order Type";
+                                                   CaptionML=[DEU=Verkaufsauftragsart;
+                                                              ENU=Sales Order Type] }
+    { 5048761;;Quote Status Code   ;Code10        ;TableRelation="Quote Status".Code WHERE (Table Name=CONST(Sales));
+                                                   CaptionML=[DEU=Angebotstatus Code;
+                                                              ENU=Quote Status Code] }
+    { 5048780;;Document Process ID ;Code20        ;CaptionML=[DEU=Dokumentenprozess ID;
+                                                              ENU=Document Process ID];
+                                                   Editable=No }
+    { 5048790;;Do not Find Best Price;Boolean     ;CaptionML=[DEU=Keine Bestpreisfindung;
+                                                              ENU=Do not Find Best Price];
+                                                   Description=tkfw10.tm -> Notes 43-09.17 }
+    { 5048791;;Header Text         ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Sales Document Text Archive" WHERE (Document Type=FIELD(Document Type),
+                                                                                                          Document No.=FIELD(No.),
+                                                                                                          Doc. No. Occurrence=FIELD(Doc. No. Occurrence),
+                                                                                                          Version No.=FIELD(Version No.),
+                                                                                                          Document Line No.=CONST(0),
+                                                                                                          Position=CONST(Previous Text)));
+                                                   CaptionML=[DEU=Kopftext;
+                                                              ENU=Header Text];
+                                                   Editable=No }
+    { 5048792;;Footer Text         ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Sales Document Text Archive" WHERE (Document Type=FIELD(Document Type),
+                                                                                                          Document No.=FIELD(No.),
+                                                                                                          Doc. No. Occurrence=FIELD(Doc. No. Occurrence),
+                                                                                                          Version No.=FIELD(Version No.),
+                                                                                                          Document Line No.=CONST(0),
+                                                                                                          Position=CONST(After Text)));
+                                                   CaptionML=[DEU=Fu·ftext;
+                                                              ENU=Footer Text];
+                                                   Editable=No }
+    { 5048801;;Posting Code        ;Code10        ;TableRelation="Posting Code";
+                                                   CaptionML=[DEU=Buchungscode;
+                                                              ENU=Posting Code] }
+    { 5048880;;Customer Comm. Grp. Code;Code10    ;TableRelation="Customer Commission Group";
+                                                   CaptionML=[DEU=Debitorenprovisionsgruppencode;
+                                                              ENU=Customer Comm. Grp. Code];
+                                                   Editable=No }
+    { 5048881;;Salesperson Code 2  ;Code20        ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=VerkÑufercode 2;
+                                                              ENU=Salesperson Code 2] }
+    { 5048882;;Cust. No. for Commission;Code20    ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Debitor Nr. fÅr Provisionsabrechnung;
+                                                              ENU=Cust. No. for Commission];
+                                                   Editable=No }
+    { 5048883;;Print Salesperson   ;Option        ;CaptionML=[DEU=Andruck VerkÑufer;
+                                                              ENU=Print Salesperson];
+                                                   OptionCaptionML=[DEU=VerkÑufercode 1,VerkÑufercode 2;
+                                                                    ENU=Salesperson Code1,Salesperson Code2];
+                                                   OptionString=Salesperson Code1,Salesperson Code2 }
+    { 5048885;;Ship-to Contact No. ;Code20        ;CaptionML=[DEU=Lief. an Kontaktnr.;
+                                                              ENU=Ship-to Contact No.];
+                                                   Description=kfw09.she,TFWK6.0.3 }
+    { 5048886;;Price/Disc. Min. Qty. per Line;Boolean;
+                                                   CaptionML=[DEU=Preis/Rabatt Mindestmenge pro Zeile;
+                                                              ENU=Price/Disc. Min. Qty. per Line];
+                                                   Description=kfw018.dm }
+    { 5048910;No;Cancel. of Post. Doc. No.;Code20 ;CaptionML=[DEU=Storno von geb. Belegnr.;
+                                                              ENU=Cancel. of Post. Doc. No.] }
+    { 5048911;No;Cancel. No.       ;Code20        ;CaptionML=[DEU=Stornierung Nr.;
+                                                              ENU=Cancel. No.] }
+    { 5157894;;OPP Payment Bank Code;Code20       ;TableRelation="Customer Bank Account".Code WHERE (Customer No.=FIELD(Bill-to Customer No.));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bankkonto Zahlung;
+                                                              ENU=Payment Bank Code];
+                                                   Description=PMT }
+    { 5157895;;OPP Mandate ID      ;Code35        ;TableRelation="OPP Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
+                                                                                                                Account No.=FIELD(Bill-to Customer No.));
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mandatsreferenz;
+                                                              ENU=Mandate ID];
+                                                   Description=PMT }
+  }
+  KEYS
+  {
+    {    ;Document Type,No.,Doc. No. Occurrence,Version No.;
+                                                   Clustered=Yes }
+    {    ;Document Type,Sell-to Customer No.       }
+    {    ;Document Type,Bill-to Customer No.       }
+    {    ;Document Type,Job No.                   ;KeyGroups=PSA }
+    {    ;Bill-to Customer No.,Document Type,No.,Date Archived;
+                                                   KeyGroups=KFW }
+    {    ;Sell-to Customer No.,Document Type,No.,Date Archived;
+                                                   KeyGroups=KFW }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      SalesCommentLineArch@1001 : Record 5126;
+      DimMgt@1002 : Codeunit 408;
+      UserSetupMgt@1000 : Codeunit 5700;
+      _KFW_@5048750 : Boolean;
+      SalesPostLib@5048751 : Codeunit 5048874;
+      SalesPriceLib@5048752 : Codeunit 5048879;
+
+    [External]
+    PROCEDURE ShowDimensions@1();
+    BEGIN
+      DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',"Document Type","No."));
+    END;
+
+    [External]
+    PROCEDURE SetSecurityFilterOnRespCenter@5();
+    BEGIN
+      IF UserSetupMgt.GetSalesFilter <> '' THEN BEGIN
+        FILTERGROUP(2);
+        SETRANGE("Responsibility Center",UserSetupMgt.GetSalesFilter);
+        FILTERGROUP(0);
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION Framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      MKL  Michael Kahlert
+      USC  Ulrich Schmitt
+      MS   Matthias Schubert
+      IKR  Ilona Kruck
+      she  Sascha Herbst
+      DDE  Daniel Detzel
+      stw  Stephan Weidmann
+      DM   David Maravic
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      01  2007-05-15  MKL  01-02        New fields
+                                        -5048750 "Bill-to Name 3"
+                                        -5048751 "Bill-to Name 4"
+                                        -5048752 "Ship-to Name 3"
+                                        -5048753 "Ship-to Name 4"
+                                        -5048754 "Sell-to Customer Name 3"
+                                        -5048755 "Sell-to Customer Name 4"
+      02  2007-05-28  mkl  43-02        New keys:
+                                        - "Bill-to Customer No.,Document Type,No.,Date Archived"
+                                        - "Sell-to Customer No.,Document Type,No.,Date Archived"
+      03  2007-07-13  USC  01-05        New fields
+                                        -5048756 "Sales Order Type"
+      04  2008-08-24  MS   43-04        New fields
+                                        -5048880 "Customer Comm. Grp. Code"
+                                        -5058881 "Salesperson Code 2"
+                                        -5048882 "Comm. Cust. No."
+      05  2008-04-22  MS   01-07        OnDelete: delete the added tables of the Sales Header too
+                                        New fields
+                                        -5048791 "Header Text" (calc. field, type exist)
+                                        -5048792 "Footer Text" (calc. field, type exist)
+      06  2008-06-06  MS   43-07        New field:
+                                        - 5048760 "Quote Valid Until Date"
+                                        - 5048761 "Quote Status Code"
+      07  2008-07-29  IKR  01-12        New fields
+                                        -5048883 "Print Salesperson"
+      08  2009-04-30  MS   40-13        New field:
+                                        - 5048801 "Posting Code"
+      09  2011-07-06  she  43-11        new field "Ship-to Contact No."
+      10  2011-08-09  she  01-17        - New fields 5048903 and 5048904
+                                        - New function "SetRecordID"
+                                        - Trigger OnInsert, OnDelete, OnModify modified
+                                        - OnDelete-Trigger modified
+      11  2012-10-02  dde  00-21        new field:
+                                         - 5048888 "Assigned UserID"
+      12  2012-11-06  TM   43-09.17     New field
+                                        - 5048790 "Do not Find Best Price" (Boolean)
+      013 2015-08-07  mr   823          new field
+                                          5048780 Document Process ID
+      014 2015-08-14  stw  867          Delete Name-4 Fields
+      015 2016-02-05  dde  979          new fields:
+                                        - 5048910: "Cancel. of Post. Doc. No."
+                                        - 5048911: "Cancel. No."
+      016 2017-09-05  dde  120          delete field 5048888 "Assigned UserID", use standard field 9000 "Assigned User ID"
+      017 2017-09-19  DM   1707         OMA Tool suggestions applied (Field "Cust. No. for Commission" TableRelation = Customer)
+      018 2017-12-06  dm   123          Extraction of KFW from TRD
+      019 2018-03-19  dm   340          Multiple lines of code moved to subscriber object (CU 5048870)
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2018-05-15  tme 0369  Field "Salesperson Code 2" enlarged to Code 20
+      002 2019-04-25  tme 0583  Field "Prepmt. Posting Description" enlarged to Text 100
+
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.05.12   OPplus Granules
+                      - New Fields added
+      -----------------------------------------------------
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dde  Daniel Detzel
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      tmi  Thomas Milz
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      01  2004-02-10  mr                New Key "Document Type,Job No."
+      02  2007-10-22  mr   3058         Delete archCommentLines
+      03  2012-10-24  stw  89           Merge 2013
+      04  2014-10-21  tmi  591          new fields
+                                        - 5025871 "Print Working Hours"
+                                        - 5025872 "Print Null Position"
+                                        - 5025873 "Print Document No."
+                                        - 5025874 "Print Attachement"
+                                        - 5025875 "Print Grouping Resource"
+                                        - 5025876 "Print Item Lines"
+                                        - 5025877 "Print Resource Name"
+      005 2014-11-25  stw  610          New Field 5025852 "Job Description"
+      006 2015-02-02  stw  686          Shorten RecIDtxt
+      007 2015-08-25  stw  872          Deactivate remaining usage of "Assigned User ID" (Shifting to Assigned UserID)
+      008 2016-02-16  stw  1097         New Field "Bill-to Code"
+      009 2016-03-21  dde  1135         new fields:
+                                         - 5025880 "Efficiency Date"
+                                         - 5025881 "Latest Efficiency Date"
+                                         - 5025882 "Oldest Efficiency Date"
+      010 2016-04-18  tmi  1180         new field 5025878 "Print Grouping" replacing "Print Grouping Resource"
+      011 2018-08-28  stw  2016         Access By Permission for job description fields to prevent error messages in lists
+      012 2018-12-28  stw  2119         Removed Support Module
+      013 2019-06-14  dm   2238         Increased field length for fields:
+                                        - Job Description: Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS468  2022-08-02  DAKO   200077808     New Field "Company Contact No."
+    }
+    END.
+  }
+}
+

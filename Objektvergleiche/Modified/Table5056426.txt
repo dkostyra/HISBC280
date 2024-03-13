@@ -1,0 +1,293 @@
+OBJECT Table 5056426 PropertyGroupLine/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.05.19;
+    Time=13:11:17;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnRename=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Eigenschaft Gruppenzeile;
+               ENU=Competence/Goal/Potential/Property Group Line];
+    Description=GrPropGroupLine;
+  }
+  FIELDS
+  {
+    { 1   ;   ;PropertyGroupNo     ;Code20        ;TableRelation=PropertyGroup/TM.PropertyGroupNo;
+                                                   CaptionML=[DEU=Eigenschaft Gruppennr.;
+                                                              ENU=PropertyGroupNo];
+                                                   NotBlank=Yes }
+    { 2   ;   ;LineNo              ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   NotBlank=Yes }
+    { 5500;   ;PropertyType        ;Option        ;CaptionML=[DEU=Eigenschaft Art;
+                                                              ENU=PropertyType];
+                                                   OptionCaptionML=[DEU=" ,Stelle,Position,Funktion,Titel,Beruf,Konfession,Besondere Kenntnis/Projekt,Ausstattung/Sachbezug,Individuelle Perspektive,Ausbildung,Qualifikation,Zertifikat,TÑtigkeit,Institut,Vertrag,Status Historie,Anhang,Vorlage,Bewertungsgrad,Aufgabe,Ort,Sprache,Berufserfahrung,Arbeitsplan,Favoriten,Mitgliedschaft,Auszeichnung,Allgemeine Info Art,Budget/VergÅtung,Grund,GesprÑch,Allgemeine Info";
+                                                                    ENU=" ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info"];
+                                                   OptionString=[ ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info] }
+    { 5510;   ;PropertyNo          ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=FIELD(PropertyType));
+                                                   CaptionML=[DEU=Eigenschaft Nr.;
+                                                              ENU=PropertyNo] }
+    { 5520;   ;PropertyLineNo      ;Integer       ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(PropertyNo));
+                                                   CaptionML=[DEU=Eigenschaft Zeile Nr.;
+                                                              ENU=PropertyLineNo] }
+    { 5530;   ;PropertyDescription ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(PropertyNo),
+                                                                                                             Line No.=FIELD(PropertyLineNo)));
+                                                   CaptionML=[DEU=Eigenschaft Beschreibung;
+                                                              ENU=PropertyDescription];
+                                                   Editable=No }
+    { 5540;   ;PropertyDescription2;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription2 WHERE (No.=FIELD(PropertyNo),
+                                                                                                              Line No.=FIELD(PropertyLineNo)));
+                                                   CaptionML=[DEU=Eigenschaft Beschreibung 2;
+                                                              ENU=PropertyDescription2];
+                                                   Editable=No }
+    { 5800;   ;AssessmentPercentage;Decimal       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale1 THEN BEGIN
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Prozentualer Anteil;
+                                                              ENU=AssessmentPercentage];
+                                                   BlankZero=Yes }
+    { 6200;   ;Points              ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.Points WHERE (No.=FIELD(PropertyNo),
+                                                                                                Line No.=FIELD(PropertyLineNo)));
+                                                   CaptionML=[DEU=Punkte;
+                                                              ENU=Points] }
+    { 6500;   ;AssessmentLevelNo   ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(Assessment Level));
+                                                   CaptionML=[DEU=Bewertungsgrad Nr.;
+                                                              ENU=AssessmentLevelNo] }
+    { 6510;   ;AssessmentLevelLineNo;Integer      ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(AssessmentLevelNo));
+                                                   CaptionML=[DEU=Bewertungsgrad Zeile Nr.;
+                                                              ENU=AssessmentLevelLineNo];
+                                                   BlankZero=Yes }
+    { 6520;   ;AssessmentLevelDescr;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(AssessmentLevelNo),
+                                                                                                             Line No.=FIELD(AssessmentLevelLineNo)));
+                                                   CaptionML=[DEU=Bewertungsgrad Beschreibung;
+                                                              ENU=AssessmentLevelDescr];
+                                                   Editable=No }
+    { 6540;   ;AssessmentRequirementType;Option   ;CaptionML=[DEU=Anforderungsprofil Art;
+                                                              ENU=AssessmentRequirementType];
+                                                   OptionCaptionML=[DEU=" ,Must-have,Nice-to-have";
+                                                                    ENU=" ,Must-have,Nice-to-have"];
+                                                   OptionString=[ ,Must-have,Nice-to-have] }
+    { 6600;   ;AssessmentScale1    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale1 THEN BEGIN
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=1 Bewertungsskala;
+                                                              ENU=AssessmentScale1] }
+    { 6610;   ;AssessmentScale2    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale2 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=2 Bewertungsskala;
+                                                              ENU=AssessmentScale2] }
+    { 6620;   ;AssessmentScale3    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale3 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=3 Bewertungsskala;
+                                                              ENU=AssessmentScale3] }
+    { 6630;   ;AssessmentScale4    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale4 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=4 Bewertungsskala;
+                                                              ENU=AssessmentScale4] }
+    { 6640;   ;AssessmentScale5    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale5 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=5 Bewertungsskala;
+                                                              ENU=AssessmentScale5] }
+    { 6650;   ;AssessmentScale6    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale6 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=6 Bewertungsskala;
+                                                              ENU=AssessmentScale6] }
+    { 6660;   ;AssessmentScale7    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale7 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=7 Bewertungsskala;
+                                                              ENU=AssessmentScale7] }
+    { 6670;   ;AssessmentScale8    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale8 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=8 Bewertungsskala;
+                                                              ENU=AssessmentScale8] }
+    { 6680;   ;AssessmentScale9    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale9 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=9 Bewertungsskala;
+                                                              ENU=AssessmentScale9] }
+    { 6690;   ;AssessmentScale10   ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale10 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=10 Bewertungsskala;
+                                                              ENU=AssessmentScale10] }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte énderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;PropertyGroupNo,LineNo                  ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GrUserLineTM@1000000000 : Record 5056261;
+
+    BEGIN
+    END.
+  }
+}
+

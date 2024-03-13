@@ -1,0 +1,785 @@
+OBJECT Table 11102052 OM - C/AL History Object
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=OMA15.01,HIS14.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    DataCaptionFields=Entry No.,Object Type,Object No.,Object Name;
+    OnDelete=VAR
+               HistoryLine@1000 : Record 11102053;
+               HistoryCompiled@1001 : Record 11102077;
+             BEGIN
+               HistoryLine.SETRANGE("Entry No.", "Entry No.");
+               HistoryLine.DELETEALL;
+
+               IF HistoryCompiled.GET("Entry No.") THEN
+                 HistoryCompiled.DELETE;
+             END;
+
+    DataClassification=CustomerContent;
+    CaptionML=[DEU=History Object;
+               ENU=History Object;
+               ESP=History Object;
+               FRA=History Object;
+               NLD=Historie-object;
+               DEA=History Object];
+    LookupPageID=Page11102072;
+    DrillDownPageID=Page11102072;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Entry No.;
+                                                              ENU=Entry No.;
+                                                              ESP=Entry No.;
+                                                              FRA=Entry No.;
+                                                              NLD=Volgnummer;
+                                                              DEA=Entry No.] }
+    { 2   ;   ;Import Entry No.    ;Integer       ;TableRelation="OM - C/AL History Import";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Import Entry No.;
+                                                              ENU=Import Entry No.;
+                                                              ESP=Import Entry No.;
+                                                              FRA=Import Entry No.;
+                                                              NLD=Importvolgnr.;
+                                                              DEA=Import Entry No.];
+                                                   BlankZero=Yes }
+    { 4   ;   ;Object Type         ;Option        ;OnValidate=BEGIN
+                                                                VALIDATE("Object No.", 0);
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Object Type;
+                                                              ENU=Object Type;
+                                                              ESP=Object Type;
+                                                              FRA=Object Type;
+                                                              NLD=Objecttype;
+                                                              DEA=Object Type];
+                                                   OptionCaptionML=[DEU=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,,,,,PageExtension,TableExtension,Enum,EnumExtension,,Interface,,,ReportExtension;
+                                                                    ENU=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,,,,,PageExtension,TableExtension,Enum,EnumExtension,,Interface,,,ReportExtension;
+                                                                    ESP=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,,,,,PageExtension,TableExtension,Enum,EnumExtension,,Interface,,,ReportExtension;
+                                                                    FRA=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,,,,,PageExtension,TableExtension,Enum,EnumExtension,,Interface,,,ReportExtension;
+                                                                    NLD=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,,,,,PageExtension,TableExtension,Enum,EnumExtension,,Interface,,,ReportExtension;
+                                                                    DEA=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,,,,,PageExtension,TableExtension,Enum,EnumExtension,,Interface,,,ReportExtension];
+                                                   OptionString=,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,,,,,PageExtension,TableExtension,Enum,EnumExtension,,Interface,,,ReportExtension;
+                                                   NotBlank=Yes;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 5   ;   ;Object No.          ;Integer       ;TableRelation="OM - Object View 1400".ID WHERE (Type=FIELD(Object Type),
+                                                                                                   Company Name=FILTER(''));
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Object No.;
+                                                              ENU=Object No.;
+                                                              ESP=Object No.;
+                                                              FRA=Object No.;
+                                                              NLD=Objectnr.;
+                                                              DEA=Object No.];
+                                                   NotBlank=Yes;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 6   ;   ;Object Name         ;Text120       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Object Name;
+                                                              ENU=Object Name;
+                                                              ESP=Object Name;
+                                                              FRA=Object Name;
+                                                              NLD=Objectnaam;
+                                                              DEA=Object Name];
+                                                   Editable=No }
+    { 7   ;   ;Modified            ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Modified;
+                                                              ENU=Modified;
+                                                              ESP=Modified;
+                                                              FRA=Modified;
+                                                              NLD=Gewijzigd;
+                                                              DEA=Modified];
+                                                   Editable=No }
+    { 8   ;   ;Compiled            ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Compiled;
+                                                              ENU=Compiled;
+                                                              ESP=Compiled;
+                                                              FRA=Compiled;
+                                                              NLD=Gecompileerd;
+                                                              DEA=Compiled];
+                                                   Editable=No }
+    { 9   ;   ;Version List        ;Text248       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Version List;
+                                                              ENU=Version List;
+                                                              ESP=Version List;
+                                                              FRA=Version List;
+                                                              NLD=Versielijst;
+                                                              DEA=Version List];
+                                                   Editable=No }
+    { 10  ;   ;Object Date         ;Date          ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Object Date;
+                                                              ENU=Object Date;
+                                                              ESP=Object Date;
+                                                              FRA=Object Date;
+                                                              NLD=Objectdatum;
+                                                              DEA=Object Date];
+                                                   Editable=No }
+    { 11  ;   ;Object Time         ;Time          ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Object Time;
+                                                              ENU=Object Time;
+                                                              ESP=Object Time;
+                                                              FRA=Object Time;
+                                                              NLD=Objecttijd;
+                                                              DEA=Object Time];
+                                                   Editable=No }
+    { 12  ;   ;Object Date Time    ;DateTime      ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Object Date Time;
+                                                              ENU=Object Date Time;
+                                                              ESP=Object Date Time;
+                                                              FRA=Object Date Time;
+                                                              NLD=Object datum tijd;
+                                                              DEA=Object Date Time] }
+    { 14  ;   ;Added By            ;Text100       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Added By;
+                                                              ENU=Added By;
+                                                              ESP=Added By;
+                                                              FRA=Added By;
+                                                              NLD=Toegevoegd door;
+                                                              DEA=Added By] }
+    { 15  ;   ;Added Date          ;Date          ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Added Date;
+                                                              ENU=Added Date;
+                                                              ESP=Added Date;
+                                                              FRA=Added Date;
+                                                              NLD=Toevoegdatum;
+                                                              DEA=Added Date] }
+    { 16  ;   ;Added Time          ;Time          ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Added Time;
+                                                              ENU=Added Time;
+                                                              ESP=Added Time;
+                                                              FRA=Added Time;
+                                                              NLD=Toevoegtijd;
+                                                              DEA=Added Time] }
+    { 17  ;   ;Added Date Time     ;DateTime      ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Added Date Time;
+                                                              ENU=Added Date Time;
+                                                              ESP=Added Date Time;
+                                                              FRA=Added Date Time;
+                                                              NLD=Toevoegdatumtijd;
+                                                              DEA=Added Date Time] }
+    { 18  ;   ;Action Type         ;Option        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Action Type;
+                                                              ENU=Action Type;
+                                                              ESP=Action Type;
+                                                              FRA=Action Type;
+                                                              NLD=Actiesoort;
+                                                              DEA=Action Type];
+                                                   OptionCaptionML=[DEU=" ,Import,Update History,Update Where Used Objects,Restore,Modification,Assign,Locking,Unlocking,After Transporting,Before Imp. Transport,After Imp. Transport,Confirmed in Import Sheet,Branch Copy";
+                                                                    ENU=" ,Import,Update History,Update Where Used Objects,Restore,Modification,Assign,Locking,Unlocking,After Transporting,Before Imp. Transport,After Imp. Transport,Confirmed in Import Sheet,Branch Copy";
+                                                                    ESP=" ,Import,Update History,Update Where Used Objects,Restore,Modification,Assign,Locking,Unlocking,After Transporting,Before Imp. Transport,After Imp. Transport,Confirmed in Import Sheet,Branch Copy";
+                                                                    FRA=" ,Import,Update History,Update Where Used Objects,Restore,Modification,Assign,Locking,Unlocking,After Transporting,Before Imp. Transport,After Imp. Transport,Confirmed in Import Sheet,Branch Copy";
+                                                                    NLD=" ,Importeren,Historie bijwerken,Updaten waar-gebruikt objecten,Terugzetten,Wijziging,Toewijzing,Vergrendelen,Ontgrendelen,Na transporteren,Voor importeren transport,Na importeren transport,Bevestigd in importeersheet,Branchkopie";
+                                                                    DEA=" ,Import,Update History,Update Where Used Objects,Restore,Modification,Assign,Locking,Unlocking,After Transporting,Before Imp. Transport,After Imp. Transport,Confirmed in Import Sheet,Branch Copy"];
+                                                   OptionString=[ ,Import,Update C/AL History,Update Where Used Objects,Restore,Modification,Assign,Locking,Unlocking,After Transporting,Before Imp. Transport,After Imp. Transport,Confirmed in Import Sheet,Branch Copy] }
+    { 19  ;   ;Locked By           ;Code132       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Locked By;
+                                                              ENU=Locked By;
+                                                              ESP=Locked By;
+                                                              FRA=Locked By;
+                                                              NLD=Vergrendeld door;
+                                                              DEA=Locked By] }
+    { 20  ;   ;BLOB Reference Present;Boolean     ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=BLOB Reference Present;
+                                                              ENU=BLOB Reference Present;
+                                                              ESP=BLOB Reference Present;
+                                                              FRA=BLOB Reference Present;
+                                                              NLD=BLOB-referentie aanwezig;
+                                                              DEA=BLOB Reference Present] }
+    { 21  ;   ;Object Caption      ;Text249       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=FIELD(Object Type),
+                                                                                                                Object ID=FIELD(Object No.)));
+                                                   CaptionML=[DEU=Object Caption;
+                                                              ENU=Object Caption;
+                                                              ESP=Object Caption;
+                                                              FRA=Object Caption;
+                                                              NLD=Object caption;
+                                                              DEA=Object Caption];
+                                                   Editable=No }
+    { 22  ;   ;Branch No.          ;Code20        ;TableRelation="OM - Branch";
+                                                   OnValidate=VAR
+                                                                HistoryObject@1000 : Record 11102052;
+                                                              BEGIN
+                                                                IF "Branch No." = '' THEN BEGIN
+
+                                                                  IF Visible THEN BEGIN
+                                                                    HistoryObject.SETCURRENTKEY("Branch No.", "Object Type", "Object No.", "Branch Order");
+                                                                    HistoryObject.SETRANGE("Branch No.", xRec."Branch No.");
+                                                                    HistoryObject.SETRANGE("Object Type", "Object Type");
+                                                                    HistoryObject.SETRANGE("Object No.", "Object No.");
+                                                                    HistoryObject.SETFILTER("Branch Order", '<%1', "Branch Order");
+                                                                    IF HistoryObject.ISEMPTY THEN BEGIN
+                                                                      HistoryObject.SETFILTER("Branch Order", '>%1', "Branch Order");
+                                                                      IF HistoryObject.FINDFIRST THEN
+                                                                        IF NOT HistoryObject.Visible THEN BEGIN
+                                                                          HistoryObject.Visible := TRUE;
+                                                                          HistoryObject.MODIFY;
+                                                                        END;
+                                                                    END;
+                                                                  END;
+
+                                                                  "Branch Order" := 0;
+                                                                  Visible := FALSE;
+
+                                                                END ELSE BEGIN
+                                                                  "Branch Order" := -"Entry No.";
+
+                                                                  HistoryObject.SETCURRENTKEY("Branch No.", "Object Type", "Object No.", "Branch Order");
+                                                                  HistoryObject.SETRANGE("Branch No.", "Branch No.");
+                                                                  HistoryObject.SETRANGE("Object Type", "Object Type");
+                                                                  HistoryObject.SETRANGE("Object No.", "Object No.");
+                                                                  HistoryObject.SETFILTER("Branch Order", '>%1', "Branch Order");
+                                                                  IF HistoryObject.FINDFIRST THEN BEGIN
+                                                                    Visible := HistoryObject.Visible;
+                                                                    IF Visible THEN
+                                                                      IF HistoryObject.NEXT <> 0 THEN
+                                                                        IF NOT HistoryObject.Visible THEN BEGIN
+                                                                          HistoryObject.NEXT(-1);
+                                                                          HistoryObject.Visible := FALSE;
+                                                                          HistoryObject.MODIFY;
+                                                                        END;
+                                                                  END ELSE BEGIN
+                                                                    HistoryObject.SETFILTER("Branch Order", '<%1', "Branch Order");
+                                                                    HistoryObject.SETRANGE(Visible, FALSE);
+                                                                    Visible := HistoryObject.ISEMPTY;
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Branch No.;
+                                                              ENU=Branch No.;
+                                                              ESP=Branch No.;
+                                                              FRA=Branch No.;
+                                                              NLD=Branchnr.;
+                                                              DEA=Branch No.] }
+    { 23  ;   ;Branch Order        ;Integer       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Branch Order;
+                                                              ENU=Branch Order;
+                                                              ESP=Branch Order;
+                                                              FRA=Branch Order;
+                                                              NLD=Branchvolgorde;
+                                                              DEA=Branch Order] }
+    { 24  ;   ;Visible             ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Visible;
+                                                              ENU=Visible;
+                                                              ESP=Visible;
+                                                              FRA=Visible;
+                                                              NLD=Zichtbaar;
+                                                              DEA=Visible] }
+    { 25  ;   ;Branch Description  ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("OM - Branch".Description WHERE (No.=FIELD(Branch No.)));
+                                                   CaptionML=[DEU=Branch Description;
+                                                              ENU=Branch Description;
+                                                              ESP=Branch Description;
+                                                              FRA=Branch Description;
+                                                              NLD=Branchomschrijving;
+                                                              DEA=Branch Description];
+                                                   Editable=No }
+    { 26  ;   ;Restored from Entry No.;Integer    ;TableRelation="OM - C/AL History Object";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Restored from Entry No.;
+                                                              ENU=Restored from Entry No.;
+                                                              ESP=Restored from Entry No.;
+                                                              FRA=Restored from Entry No.;
+                                                              NLD=Teruggezet vanaf volgnummer;
+                                                              DEA=Restored from Entry No.];
+                                                   BlankZero=Yes }
+    { 27  ;   ;C/AL Code Present   ;Boolean       ;InitValue=Yes;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Source Code Present;
+                                                              ENU=Source Code Present;
+                                                              ESP=Source Code Present;
+                                                              FRA=Source Code Present;
+                                                              NLD=Broncode aanwezig;
+                                                              DEA=Source Code Present] }
+    { 28  ;   ;Source Table No.    ;Integer       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Source Table No.;
+                                                              ENU=Source Table No.;
+                                                              ESP=Source Table No.;
+                                                              FRA=Source Table No.;
+                                                              NLD=Brontabelnr.;
+                                                              DEA=Source Table No.];
+                                                   BlankZero=Yes }
+    { 29  ;   ;Object Format       ;Option        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Object Format;
+                                                              ENU=Object Format;
+                                                              ESP=Object Format;
+                                                              FRA=Object Format;
+                                                              NLD=Objectformaat;
+                                                              DEA=Object Format];
+                                                   OptionCaptionML=[DEU=C/AL,AL;
+                                                                    ENU=C/AL,AL;
+                                                                    ESP=C/AL,AL;
+                                                                    FRA=C/AL,AL;
+                                                                    NLD=C/AL,AL;
+                                                                    DEA=C/AL,AL];
+                                                   OptionString=C/AL,AL }
+    { 30  ;   ;Source Code         ;BLOB          ;Compressed=No;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Source Code;
+                                                              ENU=Source Code;
+                                                              ESP=Source Code;
+                                                              FRA=Source Code;
+                                                              NLD=Broncode;
+                                                              DEA=Source Code] }
+    { 31  ;   ;Add BLOB Reference  ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Add BLOB Reference;
+                                                              ENU=Add BLOB Reference;
+                                                              ESP=Add BLOB Reference;
+                                                              FRA=Add BLOB Reference;
+                                                              NLD=BLOB-referentie toevoegen;
+                                                              DEA=Add BLOB Reference] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Object Type,Object No.                   }
+    {    ;Object Type,Object No.,Object Date,Object Time }
+    {    ;Import Entry No.                         }
+    {    ;Object Date,Object Time                  }
+    {    ;Action Type,Object Type,Object No.       }
+    {    ;Branch No.,Object Type,Object No.,Branch Order }
+    {    ;Branch No.,Object Type,Object No.,Entry No. }
+    {    ;Object Type,Object No.,C/AL Code Present }
+    {    ;Add BLOB Reference                       }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE AssignedProjectsText@1() ExitValue : Text;
+    VAR
+      TmpProject@1000 : TEMPORARY Record 11102036;
+    BEGIN
+      IF "Added Date" <> 0D THEN  //DAKO++
+        SetAssignedProjects(TmpProject);
+      IF TmpProject.FINDSET THEN
+        REPEAT
+          IF STRLEN(ExitValue + ', ' + TmpProject."No.") < 1024 THEN
+            IF ExitValue = '' THEN
+              ExitValue := TmpProject."No."
+            ELSE
+              ExitValue := ExitValue + ', ' + TmpProject."No.";
+        UNTIL TmpProject.NEXT = 0;
+    END;
+
+    PROCEDURE DrillDownNoOfAssignedProject@2();
+    VAR
+      TmpProject@1000 : TEMPORARY Record 11102036;
+    BEGIN
+      SetAssignedProjects(TmpProject);
+      IF TmpProject.FINDFIRST THEN
+        ;
+      PAGE.RUN(PAGE::"OM - Projects", TmpProject);
+    END;
+
+    LOCAL PROCEDURE SetAssignedProjects@3(VAR AssignedProject@1000 : Record 11102036);
+    VAR
+      Project@1001 : Record 11102036;
+      Modification@1002 : Record 11102042;
+      HistoryObject@1003 : Record 11102052;
+      StopLoop@1004 : Boolean;
+    BEGIN
+      Modification.SETCURRENTKEY("Object Type", "Object No.", "Insert Date", "Insert Time");
+      Modification.SETRANGE("Object Type", "Object Type");
+      Modification.SETRANGE("Object No.", "Object No.");
+      Modification.SETRANGE("Object Date", "Added Date");
+      Modification.SETFILTER("Insert Time", '<%1', "Added Time" + 1000);
+
+      IF NOT Modification.FINDLAST THEN BEGIN
+        Modification.SETFILTER("Object Date", '<%1', "Added Date");
+        Modification.SETRANGE("Insert Time");
+      END;
+
+      IF Modification.FINDLAST THEN BEGIN
+
+        HistoryObject.SETCURRENTKEY("Object Type", "Object No.");
+        HistoryObject.SETRANGE("Object Type", "Object Type");
+        HistoryObject.SETRANGE("Object No.", "Object No.");
+        HistoryObject := Rec;
+
+        IF HistoryObject.NEXT(-1) <> 0 THEN BEGIN
+
+          Modification.SETFILTER("Assigned to Project No.", '<>%1', '');
+          Modification.SETRANGE("Object Date");
+          Modification.SETRANGE("Insert Time");
+          REPEAT
+
+            IF Project.GET(Modification."Assigned to Project No.") THEN BEGIN
+              AssignedProject := Project;
+              IF AssignedProject.INSERT THEN
+                ;
+            END;
+
+            IF (Modification."Object Date" < HistoryObject."Added Date") OR
+               ((Modification."Object Date" = HistoryObject."Added Date") AND
+                (Modification."Object Time" < HistoryObject."Added Time"))
+            THEN
+              StopLoop := TRUE;
+
+            IF Modification.NEXT(-1) = 0 THEN
+              StopLoop := TRUE;
+
+          UNTIL StopLoop;
+
+        END;
+
+      END;
+    END;
+
+    PROCEDURE ShowCode@4();
+    VAR
+      SetupOption@1000 : Record 11102103;
+      EditorMgt@1001 : Codeunit 11102106;
+      HistoryLines@1002 : Page 11102073;
+      NavgateEditor@1003 : Page 11175819;
+    BEGIN
+      CASE EditorMgt.EditorToUse("Object Type", "Object No.") OF
+
+        SetupOption.Editor::"Object Manager" :
+          BEGIN
+            HistoryLines.SetHistoryEntryNo("Entry No.");
+            HistoryLines.RUN;
+          END;
+
+        SetupOption.Editor::Navgate :
+          BEGIN
+            NavgateEditor.SetHistoryEntryNo("Entry No.");
+            EditorMgt.BeforeOpenEditor;
+            NavgateEditor.RUN;
+          END;
+
+      END;
+    END;
+
+    PROCEDURE Outdated@5() : Boolean;
+    VAR
+      HistoryObject@1000 : Record 11102052;
+      Object@1001 : Record 2000000001;
+      SourceControl@1002 : Codeunit 11102050;
+    BEGIN
+      IF NOT Object.GET("Object Type", '', "Object No.") THEN
+        EXIT(TRUE);
+
+      IF SourceControl.ObjectHeaderIsOutdated(Object.Type, Object.ID, TRUE) THEN
+        EXIT(TRUE);
+
+      HistoryObject.SETCURRENTKEY("Object Type", "Object No.", "Entry No.");
+      HistoryObject.SETRANGE("Object Type", "Object Type");
+      HistoryObject.SETRANGE("Object No.", "Object No.");
+      HistoryObject.SETFILTER("Entry No.", '>%1', "Entry No.");
+      HistoryObject.SETRANGE("C/AL Code Present", TRUE);
+      IF HistoryObject.FINDLAST THEN
+        EXIT(
+          (Modified <> HistoryObject.Modified) OR
+          (Compiled <> HistoryObject.Compiled) OR
+          ("Version List" <> HistoryObject."Version List") OR
+          ("Object Date" <> HistoryObject."Object Date") OR
+          ("Object Time" <> HistoryObject."Object Time"));
+    END;
+
+    PROCEDURE GoToLastRecord@6(ObjectType2@1000 : Option;ObjectNo@1001 : Integer);
+    BEGIN
+      SETCURRENTKEY("Object Type", "Object No.");
+      SETRANGE("Object Type", ObjectType2);
+      SETRANGE("Object No.", ObjectNo);
+      SETRANGE("C/AL Code Present", TRUE);
+      FINDLAST;
+    END;
+
+    PROCEDURE TryGoToLastRecord@112(ObjectType2@1000 : Option;ObjectNo@1001 : Integer) : Boolean;
+    BEGIN
+      SETCURRENTKEY("Object Type", "Object No.");
+      SETRANGE("Object Type", ObjectType2);
+      SETRANGE("Object No.", ObjectNo);
+      SETRANGE("C/AL Code Present", TRUE);
+      EXIT(FINDLAST);
+    END;
+
+    PROCEDURE DataCaptionExpression@7() : Text;
+    BEGIN
+      EXIT(STRSUBSTNO('%1 %2 %3', "Object Type", "Object No.", "Object Name"));
+    END;
+
+    PROCEDURE AddToTempRecord@8(VAR TmpHistoryObject@1000 : TEMPORARY Record 11102052);
+    BEGIN
+      IF NOT TmpHistoryObject.GET("Entry No.") THEN BEGIN
+        CALCFIELDS("Source Code");
+        TmpHistoryObject := Rec;
+        TmpHistoryObject.INSERT;
+      END;
+    END;
+
+    PROCEDURE FillFieldsFromObject@9(VAR Object@1000 : Record 2000000001);
+    VAR
+      VersionControl@1001 : Codeunit 11102040;
+      SourceControl@1002 : Codeunit 11102050;
+    BEGIN
+      "Object Type" := Object.Type;
+      "Object No." := Object.ID;
+      "Object Name" := Object.Name;
+      Modified := Object.Modified;
+      Compiled := Object.Compiled;
+      "Object Date" := Object.Date;
+      IF Object.Time = 0T THEN
+        "Object Time" := 0T
+      ELSE
+        "Object Time" := 000000T + ROUND(Object.Time - 000000T, 1000, '<');
+      "Object Date Time" := SourceControl.CreateDateTime2(Object.Date, Object.Time);
+      "Version List" := VersionControl.CleanUpVersionList(Object."Version List");
+    END;
+
+    PROCEDURE FillFieldsFromOMObject@21(VAR Object@1000 : Record 11102111);
+    VAR
+      VersionControl@1001 : Codeunit 11102040;
+      SourceControl@1002 : Codeunit 11102050;
+    BEGIN
+      "Object Type" := Object."Object Type";
+      "Object No." := Object."Object No.";
+      "Object Name" := Object.Name;
+      "Object Date" := Object."Object Date";
+      "Object Time" := Object."Object Time";
+      "Object Date Time" := SourceControl.CreateDateTime2(Object."Object Date", Object."Object Time");
+      "Version List" := VersionControl.CleanUpVersionList(Object."Version List");
+    END;
+
+    PROCEDURE FillObjectFields@10(VAR Object@1000 : Record 2000000001);
+    BEGIN
+      Object.Type := "Object Type";
+      Object.ID := "Object No.";
+      Object.Name := COPYSTR("Object Name", 1, MAXSTRLEN(Object.Name));
+      Object.Modified := Modified;
+      Object.Compiled := Compiled;
+      Object.Date := "Object Date";
+      Object.Time := "Object Time";
+      Object."Version List" := "Version List";
+    END;
+
+    PROCEDURE FillObjectViewFields@23(VAR Object@1000 : Record 11102125);
+    BEGIN
+      Object.Type := "Object Type";
+      Object.ID := "Object No.";
+      Object.Name := "Object Name";
+      Object.Modified := Modified;
+      Object.Compiled := Compiled;
+      Object.Date := "Object Date";
+      Object.Time := "Object Time";
+      Object."Version List" := "Version List";
+    END;
+
+    PROCEDURE FillOMObjectFields@22(VAR Object@1000 : Record 11102111);
+    BEGIN
+      Object."Object Type" := "Object Type";
+      Object."Object No." := "Object No.";
+      Object.Name := "Object Name";
+      Object.Modified := Modified;
+      Object."Object Date" := "Object Date";
+      Object."Object Time" := "Object Time";
+      Object."Version List" := "Version List";
+    END;
+
+    PROCEDURE RunObject@11();
+    VAR
+      ObjectMgt@1000 : Codeunit 11102046;
+    BEGIN
+      ObjectMgt.RunObject("Object Type", "Object No.");
+    END;
+
+    PROCEDURE DesignObject@12();
+    VAR
+      ObjectMgt@1000 : Codeunit 11102046;
+    BEGIN
+      ObjectMgt.DesignObject("Object Type", "Object No.", 0);
+    END;
+
+    PROCEDURE GetInStr@13(VAR InStr@1000 : InStream);
+    BEGIN
+      CALCFIELDS("Source Code");
+      IF NOT "Source Code".HASVALUE THEN
+        FillSourceCode;
+
+      "Source Code".CREATEINSTREAM(InStr);
+    END;
+
+    PROCEDURE WriteToOutstr@20(VAR OutStr@1000 : OutStream);
+    VAR
+      InStr@1001 : InStream;
+    BEGIN
+      GetInStr(InStr);
+      COPYSTREAM(OutStr, InStr);
+    END;
+
+    LOCAL PROCEDURE FillSourceCode@14();
+    VAR
+      HistoryLine@1000 : Record 11102053;
+      WhereUsedObject@1001 : Record 11102057;
+      CodeLine@1002 : Record 11102124;
+      OutStr@1003 : OutStream;
+      CrLf@1004 : Text;
+      PrevLine@1005 : Integer;
+      FillCodeLine@1006 : Boolean;
+    BEGIN
+      CrLf[1] := 13;
+      CrLf[2] := 10;
+
+      IF WhereUsedObject.GET("Object Type", "Object No.") THEN
+        IF WhereUsedObject."C/AL Code Entry No." = "Entry No." THEN BEGIN
+          CodeLine.SETRANGE("Object Type", "Object Type");
+          CodeLine.SETRANGE("Object No.", "Object No.");
+          IF CodeLine.ISEMPTY THEN
+            FillCodeLine := TRUE;
+        END;
+
+      HistoryLine.SETRANGE("Entry No.", "Entry No.");
+      IF HistoryLine.FINDSET THEN BEGIN
+        "Source Code".CREATEOUTSTREAM(OutStr);
+        PrevLine := HistoryLine."Line No.";
+        REPEAT
+
+          IF HistoryLine."Line No." <> PrevLine THEN
+            OutStr.WRITETEXT(CrLf);
+
+          OutStr.WRITETEXT(HistoryLine.Code);
+          PrevLine := HistoryLine."Line No.";
+
+          IF FillCodeLine AND (HistoryLine."Sub Line No." = 1) THEN BEGIN
+            CodeLine."Object Type" := "Object Type";
+            CodeLine."Object No." := "Object No.";
+            CodeLine."Line No." := HistoryLine."Line No.";
+            CodeLine.Code := HistoryLine.Code;
+            CodeLine.INSERT;
+          END;
+
+        UNTIL HistoryLine.NEXT = 0;
+
+        OutStr.WRITETEXT(CrLf);
+      END;
+
+      HistoryLine.DELETEALL;
+
+      MODIFY;
+    END;
+
+    PROCEDURE GetObject@15(VAR TmpObject@1000 : TEMPORARY Record 11102111;VAR TmpElement@1001 : TEMPORARY Record 11102112;VAR TmpProperty@1002 : TEMPORARY Record 11102113;VAR TmpCaption@1003 : TEMPORARY Record 11102114;VAR TmpVariable@1004 : TEMPORARY Record 11102115;VAR TmpProcedure@1005 : TEMPORARY Record 11102116);
+    VAR
+      Progressbar@1006 : Codeunit 11102044;
+      CALReader@1007 : Codeunit 11102125;
+      ALReader@1008 : Codeunit 11102129;
+      InStr@1009 : InStream;
+    BEGIN
+      GetInStr(InStr);
+
+      CASE "Object Format" OF
+        "Object Format"::"C/AL" :
+          CALReader.ReadObjects(InStr, TmpObject, TmpElement, TmpProperty, TmpCaption, TmpVariable, TmpProcedure, Progressbar);
+
+        "Object Format"::AL :
+          ALReader.ReadObjects(InStr, TmpObject, TmpElement, TmpProperty, TmpCaption, TmpVariable, TmpProcedure, Progressbar);
+      END;
+    END;
+
+    PROCEDURE GetObjectWhereUsed@18(VAR TmpObject@1000 : TEMPORARY Record 11102111;VAR TmpElement@1001 : TEMPORARY Record 11102112;VAR TmpProperty@1002 : TEMPORARY Record 11102113;VAR TmpCaption@1003 : TEMPORARY Record 11102114;VAR TmpVariable@1004 : TEMPORARY Record 11102115;VAR TmpProcedure@1005 : TEMPORARY Record 11102116);
+    VAR
+      Progressbar@1006 : Codeunit 11102044;
+      CALReader@1007 : Codeunit 11102125;
+      ALReader@1008 : Codeunit 11102129;
+      InStr@1009 : InStream;
+    BEGIN
+      GetInStr(InStr);
+
+      CASE "Object Format" OF
+        "Object Format"::"C/AL" :
+          BEGIN
+            CALReader.SetRunType('Where Used');
+            CALReader.ReadObjects(InStr, TmpObject, TmpElement, TmpProperty, TmpCaption, TmpVariable, TmpProcedure, Progressbar);
+          END;
+
+        "Object Format"::AL :
+          BEGIN
+            ALReader.SetRunType('Where Used');
+            ALReader.ReadObjects(InStr, TmpObject, TmpElement, TmpProperty, TmpCaption, TmpVariable, TmpProcedure, Progressbar);
+          END;
+      END;
+    END;
+
+    PROCEDURE GetObjectCheckGuidelines@19(VAR TmpObject@1000 : TEMPORARY Record 11102111;VAR TmpElement@1001 : TEMPORARY Record 11102112;VAR TmpProperty@1002 : TEMPORARY Record 11102113;VAR TmpCaption@1003 : TEMPORARY Record 11102114;VAR TmpVariable@1004 : TEMPORARY Record 11102115;VAR TmpProcedure@1005 : TEMPORARY Record 11102116);
+    VAR
+      Progressbar@1006 : Codeunit 11102044;
+      CALReader@1007 : Codeunit 11102125;
+      ALReader@1008 : Codeunit 11102129;
+      InStr@1009 : InStream;
+    BEGIN
+      GetInStr(InStr);
+
+      CASE "Object Format" OF
+        "Object Format"::"C/AL" :
+          BEGIN
+            CALReader.SetRunType('Check Guidelines');
+            CALReader.ReadObjects(InStr, TmpObject, TmpElement, TmpProperty, TmpCaption, TmpVariable, TmpProcedure, Progressbar);
+          END;
+
+        "Object Format"::AL :
+          BEGIN
+            ALReader.SetRunType('Check Guidelines');
+            ALReader.ReadObjects(InStr, TmpObject, TmpElement, TmpProperty, TmpCaption, TmpVariable, TmpProcedure, Progressbar);
+          END;
+
+      END;
+    END;
+
+    PROCEDURE GetMainProperties@17(VAR SourceTableNo@1000 : Integer;VAR PageType@1001 : Text);
+    VAR
+      TmpObject@1002 : TEMPORARY Record 11102111;
+      CALReader@1003 : Codeunit 11102125;
+      ALReader@1004 : Codeunit 11102129;
+      InStr@1005 : InStream;
+    BEGIN
+      GetInStr(InStr);
+
+      CASE "Object Format" OF
+        "Object Format"::"C/AL" :
+          CALReader.ReadMainProperties(InStr, SourceTableNo, PageType);
+
+        "Object Format"::AL :
+          ALReader.ReadMainProperties(InStr, TmpObject, SourceTableNo, PageType);
+
+      END;
+    END;
+
+    PROCEDURE GetCode@16() : Text;
+    VAR
+      Mgt@1000 : Codeunit 11102035;
+      StreamReader@1001 : DotNet "'mscorlib'.System.IO.StreamReader";
+      InStr@1002 : InStream;
+    BEGIN
+      GetInStr(InStr);
+
+      CASE "Object Format" OF
+        "Object Format"::"C/AL" :
+          EXIT(Mgt.InStrRead(InStr));
+
+        "Object Format"::AL :
+          BEGIN
+            StreamReader := StreamReader.StreamReader(InStr);
+            EXIT(StreamReader.ReadToEnd);
+          END;
+
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

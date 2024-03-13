@@ -1,0 +1,79 @@
+OBJECT Codeunit 50004 Job Auto Dimension Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,167,OnAfterValidateEvent,"Job Type")]
+    LOCAL PROCEDURE MaintainDimensionOnAfterValidateJobTypeOnJob@50000(VAR Rec@50000 : Record 167;VAR xRec@50001 : Record 167;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF (CurrFieldNo <> 0) AND
+         (Rec."Job Type" <> xRec."Job Type")
+      THEN BEGIN
+          ValidateShortCutDimFromMapping(Rec,Rec.FIELDNO("Job Type"),Rec."Job Type");
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterValidateEvent,"Sell-to Customer No.")]
+    LOCAL PROCEDURE MaintainDimensionOnAfterValidateSellToCustNoOnJob@50002(VAR Rec@50000 : Record 167;VAR xRec@50001 : Record 167;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec."Sell-to Country/Region Code" <> xRec."Sell-to Country/Region Code" THEN BEGIN
+        ValidateShortCutDimFromMapping(Rec,Rec.FIELDNO("Sell-to Country/Region Code"),Rec."Sell-to Country/Region Code");
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterValidateEvent,"Sell-to Contact No.")]
+    LOCAL PROCEDURE MaintainDimensionOnAfterValidateSellToContNoOnJob@50003(VAR Rec@50000 : Record 167;VAR xRec@50001 : Record 167;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec."Sell-to Country/Region Code" <> xRec."Sell-to Country/Region Code" THEN BEGIN
+        ValidateShortCutDimFromMapping(Rec,Rec.FIELDNO("Sell-to Country/Region Code"),Rec."Sell-to Country/Region Code");
+      END;
+    END;
+
+    LOCAL PROCEDURE ValidateShortCutDimFromMapping@50001(VAR JobVar@50000 : Record 167;FieldNoPar@50002 : Integer;FieldValuePar@50003 : Code[20]);
+    VAR
+      JobDimensionMappingLoc@50001 : Record 50008;
+      DimMgtLoc@50004 : Codeunit 408;
+    BEGIN
+      JobDimensionMappingLoc.SETRANGE("Field No. Job",FieldNoPar);
+      IF JobDimensionMappingLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          // Call functions directly to hide dimension changing confirmation
+          DimMgtLoc.ValidateDimValueCode(JobDimensionMappingLoc."Shortcut Dimension",FieldValuePar);
+          DimMgtLoc.SaveDefaultDim(DATABASE::Job,JobVar."No.",JobDimensionMappingLoc."Shortcut Dimension",FieldValuePar);
+        UNTIL JobDimensionMappingLoc.NEXT = 0;
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterInsertEvent)]
+    LOCAL PROCEDURE MaintainDimensionOnAfterInsertJob@50004(VAR Rec@50000 : Record 167;RunTrigger@50001 : Boolean);
+    BEGIN
+      IF Rec."Job Type" <> '' THEN BEGIN
+        ValidateShortCutDimFromMapping(Rec,Rec.FIELDNO("Job Type"),Rec."Job Type");
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     825          Created
+    }
+    END.
+  }
+}
+

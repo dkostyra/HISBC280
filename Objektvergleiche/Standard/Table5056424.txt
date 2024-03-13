@@ -1,0 +1,280 @@
+OBJECT Table 5056424 JobAdvertisement/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.04.18;
+    Time=15:08:49;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageJobAdvertisements = GrUserLineTM.PageJobAdvertisements::read) OR
+                      (GrUserLineTM.PageJobAdvertisements = GrUserLineTM.PageJobAdvertisements::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageJobAdvertisements = GrUserLineTM.PageJobAdvertisements::read) OR
+                      (GrUserLineTM.PageJobAdvertisements = GrUserLineTM.PageJobAdvertisements::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnDelete=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageJobAdvertisements = GrUserLineTM.PageJobAdvertisements::read) OR
+                      (GrUserLineTM.PageJobAdvertisements = GrUserLineTM.PageJobAdvertisements::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               GrEmplAppl.RESET;
+               GrEmplAppl.SETRANGE(GrEmplAppl.JobAdvertNo,Rec."No.");
+               GrEmplAppl.SETRANGE(GrEmplAppl.JobAdvertLineNo,Rec."Line No.");
+               IF GrEmplAppl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplAppl.TABLECAPTION,GrEmplAppl."Employee No.",GrEmplAppl."Line No.");
+             END;
+
+    OnRename=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageJobAdvertisements = GrUserLineTM.PageJobAdvertisements::read) OR
+                      (GrUserLineTM.PageJobAdvertisements = GrUserLineTM.PageJobAdvertisements::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Stellenausschreibung;
+               ENU=Job Advertisement];
+    Description=GrJobAdvert;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   NotBlank=Yes;
+                                                   BlankZero=Yes }
+    { 5020;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5021;   ;Description2        ;Text30        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description2] }
+    { 6100;   ;DimensionCode       ;Code20        ;TableRelation=DimensionCode/TM.No.;
+                                                   CaptionML=[DEU=Dimension Code;
+                                                              ENU=DimensionCode] }
+    { 6101;   ;DimensionValue      ;Code20        ;TableRelation=DimensionValue/TM.DimensionValue WHERE (DimensionCode=FIELD(DimensionCode),
+                                                                                                         DimensionValue=FIELD(DimensionValue));
+                                                   CaptionML=[DEU=Dimension Wert;
+                                                              ENU=DimensionValue] }
+    { 6103;   ;DimensionValueDescription;Text250  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionValue/TM.DimensionDescription WHERE (DimensionCode=FIELD(DimensionCode),
+                                                                                                                    DimensionValue=FIELD(DimensionValue)));
+                                                   CaptionML=[DEU=Dimension Wert Beschreibung;
+                                                              ENU=DimensionValueDescription];
+                                                   Editable=No }
+    { 6104;   ;DimensionFromDate   ;Date          ;CaptionML=[DEU=Dimension Von Datum;
+                                                              ENU=DimensionFromDate] }
+    { 6105;   ;DimensionToDate     ;Date          ;CaptionML=[DEU=Dimension Bis Datum;
+                                                              ENU=DimensionToDate] }
+    { 8000;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,Intern/Extern,Intern,Extern,Intern/Extern beendet,Intern beendet,Extern beendet";
+                                                                    ENU=" ,Internal/External,Internal,External,Internal/External finished,Internal finished,External finished"];
+                                                   OptionString=[ ,Internal/External,Internal,External,Internal/External finished,Internal finished,External finished] }
+    { 8001;   ;WithArchivedAppl    ;Boolean       ;CaptionML=[DEU=mit archivierten Bewerbungsdaten;
+                                                              ENU=WithArchivedAppl] }
+    { 8010;   ;PeriodFromDate1     ;Date          ;CaptionML=[DEU=Zeitraum Von Datum;
+                                                              ENU=PeriodFromDate] }
+    { 8011;   ;PeriodToDate1       ;Date          ;CaptionML=[DEU=Zeitraum Bis Datum;
+                                                              ENU=PeriodToDate] }
+    { 8012;   ;EmploymentFromDate  ;Date          ;CaptionML=[DEU=BeschÑftigungszeitraum Von Datum;
+                                                              ENU=EmploymentFromDate] }
+    { 8013;   ;EmploymentToDate    ;Date          ;CaptionML=[DEU=BeschÑftigungszeitraum Bis Datum;
+                                                              ENU=EmploymentToDate] }
+    { 8020;   ;JobNo               ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(Job));
+                                                   CaptionML=[DEU=Stelle Nr.;
+                                                              ENU=JobNo] }
+    { 8021;   ;JobLineNo           ;Integer       ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(JobNo));
+                                                   CaptionML=[DEU=Stelle Zeile Nr.;
+                                                              ENU=JobLineNo];
+                                                   BlankZero=Yes }
+    { 8023;   ;JobDescr            ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(JobNo),
+                                                                                                             Line No.=FIELD(JobLineNo)));
+                                                   CaptionML=[DEU=Stelle Beschreibung;
+                                                              ENU=JobDescr];
+                                                   Editable=No }
+    { 8200;   ;PlaceNo1            ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(Location));
+                                                   CaptionML=[DEU=Ausschreibungsort Nr.1;
+                                                              ENU=PlaceNo1] }
+    { 8201;   ;PlaceLineNo1        ;Integer       ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(PlaceNo1));
+                                                   CaptionML=[DEU=Ausschreibungsort Zeile Nr.1;
+                                                              ENU=PlaceLineNo1];
+                                                   BlankZero=Yes }
+    { 8203;   ;PlaceDescr1         ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(PlaceNo1),
+                                                                                                             Line No.=FIELD(PlaceLineNo1)));
+                                                   CaptionML=[DEU=Ausschreibungsort Beschreibung 1;
+                                                              ENU=PlaceDescr1];
+                                                   Editable=No }
+    { 8210;   ;PlaceCosts1         ;Decimal       ;CaptionML=[DEU=Ausschreibungsort Kosten 1;
+                                                              ENU=PlaceCosts1] }
+    { 8220;   ;ReceivedApplications;Decimal       ;CaptionML=[DEU=Eingegangene Bewerbungen;
+                                                              ENU=Received Applications] }
+    { 8221;   ;CostsperApplication ;Decimal       ;CaptionML=[DEU=Kosten pro Bewerbung;
+                                                              ENU=CostsperApplication] }
+    { 8230;   ;PlaceNo2            ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(Location));
+                                                   CaptionML=[DEU=Ausschreibungsort Nr.2;
+                                                              ENU=PlaceNo2] }
+    { 8231;   ;PlaceLineNo2        ;Integer       ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(PlaceNo2));
+                                                   CaptionML=[DEU=Ausschreibungsort Zeile Nr.2;
+                                                              ENU=PlaceLineNo2];
+                                                   BlankZero=Yes }
+    { 8232;   ;PlaceDescr2         ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(PlaceNo2),
+                                                                                                             Line No.=FIELD(PlaceLineNo2)));
+                                                   CaptionML=[DEU=Ausschreibungsort Beschreibung 2;
+                                                              ENU=PlaceDescr2];
+                                                   Editable=No }
+    { 8233;   ;PeriodFromDate2     ;Date          ;CaptionML=[DEU=Zeitraum Von Datum 2;
+                                                              ENU=PeriodFromDate2] }
+    { 8234;   ;PeriodToDate2       ;Date          ;CaptionML=[DEU=Zeitraum Bis Datum 2;
+                                                              ENU=PeriodToDate2] }
+    { 8235;   ;PlaceCosts2         ;Decimal       ;CaptionML=[DEU=Ausschreibungsort Kosten 2;
+                                                              ENU=PlaceCosts2] }
+    { 8240;   ;PlaceNo3            ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(Location));
+                                                   CaptionML=[DEU=Ausschreibungsort Nr.3;
+                                                              ENU=PlaceNo3] }
+    { 8241;   ;PlaceLineNo3        ;Integer       ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(PlaceNo3));
+                                                   CaptionML=[DEU=Ausschreibungsort Zeile Nr.3;
+                                                              ENU=PlaceLineNo3];
+                                                   BlankZero=Yes }
+    { 8242;   ;PlaceDescr3         ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(PlaceNo3),
+                                                                                                             Line No.=FIELD(PlaceLineNo3)));
+                                                   CaptionML=[DEU=Ausschreibungsort Beschreibung 1;
+                                                              ENU=PlaceDescr1];
+                                                   Editable=No }
+    { 8243;   ;PeriodFromDate3     ;Date          ;CaptionML=[DEU=Zeitraum Von Datum 3;
+                                                              ENU=PeriodFromDate3] }
+    { 8244;   ;PeriodToDate3       ;Date          ;CaptionML=[DEU=Zeitraum Bis Datum 3;
+                                                              ENU=PeriodToDate3] }
+    { 8245;   ;PlaceCosts3         ;Decimal       ;CaptionML=[DEU=Ausschreibungsort Kosten 3;
+                                                              ENU=PlaceCosts3] }
+    { 8250;   ;PlaceNo4            ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(Location));
+                                                   CaptionML=[DEU=Ausschreibungsort Nr.4;
+                                                              ENU=PlaceNo4] }
+    { 8251;   ;PlaceLineNo4        ;Integer       ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(PlaceNo4));
+                                                   CaptionML=[DEU=Ausschreibungsort Zeile Nr.4;
+                                                              ENU=PlaceLineNo4];
+                                                   BlankZero=Yes }
+    { 8252;   ;PlaceDescr4         ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(PlaceNo4),
+                                                                                                             Line No.=FIELD(PlaceLineNo4)));
+                                                   CaptionML=[DEU=Ausschreibungsort Beschreibung 4;
+                                                              ENU=PlaceDescr4];
+                                                   Editable=No }
+    { 8253;   ;PeriodFromDate4     ;Date          ;CaptionML=[DEU=Zeitraum Von Datum 4;
+                                                              ENU=PeriodFromDate4] }
+    { 8254;   ;PeriodToDate4       ;Date          ;CaptionML=[DEU=Zeitraum Bis Datum 4;
+                                                              ENU=PeriodToDate4] }
+    { 8255;   ;PlaceCosts4         ;Decimal       ;CaptionML=[DEU=Ausschreibungsort Kosten 4;
+                                                              ENU=PlaceCosts4] }
+    { 8260;   ;PlaceNo5            ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(Location));
+                                                   CaptionML=[DEU=Ausschreibungsort Nr.5;
+                                                              ENU=PlaceNo5] }
+    { 8261;   ;PlaceLineNo5        ;Integer       ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(PlaceNo5));
+                                                   CaptionML=[DEU=Ausschreibungsort Zeile Nr.5;
+                                                              ENU=PlaceLineNo5];
+                                                   BlankZero=Yes }
+    { 8262;   ;PlaceDescr5         ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(PlaceNo5),
+                                                                                                             Line No.=FIELD(PlaceLineNo5)));
+                                                   CaptionML=[DEU=Ausschreibungsort Beschreibung 5;
+                                                              ENU=PlaceDescr5];
+                                                   Editable=No }
+    { 8263;   ;PeriodFromDate5     ;Date          ;CaptionML=[DEU=Zeitraum Von Datum 5;
+                                                              ENU=PeriodFromDate5] }
+    { 8264;   ;PeriodToDate5       ;Date          ;CaptionML=[DEU=Zeitraum Bis Datum 5;
+                                                              ENU=PeriodToDate5] }
+    { 8265;   ;PlaceCosts5         ;Decimal       ;CaptionML=[DEU=Ausschreibungsort Kosten 5;
+                                                              ENU=PlaceCosts5] }
+    { 8270;   ;SumCostsAdvertisement;Decimal      ;CaptionML=[DEU=Gesamtkosten Ausschreibung;
+                                                              ENU=SumCostsAdvertisement] }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte énderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.,Line No.                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      TgError001@1113500000 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit dem ZugriffsschlÅssel %2 zugeordnet und daher nicht lîschbar ";ENU=This record is still allocated to table %1 with key %2 and thus cannot be deleted.';
+      GrEmployee@1113500001 : Record 5056260;
+      GrUserLineTM@1113500009 : Record 5056261;
+      GrCGPAssTemp@1113500003 : Record 5056403;
+      GrCGPGroupLine@1113500010 : Record 5056274;
+      GrProperty@1113500004 : Record 5056400;
+      GrJobDescr@1113500002 : Record 5056401;
+      GrEmplControl@1113500005 : Record 5056317;
+      GrEmplControlAdditive@1113500007 : Record 5056276;
+      GrEmplComplaint@1113500006 : Record 5056280;
+      TgError002@1113500008 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit den ZugriffsschlÅsseln %2 und %3 zugeordnet und daher nicht lîschbar ";ENU=This record is still allocated to table %1 with the keys %2 and %3 and thus cannot be deleted.';
+      GrEmplAppl@1113500011 : Record 5056404;
+      TgError999@1000000000 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    BEGIN
+    END.
+  }
+}
+

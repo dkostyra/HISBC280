@@ -1,0 +1,100 @@
+OBJECT Table 50029 Audit Sequence Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.01.23;
+    Time=14:02:33;
+    Version List=HIS14.00,KVS14.15;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Audit Sequenz Einrichtung;
+               ENU=Audit Sequence Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Audit Type          ;Option        ;CaptionML=[DEU=Audit Typ;
+                                                              ENU=Audit Type];
+                                                   OptionCaptionML=[DEU=" ,Kreditor,Debitor,Projekt,Kontakt";
+                                                                    ENU=" ,Vendor,Customer,Job,Contact"];
+                                                   OptionString=[ ,Vendor,Customer,Job,Contact] }
+    { 2   ;   ;Audit Reference     ;Code20        ;TableRelation=IF (Audit Type=CONST(Vendor)) Vendor.No.
+                                                                 ELSE IF (Audit Type=CONST(Job)) Job.No.
+                                                                 ELSE IF (Audit Type=CONST(Customer)) Customer.No.
+                                                                 ELSE IF (Audit Type=CONST(Contact)) Contact.No. WHERE (Type=CONST(Company));
+                                                   OnValidate=VAR
+                                                                rCust@50000 : Record 18;
+                                                                rVend@50001 : Record 23;
+                                                                rJob@50002 : Record 167;
+                                                                rCont@50003 : Record 5050;
+                                                              BEGIN
+                                                                IF "Audit Reference" = '' THEN
+                                                                  "Reference Name" := ''
+                                                                ELSE BEGIN
+                                                                  CASE "Audit Type" OF
+                                                                    "Audit Type"::Customer:
+                                                                      BEGIN
+                                                                        rCust.GET("Audit Reference");
+                                                                        "Reference Name" := rCust.Name;
+                                                                      END;
+                                                                    "Audit Type"::Vendor:
+                                                                      BEGIN
+                                                                        rVend.GET("Audit Reference");
+                                                                        "Reference Name" := rVend.Name;
+                                                                      END;
+                                                                    "Audit Type"::Job:
+                                                                      BEGIN
+                                                                        rJob.GET("Audit Reference");
+                                                                        "Reference Name" := rJob.Description;
+                                                                      END;
+                                                                    "Audit Type"::Contact:
+                                                                      BEGIN
+                                                                        rCont.GET("Audit Reference");
+                                                                        "Reference Name" := rCont.Name;
+                                                                      END;
+                                                                  END; //CASE
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Audit Referenz;
+                                                              ENU=Audit Reference];
+                                                   NotBlank=No }
+    { 3   ;   ;Reference Name      ;Text100       ;CaptionML=[DEU=Referenz Name;
+                                                              ENU=Reference Name] }
+    { 10  ;   ;Audit Period        ;Option        ;CaptionML=[DEU=Audit Periode;
+                                                              ENU=Audit Period];
+                                                   OptionCaptionML=[DEU=Jahr,Monat,Woche,Immer,Quartal,Einmalig;
+                                                                    ENU=Year,Month,Week,Always,Quarter,Once];
+                                                   OptionString=Year,Month,Week,Always,Quarter,Once }
+    { 11  ;   ;No. of Audits in Period;Integer    ;CaptionML=[DEU=Anz. Audits in Periode;
+                                                              ENU=No. of Audits in Period] }
+    { 12  ;   ;Min. Net Amount     ;Decimal       ;CaptionML=[DEU=Min. Nettobetrag;
+                                                              ENU=Min. Net Amount] }
+    { 20  ;   ;Starting Date       ;Date          ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Startdatum;
+                                                              ENU=Starting Date] }
+    { 21  ;   ;Ending Date         ;Date          ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Enddatum;
+                                                              ENU=Ending Date] }
+    { 40  ;   ;Audit Type Code     ;Code20        ;TableRelation="Audit Type".Code WHERE (Type=FIELD(Audit Type));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=ToBeClassified }
+  }
+  KEYS
+  {
+    {    ;Audit Type,Audit Type Code,Audit Reference;
+                                                   Clustered=Yes }
+    {    ;Starting Date                            }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

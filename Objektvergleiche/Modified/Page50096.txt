@@ -1,0 +1,105 @@
+OBJECT Page 50096 Vendor Notes Sub
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.02.23;
+    Time=09:28:03;
+    Version List=KVS14.24;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table2000000068;
+    PageType=ListPart;
+    SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 //SetVendor('30000');
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       BlobText := GetRecordLinkNote(Rec);
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50005;2  ;Field     ;
+                SourceExpr=BlobText;
+                ImplicitType=Text250 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr=Created;
+                ImplicitType=DateTime }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="User ID";
+                ImplicitType=Text132 }
+
+  }
+  CODE
+  {
+    VAR
+      BlobText@50000 : Text[250];
+      Vendor@50001 : Record 23;
+      VendorRecID@50002 : RecordID;
+      ViewOption@50003 : 'All,Vendor,Document,Record';
+
+    PROCEDURE SetVendor@50002(VendorNo@50000 : Code[20]);
+    BEGIN
+      IF Vendor.GET(VendorNo) THEN
+        VendorRecID := Vendor.RECORDID
+      ELSE
+        CLEAR(VendorRecID);
+      DELETEALL;
+      GetNote;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE GetNote@50000();
+    VAR
+      RecordLink@50000 : Record 2000000068;
+      MyInStream@50002 : InStream;
+      MyText@50001 : Text[250];
+    BEGIN
+      RecordLink.SETRANGE("Record ID",VendorRecID);
+      RecordLink.SETRANGE(Type,RecordLink.Type::Note);
+      IF RecordLink.FINDSET THEN BEGIN
+        REPEAT
+            Rec.INIT;
+            IF RecordLink.Note.HASVALUE THEN
+              RecordLink.CALCFIELDS(Note);
+            Rec.TRANSFERFIELDS(RecordLink);
+            Rec.INSERT;
+        UNTIL RecordLink.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetRecordLinkNote@1000000005(recordLinkPar@1000000005 : Record 2000000068) : Text;
+    VAR
+      recordLinkLoc@1000000001 : Record 2000000068;
+      inStreamLoc@1000000002 : InStream;
+      encodingLoc@1000000003 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.Encoding";
+      binaryReaderLoc@1000000004 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.BinaryReader";
+    BEGIN
+      // returns the message of a given "Record Link" (notification in RoleCenter)
+
+      IF recordLinkPar.Note.HASVALUE THEN BEGIN
+        recordLinkPar.CALCFIELDS(Note);
+        recordLinkPar.Note.CREATEINSTREAM(inStreamLoc);
+        encodingLoc := encodingLoc.UTF8;
+        binaryReaderLoc := binaryReaderLoc.BinaryReader(inStreamLoc, encodingLoc);
+        EXIT(COPYSTR(binaryReaderLoc.ReadString,1,250));
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

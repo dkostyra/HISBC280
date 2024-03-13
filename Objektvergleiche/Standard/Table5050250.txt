@@ -1,0 +1,903 @@
+OBJECT Table 5050250 CRK Employee
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.09.21;
+    Time=12:00:00;
+    Version List=CRK13.13.03.03,PSA13.00.10;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5050257=rimd;
+    DataCaptionFields=No.,Name;
+    OnInsert=BEGIN
+               TESetup.GET;
+               IF "No." = '' THEN BEGIN
+                 TESetup.TESTFIELD("Employee-Numbers");
+                 NoSeriesMgt.InitSeries(TESetup."Employee-Numbers",xRec."No. Serie",TODAY,"No.","No. Serie");
+               END;
+
+               "Vouch Type Boarding" := TESetup."Voucher Type Boarding";
+               "Vouch Type Lodging" := TESetup."Voucher Type Lodging";
+               "Vouch Type Travelling Expenses" := TESetup."Voucher Type Driving Expenses";
+               "Vouch Type Boarding Dep."  := TESetup."Voucher Type Boarding Dep.";
+               "Vouch Type Lodging Dep." := TESetup."Voucher Type Lodging Dep.";
+               "Vouch Type Trav. Dep." := TESetup."Voucher Type Traveling Dep.";
+               "Country Code" := TESetup."Country Code";
+               "Starting Day" := TESetup."Starting Day";
+               "Base Calendar" := TESetup."Base Calendar";
+               Period := TESetup.Period;
+               DimAdmin.UpdateDefaultDim(
+                 5050250,"No.",
+                 "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+             END;
+
+    OnModify=BEGIN
+               "Last Date Modified" := TODAY;
+               "Modified By" := USERID;
+             END;
+
+    OnDelete=BEGIN
+               TEEntry.LOCKTABLE;
+               TEEntry.SETCURRENTKEY("Employee No.");
+               TEEntry.SETRANGE("Employee No.","No.");
+               AccountingPeriod.SETRANGE(Closed,FALSE);
+               IF AccountingPeriod.FIND('-') THEN
+                 TEEntry.SETFILTER("Post Date",'>=%1',AccountingPeriod."Starting Date");
+               IF TEEntry.FIND('-') THEN
+                 ERROR(Text000,Rec.TABLECAPTION,"No.");
+
+               TEAccount.SETCURRENTKEY("Account State","Employee-No.");
+               TEAccount.SETFILTER("Account State",'<>%1',TEAccount."Account State"::Posted);
+               TEAccount.SETRANGE("Employee-No.","No.");
+               IF TEAccount.FIND('-') THEN
+                 ERROR(Text001,Rec.TABLECAPTION,"No.");
+
+               DeleteLE.DeleteEntries("No.",1);
+
+               DimAdmin.DeleteDefaultDim(5050250,"No.");
+
+               TEComment.SETRANGE("Table ID",5050250);
+               TEComment.SETRANGE("Account No.","No.");
+               TEComment.SETRANGE("Part Account No.",0);
+               TEComment.SETRANGE("Part Account Line No.",0);
+               TEComment.DELETEALL;
+             END;
+
+    CaptionML=[DEU=RK-Mitarbeiter;
+               ENU=TE-Employee];
+    LookupPageID=Page5050251;
+    DrillDownPageID=Page5050251;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;OnValidate=BEGIN
+                                                                TESetup.GET;
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  NoSeriesMgt.TestManual(TESetup."Employee-Numbers");
+                                                                  "No. Serie" := '';
+                                                                END;
+                                                              END;
+
+                                                   AltSearchField=Search Name;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Name                ;Text50        ;OnValidate=BEGIN
+                                                                IF ("Search Name" = UPPERCASE(xRec.Name)) OR ("Search Name" = '') THEN
+                                                                  "Search Name" := Name;
+                                                              END;
+
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 3   ;   ;Search Name         ;Code50        ;CaptionML=[DEU=Suchbegriff;
+                                                              ENU=Search Name] }
+    { 4   ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
+                                                              ENU=Name 2] }
+    { 5   ;   ;Adress              ;Text50        ;CaptionML=[DEU=Adresse;
+                                                              ENU=Adress] }
+    { 6   ;   ;Adress 2            ;Text50        ;CaptionML=[DEU=Adresse 2;
+                                                              ENU=Adress 2] }
+    { 7   ;   ;City                ;Text50        ;OnValidate=BEGIN
+                                                                PostCode.ValidateCity(City,"Post Code",County,"Country Code",TRUE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Ort;
+                                                              ENU=City] }
+    { 8   ;   ;Post Code           ;Code20        ;TableRelation="Post Code";
+                                                   OnValidate=BEGIN
+                                                                PostCode.ValidatePostCode(City,"Post Code",County,"Country Code",TRUE);
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=PLZ Code;
+                                                              ENU=Post Code] }
+    { 9   ;   ;Phone No.           ;Text30        ;ExtendedDatatype=Phone No.;
+                                                   CaptionML=[DEU=Telefonnr.;
+                                                              ENU=Phone No.] }
+    { 10  ;   ;Fax No.             ;Text30        ;CaptionML=[DEU=Telefaxnr.;
+                                                              ENU=Fax No.] }
+    { 11  ;   ;Address Form        ;Text40        ;CaptionML=[DEU=Anrede;
+                                                              ENU=Address Form] }
+    { 12  ;   ;Address Form Letter ;Text50        ;CaptionML=[DEU=Briefanrede;
+                                                              ENU=Address Form Letter] }
+    { 13  ;   ;Title               ;Text30        ;CaptionML=[DEU=Titel;
+                                                              ENU=Title] }
+    { 14  ;   ;E-Mail              ;Text80        ;ExtendedDatatype=E-Mail;
+                                                   CaptionML=[DEU=E-Mail;
+                                                              ENU=E-Mail] }
+    { 15  ;   ;Home Page           ;Text80        ;ExtendedDatatype=URL;
+                                                   CaptionML=[DEU=Homepage;
+                                                              ENU=Home Page] }
+    { 16  ;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(1,"Shortcut Dimension 1 Code");
+                                                                MODIFY;
+                                                              END;
+
+                                                   CaptionML=[DEU=Shortcutdimensioncode 1;
+                                                              ENU=Shortcut Dimension 1 Code];
+                                                   CaptionClass='1,2,1' }
+    { 17  ;   ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(2,"Shortcut Dimension 2 Code");
+                                                                MODIFY;
+                                                              END;
+
+                                                   CaptionML=[DEU=Shortcutdimensioncode 2;
+                                                              ENU=Shortcut Dimension 2 Code];
+                                                   CaptionClass='1,2,2' }
+    { 18  ;   ;Job No.             ;Code20        ;TableRelation=IF (Job-Integration=CONST(Job)) Job
+                                                                 ELSE IF (Job-Integration=CONST(Customer)) Customer;
+                                                   CaptionML=[DEU=Projektnr./Debitor;
+                                                              ENU=Job No.] }
+    { 19  ;   ;Ressource No.       ;Code20        ;TableRelation=Resource;
+                                                   CaptionML=[DEU=Ressourcenr.;
+                                                              ENU=Ressource No.] }
+    { 20  ;   ;Employment Date     ;Date          ;CaptionML=[DEU=Eintrittsdatum;
+                                                              ENU=Employment Date] }
+    { 21  ;   ;Termination Date    ;Date          ;CaptionML=[DEU=Austrittsdatum;
+                                                              ENU=Termination Date] }
+    { 22  ;   ;Last Date Modified  ;Date          ;CaptionML=[DEU=Korrigiert am;
+                                                              ENU=Last Date Modified];
+                                                   Editable=No }
+    { 23  ;   ;Modified By         ;Code50        ;ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Korrigiert von;
+                                                              ENU=Modified By];
+                                                   Editable=No }
+    { 24  ;   ;Country Code        ;Code10        ;TableRelation="CRK Country";
+                                                   CaptionML=[DEU=LÑndercode;
+                                                              ENU=Country Code] }
+    { 30  ;   ;Customer No.        ;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Debitornr.;
+                                                              ENU=Customer No.] }
+    { 31  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Kreditornr.;
+                                                              ENU=Vendor No.] }
+    { 32  ;   ;Employee No. (Pay)  ;Code20        ;OnLookup=BEGIN
+                                                              TESetup.GET;
+                                                              IF TESetup."Payroll Version" = TESetup."Payroll Version"::Lessor THEN
+                                                                 PayManagement.LookupEmployee(Rec);
+                                                              IF TESetup."Payroll Version" = TESetup."Payroll Version"::Napa THEN
+                                                                 PayManagementNapa.LookupEmployee(Rec);
+                                                            END;
+
+                                                   CaptionML=[DEU=Mitarbeiternr.(Lohn);
+                                                              ENU=Employee No. (Pay)] }
+    { 33  ;   ;Expenses Group      ;Code20        ;TableRelation="CRK Expenses Group";
+                                                   CaptionML=[DEU=Spesengruppe;
+                                                              ENU=Expenses Group] }
+    { 34  ;   ;Clearing Account    ;Code20        ;TableRelation=IF (Clearing Account Type=FILTER(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Clearing Account Type=FILTER(Customer)) Customer
+                                                                 ELSE IF (Clearing Account Type=FILTER(Vendor)) Vendor;
+                                                   CaptionML=[DEU=Verrechnungskonto;
+                                                              ENU=Clearing Account] }
+    { 35  ;   ;Branch No.          ;Code20        ;CaptionML=[DEU=Niederlassungs-Nr.;
+                                                              ENU=Branch No.] }
+    { 36  ;   ;Blocked             ;Boolean       ;CaptionML=[DEU=Gesperrt;
+                                                              ENU=Blocked] }
+    { 37  ;   ;Travel-Type         ;Code20        ;TableRelation="CRK Travel Type";
+                                                   CaptionML=[DEU=Reiseart;
+                                                              ENU=Travel-Type] }
+    { 38  ;   ;Group               ;Code20        ;TableRelation="CRK Account Group";
+                                                   OnValidate=BEGIN
+                                                                IF Group <> '' THEN
+                                                                  IF TEAccountGroup.GET(Group) THEN BEGIN
+                                                                    TEAccountGroupMember."TE-Employee" := "No.";
+                                                                    TEAccountGroupMember.Code := Group;
+                                                                    IF TEAccountGroupMember.INSERT(TRUE) THEN;
+                                                                  END ELSE BEGIN
+                                                                    TEAccountGroup.Code := Group;
+                                                                    TEAccountGroup.INSERT(TRUE);
+                                                                    TEAccountGroupMember.Code := Group;
+                                                                    TEAccountGroupMember."TE-Employee" := "No.";
+                                                                    IF TEAccountGroupMember.INSERT(TRUE) THEN;
+                                                                  END;
+                                                                  IF TEPermissionGroup.GET(Group) THEN BEGIN
+                                                                    TEPermissionGroupMember."TE-Employee" := "No.";
+                                                                    TEPermissionGroupMember.Code := Group;
+                                                                    IF TEPermissionGroupMember.INSERT(TRUE) THEN;
+                                                                  END ELSE BEGIN
+                                                                    TEPermissionGroup.Code := Group;
+                                                                    TEPermissionGroup.INSERT(TRUE);
+                                                                    TEPermissionGroupMember."TE-Employee" := "No.";
+                                                                    TEPermissionGroupMember.Code := Group;
+                                                                    IF TEPermissionGroupMember.INSERT(TRUE) THEN;
+                                                                  END;
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Gruppe;
+                                                              ENU=Group] }
+    { 39  ;   ;Starting Point Travel;Text50       ;CaptionML=[DEU=Startort;
+                                                              ENU=Starting Point Travel] }
+    { 40  ;   ;Currency Code       ;Code10        ;TableRelation=Currency.Code;
+                                                   CaptionML=[DEU=WÑhrungscode;
+                                                              ENU=Currency Code] }
+    { 43  ;   ;Vouch Type Boarding ;Code20        ;TableRelation="CRK Voucher Type";
+                                                   CaptionML=[DEU=Belegart öbernachtung;
+                                                              ENU=Vouch Type Boarding] }
+    { 44  ;   ;Vouch Type Lodging  ;Code20        ;TableRelation="CRK Voucher Type";
+                                                   CaptionML=[DEU=Belegart Verpflegung;
+                                                              ENU=Vouch Type Lodging] }
+    { 45  ;   ;Vouch Type Travelling Expenses;Code20;
+                                                   TableRelation="CRK Voucher Type";
+                                                   CaptionML=[DEU=Belegart Fahrtkosten;
+                                                              ENU=Vouch Type Travelling Expenses] }
+    { 46  ;   ;Mobile Phone No.    ;Text30        ;ExtendedDatatype=Phone No.;
+                                                   CaptionML=[DEU=Mobiltelefonnr.;
+                                                              ENU=Mobile Phone No.] }
+    { 47  ;   ;Extension           ;Text30        ;CaptionML=[DEU=Durchwahl;
+                                                              ENU=Extension] }
+    { 48  ;   ;Pager               ;Text30        ;CaptionML=[DEU=Pager;
+                                                              ENU=Pager] }
+    { 49  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("CRK Comment Line" WHERE (Table ID=CONST(5050250),
+                                                                                               Account No.=FIELD(No.),
+                                                                                               Part Account No.=CONST(0),
+                                                                                               Part Account Line No.=CONST(0)));
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment];
+                                                   Editable=No }
+    { 50  ;   ;Company E-Mail      ;Text80        ;ExtendedDatatype=E-Mail;
+                                                   CaptionML=[DEU=Firma E-Mail;
+                                                              ENU=Company E-Mail] }
+    { 52  ;   ;No. Serie           ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Serie];
+                                                   Editable=No }
+    { 57  ;   ;Vouch Type Boarding Dep.;Code20    ;TableRelation="CRK Voucher Type";
+                                                   CaptionML=[DEU=Belegart öbernacht. DHF;
+                                                              ENU=Vouch Type Boarding Dep.] }
+    { 58  ;   ;Vouch Type Lodging Dep.;Code20     ;TableRelation="CRK Voucher Type";
+                                                   CaptionML=[DEU=Belegart Verpfleg. DHF;
+                                                              ENU=Vouch Type Lodging Dep.] }
+    { 59  ;   ;Vouch Type Trav. Dep.;Code20       ;TableRelation="CRK Voucher Type";
+                                                   CaptionML=[DEU=Belegart Fahrtk. DHF;
+                                                              ENU=Vouch Type Trav. Dep.] }
+    { 61  ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 62  ;   ;Vouch Type Filter   ;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation="CRK Voucher Type";
+                                                   CaptionML=[DEU=Belegartfilter;
+                                                              ENU=Vouch Type Filter] }
+    { 63  ;   ;Dimension Code 1 Filter;Code10     ;FieldClass=FlowFilter;
+                                                   TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Dimensionscode 1 Filter;
+                                                              ENU=Dimension Code 1 Filter];
+                                                   CaptionClass='1,3,1' }
+    { 64  ;   ;Dimension Code 2 Filter;Code10     ;FieldClass=FlowFilter;
+                                                   TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Dimensionscode 2 Filter;
+                                                              ENU=Dimension Code 2 Filter];
+                                                   CaptionClass='1,3,2' }
+    { 65  ;   ;Starting Day        ;Code10        ;InitValue=1;
+                                                   OnValidate=VAR
+                                                                Testnumber@1000 : Integer;
+                                                              BEGIN
+                                                                //RK3.11.01 Starting Day darf Blank sein
+                                                                IF (EVALUATE(Testnumber,"Starting Day") = FALSE) AND  ("Starting Day" <> '') THEN
+                                                                  ERROR (Text002);
+                                                              END;
+
+                                                   CaptionML=[DEU=Starttag;
+                                                              ENU=Starting Day] }
+    { 66  ;   ;Period              ;DateFormula   ;InitValue=-1M;
+                                                   CaptionML=[DEU=Periode;
+                                                              ENU=Period] }
+    { 67  ;   ;Category Filter     ;Option        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Kategorienfilter;
+                                                              ENU=Category Filter];
+                                                   OptionCaptionML=[DEU=" ,Fahrtkosten,Verpflegung,öbernachtung,Bewirtung,Sonstiges,Vorschuss,Dienstwagen";
+                                                                    ENU=" ,Driving Expenses,Boarding,Lodging,Entertainment,Miscellaneous,Payment in advance,Staff Car"];
+                                                   OptionString=[ ,Driving Expenses,Boarding,Lodging,Entertainment,Miscellaneous,Payment in advance,Staff Car] }
+    { 68  ;   ;State Filter        ;Option        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Statusfilter;
+                                                              ENU=State Filter];
+                                                   OptionCaptionML=[DEU=In Erfassung,Erfassung fertig,GeprÅft,Gebucht,Storniert;
+                                                                    ENU=Entry,Finish Entry,Proofed,Posted,Reversed];
+                                                   OptionString=Entry,Finish Entry,Proofed,Posted,Reversed }
+    { 69  ;   ;Staff Car Filter    ;Code20        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Dienstwagenfilter;
+                                                              ENU=Staff Car Filter] }
+    { 70  ;   ;Total Amount        ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("CRK Ledger Entry"."Amount (LCY)" WHERE (Employee No.=FIELD(No.),
+                                                                                                            Post Date=FIELD(Date Filter),
+                                                                                                            TE-Voucher Type=FIELD(Vouch Type Filter),
+                                                                                                            Shortcut Dimension 1 Code=FIELD(Dimension Code 1 Filter),
+                                                                                                            Shortcut Dimension 2 Code=FIELD(Dimension Code 2 Filter),
+                                                                                                            Voucher Category=FIELD(Category Filter)));
+                                                   CaptionML=[DEU=Gesamtbetrag;
+                                                              ENU=Total Amount];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 71  ;   ;Rewarded Amount     ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("CRK Ledger Entry"."Amount Payment (LCY)" WHERE (Employee No.=FIELD(No.),
+                                                                                                                    Post Date=FIELD(Date Filter),
+                                                                                                                    TE-Voucher Type=FIELD(Vouch Type Filter),
+                                                                                                                    Shortcut Dimension 1 Code=FIELD(Dimension Code 1 Filter),
+                                                                                                                    Shortcut Dimension 2 Code=FIELD(Dimension Code 2 Filter)));
+                                                   CaptionML=[DEU=VergÅteter Betrag;
+                                                              ENU=Rewarded Amount];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 72  ;   ;Charged Amount      ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("CRK Ledger Entry"."Charged Amount Job (LCY)" WHERE (Employee No.=FIELD(No.),
+                                                                                                                        Post Date=FIELD(Date Filter),
+                                                                                                                        TE-Voucher Type=FIELD(Vouch Type Filter),
+                                                                                                                        Shortcut Dimension 1 Code=FIELD(Dimension Code 1 Filter),
+                                                                                                                        Shortcut Dimension 2 Code=FIELD(Dimension Code 2 Filter)));
+                                                   CaptionML=[DEU=Weiterverr.Betrag;
+                                                              ENU=Charged Amount];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 73  ;   ;Total Kilometer     ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("CRK Ledger Entry".Kilometer WHERE (Employee No.=FIELD(No.),
+                                                                                                       Post Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Kilometer Total;
+                                                              ENU=Total Kilometer];
+                                                   Editable=No }
+    { 74  ;   ;Staff Car Kilometer Total;Decimal  ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("CRK Ledger Entry"."Staff Car Kilometer" WHERE (Employee No.=FIELD(No.),
+                                                                                                                   Post Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Kilometer Dienstwagen Total;
+                                                              ENU=Staff Car Kilometer Total];
+                                                   Editable=No }
+    { 75  ;   ;Tax Flat Total      ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("CRK Ledger Entry"."Tax Flat" WHERE (Employee No.=FIELD(No.),
+                                                                                                        Post Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Steuer Pauschal Total;
+                                                              ENU=Tax Flat Total];
+                                                   Editable=No }
+    { 76  ;   ;Tax Regular Total   ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("CRK Ledger Entry"."Tax Regular" WHERE (Employee No.=FIELD(No.),
+                                                                                                           Post Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Steuer Normal Total;
+                                                              ENU=Tax Regular Total];
+                                                   Editable=No }
+    { 77  ;   ;Taxfree Not Exhausted;Decimal      ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("CRK Ledger Entry"."Taxfree Not Exhausted" WHERE (Employee No.=FIELD(No.),
+                                                                                                                     Post Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Steuerfrei Nicht Ausgeschîpft;
+                                                              ENU=Taxfree Not Exhausted];
+                                                   Editable=No }
+    { 78  ;   ;Total Amount Unposted;Decimal      ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("CRK Part Account Line"."Total Amount (LCY)" WHERE (Employee No.=FIELD(No.),
+                                                                                                                       Vouch-Type Category=FIELD(Category Filter),
+                                                                                                                       Account State=FIELD(State Filter),
+                                                                                                                       Voucher Type=FIELD(Vouch Type Filter),
+                                                                                                                       Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Gesamtbetrag unberechnet;
+                                                              ENU=Total Amount Unposted];
+                                                   Editable=No }
+    { 79  ;   ;Paying Amount Unposted;Decimal     ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("CRK Part Account Line"."Total Charged Job Amount (LCY)" WHERE (Employee No.=FIELD(No.),
+                                                                                                                                   Vouch-Type Category=FIELD(Category Filter),
+                                                                                                                                   Account State=FIELD(State Filter)));
+                                                   CaptionML=[DEU=VergÅtung unberechnet;
+                                                              ENU=Paying Amount Unposted];
+                                                   Editable=No }
+    { 80  ;   ;Selling Amount Unposted;Decimal    ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("CRK Part Account Line"."Total Amount (LCY)" WHERE (Employee No.=FIELD(No.),
+                                                                                                                       Vouch-Type Category=FIELD(Category Filter),
+                                                                                                                       Account State=FIELD(State Filter)));
+                                                   CaptionML=[DEU=Verrechnung unberechnet;
+                                                              ENU=Selling Amount Unposted];
+                                                   Editable=No }
+    { 81  ;   ;Kilometer Unposted  ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("CRK Part Account Line".Quantity WHERE (Employee No.=FIELD(No.),
+                                                                                                           Account State=FIELD(State Filter),
+                                                                                                           Staff Car=FIELD(Staff Car Filter),
+                                                                                                           Voucher Type Distance=CONST(Yes)));
+                                                   CaptionML=[DEU=Kilometer unberechnet;
+                                                              ENU=Kilometer Unposted];
+                                                   Editable=No }
+    { 82  ;   ;Flat Tax Unposted   ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("CRK Account"."Tax Flat" WHERE (Employee-No.=FIELD(No.),
+                                                                                                   Account State=FIELD(State Filter)));
+                                                   CaptionML=[DEU=Pauschalsteuer Unberechnet;
+                                                              ENU=Flat Tax Unposted];
+                                                   Editable=No }
+    { 83  ;   ;Regular Tax Unposted;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("CRK Account"."Tax Regular" WHERE (Employee-No.=FIELD(No.),
+                                                                                                      Account State=FIELD(State Filter)));
+                                                   CaptionML=[DEU=Normalsteuer Unberechnet;
+                                                              ENU=Regular Tax Unposted];
+                                                   Editable=No }
+    { 84  ;   ;TaxFree Not Exhausted Unposted;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("CRK Account"."Taxfree Not Exhausted" WHERE (Employee-No.=FIELD(No.),
+                                                                                                                Account State=FIELD(State Filter)));
+                                                   CaptionML=[DEU=Nicht Ausgeschîpft Unberechnet;
+                                                              ENU=TaxFree Not Exhausted Unposted];
+                                                   Editable=No }
+    { 85  ;   ;Post Type           ;Option        ;CaptionML=[DEU=Buchungsart;
+                                                              ENU=Post Type];
+                                                   OptionCaptionML=[DEU=" ,Kreditorisch,Barauszahlung,Lohn,Kreditorisch Rechnung,Mitarbeiter";
+                                                                    ENU=" ,Vendor,Cash,Pay,Incoming Invoice,Employee"];
+                                                   OptionString=[ ,Vendor,Cash,Pay,Incoming Invoice,Employee] }
+    { 91  ;   ;Employee Filter     ;Code20        ;FieldClass=FlowFilter;
+                                                   TableRelation="CRK Employee";
+                                                   CaptionML=[DEU=Mitarb.Berechtigungsfilter;
+                                                              ENU=Employee Filter] }
+    { 92  ;   ;Account Group Filter;Code20        ;FieldClass=FlowFilter;
+                                                   TableRelation="CRK Account Group";
+                                                   CaptionML=[DEU=Abr.Gr. Berechtigungsfilter;
+                                                              ENU=Account Group Filter] }
+    { 93  ;   ;Permission Filter   ;Code20        ;FieldClass=FlowFilter;
+                                                   TableRelation="CRK Permission Group";
+                                                   CaptionML=[DEU=Gen.Gr.Berechtigungsfilter;
+                                                              ENU=Permission Filter] }
+    { 94  ;   ;Total Amount Document Date;Decimal ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("CRK Posted Part Account Line"."Total Amount (LCY)" WHERE (Date=FIELD(Date Filter),
+                                                                                                                              Voucher Type=FIELD(Vouch Type Filter),
+                                                                                                                              Employee No.=FIELD(No.),
+                                                                                                                              Vouch-Type Category=FIELD(Category Filter)));
+                                                   CaptionML=[DEU=Summe pro Belegadatum;
+                                                              ENU=Total Amount Document Date] }
+    { 95  ;   ;Duration Calculation;Option        ;InitValue=Addition;
+                                                   CaptionML=[DEU=Tagesdauerberechnung;
+                                                              ENU=Duration Calculation];
+                                                   OptionCaptionML=[DEU=Einzelreise,Anschlussreise,Tagesaddition,Aufteilung,ôsterreich;
+                                                                    ENU=Single,Connection,Addition,Partition,Austria];
+                                                   OptionString=Single,Connection,Addition,Partition,Austria }
+    { 101 ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnValidate=BEGIN
+                                                                IF "User ID" <> '' THEN BEGIN
+                                                                  TEEmployeeCheck.SETCURRENTKEY(TEEmployeeCheck."User ID");
+                                                                  TEEmployeeCheck.SETRANGE("User ID","User ID");
+                                                                  IF TEEmployeeCheck.FIND('-') THEN BEGIN
+                                                                    "User ID" := '';
+                                                                    MESSAGE(Text008,TEEmployeeCheck."User ID",TEEmployeeCheck."No.");
+                                                                  END;
+                                                                END;
+                                                                LoginMgt.ValidateUserID("User ID");
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              LoginMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer ID;
+                                                              ENU=User ID];
+                                                   Description=ValidateTableRelation = Nein wg. windows Anmeldung }
+    { 102 ;   ;Account Group       ;Code20        ;TableRelation="CRK Account Group";
+                                                   OnValidate=BEGIN
+                                                                IF (TEAccountGroup.GET("Account Group")) OR ("Account Group" = '')  THEN
+                                                                  EXIT;
+                                                                TEAccountGroup.SETFILTER(Code,'%1..',"Account Group");
+                                                                IF TEAccountGroup.FIND('-') THEN
+                                                                  IF COPYSTR(TEAccountGroup.Code,1,STRLEN("Account Group")) = "Account Group" THEN BEGIN
+                                                                    "Account Group" := TEAccountGroup.Code;
+                                                                    EXIT;
+                                                                  END;
+                                                                MESSAGE(Text009,"Account Group");
+                                                                "Account Group" := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Abrechnungsgruppe;
+                                                              ENU=Account Group];
+                                                   Description=ValidateTableRelation= Nein wegen Holen entsprechendes Teilfeld }
+    { 103 ;   ;Administrator       ;Boolean       ;CaptionML=[DEU=Administrator;
+                                                              ENU=Administrator] }
+    { 104 ;   ;Permission Group    ;Code20        ;TableRelation="CRK Permission Group";
+                                                   OnValidate=BEGIN
+                                                                IF TEPermissionGroup.GET("Permission Group") OR ("Permission Group" = '') THEN
+                                                                  EXIT;
+                                                                TEPermissionGroup.SETFILTER(Code,'%1..',"Permission Group");
+                                                                IF TEPermissionGroup.FIND('-') THEN
+                                                                  IF COPYSTR(TEPermissionGroup.Code,1,STRLEN("Permission Group")) = "Permission Group" THEN BEGIN
+                                                                    "Permission Group" := TEPermissionGroup.Code;
+                                                                    EXIT;
+                                                                  END;
+                                                                MESSAGE(Text010,"Permission Group");
+                                                                "Permission Group" := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Genehmigungsgruppe;
+                                                              ENU=Permission Group] }
+    { 105 ;   ;Employee Authorization;Boolean     ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("CRK Employee" WHERE (No.=FIELD(No.),
+                                                                                           Account Group=FIELD(Account Group Filter)));
+                                                   CaptionML=[DEU=Mitarbeiterberechtigung;
+                                                              ENU=Employee Authorization];
+                                                   Description=FlowField;
+                                                   Editable=No }
+    { 106 ;   ;Group Authorization ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("CRK Account Group Member" WHERE (Code=FIELD(Account Group Filter),
+                                                                                                       TE-Employee=FIELD(No.)));
+                                                   CaptionML=[DEU=Gruppenberechtigung;
+                                                              ENU=Group Authorization];
+                                                   Description=FlowField;
+                                                   Editable=No }
+    { 107 ;   ;Employee Perm. Authorization;Boolean;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Exist("CRK Permission Group Member" WHERE (Code=FIELD(Permission Filter),
+                                                                                                          TE-Employee=FIELD(No.)));
+                                                   CaptionML=[DEU=Genehmigungsberechtigung;
+                                                              ENU=Employee Perm. Authorization];
+                                                   Description=FlowField;
+                                                   Editable=No }
+    { 108 ;   ;Permission by E-Mail;Boolean       ;CaptionML=[DEU=Genehmigung per Email;
+                                                              ENU=Permission by E-Mail] }
+    { 109 ;   ;Staff Car           ;Code20        ;TableRelation="CRK Voucher Type".No. WHERE (Category=CONST(Staff Car));
+                                                   OnValidate=VAR
+                                                                TEVouchType@1000 : Record 5050251;
+                                                              BEGIN
+                                                                IF "Staff Car" <> '' THEN
+                                                                  IF TEVouchType.GET("Staff Car") THEN BEGIN
+                                                                    IF TEVouchType.Category <> TEVouchType.Category::"Staff Car" THEN
+                                                                      ERROR (Text011);
+                                                                  END ELSE
+                                                                    ERROR (Text011);
+                                                              END;
+
+                                                   CaptionML=[DEU=Dienstwagen;
+                                                              ENU=Staff Car] }
+    { 110 ;   ;Staff Car Type      ;Text30        ;CaptionML=[DEU=Fahrzeug Typ;
+                                                              ENU=Staff Car Type] }
+    { 111 ;   ;Acknowledgment Date ;Date          ;CaptionML=[DEU=Anerkennungsdatum;
+                                                              ENU=Acknowledgment Date] }
+    { 112 ;   ;Training Group      ;Code20        ;CaptionML=[DEU=Fortbildungsgruppe;
+                                                              ENU=Training Group] }
+    { 113 ;   ;Authorization Exemption;Date       ;CaptionML=[DEU=Genehmigungsbefreiung Datum;
+                                                              ENU=Authorization Exemption] }
+    { 114 ;   ;Registration Number ;Text30        ;CaptionML=[DEU=KFZ-Kennzeichen;
+                                                              ENU=Registration Number] }
+    { 115 ;   ;Duration            ;Decimal       ;CaptionML=[DEU=Reisedauer;
+                                                              ENU=Duration] }
+    { 116 ;   ;Start Work          ;Time          ;CaptionML=[DEU=Arbeitszeit Beginn;
+                                                              ENU=Start Work] }
+    { 117 ;   ;End Work            ;Time          ;CaptionML=[DEU=Arbeitszeit Ende;
+                                                              ENU=End Work] }
+    { 118 ;   ;Discount Card 1     ;Option        ;CaptionML=[DEU=Bahncard 1;
+                                                              ENU=Discount Card 1];
+                                                   OptionCaptionML=[DEU=" ,25% 2.Klasse,50% 2.Klasse,25% 1.Klasse,50% 1.Klasse,Sonstige,100% 2.Klasse,100% 1.Klasse";
+                                                                    ENU="  ,25% 2.Class,50% 2.Class,25 % First Class,50 % First Class,Else,100% 2.Class,100% First Class"];
+                                                   OptionString=[  ,25% 2.Class,50% 2.Class,25 % First Class,50 % First Class,Else,100% 2.Class,100% First Class] }
+    { 119 ;   ;Discount Card 2     ;Option        ;CaptionML=[DEU=Bahncard 2;
+                                                              ENU=Discount Card 2];
+                                                   OptionCaptionML=[DEU=" ,25% 2.Klasse,50% 2.Klasse,25% 1.Klasse,50% 1.Klasse,Sonstige,100% 2.Klasse,100% 1.Klasse";
+                                                                    ENU="  ,25% 2.Class,50% 2.Class,25 % First Class,50 % First Class,Else,100% 2.Class,100% First Class"];
+                                                   OptionString=No Card,25% 2.Class,50% 2.Class,25 % First Class,50 % First Class,Else,100% 2.Class,100% First Class }
+    { 120 ;   ;Discount 1 Start    ;Date          ;CaptionML=[DEU=Bahncard 1 Startdatum;
+                                                              ENU=Discount 1 Start] }
+    { 121 ;   ;Discount 2 Start    ;Date          ;CaptionML=[DEU=Bahncard 2 Startdatum;
+                                                              ENU=Discount 2 Start] }
+    { 122 ;   ;Discount 1 End      ;Date          ;CaptionML=[DEU=Bahncard 1 Ablaufdatum;
+                                                              ENU=Discount 1 End] }
+    { 123 ;   ;Discount 2 End      ;Date          ;CaptionML=[DEU=Bahncard 2 Ablaufdatum;
+                                                              ENU=Discount 2 End] }
+    { 124 ;   ;Discount 1 Vouchtype 1;Code20      ;TableRelation="CRK Voucher Type" WHERE (Category=FILTER(Driving Expenses));
+                                                   CaptionML=[DEU=Belegart 1 fÅr Bahncard 1;
+                                                              ENU=Discount 1 Vouchtype 1] }
+    { 125 ;   ;Discount 2 Vouchtype 1;Code20      ;TableRelation="CRK Voucher Type" WHERE (Category=FILTER(Driving Expenses));
+                                                   CaptionML=[DEU=Belegart 1 fÅr Bahncard 2;
+                                                              ENU=Discount 2 Vouchtype 1] }
+    { 126 ;   ;Discount Card 1 Price;Decimal      ;CaptionML=[DEU=Bahncard 1 Preis;
+                                                              ENU=Discount Card 1 Price] }
+    { 127 ;   ;Discount Card 2 Price;Decimal      ;CaptionML=[DEU=Bahncard 2 Preis;
+                                                              ENU=Discount Card 2 Price] }
+    { 128 ;   ;Discount Card 1 Discount;Decimal   ;CaptionML=[DEU=Bahncard 1 Rabatt;
+                                                              ENU=Discount Card 1 Discount] }
+    { 129 ;   ;Discount Card 2 Discount;Decimal   ;CaptionML=[DEU=Bahncard 2 Rabatt;
+                                                              ENU=Discount Card 2 Discount] }
+    { 130 ;   ;Discount 1 Vouchtype 2;Code20      ;TableRelation="CRK Voucher Type" WHERE (Category=FILTER(Driving Expenses));
+                                                   CaptionML=[DEU=Belegart 2 fÅr Bahncard 1;
+                                                              ENU=Discount 1 Vouchtype 2] }
+    { 131 ;   ;Discount 2 Vouchtype 2;Code20      ;TableRelation="CRK Voucher Type" WHERE (Category=FILTER(Driving Expenses));
+                                                   CaptionML=[DEU=Belegart 2 fÅr Bahncard 2;
+                                                              ENU=Discount 2 Vouchtype 2] }
+    { 132 ;   ;Discount 1 Vouchtype 3;Code20      ;TableRelation="CRK Voucher Type" WHERE (Category=FILTER(Driving Expenses));
+                                                   CaptionML=[DEU=Belegart 3 fÅr Bahncard 1;
+                                                              ENU=Discount 3 Vouchtype 3] }
+    { 133 ;   ;Discount 2 Vouchtype 3;Code20      ;TableRelation="CRK Voucher Type" WHERE (Category=FILTER(Driving Expenses));
+                                                   CaptionML=[DEU=Belegart 3 fÅr Bahncard 2;
+                                                              ENU=Discount 2 Vouchtype 3] }
+    { 134 ;   ;Credit Card 1 Description;Text30   ;CaptionML=[DEU=Kreditkarte 1 Bezeichnung;
+                                                              ENU=Credit Card 1 Description] }
+    { 135 ;   ;Credit Card 1 Offset Account;Code20;TableRelation=IF (Credit Card 1 Account Type=FILTER(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Credit Card 1 Account Type=FILTER(Customer)) Customer
+                                                                 ELSE IF (Credit Card 1 Account Type=FILTER(Vendor)) Vendor;
+                                                   CaptionML=[DEU=Kreditkarte 1 Gegenkonto;
+                                                              ENU=Credit Card 1 Offset Account] }
+    { 136 ;   ;Credit Card 2 Description;Text30   ;CaptionML=[DEU=Kreditkarte 2 Bezeichnung;
+                                                              ENU=Credit Card 2 Description] }
+    { 137 ;   ;Credit Card 2 Offset Account;Code20;TableRelation=IF (Credit Card 2 Account Type=FILTER(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Credit Card 2 Account Type=FILTER(Customer)) Customer
+                                                                 ELSE IF (Credit Card 2 Account Type=FILTER(Vendor)) Vendor;
+                                                   CaptionML=[DEU=Kreditkarte 2 Gegenkonto;
+                                                              ENU=Credit Card 2 Offset Account] }
+    { 138 ;   ;Base Calendar       ;Code10        ;TableRelation="Base Calendar";
+                                                   CaptionML=[DEU=Basiskalender;
+                                                              ENU=Base Calendar] }
+    { 139 ;   ;Date of Birth       ;Date          ;CaptionML=[DEU=Geburtsdatum;
+                                                              ENU=Date of Birth] }
+    { 140 ;   ;Database/Window     ;Option        ;CaptionML=[DEU=Datenbank/Window;
+                                                              ENU=Database/Window];
+                                                   OptionCaptionML=[DEU=Datenbank,Window;
+                                                                    ENU=Database,Window];
+                                                   OptionString=Database,Window }
+    { 141 ;   ;Credit Card 1 Account Type;Option  ;OnValidate=BEGIN
+                                                                IF "Credit Card 1 Account Type" <> xRec."Credit Card 1 Account Type" THEN
+                                                                  "Credit Card 1 Offset Account" := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Kreditkarte 1 Kontotyp;
+                                                              ENU=Credit Card 1 Account Type];
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bank;
+                                                                    ENU=G/L Account,Customer,Vendor,Bank];
+                                                   OptionString=G/L Account,Customer,Vendor,Bank }
+    { 142 ;   ;Credit Card 2 Account Type;Option  ;OnValidate=BEGIN
+                                                                IF "Credit Card 2 Account Type" <> xRec."Credit Card 2 Account Type" THEN
+                                                                  "Credit Card 2 Offset Account" := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Kreditkarte 2 Kontotyp;
+                                                              ENU=Credit Card 2 Account Type];
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bank;
+                                                                    ENU=G/L Account,Customer,Vendor,Bank];
+                                                   OptionString=G/L Account,Customer,Vendor,Bank }
+    { 143 ;   ;Clearing Account Type;Option       ;OnValidate=BEGIN
+                                                                IF "Clearing Account Type" <> xRec."Clearing Account Type" THEN
+                                                                  "Clearing Account" := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Verrechnungskonto Typ;
+                                                              ENU=Clearing Account Type];
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bank;
+                                                                    ENU=G/L Account,Customer,Vendor,Bank];
+                                                   OptionString=G/L Account,Customer,Vendor,Bank }
+    { 144 ;   ;Payment in Advance  ;Decimal       ;CaptionML=[DEU=Dauervorschuss;
+                                                              ENU=Payment in Advance] }
+    { 145 ;   ;Payroll Version     ;Option        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Setup"."Payroll Version");
+                                                   CaptionML=[DEU=Lohn Version;
+                                                              ENU=Payroll Version];
+                                                   OptionCaptionML=[DEU=Lessor,Napa,Sonstige,Keine;
+                                                                    ENU=Lessor,Napa,Others,None];
+                                                   OptionString=Lessor,Napa,Others,None;
+                                                   Editable=No }
+    { 146 ;   ;Payroll Company     ;Text30        ;TableRelation=Company;
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Lohn Mandant;
+                                                              ENU=Payroll Company] }
+    { 147 ;   ;G/L Company         ;Text30        ;TableRelation=Company;
+                                                   CaptionML=[DEU=Fibu Mandant;
+                                                              ENU=G/L Company] }
+    { 148 ;   ;Subunit             ;Code20        ;CaptionML=[DEU=Abrechnungskreis;
+                                                              ENU=Subunit] }
+    { 149 ;   ;Subunit Filter      ;Text150       ;OnValidate=BEGIN
+                                                                SETRANGE(Subunit,"Subunit Filter");
+                                                                SETRANGE(Subunit,'');
+                                                              END;
+
+                                                   CaptionML=[DEU=Abrechnungskreisfilter;
+                                                              ENU=Subunit Filter] }
+    { 150 ;   ;Job-Integration     ;Option        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CRK Setup"."Job Integration");
+                                                   CaptionML=[DEU=Projekt-Integration;
+                                                              ENU=Job Integration];
+                                                   OptionCaptionML=[DEU=Projekt,Debitor,Arbeitsauftrag;
+                                                                    ENU=Job,Customer,Work Order];
+                                                   OptionString=Job,Customer,Work Order;
+                                                   Editable=No }
+    { 151 ;   ;Air Plus Employee No.;Code25       ;CaptionML=[DEU=Airplus- Mitarbeiter-Nr.;
+                                                              ENU=Air Plus Employee No.] }
+    { 152 ;   ;AirPlus Credit Card Number;Text20  ;CaptionML=[DEU=Airplus Kreditkarten-Nr.;
+                                                              ENU=AirPlus Credit Card Number] }
+    { 153 ;   ;Phase Code          ;Code30        ;TableRelation=Phase;
+                                                   CaptionML=[DEU=HauptaktivitÑt;
+                                                              ENU=Phase Code];
+                                                   Description=PSA: TableRelation Added }
+    { 154 ;   ;Task Code           ;Code10        ;TableRelation=Phase;
+                                                   CaptionML=[DEU=UnteraktivitÑt;
+                                                              ENU=Task Code];
+                                                   Description=PSA: TableRelation Added }
+    { 155 ;   ;Step Code           ;Code10        ;TableRelation=Step.Code WHERE (Job No.=FIELD(Job No.));
+                                                   CaptionML=[DEU=TeilaktivitÑt;
+                                                              ENU=Step Code];
+                                                   Description=PSA: TableRelation Added }
+    { 156 ;   ;Job Task            ;Code20        ;TableRelation="Job Task"."Job Task No." WHERE (Job No.=FIELD(Job No.));
+                                                   CaptionML=[DEU=Projekt Aufgabe;
+                                                              ENU=Job Task] }
+    { 157 ;   ;Voucher Type Priority;Integer      ;CaptionML=[DEU=PrioritÑt Belegarten;
+                                                              ENU=Voucher Type Priority] }
+    { 158 ;   ;Employer Category   ;Decimal       ;CaptionML=[DEU=Entfernung Arbeitsplatz;
+                                                              ENU=Employer Category] }
+    { 159 ;   ;Gender              ;Option        ;CaptionML=[DEU=Geschlecht;
+                                                              ENU=Gender];
+                                                   OptionCaptionML=[DEU=MÑnnlich,Weiblich;
+                                                                    ENU=Male,Female];
+                                                   OptionString=MÑnnlich,Weiblich }
+    { 160 ;   ;Orga-Einheit        ;Code20        ;CaptionML=[DEU=Orga-Einheit;
+                                                              ENU=Orga-Unit] }
+    { 161 ;   ;Client Type         ;Option        ;CaptionML=[DEU=Client Type;
+                                                              ENU=Client Type];
+                                                   OptionCaptionML=[DEU=Windows,Web,SOAP,OData,Nas,Background,Management,Tablett,Phone,Desktop;
+                                                                    ENU=Windows,Web,SOAP,OData,Nas,Background,Management,Tablett,Phone,Desktop];
+                                                   OptionString=Windows,Web,SOAP,OData,Nas,Background,Management,Tablett,Phone,Desktop }
+    { 162 ;   ;Entfernung Arbeitsplatz;Decimal     }
+    { 163 ;   ;Travel-Type Priority;Integer       ;CaptionML=[DEU=Reiseart PrioritÑt;
+                                                              ENU=Travel-Type Priority] }
+    { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Editable=No }
+    { 1000;   ;Page Entry Account Lines;Integer   ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Page));
+                                                   CaptionML=[DEU=Page Erf. AbrechnungsÅbersicht;
+                                                              ENU=Page Entry Account Lines] }
+    { 1010;   ;Name Entry Account Lines;Text100   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object ID=FIELD(Page Entry Account Lines),
+                                                                                                                Object Type=CONST(Page)));
+                                                   CaptionML=[DEU=Name Erf. AbrechnungsÅbersicht;
+                                                              ENU=Name Entry Account Lines];
+                                                   Editable=No }
+    { 3000;   ;ISV Job No.         ;Code20        ;CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   Description=fÅr Anbindung von Branchen-Projektlîsungen }
+    { 3010;   ;ISV Job Task        ;Code20        ;CaptionML=[DEU=Projekt Aufgabe;
+                                                              ENU=Job Task];
+                                                   Description=fÅr Anbindung von Branchen-Projektlîsungen }
+    { 3020;   ;ISV Job Task Line No.;Integer      ;CaptionML=[DEU=Projekt Aufgabe Zeilennr.;
+                                                              ENU=Job Task Line No.];
+                                                   Description=fÅr Anbindung von Branchen-Projektlîsungen }
+    { 5025850;;Work Package Code   ;Code20        ;TableRelation="Work Package";
+                                                   CaptionML=[DEU=Arbeitspaketcode;
+                                                              ENU=Work Package Code];
+                                                   Description=PSA }
+    { 5025851;;Location Code       ;Code20        ;TableRelation="Travel Cost Location";
+                                                   CaptionML=[DEU=Niederlassungscode;
+                                                              ENU=Location Code];
+                                                   Description=PSA }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;Search Name                              }
+    {    ;User ID                                  }
+    {    ;Account Group,No.                        }
+    {    ;Account Group,Search Name                }
+    {    ;Vendor No.                               }
+    {    ;Name                                     }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;No.,Name                                 }
+  }
+  CODE
+  {
+    VAR
+      Text000@1011 : TextConst 'DEU=Sie kînnen %1 %2 nicht lîschen, da noch Posten einem nicht abgeschlossenen GeschÑftsjahr vorhanden sind.;ENU=You cannot delete  %1 %2 because of existing unclosed entries.';
+      Text001@1012 : TextConst 'DEU=Sie kînnen %1 %2 nicht lîschen, da noch offene Abrechnungen vorhanden sind.;ENU=You cannot delete %1 %2 because of open accounts.';
+      Text002@1013 : TextConst 'DEU=Sie kînnen nur einen Integer-Wert eingeben;ENU=You can only fill in an integer value';
+      Text008@1019 : TextConst 'DEU=User ID %1 wird schon von Mitarbeiter %2 benutzt;ENU="The User ID %1 is in use at employee No.  %2 "';
+      Text009@1020 : TextConst 'DEU=Abrechnungsgruppe %1 existiert nicht;ENU=Account group %1 is not existing.';
+      Text010@1021 : TextConst 'DEU=Genehmigungsgruppe %1 existiert nicht.;ENU=Authorization group %1 is not existing.';
+      Text011@1022 : TextConst 'DEU=Sie haben keinen gÅltigen Dienstwagen ausgewÑhlt.;ENU=You have not choosen a valid staff car.';
+      TESetup@1000 : Record 5050253;
+      PostCode@1002 : Record 225;
+      TEEntry@1003 : Record 5050257;
+      TEAccount@1004 : Record 5050254;
+      AccountingPeriod@1005 : Record 50;
+      TEEmployeeCheck@1006 : Record 5050250;
+      TEAccountGroup@1008 : Record 5050260;
+      TEPermissionGroup@1113400002 : Record 5050267;
+      TEAccountGroupMember@1113400003 : Record 5050269;
+      TEPermissionGroupMember@1113400004 : Record 5050268;
+      TEComment@1113400001 : Record 5050270;
+      NoSeriesMgt@1113400012 : Codeunit 396;
+      DimAdmin@1113400000 : Codeunit 408;
+      Text014@1113400005 : TextConst 'DEU=Ihre USER ID %1 hat keine Berechtigung fÅr Dienstreisegenehmigung. Wenden Sie sich an Ihren Administrator.;ENU=Your User ID %1 has no right to authorize official journeys . Please contact your administrator.';
+      Text015@1113400006 : TextConst 'DEU=Ihre USER ID %1 hat keine Berechtigung fÅr sachliche PrÅfung von Dienstreisen. Wenden Sie sich an Ihren Administrator.;ENU=Your User ID %1 has no right to proof travel accounts. Please contact your administrator.';
+      LoginMgt@1113400007 : Codeunit 418;
+      PayManagement@1113400008 : Codeunit 5050251;
+      PayManagementNapa@1140000 : Codeunit 5050255;
+      DeleteLE@1113400010 : Codeunit 5050250;
+      OtherTableHooks@1113400011 : Codeunit 5050283;
+      County@1113400009 : Text[30];
+
+    PROCEDURE AssistEdit@1(OldEmployee@1000 : Record 5050250) : Boolean;
+    VAR
+      lTEEmployee@1113400000 : Record 5050250;
+      lTESetup@1113400001 : Record 5050253;
+    BEGIN
+      lTEEmployee := Rec;
+      lTESetup.GET();
+      lTESetup.TESTFIELD("Employee-Numbers");
+      IF NoSeriesMgt.SelectSeries(lTESetup."Employee-Numbers",OldEmployee."No. Serie",lTEEmployee."No. Serie") THEN BEGIN
+        NoSeriesMgt.SetSeries(lTEEmployee."No.");
+        Rec := lTEEmployee;
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE AuthorizationAccAndEntry@2(VAR TEEmployeeNo@1000 : Code[20];VAR GroupClassification@1001 : Code[20]) rReturnCode : Integer;
+    BEGIN
+      rReturnCode := OtherTableHooks.AuthorizationAccAndEntry(TEEmployeeNo,GroupClassification);
+    END;
+
+    PROCEDURE Permit@3(VAR TEEmployeeNo@1000 : Code[20];VAR GroupClassification@1001 : Code[20];VAR Type@1113400000 : 'Grant,Proof') rHasPermissionGroup : Boolean;
+    BEGIN
+      rHasPermissionGroup := OtherTableHooks.ApprovalAccess(TEEmployeeNo,GroupClassification,Type);
+    END;
+
+    PROCEDURE ValidateShortcutDimCode@29(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
+    BEGIN
+      DimAdmin.ValidateDimValueCode(FieldNumber,ShortcutDimCode);
+      DimAdmin.SaveDefaultDim(5050250,"No.",FieldNumber,ShortcutDimCode);
+      MODIFY;
+    END;
+
+    PROCEDURE LookupShortcutDimCode@1113400001(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
+    BEGIN
+      DimAdmin.LookupDimValueCode(FieldNumber,ShortcutDimCode);
+      DimAdmin.SaveDefaultDim(5050250,"No.",FieldNumber,ShortcutDimCode);
+    END;
+
+    PROCEDURE ShowJobSplitting@1113400003();
+    BEGIN
+      OtherTableHooks.ShowJobSplitting(Rec);
+    END;
+
+    PROCEDURE HasMCertificateInPeriod@1113400000(pStartDate@1113400000 : Date;pEndDate@1113400001 : Date) : Boolean;
+    BEGIN
+      EXIT(OtherTableHooks.EmployeeHasMCertificateInPeriod(Rec."No.",pStartDate,pEndDate));
+    END;
+
+    PROCEDURE GetEmployeeFromActiveUser@1113400002(VAR pTEEmployee@1113400001 : Record 5050250) rEmployeeFound : Boolean;
+    VAR
+      lCommonHooks@1113400000 : Codeunit 5050277;
+    BEGIN
+      rEmployeeFound := lCommonHooks.GetEmployeeFromActiveUser(pTEEmployee);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      CRK Employee
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2019-05-28  stw  2237         Merge in new Version
+                                        New fields
+                                        - 5025850 Work Package Code (Code20)
+                                        - 5025851 Travel Cost Location (Code20)
+                                        TableRelation Changed for Phase, Task, Step
+    }
+    END.
+  }
+}
+

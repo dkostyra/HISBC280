@@ -1,0 +1,401 @@
+OBJECT Table 5026260 PSP Job Text Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA13.00,KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               // start psa05.mr
+               IF "Table Name" = "Table Name"::"PSA Job PSP Line" THEN BEGIN
+                 IF PSPLine.GET("Job No.","Job Budget Name","Version No.","Table Line") THEN BEGIN
+                   IF PSPLine.Type <> PSPLine.Type::"Work Package" THEN
+                     ERROR(Text001);
+                 END;
+               END;
+               // stop psa05.mr
+               // START PSA016.stw
+               // Code Moved to OnNewRecord
+               // SOTP PSA016.stw
+             END;
+
+    CaptionML=[DEU=PSA Projekttextzeile;
+               ENU=PSA Job Text Line];
+    LookupPageID=Page5026261;
+    DrillDownPageID=Page5026261;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Table Name          ;Option        ;CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name];
+                                                   OptionCaptionML=[DEU=Projekt PSP Kopf,Projekt PSP Zeile,Projektbudgetzeile,Projekt;
+                                                                    ENU=Job PSP-Header,Job PSP Line,Job Budgetline,Job];
+                                                   OptionString=PSA Job PSP-Header,PSA Job PSP Line,PSA Job Budgetline,Job }
+    { 2   ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 4   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 6   ;   ;Text                ;Text130       ;CaptionML=[DEU=Text;
+                                                              ENU=Text] }
+    { 7   ;   ;Version No.         ;Code20        ;CaptionML=[DEU=Versionsnr.;
+                                                              ENU=Version No.];
+                                                   Editable=No }
+    { 8   ;   ;Job Budget Name     ;Code10        ;TableRelation="PSA Job Budget Name";
+                                                   CaptionML=[DEU=Projektbudgetname;
+                                                              ENU=Job Budget Name] }
+    { 9   ;   ;Table Line          ;Integer       ;CaptionML=[DEU=Tabellenzeile;
+                                                              ENU=Table Line] }
+    { 15  ;   ;Budget Line No.     ;Integer       ;CaptionML=[DEU=Budgetzeilennr.;
+                                                              ENU=Budget Line No.];
+                                                   Editable=No }
+    { 20  ;   ;Sales Quote print   ;Boolean       ;CaptionML=[DEU=Verkauf Angebot Druck;
+                                                              ENU=Sales Quote print] }
+    { 21  ;   ;Sales Order print   ;Boolean       ;CaptionML=[DEU=Verkauf Auftrag Druck;
+                                                              ENU=Sales Order print] }
+    { 22  ;   ;Sales Invoice print ;Boolean       ;CaptionML=[DEU=Verkauf Rechnung Druck;
+                                                              ENU=Sales Invoice print] }
+    { 23  ;   ;Sales Credit Memo print;Boolean    ;CaptionML=[DEU=Verkauf Gutschrift Druck;
+                                                              ENU=Sales Credit Memo print] }
+    { 24  ;   ;Sales Blanket order print;Boolean  ;CaptionML=[DEU=Verkauf Rahmenauftrag Druck;
+                                                              ENU=Sales Blanket order print] }
+    { 25  ;   ;Sales Return order print;Boolean   ;CaptionML=[DEU=Verkauf Reklamations Druck;
+                                                              ENU=Sales Return order print] }
+    { 27  ;   ;Sales Shipment print;Boolean       ;CaptionML=[DEU=Verkauf Lieferung Druck;
+                                                              ENU=Sales Shipment print] }
+    { 28  ;   ;Purchase Quote print;Boolean       ;CaptionML=[DEU=Einkauf Anfrage Druck;
+                                                              ENU=Purchase Quote print] }
+    { 29  ;   ;Purchase Order print;Boolean       ;CaptionML=[DEU=Einkauf Bestellung Druck;
+                                                              ENU=Purchase Order print] }
+    { 30  ;   ;Purchase Invoice print;Boolean     ;CaptionML=[DEU=Einkauf Rechnung Druck;
+                                                              ENU=Purchase Invoice print] }
+    { 31  ;   ;Purchase Credit memo print;Boolean ;CaptionML=[DEU=Einkauf Gutschrift Druck;
+                                                              ENU=Purchase Credit memo print] }
+    { 32  ;   ;Purchase Blanket order print;Boolean;
+                                                   CaptionML=[DEU=Einkauf Rahmenbestellung Druck;
+                                                              ENU=Purchase Blanket order print] }
+    { 33  ;   ;Purchase Return order print;Boolean;CaptionML=[DEU=Einkauf Reklamation Druck;
+                                                              ENU=Purchase Return order print] }
+    { 34  ;   ;Posted Sales Receipt print;Boolean ;CaptionML=[DEU=Geb. Verkauf RÅcknahme Druck;
+                                                              ENU=Posted Sales Receipt print] }
+    { 35  ;   ;Posted Purch Return Shipment;Boolean;
+                                                   CaptionML=[DEU=Geb. Einkauf RÅcksendung;
+                                                              ENU=Posted Purch Return Shipment] }
+    { 37  ;   ;Purchase Receive print;Boolean     ;CaptionML=[DEU=Einkauf Wareneingang Druck;
+                                                              ENU=Purchase Receive print] }
+    { 38  ;   ;Position            ;Option        ;InitValue=Ending Text;
+                                                   CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Vortext,Nachtext;
+                                                                    ENU=Beginning Text,Ending Text];
+                                                   OptionString=Beginning Text,Ending Text }
+    { 50  ;   ;Separator           ;Option        ;CaptionML=[DEU=Separator;
+                                                              ENU=Separator];
+                                                   OptionCaptionML=[DEU=" ,Leerzeichen,Enter";
+                                                                    ENU=" ,Space,Carriage Return"];
+                                                   OptionString=[ ,Space,Carriage Return];
+                                                   Editable=No }
+    { 60  ;   ;Job Document Print  ;Boolean       ;CaptionML=[DEU=Projektbelege Druck;
+                                                              ENU=Job Document Print] }
+    { 70  ;   ;Formatted Text      ;BLOB          ;CaptionML=[DEU=Formatierter Text;
+                                                              ENU=Formatted Text] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("PSP Job Text Line"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Table Name,Job No.,Job Budget Name,Version No.,Table Line,Budget Line No.,Position,Line No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001@1109600001 : TextConst 'DEU=Zusatztexte kînnen nur fÅr Arbeitspaketzeilen angelegt werden.;ENU=Extended Texts are only for Work Package Lines.';
+      PSPLine@5025852 : Record 5026264;
+      PSAEditorMgt@5025850 : Codeunit 5025976;
+      TransferExtendedText@5025851 : Codeunit 378;
+
+    PROCEDURE TransferFieldsFromExtTextLine@1119300005(extTextLinePar@1119300000 : Record 280);
+    BEGIN
+      Text := extTextLinePar.Text;
+
+      "Sales Quote print" := extTextLinePar."Sales Quote Print";
+      "Sales Order print" := extTextLinePar."Sales Order Print";
+      "Sales Invoice print" := extTextLinePar."Sales Posted Invoice Print";
+      "Sales Credit Memo print" := extTextLinePar."Sales Posted Credit Memo Print";
+      "Sales Blanket order print" := extTextLinePar."Sales Blanket Order Print";
+      "Sales Return order print" := extTextLinePar."Sales Return Order Print";
+      "Sales Shipment print" := extTextLinePar."Sales Posted Shipment Print";
+      "Posted Sales Receipt print" := extTextLinePar."Sales Posted Return Receipt";
+
+      "Purchase Quote print" := extTextLinePar."Purch. Quote Print";
+      "Purchase Order print" := extTextLinePar."Purch. Order Print";
+      "Purchase Invoice print" := extTextLinePar."Purch. Posted Invoice Print";
+      "Purchase Credit memo print" := extTextLinePar."Purch. Posted Cr. Memo Print";
+      "Purchase Blanket order print" := extTextLinePar."Purch. Blanket Order Print";
+      "Purchase Return order print" := extTextLinePar."Purch. Return Order Print";
+      "Posted Purch Return Shipment" := extTextLinePar."Purch. Posted Return Shipment";
+      // START PSA018.stw
+      "Purchase Receive print" := extTextLinePar."Purch. Posted Receipt Print";
+      // STOP PSA018.stw
+      "Job Document Print" := extTextLinePar."Job Document Print";
+
+      Separator := extTextLinePar.Separator;
+
+      // START PSA018.stw
+      "Formatted Text" := extTextLinePar."Formatted Text";
+      // STOP PSA018.stw
+
+      // START PSA021.stw
+      OnAfterTransferFieldsFromExtTextLine(Rec,extTextLinePar);
+      // STOP PSA021.stw
+    END;
+
+    PROCEDURE TransferFieldsFromTemplateLine@5025851(JobTemplateTextPar@1119300000 : Record 5026295);
+    BEGIN
+      // START PSA016.stw
+      Text := JobTemplateTextPar.Text;
+
+      "Sales Quote print" := JobTemplateTextPar."Sales Quote print";
+      "Sales Order print" := JobTemplateTextPar."Sales Order print";
+      "Sales Invoice print" := JobTemplateTextPar."Sales Invoice print";
+      "Sales Credit Memo print" := JobTemplateTextPar."Sales Credit Memo print";
+      "Sales Blanket order print" := JobTemplateTextPar."Sales Blanket order print";
+      "Sales Return order print" := JobTemplateTextPar."Sales Return order print";
+      "Sales Shipment print" := JobTemplateTextPar."Sales Shipment print";
+      "Posted Sales Receipt print" := JobTemplateTextPar."Posted Sales Receipt print";
+
+      "Purchase Quote print" := JobTemplateTextPar."Purchase Quote print";
+      "Purchase Order print" := JobTemplateTextPar."Purchase Order print";
+      "Purchase Invoice print" := JobTemplateTextPar."Purchase Invoice print";
+      "Purchase Credit memo print" := JobTemplateTextPar."Purchase Credit memo print";
+      "Purchase Blanket order print" := JobTemplateTextPar."Purchase Blanket order print";
+      "Purchase Return order print" := JobTemplateTextPar."Purchase Return order print";
+      "Purchase Receive print" := JobTemplateTextPar."Purchase Receive print";
+      "Posted Purch Return Shipment" := JobTemplateTextPar."Posted Purch Return Shipment";
+
+      "Job Document Print" := JobTemplateTextPar."Job Document Print";
+
+      Separator := JobTemplateTextPar.Separator;
+      // STOP PSA016.stw
+      // START PSA018.stw
+      "Formatted Text" := JobTemplateTextPar."Formatted Text";
+      // STOP PSA018.stw
+
+      // START PSA021.stw
+      OnAfterTransferFieldsFromTemplateLine(Rec,JobTemplateTextPar);
+      // STOP PSA021.stw
+    END;
+
+    PROCEDURE InitNewRecord@5025850();
+    VAR
+      SalesDocumentTextTemplateLoc@5025853 : Record 5048853;
+      PurchDocumentTextTemplateLoc@5025852 : Record 5048858;
+      PSPJobTextLineLoc@5025850 : Record 5026260;
+      intLoc@5025851 : Integer;
+    BEGIN
+      // START PSA016.stw
+      Separator := Separator::"Carriage Return";
+      CASE "Table Name" OF
+        "Table Name"::"PSA Job PSP-Header",
+        "Table Name"::Job:
+          BEGIN
+            intLoc := 0; // Header Setup
+          END;
+        "Table Name"::"PSA Job PSP Line",
+        "Table Name"::"PSA Job Budgetline":
+          BEGIN
+            intLoc := 1; // Line Setup
+          END;
+      END;
+
+      PSPJobTextLineLoc.RESET;
+      PSPJobTextLineLoc.SETRANGE("Table Name","Table Name");
+      PSPJobTextLineLoc.SETRANGE("Job No.",Rec."Job No.");
+      PSPJobTextLineLoc.SETRANGE("Job Budget Name","Job Budget Name");
+      PSPJobTextLineLoc.SETRANGE("Version No.","Version No.");
+      PSPJobTextLineLoc.SETRANGE("Table Line","Table Line");
+      PSPJobTextLineLoc.SETRANGE("Budget Line No.","Budget Line No.");
+      PSPJobTextLineLoc.SETRANGE(Position,Position);
+      IF PSPJobTextLineLoc.ISEMPTY THEN BEGIN
+        IF SalesDocumentTextTemplateLoc.GET(SalesDocumentTextTemplateLoc."Document Type"::Job,intLoc) OR
+           PurchDocumentTextTemplateLoc.GET(PurchDocumentTextTemplateLoc."Document Type"::Job,intLoc)
+        THEN BEGIN
+          "Sales Quote print" := SalesDocumentTextTemplateLoc."Quote Print";
+          "Sales Order print" := SalesDocumentTextTemplateLoc."Order Print";
+          "Sales Invoice print" := SalesDocumentTextTemplateLoc."Posted Invoice Print";
+          "Sales Credit Memo print" := SalesDocumentTextTemplateLoc."Posted Credit Memo Print";
+          "Sales Blanket order print" := SalesDocumentTextTemplateLoc."Blanket Order Print";
+          "Sales Return order print" := SalesDocumentTextTemplateLoc."Return Order Print";
+          "Sales Shipment print" := SalesDocumentTextTemplateLoc."Posted Shipment Print";
+          "Posted Sales Receipt print" := SalesDocumentTextTemplateLoc."Posted Return Receipt";
+          "Job Document Print" := SalesDocumentTextTemplateLoc."Job Document";
+          "Purchase Quote print" := PurchDocumentTextTemplateLoc."Quote Print";
+          "Purchase Order print" := PurchDocumentTextTemplateLoc."Order Print";
+          "Purchase Invoice print" := PurchDocumentTextTemplateLoc."Posted Invoice Print";
+          "Purchase Credit memo print" := PurchDocumentTextTemplateLoc."Posted Credit Memo Print";
+          "Purchase Blanket order print" := PurchDocumentTextTemplateLoc."Blanket Order Print";
+          "Purchase Return order print" := PurchDocumentTextTemplateLoc."Return Order Print";
+          "Purchase Receive print" := PurchDocumentTextTemplateLoc."Posted Receipt Print";
+          "Posted Purch Return Shipment" := PurchDocumentTextTemplateLoc."Posted Return Shipment";
+        END;
+      END ELSE BEGIN
+        "Sales Quote print" := xRec."Sales Quote print";
+        "Sales Order print" := xRec."Sales Order print";
+        "Sales Invoice print" := xRec."Sales Invoice print";
+        "Sales Credit Memo print" := xRec."Sales Credit Memo print";
+        "Sales Blanket order print" := xRec."Sales Blanket order print";
+        "Sales Return order print" := xRec."Sales Return order print";
+        "Sales Shipment print" := xRec."Sales Shipment print";
+        "Purchase Quote print" := xRec."Purchase Quote print";
+        "Purchase Order print" := xRec."Purchase Order print";
+        "Purchase Invoice print" := xRec."Purchase Invoice print";
+        "Purchase Credit memo print" := xRec."Purchase Credit memo print";
+        "Purchase Blanket order print" := xRec."Purchase Blanket order print";
+        "Purchase Return order print" := xRec."Purchase Return order print";
+        "Posted Sales Receipt print" := xRec."Posted Sales Receipt print";
+        "Posted Purch Return Shipment" := xRec."Posted Purch Return Shipment";
+        "Purchase Receive print" := xRec."Purchase Receive print";
+        "Job Document Print" := xRec."Job Document Print";
+      END;
+      // STOP PSA016.stw
+    END;
+
+    PROCEDURE EditText@5025852();
+    BEGIN
+      // START PSA019.stw + PSA022.stw
+      PSAEditorMgt.TextEditJobText(Rec);
+      // STOP PSA019.stw + PSA022.stw
+    END;
+
+    PROCEDURE GetBlobText@5025855() ReturnText : Text;
+    VAR
+      InStreamLoc@5048750 : InStream;
+    BEGIN
+      // START PSA019.stw
+      CALCFIELDS("Formatted Text");
+      IF "Formatted Text".HASVALUE THEN BEGIN
+        "Formatted Text".CREATEINSTREAM(InStreamLoc,TEXTENCODING::UTF8);
+        InStreamLoc.READ(ReturnText);
+      END;
+      // STOP PSA019.stw
+    END;
+
+    PROCEDURE SetBlobText@5025854(WriteTextPar@5048750 : Text);
+    VAR
+      OutStreamLoc@5048751 : OutStream;
+    BEGIN
+      // START PSA019.stw
+      CLEAR("Formatted Text");
+      "Formatted Text".CREATEOUTSTREAM(OutStreamLoc,TEXTENCODING::UTF8);
+      OutStreamLoc.WRITE(WriteTextPar);
+      // STOP PSA019.stw
+    END;
+
+    PROCEDURE GetPlainBlobText@5025853() returnText : Text;
+    VAR
+      EditorMgtLoc@5025850 : Codeunit 5048778;
+    BEGIN
+      // START PSA019.stw + PSA022.stw
+      EXIT(EditorMgtLoc.GetPlainBlobText(GetBlobText));
+      // STOP PSA019.stw + PSA022.stw
+    END;
+
+    PROCEDURE InsertStdText@5025856();
+    VAR
+      PSPJobTextLineLoc@5025850 : Record 5026260;
+    BEGIN
+      // START PSA020.stw
+      PSPJobTextLineLoc := xRec;
+      TransferExtendedText.ManualCopyStdText2PSPText(PSPJobTextLineLoc);
+      CLEAR(TransferExtendedText);
+      // STOP PSA020.stw
+    END;
+
+    PROCEDURE InsertExtendedText@5025857();
+    VAR
+      PSPJobTextLineLoc@5025850 : Record 5026260;
+    BEGIN
+      // START PSA020.stw
+      PSPJobTextLineLoc := xRec;
+      TransferExtendedText.ManualCopyExtText2PSPText(PSPJobTextLineLoc);
+      CLEAR(TransferExtendedText);
+      // STOP PSA020.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFieldsFromExtTextLine@5025859(VAR PSPJobTextLineVar@5025851 : Record 5026260;ExtendedTextLinePar@5025850 : Record 280);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTransferFieldsFromTemplateLine@5025860(VAR PSPJobTextLineVar@5025850 : Record 5026260;JobTemplateTextPar@5025851 : Record 5026295);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      rd
+      ok
+      mr   Michael Romano
+      at
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2002-06-03  OK                Build
+      01  2004-08-16  at                new fields 5025850-5025868
+      02  2005-01-03  mr                TabRelation in Field "No." changed (job)
+      03  2005-08-05  mr                Field Type: German Caption for "Option String" changed
+      04  2005-08-08  mr   ST7-0050     Field Seperator
+      05  2006-02-08  mr   ST7-0200     Only for WP
+      06  2006-07-05  mr   1038         new option in field "Table Name" :: Job Budget Line
+                                        new Field "Budgetline No."
+                                        prim Key changed: Table Name,No.,Job Budget Name,Version No.,Table Line,Budgetline No.,Line No.
+      07  2006-12-18  mr   2008         prim key changed: Type inserted
+      08  2008-02-14  mr                Text enlarged to 130 (as every Ext.Texts)
+      09  2008-10-07  rd   3144         removed unused variables.
+      10  2008-10-15  rd   3144         Notblank property set to Yes for Primary key fields
+      11  2009-09-23  rd   3243         Enlarge Sales Text Print Control by a new field "Job Document"
+      12  2010-12-10  mr   3335         new function TransferFieldsFromExtTextLine
+      13  2011-11-02  stw               Add Missing Captions
+      14  2012-07-23  stw               Renamed Field Type to KFW-Field "Position"
+      15  2013-08-07  stw               Deleted unused Fields 10-12; and unused function SetupNewLine (with wrong TableID in Record-Variable)
+      16  2014-02-05  stw  399          Moved Code from Insert True to InitNewRecord, Purchase Template
+      17  2014-12-18  stw  QS           Clear
+      018 2016-02-10  stw  951          One Editor
+      019 2017-02-09  stw  1411         Implement New Editor
+      020 2017-06-19  stw  QA           Functions InsertStdText, InsertExtText
+      021 2017-10-12  stw  1707         New Publisher
+      022 2019-01-14  stw  0515         Use PSAEditorMgt. to edit Text
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-15  stw     195          New Field 90000 "Job No. Filter" Code20
+    }
+    END.
+  }
+}
+

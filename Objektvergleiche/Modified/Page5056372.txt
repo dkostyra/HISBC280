@@ -1,0 +1,502 @@
+OBJECT Page 5056372 Time Clocking List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.06.05;
+    Time=23:15:44;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=ZeitbuchungsÅbersicht;
+               ENU=Time Clocking List];
+    SourceTable=Table5056323;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Tagesdatum;
+                           ENU=Current Date];
+                ApplicationArea=#All;
+                SourceExpr="Current Date";
+                ImplicitType=Date }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=KomOrig.;
+                           ENU=Coming Clocking Original];
+                ApplicationArea=#All;
+                SourceExpr="Coming Clocking Original";
+                ImplicitType=Time }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Bezug KomOrig.;
+                           ENU=Coming Ref. Original];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                SourceExpr="Coming Ref. Original";
+                ImplicitType=Code1 }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=KomIst;
+                           ENU=Coming Clocking Actual];
+                ApplicationArea=#All;
+                SourceExpr="Coming Clocking Actual";
+                ImplicitType=Time }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug KomIst;
+                           ENU=Coming Ref. Actual];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                SourceExpr="Coming Ref. Actual";
+                ImplicitType=Code1 }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=KomSoll;
+                           ENU=Coming Clocking Target];
+                ApplicationArea=#All;
+                SourceExpr="Coming Clocking Target";
+                ImplicitType=Time }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug KomSoll;
+                           ENU=Coming Ref. Target];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                SourceExpr="Coming Ref. Target";
+                ImplicitType=Code1 }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Herkunft Kom;
+                           ENU=Coming Source];
+                ApplicationArea=#All;
+                SourceExpr="Coming Source";
+                ImplicitType=Option }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=KomTerm;
+                           ENU=Coming Terminal No.];
+                ApplicationArea=#All;
+                SourceExpr="Coming Terminal No.";
+                ImplicitType=Code10 }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=GehOrig;
+                           ENU=Leaving Clocking Original];
+                ApplicationArea=#All;
+                SourceExpr="Leaving Clocking Original";
+                ImplicitType=Time }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug GehOrig.;
+                           ENU=Leaving Ref. Original];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                SourceExpr="Leaving Ref. Original";
+                ImplicitType=Code1 }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=GehIst;
+                           ENU=Leaving Clocking Actual];
+                ApplicationArea=#All;
+                SourceExpr="Leaving Clocking Actual";
+                ImplicitType=Time }
+
+    { 26  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug GehIst;
+                           ENU=Leaving Ref. Actual];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                SourceExpr="Leaving Ref. Actual";
+                ImplicitType=Code1 }
+
+    { 28  ;2   ;Field     ;
+                CaptionML=[DEU=GehSoll;
+                           ENU=Leaving Clocking Target];
+                ApplicationArea=#All;
+                SourceExpr="Leaving Clocking Target";
+                ImplicitType=Time }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug GehSoll;
+                           ENU=Leaving Ref. Target];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                SourceExpr="Leaving Ref. Target";
+                ImplicitType=Code1 }
+
+    { 32  ;2   ;Field     ;
+                CaptionML=[DEU=Herkunft Geh;
+                           ENU=Leaving Source];
+                ApplicationArea=#All;
+                SourceExpr="Leaving Source";
+                ImplicitType=Option }
+
+    { 34  ;2   ;Field     ;
+                CaptionML=[DEU=GehTerm;
+                           ENU=Leaving Terminal No.];
+                ApplicationArea=#All;
+                SourceExpr="Leaving Terminal No.";
+                ImplicitType=Code10 }
+
+    { 36  ;2   ;Field     ;
+                CaptionML=[DEU=DieOrig.;
+                           ENU=Errand Clocking Original];
+                ApplicationArea=#All;
+                SourceExpr="Errand Clocking Original";
+                ImplicitType=Time }
+
+    { 38  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug DieOrig.;
+                           ENU=Errand Ref. Original];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                SourceExpr="Errand Ref. Original";
+                ImplicitType=Code1 }
+
+    { 40  ;2   ;Field     ;
+                CaptionML=[DEU=DieIst;
+                           ENU=Errand Clocking Actual];
+                ApplicationArea=#All;
+                SourceExpr="Errand Clocking Actual";
+                ImplicitType=Time }
+
+    { 42  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug DieIst;
+                           ENU=Errand Ref. Actual];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                SourceExpr="Errand Ref. Actual";
+                ImplicitType=Code1 }
+
+    { 44  ;2   ;Field     ;
+                CaptionML=[DEU=Herkunft Die;
+                           ENU=Errand Source];
+                ApplicationArea=#All;
+                SourceExpr="Errand Source";
+                ImplicitType=Option }
+
+    { 46  ;2   ;Field     ;
+                CaptionML=[DEU=DieTerm;
+                           ENU=Errand Terminal No.];
+                ApplicationArea=#All;
+                SourceExpr="Errand Terminal No.";
+                ImplicitType=Code10 }
+
+    { 48  ;2   ;Field     ;
+                CaptionML=[DEU=Kost-Buchung;
+                           ENU=Department Clocking Original];
+                ApplicationArea=#All;
+                SourceExpr="Department Clocking Original";
+                ImplicitType=Time }
+
+    { 50  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug KostOrig.;
+                           ENU=Department Ref. Original];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                SourceExpr="Department Ref. Original";
+                ImplicitType=Code1 }
+
+    { 52  ;2   ;Field     ;
+                CaptionML=[DEU=KostIst;
+                           ENU=Department Clocking Actual];
+                ApplicationArea=#All;
+                SourceExpr="Department Clocking Actual";
+                ImplicitType=Time }
+
+    { 54  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug KostIst;
+                           ENU=Department Ref. Actual];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                SourceExpr="Department Ref. Actual";
+                ImplicitType=Code1 }
+
+    { 56  ;2   ;Field     ;
+                CaptionML=[DEU=Herkunft Kost;
+                           ENU=Department Source];
+                ApplicationArea=#All;
+                SourceExpr="Department Source";
+                ImplicitType=Option }
+
+    { 58  ;2   ;Field     ;
+                CaptionML=[DEU=KostTerm;
+                           ENU=Department Terminal No.];
+                ApplicationArea=#All;
+                SourceExpr="Department Terminal No.";
+                ImplicitType=Code10 }
+
+    { 60  ;2   ;Field     ;
+                CaptionML=[DEU=KostEing;
+                           ENU=Department Entry];
+                ApplicationArea=#All;
+                SourceExpr="Department Entry";
+                ImplicitType=Code10 }
+
+    { 62  ;2   ;Field     ;
+                CaptionML=[DEU=PauOrig.;
+                           ENU=Break Clocking Original];
+                ApplicationArea=#All;
+                SourceExpr="Break Clocking Original";
+                ImplicitType=Time }
+
+    { 64  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug PauOrig.;
+                           ENU=Break Ref. Original];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                SourceExpr="Break Ref. Original";
+                ImplicitType=Code1 }
+
+    { 66  ;2   ;Field     ;
+                CaptionML=[DEU=PauIst;
+                           ENU=Break Clocking Actual];
+                ApplicationArea=#All;
+                SourceExpr="Break Clocking Actual";
+                ImplicitType=Time }
+
+    { 68  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug PauIst;
+                           ENU=Break Ref. Actual];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                SourceExpr="Break Ref. Actual";
+                ImplicitType=Code1 }
+
+    { 74  ;2   ;Field     ;
+                CaptionML=[DEU=Herkunft Pau;
+                           ENU=Break Source];
+                ApplicationArea=#All;
+                SourceExpr="Break Source";
+                ImplicitType=Option }
+
+    { 76  ;2   ;Field     ;
+                CaptionML=[DEU=PauTerm;
+                           ENU=Break Terminal No.];
+                ApplicationArea=#All;
+                SourceExpr="Break Terminal No.";
+                ImplicitType=Code10 }
+
+    { 78  ;2   ;Field     ;
+                CaptionML=[DEU=ZugOrig.;
+                           ENU=Access Clocking Original];
+                ApplicationArea=#All;
+                SourceExpr="Access Clocking Original";
+                ImplicitType=Time }
+
+    { 80  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug ZugOrig.;
+                           ENU=Access Ref. Original];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                SourceExpr="Access Ref. Original";
+                ImplicitType=Code1 }
+
+    { 82  ;2   ;Field     ;
+                CaptionML=[DEU=ZugIst;
+                           ENU=Access Clocking Actual];
+                ApplicationArea=#All;
+                SourceExpr="Access Clocking Actual";
+                ImplicitType=Time }
+
+    { 84  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug ZugIst;
+                           ENU=Access Ref. Actual];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                SourceExpr="Access Ref. Actual";
+                ImplicitType=Code1 }
+
+    { 86  ;2   ;Field     ;
+                CaptionML=[DEU=Herkunft Zug;
+                           ENU=Access Source];
+                ApplicationArea=#All;
+                SourceExpr="Access Source";
+                ImplicitType=Option }
+
+    { 88  ;2   ;Field     ;
+                CaptionML=[DEU=ZugTerm;
+                           ENU=Access Terminal No.];
+                ApplicationArea=#All;
+                SourceExpr="Access Terminal No.";
+                ImplicitType=Code10 }
+
+    { 90  ;2   ;Field     ;
+                CaptionML=[DEU=AbfOrig.;
+                           ENU=Query Clocking Original];
+                ApplicationArea=#All;
+                SourceExpr="Query Clocking Original";
+                ImplicitType=Time }
+
+    { 92  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug AbfOrig.;
+                           ENU=Query Ref. Original];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                SourceExpr="Query Ref. Original";
+                ImplicitType=Code1 }
+
+    { 94  ;2   ;Field     ;
+                CaptionML=[DEU=AbfIst;
+                           ENU=Query Clocking Actual];
+                ApplicationArea=#All;
+                SourceExpr="Query Clocking Actual";
+                ImplicitType=Time }
+
+    { 96  ;2   ;Field     ;
+                CaptionML=[DEU=Bezug AbfIst;
+                           ENU=Query Ref. Actual];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                SourceExpr="Query Ref. Actual";
+                ImplicitType=Code1 }
+
+    { 98  ;2   ;Field     ;
+                CaptionML=[DEU=Herkunft Abf;
+                           ENU=Query Source];
+                ApplicationArea=#All;
+                SourceExpr="Query Source";
+                ImplicitType=Option }
+
+    { 100 ;2   ;Field     ;
+                CaptionML=[DEU=AbfTerm;
+                           ENU=Query Terminal No.];
+                ApplicationArea=#All;
+                SourceExpr="Query Terminal No.";
+                ImplicitType=Code10 }
+
+    { 102 ;2   ;Field     ;
+                CaptionML=[DEU=InfoOrig.;
+                           ENU=Info Clocking Original];
+                ApplicationArea=#All;
+                SourceExpr="Info Clocking Original";
+                ImplicitType=Time }
+
+    { 104 ;2   ;Field     ;
+                CaptionML=[DEU=Bezug InfoOrig.;
+                           ENU=Info Ref. Original];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                SourceExpr="Info Ref. Original";
+                ImplicitType=Code1 }
+
+    { 106 ;2   ;Field     ;
+                CaptionML=[DEU=InfoIst;
+                           ENU=Info Clocking Actual];
+                ApplicationArea=#All;
+                SourceExpr="Info Clocking Actual";
+                ImplicitType=Time }
+
+    { 108 ;2   ;Field     ;
+                CaptionML=[DEU=Bezug InfoIst;
+                           ENU=Info Ref. Actual];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                SourceExpr="Info Ref. Actual";
+                ImplicitType=Code1 }
+
+    { 110 ;2   ;Field     ;
+                CaptionML=[DEU=Herkunft Info;
+                           ENU=Info Source];
+                ApplicationArea=#All;
+                SourceExpr="Info Source";
+                ImplicitType=Option }
+
+    { 112 ;2   ;Field     ;
+                CaptionML=[DEU=InfoTerm;
+                           ENU=Info Terminal No.];
+                ApplicationArea=#All;
+                SourceExpr="Info Terminal No.";
+                ImplicitType=Code10 }
+
+    { 114 ;2   ;Field     ;
+                CaptionML=[DEU=Sollzeit;
+                           ENU=Target Time];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Target Time";
+                ImplicitType=Decimal }
+
+    { 116 ;2   ;Field     ;
+                CaptionML=[DEU=Anwesend;
+                           ENU=Present];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=Present;
+                ImplicitType=Decimal }
+
+    { 118 ;2   ;Field     ;
+                CaptionML=[DEU=Mehrarbeit;
+                           ENU=Overtime];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=Overtime;
+                ImplicitType=Decimal }
+
+    { 120 ;2   ;Field     ;
+                CaptionML=[DEU=Fehlzeit;
+                           ENU=Absent Time];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Absent Time";
+                ImplicitType=Decimal }
+
+    { 122 ;2   ;Field     ;
+                CaptionML=[DEU=Vortrag;
+                           ENU=Value Car. Fwd.];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Value Car. Fwd.";
+                ImplicitType=Decimal }
+
+    { 124 ;2   ;Field     ;
+                CaptionML=[DEU=Saldo;
+                           ENU=Balance];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=Balance;
+                ImplicitType=Decimal }
+
+    { 126 ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag;
+                           ENU=Absent Day];
+                ApplicationArea=#All;
+                SourceExpr="Absent Day";
+                ImplicitType=Text10 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

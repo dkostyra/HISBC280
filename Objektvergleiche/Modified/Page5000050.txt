@@ -1,0 +1,249 @@
+OBJECT Page 5000050 Performance Ledger Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=CO14.03.00.29537,HIS14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Leistungsposten;
+               ENU=Performance Ledger Entries];
+    ApplicationArea=#Basic,#Suite;
+    SourceTable=Table5000028;
+    SourceTableView=SORTING(Reference Unit Code,Posting Date)
+                    ORDER(Descending)
+                    WHERE(Entry Type=CONST(Performance));
+    DataCaptionFields=Global Dimension 1 Code,Reference Unit Code;
+    PageType=List;
+    UsageCategory=History;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 10      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ent&ry];
+                      Image=Entry }
+      { 11      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen kînnen, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category4;
+                      Scope=Repeater;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                                 CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 12      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      CaptionML=[DEU=Kostenarten Dimensionsmatrix;
+                                 ENU=Cost Account Dimension Overview];
+                      ToolTipML=[DEU=Zeigt einen öberblick Åber Sachposten und Dimensionen an.;
+                                 ENU=View an overview of general ledger entries and dimensions.];
+                      ApplicationArea=#Dimensions;
+                      Image=Dimensions;
+                      OnAction=VAR
+                                 CAEntriesDimensionOverview@1000 : Page 5000060;
+                               BEGIN
+                                 IF ISTEMPORARY THEN BEGIN
+                                   CAEntriesDimensionOverview.SetTempCostAccLedgerEntry(Rec);
+                                   CAEntriesDimensionOverview.RUN;
+                                 END ELSE
+                                   PAGE.RUN(PAGE::"CA Entries Dimension Overview",Rec);
+                               END;
+                                }
+      { 27      ;2   ;Action    ;
+                      Name=SetDimensionFilter;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Dimensionsfilter festlegen;
+                                 ENU=Set Dimension Filter];
+                      ToolTipML=[DEU=Grenzen Sie die Posten anhand des angegebenen Dimensionsfilters ein. Hinweis: Wenn Sie eine gro·e Zahl von Dimensionskombinationen verwenden, funktioniert diese Funktion mîglicherweise nicht und kann zu einer Meldung fÅhren, dass der SQL Server nur bis zu 2100 Parameter unterstÅtzt.;
+                                 ENU=Limit the entries according to the dimension filters that you specify. NOTE: If you use a high number of dimension combinations, this function may not work and can result in a message that the SQL server only supports a maximum of 2100 parameters.];
+                      ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      Image=Filter;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 SETFILTER("Dimension Set ID",DimensionSetIDFilter.LookupFilter);
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 41      ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      ToolTipML=[DEU=Sucht alle Posten und Belege, die fÅr die Belegnummer und das Buchungsdatum auf dem ausgewÑhlten Posten oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate.SetDoc("Posting Date","Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
+                           ENU=Specifies the entry's posting date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Posting Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Global Dimension 1 Code";
+                ImplicitType=Code20 }
+
+    { 50000;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Global Dimension 2 Code";
+                ImplicitType=Code20 }
+
+    { 1105100004;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Debit Global Dimension 1 Code";
+                ImplicitType=Code20 }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Reference Unit Code";
+                ImplicitType=Code10 }
+
+    { 8   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Quantity;
+                ImplicitType=Decimal }
+
+    { 18  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Bus. Posting Group";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 20  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Gen. Prod. Posting Group";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 22  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="User ID";
+                ImplicitType=Code50 }
+
+    { 24  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document Date";
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 26  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Document No.";
+                ImplicitType=Code20 }
+
+    { 28  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 30  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Source Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 32  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Reason Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 36  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. Global Dimension 1 Code";
+                ImplicitType=Code20 }
+
+    { 34  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Bal. Global Dimension 2 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1105100000;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Dir. Cost Amnt. Perf. Src. Fix";
+                ImplicitType=Decimal }
+
+    { 1105100001;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Dir. Cost Amnt. Perf. Src. Var";
+                ImplicitType=Decimal }
+
+    { 1105100002;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Ovhd. Amnt. Perf. Source Fix";
+                ImplicitType=Decimal }
+
+    { 1105100003;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Ovhd. Amnt. Perf. Source Var";
+                ImplicitType=Decimal }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      DimensionSetIDFilter@1005 : Page 481;
+      Navigate@1000 : Page 344;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSTECHNIK GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS316  2021-08-04  DAKO    200054046    New Field "Global Dimension 2 Code"
+    }
+    END.
+  }
+}
+

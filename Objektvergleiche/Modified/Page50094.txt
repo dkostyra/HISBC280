@@ -1,0 +1,35 @@
+OBJECT Page 50094 Vendor Notes Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.23;
+    Time=10:27:16;
+    Version List=KVS14.24;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table23;
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Field     ;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 50002;1  ;Field     ;
+                SourceExpr=Name;
+                ImplicitType=Text100 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

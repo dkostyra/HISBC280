@@ -1,0 +1,117 @@
+OBJECT Page 14123602 ES Import Live Source Code
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Live Quellcode importieren;
+               ENU=Import Live Source Code];
+    ApplicationArea=#All;
+    SaveValues=Yes;
+    PageType=Card;
+    UsageCategory=Tasks;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1240520014;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 1240520015;2 ;Action    ;
+                      CaptionML=[DEU=Quellcode importieren;
+                                 ENU=Import Source Code];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ESReadSourceCode@1240520008 : Codeunit 14123601;
+                               BEGIN
+                                 IF SourceCodeFileName = '' THEN
+                                   ERROR(Text001);
+
+                                 ESReadSourceCode.UpdateFromSourceCode(
+                                   SourceCodeFileName,TestMode,1,CreateVariables,FALSE,TRUE);
+                               END;
+                                }
+      { 1240520001;2 ;ActionGroup;
+                      CaptionML=[DEU=Erweitert;
+                                 ENU=Advanced];
+                      Image=Setup }
+      { 1240520002;3 ;Action    ;
+                      CaptionML=[DEU=DBM Tabellennummer fÅr lizenzierte Objekte setzen;
+                                 ENU=Set DBM Table No. for Licensed Objects];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Delegate;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ESMgt@1240520001 : Codeunit 14123501;
+                               BEGIN
+                                 ESMgt.ExportLicenseObjectToText(SourceCodeFileName,FALSE,TRUE,TRUE,TRUE);
+                               END;
+                                }
+      { 1240520003;3 ;Action    ;
+                      CaptionML=[DEU=DBM Tabellennummer zurÅcksetzen;
+                                 ENU=Reset DBM Table No.];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=ReOpen;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ESObjectExplorer@1240520001 : Record 14123901;
+                               BEGIN
+                                 ESObjectExplorer.ResetDBMTableNo(TRUE,TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1240520009;2;Field  ;
+                CaptionML=[DEU=Quellcodedateiname;
+                           ENU=Source Code File Name];
+                ApplicationArea=#ALL;
+                SourceExpr=SourceCodeFileName;
+                OnLookup=VAR
+                           CommonDialogMgt@1240520008 : Codeunit 14123901;
+                         BEGIN
+                           SourceCodeFileName :=
+                             CommonDialogMgt.OpenFile(Text002,SourceCodeFileName,1,'*.txt',0);
+                         END;
+                          }
+
+    { 1240520011;2;Field  ;
+                CaptionML=[DEU=Variablen erstellen;
+                           ENU=Create Variables];
+                ApplicationArea=#ALL;
+                SourceExpr=CreateVariables }
+
+  }
+  CODE
+  {
+    VAR
+      SourceCodeFileName@1240520008 : Text[250];
+      TestMode@1240520009 : Boolean;
+      Text001@1001 : TextConst 'DEU=Dateiname muss eingegeben werden.;ENU=File Name must be entered.';
+      Text002@1002 : TextConst 'DEU=Quellcodedateiname;ENU=Source Code File Name';
+      CreateVariables@1240520010 : Boolean;
+
+    BEGIN
+    END.
+  }
+}
+

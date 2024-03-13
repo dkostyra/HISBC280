@@ -1,0 +1,1471 @@
+OBJECT Page 5026057 PSA Job Budget for PSPView
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.02.24;
+    Time=09:54:27;
+    Modified=Yes;
+    Version List=PSA14.00,HIS14.00,KVS14.39;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5026262=rimd;
+    CaptionML=[DEU=Projektbudget;
+               ENU=Job Budget];
+    SaveValues=Yes;
+    SourceTable=Table5026261;
+    DataCaptionFields=Job No.;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnInit=BEGIN
+             // START PSA044.stw
+             // all Editable := TRUE lines replaced by
+             IsWorkPackageLine := TRUE;
+             // STOP PSA044.stw
+
+             // START PSA051.stw
+             CanSendToCalendar := IsCalendarEnabled;
+             // STOP PSA051.stW
+           END;
+
+    OnOpenPage=VAR
+                 HOAILicenseMgtLoc@5025850 : Codeunit 5026338;
+               BEGIN
+                 //start psa052.tst
+                 IF EVASetup.GET THEN
+                   CASE EVASetup."Progress Method" OF
+                     EVASetup."Progress Method"::"0/100":
+                       BEGIN
+                         EditableProgress := FALSE;
+                         Show25erProgress := FALSE;
+                       END;
+                     EVASetup."Progress Method"::"20/80":
+                       BEGIN
+                         EditableProgress := FALSE;
+                         Show25erProgress := FALSE;
+                       END;
+                     EVASetup."Progress Method"::"50/50":
+                       BEGIN
+                         EditableProgress := FALSE;
+                         Show25erProgress := FALSE;
+                       END;
+                     EVASetup."Progress Method"::"25er":
+                       BEGIN
+                         EditableProgress := FALSE;
+                         Show25erProgress := TRUE;
+                       END;
+                     EVASetup."Progress Method"::manual:
+                       BEGIN
+                         EditableProgress := TRUE;
+                         Show25erProgress := FALSE;
+                       END;
+                   END
+                 ELSE BEGIN
+                   EditableProgress := FALSE;
+                   Show25erProgress := FALSE;
+                 END;
+                 //Stop psa052.tst
+
+                 // Start PSA057.psc
+                 ShowHOAI := HOAILicenseMgtLoc.CheckHOAIIsActive(FALSE);
+                 // Stop PSA057.psc
+               END;
+
+    OnAfterGetRecord=VAR
+                       rVendor@50000 : Record 23;
+                     BEGIN
+                     END;
+
+    OnNewRecord=BEGIN
+                  // START PSA047,stw
+                  SetEditable;
+                  InitNewRecord(ActPSPLine);
+                  // STOP PSA047.stw
+                END;
+
+    OnInsertRecord=BEGIN
+                     // Start psa048.mr
+                     IF (ActPSPLine.Type <> ActPSPLine.Type::"Work Package") OR ActPSPLine.Milestone THEN BEGIN
+                       ERROR(C_PSA002);
+                     END;
+                     // Stop psa048.mr
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           SetEditable;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5025878 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5025882 ;1   ;Action    ;
+                      Name=SetDefaultKey;
+                      ShortCutKey=Ctrl+S;
+                      CaptionML=[DEU=Standardsortierung;
+                                 ENU=Default Sort Order];
+                      ToolTipML=[DEU=Stellt die ursprÅngliche Standardsortierung der Daten wieder her.;
+                                 ENU=Restores the original default data sort order.];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=Worksheet;
+                      OnAction=BEGIN
+                                 SETCURRENTKEY("Job No.","Job Budget Name","Version No.","PSP Line No.","Line No.");
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 5025877 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Funktionen;
+                                 ENU=&Functions];
+                      Image=Action }
+      { 5025874 ;2   ;Action    ;
+                      CaptionML=[DEU=StÅckliste auflîsen;
+                                 ENU=Explode BOM];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=ExplodeBOM;
+                      OnAction=BEGIN
+                                 IF ActPSPLine.GET("Job No.","Job Budget Name","Version No.","PSP Line No.") THEN BEGIN
+                                   ActPSPLine.ExplodeBOM;
+                                 END;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 5025873 ;2   ;Action    ;
+                      Name=MoveDateByDateFormula;
+                      AccessByPermission=TableData 5026261=M;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Datum wechseln;
+                                 ENU=Change Dates];
+                      ToolTipML=[DEU=Das Datum der Budgetzeile kann mit dieser Funktion automatisch um eine zu definierende Datumsformel verschoben werden.;
+                                 ENU=You can use this function to automatically move the date of the budget line by a date formula to be defined.];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=DateRange;
+                      OnAction=BEGIN
+                                 // START PSA058.stw
+                                 StartChangeDatePage;
+                                 // STOP PSA058.stw
+                               END;
+                                }
+      { 5025872 ;2   ;Action    ;
+                      Name=DistributeQtyAutomatic;
+                      AccessByPermission=TableData 5026262=I;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Menge verteilen;
+                                 ENU=Allocate Qty.];
+                      ToolTipML=[DEU=Die Menge wird automatisch auf den Zeitraum zwischen Start- und Endedatum der Budgetzeile verteilt. Es gibt die Wahl zwischen Verteilung pro Tag, Woche oder Monat.;
+                                 ENU=The quantity is automatically distributed over the period between the start and end date of the budget line. There is a choice between distribution by day, week or month.];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=ExpandDepositLine;
+                      OnAction=BEGIN
+                                 StartManualQtyAllocation;
+                               END;
+                                }
+      { 5025871 ;2   ;Action    ;
+                      Name=DistributeQtyManually;
+                      AccessByPermission=TableData 5026262=I;
+                      ShortCutKey=Ctrl+F7;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Datum zuordnen;
+                                 ENU=Alloc. to Dates];
+                      ToolTipML=[DEU=Die Menge kann manuell verteilt werden. Dies verbessert die KapazitÑtsplanung.;
+                                 ENU=The quantity can be distributed manually. This improves capacity planning.];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=ChangeDates;
+                      OnAction=BEGIN
+                                 // START PSA058.stw
+                                 ShowQtyAllocated;
+                                 CurrPage.UPDATE(FALSE);
+                                 // STOP PSA058.stw
+                               END;
+                                }
+      { 5025870 ;2   ;Action    ;
+                      Name=SplitLine;
+                      AccessByPermission=TableData 5026261=I;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Zeile splitten;
+                                 ENU=Split Line];
+                      ToolTipML=[DEU=Mit dieser Funktion kann ein Teil der Gesamtmenge in eine neue Budgetzeile Åbertragen und z.B. einer anderen Ressource zugeordnet werden.;
+                                 ENU=You can use this function to transfer part of the total quantity to a new budget line and assign it to another resource, for example.];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=Splitlines;
+                      OnAction=BEGIN
+                                 // START PSA058.stw
+                                 StartSplitBudgetLineReport;
+                                 // STOP PSA058.stw
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 50011   ;2   ;Action    ;
+                      Name=KVSSplitLines;
+                      CaptionML=[DEU=Zeile bzgl. EK-Preis aufteilen;
+                                 ENU=Split Line by Direct Unit Cost];
+                      Description=KVS New;
+                      Image=Splitlines;
+                      OnAction=VAR
+                                 ExtPSAJobBudgetLineLoc@50000 : Codeunit 50120;
+                               BEGIN
+                                 // START KVS001.stw
+                                 ExtPSAJobBudgetLineLoc.SplitLineByAmount(Rec);
+                                 CurrPage.UPDATE(FALSE);
+                                 // STOP KVS001.stw
+                               END;
+                                }
+      { 5025869 ;2   ;Action    ;
+                      Name=ChangeTypeNo;
+                      AccessByPermission=TableData 5026261=M;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Art + Nr. Ñndern;
+                                 ENU=Change Type+ No.];
+                      ToolTipML=[DEU=Mit dieser Funktion kann nachtrÑglich die Art und Nummer geÑndert werden.;
+                                 ENU=With this function the type and number can be changed later.];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=Change;
+                      OnAction=BEGIN
+                                 // START PSA058.stw
+                                 StartChangeTypeNoReport;
+                                 // STOP PSA058.stw
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 5025853 ;2   ;Action    ;
+                      CaptionML=[DEU=Arbeitspaket wechseln;
+                                 ENU=Change Work Package];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=ReverseLines;
+                      OnAction=BEGIN
+                                 // Start psa37.mr
+                                 ChangeWP;
+                                 // Stop psa37.mr
+                               END;
+                                }
+      { 5025868 ;2   ;Action    ;
+                      CaptionML=[DEU=Re&servieren;
+                                 ENU=&Reserve];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=Reserve;
+                      OnAction=BEGIN
+                                 CALCFIELDS("PSP Line Status");
+                                 IF "PSP Line Status" = "PSP Line Status"::Quote THEN
+                                   ERROR(C_PSA005);
+                                 ShowReservation;
+                               END;
+                                }
+      { 5025867 ;2   ;Action    ;
+                      Name=OrderTracking;
+                      CaptionML=[DEU=Bedarfsverursacher;
+                                 ENU=Order Tracking];
+                      ToolTipML=[DEU=Verfolgt die Verbindung eines Vorrats zum entsprechenden Bedarf. So kînnen Sie den ursprÅnglichen Bedarf finden, anhand dessen ein spezifischer Fertigungsauftrag oder eine Bestellung erstellt wurde.;
+                                 ENU=Tracks the connection of a supply to its corresponding demand. This can help you find the original demand that created a specific production order or purchase order.];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=OrderTracking;
+                      OnAction=BEGIN
+                                 // START PSA058.stw
+                                 ShowTracking;
+                                 // STOP PSA058.stw
+                               END;
+                                }
+      { 5025865 ;2   ;Action    ;
+                      Name=AssignJobLedgerEntries;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Projektposten zuweisen;
+                                 ENU=Connect Job Ledger Entries];
+                      ToolTipML=[DEU=Ermîglicht das Zuweisen anderer Projektposten oder das Trennen der Verbindung zugeordneter Projektposten.;
+                                 ENU=Allows you to assign other job ledger entries or disconnect the connection of assigned job ledger entries.];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=Confirm;
+                      OnAction=BEGIN
+                                 // START PSA058.stw
+                                 AssignJobLedgerEntries;
+                                 // STOP PSA058.stw
+                               END;
+                                }
+      { 5025960 ;2   ;Action    ;
+                      Name=SendToCalendar;
+                      AccessByPermission=TableData 5026267=RIM;
+                      CaptionML=[DEU=An Kalender senden;
+                                 ENU=Send to Calendar];
+                      ToolTipML=[DEU=Kalendertermin fÅr die Ressourcen der markierten Budgetzeile erstellen.;
+                                 ENU=Create a calendar appointment for the resource for each marked job budget line.];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Visible=CanSendToCalendar;
+                      Image=CalendarChanged;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 JobBudgetLineLoc@5025850 : Record 5026261;
+                               BEGIN
+                                 // START PSA051.stw
+                                 CurrPage.SETSELECTIONFILTER(JobBudgetLineLoc);
+                                 SendMarkedLinesToCalendar(JobBudgetLineLoc);
+                                 // STOP PSA051.stw
+                               END;
+                                }
+      { 5025864 ;1   ;ActionGroup;
+                      CaptionML=[DEU=R&essourcen;
+                                 ENU=R&esources];
+                      Image=Resource }
+      { 5025863 ;2   ;Action    ;
+                      Name=ResPerJobMatrix;
+                      CaptionML=[DEU=Ressourcen pro Projekt;
+                                 ENU=Resource Allocated per Job];
+                      ToolTipML=[DEU=Zeigt die Ressourcenzuordnung dieses Projekts an.;
+                                 ENU=View this job's resource allocation.];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=ViewJob;
+                      OnAction=BEGIN
+                                 // START PSA058.stw
+                                 ShowResourcesPerJob;
+                                 // STOP PSA058.stw
+                               END;
+                                }
+      { 5025862 ;2   ;Action    ;
+                      Name=ResGrPerJobMatrix;
+                      CaptionML=[DEU=Ressourcengr. pro Projekt;
+                                 ENU=Res. Group Allocated per Job];
+                      ToolTipML=[DEU=Zeigt die Ressourcengruppenzuordnung des Projekts an.;
+                                 ENU=View the job's resource group allocation.];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=ResourceGroup;
+                      OnAction=BEGIN
+                                 // START PSA058.stw
+                                 ShowResourceGroupsPerJob;
+                                 // STOP PSA058.stw
+                               END;
+                                }
+      { 5025861 ;2   ;Action    ;
+                      Name=ShowCapaPlan;
+                      CaptionML=[DEU=KapazitÑtsplan;
+                                 ENU=Capacity Plan];
+                      ToolTipML=[DEU=WÑhlen Sie eine Ressource aus, die noch KapazitÑt hat.;
+                                 ENU=Choose a resource based on capacity.];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=WorkCenterLoad;
+                      OnAction=BEGIN
+                                 // START PSA058.stw
+                                 ShowResCapPlan;
+                                 CurrPage.UPDATE;
+                                 // STOP PSA058.stw
+                               END;
+                                }
+      { 5025860 ;2   ;Action    ;
+                      Name=Skills;
+                      CaptionML=[DEU=Qualifikationen;
+                                 ENU=Skills];
+                      ToolTipML=[DEU=ôffnet die Liste der Qualifikationen, die fÅr die Bearbeitung dieser Aufgaben notwendig sind.;
+                                 ENU=Opens the list of skills needed to process this to-do.];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5025905;
+                      RunPageLink=Job No.=FIELD(Job No.),
+                                  Job Budget Name=FIELD(Job Budget Name),
+                                  Version No.=FIELD(Version No.),
+                                  PSP Line No.=FIELD(PSP Line No.),
+                                  Budget Line No.=FIELD(Line No.);
+                      Visible=FALSE;
+                      Image=Skills }
+      { 5025859 ;2   ;Action    ;
+                      Name=ShowResWithSkills;
+                      CaptionML=[DEU=&Ress. mit Qualifik. zuweisen;
+                                 ENU=Assign Res. with skill];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=ResourceSkills;
+                      OnAction=BEGIN
+                                 // START PSA058.stw
+                                 ShowResListWithSkill;
+                                 // STOP PSA058.stw
+                               END;
+                                }
+      { 5025858 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Zeile;
+                                 ENU=Line];
+                      Image=Line }
+      { 5025851 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+E;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026070;
+                      RunPageOnRec=Yes;
+                      Image=Card }
+      { 5025857 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 // START PSA053.stw
+                                 ShowDimensions;
+                                 // STOP PSA053.stw
+                               END;
+                                }
+      { 5025856 ;2   ;Action    ;
+                      CaptionML=[DEU=Reservierungsposten;
+                                 ENU=Reservation Entries];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=ReservationLedger;
+                      OnAction=BEGIN
+                                 ShowReservationEntries(TRUE);
+                               END;
+                                }
+      { 5025866 ;2   ;Action    ;
+                      CaptionML=[DEU=VorgÑnger;
+                                 ENU=PreCursors];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=RoutingVersions;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // START PSA040.stw
+                                 ShowTaskLinksToLine;
+                                 CurrPage.UPDATE(FALSE);
+                                 // STOP PSA040.stw
+                               END;
+                                }
+      { 5025879 ;2   ;Action    ;
+                      CaptionML=[DEU=Nachfolger;
+                                 ENU=Successor];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=RoutingVersions;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // START PSA040.stw
+                                 ShowTaskLinksFromLine;
+                                 CurrPage.UPDATE(FALSE);
+                                 // STOP PSA040.stw
+                               END;
+                                }
+      { 5025961 ;2   ;Action    ;
+                      CaptionML=[DEU=Budgetaufgaben Navigate;
+                                 ENU=To-do Navigate];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // START PSA050.stw
+                                 StartToDoNoSearch;
+                                 // STOP PSA050.stw
+                               END;
+                                }
+      { 5025854 ;2   ;Action    ;
+                      CaptionML=[DEU=V&ortext;
+                                 ENU=&Beginning Text];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=BeginningText;
+                      OnAction=BEGIN
+                                 ShowPSATextLines(0);
+                               END;
+                                }
+      { 5025852 ;2   ;Action    ;
+                      CaptionML=[DEU=N&achtext;
+                                 ENU=&Ending Text];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=EndingText;
+                      OnAction=BEGIN
+                                 ShowPSATextLines(1);
+                               END;
+                                }
+      { 5025850 ;2   ;Action    ;
+                      CaptionML=[DEU=Bemerkungen;
+                                 ENU=Comment];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026267;
+                      RunPageLink=Table Name=CONST(Job Budget Line),
+                                  No.=FIELD(Job No.),
+                                  Job Budget Name=FIELD(Job Budget Name),
+                                  Version No.=FIELD(Version No.),
+                                  Table Line=FIELD(PSP Line No.),
+                                  Budget Line No.=FIELD(Line No.);
+                      Image=ViewComments }
+      { 5026103 ;2   ;ActionGroup;
+                      CaptionML=[DEU=Earned Value;
+                                 ENU=History];
+                      Image=History }
+      { 5026101 ;3   ;Action    ;
+                      CaptionML=[DEU=Earned Value Analyse;
+                                 ENU=Earned Value Analysis];
+                      ApplicationArea=#KVSPSAEVA;
+                      OnAction=BEGIN
+                                 // Start EVA.tst
+                                 PAGE.RUNMODAL(PAGE::"EVA Budget Line",Rec);
+                                 // Stop EVA.tst
+                               END;
+                                }
+      { 5026100 ;3   ;Action    ;
+                      CaptionML=[DEU=Earned Value Historie;
+                                 ENU=Earned Value History];
+                      ApplicationArea=#KVSPSAEVA;
+                      OnAction=VAR
+                                 EVABudgetLineListLoc@5026104 : Page 5026035;
+                                 EVABudgetLineLoc@5026105 : Record 5026032;
+                               BEGIN
+                                 // Start EVA.tst
+                                 EVABudgetLineLoc.SETRANGE("Job No.","Job No.");
+                                 EVABudgetLineLoc.SETRANGE("PSP-Line No","PSP Line No.");
+                                 EVABudgetLineLoc.SETRANGE("Budget Line No.","Line No.");
+                                 EVABudgetLineLoc.SETRANGE("Version No.",Rec."Version No.");
+                                 EVABudgetLineLoc.SETRANGE("Task Code",Rec."Task Code");
+                                 EVABudgetLineLoc.SETRANGE("Step Code",Rec."Step Code");
+                                 EVABudgetLineLoc.SETRANGE("Phase Code",Rec."Phase Code");
+                                 EVABudgetLineListLoc.SETTABLEVIEW(EVABudgetLineLoc);
+                                 EVABudgetLineListLoc.RUNMODAL;
+                                 // Stop EVA.tst
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5025952;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025951;1;Group     ;
+                GroupType=Repeater;
+                FreezeColumnID=Description }
+
+    { 5025950;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No. of Precursors";
+                Visible=FALSE;
+                DrillDownPageID=Budget Line Task Links ForLine;
+                ImplicitType=Integer }
+
+    { 5025954;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No. of Successors";
+                Visible=FALSE;
+                DrillDownPageID=Budget Line Task Links ToLine;
+                ImplicitType=Integer }
+
+    { 5025949;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Precursors;
+                Visible=FALSE;
+                ImplicitType=Text250 }
+
+    { 5025955;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Successors;
+                Visible=FALSE;
+                ImplicitType=Text250 }
+
+    { 5025948;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Requisition;
+                Visible=FALSE;
+                Editable=IsWorkPackageLine;
+                ImplicitType=Boolean }
+
+    { 5025947;2;Field     ;
+                CaptionML=[DEU=Budgetart;
+                           ENU=Budget Type];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Type;
+                Editable=IsWorkPackageLine;
+                ImplicitType=Option }
+
+    { 5025946;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No.";
+                Editable=IsWorkPackageLine;
+                OnValidate=BEGIN
+                             IF ("Line No." <> 0) AND (xRec."No." <> '') THEN  //Function to change No. has been called in table
+                               CurrPage.UPDATE(FALSE);
+
+                             // Start psa37.mr
+                             IF "Line No." = 0 THEN BEGIN
+                               CurrPage.SAVERECORD;
+                               OnValidateNoAfterInsert;
+                             END;
+                             // Stop psa37.mr
+                           END;
+
+                ShowMandatory=TRUE;
+                ImplicitType=Code20 }
+
+    { 5025945;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Variant Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5026321;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Budgetzeile aus einem HOAI-Leistungsbild erzeugt wurde. Bei derartigen Budgetzeilen kînnen bestimmte Felder wie der Verkaufspreis nicht direkt verÑndert werden, da sie von den HOAI-Leistungsbildern vorbelegt sind.;
+                           ENU=Specifies if the budget line was created out of a HOAI service scope. For these budget lines certain fields like the sales price cannot be changed directly since they are defined by the HOAI service scopes.];
+                ApplicationArea=#KVSPSAHOAI;
+                SourceExpr="HOAI Line";
+                Visible=ShowHOAI;
+                Enabled=ShowHOAI;
+                ImplicitType=Boolean }
+
+    { 5026323;2;Field     ;
+                ToolTipML=[DEU=Gibt fÅr HOAI-Zeilen den Bauabschnitt der zugehîrigen HOAI-Leistung an.;
+                           ENU=Specifies for HOAI lines the construction section of the related HOAI service.];
+                ApplicationArea=#KVSPSAHOAI;
+                SourceExpr="HOAI Construction Section";
+                Visible=ShowHOAI;
+                Enabled=ShowHOAI;
+                ImplicitType=Code10 }
+
+    { 5026324;2;Field     ;
+                ToolTipML=[DEU=Gibt fÅr HOAI-Zeilen das Leistungsbild der zugehîrigen HOAI-Leistung an.;
+                           ENU=Specifies for HOAI lines the service scope of the related HOAI service.];
+                ApplicationArea=#KVSPSAHOAI;
+                SourceExpr="HOAI Service Scope Code";
+                Visible=ShowHOAI;
+                Enabled=ShowHOAI;
+                ImplicitType=Code20 }
+
+    { 5026322;2;Field     ;
+                ToolTipML=[DEU=Gibt fÅr HOAI-Zeilen die Art der zugehîrigen HOAI-Leistung an.;
+                           ENU=Specifies for HOAI lines the type of the related HOAI service.];
+                ApplicationArea=#KVSPSAHOAI;
+                SourceExpr="HOAI Service Type";
+                Visible=ShowHOAI;
+                Enabled=ShowHOAI;
+                ImplicitType=Option }
+
+    { 5026320;2;Field     ;
+                ToolTipML=[DEU=Gibt fÅr HOAI-Zeilen die zugehîrige HOAI-Leistung an.;
+                           ENU=Specifies for HOAI lines the related HOAI service.];
+                ApplicationArea=#KVSPSAHOAI;
+                SourceExpr="HOAI Service Code";
+                Visible=ShowHOAI;
+                Enabled=ShowHOAI;
+                ImplicitType=Code30 }
+
+    { 5025944;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Starting Date";
+                Editable=IsWorkPackageLine;
+                ShowMandatory=TRUE;
+                ImplicitType=Date }
+
+    { 5025956;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Fixed Starting Date";
+                Visible=FALSE;
+                Editable=IsWorkPackageLine;
+                ImplicitType=Boolean }
+
+    { 5025943;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Ending Date";
+                Editable=IsWorkPackageLine;
+                ImplicitType=Date }
+
+    { 5025957;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Fixed Ending Date";
+                Visible=FALSE;
+                Editable=IsWorkPackageLine;
+                ImplicitType=Boolean }
+
+    { 5025926;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Duration in Days";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 5026102;2;Field     ;
+                ApplicationArea=#KVSPSAEVA;
+                SourceExpr="Closing Date";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 5025953;2;Field     ;
+                ToolTipML=[DEU=FÅr MS-Project Schnittstelle;
+                           ENU=For MS-project Interface];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Planning Type";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 5025940;2;Field     ;
+                ToolTipML=[DEU=FÅr MS-Project Schnittstelle;
+                           ENU=For MS-project Interface];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Transaction Type";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 5025942;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Description;
+                Editable=IsWorkPackageLine;
+                ImplicitType=Text100 }
+
+    { 5025941;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Description 2";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 5025939;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="To-Do No.";
+                OnAssistEdit=BEGIN
+                               // START PSA050.stw
+                               StartToDoNoSearch;
+                               // STOP PSA050.stw
+                             END;
+
+                ImplicitType=Code10 }
+
+    { 5025938;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Priority;
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 50001;2  ;Field     ;
+                SourceExpr="Supplement Number";
+                ImplicitType=Code20 }
+
+    { 5025937;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Status;
+                ImplicitType=Option }
+
+    { 5025936;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Transfer Budget Txt into Purch";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025935;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Transfer Budget Txt into Sales";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025966;2;Field     ;
+                ApplicationArea=#KVSPSAIC;
+                SourceExpr="No IC-Transfer";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025934;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Customer Price Group";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025933;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Customer Disc. Group";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50010;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Customer Reference";
+                ImplicitType=Code30 }
+
+    { 50009;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Ship-to Job Address";
+                ImplicitType=Boolean }
+
+    { 50008;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Ship-to Vendor No.";
+                ImplicitType=Code20 }
+
+    { 50007;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Ship-to Vendor Address";
+                ImplicitType=Code10 }
+
+    { 50006;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Ship-to Customer No.";
+                ImplicitType=Code20 }
+
+    { 50005;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Ship-to Customer Address";
+                ImplicitType=Code10 }
+
+    { 50036;2  ;Field     ;
+                SourceExpr="Shipment Method Code";
+                ImplicitType=Code10 }
+
+    { 5025932;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Purchase By Vendor";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50012;2  ;Field     ;
+                DrillDown=No;
+                Description=KVS New;
+                SourceExpr="Purchase By Vendor Name";
+                ImplicitType=Text100 }
+
+    { 50003;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Vendor Item No.";
+                ImplicitType=Text30 }
+
+    { 50002;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Expected Rcpt. Date";
+                ImplicitType=Date }
+
+    { 5025931;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Work Type Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025930;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Unit of Measure Code";
+                ImplicitType=Code10 }
+
+    { 5025929;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr=Quantity;
+                Editable=IsWorkPackageLine;
+                OnValidate=BEGIN
+                             IF Type = Type::Item THEN BEGIN
+                               UpdateItemPurchQTYPrice;
+                               UpdateItemSalesQTYPrice;
+                             END;
+
+                             AutoAllocation;
+
+                             CurrPage.UPDATE(FALSE);
+                           END;
+
+                ShowMandatory=TRUE;
+                ImplicitType=Decimal }
+
+    { 5025928;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Qty. per Unit of Measure";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025927;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Quantity (Base)";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(FALSE);
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 5025925;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Reserve;
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 5025924;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Reserved Quantity";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025923;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Job Inventory (Base)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025922;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Qty. in Requ.-Lines (Base)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025921;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Qty. in Purchase Quote (Base)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025920;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Qty. in Purchase Order (Base)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50035;2  ;Field     ;
+                SourceExpr="Purch. Order No.";
+                ImplicitType=Code20 }
+
+    { 5025919;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Qty. Delivered in Purchase (B)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025918;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Qty. Time Obligo (Base)";
+                ImplicitType=Decimal }
+
+    { 5025917;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Qty. IC Obligo (Base)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025916;2;Field     ;
+                ApplicationArea=#KVSPSAIC;
+                BlankZero=Yes;
+                SourceExpr="Total Price IC Obligo (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025915;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Usage Qty. (Base)";
+                ImplicitType=Decimal }
+
+    { 5025914;2;Field     ;
+                CaptionML=[DEU=Restbudgetmenge (Basis);
+                           ENU=Outstanding Qty. (Base)];
+                ApplicationArea=#KVSPSABasic;
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr=CalcOutStandingQtyBase();
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5025962;2;Field     ;
+                CaptionML=[DEU=Restauftragsmenge (Basis);
+                           ENU=Outstanding Invoicing Qty. (Base)];
+                ApplicationArea=#KVSPSABasic;
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr=CalcOutStandingInvQtyBase();
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 50004;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Promised Delivery Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 50013;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Date Shipped";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 5025913;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Progress %";
+                Editable=EditableProgress;
+                ImplicitType=Integer }
+
+    { 5026104;2;Field     ;
+                ApplicationArea=#KVSPSAEVA;
+                SourceExpr="25er Progress";
+                Visible=Show25erProgress;
+                ImplicitType=Option }
+
+    { 5025912;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Qty. to Complete";
+                ImplicitType=Decimal }
+
+    { 5025911;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Estimated Qty. to Complete";
+                ImplicitType=Decimal }
+
+    { 5025910;2;Field     ;
+                ApplicationArea=#KVSPSAIC;
+                SourceExpr="Location Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025909;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Bin Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025908;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025907;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025906;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Manual Direct Unit Cost";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025905;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Direct Unit Cost (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025904;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Unit Cost (LCY)";
+                OnValidate=BEGIN
+                             CurrPage.SAVERECORD;
+                             CurrPage.UPDATE(FALSE);
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 5025903;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Total Cost (LCY)";
+                ImplicitType=Decimal }
+
+    { 50021;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Calculation";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 50020;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50019;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50018;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Administr. Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50017;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50016;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50015;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50014;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Total Cost w. Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 5025902;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Usage Cost (LCY)";
+                ImplicitType=Decimal }
+
+    { 50028;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50027;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50026;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Administration Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50025;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50024;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50023;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50022;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Total Cost with Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 5025901;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Usage Price (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025880;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Usage Inv. Qty.";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025881;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Usage Inv. Qty. (Base)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025900;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Estimated Amt to Compl. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50031;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Calc. Unit Cost";
+                ImplicitType=Decimal }
+
+    { 50030;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Calc. Quantity";
+                ImplicitType=Decimal }
+
+    { 50029;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Calc. Cost Amount";
+                ImplicitType=Decimal }
+
+    { 5025876;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=Chargeable;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 5025875;2;Field     ;
+                ApplicationArea=#KVSPSABase;
+                BlankZero=Yes;
+                SourceExpr="Invoicing Qty. %";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 5025899;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Invoicing Quantity";
+                OnValidate=BEGIN
+                             IF Type = Type::Item THEN
+                               UpdateItemSalesQTYPrice;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 5025898;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Invoicing Unit of Measure Code";
+                ImplicitType=Code10 }
+
+    { 5025897;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Invoicing Quantity (Base)";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(FALSE);
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 5025896;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job Invoice Currency Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025895;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Invoice Currency Date";
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 5025894;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Invoice Currency Factor";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025893;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Sales Price in FCY";
+                ImplicitType=Boolean }
+
+    { 5025892;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Unit Price (ICY)";
+                OnValidate=BEGIN
+                             CurrPage.SAVERECORD;
+                             CurrPage.UPDATE(FALSE);
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 5025891;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Total Price (ICY)";
+                ImplicitType=Decimal }
+
+    { 5025890;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Line Discount %";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 5025889;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Line Discount Amount (ICY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025888;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Unit Price (LCY)";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 5025887;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Total Price (LCY)";
+                ImplicitType=Decimal }
+
+    { 5025886;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Line Discount Amount (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025885;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Fixed Job Price";
+                ImplicitType=Boolean }
+
+    { 5025884;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Act. Sales Qty. (Base)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025883;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Act. Sales Price (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025958;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Qty. post. Inv. Ledger";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025959;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Inv. Qty. post. Inv. Ledger";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50034;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Effort Type Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50033;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Qty. in unp. Job Shipment (B)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50032;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Qty. in post. Job Shipment (B)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Causer of Demand Name";
+                Visible=FALSE;
+                ImplicitType=Text80 }
+
+  }
+  CODE
+  {
+    VAR
+      C_PSA002@5025856 : TextConst 'DEU=Budgetzeilen bitte nur fÅr Arbeitspakete welche nicht als Meilenstein markiert sind anlegen.;ENU=Budget Lines only for Work Packages which are not a milesone.';
+      C_PSA005@5025853 : TextConst 'DEU=PSP-Zeile befindet sich im Status Angebot.;ENU=PSP-Line Status is quote.';
+      ActPSPLine@5025855 : Record 5026264;
+      IsWorkPackageLine@5025854 : Boolean INDATASET;
+      CanSendToCalendar@5025857 : Boolean INDATASET;
+      EVASetup@5026102 : Record 5026036;
+      EditableProgress@5026101 : Boolean;
+      Show25erProgress@5026100 : Boolean;
+      ShowHOAI@5026320 : Boolean;
+
+    LOCAL PROCEDURE SetEditable@5025869();
+    BEGIN
+      ActPSPLine.RESET;
+      IF NOT ActPSPLine.GET("Job No.","Job Budget Name","Version No.","PSP Line No.") THEN
+        ActPSPLine.INIT;
+
+      // START PSA044.stw + PSA048.mr
+      IsWorkPackageLine := (ActPSPLine.Type = ActPSPLine.Type::"Work Package") AND NOT ActPSPLine.Milestone;
+      // STOP PSA048.mr
+      IF NOT IsWorkPackageLine THEN BEGIN
+        "Starting Date" := 0D;
+        "Ending Date" := 0D;
+      END;
+      // STOP PSA044.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dde  Daniel Detzel
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      dm   David Maravic (Ever Near)
+      psc  Patrick Schwarzfischer
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      ...             mr                old Descriptions deleted
+      36  10.01.13    mr   111          New MenuItem: Card
+      37  26.02.13    mr   118          New MenuItem: ChangeWP
+      35  2013-07-09  mr   191          new field "No IC-Transfer"
+      36  2013-10-18  mr    80          new fields
+                                         180 Invoicing Qty. %
+                                         181 Chargeable
+      37  2013-11-25  mr   353          saverecord + call new function in No. if Budgetline is not inserted
+      37  2014-01-28  stw               Delete old Job-Todo-Connections
+      38  2014-01-29  mr                BlankZero in all Amounts, Prices etc.
+      39  2014-02-26  stw  397          Delete Job ToDos
+      040 2014-07-23  stw  523          Successor/PrecursorMgt
+      041 2014-10-22  mr   598          ShowMandatory
+      042 2014-12-22  stw  638          Show Usage Inv. Qty
+      043 2015-02-02  stw  690          Delete Mega Board Fixing
+      044 2015-02-02  stw  690          Optimizing Code
+      045 2015-02-11  mr   400          new function "Standard Sorting"
+      046 2015-03-23  mr   679          new fields
+                                          360 Duration
+                                          361 Planning Type
+                                          362 Transaction Type
+      047 2015-05-15  stw  619          Show Fixed Starting/Ending Date
+      048 2015-07-22  mr   521          Test On Milestone
+      049 2016-02-11  dde  1104         new fields
+                                         - 417 "Qty. post. Inv. Ledger"
+                                         - 418 "Inv. Qty. post. Inv. Ledger"
+      050 2016-03-31  stw  981          Searhc For To-Do No.
+      051 2017-03-13  stw  1499         New Action: Send Budget Lines to Outlook
+      052 2017-04-10  tst  1392         EVA Module
+                                          new field "To-Do Progress PSP","25er Progress","Closing Date"
+      053 2017-09-12  dm   1694         OMA Tool suggestions applied
+      054 2017-12-06  mr   1804         new function CalcOutStandingInvQtyBase()
+      055 2018-01-23  stw  1842         ID-Cleanup Page Res. Capacity Plan
+      056 2018-05-09  mr                set some fields to visible=false
+      057 2018-05-30  psc  1895         Integration for HOAI:
+                                        Fields added: HOAI Line, HOAI Service Type, HOAI Service Code, HOAI Service Scope Code, HOAI Construction Section
+                                        Code added in OnOpenPage
+                                        Global added: ShowHOAI
+      058 2018-08-16  stw  2016         Tooltips, small redesigns
+      059 2019-06-27  mr                Skills set to visible=FALSE, not in use on Budget Line Level
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-26  stw     51           New Field Effort Type
+                              54           Add New Fields for Additions
+                              61           New Action "Split Lines by Amount"
+                              1045         Insert field "Qty. in unp. Job Shipment (B)", "Qty. in post. Job Shipment (B)"
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS111  2020-08-13  DAKO    100058373    New Field "Vendor Name"
+      002 HIS126  2020-10-13  DAKO    KT1296       New Field "Customer reference"
+      003 HIS135  2020-10-16  DAKO    HIS135       New Fields
+                                                    - Ship-to Vendor No.
+                                                    - Ship-to Vendor Address
+                                                    - Ship-to Customer No.
+                                                    - Ship-to Customer Address
+      004 HIS146  2020-10-28  DAKO    HIS146       New Field "Ship-to Job Address"
+      005 HIS150  2020-11-13  DAKO    200040995    New Field "Vendor Item No."
+      006 HIS217  2021-03-02  DAKO    200043639    New Field "Expected Rcpt. Date"
+      007 HIS259  2021-05-17  DAKO    200044608    New Field "Causer of Demand Name"
+      008 HIS301  2021-09-01  DAKO    200053730    New Field "Budget Calculation"
+      009 HIS     2023-12-12  DAKO                 New Field "Purch. Order No."
+    }
+    END.
+  }
+}
+

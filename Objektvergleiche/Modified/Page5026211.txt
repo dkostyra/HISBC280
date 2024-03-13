@@ -1,0 +1,916 @@
+OBJECT Page 5026211 ZDE Time Recording
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.11.22;
+    Time=13:06:11;
+    Version List=PSA13.00,HIS14.03,KVS14.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ZDE Zeiterfassung;
+               ENU=ZDE Time Recording];
+    ApplicationArea=#KVSPSABasic;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table2000000007;
+    SourceTableView=SORTING(Period Type,Period Start)
+                    WHERE(Period Type=CONST(Date));
+    PageType=Document;
+    UsageCategory=Tasks;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Vorlagen;
+                                ENU=New,Process,Report,Templates];
+    OnOpenPage=VAR
+                 UserSetupLoc@5025850 : Record 91;
+               BEGIN
+                 //start psa006.mr + psa010.mr
+                 IF NOT ModLicMgt.IsLicensed('904666') AND NOT ModLicMgt.IsLicensed('904803') THEN
+                   ERROR(C_PSA_LicErr);
+                 //stop psa006.mr + psa010.mr
+                 UserSetupLoc.GET(USERID);
+                 ResNo := UserSetupLoc."Resource No.";
+                 // START PSA008.stw
+                 ResNoEditable := PSATimeManagement.ResAdmFilterExists;
+                 // STOP PSA008.stw
+                 // START PSA002.stw
+                 LastResNo := ResNo;
+                 // STOP PSA002.stw
+                 IF NOT UserSetupLoc."Other Resources" AND
+                    (ResNo = '')
+                 THEN BEGIN
+                   UserSetupLoc.TESTFIELD("Resource No.");
+                 END;
+                 SetResNo;
+
+                 IF GETFILTER("Period Start") = '' THEN BEGIN
+                   "Period Start" := TODAY;
+                   CreateZDEifNotExists;
+                 END;
+               END;
+
+    OnQueryClosePage=BEGIN
+                       // START PSA002.stw
+                       DeleteEmptyZDECard(ResNo);
+                       // STOP PSA002.stw
+                       EXIT(TRUE);
+                     END;
+
+    OnAfterGetCurrRecord=VAR
+                           PostZDEHeaderLoc@5025851 : Record 5026247;
+                           ZDEHeaderLoc@5025850 : Record 5026244;
+                           ChosenDateLoc@5025852 : Date;
+                         BEGIN
+                           IF ResNo = '' THEN BEGIN
+                             MESSAGE(C_PSA_EnterResFirstMsg);
+                             EXIT;
+                           END;
+
+                           ChosenDateLoc := GetChosenDate;
+                           IF (ChosenDateLoc <> 0D) AND
+                              (ChosenDateLoc <> "Period Start")
+                           THEN BEGIN
+                             GET("Period Type"::Date,ChosenDateLoc);
+                           END;
+
+                           IsPostedZDE := PostZDEHeaderLoc.GET(ResNo,"Period Start");
+                           IsOpenZDE := ZDEHeaderLoc.GET(ResNo,"Period Start");
+
+                           SetDate;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5025863 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5025864 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Infos;
+                                 ENU=Infos];
+                      Image=Action }
+      { 5025865 ;2   ;Action    ;
+                      CaptionML=[DEU=R&essource;
+                                 ENU=R&esource];
+                      ToolTipML=[DEU=ôffnet die Ressourcenkarte zu dieser Ressource.;
+                                 ENU=Opens the resource card of the current resource.];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=Resource;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ResLoc@5025850 : Record 156;
+                               BEGIN
+                                 IF ResNo = '' THEN BEGIN
+                                   MESSAGE(C_PSA_EnterResFirstMsg);
+                                   EXIT;
+                                 END;
+                                 ResLoc.RESET;
+                                 ResLoc.SETRANGE("No.",ResNo);
+                                 PAGE.RUN(PAGE::"Resource Card",ResLoc);
+                               END;
+                                }
+      { 5025851 ;2   ;Action    ;
+                      CaptionML=[DEU=Ung. Zeitkarten;
+                                 ENU=Unpost. Cards];
+                      ToolTipML=[DEU=Zeigt alle noch nicht gebuchten ZDE-Karten der Ressource an.;
+                                 ENU=List of unposted ZDE-Cards of the resource.];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=ListPage;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ZDEHeaderLoc@5025850 : Record 5026244;
+                               BEGIN
+                                 // START PSA004.stw
+                                 IF ResNo = '' THEN BEGIN
+                                   MESSAGE(C_PSA_EnterResFirstMsg);
+                                   EXIT;
+                                 END;
+                                 ZDEHeaderLoc.RESET;
+                                 ZDEHeaderLoc.SETRANGE("No.",ResNo);
+                                 PAGE.RUN(PAGE::"ZDE-Cards List",ZDEHeaderLoc);
+                                 // STOP PSA004.stw
+                               END;
+                                }
+      { 5025866 ;2   ;Action    ;
+                      CaptionML=[DEU=&Geb. Zeitkarten;
+                                 ENU=&Post. Timecards];
+                      ToolTipML=[DEU=Zeigt alle bereits gebuchten ZDE-Karten der Ressource an.;
+                                 ENU=List of posted ZDE-Cards of the resource.];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=PostedTimeSheet;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PostZDEHeaderLoc@5025850 : Record 5026247;
+                               BEGIN
+                                 IF ResNo = '' THEN BEGIN
+                                   MESSAGE(C_PSA_EnterResFirstMsg);
+                                   EXIT;
+                                 END;
+                                 PostZDEHeaderLoc.RESET;
+                                 PostZDEHeaderLoc.SETRANGE("No.",ResNo);
+                                 PAGE.RUN(PAGE::"Post. ZDE-Card List",PostZDEHeaderLoc);
+                               END;
+                                }
+      { 5025867 ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      CaptionML=[DEU=&Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie ZDEKarten zuweisen kînnen, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to zde cards to distribute costs and analyze transaction history.];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF IsOpenZDE THEN BEGIN
+                                   CurrPage.OpenHeader.PAGE.ShowDimensions;
+                                 END;
+                                 IF IsPostedZDE THEN BEGIN
+                                   CurrPage.PostedHeader.PAGE.ShowDimensions;
+                                 END;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5025859 ;2   ;Action    ;
+                      Name=Absence Registration;
+                      CaptionML=[DEU=Abwesenheitsregistrierungen;
+                                 ENU=Absence Registration];
+                      ToolTipML=[DEU=Zeigt die Abwesenheitsregistrierungen der Ressource zum kompletten Jahr des Erfassungsdatums an.;
+                                 ENU=List the absence registration of the resource to the complete year of the registration date.];
+                      ApplicationArea=#KVSPSABasic;
+                      Description=KVS Show Always - Enabled True;
+                      Promoted=Yes;
+                      Enabled=TRUE;
+                      Image=Absence;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 EmployeeAbsenceLoc@5025850 : Record 5207;
+                               BEGIN
+                                 IF ResNo = '' THEN BEGIN
+                                   MESSAGE(C_PSA_EnterResFirstMsg);
+                                   EXIT;
+                                 END;
+
+                                 EmployeeAbsenceLoc.RESET;
+                                 EmployeeAbsenceLoc.SETCURRENTKEY("Resource No.","From Date");
+                                 EmployeeAbsenceLoc.SETRANGE("Resource No.",ResNo);
+                                 // START PSA005.stw
+                                 EmployeeAbsenceLoc.SETRANGE("From Date",CALCDATE('<-CY>',"Period Start"),CALCDATE('<CY>',"Period Start"));
+                                 // STOP PSA005.stw
+                                 PAGE.RUNMODAL(PAGE::"Absence Registration",EmployeeAbsenceLoc);
+                               END;
+                                }
+      { 5025857 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Projekt&zeitposten;
+                                 ENU=Job T&ime Entry];
+                      ToolTipML=[DEU=Zeigt alle Projektzeitposten, die an diesem Tag fÅr diese Ressource gebucht wurden.;
+                                 ENU=Shows all job time ledger entries posted on this day for this resource.];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Enabled=IsPostedZDE;
+                      Image=JobLedger;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 JobTimeLedgerEntryLoc@5025850 : Record 5025854;
+                               BEGIN
+                                 IF ResNo = '' THEN BEGIN
+                                   MESSAGE(C_PSA_EnterResFirstMsg);
+                                   EXIT;
+                                 END;
+
+                                 JobTimeLedgerEntryLoc.RESET;
+                                 JobTimeLedgerEntryLoc.SETCURRENTKEY("Resource No.","Posting Date","Job No.");
+                                 JobTimeLedgerEntryLoc.SETRANGE("Resource No.",ResNo);
+                                 JobTimeLedgerEntryLoc.SETRANGE("Posting Date","Period Start");
+                                 PAGE.RUNMODAL(0,JobTimeLedgerEntryLoc);
+                               END;
+                                }
+      { 5025858 ;2   ;Action    ;
+                      CaptionML=[DEU=Pr&ojektposten;
+                                 ENU=Job E&ntries];
+                      ToolTipML=[DEU=Zeigt alle Projektposten, die an diesem Tag fÅr diese Ressource gebucht wurden.;
+                                 ENU=Shows all job ledger entries posted on this day for this resource.];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Enabled=IsPostedZDE;
+                      Image=JobLedger;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 JobLedgerEntryLoc@5025850 : Record 169;
+                               BEGIN
+                                 IF ResNo = '' THEN BEGIN
+                                   MESSAGE(C_PSA_EnterResFirstMsg);
+                                   EXIT;
+                                 END;
+
+                                 JobLedgerEntryLoc.RESET;
+                                 JobLedgerEntryLoc.SETCURRENTKEY("Job No.",Type,"No.","Posting Date");
+                                 JobLedgerEntryLoc.SETRANGE(Type,JobLedgerEntryLoc.Type::Resource);
+                                 JobLedgerEntryLoc.SETRANGE("No.",ResNo);
+                                 JobLedgerEntryLoc.SETRANGE("Posting Date","Period Start");
+                                 PAGE.RUNMODAL(0,JobLedgerEntryLoc);
+                               END;
+                                }
+      { 5025862 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5025850 ;1   ;Action    ;
+                      ShortCutKey=Ctrl+I;
+                      CaptionML=[DEU=Karte Anlegen;
+                                 ENU=Create Card];
+                      ToolTipML=[DEU=Manuelle Anlage eines ZDEKopfes.;
+                                 ENU=Create a ZDE header manually.];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Visible=FALSE;
+                      Image=New;
+                      OnAction=BEGIN
+                                 CreateZDEifNotExists;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 5025852 ;1   ;Action    ;
+                      ShortCutKey=Ctrl+D;
+                      CaptionML=[DEU=Karte Lîschen;
+                                 ENU=Delete Card];
+                      ToolTipML=[DEU=Manuelles Lîschen eines ZDEKopfes.;
+                                 ENU=Delete a ZDE header manually.];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Enabled=IsOpenZDE;
+                      Image=Delete;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ZDEHeaderLoc@5025850 : Record 5026244;
+                               BEGIN
+                                 CurrPage.OpenHeader.PAGE.GETRECORD(ZDEHeaderLoc);
+                                 IF CONFIRM(C_PSA_DeleteQst,FALSE,ZDEHeaderLoc."No.",ZDEHeaderLoc.Date) THEN BEGIN
+                                   ZDEHeaderLoc.DELETE(TRUE);
+                                 END;
+                               END;
+                                }
+      { 5025873 ;1   ;Action    ;
+                      ShortCutKey=Ctrl+F9;
+                      CaptionML=[DEU=&Freigeben;
+                                 ENU=Re&lease act. ZDE-Card];
+                      ToolTipML=[DEU=Bei der Freigabe werden PrÅfungen durchgefÅhrt. Ohne Freigabe kann eine ZDE-Karte nicht gebucht werden. Mit dieser Funktion wird nur die aktuelle Karte freigegeben.;
+                                 ENU=Release will do some checks. Without release it is not possible to post a ZDE-Card. With this function only the current card will be released.];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Enabled=IsOpenZDE;
+                      PromotedIsBig=Yes;
+                      Image=ReleaseDoc;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.OpenHeader.PAGE.Release;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5025874 ;1   ;Action    ;
+                      ShortCutKey=Ctrl+F8;
+                      CaptionML=[DEU=Status z&urÅcksetzen;
+                                 ENU=Re&open active ZDE-Card];
+                      ToolTipML=[DEU=Setzt die aktuelle Karte wieder in den Bearbeitungsmodus zurÅck.;
+                                 ENU=Change the current card back into change mode.];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Enabled=IsOpenZDe;
+                      Image=ReOpen;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.OpenHeader.PAGE.ReOpen;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5025861 ;1   ;Action    ;
+                      CaptionML=[DEU=&Stornieren;
+                                 ENU=&cancel Post. ZDE-Card Res.];
+                      ToolTipML=[DEU=Storniert die Buchungen zu dieser Karte und erstellt die offene ZDE Karte mit den gleichen Werten. Wurden nur Zeitposten errichtet sollte dies problemlos mîglich sein. Wurden allerdings bereits Projektposten erstellt, so hÑngt die Stornomîglichkeit von den individuellen Benutzerrechten und vom Abrechnungsstatus der Projektposten ab.;
+                                 ENU=Cancel the postings to that card and recreates the open ZDE Card with the same values. If there are only time ledger entries existing the cancel should work without any problems. If there are job ledger existing the success is related to the individual user rights and to the invoicing status of the job ledger entries.];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Enabled=IsPostedZDE;
+                      Image=Cancel;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.PostedHeader.PAGE.CancelCard;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5025868 ;1   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=ZDE-&Karten freigeben;
+                                 ENU=Release ZDE-Cards];
+                      ToolTipML=[DEU=Bei der Freigabe werden PrÅfungen durchgefÅhrt. Ohne Freigabe kann eine ZDE-Karte nicht gebucht werden. Mit dieser Funktion kînnen gleich mehrere Karten per Filterung freigegeben werden.;
+                                 ENU=Release will do some checks. Without release it is not possible to post a ZDE-Card. With this function it is possible to release several cards by filter.];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=ReleaseDoc;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 ZDEHeaderLoc@5025850 : Record 5026244;
+                               BEGIN
+                                 // Start psa001.mr
+                                 ZDEHeaderLoc.RESET;
+                                 ZDEHeaderLoc.SETRANGE("No.",ResNo);
+                                 REPORT.RUNMODAL(REPORT::"Release ZDE-Cards",TRUE,FALSE,ZDEHeaderLoc);
+                                 //CurrPage.OpenHeader.PAGE.ReleaseMultiple;
+                                 // Stop psa001.mr
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5025872 ;1   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=ZDE-Karten &erstellen;
+                                 ENU=Create ZDE-Cards];
+                      ToolTipML=[DEU=Mit dieser Funktion kînnen gleich mehrere ZDE-Karten gleichzeitig erstellt werden.;
+                                 ENU=Function to create several ZDE-Cards at once.];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=NewSparkle;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 ResourceLoc@5025850 : Record 156;
+                                 CreateZDECardsLoc@5025851 : Report 5026244;
+                               BEGIN
+                                 // Start psa001.mr
+                                 ResourceLoc.SETRANGE("No.",ResNo);
+                                 CreateZDECardsLoc.SETTABLEVIEW(ResourceLoc);
+                                 CreateZDECardsLoc.RUNMODAL;
+                                 // Stop psa001.mr
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5025875 ;1   ;Action    ;
+                      ShortCutKey=F9;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Bu&chen;
+                                 ENU=P&ost];
+                      ToolTipML=[DEU=Bucht die erfassten Zeiten der aktuellen Karte als Projektzeitposten oder direkt als Projektposten (abhÑngig von der Projektmoduleinrichtung). Die ZDE Karte muss vorher freigegeben sein.;
+                                 ENU=Posts the registered times of the current card as job time ledger or directly as job ledger (depending on the job modul setting). The card must be released.];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Enabled=IsOpenZDE;
+                      PromotedIsBig=Yes;
+                      Image=PostOrder;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.OpenHeader.PAGE.PostCard;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5025871 ;1   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Stapelbuchen;
+                                 ENU=BatchPosting];
+                      ToolTipML=[DEU=Bucht die erfassten Zeiten gleich mehrerer Karten als Projektzeitposten oder direkt als Projektposten (abhÑngig von der Projektmoduleinrichtung).;
+                                 ENU=Posts the registered times of several cards as job time ledger or directly as job ledger (depending on the job modul setting).];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=PostBatch;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ZDEHeaderLoc@5025850 : Record 5026244;
+                                 ZDEPostingBatchLoc@5025851 : Report 5026246;
+                               BEGIN
+                                 // Start psa001.mr
+                                 ZDEHeaderLoc.SETRANGE("No.",ResNo);
+                                 ZDEPostingBatchLoc.SETTABLEVIEW(ZDEHeaderLoc);
+                                 ZDEPostingBatchLoc.RUN;
+                                 //CurrPage.OpenHeader.PAGE.PostMultiple;
+                                 // Stop psa001.mr
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 50004   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Hîrmann;
+                                 ENU=Hîrmann];
+                      Description=KVS New }
+      { 50005   ;2   ;Action    ;
+                      Name=KVS_CopyFromLastZDE;
+                      CaptionML=[DEU=Aus letzter Karte vorbelegen;
+                                 ENU=Initialize from last ZDE-Card];
+                      Description=KVS New;
+                      Promoted=Yes;
+                      Enabled=IsOpenZDE;
+                      Image=CopyWorksheet;
+                      OnAction=VAR
+                                 TimeCheckMgtLoc@50000 : Codeunit 50615;
+                               BEGIN
+                                 TimeCheckMgtLoc.CopyLastZDEtoZDE(ResNo,"Period Start");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 50003   ;    ;ActionContainer;
+                      Description=KVS New;
+                      ActionContainerType=Reports }
+      { 50002   ;1   ;Action    ;
+                      CaptionML=[DEU=Stempelkarte;
+                                 ENU=Time Card];
+                      Description=KVS New;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 // START KVS001.stw
+                                 PrintTVCard;
+                                 // STOP KVS001.stw
+                               END;
+                                }
+      { 50001   ;1   ;Action    ;
+                      CaptionML=[DEU=Projektposten / Ressource;
+                                 ENU=Job Ledger Entries];
+                      Description=KVS New;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 // START KVS001.stw
+                                 PrintJobEntryPerEmployee;
+                                 // STOP KVS001.stw
+                               END;
+                                }
+      { 50000   ;1   ;Action    ;
+                      CaptionML=[DEU=Projektzeitposten / Ressource;
+                                 ENU=Job Time Entries];
+                      Description=KVS New;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 // START KVS001.stw
+                                 PrintJobTimeEntryPerEmployee;
+                                 // STOP KVS001.stw
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5025884;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025880;1;Field     ;
+                CaptionML=[DEU=Ressource;
+                           ENU=Resource];
+                ToolTipML=[DEU=Gibt die Ressourcennummer der Zeiterfassung an. Wird automatisch durch die Ressourcennummer des aktuellen Benutzer vorbelegt, nur bei Administratoren kann diese durch eine Ressourcenauswahl mit einer anderen Ressource belegt werden.;
+                           ENU=Specifies the resource no. of the time registration. Defined automatically by the resource no. of the current user, only admins can select another resource.];
+                ApplicationArea=#KVSPSABasic;
+                NotBlank=Yes;
+                SourceExpr=ResNo;
+                TableRelation=Resource WHERE (Type=FILTER(<>Machine));
+                Editable=ResNoEditable;
+                OnValidate=BEGIN
+                             // START PSA011.stw
+                             OnValidateResNo;
+                             // STOP PSA011.stw
+                           END;
+
+                OnLookup=BEGIN
+                           // START PSA008.stw
+                           IF PSATimeManagement.LookupResWithAdmFilter(ResNo) THEN BEGIN
+                             // START PSA011.stw
+                             OnValidateResNo;
+                             // STOP PSA011.stw
+                           END;
+                           // STOP PSA008.stw
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 5025883;1;Field     ;
+                CaptionML=[DEU=Datum;
+                           ENU=Date];
+                ToolTipML=[DEU=Gibt das Datum der Zeiterfassung an. Die Kombination aus Ressourcennummer und Datum darf dabei nur 1x angelegt werden (inkl. der bereits gebuchten ZDE-Karten).;
+                           ENU=Specifies the date of the time registration. The combination of resource no. and date must be unique (including the posted ZDE-Cards).];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Period Start";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 5025882;1;Part      ;
+                Name=OpenHeader;
+                CaptionML=[DEU=ZDE-Karte;
+                           ENU=ZDE-Card];
+                ApplicationArea=#KVSPSABasic;
+                SubPageView=SORTING(No.,Date);
+                SubPageLink=Date=FIELD(Period Start);
+                PagePartID=Page5026212;
+                Visible=IsOpenZDE;
+                PartType=Page;
+                UpdatePropagation=Both }
+
+    { 5025881;1;Part      ;
+                Name=ZDELines;
+                CaptionML=[DEU=ZDE Zeilen;
+                           ENU=ZDE Lines];
+                ApplicationArea=#KVSPSABasic;
+                SubPageView=SORTING(ZDE No.,Date,Line No.);
+                SubPageLink=ZDE No.=FIELD(No.),
+                            Date=FIELD(Date);
+                PagePartID=Page5026224;
+                ProviderID=5025882;
+                Visible=IsOpenZDE;
+                PartType=Page;
+                UpdatePropagation=Both }
+
+    { 5025878;1;Part      ;
+                Name=PostedHeader;
+                CaptionML=[DEU=Gebuchte ZDE-Karte;
+                           ENU=Posted ZDE-Card];
+                ApplicationArea=#KVSPSABasic;
+                SubPageView=SORTING(No.,Date);
+                SubPageLink=Date=FIELD(Period Start);
+                PagePartID=Page5026213;
+                Visible=IsPostedZDE;
+                PartType=Page }
+
+    { 5025877;1;Part      ;
+                Name=PostZDELines;
+                CaptionML=[DEU=Geb. ZDE Zeilen;
+                           ENU=Posted ZDE Lines];
+                ApplicationArea=#KVSPSABasic;
+                SubPageView=SORTING(ZDE No.,Date,Line No.);
+                SubPageLink=ZDE No.=FIELD(No.),
+                            Date=FIELD(Date);
+                PagePartID=Page5026226;
+                ProviderID=5025878;
+                Visible=IsPostedZDE;
+                PartType=Page;
+                UpdatePropagation=Both }
+
+    { 5025879;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5025855;1;Part      ;
+                Name=TimeStatistics;
+                ApplicationArea=#KVSPSABasic;
+                SubPageView=SORTING(Period Type,Period Start);
+                SubPageLink=Period Type=FIELD(Period Type),
+                            Period Start=FIELD(Period Start);
+                PagePartID=Page5026215;
+                PartType=Page }
+
+    { 5025860;1;Part      ;
+                Name=DateChoiceActMonth;
+                CaptionML=[DEU=Aktueller Monat;
+                           ENU=Actual Month];
+                ApplicationArea=#KVSPSABasic;
+                SubPageView=SORTING(Number)
+                            WHERE(Number=CONST(0));
+                PagePartID=Page5026214;
+                Editable=FALSE;
+                PartType=Page;
+                UpdatePropagation=Both }
+
+    { 5025856;1;Part      ;
+                Name=DateChoiceNxtMonth;
+                CaptionML=[DEU=NÑchster Monat;
+                           ENU=Next Month];
+                ApplicationArea=#KVSPSABasic;
+                SubPageView=SORTING(Number)
+                            WHERE(Number=CONST(1));
+                PagePartID=Page5026214;
+                Editable=FALSE;
+                PartType=Page;
+                UpdatePropagation=Both }
+
+    { 5025876;1;Part      ;
+                Name=DateChoicePrvMonth;
+                CaptionML=[DEU=Vormonat;
+                           ENU=Previous Month];
+                ApplicationArea=#KVSPSABasic;
+                SubPageView=SORTING(Number)
+                            WHERE(Number=CONST(-1));
+                PagePartID=Page5026214;
+                Editable=FALSE;
+                PartType=Page;
+                UpdatePropagation=Both }
+
+    { 5025854;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                SubPageView=SORTING(ZDE No.,Date,Line No.);
+                SubPageLink=ZDE No.=FIELD(ZDE No.),
+                            Date=FIELD(Date),
+                            Line No.=FIELD(Line No.);
+                PagePartID=Page5026216;
+                ProviderID=5025881;
+                Visible=IsOpenZDE;
+                PartType=Page }
+
+    { 5025853;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                PagePartID=Page5026217;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      ModLicMgt@5025857 : Codeunit 5048796;
+      PSATimeManagement@5025859 : Codeunit 5025870;
+      ResNo@5025856 : Code[20];
+      LastResNo@5025851 : Code[20];
+      ResNoEditable@5025855 : Boolean INDATASET;
+      IsPostedZDE@5025854 : Boolean INDATASET;
+      C_PSA_EnterResFirstMsg@5025852 : TextConst 'DEU=Bitte zuerst eine Ressource angeben.;ENU=Please enter Resource No. first.';
+      IsOpenZDE@5025853 : Boolean INDATASET;
+      C_PSA_DeleteQst@5025850 : TextConst 'DEU=%1 ˙ %2 lîschen?;ENU=Delete %1 ˙ %2?';
+      C_PSA_LicErr@5025858 : TextConst 'DEU=Das Freischaltmodul "Komfortzeiterfassung" wurde nicht aktiviert.;ENU=The module comfort time tracking has not been activated.';
+
+    LOCAL PROCEDURE OnValidateResNo@5025857();
+    BEGIN
+      // START PSA011.stw
+      DeleteEmptyZDECard(LastResNo);
+      SetResNo;
+      LastResNo := ResNo;
+      CreateZDEifNotExists;
+      CurrPage.UPDATE(FALSE);
+      // STOP PSA011.stw
+    END;
+
+    LOCAL PROCEDURE SetResNo@5025854();
+    VAR
+      ResLoc@5025850 : Record 156;
+    BEGIN
+      IF ResNo = '' THEN BEGIN
+        EXIT;
+      END;
+      ResLoc.GET(ResNo);
+      IF ResLoc.Type = ResLoc.Type::Machine THEN BEGIN
+        ResLoc.FIELDERROR(Type);
+      END;
+      // START KVS001.stw
+      CheckGlobalDimFilter;
+      // STOP KVS001.stw
+      CurrPage.OpenHeader.PAGE.SetResNo(ResNo);
+      CurrPage.PostedHeader.PAGE.SetResNo(ResNo);
+      CurrPage.DateChoicePrvMonth.PAGE.SetResNo(ResNo);
+      CurrPage.DateChoiceActMonth.PAGE.SetResNo(ResNo);
+      CurrPage.DateChoiceNxtMonth.PAGE.SetResNo(ResNo);
+      CurrPage.TimeStatistics.PAGE.SetResNo(ResNo);
+      CurrPage.UPDATE(FALSE);
+      CurrPage.OpenHeader.PAGE.SetResNo(ResNo);
+      CurrPage.PostedHeader.PAGE.SetResNo(ResNo);
+      CurrPage.DateChoicePrvMonth.PAGE.SetResNo(ResNo);
+      CurrPage.DateChoiceActMonth.PAGE.SetResNo(ResNo);
+      CurrPage.DateChoiceNxtMonth.PAGE.SetResNo(ResNo);
+      CurrPage.TimeStatistics.PAGE.SetResNo(ResNo);
+      // START PSA009.stw
+      SetFilterOnLinePages;
+      // STOP PSA009.stw
+    END;
+
+    LOCAL PROCEDURE GetChosenDate@5025853() ChosenDateRetVal : Date;
+    BEGIN
+      // Lesen des Datums Resetted es auch gleich; alos keine Wiederholung mîglich!
+      ChosenDateRetVal := CurrPage.DateChoicePrvMonth.PAGE.GetDate;
+      IF ChosenDateRetVal <> 0D THEN BEGIN
+        EXIT;
+      END;
+
+      ChosenDateRetVal := CurrPage.DateChoiceActMonth.PAGE.GetDate;
+      IF ChosenDateRetVal <> 0D THEN BEGIN
+        EXIT;
+      END;
+
+      ChosenDateRetVal := CurrPage.DateChoiceNxtMonth.PAGE.GetDate;
+      IF ChosenDateRetVal <> 0D THEN BEGIN
+        EXIT;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetDate@5025851();
+    BEGIN
+      CurrPage.DateChoicePrvMonth.PAGE.SetDate("Period Start");
+      CurrPage.DateChoiceActMonth.PAGE.SetDate("Period Start");
+      CurrPage.DateChoiceNxtMonth.PAGE.SetDate("Period Start");
+      // START PSA009.stw
+      SetFilterOnLinePages;
+      // STOP PSA009.stw
+
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE CreateZDEifNotExists@5025850();
+    VAR
+      PostZDEHeaderLoc@5025851 : Record 5026247;
+      ZDEHeaderLoc@5025850 : Record 5026244;
+    BEGIN
+      IF ResNo = '' THEN BEGIN
+        EXIT;
+      END;
+
+      IF PostZDEHeaderLoc.GET(ResNo,"Period Start") THEN BEGIN
+        EXIT;
+      END;
+
+      IF ZDEHeaderLoc.GET(ResNo,"Period Start") THEN BEGIN
+        EXIT;
+      END;
+
+      ZDEHeaderLoc.INIT;
+      ZDEHeaderLoc.VALIDATE("No.",ResNo);
+      ZDEHeaderLoc.VALIDATE(Date,"Period Start");
+      ZDEHeaderLoc.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE DeleteEmptyZDECard@5025855(ResNoPar@5025850 : Code[20]);
+    VAR
+      ZDEHeaderLoc@5025851 : Record 5026244;
+    BEGIN
+      // START PSA002.stw
+      IF NOT (FALSE IN
+           [ZDEHeaderLoc.GET(ResNoPar,"Period Start"),ZDEHeaderLoc.Status = ZDEHeaderLoc.Status::open])
+      THEN BEGIN
+        ZDEHeaderLoc.CALCFIELDS("Lines Exists");
+        IF NOT ZDEHeaderLoc."Lines Exists" AND
+          // START PSA007.stw
+           (ZDEHeaderLoc."From Time" = 0T) AND
+           (ZDEHeaderLoc."To Time" = 0T) AND
+           (ZDEHeaderLoc."Break Time" = 0) AND
+           (ZDEHeaderLoc."Reason Absence Code" = '')
+          // STOP PSA007.stw
+        THEN BEGIN
+          ZDEHeaderLoc.DELETE(TRUE);
+        END;
+      END;
+      // STOP PSA002.stw
+    END;
+
+    LOCAL PROCEDURE SetFilterOnLinePages@5025852();
+    VAR
+      PostZDELineLoc@5025851 : Record 5026246;
+      ZDELineLoc@5025850 : Record 5026243;
+    BEGIN
+      // STOP PSA009.stw
+      ZDELineLoc.RESET;
+      ZDELineLoc.FILTERGROUP(9);
+      ZDELineLoc.SETRANGE("ZDE No.",ResNo);
+      ZDELineLoc.SETRANGE(Date,"Period Start");
+      ZDELineLoc.FILTERGROUP(0);
+      CurrPage.ZDELines.PAGE.SETTABLEVIEW(ZDELineLoc);
+
+      PostZDELineLoc.RESET;
+      PostZDELineLoc.FILTERGROUP(9);
+      PostZDELineLoc.SETRANGE("ZDE No.",ResNo);
+      PostZDELineLoc.SETRANGE(Date,"Period Start");
+      PostZDELineLoc.FILTERGROUP(0);
+      CurrPage.PostZDELines.PAGE.SETTABLEVIEW(PostZDELineLoc);
+      // STOP PSA009.stw
+    END;
+
+    LOCAL PROCEDURE _KVSF_@50000();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CheckGlobalDimFilter@50001();
+    BEGIN
+      // START KVS001.stw
+      PSATimeManagement.ValidateResNoWithResAdministration(ResNo);
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE PrintTVCard@50003();
+    VAR
+      EmployeeTLoc@50002 : Record 5056260;
+      ResourceLoc@50001 : Record 156;
+      TimeCardTLoc@50000 : Report 5056300;
+    BEGIN
+      // START KVS001.stw
+      IF ResNo = '' THEN BEGIN
+        ERROR(C_PSA_EnterResFirstMsg);
+      END;
+      TESTFIELD("Period Start");
+
+      EmployeeTLoc.SETRANGE("Employee No. - Resource",ResNo);
+      EmployeeTLoc.FINDFIRST;
+
+      TimeCardTLoc.SetEmployeeNo(EmployeeTLoc."No.");
+      TimeCardTLoc.SetDate("Period Start");
+      TimeCardTLoc.SETTABLEVIEW(EmployeeTLoc);
+      TimeCardTLoc.RUNMODAL;
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE PrintJobTimeEntryPerEmployee@50002();
+    VAR
+      JobTimeLedgerEntryLoc@50001 : Record 5025854;
+    BEGIN
+      // START KVS001.stw
+      IF ResNo = '' THEN BEGIN
+        ERROR(C_PSA_EnterResFirstMsg);
+      END;
+      TESTFIELD("Period Start");
+      JobTimeLedgerEntryLoc.RESET;
+      JobTimeLedgerEntryLoc.SETRANGE("Resource No.",ResNo);
+      JobTimeLedgerEntryLoc.SETRANGE("Posting Date",CALCDATE('<-CM>',"Period Start"),CALCDATE('<+CM>',"Period Start"));
+      REPORT.RUN(REPORT::"Job-Time Entr. per Employee/J.",TRUE,TRUE,JobTimeLedgerEntryLoc);
+    END;
+
+    LOCAL PROCEDURE PrintJobEntryPerEmployee@50004();
+    VAR
+      JobLedgerEntryLoc@50001 : Record 169;
+    BEGIN
+      // START KVS001.stw
+      IF ResNo = '' THEN BEGIN
+        ERROR(C_PSA_EnterResFirstMsg);
+      END;
+      TESTFIELD("Period Start");
+      JobLedgerEntryLoc.RESET;
+      JobLedgerEntryLoc.SETRANGE(Type,JobLedgerEntryLoc.Type::Resource);
+      JobLedgerEntryLoc.SETRANGE("No.",ResNo);
+      JobLedgerEntryLoc.SETRANGE("Posting Date",CALCDATE('<-CM>',"Period Start"),CALCDATE('<+CM>',"Period Start"));
+      JobLedgerEntryLoc.SETRANGE("Entry Type",JobLedgerEntryLoc."Entry Type"::Usage);
+      REPORT.RUN(REPORT::"Job-Entries per Employee/J.",TRUE,TRUE,JobLedgerEntryLoc);
+      // STOP KVS001.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      ZDE Time Recording
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2015-11-13  stw  879          created
+      001 2015-12-02  mr   955          Page Action "Create Card" set to visible = FALSE, because it is not necessary.
+                                        Filters on ResNo for function calls
+                                        List of unp. Cards
+      002 2015-12-21  stw  QA           Delete Empty ZDE Card on Res-No Change
+      003 2016-02-19  stw  QA           Bugfixes
+      004 2016-03-30  stw  QA           List of Unp. ZDE Cards like Post. ZDE Cards, with Res.NoFilter
+      005 2016-04-06  stw  QA           Filter on Date (Absences)
+      006 2016-05-20  mr   1216         Test on Module-License
+      007 2016-06-03  stw  QA           Keep ZDE Cards with Entered Time
+      008 2017-09-19  stw  1688         Allow Assigned Ressources
+      009 2018-05-24  stw  QA           SetFilter in Lines (additionally, because a header could be made invisible)
+      010 2018-07-16  mr                Lic Check enlarged by 365 item
+      011 2018-07-25  stw  1688/QA      OnLookupResource, Validation is missing, Delete Separator
+      012 2018-08-17  stw  2016         Add Tooltips
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-25  stw     79           New Report-Printing Action
+                              234          Action added: KVS_CopyFromLastZDE
+                              KT1508       Check "Cost Center Filter ZDE"
+
+      HIS.DAKO  Caption for "Zeilen" ZDE Lines and Posted ZDE Lines changed.
+    }
+    END.
+  }
+}
+

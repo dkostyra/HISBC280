@@ -1,0 +1,133 @@
+OBJECT Page 14123563 ES Live Objects
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Live Objekte;
+               ENU=Live Objects];
+    ApplicationArea=#All;
+    SourceTable=Table2000000001;
+    PageType=List;
+    UsageCategory=Lists;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1240520023;1 ;ActionGroup;
+                      CaptionML=[DEU=&Objekt;
+                                 ENU=O&bject] }
+      { 1240520024;2 ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Objekt Verwendung;
+                                 ENU=Object Where-Used];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Where-Used;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ObjectWhereUsed;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Company Name";
+                Visible=FALSE;
+                ImplicitType=OemText30 }
+
+    { 1240520013;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=ID;
+                ImplicitType=Integer }
+
+    { 1240520015;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Name;
+                ImplicitType=OemText30 }
+
+    { 1240520017;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Caption;
+                Visible=FALSE;
+                ImplicitType=Text250 }
+
+    { 1240520019;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Modified;
+                ImplicitType=Boolean }
+
+    { 1240520031;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Version List";
+                ImplicitType=OemText248 }
+
+    { 1240520027;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Date;
+                ImplicitType=Date }
+
+    { 1240520029;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Time;
+                ImplicitType=Time }
+
+    { 1240520025;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="BLOB Size";
+                ImplicitType=Integer }
+
+    { 1240520021;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Compiled;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1906771507;1;Part   ;
+                ApplicationArea=#ALL;
+                SubPageLink=Object Type=FIELD(Type),
+                            Object ID=FIELD(ID);
+                PagePartID=Page14123584;
+                Visible=TRUE;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    PROCEDURE ObjectWhereUsed@1240520012();
+    VAR
+      ESObjectWhereUsed@1240520008 : Page 14123562;
+    BEGIN
+      CLEAR(ESObjectWhereUsed);
+      ESObjectWhereUsed.InitObject(Type,ID);
+      ESObjectWhereUsed.RUN;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

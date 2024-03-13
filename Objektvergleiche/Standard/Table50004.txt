@@ -1,0 +1,54 @@
+OBJECT Table 50004 My Object Table
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.21;
+    Time=13:56:23;
+    Modified=Yes;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    LookupPageID=Page50071;
+    DrillDownPageID=Page50071;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Type                ;Integer        }
+    { 2   ;   ;ID                  ;Integer        }
+    { 3   ;   ;Name                ;Text100        }
+    { 4   ;   ;Modified            ;Boolean        }
+    { 5   ;   ;Version List        ;Text250        }
+    { 6   ;   ;Date                ;Date           }
+    { 7   ;   ;Time                ;Time           }
+    { 8   ;   ;Compiled            ;Boolean        }
+    { 9   ;   ;Locked              ;Boolean        }
+    { 10  ;   ;Locked By           ;Code20         }
+    { 11  ;   ;Database            ;Code10         }
+    { 100 ;   ;No. of Versions     ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("My Object Versions" WHERE (DBName=FIELD(Database),
+                                                                                                 Type=FIELD(Type),
+                                                                                                 ID=FIELD(ID))) }
+    { 101 ;   ;Present             ;Boolean        }
+    { 102 ;   ;Same Version        ;Boolean        }
+    { 103 ;   ;Missing Version     ;Text250        }
+    { 104 ;   ;Unknown Version     ;Text250        }
+    { 105 ;   ;Known Version       ;Text250        }
+    { 106 ;   ;Version Action      ;Option        ;OptionString=[ ,Keep,Skip,Merge] }
+    { 107 ;   ;Licensed            ;Boolean        }
+  }
+  KEYS
+  {
+    {    ;Type,ID,Database                        ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

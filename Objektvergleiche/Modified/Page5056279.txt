@@ -1,0 +1,1472 @@
+OBJECT Page 5056279 Time Account Comparison/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=20:36:51;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeitkonten-Vergleich;
+               ENU=Time Account Comparison];
+    ApplicationArea=#All;
+    SourceTable=Table5056327;
+    DataCaptionExpr='';
+    PageType=ListPlus;
+    UsageCategory=ReportsAndAnalysis;
+    SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetup.GET('1');
+                 GdFrDate := GrSetup."GE/Begin of Current Period";
+                 GdToDate := GrSetup."GE/End of Current Period";
+                 GdFrDate2 := GuStdServices.TvGoMonth(GdFrDate,1,FALSE,FALSE);
+                 GdToDate2 := GuStdServices.TvGoMonth(GdFrDate,2,FALSE,FALSE) - 1;
+                 GoSelectOrgForm := GoSelectOrgForm::Personal;
+                 GcTAGroupNo := '4';
+                 TAGroupRead(GcTAGroupNo);
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1113500007;  ;ActionContainer;
+                      Name=<Action1900000000>;
+                      CaptionML=DEU=<Action1900000000>;
+                      ActionContainerType=RelatedInformation }
+      { 1113500006;1 ;ActionGroup;
+                      Name=<Action1113500016>;
+                      CaptionML=[DEU=Verzweigen;
+                                 ENU=Branch];
+                      ActionContainerType=NewDocumentItems }
+      { 1113500005;2 ;Action    ;
+                      Name=<Action65>;
+                      CaptionML=[DEU=&Zeitkontengruppen;
+                                 ENU=Time Accounts Groups];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Delegate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PAGE.RUNMODAL(5056323);
+                               END;
+                                }
+      { 1113500004;  ;ActionContainer;
+                      Name=<Action1900000001>;
+                      CaptionML=DEU=<Action1900000001>;
+                      ActionContainerType=ActionItems }
+      { 1113500003;1 ;ActionGroup;
+                      Name=<Action1113500002>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1113500000;2 ;Action    ;
+                      Name=<Action23>;
+                      CaptionML=[DEU=B&erechnen;
+                                 ENU=Calculate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 TAGroupRead(GcTAGroupNo);
+                                 VarRecCreate;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000003;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 17  ;2   ;Field     ;
+                ApplicationArea=#All;
+                CaptionClass=TgText100 }
+
+    { 73  ;2   ;Field     ;
+                CaptionML=[DEU=Von Datum;
+                           ENU=From Date];
+                ApplicationArea=#All;
+                SourceExpr=GdFrDate;
+                ImplicitType=Date }
+
+    { 74  ;2   ;Field     ;
+                CaptionML=[DEU=Bis Datum;
+                           ENU=To Date];
+                ApplicationArea=#All;
+                SourceExpr=GdToDate;
+                ImplicitType=Date }
+
+    { 124 ;2   ;Field     ;
+                ApplicationArea=#All;
+                CaptionClass=TgText101 }
+
+    { 122 ;2   ;Field     ;
+                CaptionML=[DEU=Von Datum;
+                           ENU=From Date];
+                ApplicationArea=#All;
+                SourceExpr=GdFrDate2;
+                ImplicitType=Date }
+
+    { 120 ;2   ;Field     ;
+                CaptionML=[DEU=Bis Datum;
+                           ENU=To Date];
+                ApplicationArea=#All;
+                SourceExpr=GdToDate2;
+                ImplicitType=Date }
+
+    { 100 ;2   ;Field     ;
+                CaptionML=[DEU=Datenstruktur Organisationsform;
+                           ENU=Data Structure Org. Form];
+                OptionCaptionML=[DEU=Personal,Alle,Kostenstelle,Abteilung,TÑtigkeit,Firma,Abrechnungskreis,Gruppe 1,Gruppe 2,Gruppe 3,Zeitobjekt;
+                                 ENU=Employee,All,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object];
+                ApplicationArea=#All;
+                SourceExpr=GoSelectOrgForm;
+                ImplicitType=Option }
+
+    { 15  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontengruppennr.;
+                           ENU=Time Account Group No.];
+                ApplicationArea=#All;
+                SourceExpr=GcTAGroupNo;
+                TableRelation="Time Account Group/T".No.;
+                OnValidate=BEGIN
+                             IF GcTAGroupNo <> '' THEN BEGIN
+                               TAGroupRead(GcTAGroupNo);
+                             END;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 118 ;2   ;Field     ;
+                CaptionML=[DEU=Inklusive Alle Mod. inaktiv;
+                           ENU=Inclusive All Mod. Inactive];
+                ApplicationArea=#All;
+                SourceExpr=GbInclAllModDea;
+                ImplicitType=Boolean }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Inklusive Verarb. inaktiv;
+                           ENU=Inclusive Proc. Inactive];
+                ApplicationArea=#All;
+                SourceExpr=GbInclProcDea;
+                ImplicitType=Boolean }
+
+    { 116 ;2   ;Field     ;
+                CaptionML=[DEU=Ausgabe nur Bewegungen;
+                           ENU=Only Movement Data Output];
+                ApplicationArea=#All;
+                SourceExpr=GbOnlyMovement;
+                ImplicitType=Boolean }
+
+    { 2   ;1   ;Group     ;
+                Name=TableVarSatz;
+                Enabled=FALSE;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Code 2";
+                ImplicitType=Code20 }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Longtext 1";
+                ImplicitType=Text80 }
+
+    { 135 ;2   ;Field     ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Shorttext 1";
+                ImplicitType=Text30 }
+
+    { 137 ;2   ;Field     ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Shorttext 2";
+                ImplicitType=Text30 }
+
+    { 139 ;2   ;Field     ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Shorttext 3";
+                ImplicitType=Text30 }
+
+    { 141 ;2   ;Field     ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Shorttext 4";
+                ImplicitType=Text30 }
+
+    { 143 ;2   ;Field     ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Shorttext 5";
+                ImplicitType=Text30 }
+
+    { 145 ;2   ;Field     ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Shorttext 6";
+                ImplicitType=Text30 }
+
+    { 9   ;2   ;Field     ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Shorttext 7";
+                ImplicitType=Text30 }
+
+    { 11  ;2   ;Field     ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Shorttext 8";
+                ImplicitType=Text30 }
+
+    { 13  ;2   ;Field     ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Shorttext 9";
+                ImplicitType=Text30 }
+
+    { 1900000002;1;Group  ;
+                CaptionML=[DEU=Filter;
+                           ENU=Filter] }
+
+    { 27  ;2   ;Field     ;
+                Name=GtFilterEmployee;
+                CaptionML=[DEU=Personalfilter;
+                           ENU=Employee Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterEmployee;
+                TableRelation=Employee/T.No.;
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 GtFilterEmployee := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               IF LcEmplNo <> '' THEN BEGIN
+                                 GtFilterEmployee := LcEmplNo;
+                               END;
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Text30 }
+
+    { 1113500014;2;Field  ;
+                Name=GtFilterDepartment;
+                CaptionML=[DEU=Kostenstellenfilter;
+                           ENU=Department Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterDepartment;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                ImplicitType=Text30 }
+
+    { 1113500013;2;Field  ;
+                Name=GtFilterDivision;
+                CaptionML=[DEU=Abteilungsfilter;
+                           ENU=Division Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterDivision;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Division));
+                ImplicitType=Text30 }
+
+    { 1113500012;2;Field  ;
+                Name=GtFilterActivity;
+                CaptionML=[DEU=TÑtigkeitsfilter;
+                           ENU=Activity Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterActivity;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Activity));
+                ImplicitType=Text30 }
+
+    { 1113500011;2;Field  ;
+                Name=GtFilterComp;
+                CaptionML=[DEU=Firmenfilter;
+                           ENU=Company Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterComp;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Company));
+                ImplicitType=Text30 }
+
+    { 1113500010;2;Field  ;
+                Name=GtFilterPayGroup;
+                CaptionML=[DEU=Abrechnungskreisfilter;
+                           ENU=Pay Group Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterPayGroup;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Pay Group));
+                ImplicitType=Text30 }
+
+    { 1113500009;2;Field  ;
+                Name=GtFilterGroup1;
+                CaptionML=[DEU=Gruppe 1 Filter;
+                           ENU=Group 1 Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterGroup1;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 1));
+                ImplicitType=Text30 }
+
+    { 1113500008;2;Field  ;
+                Name=GtFilterGroup2;
+                CaptionML=[DEU=Gruppe 2 Filter;
+                           ENU=Group 2 Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterGroup2;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 2));
+                ImplicitType=Text30 }
+
+    { 1113500002;2;Field  ;
+                Name=GtFilterGroup3;
+                CaptionML=[DEU=Gruppe 3 Filter;
+                           ENU=Group 3 Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterGroup3;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 3));
+                ImplicitType=Text30 }
+
+    { 1113500001;2;Field  ;
+                Name=GtFilterTimeObj;
+                CaptionML=[DEU=Zeitobjektfilter;
+                           ENU=Time Object Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterTimeObj;
+                TableRelation="Time Object/T".No.;
+                ImplicitType=Text30 }
+
+  }
+  CODE
+  {
+    VAR
+      GfEmployeeList1@1113500000 : Page 5056276;
+      GfEmployeeList2@1113500001 : Page 5056291;
+      GuStdServices@1113500002 : Codeunit 5056250;
+      GrInteger@1113500003 : Record 2000000026;
+      GrSetup@1113500005 : Record 5056250;
+      GrEmployee@1113500006 : Record 5056260;
+      GrEmployee1@1113500007 : Record 5056260;
+      GrEmployee2@1113500008 : Record 5056260;
+      GrEmployee3@1113500009 : Record 5056260;
+      GrEmployee4@1113500010 : Record 5056260;
+      GvEmployee@1113500011 : TEMPORARY Record 5056260;
+      GrDepartment@1113500012 : Record 5056316;
+      GrDivision@1113500013 : Record 5056316;
+      GrActivity@1113500014 : Record 5056316;
+      GrComp@1113500015 : Record 5056316;
+      GrPayGroup@1113500016 : Record 5056316;
+      GrGroup1@1113500017 : Record 5056316;
+      GrGroup2@1113500018 : Record 5056316;
+      GrGroup3@1113500019 : Record 5056316;
+      GrTimeObj@1113500020 : Record 5056300;
+      GrTimeAcc@1113500021 : Record 5056290;
+      GrTAGroup@1113500022 : Record 5056291;
+      GrTAGrLine@1113500023 : Record 5056292;
+      GoPermissionType@1000000001 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000000 : Boolean;
+      GwWindowVarRec@1113500024 : Dialog;
+      GiCurrentSteps@1113500025 : Integer;
+      GtFilterEmployee@1113500026 : Text[30];
+      GtFilterDepartment@1113500027 : Text[30];
+      GtFilterDivision@1113500028 : Text[30];
+      GtFilterActivity@1113500029 : Text[30];
+      GtFilterComp@1113500030 : Text[30];
+      GtFilterPayGroup@1113500031 : Text[30];
+      GtFilterGroup1@1113500032 : Text[30];
+      GtFilterGroup2@1113500033 : Text[30];
+      GtFilterGroup3@1113500034 : Text[30];
+      GtFilterTimeObj@1113500035 : Text[30];
+      TgField001@1113500036 : TextConst 'DEU=Personalnummer ##############1#\;ENU=Employee No. ##############1#\';
+      TgField002@1113500037 : TextConst 'DEU=Name           ##############2#\;ENU=Name           ##############2#\';
+      GdFrDate@1113500038 : Date;
+      GdFrDate2@1113500039 : Date;
+      GdToDate@1113500040 : Date;
+      GdToDate2@1113500041 : Date;
+      GoProcTypeDept@1113500042 : 'Stammdaten,Bewegungsdaten';
+      GcTAGroupNo@1113500043 : Code[10];
+      GbInclAllModDea@1113500044 : Boolean;
+      GbInclProcDea@1113500045 : Boolean;
+      GbOnlyMovement@1113500046 : Boolean;
+      GoSelectOrgForm@1113500047 : 'Personal,Alle,Kostenstelle,Abteilung,TÑtigkeit,Firma,Abrechnungskreis,Gruppe 1,Gruppe 2,Gruppe 3,Zeitobjekt';
+      GiRecCount@1113500048 : Integer;
+      GcmTAFilter@1113500049 : ARRAY [20] OF Code[10];
+      GtmTADescr@1113500050 : ARRAY [20] OF Text[10];
+      GnTASum@1113500051 : Decimal;
+      GnTASum2@1113500052 : Decimal;
+      GnTASumPY@1113500053 : Decimal;
+      GnTASumPY2@1113500054 : Decimal;
+      GiI@1113500055 : Integer;
+      GnI@1113500056 : Decimal;
+      GbFirstRun@1113500057 : Boolean;
+      GiOrgForm@1113500058 : Integer;
+      GcGroupWord@1113500059 : Code[10];
+      TgTTTitle01@1113500060 : TextConst 'DEU=Lfd. Jahr;ENU=Cur. Year';
+      TgTTTitle02@1113500061 : TextConst 'DEU=Vorjahr;ENU=Year before';
+      TgTTTitle03@1113500062 : TextConst 'DEU=Differenz;ENU=Difference';
+      TgTTTitle04@1113500063 : TextConst 'DEU=Prozent;ENU=Percent';
+      TgTTTitle05@1113500064 : TextConst 'DEU=bis;ENU=To';
+      TgText001@1113500065 : TextConst 'DEU=NUMMER;ENU=Number';
+      TgText002@1113500066 : TextConst 'DEU=ALLE;ENU=All';
+      TgText003@1113500067 : TextConst 'DEU=PERSONAL;ENU=Employee';
+      TgText004@1113500068 : TextConst 'DEU=KOSTENSTELLE;ENU=Department';
+      TgText005@1113500069 : TextConst 'DEU=ABTEILUNG;ENU=Division';
+      TgText006@1113500070 : TextConst 'DEU=TéTIGKEIT;ENU=Activity';
+      TgText007@1113500071 : TextConst 'DEU=FIRMA;ENU=Company';
+      TgText008@1113500072 : TextConst 'DEU=ABRECHNUNGSKREIS;ENU=Pay Group';
+      TgText009@1113500073 : TextConst 'DEU=GRUPPE 1;ENU=Group 1';
+      TgText010@1113500074 : TextConst 'DEU=GRUPPE 2;ENU=Group 2';
+      TgText011@1113500075 : TextConst 'DEU=GRUPPE 3;ENU=Group 3';
+      TgText012@1113500076 : TextConst 'DEU=ZEITOBJEKT;ENU=Time Object';
+      "Code 2Emphasize"@1113500079 : Boolean INDATASET;
+      "Longtext 1Emphasize"@1113500080 : Boolean INDATASET;
+      "Shorttext 1Emphasize"@1113500081 : Boolean INDATASET;
+      "Shorttext 2Emphasize"@1113500082 : Boolean INDATASET;
+      "Shorttext 3Emphasize"@1113500083 : Boolean INDATASET;
+      "Shorttext 4Emphasize"@1113500084 : Boolean INDATASET;
+      "Shorttext 5Emphasize"@1113500085 : Boolean INDATASET;
+      "Shorttext 6Emphasize"@1113500086 : Boolean INDATASET;
+      "Shorttext 7Emphasize"@1113500087 : Boolean INDATASET;
+      "Shorttext 8Emphasize"@1113500088 : Boolean INDATASET;
+      "Shorttext 9Emphasize"@1113500089 : Boolean INDATASET;
+      TgText100@1113500077 : TextConst 'DEU=Vergleichszeitraum 1;ENU=Comparison Period 1';
+      TgText101@1113500078 : TextConst 'DEU=Vergleichszeitraum 2;ENU=Comparison Period 2';
+      TgError999@1000000002 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE VarRecCreate@3();
+    VAR
+      LbLoop@1113500000 : Boolean;
+    BEGIN
+      GwWindowVarRec.OPEN(TgField001 + TgField002);
+
+      GcGroupWord := '';
+      GbFirstRun := TRUE;
+
+      Rec.RESET;
+      IF Rec.FIND('-') THEN BEGIN
+        Rec.DELETEALL;
+      END;
+
+      GrEmployee.RESET;
+      GrEmployee2.RESET;
+      GrEmployee3.RESET;
+      GrEmployee4.RESET;
+      IF GtFilterEmployee <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."No.",GtFilterEmployee);
+      IF GtFilterDepartment <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Department No.",GtFilterDepartment);
+      IF GtFilterDivision <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Division No.",GtFilterDivision);
+      IF GtFilterActivity <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Activity No.",GtFilterActivity);
+      IF GtFilterComp <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Company No.",GtFilterComp);
+      IF GtFilterPayGroup <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Pay Group No.",GtFilterPayGroup);
+      IF GtFilterGroup1 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 1",GtFilterGroup1);
+      IF GtFilterGroup2 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 2",GtFilterGroup2);
+      IF GtFilterGroup3 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 3",GtFilterGroup3);
+      IF GtFilterTimeObj <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Time Object No.",GtFilterTimeObj);
+
+      GrEmployee.SETRANGE(GrEmployee."Date Filter",GdFrDate,GdToDate);
+
+      GiRecCount := 100000;
+      Rec.INIT;
+      Rec."Code 1" := FORMAT(GiRecCount);
+      Rec.INSERT;
+      Rec."Shorttext 1" := FORMAT(GdFrDate);
+      Rec."Shorttext 2" := TgTTTitle05;
+      Rec."Shorttext 3" := FORMAT(GdToDate);
+      IF (GdFrDate2 <> 0D) AND (GdToDate2 <> 0D) THEN BEGIN
+        Rec."Shorttext 6" := FORMAT(GdFrDate2);
+        Rec."Shorttext 7" := TgTTTitle05;
+        Rec."Shorttext 8" := FORMAT(GdToDate2);
+      END;
+      Rec."Boolean 1" := TRUE;
+      Rec.MODIFY;
+
+      GiRecCount := GiRecCount + 1;
+      Rec.INIT;
+      Rec."Code 1" := FORMAT(GiRecCount);
+      Rec.INSERT;
+      Rec."Code 2" := TgText001;
+      TitleDefault;
+      Rec."Boolean 2" := TRUE;
+      Rec.MODIFY;
+
+      SumInit;
+
+      CASE GoSelectOrgForm OF
+        GoSelectOrgForm::Alle:
+          BEGIN
+            GiRecCount := GiRecCount + 1;
+            Rec.INIT;
+            Rec."Code 1" := FORMAT(GiRecCount);
+            Rec.INSERT;
+          END;
+        GoSelectOrgForm::Personal:
+          BEGIN
+            GrEmployee.SETCURRENTKEY(GrEmployee.Name);
+            GrEmployee2.SETCURRENTKEY(GrEmployee2.Name);
+            GrEmployee3.SETCURRENTKEY(GrEmployee3.Name);
+            GrEmployee4.SETCURRENTKEY(GrEmployee4.Name);
+          END;
+        GoSelectOrgForm::Kostenstelle:
+          BEGIN
+            GrEmployee.SETCURRENTKEY(GrEmployee."Department No.",GrEmployee.Name,GrEmployee."No.");
+            GrEmployee2.SETCURRENTKEY(GrEmployee2."Department No.",GrEmployee2.Name,GrEmployee2."No.");
+            GrEmployee3.SETCURRENTKEY(GrEmployee3."Department No.",GrEmployee3.Name,GrEmployee3."No.");
+            GrEmployee4.SETCURRENTKEY(GrEmployee4."Department No.",GrEmployee4.Name,GrEmployee4."No.");
+          END;
+        GoSelectOrgForm::Abteilung:
+          BEGIN
+            GrEmployee.SETCURRENTKEY(GrEmployee."Division No.",GrEmployee.Name,GrEmployee."No.");
+            GrEmployee2.SETCURRENTKEY(GrEmployee2."Division No.",GrEmployee2.Name,GrEmployee2."No.");
+            GrEmployee3.SETCURRENTKEY(GrEmployee3."Division No.",GrEmployee3.Name,GrEmployee3."No.");
+            GrEmployee4.SETCURRENTKEY(GrEmployee4."Division No.",GrEmployee4.Name,GrEmployee4."No.");
+          END;
+        GoSelectOrgForm::TÑtigkeit:
+          BEGIN
+            GrEmployee.SETCURRENTKEY(GrEmployee."Activity No.",GrEmployee.Name,GrEmployee."No.");
+            GrEmployee2.SETCURRENTKEY(GrEmployee2."Activity No.",GrEmployee2.Name,GrEmployee2."No.");
+            GrEmployee3.SETCURRENTKEY(GrEmployee3."Activity No.",GrEmployee3.Name,GrEmployee3."No.");
+            GrEmployee4.SETCURRENTKEY(GrEmployee4."Activity No.",GrEmployee4.Name,GrEmployee4."No.");
+          END;
+        GoSelectOrgForm::Firma:
+          BEGIN
+            GrEmployee.SETCURRENTKEY(GrEmployee."Company No.",GrEmployee.Name,GrEmployee."No.");
+            GrEmployee2.SETCURRENTKEY(GrEmployee2."Company No.",GrEmployee2.Name,GrEmployee2."No.");
+            GrEmployee3.SETCURRENTKEY(GrEmployee3."Company No.",GrEmployee3.Name,GrEmployee3."No.");
+            GrEmployee4.SETCURRENTKEY(GrEmployee4."Company No.",GrEmployee4.Name,GrEmployee4."No.");
+          END;
+        GoSelectOrgForm::Abrechnungskreis:
+          BEGIN
+            GrEmployee.SETCURRENTKEY(GrEmployee."Pay Group No.",GrEmployee.Name,GrEmployee."No.");
+            GrEmployee2.SETCURRENTKEY(GrEmployee2."Pay Group No.",GrEmployee2.Name,GrEmployee2."No.");
+            GrEmployee3.SETCURRENTKEY(GrEmployee3."Pay Group No.",GrEmployee3.Name,GrEmployee3."No.");
+            GrEmployee4.SETCURRENTKEY(GrEmployee4."Pay Group No.",GrEmployee4.Name,GrEmployee4."No.");
+          END;
+        GoSelectOrgForm::"Gruppe 1":
+          BEGIN
+            GrEmployee.SETCURRENTKEY(GrEmployee."Group No. 1",GrEmployee.Name,GrEmployee."No.");
+            GrEmployee2.SETCURRENTKEY(GrEmployee2."Group No. 1",GrEmployee2.Name,GrEmployee2."No.");
+            GrEmployee3.SETCURRENTKEY(GrEmployee3."Group No. 1",GrEmployee3.Name,GrEmployee3."No.");
+            GrEmployee4.SETCURRENTKEY(GrEmployee4."Group No. 1",GrEmployee4.Name,GrEmployee4."No.");
+          END;
+        GoSelectOrgForm::"Gruppe 2":
+          BEGIN
+            GrEmployee.SETCURRENTKEY(GrEmployee."Group No. 2",GrEmployee.Name,GrEmployee."No.");
+            GrEmployee2.SETCURRENTKEY(GrEmployee2."Group No. 2",GrEmployee2.Name,GrEmployee2."No.");
+            GrEmployee3.SETCURRENTKEY(GrEmployee3."Group No. 2",GrEmployee3.Name,GrEmployee3."No.");
+            GrEmployee4.SETCURRENTKEY(GrEmployee4."Group No. 2",GrEmployee4.Name,GrEmployee4."No.");
+          END;
+        GoSelectOrgForm::"Gruppe 3":
+          BEGIN
+            GrEmployee.SETCURRENTKEY(GrEmployee."Group No. 3",GrEmployee.Name,GrEmployee."No.");
+            GrEmployee2.SETCURRENTKEY(GrEmployee2."Group No. 3",GrEmployee2.Name,GrEmployee2."No.");
+            GrEmployee3.SETCURRENTKEY(GrEmployee3."Group No. 3",GrEmployee3.Name,GrEmployee3."No.");
+            GrEmployee4.SETCURRENTKEY(GrEmployee4."Group No. 3",GrEmployee4.Name,GrEmployee4."No.");
+          END;
+        GoSelectOrgForm::Zeitobjekt:
+          BEGIN
+            GrEmployee.SETCURRENTKEY(GrEmployee."Time Object No.",GrEmployee.Name,GrEmployee."No.");
+            GrEmployee2.SETCURRENTKEY(GrEmployee2."Time Object No.",GrEmployee2.Name,GrEmployee2."No.");
+            GrEmployee3.SETCURRENTKEY(GrEmployee3."Time Object No.",GrEmployee3.Name,GrEmployee3."No.");
+            GrEmployee4.SETCURRENTKEY(GrEmployee4."Time Object No.",GrEmployee4.Name,GrEmployee4."No.");
+          END;
+      END;
+
+      IF GrEmployee.FIND('-') THEN BEGIN
+        REPEAT
+          LbLoop := FALSE;
+          IF (GbInclAllModDea = TRUE) AND (GbInclProcDea = TRUE) THEN BEGIN
+            IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) THEN BEGIN
+              LbLoop := TRUE;
+            END;
+          END ELSE BEGIN
+            IF GbInclAllModDea THEN BEGIN
+              IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+                 (GrEmployee."Time Processing Inactive" = TRUE) THEN BEGIN
+                LbLoop := TRUE;
+              END;
+            END ELSE BEGIN
+              IF GbInclProcDea THEN BEGIN
+                IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+                   (GrEmployee."All Modules Inactive" = TRUE) THEN BEGIN
+                  LbLoop := TRUE;
+                END;
+              END ELSE BEGIN
+                IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+                   (GrEmployee."All Modules Inactive" = TRUE) OR (GrEmployee."Time Processing Inactive" = TRUE) OR
+                   ((GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdToDate)) OR
+                   ((GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdFrDate)) THEN BEGIN
+                  LbLoop := TRUE;
+                END;
+              END;
+            END;
+          END;
+          IF NOT LbLoop THEN BEGIN
+            GwWindowVarRec.UPDATE(1,GrEmployee."No.");
+            GwWindowVarRec.UPDATE(2,GrEmployee.Name);
+            CASE GoSelectOrgForm OF
+              GoSelectOrgForm::Alle:
+                BEGIN
+                  IF GbFirstRun THEN
+                    GbFirstRun := FALSE;
+                  CalcfieldsCreate;
+                END;
+              GoSelectOrgForm::Personal:
+                BEGIN
+                  SumInit;
+                  CalcfieldsCreate;
+                  IF SumCheck THEN BEGIN
+                    SumInit;
+                    CalcfieldsCreate;
+                    GiRecCount := GiRecCount + 1;
+                    Rec.INIT;
+                    Rec."Code 1" := FORMAT(GiRecCount);
+                    Rec.INSERT;
+                    Rec."Code 2" := GrEmployee."No.";
+                    Rec."Longtext 1" := GrEmployee.Name;
+                    SumAssign;
+                    Rec.MODIFY;
+                  END;
+                END;
+              GoSelectOrgForm::Kostenstelle:
+                BEGIN
+                  IF GrEmployee."Department No." <> '' THEN BEGIN
+                    IF GrEmployee."Department No." <> GcGroupWord THEN BEGIN
+                      GroupChange;
+                      Rec."Code 2" := GrEmployee."Department No.";
+                      IF GrDepartment.GET(GrEmployee."Department No.",0) THEN
+                        Rec."Longtext 1" := GrDepartment.Description;
+                      CalcfieldsCreate;
+                      GcGroupWord := GrEmployee."Department No."
+                    END ELSE BEGIN
+                      CalcfieldsCreate;
+                    END;
+                  END;
+                END;
+              GoSelectOrgForm::Abteilung:
+                BEGIN
+                  IF GrEmployee."Division No." <> '' THEN BEGIN
+                    IF GrEmployee."Division No." <> GcGroupWord THEN BEGIN
+                      GroupChange;
+                      Rec."Code 2" := GrEmployee."Division No.";
+                      IF GrDivision.GET(GrEmployee."Division No.",1) THEN
+                        Rec."Longtext 1" := GrDivision.Description;
+                      CalcfieldsCreate;
+                      GcGroupWord := GrEmployee."Division No."
+                    END ELSE BEGIN
+                      CalcfieldsCreate;
+                    END;
+                  END;
+                END;
+              GoSelectOrgForm::TÑtigkeit:
+                BEGIN
+                  IF GrEmployee."Activity No." <> '' THEN BEGIN
+                    IF GrEmployee."Activity No." <> GcGroupWord THEN BEGIN
+                      GroupChange;
+                      Rec."Code 2" := GrEmployee."Activity No.";
+                      IF GrActivity.GET(GrEmployee."Activity No.",2) THEN
+                        Rec."Longtext 1" := GrActivity.Description;
+                      CalcfieldsCreate;
+                      GcGroupWord := GrEmployee."Activity No."
+                    END ELSE BEGIN
+                      CalcfieldsCreate;
+                    END;
+                  END;
+                END;
+              GoSelectOrgForm::Firma:
+                BEGIN
+                  IF GrEmployee."Company No." <> '' THEN BEGIN
+                    IF GrEmployee."Company No." <> GcGroupWord THEN BEGIN
+                      GroupChange;
+                      Rec."Code 2" := GrEmployee."Company No.";
+                      IF GrComp.GET(GrEmployee."Company No.",3) THEN
+                        Rec."Longtext 1" := GrComp.Description;
+                      CalcfieldsCreate;
+                      GcGroupWord := GrEmployee."Company No."
+                    END ELSE BEGIN
+                      CalcfieldsCreate;
+                    END;
+                  END;
+                END;
+              GoSelectOrgForm::Abrechnungskreis:
+                BEGIN
+                  IF GrEmployee."Pay Group No." <> '' THEN BEGIN
+                    IF GrEmployee."Pay Group No." <> GcGroupWord THEN BEGIN
+                      GroupChange;
+                      Rec."Code 2" := GrEmployee."Pay Group No.";
+                      IF GrPayGroup.GET(GrEmployee."Pay Group No.",4) THEN
+                        Rec."Longtext 1" := GrPayGroup.Description;
+                      CalcfieldsCreate;
+                      GcGroupWord := GrEmployee."Pay Group No."
+                    END ELSE BEGIN
+                      CalcfieldsCreate;
+                    END;
+                  END;
+                END;
+              GoSelectOrgForm::"Gruppe 1":
+                BEGIN
+                  IF GrEmployee."Group No. 1" <> '' THEN BEGIN
+                    IF GrEmployee."Group No. 1" <> GcGroupWord THEN BEGIN
+                      GroupChange;
+                      Rec."Code 2" := GrEmployee."Group No. 1";
+                      IF GrGroup1.GET(GrEmployee."Group No. 1",5) THEN
+                        Rec."Longtext 1" := GrGroup1.Description;
+                      CalcfieldsCreate;
+                      GcGroupWord := GrEmployee."Group No. 1"
+                    END ELSE BEGIN
+                      CalcfieldsCreate;
+                    END;
+                  END;
+                END;
+              GoSelectOrgForm::"Gruppe 2":
+                BEGIN
+                  IF GrEmployee."Group No. 2" <> '' THEN BEGIN
+                    IF GrEmployee."Group No. 2" <> GcGroupWord THEN BEGIN
+                      GroupChange;
+                      Rec."Code 2" := GrEmployee."Group No. 2";
+                      IF GrGroup2.GET(GrEmployee."Group No. 2",6) THEN
+                        Rec."Longtext 1" := GrGroup2.Description;
+                      CalcfieldsCreate;
+                      GcGroupWord := GrEmployee."Group No. 2"
+                    END ELSE BEGIN
+                      CalcfieldsCreate;
+                    END;
+                  END;
+                END;
+              GoSelectOrgForm::"Gruppe 3":
+                BEGIN
+                  IF GrEmployee."Group No. 3" <> '' THEN BEGIN
+                    IF GrEmployee."Group No. 3" <> GcGroupWord THEN BEGIN
+                      GroupChange;
+                      Rec."Code 2" := GrEmployee."Group No. 3";
+                      IF GrGroup3.GET(GrEmployee."Group No. 3",7) THEN
+                        Rec."Longtext 1" := GrGroup3.Description;
+                      CalcfieldsCreate;
+                      GcGroupWord := GrEmployee."Group No. 3"
+                    END ELSE BEGIN
+                      CalcfieldsCreate;
+                    END;
+                  END;
+                END;
+              GoSelectOrgForm::Zeitobjekt:
+                BEGIN
+                  IF GrEmployee."Time Object No." <> '' THEN BEGIN
+                    IF GrEmployee."Time Object No." <> GcGroupWord THEN BEGIN
+                      GroupChange;
+                      Rec."Code 2" := GrEmployee."Time Object No.";
+                      IF GrTimeObj.GET(GrEmployee."Time Object No.") THEN
+                        Rec."Longtext 1" := GrTimeObj.Description;
+                      CalcfieldsCreate;
+                      GcGroupWord := GrEmployee."Time Object No."
+                    END ELSE BEGIN
+                      CalcfieldsCreate;
+                    END;
+                  END;
+                END;
+            END;
+          END;
+        UNTIL GrEmployee.NEXT = 0;
+      END;
+
+      IF (GbFirstRun = FALSE) AND (GoSelectOrgForm <> GoSelectOrgForm::Personal) THEN BEGIN
+        SumAssign;
+        Rec.MODIFY;
+      END;
+
+      IF Rec.FIND('-') THEN;
+      GwWindowVarRec.CLOSE();
+    END;
+
+    PROCEDURE TAGroupRead@1(PcTAGroupNo@1113500000 : Code[10]);
+    BEGIN
+      FOR GiI := 1 TO 20 DO BEGIN
+        GcmTAFilter[GiI] := '';
+        GtmTADescr[GiI] := '';
+      END;
+      IF GrTAGroup.GET(PcTAGroupNo) THEN BEGIN
+        GrTAGrLine.RESET;
+        GrTAGrLine.SETRANGE(GrTAGrLine."Time Account Group No.",GrTAGroup."No.");
+        IF GrTAGrLine.FIND('-') THEN BEGIN
+          GiI := 1;
+          REPEAT
+            GcmTAFilter[GiI] := GrTAGrLine."Time Account No.";
+            IF GrTimeAcc.GET(GcmTAFilter[GiI]) THEN BEGIN
+              GtmTADescr[GiI] := GrTimeAcc."Description 2";
+            END;
+            GiI := GiI + 1;
+          UNTIL (GrTAGrLine.NEXT = 0) OR (GiI > 20);
+        END;
+      END;
+    END;
+
+    PROCEDURE DecimalToText@2(PnDecimal@1113500000 : Decimal) RtText : Text[10];
+    BEGIN
+      PnDecimal := ROUND(PnDecimal,0.01,'=');
+      IF PnDecimal <> 0 THEN BEGIN
+        GnI := ROUND(PnDecimal,1);
+        IF GnI = PnDecimal THEN BEGIN
+          RtText := FORMAT(PnDecimal,7,0) + ',00';
+        END ELSE BEGIN
+          GnI := ROUND(PnDecimal*10,1);
+          IF GnI = PnDecimal*10 THEN BEGIN
+            RtText := FORMAT(PnDecimal,9,0) + '0';
+          END ELSE BEGIN
+            RtText := FORMAT(PnDecimal,10,0);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE SumInit@4();
+    BEGIN
+      GnTASum := 0;
+      GnTASum2 := 0;
+      GnTASumPY := 0;
+      GnTASumPY2 := 0;
+    END;
+
+    PROCEDURE SumCheck@10() : Boolean;
+    VAR
+      LiI@1113500000 : Integer;
+      LbFlag@1113500001 : Boolean;
+    BEGIN
+      IF GbOnlyMovement THEN BEGIN
+        LbFlag := FALSE;
+        FOR LiI := 1 TO 20 DO BEGIN
+          IF GnTASum <> 0 THEN BEGIN
+            LbFlag := TRUE;
+          END;
+        END;
+        IF LbFlag THEN BEGIN
+          EXIT(TRUE);
+        END ELSE BEGIN
+          EXIT(FALSE);
+        END;
+      END ELSE BEGIN
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE SumAssign@8();
+    BEGIN
+      Rec."Shorttext 1" := DecimalToText(GnTASum);
+      Rec."Shorttext 2" := DecimalToText(GnTASumPY);
+      Rec."Shorttext 3" := DecimalToText(GnTASum-GnTASumPY);
+      IF GnTASum <> 0 THEN BEGIN
+        Rec."Shorttext 4" := DecimalToText((GnTASum-GnTASumPY)/GnTASum*100);
+      END;
+
+      Rec."Shorttext 6" := DecimalToText(GnTASum2);
+      Rec."Shorttext 7" := DecimalToText(GnTASumPY2);
+      Rec."Shorttext 8" := DecimalToText(GnTASum2-GnTASumPY2);
+      IF GnTASum2 <> 0 THEN BEGIN
+        Rec."Shorttext 9" := DecimalToText((GnTASum2-GnTASumPY2)/GnTASum2*100);
+      END;
+    END;
+
+    PROCEDURE CalcfieldsCreate@5();
+    BEGIN
+      IF GcmTAFilter[1] <> '' THEN BEGIN
+        GrEmployee.SETRANGE(GrEmployee."Time Account Filter 1",GcmTAFilter[1]);
+        GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 1");
+        GnTASum := GnTASum + GrEmployee."Time Account direct 1";
+      END;
+      IF GcmTAFilter[2] <> '' THEN BEGIN
+        GrEmployee.SETRANGE(GrEmployee."Time Account Filter 2",GcmTAFilter[2]);
+        GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 2");
+        GnTASum := GnTASum + GrEmployee."Time Account direct 2";
+      END;
+      IF GcmTAFilter[3] <> '' THEN BEGIN
+        GrEmployee.SETRANGE(GrEmployee."Time Account Filter 3",GcmTAFilter[3]);
+        GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 3");
+        GnTASum := GnTASum + GrEmployee."Time Account direct 3";
+      END;
+      IF GcmTAFilter[4] <> '' THEN BEGIN
+        GrEmployee.SETRANGE(GrEmployee."Time Account Filter 4",GcmTAFilter[4]);
+        GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 4");
+        GnTASum := GnTASum + GrEmployee."Time Account direct 4";
+      END;
+      IF GcmTAFilter[5] <> '' THEN BEGIN
+        GrEmployee.SETRANGE(GrEmployee."Time Account Filter 5",GcmTAFilter[5]);
+        GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 5");
+        GnTASum := GnTASum + GrEmployee."Time Account direct 5";
+      END;
+      IF GcmTAFilter[6] <> '' THEN BEGIN
+        GrEmployee.SETRANGE(GrEmployee."Time Account Filter 6",GcmTAFilter[6]);
+        GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 6");
+        GnTASum := GnTASum + GrEmployee."Time Account direct 6";
+      END;
+      IF GcmTAFilter[7] <> '' THEN BEGIN
+        GrEmployee.SETRANGE(GrEmployee."Time Account Filter 7",GcmTAFilter[7]);
+        GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 7");
+        GnTASum := GnTASum + GrEmployee."Time Account direct 7";
+      END;
+      IF GcmTAFilter[8] <> '' THEN BEGIN
+        GrEmployee.SETRANGE(GrEmployee."Time Account Filter 8",GcmTAFilter[8]);
+        GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 8");
+        GnTASum := GnTASum + GrEmployee."Time Account direct 8";
+      END;
+      IF GcmTAFilter[9] <> '' THEN BEGIN
+        GrEmployee.SETRANGE(GrEmployee."Time Account Filter 9",GcmTAFilter[9]);
+        GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 9");
+        GnTASum := GnTASum + GrEmployee."Time Account direct 9";
+      END;
+      IF GcmTAFilter[10] <> '' THEN BEGIN
+        GrEmployee.SETRANGE(GrEmployee."Time Account Filter 10",GcmTAFilter[10]);
+        GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 10");
+        GnTASum := GnTASum + GrEmployee."Time Account direct 10";
+      END;
+      IF GcmTAFilter[11] <> '' THEN BEGIN
+        GrEmployee.SETRANGE(GrEmployee."Time Account Filter 1",GcmTAFilter[11]);
+        GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 1");
+        GnTASum := GnTASum + GrEmployee."Time Account direct 1";
+      END;
+      IF GcmTAFilter[12] <> '' THEN BEGIN
+        GrEmployee.SETRANGE(GrEmployee."Time Account Filter 2",GcmTAFilter[12]);
+        GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 2");
+        GnTASum := GnTASum + GrEmployee."Time Account direct 2";
+      END;
+      IF GcmTAFilter[13] <> '' THEN BEGIN
+        GrEmployee.SETRANGE(GrEmployee."Time Account Filter 3",GcmTAFilter[13]);
+        GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 3");
+        GnTASum := GnTASum + GrEmployee."Time Account direct 3";
+      END;
+      IF GcmTAFilter[14] <> '' THEN BEGIN
+        GrEmployee.SETRANGE(GrEmployee."Time Account Filter 4",GcmTAFilter[14]);
+        GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 4");
+        GnTASum := GnTASum + GrEmployee."Time Account direct 4";
+      END;
+      IF GcmTAFilter[15] <> '' THEN BEGIN
+        GrEmployee.SETRANGE(GrEmployee."Time Account Filter 5",GcmTAFilter[15]);
+        GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 5");
+        GnTASum := GnTASum + GrEmployee."Time Account direct 5";
+      END;
+      IF GcmTAFilter[16] <> '' THEN BEGIN
+        GrEmployee.SETRANGE(GrEmployee."Time Account Filter 6",GcmTAFilter[16]);
+        GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 6");
+        GnTASum := GnTASum + GrEmployee."Time Account direct 6";
+      END;
+      IF GcmTAFilter[17] <> '' THEN BEGIN
+        GrEmployee.SETRANGE(GrEmployee."Time Account Filter 7",GcmTAFilter[17]);
+        GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 7");
+        GnTASum := GnTASum + GrEmployee."Time Account direct 7";
+      END;
+      IF GcmTAFilter[18] <> '' THEN BEGIN
+        GrEmployee.SETRANGE(GrEmployee."Time Account Filter 8",GcmTAFilter[18]);
+        GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 8");
+        GnTASum := GnTASum + GrEmployee."Time Account direct 8";
+      END;
+      IF GcmTAFilter[19] <> '' THEN BEGIN
+        GrEmployee.SETRANGE(GrEmployee."Time Account Filter 9",GcmTAFilter[19]);
+        GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 9");
+        GnTASum := GnTASum + GrEmployee."Time Account direct 9";
+      END;
+      IF GcmTAFilter[20] <> '' THEN BEGIN
+        GrEmployee.SETRANGE(GrEmployee."Time Account Filter 10",GcmTAFilter[20]);
+        GrEmployee.CALCFIELDS(GrEmployee."Time Account direct 10");
+        GnTASum := GnTASum + GrEmployee."Time Account direct 10";
+      END;
+
+      IF (GdFrDate2 <> 0D) AND (GdToDate2 <> 0D) THEN BEGIN
+        GrEmployee2.COPYFILTERS(GrEmployee);
+        GrEmployee2.SETRANGE(GrEmployee2."No.",GrEmployee."No.");
+        GrEmployee2.SETRANGE(GrEmployee2."Date Filter",GdFrDate2,GdToDate2);
+        GrEmployee2.FIND('-');
+
+        IF GcmTAFilter[1] <> '' THEN BEGIN
+          GrEmployee2.SETRANGE(GrEmployee2."Time Account Filter 1",GcmTAFilter[1]);
+          GrEmployee2.CALCFIELDS(GrEmployee2."Time Account direct 1");
+          GnTASum2 := GnTASum2 + GrEmployee2."Time Account direct 1";
+        END;
+        IF GcmTAFilter[2] <> '' THEN BEGIN
+          GrEmployee2.SETRANGE(GrEmployee2."Time Account Filter 2",GcmTAFilter[2]);
+          GrEmployee2.CALCFIELDS(GrEmployee2."Time Account direct 2");
+          GnTASum2 := GnTASum2 + GrEmployee2."Time Account direct 2";
+        END;
+        IF GcmTAFilter[3] <> '' THEN BEGIN
+          GrEmployee2.SETRANGE(GrEmployee2."Time Account Filter 3",GcmTAFilter[3]);
+          GrEmployee2.CALCFIELDS(GrEmployee2."Time Account direct 3");
+          GnTASum2 := GnTASum2 + GrEmployee2."Time Account direct 3";
+        END;
+        IF GcmTAFilter[4] <> '' THEN BEGIN
+          GrEmployee2.SETRANGE(GrEmployee2."Time Account Filter 4",GcmTAFilter[4]);
+          GrEmployee2.CALCFIELDS(GrEmployee2."Time Account direct 4");
+          GnTASum2 := GnTASum2 + GrEmployee2."Time Account direct 4";
+        END;
+        IF GcmTAFilter[5] <> '' THEN BEGIN
+          GrEmployee2.SETRANGE(GrEmployee2."Time Account Filter 5",GcmTAFilter[5]);
+          GrEmployee2.CALCFIELDS(GrEmployee2."Time Account direct 5");
+          GnTASum2 := GnTASum2 + GrEmployee2."Time Account direct 5";
+        END;
+        IF GcmTAFilter[6] <> '' THEN BEGIN
+          GrEmployee2.SETRANGE(GrEmployee2."Time Account Filter 6",GcmTAFilter[6]);
+          GrEmployee2.CALCFIELDS(GrEmployee2."Time Account direct 6");
+          GnTASum2 := GnTASum2 + GrEmployee2."Time Account direct 6";
+        END;
+        IF GcmTAFilter[7] <> '' THEN BEGIN
+          GrEmployee2.SETRANGE(GrEmployee2."Time Account Filter 7",GcmTAFilter[7]);
+          GrEmployee2.CALCFIELDS(GrEmployee2."Time Account direct 7");
+          GnTASum2 := GnTASum2 + GrEmployee2."Time Account direct 7";
+        END;
+        IF GcmTAFilter[8] <> '' THEN BEGIN
+          GrEmployee2.SETRANGE(GrEmployee2."Time Account Filter 8",GcmTAFilter[8]);
+          GrEmployee2.CALCFIELDS(GrEmployee2."Time Account direct 8");
+          GnTASum2 := GnTASum2 + GrEmployee2."Time Account direct 8";
+        END;
+        IF GcmTAFilter[9] <> '' THEN BEGIN
+          GrEmployee2.SETRANGE(GrEmployee2."Time Account Filter 9",GcmTAFilter[9]);
+          GrEmployee2.CALCFIELDS(GrEmployee2."Time Account direct 9");
+          GnTASum2 := GnTASum2 + GrEmployee2."Time Account direct 9";
+        END;
+        IF GcmTAFilter[10] <> '' THEN BEGIN
+          GrEmployee2.SETRANGE(GrEmployee2."Time Account Filter 10",GcmTAFilter[10]);
+          GrEmployee2.CALCFIELDS(GrEmployee2."Time Account direct 10");
+          GnTASum2 := GnTASum2 + GrEmployee2."Time Account direct 10";
+        END;
+        IF GcmTAFilter[11] <> '' THEN BEGIN
+          GrEmployee2.SETRANGE(GrEmployee2."Time Account Filter 1",GcmTAFilter[11]);
+          GrEmployee2.CALCFIELDS(GrEmployee2."Time Account direct 1");
+          GnTASum2 := GnTASum2 + GrEmployee2."Time Account direct 1";
+        END;
+        IF GcmTAFilter[12] <> '' THEN BEGIN
+          GrEmployee2.SETRANGE(GrEmployee2."Time Account Filter 2",GcmTAFilter[12]);
+          GrEmployee2.CALCFIELDS(GrEmployee2."Time Account direct 2");
+          GnTASum2 := GnTASum2 + GrEmployee2."Time Account direct 2";
+        END;
+        IF GcmTAFilter[13] <> '' THEN BEGIN
+          GrEmployee2.SETRANGE(GrEmployee2."Time Account Filter 3",GcmTAFilter[13]);
+          GrEmployee2.CALCFIELDS(GrEmployee2."Time Account direct 3");
+          GnTASum2 := GnTASum2 + GrEmployee2."Time Account direct 3";
+        END;
+        IF GcmTAFilter[14] <> '' THEN BEGIN
+          GrEmployee2.SETRANGE(GrEmployee2."Time Account Filter 4",GcmTAFilter[14]);
+          GrEmployee2.CALCFIELDS(GrEmployee2."Time Account direct 4");
+          GnTASum2 := GnTASum2 + GrEmployee2."Time Account direct 4";
+        END;
+        IF GcmTAFilter[15] <> '' THEN BEGIN
+          GrEmployee2.SETRANGE(GrEmployee2."Time Account Filter 5",GcmTAFilter[15]);
+          GrEmployee2.CALCFIELDS(GrEmployee2."Time Account direct 5");
+          GnTASum2 := GnTASum2 + GrEmployee2."Time Account direct 5";
+        END;
+        IF GcmTAFilter[16] <> '' THEN BEGIN
+          GrEmployee2.SETRANGE(GrEmployee2."Time Account Filter 6",GcmTAFilter[16]);
+          GrEmployee2.CALCFIELDS(GrEmployee2."Time Account direct 6");
+          GnTASum2 := GnTASum2 + GrEmployee2."Time Account direct 6";
+        END;
+        IF GcmTAFilter[17] <> '' THEN BEGIN
+          GrEmployee2.SETRANGE(GrEmployee2."Time Account Filter 7",GcmTAFilter[17]);
+          GrEmployee2.CALCFIELDS(GrEmployee2."Time Account direct 7");
+          GnTASum2 := GnTASum2 + GrEmployee2."Time Account direct 7";
+        END;
+        IF GcmTAFilter[18] <> '' THEN BEGIN
+          GrEmployee2.SETRANGE(GrEmployee2."Time Account Filter 8",GcmTAFilter[18]);
+          GrEmployee2.CALCFIELDS(GrEmployee2."Time Account direct 8");
+          GnTASum2 := GnTASum2 + GrEmployee2."Time Account direct 8";
+        END;
+        IF GcmTAFilter[19] <> '' THEN BEGIN
+          GrEmployee2.SETRANGE(GrEmployee2."Time Account Filter 9",GcmTAFilter[19]);
+          GrEmployee2.CALCFIELDS(GrEmployee2."Time Account direct 9");
+          GnTASum2 := GnTASum2 + GrEmployee2."Time Account direct 9";
+        END;
+        IF GcmTAFilter[20] <> '' THEN BEGIN
+          GrEmployee2.SETRANGE(GrEmployee2."Time Account Filter 10",GcmTAFilter[20]);
+          GrEmployee2.CALCFIELDS(GrEmployee2."Time Account direct 10");
+          GnTASum2 := GnTASum2 + GrEmployee2."Time Account direct 10";
+        END;
+      END;
+
+      //VORJAHR
+
+      GrEmployee3.COPYFILTERS(GrEmployee);
+      GrEmployee3.SETRANGE(GrEmployee3."No.",GrEmployee."No.");
+      GrEmployee3.SETRANGE(GrEmployee3."Date Filter",CALCDATE('<-1Y>',GdFrDate),CALCDATE('<-1Y>',GdToDate));
+      GrEmployee3.FIND('-');
+
+      IF GcmTAFilter[1] <> '' THEN BEGIN
+        GrEmployee3.SETRANGE(GrEmployee3."Time Account Filter 1",GcmTAFilter[1]);
+        GrEmployee3.CALCFIELDS(GrEmployee3."Time Account direct 1");
+        GnTASumPY := GnTASumPY + GrEmployee3."Time Account direct 1";
+      END;
+      IF GcmTAFilter[2] <> '' THEN BEGIN
+        GrEmployee3.SETRANGE(GrEmployee3."Time Account Filter 2",GcmTAFilter[2]);
+        GrEmployee3.CALCFIELDS(GrEmployee3."Time Account direct 2");
+        GnTASumPY := GnTASumPY + GrEmployee3."Time Account direct 2";
+      END;
+      IF GcmTAFilter[3] <> '' THEN BEGIN
+        GrEmployee3.SETRANGE(GrEmployee3."Time Account Filter 3",GcmTAFilter[3]);
+        GrEmployee3.CALCFIELDS(GrEmployee3."Time Account direct 3");
+        GnTASumPY := GnTASumPY + GrEmployee3."Time Account direct 3";
+      END;
+      IF GcmTAFilter[4] <> '' THEN BEGIN
+        GrEmployee3.SETRANGE(GrEmployee3."Time Account Filter 4",GcmTAFilter[4]);
+        GrEmployee3.CALCFIELDS(GrEmployee3."Time Account direct 4");
+        GnTASumPY := GnTASumPY + GrEmployee3."Time Account direct 4";
+      END;
+      IF GcmTAFilter[5] <> '' THEN BEGIN
+        GrEmployee3.SETRANGE(GrEmployee3."Time Account Filter 5",GcmTAFilter[5]);
+        GrEmployee3.CALCFIELDS(GrEmployee3."Time Account direct 5");
+        GnTASumPY := GnTASumPY + GrEmployee3."Time Account direct 5";
+      END;
+      IF GcmTAFilter[6] <> '' THEN BEGIN
+        GrEmployee3.SETRANGE(GrEmployee3."Time Account Filter 6",GcmTAFilter[6]);
+        GrEmployee3.CALCFIELDS(GrEmployee3."Time Account direct 6");
+        GnTASumPY := GnTASumPY + GrEmployee3."Time Account direct 6";
+      END;
+      IF GcmTAFilter[7] <> '' THEN BEGIN
+        GrEmployee3.SETRANGE(GrEmployee3."Time Account Filter 7",GcmTAFilter[7]);
+        GrEmployee3.CALCFIELDS(GrEmployee3."Time Account direct 7");
+        GnTASumPY := GnTASumPY + GrEmployee3."Time Account direct 7";
+      END;
+      IF GcmTAFilter[8] <> '' THEN BEGIN
+        GrEmployee3.SETRANGE(GrEmployee3."Time Account Filter 8",GcmTAFilter[8]);
+        GrEmployee3.CALCFIELDS(GrEmployee3."Time Account direct 8");
+        GnTASumPY := GnTASumPY + GrEmployee3."Time Account direct 8";
+      END;
+      IF GcmTAFilter[9] <> '' THEN BEGIN
+        GrEmployee3.SETRANGE(GrEmployee3."Time Account Filter 9",GcmTAFilter[9]);
+        GrEmployee3.CALCFIELDS(GrEmployee3."Time Account direct 9");
+        GnTASumPY := GnTASumPY + GrEmployee3."Time Account direct 9";
+      END;
+      IF GcmTAFilter[10] <> '' THEN BEGIN
+        GrEmployee3.SETRANGE(GrEmployee3."Time Account Filter 10",GcmTAFilter[10]);
+        GrEmployee3.CALCFIELDS(GrEmployee3."Time Account direct 10");
+        GnTASumPY := GnTASumPY + GrEmployee3."Time Account direct 10";
+      END;
+      IF GcmTAFilter[11] <> '' THEN BEGIN
+        GrEmployee3.SETRANGE(GrEmployee3."Time Account Filter 1",GcmTAFilter[11]);
+        GrEmployee3.CALCFIELDS(GrEmployee3."Time Account direct 1");
+        GnTASumPY := GnTASumPY + GrEmployee3."Time Account direct 1";
+      END;
+      IF GcmTAFilter[12] <> '' THEN BEGIN
+        GrEmployee3.SETRANGE(GrEmployee3."Time Account Filter 2",GcmTAFilter[12]);
+        GrEmployee3.CALCFIELDS(GrEmployee3."Time Account direct 2");
+        GnTASumPY := GnTASumPY + GrEmployee3."Time Account direct 2";
+      END;
+      IF GcmTAFilter[13] <> '' THEN BEGIN
+        GrEmployee3.SETRANGE(GrEmployee3."Time Account Filter 3",GcmTAFilter[13]);
+        GrEmployee3.CALCFIELDS(GrEmployee3."Time Account direct 3");
+        GnTASumPY := GnTASumPY + GrEmployee3."Time Account direct 3";
+      END;
+      IF GcmTAFilter[14] <> '' THEN BEGIN
+        GrEmployee3.SETRANGE(GrEmployee3."Time Account Filter 4",GcmTAFilter[14]);
+        GrEmployee3.CALCFIELDS(GrEmployee3."Time Account direct 4");
+        GnTASumPY := GnTASumPY + GrEmployee3."Time Account direct 4";
+      END;
+      IF GcmTAFilter[15] <> '' THEN BEGIN
+        GrEmployee3.SETRANGE(GrEmployee3."Time Account Filter 5",GcmTAFilter[15]);
+        GrEmployee3.CALCFIELDS(GrEmployee3."Time Account direct 5");
+        GnTASumPY := GnTASumPY + GrEmployee3."Time Account direct 5";
+      END;
+      IF GcmTAFilter[16] <> '' THEN BEGIN
+        GrEmployee3.SETRANGE(GrEmployee3."Time Account Filter 6",GcmTAFilter[16]);
+        GrEmployee3.CALCFIELDS(GrEmployee3."Time Account direct 6");
+        GnTASumPY := GnTASumPY + GrEmployee3."Time Account direct 6";
+      END;
+      IF GcmTAFilter[17] <> '' THEN BEGIN
+        GrEmployee3.SETRANGE(GrEmployee3."Time Account Filter 7",GcmTAFilter[17]);
+        GrEmployee3.CALCFIELDS(GrEmployee3."Time Account direct 7");
+        GnTASumPY := GnTASumPY + GrEmployee3."Time Account direct 7";
+      END;
+      IF GcmTAFilter[18] <> '' THEN BEGIN
+        GrEmployee3.SETRANGE(GrEmployee3."Time Account Filter 8",GcmTAFilter[18]);
+        GrEmployee3.CALCFIELDS(GrEmployee3."Time Account direct 8");
+        GnTASumPY := GnTASumPY + GrEmployee3."Time Account direct 8";
+      END;
+      IF GcmTAFilter[19] <> '' THEN BEGIN
+        GrEmployee3.SETRANGE(GrEmployee3."Time Account Filter 9",GcmTAFilter[19]);
+        GrEmployee3.CALCFIELDS(GrEmployee3."Time Account direct 9");
+        GnTASumPY := GnTASumPY + GrEmployee3."Time Account direct 9";
+      END;
+      IF GcmTAFilter[20] <> '' THEN BEGIN
+        GrEmployee3.SETRANGE(GrEmployee3."Time Account Filter 10",GcmTAFilter[20]);
+        GrEmployee3.CALCFIELDS(GrEmployee3."Time Account direct 10");
+        GnTASumPY := GnTASumPY + GrEmployee3."Time Account direct 10";
+      END;
+
+      IF (GdFrDate2 <> 0D) AND (GdToDate2 <> 0D) THEN BEGIN
+        GrEmployee4.COPYFILTERS(GrEmployee2);
+        GrEmployee4.SETRANGE(GrEmployee4."No.",GrEmployee2."No.");
+        GrEmployee4.SETRANGE(GrEmployee4."Date Filter",CALCDATE('<-1Y>',GdFrDate2),CALCDATE('<-1Y>',GdToDate2));
+        GrEmployee4.FIND('-');
+
+        IF GcmTAFilter[1] <> '' THEN BEGIN
+          GrEmployee4.SETRANGE(GrEmployee4."Time Account Filter 1",GcmTAFilter[1]);
+          GrEmployee4.CALCFIELDS(GrEmployee4."Time Account direct 1");
+          GnTASumPY2 := GnTASumPY2 + GrEmployee4."Time Account direct 1";
+        END;
+        IF GcmTAFilter[2] <> '' THEN BEGIN
+          GrEmployee4.SETRANGE(GrEmployee4."Time Account Filter 2",GcmTAFilter[2]);
+          GrEmployee4.CALCFIELDS(GrEmployee4."Time Account direct 2");
+          GnTASumPY2 := GnTASumPY2 + GrEmployee4."Time Account direct 2";
+        END;
+        IF GcmTAFilter[3] <> '' THEN BEGIN
+          GrEmployee4.SETRANGE(GrEmployee4."Time Account Filter 3",GcmTAFilter[3]);
+          GrEmployee4.CALCFIELDS(GrEmployee4."Time Account direct 3");
+          GnTASumPY2 := GnTASumPY2 + GrEmployee4."Time Account direct 3";
+        END;
+        IF GcmTAFilter[4] <> '' THEN BEGIN
+          GrEmployee4.SETRANGE(GrEmployee4."Time Account Filter 4",GcmTAFilter[4]);
+          GrEmployee4.CALCFIELDS(GrEmployee4."Time Account direct 4");
+          GnTASumPY2 := GnTASumPY2 + GrEmployee4."Time Account direct 4";
+        END;
+        IF GcmTAFilter[5] <> '' THEN BEGIN
+          GrEmployee4.SETRANGE(GrEmployee4."Time Account Filter 5",GcmTAFilter[5]);
+          GrEmployee4.CALCFIELDS(GrEmployee4."Time Account direct 5");
+          GnTASumPY2 := GnTASumPY2 + GrEmployee4."Time Account direct 5";
+        END;
+        IF GcmTAFilter[6] <> '' THEN BEGIN
+          GrEmployee4.SETRANGE(GrEmployee4."Time Account Filter 6",GcmTAFilter[6]);
+          GrEmployee4.CALCFIELDS(GrEmployee4."Time Account direct 6");
+          GnTASumPY2 := GnTASumPY2 + GrEmployee4."Time Account direct 6";
+        END;
+        IF GcmTAFilter[7] <> '' THEN BEGIN
+          GrEmployee4.SETRANGE(GrEmployee4."Time Account Filter 7",GcmTAFilter[7]);
+          GrEmployee4.CALCFIELDS(GrEmployee4."Time Account direct 7");
+          GnTASumPY2 := GnTASumPY2 + GrEmployee4."Time Account direct 7";
+        END;
+        IF GcmTAFilter[8] <> '' THEN BEGIN
+          GrEmployee4.SETRANGE(GrEmployee4."Time Account Filter 8",GcmTAFilter[8]);
+          GrEmployee4.CALCFIELDS(GrEmployee4."Time Account direct 8");
+          GnTASumPY2 := GnTASumPY2 + GrEmployee4."Time Account direct 8";
+        END;
+        IF GcmTAFilter[9] <> '' THEN BEGIN
+          GrEmployee4.SETRANGE(GrEmployee4."Time Account Filter 9",GcmTAFilter[9]);
+          GrEmployee4.CALCFIELDS(GrEmployee4."Time Account direct 9");
+          GnTASumPY2 := GnTASumPY2 + GrEmployee4."Time Account direct 9";
+        END;
+        IF GcmTAFilter[10] <> '' THEN BEGIN
+          GrEmployee4.SETRANGE(GrEmployee4."Time Account Filter 10",GcmTAFilter[10]);
+          GrEmployee4.CALCFIELDS(GrEmployee4."Time Account direct 10");
+          GnTASumPY2 := GnTASumPY2 + GrEmployee4."Time Account direct 10";
+        END;
+        IF GcmTAFilter[11] <> '' THEN BEGIN
+          GrEmployee4.SETRANGE(GrEmployee4."Time Account Filter 1",GcmTAFilter[11]);
+          GrEmployee4.CALCFIELDS(GrEmployee4."Time Account direct 1");
+          GnTASumPY2 := GnTASumPY2 + GrEmployee4."Time Account direct 1";
+        END;
+        IF GcmTAFilter[12] <> '' THEN BEGIN
+          GrEmployee4.SETRANGE(GrEmployee4."Time Account Filter 2",GcmTAFilter[12]);
+          GrEmployee4.CALCFIELDS(GrEmployee4."Time Account direct 2");
+          GnTASumPY2 := GnTASumPY2 + GrEmployee4."Time Account direct 2";
+        END;
+        IF GcmTAFilter[13] <> '' THEN BEGIN
+          GrEmployee4.SETRANGE(GrEmployee4."Time Account Filter 3",GcmTAFilter[13]);
+          GrEmployee4.CALCFIELDS(GrEmployee4."Time Account direct 3");
+          GnTASumPY2 := GnTASumPY2 + GrEmployee4."Time Account direct 3";
+        END;
+        IF GcmTAFilter[14] <> '' THEN BEGIN
+          GrEmployee4.SETRANGE(GrEmployee4."Time Account Filter 4",GcmTAFilter[14]);
+          GrEmployee4.CALCFIELDS(GrEmployee4."Time Account direct 4");
+          GnTASumPY2 := GnTASumPY2 + GrEmployee4."Time Account direct 4";
+        END;
+        IF GcmTAFilter[15] <> '' THEN BEGIN
+          GrEmployee4.SETRANGE(GrEmployee4."Time Account Filter 5",GcmTAFilter[15]);
+          GrEmployee4.CALCFIELDS(GrEmployee4."Time Account direct 5");
+          GnTASumPY2 := GnTASumPY2 + GrEmployee4."Time Account direct 5";
+        END;
+        IF GcmTAFilter[16] <> '' THEN BEGIN
+          GrEmployee4.SETRANGE(GrEmployee4."Time Account Filter 6",GcmTAFilter[16]);
+          GrEmployee4.CALCFIELDS(GrEmployee4."Time Account direct 6");
+          GnTASumPY2 := GnTASumPY2 + GrEmployee4."Time Account direct 6";
+        END;
+        IF GcmTAFilter[17] <> '' THEN BEGIN
+          GrEmployee4.SETRANGE(GrEmployee4."Time Account Filter 7",GcmTAFilter[17]);
+          GrEmployee4.CALCFIELDS(GrEmployee4."Time Account direct 7");
+          GnTASumPY2 := GnTASumPY2 + GrEmployee4."Time Account direct 7";
+        END;
+        IF GcmTAFilter[18] <> '' THEN BEGIN
+          GrEmployee4.SETRANGE(GrEmployee4."Time Account Filter 8",GcmTAFilter[18]);
+          GrEmployee4.CALCFIELDS(GrEmployee4."Time Account direct 8");
+          GnTASumPY2 := GnTASumPY2 + GrEmployee4."Time Account direct 8";
+        END;
+        IF GcmTAFilter[19] <> '' THEN BEGIN
+          GrEmployee4.SETRANGE(GrEmployee4."Time Account Filter 9",GcmTAFilter[19]);
+          GrEmployee4.CALCFIELDS(GrEmployee4."Time Account direct 9");
+          GnTASumPY2 := GnTASumPY2 + GrEmployee4."Time Account direct 9";
+        END;
+        IF GcmTAFilter[20] <> '' THEN BEGIN
+          GrEmployee4.SETRANGE(GrEmployee4."Time Account Filter 10",GcmTAFilter[20]);
+          GrEmployee4.CALCFIELDS(GrEmployee4."Time Account direct 10");
+          GnTASumPY2 := GnTASumPY2 + GrEmployee4."Time Account direct 10";
+        END;
+      END;
+    END;
+
+    PROCEDURE TitleDefault@7();
+    BEGIN
+      CASE GoSelectOrgForm OF
+        GoSelectOrgForm::Alle:
+          BEGIN
+            Rec."Longtext 1" := TgText002;
+            GiOrgForm := 1;
+          END;
+        GoSelectOrgForm::Personal:
+          BEGIN
+            Rec."Longtext 1" := TgText003;
+            GiOrgForm := 2;
+          END;
+        GoSelectOrgForm::Kostenstelle:
+          BEGIN
+            Rec."Longtext 1" := TgText004;
+            GiOrgForm := 3;
+          END;
+        GoSelectOrgForm::Abteilung:
+          BEGIN
+            Rec."Longtext 1" := TgText005;
+            GiOrgForm := 4;
+          END;
+        GoSelectOrgForm::TÑtigkeit:
+          BEGIN
+            Rec."Longtext 1" := TgText006;
+            GiOrgForm := 5;
+          END;
+        GoSelectOrgForm::Firma:
+          BEGIN
+            Rec."Longtext 1" := TgText007;
+            GiOrgForm := 6;
+          END;
+        GoSelectOrgForm::Abrechnungskreis:
+          BEGIN
+            Rec."Longtext 1" := TgText008;
+            GiOrgForm := 7;
+          END;
+        GoSelectOrgForm::"Gruppe 1":
+          BEGIN
+            Rec."Longtext 1" := TgText009;
+            GiOrgForm := 8;
+          END;
+        GoSelectOrgForm::"Gruppe 2":
+          BEGIN
+            Rec."Longtext 1" := TgText010;
+            GiOrgForm := 9;
+          END;
+        GoSelectOrgForm::"Gruppe 3":
+          BEGIN
+            Rec."Longtext 1" := TgText011;
+            GiOrgForm := 10;
+          END;
+        GoSelectOrgForm::Zeitobjekt:
+          BEGIN
+            Rec."Longtext 1" := TgText012;
+            GiOrgForm := 11;
+          END;
+      END;
+
+      Rec."Shorttext 1" := TgTTTitle01;
+      Rec."Shorttext 2" := TgTTTitle02;
+      Rec."Shorttext 3" := TgTTTitle03;
+      Rec."Shorttext 4" := TgTTTitle04;
+      IF (GdFrDate2 <> 0D) AND (GdToDate <> 0D) THEN BEGIN
+        Rec."Shorttext 6" := TgTTTitle01;
+        Rec."Shorttext 7" := TgTTTitle02;
+        Rec."Shorttext 8" := TgTTTitle03;
+        Rec."Shorttext 9" := TgTTTitle04;
+      END;
+    END;
+
+    PROCEDURE GroupChange@9();
+    BEGIN
+      IF GbFirstRun THEN BEGIN
+        GbFirstRun := FALSE;
+        CalcfieldsCreate;
+      END ELSE BEGIN
+        SumAssign;
+        Rec.MODIFY;
+      END;
+      SumInit;
+      GiRecCount := GiRecCount + 1;
+      Rec.INIT;
+      Rec."Code 1" := FORMAT(GiRecCount);
+      Rec.INSERT;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

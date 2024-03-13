@@ -1,0 +1,652 @@
+OBJECT Table 5408911 ECMBridge Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.02.23;
+    Time=12:00:00;
+    Version List=ECM2.1.08,KVS14.20;
+  }
+  PROPERTIES
+  {
+    OnModify=BEGIN
+               LogChanges;
+             END;
+
+    OnDelete=BEGIN
+               LogChanges;
+             END;
+
+    OnRename=BEGIN
+               LogChanges;
+             END;
+
+    CaptionML=[DEU=ECM Bridge Einrichtung;
+               ENU=ECMBridge Setup];
+  }
+  FIELDS
+  {
+    { 10  ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Prim„rschlssel;
+                                                              ENU=Primary Key] }
+    { 20  ;   ;Archiving Active    ;Boolean       ;OnValidate=BEGIN
+                                                                IF ("Archiving Active") THEN BEGIN
+                                                                  SetInstanceId;
+                                                                  MESSAGE(Text002);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Archivierung ist aktiv;
+                                                              ENU=Archiving Active] }
+    { 70  ;   ;URL                 ;Text250       ;OnValidate=BEGIN
+                                                                NavBridgeConnect := NavBridgeConnect.Connect(SessionManagement.CreateSession);
+                                                                NavBridgeConnect.ServerUrl := URL;
+                                                              END;
+
+                                                   CaptionML=[DEU=Server URL;
+                                                              ENU=Server URL] }
+    { 110 ;   ;Primary Language    ;Code10        ;OnLookup=BEGIN
+                                                              IF PAGE.RUNMODAL(PAGE::"Windows Language",WinLan) = ACTION::LookupOK THEN
+                                                                "Primary Language" := WinLan."Abbreviated Name";
+                                                            END;
+
+                                                   CaptionML=[DEU=Prim„rsprache;
+                                                              ENU=Primary Language] }
+    { 194 ;   ;Changed by          ;Text50        ;CaptionML=[DEU=Ge„ndert von;
+                                                              ENU=Changed by] }
+    { 195 ;   ;Changed at          ;Date          ;CaptionML=[DEU=Ge„ndert am;
+                                                              ENU=Changed at] }
+    { 196 ;   ;Changed on          ;Time          ;CaptionML=[DEU=Ge„ndert um;
+                                                              ENU=Changed um] }
+    { 240 ;   ;Company Name        ;Text250       ;OnValidate=BEGIN
+                                                                NavBridgeConnect := NavBridgeConnect.Connect(SessionManagement.CreateSession);
+                                                                NavBridgeConnect.Client := "Company Name";
+                                                                NavBridgeConnect.ServerUrl := URL;
+                                                              END;
+
+                                                   CaptionML=[DEU=Mandant;
+                                                              ENU=Company Name] }
+    { 270 ;   ;Archiving Image     ;Text250       ;OnValidate=BEGIN
+                                                                IF NOT EXISTS("Archiving Image") THEN
+                                                                  ERROR(Text001,"Archiving Image");
+                                                              END;
+
+                                                   CaptionML=[DEU=Archivierungs Image;
+                                                              ENU=Archiving Image] }
+    { 280 ;   ;PrintPath           ;Text250       ;CaptionML=[DEU=Druckpfad PDF;
+                                                              ENU=Printpath PDF] }
+    { 290 ;   ;Fileplan Expansion Level;Integer   ;InitValue=0;
+                                                   CaptionML=[DEU=Aktenplan Anzeigetiefe;
+                                                              ENU=Fileplan Expansion Level] }
+    { 300 ;   ;NAV Authentication  ;Boolean       ;CaptionML=[DEU=Dynamics NAV Authentifizierung;
+                                                              ENU=Dynamics NAV Authentication] }
+    { 301 ;   ;Use Windows User    ;Boolean       ;CaptionML=[DEU="mit Windows Benutzer anmelden ";
+                                                              ENU=use windows user for logon];
+                                                   Description=2.1.08 }
+    { 310 ;   ;Fileplan Counter    ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Dokumentz„hler im Aktenplan;
+                                                              ENU=include counter in fileplan] }
+    { 320 ;   ;Login on NAV Start  ;Boolean       ;CaptionML=[DEU=Login beim Client Start;
+                                                              ENU=Login on client start] }
+    { 330 ;   ;AllowDocsOnlyAtLeaveLevel;Boolean  ;CaptionML=[DEU=Dokumentablage nur auf Endknoten erlauben;
+                                                              ENU=allow documents only for leave nodes] }
+    { 340 ;   ;DisassembleEMail    ;Boolean       ;CaptionML=[DEU=E-Mail Aufl”sung;
+                                                              ENU=Disassemble E-Mail] }
+    { 350 ;   ;ScanType            ;Option        ;CaptionML=[DEU=Vorlagentyp;
+                                                              ENU=Document type];
+                                                   OptionCaptionML=[DEU=schwarz/weiá,Graustufen,Farbe;
+                                                                    ENU=black/white,greyscale,color];
+                                                   OptionString=bw,greyscale,color }
+    { 360 ;   ;ScanResolution      ;Option        ;CaptionML=[DEU=Aufl”sung;
+                                                              ENU=Resolution];
+                                                   OptionCaptionML=[DEU=150,200,300,600;
+                                                                    ENU=150,200,300,600];
+                                                   OptionString=150,200,300,600 }
+    { 370 ;   ;ScanEnterFilename   ;Boolean       ;CaptionML=[DEU=Dateiname beim Scannen festlegen;
+                                                              ENU=individual filename] }
+    { 380 ;   ;ScanActive          ;Boolean       ;CaptionML=[DEU=Arbeitsplatz Scan Feature aktiviert;
+                                                              ENU=Local scan feature activated] }
+    { 500 ;   ;SAPERION Direct Access Active;Boolean }
+    { 510 ;   ;Barcode Nos.        ;Code20        ;TableRelation="No. Series".Code;
+                                                   CaptionML=[DEU=Barcodenummern;
+                                                              ENU=Barcode numbers] }
+    { 520 ;   ;Document Nos.       ;Code20        ;TableRelation="No. Series".Code;
+                                                   CaptionML=[DEU=Dokumentnummern;
+                                                              ENU=Document numbers] }
+    { 530 ;   ;Data Separator      ;Text250       ;CaptionML=[DEU=Datentrenner;
+                                                              ENU=Data separator] }
+    { 540 ;   ;Hide Structure Window;Boolean      ;CaptionML=[DEU=Strukturfenster ausblenden;
+                                                              ENU=Hide structure window] }
+    { 550 ;   ;CSF Path            ;Text250       ;CaptionML=[DEU=" CSF Verzeichnis";
+                                                              EUQ=CSF path] }
+    { 600 ;   ;ArchivePostedInvoice;Boolean       ;CaptionML=[DEU=Archivierung geb. Verkaufsrechnungen;
+                                                              ENU=Archiving posted sales invoice] }
+    { 610 ;   ;ArchivePostedShipment;Boolean      ;CaptionML=[DEU=Archivierung geb. Verkaufslieferungen;
+                                                              ENU=Archiving posted sales shipment] }
+    { 620 ;   ;ArchivePostedCrMemo ;Boolean       ;CaptionML=[DEU=Archivierung geb. Verkaufsgutschriften;
+                                                              ENU=Archiving posted sales credit memo] }
+    { 630 ;   ;ArchivePostedRetReceipt;Boolean    ;CaptionML=[DEU=Archivierung gebuchte Rcksendungen;
+                                                              ENU=Archiving posted return receipt] }
+    { 700 ;   ;FieldMapNoInv       ;Integer       ;TableRelation="Fieldmapping Header"."Entry No." WHERE (Schema Type=CONST(SAPERION),
+                                                                                                          Action Object=CONST(Report));
+                                                   CaptionML=[DEU=Fieldmapping-Nr. geb. Rechnungen;
+                                                              ENU=Fieldmapping no. post. invoice] }
+    { 710 ;   ;FieldMapNoShip      ;Integer       ;TableRelation="Fieldmapping Header"."Entry No." WHERE (Schema Type=CONST(SAPERION),
+                                                                                                          Action Object=CONST(Report));
+                                                   CaptionML=[DEU=Fieldmapping-Nr. geb. Lieferungen;
+                                                              ENU=Fieldmapping no. post. shipment] }
+    { 720 ;   ;FieldMapNoCrMemo    ;Integer       ;TableRelation="Fieldmapping Header"."Entry No." WHERE (Schema Type=CONST(SAPERION),
+                                                                                                          Action Object=CONST(Report));
+                                                   CaptionML=[DEU=Fieldmapping-Nr. geb. Gutschriften;
+                                                              ENU=Fieldmapping no. post. cr. memo] }
+    { 730 ;   ;FieldMapNoRetReceipt;Integer       ;TableRelation="Fieldmapping Header"."Entry No." WHERE (Schema Type=CONST(SAPERION),
+                                                                                                          Action Object=CONST(Report));
+                                                   CaptionML=[DEU=Fieldmapping-Nr. geb. Rcksendungen;
+                                                              ENU=Fieldmapping no. post. return receipt] }
+    { 740 ;   ;FieldMapNoDropSH    ;Integer       ;TableRelation="Fieldmapping Header"."Entry No." WHERE (Schema Type=CONST(SAPERION),
+                                                                                                          Action Object=CONST(Report));
+                                                   CaptionML=[DEU=Fielmapping-Nr. Verkaufskopf;
+                                                              ENU=Fieldmapping no. sales header] }
+    { 750 ;   ;FieldMapNoDropCont  ;Integer       ;TableRelation="Fieldmapping Header"."Entry No." WHERE (Schema Type=CONST(SAPERION),
+                                                                                                          Action Object=CONST(Report));
+                                                   CaptionML=[DEU=Fielmapping-Nr. Kontakte;
+                                                              ENU=Fieldmapping no. contacts] }
+    { 760 ;   ;FieldMapNoDropCust  ;Integer       ;TableRelation="Fieldmapping Header"."Entry No." WHERE (Schema Type=CONST(SAPERION),
+                                                                                                          Action Object=CONST(Report));
+                                                   CaptionML=[DEU=Fielmapping-Nr. Debitoren;
+                                                              ENU=Fieldmapping no. customers] }
+    { 770 ;   ;FieldMapNoDropPH    ;Integer       ;TableRelation="Fieldmapping Header"."Entry No." WHERE (Schema Type=CONST(SAPERION),
+                                                                                                          Action Object=CONST(Report));
+                                                   CaptionML=[DEU=Fielmapping-Nr. Einkaufskopf;
+                                                              ENU=Fieldmapping no. purchase header] }
+    { 780 ;   ;Saperion Printer    ;Text250       ;CaptionML=[DEU=Saperion Drucker;
+                                                              ENU=Saperion Printer] }
+    { 790 ;   ;PDFPath             ;Text250       ;CaptionML=[DEU=Ausgabepfad fr PDF Dateien;
+                                                              ENU=PDF Output path] }
+    { 800 ;   ;Company Name Direct Access;Text250 ;CaptionML=[DEU=Mandant im Archiv;
+                                                              ENU=Company Name Archive] }
+    { 810 ;   ;License             ;Text250        }
+    { 820 ;   ;DatabaseCode        ;Code2         ;InitValue=LP;
+                                                   CaptionML=[DEU=Datenbank Code;
+                                                              ENU=Database code] }
+    { 830 ;   ;InternalDocumentProcessing;Boolean ;InitValue=No;
+                                                   CaptionML=[DEU=Interne Dokumentverarbeitung;
+                                                              ENU=Internal document processing] }
+    { 840 ;   ;InstanceId          ;Text250        }
+    { 850 ;   ;Enhanced Security   ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=erh”hte Sicherheit;
+                                                              ENU=enhanced security];
+                                                   Description=1006 }
+    { 910 ;   ;Chain Printing Index;Integer       ;TableRelation="ECMBridge Schema Field".No.;
+                                                   CaptionML=[DEU=Index fr verkettete Dokumente;
+                                                              ENU=Chain Printing Index] }
+    { 1010;   ;Watermark for Primary;BLOB         ;CaptionML=[DEU=DokumentId des Wasserzeichens fr das Leitdokument;
+                                                              ENU=DocumentId of Watermark fr Primary Document] }
+    { 1011;   ;Watermark for Linked;BLOB          ;CaptionML=[DEU=DokumentId des Wasserzeichens fr das verkettete Dokument;
+                                                              ENU=DocumentId of Watermark fr Linked Document] }
+    { 1012;   ;Business Paper      ;BLOB          ;CaptionML=[DEU=DokumentId des Hintergrundformulars;
+                                                              ENU=DocumentId of Business Paper] }
+    { 1013;   ;Delete Print Log    ;Boolean       ;CaptionML=[DEU=Druck log l”schen;
+                                                              ENU=Delte print log] }
+    { 1110;   ;Archive Posted Sales Shipment;Option;
+                                                   CaptionML=[DEU=Archivierung Geb. Verkaufslieferung;
+                                                              ENU=Archive Posted Sales Shipment];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck,beim buchen;
+                                                                    ENU=never,when printed,when posted];
+                                                   OptionString=No,OnPrint,OnPost }
+    { 1111;   ;Archive P.Sales Return Receipt;Option;
+                                                   CaptionML=[DEU=Archiviere Geb. Verkaufsrcknahme;
+                                                              ENU=Archive Posted Sales Return Receipt];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck,beim buchen;
+                                                                    ENU=never,when printed,when posted];
+                                                   OptionString=No,OnPrint,OnPost }
+    { 1112;   ;Archive Posted Sales Invoice;Option;CaptionML=[DEU=Archivierung Geb. Verkaufsrechnung;
+                                                              ENU=Archive Posted Sales Invoice];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck,beim buchen;
+                                                                    ENU=never,when printed,when posted];
+                                                   OptionString=No,OnPrint,OnPost }
+    { 1113;   ;Archive Post. Sal. Credit Memo;Option;
+                                                   CaptionML=[DEU=Archivierung Geb. Verkaufsgutschrift;
+                                                              ENU=Archive Posted Sales Credit Memo];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck,beim buchen;
+                                                                    ENU=never,when printed,when posted];
+                                                   OptionString=No,OnPrint,OnPost }
+    { 1114;   ;Archive Post. Purch. Ret. Ship;Option;
+                                                   CaptionML=[DEU=Archiviere Geb. Einkaufsrcklieferung;
+                                                              ENU=Archive Posted Purchase Return Shipment];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck,beim buchen;
+                                                                    ENU=never,when printed,when posted];
+                                                   OptionString=No,OnPrint,OnPost }
+    { 1115;   ;Archive Unp. Sales Quote;Option    ;CaptionML=[DEU=Archiviere Ungeb. Verkaufsangebot;
+                                                              ENU=Archive Unp. Sales Quote];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck;
+                                                                    ENU=never,when printed];
+                                                   OptionString=No,OnPrint }
+    { 1116;   ;Archive Unp. Sales Order;Option    ;CaptionML=[DEU=Archiviere Ungeb. Verkaufsauftrag;
+                                                              ENU=Archive Unp. Sales Order];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck;
+                                                                    ENU=never,when printed];
+                                                   OptionString=No,OnPrint }
+    { 1117;   ;Archive Unp. Purchase Quote;Option ;CaptionML=[DEU=Archiviere Ungeb. Einkaufsanfrage;
+                                                              ENU=Archive Unp. Purchase Quote];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck;
+                                                                    ENU=never,when printed];
+                                                   OptionString=No,OnPrint }
+    { 1118;   ;Archive Unp. Purchase Order;Option ;CaptionML=[DEU=Archiviere Ungeb. Einkaufsbestellung;
+                                                              ENU=Archive Unp. Purchase Order];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck;
+                                                                    ENU=never,when printed];
+                                                   OptionString=No,OnPrint }
+    { 1119;   ;Archive Issued Reminders;Option    ;CaptionML=[DEU=Archiviere Reg. Mahnungen;
+                                                              ENU=Archive Issued Reminders];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck,beim buchen;
+                                                                    ENU=never,when printed,when posted];
+                                                   OptionString=No,OnPrint,OnPost }
+    { 1120;   ;Archive Service Contract Quote;Option;
+                                                   CaptionML=[DEU=Archiviere Service Vertragsangebot;
+                                                              ENU=Archive Service Contract Quote;
+                                                              DEA=Archiviere Service Vertragsangebot];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck;
+                                                                    ENU=never,when printed];
+                                                   OptionString=No,OnPrint }
+    { 1121;   ;Archive Service Contract;Option    ;CaptionML=[DEU=Archiviere Service Vertrag;
+                                                              ENU=Archive Service Contract;
+                                                              DEA=Archiviere Service Vertrag];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck;
+                                                                    ENU=never,when printed];
+                                                   OptionString=No,OnPrint }
+    { 1122;   ;Archive Service Quote;Option       ;CaptionML=[DEU=Archiviere Service Angebot;
+                                                              ENU=Archive Service Quote;
+                                                              DEA=Archiviere Service Angebot];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck;
+                                                                    ENU=never,when printed];
+                                                   OptionString=No,OnPrint }
+    { 1123;   ;Archive Service Order;Option       ;CaptionML=[DEU=Archiviere Service Auftrag;
+                                                              ENU=Archive Service Order;
+                                                              DEA=Archiviere Service Auftrag];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck;
+                                                                    ENU=never,when printed];
+                                                   OptionString=No,OnPrint }
+    { 1124;   ;Archive Service Posted Invoice;Option;
+                                                   CaptionML=[DEU=Archiviere Service Geb. Rechnung;
+                                                              ENU=Archive Service Posted Invoice;
+                                                              DEA=Archiviere Service Geb. Rechnung];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck,beim buchen;
+                                                                    ENU=never,when printed,when posted];
+                                                   OptionString=No,OnPrint,OnPost }
+    { 1125;   ;Archive Service Posted Cr.Memo;Option;
+                                                   CaptionML=[DEU=Archiviere Service Geb. Gutschrift;
+                                                              ENU=Archive Service Posted Credit Memo;
+                                                              DEA=Archiviere Service Geb. Gutschrift];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck,beim buchen;
+                                                                    ENU=never,when printed,when posted];
+                                                   OptionString=No,OnPrint,OnPost }
+    { 1126;   ;Archive Service Posted Shipm.;Option;
+                                                   CaptionML=[DEU=Archiviere Service Geb. Lieferung;
+                                                              ENU=Archive Service Posted Shipment;
+                                                              DEA=Archiviere Service Geb. Lieferung];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck,beim buchen;
+                                                                    ENU=never,when printed,when posted];
+                                                   OptionString=No,OnPrint,OnPost }
+    { 1127;   ;Archive Sales Pro Forma;Option     ;CaptionML=[DEU=Archiviere VK Pro Forma;
+                                                              ENU=Archive Sales Pro Forma;
+                                                              DEA=Archiviere VK Pro Forma];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck,beim buchen;
+                                                                    ENU=never,when printed,when posted];
+                                                   OptionString=No,OnPrint,OnPost }
+    { 1128;   ;Archive Sales Blanket Order;Option ;CaptionML=[DEU=Archiviere VK Rahmenauftrag;
+                                                              ENU=Archive Sales Blanket Order;
+                                                              DEA=Archiviere VK Rahmenauftrag];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck;
+                                                                    ENU=never,when printed];
+                                                   OptionString=No,OnPrint }
+    { 1129;   ;Archive Sales Return Order;Option  ;CaptionML=[DEU=Archiviere VK Reklamation;
+                                                              ENU=Archive Sales Return Order;
+                                                              DEA=Archiviere VK Reklamation];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck;
+                                                                    ENU=never,when printed];
+                                                   OptionString=No,OnPrint }
+    { 1130;   ;Archive Purch. Posted Invoice;Option;
+                                                   CaptionML=[DEU=Archiviere EK Geb. Rechnung;
+                                                              ENU=Archive Purch. Posted Invoice;
+                                                              DEA=Archiviere EK Geb. Rechnung];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck,beim buchen;
+                                                                    ENU=never,when printed,when posted];
+                                                   OptionString=No,OnPrint,OnPost }
+    { 1131;   ;Archive Purch. Posted Cr. Memo;Option;
+                                                   CaptionML=[DEU=Archiviere EK Geb. Gutschrift;
+                                                              ENU=Archive Purch. Posted Credit Memo;
+                                                              DEA=Archiviere EK Geb. Gutschrift];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck,beim buchen;
+                                                                    ENU=never,when printed,when posted];
+                                                   OptionString=No,OnPrint,OnPost }
+    { 1132;   ;Archive Purch. Blanket Order;Option;CaptionML=[DEU=Archiviere EK Rahmenbestellung;
+                                                              ENU=Archive Purch. Blanket Order;
+                                                              DEA=Archiviere EK Rahmenbestellung];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck;
+                                                                    ENU=never,when printed];
+                                                   OptionString=No,OnPrint }
+    { 1133;   ;Archive Purch. Return Order;Option ;CaptionML=[DEU=Archiviere EK Reklamation;
+                                                              ENU=Archive Purch. Return Order;
+                                                              DEA=Archiviere EK Reklamation];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck;
+                                                                    ENU=never,when printed];
+                                                   OptionString=No,OnPrint }
+    { 1134;   ;Archive Purch. Posted Receipt;Option;
+                                                   CaptionML=[DEU=Archiviere EK Geb. Lieferung;
+                                                              ENU=Archive Purch. Posted Receipt;
+                                                              DEA=Archiviere EK Geb. Lieferung];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck,beim buchen;
+                                                                    ENU=never,when printed,when posted];
+                                                   OptionString=No,OnPrint,OnPost }
+    { 1135;   ;Archive Issued Del. Reminder;Option;CaptionML=[DEU=Archiviere Lieferanmahnung;
+                                                              ENU=Archive Issued Delivery Reminder;
+                                                              DEA=Archiviere Lieferanmahnung];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck,beim buchen;
+                                                                    ENU=never,when printed,when posted];
+                                                   OptionString=No,OnPrint,OnPost }
+    { 1136;   ;Archive Posted Whse. Shipment;Option;
+                                                   CaptionML=[DEU=Archiviere Geb. Warenausgang;
+                                                              ENU=Archive Posted Whse. Shipment;
+                                                              DEA=Archiviere Geb. Warenausgang];
+                                                   OptionCaptionML=[DEU=nicht,beim Druck,beim buchen;
+                                                                    ENU=never,when printed,when posted];
+                                                   OptionString=No,OnPrint,OnPost }
+    { 1140;   ;ErrorMessage e-mail-Adress;Text30  ;CaptionML=[DEU=Fehlermeldungs-e-mail-Adresse;
+                                                              ENU=ErrorMessage e-mail-Adress];
+                                                   Description=where to send error messages caused by Archiving posted Sales Doc. Job. }
+    { 1141;   ;Send ErrorMess. e-mail-Adress;Text30;
+                                                   CaptionML=[DEU=Sendende e-mail-Adresse Fehlermeldungen;
+                                                              ENU=Send ErrorMess. e-mail-Adress];
+                                                   Description=sending e-mail adress of the error messages }
+    { 50000;  ;EDI Purchase Shipment Nos.;Code10  ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=EDI Einkaufslieferung Nr. Serie;
+                                                              ENU=EDI Purchase Shipment Nos.];
+                                                   Description=KVS001.stw }
+    { 50001;  ;EDI Purchase Invoice Nos.;Code10   ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=EDI Einkaufsrechnung Nr. Serie;
+                                                              ENU=EDI Purchase Invoice Nos.];
+                                                   Description=KVS001.stw }
+    { 50002;  ;Export Posted Sales Shipment;Boolean;
+                                                   CaptionML=[DEU=Exportiere geb. Verkaufslieferung;
+                                                              ENU=Export Posted Sales Shipment;
+                                                              DEA=Exportiere geb. Verkaufslieferung];
+                                                   Description=KVS001.stw }
+    { 50003;  ;Export Posted Sales Invoice;Boolean;CaptionML=[DEU=Exportiere geb. Verkaufsrechnung;
+                                                              ENU=Export Posted Sales Invoice;
+                                                              DEA=Exportiere geb. Verkaufsrechnung];
+                                                   Description=KVS001.stw }
+    { 50004;  ;Export Post. Sales Cr. Memo;Boolean;CaptionML=[DEU=Exportiere geb. Verkaufsgutschrift;
+                                                              ENU=Export Posted Sales Credit Memo;
+                                                              DEA=Exportiere geb. Verkaufsgutschrift];
+                                                   Description=KVS001.stw }
+    { 50005;  ;Export Posted Purch. Invoice;Boolean;
+                                                   CaptionML=[DEU=Exportiere geb. Einkaufsrechnung;
+                                                              ENU=Export Posted Purch. Invoice;
+                                                              DEA=Exportiere geb. Einkaufsrechnung];
+                                                   Description=KVS001.stw }
+    { 50006;  ;Export Issued Reminders;Boolean    ;CaptionML=[DEU=Exportiere Reg. Mahnungen;
+                                                              ENU=Export Issued Reminders;
+                                                              DEA=Exportiere Reg. Mahnungen];
+                                                   Description=KVS001.stw }
+    { 50007;  ;NAV Authentication Simple;Boolean  ;CaptionML=[DEU=NAV Authentifizierung Einfach;
+                                                              ENU=NAV Authentication Simple];
+                                                   Description=KVS001.stw }
+    { 50008;  ;NAV Authentication Simple User;Text50;
+                                                   CaptionML=[DEU=NAV Authentifizierung Einfacher Benutzer;
+                                                              ENU=NAV Authentication Simple User];
+                                                   Description=KVS001.stw }
+    { 50014;  ;FieldMapInvLedgerEntriesQry;Integer;TableRelation="Fieldmapping Header"."Entry No." WHERE (Schema Type=CONST(ECMBridge),
+                                                                                                          Action Type=CONST(Query),
+                                                                                                          Action Object=CONST(Index));
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=FieldMap Leistungsnachweise Suche;
+                                                              ENU=FieldMap Leistungsnachweis query];
+                                                   Description=HIS.DAKO ECM Merge }
+    { 61102;  ;FieldMappingEDIFiles;Integer       ;TableRelation="Fieldmapping Header"."Entry No." WHERE (Action Type=CONST(Archive),
+                                                                                                          Schema Type=CONST(ECMBridge));
+                                                   CaptionML=[DEU=FeldMapping EDI Dateien;
+                                                              ENU=Field Mapping EDI Files];
+                                                   Description=KVS001.stw }
+    { 61103;  ;ArchiveEDIFiles     ;Boolean       ;CaptionML=[DEU=Archiviere EDI Dateien;
+                                                              ENU=Archive EDI Files];
+                                                   Description=KVS001.stw }
+    { 95000;  ;FieldMapInvLedgerEntries;Integer   ;TableRelation="Fieldmapping Header"."Entry No.";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=FieldMap Leistungsnachweis;
+                                                              ENU=FieldMap Inv. Ledger Entries] }
+    { 95001;  ;Archive Post. Ledg. Entries;Boolean;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Archiviere geb. Leistungsnachweis;
+                                                              ENU=Archive post. Ledg. Entries] }
+    { 95002;  ;Barcode Travel Document;Code10     ;TableRelation="No. Series";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Barcode Reisekostenbelege;
+                                                              ENU=Barcode Travel Document] }
+    { 95003;  ;FieldMapInvIncDoc   ;Integer       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=FieldMap eing. Rechungen;
+                                                              ENU=FieldMap. inc. Invoices] }
+    { 95004;  ;FieldMapCrMemoIncDoc;Integer       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=FieldMap eing. Gutschr.;
+                                                              ENU=FieldMap inc. CrMemo] }
+    { 95005;  ;FieldMapPurchInvPosting;Integer    ;TableRelation="Fieldmapping Header"."Entry No.";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=FieldMap EK-Rechungen buchen;
+                                                              ENU=FieldMap. posting Purchase Invoices] }
+    { 95006;  ;FieldMapPurchCrMemoPosting;Integer ;TableRelation="Fieldmapping Header"."Entry No.";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=FieldMap EK-Gutschriften buchen;
+                                                              ENU=FieldMap post. purchase Cr.Memo] }
+    { 95007;  ;FieldMapCustBarFlag ;Integer       ;TableRelation="Fieldmapping Header"."Entry No.";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=FieldMap Debitoren Barcodevormerkung;
+                                                              ENU=FieldMapCustomer Barcode Flag] }
+    { 95008;  ;FieldMapVendorBarFlag;Integer      ;TableRelation="Fieldmapping Header"."Entry No.";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=FieldMap Kreditoren Barcodevormerkung;
+                                                              ENU=FieldMap Vendor Barcode Flag] }
+    { 95009;  ;FieldMapPurchPDFInvPosting;Integer ;TableRelation="Fieldmapping Header"."Entry No.";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=FieldMap EK-PDF-Rechungen buchen;
+                                                              ENU=FieldMap. posting Purchase PDF Invoices] }
+    { 95010;  ;FieldMapPurchPDFCMPosting;Integer  ;TableRelation="Fieldmapping Header"."Entry No.";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=FieldMap EK-PDF-Gutschriften buchen;
+                                                              ENU=FieldMap. posting Purchase PDF Credit Memos] }
+    { 95011;  ;FieldMapPurchPDFInvPosting2;Integer;TableRelation="Fieldmapping Header"."Entry No.";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=FieldMap EK-PDF-Rechungen buchen2;
+                                                              ENU=FieldMap. posting Purchase PDF Invoices2] }
+    { 95012;  ;FieldMapPurchPDFCMPosting2;Integer ;TableRelation="Fieldmapping Header"."Entry No.";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=FieldMap EK-PDF-Gutschriften buchen2;
+                                                              ENU=FieldMap. posting Purchase PDF Credit Memos2] }
+    { 95013;  ;FieldMapAdvPlanContract;Integer    ;TableRelation="Fieldmapping Header" WHERE (Action Type=CONST(Archive),
+                                                                                              Action Object=CONST(Index),
+                                                                                              Table ID=CONST(67420));
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=FieldMap Anzungsplan Vertrag;
+                                                              ENU=FieldMap AdvPlan Contract] }
+    { 95014;  ;FieldMapAdvPlanInvoice;Integer     ;TableRelation="Fieldmapping Header" WHERE (Action Type=CONST(Archive),
+                                                                                              Action Object=CONST(Index),
+                                                                                              Table ID=CONST(67420));
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=FieldMap Anzahlungsplan Rechnung;
+                                                              ENU=FieldMap AdvPlan Invoice] }
+    { 95015;  ;FieldMapGlobalSearch;Integer       ;TableRelation="Fieldmapping Header" WHERE (Action Type=CONST(Query),
+                                                                                              Action Object=CONST(Index),
+                                                                                              Table ID=CONST(167));
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Fieldmapping globale Suche;
+                                                              ENU=Fieldmapping global search] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      WinLan@1000000000 : Record 2000000045;
+      NavBridgeConnect@1000000001 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Connect" RUNONCLIENT;
+      Text001@1000000002 : TextConst 'DEU=Die Imagedatei %1 existiert nicht;ENU=The Imagefile %1 doesn''t exist';
+      SessionManagement@5007200 : Codeunit 5408912;
+      Text002@1000000003 : TextConst 'DEU=Bitte prfen Sie, obe der eingetragene Mandant korrekt ist, da es sonst zu Fehlarchivierungen kommen kann;ENU=Please check tenantname. If worng, archiving will be incorrect';
+
+    PROCEDURE LogChanges@1000000000();
+    BEGIN
+      "Changed by" := COPYSTR(USERID,1,50);
+      "Changed at" := TODAY;
+      "Changed on" := TIME;
+      MODIFY;
+    END;
+
+    PROCEDURE ImportWatermarkPrimary@5007200();
+    VAR
+      tempBlobLoc@5007200 : TEMPORARY Record 99008535;
+    BEGIN
+      Import(tempBlobLoc);
+      "Watermark for Primary" := tempBlobLoc.Blob;
+      MODIFY;
+    END;
+
+    PROCEDURE ImportWatermarkLinked@5007201();
+    VAR
+      tempBlobLoc@5007200 : TEMPORARY Record 99008535;
+    BEGIN
+      Import(tempBlobLoc);
+      "Watermark for Linked" := tempBlobLoc.Blob;
+      MODIFY;
+    END;
+
+    PROCEDURE ImportBuisnesspaper@5007202();
+    VAR
+      tempBlobLoc@5007200 : TEMPORARY Record 99008535;
+    BEGIN
+      Import(tempBlobLoc);
+      "Business Paper" := tempBlobLoc.Blob;
+      MODIFY;
+    END;
+
+    LOCAL PROCEDURE Import@5007203(VAR tempBlobVar@5007201 : TEMPORARY Record 99008535);
+    VAR
+      fileManagementLoc@5007200 : Codeunit 419;
+    BEGIN
+      tempBlobVar.INIT;
+      tempBlobVar.INSERT;
+      fileManagementLoc.BLOBImport(tempBlobVar,'*');
+    END;
+
+    LOCAL PROCEDURE GetInstanceId@9() : Text;
+    VAR
+      ActiveSession@1000 : Record 2000000110;
+      Text@1002 : Text;
+    BEGIN
+      ActiveSession.SETRANGE("Server Instance ID",SERVICEINSTANCEID);
+      ActiveSession.SETRANGE("Session ID",SESSIONID);
+      ActiveSession.FINDFIRST;
+      Text := COMPANYNAME + ' - ' + ActiveSession."Database Name";
+      IF STRLEN(Text) > 250 THEN
+        EXIT(COPYSTR(Text,1,250));
+      EXIT(Text)
+    END;
+
+    PROCEDURE SetInstanceId@1000000001();
+    BEGIN
+      InstanceId := GetInstanceId;
+    END;
+
+    PROCEDURE IsInstanceIdValid@1000000002() : Boolean;
+    BEGIN
+      EXIT (InstanceId = GetInstanceId);
+    END;
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge
+      ------------------------------------------------------------------------------
+      Setup Table for ECMBridge
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/sr    Stefan Reck
+      HAG/kh    Klaus Haslach
+      KVS/kh    Klaus Haslach
+
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2012-12-17  HAG/sr              Create table ...
+      001       2013-07-02  HAG/kh              Fields 270, 280, 290 added
+      002       2015-03-03  HAG/kh              Field 300 added
+      003       2015-03-19  HAG/kh              Field 310 added
+      004       2015-10-08  HAG/kh              Field 320 added
+      005       2015-10-20  HAG/kh              SAPERION direct access added (Fields 500ff)
+      006       2015-02-16  HAG/kh              Field 330 added
+      007       2017-05-04  KVS/kh              Fields 340, 350, 360 (Desktop Scan defaults) added
+      008       2018-03-14  HKL                 Move "Chain Printing Index" to ECM Bridge Standard
+                                                New Functions:
+                                                - ImportWatermarkPrimary
+                                                - ImportWatermarkLinked
+                                                - ImportBuisnesspaper
+                                                - Import
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : ECMBRIDGE
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      kha Klaus Haslach
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2018-07-06  kha               changed Fieldlength from 30 to 50: - 194 "Changed by"
+      002 2018-08-29  kha               Field 840 "InstanceId'added
+                                        New Functions:
+                                        - GetInstanceId
+                                        - SetInstanceId
+                                        - IsInstanceIdValid
+      003 2019-12-06  kha               Field 859 added: "Enhanced Security"
+      004 2019-12-13  kha               Field 301 added: "Use Windows User"
+      005 2019-12-17  kha               Fields 1110 .. 1141 added
+      006 2020-02-25  kha               remove instance in Field InstanceId
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw                  New NAV Authentification
+                              1097          new fields
+                                            - 50000 EDI Purchase Shipment Nos.
+                                            - 50001 EDI Purchase Invoice Nos.
+                                            - 50002 Export Posted Sales Shipment
+                                            - 50003 Export Posted Sales Invoice
+                                            - 50004 Export Post. Sales Cr. Memo
+                                            - 50005 Export Posted Purch. Invoice
+                                            - 50006 Export Issued Reminders
+                                            - 50007 NAV Authentication Simple
+                                            - 50008 NAV Authentication Simple User
+                                            - 61102 FieldMappingEDIFiles
+                                            - 61103 ArchiveEDIFiles
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GMBH
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-10  DAKO (mr 1351)    new fields 5025850 FieldMapInvLedgerEntries
+                                                     50014 FieldMapInvLedgerEntriesQry
+                                                   5048752 Barcode Travel Document
+                                                   5048767 FieldMapCustBarFlag
+      002 2021-11-19  DAKO ECM          new Field  5025851 Archive Post. Ledg. Entries
+      003 2022-11-04  HHX24 HOER46-38   new Field 95013 FieldMapAdvPlanContract
+      004 2023-02-08  HHX60 HOER46-61   new Field 95014 FieldMapAdvPlanInvoice
+      005 2023-02-16  HHX24 HOER46-24   new Field 95015FieldMapGlobalSearch
+    }
+    END.
+  }
+}
+

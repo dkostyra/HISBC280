@@ -1,0 +1,167 @@
+OBJECT Report 50089 UpdateLanguageCodeVendCust
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.01.23;
+    Time=13:21:54;
+    Version List=KVS14.16;
+  }
+  PROPERTIES
+  {
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Company             ;
+               DataItemTable=Table2000000006;
+               OnAfterGetRecord=BEGIN
+                                  IF STRPOS(Company.Name,'Archiv') <> 0 THEN
+                                    CurrReport.SKIP;
+
+                                  IF bUpdateVendors THEN
+                                    UpdateVendors(Company.Name);
+                                  IF bUpdateCustomers THEN
+                                    UpdateCustomers(Company.Name);
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      bUpdateVendors@50000 : Boolean;
+      bUpdateCustomers@50001 : Boolean;
+
+    LOCAL PROCEDURE UpdateVendors@50000(CompName@50000 : Text[100]);
+    VAR
+      Vendor@50001 : Record 23;
+    BEGIN
+      Vendor.RESET;
+      Vendor.CHANGECOMPANY(CompName);
+      Vendor.SETRANGE("Language Code",'');
+      IF Vendor.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          Vendor."Language Code" := GetLanguageCode(Vendor."Gen. Bus. Posting Group");
+          IF Vendor."Country/Region Code" = '' THEN
+            IF Vendor."Gen. Bus. Posting Group" = 'INLAND' THEN
+              Vendor."Country/Region Code" := 'DE';
+          Vendor.MODIFY;
+        UNTIL Vendor.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateCustomers@50001(CompName@50001 : Text[100]);
+    VAR
+      Customer@50000 : Record 18;
+    BEGIN
+      Customer.RESET;
+      Customer.CHANGECOMPANY(CompName);
+      Customer.SETRANGE("Language Code",'');
+      IF Customer.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          Customer."Language Code" := GetLanguageCode(Customer."Gen. Bus. Posting Group");
+          IF Customer."Country/Region Code" = '' THEN
+            IF Customer."Gen. Bus. Posting Group" = 'INLAND' THEN
+              Customer."Country/Region Code" := 'DE';
+          Customer.MODIFY;
+        UNTIL Customer.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetLanguageCode@50002(GenBusPosGrp@50000 : Code[20]) LangCode : Code[20];
+    BEGIN
+
+      CASE GenBusPosGrp OF
+        'DRITTLAND','EU': LangCode := 'ENU';
+        'INLAND','VERB DRITT','VERB EU','VERB INL','VERB NAT': LangCode := 'DEU';
+      END;
+      IF STRPOS(GenBusPosGrp,'AT') <> 0 THEN
+        LangCode := 'DEU';
+      IF STRPOS(GenBusPosGrp,'DRITT') <> 0 THEN
+        LangCode := 'ENU';
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+    <?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+</Report>
+    END_OF_RDLDATA
+  }
+}
+

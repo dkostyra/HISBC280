@@ -1,0 +1,748 @@
+OBJECT Codeunit 5026232 HR Cockpit / Comsol Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.02.23;
+    Time=14:15:17;
+    Version List=PSA14.00.40,HIS14.01,KVS14.24;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5050250=rim;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      C_PSA_ModuleDeactivatedErr@5025850 : TextConst 'DEU=Die Verwendung des Moduls %2 ist in %1 nicht vorgesehen.;ENU=The usage of the module %2 is not defined in %1.';
+      C_PSA_ModuleCRK@5025851 : TextConst 'DEU=Comsol Reisekostenabrechnung;ENU=Comsol Travel Cost Management';
+      C_PSA_NameChangeQst@5025852 : TextConst 'DEU=Der %1 weicht vom Name des Mitarbeiters ab. Der %1 wird mit dem Mitarbeitername Åberschrieben. Wollen Sie die Auswahl beibehalten?;ENU=%1 is different to the employee name. The employee name will be used as %1. Do you want to go on with your selection?';
+      C_PSA_TEEmployeeNameQst@5025853 : TextConst 'DEU=RK-Mitarbeitername;ENU=Travel employee name';
+      C_PSA_SalutationMaleTxt@5025857 : TextConst 'DEU=Sehr geehrter Herr;ENU=Dear Mr.';
+      C_PSA_MaleTxt@5025856 : TextConst 'DEU=Herr;ENU=Mr.';
+      C_PSA_SalutationFemaleTxt@5025855 : TextConst 'DEU=Sehr geehrte Frau;ENU=Dear Mrs.';
+      C_PSA_FemaleTxt@5025854 : TextConst 'DEU=Frau;ENU=Mrs.';
+      C_PSA_VendorNameQst@5025858 : TextConst 'DEU=Kreditorenname;ENU=Vendor name';
+      NoSeriesMgt@5025859 : Codeunit 396;
+      C_PSA_BankNotFoundQst@5025860 : TextConst '@@@=%1 Table Name %2 No.;DEU=Keine Bankdaten fÅr %1 %2 vorhanden. Aktuelle Angaben zur Bankverbindung lîschen?;ENU=No Bank Account found for %1 %2. Delete actual data for Bank Account?';
+      C_PSA_TEDimConsistency@5025861 : TextConst 'DEU=Bitte ÅberprÅfen Sie die Standarddimensionen fÅr den Reisekostenmitarbeiter. Die Dimension %1 fÅr Nr. "%2" stimmt nicht mit dem Mitarbeiterstamm Åberein .;ENU=Please check the default Dimensions of Travel Employee. The dimension %1 of No. %2 is not equal to the employee.';
+      C_PSA_DimMissingErr@5025862 : TextConst 'DEU=In der Standardimension-Tabelle existiert kein Datensatz fÅr %3, Nr. "%1", Dimensionscode "%2".;ENU=Missing Default Dimension for %3, No. %1, Dimensioncode %2.';
+      C_PSA_DimMissingTEEmpMsg@5025863 : TextConst 'DEU=Reisekostenmitarbeiter;ENU=Travel Employee';
+      C_PSA_DimMustBeUniqueErr@5025864 : TextConst 'DEU=Dimension %1 wurde fÅr andere Mitarbeiter vergeben. Dies darf nicht vorkommen, bitte ÅberprÅfen Sie die Standarddimensionen (Tabellen-ID: %2, Dimensionswert: %3).;ENU=Dimension %1 has been defined for other Employees. This is not allowed. Please check the default dimensions (Table-ID: %2, Dimensionsvalue: %3).';
+      C_PSA_ConnectionLossQst@5025865 : TextConst 'DEU=Durch das Lîschen des Feldes wird der referenzierte Datensatz nicht mehr aktualisiert. Mit dem Datenabgleich wird die Verbindung dauerhaft getrennt. Sind Sie sicher, dass Sie das so wollen?;ENU=If you delete this field the corresponding data will not be updated any more. The connection will be deleted with the data update function. Are you sure to do so?';
+      _KVS_@50000 : Boolean;
+      HRCockpitSetup@50001 : Record 5025890;
+      C_KVS_SetupMissingErr@50002 : TextConst 'DEU=In %2 wurde noch kein Datensatz fÅr USER-ID "%1" angelegt. Es existiert auch kein allgemein gÅltiger Einrichtungssatz.;ENU=No Entry for USER-ID %1 in %2 existing. No general setting exists, too.';
+
+    [EventSubscriber(Table,5025891,OnInitNewEmployee)]
+    LOCAL PROCEDURE FillCreateVendorOnInitNewEmployee@5025854(VAR HRCockpitVar@5025850 : Record 5025891;VAR HRCockpitSetupVar@5025851 : Record 5025890);
+    BEGIN
+      HRCockpitVar."Vendor Posting Group" := HRCockpitSetupVar."Vendor Posting Group";
+      HRCockpitVar."Payment Terms Code" := HRCockpitSetupVar."Payment Terms Code";
+      HRCockpitVar."Payment Method Code" := HRCockpitSetupVar."Payment Method Code";
+      HRCockpitVar."Application Method" := HRCockpitSetupVar."Application Method";
+      HRCockpitVar."Gen. Bus. Posting Group" := HRCockpitSetupVar."Gen. Bus. Posting Group";
+      HRCockpitVar."No. Series Vendor" := HRCockpitSetupVar."No. Series Vendor";
+      HRCockpitVar."VAT Bus. Posting Group" := HRCockpitSetupVar."VAT Bus. Posting Group";
+
+      // START KVS001.stw
+      //HRCockpitVar."Create Vendor" := UseTE;
+      //HIS240.DAKO++
+      IF HRCockpitVar."Employee Type" = HRCockpitVar."Employee Type"::External THEN BEGIN
+        HRCockpitVar.VALIDATE("Create Vendor",TRUE)
+      END ELSE BEGIN
+      //HIS240.DAKO++
+        HRCockpitVar.VALIDATE("Create Vendor",UseTE);
+      END;
+      // STOP KVS001.stw
+    END;
+
+    [EventSubscriber(Table,5025891,OnInitExistingEmployee)]
+    LOCAL PROCEDURE GetVendorOnInitExistingEmployee@5025855(VAR HRCockpitVar@5025850 : Record 5025891;VAR HRCockpitSetupVar@5025851 : Record 5025890);
+    BEGIN
+      GetCRKEmployee(HRCockpitVar);
+      WITH HRCockpitVar DO BEGIN
+        IF "TE Employee No." = '' THEN BEGIN
+          "Create TE-Employee" := UseTE;
+          IF "Create TE-Employee" THEN BEGIN
+            "TE Employee No." := "Employee No.";
+            HRCockpitVar."Vendor Posting Group" := HRCockpitSetupVar."Vendor Posting Group";
+            HRCockpitVar."Payment Terms Code" := HRCockpitSetupVar."Payment Terms Code";
+            HRCockpitVar."Payment Method Code" := HRCockpitSetupVar."Payment Method Code";
+            HRCockpitVar."Application Method" := HRCockpitSetupVar."Application Method";
+            HRCockpitVar."Gen. Bus. Posting Group" := HRCockpitSetupVar."Gen. Bus. Posting Group";
+            HRCockpitVar."No. Series Vendor" := HRCockpitSetupVar."No. Series Vendor";
+            HRCockpitVar."VAT Bus. Posting Group" := HRCockpitSetupVar."VAT Bus. Posting Group";
+          END;
+          "Create Vendor" := UseTE;
+        END;
+        // START KVS001.stw
+        IF "Employee Type" = "Employee Type"::External THEN
+          IF "Vendor No." <> '' THEN
+            FillFieldsFromVendor(HRCockpitVar);
+        // STOP KVS001.stw
+      END;
+    END;
+
+    [EventSubscriber(Table,5025891,OnCheckEmployeeDimension)]
+    LOCAL PROCEDURE CheckCRKDimOnCheckDim@5025856(VAR HRCockpitVar@5025850 : Record 5025891);
+    BEGIN
+      CheckTKDefaultDim(HRCockpitVar."Employee No.",HRCockpitVar."Employee No.");
+    END;
+
+    [EventSubscriber(Table,5025891,OnUpsertData)]
+    LOCAL PROCEDURE UpdateVendorAndTEEmployeeOnUpsertData@5025857(VAR HRCockpitVar@5025850 : Record 5025891;EmployeePar@5025851 : Record 5200);
+    BEGIN
+      UpsertVendor(HRCockpitVar);
+      UpsertCRKEmployee(HRCockpitVar,EmployeePar);
+    END;
+
+    [EventSubscriber(Table,5025891,OnUpsertDataAfterCommit)]
+    LOCAL PROCEDURE UpdateVendorContactAfterUpsertDataCommit@5025858(VAR HRCockpitVar@5025850 : Record 5025891;EmployeePar@5025851 : Record 5200);
+    BEGIN
+      UpdateContactFromVendor(HRCockpitVar);
+    END;
+
+    [EventSubscriber(Table,5025891,OnCheckNecessaryFields)]
+    LOCAL PROCEDURE CheckNecessaryField@5025860(VAR HRCockpitVar@5025850 : Record 5025891);
+    BEGIN
+      WITH HRCockpitVar DO BEGIN
+        IF ("Vendor No." <> '') OR
+           "Create Vendor"
+        THEN BEGIN
+          TESTFIELD("Bank Name");
+          TESTFIELD(IBAN);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5025891,OnAfterCreatedButNotDeletedRecords)]
+    LOCAL PROCEDURE ResetFieldsAfterCreation@5025864(VAR HRCockpitVar@5025850 : Record 5025891);
+    BEGIN
+      HRCockpitVar."Create Vendor" := FALSE;
+      HRCockpitVar."Create TE-Employee" := FALSE;
+    END;
+
+    [EventSubscriber(Table,5025891,OnBeforeValidateEvent,"Create Vendor")]
+    LOCAL PROCEDURE ValidateCreateVendor@5025859(VAR Rec@5025850 : Record 5025891;VAR xRec@5025851 : Record 5025891;CurrFieldNo@5025852 : Integer);
+    VAR
+      ResourceLoc@50000 : Record 156;
+      EmployeeCRKRec@50001 : Record 5050250;
+      VendorRec@50002 : Record 23;
+      VendorExists@50003 : Boolean;
+    BEGIN
+      // HIS.DAKO++
+      GetCreateHRCockpitSetups;
+      VendorExists := FALSE;
+      IF Rec."Create Vendor" THEN BEGIN
+        IF Rec."Employee Type" = Rec."Employee Type"::Internal THEN BEGIN
+          CheckTEActivated;
+          IF HRCockpitSetup."Use No. from Employee/Vendor" THEN BEGIN
+            Rec."Vendor No." := Rec."Employee No.";
+            IF VendorRec.GET(Rec."Employee No.") THEN
+              VendorExists := TRUE;
+          END ELSE BEGIN
+            IF EmployeeCRKRec.GET(Rec."Employee No.") THEN BEGIN
+              IF EmployeeCRKRec."Vendor No." <> '' THEN BEGIN
+                Rec.VALIDATE("Vendor No.",EmployeeCRKRec."Vendor No.");
+                VendorExists := TRUE;
+              END;
+            END;
+          END;
+          IF NOT VendorExists THEN BEGIN
+            HRCockpitSetup.TESTFIELD("No. Series Vendor");
+            Rec."Vendor No." := NoSeriesMgt.GetNextNo(HRCockpitSetup."No. Series Vendor",0D,FALSE);
+          END ELSE
+            Rec."Create Vendor" := FALSE;
+        END ELSE BEGIN
+          Rec."Vendor No." := '';
+          IF ResourceLoc.GET(Rec."Employee No.") THEN
+            Rec.VALIDATE("Vendor No.", ResourceLoc."Vendor No.");
+        END;
+      END;
+
+      {
+      IF Rec."Create Vendor" THEN BEGIN
+        //HIS240.DAKO++
+        IF Rec."Employee Type" = Rec."Employee Type"::Internal THEN
+        //HIS240.DAKO++
+          CheckTEActivated;
+        // START KVS001.stw
+        // Rec."Vendor No." := '';
+        Rec."Vendor No." := Rec."Employee No.";
+        // STOP KVS001.stw
+      END;
+      }
+    END;
+
+    [EventSubscriber(Table,5025891,OnBeforeValidateEvent,"Create TE-Employee")]
+    LOCAL PROCEDURE ValidateCreateCRKEmployee@5025861(VAR Rec@5025850 : Record 5025891;VAR xRec@5025851 : Record 5025891;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      IF Rec."Create TE-Employee" THEN BEGIN
+        CheckTEActivated;
+        Rec."TE Employee No." := '';
+      END;
+    END;
+
+    [EventSubscriber(Table,5025891,OnBeforeValidateEvent,"Vendor No.")]
+    LOCAL PROCEDURE ValidateVendorNo@5025862(VAR Rec@5025850 : Record 5025891;VAR xRec@5025851 : Record 5025891;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF Type = Type::New THEN BEGIN
+          IF "Vendor No." <> '' THEN BEGIN
+            //HIS240.DAKO++
+            IF "Employee Type" = "Employee Type"::Internal THEN
+            //HIS240.DAKO--
+              CheckTEActivated;
+            IF NOT TestVendorName(Rec) THEN BEGIN
+              "Vendor No." := '';
+              "Create Vendor" := TRUE;
+              EXIT;
+            END;
+            "Create Vendor" := FALSE;
+            FillFieldsFromVendor(Rec);
+          END ELSE BEGIN
+            "Create Vendor" := TRUE;
+          END;
+        END ELSE BEGIN
+          IF ("Vendor No." = '') AND
+             (xRec."Vendor No." <> '')
+          THEN BEGIN
+            IF NOT CONFIRM(C_PSA_ConnectionLossQst,FALSE) THEN BEGIN
+              "Vendor No." := xRec."Vendor No.";
+            END;
+          END ELSE BEGIN
+            IF "Vendor No." <> '' THEN BEGIN
+              IF NOT TestVendorName(Rec) THEN BEGIN
+                "Vendor No." := xRec."Vendor No.";
+              END;
+              // HIS240.DAKO++
+              //IF "Employee Type" = "Employee Type"::External THEN BEGIN
+                FillFieldsFromVendor(Rec);
+              //END;
+              // HIS240.DAKO--
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5025891,OnBeforeValidateEvent,"TE Employee No.")]
+    LOCAL PROCEDURE ValidateCRKEmployeeNo@5025863(VAR Rec@5025850 : Record 5025891;VAR xRec@5025851 : Record 5025891;CurrFieldNo@5025852 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF Type = Type::New THEN BEGIN
+          IF "TE Employee No." <> '' THEN BEGIN
+            CheckTEActivated;
+            IF NOT TestCRKEmployeeName(Rec) THEN BEGIN
+              "TE Employee No." := '';
+              "Create TE-Employee" := TRUE;
+              EXIT;
+            END;
+            "Create TE-Employee" := FALSE;
+          END ELSE BEGIN
+            "Create TE-Employee" := TRUE;
+          END;
+        END ELSE BEGIN
+          IF ("TE Employee No." = '') AND
+             (xRec."TE Employee No." <> '')
+          THEN BEGIN
+            IF NOT CONFIRM(C_PSA_ConnectionLossQst,FALSE) THEN BEGIN
+              "TE Employee No." := xRec."TE Employee No.";
+            END;
+          END ELSE BEGIN
+            IF "TE Employee No." <> '' THEN BEGIN
+              IF NOT TestCRKEmployeeName(Rec) THEN BEGIN
+                "TE Employee No." := xRec."TE Employee No.";
+              END;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckTEActivated@5025852();
+    VAR
+      HumanResourcesSetupLoc@5025850 : Record 5218;
+    BEGIN
+      IF NOT UseTE THEN BEGIN
+        ERROR(C_PSA_ModuleDeactivatedErr,HumanResourcesSetupLoc.TABLECAPTION,C_PSA_ModuleCRK);
+      END;
+    END;
+
+    LOCAL PROCEDURE UseTE@5025853() : Boolean;
+    VAR
+      HumanResourcesSetupLoc@5025850 : Record 5218;
+    BEGIN
+      HumanResourcesSetupLoc.GET;
+      EXIT(HumanResourcesSetupLoc."Use Comsol TP");
+    END;
+
+    LOCAL PROCEDURE GetCRKEmployee@5025893(VAR HRCockpitVar@5025852 : Record 5025891);
+    VAR
+      CRKEmployeeLoc@5025850 : Record 5050250;
+      VendorLoc@5025851 : Record 23;
+    BEGIN
+      IF NOT UseTE THEN BEGIN
+        EXIT;
+      END;
+      WITH HRCockpitVar DO BEGIN
+        IF CRKEmployeeLoc.GET("Employee No.") THEN BEGIN
+          "TE Employee No." := CRKEmployeeLoc."No.";
+          "Location Code" := CRKEmployeeLoc."Location Code";
+          IF VendorLoc.GET(CRKEmployeeLoc."Vendor No.") THEN BEGIN
+            "Vendor No." := VendorLoc."No.";
+            FillFieldsFromVendor(HRCockpitVar);
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE TestCRKEmployeeName@5025894(VAR HRCockpitVar@5025851 : Record 5025891) : Boolean;
+    VAR
+      CRKEmployeeLoc@5025850 : Record 5050250;
+    BEGIN
+      WITH HRCockpitVar DO BEGIN
+        CRKEmployeeLoc.GET("TE Employee No.");
+        IF CRKEmployeeLoc.Name <> GetFullName(MAXSTRLEN(CRKEmployeeLoc.Name)) THEN BEGIN
+          EXIT(CONFIRM(C_PSA_NameChangeQst,FALSE,C_PSA_TEEmployeeNameQst));
+        END;
+        EXIT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpsertCRKEmployee@5025895(VAR HRCockpitVar@5025852 : Record 5025891;EmployeePar@5025850 : Record 5200);
+    VAR
+      CRKEmployeeLoc@5025851 : Record 5050250;
+    BEGIN
+      IF NOT UseTE THEN BEGIN
+        EXIT;
+      END;
+
+      WITH HRCockpitVar DO BEGIN
+        IF Type = Type::New THEN BEGIN
+          IF NOT "Create TE-Employee" AND
+             ("TE Employee No." = '')
+          THEN BEGIN
+            EXIT;
+          END;
+        END ELSE BEGIN
+          IF "TE Employee No." = '' THEN BEGIN
+            EXIT;
+          END;
+        END;
+
+        IF "Create TE-Employee" THEN BEGIN
+          CRKEmployeeLoc.INIT;
+          CRKEmployeeLoc."No." := "Employee No.";
+          CRKEmployeeLoc.INSERT(TRUE);
+          "TE Employee No." := "Employee No.";
+        END ELSE BEGIN
+          CRKEmployeeLoc.GET("TE Employee No.");
+        END;
+
+        CRKEmployeeLoc.VALIDATE(Name,GetFullName(MAXSTRLEN(CRKEmployeeLoc.Name)));
+        CRKEmployeeLoc.VALIDATE(Adress,Address);
+        CRKEmployeeLoc.VALIDATE("Adress 2","Address 2");
+        CRKEmployeeLoc."Post Code" := "Post Code";
+        CRKEmployeeLoc.City := City;
+        // HIS.DAKO++
+        IF "Country/Region Code" <> '' THEN
+          CRKEmployeeLoc.VALIDATE("Country Code","Country/Region Code");
+        // HIS.DAKO--
+        CRKEmployeeLoc.VALIDATE("E-Mail","E-Mail Business");
+        CRKEmployeeLoc.VALIDATE("Phone No.","Phone No. Privat");
+      // START PSA024.stw
+        CRKEmployeeLoc."Search Name" := COPYSTR(EmployeePar."Search Name",1,MAXSTRLEN(CRKEmployeeLoc."Search Name"));
+      // STOP PSA024.stw
+        IF Sex = Sex::Male THEN BEGIN
+          CRKEmployeeLoc."Address Form Letter" := COPYSTR (C_PSA_SalutationMaleTxt + ' ' + "Last Name",1,50);
+          CRKEmployeeLoc."Address Form" := COPYSTR(C_PSA_MaleTxt,1,40);
+          CRKEmployeeLoc.Gender := CRKEmployeeLoc.Gender::MÑnnlich;
+        END;
+        IF Sex = Sex::Female THEN BEGIN
+          CRKEmployeeLoc."Address Form Letter" := COPYSTR(C_PSA_SalutationFemaleTxt + ' ' + "Last Name",1,50);
+          CRKEmployeeLoc."Address Form" := COPYSTR(C_PSA_FemaleTxt,1,40);
+          CRKEmployeeLoc.Gender := CRKEmployeeLoc.Gender::Weiblich;
+        END;
+
+        CRKEmployeeLoc."Vendor No." := "Vendor No.";
+        CRKEmployeeLoc."User ID" := "User ID";
+        IF "Create TE-Employee" THEN BEGIN
+          CRKEmployeeLoc."Employment Date" := "Employment Date";
+          CRKEmployeeLoc."Employee No. (Pay)" := "Employee No.";
+          CRKEmployeeLoc."Employee Authorization" := TRUE;
+          CRKEmployeeLoc.VALIDATE("Ressource No.","Resource No.");
+          CRKEmployeeLoc.VALIDATE("Vendor No.","Vendor No.");
+
+          IF "Base Calendar Code" <> '' THEN BEGIN
+            CRKEmployeeLoc.VALIDATE("Base Calendar","Base Calendar Code");
+          END;
+          IF "Staff Car" THEN BEGIN
+            CRKEmployeeLoc.VALIDATE("Vouch Type Travelling Expenses",'105');
+          END;
+          CRKEmployeeLoc.VALIDATE(Group,"TE-Account Group 1");
+          CRKEmployeeLoc.MODIFY(FALSE);
+          CRKEmployeeLoc.VALIDATE(Group,"TE-Account Group 2");
+        END;
+
+        CRKEmployeeLoc."Location Code" := "Location Code";
+
+        FillGlobalDims(CRKEmployeeLoc."Shortcut Dimension 1 Code",CRKEmployeeLoc."Shortcut Dimension 2 Code");
+
+        OnUpsertCRKEmployee(HRCockpitVar,CRKEmployeeLoc);
+        CRKEmployeeLoc.MODIFY(TRUE);
+
+        CopyDefaultDim(DATABASE::"HR Cockpit","Employee No.",DATABASE::"CRK Employee","Employee No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE TestVendorName@5025897(VAR HRCockpitVar@5025851 : Record 5025891) : Boolean;
+    VAR
+      VendorLoc@5025850 : Record 23;
+    BEGIN
+      WITH HRCockpitVar DO BEGIN
+        VendorLoc.GET("Vendor No.");
+        // HIS240.DAKO++
+        IF DELCHR(GetFullName(MAXSTRLEN(VendorLoc.Name)),'=',' ,') <> '' THEN
+        // HIS240.DAKO--
+          IF VendorLoc.Name <> GetFullName(MAXSTRLEN(VendorLoc.Name)) THEN BEGIN
+            EXIT(CONFIRM(C_PSA_NameChangeQst,FALSE,C_PSA_VendorNameQst));
+          END;
+        EXIT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpsertVendor@5025898(VAR HRCockpitVar@5025852 : Record 5025891);
+    VAR
+      VendorLoc@5025850 : Record 23;
+      ResourceLoc@50000 : Record 156;
+    BEGIN
+      // HIS240.DAKO++
+      IF HRCockpitVar."Employee Type" = HRCockpitVar."Employee Type"::Internal THEN BEGIN
+      // HIS240.DAKO--
+        IF NOT UseTE THEN BEGIN
+          EXIT;
+        END;
+      // HIS240.DAKO++
+      END;
+      // HIS240.DAKO--
+
+      WITH HRCockpitVar DO BEGIN
+        IF Type = Type::New THEN BEGIN
+          IF NOT "Create Vendor" AND
+             ("Vendor No." = '')
+          THEN BEGIN
+            EXIT;
+          END;
+        END ELSE BEGIN
+          // HIS240.DAKO++
+          IF HRCockpitVar."Employee Type" = HRCockpitVar."Employee Type"::Internal THEN
+          // HIS240.DAKO--
+            IF NOT "Create Vendor" AND
+               ("Vendor No." = '')
+            THEN BEGIN
+              EXIT;
+            END;
+        END;
+
+        // START KVS001.stw
+        GetCreateHRCockpitSetups;
+        // STOP KVS001.stw
+
+        IF "Create Vendor" THEN BEGIN
+          VendorLoc.INIT;
+          // START KVS001.stw
+          IF HRCockpitSetup."Use No. from Employee/Vendor" THEN BEGIN
+            VendorLoc."No." := "Employee No.";
+          END ELSE BEGIN
+          // STOP KVS001.stw
+            TESTFIELD("No. Series Vendor");
+            NoSeriesMgt.InitSeries("No. Series Vendor",'',0D,VendorLoc."No.","No. Series Vendor");
+            IF VendorLoc."No. Series" = '' THEN BEGIN
+              VendorLoc."No. Series" := "No. Series Vendor";
+            END;
+          // START KVS001.stw
+          END;
+          // STOP KVS001.stw
+          VendorLoc.INSERT(TRUE);
+          "Vendor No." := VendorLoc."No.";
+        END ELSE BEGIN
+          VendorLoc.GET("Vendor No.");
+        END;
+
+        VendorLoc.VALIDATE(Name,GetFullName(MAXSTRLEN(VendorLoc.Name)));
+        VendorLoc.VALIDATE(Address,Address);
+        VendorLoc.VALIDATE("Address 2","Address 2");
+        VendorLoc."Post Code" := "Post Code";
+        VendorLoc.City := City;
+        VendorLoc.County := County;
+        VendorLoc.VALIDATE("Phone No.","Phone No. Privat");
+        VendorLoc.VALIDATE("E-Mail","E-Mail Business");
+        IF "Country/Region Code" <> '' THEN BEGIN
+          VendorLoc.VALIDATE("Country/Region Code","Country/Region Code");
+        END;
+
+      //start psa001.mr
+        //IF "Create Vendor" THEN BEGIN
+        IF VendorLoc."Responsibility Center" <> "Responsibility Center" THEN
+          VendorLoc.VALIDATE("Responsibility Center","Responsibility Center");
+        IF VendorLoc."Gen. Bus. Posting Group" <> "Gen. Bus. Posting Group" THEN
+          VendorLoc.VALIDATE("Gen. Bus. Posting Group","Gen. Bus. Posting Group");
+        IF VendorLoc."VAT Bus. Posting Group" <> "VAT Bus. Posting Group" THEN
+          VendorLoc.VALIDATE("VAT Bus. Posting Group","VAT Bus. Posting Group");
+        IF VendorLoc."Vendor Posting Group" <> "Vendor Posting Group" THEN
+          VendorLoc.VALIDATE("Vendor Posting Group","Vendor Posting Group");
+        IF VendorLoc."Application Method" <> "Application Method" THEN
+          VendorLoc.VALIDATE("Application Method","Application Method");
+        IF VendorLoc."Payment Terms Code" <> "Payment Terms Code" THEN
+          VendorLoc.VALIDATE("Payment Terms Code","Payment Terms Code");
+        IF VendorLoc."Payment Method Code" <> "Payment Method Code" THEN
+          VendorLoc.VALIDATE("Payment Method Code","Payment Method Code");
+        IF VendorLoc."Base Calendar Code" <> "Base Calendar Code" THEN
+          IF "Base Calendar Code" <> '' THEN BEGIN
+            VendorLoc.VALIDATE("Base Calendar Code","Base Calendar Code");
+          END;
+        //END;
+      //stop psa001.mr
+        FillGlobalDims(VendorLoc."Global Dimension 1 Code",VendorLoc."Global Dimension 2 Code");
+        OnUpsertVendor(HRCockpitVar,VendorLoc);
+        VendorLoc.MODIFY(TRUE);
+        // HIS.DAKO++
+        HRCockpitVar."Vendor No." := VendorLoc."No.";
+        IF ResourceLoc.GET(HRCockpitVar."Resource No.") THEN BEGIN
+          ResourceLoc."Vendor No." := VendorLoc."No.";
+          ResourceLoc.MODIFY;
+        END;
+        // HIS.DAKO--
+        UpsertVendorBankAccount(HRCockpitVar);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetVendorBankAccount@5025899(VAR HRCockpitVar@5025851 : Record 5025891);
+    VAR
+      VendorBankAccountLoc@5025850 : Record 288;
+    BEGIN
+      WITH HRCockpitVar DO BEGIN
+        IF VendorBankAccountLoc.GET("Vendor No.",1) THEN BEGIN
+          "Bank Name" := VendorBankAccountLoc.Name;
+          "Bank Branch No." := VendorBankAccountLoc."Bank Branch No.";
+          "Bank Account No." := VendorBankAccountLoc."Bank Account No.";
+          IBAN := VendorBankAccountLoc.IBAN;
+          "SWIFT Code" := VendorBankAccountLoc."SWIFT Code";
+          OnFillFieldsFromVendorBankAccount(HRCockpitVar,VendorBankAccountLoc);
+        END ELSE BEGIN
+          IF ("Bank Name" <> '') OR
+             ("Bank Branch No." <> '') OR
+             ("Bank Account No." <> '') OR
+             (IBAN <> '') OR
+             ("SWIFT Code" <> '')
+          THEN BEGIN
+            IF CONFIRM(C_PSA_BankNotFoundQst,FALSE,FIELDCAPTION("Vendor No."),"Vendor No.") THEN BEGIN
+              "Bank Name" := '';
+              "Bank Branch No." := '';
+              "Bank Account No." := '';
+              IBAN := '';
+              "SWIFT Code" := '';
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpsertVendorBankAccount@5025900(VAR HRCockpitVar@5025851 : Record 5025891);
+    VAR
+      VendorBankAccountLoc@5025850 : Record 288;
+    BEGIN
+      WITH HRCockpitVar DO BEGIN
+        IF NOT VendorBankAccountLoc.GET("Vendor No.",1) THEN BEGIN
+          VendorBankAccountLoc.INIT;
+          VendorBankAccountLoc."Vendor No." := "Vendor No.";
+          VendorBankAccountLoc.Code := '1';
+          VendorBankAccountLoc.INSERT(TRUE);
+        END;
+
+        IF "Bank Name" <> '' THEN BEGIN
+          VendorBankAccountLoc.Name := "Bank Name";
+        END;
+        IF "Bank Branch No." <> '' THEN BEGIN
+          VendorBankAccountLoc."Bank Branch No." := "Bank Branch No.";
+        END;
+        IF "Bank Account No." <> '' THEN BEGIN
+          VendorBankAccountLoc."Bank Account No." := "Bank Account No.";
+        END;
+        IF IBAN <> '' THEN BEGIN
+          VendorBankAccountLoc.IBAN := IBAN;
+        END;
+        IF "SWIFT Code" <> '' THEN BEGIN
+          VendorBankAccountLoc."SWIFT Code" := "SWIFT Code";
+        END;
+        OnUpsertVendorBankAccount(HRCockpitVar,VendorBankAccountLoc);
+        VendorBankAccountLoc.MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateContactFromVendor@5025910(VAR HRCockpitVar@5025851 : Record 5025891);
+    VAR
+      VendorLoc@5025850 : Record 23;
+      UpdateContFromVendLoc@5025852 : Codeunit 5057;
+    BEGIN
+      WITH HRCockpitVar DO BEGIN
+        IF "Vendor No." = '' THEN BEGIN
+          EXIT;
+        END;
+        VendorLoc.GET("Vendor No.");
+        UpdateContFromVendLoc.OnModify(VendorLoc);  // May Call Commit (Duplicates)
+      END;
+    END;
+
+    LOCAL PROCEDURE FillFieldsFromVendor@5025886(VAR HRCockpitVar@5025851 : Record 5025891);
+    VAR
+      VendorLoc@5025850 : Record 23;
+    BEGIN
+      WITH HRCockpitVar DO BEGIN
+        TESTFIELD("Vendor No.");
+        VendorLoc.GET("Vendor No.");
+        "Responsibility Center" := VendorLoc."Responsibility Center";
+        "Gen. Bus. Posting Group" := VendorLoc."Gen. Bus. Posting Group";
+        "VAT Bus. Posting Group" := VendorLoc."VAT Bus. Posting Group";
+        "Vendor Posting Group" := VendorLoc."Vendor Posting Group";
+        "Application Method" := VendorLoc."Application Method";
+        "Payment Terms Code" := VendorLoc."Payment Terms Code";
+        "Payment Method Code" := VendorLoc."Payment Method Code";
+        IF "Base Calendar Code" = '' THEN BEGIN
+          "Base Calendar Code" := VendorLoc."Base Calendar Code";
+        END;
+        OnFillFieldsFromVendor(HRCockpitVar,VendorLoc);
+        GetVendorBankAccount(HRCockpitVar);
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckTKDefaultDim@5025871(NoPar@5025850 : Code[20];DimValuePar@5025851 : Code[20]);
+    VAR
+      DefaultDimensionLoc@5025852 : Record 352;
+      HumanResourcesSetupLoc@5025853 : Record 5218;
+    BEGIN
+      IF NOT UseTE THEN BEGIN
+        EXIT;
+      END;
+      HumanResourcesSetupLoc.GET;
+      IF HumanResourcesSetupLoc."Dimension Integration" = '' THEN BEGIN
+        EXIT;
+      END;
+
+      IF DefaultDimensionLoc.GET(DATABASE::"CRK Employee",NoPar,HumanResourcesSetupLoc."Dimension Integration") THEN BEGIN // TE-Employee
+        IF DefaultDimensionLoc."Dimension Value Code" <> DimValuePar THEN BEGIN
+          ERROR(C_PSA_TEDimConsistency,HumanResourcesSetupLoc."Dimension Integration",NoPar);
+        END;
+      END ELSE BEGIN
+        ERROR(C_PSA_DimMissingErr,NoPar,HumanResourcesSetupLoc."Dimension Integration",C_PSA_DimMissingTEEmpMsg);
+      END;
+
+      DefaultDimensionLoc.RESET;
+      DefaultDimensionLoc.SETRANGE("Table ID",DATABASE::"CRK Employee");
+      DefaultDimensionLoc.SETRANGE("Dimension Code",HumanResourcesSetupLoc."Dimension Integration");
+      DefaultDimensionLoc.SETRANGE("Dimension Value Code",DimValuePar);
+      IF DefaultDimensionLoc.COUNT > 1 THEN BEGIN
+        ERROR(C_PSA_DimMustBeUniqueErr,HumanResourcesSetupLoc."Dimension Integration",DefaultDimensionLoc.COUNT,DATABASE::"CRK Employee",DimValuePar);
+      END;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFillFieldsFromVendor@5025851(VAR HRCockpitVar@5025850 : Record 5025891;VendorPar@5025851 : Record 23);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFillFieldsFromVendorBankAccount@5025850(VAR HRCockpitVar@5025850 : Record 5025891;VendorBankAccountPar@5025851 : Record 288);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpsertCRKEmployee@5025937(VAR HRCockpitVar@5025852 : Record 5025891;VAR TEEmployeeVar@5025853 : Record 5050250);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpsertVendor@5025935(VAR HRCockpitVar@5025852 : Record 5025891;VAR VendorVar@5025853 : Record 23);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpsertVendorBankAccount@5025933(VAR HRCockpitVar@5025852 : Record 5025891;VAR VendorBankAccountVar@5025853 : Record 288);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE _KVSF_@50002();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetCreateHRCockpitSetups@50000();
+    BEGIN
+      // START KVS001.stw
+      IF NOT HRCockpitSetup.GET(USERID) THEN BEGIN
+        IF NOT HRCockpitSetup.GET('') THEN BEGIN
+          ERROR(C_KVS_SetupMissingErr,USERID,HRCockpitSetup.TABLECAPTION);
+        END;
+      END;
+      // STOP KVS001.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      HR Cockpit (Comsol Travel Costs)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2018-10-29  stw  1851         created (Make Comparison PSA onPrem / PSA 365 easier.)
+      001 2020-11-12  mr   2943         Update more fields in upsertVendor
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw                  Created
+                              59           Effort Type Inserted
+                              54           Moved Filling of Gen. Prod. Grp before Filling Direct Unit Cost
+                              Mail         Transfer Birthdate, Entry Date to TV
+                              131          Functions added:
+                                            - HideInsertConfirm
+                                            - InsertWithoutConfrim
+                                            - CheckSAPInterfaceActive
+                                            Code added in:
+                                            - OnInsert
+                                            - checkEmptyField
+                                            - upsertTables
+                                            - Employee No. - OnValidate()
+                              193          Fill both mail-address fields in TE-Employee
+                              208          create TV Employee
+                              529          new Fields:
+                                            - "Create aWF Employee"
+                                            - "aWF Employee No."
+                                            Code added to handle agiles workflow employee in base functionality
+                              711          Fill Shortcutdim. on upsert resource
+                              906          New Field: "Company Location Code"; upsert to user setup
+                              1400         Update Vendor Always, not only on creation
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      002 HIS240  2021-04-22  DAKO    100061265    Support External employee
+    }
+    END.
+  }
+}
+

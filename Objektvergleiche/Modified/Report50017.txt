@@ -1,0 +1,184 @@
+OBJECT Report 50017 Get JQ Errors
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Sammele Aufgabenwarteschlangenfehler;
+               ENU=Get JobQueue Errors];
+    ProcessingOnly=Yes;
+    OnPreReport=VAR
+                  irJQLog@1000000000 : Record 50004;
+                BEGIN
+                  irJQLog.DELETEALL;
+                END;
+
+    UseRequestPage=No;
+  }
+  DATASET
+  {
+    { 1000000000;;DataItem;Company           ;
+               DataItemTable=Table2000000006;
+               OnAfterGetRecord=BEGIN
+                                  IF TRUE IN [
+                                     STRPOS(UPPERCASE(Company.Name),'ALT') <> 0,
+                                     STRPOS(UPPERCASE(Company.Name),'TEST') <> 0,
+                                     STRPOS(UPPERCASE(Company.Name),'_OLD') <> 0,
+                                     STRPOS(UPPERCASE(Company.Name),'EINRI') <> 0,
+                                     STRPOS(UPPERCASE(Company.Name),'ARCHIV') <> 0,
+                                     STRPOS(UPPERCASE(Company.Name),'BACKUP') <> 0,
+                                     STRPOS(UPPERCASE(Company.Name),'SICHER') <> 0,
+                                     STRPOS(UPPERCASE(Company.Name),'VORLAGE') <> 0]
+                                  THEN
+                                    CurrReport.SKIP;
+                                END;
+                                 }
+
+    { 1000000001;1;DataItem;Integer          ;
+               DataItemTable=Table2000000026;
+               MaxIteration=1;
+               OnAfterGetRecord=VAR
+                                  irJQEntry@1000000000 : Record 472;
+                                  irJQCat@50000 : Record 471;
+                                BEGIN
+                                  irJQEntry.CHANGECOMPANY(Company.Name);
+                                  irJQCat.CHANGECOMPANY(Company.Name);
+                                  irJQEntry.SETRANGE("Recurring Job",TRUE);
+                                  IF irJQEntry.FINDSET THEN REPEAT
+                                    IF irJQEntry."Job Queue Category Code" <> '' THEN
+                                      IF irJQCat.GET(irJQEntry."Job Queue Category Code") THEN
+                                        IF irJQCat.Monitoring THEN
+                                          CASE irJQEntry.Status OF
+                                            irJQEntry.Status::Error:
+                                              BEGIN
+                                                InsertJQLog(irJQEntry,txtError);
+                                                IF irJQCat."Send Alert to E-Mail" <> '' THEN
+                                                  SendAlertMail(irJQEntry,irJQCat);
+                                              END;
+                                            irJQEntry.Status::Finished:
+                                              BEGIN
+                                                InsertJQLog(irJQEntry,txtFinished);
+                                              END;
+                                            irJQEntry.Status::"In Process":
+                                              BEGIN
+                                                InsertJQLog(irJQEntry,txtProcess);
+                                              END;
+                                            irJQEntry.Status::Ready:
+                                              BEGIN
+                                              END;
+                                            irJQEntry.Status::"On Hold":
+                                              BEGIN
+                                                InsertJQLog(irJQEntry,txtOnHold);
+                                              END;
+                                          END;//CASE
+                                  UNTIL irJQEntry.NEXT = 0;
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      txtError@1000000000 : TextConst 'DEU=Aufgabe mit Fehler abgebrochen;ENU=Job Queue terminated with Error';
+      txtFinished@1000000001 : TextConst 'DEU=Wiederkehrende Aufgabe besitzt Status Beendet;ENU=Recurring Job has Status Finished';
+      txtProcess@1000000002 : TextConst 'DEU=Aufgabe befindet sich in AusfÅhrung;ENU=Job has Status In Process';
+      txtOnHold@1000000003 : TextConst 'DEU=Wiederkehrende Aufgabe wurde auf Abwarten gesetzt;ENU=Recurring Job was set to On Hold';
+
+    LOCAL PROCEDURE InsertJQLog@1000000000(pJQEntry@1000000000 : Record 472;pMessageText@1000000001 : Text[250]);
+    VAR
+      irJQLog@1000000002 : Record 50004;
+      RecRef@1000000003 : RecordRef;
+    BEGIN
+      irJQLog.INIT;
+      irJQLog."Company Name" := Company.Name;
+      irJQLog."Job Queue ID" := pJQEntry.ID;
+      irJQLog."Entry Date" := TODAY;
+      irJQLog."Entry Time" := TIME;
+      irJQLog.Status := pJQEntry.Status;
+      irJQLog."Earliest Start Date/Time" := pJQEntry."Earliest Start Date/Time";
+      irJQLog."Error Text" := pMessageText;
+      irJQLog."Object Type" := pJQEntry."Object Type to Run";
+      irJQLog."Object ID" := pJQEntry."Object ID to Run";
+      irJQLog."Job Queue Description" := pJQEntry.Description;
+      irJQLog."Link to Database" := GETURL(CURRENTCLIENTTYPE, Company.Name, OBJECTTYPE::Page, 672);
+      irJQLog.INSERT;
+      RecRef.GETTABLE(irJQLog);
+      CreateLink(RecRef,pMessageText);
+    END;
+
+    LOCAL PROCEDURE CreateLink@1000000001(VAR pRecRef@1000000004 : RecordRef;pNote@1000000005 : Text[250]);
+    VAR
+      RecordLink@1000000000 : Record 2000000068;
+      OStream@1000000001 : OutStream;
+      LenChar@1000000002 : Integer;
+      NewID@1000000003 : Integer;
+    BEGIN
+      LenChar := STRLEN(pNote);
+
+      NewID := pRecRef.ADDLINK(GETURL(CLIENTTYPE::Windows, Company.Name, OBJECTTYPE::Page, PAGE::"Job Queue Entries"), pNote);
+
+      RecordLink.GET(NewID);
+
+      RecordLink.Description := pNote;
+      RecordLink.Type := RecordLink.Type::Link;
+      RecordLink.Notify := FALSE;
+
+      RecordLink.MODIFY;
+    END;
+
+    LOCAL PROCEDURE SendAlertMail@50002(pJQEntry@50000 : Record 472;pJQCat@50001 : Record 471);
+    VAR
+      cMail@50002 : Codeunit 400;
+      MessageText@50003 : Text;
+      Databasename@60000 : Text;
+      ActiveSession@60001 : Record 2000000110;
+    BEGIN
+      ActiveSession.SETRANGE("Server Instance ID",SERVICEINSTANCEID);
+      ActiveSession.SETRANGE("Session ID",SESSIONID);
+      ActiveSession.FINDFIRST;
+
+      MessageText := ActiveSession."Server Computer Name" + ' ' + ActiveSession."Database Name" + ' ' + Company.Name + ' ' +
+                     pJQEntry."Object Caption to Run" + ' ' +
+                     FORMAT(pJQEntry."Object Type to Run") + ' ' +
+                     FORMAT(pJQEntry."Object ID to Run") + ' failed: ';
+
+      MessageText := MessageText + pJQEntry."Error Message";
+
+      Databasename := ActiveSession."Database Name" + ' - ' + ActiveSession."Server Computer Name";
+      cMail.CreateMessage(Databasename,'Noreply@hoermann-gruppe.com',pJQCat."Send Alert to E-Mail",STRSUBSTNO('Job Queue Alert %1',Company.Name),MessageText,FALSE);
+      cMail.Send;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-19  stw     802          created
+                      DAKO    HIS124       Send Mail
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

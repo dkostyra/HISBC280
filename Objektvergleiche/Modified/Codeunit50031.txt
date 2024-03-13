@@ -1,0 +1,103 @@
+OBJECT Codeunit 50031 BOM-Explode Job Journal
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.03.23;
+    Time=09:18:26;
+    Version List=HIS14.00,KVS14.26;
+  }
+  PROPERTIES
+  {
+    TableNo=210;
+    OnRun=BEGIN
+            TESTFIELD(Type,Type::Item);
+            //IF "No." = "Parent Item No." THEN
+            //  ERROR(Text000);
+
+            FromBOMComp.SETRANGE("Parent Item No.","No.");
+            //ToJobJournal.SETRANGE("Parent Item No.","Parent Item No.");
+            ToJobJournal.SETRANGE("Journal Template Name","Journal Template Name");
+            ToJobJournal.SETRANGE("Journal Batch Name","Journal Batch Name");
+
+
+            NoOfBOMComp := FromBOMComp.COUNT;
+            IF NoOfBOMComp = 0 THEN
+              ERROR(
+                Text001,
+                "No.");
+
+            ToJobJournal := Rec;
+            IF ToJobJournal.FIND('>') THEN BEGIN
+              LineSpacing := (ToJobJournal."Line No." - "Line No.") DIV (1 + NoOfBOMComp);
+              IF LineSpacing = 0 THEN
+                ERROR(Text002);
+            END ELSE
+              LineSpacing := 10000;
+
+            Item.GET("No.");
+            QtyPerUnitOfMeasure := UOMMgt.GetQtyPerUnitOfMeasure(Item,"Unit of Measure Code");
+
+            FromBOMComp.FIND('-');
+            NextLineNo := "Line No.";
+            REPEAT
+              NextLineNo := NextLineNo + LineSpacing;
+              ToJobJournal.INIT;
+              ToJobJournal."Journal Template Name" := "Journal Template Name";
+              ToJobJournal."Journal Batch Name" := "Journal Batch Name";
+              ToJobJournal.VALIDATE("Posting Date","Posting Date");
+              ToJobJournal."Document No." := "Document No.";
+              ToJobJournal.VALIDATE("Job No.","Job No.");
+              ToJobJournal.VALIDATE("Location Code","Location Code");
+              ToJobJournal.VALIDATE("Entry Type","Entry Type");
+              ToJobJournal."Source Code" := "Source Code";
+              ToJobJournal."Reason Code" := "Reason Code";
+              ToJobJournal."Document Date" := "Document Date";
+              ToJobJournal."External Document No." := "External Document No.";
+              ToJobJournal.Area := Area;
+              ToJobJournal."Transaction Specification" := "Transaction Specification";
+              ToJobJournal."Responsibility Center" := "Responsibility Center";
+              ToJobJournal."Budget Line No." := "Budget Line No.";
+              ToJobJournal."Phase Code" := "Phase Code";
+              ToJobJournal."Task Code" := "Task Code";
+              ToJobJournal."Step Code" := "Step Code";
+              ToJobJournal."To-Do No." := "To-Do No.";
+
+
+              //ToJobJournal := FromBOMComp;
+              IF FromBOMComp.Type = FromBOMComp.Type::Item THEN
+                ToJobJournal.VALIDATE(Type,ToJobJournal.Type::Item);
+              IF FromBOMComp.Type = FromBOMComp.Type::Resource THEN
+                ToJobJournal.VALIDATE(Type,ToJobJournal.Type::Resource);
+              ToJobJournal.VALIDATE("No.",FromBOMComp."No.");
+              ToJobJournal."Line No." := NextLineNo;
+              ToJobJournal.VALIDATE("Work Package Code",Rec."Work Package Code");
+
+              ToJobJournal.VALIDATE("Unit of Measure Code",FromBOMComp."Unit of Measure Code");
+              ToJobJournal.VALIDATE(Quantity,FromBOMComp."Quantity per");
+              ToJobJournal.INSERT;
+            UNTIL FromBOMComp.NEXT = 0;
+
+            DELETE;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text000@1000 : TextConst 'DEU=Eine StÅckliste kann nicht in sich selbst enthalten sein.;ENU=A bill of materials cannot be a component of itself.';
+      Text001@1001 : TextConst 'DEU=Artikel %1 ist keine StÅckliste.;ENU=Item %1 is not a BOM.';
+      Text002@1002 : TextConst 'DEU=Es ist nicht genÅgend Platz, um die StÅckliste zu entfalten.;ENU=There is not enough space to explode the BOM.';
+      FromBOMComp@1003 : Record 90;
+      ToJobJournal@1004 : Record 210;
+      Item@1008 : Record 27;
+      UOMMgt@1009 : Codeunit 5402;
+      LineSpacing@1005 : Integer;
+      NextLineNo@1006 : Integer;
+      NoOfBOMComp@1007 : Integer;
+      QtyPerUnitOfMeasure@1010 : Decimal;
+
+    BEGIN
+    END.
+  }
+}
+

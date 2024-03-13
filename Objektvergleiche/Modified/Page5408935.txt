@@ -1,0 +1,60 @@
+OBJECT Page 5408935 Bitmap List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.07.17;
+    Time=12:00:00;
+    Version List=ECM2.1.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bitmap šbersicht;
+               ENU=Bitmap List];
+    SourceTable=Table5408923;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=Bitmap;
+                ImplicitType=BLOB }
+
+    { 1116400000;2;Field  ;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge ()
+      ------------------------------------------------------------------------------
+      Page for ECMBridge Addin
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/sr    Stefan Reck
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2012-12-17  HAG/sr              Create page ...
+    }
+    END.
+  }
+}
+

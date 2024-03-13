@@ -1,0 +1,668 @@
+OBJECT Table 5056275 TempVisionSetup/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.04.18;
+    Time=16:10:13;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageSetup = GrUserLineTM.PageSetup::read) OR
+                      (GrUserLineTM.PageSetup = GrUserLineTM.PageSetup::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+                 FILTERGROUP(4);
+                 RESET;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageSetup = GrUserLineTM.PageSetup::read) OR
+                      (GrUserLineTM.PageSetup = GrUserLineTM.PageSetup::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+                 FILTERGROUP(4);
+                 RESET;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnDelete=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageSetup = GrUserLineTM.PageSetup::read) OR
+                      (GrUserLineTM.PageSetup = GrUserLineTM.PageSetup::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+                 FILTERGROUP(4);
+                 RESET;
+               END;
+             END;
+
+    OnRename=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageSetup = GrUserLineTM.PageSetup::read) OR
+                      (GrUserLineTM.PageSetup = GrUserLineTM.PageSetup::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+                 FILTERGROUP(4);
+                 RESET;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=TempVision Einrichtung/TM;
+               ENU=TempVision Setup/TM];
+    Description=GrSetupTM;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5000;   ;BeginOfCurrentPeriod;Date          ;CaptionML=[DEU=Beginn aktuelle Periode;
+                                                              ENU=BeginOfCurrentPeriod] }
+    { 5001;   ;EndOfCurrentPeriod  ;Date          ;CaptionML=[DEU=Ende aktuelle Periode;
+                                                              ENU=EndOfCurrentPeriod] }
+    { 5010;   ;BeginOfCurrentYear  ;Date          ;CaptionML=[DEU=Beginn aktuelles Jahr;
+                                                              ENU=BeginOfCurrentYear] }
+    { 5011;   ;EndOfCurrentYear    ;Date          ;CaptionML=[DEU=Ende aktuelles Jahr;
+                                                              ENU=EndOfCurrentYear] }
+    { 5040;   ;TMAccessOnlyForTMUser;Boolean      ;CaptionML=[DEU=TM-Zugriff nur als TM-User;
+                                                              ENU=TMAccessOnlyForTMUser] }
+    { 5049;   ;ModeTransferCGPPGroupsJobEmpl;Option;
+                                                   CaptionML=[DEU=Modus Transfer von KZPE-Gruppen von Stellenbeschreibungen auf Personal;
+                                                              ENU=ModeTransferCGPPGroupsJobEmpl];
+                                                   OptionCaptionML=[DEU=" ,Neue Zeilen hinzufÅgen,Alle Åberschreiben,Alle Åberschreiben au·er Bewertungen";
+                                                                    ENU=" ,Add new Lines,Overwrite all,Overwrite all w/o Assessments"];
+                                                   OptionString=[ ,Add new Lines,Overwrite all,Overwrite all w/o Assessments] }
+    { 5050;   ;DocumentsStoragePlace;Option       ;CaptionML=[DEU=Dokumentenablage;
+                                                              ENU=DocumentsStoragePlace];
+                                                   OptionCaptionML=[DEU=" ,BLOB,Server";
+                                                                    ENU=" ,BLOB,Server"];
+                                                   OptionString=[ ,BLOB,Server] }
+    { 5051;   ;AutoTransferCGPPGroupsJobEmpl;Boolean;
+                                                   CaptionML=[DEU=Automatischer Transfer von KZPE-Gruppen von Stellenbeschreibungen auf Personal;
+                                                              ENU=AutoTransferCGPPGroupsJobEmpl] }
+    { 5052;   ;AutoDeleteCockRemLogNumDays;Integer;CaptionML=[DEU=Automatisches Lîschen Cockpit Erinnerungen Protokoll ab Anzahl Tage;
+                                                              ENU=AutoDeleteCockRemLogNumDays] }
+    { 5053;   ;ApplAutoUserToProcessEmplNo;Boolean;CaptionML=[DEU=Bewerbungsvorgang Auto. User wird Sachbearbeiter Personal Nr.;
+                                                              ENU=ApplAutoUserToProcessEmplNo] }
+    { 5054;   ;ApplAutoUserToSignLeftEmplNo;Boolean;
+                                                   CaptionML=[DEU=Bewerbungsvorgang Auto. User wird Unterzeichner links Personal Nr.;
+                                                              ENU=ApplAutoUserToSignLeftEmplNo] }
+    { 5055;   ;AutoDeleteApplAttachNumDays;Integer;CaptionML=[DEU=Automatisches Lîschen Bewerbung AnhÑnge ab Anzahl Tage;
+                                                              ENU=AutoDeleteApplAttachNumDays] }
+    { 5056;   ;SortingApplication  ;Option        ;CaptionML=[DEU=Sortierung Bewerbung;
+                                                              ENU=SortingApplication];
+                                                   OptionCaptionML=[DEU=" ,Personal,Status,Dimension,Vorgang wo?,Datum Eingang,Unser Interesse";
+                                                                    ENU=" ,Employee,Status,Dimension,Process where?,Entry Date,Our Interest"];
+                                                   OptionString=[ ,Employee,Status,Dimension,Process where?,Entry Date,Our Interest] }
+    { 5057;   ;ApplProcessNoPrefix ;Code2         ;CaptionML=[DEU=Bewerbungsvorgang Nr. PrÑfix;
+                                                              ENU=ApplProcessNoPrefix] }
+    { 5058;   ;ApplProcessNoNumberSeries;Integer  ;CaptionML=[DEU=Bewerbungsvorgang Nr. Nummernserie;
+                                                              ENU=ApplProcessNoNumberSeries] }
+    { 5059;   ;SortingProperty     ;Option        ;CaptionML=[DEU=Sortierung Eigenschaft;
+                                                              ENU=SortingProperty];
+                                                   OptionCaptionML=[DEU=" ,Aufsteigend,Absteigend";
+                                                                    ENU=" ,Ascending,Descending"];
+                                                   OptionString=[ ,Ascending,Descending] }
+    { 5060;   ;SortingEmployeeControl;Option      ;CaptionML=[DEU=Sortierung Personal Steuerung;
+                                                              ENU=SortingEmployeeControl];
+                                                   OptionCaptionML=[DEU=" ,Aufsteigend,Absteigend,Datum Aufsteigend,Datum Absteigend";
+                                                                    ENU=" ,Ascending,Descending,Date Ascending,Date Descending"];
+                                                   OptionString=[ ,Ascending,Descending,Date Ascending,Date Descending] }
+    { 5061;   ;ApplicantNoPrefix   ;Code2         ;CaptionML=[DEU=Bewerber Nr. PrÑfix;
+                                                              ENU=ApplicantNoPrefix] }
+    { 5062;   ;ApplicantNoNumberSeries;Integer    ;CaptionML=[DEU=Bewerber Nr. Nummernserie;
+                                                              ENU=ApplicantNoNumberSeries] }
+    { 5063;   ;LookupInclDimensionBlocked;Boolean ;CaptionML=[DEU=Lookup inklusive Dimension gesperrt;
+                                                              ENU=LookupInclDimensionBlocked] }
+    { 5064;   ;NumOfResourcesBalance;Option       ;CaptionML=[DEU=Saldo der erforderlichen Ressourcen;
+                                                              ENU=NumOfResourcesBalance];
+                                                   OptionCaptionML=[DEU=" ,aktiv,insgesamt";
+                                                                    ENU=" ,active,total"];
+                                                   OptionString=[ ,active,total] }
+    { 5065;   ;EmplLineJobGroupCreate;Boolean     ;CaptionML=[DEU=Personal Zeile Stellengruppe erzeugen;
+                                                              ENU=EmplLineJobGroupCreate] }
+    { 5066;   ;SyncResourceModule  ;Boolean       ;CaptionML=[DEU=Synchronisation Ressourcen-Modul;
+                                                              ENU=SyncResourceModule] }
+    { 5067;   ;SyncResourceGroupDimCode;Code20    ;CaptionML=[DEU=Synchronisation Ressourcen-Gruppe Dimension Code;
+                                                              ENU=SyncResourceGroupDimCode] }
+    { 5068;   ;CustomerParameter   ;Code10        ;CaptionML=[DEU=Kundenparameter;
+                                                              ENU=CustomerParameter] }
+    { 5069;   ;SyncEmplFieldLineWorkflow;Option   ;CaptionML=[DEU=Synchronisation Personalfeldzeile Workflow;
+                                                              ENU=SyncEmplFieldLineWorkflow];
+                                                   OptionCaptionML=[DEU=" ,FehlzeitenantrÑge,Zeitkorrekturen (nur Vorgesetzte),FehlzeitenantrÑge + Zeitkorrekturen (nur Vorgesetzte)";
+                                                                    ENU=" ,Absent Time Applications,Time Corrections (only Superiors),Absent Time Applications + Time Corrections (only Superiors)"];
+                                                   OptionString=[ ,Absent Time Applications,Time Corrections (only Superiors),Absent Time Applications + Time Corrections (only Superiors)] }
+    { 5070;   ;PropertiesRunRecPointer;Boolean    ;CaptionML=[DEU=Eigenschaften Aufruf mit Satzzeiger;
+                                                              ENU=PropertiesRunRecPointer] }
+    { 5071;   ;EmployeeToDoInactive;Boolean       ;CaptionML=[DEU=Personal To-Do's inaktiv;
+                                                              ENU=EmployeeToDoInactive] }
+    { 5072;   ;DropZoneInactive    ;Boolean       ;CaptionML=[DEU=DropZone inaktiv;
+                                                              ENU=DropZoneInactive] }
+    { 5073;   ;AutoGenerateCompGroupByQuali;Option;CaptionML=[DEU=Automatische Generierung Kompetenz-Gruppe durch Qualifikation;
+                                                              ENU=AutoGenerateCompGroupByQuali];
+                                                   OptionCaptionML=[DEU=" ,mit öbergabe Dimension / mit öbergabe von-bis-Datum,mit öbergabe Dimension / ohne öbergabe von-bis-Datum,ohne öbergabe Dimension / mit öbergabe von-bis-Datum,ohne öbergabe Dimension / ohne öbergabe von-bis-Datum";
+                                                                    ENU=" ,with Transfer Dimension / with Transfer from-to-Date,with Transfer Dimension / without Transfer from-to-Date,without Transfer Dimension / with Transfer from-to-Date,without Transfer Dimension / without Transfer from-to-Date"];
+                                                   OptionString=[ ,with Transfer Dimension / with Transfer from-to-Date,with Transfer Dimension / without Transfer from-to-Date,without Transfer Dimension / with Transfer from-to-Date,without Transfer Dimension / without Transfer from-to-Date] }
+    { 5074;   ;AutoGenerateCertificateByQuali;Option;
+                                                   CaptionML=[DEU=Automatische Generierung Zertifikat durch Qualifikation;
+                                                              ENU=AutoGenerateCertificateByQuali];
+                                                   OptionCaptionML=[DEU=" ,mit öbergabe von-bis-Datum,ohne öbergabe von-bis-Datum";
+                                                                    ENU=" ,with Transfer from-to-Date,without Transfer from-to-Date"];
+                                                   OptionString=[ ,with Transfer from-to-Date,without Transfer from-to-Date] }
+    { 5075;   ;AutoFillUserToAssessor;Boolean     ;CaptionML=[DEU=Automatisches FÅllen Leistungs-Bewertender durch User;
+                                                              ENU=AutoFillUserToAssessor] }
+    { 5076;   ;AutoDeleteApplicationNumDays;Integer;
+                                                   CaptionML=[DEU=Automatisches Lîschen Bewerbungen ab Anzahl Tage;
+                                                              ENU=AutoDeleteApplicationNumDays] }
+    { 5077;   ;PathSourceApplicationImport;Text250;CaptionML=[DEU=Pfad Quelle Bewerbung Import;
+                                                              ENU=PathSourceApplicationImport] }
+    { 5078;   ;PathDestApplicationImport;Text250  ;CaptionML=[DEU=Pfad Ziel Bewerbung Import;
+                                                              ENU=PathDestApplicationImport] }
+    { 5079;   ;StatHistEndOfTimeLineEmplStat;Option;
+                                                   CaptionML=[DEU=Status History Ende der Zeitreihe Mitarbeiterstatus;
+                                                              ENU=StatHistEndOfTimeLineEmplStat];
+                                                   OptionCaptionML=[DEU=" ,aktiv,inaktiv,ausgeschieden";
+                                                                    ENU=" ,active,inactive,terminated"];
+                                                   OptionString=[ ,active,inactive,terminated] }
+    { 5080;   ;AutoSyncDimensionOrgForm;Boolean   ;CaptionML=[DEU=Automatische Synchronisation Dimension/OrgForm;
+                                                              ENU=AutoSyncDimensionOrgForm] }
+    { 5081;   ;FileDataInterface   ;Option        ;CaptionML=[DEU=Stammdaten Schnittstelle;
+                                                              ENU=FileDataInterface];
+                                                   OptionCaptionML=[DEU=" ,NAPA Personal Export";
+                                                                    ENU=" ,NAPA Employee Export"];
+                                                   OptionString=[ ,NAPA Employee Export] }
+    { 5082;   ;AutoGenerateStatusHistory;Option   ;CaptionML=[DEU=Automatische Generierung Status Historie;
+                                                              ENU=AutoGenerateStatusHistory];
+                                                   OptionCaptionML=[DEU=" ,NAPA";
+                                                                    ENU=" ,NAPA"];
+                                                   OptionString=[ ,NAPA] }
+    { 5085;   ;ApplicationAccessEmployeeGroup;Boolean;
+                                                   CaptionML=[DEU=Bewerbung Berechtigung Personal-Gruppe;
+                                                              ENU=ApplicationAccessEmployeeGroup] }
+    { 5200;   ;JobComplTimeLineIna ;Boolean       ;CaptionML=[DEU=Stelle ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=JobComplTimeLineIna] }
+    { 5202;   ;PositionComplTimeLineIna;Boolean   ;CaptionML=[DEU=Position ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=PositionComplTimeLineIna] }
+    { 5204;   ;FunctionComplTimeLineIna;Boolean   ;CaptionML=[DEU=Funktion ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=FunctionComplTimeLineIna] }
+    { 5206;   ;TitleComplTimeLineIna;Boolean      ;CaptionML=[DEU=Titel ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=TitleComplTimeLineIna] }
+    { 5208;   ;ProfessionComplTimeLineIna;Boolean ;CaptionML=[DEU=Beruf ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=ProfessionComplTimeLineIna] }
+    { 5210;   ;SpecialSkillComplTimeLineIna;Boolean;
+                                                   CaptionML=[DEU=Besondere Kenntnis ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=SpecialSkillComplTimeLineIna] }
+    { 5212;   ;EquipmentComplTimeLineIna;Boolean  ;CaptionML=[DEU=Ausstattung ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=EquipmentComplTimeLineIna] }
+    { 5214;   ;IndivPerspectComplTimeLineIna;Boolean;
+                                                   CaptionML=[DEU=Individuelle Perspektive ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=IndivPerspectComplTimeLineIna] }
+    { 5216;   ;EducationComplTimeLineIna;Boolean  ;CaptionML=[DEU=Ausbildung ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=EducationComplTimeLineIna] }
+    { 5218;   ;QualificationComplTimeLineIna;Boolean;
+                                                   CaptionML=[DEU=Qualifikation ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=QualificationComplTimeLineIna] }
+    { 5220;   ;CertificateComplTimeLineIna;Boolean;CaptionML=[DEU=Zertifikat ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=CertificateComplTimeLineIna] }
+    { 5222;   ;ActivityComplTimeLineIna;Boolean   ;CaptionML=[DEU=TÑtigkeit ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=ActivityComplTimeLineIna] }
+    { 5224;   ;ContractComplTimeLineIna;Boolean   ;CaptionML=[DEU=Vertrag ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=ContractComplTimeLineIna] }
+    { 5226;   ;StatusHistoryComplTimeLineIna;Boolean;
+                                                   CaptionML=[DEU=Status Historie ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=StatusHistoryComplTimeLineIna] }
+    { 5228;   ;TaskComplTimeLineIna;Boolean       ;CaptionML=[DEU=Aufgabe ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=TaskComplTimeLineIna] }
+    { 5230;   ;LanguageComplTimeLineIna;Boolean   ;CaptionML=[DEU=Sprache ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=LanguageComplTimeLineIna] }
+    { 5232;   ;ProfExperienceComplTimeLineIna;Boolean;
+                                                   CaptionML=[DEU=Berufserfahrung ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=ProfExperienceComplTimeLineIna] }
+    { 5234;   ;WorkingProgramComplTimeLineIna;Boolean;
+                                                   CaptionML=[DEU=Arbeitsplan ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=WorkingProgramComplTimeLineIna] }
+    { 5236;   ;MembershipComplTimeLineIna;Boolean ;CaptionML=[DEU=Mitgliedschaft ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=MembershipComplTimeLineIna] }
+    { 5238;   ;AwardComplTimeLineIna;Boolean      ;CaptionML=[DEU=Auszeichnung ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=AwardComplTimeLineIna] }
+    { 5240;   ;BudgetComplTimeLineIna;Boolean     ;CaptionML=[DEU=Budget ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=BudgetComplTimeLineIna] }
+    { 5242;   ;InterviewComplTimeLineIna;Boolean  ;CaptionML=[DEU=GesprÑch ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=InterviewComplTimeLineIna] }
+    { 5244;   ;GeneralInfoComplTimeLineIna;Boolean;CaptionML=[DEU=Allgemeine Info ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=GeneralInfoComplTimeLineIna] }
+    { 5246;   ;DimensionComplTimeLineIna;Boolean  ;CaptionML=[DEU=Dimension ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=DimensionComplTimeLineIna] }
+    { 5248;   ;EmplRelMatrixComplTimeLineIna;Boolean;
+                                                   CaptionML=[DEU=Personal Beziehungsmatrix ZeitreihenvervollstÑndigung inaktiv;
+                                                              ENU=EmplRelMatrixComplTimeLineIna] }
+    { 5249;   ;SelfServiceURL      ;Text250       ;CaptionML=[DEU=Self Service URL;
+                                                              ENU=SelfServiceURL] }
+    { 5250;   ;CompGoalPotNumStructureLevels;Integer;
+                                                   CaptionML=[DEU=Kompetenz/Ziel/Potenzial Anzahl Struktur-Ebenen;
+                                                              ENU=CompGoalPotNumStructureLevels] }
+    { 5251;   ;CompGoalPotGroupDescrInactive;Boolean;
+                                                   CaptionML=[DEU=Kompetenz/Ziel/Potenzial Gruppe Beschreibung inaktiv;
+                                                              ENU=CompGoalPotGroupDescrInactive] }
+    { 5252;   ;CompGoalPotGroupDescr2Inactive;Boolean;
+                                                   CaptionML=[DEU=Kompetenz/Ziel/Potenzial Gruppe Beschreibung 2 inaktiv;
+                                                              ENU=CompGoalPotGroupDescr2Inactive] }
+    { 5253;   ;CompGoalPotTreeDescrInactive;Boolean;
+                                                   CaptionML=[DEU=Kompetenz/Ziel/Potenzial Baum Beschreibung inaktiv;
+                                                              ENU=CompGoalPotTreeDescrInactive] }
+    { 5254;   ;CompGoalPotTreeDescr2Inactive;Boolean;
+                                                   CaptionML=[DEU=Kompetenz/Ziel/Potenzial Baum Beschreibung 2 inaktiv;
+                                                              ENU=CompGoalPotTreeDescr2Inactive] }
+    { 5255;   ;CompGoalPotTempDescrInactive;Boolean;
+                                                   CaptionML=[DEU=Kompetenz/Ziel/Potenzial Vorlage Beschreibung inaktiv;
+                                                              ENU=CompGoalPotTempDescrInactive] }
+    { 5256;   ;CompGoalPotTempDescr2Inactive;Boolean;
+                                                   CaptionML=[DEU=Kompetenz/Ziel/Potenzial Vorlage Beschreibung 2 inaktiv;
+                                                              ENU=CompGoalPotTempDescr2Inactive] }
+    { 5257;   ;CompGoalPotJobDescrInactive;Boolean;CaptionML=[DEU=Kompetenz/Ziel/Potenzial Stelle Beschreibung inaktiv;
+                                                              ENU=CompGoalPotJobDescrInactive] }
+    { 5258;   ;CompGoalPotJobDescr2Inactive;Boolean;
+                                                   CaptionML=[DEU=Kompetenz/Ziel/Potenzial Stelle Beschreibung 2 inaktiv;
+                                                              ENU=CompGoalPotJobDescr2Inactive] }
+    { 5259;   ;CompGoalPotEmplDescrInactive;Boolean;
+                                                   CaptionML=[DEU=Kompetenz/Ziel/Potenzial Personal Beschreibung inaktiv;
+                                                              ENU=CompGoalPotEmplDescrInactive] }
+    { 5260;   ;CompGoalPotEmplDescr2Inactive;Boolean;
+                                                   CaptionML=[DEU=Kompetenz/Ziel/Potenzial Personal Beschreibung 2 inaktiv;
+                                                              ENU=CompGoalPotEmplDescr2Inactive] }
+    { 5261;   ;InputAssessScaleGroupTemp;Option   ;CaptionML=[DEU=Erfassung Bewertungsgrad/Bewertungsskala Gruppe/Vorlage;
+                                                              ENU=InputAssessScaleGroupTemp];
+                                                   OptionCaptionML=[DEU=" ,nur Bewertungsgrad,nur Bewertungsskala";
+                                                                    ENU=" ,only Assessment Level,only Assessment Scale"];
+                                                   OptionString=[ ,only Assessment Level,only Assessment Scale] }
+    { 5262;   ;InputAssessScaleJobEmpl;Option     ;CaptionML=[DEU=Erfassung Bewertungsgrad/Bewertungsskala Stelle/Personal;
+                                                              ENU=InputAssessScaleJobEmpl];
+                                                   OptionCaptionML=[DEU=" ,nur Bewertungsgrad,nur Bewertungsskala";
+                                                                    ENU=" ,only Assessment Level,only Assessment Scale"];
+                                                   OptionString=[ ,only Assessment Level,only Assessment Scale] }
+    { 5263;   ;DimChartNumStructureLevels;Integer ;CaptionML=[DEU=Dimensions-Diagramm Anzahl Struktur-Ebenen;
+                                                              ENU=DimChartNumStructureLevels] }
+    { 5264;   ;EmplChartNumStructureLevels;Integer;CaptionML=[DEU=Personal-Diagramm Anzahl Struktur-Ebenen;
+                                                              ENU=EmplChartNumStructureLevels] }
+    { 5265;   ;JobChartNumStructureLevels;Integer ;CaptionML=[DEU=Stellen-Diagramm Anzahl Struktur-Ebenen;
+                                                              ENU=JobChartNumStructureLevels] }
+    { 5266;   ;PropertyEmplDescrInactive;Boolean  ;CaptionML=[DEU=Eigenschaft Personal Beschreibung inaktiv;
+                                                              ENU=PropertyEmplDescrInactive] }
+    { 5267;   ;PropertyEmplDescr2Inactive;Boolean ;CaptionML=[DEU=Eigenschaft Personal Beschreibung 2 inaktiv;
+                                                              ENU=PropertyEmplDescr2Inactive] }
+    { 5268;   ;AssessmentLevelDescrInactive;Boolean;
+                                                   CaptionML=[DEU=Bewertungsgrad Beschreibung inaktiv;
+                                                              ENU=AssessmentLevelDescrInactive] }
+    { 5269;   ;DateEndOfDays       ;Date          ;CaptionML=[DEU=Datum End of Days;
+                                                              ENU=DateEndOfDays] }
+    { 5270;   ;PassEndOfDays       ;Code20        ;CaptionML=[DEU=Pass End of Days;
+                                                              ENU=PassEndOfDays] }
+    { 5271;   ;AssessorTypeInactive;Boolean       ;CaptionML=[DEU=Leistungs-Bewertender Art inaktiv;
+                                                              ENU=AssessorTypeInactive] }
+    { 5272;   ;AssessorEmplNoInactive;Boolean     ;CaptionML=[DEU=Bewertender Personal Nr. inaktiv;
+                                                              ENU=AssessorEmplNoInactive] }
+    { 5273;   ;AssessorEmplNameInactive;Boolean   ;CaptionML=[DEU=Bewertender Personal Name inaktiv;
+                                                              ENU=AssessorEmplNameInactive] }
+    { 5274;   ;AssessDeviatingMinusInactive;Boolean;
+                                                   CaptionML=[DEU=Abweichung Minus inaktiv;
+                                                              ENU=AssessDeviatingMinusInactive] }
+    { 5275;   ;AssessNeutralInactive;Boolean      ;CaptionML=[DEU=Neutral inaktiv;
+                                                              ENU=AssessNeutralInactive] }
+    { 5276;   ;AssessDeviatingPlusInactive;Boolean;CaptionML=[DEU=Abweichung Plus inaktiv;
+                                                              ENU=AssessDeviatingPlusInactive] }
+    { 5277;   ;AssessDefinitionInactive;Boolean   ;CaptionML=[DEU=Definition inaktiv;
+                                                              ENU=AssessDefinitionInactive] }
+    { 5278;   ;AssessFactorInactive;Boolean       ;CaptionML=[DEU=Faktor inaktiv;
+                                                              ENU=AssessFactorInactive] }
+    { 5279;   ;AssessRequirementTypeInactive;Boolean;
+                                                   CaptionML=[DEU=Anforderungsprofil Art inaktiv;
+                                                              ENU=AssessRequirementTypeInactive] }
+    { 5280;   ;AssessLevelSourceInactive;Boolean  ;CaptionML=[DEU=Bewertungsgrad Herkunft inaktiv;
+                                                              ENU=AssessLevelSourceInactive] }
+    { 5281;   ;AssessCommentInactive;Boolean      ;CaptionML=[DEU=Kommentar inaktiv;
+                                                              ENU=AssessCommentInactive] }
+    { 5282;   ;DimensionFromDateInactive;Boolean  ;CaptionML=[DEU=Dimension Von Datum inaktiv;
+                                                              ENU=DimensionFromDateInactive] }
+    { 5283;   ;DimensionToDateInactive;Boolean    ;CaptionML=[DEU=Dimension Bis Datum inaktiv;
+                                                              ENU=DimensionToDateInactive] }
+    { 5284;   ;DimensionCodeInactive;Boolean      ;CaptionML=[DEU=Dimension Code inaktiv;
+                                                              ENU=DimensionCodeInactive] }
+    { 5285;   ;DimensionValueInactive;Boolean     ;CaptionML=[DEU=Dimension Wert inaktiv;
+                                                              ENU=DimensionValueInactive] }
+    { 5286;   ;DimensionValueDescrInactive;Boolean;CaptionML=[DEU=Dimension Wert Beschreibung inaktiv;
+                                                              ENU=DimensionValueDescrInactive] }
+    { 5287;   ;AssessmentDefaultInactive;Boolean  ;CaptionML=[DEU=Leistungsbewertung Vorgabe inaktiv;
+                                                              ENU=AssessmentDefaultInactive] }
+    { 5288;   ;AssessorDuplicate   ;Boolean       ;CaptionML=[DEU=Leistungs-Bewertender duplizieren;
+                                                              ENU=AssessorDuplicate] }
+    { 5289;   ;AssessFactorDuplicate;Boolean      ;CaptionML=[DEU=Factor duplizieren;
+                                                              ENU=AssessFactorDuplicate] }
+    { 5290;   ;AssessRequirementTypeDuplicate;Boolean;
+                                                   CaptionML=[DEU=Anforderungsprofil Art duplizieren;
+                                                              ENU=AssessRequirementTypeDuplicate] }
+    { 5291;   ;AssessCommentDuplicate;Boolean     ;CaptionML=[DEU=Kommentar duplizieren;
+                                                              ENU=AssessCommentDuplicate] }
+    { 5292;   ;DimensionFromDateDuplicate;Boolean ;CaptionML=[DEU=Dimension Von Datum duplizieren;
+                                                              ENU=DimensionFromDateDuplicate] }
+    { 5293;   ;DimensionToDateDuplicate;Boolean   ;CaptionML=[DEU=Dimension Bis Datum duplizieren;
+                                                              ENU=DimensionToDateDuplicate] }
+    { 5294;   ;DimensionDuplicate  ;Boolean       ;CaptionML=[DEU=Dimension Code duplizieren;
+                                                              ENU=DimensionDuplicate] }
+    { 5295;   ;AllCGPPGroupsDuplicate;Boolean     ;CaptionML=[DEU=Alle KZPE-Gruppen duplizieren;
+                                                              ENU=AllCGPPGroupsDuplicate] }
+    { 5296;   ;CompGoalPotGroupPercInactive;Boolean;
+                                                   CaptionML=[DEU=Kompetenz/Ziel/Potenzial Gruppe Prozentualer Anteil inaktiv;
+                                                              ENU=CompGoalPotGroupPercInactive] }
+    { 5297;   ;AssessPercentageInactive;Boolean   ;CaptionML=[DEU=Prozentualer Anteil inaktiv;
+                                                              ENU=AssessPercentageInactive] }
+    { 5298;   ;AssessResultInactive;Boolean       ;CaptionML=[DEU=Ergebnis inaktiv;
+                                                              ENU=AssessResultInactive] }
+    { 5299;   ;CompGoalPotEmplPercInactive;Boolean;CaptionML=[DEU=Kompetenz/Ziel/Potenzial Personal Prozentualer Anteil inaktiv;
+                                                              ENU=CompGoalPotEmplPercInactive] }
+    { 5300;   ;CompGoalPotEmplResultInactive;Boolean;
+                                                   CaptionML=[DEU=Kompetenz/Ziel/Potenzial Personal Ergebnis inaktiv;
+                                                              ENU=CompGoalPotEmplResultInactive] }
+    { 5301;   ;AssessCalculationModel;Option      ;CaptionML=[DEU=Leistungsbewertung Kalkulationsmodell;
+                                                              ENU=AssessCalculationModel];
+                                                   OptionCaptionML=[DEU=" ,Modell <Faktor / 10 * Prozent>,Modell <Faktor Addition / Anzahl Elemente>";
+                                                                    ENU=" ,Model <Factor / 10 * Percent>,Model <Factor Addition / Number Elements>"];
+                                                   OptionString=[ ,Model <Factor / 10 * Percent>,Model <Factor Addition / Number Elements>] }
+    { 5302;   ;AssessMarkingInactive;Boolean      ;CaptionML=[DEU=Benotung inaktiv;
+                                                              ENU=AssessMarkingInactive] }
+    { 5303;   ;AssessorDateInactive;Boolean       ;CaptionML=[DEU=Bewertung Datum inaktiv;
+                                                              ENU=AssessorDateInactive] }
+    { 5304;   ;AssessCompleteInactive;Boolean     ;CaptionML=[DEU=Bewertung vollstÑndig inaktiv;
+                                                              ENU=AssessCompleteInactive] }
+    { 5305;   ;OutputAssessQualiInterInactive;Boolean;
+                                                   CaptionML=[DEU=Ausgabe Leistungsbewertung Qualifikation/GesprÑch inaktiv;
+                                                              ENU=OutputAssessQualiInterInactive] }
+    { 5306;   ;AutoSyncQualiCardToSubPage;Boolean ;CaptionML=[DEU=Automatische Synchronisation Qualifikation Karte zu Sub-Page;
+                                                              ENU=AutoSyncQualiCardToSubPage] }
+    { 5307;   ;PerformAssessLookupCompGoalPot;Boolean;
+                                                   CaptionML=[DEU=Leistungsbewertung Lookup Kompetenz/Ziel/Potenzial;
+                                                              ENU=PerformAssessLookupCompGoalPot] }
+    { 6500;   ;PerformAssessCompActive;Boolean    ;CaptionML=[DEU=Leistungsbewertung Kompetenz aktiv;
+                                                              ENU=PerformAssessCompActive] }
+    { 6501;   ;PerformAssessCompWeighting;Decimal ;CaptionML=[DEU=Leistungsbewertung Kompetenz Gewichtung;
+                                                              ENU=PerformAssessCompWeighting];
+                                                   BlankZero=Yes }
+    { 6510;   ;PerformAssessGoalActive;Boolean    ;CaptionML=[DEU=Leistungsbewertung Ziel aktiv;
+                                                              ENU=PerformAssessGoalActive] }
+    { 6511;   ;PerformAssessGoalWeighting;Decimal ;CaptionML=[DEU=Leistungsbewertung Ziel Gewichtung;
+                                                              ENU=PerformAssessGoalWeighting];
+                                                   BlankZero=Yes }
+    { 6520;   ;PerformAssessPotentActive;Boolean  ;CaptionML=[DEU=Leistungsbewertung Potenzial aktiv;
+                                                              ENU=PerformAssessPotentActive] }
+    { 6521;   ;PerformAssessPotentWeighting;Decimal;
+                                                   CaptionML=[DEU=Leistungsbewertung Potenzial Gewichtung;
+                                                              ENU=PerformAssessPotentWeighting];
+                                                   BlankZero=Yes }
+    { 6525;   ;PerformAssessWeightingVisible;Boolean;
+                                                   CaptionML=[DEU=Leistungsbewertung Gewichtung Sichtbar;
+                                                              ENU=Performance Assessment Weighting Visible] }
+    { 6530;   ;FactorPoints        ;Decimal       ;CaptionML=[DEU=Faktor Punkte;
+                                                              ENU=Factor Points];
+                                                   DecimalPlaces=3:3 }
+    { 6600;   ;CompAssessProfessionActive;Boolean ;CaptionML=[DEU=Kompetenzbewertung Fachkompetenz aktiv;
+                                                              ENU=CompAssessProfessionActive] }
+    { 6601;   ;CompAssessProfessionWeighting;Decimal;
+                                                   CaptionML=[DEU=Kompetenzbewertung Fachkompetenz Gewichtung;
+                                                              ENU=CompAssessProfessionWeighting];
+                                                   BlankZero=Yes }
+    { 6610;   ;CompAssessMethodActive;Boolean     ;CaptionML=[DEU=Kompetenzbewertung Methodenkompetenz aktiv;
+                                                              ENU=CompAssessMethodActive] }
+    { 6611;   ;CompAssessMethodWeighting;Decimal  ;CaptionML=[DEU=Kompetenzbewertung Methodenkompetenz Gewichtung;
+                                                              ENU=CompAssessMethodWeighting];
+                                                   BlankZero=Yes }
+    { 6620;   ;CompAssessSocialActive;Boolean     ;CaptionML=[DEU=Kompetenzbewertung Sozialkompetenz aktiv;
+                                                              ENU=CompAssessSocialActive] }
+    { 6621;   ;CompAssessSocialWeighting;Decimal  ;CaptionML=[DEU=Kompetenzbewertung Sozialkompetenz Gewichtung;
+                                                              ENU=CompAssessSocialWeighting];
+                                                   BlankZero=Yes }
+    { 6630;   ;CompAssessPersonalActive;Boolean   ;CaptionML=[DEU=Kompetenzbewertung Persînliche Kompetenz aktiv;
+                                                              ENU=CompAssessPersonalActive] }
+    { 6631;   ;CompAssessPersonalWeighting;Decimal;CaptionML=[DEU=Kompetenzbewertung Persînliche Kompetenz Gewichtung;
+                                                              ENU=CompAssessPersonalWeighting];
+                                                   BlankZero=Yes }
+    { 6640;   ;CompAssessLeadershipActive;Boolean ;CaptionML=[DEU=Kompetenzbewertung FÅhrungskompetenz aktiv;
+                                                              ENU=CompAssessLeadershipActive] }
+    { 6641;   ;CompAssessLeadershipWeighting;Decimal;
+                                                   CaptionML=[DEU=Kompetenzbewertung FÅhrungskompetenz Gewichtung;
+                                                              ENU=CompAssessLeadershipWeighting];
+                                                   BlankZero=Yes }
+    { 8000;   ;FilterLookupPropertyType1;Option   ;CaptionML=[DEU=Filter Lookup Eigenschaft Art 1;
+                                                              ENU=FilterLookupPropertyType1];
+                                                   OptionCaptionML=[DEU=" ,Stelle,Position,Funktion,Titel,Beruf,Konfession,Besondere Kenntnis/Projekt,Ausstattung/Sachbezug,Individuelle Perspektive,Ausbildung,Qualifikation,Zertifikat,TÑtigkeit,Institut,Vertrag,Status Historie,Anhang,Vorlage,Bewertungsgrad,Aufgabe,Ort,Sprache,Berufserfahrung,Arbeitsplan,Favoriten,Mitgliedschaft,Auszeichnung,Allgemeine Info Art,Budget/VergÅtung,Grund,GesprÑch,Allgemeine Info";
+                                                                    ENU=" ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info"];
+                                                   OptionString=[ ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info] }
+    { 8001;   ;FilterLookupPropertyType2;Option   ;CaptionML=[DEU=Filter Lookup Eigenschaft Art 2;
+                                                              ENU=FilterLookupPropertyType2];
+                                                   OptionCaptionML=[DEU=" ,Stelle,Position,Funktion,Titel,Beruf,Konfession,Besondere Kenntnis/Projekt,Ausstattung/Sachbezug,Individuelle Perspektive,Ausbildung,Qualifikation,Zertifikat,TÑtigkeit,Institut,Vertrag,Status Historie,Anhang,Vorlage,Bewertungsgrad,Aufgabe,Ort,Sprache,Berufserfahrung,Arbeitsplan,Favoriten,Mitgliedschaft,Auszeichnung,Allgemeine Info Art,Budget/VergÅtung,Grund,GesprÑch,Allgemeine Info";
+                                                                    ENU=" ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info"];
+                                                   OptionString=[ ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info] }
+    { 8002;   ;FilterLookupPropertyType3;Option   ;CaptionML=[DEU=Filter Lookup Eigenschaft Art 3;
+                                                              ENU=FilterLookupPropertyType3];
+                                                   OptionCaptionML=[DEU=" ,Stelle,Position,Funktion,Titel,Beruf,Konfession,Besondere Kenntnis/Projekt,Ausstattung/Sachbezug,Individuelle Perspektive,Ausbildung,Qualifikation,Zertifikat,TÑtigkeit,Institut,Vertrag,Status Historie,Anhang,Vorlage,Bewertungsgrad,Aufgabe,Ort,Sprache,Berufserfahrung,Arbeitsplan,Favoriten,Mitgliedschaft,Auszeichnung,Allgemeine Info Art,Budget/VergÅtung,Grund,GesprÑch,Allgemeine Info";
+                                                                    ENU=" ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info"];
+                                                   OptionString=[ ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info] }
+    { 8003;   ;FilterLookupPropertyType4;Option   ;CaptionML=[DEU=Filter Lookup Eigenschaft Art 4;
+                                                              ENU=FilterLookupPropertyType4];
+                                                   OptionCaptionML=[DEU=" ,Stelle,Position,Funktion,Titel,Beruf,Konfession,Besondere Kenntnis/Projekt,Ausstattung/Sachbezug,Individuelle Perspektive,Ausbildung,Qualifikation,Zertifikat,TÑtigkeit,Institut,Vertrag,Status Historie,Anhang,Vorlage,Bewertungsgrad,Aufgabe,Ort,Sprache,Berufserfahrung,Arbeitsplan,Favoriten,Mitgliedschaft,Auszeichnung,Allgemeine Info Art,Budget/VergÅtung,Grund,GesprÑch,Allgemeine Info";
+                                                                    ENU=" ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info"];
+                                                   OptionString=[ ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info] }
+    { 8010;   ;FilterLookupDimensionValue;Option  ;CaptionML=[DEU=Filter Lookup Dimension Wert;
+                                                              ENU=FilterLookupDimensionValue];
+                                                   OptionCaptionML=[DEU=" ,Mandant,Kostenstelle,Sonstige";
+                                                                    ENU=" ,Company,Department,Others"];
+                                                   OptionString=[ ,Company,Department,Others] }
+    { 8048;   ;EmplProcStatusFilterActive;Boolean ;CaptionML=[DEU=Personal Verarbeitungsstatus Filter Aktiv;
+                                                              ENU=EmplProcStatusFilterActive] }
+    { 8050;   ;EmplProcStatusFilterStd;Text50     ;CaptionML=[DEU=Personal Verarbeitungsstatus Filter Standard;
+                                                              ENU=EmplProcStatusFilterStd] }
+    { 8052;   ;EmplProcStatusFilterAppl;Text50    ;CaptionML=[DEU=Personal Verarbeitungsstatus Filter Bewerbung;
+                                                              ENU=EmplProcStatusFilterAppl] }
+    { 8100;   ;DimensionCodeAccess1;Code20        ;TableRelation=DimensionCode/TM.No.;
+                                                   CaptionML=[DEU=Dimension Code Zugriff 1;
+                                                              ENU=DimensionCodeAccess1] }
+    { 8102;   ;DimensionCodeAccessDescr1;Text250  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionCode/TM.Description WHERE (No.=FIELD(DimensionCodeAccess1)));
+                                                   CaptionML=[DEU=Dimension Code Zugriff Beschreibung 1;
+                                                              ENU=DimensionCodeAccessDescr1];
+                                                   Editable=No }
+    { 8105;   ;DimensionCodeAccess2;Code20        ;TableRelation=DimensionCode/TM.No.;
+                                                   CaptionML=[DEU=Dimension Code Zugriff 2;
+                                                              ENU=DimensionCodeAccess2] }
+    { 8107;   ;DimensionCodeAccessDescr2;Text250  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionCode/TM.Description WHERE (No.=FIELD(DimensionCodeAccess2)));
+                                                   CaptionML=[DEU=Dimension Code Zugriff Beschreibung 2;
+                                                              ENU=DimensionCodeAccessDescr2];
+                                                   Editable=No }
+    { 8110;   ;DimensionCodeAccess3;Code20        ;TableRelation=DimensionCode/TM.No.;
+                                                   CaptionML=[DEU=Dimension Code Zugriff 3;
+                                                              ENU=DimensionCodeAccess3] }
+    { 8112;   ;DimensionCodeAccessDescr3;Text250  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionCode/TM.Description WHERE (No.=FIELD(DimensionCodeAccess3)));
+                                                   CaptionML=[DEU=Dimension Code Zugriff Beschreibung 3;
+                                                              ENU=DimensionCodeAccessDescr3];
+                                                   Editable=No }
+    { 8115;   ;DimensionCodeAccess4;Code20        ;TableRelation=DimensionCode/TM.No.;
+                                                   CaptionML=[DEU=Dimension Code Zugriff 4;
+                                                              ENU=DimensionCodeAccess4] }
+    { 8117;   ;DimensionCodeAccessDescr4;Text250  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionCode/TM.Description WHERE (No.=FIELD(DimensionCodeAccess4)));
+                                                   CaptionML=[DEU=Dimension Code Zugriff Beschreibung 4;
+                                                              ENU=DimensionCodeAccessDescr4];
+                                                   Editable=No }
+    { 8400;   ;SpecSkillLicencePropertyNo;Code20  ;TableRelation=Property/TM.No.;
+                                                   CaptionML=[DEU=Besondere Kenntnis/Projekt Eigenschaft Nr.;
+                                                              ENU=SpecSkillLicencePropertyNo] }
+    { 8410;   ;SpecSkillLicencePropertyLineNo;Integer;
+                                                   TableRelation=Property/TM."Line No." WHERE (No.=FIELD(SpecSkillLicencePropertyNo));
+                                                   CaptionML=[DEU=Besondere Kenntnis/Projekt Eigenschaft Zeile Nr.;
+                                                              ENU=SpecSkillLicencePropertyLineNo];
+                                                   BlankZero=Yes }
+    { 8420;   ;SpecSkillLicencePropertyDescr;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(SpecSkillLicencePropertyNo),
+                                                                                                             Line No.=FIELD(SpecSkillLicencePropertyLineNo)));
+                                                   CaptionML=[DEU=Besondere Kenntnis/Projekt Eigenschaft Beschreibung;
+                                                              ENU=SpecSkillLicencePropertyDescr];
+                                                   Editable=No }
+    { 8430;   ;SpecSkillLicenceFromDate;Date      ;CaptionML=[DEU=Besondere Kenntnis/Projekt Von Datum;
+                                                              ENU=SpecSkillLicenceFromDate] }
+    { 8500;   ;SpecSkillLicenceType1;Option       ;CaptionML=[DEU=Besondere Kenntnis/Projekt Art 1;
+                                                              ENU=SpecSkillLicenceType1];
+                                                   OptionCaptionML=[DEU=" ,PKW,LKW,Bus,Stapler,AnhÑnger,Steiger,Sonstige";
+                                                                    ENU=" ,Car,Truck,Coach,Stacker,Trailer,Rising Gate,Others"];
+                                                   OptionString=[ ,Car,Truck,Coach,Stacker,Trailer,Rising Gate,Others] }
+    { 8501;   ;SpecSkillLicenceType2;Option       ;CaptionML=[DEU=Besondere Kenntnis/Projekt Art 2;
+                                                              ENU=SpecSkillLicenceType2];
+                                                   OptionCaptionML=[DEU=" ,PKW,LKW,Bus,Stapler,AnhÑnger,Steiger,Sonstige";
+                                                                    ENU=" ,Car,Truck,Coach,Stacker,Trailer,Rising Gate,Others"];
+                                                   OptionString=[ ,Car,Truck,Coach,Stacker,Trailer,Rising Gate,Others] }
+    { 8502;   ;SpecSkillLicenceType3;Option       ;CaptionML=[DEU=Besondere Kenntnis/Projekt Art 3;
+                                                              ENU=SpecSkillLicenceType3];
+                                                   OptionCaptionML=[DEU=" ,PKW,LKW,Bus,Stapler,AnhÑnger,Steiger,Sonstige";
+                                                                    ENU=" ,Car,Truck,Coach,Stacker,Trailer,Rising Gate,Others"];
+                                                   OptionString=[ ,Car,Truck,Coach,Stacker,Trailer,Rising Gate,Others] }
+    { 8503;   ;SpecSkillLicenceType4;Option       ;CaptionML=[DEU=Besondere Kenntnis/Projekt Art 4;
+                                                              ENU=SpecSkillLicenceType4];
+                                                   OptionCaptionML=[DEU=" ,PKW,LKW,Bus,Stapler,AnhÑnger,Steiger,Sonstige";
+                                                                    ENU=" ,Car,Truck,Coach,Stacker,Trailer,Rising Gate,Others"];
+                                                   OptionString=[ ,Car,Truck,Coach,Stacker,Trailer,Rising Gate,Others] }
+    { 8510;   ;SpecSkillLicenceClass1;Option      ;CaptionML=[DEU=Besondere Kenntnis/Projekt Klasse 1;
+                                                              ENU=SpecSkillLicenceClass1];
+                                                   OptionCaptionML=[DEU=" ,A1,A,B,C1,C,D1,D,BE,C1E,CE,D1E,DE,M,L,T";
+                                                                    ENU=" ,A1,A,B,C1,C,D1,D,BE,C1E,CE,D1E,DE,M,L,T"];
+                                                   OptionString=[ ,A1,A,B,C1,C,D1,D,BE,C1E,CE,D1E,DE,M,L,T] }
+    { 8511;   ;SpecSkillLicenceClass2;Option      ;CaptionML=[DEU=Besondere Kenntnis/Projekt Klasse 2;
+                                                              ENU=SpecSkillLicenceClass2];
+                                                   OptionCaptionML=[DEU=" ,A1,A,B,C1,C,D1,D,BE,C1E,CE,D1E,DE,M,L,T";
+                                                                    ENU=" ,A1,A,B,C1,C,D1,D,BE,C1E,CE,D1E,DE,M,L,T"];
+                                                   OptionString=[ ,A1,A,B,C1,C,D1,D,BE,C1E,CE,D1E,DE,M,L,T] }
+    { 8512;   ;SpecSkillLicenceClass3;Option      ;CaptionML=[DEU=Besondere Kenntnis/Projekt Klasse 3;
+                                                              ENU=SpecSkillLicenceClass3];
+                                                   OptionCaptionML=[DEU=" ,A1,A,B,C1,C,D1,D,BE,C1E,CE,D1E,DE,M,L,T";
+                                                                    ENU=" ,A1,A,B,C1,C,D1,D,BE,C1E,CE,D1E,DE,M,L,T"];
+                                                   OptionString=[ ,A1,A,B,C1,C,D1,D,BE,C1E,CE,D1E,DE,M,L,T] }
+    { 8513;   ;SpecSkillLicenceClass4;Option      ;CaptionML=[DEU=Besondere Kenntnis/Projekt Klasse 4;
+                                                              ENU=SpecSkillLicenceClass4];
+                                                   OptionCaptionML=[DEU=" ,A1,A,B,C1,C,D1,D,BE,C1E,CE,D1E,DE,M,L,T";
+                                                                    ENU=" ,A1,A,B,C1,C,D1,D,BE,C1E,CE,D1E,DE,M,L,T"];
+                                                   OptionString=[ ,A1,A,B,C1,C,D1,D,BE,C1E,CE,D1E,DE,M,L,T] }
+    { 8520;   ;SpecSkillLicenceNationIssue;Code10 ;TableRelation=Country/Region.Code;
+                                                   CaptionML=[DEU=Besondere Kenntnis/Projekt Ausstellungsland;
+                                                              ENU=SpecSkillLicenceNationIssue] }
+    { 8530;   ;SpecSkillLicenceOfficeIssue;Text30 ;CaptionML=[DEU=Besondere Kenntnis/Projekt Ausstellungsbehîrde;
+                                                              ENU=SpecSkillLicenceOfficeIssue] }
+    { 8540;   ;SpecSkillLicenceCheckIntMonth;Integer;
+                                                   CaptionML=[DEU=Besondere Kenntnis/Projekt PrÅfintervall Monate;
+                                                              ENU=SpecSkillLicenceCheckIntMonth] }
+    { 8550;   ;SpecSkillLicenceReminderInfo1;Option;
+                                                   CaptionML=[DEU=Besondere Kenntnis/Projekt Erinnerungsinfo 1;
+                                                              ENU=SpecSkillLicenceReminderInfo1];
+                                                   OptionCaptionML=[DEU=" ,E-Mail,Hardware-Terminal,Soft-Terminal,Smart-Terminal";
+                                                                    ENU=" ,E-Mail,Hardware-Terminal,Soft-Terminal,Smart-Terminal"];
+                                                   OptionString=[ ,E-Mail,Hardware-Terminal,Soft-Terminal,Smart-Terminal] }
+    { 8560;   ;SpecSkillLicenceReminderInfo2;Option;
+                                                   CaptionML=[DEU=Besondere Kenntnis/Projekt Erinnerungsinfo 2;
+                                                              ENU=SpecSkillLicenceReminderInfo2];
+                                                   OptionCaptionML=[DEU=" ,E-Mail,Hardware-Terminal,Soft-Terminal,Smart-Terminal";
+                                                                    ENU=" ,E-Mail,Hardware-Terminal,Soft-Terminal,Smart-Terminal"];
+                                                   OptionString=[ ,E-Mail,Hardware-Terminal,Soft-Terminal,Smart-Terminal] }
+    { 8570;   ;SpecSkillLicenceReminderInfo3;Option;
+                                                   CaptionML=[DEU=Besondere Kenntnis/Projekt Erinnerungsinfo 3;
+                                                              ENU=SpecSkillLicenceReminderInfo3];
+                                                   OptionCaptionML=[DEU=" ,E-Mail,Hardware-Terminal,Soft-Terminal,Smart-Terminal";
+                                                                    ENU=" ,E-Mail,Hardware-Terminal,Soft-Terminal,Smart-Terminal"];
+                                                   OptionString=[ ,E-Mail,Hardware-Terminal,Soft-Terminal,Smart-Terminal] }
+    { 8580;   ;SpecSkillLicenceReminderInfo4;Option;
+                                                   CaptionML=[DEU=Besondere Kenntnis/Projekt Erinnerungsinfo 4;
+                                                              ENU=SpecSkillLicenceReminderInfo4];
+                                                   OptionCaptionML=[DEU=" ,E-Mail,Hardware-Terminal,Soft-Terminal,Smart-Terminal";
+                                                                    ENU=" ,E-Mail,Hardware-Terminal,Soft-Terminal,Smart-Terminal"];
+                                                   OptionString=[ ,E-Mail,Hardware-Terminal,Soft-Terminal,Smart-Terminal] }
+    { 8590;   ;SpecSkillLicenceRemInfoDaysBef;Integer;
+                                                   CaptionML=[DEU=Besondere Kenntnis/Projekt Erinnerungsinfo ab Tage vorher;
+                                                              ENU=SpecSkillLicenceRemInfoDaysBef] }
+    { 8600;   ;SpecSkillLicenceEscEMail1;Text80   ;CaptionML=[DEU=Besondere Kenntnis/Projekt Eskalation E-Mail 1;
+                                                              ENU=SpecSkillLicenceEscEMail1] }
+    { 8610;   ;SpecSkillLicenceEscEMail2;Text80   ;CaptionML=[DEU=Besondere Kenntnis/Projekt Eskalation E-Mail 2;
+                                                              ENU=SpecSkillLicenceEscEMail2] }
+    { 8620;   ;SpecSkillLicenceEscNumDays;Integer ;CaptionML=[DEU=Besondere Kenntnis/Projekt Eskalation Anzahl Tage;
+                                                              ENU=SpecSkillLicenceEscNumDays] }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte énderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+    { 9995;   ;GoingUnderground    ;Text10        ;CaptionML=[DEU=Going Underground;
+                                                              ENU=GoingUnderground] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GrUserLineTM@1113500005 : Record 5056261;
+      TgError001@1113500000 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit dem ZugriffsschlÅssel %2 zugeordnet und daher nicht lîschbar ";ENU=This record is still allocated to table %1 with key %2 and thus cannot be deleted.';
+      GrDimValue@1113500013 : Record 5056315;
+      GrProperty@1113500012 : Record 5056400;
+      GrEmplControl@1113500011 : Record 5056317;
+      GrEmplControlAdditive@1113500008 : Record 5056276;
+      GrEmplComplaint@1113500010 : Record 5056280;
+      TgError002@1113500006 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit den ZugriffsschlÅsseln %2 und %3 zugeordnet und daher nicht lîschbar ";ENU=This record is still allocated to table %1 with the keys %2 and %3 and thus cannot be deleted.';
+      GrEmplSetupAssSums@1113500007 : Record 5056277;
+      TgError999@1000000000 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    BEGIN
+    END.
+  }
+}
+

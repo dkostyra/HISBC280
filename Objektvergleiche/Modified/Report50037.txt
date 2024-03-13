@@ -1,0 +1,130 @@
+OBJECT Report 50037 Set Salespers./Purch. blocked
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verk.-Eink. Sperren bei Austritt;
+               ENU=Set Salespers./Purch. blocked];
+    ProcessingOnly=Yes;
+    UseRequestPage=No;
+  }
+  DATASET
+  {
+    { 60000;   ;DataItem;Employee/T          ;
+               DataItemTable=Table5056260;
+               OnPreDataItem=BEGIN
+                               SETFILTER("Leaving Date",'<>%1&<=%2',0D,TODAY);
+                             END;
+                              }
+
+    { 60002;1  ;DataItem;Employee            ;
+               DataItemTable=Table5200;
+               DataItemLink=No.=FIELD(No.) }
+
+    { 60001;2  ;DataItem;Salesperson/Purchaser;
+               DataItemTable=Table13;
+               OnAfterGetRecord=BEGIN
+                                  IF "Employee/T"."Leaving Date" <= TODAY THEN BEGIN
+                                    IF Blocked THEN BEGIN
+                                      Blocked := TRUE;
+                                      MODIFY(TRUE);
+                                      InsertNote("Salesperson/Purchaser");
+                                    END;
+                                  END;
+                                END;
+
+               DataItemLink=Code=FIELD(Salespers./Purch. Code) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      BlockedForLeavingDateTxt@50000 : TextConst 'DEU=Gesperrt, da Austrittsdatum erreicht.;ENU=Blocked because leaving date reached.';
+
+    LOCAL PROCEDURE InsertNote@60001(pSalespers@60000 : Record 13);
+    VAR
+      RecRef@60001 : RecordRef;
+      RecordLink@60002 : Record 2000000068;
+    BEGIN
+      RecRef.GETTABLE(pSalespers);
+      RecordLink.INIT;
+      RecordLink."Link ID" := 0;
+      RecordLink."Record ID" := RecRef.RECORDID;
+      RecordLink.URL1 := GETURL(CLIENTTYPE::Current, COMPANYNAME, OBJECTTYPE::Page, PAGE::"Salesperson/Purchaser Card");
+      RecordLink.Type := RecordLink.Type::Note;
+      RecordLink.Created := CURRENTDATETIME;
+      RecordLink."User ID":=USERID;
+      RecordLink.Company:=COMPANYNAME;
+      RecordLink.Notify := TRUE;
+      SetText(BlockedForLeavingDateTxt,RecordLink);
+      RecordLink.INSERT;
+    END;
+
+    LOCAL PROCEDURE SetText@60002(NoteText@60010 : Text;VAR RecordLink@60011 : Record 2000000068);
+    VAR
+      OStr@60000 : OutStream;
+      s@60001 : Text;
+      lf@60002 : Text;
+      c1@60003 : Char;
+      c2@60004 : Char;
+      x@60005 : Integer;
+      y@60006 : Integer;
+      i@60007 : Integer;
+      SystemUTF8Encoder@60008 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.UTF8Encoding";
+      SystemByteArray@60009 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";
+    BEGIN
+
+      s := NoteText;
+      SystemUTF8Encoder := SystemUTF8Encoder.UTF8Encoding;
+      SystemByteArray := SystemUTF8Encoder.GetBytes(s);
+      RecordLink.Note.CREATEOUTSTREAM(OStr);
+      x := SystemByteArray.Length DIV 128;
+      IF x > 1 THEN
+        y := SystemByteArray.Length - 128 * (x - 1)
+      ELSE
+        y := SystemByteArray.Length;
+      c1 := y;
+      OStr.WRITE(c1);
+      IF x > 0 THEN BEGIN
+        c2 := x;
+        OStr.WRITE(c2);
+      END;
+      FOR i := 0 TO SystemByteArray.Length - 1 DO BEGIN
+        c1 := SystemByteArray.GetValue(i);
+        OStr.WRITE(c1);
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-18  stw     1222         Created For KT 1217 by HIS
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

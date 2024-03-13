@@ -1,0 +1,152 @@
+OBJECT Page 50601 Job Forecast Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Projektforecastposten;
+               ENU=Job Forecast Entries];
+    SourceTable=Table50601;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                GroupType=Repeater }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Job Forecast No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr=Date;
+                ImplicitType=Date }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="User ID";
+                Visible=FALSE;
+                ImplicitType=Code50 }
+
+    { 50026;2  ;Field     ;
+                SourceExpr="Release Date";
+                ImplicitType=Date }
+
+    { 50022;2  ;Field     ;
+                SourceExpr="Sales Job Account No.";
+                ImplicitType=Code20 }
+
+    { 50021;2  ;Field     ;
+                SourceExpr="Job Account No.";
+                ImplicitType=Code20 }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Total EAC";
+                ImplicitType=Decimal }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Sales Profit EAC";
+                ImplicitType=Decimal }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Administration Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50015;2  ;Field     ;
+                SourceExpr="Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50016;2  ;Field     ;
+                SourceExpr="Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50017;2  ;Field     ;
+                SourceExpr="Total Cost with Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50018;2  ;Field     ;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50019;2  ;Field     ;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50020;2  ;Field     ;
+                SourceExpr="Dimension Set ID";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 50023;2  ;Field     ;
+                SourceExpr="Latest Version";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 50024;2  ;Field     ;
+                SourceExpr="Entry No.";
+                ImplicitType=Integer }
+
+    { 50027;0  ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 50025;1  ;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 50002;1  ;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     54           created
+    }
+    END.
+  }
+}
+

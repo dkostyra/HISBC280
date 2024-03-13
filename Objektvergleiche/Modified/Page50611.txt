@@ -1,0 +1,79 @@
+OBJECT Page 50611 Effort Types
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Leistungsarten;
+               ENU=Effort Types];
+    SourceTable=Table50612;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr=Code;
+                ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Effort Source";
+                ImplicitType=Option }
+
+    { 50005;2  ;Field     ;
+                SourceExpr=Sequence;
+                ImplicitType=Integer }
+
+    { 50009;2  ;Field     ;
+                ToolTipML=[DEU=Dient vor allem dazu, bei den Reisekosten keine Mengen/Preise anzudrucken.;
+                           ENU=Is used mainly for the purpose of hiding the travel costs quantities/prices.];
+                SourceExpr="Print Amount Only";
+                ImplicitType=Boolean }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Use Diff. in Rem Budget";
+                ImplicitType=Boolean }
+
+    { 50006;   ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 50008;1  ;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 50007;1  ;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     51           created
+                              181          Add New Field Print Amount Only
+                              517          New field Use Diff. in Rem Budget Boolean
+    }
+    END.
+  }
+}
+

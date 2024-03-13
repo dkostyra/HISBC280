@@ -1,0 +1,114 @@
+OBJECT Page 5056328 Algorithm List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.12.12;
+    Time=21:45:33;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=AlgorithmenÅbersicht;
+               ENU=Algorithm List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5056294;
+    PageType=List;
+    CardPageID=Algorithm Card/T;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserAccessCheck('F5056327');
+
+                 IF GcAlgoNo <> '' THEN BEGIN
+                   RESET;
+                   SETRANGE("No.",GcAlgoNo);
+                   IF FIND('-') THEN;
+                   RESET;
+                 END ELSE BEGIN
+                   IF GcCASENo <> '' THEN BEGIN
+                     IF NOT GET(GcCASENo) THEN BEGIN
+                       INIT;
+                       "No." := GcCASENo;
+                       INSERT;
+                       Description := GtCASEDescr;
+                       "Description 2" := GtCASEDescr2;
+                       MODIFY;
+                     END;
+                   END;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description 2];
+                SourceExpr="Description 2";
+                ImplicitType=Text10 }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=VerknÅpfung 1;
+                           ENU=Link 1];
+                SourceExpr="Link 1";
+                ImplicitType=Option }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Pers-Feld/Individual;
+                           ENU=Empl. Field/Individual];
+                SourceExpr="Empl. Field/Individual";
+                ImplicitType=Code20 }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=VerknÅpfung 2;
+                           ENU=Link 2];
+                SourceExpr="Link 2";
+                ImplicitType=Option }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Konstante (Min/Tag);
+                           ENU=Constant (Min/Day)];
+                SourceExpr="Constant (Min/Day)";
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500000 : Codeunit 5056250;
+      GcAlgoNo@1113500004 : Code[10];
+      GcCASENo@1113500003 : Code[10];
+      GtCASEDescr@1113500002 : Text[50];
+      GtCASEDescr2@1113500001 : Text[10];
+
+    PROCEDURE Def@2(PcAlgoNo@1113500000 : Code[10];PcCASENo@1113500001 : Code[10];PtCASEDescr@1113500002 : Text[50];PtCASEDescr2@1113500003 : Text[10]);
+    BEGIN
+      GcAlgoNo := PcAlgoNo;
+      GcCASENo := PcCASENo;
+      GtCASEDescr := PtCASEDescr;
+      GtCASEDescr2 := PtCASEDescr2;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

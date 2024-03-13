@@ -1,0 +1,60 @@
+OBJECT Codeunit 50109 Ext. Prod. Order Component
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,5407,OnAfterValidateEvent,"Item No.")]
+    LOCAL PROCEDURE TransferWeightFromItemAfterValidateItem@50001(VAR Rec@50000 : Record 5407;VAR xRec@50001 : Record 5407;CurrFieldNo@50002 : Integer);
+    VAR
+      ItemLoc@50003 : Record 27;
+    BEGIN
+      IF Rec."Item No." = '' THEN BEGIN
+        EXIT;
+      END;
+      ItemLoc.GET(Rec."Item No.");
+      Rec.VALIDATE(Weight,ItemLoc."Net Weight");
+    END;
+
+    [EventSubscriber(Table,5407,OnAfterValidateEvent,Weight)]
+    LOCAL PROCEDURE CalcTotalWeightAfterValidateWeight@50004(VAR Rec@50000 : Record 5407;VAR xRec@50001 : Record 5407;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CalcTotalWeight(Rec);
+    END;
+
+    [EventSubscriber(Table,5407,OnAfterValidateEvent,"Quantity per")]
+    LOCAL PROCEDURE CalcTotalWeightAfterValidateQuantityPer@50005(VAR Rec@50000 : Record 5407;VAR xRec@50001 : Record 5407;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CalcTotalWeight(Rec);
+    END;
+
+    LOCAL PROCEDURE CalcTotalWeight@50000(VAR Rec@50000 : Record 5407);
+    BEGIN
+      Rec."Total Net Weight" := Rec.Weight * Rec."Quantity per";
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-10  stw      923         Transfer Net Weight from Item
+                                           Insert new function "CalcTotalWeight"
+    }
+    END.
+  }
+}
+

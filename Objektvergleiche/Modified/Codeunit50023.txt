@@ -1,0 +1,68 @@
+OBJECT Codeunit 50023 Guarantee - Lookup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    TableNo=6085593;
+    OnRun=VAR
+            PurchHeader@161024012 : Record 38;
+            Document@161024014 : Record 6085590;
+            GuaranteeMgnt@161024013 : Codeunit 50018;
+            Template@50000 : Record 6085579;
+            IsVendor@50001 : Boolean;
+            GuaranteeOrderNo@50002 : Code[20];
+            GuaranteeStatement@50003 : Record 50034;
+            SourceNo@50004 : Code[20];
+            GuaranteeType@50005 : Code[20];
+            GuaranteeMgt@50006 : Codeunit 50018;
+          BEGIN
+            Document.GET("Document No.");
+            Template.GET(Document."Template No.");
+
+            SourceNo := Document.GetSourceID;
+            GuaranteeStatement.FILTERGROUP(2);
+            GuaranteeStatement.SETRANGE("Cust. Vend. No.",SourceNo);
+            IsVendor := Template."Source Record Table ID" = DATABASE::Vendor;
+            IF IsVendor THEN BEGIN
+              GuaranteeStatement.SETRANGE(Type,GuaranteeStatement.Type::Vendor);
+              GuaranteeStatement.FILTERGROUP(0);
+              GuaranteeOrderNo := GuaranteeMgnt.GetGuaranteeOrderNo(Document);
+              IF GuaranteeOrderNo <> '' THEN BEGIN
+                GuaranteeStatement.SETRANGE("Order No.",GuaranteeOrderNo);
+              END;
+            END ELSE BEGIN
+              GuaranteeStatement.SETRANGE(Type,GuaranteeStatement.Type::Customer);
+              GuaranteeStatement.FILTERGROUP(0);
+            END;
+            GuaranteeType := GuaranteeMgnt.GetGuaranteeType(Document);
+            IF GuaranteeType <> '' THEN BEGIN
+              GuaranteeStatement.SETRANGE("Guarantee Type",GuaranteeType);
+            END;
+
+            IF PAGE.RUNMODAL(0,GuaranteeStatement) = ACTION::LookupOK THEN
+              "Value (Text)" := GuaranteeStatement."No.";
+            GuaranteeMgt.UpdateFieldsFromGuarantee(Document);
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2022-02-01  TEN   1622        Guarantee Statements: Object created
+    }
+    END.
+  }
+}
+

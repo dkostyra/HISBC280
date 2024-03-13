@@ -1,0 +1,131 @@
+OBJECT Table 5056325 Period Entry/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.10.18;
+    Time=17:47:01;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnModify=BEGIN
+               Company := COMPANYNAME;
+               "Entry Date" := TODAY;
+               "Entry Time" := TIME;
+               "Created by User No." := UPPERCASE(USERID);
+               Processed := TRUE;
+             END;
+
+    CaptionML=[DEU=Periodenposten;
+               ENU=Period Entry];
+    Description=GrPeriodEntry;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Employee No.        ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Personalnr.;
+                                                              ENU=Employee No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Process No.         ;Integer       ;CaptionML=[DEU=Vorgangsnr.;
+                                                              ENU=Process No.] }
+    { 3   ;   ;From Period Date    ;Date          ;CaptionML=[DEU=Von Periodendatum;
+                                                              ENU=From Period Date];
+                                                   NotBlank=Yes }
+    { 4   ;   ;To Period Date      ;Date          ;CaptionML=[DEU=Bis Periodendatum;
+                                                              ENU=To Period Date];
+                                                   NotBlank=Yes }
+    { 5   ;   ;Department No.      ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                                                   CaptionML=[DEU=Kostenstellennr.;
+                                                              ENU=Department No.] }
+    { 6   ;   ;Order No.           ;Code20        ;CaptionML=[DEU=Auftragsnr.;
+                                                              ENU=Order No.] }
+    { 7   ;   ;Task No.            ;Code20        ;CaptionML=[DEU=Arbeitsgangnr.;
+                                                              ENU=Task No.] }
+    { 8   ;   ;Time Account No.    ;Code10        ;TableRelation="Time Account/T".No.;
+                                                   CaptionML=[DEU=Zeitkontennr.;
+                                                              ENU=Time Account No.];
+                                                   NotBlank=Yes }
+    { 9   ;   ;Time Account Descr. ;Text10        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Account/T"."Description 2" WHERE (No.=FIELD(Time Account No.)));
+                                                   CaptionML=[DEU=Zeitkontenbeschr.;
+                                                              ENU=Time Account Descr.];
+                                                   Editable=No }
+    { 10  ;   ;Pay Type            ;Code10        ;CaptionML=[DEU=Lohnart;
+                                                              ENU=Pay Type] }
+    { 11  ;   ;TA No. Value Car. Fwd.;Code10      ;TableRelation="Time Account/T".No.;
+                                                   CaptionML=[DEU=Zeitkontennr. Vortrag;
+                                                              ENU=TA No. Value Car. Fwd.] }
+    { 12  ;   ;TA No. Added Value  ;Code10        ;TableRelation="Time Account/T".No.;
+                                                   CaptionML=[DEU=Zeitkontennr. Nachtrag;
+                                                              ENU=TA No. Added Value] }
+    { 13  ;   ;Time Account Value  ;Decimal       ;CaptionML=[DEU=Zeitkontenwert;
+                                                              ENU=Time Account Value] }
+    { 14  ;   ;Time Account Formatting;Option     ;CaptionML=[DEU=Zeitkonten Formatierung;
+                                                              ENU=Time Account Formatting];
+                                                   OptionCaptionML=[DEU=Stunden,Minuten,Stunden/Minuten,Tage,WÑhrung,StÅck;
+                                                                    ENU=Hours,Minutes,Hours/Minutes,Days,Currency,Unit];
+                                                   OptionString=Hours,Minutes,Hours/Minutes,Days,Currency,Unit }
+    { 15  ;   ;Dimension 1         ;Code20        ;CaptionML=[DEU=Dimension 1;
+                                                              ENU=Dimension 1] }
+    { 16  ;   ;Dimension 2         ;Code20        ;CaptionML=[DEU=Dimension 2;
+                                                              ENU=Dimension 2] }
+    { 17  ;   ;Dimension 3         ;Code20        ;CaptionML=[DEU=Dimension 3;
+                                                              ENU=Dimension 3] }
+    { 18  ;   ;Dimension 4         ;Code20        ;CaptionML=[DEU=Dimension 4;
+                                                              ENU=Dimension 4] }
+    { 19  ;   ;Payroll Value       ;Decimal       ;CaptionML=[DEU=Lohn Satz;
+                                                              ENU=Payroll Value] }
+    { 20  ;   ;Integration Type    ;Option        ;CaptionML=[DEU=Integrationsart;
+                                                              ENU=Integration Type];
+                                                   OptionCaptionML=[DEU=Lohn,BDE;
+                                                                    ENU=Pay,FDC];
+                                                   OptionString=Pay,FDC }
+    { 21  ;   ;Company             ;Text30        ;TableRelation=Company.Name;
+                                                   CaptionML=[DEU=Mandant;
+                                                              ENU=Company] }
+    { 22  ;   ;Name                ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Employee No.)));
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   Editable=No }
+    { 23  ;   ;Integrated Pay      ;Boolean       ;CaptionML=[DEU=Integriert Lohn;
+                                                              ENU=Integrated Pay] }
+    { 24  ;   ;Integrated FDC      ;Boolean       ;CaptionML=[DEU=Integriert BDE;
+                                                              ENU=Integrated FDC] }
+    { 25  ;   ;Entry Date          ;Date          ;CaptionML=[DEU=Datum Erstellung;
+                                                              ENU=Entry Date] }
+    { 26  ;   ;Entry Time          ;Time          ;CaptionML=[DEU=Uhrzeit Erstellung;
+                                                              ENU=Entry Time] }
+    { 27  ;   ;Created by User No. ;Code50        ;CaptionML=[DEU=Benutzernr. Erstellung;
+                                                              ENU=Created by User No.] }
+    { 28  ;   ;Processed           ;Boolean       ;CaptionML=[DEU=Bearbeitet;
+                                                              ENU=Processed] }
+    { 29  ;   ;Cancel Status FDC   ;Option        ;CaptionML=[DEU=Storno Status BDE;
+                                                              ENU=Cancel Status FDC];
+                                                   OptionCaptionML=[DEU=" ,Storno Puffer BDE,Storniert BDE,Verteilt BDE";
+                                                                    ENU=" ,Cancel Buffer FDC,Cancelled FDC,Splitted FDC"];
+                                                   OptionString=[ ,Cancel Buffer FDC,Cancelled FDC,Splitted FDC] }
+    { 30  ;   ;Serial/Lot Reference Clocking;Time ;CaptionML=[DEU=Serie/Charge Referenz Buchung;
+                                                              ENU=Serial/Lot Reference Clocking] }
+    { 31  ;   ;Cancel Status Pay   ;Option        ;CaptionML=[DEU=Storno Status Lohn;
+                                                              ENU=Cancel Status Pay];
+                                                   OptionCaptionML=[DEU=" ,Storno Puffer Lohn,Storniert Lohn";
+                                                                    ENU=" ,Cancel Buffer Pay,Cancelled Pay"];
+                                                   OptionString=[ ,Cancel Buffer Pay,Cancelled Pay] }
+  }
+  KEYS
+  {
+    {    ;Employee No.,Process No.,From Period Date,To Period Date,Department No.,Order No.,Task No.,Dimension 1,Dimension 2,Dimension 3,Dimension 4,Pay Type,TA No. Value Car. Fwd.,TA No. Added Value,Time Account No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

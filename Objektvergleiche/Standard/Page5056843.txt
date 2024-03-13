@@ -1,0 +1,58 @@
+OBJECT Page 5056843 Hire Employee/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.10.17;
+    Time=14:30:31;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Personal einstellen;
+               ENU=Hire Employee];
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056429');
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 3   ;2   ;Field     ;
+                Name=GIDHIRE;
+                CaptionML=[DEU=Neue Personalnummer;
+                           ENU=New Employee No.];
+                SourceExpr=GcCode;
+                OnValidate=BEGIN
+                             NewEmployeeNo;
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      GuApplServices@1000000000 : Codeunit 5056255;
+      GcCode@1113500000 : Code[50];
+      GcCodeBack@1113500001 : Code[50];
+
+    PROCEDURE NewEmployeeNo@1() RcCodeBack : Code[50];
+    BEGIN
+      IF GcCode <> '' THEN BEGIN
+        RcCodeBack := GcCode;
+        EXIT(RcCodeBack);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

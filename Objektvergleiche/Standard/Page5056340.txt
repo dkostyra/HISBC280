@@ -1,0 +1,921 @@
+OBJECT Page 5056340 Target Object Card/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.08.17;
+    Time=15:22:39;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Sollobjektkarte;
+               ENU=Target Object Card];
+    SourceTable=Table5056305;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserAccessCheck('F5056340');
+
+                 FILTERGROUP(4);
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLine.RESET;
+                   GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                   IF GrUserLine.FIND('-') THEN BEGIN
+                     IF GrUserLine."Filter Target Objects" <> '' THEN BEGIN
+                       Rec.SETFILTER(Rec."No.",GrUserLine."Filter Target Objects");
+                     END;
+                   END;
+                 END;
+                 FILTERGROUP(0);
+               END;
+
+    OnClosePage=BEGIN
+                  GrVarRec.RESET;
+                  IF GrVarRec.FIND('-') THEN BEGIN
+                    REPEAT
+                      GrVarRec.DELETEALL;
+                    UNTIL GrVarRec.NEXT = 0;
+                  END;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000000;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 13      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Sollobjekt;
+                                 ENU=T&arget Object] }
+      { 41      ;2   ;Action    ;
+                      CaptionML=[DEU=&Zeitraster;
+                                 ENU=&Time Grid];
+                      RunObject=Page 5056344;
+                      Image=Delegate }
+      { 1113500000;  ;ActionContainer;
+                      Name=<Action1113500000>;
+                      CaptionML=DEU=<Action1113500000>;
+                      ActionContainerType=ActionItems }
+      { 1113500001;1 ;ActionGroup;
+                      Name=<Action1113500001>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      ActionContainerType=NewDocumentItems }
+      { 53      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+D;
+                      CaptionML=[DEU=&Diagnose;
+                                 ENU=&Diagnostics];
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GiRecCount := 100000;
+                                 GcUserID := UPPERCASE(USERID);
+                                 IF GcUserID = '' THEN
+                                   GcUserID := '4711';
+
+                                 GrVarRec.RESET;
+                                 IF GrVarRec.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     GrVarRec.DELETEALL;
+                                   UNTIL GrVarRec.NEXT = 0;
+                                 END;
+
+                                 GrDayObj.RESET;
+                                 GrDayObj.SETRANGE(GrDayObj."Target Object No. 1","No.");
+                                 DayObjCreate;
+                                 GrDayObj.RESET;
+                                 GrDayObj.SETRANGE(GrDayObj."Target Object No. 2","No.");
+                                 DayObjCreate;
+
+                                 IF GrVarRec.FIND('-') THEN BEGIN
+                                   CLEAR(GfDiagAnal);
+                                   GfDiagAnal.Def(5056320);
+                                   GfDiagAnal.RUN;
+                                 END ELSE BEGIN
+                                   MESSAGE(TgText001);
+                                 END;
+                               END;
+                                }
+      { 81      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+K;
+                      CaptionML=[DEU=&Kopieren nach;
+                                 ENU=&Copy to];
+                      Promoted=Yes;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF "No." <> '' THEN BEGIN
+                                   CLEAR(GfCopyTo);
+                                   IF GfCopyTo.RUNMODAL = ACTION::OK THEN BEGIN
+                                     IF GfCopyTo.CopyBack <> '' THEN BEGIN
+                                       IF GrTargetObj1.GET(GfCopyTo.CopyBack) THEN
+                                         ERROR(TgText002);
+                                       GrTargetObj1.COPY(Rec);
+                                       GrTargetObj1."No." := GfCopyTo.CopyBack;
+                                       GrTargetObj1.INSERT;
+                                       IF GrDayObj.GET(GrTargetObj1."No.") THEN BEGIN
+                                         GrDayObj.Description := Description;
+                                         GrDayObj."Description 2" := "Description 2";
+                                         GrDayObj.Symbol := Symbol;
+                                         GrDayObj.MODIFY;
+                                       END ELSE BEGIN
+                                         GrDayObj."No." := GrTargetObj1."No.";
+                                         GrDayObj.Description := Description;
+                                         GrDayObj."Description 2" := "Description 2";
+                                         GrDayObj.Symbol := Symbol;
+                                         GrDayObj."Target Object No. 1" := GrTargetObj1."No.";
+                                         GrDayObj.INSERT;
+                                       END;
+                                       Rec.RESET;
+                                       Rec.SETRANGE(Rec."No.",GfCopyTo.CopyBack);
+                                       IF Rec.FIND('-') THEN;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000003;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                SourceExpr="No.";
+                ImplicitType=Code10 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr=Description;
+                OnValidate=BEGIN
+                             IF "Description 2" = '' THEN BEGIN
+                               IF (STRLEN(Description) > 0) AND  (STRLEN(Description) <= 10) THEN BEGIN
+                                 "Description 2" := PADSTR(Description,STRLEN(Description));
+                               END ELSE BEGIN
+                                 "Description 2" := PADSTR(Description,10);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Text50 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description 2];
+                SourceExpr="Description 2";
+                ImplicitType=Text10 }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Symbol;
+                           ENU=Symbol];
+                SourceExpr=Symbol;
+                ImplicitType=Text3 }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Soll Beginn Buchung;
+                           ENU=Target Begin Clocking];
+                SourceExpr="Target Begin Clocking";
+                OnValidate=BEGIN
+                             IF ("Target Begin Clocking" <> 0T) AND ("Target End Clocking" <> 0T) THEN BEGIN
+                               IF GuStdServices.TvTimeDiff("Target Begin Clocking","Target Begin Reference","Target End Clocking","Target End Reference"
+                             ) > 0 THEN BEGIN
+                                 "Target Time Min." := GuStdServices.TvTimeDiff("Target Begin Clocking","Target Begin Reference",
+                                                       "Target End Clocking","Target End Reference");
+                                 "Target Time Hrs." := "Target Time Min." / 60;
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Time }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Soll Beginn Bezug;
+                           ENU=Target Begin Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Target Begin Reference";
+                OnValidate=BEGIN
+                             IF ("Target Begin Clocking" <> 0T) AND ("Target End Clocking" <> 0T) THEN BEGIN
+                               IF GuStdServices.TvTimeDiff("Target Begin Clocking","Target Begin Reference","Target End Clocking","Target End Reference"
+                             ) > 0 THEN BEGIN
+                                 "Target Time Min." := GuStdServices.TvTimeDiff("Target Begin Clocking","Target Begin Reference",
+                                                       "Target End Clocking","Target End Reference");
+                                 "Target Time Hrs." := "Target Time Min." / 60;
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Code1 }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Soll Ende Buchung;
+                           ENU=Target End Clocking];
+                SourceExpr="Target End Clocking";
+                OnValidate=BEGIN
+                             IF ("Target Begin Clocking" <> 0T) AND ("Target End Clocking" <> 0T) THEN BEGIN
+                               IF GuStdServices.TvTimeDiff("Target Begin Clocking","Target Begin Reference","Target End Clocking","Target End Reference"
+                             ) > 0 THEN BEGIN
+                                 "Target Time Min." := GuStdServices.TvTimeDiff("Target Begin Clocking","Target Begin Reference",
+                                                       "Target End Clocking","Target End Reference");
+                                 "Target Time Hrs." := "Target Time Min." / 60;
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Time }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Soll Ende Bezug;
+                           ENU=Target End Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Target End Reference";
+                OnValidate=BEGIN
+                             IF ("Target Begin Clocking" <> 0T) AND ("Target End Clocking" <> 0T) THEN BEGIN
+                               IF GuStdServices.TvTimeDiff("Target Begin Clocking","Target Begin Reference","Target End Clocking","Target End Reference"
+                             ) > 0 THEN BEGIN
+                                 "Target Time Min." := GuStdServices.TvTimeDiff("Target Begin Clocking","Target Begin Reference",
+                                                       "Target End Clocking","Target End Reference");
+                                 "Target Time Hrs." := "Target Time Min." / 60;
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Code1 }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Sollzeit Stunden;
+                           ENU=Target Time Hrs.];
+                SourceExpr="Target Time Hrs.";
+                OnValidate=BEGIN
+                             IF "Target Time Hrs." >= 24 THEN BEGIN
+                               MESSAGE(TgText003);
+                             END;
+                             "Target Time Min." := ROUND("Target Time Hrs." * 60,1);
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Sollzeit Minuten;
+                           ENU=Target Time Min.];
+                BlankZero=Yes;
+                SourceExpr="Target Time Min.";
+                OnValidate=BEGIN
+                             IF "Target Time Min." >= 1440 THEN BEGIN
+                               MESSAGE(TgText003);
+                             END;
+                             "Target Time Hrs." := "Target Time Min." / 60;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 34  ;2   ;Field     ;
+                CaptionML=[DEU=Automatik Beginn Buchung;
+                           ENU=Automatic Begin Clocking];
+                SourceExpr="Automatic Begin Clocking";
+                ImplicitType=Time }
+
+    { 36  ;2   ;Field     ;
+                CaptionML=[DEU=Automatik Beginn Bezug;
+                           ENU=Automatic Begin Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Automatic Begin Reference";
+                ImplicitType=Code1 }
+
+    { 38  ;2   ;Field     ;
+                CaptionML=[DEU=Automatik Ende Buchung;
+                           ENU=Automatic End Clocking];
+                SourceExpr="Automatic End Clocking";
+                ImplicitType=Time }
+
+    { 40  ;2   ;Field     ;
+                CaptionML=[DEU=Automatik Ende Bezug;
+                           ENU=Automatic End Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Automatic End Reference";
+                ImplicitType=Code1 }
+
+    { 42  ;2   ;Field     ;
+                CaptionML=[DEU=Kernzeit Beginn Buchung 1;
+                           ENU=Core Time Begin Clocking 1];
+                SourceExpr="Core Time Begin Clocking 1";
+                ImplicitType=Time }
+
+    { 44  ;2   ;Field     ;
+                CaptionML=[DEU=Kernzeit Beginn Bezug 1;
+                           ENU=Core Time Begin Reference 1];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Core Time Begin Reference 1";
+                ImplicitType=Code1 }
+
+    { 46  ;2   ;Field     ;
+                CaptionML=[DEU=Kernzeit Ende Buchung 1;
+                           ENU=Core Time End Clocking 1];
+                SourceExpr="Core Time End Clocking 1";
+                ImplicitType=Time }
+
+    { 48  ;2   ;Field     ;
+                CaptionML=[DEU=Kernzeit Ende Bezug 1;
+                           ENU=Core Time End Reference 1];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Core Time End Reference 1";
+                ImplicitType=Code1 }
+
+    { 84  ;2   ;Field     ;
+                CaptionML=[DEU=Kernzeit Beginn Buchung 2;
+                           ENU=Core Time Begin Clocking 2];
+                SourceExpr="Core Time Begin Clocking 2";
+                ImplicitType=Time }
+
+    { 45  ;2   ;Field     ;
+                CaptionML=[DEU=Kernzeit Beginn Bezug 2;
+                           ENU=Core Time Begin Reference 2];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Core Time Begin Reference 2";
+                ImplicitType=Code1 }
+
+    { 88  ;2   ;Field     ;
+                CaptionML=[DEU=Kernzeit Ende Buchung 2;
+                           ENU=Core Time End Clocking 2];
+                SourceExpr="Core Time End Clocking 2";
+                ImplicitType=Time }
+
+    { 92  ;2   ;Field     ;
+                CaptionML=[DEU=Kernzeit Ende Bezug 2;
+                           ENU=Core Time End Reference 2];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Core Time End Reference 2";
+                ImplicitType=Code1 }
+
+    { 50  ;2   ;Field     ;
+                CaptionML=[DEU=Bandbreite Beginn Buchung;
+                           ENU=Bandwidth Begin Clocking];
+                SourceExpr="Bandwidth Begin Clocking";
+                ImplicitType=Time }
+
+    { 52  ;2   ;Field     ;
+                CaptionML=[DEU=Bandbreite Beginn Bezug;
+                           ENU=Bandwidth Begin Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Bandwidth Begin Reference";
+                ImplicitType=Code1 }
+
+    { 54  ;2   ;Field     ;
+                CaptionML=[DEU=Bandbreite Ende Buchung;
+                           ENU=Bandwidth End Clocking];
+                SourceExpr="Bandwidth End Clocking";
+                ImplicitType=Time }
+
+    { 56  ;2   ;Field     ;
+                CaptionML=[DEU=Bandbreite Ende Bezug;
+                           ENU=Bandwidth End Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Bandwidth End Reference";
+                ImplicitType=Code1 }
+
+    { 58  ;2   ;Field     ;
+                CaptionML=[DEU=Pseudosoll Beginn Buchung;
+                           ENU=Dummy Target Begin Clocking];
+                SourceExpr="Dummy Target Begin Clocking";
+                ImplicitType=Time }
+
+    { 60  ;2   ;Field     ;
+                CaptionML=[DEU=Pseudosoll Beginn Bezug;
+                           ENU=Dummy Target Begin Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Dummy Target Begin Reference";
+                ImplicitType=Code1 }
+
+    { 62  ;2   ;Field     ;
+                CaptionML=[DEU=Pseudosoll Ende Buchung;
+                           ENU=Dummy Target End Clocking];
+                SourceExpr="Dummy Target End Clocking";
+                ImplicitType=Time }
+
+    { 64  ;2   ;Field     ;
+                CaptionML=[DEU=Pseudosoll Ende Bezug;
+                           ENU=Dummy Target End Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Dummy Target End Reference";
+                ImplicitType=Code1 }
+
+    { 1000000000;2;Field  ;
+                CaptionML=[DEU=Fangzeit Beginn Buchung;
+                           ENU=Catch Time Begin Clocking];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Catch Time Begin Clocking";
+                ImplicitType=Time }
+
+    { 1000000001;2;Field  ;
+                CaptionML=[DEU=Fangzeit Beginn Bezug;
+                           ENU=Catch Time Begin Reference];
+                SourceExpr="Catch Time Begin Reference";
+                ImplicitType=Code1 }
+
+    { 1000000002;2;Field  ;
+                CaptionML=[DEU=Fangzeit Ende Buchung;
+                           ENU=Catch Time End Clocking];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Catch Time End Clocking";
+                ImplicitType=Time }
+
+    { 1000000003;2;Field  ;
+                CaptionML=[DEU=Fangzeit Ende Bezug;
+                           ENU=Catch Time End Reference];
+                SourceExpr="Catch Time End Reference";
+                ImplicitType=Code1 }
+
+    { 162 ;2   ;Field     ;
+                CaptionML=[DEU=Geplant Beginn Buchung;
+                           ENU=Planned Begin Clocking];
+                SourceExpr="Planned Begin Clocking";
+                ImplicitType=Time }
+
+    { 164 ;2   ;Field     ;
+                CaptionML=[DEU=Geplant Beginn Bezug;
+                           ENU=Planned Begin Reference];
+                SourceExpr="Planned Begin Reference";
+                ImplicitType=Code1 }
+
+    { 166 ;2   ;Field     ;
+                CaptionML=[DEU=Geplant Ende Buchung;
+                           ENU=Planned End Clocking];
+                SourceExpr="Planned End Clocking";
+                ImplicitType=Time }
+
+    { 169 ;2   ;Field     ;
+                CaptionML=[DEU=Geplant Ende Bezug;
+                           ENU=Planned End Reference];
+                SourceExpr="Planned End Reference";
+                ImplicitType=Code1 }
+
+    { 66  ;2   ;Field     ;
+                CaptionML=[DEU=Mehr Tol. vor Beginn Buchung;
+                           ENU=Overtime Tol.bef.Begin Clock.];
+                SourceExpr="Overtime Tol.bef.Begin Clock.";
+                ImplicitType=Time }
+
+    { 68  ;2   ;Field     ;
+                CaptionML=[DEU=Mehr Tol. vor Beginn Bezug;
+                           ENU=Overtime Tol.bef.Begin Ref.];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Overtime Tol.bef.Begin Ref.";
+                ImplicitType=Code1 }
+
+    { 70  ;2   ;Field     ;
+                CaptionML=[DEU=Mehr Tol. nach Ende Buchung;
+                           ENU=Overtime Tol.after End Clock.];
+                SourceExpr="Overtime Tol.after End Clock.";
+                ImplicitType=Time }
+
+    { 72  ;2   ;Field     ;
+                CaptionML=[DEU=Mehr Tol. nach Ende Bezug;
+                           ENU=Overtime Tol.after End Ref.];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Overtime Tol.after End Ref.";
+                ImplicitType=Code1 }
+
+    { 74  ;2   ;Field     ;
+                CaptionML=[DEU=Fezt Abgleich ohne Ist Buchung;
+                           ENU=Sync. Absenc. w/o Act. Clock.];
+                SourceExpr="Sync. Absenc. w/o Act. Clock.";
+                ImplicitType=Time }
+
+    { 76  ;2   ;Field     ;
+                CaptionML=[DEU=Fezt Abgleich ohne Ist Bezug;
+                           ENU=Sync. Absenc. w/o Act. Ref.];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Sync. Absenc. w/o Act. Ref.";
+                ImplicitType=Code1 }
+
+    { 78  ;2   ;Field     ;
+                CaptionML=[DEU=Fezt Abgleich mit Ist Buchung;
+                           ENU=Sync. Absenc. w. Act. Clock.];
+                SourceExpr="Sync. Absenc. w. Act. Clock.";
+                ImplicitType=Time }
+
+    { 80  ;2   ;Field     ;
+                CaptionML=[DEU=Fezt Abgleich mit Ist Bezug;
+                           ENU=Sync. Absenc. w. Act. Ref.];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Sync. Absenc. w. Act. Ref.";
+                ImplicitType=Code1 }
+
+    { 171 ;2   ;Field     ;
+                CaptionML=[DEU=Dyn. Pause Min. Beginn Buchung;
+                           ENU=Dyn. Break Min. Begin Clocking];
+                SourceExpr="Dyn. Break Min. Begin Clocking";
+                ImplicitType=Time }
+
+    { 173 ;2   ;Field     ;
+                CaptionML=[DEU=Dyn. Pause Min. Beginn Bezug;
+                           ENU=Dyn. Break Min. Begin Ref.];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Dyn. Break Min. Begin Ref.";
+                ImplicitType=Code1 }
+
+    { 175 ;2   ;Field     ;
+                CaptionML=[DEU=Dyn. Pause Max. Ende Buchung;
+                           ENU=Dyn. Break Max. End Clocking];
+                SourceExpr="Dyn. Break Max. End Clocking";
+                ImplicitType=Time }
+
+    { 177 ;2   ;Field     ;
+                CaptionML=[DEU=Dyn. Pause Max. Ende Bezug;
+                           ENU=Dyn. Break Max. End Ref.];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="Dyn. Break Max. End Ref.";
+                ImplicitType=Code1 }
+
+    { 93  ;2   ;Field     ;
+                CaptionML=[DEU=Steuerung Automatikbuchungen;
+                           ENU=Automatic Clocking Control];
+                SourceExpr="Automatic Clocking Control";
+                ImplicitType=Option }
+
+    { 97  ;2   ;Field     ;
+                CaptionML=[DEU=Sollbeginn Kernzeit/Bandbreite;
+                           ENU=Target Begin Core Time/Bandw.];
+                SourceExpr="Target Begin Core Time/Bandw.";
+                ImplicitType=Option }
+
+    { 101 ;2   ;Field     ;
+                CaptionML=[DEU=Anwesend ab Bandbreite;
+                           ENU=Presence Time from Bandwidth];
+                SourceExpr="Presence Time from Bandwidth";
+                ImplicitType=Boolean }
+
+    { 57  ;2   ;Field     ;
+                CaptionML=[DEU=Dynamische Pause / 2x Karenz;
+                           ENU=Dynamic Break / 2x Rounding];
+                SourceExpr="Dynamic Break / 2x Rounding";
+                ImplicitType=Boolean }
+
+    { 174 ;2   ;Field     ;
+                CaptionML=[DEU=Anw-Unterbrechung in Ist-Pause;
+                           ENU=Presence-Break to Actual-Break];
+                SourceExpr="Presence-Break to Actual-Break";
+                ImplicitType=Boolean }
+
+    { 65  ;2   ;Field     ;
+                CaptionML=[DEU=Istpause verl„ngert dyn.Soll;
+                           ENU=Actual Break ext.dyn.target];
+                SourceExpr="Actual replaces Target Break";
+                ImplicitType=Option }
+
+    { 73  ;2   ;Field     ;
+                CaptionML=[DEU=Alter.-Abgleich nur bei Kommen;
+                           ENU=Altern. Sync. only for Coming];
+                SourceExpr="Altern. Sync. only for Coming";
+                ImplicitType=Boolean }
+
+    { 157 ;2   ;Field     ;
+                CaptionML=[DEU=Anwesenheit Fortschreibung;
+                           ENU=Present-Time Continuation];
+                SourceExpr="Present-Time Continuation";
+                ImplicitType=Boolean }
+
+    { 165 ;2   ;Field     ;
+                CaptionML=[DEU=Relative Pos. Soll 1. Buchung;
+                           ENU=Rel. Pos. Target 1. Clocking];
+                SourceExpr="Rel. Pos. Target 1. Clocking";
+                ImplicitType=Boolean }
+
+    { 1900000001;1;Group  ;
+                CaptionML=[DEU=Zeitkonten;
+                           ENU=Time Account] }
+
+    { 82  ;2   ;Field     ;
+                CaptionML=[DEU=Soll Zeitkontennr.;
+                           ENU=Target TA. No.];
+                SourceExpr="Target Times TA No.";
+                ImplicitType=Code10 }
+
+    { 86  ;2   ;Field     ;
+                CaptionML=[DEU=Ist Zeitkontennr.;
+                           ENU=Actual Times TA No.];
+                SourceExpr="Actual Times TA No.";
+                ImplicitType=Code10 }
+
+    { 90  ;2   ;Field     ;
+                CaptionML=[DEU=Anwesend Zeitkontennr.;
+                           ENU=Presence Times TA No.];
+                SourceExpr="Presence Times TA No.";
+                ImplicitType=Code10 }
+
+    { 94  ;2   ;Field     ;
+                CaptionML=[DEU=Mehr Beginn Zeitkontennr.;
+                           ENU=Overtime Begin TA No.];
+                SourceExpr="Overtime Begin TA No.";
+                ImplicitType=Code10 }
+
+    { 98  ;2   ;Field     ;
+                CaptionML=[DEU=Mehr Ende Zeitkontennr.;
+                           ENU=Overtime End TA No.];
+                SourceExpr="Overtime End TA No.";
+                ImplicitType=Code10 }
+
+    { 102 ;2   ;Field     ;
+                CaptionML=[DEU=Fezt Beginn Zeitkontennr.;
+                           ENU=Absence Begin TA No.];
+                SourceExpr="Absent Times Begin TA No.";
+                ImplicitType=Code10 }
+
+    { 106 ;2   ;Field     ;
+                CaptionML=[DEU=Fezt Ende Zeitkontennr.;
+                           ENU=Absence End TA No.];
+                SourceExpr="Absent Times End TA No.";
+                ImplicitType=Code10 }
+
+    { 110 ;2   ;Field     ;
+                CaptionML=[DEU=Kernzeit Zeitkontennr.;
+                           ENU=Core Time TA No.];
+                SourceExpr="Core Time TA No.";
+                ImplicitType=Code10 }
+
+    { 114 ;2   ;Field     ;
+                CaptionML=[DEU=Kern/Fezt Beginn Zeitkontennr.;
+                           ENU=Core Time/Absence Begin TA No.];
+                SourceExpr="Core Time/Absenc. Beg. TA No.";
+                ImplicitType=Code10 }
+
+    { 118 ;2   ;Field     ;
+                CaptionML=[DEU=Kern/Fezt Ende Zeitkontennr.;
+                           ENU=Core Time/Absence End TA No.];
+                SourceExpr="Core Time/Absenc. End TA No.";
+                ImplicitType=Code10 }
+
+    { 122 ;2   ;Field     ;
+                CaptionML=[DEU=Bandbreite Zeitkontennr.;
+                           ENU=Bandwidth TA No.];
+                SourceExpr="Bandwidth TA No.";
+                ImplicitType=Code10 }
+
+    { 126 ;2   ;Field     ;
+                CaptionML=[DEU=Bbr./Mehr Beginn Zeitkontennr.;
+                           ENU=Bandw./Overtime Begin TA No.];
+                SourceExpr="Bandw./Overtime Begin TA No.";
+                ImplicitType=Code10 }
+
+    { 130 ;2   ;Field     ;
+                CaptionML=[DEU=Bbr./Mehr Ende Zeitkontennr.;
+                           ENU=Bandwidth/Overtime End TA No.];
+                SourceExpr="Bandw./Overtime End TA No.";
+                ImplicitType=Code10 }
+
+    { 109 ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontennr. Anw-Strecke 1;
+                           ENU=TA No. Present Range 1];
+                SourceExpr="TA No. Present Range 1";
+                ImplicitType=Code10 }
+
+    { 113 ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontennr. Anw-Strecke 2;
+                           ENU=TA No. Present Range 2];
+                SourceExpr="TA No. Present Range 2";
+                ImplicitType=Code10 }
+
+    { 117 ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontennr. Anw-Strecke 3;
+                           ENU=TA No. Present Range 3];
+                SourceExpr="TA No. Present Range 3";
+                ImplicitType=Code10 }
+
+    { 121 ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontennr. Anw-Strecke 4;
+                           ENU=TA No. Present Range 4];
+                SourceExpr="TA No. Present Range 4";
+                ImplicitType=Code10 }
+
+    { 125 ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontennr. Anw-Strecke 5;
+                           ENU=TA No. Present Range 5];
+                SourceExpr="TA No. Present Range 5";
+                ImplicitType=Code10 }
+
+    { 129 ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontennr. Anw-Strecke 6;
+                           ENU=TA No. Present Range 6];
+                SourceExpr="TA No. Present Range 6";
+                ImplicitType=Code10 }
+
+    { 133 ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontennr. Anw-Strecke 7;
+                           ENU=TA No. Present Range 7];
+                SourceExpr="TA No. Present Range 7";
+                ImplicitType=Code10 }
+
+    { 137 ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontennr. Anw-Strecke 8;
+                           ENU=TA No. Present Range 8];
+                SourceExpr="TA No. Present Range 8";
+                ImplicitType=Code10 }
+
+    { 141 ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontennr. Anw-Strecke 9;
+                           ENU=TA No. Present Range 9];
+                SourceExpr="TA No. Present Range 9";
+                ImplicitType=Code10 }
+
+    { 145 ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontennr. Anw-Strecke 10;
+                           ENU=TA No. Present Range 10];
+                SourceExpr="TA No. Present Range 10";
+                ImplicitType=Code10 }
+
+    { 179 ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkontennr. Seq-Verarbeitung;
+                           ENU=TA No. Seq-Processing];
+                SourceExpr="TA No. Seq-Processing";
+                ImplicitType=Code10 }
+
+    { 1900000002;1;Group  ;
+                CaptionML=[DEU=Zeitraster;
+                           ENU=Time Grid] }
+
+    { 134 ;2   ;Field     ;
+                CaptionML=[DEU=Ist Zeitrasternr.;
+                           ENU=Actual Times Time Grid No.];
+                SourceExpr="Time Grid No. Actual Times";
+                ImplicitType=Code10 }
+
+    { 138 ;2   ;Field     ;
+                CaptionML=[DEU=Anwesend Zeitrasternr.;
+                           ENU=Presence Times Time Grid No.];
+                SourceExpr="Time Grid No. Presence Times";
+                ImplicitType=Code10 }
+
+    { 142 ;2   ;Field     ;
+                CaptionML=[DEU=Mehr 1 Beginn Zeitrasternr.;
+                           ENU=Overtime 1 Begin Time Grid No.];
+                SourceExpr="Overtime 1 Begin Time Grid No.";
+                ImplicitType=Code10 }
+
+    { 146 ;2   ;Field     ;
+                CaptionML=[DEU=Mehr 1 Ende Zeitrasternr.;
+                           ENU=Overtime 1 End Time Grid No.];
+                SourceExpr="Overtime 1 End Time Grid No.";
+                ImplicitType=Code10 }
+
+    { 149 ;2   ;Field     ;
+                CaptionML=[DEU=Mehr 2 Beginn Zeitrasternr.;
+                           ENU=Overtime 2 Begin Time Grid No.];
+                SourceExpr="Overtime 2 Begin Time Grid No.";
+                ImplicitType=Code10 }
+
+    { 153 ;2   ;Field     ;
+                CaptionML=[DEU=Mehr 2 Ende Zeitrasternr.;
+                           ENU=Overtime 2 End Time Grid No.];
+                SourceExpr="Overtime 2 End Time Grid No.";
+                ImplicitType=Code10 }
+
+    { 105 ;2   ;Field     ;
+                CaptionML=[DEU=Zeitrasternr. Mehr Additiv;
+                           ENU=Addit.Overtime Time Grid No.];
+                SourceExpr="Addit.Overtime Time Grid No.";
+                ImplicitType=Boolean }
+
+    { 150 ;2   ;Field     ;
+                CaptionML=[DEU=Fezt Beginn Zeitrasternr.;
+                           ENU=Miss. Time Begin Time Grid No.];
+                SourceExpr="Absent T. Begin Time Grid No.";
+                ImplicitType=Code10 }
+
+    { 154 ;2   ;Field     ;
+                CaptionML=[DEU=Fezt Ende Zeitrasternr.;
+                           ENU=Miss. Time End Time Grid No.];
+                SourceExpr="Absent T. Ende Time Grid No.";
+                ImplicitType=Code10 }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Urlaub Stunden;
+                           ENU=Vacation Hours];
+                SourceExpr="Vacation Hrs. Evaluation";
+                OnValidate=BEGIN
+                             "Vacation Min. Evaluation" := ROUND("Vacation Hrs. Evaluation" * 60,1);
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=Urlaub Minuten;
+                           ENU=Vacation Minutes];
+                BlankZero=Yes;
+                SourceExpr="Vacation Min. Evaluation";
+                OnValidate=BEGIN
+                             "Vacation Hrs. Evaluation" := "Vacation Min. Evaluation" / 60;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 26  ;2   ;Field     ;
+                CaptionML=[DEU=Krank Stunden;
+                           ENU=Ill Hours];
+                SourceExpr="Evaluate Sick Hours";
+                OnValidate=BEGIN
+                             "Evaluate Sick Minutes" := ROUND("Evaluate Sick Hours" * 60,1);
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 28  ;2   ;Field     ;
+                CaptionML=[DEU=Krank Minuten;
+                           ENU=Ill Minutes];
+                BlankZero=Yes;
+                SourceExpr="Evaluate Sick Minutes";
+                OnValidate=BEGIN
+                             "Evaluate Sick Hours" := "Evaluate Sick Minutes" / 60;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=Fehltage Stunden;
+                           ENU=Missing Days Hours];
+                SourceExpr="Evaluate Absent Days Hours";
+                OnValidate=BEGIN
+                             "Evaluate Absent Days Minutes" := ROUND("Evaluate Absent Days Hours" * 60,1);
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 32  ;2   ;Field     ;
+                CaptionML=[DEU=Fehltage Minuten;
+                           ENU=Missing Days Minutes];
+                BlankZero=Yes;
+                SourceExpr="Evaluate Absent Days Minutes";
+                OnValidate=BEGIN
+                             "Evaluate Absent Days Hours" := "Evaluate Absent Days Minutes" / 60;
+                           END;
+
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+    VAR
+      GfDiagAnal@1113500001 : Page 5056251;
+      GfCopyTo@1113500012 : Page 5056503;
+      GuStdServices@1113500002 : Codeunit 5056250;
+      GrUserLine@1113500003 : Record 5056251;
+      GrDayObj@1113500004 : Record 5056304;
+      GrTargetObj1@1113500005 : Record 5056305;
+      GrVarRec@1113500006 : Record 5056327;
+      GcUserID@1113500007 : Code[50];
+      GiRecCount@1113500008 : Integer;
+      TgText001@1113500009 : TextConst 'DEU=Keine Datens„tze innerhalb der Funktion <Diagnose> gefunden;ENU=No records found in function <Diagnostics>';
+      TgText002@1113500010 : TextConst 'DEU=Kopieren nicht erfolgreich - Ziel-Nummer bereits vorhanden;ENU=Copying not successful - number already exists.';
+      TgText003@1113500011 : TextConst 'DEU=Sollzeit erscheint unlogisch;ENU=Target Time seems illogical.';
+
+    PROCEDURE DayObjCreate@1();
+    BEGIN
+      IF GrDayObj.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecCount := GiRecCount + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecCount);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecCount);
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Code 5" := "No.";
+          GrVarRec."Longtext 7" := Description;
+          GrVarRec."Longtext 2" := GrDayObj.TABLECAPTION;
+          GrVarRec."Code 6" := GrDayObj."No.";
+          GrVarRec."Longtext 8" := GrDayObj.Description;
+          GrVarRec.MODIFY;
+        UNTIL (GrDayObj.NEXT = 0) OR (GiRecCount = 200000);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

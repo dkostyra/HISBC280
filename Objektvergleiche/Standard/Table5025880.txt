@@ -1,0 +1,109 @@
+OBJECT Table 5025880 Sales-Budget-Changing Log
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.06.18;
+    Time=12:00:00;
+    Version List=PSA11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verkaufsbeleg-Projektbudget-Žnderungsprotokoll;
+               ENU=Sales Doc - Job Budget-Changing Log];
+    LookupPageID=Page5025887;
+    DrillDownPageID=Page5025887;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 10  ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation;
+                                                                    ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order];
+                                                   OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order }
+    { 11  ;   ;Document No.        ;Code20        ;TableRelation="Sales Header".No. WHERE (Document Type=FIELD(Document Type));
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 12  ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 20  ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 21  ;   ;Work Package Code   ;Code20        ;TableRelation="Work Package";
+                                                   CaptionML=[DEU=Arbeitspaketcode;
+                                                              ENU=Work Package Code];
+                                                   Editable=No }
+    { 22  ;   ;Phase Code          ;Code10        ;TableRelation=Phase;
+                                                   CaptionML=[DEU=Hauptaktivit„tscode;
+                                                              ENU=Phase Code];
+                                                   Editable=No }
+    { 23  ;   ;Task Code           ;Code10        ;TableRelation=Task;
+                                                   CaptionML=[DEU=Unteraktivit„tscode;
+                                                              ENU=Task Code];
+                                                   Editable=No }
+    { 24  ;   ;Step Code           ;Code10        ;TableRelation=Step.Code WHERE (Job No.=FIELD(Job No.));
+                                                   CaptionML=[DEU=Teilaktivit„tscode;
+                                                              ENU=Step Code];
+                                                   Editable=No }
+    { 25  ;   ;Budget Line No.     ;Integer       ;CaptionML=[DEU=Budgetzeilennr.;
+                                                              ENU=Budget Line No.] }
+    { 26  ;   ;To-Do No.           ;Code10        ;CaptionML=[DEU=Aufgabennr.;
+                                                              ENU=To-Do No.] }
+    { 30  ;   ;Changing Date       ;Date          ;CaptionML=[DEU=Žnderungsdatum;
+                                                              ENU=Changing Date] }
+    { 31  ;   ;Changing Time       ;Time          ;CaptionML=[DEU=Žnderungsuhrzeit;
+                                                              ENU=Changing Time] }
+    { 32  ;   ;Changing User       ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Žnderung durch User;
+                                                              ENU=Changing User] }
+    { 33  ;   ;Changing Possible   ;Boolean       ;CaptionML=[DEU=Žnderung war m”glich;
+                                                              ENU=Changing was possible] }
+    { 40  ;   ;Comment             ;Text250       ;CaptionML=[DEU=Hinweis;
+                                                              ENU=Comment] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Document Type,Document No.,Line No.      }
+    {    ;Job No.,Work Package Code,Phase Code,Task Code,Step Code,Budget Line No. }
+    {    ;Job No.,Changing Date                    }
+    {    ;Document Type,Document No.,Changing Date }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Sales-Budget-Changing Log
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dde  Daniel Detzel
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2014-03-17  mr   64           created
+      001 2016-02-04  dde  1077         increase field length from Code10 to Code20 for field 21 "Work Package Code"
+      002 2016-03-31  stw  981          To-Do No. Shortened to 10
+      003 2017-08-28  stw  Q/A          Correct TableRElation
+      004 2018-05-08  mr                Upgrade NAV2018 CU4: Property DataClassification changed to EndUserIdentifiableInformation in UserID Fields
+    }
+    END.
+  }
+}
+

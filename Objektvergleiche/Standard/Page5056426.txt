@@ -1,0 +1,205 @@
+OBJECT Page 5056426 Log List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.04.17;
+    Time=14:13:57;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ProtokollierungsÅbersicht;
+               ENU=Log List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5056252;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 IF GbLog THEN BEGIN
+                   Rec.SETCURRENTKEY(Rec."Process No.");
+                   Rec.SETRANGE(Rec."Table Name",Rec."Table Name"::"Log/T");
+                   IF Rec.FIND('+') THEN;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1113500001;2;Field  ;
+                CaptionML=[DEU=Vorgangsnr.;
+                           ENU=Process No.];
+                SourceExpr="Process No.";
+                ImplicitType=Integer }
+
+    { 1113500002;2;Field  ;
+                CaptionML=[DEU=Datum Erstellung;
+                           ENU=Entry Date];
+                SourceExpr="Entry Date";
+                ImplicitType=Date }
+
+    { 1113500003;2;Field  ;
+                CaptionML=[DEU=Uhrzeit Erstellung;
+                           ENU=Entry Time];
+                SourceExpr="Entry Time";
+                ImplicitType=Time }
+
+    { 1113500004;2;Field  ;
+                CaptionML=[DEU=Benutzernr. Erstellung;
+                           ENU=Created by User No.];
+                SourceExpr="Created by User No.";
+                ImplicitType=Code50 }
+
+    { 1113500005;2;Field  ;
+                CaptionML=[DEU=Von Periodendatum;
+                           ENU=From Period Date];
+                SourceExpr="From Period Date";
+                ImplicitType=Date }
+
+    { 1113500006;2;Field  ;
+                CaptionML=[DEU=Bis Periodendatum;
+                           ENU=To Period Date];
+                SourceExpr="To Period Date";
+                ImplicitType=Date }
+
+    { 1113500000;2;Field  ;
+                CaptionML=[DEU=Funktionscode;
+                           ENU=Function Code];
+                SourceExpr="Function Code";
+                ImplicitType=Code10 }
+
+    { 1113500007;2;Field  ;
+                CaptionML=[DEU=Funktionsbeschreibung;
+                           ENU=Function Description];
+                SourceExpr="Function Description";
+                ImplicitType=Text50 }
+
+    { 1113500008;2;Field  ;
+                CaptionML=[DEU=Filter Abrechnungskreis;
+                           ENU=Pay Group Filter];
+                SourceExpr="Pay Group Filter";
+                ImplicitType=Text30 }
+
+    { 1113500009;2;Field  ;
+                CaptionML=[DEU=Mandant;
+                           ENU=Company];
+                SourceExpr=Company;
+                ImplicitType=Text50 }
+
+    { 1113500010;2;Field  ;
+                CaptionML=[DEU=Verarbeitete Vorgangsnr.;
+                           ENU=Processed Process No.];
+                SourceExpr="Processed Process No.";
+                ImplicitType=Integer }
+
+    { 1113500011;2;Field  ;
+                CaptionML=[DEU=PayJournalFÅllen;
+                           ENU=FillPayJournal];
+                SourceExpr=FillPayJournal;
+                ImplicitType=Boolean }
+
+    { 1113500012;2;Field  ;
+                CaptionML=[DEU=VortrÑgeBilden;
+                           ENU=CreateValuesCarFwd];
+                SourceExpr=CreateValuesCarFwd;
+                ImplicitType=Boolean }
+
+    { 1113500013;2;Field  ;
+                CaptionML=[DEU=FDCJournalFÅllen;
+                           ENU=FillFDCJournal];
+                SourceExpr=FillFDCJournal;
+                ImplicitType=Boolean }
+
+    { 1113500014;2;Field  ;
+                CaptionML=[DEU=NachtrÑgeAutomatisch;
+                           ENU=AddedValuesAutomatically];
+                SourceExpr=AddedValuesAutomatically;
+                ImplicitType=Boolean }
+
+    { 1113500015;2;Field  ;
+                CaptionML=[DEU=Filter Personal;
+                           ENU=Employee Filter];
+                SourceExpr="Employee Filter";
+                ImplicitType=Text30 }
+
+    { 1113500016;2;Field  ;
+                CaptionML=[DEU=Filter Kostenstelle;
+                           ENU=Department Filter];
+                SourceExpr="Department Filter";
+                ImplicitType=Text30 }
+
+    { 1113500017;2;Field  ;
+                CaptionML=[DEU=Filter Abteilung;
+                           ENU=Division Filter];
+                SourceExpr="Division Filter";
+                ImplicitType=Text30 }
+
+    { 1113500018;2;Field  ;
+                CaptionML=[DEU=Filter TÑtigkeit;
+                           ENU=Activity Filter];
+                SourceExpr="Activity Filter";
+                ImplicitType=Text30 }
+
+    { 1113500019;2;Field  ;
+                CaptionML=[DEU=Filter Firma;
+                           ENU=Company Filter];
+                SourceExpr="Company Filter";
+                ImplicitType=Text30 }
+
+    { 1113500020;2;Field  ;
+                CaptionML=[DEU=Filter Gruppe 1;
+                           ENU=Group 1 Filter];
+                SourceExpr="Group 1 Filter";
+                ImplicitType=Text30 }
+
+    { 1113500021;2;Field  ;
+                CaptionML=[DEU=Filter Gruppe 2;
+                           ENU=Group 2 Filter];
+                SourceExpr="Group 2 Filter";
+                ImplicitType=Text30 }
+
+    { 1113500022;2;Field  ;
+                CaptionML=[DEU=Filter Gruppe 3;
+                           ENU=Group 3 Filter];
+                SourceExpr="Group 3 Filter";
+                ImplicitType=Text30 }
+
+    { 1113500023;2;Field  ;
+                CaptionML=[DEU=Filter Zeitobjekt;
+                           ENU=Time Object Filter];
+                SourceExpr="Time Object Filter";
+                ImplicitType=Text30 }
+
+    { 1113500024;2;Field  ;
+                CaptionML=[DEU=Periodendatum + 1 deaktiv;
+                           ENU=Period Date + 1 Inactive];
+                SourceExpr="Period Date + 1 Inactive";
+                ImplicitType=Boolean }
+
+    { 1113500025;2;Field  ;
+                CaptionML=[DEU=Vorgangsnr. markiert;
+                           ENU=Process No. marked];
+                SourceExpr="Process No. marked";
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+    VAR
+      GbLog@1113500000 : Boolean;
+
+    PROCEDURE Def@1113500000(PbLog@1113500000 : Boolean);
+    BEGIN
+      GbLog := PbLog;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

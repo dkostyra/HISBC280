@@ -1,0 +1,83 @@
+OBJECT Table 50042 Assembly Spare Part
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Montagezubeh”r;
+               ENU=Assembly Spare Part];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Zubeh”r,Verpackung;
+                                                                    ENU=Spare Part,Coverage];
+                                                   OptionString=Spare Part,Coverage }
+    { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 4   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   OnValidate=VAR
+                                                                Item@50000 : Record 27;
+                                                              BEGIN
+                                                                IF Type = Type::"Spare Part" THEN
+                                                                  IF Item.GET("Item No.") THEN BEGIN
+                                                                    "Item Description" := Item.Description;
+                                                                    "Item Description 2" := Item."Description 2";
+                                                                  END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 5   ;   ;Item Description    ;Text100       ;CaptionML=[DEU=Artikelbeschreibung;
+                                                              ENU=Item Description] }
+    { 6   ;   ;Item Description 2  ;Text50        ;CaptionML=[DEU=Artikelbeschreibung 2;
+                                                              ENU=Item Description 2] }
+    { 7   ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:5 }
+    { 8   ;   ;Total Quantity      ;Decimal       ;CaptionML=[DEU=Gesamtmenge;
+                                                              ENU=Total Quantity];
+                                                   DecimalPlaces=0:5 }
+    { 9   ;   ;Bin Code            ;Code10        ;TableRelation=Bin.Code;
+                                                   CaptionML=[DEU=Lagerplatz;
+                                                              ENU=Bin Code] }
+    { 10  ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 11  ;   ;Unit of Measure     ;Code20        ;TableRelation="Unit of Measure".Code;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Einheit;
+                                                              ENU=Unit of Measure] }
+    { 12  ;   ;Position            ;Integer       ;CaptionML=[DEU=Pos;
+                                                              ENU=Pos] }
+    { 13  ;   ;Dimension           ;Text30        ;CaptionML=[DEU=Maáe in cm;
+                                                              ENU=Dimension] }
+    { 14  ;   ;Weight              ;Decimal       ;CaptionML=[DEU=Gewicht in kg;
+                                                              ENU=Weight];
+                                                   DecimalPlaces=0:2 }
+    { 15  ;   ;Description         ;Text80        ;CaptionML=[DEU=Beschreibung / Inhalt;
+                                                              ENU=Description] }
+  }
+  KEYS
+  {
+    {    ;No.,Type,Line No.                       ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

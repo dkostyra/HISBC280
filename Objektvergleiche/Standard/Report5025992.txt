@@ -1,0 +1,125 @@
+OBJECT Report 5025992 Correct Posted Job Evaluation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.02.19;
+    Time=12:00:00;
+    Version List=PSA13.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5025989=rimd,
+                TableData 5025990=rimd,
+                TableData 5026230=rm;
+    CaptionML=[DEU=Geb. Projektbewertung stornieren;
+               ENU=Correct Posted Job Evaluation];
+    ApplicationArea=#KVSPSAEval;
+    ProcessingOnly=Yes;
+    OnPostReport=BEGIN
+                   Window.CLOSE;
+                 END;
+
+    UsageCategory=Tasks;
+  }
+  DATASET
+  {
+    { 5025850; ;DataItem;Posted Job Eval. Templ. Header;
+               DataItemTable=Table5025989;
+               DataItemTableView=SORTING(Job No.,Evaluation Book Code,Posting Period);
+               OnPreDataItem=BEGIN
+                               IF NOT CONFIRM(C_RepStartConfirmationQst) THEN
+                                 CurrReport.BREAK;
+
+                               Window.OPEN(C_DialogCaptionTxt + C_DialogJobProgTxt + C_DialogEvalBookTxt);
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  PostJobEvalTmplateLineLoc@5025850 : Record 5025990;
+                                  JobEvalEntryLoc@5025851 : Record 5026230;
+                                BEGIN
+                                  Window.UPDATE(1,"Job No.");
+                                  Window.UPDATE(2,"Evaluation Book Code");
+                                  Window.UPDATE(3,"Posting Period");
+
+                                  JobEvalEntryLoc.RESET;
+                                  JobEvalEntryLoc.SETRANGE("Job No.","Job No.");
+                                  JobEvalEntryLoc.SETRANGE("Evaluation Book Code","Evaluation Book Code");
+                                  JobEvalEntryLoc.SETRANGE("Posting Date","Posting Period");
+                                  JobEvalEntryLoc.SETFILTER("Evaluation Amount",'<>%1',0);
+                                  IF JobEvalEntryLoc.FINDSET(TRUE,TRUE) THEN
+                                    REPEAT
+                                      CancelJobEvalEntry(JobEvalEntryLoc);
+                                    UNTIL JobEvalEntryLoc.NEXT = 0;
+
+                                  PostJobEvalTmplateLineLoc.RESET;
+                                  PostJobEvalTmplateLineLoc.SETRANGE("Job No.","Job No.");
+                                  PostJobEvalTmplateLineLoc.SETRANGE("Evaluation Book Code","Evaluation Book Code");
+                                  PostJobEvalTmplateLineLoc.SETRANGE("Posting Period","Posting Period");
+                                  PostJobEvalTmplateLineLoc.DELETEALL(FALSE);
+
+                                  DELETE(FALSE);
+                                END;
+
+               ReqFilterFields=Job No.,Evaluation Book Code,Posting Period }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Window@5025850 : Dialog;
+      C_DialogCaptionTxt@5025851 : TextConst 'DEU=Die gebuchten Projektbewertungen werden storniert fÅr: \;ENU=The posted Job Evaluations are corrected for: \';
+      C_DialogJobProgTxt@5025852 : TextConst 'DEU=Projekt                 #1################## \;ENU=Job                     #1################## \';
+      C_DialogEvalBookTxt@5025853 : TextConst 'DEU=Bewertungsbuch/Periode  #2######## #3########;ENU=Evaluation Book/Period  #2######## #3########';
+      C_RepStartConfirmationQst@5025856 : TextConst 'DEU=Diese Funktion storniert die gewÑhlten Projektbewertungen. \Wollen Sie fortfahren?;ENU=This function corrects the chosen Job Evaluations. \Do you want to continue?';
+
+    LOCAL PROCEDURE CancelJobEvalEntry@5025853(JobEvaluationEntryPar@5025850 : Record 5026230);
+    BEGIN
+      WITH JobEvaluationEntryPar DO BEGIN
+        "Total Cost" := 0;
+        "Evaluation Amount" := 0;
+        "Total Price" := 0;
+        "Evaluation Amount (ACY)" := 0;
+        "Corrected Amount" := "Post. Evaluation Amount";
+        "Correction Date" := TODAY;
+        "Corrected by" := USERID;
+        MODIFY(FALSE);
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Extended Job Evaluation
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2008-07-25  stw  3128         created
+      001 2011-11-18  mr   3390         OnAfterGetRecord Init TotalPrice + EvalAmount(ACY)
+      002 2016-06-14  stw  1122         Ids
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

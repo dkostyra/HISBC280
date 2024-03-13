@@ -1,0 +1,246 @@
+OBJECT Page 5026265 PSA Job Budget Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.02.16;
+    Time=12:00:00;
+    Version List=PSA9.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Projektbudgetposten;
+               ENU=Job Budget Entries];
+    SourceTable=Table5026262;
+    DataCaptionFields=Job No.;
+    PageType=List;
+    OnInit=BEGIN
+             "Global Dimension 2 CodeEnable" := TRUE;
+             "Global Dimension 1 CodeEnable" := TRUE;
+             "Global Dimension 2 CodeVisible" := TRUE;
+             "Global Dimension 1 CodeVisible" := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 GLSetup.GET;
+                 "Global Dimension 1 CodeEnable" := GLSetup."Global Dimension 1 Code" <> '';
+                 "Global Dimension 2 CodeEnable" := GLSetup."Global Dimension 2 Code" <> '';
+                 "Global Dimension 1 CodeVisible" := GLSetup."Global Dimension 1 Code" <> '';
+                 "Global Dimension 2 CodeVisible" := GLSetup."Global Dimension 2 Code" <> '';
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1109600000;1 ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=&Entry];
+                      Image=Entry }
+      { 1109600001;2 ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=&Dimensionen;
+                                 ENU=Dimensions];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 // START PSA007.stw
+                                 ShowDimensions;
+                                 // STOP PSA007.stw
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113300000;2;Field  ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Work Package Code";
+                ImplicitType=Code20 }
+
+    { 10  ;2   ;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Phase Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 12  ;2   ;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Task Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 14  ;2   ;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Step Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 8   ;2   ;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 29  ;2   ;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Variant Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 18  ;2   ;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Resource Group No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 16  ;2   ;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Date;
+                ImplicitType=Date }
+
+    { 1140002;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Unit of Measure Code";
+                ImplicitType=Code10 }
+
+    { 1140000;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr=Quantity;
+                ImplicitType=Decimal }
+
+    { 1140004;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Qty. per Unit of Measure";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 20  ;2   ;Field     ;
+                Name=QuantityBase;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Quantity (Base)";
+                ImplicitType=Decimal }
+
+    { 1109600002;2;Field  ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Global Dimension 1 Code";
+                Visible="Global Dimension 1 CodeVisible";
+                Enabled="Global Dimension 1 CodeEnable";
+                ImplicitType=Code20 }
+
+    { 1109600004;2;Field  ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Global Dimension 2 Code";
+                Visible="Global Dimension 2 CodeVisible";
+                Enabled="Global Dimension 2 CodeEnable";
+                ImplicitType=Code20 }
+
+    { 22  ;2   ;Field     ;
+                Name=TotalCost;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Total Cost (LCY)";
+                ImplicitType=Decimal }
+
+    { 5025850;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Total Price (ICY)";
+                ImplicitType=Decimal }
+
+    { 5025852;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Line Discount Amount (ICY)";
+                ImplicitType=Decimal }
+
+    { 1113300002;2;Field  ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Line Discount %";
+                ImplicitType=Decimal }
+
+    { 24  ;2   ;Field     ;
+                Name=Total Price;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Total Price (LCY)";
+                ImplicitType=Decimal }
+
+    { 1113300004;2;Field  ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Line Discount Amount (LCY)";
+                ImplicitType=Decimal }
+
+    { 1109600008;2;Field  ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Sales Budget";
+                ImplicitType=Boolean }
+
+    { 2   ;2   ;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Entry No.";
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+    VAR
+      GLSetup@1109600000 : Record 98;
+      "Global Dimension 1 CodeVisible"@19028123 : Boolean INDATASET;
+      "Global Dimension 2 CodeVisible"@19054752 : Boolean INDATASET;
+      "Global Dimension 1 CodeEnable"@19057401 : Boolean INDATASET;
+      "Global Dimension 2 CodeEnable"@19039220 : Boolean INDATASET;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      PSA Job Budget Entries
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      ok
+      mr   Michael Romano
+      ms
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2002-06-03  OK                Created
+      01  2003-03-26  mr                Field "Work Package Code"
+      02  2006-02-08  ms                Field "Job To-Do No.", "Sales Budget" placed
+      03  2006-12-20  mr                new fields "Line Discount %", "Line Discount Amount"
+      04  2007-09-04  ms   3042         New fields:
+                                        "Unit of Measure Code"
+                                        Quantity"
+                                        Qty. per Unit of Measure"  (visible= no)
+      05  2007-09-20  ms   3047         New field:
+                                        "Show in Res. Capacity Plan"
+      06  2009-11-19  mr   3249         New fields inserted
+                                        "Total Price","Line Discount Amount"
+      007 2012-07-17  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet
+      008 2014-01-30  mr                Type, No. VISIBLE=YES
+      009 2014-02-28  stw  397          Delete Job To-Do.
+      010 2014-05-15  stw  464          Delete "Show in Res. Capacity Plan"
+      011 2015-12-29  stw  QA           IDs Corrected Budget Entry
+    }
+    END.
+  }
+}
+

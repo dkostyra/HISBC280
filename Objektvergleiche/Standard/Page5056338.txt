@@ -1,0 +1,780 @@
+OBJECT Page 5056338 Day Object Card/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.08.17;
+    Time=15:22:37;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Tagesobjektkarte;
+               ENU=Day Object Card];
+    SourceTable=Table5056304;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserAccessCheck('F5056338');
+
+                 FILTERGROUP(4);
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLine.RESET;
+                   GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                   IF GrUserLine.FIND('-') THEN BEGIN
+                     IF GrUserLine."Filter Day Objects" <> '' THEN BEGIN
+                       Rec.SETFILTER(Rec."No.",GrUserLine."Filter Day Objects");
+                     END;
+                   END;
+                 END;
+                 FILTERGROUP(0);
+               END;
+
+    OnClosePage=BEGIN
+                  GrVarRec.RESET;
+                  IF GrVarRec.FIND('-') THEN BEGIN
+                    REPEAT
+                      GrVarRec.DELETEALL;
+                    UNTIL GrVarRec.NEXT = 0;
+                  END;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000000;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 23      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Tagesobjekt;
+                                 ENU=&Day Object] }
+      { 55      ;2   ;Action    ;
+                      CaptionML=[DEU=&Sollobjekte;
+                                 ENU=&Target Objects];
+                      RunObject=Page 5056340;
+                      Image=Delegate }
+      { 58      ;2   ;Action    ;
+                      CaptionML=[DEU=&Pausenobjekte;
+                                 ENU=&Break Objects];
+                      RunObject=Page 5056342;
+                      Image=Delegate }
+      { 59      ;2   ;Action    ;
+                      CaptionML=[DEU=&Zeitraster;
+                                 ENU=T&ime Grid];
+                      RunObject=Page 5056344;
+                      Image=Delegate }
+      { 1113500000;  ;ActionContainer;
+                      Name=<Action1113500000>;
+                      CaptionML=DEU=<Action1113500000>;
+                      ActionContainerType=ActionItems }
+      { 1113500001;1 ;ActionGroup;
+                      Name=<Action1113500001>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      ActionContainerType=NewDocumentItems }
+      { 14      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+D;
+                      CaptionML=[DEU=&Diagnose;
+                                 ENU=&Diagnostics];
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GiRecCount := 100000;
+                                 GcUserID := UPPERCASE(USERID);
+                                 IF GcUserID = '' THEN
+                                   GcUserID := '4711';
+
+                                 GrVarRec.RESET;
+                                 IF GrVarRec.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     GrVarRec.DELETEALL;
+                                   UNTIL GrVarRec.NEXT = 0;
+                                 END;
+
+                                 GrAlternativeLine.RESET;
+                                 GrAlternativeLine.SETRANGE(GrAlternativeLine."Day Object No.","No.");
+                                 AlternativeObjCreate;
+
+                                 GrTimeObjLine.RESET;
+                                 GrTimeObjLine.SETRANGE(GrTimeObjLine."Day Object No.","No.");
+                                 TimeObjCreate;
+
+                                 GrCASE.RESET;
+                                 GrCASE.SETRANGE(GrCASE."If Day Object No.","No.");
+                                 CASECreate;
+
+                                 GrCASE.RESET;
+                                 GrCASE.SETRANGE(GrCASE."Then D-Object No. plan.+proc.","No.");
+                                 CASECreate;
+
+                                 IF GrVarRec.FIND('-') THEN BEGIN
+                                   CLEAR(GfDiagAnal);
+                                   GfDiagAnal.Def(5056320);
+                                   GfDiagAnal.RUN;
+                                 END ELSE BEGIN
+                                   MESSAGE(TgText001);
+                                 END;
+                               END;
+                                }
+      { 18      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+K;
+                      CaptionML=[DEU=&Kopieren nach;
+                                 ENU=&Copy to];
+                      Promoted=Yes;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF "No." <> '' THEN BEGIN
+                                   CLEAR(GfCopyTo);
+                                   IF GfCopyTo.RUNMODAL = ACTION::OK THEN BEGIN
+                                     IF GfCopyTo.CopyBack <> '' THEN BEGIN
+                                       IF GrDayObj1.GET(GfCopyTo.CopyBack) THEN
+                                         ERROR(TgText002);
+                                       GrDayObj1.COPY(Rec);
+                                       GrDayObj1."No." := GfCopyTo.CopyBack;
+                                       GrDayObj1.INSERT;
+                                       Rec.RESET;
+                                       Rec.SETRANGE(Rec."No.",GfCopyTo.CopyBack);
+                                       IF Rec.FIND('-') THEN;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 1113500002;2 ;Separator  }
+      { 54      ;2   ;Action    ;
+                      CaptionML=[DEU=&PrÅfung aktuelles Objekt;
+                                 ENU=&Check current Object];
+                      Promoted=Yes;
+                      Image=ImplementRegAbsence;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CheckObjActual(TRUE);
+                               END;
+                                }
+      { 65      ;2   ;Action    ;
+                      CaptionML=[DEU=P&rÅfung alle Objekte;
+                                 ENU=C&heck all Objects];
+                      Promoted=Yes;
+                      Image=ImplementRegAbsence;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GuStdServices.TvObjectCheck;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000002;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                SourceExpr="No.";
+                ImplicitType=Code10 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr=Description;
+                OnValidate=BEGIN
+                             IF "Description 2" = '' THEN BEGIN
+                               IF (STRLEN(Description) > 0) AND  (STRLEN(Description) <= 10) THEN BEGIN
+                                 "Description 2" := PADSTR(Description,STRLEN(Description));
+                               END ELSE BEGIN
+                                 "Description 2" := PADSTR(Description,10);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Text50 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description 2];
+                SourceExpr="Description 2";
+                ImplicitType=Text10 }
+
+    { 39  ;2   ;Field     ;
+                CaptionML=[DEU=Symbol;
+                           ENU=Symbol];
+                SourceExpr=Symbol;
+                ImplicitType=Text10 }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Sollobjektnr. 1;
+                           ENU=Target Object No. 1];
+                SourceExpr="Target Object No. 1";
+                OnValidate=BEGIN
+                             CheckObjActual(FALSE);
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Sollobjektnr. 2;
+                           ENU=Target Object No. 2];
+                SourceExpr="Target Object No. 2";
+                OnValidate=BEGIN
+                             CheckObjActual(FALSE);
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 11  ;2   ;Field     ;
+                CaptionML=[DEU=Sollobjektnr. Berufsschule;
+                           ENU=Target Obj. No. Bus. College];
+                SourceExpr="Target Obj. No. Bus. College";
+                ImplicitType=Code10 }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Pausenobjektnr. 1;
+                           ENU=Break Object No. 1];
+                SourceExpr="Break Object No. 1";
+                OnValidate=BEGIN
+                             CheckObjActual(FALSE);
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Pausenobjektnr. 2;
+                           ENU=Break Object No. 2];
+                SourceExpr="Break Object No. 2";
+                OnValidate=BEGIN
+                             CheckObjActual(FALSE);
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=Pausenobjektnr. 3;
+                           ENU=Break Object No. 3];
+                SourceExpr="Break Object No. 3";
+                OnValidate=BEGIN
+                             CheckObjActual(FALSE);
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 19  ;2   ;Field     ;
+                CaptionML=[DEU=Pausenobjektnr. 4;
+                           ENU=Break Object No. 4];
+                SourceExpr="Break Object No. 4";
+                OnValidate=BEGIN
+                             CheckObjActual(FALSE);
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 32  ;2   ;Field     ;
+                CaptionML=[DEU=Karenzgruppennr.;
+                           ENU=Rounding Group No.];
+                SourceExpr="Rounding Group No.";
+                OnLookup=BEGIN
+                           GrRoundGroup.RESET;
+                           CLEAR(GfRoundGroup);
+                           GfRoundGroup.SETTABLEVIEW(GrRoundGroup);
+                           GfRoundGroup.LOOKUPMODE(TRUE);
+                           IF GfRoundGroup.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfRoundGroup.GETRECORD(GrRoundGroup);
+                             Rec."Rounding Group No." := GrRoundGroup."No.";
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 36  ;2   ;Field     ;
+                CaptionML=[DEU=Zuschlagsobjektnr.;
+                           ENU=Supplement Object No.];
+                SourceExpr="Supplement Object No.";
+                ImplicitType=Code10 }
+
+    { 40  ;2   ;Field     ;
+                CaptionML=[DEU=Sonderobjektnr.;
+                           ENU=Special Object No.];
+                SourceExpr="Special Object No.";
+                ImplicitType=Code10 }
+
+    { 50  ;2   ;Field     ;
+                CaptionML=[DEU=Flexzeit (Buchungen verbinden);
+                           ENU=Flexitime (connect Clockings)];
+                SourceExpr="Flexitime (connect Clockings)";
+                ImplicitType=Boolean }
+
+    { 60  ;2   ;Field     ;
+                CaptionML=[DEU=Pausen au·erhalb;
+                           ENU=Off-Breaks];
+                SourceExpr="Off-Breaks";
+                ImplicitType=Boolean }
+
+    { 48  ;2   ;Field     ;
+                CaptionML=[DEU=Typisierung;
+                           ENU=Classification];
+                SourceExpr=Classification;
+                ImplicitType=Option }
+
+    { 62  ;2   ;Field     ;
+                CaptionML=[DEU=Farbe Einsatzplanung;
+                           ENU=Color Duty Scheduling];
+                SourceExpr="Color Duty Scheduling";
+                OnValidate=BEGIN
+                             "Color Value Duty Scheduling" := GuStdServices.TvColorCheck("Color Duty Scheduling");
+                           END;
+
+                ImplicitType=Option }
+
+    { 66  ;2   ;Field     ;
+                CaptionML=[DEU=Farbwert Einsatzplanung;
+                           ENU=Color Value Duty Scheduling];
+                SourceExpr="Color Value Duty Scheduling";
+                ImplicitType=Integer }
+
+    { 73  ;2   ;Field     ;
+                CaptionML=[DEU=OrgForm/Einsatzplanung;
+                           ENU=OrgForm/Lookup Duty Schedul.];
+                SourceExpr="Org-Form/Duty Sched.";
+                ImplicitType=Option }
+
+    { 71  ;2   ;Field     ;
+                CaptionML=[DEU=OrgWert/Einsatzplanung;
+                           ENU=OrgValue/Lookup Duty Schedul.];
+                SourceExpr="Org-Value/Duty Sched.";
+                ImplicitType=Code10 }
+
+    { 75  ;2   ;Field     ;
+                CaptionML=[DEU=EP/Fehltag bei Tagesobjekt;
+                           ENU=DS/Absent Day at Day Object];
+                SourceExpr="DS/Absent Day at Day Object";
+                ImplicitType=Code10 }
+
+    { 1900000001;1;Group  ;
+                CaptionML=[DEU=Zeitprofile;
+                           ENU=Time Profiles] }
+
+    { 77  ;2   ;Field     ;
+                CaptionML=[DEU=Terminal 1;
+                           ENU=Terminal 1];
+                SourceExpr="Terminal 1";
+                ImplicitType=Code10 }
+
+    { 79  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitprofil 1;
+                           ENU=Time Profile 1];
+                SourceExpr="Time Profile 1";
+                ImplicitType=Text2 }
+
+    { 81  ;2   ;Field     ;
+                CaptionML=[DEU=Terminal 2;
+                           ENU=Terminal 2];
+                SourceExpr="Terminal 2";
+                ImplicitType=Code10 }
+
+    { 83  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitprofil 2;
+                           ENU=Time Profile 2];
+                SourceExpr="Time Profile 2";
+                ImplicitType=Text2 }
+
+    { 85  ;2   ;Field     ;
+                CaptionML=[DEU=Terminal 3;
+                           ENU=Terminal 3];
+                SourceExpr="Terminal 3";
+                ImplicitType=Code10 }
+
+    { 87  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitprofil 3;
+                           ENU=Time Profile 3];
+                SourceExpr="Time Profile 3";
+                ImplicitType=Text2 }
+
+    { 89  ;2   ;Field     ;
+                CaptionML=[DEU=Terminal 4;
+                           ENU=Terminal 4];
+                SourceExpr="Terminal 4";
+                ImplicitType=Code10 }
+
+    { 91  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitprofil 4;
+                           ENU=Time Profile 4];
+                SourceExpr="Time Profile 4";
+                ImplicitType=Text2 }
+
+    { 93  ;2   ;Field     ;
+                CaptionML=[DEU=Terminal 5;
+                           ENU=Terminal 5];
+                SourceExpr="Terminal 5";
+                ImplicitType=Code10 }
+
+    { 95  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitprofil 5;
+                           ENU=Time Profile 5];
+                SourceExpr="Time Profile 5";
+                ImplicitType=Text2 }
+
+    { 117 ;2   ;Field     ;
+                CaptionML=[DEU=Terminal 6;
+                           ENU=Terminal 6];
+                SourceExpr="Terminal 6";
+                ImplicitType=Code10 }
+
+    { 119 ;2   ;Field     ;
+                CaptionML=[DEU=Zeitprofil 6;
+                           ENU=Time Profile 6];
+                SourceExpr="Time Profile 6";
+                ImplicitType=Text2 }
+
+    { 121 ;2   ;Field     ;
+                CaptionML=[DEU=Terminal 7;
+                           ENU=Terminal 7];
+                SourceExpr="Terminal 7";
+                ImplicitType=Code10 }
+
+    { 123 ;2   ;Field     ;
+                CaptionML=[DEU=Zeitprofil 7;
+                           ENU=Time Profile 7];
+                SourceExpr="Time Profile 7";
+                ImplicitType=Text2 }
+
+    { 125 ;2   ;Field     ;
+                CaptionML=[DEU=Terminal 8;
+                           ENU=Terminal 8];
+                SourceExpr="Terminal 8";
+                ImplicitType=Code10 }
+
+    { 127 ;2   ;Field     ;
+                CaptionML=[DEU=Zeitprofil 8;
+                           ENU=Time Profile 8];
+                SourceExpr="Time Profile 8";
+                ImplicitType=Text2 }
+
+    { 129 ;2   ;Field     ;
+                CaptionML=[DEU=Terminal 9;
+                           ENU=Terminal 9];
+                SourceExpr="Terminal 9";
+                ImplicitType=Code10 }
+
+    { 131 ;2   ;Field     ;
+                CaptionML=[DEU=Zeitprofil 9;
+                           ENU=Time Profile 9];
+                SourceExpr="Time Profile 9";
+                ImplicitType=Text2 }
+
+    { 133 ;2   ;Field     ;
+                CaptionML=[DEU=Terminal 10;
+                           ENU=Terminal 10];
+                SourceExpr="Terminal 10";
+                ImplicitType=Code10 }
+
+    { 135 ;2   ;Field     ;
+                CaptionML=[DEU=Zeitprofil 10;
+                           ENU=Time Profile 10];
+                SourceExpr="Time Profile 10";
+                ImplicitType=Text2 }
+
+  }
+  CODE
+  {
+    VAR
+      GfRoundGroup@1113500021 : Page 5056348;
+      GfDiagAnal@1113500000 : Page 5056251;
+      GfCopyTo@1113500001 : Page 5056503;
+      GuStdServices@1113500002 : Codeunit 5056250;
+      GrUserLine@1113500018 : Record 5056251;
+      GrCASE@1113500003 : Record 5056293;
+      GrTimeObjLine@1113500004 : Record 5056301;
+      GrTimeObj@1000000001 : Record 5056300;
+      GrAlternativeLine@1113500005 : Record 5056303;
+      GrAlternative@1000000000 : Record 5056302;
+      GrDayObj1@1113500006 : Record 5056304;
+      GrTargetObj@1113500007 : Record 5056305;
+      GrBreakObj@1113500008 : Record 5056306;
+      GrRoundGroup@1113500022 : Record 5056309;
+      GrVarRec@1113500009 : Record 5056327;
+      GcUserID@1113500010 : Code[50];
+      GiRecCount@1113500011 : Integer;
+      TgText001@1113500012 : TextConst 'DEU=Keine DatensÑtze innerhalb der Funktion <Diagnose> gefunden;ENU=No records found in function <Diagnostics>';
+      TgText002@1113500013 : TextConst 'DEU=Kopieren nicht erfolgreich - Ziel-Nummer bereits vorhanden;ENU=Copying not successful - number already exists.';
+      TgText003@1113500014 : TextConst 'DEU=Tagesobjekt %1: Das %2 Pausenobjekt liegt nicht innerhalb des zugewiesenen %3 Sollobjekts;ENU=Dayobject %1: The %2 Breakobject is not in the range of the Targetobject';
+      TgText004@1113500015 : TextConst 'DEU=Tagesobjekt %1: Die zugewiesenen Pausenobjekte stimmen zeitlich nicht mit den zugewiesenen Sollzeiten Åberein;ENU=Dayobject %1: The Breakobjects are not in the same time of the Targetobjects';
+      TgText005@1113500016 : TextConst 'DEU=PrÅfung OK;ENU=Check OK';
+      TgText006@1113500017 : TextConst 'DEU=Tagesobjekt %1: Unpaarige Kommen/Gehen-Definition;ENU=Day Object %1: Unpaired coming/leaving definition.';
+      TgText007@1113500019 : TextConst 'DEU=Tagesobjekt %1: Es existiert kein Sollobjekt mit identischer Nummer;ENU=Day Object %1: There exists no target object having the same no.';
+      TgText008@1113500020 : TextConst 'DEU=Tagesobjekt %1: Es ist kein Sollobjekt zugewiesen;ENU=Day Object %1: No target object assigned.';
+
+    PROCEDURE AlternativeObjCreate@1();
+    BEGIN
+      IF GrAlternativeLine.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecCount := GiRecCount + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecCount);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecCount);
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Code 5" := "No.";
+          GrVarRec."Longtext 7" := Description;
+          IF GrAlternative.GET(GrAlternativeLine."Alternative No.") THEN BEGIN
+            GrVarRec."Longtext 2" := GrAlternative.TABLECAPTION;
+            GrVarRec."Longtext 8" := GrAlternative.Description;
+            GrVarRec."Code 6" := GrAlternative."No.";
+          END;
+          GrVarRec.MODIFY;
+        UNTIL (GrAlternativeLine.NEXT = 0) OR (GiRecCount = 200000);
+      END;
+    END;
+
+    PROCEDURE TimeObjCreate@2();
+    BEGIN
+      IF GrTimeObjLine.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecCount := GiRecCount + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecCount);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecCount);
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Code 5" := "No.";
+          GrVarRec."Longtext 7" := Description;
+          IF GrTimeObj.GET(GrTimeObjLine."Time Object No.") THEN BEGIN
+            GrVarRec."Longtext 2" := GrTimeObj.TABLECAPTION;
+            GrVarRec."Longtext 8" := GrTimeObj.Description;
+            GrVarRec."Code 6" := GrTimeObj."No.";
+          END;
+          GrVarRec.MODIFY;
+        UNTIL (GrTimeObjLine.NEXT = 0) OR (GiRecCount = 200000);
+      END;
+    END;
+
+    PROCEDURE CASECreate@3();
+    BEGIN
+      IF GrCASE.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRec.RESET;
+          GrVarRec.INIT;
+          GiRecCount := GiRecCount + 1;
+          GrVarRec."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecCount);
+          GrVarRec.INSERT;
+          GrVarRec."Code 3" := GcUserID;
+          GrVarRec."Code 4" := FORMAT(GiRecCount);
+          GrVarRec."Longtext 1" := TABLECAPTION;
+          GrVarRec."Code 5" := "No.";
+          GrVarRec."Longtext 7" := Description;
+          GrVarRec."Longtext 2" := GrCASE.TABLECAPTION;
+          GrVarRec."Code 6" := GrCASE."No.";
+          GrVarRec."Longtext 8" := GrCASE.Description;
+          GrVarRec.MODIFY;
+        UNTIL (GrCASE.NEXT = 0) OR (GiRecCount = 200000);
+      END;
+    END;
+
+    PROCEDURE CheckObjActual@4(PbMessage@1113500004 : Boolean);
+    VAR
+      LiTarGross@1113500000 : Integer;
+      LiTarNet@1113500001 : Integer;
+      LiBreak@1113500002 : Integer;
+      LbFlag@1113500003 : Boolean;
+    BEGIN
+      LiTarGross := 0;
+      LiTarNet := 0;
+      LiBreak := 0;
+      LbFlag := TRUE;
+      IF ("Target Object No. 1" = '') AND ("Target Object No. 2" = '') THEN BEGIN
+        MESSAGE(TgText008,"No.");
+        LbFlag := FALSE;
+      END;
+      IF NOT GrTargetObj.GET("No.") THEN BEGIN
+        MESSAGE(TgText007,"No.");
+        LbFlag := FALSE;
+      END;
+      IF ("Target Object No. 1" <> '') AND (GrTargetObj.GET("Target Object No. 1") = TRUE) THEN BEGIN
+        IF ((GrTargetObj."Target Begin Clocking" <> 0T) AND (GrTargetObj."Target End Clocking" = 0T)) OR
+           ((GrTargetObj."Target Begin Clocking" = 0T) AND (GrTargetObj."Target End Clocking" <> 0T)) THEN BEGIN
+          MESSAGE(TgText006,"No.");
+          LbFlag := FALSE;
+        END;
+        IF (GrTargetObj."Target Begin Clocking" <> 0T) AND (GrTargetObj."Target End Clocking" <> 0T) THEN BEGIN
+          LiTarGross := GuStdServices.TvTimeDiff(GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",
+            GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference");
+          LiTarNet := GrTargetObj."Target Time Min.";
+          IF ("Break Object No. 1" <> '') AND (GrBreakObj.GET("Break Object No. 1") = TRUE) THEN BEGIN
+            IF (GrBreakObj."Break Begin Clocking" <> 0T) AND (GrBreakObj."Break End Clocking" <> 0T) THEN BEGIN
+              LiBreak := LiBreak + GuStdServices.TvTimeDiff(GrBreakObj."Break Begin Clocking",
+                GrBreakObj."Break Begin Reference",GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference");
+              IF NOT GuStdServices.TvTimeInner(GrBreakObj."Break Begin Clocking",GrBreakObj."Break Begin Reference",
+                 GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",
+                 GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference") THEN BEGIN
+                MESSAGE(TgText003,"No.",'1.','1.');
+                LbFlag := FALSE;
+              END;
+              IF NOT GuStdServices.TvTimeInner(GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference",
+                 GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",
+                 GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference") THEN BEGIN
+                MESSAGE(TgText003,"No.",'1.','1.');
+                LbFlag := FALSE;
+              END;
+            END ELSE BEGIN
+              LiBreak := LiBreak + GrBreakObj."Break Minutes";
+            END;
+          END;
+          IF ("Break Object No. 2" <> '') AND (GrBreakObj.GET("Break Object No. 2") = TRUE) THEN BEGIN
+            IF (GrBreakObj."Break Begin Clocking" <> 0T) AND (GrBreakObj."Break End Clocking" <> 0T) THEN BEGIN
+              LiBreak := LiBreak + GuStdServices.TvTimeDiff(GrBreakObj."Break Begin Clocking",
+                GrBreakObj."Break Begin Reference",GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference");
+              IF NOT GuStdServices.TvTimeInner(GrBreakObj."Break Begin Clocking",GrBreakObj."Break Begin Reference",
+                 GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",
+                 GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference") THEN BEGIN
+                MESSAGE(TgText003,"No.",'2.','1.');
+                LbFlag := FALSE;
+              END;
+              IF NOT GuStdServices.TvTimeInner(GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference",
+                 GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",
+                 GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference") THEN BEGIN
+                MESSAGE(TgText003,"No.",'2.','1.');
+                LbFlag := FALSE;
+              END;
+            END ELSE BEGIN
+              LiBreak := LiBreak + GrBreakObj."Break Minutes";
+            END;
+          END;
+          IF ("Break Object No. 3" <> '') AND (GrBreakObj.GET("Break Object No. 3") = TRUE) THEN BEGIN
+            IF (GrBreakObj."Break Begin Clocking" <> 0T) AND (GrBreakObj."Break End Clocking" <> 0T) THEN BEGIN
+              LiBreak := LiBreak + GuStdServices.TvTimeDiff(GrBreakObj."Break Begin Clocking",
+                GrBreakObj."Break Begin Reference",GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference");
+              IF NOT GuStdServices.TvTimeInner(GrBreakObj."Break Begin Clocking",GrBreakObj."Break Begin Reference",
+                 GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",
+                 GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference") THEN BEGIN
+                MESSAGE(TgText003,"No.",'3.','1.');
+                LbFlag := FALSE;
+              END;
+              IF NOT GuStdServices.TvTimeInner(GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference",
+                 GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",
+                 GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference") THEN BEGIN
+                MESSAGE(TgText003,"No.",'3.','1.');
+                LbFlag := FALSE;
+              END;
+            END ELSE BEGIN
+              LiBreak := LiBreak + GrBreakObj."Break Minutes";
+            END;
+          END;
+          IF ("Break Object No. 4" <> '') AND (GrBreakObj.GET("Break Object No. 4") = TRUE) THEN BEGIN
+            IF (GrBreakObj."Break Begin Clocking" <> 0T) AND (GrBreakObj."Break End Clocking" <> 0T) THEN BEGIN
+              LiBreak := LiBreak + GuStdServices.TvTimeDiff(GrBreakObj."Break Begin Clocking",
+                GrBreakObj."Break Begin Reference",GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference");
+              IF NOT GuStdServices.TvTimeInner(GrBreakObj."Break Begin Clocking",GrBreakObj."Break Begin Reference",
+                 GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",
+                 GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference") THEN BEGIN
+                MESSAGE(TgText003,"No.",'4.','1.');
+                LbFlag := FALSE;
+              END;
+              IF NOT GuStdServices.TvTimeInner(GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference",
+                 GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",
+                 GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference") THEN BEGIN
+                MESSAGE(TgText003,"No.",'4.','1.');
+                LbFlag := FALSE;
+              END;
+            END ELSE BEGIN
+              LiBreak := LiBreak + GrBreakObj."Break Minutes";
+            END;
+          END;
+        END;
+      END;
+      IF ("Target Object No. 2" <> '') AND (GrTargetObj.GET("Target Object No. 2") = TRUE) THEN BEGIN
+        IF ((GrTargetObj."Target Begin Clocking" <> 0T) AND (GrTargetObj."Target End Clocking" = 0T)) OR
+           ((GrTargetObj."Target Begin Clocking" = 0T) AND (GrTargetObj."Target End Clocking" <> 0T)) THEN BEGIN
+          MESSAGE(TgText006,"No.");
+          LbFlag := FALSE;
+        END;
+        IF (GrTargetObj."Target Begin Clocking" <> 0T) AND (GrTargetObj."Target End Clocking" <> 0T) THEN BEGIN
+          LiTarGross := LiTarGross + GuStdServices.TvTimeDiff(GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",
+            GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference");
+          LiTarNet := LiTarNet + GrTargetObj."Target Time Min.";
+          IF ("Break Object No. 1" <> '') AND (GrBreakObj.GET("Break Object No. 1") = TRUE) THEN BEGIN
+            IF (GrBreakObj."Break Begin Clocking" <> 0T) AND (GrBreakObj."Break End Clocking" <> 0T) THEN BEGIN
+              IF NOT GuStdServices.TvTimeInner(GrBreakObj."Break Begin Clocking",GrBreakObj."Break Begin Reference",
+                 GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",
+                 GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference") THEN BEGIN
+                MESSAGE(TgText003,"No.",'1.','2.');
+                LbFlag := FALSE;
+              END;
+              IF NOT GuStdServices.TvTimeInner(GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference",
+                 GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",
+                 GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference") THEN BEGIN
+                MESSAGE(TgText003,"No.",'1.','2.');
+                LbFlag := FALSE;
+              END;
+            END;
+          END;
+          IF ("Break Object No. 2" <> '') AND (GrBreakObj.GET("Break Object No. 2") = TRUE) THEN BEGIN
+            IF (GrBreakObj."Break Begin Clocking" <> 0T) AND (GrBreakObj."Break End Clocking" <> 0T) THEN BEGIN
+              IF NOT GuStdServices.TvTimeInner(GrBreakObj."Break Begin Clocking",GrBreakObj."Break Begin Reference",
+                 GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",
+                 GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference") THEN BEGIN
+                MESSAGE(TgText003,"No.",'2.','2.');
+                LbFlag := FALSE;
+              END;
+              IF NOT GuStdServices.TvTimeInner(GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference",
+                 GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",
+                 GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference") THEN BEGIN
+                MESSAGE(TgText003,"No.",'2.','2.');
+                LbFlag := FALSE;
+              END;
+            END;
+          END;
+          IF ("Break Object No. 3" <> '') AND (GrBreakObj.GET("Break Object No. 3") = TRUE) THEN BEGIN
+            IF (GrBreakObj."Break Begin Clocking" <> 0T) AND (GrBreakObj."Break End Clocking" <> 0T) THEN BEGIN
+              IF NOT GuStdServices.TvTimeInner(GrBreakObj."Break Begin Clocking",GrBreakObj."Break Begin Reference",
+                 GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",
+                 GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference") THEN BEGIN
+                MESSAGE(TgText003,"No.",'3.','2.');
+                LbFlag := FALSE;
+              END;
+              IF NOT GuStdServices.TvTimeInner(GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference",
+                 GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",
+                 GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference") THEN BEGIN
+                MESSAGE(TgText003,"No.",'3.','2.');
+                LbFlag := FALSE;
+              END;
+            END;
+          END;
+          IF ("Break Object No. 4" <> '') AND (GrBreakObj.GET("Break Object No. 4") = TRUE) THEN BEGIN
+            IF (GrBreakObj."Break Begin Clocking" <> 0T) AND (GrBreakObj."Break End Clocking" <> 0T) THEN BEGIN
+              IF NOT GuStdServices.TvTimeInner(GrBreakObj."Break Begin Clocking",GrBreakObj."Break Begin Reference",
+                 GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",
+                 GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference") THEN BEGIN
+                MESSAGE(TgText003,"No.",'4.','2.');
+                LbFlag := FALSE;
+              END;
+              IF NOT GuStdServices.TvTimeInner(GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference",
+                 GrTargetObj."Target Begin Clocking",GrTargetObj."Target Begin Reference",
+                 GrTargetObj."Target End Clocking",GrTargetObj."Target End Reference") THEN BEGIN
+                MESSAGE(TgText003,"No.",'4.','2.');
+                LbFlag := FALSE;
+              END;
+            END;
+          END;
+        END;
+      END;
+      IF LiTarGross <> (LiTarNet + LiBreak) THEN BEGIN
+        MESSAGE(TgText004,"No.");
+        LbFlag := FALSE;
+      END;
+      IF LbFlag THEN BEGIN
+        IF PbMessage THEN BEGIN
+          MESSAGE(TgText005);
+        END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

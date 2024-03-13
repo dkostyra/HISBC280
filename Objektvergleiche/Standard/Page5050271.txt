@@ -1,0 +1,132 @@
+OBJECT Page 5050271 CRK Create Setup Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.07.19;
+    Time=12:00:00;
+    Version List=CRK13.13.00.15;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Reisekosten Einrichtungsdaten erstellen;
+               ENU=TravelExpense Create Setup Data];
+    ApplicationArea=#all;
+    SaveValues=Yes;
+    PageType=StandardDialog;
+    UsageCategory=Administration;
+    OnOpenPage=BEGIN
+                 UpdatePage;
+               END;
+
+    OnQueryClosePage=BEGIN
+                       IF CloseAction IN [ACTION::OK,ACTION::LookupOK] THEN BEGIN
+                         SetupMgt.SetOptions(FALSE,Choose,SourceCodeSetupOpt,AcessrightsOpt,StandardtextsOpt,ChartOfAccountCronus);
+                         SetupMgt.RUN;
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1113400002;  ;ActionContainer;
+                      Name=<Action1900000003>;
+                      ActionContainerType=ActionItems }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 52  ;1   ;Group      }
+
+    { 54  ;2   ;Field     ;
+                CaptionML=[DEU=Einrichtungsdaten erstellen;
+                           ENU=Create Setup Data];
+                ToolTipML=[DEU=Create Setup Data;
+                           ENU=Create Setup Data];
+                OptionCaptionML=[DEU=Demodaten,Benutzerdefiniert;
+                                 ENU=Demo Data,User Defined];
+                ApplicationArea=#All;
+                SourceExpr=Choose;
+                OnValidate=BEGIN
+                             UpdatePage;
+                           END;
+                            }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=RK-Einrichtung;
+                           ENU=TE-Setup];
+                ToolTipML=[DEU=TE-Setup;
+                           ENU=TE-Setup];
+                OptionCaptionML=[DEU=,Wenn Tabelle leer,HinzufÅgen,éndern und HinzufÅgen;
+                                 ENU=,If Table Is Empty,Add Records,Modify And Add Records];
+                ApplicationArea=#All;
+                SourceExpr=SourceCodeSetupOpt;
+                Enabled=SelectionEnabled }
+
+    { 11  ;2   ;Field     ;
+                CaptionML=[DEU=Standardtexte;
+                           ENU=Standard Texts];
+                ToolTipML=[DEU=Standard Texts;
+                           ENU=Standard Texts];
+                OptionCaptionML=[DEU=,Wenn Tabelle leer,HinzufÅgen,éndern und HinzufÅgen;
+                                 ENU=,If Table Is Empty,Add Records,Modify And Add Records];
+                ApplicationArea=#All;
+                SourceExpr=StandardtextsOpt;
+                Enabled=SelectionEnabled }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Zugriffsrechte;
+                           ENU=Access Rights];
+                ToolTipML=[DEU=Access Rights;
+                           ENU=Access Rights];
+                OptionCaptionML=[DEU=,Wenn Tabelle leer,HinzufÅgen,éndern und HinzufÅgen;
+                                 ENU=,If Table Is Empty,Add Records,Modify And Add Records];
+                ApplicationArea=#All;
+                SourceExpr=AcessrightsOpt;
+                Enabled=SelectionEnabled }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Fibukontenplan Cronus;
+                           ENU=G/L Account Cronus];
+                ToolTipML=[DEU=G/L Account Cronus;
+                           ENU=G/L Account Cronus];
+                ApplicationArea=#All;
+                SourceExpr=ChartOfAccountCronus;
+                Enabled=NOT SelectionEnabled }
+
+  }
+  CODE
+  {
+    VAR
+      Choose@1113400036 : 'Demodaten,Benutzerdefiniert';
+      SourceCodeSetupOpt@1113400035 : ',Wenn Tabelle leer,HinzufÅgen,éndern und HinzufÅgen';
+      AcessrightsOpt@1113400034 : ',Wenn Tabelle leer,HinzufÅgen,éndern und HinzufÅgen';
+      StandardtextsOpt@1113400033 : ',Wenn Tabelle leer,HinzufÅgen,éndern und HinzufÅgen';
+      ChartOfAccountCronus@1113400032 : Boolean;
+      SetupMgt@1113400027 : Codeunit 5050266;
+      SelectionEnabled@1113400010 : Boolean;
+
+    PROCEDURE UpdatePage@5();
+    BEGIN
+      IF Choose = Choose::Demodaten THEN BEGIN
+        SelectionEnabled := FALSE;
+        SourceCodeSetupOpt := SourceCodeSetupOpt::"éndern und HinzufÅgen";
+        StandardtextsOpt := StandardtextsOpt::"éndern und HinzufÅgen";
+        AcessrightsOpt := AcessrightsOpt::"éndern und HinzufÅgen";
+        ChartOfAccountCronus := TRUE;
+      END ELSE BEGIN
+        SelectionEnabled := TRUE;
+        SourceCodeSetupOpt := SourceCodeSetupOpt::HinzufÅgen;
+        StandardtextsOpt := StandardtextsOpt::HinzufÅgen;
+        AcessrightsOpt := AcessrightsOpt::HinzufÅgen;
+        ChartOfAccountCronus := FALSE;
+      END;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

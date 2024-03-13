@@ -1,0 +1,162 @@
+OBJECT Page 50120 K-NAV PSP Import Sheet
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.01.24;
+    Time=15:29:23;
+    Version List=KVS14.39;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=K-NAV PSP Import;
+               ENU=K-NAV PSP Import Sheet];
+    InsertAllowed=No;
+    SourceTable=Table50046;
+    SourceTableView=SORTING(IntSortH1,IntSortH2);
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 60027   ;    ;ActionContainer;
+                      Name=Action;
+                      ActionContainerType=NewDocumentItems }
+      { 60028   ;1   ;Action    ;
+                      Name=Change Job Number;
+                      CaptionML=[DEU=Projektnummer „ndern...;
+                                 ENU=Change Job Number...];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SelectLineToApply;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 JobList@60000 : Page 89;
+                                 Job@60001 : Record 167;
+                               BEGIN
+                                 IF JobList.RUNMODAL = ACTION::OK THEN BEGIN
+                                   JobList.GETRECORD(Job);
+                                   MODIFYALL(Projektnummer,Job."No.");
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 60000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 60001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 60002;2  ;Field     ;
+                SourceExpr=Index;
+                ImplicitType=Integer }
+
+    { 60003;2  ;Field     ;
+                SourceExpr=Organisationseinheit;
+                ImplicitType=Code10 }
+
+    { 60004;2  ;Field     ;
+                SourceExpr=Projektnummer;
+                ImplicitType=Code20 }
+
+    { 60005;2  ;Field     ;
+                SourceExpr=Nachtragsnummer;
+                ImplicitType=Integer }
+
+    { 60006;2  ;Field     ;
+                SourceExpr=Kostenstelle;
+                ImplicitType=Code20 }
+
+    { 60007;2  ;Field     ;
+                SourceExpr=Startdatum;
+                ImplicitType=Date }
+
+    { 60008;2  ;Field     ;
+                SourceExpr=Enddatum;
+                ImplicitType=Date }
+
+    { 60009;2  ;Field     ;
+                SourceExpr="GK-Zuschlag Stunden";
+                ImplicitType=Decimal }
+
+    { 60010;2  ;Field     ;
+                SourceExpr="GK-Zuschlag Material";
+                ImplicitType=Decimal }
+
+    { 60011;2  ;Field     ;
+                SourceExpr="LV-Nr.";
+                ImplicitType=Code10 }
+
+    { 60012;2  ;Field     ;
+                SourceExpr=Arbeitspaketcode;
+                ImplicitType=Code20 }
+
+    { 60013;2  ;Field     ;
+                SourceExpr=Budgetzeile;
+                ImplicitType=Code20 }
+
+    { 60014;2  ;Field     ;
+                SourceExpr="Std_Nr.";
+                ImplicitType=Integer }
+
+    { 60015;2  ;Field     ;
+                SourceExpr=Beschreibung;
+                ImplicitType=Text100 }
+
+    { 60016;2  ;Field     ;
+                SourceExpr=Menge;
+                ImplicitType=Decimal }
+
+    { 60017;2  ;Field     ;
+                SourceExpr=Einstandspreis;
+                ImplicitType=Decimal }
+
+    { 60018;2  ;Field     ;
+                SourceExpr=Einstandsbetrag;
+                ImplicitType=Decimal }
+
+    { 60019;2  ;Field     ;
+                SourceExpr=Verkaufspreis;
+                ImplicitType=Decimal }
+
+    { 60020;2  ;Field     ;
+                SourceExpr=Zuschlagsfaktor;
+                ImplicitType=Decimal }
+
+    { 60021;2  ;Field     ;
+                SourceExpr="Verkaufsbetrag calc";
+                ImplicitType=Decimal }
+
+    { 60022;2  ;Field     ;
+                SourceExpr="Verkaufsbetrag adjust";
+                ImplicitType=Decimal }
+
+    { 60023;2  ;Field     ;
+                SourceExpr=Budgetart;
+                ImplicitType=Option }
+
+    { 60024;2  ;Field     ;
+                SourceExpr="Hierarchy1 Description";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 60025;2  ;Field     ;
+                SourceExpr="Hierarchy2 Description";
+                Visible=FALSE;
+                ImplicitType=Text50 }
+
+    { 60026;2  ;Field     ;
+                SourceExpr="Parent Sorting";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

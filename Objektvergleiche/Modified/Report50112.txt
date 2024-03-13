@@ -1,0 +1,192 @@
+OBJECT Report 50112 Add Contacts to Mailing Group
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.12.23;
+    Time=15:15:23;
+    Version List=KVS14.39;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   bCheckPurchCont := TRUE;
+                   bCheckSalesCont := TRUE;
+                   bCheckJobCont := TRUE;
+                 END;
+
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Job                 ;
+               DataItemTable=Table167;
+               OnPreDataItem=BEGIN
+                               IF MailingListCode = '' THEN
+                                 CurrReport.BREAK;
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  Cont@50000 : Record 5050;
+                                  ContPerson@50001 : Record 5050;
+                                BEGIN
+
+                                  IF bCheckSalesCont THEN BEGIN
+                                    IF Cont.GET(Job."Sell-to Contact No.") THEN BEGIN
+                                      IF Cont.Type = Cont.Type::Person THEN BEGIN
+                                        IF NOT IsInList(MailingListCode,Cont."No.") THEN
+                                          InsertContact(MailingListCode,Cont."No.");
+                                      END ELSE BEGIN
+                                        ContPerson.SETRANGE("Company No.",Cont."No.");
+                                        ContPerson.SETRANGE(Type,ContPerson.Type::Person);
+                                        IF ContPerson.FINDSET THEN BEGIN
+                                          REPEAT
+                                            IF NOT IsInList(MailingListCode,ContPerson."No.") THEN
+                                              InsertContact(MailingListCode,ContPerson."No.");
+                                          UNTIL ContPerson.NEXT = 0;
+                                        END;
+                                      END;
+                                    END;
+                                  END;
+                                  IF bCheckPurchCont THEN BEGIN
+                                    tDateFilter := Job.GETFILTER("Starting Date");
+                                    PurchInv.SETRANGE("Job No.",Job."No.");
+                                    PurchInv.SETFILTER("Buy-from Contact No.",'<>%1','');
+                                    IF tDateFilter <>'' THEN
+                                      PurchInv.SETFILTER("Posting Date",tDateFilter);
+                                    IF PurchInv.FINDSET THEN REPEAT
+                                      IF Cont.GET(PurchInv."Buy-from Contact No.") THEN BEGIN
+                                        IF Cont.Type = Cont.Type::Person THEN BEGIN
+                                          IF NOT IsInList(MailingListCode,Cont."No.") THEN
+                                            InsertContact(MailingListCode,Cont."No.");
+                                        END ELSE BEGIN
+                                          ContPerson.SETRANGE("Company No.",Cont."No.");
+                                          ContPerson.SETRANGE(Type,ContPerson.Type::Person);
+                                          IF ContPerson.FINDSET THEN BEGIN
+                                            REPEAT
+                                              IF NOT IsInList(MailingListCode,ContPerson."No.") THEN
+                                                InsertContact(MailingListCode,ContPerson."No.");
+                                            UNTIL ContPerson.NEXT = 0;
+                                          END;
+                                        END;
+                                      END;
+                                    UNTIL PurchInv.NEXT = 0;
+                                  END;
+
+                                  IF bCheckJobCont THEN BEGIN
+                                    JobCont.SETRANGE("Job No.",Job."No.");
+                                    IF JobCont.FINDSET THEN BEGIN
+                                      REPEAT
+                                        IF Cont.GET(JobCont."Contact No.") THEN BEGIN
+                                          IF Cont.Type = Cont.Type::Person THEN
+                                            IF NOT IsInList(MailingListCode,Cont."No.") THEN
+                                              InsertContact(MailingListCode,Cont."No.");
+                                        END;
+                                      UNTIL JobCont.NEXT = 0;
+                                    END;
+                                  END;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                TempMailingList.SETRANGE("Contact No.");
+                                PAGE.RUNMODAL(50118,TempMailingList);
+                              END;
+
+               ReqFilterFields=No.,Starting Date,Salesperson Code,Sell-to Contact No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 50000;   ;Container ;
+                  Name=Bereich;
+                  ContainerType=ContentArea }
+
+      { 50001;1  ;Field     ;
+                  Name=Purchase;
+                  CaptionML=[DEU=Einkauf;
+                             ENU=Purchase];
+                  SourceExpr=bCheckPurchCont }
+
+      { 50002;1  ;Field     ;
+                  Name=Sales;
+                  CaptionML=[DEU=Verkauf;
+                             ENU=Sales];
+                  SourceExpr=bCheckSalesCont }
+
+      { 50003;1  ;Field     ;
+                  Name=Job Contacts;
+                  CaptionML=[DEU=Projektkontakte;
+                             ENU=Job Contacts];
+                  SourceExpr=bCheckJobCont }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      MailingListCode@50000 : Code[20];
+      TempMailingList@50001 : TEMPORARY Record 5056;
+      MailingList@50002 : Record 5056;
+      Cont@50003 : Record 5050;
+      PurchInv@50004 : Record 122;
+      JobCont@50009 : Record 5026284;
+      tDateFilter@50005 : Text[30];
+      bCheckPurchCont@50006 : Boolean;
+      bCheckSalesCont@50007 : Boolean;
+      bCheckJobCont@50008 : Boolean;
+
+    PROCEDURE SetMailingList@50001(pCode@50000 : Code[20]);
+    BEGIN
+      MailingListCode := pCode;
+    END;
+
+    LOCAL PROCEDURE IsInList@50000(ListCode@50000 : Code[20];ContNo@50001 : Code[20]) : Boolean;
+    VAR
+      lCont@50002 : Record 5050;
+    BEGIN
+      lCont.GET(ContNo);
+      IF lCont."E-Mail Allowed" = lCont."E-Mail Allowed"::No THEN
+        EXIT(TRUE);
+      IF lCont.Blocked THEN
+        EXIT(TRUE);
+      IF lCont."Exclude from Segment" THEN
+        EXIT(TRUE);
+
+      TempMailingList.RESET;
+      TempMailingList.SETRANGE("Mailing Group Code",ListCode);
+      TempMailingList.SETRANGE("Contact No.",ContNo);
+      IF TempMailingList.FINDFIRST THEN
+        EXIT(TRUE);
+
+      MailingList.RESET;
+      MailingList.SETRANGE("Mailing Group Code",ListCode);
+      MailingList.SETRANGE("Contact No.",ContNo);
+      IF MailingList.FINDFIRST THEN
+        EXIT(TRUE);
+
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE InsertContact@50002(ListCode@50000 : Code[20];ContNo@50001 : Code[20]);
+    BEGIN
+      TempMailingList.INIT;
+      TempMailingList."Mailing Group Code" := ListCode;
+      TempMailingList.VALIDATE("Contact No.",ContNo);
+      TempMailingList.INSERT;
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

@@ -1,0 +1,141 @@
+OBJECT Codeunit 50100 Ext. Item
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.05.23;
+    Time=09:47:32;
+    Version List=KVS14.34;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,27,OnAfterInsertEvent)]
+    LOCAL PROCEDURE CreateItemBarcodeAfterInsertItem@60001(VAR Rec@50000 : Record 27;RunTrigger@50001 : Boolean);
+    VAR
+      rItemIdentifier@60000 : Record 7704;
+    BEGIN
+      IF NOT RunTrigger THEN BEGIN
+        EXIT;
+      END;
+
+      CreateItemBarcode(Rec);
+    END;
+
+    PROCEDURE CreateItemBarcode@50001(Item@50000 : Record 27);
+    VAR
+      InventorySetup@50001 : Record 313;
+      rItemIdentifier@60000 : Record 7704;
+    BEGIN
+      InventorySetup.GET;
+      IF NOT InventorySetup."Auto-create Item Barcode" THEN
+        EXIT;
+      rItemIdentifier.SETRANGE(Code,Item."No.");
+      rItemIdentifier.SETRANGE("Item No.",Item."No.");
+      IF NOT rItemIdentifier.FINDFIRST THEN BEGIN
+        rItemIdentifier.INIT;
+        rItemIdentifier.Code := Item."No.";
+        rItemIdentifier."Item No." := Item."No.";
+        rItemIdentifier.INSERT;
+      END;
+    END;
+
+    [EventSubscriber(Table,27,OnAfterValidateEvent,"Vendor Item No.")]
+    LOCAL PROCEDURE InsertItemVendorAfterValidateVendorItemNoInItem@50000(VAR Rec@50000 : Record 27;VAR xRec@50001 : Record 27;CurrFieldNo@50002 : Integer);
+    BEGIN
+      UpdateVendorItemNoInItemVendor(Rec,xRec);
+    END;
+
+    LOCAL PROCEDURE UpdateVendorItemNoInItemVendor@50002(Item@50001 : Record 27;xRecItem@50002 : Record 27);
+    VAR
+      ItemVendorLoc@50000 : Record 99;
+      ItemRef@50003 : Record 5717;
+    BEGIN
+      IF (Item."Vendor No." <> '') AND
+         (xRecItem."Vendor Item No." <> Item."Vendor Item No.")
+      THEN BEGIN
+        IF ItemVendorLoc.GET(Item."Vendor No.",Item."No.") THEN BEGIN
+          ItemVendorLoc."Vendor Item No." := Item."Vendor Item No.";
+          ItemVendorLoc.MODIFY(FALSE);
+        END;
+        ItemRef.SETRANGE("Item No.",Item."No.");
+        ItemRef.SETRANGE("Variant Code",'');
+        ItemRef.SETRANGE("Unit of Measure",Item."Purch. Unit of Measure");
+        ItemRef.SETRANGE("Cross-Reference Type",ItemRef."Cross-Reference Type"::Vendor);
+        ItemRef.SETRANGE("Cross-Reference Type No.",Item."Vendor No.");
+        IF ItemRef.FINDFIRST THEN
+          ItemRef.RENAME(Item."No.",'',Item."Purch. Unit of Measure",ItemRef."Cross-Reference Type"::Vendor,Item."Vendor No.",Item."Vendor Item No.")
+        ELSE BEGIN
+          ItemRef.INIT;
+          ItemRef."Item No." := Item."No.";
+          ItemRef."Variant Code" := '';
+          ItemRef."Unit of Measure" := Item."Base Unit of Measure";
+          ItemRef."Cross-Reference Type" := ItemRef."Cross-Reference Type"::Vendor;
+          ItemRef."Cross-Reference Type No." := Item."Vendor No.";
+          ItemRef."Cross-Reference No." := Item."Vendor Item No.";
+          ItemRef.Description := Item.Description;
+          ItemRef."Description 2" := Item."Description 2";
+          ItemRef.INSERT;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,27,OnAfterInsertEvent)]
+    PROCEDURE CreateNo2AfterInsertItem@50003(VAR Rec@50001 : Record 27;RunTrigger@50000 : Boolean);
+    BEGIN
+      // HIS.DAKO++
+      IF NOT RunTrigger THEN BEGIN
+        EXIT;
+      END;
+      // HIS.DAKO--
+
+      CreateNo2(Rec);
+    END;
+
+    [EventSubscriber(Table,27,OnAfterModifyEvent)]
+    PROCEDURE CreateNo2OnModifyItem@50005(VAR Rec@50000 : Record 27;VAR xRec@50001 : Record 27;RunTrigger@50002 : Boolean);
+    BEGIN
+      // HIS.DAKO++
+      IF NOT RunTrigger THEN BEGIN
+        EXIT;
+      END;
+      // HIS.DAKO--
+
+      CreateNo2(Rec);
+    END;
+
+    LOCAL PROCEDURE CreateNo2@50004(VAR Item@50000 : Record 27);
+    VAR
+      MyNo2@50001 : Code[20];
+    BEGIN
+      // HIS.DAKO++
+      IF Item."Item Category Code" <> '' THEN BEGIN
+        //MyNo2 := FORMAT(Item."Item Category Code"[2] + Item."Item Category Code"[1]);
+        MyNo2 := COPYSTR(Item."Item Category Code",2,1) + COPYSTR(Item."Item Category Code",1,1);
+          IF STRLEN(MyNo2) = 2 THEN BEGIN
+            Item."No. 2" := COPYSTR(MyNo2 + Item."No.",1,20);
+            Item.MODIFY;
+          END;
+      END;
+      // HIS.DAKO--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS088  2020-06-15  DAKO    100056093    New Function "CreateItemBarcode" - Call in OnInsert
+      005 HIS236  2021-04-13  DAKO    200048701    Vendor Item No. - OnValidate: Modify Item Vendor Entry
+    }
+    END.
+  }
+}
+

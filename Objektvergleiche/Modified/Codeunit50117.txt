@@ -1,0 +1,67 @@
+OBJECT Codeunit 50117 Ext. Job Document Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,5025921,OnAfterValidateEvent,Quantity)]
+    LOCAL PROCEDURE CalcTotalGrossWeightAfterValidateQuantity@50001(VAR Rec@50000 : Record 5025921;VAR xRec@50001 : Record 5025921;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CalcTotalGrossWeight(Rec);
+    END;
+
+    [EventSubscriber(Table,5025921,OnAfterValidateEvent,"Gross Weight")]
+    LOCAL PROCEDURE CalcTotalGrossWeightAfterValidateGrossWeight@50002(VAR Rec@50000 : Record 5025921;VAR xRec@50001 : Record 5025921;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CalcTotalGrossWeight(Rec);
+    END;
+
+    [EventSubscriber(Table,5025921,OnBeforeValidateEvent,"Direct Unit Cost (LCY)")]
+    LOCAL PROCEDURE CalcUnitCostsByDirectUnitCostBeforeValidateDirectUnitCostLCY@50000(VAR Rec@50000 : Record 5025921;VAR xRec@50001 : Record 5025921;CurrFieldNo@50002 : Integer);
+    VAR
+      JobDocumentHeaderLoc@50003 : Record 5025920;
+      ItemLoc@50004 : Record 27;
+      AdditionMgtLoc@50005 : Codeunit 50501;
+    BEGIN
+      Rec.TESTFIELD("Document No.");
+      JobDocumentHeaderLoc.GET(Rec."Document Type",Rec."Document No.");
+      IF (Rec.Type = Rec.Type::Item) AND
+         (Rec."No." <> '')
+      THEN BEGIN
+        ItemLoc.GET(Rec."No.");
+      END;
+      Rec.VALIDATE("Unit Cost (LCY)",
+        AdditionMgtLoc.CalculateUnitCostFromDirectCostWithAddition(
+          Rec."Direct Unit Cost (LCY)",ItemLoc."Indirect Cost %",JobDocumentHeaderLoc."Job No.",Rec."Gen. Prod. Posting Group",JobDocumentHeaderLoc."Posting Date"));
+    END;
+
+    LOCAL PROCEDURE CalcTotalGrossWeight@50003(VAR JobDocumentLineVar@50000 : Record 5025921);
+    BEGIN
+      JobDocumentLineVar."Total Gross Weight" := JobDocumentLineVar.Quantity * JobDocumentLineVar."Gross Weight";
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-12  stw     1049         Calculate TotalGrossWeight
+                              54           Calc. Unit Cost by Direct Unit Cost
+    }
+    END.
+  }
+}
+

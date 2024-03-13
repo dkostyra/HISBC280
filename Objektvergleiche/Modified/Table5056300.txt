@@ -1,0 +1,81 @@
+OBJECT Table 5056300 Time Object/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.05.19;
+    Time=00:01:46;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.,Description;
+    OnDelete=BEGIN
+               GrEmployee.RESET;
+               GrEmployee.SETRANGE(GrEmployee."Time Object No.","No.");
+               IF GrEmployee.FIND('-') THEN
+                 ERROR(TgError001,GrEmployee.TABLECAPTION,GrEmployee."No.");
+
+               GrTObjLine.RESET;
+               GrTObjLine.SETRANGE(GrTObjLine."Time Object No.","No.");
+               IF GrTObjLine.FIND('-') THEN BEGIN
+                 GrTObjLine.DELETEALL;
+               END;
+             END;
+
+    CaptionML=[DEU=Zeitobjekt;
+               ENU=Time Object];
+    Description=GrTimeObj;
+    LookupPageID=Page5056333;
+    DrillDownPageID=Page5056333;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code10        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Description 2       ;Text10        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+    { 4   ;   ;Main-Time Object    ;Code10        ;TableRelation="Time Object/T".No.;
+                                                   CaptionML=[DEU=Haupt-Zeitobjekt;
+                                                              ENU=Main-Time Object] }
+    { 5   ;   ;Output Export Presence;Boolean     ;CaptionML=[DEU=Ausgabe Export Anwesend;
+                                                              ENU=Output Export Presence] }
+    { 6   ;   ;Hide                ;Boolean       ;CaptionML=[DEU=Ausblenden;
+                                                              ENU=Hide] }
+    { 10  ;   ;Day Cycle           ;Integer       ;InitValue=7;
+                                                   CaptionML=[DEU=Tageszyklus;
+                                                              ENU=Day Cycle] }
+    { 11  ;   ;Target Time per Week;Decimal       ;CaptionML=[DEU=Sollzeit pro Woche;
+                                                              ENU=Target Time per Week];
+                                                   Editable=No }
+    { 12  ;   ;Key Reference No.   ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Key Reference));
+                                                   CaptionML=[DEU=Tastenbezugsnr.;
+                                                              ENU=Key Reference No.] }
+    { 20  ;   ;Remark              ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("TempVision Remark Line/T" WHERE (Table Name=CONST(Time Object/T),
+                                                                                                       No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Remark];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GrEmployee@1113500000 : Record 5056260;
+      GrTObjLine@1113500002 : Record 5056301;
+      TgError001@1113500001 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit dem ZugriffsschlÅssel %2 zugeordnet und daher nicht lîschbar ";ENU=This record is still allocated to table %1 with key %2 and thus cannot be deleted.';
+
+    BEGIN
+    END.
+  }
+}
+

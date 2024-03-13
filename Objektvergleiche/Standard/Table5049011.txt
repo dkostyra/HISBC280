@@ -1,0 +1,31 @@
+OBJECT Table 5049011 T5049011 (Was: ELO..)
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.10.18;
+    Time=01:00:00;
+    Version List=ZPE11.00.30;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Type                ;Integer       ;CaptionML=[DEU=Typ;
+                                                              ENU=Type] }
+  }
+  KEYS
+  {
+    {    ;Type                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

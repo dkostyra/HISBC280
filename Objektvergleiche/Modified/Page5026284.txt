@@ -1,0 +1,838 @@
+OBJECT Page 5026284 Create Purchase Doc. from PSP
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA14.00.20,KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Einkaufsbeleg aus PSP erstellen;
+               ENU=Create Purchase Doc. from PSP];
+    Description=KVS Added SourceTableView Filter WHERE(No.=FILTER(<>''));
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5026261;
+    SourceTableView=WHERE(No.=FILTER(<>''));
+    DataCaptionFields=Job No.,Job Budget Name,Version No.;
+    PageType=Worksheet;
+    OnInit=BEGIN
+             ReqWkshNameEditable := TRUE;
+             ReqWkshTemplateEditable := TRUE;
+
+             // HIS178.DAKO++
+             SelectDocType := SelectDocType::"2";
+             // HIS178.DAKO--
+           END;
+
+    OnOpenPage=BEGIN
+                 // Start psa16.mr
+                 MODIFYALL("Transfer to Purchase",FALSE);
+                 IF SelectDocType = 2 THEN BEGIN
+                   JobSetup.GET;
+                   StandardReqWkshTemplate := JobSetup."Standard Req. Wksh. Template";
+                   StandardReqWkshName := JobSetup."Standard Req. Wksh. Name";
+                   ReqWkshTemplateEditable := TRUE;
+                   ReqWkshNameEditable := TRUE;
+                 END ELSE BEGIN
+                   ReqWkshTemplateEditable := FALSE;
+                   ReqWkshNameEditable := FALSE;
+                   CLEAR(StandardReqWkshTemplate);
+                   CLEAR(StandardReqWkshName);
+                 END;
+
+                 // Stop psa16.mr
+                 JobSetup.GET;
+                 TypeFilter := JobSetup."TypeFilter to Create Purchase";
+                 TypeFilter2 := JobSetup."TypeFilter to Create Purchase" -1;
+                 IF TypeFilter > 0 THEN
+                   SETFILTER(Type,'%1',TypeFilter2);
+               END;
+
+    OnAfterGetRecord=VAR
+                       ItemLoc@5025850 : Record 27;
+                     BEGIN
+                       IF "Work Package Code" <> xRec."Work Package Code" THEN
+                         IF WP.GET("Work Package Code") THEN
+                           WPDescription := WP.Description;
+
+                       // Start psa20.mr
+                       OutstQtyInOtherJobBudgets := 0;
+                       IF (Type = Type::Item) AND ItemLoc.GET("No.") THEN BEGIN
+                         ItemLoc.SETFILTER("Variant Filter","Variant Code");
+                         ItemLoc.SETFILTER("Location Filter","Location Code");
+                         OutstQtyInOtherJobBudgets := ItemLoc.CalcJobBudgetOutstQty;
+                         CALCFIELDS("PSP Line Status");
+                         IF Active AND Requisition AND
+                            ("PSP Line Status" = "PSP Line Status"::Order)
+                         THEN BEGIN //nur diese Budgetzeilen werden im Artikel berÅcksichtigt
+                           OutStQty := CalcOutStandingQtyBase;
+                           OutstQtyInOtherJobBudgets := OutstQtyInOtherJobBudgets - OutStQty;
+                         END;
+                         IF OutstQtyInOtherJobBudgets < 0 THEN
+                           OutstQtyInOtherJobBudgets := 0;
+                       END;
+                       // Stop psa20.mr
+
+                       // START KVS001.stw
+                       PurchaseByVendor := "Purchase By Vendor";
+                       // STOP KVS001.stw
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5025911 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5025866 ;1   ;Action    ;
+                      CaptionML=[DEU=Budgetaufgaben Navigate;
+                                 ENU=To-do Navigate];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // START PSA024.stw
+                                 StartToDoNoSearch;
+                                 // STOP PSA024.stw
+                               END;
+                                }
+      { 5025891 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Budget&zeilen;
+                                 ENU=&Budget Lines];
+                      Image=Line }
+      { 5025892 ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Alle &setzen;
+                                 ENU=&Mark All];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=AllLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // Start psa16.mr
+                                 SetTransferInBudgetLine(Rec);
+                                 // Stop psa16.mr
+                               END;
+                                }
+      { 5025893 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F11;
+                      CaptionML=[DEU=Alle &lîschen;
+                                 ENU=&Unmark All];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=CancelAllLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 MODIFYALL("Transfer to Purchase",FALSE);
+                               END;
+                                }
+      { 5025850 ;2   ;Action    ;
+                      CaptionML=[DEU=V&ortext;
+                                 ENU=&Beginning Text];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=BeginningText;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowPSATextLines(0);
+                               END;
+                                }
+      { 5025851 ;2   ;Action    ;
+                      CaptionML=[DEU=N&achtext;
+                                 ENU=&Ending Text];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=EndingText;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowPSATextLines(1);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5025910;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025887;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5025890;2;Field     ;
+                CaptionML=[DEU=&Datumsfilter;
+                           ENU=&Date Filter];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Datefilter;
+                OnValidate=VAR
+                             TextManagement@5025850 : Codeunit 41;
+                           BEGIN
+                             // Start psa026.dm
+                             //ApplicationManagement.MakeDateFilter(Datefilter);
+                             TextManagement.MakeDateFilter(Datefilter);
+                             // Stop psa026.dm
+                             SETFILTER("Starting Date",Datefilter);
+                             Datefilter := GETFILTER("Starting Date");
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Text30 }
+
+    { 5025894;2;Field     ;
+                CaptionML=[DEU=Arbeits&paketfilter;
+                           ENU=Work &Package Filter];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=WPFilter;
+                TableRelation="Work Package";
+                OnValidate=BEGIN
+                             SETFILTER("Work Package Code",WPFilter);
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Text200 }
+
+    { 5025895;2;Field     ;
+                CaptionML=[DEU=&Artfilter;
+                           ENU=&Type Filter];
+                OptionCaptionML=[DEU=" ,Ressource,Artikel,Sachkonto";
+                                 ENU=" ,Resource,Item,Account"];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=TypeFilter;
+                OnValidate=BEGIN
+                             IF TypeFilter = 0 THEN
+                               SETRANGE(Type)
+                             ELSE BEGIN
+                               TypeFilter2 := TypeFilter -1;
+                               SETFILTER(Type,'%1',TypeFilter2);
+                             END;
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Option }
+
+    { 5025888;2;Field     ;
+                CaptionML=[DEU=&Belegart;
+                           ENU=&Document Type];
+                OptionCaptionML=[DEU=Anfrage,Bestellung,Bestellvorschlag;
+                                 ENU=Quote,Order,Requisition];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=SelectDocType;
+                OnValidate=BEGIN
+                             IF SelectDocType = 2 THEN BEGIN
+                               JobSetup.GET;
+                               StandardReqWkshTemplate := JobSetup."Standard Req. Wksh. Template";
+                               StandardReqWkshName := JobSetup."Standard Req. Wksh. Name";
+                               ReqWkshTemplateEditable := TRUE;
+                               ReqWkshNameEditable := TRUE;
+                             END ELSE BEGIN
+                               ReqWkshTemplateEditable := FALSE;
+                               ReqWkshNameEditable := FALSE;
+                               CLEAR(StandardReqWkshTemplate);
+                               CLEAR(StandardReqWkshName);
+                             END;
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Option }
+
+    { 5025883;2;Field     ;
+                Name=ReqWkshTemplate;
+                CaptionML=[DEU=Bestellvor. &Vorlage;
+                           ENU=Req. &Wksh. Template];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=StandardReqWkshTemplate;
+                Editable=ReqWkshTemplateEditable;
+                OnLookup=VAR
+                           ReqWkshTemplate@5025850 : Record 244;
+                         BEGIN
+                           IF PAGE.RUNMODAL(0,ReqWkshTemplate) = ACTION::LookupOK THEN
+                             StandardReqWkshTemplate := ReqWkshTemplate.Name;
+                         END;
+
+                ImplicitType=Code10 }
+
+    { 5025884;2;Field     ;
+                Name=ReqWkshName;
+                CaptionML=[DEU=Bestellvor. &Name;
+                           ENU=Req. Wksh. &Name];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=StandardReqWkshName;
+                TableRelation="Requisition Wksh. Name".Name;
+                Editable=ReqWkshNameEditable;
+                OnLookup=VAR
+                           ReqWkshName@5025850 : Record 245;
+                         BEGIN
+                           ReqWkshName.SETRANGE("Worksheet Template Name",StandardReqWkshTemplate);
+                           IF PAGE.RUNMODAL(0,ReqWkshName) = ACTION::LookupOK THEN
+                             StandardReqWkshName := ReqWkshName.Name;
+                         END;
+
+                ImplicitType=Code10 }
+
+    { 5025900;2;Field     ;
+                CaptionML=[DEU=An &Projektadresse liefern;
+                           ENU=&Ship-to Job Adress];
+                ApplicationArea=#KVSPSABasic;
+                Description=KVS/HIS: Visible FALSE;
+                SourceExpr=ShipToJobAdress;
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025867;1;Group     ;
+                GroupType=Repeater }
+
+    { 5025879;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Transfer to Purchase";
+                OnValidate=BEGIN
+                             CurrPage.SAVERECORD;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 5025906;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Transfer Budget Txt into Purch";
+                ImplicitType=Boolean }
+
+    { 5025878;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Work Package Code";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025896;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Phase Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025898;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Task Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025899;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Step Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025854;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="PSP Line Status";
+                ImplicitType=Option }
+
+    { 5025855;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="PSP-Line Work Status";
+                ImplicitType=Option }
+
+    { 5025853;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Requisition;
+                ImplicitType=Boolean }
+
+    { 5025852;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="To-Do No.";
+                OnAssistEdit=BEGIN
+                               // START PSA024.stw
+                               StartToDoNoSearch;
+                               // STOP PSA024.stw
+                             END;
+
+                ImplicitType=Code10 }
+
+    { 5025868;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Type;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 5025869;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50005;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Variant Code";
+                ImplicitType=Code10 }
+
+    { 50006;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Vendor Item No.";
+                ImplicitType=Text30 }
+
+    { 50024;2  ;Field     ;
+                Description=HIS;
+                SourceExpr="Customer Reference";
+                ImplicitType=Code30 }
+
+    { 5025870;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Starting Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 5025863;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Fixed Starting Date";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025864;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Ending Date";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 5025865;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Fixed Ending Date";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025882;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                Description=KVS Enabled, visible, Editable FALSE, hide value true;
+                SourceExpr="Purchase By Vendor";
+                Visible=FALSE;
+                Enabled=FALSE;
+                Editable=FALSE;
+                HideValue=TRUE;
+                ImplicitType=Code20 }
+
+    { 50008;2  ;Field     ;
+                CaptionML=[DEU=Einkauf bei Kreditor;
+                           ENU=Purchase By Vendor];
+                SourceExpr=PurchaseByVendor;
+                TableRelation=Vendor;
+                OnValidate=BEGIN
+                             // START KVS001.stw
+                             VALIDATE("Purchase By Vendor",PurchaseByVendor);
+                             // STOP KVS001.stw
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 50004;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Ship-to Vendor No.";
+                ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Ship-to Vendor Address";
+                ImplicitType=Code10 }
+
+    { 50002;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Ship-to Customer No.";
+                ImplicitType=Code20 }
+
+    { 50001;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Ship-to Customer Address";
+                ImplicitType=Code10 }
+
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Ship-to Job Address";
+                ImplicitType=Boolean }
+
+    { 5025871;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Description;
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 50007;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Description 2";
+                ImplicitType=Text50 }
+
+    { 5025909;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Location Code";
+                ImplicitType=Code10 }
+
+    { 5025881;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Order Qty.";
+                ImplicitType=Decimal }
+
+    { 5025880;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Unit of Measure Code";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025905;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Order Qty. (Base)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025872;2;Field     ;
+                CaptionML=[DEU=Budgetmenge (Basis);
+                           ENU=Budget Quantity (Base)];
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Quantity (Base)";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025908;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Reserved Quantity";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025885;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Qty. in Requ.-Lines (Base)";
+                ImplicitType=Decimal }
+
+    { 5025904;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Qty. in Purchase Quote (Base)";
+                ImplicitType=Decimal }
+
+    { 5025902;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Qty. in Purchase Order (Base)";
+                ImplicitType=Decimal }
+
+    { 5025903;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Qty. Delivered in Purchase (B)";
+                ImplicitType=Decimal }
+
+    { 5025862;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Job Inventory (Base)";
+                ImplicitType=Decimal }
+
+    { 5025901;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Usage Qty. (Base)";
+                ImplicitType=Decimal }
+
+    { 5025858;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr=Inventory;
+                ImplicitType=Decimal }
+
+    { 5025857;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Job Inventory";
+                ImplicitType=Decimal }
+
+    { 5025859;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Qty. on Purch. Order";
+                ImplicitType=Decimal }
+
+    { 5025860;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Qty. on Sales Order";
+                ImplicitType=Decimal }
+
+    { 5025861;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Qty. on Service Order";
+                ImplicitType=Decimal }
+
+    { 5025856;2;Field     ;
+                CaptionML=[DEU=Restm. anderer Budgetzeilen;
+                           ENU=Outst. Qty other Budget Lines];
+                ApplicationArea=#KVSPSABasic;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=OutstQtyInOtherJobBudgets;
+                ImplicitType=Decimal }
+
+    { 5025907;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Manual Direct Unit Cost";
+                ImplicitType=Boolean }
+
+    { 5025873;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Direct Unit Cost (LCY)";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025874;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Unit Cost (LCY)";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025875;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Total Cost (LCY)";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 50022;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50021;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50020;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Administr. Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50019;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50018;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50017;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50015;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Total Cost w. Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50016;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50013;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50014;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Administration Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50011;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50012;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50009;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50010;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Total Cost with Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 5025876;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Unit Price (LCY)";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025877;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Total Price (LCY)";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025889;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Active;
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 50023;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Effort Type Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025886;1;Group      }
+
+    { 5025897;2;Field     ;
+                CaptionML=[DEU=Paket Beschreibung;
+                           ENU=Work Package Description];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=WPDescription;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+  }
+  CODE
+  {
+    VAR
+      WP@5025862 : Record 5026269;
+      JobSetup@5025852 : Record 315;
+      SelectDocType@5025857 : '0,1,2';
+      Datefilter@5025858 : Text[30];
+      WPFilter@5025859 : Text[200];
+      WPDescription@5025861 : Text[50];
+      TypeFilter@5025860 : '0,1,2,3';
+      TypeFilter2@5025863 : '0,1,2,3';
+      ShipToJobAdress@5025864 : Boolean;
+      Text001@5025865 : TextConst 'DEU=Es wurden keine Zeilen zur öbernahme in den Einkauf ausgewÑhlt.;ENU=No lines have been marked for transfer into the purchase.';
+      StandardReqWkshTemplate@5025853 : Code[10];
+      StandardReqWkshName@5025854 : Code[10];
+      ReqWkshTemplateEditable@5025855 : Boolean INDATASET;
+      ReqWkshNameEditable@5025856 : Boolean INDATASET;
+      OutstQtyInOtherJobBudgets@5025851 : Decimal;
+      OutStQty@5025850 : Decimal;
+      _KVSV_@50000 : Boolean;
+      PurchaseByVendor@50001 : Code[20];
+
+    PROCEDURE GetDef@5025850(VAR DefJobNo@5025852 : Code[20];VAR DefDocType@5025853 : '0,1';VAR DefJobAdress@5025854 : Boolean;VAR ReqWhseTemplate@5025851 : Code[10];VAR ReqWhseName@5025850 : Code[10]);
+    BEGIN
+      // Start psa13.kpk
+      //DefVendorcode := Vendor."No.";
+      DefJobNo := "Job No.";
+      // Stop psa13.kpk
+      DefDocType := SelectDocType;
+      DefJobAdress := ShipToJobAdress;
+      // Start psa14.kpk
+      ReqWhseTemplate := StandardReqWkshTemplate;
+      ReqWhseName := StandardReqWkshName;
+      // Stop psa14.kpk
+
+      // Start psa16.mr
+      SETRANGE("Transfer to Purchase",TRUE);
+      IF NOT FINDSET THEN
+        ERROR(Text001);
+      // Stop psa16.mr
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Create Purchase Doc. from PSP
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      at
+      kpk
+      mr   Michael Romano
+      ms
+      stw  Stephan Weidmann
+      dm   David Maravic
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2002-07-30  mr                Build
+      01  2003-10-21  mr                Set TypeFilter to Item in OnOpenForm
+      02  2004-05-13  mr                Fields "Phase Code","Task Code","Step Code"
+      03  2004-08-09  at                Fill TempTable for Coll. Quotes
+      04  2005-01-19  mr   ST6-0057     Check if lines have been marked
+      05  2005-08-19  mr   ST7-0061     New Field "Order Qty."
+                                        Field Quantity: Change Field Caption into "Budget Qty."
+      06  2006-07-07  mr   1038         new field "Transfer Budget Txt into Purch"
+      07  2006-07-12  mr   1044         field "Manual Direct Unit Cost" inserted
+      08  2006-07-25  mr   1050         Work Paket -> Work Package
+      09  2006-07-28  mr   1064         New Function SetTransferInBudgetLine(BudgetLine)
+      10  2006-10-17  mr   1078         Field "Reserved Quantity" inserted
+      11  2007-06-08  mr   3012         New Field JobSetup."TypeFilter to Create Purchase"
+      12  2007-09-06  ms   3042         Field "Quantity (Base)": Propertie CaptionML changed
+                                        new fields:
+                                        "Order Qty."
+      13  2007-10-30  kpk  3063         New Field "Purchase By Vendor"
+                                        DefJobNo parameter to function "GetDef"
+      14  2007-12-04  kpk  3092         Wksh Template & Wksh Name to create Requisition Line
+                                        New Option "Requisition Line"  to "SelcectDocType"
+                                        New field "Transfer to Requisition"
+          2008-01-11  ms   3092         New field "Qty. in Requ.-Lines (Base)"
+      15  2008-04-28  mr   3112         New field "Purchase without Job No."
+      16  2010-06-02  mr   3307         Field "Transfer to Requisition" deleted
+      17  2010-12-17  mr                Field "Purchase without Job No." deleted
+      18  2011-01-21  mr                New function ShowPSATextLines
+      19  2011-05-03  mr   3352         New Field "To-Do No."
+      20  2012-08-22  mr   67           New FlowFields
+                                         6500 Job Inventory
+                                         6501 Inventory
+                                         6502 Qty. on Purch. Order
+                                         6503 Qty. on Sales Order
+                                         6504 Qty. on Service Order
+                                        Fields Requistion + PSPLineStatus + PSPLineworkStatus inserted
+      21  2013-08-02                    Bugfix: Spelling of SelcectDocType -> SelectDocType, Indentations
+      22  2014-10-31  mr                Currpage.Saverecord in "Transfer to Purchase"
+      023 2015-05-15  stw  619          Show Fixed Starting Date, Fixed Ending Date, Ending Date
+      024 2016-03-31  stw  981          Search To-Do No. Fields
+      025 2017-09-12  dm   1694         OMA Tool suggestions applied
+      026 2018-12-08  dm                Merge to 2018 BC OnPrem
+      027 2020-01-17  stw  2494         Fix Variable Name and Length
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-23  stw     51           New Field Effort Type
+                              56           Do Not validate changed Vendor No.
+                              54           Add New Fields for Additions
+                              90           Set TableFilter "<> ''" on No.
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS146  2020-10-29  DAKO    HIS146       New Ship-to Fields added, ShipToJobAdress Visible = FALSE
+      002 HIS158  2020-12-07  DAKO    HIS158       New Field "Variant Code"
+      003 HIS176  2021-01-06  DAKO    200043513    New Field "Description 2"
+      004 HIS178  2021-01-18  DAKO    200044087    OnOpenPage - Set SelectDocType = 2
+      005 HIS229  2021-03-16  DAKO    200047301    New Field "Vendor Item No."
+      006 HIS396  2022-02-23  DAKO    200066592    New Field "Customer Reference"
+    }
+    END.
+  }
+}
+

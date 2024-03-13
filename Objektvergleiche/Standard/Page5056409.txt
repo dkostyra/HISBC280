@@ -1,0 +1,524 @@
+OBJECT Page 5056409 TP.Evaluate/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.07.16;
+    Time=20:09:53;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ZV.Bewerten;
+               ENU=TP Evaluate];
+    DataCaptionExpr=GtTitle;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 GrSetup2.GET('1');
+                 GtFDCTitle11 := TgField001 + ' 1';
+                 GtFDCTitle21 := TgField002 + ' 1';
+                 GtFDCTitle31 := TgField003 + ' 1';
+                 GtFDCTitle41 := TgField004 + ' 1';
+                 GtFDCTitle51 := TgField005 + ' 1';
+                 GtFDCTitle61 := TgField006 + ' 1';
+                 GtFDCTitle12 := TgField001 + ' 2';
+                 GtFDCTitle22 := TgField002 + ' 2';
+                 GtFDCTitle32 := TgField003 + ' 2';
+                 GtFDCTitle42 := TgField004 + ' 2';
+                 GtFDCTitle52 := TgField005 + ' 2';
+                 GtFDCTitle62 := TgField006 + ' 2';
+                 GtFDCTitle13 := TgField001 + ' 3';
+                 GtFDCTitle23 := TgField002 + ' 3';
+                 GtFDCTitle33 := TgField003 + ' 3';
+                 GtFDCTitle43 := TgField004 + ' 3';
+                 GtFDCTitle53 := TgField005 + ' 3';
+                 GtFDCTitle63 := TgField006 + ' 3';
+                 GtFDCTitle14 := TgField001 + ' 4';
+                 GtFDCTitle24 := TgField002 + ' 4';
+                 GtFDCTitle34 := TgField003 + ' 4';
+                 GtFDCTitle44 := TgField004 + ' 4';
+                 GtFDCTitle54 := TgField005 + ' 4';
+                 GtFDCTitle64 := TgField006 + ' 4';
+                 IF GrSetup2."TP/Default Text Order" <> '' THEN BEGIN
+                   GtFDCTitle11 := GrSetup2."TP/Default Text Order" + ' 1';
+                 END;
+                 IF GrSetup2."TP/Default Text Task" <> '' THEN BEGIN
+                   GtFDCTitle21 := GrSetup2."TP/Default Text Task" + ' 1';
+                 END;
+                 IF GrSetup2."TP/Default Text Dim.1" <> '' THEN BEGIN
+                   GtFDCTitle31 := GrSetup2."TP/Default Text Dim.1" + ' 1';
+                 END;
+                 IF GrSetup2."TP/Default Text Dim.2" <> '' THEN BEGIN
+                   GtFDCTitle41 := GrSetup2."TP/Default Text Dim.2" + ' 1';
+                 END;
+                 IF GrSetup2."TP/Default Text Dim.3" <> '' THEN BEGIN
+                   GtFDCTitle51 := GrSetup2."TP/Default Text Dim.3" + ' 1';
+                 END;
+                 IF GrSetup2."TP/Default Text Dim.4" <> '' THEN BEGIN
+                   GtFDCTitle61 := GrSetup2."TP/Default Text Dim.4" + ' 1';
+                 END;
+                 IF GrSetup2."TP/Default Text Order" <> '' THEN BEGIN
+                   GtFDCTitle12 := GrSetup2."TP/Default Text Order" + ' 2';
+                 END;
+                 IF GrSetup2."TP/Default Text Task" <> '' THEN BEGIN
+                   GtFDCTitle22 := GrSetup2."TP/Default Text Task" + ' 2';
+                 END;
+                 IF GrSetup2."TP/Default Text Dim.1" <> '' THEN BEGIN
+                   GtFDCTitle32 := GrSetup2."TP/Default Text Dim.1" + ' 2';
+                 END;
+                 IF GrSetup2."TP/Default Text Dim.2" <> '' THEN BEGIN
+                   GtFDCTitle42 := GrSetup2."TP/Default Text Dim.2" + ' 2';
+                 END;
+                 IF GrSetup2."TP/Default Text Dim.3" <> '' THEN BEGIN
+                   GtFDCTitle52 := GrSetup2."TP/Default Text Dim.3" + ' 2';
+                 END;
+                 IF GrSetup2."TP/Default Text Dim.4" <> '' THEN BEGIN
+                   GtFDCTitle62 := GrSetup2."TP/Default Text Dim.4" + ' 2';
+                 END;
+                 IF GrSetup2."TP/Default Text Order" <> '' THEN BEGIN
+                   GtFDCTitle13 := GrSetup2."TP/Default Text Order" + ' 3';
+                 END;
+                 IF GrSetup2."TP/Default Text Task" <> '' THEN BEGIN
+                   GtFDCTitle23 := GrSetup2."TP/Default Text Task" + ' 3';
+                 END;
+                 IF GrSetup2."TP/Default Text Dim.1" <> '' THEN BEGIN
+                   GtFDCTitle33 := GrSetup2."TP/Default Text Dim.1" + ' 3';
+                 END;
+                 IF GrSetup2."TP/Default Text Dim.2" <> '' THEN BEGIN
+                   GtFDCTitle43 := GrSetup2."TP/Default Text Dim.2" + ' 3';
+                 END;
+                 IF GrSetup2."TP/Default Text Dim.3" <> '' THEN BEGIN
+                   GtFDCTitle53 := GrSetup2."TP/Default Text Dim.3" + ' 3';
+                 END;
+                 IF GrSetup2."TP/Default Text Dim.4" <> '' THEN BEGIN
+                   GtFDCTitle63 := GrSetup2."TP/Default Text Dim.4" + ' 3';
+                 END;
+                 IF GrSetup2."TP/Default Text Order" <> '' THEN BEGIN
+                   GtFDCTitle14 := GrSetup2."TP/Default Text Order" + ' 4';
+                 END;
+                 IF GrSetup2."TP/Default Text Task" <> '' THEN BEGIN
+                   GtFDCTitle24 := GrSetup2."TP/Default Text Task" + ' 4';
+                 END;
+                 IF GrSetup2."TP/Default Text Dim.1" <> '' THEN BEGIN
+                   GtFDCTitle34 := GrSetup2."TP/Default Text Dim.1" + ' 4';
+                 END;
+                 IF GrSetup2."TP/Default Text Dim.2" <> '' THEN BEGIN
+                   GtFDCTitle44 := GrSetup2."TP/Default Text Dim.2" + ' 4';
+                 END;
+                 IF GrSetup2."TP/Default Text Dim.3" <> '' THEN BEGIN
+                   GtFDCTitle54 := GrSetup2."TP/Default Text Dim.3" + ' 4';
+                 END;
+                 IF GrSetup2."TP/Default Text Dim.4" <> '' THEN BEGIN
+                   GtFDCTitle64 := GrSetup2."TP/Default Text Dim.4" + ' 4';
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto bewerten 1;
+                           ENU=Evaluate Time Account 1];
+                SourceExpr=GcmTABew[1];
+                TableRelation="Time Account/T".No.;
+                OnValidate=BEGIN
+                             IF NOT ValidateTimeAcc(GcmTABew[1]) THEN BEGIN
+                               GcmTABew[1] := '';
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GcmTABew[1] := LookupTimeAcc;
+                         END;
+                          }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Wert 1;
+                           ENU=Value 1];
+                SourceExpr=GnmValBew[1] }
+
+    { 37  ;2   ;Field     ;
+                CaptionML=[DEU=Auftrag 1;
+                           ENU=Order 1];
+                SourceExpr=GcmOrdBew[1];
+                CaptionClass=FORMAT (GtFDCTitle11) }
+
+    { 39  ;2   ;Field     ;
+                CaptionML=[DEU=Arbeitsgang 1;
+                           ENU=Task 1];
+                SourceExpr=GcmTaskBew[1];
+                CaptionClass=FORMAT (GtFDCTitle21) }
+
+    { 53  ;2   ;Field     ;
+                CaptionML=[DEU=Dimension 1 / 1;
+                           ENU=Dimension 1 / 1];
+                SourceExpr=GcmDim1Bew[1];
+                CaptionClass=FORMAT (GtFDCTitle31) }
+
+    { 21  ;2   ;Field     ;
+                CaptionML=[DEU=Dimension 2 / 1;
+                           ENU=Dimension 2 / 1];
+                SourceExpr=GcmDim2Bew[1];
+                CaptionClass=FORMAT (GtFDCTitle41) }
+
+    { 62  ;2   ;Field     ;
+                CaptionML=[DEU=Dimension 3 / 1;
+                           ENU=Dimension 3 / 1];
+                SourceExpr=GcmDim3Bew[1];
+                CaptionClass=FORMAT (GtFDCTitle51) }
+
+    { 60  ;2   ;Field     ;
+                CaptionML=[DEU=Dimension 4 / 1;
+                           ENU=Dimension 4 / 1];
+                SourceExpr=GcmDim4Bew[1];
+                CaptionClass=FORMAT (GtFDCTitle61) }
+
+    { 36  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto gesch》zt 1;
+                           ENU=Time Account protected 1];
+                SourceExpr=GbmSicBew[1] }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto bewerten 2;
+                           ENU=Evaluate Time Account 2];
+                SourceExpr=GcmTABew[2];
+                TableRelation="Time Account/T".No.;
+                OnValidate=BEGIN
+                             IF NOT ValidateTimeAcc(GcmTABew[2]) THEN BEGIN
+                               GcmTABew[2] := '';
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GcmTABew[2] := LookupTimeAcc;
+                         END;
+                          }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Wert 2;
+                           ENU=Value 2];
+                SourceExpr=GnmValBew[2] }
+
+    { 41  ;2   ;Field     ;
+                CaptionML=[DEU=Auftrag 2;
+                           ENU=Order 2];
+                SourceExpr=GcmOrdBew[2];
+                CaptionClass=FORMAT (GtFDCTitle12) }
+
+    { 42  ;2   ;Field     ;
+                CaptionML=[DEU=Arbeitsgang 2;
+                           ENU=Task 2];
+                SourceExpr=GcmTaskBew[2];
+                CaptionClass=FORMAT (GtFDCTitle22) }
+
+    { 57  ;2   ;Field     ;
+                CaptionML=[DEU=Dimension 1 / 2;
+                           ENU=Dimension 1 / 2];
+                SourceExpr=GcmDim1Bew[2];
+                CaptionClass=FORMAT (GtFDCTitle32) }
+
+    { 23  ;2   ;Field     ;
+                CaptionML=[DEU=Dimension 2 / 2;
+                           ENU=Dimension 2 / 2];
+                SourceExpr=GcmDim2Bew[2];
+                CaptionClass=FORMAT (GtFDCTitle42) }
+
+    { 65  ;2   ;Field     ;
+                CaptionML=[DEU=Dimension 3 / 2;
+                           ENU=Dimension 3 / 2];
+                SourceExpr=GcmDim3Bew[2];
+                CaptionClass=FORMAT (GtFDCTitle52) }
+
+    { 66  ;2   ;Field     ;
+                CaptionML=[DEU=Dimension 4 / 2;
+                           ENU=Dimension 4 / 2];
+                SourceExpr=GcmDim4Bew[2];
+                CaptionClass=FORMAT (GtFDCTitle62) }
+
+    { 35  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto gesch》zt 2;
+                           ENU=Time Account protected 2];
+                SourceExpr=GbmSicBew[2] }
+
+    { 11  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto bewerten 3;
+                           ENU=Evaluate Time Account 3];
+                SourceExpr=GcmTABew[3];
+                TableRelation="Time Account/T".No.;
+                OnValidate=BEGIN
+                             IF NOT ValidateTimeAcc(GcmTABew[3]) THEN BEGIN
+                               GcmTABew[3] := '';
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GcmTABew[3] := LookupTimeAcc;
+                         END;
+                          }
+
+    { 15  ;2   ;Field     ;
+                CaptionML=[DEU=Wert 3;
+                           ENU=Value 3];
+                SourceExpr=GnmValBew[3] }
+
+    { 45  ;2   ;Field     ;
+                CaptionML=[DEU=Auftrag 3;
+                           ENU=Order 3];
+                SourceExpr=GcmOrdBew[3];
+                CaptionClass=FORMAT (GtFDCTitle13) }
+
+    { 46  ;2   ;Field     ;
+                CaptionML=[DEU=Arbeitsgang 3;
+                           ENU=Task 3];
+                SourceExpr=GcmTaskBew[3];
+                CaptionClass=FORMAT (GtFDCTitle23) }
+
+    { 59  ;2   ;Field     ;
+                CaptionML=[DEU=Dimension 1 / 3;
+                           ENU=Dimension 1 / 3];
+                SourceExpr=GcmDim1Bew[3];
+                CaptionClass=FORMAT (GtFDCTitle33) }
+
+    { 26  ;2   ;Field     ;
+                CaptionML=[DEU=Dimension 2 / 3;
+                           ENU=Dimension 2 / 3];
+                SourceExpr=GcmDim2Bew[3];
+                CaptionClass=FORMAT (GtFDCTitle43) }
+
+    { 71  ;2   ;Field     ;
+                CaptionML=[DEU=Dimension 3 / 3;
+                           ENU=Dimension 3 / 3];
+                SourceExpr=GcmDim3Bew[3];
+                CaptionClass=FORMAT (GtFDCTitle53) }
+
+    { 69  ;2   ;Field     ;
+                CaptionML=[DEU=Dimension 4 / 3;
+                           ENU=Dimension 4 / 3];
+                SourceExpr=GcmDim4Bew[3];
+                CaptionClass=FORMAT (GtFDCTitle63) }
+
+    { 34  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto gesch》zt 3;
+                           ENU=Time Account protected 3];
+                SourceExpr=GbmSicBew[3] }
+
+    { 19  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto bewerten 4;
+                           ENU=Evaluate Time Account 4];
+                SourceExpr=GcmTABew[4];
+                TableRelation="Time Account/T".No.;
+                OnValidate=BEGIN
+                             IF NOT ValidateTimeAcc(GcmTABew[4]) THEN BEGIN
+                               GcmTABew[4] := '';
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           GcmTABew[4] := LookupTimeAcc;
+                         END;
+                          }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=Wert 4;
+                           ENU=Value 4];
+                SourceExpr=GnmValBew[4] }
+
+    { 49  ;2   ;Field     ;
+                CaptionML=[DEU=Auftrag 4;
+                           ENU=Order 4];
+                SourceExpr=GcmOrdBew[4];
+                CaptionClass=FORMAT (GtFDCTitle14) }
+
+    { 51  ;2   ;Field     ;
+                CaptionML=[DEU=Arbeitsgang 4;
+                           ENU=Task 4];
+                SourceExpr=GcmTaskBew[4];
+                CaptionClass=FORMAT (GtFDCTitle24) }
+
+    { 61  ;2   ;Field     ;
+                CaptionML=[DEU=Dimension 1 / 4;
+                           ENU=Dimension 1 / 4];
+                SourceExpr=GcmDim1Bew[4];
+                CaptionClass=FORMAT (GtFDCTitle34) }
+
+    { 28  ;2   ;Field     ;
+                CaptionML=[DEU=Dimension 2 / 4;
+                           ENU=Dimension 2 / 4];
+                SourceExpr=GcmDim2Bew[4];
+                CaptionClass=FORMAT (GtFDCTitle44) }
+
+    { 75  ;2   ;Field     ;
+                CaptionML=[DEU=Dimension 3 / 4;
+                           ENU=Dimension 3 / 4];
+                SourceExpr=GcmDim3Bew[4];
+                CaptionClass=FORMAT (GtFDCTitle54) }
+
+    { 73  ;2   ;Field     ;
+                CaptionML=[DEU=Dimension 4 / 4;
+                           ENU=Dimension 4 / 4];
+                SourceExpr=GcmDim4Bew[4];
+                CaptionClass=FORMAT (GtFDCTitle64) }
+
+    { 33  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitkonto gesch》zt 4;
+                           ENU=Time Account protected 4];
+                SourceExpr=GbmSicBew[4] }
+
+  }
+  CODE
+  {
+    VAR
+      GfTimeAcc@1000000002 : Page 5056321;
+      GrSetup2@1000000001 : Record 5056318;
+      GrTimeAcc@1000000000 : Record 5056290;
+      GtTitle@1113500001 : Text[80];
+      GtFDCTitle11@1113500002 : Text[30];
+      GtFDCTitle21@1113500003 : Text[30];
+      GtFDCTitle31@1113500004 : Text[30];
+      GtFDCTitle41@1113500005 : Text[30];
+      GtFDCTitle51@1113500006 : Text[30];
+      GtFDCTitle61@1113500007 : Text[30];
+      GtFDCTitle12@1113500008 : Text[30];
+      GtFDCTitle22@1113500009 : Text[30];
+      GtFDCTitle32@1113500010 : Text[30];
+      GtFDCTitle42@1113500011 : Text[30];
+      GtFDCTitle52@1113500012 : Text[30];
+      GtFDCTitle62@1113500013 : Text[30];
+      GtFDCTitle13@1113500014 : Text[30];
+      GtFDCTitle23@1113500015 : Text[30];
+      GtFDCTitle33@1113500016 : Text[30];
+      GtFDCTitle43@1113500017 : Text[30];
+      GtFDCTitle53@1113500018 : Text[30];
+      GtFDCTitle63@1113500019 : Text[30];
+      GtFDCTitle14@1113500020 : Text[30];
+      GtFDCTitle24@1113500021 : Text[30];
+      GtFDCTitle34@1113500022 : Text[30];
+      GtFDCTitle44@1113500023 : Text[30];
+      GtFDCTitle54@1113500024 : Text[30];
+      GtFDCTitle64@1113500025 : Text[30];
+      GcmTABew@1113500026 : ARRAY [4] OF Code[10];
+      GnmValBew@1113500027 : ARRAY [4] OF Decimal;
+      GcmDeptBew@1113500028 : ARRAY [4] OF Code[10];
+      GcmOrdBew@1113500029 : ARRAY [4] OF Code[20];
+      GcmTaskBew@1113500030 : ARRAY [4] OF Code[20];
+      GcmDim1Bew@1113500031 : ARRAY [4] OF Code[20];
+      GcmDim2Bew@1113500032 : ARRAY [4] OF Code[20];
+      GcmDim3Bew@1113500033 : ARRAY [4] OF Code[20];
+      GcmDim4Bew@1113500034 : ARRAY [4] OF Code[20];
+      GcmDim5Bew@1113500035 : Code[20];
+      GcmDim6Bew@1113500036 : Code[20];
+      GbmSicBew@1113500037 : ARRAY [4] OF Boolean;
+      TgField001@1113500038 : TextConst 'DEU=Auftrag;ENU=Order';
+      TgField002@1113500039 : TextConst 'DEU=Arbeitsgang;ENU=Task';
+      TgField003@1113500040 : TextConst 'DEU=Dimension 1;ENU=Dimension 1';
+      TgField004@1113500041 : TextConst 'DEU=Dimension 2;ENU=Dimension 2';
+      TgField005@1113500042 : TextConst 'DEU=Dimension 3;ENU=Dimension 3';
+      TgField006@1113500043 : TextConst 'DEU=Dimension 4;ENU=Dimension 4';
+      TgError001@1000000003 : TextConst 'DEU=Zeitkonto ung〕tig;ENU=Time Account not correct';
+
+    PROCEDURE Title@3(PtTitle@1113500000 : Text[80]);
+    VAR
+      LiI@1113500001 : Integer;
+      LiJ@1113500002 : Integer;
+    BEGIN
+      GtTitle := PtTitle;
+    END;
+
+    PROCEDURE Def@1(PcmTABew@1113500000 : ARRAY [4] OF Code[10];PnmValBew@1113500001 : ARRAY [4] OF Decimal;PcmDeptBew@1113500002 : ARRAY [4] OF Code[10];PcmOrdBew@1113500003 : ARRAY [4] OF Code[20];PcmTaskBew@1113500004 : ARRAY [4] OF Code[20];PcmDim1Bew@1113500005 : ARRAY [4] OF Code[20];PcmDim2Bew@1113500006 : ARRAY [4] OF Code[20];PcmDim3Bew@1113500007 : ARRAY [4] OF Code[20];PcmDim4Bew@1113500008 : ARRAY [4] OF Code[20];PbmSicBew@1113500009 : ARRAY [4] OF Boolean);
+    VAR
+      LiI@1113500010 : Integer;
+    BEGIN
+      FOR LiI := 1 TO 4 DO BEGIN
+        GcmTABew[LiI] := PcmTABew[LiI];
+        GnmValBew[LiI] := PnmValBew[LiI];
+        GcmDeptBew[LiI] := PcmDeptBew[LiI];
+        GcmOrdBew[LiI] := PcmOrdBew[LiI];
+        GcmTaskBew[LiI] := PcmTaskBew[LiI];
+        GcmDim1Bew[LiI] := PcmDim1Bew[LiI];
+        GcmDim2Bew[LiI] := PcmDim2Bew[LiI];
+        GcmDim3Bew[LiI] := PcmDim3Bew[LiI];
+        GcmDim4Bew[LiI] := PcmDim4Bew[LiI];
+        GbmSicBew[LiI] := PbmSicBew[LiI];
+      END;
+    END;
+
+    PROCEDURE Back@2(VAR BcmTABew@1113500000 : ARRAY [4] OF Code[10];VAR BnmValBew@1113500001 : ARRAY [4] OF Decimal;VAR BcmDeptBew@1113500002 : ARRAY [4] OF Code[10];VAR BcmOrdBew@1113500003 : ARRAY [4] OF Code[20];VAR BcmTaskBew@1113500004 : ARRAY [4] OF Code[20];VAR BcmDim1Bew@1113500005 : ARRAY [4] OF Code[20];VAR BcmDim2Bew@1113500006 : ARRAY [4] OF Code[20];VAR BcmDim3Bew@1113500007 : ARRAY [4] OF Code[20];VAR BcmDim4Bew@1113500008 : ARRAY [4] OF Code[20];VAR BbmSicBew@1113500009 : ARRAY [4] OF Boolean);
+    VAR
+      LiI@1113500010 : Integer;
+    BEGIN
+      FOR LiI := 1 TO 4 DO BEGIN
+        BcmTABew[LiI] := GcmTABew[LiI];
+        BnmValBew[LiI] := GnmValBew[LiI];
+        BcmDeptBew[LiI] := GcmDeptBew[LiI];
+        BcmOrdBew[LiI] := GcmOrdBew[LiI];
+        BcmTaskBew[LiI] := GcmTaskBew[LiI];
+        BcmDim1Bew[LiI] := GcmDim1Bew[LiI];
+        BcmDim2Bew[LiI] := GcmDim2Bew[LiI];
+        BcmDim3Bew[LiI] := GcmDim3Bew[LiI];
+        BcmDim4Bew[LiI] := GcmDim4Bew[LiI];
+        BbmSicBew[LiI] := GbmSicBew[LiI];
+      END;
+    END;
+
+    PROCEDURE ValidateTimeAcc@1000000001(PcTimeAcc@1000000001 : Code[10]) : Boolean;
+    VAR
+      LbFlag@1000000000 : Boolean;
+    BEGIN
+      LbFlag := FALSE;
+
+      GrTimeAcc.RESET;
+      GrTimeAcc.SETRANGE(GrTimeAcc."TP/Evaluation active",TRUE);
+      IF GrTimeAcc.COUNT > 0 THEN BEGIN
+        LbFlag := TRUE;
+      END;
+
+      GrTimeAcc.RESET;
+      GrTimeAcc.SETRANGE(GrTimeAcc."No.",PcTimeAcc);
+      IF LbFlag THEN BEGIN
+        GrTimeAcc.SETRANGE(GrTimeAcc."TP/Evaluation active",TRUE);
+      END;
+      IF NOT GrTimeAcc.FIND('-') THEN BEGIN
+        MESSAGE(TgError001);
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE LookupTimeAcc@1000000002() RcTimeAcc : Code[10];
+    VAR
+      LbFlag@1000000001 : Boolean;
+    BEGIN
+      RcTimeAcc := '';
+      LbFlag := FALSE;
+
+      GrTimeAcc.RESET;
+      GrTimeAcc.SETRANGE(GrTimeAcc."TP/Evaluation active",TRUE);
+      IF GrTimeAcc.COUNT > 0 THEN BEGIN
+        LbFlag := TRUE;
+      END;
+
+      GrTimeAcc.RESET;
+      IF LbFlag THEN BEGIN
+        GrTimeAcc.SETRANGE(GrTimeAcc."TP/Evaluation active",TRUE);
+      END;
+      CLEAR(GfTimeAcc);
+      GfTimeAcc.SETTABLEVIEW(GrTimeAcc);
+      GfTimeAcc.LOOKUPMODE(TRUE);
+      IF GfTimeAcc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        GfTimeAcc.GETRECORD(GrTimeAcc);
+        RcTimeAcc := GrTimeAcc."No.";
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

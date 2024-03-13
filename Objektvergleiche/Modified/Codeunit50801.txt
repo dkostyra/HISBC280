@@ -1,0 +1,370 @@
+OBJECT Codeunit 50801 Outline Agreement Accrual Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OutlineAgreementSetup@50000 : Record 50800;
+      Job@50001 : Record 167;
+      OutlineAgreement@50002 : Record 50801;
+      JobJournalTemplate@50003 : Record 209;
+      JobJournalBatch@50004 : Record 237;
+      PSAJobPSPLine@50005 : Record 5026264;
+      C_KVS_NoAccrualWorkPackageFoundErr@50006 : TextConst 'DEU=Es wurde im Projekt %1 keine PSPZeile gefunden, die fÅr die RÅckstellungsbuchungen verwendet werden kînnte. Die Verwendeten Filter waren: %2.;ENU=In Job %1 no active PSP line has been found, which could be used for accrual postings. The used filter was %2.';
+      NoSeriesMgt@50007 : Codeunit 396;
+      C_KVS_DeAccrualBeforeCompletingQst@50008 : TextConst 'DEU=FÅr Projekt %1 sind noch RÅckstellungen in Hîhe von %2 vorhanden. Wollen Sie das Projekt trotzdem beenden?;ENU=For Job %1 accrual postings (%2) exist. Do you want to complete the job nonetheless?';
+      C_KVS_JnlLineExistsErr@50009 : TextConst 'DEU=Es existiert bereits eine Zeile mit RÅckstellungsarbeitspaket fÅr Projekt %1 im eingerichteten Projektbuchblatt. Bitte diese Zeile vorher lîschen oder buchen.;ENU=There is already a line with the accrual work package code for job %1 in the job journal. Please delete or post this line first.';
+      C_KVS_OnlyAccrualsErr@50010 : TextConst 'DEU=Auf Arbeitspaket %1 darf nur mit dem Sachkonto %2 gebucht werden.;ENU=You are only allowed to post on Work package %1 with g/l Account %2.';
+      C_KVS_TransactionStoppedErr@50011 : TextConst 'DEU=Vorgang abgebrochen.;ENU=Process cancelled.';
+
+    PROCEDURE InsertAccrualForJob@50000(JobNoPar@50000 : Code[20]) : Boolean;
+    VAR
+      ExistingAccrualsLoc@50001 : Decimal;
+      InvoicedAmountLoc@50002 : Decimal;
+      AmtToAccrualLoc@50003 : Decimal;
+    BEGIN
+      IF JobNoPar = '' THEN BEGIN
+        EXIT(FALSE);
+      END;
+
+      GetAndCheckOutlineAgreementSetup;
+
+      Job.GET(JobNoPar);
+      IF Job."Outline Agreement No." = '' THEN BEGIN
+        EXIT(FALSE);
+      END;
+
+      OutlineAgreement.GET(Job."Outline Agreement No.");
+
+      ExistingAccrualsLoc := CalcExistingAccruals;
+      InvoicedAmountLoc := CalcExistingSalesAmt;
+      AmtToAccrualLoc := ROUND(InvoicedAmountLoc * OutlineAgreement."Max. Bonus %" / 100);
+      IF AmtToAccrualLoc = ExistingAccrualsLoc THEN BEGIN
+        EXIT(FALSE);
+      END;
+
+      GetFirstActiveAccrualWorkPackageLine;
+
+      CreateJobJnlLine(AmtToAccrualLoc-ExistingAccrualsLoc);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE DeAccrualForJob@50001(JobNoPar@50000 : Code[20]) : Boolean;
+    VAR
+      ExistingAccrualsLoc@50001 : Decimal;
+    BEGIN
+      IF JobNoPar = '' THEN BEGIN
+        EXIT(FALSE);
+      END;
+
+      GetAndCheckOutlineAgreementSetup;
+
+      Job.GET(JobNoPar);
+
+      ExistingAccrualsLoc := CalcExistingAccruals;
+      IF ExistingAccrualsLoc = 0 THEN BEGIN
+        EXIT(FALSE);
+      END;
+
+      GetFirstActiveAccrualWorkPackageLine;
+
+      CreateJobJnlLine(-ExistingAccrualsLoc);
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE GetAndCheckOutlineAgreementSetup@50002();
+    BEGIN
+      OutlineAgreementSetup.GET;
+      OutlineAgreementSetup.TESTFIELD("Bonus Accrual G/L Account No.");
+      OutlineAgreementSetup.TESTFIELD("Work Package Accruals");
+      OutlineAgreementSetup.TESTFIELD("Job Journal Template Name");
+      OutlineAgreementSetup.TESTFIELD("Job Journal Batch Name");
+      JobJournalTemplate.GET(OutlineAgreementSetup."Job Journal Template Name");
+      JobJournalBatch.GET(OutlineAgreementSetup."Job Journal Template Name",OutlineAgreementSetup."Job Journal Batch Name");
+    END;
+
+    LOCAL PROCEDURE CalcExistingAccruals@50004() : Decimal;
+    VAR
+      JobLedgerEntryLoc@50000 : Record 169;
+    BEGIN
+      JobLedgerEntryLoc.RESET;
+      JobLedgerEntryLoc.SETCURRENTKEY("Job No.","Work Package Code");
+      JobLedgerEntryLoc.SETRANGE("Job No.",Job."No.");
+      JobLedgerEntryLoc.SETRANGE("Work Package Code",OutlineAgreementSetup."Work Package Accruals");
+      JobLedgerEntryLoc.SETRANGE("Entry Type",JobLedgerEntryLoc."Entry Type"::Usage);
+
+      JobLedgerEntryLoc.CALCSUMS("Total Cost (LCY)");
+      EXIT(JobLedgerEntryLoc."Total Cost (LCY)");
+    END;
+
+    LOCAL PROCEDURE CalcExistingSalesAmt@50003() : Decimal;
+    VAR
+      JobLedgerEntryLoc@50000 : Record 169;
+    BEGIN
+      JobLedgerEntryLoc.RESET;
+      JobLedgerEntryLoc.SETRANGE("Job No.",Job."No.");
+      JobLedgerEntryLoc.SETRANGE("Entry Type",JobLedgerEntryLoc."Entry Type"::Sale);
+
+      JobLedgerEntryLoc.CALCSUMS("Total Price (LCY)");
+      EXIT(- JobLedgerEntryLoc."Total Price (LCY)");
+    END;
+
+    LOCAL PROCEDURE CreateJobJnlLine@50013(AmtToAccrualPar@50002 : Decimal);
+    VAR
+      JobJournalLineLoc@50000 : Record 210;
+    BEGIN
+      IF AccrualJobJnlLineExists THEN BEGIN
+        ERROR(C_KVS_JnlLineExistsErr,Job."No.");
+      END;
+      WITH JobJournalLineLoc DO BEGIN
+        INIT;
+        "Journal Template Name" := JobJournalTemplate.Name;
+        "Journal Batch Name" := JobJournalBatch.Name;
+        "Line No." := GetNextLineNo;
+        INSERT(TRUE);
+        IF JobJournalBatch."No. Series" <> '' THEN BEGIN
+          CLEAR(NoSeriesMgt);
+          "Document No." := NoSeriesMgt.TryGetNextNo(JobJournalBatch."No. Series","Posting Date");
+        END;
+        "Entry Type" := "Entry Type"::Usage;
+        VALIDATE("Posting Date",WORKDATE);
+        VALIDATE("Document Date",WORKDATE);
+        VALIDATE("Job No.",Job."No.");
+        "Work Package Code" := PSAJobPSPLine."No.";
+        "Phase Code" := PSAJobPSPLine."Phase Code";
+        "Task Code" := PSAJobPSPLine."Task Code";
+        "Step Code" := PSAJobPSPLine."Step Code";
+        VALIDATE("Work Package Code");
+        VALIDATE(Type,Type::"G/L Account");
+        VALIDATE("No.",OutlineAgreementSetup."Bonus Accrual G/L Account No.");
+        VALIDATE(Quantity,1);
+        VALIDATE("Direct Unit Cost (LCY)",AmtToAccrualPar);
+        VALIDATE("Unit Cost (LCY)",AmtToAccrualPar);
+        "Source Code" := JobJournalTemplate."Source Code";
+        "Reason Code" := JobJournalBatch."Reason Code";
+        "Posting No. Series" := JobJournalBatch."Posting No. Series";
+        MODIFY(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetNextLineNo@50015() NextLineNoRetVal : Integer;
+    VAR
+      JobJournalLineLoc@50001 : Record 210;
+    BEGIN
+      WITH JobJournalLineLoc DO BEGIN
+        RESET;
+        SETRANGE("Journal Template Name",JobJournalTemplate.Name);
+        SETRANGE("Journal Batch Name",JobJournalBatch.Name);
+        IF FINDLAST THEN BEGIN
+          NextLineNoRetVal := "Line No.";
+        END;
+        NextLineNoRetVal := ROUND(NextLineNoRetVal + 1,10000,'>');
+      END;
+    END;
+
+    LOCAL PROCEDURE GetFirstActiveAccrualWorkPackageLine@50019();
+    BEGIN
+      WITH PSAJobPSPLine DO BEGIN
+        RESET;
+        SETRANGE("Job No.",Job."No.");
+        SETRANGE(Active,TRUE);
+        SETRANGE(Type,Type::"Work Package");
+        SETRANGE("No.",OutlineAgreementSetup."Work Package Accruals");
+        SETRANGE(Status,Status::Order);
+        SETRANGE("Work Status","Work Status"::open,"Work Status"::"in progress");
+        IF NOT FINDFIRST THEN BEGIN
+          ERROR(C_KVS_NoAccrualWorkPackageFoundErr,Job."No.",GETFILTERS);
+        END;
+        TESTFIELD("Outline Agreement Performance",TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE AccrualJobJnlLineExists@50006() : Boolean;
+    VAR
+      JobJournalLineLoc@50000 : Record 210;
+    BEGIN
+      JobJournalLineLoc.RESET;
+      JobJournalLineLoc.SETRANGE("Journal Template Name",OutlineAgreementSetup."Job Journal Template Name");
+      JobJournalLineLoc.SETRANGE("Journal Batch Name",OutlineAgreementSetup."Job Journal Batch Name");
+      JobJournalLineLoc.SETRANGE("Job No.",Job."No.");
+      JobJournalLineLoc.SETRANGE("Work Package Code",OutlineAgreementSetup."Work Package Accruals");
+      EXIT(NOT JobJournalLineLoc.ISEMPTY);
+    END;
+
+    [EventSubscriber(Table,167,OnBeforeValidateEvent,Status)]
+    LOCAL PROCEDURE CheckExistingAccrualsBeforeFinishingJob@50005(VAR Rec@50000 : Record 167;VAR xRec@50001 : Record 167;CurrFieldNo@50002 : Integer);
+    VAR
+      ExistingAccrualsLoc@50003 : Decimal;
+    BEGIN
+      IF Rec.Status IN [Rec.Status::Completed,Rec.Status::Lost] THEN BEGIN
+        Job := Rec;
+        GetAndCheckOutlineAgreementSetup;
+        ExistingAccrualsLoc := CalcExistingAccruals;
+        IF ExistingAccrualsLoc <> 0 THEN BEGIN
+          IF NOT CONFIRM(C_KVS_DeAccrualBeforeCompletingQst,FALSE,Rec."No.",ExistingAccrualsLoc) THEN BEGIN
+            ERROR(C_KVS_TransactionStoppedErr);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE OpenJobJnl@50007();
+    VAR
+      JobJournalLineLoc@50000 : Record 210;
+    BEGIN
+      OutlineAgreementSetup.GET;
+      JobJournalLineLoc.FILTERGROUP := 2;
+      JobJournalLineLoc.SETRANGE("Journal Template Name",OutlineAgreementSetup."Job Journal Template Name");
+      JobJournalLineLoc.FILTERGROUP := 0;
+      JobJournalLineLoc."Journal Template Name" := '';
+      JobJournalLineLoc."Journal Batch Name" := OutlineAgreementSetup."Job Journal Batch Name";
+      PAGE.RUN(PAGE::"Job Journal",JobJournalLineLoc);
+    END;
+
+    PROCEDURE CheckJobJnlLineAccrualWPPosting@50008(VAR JobJournalLineVar@50000 : Record 210);
+    BEGIN
+      OutlineAgreementSetup.GET;
+      IF (OutlineAgreementSetup."Bonus Accrual G/L Account No." = '') OR
+         (OutlineAgreementSetup."Work Package Accruals" = '')
+      THEN BEGIN
+        EXIT;
+      END;
+
+      IF OutlineAgreementSetup."Work Package Accruals" <> JobJournalLineVar."Work Package Code" THEN BEGIN
+        EXIT;
+      END;
+
+      IF (JobJournalLineVar.Type = JobJournalLineVar.Type::"G/L Account") AND
+         (OutlineAgreementSetup."Bonus Accrual G/L Account No." = JobJournalLineVar."No.")
+      THEN BEGIN
+        EXIT;
+      END;
+
+      ERROR(C_KVS_OnlyAccrualsErr,OutlineAgreementSetup."Work Package Accruals",OutlineAgreementSetup."Bonus Accrual G/L Account No.");
+    END;
+
+    [EventSubscriber(Table,5026264,OnAfterModifyEvent)]
+    LOCAL PROCEDURE UpdateOutlineAgreementBonusBudgetAfterModifyPSPLine@50014(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;RunTrigger@50002 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      UpdateOutlineAgreementBonus(Rec);
+    END;
+
+    [EventSubscriber(Table,5026264,OnAfterModifyEvent)]
+    LOCAL PROCEDURE UpdateOutlineAgreementBonusBudgetAfterDeletePSPLine@50012(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;RunTrigger@50002 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+      UpdateOutlineAgreementBonus(Rec);
+    END;
+
+    LOCAL PROCEDURE UpdateOutlineAgreementBonus@50011(VAR PSAJobPSPLineVar@50000 : Record 5026264);
+    VAR
+      OutlineAgreementLoc@50002 : Record 50801;
+      JobLoc@50001 : Record 167;
+      BonusPSAJobPSPLineLoc@50005 : Record 5026264;
+      SalesAmtForOutlineAgreementLoc@50003 : Decimal;
+      BonusAmtLoc@50004 : Decimal;
+    BEGIN
+      IF NOT OutlineAgreementSetup.GET THEN BEGIN
+        EXIT;
+      END;
+
+      IF OutlineAgreementSetup."Work Package Accruals" = '' THEN BEGIN
+        EXIT;
+      END;
+
+      PSAJobPSPLineVar.TESTFIELD("Job No.");
+      JobLoc.GET(PSAJobPSPLineVar."Job No.");
+      IF JobLoc."Outline Agreement No." = '' THEN BEGIN
+        EXIT;
+      END;
+
+      OutlineAgreementLoc.GET(JobLoc."Outline Agreement No.");
+      IF OutlineAgreementLoc."Max. Bonus %" = 0 THEN BEGIN
+        EXIT;
+      END;
+
+      SalesAmtForOutlineAgreementLoc := GetSalesAmtForOutlineAgreement(PSAJobPSPLineVar);
+
+      BonusAmtLoc := ROUND(SalesAmtForOutlineAgreementLoc * OutlineAgreementLoc."Max. Bonus %" / 100);
+
+      IF NOT GetBonusLine(PSAJobPSPLineVar,BonusPSAJobPSPLineLoc) THEN BEGIN
+        EXIT;
+      END;
+
+      IF PSAJobPSPLineVar."Line No." = BonusPSAJobPSPLineLoc."Line No." THEN BEGIN
+        EXIT;
+      END;
+
+      IF BonusPSAJobPSPLineLoc."Total Price (ICY)" = - BonusAmtLoc THEN BEGIN
+        EXIT;
+      END;
+      BonusPSAJobPSPLineLoc.VALIDATE("Invoicing Quantity",1);
+      BonusPSAJobPSPLineLoc.VALIDATE("Unit Price (ICY)",-BonusAmtLoc);
+      BonusPSAJobPSPLineLoc.UpdateSalesPriceLCY;
+      BonusPSAJobPSPLineLoc.VALIDATE("Unit Price (LCY)");
+      BonusPSAJobPSPLineLoc.MODIFY(FALSE);
+    END;
+
+    LOCAL PROCEDURE GetSalesAmtForOutlineAgreement@50010(VAR PSAJobPSPLineVar@50000 : Record 5026264) : Decimal;
+    VAR
+      PSAJobPSPLineLoc@50001 : Record 5026264;
+    BEGIN
+      WITH PSAJobPSPLineLoc DO BEGIN
+        RESET;
+        SETRANGE("Job No.",PSAJobPSPLineVar."Job No.");
+        SETRANGE("Version No.",PSAJobPSPLineVar."Version No.");
+        SETRANGE("Job Budget Name",PSAJobPSPLineVar."Job Budget Name");
+        SETRANGE("Outline Agreement Performance",TRUE);
+        SETRANGE(Type,Type::"Work Package");
+        SETFILTER("No.",'<>%1',OutlineAgreementSetup."Work Package Accruals");
+        CALCSUMS("Total Price (ICY)");
+        EXIT("Total Price (ICY)");
+      END;
+    END;
+
+    LOCAL PROCEDURE GetBonusLine@50009(VAR SourcePSAJobPSPLineVar@50000 : Record 5026264;VAR BonusPSAJobPSPLineVar@50001 : Record 5026264) : Boolean;
+    BEGIN
+      WITH BonusPSAJobPSPLineVar DO BEGIN
+        RESET;
+        SETRANGE("Job No.",SourcePSAJobPSPLineVar."Job No.");
+        SETRANGE("Version No.",SourcePSAJobPSPLineVar."Version No.");
+        SETRANGE("Job Budget Name",SourcePSAJobPSPLineVar."Job Budget Name");
+        SETRANGE(Type,Type::"Work Package");
+        SETRANGE("No.",OutlineAgreementSetup."Work Package Accruals");
+        EXIT(FINDFIRST);
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     39           created
+                              75           Funktion zur Automatischen Berechnung der RÅckstlelung nach énderung einer PSPZeile
+                              153          Extend Job Status with "Lost"
+                              535          Confirm instead Error on close job with existing Accruals
+    }
+    END.
+  }
+}
+

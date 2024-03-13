@@ -1,0 +1,126 @@
+OBJECT Codeunit 50113 Ext. PSA Job Budget Line Templ
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,5025886,OnAfterValidateEvent,"No.")]
+    LOCAL PROCEDURE CalcUnitCostAfterValidateNo@50001(VAR Rec@50000 : Record 5025886;VAR xRec@50001 : Record 5025886;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CalcUnitCost(Rec);
+    END;
+
+    [EventSubscriber(Table,5025886,OnAfterValidateEvent,Quantity)]
+    LOCAL PROCEDURE CalcUnitCostAfterValidateQuantity@50002(VAR Rec@50000 : Record 5025886;VAR xRec@50001 : Record 5025886;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec.Type <> Rec.Type::Item THEN BEGIN
+        EXIT;
+      END;
+      CalcUnitCost(Rec);
+    END;
+
+    [EventSubscriber(Table,5025886,OnAfterValidateEvent,"Work Type Code")]
+    LOCAL PROCEDURE CalcUnitCostAfterValidateWorkType@50000(VAR Rec@50000 : Record 5025886;VAR xRec@50001 : Record 5025886;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CalcUnitCost(Rec);
+    END;
+
+    [EventSubscriber(Table,5025886,OnAfterValidateEvent,"Purchase By Vendor")]
+    LOCAL PROCEDURE CalcUnitCostAfterValidatePurchaseByVendor@50003(VAR Rec@50000 : Record 5025886;VAR xRec@50001 : Record 5025886;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CalcUnitCost(Rec);
+    END;
+
+    LOCAL PROCEDURE CalcUnitCost@50005(VAR PSAJobBudgetLineTemplateVar@50004 : Record 5025886);
+    VAR
+      TempJobBudgetLineLoc@50000 : TEMPORARY Record 5026261;
+      JobBudgetLineLoc@50001 : Record 5026261;
+      ResourceLoc@50002 : Record 156;
+      JobLoc@50003 : Record 167;
+    BEGIN
+      IF NOT (PSAJobBudgetLineTemplateVar.Type IN [PSAJobBudgetLineTemplateVar.Type::Item,PSAJobBudgetLineTemplateVar.Type::Resource]) THEN BEGIN
+        EXIT;
+      END;
+
+      // Find open job to insert dummy values to temp budget line
+      JobLoc.SETRANGE(Complete,FALSE);
+      JobLoc.SETRANGE("Closing Invoice created",FALSE);
+      JobLoc.SETRANGE(Status,JobLoc.Status::Planning,JobLoc.Status::Open);
+      JobLoc.SETFILTER("Active Job Budget Name",'<>%1','');
+      IF JobLoc.FINDFIRST THEN BEGIN
+        JobLoc.CALCFIELDS("Active Job Budget Name","Active Version No.");
+        TempJobBudgetLineLoc.INIT;
+        TempJobBudgetLineLoc."Job No." := JobLoc."No.";
+        TempJobBudgetLineLoc."Job Budget Name" := JobLoc."Active Job Budget Name";
+        TempJobBudgetLineLoc."Version No." := JobLoc."Active Version No.";
+        TempJobBudgetLineLoc."PSP Line No." := 1;//PSAJobBudgetEntryLoc."PSP Line No.";
+        TempJobBudgetLineLoc."Line No." := 1;
+        TempJobBudgetLineLoc."Starting Date" := TODAY;
+        TempJobBudgetLineLoc."Work Type Code" := PSAJobBudgetLineTemplateVar."Work Type Code";
+        TempJobBudgetLineLoc.Type := PSAJobBudgetLineTemplateVar.Type;
+        TempJobBudgetLineLoc."Purchase By Vendor" := PSAJobBudgetLineTemplateVar."Purchase By Vendor";
+        TempJobBudgetLineLoc.VALIDATE("No.",PSAJobBudgetLineTemplateVar."No.");
+        IF (PSAJobBudgetLineTemplateVar."Unit of Measure Code" = '') AND (PSAJobBudgetLineTemplateVar.Type = PSAJobBudgetLineTemplateVar.Type::Resource) THEN BEGIN
+          ResourceLoc.GET(PSAJobBudgetLineTemplateVar."No.");
+          TempJobBudgetLineLoc.VALIDATE("Unit of Measure Code",ResourceLoc."Base Unit of Measure");
+        END ELSE BEGIN
+          TempJobBudgetLineLoc.VALIDATE("Unit of Measure Code",PSAJobBudgetLineTemplateVar."Unit of Measure Code");
+        END;
+        TempJobBudgetLineLoc.SetDontCalcQty; // to avoid problem in function CalcEstimation
+        TempJobBudgetLineLoc.Quantity := PSAJobBudgetLineTemplateVar.Quantity;
+        TempJobBudgetLineLoc.INSERT(FALSE);
+        TempJobBudgetLineLoc.FindUnitCost(0);
+        PSAJobBudgetLineTemplateVar."Direct Unit Cost (LCY)" := TempJobBudgetLineLoc."Direct Unit Cost (LCY)";
+      END;
+    END;
+
+    PROCEDURE LookupVendor@50004(VAR PSAJobBudgetLineTemplateVar@50000 : Record 5025886;VAR VendorVar@5025851 : Record 23) : Boolean;
+    VAR
+      ItemVendLoc@5025850 : Record 99;
+    BEGIN
+      IF (PSAJobBudgetLineTemplateVar.Type = PSAJobBudgetLineTemplateVar.Type::Item) AND
+        ItemVendLoc.READPERMISSION
+      THEN BEGIN
+        ItemVendLoc.INIT;
+        ItemVendLoc.SETRANGE("Item No.",PSAJobBudgetLineTemplateVar."No.");
+        ItemVendLoc.SETRANGE("Vendor No.",PSAJobBudgetLineTemplateVar."Purchase By Vendor");
+        IF NOT ItemVendLoc.FINDLAST THEN BEGIN
+          ItemVendLoc."Item No." := PSAJobBudgetLineTemplateVar."No.";
+          ItemVendLoc."Vendor No." := PSAJobBudgetLineTemplateVar."Purchase By Vendor";
+        END;
+        ItemVendLoc.SETRANGE("Vendor No.");
+        IF PAGE.RUNMODAL(0,ItemVendLoc) = ACTION::LookupOK THEN BEGIN
+          VendorVar.GET(ItemVendLoc."Vendor No.");
+          EXIT(TRUE);
+        END;
+        EXIT(FALSE);
+      END ELSE BEGIN
+        VendorVar."No." := PSAJobBudgetLineTemplateVar."Purchase By Vendor";
+        EXIT(PAGE.RUNMODAL(0,VendorVar) = ACTION::LookupOK);
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-11  stw     697          New Fields: Purchase by Vendor, Direct Unit Cost (LCY)
+    }
+    END.
+  }
+}
+

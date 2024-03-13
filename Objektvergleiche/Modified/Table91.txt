@@ -1,0 +1,778 @@
+OBJECT Table 91 User Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=NAVW114.00,KFW11.00.00,ZPE11.00.10,PSA14.00.30,KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               User@1000 : Record 2000000120;
+             BEGIN
+               IF "E-Mail" <> '' THEN
+                 EXIT;
+               IF "User ID" <> '' THEN
+                 EXIT;
+               User.SETRANGE("User Name","User ID");
+               IF User.FINDFIRST THEN
+                 "E-Mail" := COPYSTR(User."Contact Email",1,MAXSTRLEN("E-Mail"));
+             END;
+
+    OnDelete=VAR
+               NotificationSetup@1000 : Record 1512;
+             BEGIN
+               NotificationSetup.SETRANGE("User ID","User ID");
+               NotificationSetup.DELETEALL(TRUE);
+             END;
+
+    ReplicateData=No;
+    CaptionML=[DEU=Benutzer Einrichtung;
+               ENU=User Setup];
+    LookupPageID=Page119;
+    DrillDownPageID=Page119;
+  }
+  FIELDS
+  {
+    { 1   ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnValidate=VAR
+                                                                UserMgt@1000 : Codeunit 418;
+                                                              BEGIN
+                                                                UserMgt.ValidateUserID("User ID");
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              UserMgt@1000 : Codeunit 418;
+                                                            BEGIN
+                                                              UserMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Allow Posting From  ;Date          ;OnValidate=BEGIN
+                                                                CheckAllowedPostingDates(0);
+                                                              END;
+
+                                                   CaptionML=[DEU=Buchungen zugel. ab;
+                                                              ENU=Allow Posting From] }
+    { 3   ;   ;Allow Posting To    ;Date          ;OnValidate=BEGIN
+                                                                CheckAllowedPostingDates(0);
+                                                              END;
+
+                                                   CaptionML=[DEU=Buchungen zugel. bis;
+                                                              ENU=Allow Posting To] }
+    { 4   ;   ;Register Time       ;Boolean       ;CaptionML=[DEU=Protokollzeit;
+                                                              ENU=Register Time] }
+    { 10  ;   ;Salespers./Purch. Code;Code20      ;TableRelation=Salesperson/Purchaser;
+                                                   OnValidate=VAR
+                                                                UserSetup@1000 : Record 91;
+                                                              BEGIN
+                                                                IF "Salespers./Purch. Code" <> '' THEN BEGIN
+                                                                  ValidateSalesPersonPurchOnUserSetup(Rec);
+                                                                  UserSetup.SETCURRENTKEY("Salespers./Purch. Code");
+                                                                  UserSetup.SETRANGE("Salespers./Purch. Code","Salespers./Purch. Code");
+                                                                  IF UserSetup.FINDFIRST THEN
+                                                                    ERROR(Text001,"Salespers./Purch. Code",UserSetup."User ID");
+                                                                  UpdateSalesPerson;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Verk.-/Eink„ufercode;
+                                                              ENU=Salespers./Purch. Code] }
+    { 11  ;   ;Approver ID         ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   OnValidate=BEGIN
+                                                                IF "Approver ID" = "User ID" THEN
+                                                                  FIELDERROR("Approver ID");
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              UserSetup@1000 : Record 91;
+                                                            BEGIN
+                                                              UserSetup.SETFILTER("User ID",'<>%1',"User ID");
+                                                              IF PAGE.RUNMODAL(PAGE::"Approval User Setup",UserSetup) = ACTION::LookupOK THEN
+                                                                VALIDATE("Approver ID",UserSetup."User ID");
+                                                            END;
+
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Genehmiger-ID;
+                                                              ENU=Approver ID] }
+    { 12  ;   ;Sales Amount Approval Limit;Integer;OnValidate=BEGIN
+                                                                IF "Unlimited Sales Approval" AND ("Sales Amount Approval Limit" <> 0) THEN
+                                                                  ERROR(Text003,FIELDCAPTION("Sales Amount Approval Limit"),FIELDCAPTION("Unlimited Sales Approval"));
+                                                                IF "Sales Amount Approval Limit" < 0 THEN
+                                                                  ERROR(Text005);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grenzbetrag fr Verkauf;
+                                                              ENU=Sales Amount Approval Limit];
+                                                   BlankZero=Yes }
+    { 13  ;   ;Purchase Amount Approval Limit;Integer;
+                                                   OnValidate=BEGIN
+                                                                IF "Unlimited Purchase Approval" AND ("Purchase Amount Approval Limit" <> 0) THEN
+                                                                  ERROR(Text003,FIELDCAPTION("Purchase Amount Approval Limit"),FIELDCAPTION("Unlimited Purchase Approval"));
+                                                                IF "Purchase Amount Approval Limit" < 0 THEN
+                                                                  ERROR(Text005);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grenzbetrag fr Einkauf;
+                                                              ENU=Purchase Amount Approval Limit];
+                                                   BlankZero=Yes }
+    { 14  ;   ;Unlimited Sales Approval;Boolean   ;OnValidate=BEGIN
+                                                                IF "Unlimited Sales Approval" THEN
+                                                                  "Sales Amount Approval Limit" := 0;
+                                                              END;
+
+                                                   CaptionML=[DEU=Unbegrenzte Verkaufsgenehmigung;
+                                                              ENU=Unlimited Sales Approval] }
+    { 15  ;   ;Unlimited Purchase Approval;Boolean;OnValidate=BEGIN
+                                                                IF "Unlimited Purchase Approval" THEN
+                                                                  "Purchase Amount Approval Limit" := 0;
+                                                              END;
+
+                                                   CaptionML=[DEU=Unbegrenzte Einkaufsgenehmigung;
+                                                              ENU=Unlimited Purchase Approval] }
+    { 16  ;   ;Substitute          ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   OnValidate=BEGIN
+                                                                IF Substitute = "User ID" THEN
+                                                                  FIELDERROR(Substitute);
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              UserSetup@1000 : Record 91;
+                                                            BEGIN
+                                                              UserSetup.SETFILTER("User ID",'<>%1',"User ID");
+                                                              IF PAGE.RUNMODAL(PAGE::"Approval User Setup",UserSetup) = ACTION::LookupOK THEN
+                                                                VALIDATE(Substitute,UserSetup."User ID");
+                                                            END;
+
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Stellvertreter;
+                                                              ENU=Substitute] }
+    { 17  ;   ;E-Mail              ;Text100       ;OnValidate=VAR
+                                                                MailManagement@1000 : Codeunit 9520;
+                                                              BEGIN
+                                                                UpdateSalesPerson;
+                                                                MailManagement.ValidateEmailAddressField("E-Mail");
+                                                              END;
+
+                                                   ExtendedDatatype=E-Mail;
+                                                   CaptionML=[DEU=E-Mail;
+                                                              ENU=E-Mail] }
+    { 19  ;   ;Request Amount Approval Limit;Integer;
+                                                   OnValidate=BEGIN
+                                                                IF "Unlimited Request Approval" AND ("Request Amount Approval Limit" <> 0) THEN
+                                                                  ERROR(Text003,FIELDCAPTION("Request Amount Approval Limit"),FIELDCAPTION("Unlimited Request Approval"));
+                                                                IF "Request Amount Approval Limit" < 0 THEN
+                                                                  ERROR(Text005);
+                                                              END;
+
+                                                   CaptionML=[DEU=Grenzbetrag fr Anfrageanforderung;
+                                                              ENU=Request Amount Approval Limit];
+                                                   BlankZero=Yes }
+    { 20  ;   ;Unlimited Request Approval;Boolean ;OnValidate=BEGIN
+                                                                IF "Unlimited Request Approval" THEN
+                                                                  "Request Amount Approval Limit" := 0;
+                                                              END;
+
+                                                   CaptionML=[DEU=Unbegrenzte Anfragegenehmigung;
+                                                              ENU=Unlimited Request Approval] }
+    { 21  ;   ;Approval Administrator;Boolean     ;OnValidate=VAR
+                                                                UserSetup@1000 : Record 91;
+                                                              BEGIN
+                                                                IF "Approval Administrator" THEN BEGIN
+                                                                  UserSetup.SETRANGE("Approval Administrator",TRUE);
+                                                                  IF NOT UserSetup.ISEMPTY THEN
+                                                                    FIELDERROR("Approval Administrator");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Genehmigungsadministrator;
+                                                              ENU=Approval Administrator] }
+    { 31  ;   ;License Type        ;Option        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(User."License Type" WHERE (User Name=FIELD(User ID)));
+                                                   CaptionML=[DEU=Lizenztyp;
+                                                              ENU=License Type];
+                                                   OptionCaptionML=[DEU=Vollst„ndiger Benutzer,Eingeschr„nkter Benutzer,Einziger Benutzer des Ger„ts,Windows-Gruppe,Externer Benutzer;
+                                                                    ENU=Full User,Limited User,Device Only User,Windows Group,External User];
+                                                   OptionString=Full User,Limited User,Device Only User,Windows Group,External User }
+    { 950 ;   ;Time Sheet Admin.   ;Boolean       ;CaptionML=[DEU=Arbeitszeitnachweisadministrator;
+                                                              ENU=Time Sheet Admin.] }
+    { 5600;   ;Allow FA Posting From;Date         ;CaptionML=[DEU=Anlagenbuchungen zugel. ab;
+                                                              ENU=Allow FA Posting From] }
+    { 5601;   ;Allow FA Posting To ;Date          ;CaptionML=[DEU=Anlagenbuchungen zugel. bis;
+                                                              ENU=Allow FA Posting To] }
+    { 5700;   ;Sales Resp. Ctr. Filter;Code10     ;TableRelation="Responsibility Center".Code;
+                                                   CaptionML=[DEU=Verk.-Zust„ndigk.-Einh. Filter;
+                                                              ENU=Sales Resp. Ctr. Filter] }
+    { 5701;   ;Purchase Resp. Ctr. Filter;Code10  ;TableRelation="Responsibility Center";
+                                                   CaptionML=[DEU=Eink.-Zust„ndigk.-Einh. Filter;
+                                                              ENU=Purchase Resp. Ctr. Filter] }
+    { 5900;   ;Service Resp. Ctr. Filter;Code10   ;TableRelation="Responsibility Center";
+                                                   CaptionML=[DEU=Serv.-Zust„ndigk.-Einh. Filter;
+                                                              ENU=Service Resp. Ctr. Filter] }
+    { 50000;  ;Allow Job Status Change;Boolean    ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erlaubnis Projektstatuswechsel/Budget„nderung in Auftrag;
+                                                              ENU=Allow Job Status Change/Budgetmodification in Order];
+                                                   Description=KVS001.stw }
+    { 50001;  ;Allow Job Posting Quote Change;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erlaube Projektbuchung Angebot-Žnderung;
+                                                              ENU=Allow Job Posting Quote Change];
+                                                   Description=KVS001.stw }
+    { 50002;  ;Company Location Code;Code10       ;TableRelation="Company Location";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Firmenstandortcode;
+                                                              ENU=Company Location Code];
+                                                   Description=HIS }
+    { 50005;  ;User Full Name      ;Text80        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(User."Full Name" WHERE (User Name=FIELD(User ID)));
+                                                   CaptionML=[DEU=Benutzername;
+                                                              ENU=User Name];
+                                                   Description=HIS113.DAKO;
+                                                   Editable=No }
+    { 50007;  ;Equipment Admin     ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Inventar Admin;
+                                                              ENU=Equipment Admin];
+                                                   Description=HIS.DAKO }
+    { 50008;  ;Cost Center Filter ZDE;Text50      ;OnValidate=BEGIN
+                                                                // HIS318.DAKO++
+                                                                TESTFIELD("Other Resources",TRUE);
+                                                                // HIS318.DAKO--
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Kostenstellenfilter ZDE;
+                                                              ENU=Cost Center Filter ZDE];
+                                                   Description=HIS318.DAKO }
+    { 50009;  ;Responsibility Center Filter;Text100;
+                                                   OnLookup=VAR
+                                                              rRespCenter@50000 : Record 5714;
+                                                              fRespCenterList@50001 : Page 5715;
+                                                              UserSetup@50002 : Record 91;
+                                                            BEGIN
+                                                              fRespCenterList.LOOKUPMODE(TRUE);
+                                                              IF fRespCenterList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                                                fRespCenterList.GETRECORD(rRespCenter);
+                                                                IF "Responsibility Center Filter" = '' THEN
+                                                                  "Responsibility Center Filter" := rRespCenter.Code
+                                                                ELSE
+                                                                  "Responsibility Center Filter" := "Responsibility Center Filter" + '|' + rRespCenter.Code;
+                                                              END;
+                                                            END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zust„ndigkeitseinheit Filter;
+                                                              ENU=Responsibility Center Filter];
+                                                   Description=HIS446.DAKO }
+    { 50010;  ;Allow Sales Posting wo Job No.;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erlaube Verkaufsbuchung ohne Projektnr.;
+                                                              ENU=Allow Sales Posting without Job No.];
+                                                   Description=KVS001.stw }
+    { 50011;  ;Allow Purch Posting wo Job No.;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erlaube Einkaufsbuchung ohne Projektnr.;
+                                                              ENU=Allow Purchase Posting without Job No.];
+                                                   Description=KVS001.stw }
+    { 50020;  ;Allow Purch. Order Release;Boolean ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Erlaube Freigabe Bestellung;
+                                                              ENU=Allow Purch. Order Release];
+                                                   Description=HIS017.dko }
+    { 50021;  ;Allow Purch. Invoice Release;Boolean;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Erlaube Freigabe Rechnung;
+                                                              ENU=Allow Purch. Invoice Release];
+                                                   Description=HIS017.dko }
+    { 50025;  ;Allow aWF To-Do deletion;Boolean   ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Erlaube L”schung aWF Aufgabe;
+                                                              ENU=Allow aWF To-Do deletion];
+                                                   Description=HIS194.dako }
+    { 50026;  ;Allow Equipment License;Boolean    ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erlaube Inventar Lizenzen;
+                                                              ENU=Allow Equipment License];
+                                                   Description=HIS432.dako }
+    { 50027;  ;Allow Equipment OccSafety;Boolean  ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erlaube Inventar ASI;
+                                                              ENU=Allow Equipment OccSafety];
+                                                   Description=HIS434.dako }
+    { 50030;  ;All Vendors visible ;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Alle Keditoren sichtbar;
+                                                              ENU=All Vendors visible];
+                                                   Description=HIS.DAKO }
+    { 50200;  ;SAP Interface Administrator;Boolean;CaptionML=[DEU=SAP Schnittstellen Administrator;
+                                                              ENU=SAP Interface Administrator];
+                                                   Description=KVS001.stw }
+    { 50201;  ;Compliance Officer  ;Boolean       ;CaptionML=[DEU=Compliance Beauftragter;
+                                                              ENU=Compliance Officer];
+                                                   Description=KVS001.stw }
+    { 50600;  ;Edit Job Closing    ;Boolean       ;CaptionML=[DEU=Projektabschluss bearbeiten;
+                                                              ENU=Edit Job Closing];
+                                                   Description=KVS001.stw }
+    { 50601;  ;Edit Job Sales Correction;Boolean  ;CaptionML=[DEU=Projekt Umsatzkorrektur bearb.;
+                                                              ENU=Edit Job Sales Correction];
+                                                   Description=KVS001.stw }
+    { 50602;  ;Set Job Status to Completed;Boolean;CaptionML=[DEU=Projektstatus auf Abgeschlossen setzen;
+                                                              ENU=Set Job Status to Completed];
+                                                   Description=KVS001.stw }
+    { 50603;  ;Update Prices In Entries;Boolean   ;CaptionML=[DEU=Aktualisierung Preise in Posten;
+                                                              ENU=Update Prices In Entries];
+                                                   Description=KVS001.stw }
+    { 5025850;;Employee No.        ;Code20        ;TableRelation=Employee;
+                                                   OnValidate=BEGIN
+                                                                // Start psa03.mr
+                                                                IF Employee.GET("Employee No.") THEN
+                                                                  "Resource No." := Employee."Resource No.";
+                                                                // Stop psa03.mr
+                                                              END;
+
+                                                   CaptionML=[DEU=Mitarbeiternr.;
+                                                              ENU=Employee No.] }
+    { 5025851;;Other Resources     ;Boolean       ;OnValidate=BEGIN
+                                                                // HIS318.DAKO++
+                                                                IF NOT "Other Resources" THEN BEGIN
+                                                                  "Cost Center Filter ZDE" := '';
+                                                                END;
+                                                                // HIS318.DAKO--
+                                                              END;
+
+                                                   CaptionML=[DEU=Andere Ressourcen in Zeiterfassung;
+                                                              ENU=Other resources in time accounting] }
+    { 5025854;;Cockpit Create Job  ;Boolean       ;ObsoleteState=Removed;
+                                                   ObsoleteReason=PSA Unused Field;
+                                                   CaptionML=[DEU=Cockpit Projekt erstellen;
+                                                              ENU=Cockpit Create Job] }
+    { 5025855;;Cockpit Jobs        ;Boolean       ;ObsoleteState=Removed;
+                                                   ObsoleteReason=PSA Unused Field;
+                                                   CaptionML=[DEU=Cockpit Projekte;
+                                                              ENU=Cockpit Jobs] }
+    { 5025856;;Resource No.        ;Code20        ;TableRelation=Resource;
+                                                   CaptionML=[DEU=Ressourcennr.;
+                                                              ENU=Resource No.] }
+    { 5025857;;Jobs Resp. Ctr. Filter;Code10      ;TableRelation="Responsibility Center";
+                                                   CaptionML=[DEU=Projekt-Zust„ndigk.-Einh. Filter;
+                                                              ENU=Jobs Resp. Ctr. Filter] }
+    { 5025873;;MS Project Pred. Separator;Option  ;CaptionML=[DEU=MS Project Vorg„nger Trennzeichen;
+                                                              ENU=MS Project Predecessors Separator];
+                                                   OptionCaptionML=[DEU=Komma,Semikolon;
+                                                                    ENU=Comma,Semicolon];
+                                                   OptionString=Comma,Semicolon }
+    { 5025880;;Orderbase Write Permission;Boolean ;ObsoleteState=Removed;
+                                                   ObsoleteReason=PSA Removed Orderbase Years before;
+                                                   CaptionML=[DEU=Orderbase Schreibaktiv;
+                                                              ENU=Orderbase Write Permission] }
+    { 5025881;;Plan only own Res. in Res.Plan;Boolean;
+                                                   CaptionML=[DEU=Nur eigene Ress. planen in Res.Plan;
+                                                              ENU=Plan only own Res. in Res.Plan] }
+    { 5025882;;Planning Location Code;Code20      ;TableRelation="Planning Location";
+                                                   CaptionML=[DEU=Planungsstandort Code;
+                                                              ENU=Planning Location Code];
+                                                   Description=PSA027.stw }
+    { 5025883;;Resource Planer     ;Boolean       ;CaptionML=[DEU=Ressourcenplaner;
+                                                              ENU=Resource Planer];
+                                                   Description=PSA027.stw }
+    { 5025884;;Team Filter for Res. Request;Code20;TableRelation="Resource Team";
+                                                   CaptionML=[DEU=Team-Filter fr Ressourcenanfragen;
+                                                              ENU=Team Filter for Resource Planning Request];
+                                                   Description=PSA027.stw }
+    { 5025885;;Planning Department Filter;Code20  ;TableRelation="Planning Department";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Planungsabteilungsfilter;
+                                                              ENU=Planning Department Filter];
+                                                   Description=PSA029.stw }
+    { 5048750;;Cockpit Contacts    ;Boolean       ;CaptionML=[DEU=Kontaktverwaltung Kontakte;
+                                                              ENU=Cockpit Contacts] }
+    { 5048751;;Cockpit Profiles    ;Boolean       ;CaptionML=[DEU=Kontaktverwaltung Profile;
+                                                              ENU=Cockpit Profiles] }
+    { 5048752;;Cockpit ToDos       ;Boolean       ;CaptionML=[DEU=Kontaktverwaltung Aufgaben;
+                                                              ENU=Cockpit ToDos] }
+    { 5048753;;Cockpit Sales Quotes;Boolean       ;CaptionML=[DEU=Kontaktverwaltung VK Angebote;
+                                                              ENU=Cockpit Sales Quotes] }
+    { 5048754;;Cockpit Purch. Quotes;Boolean      ;CaptionML=[DEU=Kontaktverwaltung EK Anfragen;
+                                                              ENU=Cockpit Purch. Quotes] }
+    { 5048755;;Cockpit Sales Orders;Boolean       ;CaptionML=[DEU=Kontaktverwaltung VK Auftr„ge;
+                                                              ENU=Cockpit Sales Orders] }
+    { 5048756;;Cockpit Purch. Orders;Boolean      ;CaptionML=[DEU=Kontaktverwaltung EK Bestellungen;
+                                                              ENU=Cockpit Purch. Orders] }
+    { 5048757;;Cockpit Sales Invoices;Boolean     ;CaptionML=[DEU=Kontaktverwaltung VK Rechnungen;
+                                                              ENU=Cockpit Sales Invoices] }
+    { 5048758;;Cockpit Purch. Invoices;Boolean    ;CaptionML=[DEU=Kontaktverwaltung EK Rechnungen;
+                                                              ENU=Cockpit Purch. Invoices] }
+    { 5048759;;Cockpit Sales Cr.Memos;Boolean     ;CaptionML=[DEU=Kontaktverwaltung VK Gutschriften;
+                                                              ENU=Cockpit Sales Cr.Memos] }
+    { 5048760;;Cockpit Purch. Cr.Memos;Boolean    ;CaptionML=[DEU=Kontaktverwaltung EK Gutschriften;
+                                                              ENU=Cockpit Purch. Cr.Memos] }
+    { 5048761;;Cockpit Activities  ;Boolean       ;CaptionML=[DEU=Kontaktverwaltung Aktivit„ten;
+                                                              ENU=Cockpit Activities] }
+    { 5048762;;Cockpit Opportunities;Boolean      ;CaptionML=[DEU=Kontaktverwaltung VK-Chancen;
+                                                              ENU=Cockpit Opportunities] }
+    { 5048763;;Cockpit Forecast    ;Boolean       ;CaptionML=[DEU=Kontaktverwaltung Forecast;
+                                                              ENU=Cockpit Forecast] }
+    { 5048770;;Cockpit Create Contacts;Boolean    ;CaptionML=[DEU=Kontaktverwaltung Ansprechp. erstellen;
+                                                              ENU=Cockpit Create Contacts] }
+    { 5048771;;Cockpit Create Call ;Boolean       ;CaptionML=[DEU=Kontaktverwaltung Anruf erstellen;
+                                                              ENU=Cockpit Create Call] }
+    { 5048772;;Cockpit Create ToDo ;Boolean       ;CaptionML=[DEU=Kontaktverwaltung Aufgabe erstellen;
+                                                              ENU=Cockpit Create ToDo] }
+    { 5048773;;Cockpit Create Activity;Boolean    ;CaptionML=[DEU=Kontaktverwaltung Aktivit„t erstellen;
+                                                              ENU=Cockpit Create Activity] }
+    { 5048774;;Cockpit Create Sales Quote;Boolean ;CaptionML=[DEU=Kontaktverwaltung VK Angebot erstellen;
+                                                              ENU=Cockpit Create Sales Quote] }
+    { 5048775;;Cockpit Create Purch. Quote;Boolean;CaptionML=[DEU=Kontaktverwaltung EK Anfrage erstellen;
+                                                              ENU=Cockpit Create Purch. Quote] }
+    { 5048776;;Cockpit Create Sales Order;Boolean ;CaptionML=[DEU=Kontaktverwaltung VK Auftrag erstellen;
+                                                              ENU=Cockpit Create Sales Order] }
+    { 5048777;;Cockpit Create Purch. Order;Boolean;CaptionML=[DEU=Kontaktverwaltung EK Bestellung erstellen;
+                                                              ENU=Cockpit Create Purch. Order] }
+    { 5048778;;Cockpit Create Opportunity;Boolean ;CaptionML=[DEU=Kontaktverwaltung VK-Chance erstellen;
+                                                              ENU=Cockpit Create Opportunity] }
+    { 5048780;;Cockpit Create Sales Bl Order;Boolean;
+                                                   CaptionML=[DEU=Kontaktverwaltung VK Rahmenauftrag erstellen;
+                                                              ENU=Cockpit Create Sales Blanket Order] }
+    { 5048781;;Cockpit Create Purch. Bl Order;Boolean;
+                                                   CaptionML=[DEU=Kontaktverwaltung EK Rahmenbestellung erstellen;
+                                                              ENU=Cockpit Create Purch. Blanket Order] }
+    { 5048782;;Def. Salesperson Code;Code20       ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=Vorg. Verk„ufer Code;
+                                                              ENU=Def. Salesperson Code] }
+    { 5048783;;Def. Salesperson Code 2;Code20     ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=Vorg. Verk„ufer Code 2;
+                                                              ENU=Def. Salesperson Code 2] }
+    { 5048784;;Min. Profit Deviation Allowed;Boolean;
+                                                   CaptionML=[DEU=Mindest-DB Unterschreitung erlaubt;
+                                                              ENU=Minimum profit deviation allowed] }
+    { 5487260;;Resubmission        ;Boolean       ;CaptionML=[DEU=Wiedervorlage;
+                                                              ENU=Resubmission];
+                                                   Description=ZPE-001.jro }
+    { 5487261;;Resubmission assignment;Code20     ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=Zuordnung Wiedervorlage;
+                                                              ENU=Resubmission assignment];
+                                                   Description=ZPE-001.jro }
+    { 5487262;;Permission for all Locations;Boolean;
+                                                   CaptionML=[DEU=Berechtigung fr alle Lagerorte;
+                                                              ENU=Permission for all Locations];
+                                                   Description=ZPE-001.jro }
+    { 5487263;;Allow Prod. Order Cancel;Boolean   ;CaptionML=[DEU=FA-Storno erlaubt;
+                                                              ENU=Allow Prod. Order Cancel];
+                                                   Description=ZPE-002.cj }
+    { 5488139;;Approval Flow Code  ;Code10        ;TableRelation="Approval Flow BANF".Code;
+                                                   CaptionML=[DEU=Genehmigungsablauf Code;
+                                                              ENU=Approval Flow Code] }
+  }
+  KEYS
+  {
+    {    ;User ID                                 ;Clustered=Yes }
+    {    ;Salespers./Purch. Code                   }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001@1000 : TextConst 'DEU=Der Verk„ufer-/Eink„ufercode ''%1'' ist bereits einer anderen Benutzer-ID ''%2'' zugewiesen.;ENU=The %1 Salesperson/Purchaser code is already assigned to another User ID %2.';
+      Text003@1002 : TextConst 'DEU="%1 und %2 k”nnen nicht zugleich vorhanden sein. ";ENU="You cannot have both a %1 and %2. "';
+      Text005@1004 : TextConst 'DEU=Die Genehmigungsgrenzwerte k”nnen nicht kleiner als Null sein.;ENU=You cannot have approval limits less than zero.';
+      SalesPersonPurchaser@1011 : Record 13;
+      PrivacyBlockedGenericErr@1013 : TextConst '@@@="%1 = salesperson / purchaser code.";DEU="""Datenschutzsperre"" darf fr den Verk„ufer/Eink„ufer %1 nicht ""true"" sein.";ENU=Privacy Blocked must not be true for Salesperson / Purchaser %1.';
+      UserSetupManagement@1001 : Codeunit 5700;
+      _PSA_@5025850 : Boolean;
+      Employee@5025851 : Record 5200;
+
+    [External]
+    PROCEDURE CreateApprovalUserSetup@3(User@1000 : Record 2000000120);
+    VAR
+      UserSetup@1001 : Record 91;
+      ApprovalUserSetup@1002 : Record 91;
+    BEGIN
+      ApprovalUserSetup.INIT;
+      ApprovalUserSetup.VALIDATE("User ID",User."User Name");
+      ApprovalUserSetup.VALIDATE("Sales Amount Approval Limit",GetDefaultSalesAmountApprovalLimit);
+      ApprovalUserSetup.VALIDATE("Purchase Amount Approval Limit",GetDefaultPurchaseAmountApprovalLimit);
+      ApprovalUserSetup.VALIDATE("E-Mail",User."Contact Email");
+      UserSetup.SETRANGE("Sales Amount Approval Limit",UserSetup.GetDefaultSalesAmountApprovalLimit);
+      IF UserSetup.FINDFIRST THEN
+        ApprovalUserSetup.VALIDATE("Approver ID",UserSetup."Approver ID");
+      IF ApprovalUserSetup.INSERT THEN;
+    END;
+
+    [External]
+    PROCEDURE GetDefaultSalesAmountApprovalLimit@1() : Integer;
+    VAR
+      UserSetup@1001 : Record 91;
+      DefaultApprovalLimit@1000 : Integer;
+      LimitedApprovers@1002 : Integer;
+    BEGIN
+      UserSetup.SETRANGE("Unlimited Sales Approval",FALSE);
+
+      IF UserSetup.FINDFIRST THEN BEGIN
+        DefaultApprovalLimit := UserSetup."Sales Amount Approval Limit";
+        LimitedApprovers := UserSetup.COUNT;
+        UserSetup.SETRANGE("Sales Amount Approval Limit",DefaultApprovalLimit);
+        IF LimitedApprovers = UserSetup.COUNT THEN
+          EXIT(DefaultApprovalLimit);
+      END;
+
+      // Return 0 if no user setup exists or no default value is found
+      EXIT(0);
+    END;
+
+    [External]
+    PROCEDURE GetDefaultPurchaseAmountApprovalLimit@2() : Integer;
+    VAR
+      UserSetup@1002 : Record 91;
+      DefaultApprovalLimit@1001 : Integer;
+      LimitedApprovers@1000 : Integer;
+    BEGIN
+      UserSetup.SETRANGE("Unlimited Purchase Approval",FALSE);
+
+      IF UserSetup.FINDFIRST THEN BEGIN
+        DefaultApprovalLimit := UserSetup."Purchase Amount Approval Limit";
+        LimitedApprovers := UserSetup.COUNT;
+        UserSetup.SETRANGE("Purchase Amount Approval Limit",DefaultApprovalLimit);
+        IF LimitedApprovers = UserSetup.COUNT THEN
+          EXIT(DefaultApprovalLimit);
+      END;
+
+      // Return 0 if no user setup exists or no default value is found
+      EXIT(0);
+    END;
+
+    [External]
+    PROCEDURE HideExternalUsers@5();
+    VAR
+      PermissionManager@1001 : Codeunit 9002;
+      OriginalFilterGroup@1000 : Integer;
+    BEGIN
+      IF NOT PermissionManager.SoftwareAsAService THEN
+        EXIT;
+
+      OriginalFilterGroup := FILTERGROUP;
+      FILTERGROUP := 2;
+      CALCFIELDS("License Type");
+      SETFILTER("License Type",'<>%1',"License Type"::"External User");
+      FILTERGROUP := OriginalFilterGroup;
+    END;
+
+    LOCAL PROCEDURE UpdateSalesPerson@4();
+    VAR
+      SalespersonPurchaser@1000 : Record 13;
+    BEGIN
+      IF ("E-Mail" <> '') AND SalespersonPurchaser.GET("Salespers./Purch. Code") THEN BEGIN
+        SalespersonPurchaser."E-Mail" := COPYSTR("E-Mail",1,MAXSTRLEN(SalespersonPurchaser."E-Mail"));
+        SalespersonPurchaser.MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE ValidateSalesPersonPurchOnUserSetup@298(UserSetup2@1000 : Record 91);
+    BEGIN
+      IF UserSetup2."Salespers./Purch. Code" <> '' THEN
+        IF SalesPersonPurchaser.GET(UserSetup2."Salespers./Purch. Code") THEN
+          IF SalesPersonPurchaser.VerifySalesPersonPurchaserPrivacyBlocked(SalesPersonPurchaser) THEN
+            ERROR(PrivacyBlockedGenericErr,UserSetup2."Salespers./Purch. Code")
+    END;
+
+    [External]
+    PROCEDURE CheckAllowedPostingDates@6(NotificationType@1000 : 'Error,Notification');
+    BEGIN
+      UserSetupManagement.CheckAllowedPostingDatesRange(
+        "Allow Posting From","Allow Posting To",NotificationType,DATABASE::"User Setup");
+    END;
+
+    LOCAL PROCEDURE _PSAF_@5025851();
+    BEGIN
+    END;
+
+    [External]
+    PROCEDURE SetAllCRMFields@5025850(MarkPar@5025850 : Boolean);
+    BEGIN
+      // START PSA018.mr
+      "Cockpit Contacts" := MarkPar;
+      "Cockpit Profiles" := MarkPar;
+      "Cockpit ToDos" := MarkPar;
+      "Cockpit Sales Quotes" := MarkPar;
+      "Cockpit Purch. Quotes" := MarkPar;
+      "Cockpit Sales Orders" := MarkPar;
+      "Cockpit Purch. Orders" := MarkPar;
+      "Cockpit Sales Invoices" := MarkPar;
+      "Cockpit Purch. Invoices" := MarkPar;
+      "Cockpit Sales Cr.Memos" := MarkPar;
+      "Cockpit Purch. Cr.Memos" := MarkPar;
+      "Cockpit Activities" := MarkPar;
+      "Cockpit Opportunities" := MarkPar;
+      "Cockpit Forecast" := MarkPar;
+      "Cockpit Create Contacts" := MarkPar;
+      "Cockpit Create Call" := MarkPar;
+      "Cockpit Create ToDo" := MarkPar;
+      "Cockpit Create Activity" := MarkPar;
+      "Cockpit Create Sales Quote" := MarkPar;
+      "Cockpit Create Purch. Quote" := MarkPar;
+      "Cockpit Create Sales Order" := MarkPar;
+      "Cockpit Create Purch. Order" := MarkPar;
+      "Cockpit Create Opportunity" := MarkPar;
+      "Cockpit Create Sales Bl Order" := MarkPar;
+      "Cockpit Create Purch. Bl Order" := MarkPar;
+      MODIFY(FALSE);
+      // STOP PSA018.mr
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      DDE  Daniel Detzel
+      MKL  Michael Kahlert
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      01  2007-05-30  MKL  70-01        New fields
+                                        -5048750 "Cockpit Contacts"
+                                        -5048751 "Cockpit Profiles"
+                                        -5048752 "Cockpit ToDos"
+                                        -5048753 "Cockpit Sales Quotes"
+                                        -5048754 "Cockpit Purch. Quotes"
+                                        -5048755 "Cockpit Sales Orders"
+                                        -5048756 "Cockpit Purch. Orders"
+                                        -5048757 "Cockpit Sales Invoices"
+                                        -5048758 "Cockpit Purch. Invoices"
+                                        -5048759 "Cockpit Sales Cr.Memos"
+                                        -5048760 "Cockpit Purch. Cr.Memos"
+                                        -5048761 "Cockpit Activities"
+                                        -5048762 "Cockpit Opportunities"
+                                        -5048763 "Cockpit Forecast"
+                                        -5048770 "Cockpit Create Contacts"
+                                        -5048771 "Cockpit Create Call"
+                                        -5048772 "Cockpit Create ToDo"
+                                        -5048773 "Cockpit Create Activity"
+                                        -5048774 "Cockpit Create Sales Quote"
+                                        -5048775 "Cockpit Create Purch. Quote"
+                                        -5048776 "Cockpit Create Sales Order"
+                                        -5048777 "Cockpit Create Purch. Order"
+                                        -5048778 "Cockpit Create Opportunity"
+      02  2013-01-17  she  01-18.05     Renamed DEU-Captions from "Cockpit..." to "Kontaktverwaltung..."
+      003 2017-05-24  dde  1503         new fields:
+                                         - 5048780 "Cockpit Create Sales Bl Order"
+                                         - 5048781 "Cockpit Create Purch. Bl Order"
+      004 2017-11-29  dm   50200        Extraction of KFW from TRD
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2017-06-26  JRO 0048  New fields added:
+                                  - 5487260 Resubmission
+                                  - 5487261 "Resubmission assignment"
+                                  - 5487262 "Permission for all Locations"
+      002 2017-08-21  CJ    61  New field 548762 "Allow Prod. Order Cancel"
+      003 2017-08-17  mmi   65  New Field 5488139 "Approval Flow Code"
+      004 2018-05-15  tme 0369  Fields "Resubmission assignment", "Def. Salesperson Code", "Def. Salesperson Code 2" enlarged to Code 20
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      User Setup
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      at
+      dde  Daniel Detzel
+      dos  Dominik Oswald
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      fsc  Florian Schnitzer
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      01  21.08.02    mr                new Fields:
+                                        5025850 Employee No., 5025851 Other Employee,
+                                        5025852 ZDE-Posting valid from, 5025853 ZDE-Posting valid until
+      02  13.08.04    at                new fields Resubmission,"Resubmission assignment"
+      03  23.12.05    mr   ST7-0162     New Field "Resource No."
+                                        Rename field 5025851 into "other resources"
+      04  07.06.06    mr   1025         WEB-ZDE new fields
+                                        5025860 WebPassword
+                                        5025861 Web Superuser
+      05  11.07.06    mr   1041         New field "WEB Time Help"
+      06  26.07.06    mr   1023         New fields
+                                          5025874 MS Project Language
+                                          5025875 MS Excel Language
+      07  14.06.07    mr   3013         New field "Orderbase Write Permission"
+      08  04.11.09    mr   3253         New Function in WTTUserMan.CryptoPassword
+      09  26.01.10    mr   3265         Resubmission deleted
+                                          5025854 Resubmission
+                                          5025855 Resubmission assignment
+      10  03.01.11    mr   3342         new field "MS Project Pred. Separator"
+      11  03.01.11    mr   3343         Delete crypto Function
+                                         new function CalcHash
+      12  19.04.12    dos  KT36         New fields
+                                        - "Web Use Project Search"
+                                        - "Web Use Job Autocomplete"
+      13  29.06.12    mr                Automation NavAttainHash CalcHash is not supported anymore because of Framework 1.1
+      14  30.07.12    stw               Deactivate Employee No.
+      15  20.08.12    dde  55           new fields: - 5025854 "Cockpit Create Job
+                                        - 5025855 "Cockpit Jobs"
+      16  17.09.12    mr   13           completed no more action in password
+      17  2012-10-24  stw  89           Merge 2013
+      18  2012-12-05  mr                new function SetAllCRMFields
+      19  2013-08-13  mr                field renamed "WEB Default Language" into "Mobile Default Language"
+      20  2014-01-28  stw               STX Field deleted in Mobile Default Language
+      21  2014-03-10  stw  357          New Field 5025857 Job Responsibility Center Filter
+      22  2014-08-21  mr                Fields deleted MS-Project Language, MS-EXCEL Language
+      23  2014-09-11  mr   563          Orderbase MB deleted
+      24  2015-01-19  stw               unused WTT Fields deleted
+      25  2015-03-13  mr   720          fields deleted
+                                          "ZDE-Posting valid from", "ZDE-Posting valid until"
+      026 2017-06-07  fsc  1550         Field added: 5025881 "Plan only own Res. in Res.Plan"
+      027 2018-09-05  stw  2063         New Fields:
+                                        5025882 Planning Location Code Code20
+                                        5025883 Resource Planning Planner Boolean
+                                        5025884 Team Filter for Res. Request
+      028 2019-04-17  mr                "Resource Planning Planer", Renamed to "Resource Planer"
+      029 2020-04-24  stw  2659         New Field 5025885 Planning Department Filter
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-05  stw     86           New Field Allow Job Status Change
+                              102          New Field Allow Job Posting Quote Change
+                              131          New Field "SAP Interface Administrator"
+                              283          New Fields: "Allow Sales Posting wo Job No.","Allow Purch Posting wo Job No."
+                              209          New Field: "Compliance Officer"
+                              906          New Field: "Company Location Code"
+                              922          new fields:
+                                            - 50600 Edit Job Closing (Boolean)
+                                            - 50601 Edit Job Sales Correction (Boolean)
+                              922          new field: 50602 Set Job Status to Completed (Boolean)
+                              1306         New Field "Update Prices in Entries"
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS017  2019-11-06  DAKO    100044966    New Field "Allow Purch. Order Release"
+                                                    New Field "Allow Purch Inv. Release"
+      002 HSI113  2020-08-18  DAKO    100058505    New Field "User Full Name"
+      003 HIS194  2021-02-01  DAKO    200044074    New Field "Allow aWF To-Do deletion"
+      004 HIS308  2021-07-29  DAKO    200054345    New Field "Equipment Admin"
+      005 HIS318  2021-08-04  DAKO    KT1508       New Field "Cost Center Filter ZDE"
+      006 HIS432  2022-04-27  DAKO    200071870    New Field "Allow Equipment License"
+      007 HIS434  2022-04-29  DAKO    200071870+   New Field "Allow Equipment OccSafety"
+      008 HIS446  2022-06-13  DAKO    200073650    New Field "Responsibility Center Filter"
+      009 HIS     2022-10-19  DAKO                 New Field "All Vendors visible"
+    }
+    END.
+  }
+}
+

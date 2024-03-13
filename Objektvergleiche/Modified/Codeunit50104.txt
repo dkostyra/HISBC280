@@ -1,0 +1,62 @@
+OBJECT Codeunit 50104 Ext. Gen. Journal Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DimensionManagement@50000 : Codeunit 408;
+
+    [EventSubscriber(Table,81,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE GetFAPostingDimBeforeInsertGenJournalLine@50001(VAR Rec@50000 : Record 81;RunTrigger@50001 : Boolean);
+    BEGIN
+      IF NOT RunTrigger THEN BEGIN
+        EXIT;
+      END;
+
+      GetFAPostingTypeDim(Rec);
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"Bal. Account No.")]
+    LOCAL PROCEDURE GetFAPostingDimAfterValidateBalAccountNoInGenJournalLine@50002(VAR Rec@50000 : Record 81;VAR xRec@50001 : Record 81;CurrFieldNo@50002 : Integer);
+    BEGIN
+      GetFAPostingTypeDim(Rec);
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"FA Posting Type")]
+    LOCAL PROCEDURE GetFAPostingDimAfterValidateFAPostingTypeInGenJournalLine@50004(VAR Rec@50000 : Record 81;VAR xRec@50001 : Record 81;CurrFieldNo@50002 : Integer);
+    BEGIN
+      GetFAPostingTypeDim(Rec);
+    END;
+
+    LOCAL PROCEDURE GetFAPostingTypeDim@50000(VAR GenJournalLineVar@50000 : Record 81);
+    VAR
+      FAPostingTypeDimensionsLoc@50001 : Record 50001;
+    BEGIN
+      FAPostingTypeDimensionsLoc.AssignFAPostingDim(GenJournalLineVar."FA Posting Type",GenJournalLineVar."FA Reclassification Entry",GenJournalLineVar."Dimension Set ID");
+      DimensionManagement.UpdateGlobalDimFromDimSetID(GenJournalLineVar."Dimension Set ID",GenJournalLineVar."Shortcut Dimension 1 Code",GenJournalLineVar."Shortcut Dimension 2 Code");
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-05  stw      272          new function GetFAPostingTypeDim
+    }
+    END.
+  }
+}
+

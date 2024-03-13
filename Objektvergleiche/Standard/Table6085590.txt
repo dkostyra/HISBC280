@@ -1,0 +1,1959 @@
+OBJECT Table 6085590 CDC Document
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.08.21;
+    Time=01:00:00;
+    Version List=DCW13.70.00.8.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 6085593=d,
+                TableData 6085594=d,
+                TableData 6085700=d;
+    DataCaptionFields=No.;
+    OnInsert=VAR
+               NoSeriesMgt@1160040000 : Codeunit 396;
+               ContiniaOnlineDC@1000 : Codeunit 6085617;
+             BEGIN
+               IsDCActivated(TRUE);
+               ContiniaOnlineDC.IsCompanyActive(TRUE);
+               IF "No." = '' THEN BEGIN
+                 GetDCSetup;
+                 DCSetup.TESTFIELD("Document Nos.");
+                 NoSeriesMgt.InitSeries(DCSetup."Document Nos.",xRec."No. Series",0D,"No.","No. Series");
+               END;
+
+               IF "Imported Date-Time" = 0DT THEN BEGIN
+                 "Imported Date-Time" := CURRENTDATETIME;
+                 "Imported by" := USERID;
+                 "Import Day" := DATE2DMY(DT2DATE("Imported Date-Time"),1);
+                 "Import Month" := DATE2DMY(DT2DATE("Imported Date-Time"),2);
+                 "Import Year" := DATE2DMY(DT2DATE("Imported Date-Time"),3);
+               END;
+             END;
+
+    OnModify=BEGIN
+               LogDocumentUsageIfValid;
+             END;
+
+    OnDelete=VAR
+               Page@1000000000 : Record 6085591;
+               Value@1000000001 : Record 6085593;
+               PurchDocMatch@161024012 : Record 6085700;
+               DocCat@1160040000 : Record 6085575;
+               DocumentCommentLine@1160040001 : Record 6085577;
+               ContiniaOnlineDC@6085573 : Codeunit 6085617;
+             BEGIN
+               IF NOT "Allow Delete" THEN
+                 IF Status = Status::Registered THEN
+                   ERROR(STRSUBSTNO(RejectedDocsDeleteErr,TABLECAPTION,"No.",FIELDCAPTION(Status),Status));
+
+               IF NOT DeleteCheckSuspended THEN BEGIN
+                 IF "Document Category Code" <> '' THEN BEGIN
+                   DocCat.GET("Document Category Code");
+                   IF NOT DocCat."Allow Deleting Documents" THEN
+                     ERROR(Text007,TABLECAPTION,"No.",DocCat.FIELDCAPTION("Allow Deleting Documents"),DocCat.TABLECAPTION,DocCat.Code);
+                 END;
+
+                 ContiniaOnlineDC.IsCompanyActive(TRUE);
+               END;
+
+               Page.SETRANGE("Document No.","No.");
+               IF NOT Page.ISEMPTY THEN
+                 Page.DELETEALL(TRUE);
+
+               Value.SETRANGE("Document No.","No.");
+               IF NOT Value.ISEMPTY THEN
+                 Value.DELETEALL(TRUE);
+
+               PurchDocMatch.SETRANGE("Document No.","No.");
+               IF NOT PurchDocMatch.ISEMPTY THEN
+                 PurchDocMatch.DELETEALL(TRUE);
+
+               DocumentCommentLine.SETRANGE("Table ID",DATABASE::"CDC Document");
+               DocumentCommentLine.SETRANGE("No.","No.");
+               IF NOT DocumentCommentLine.ISEMPTY THEN
+                 DocumentCommentLine.DELETEALL;
+
+               DeleteComments(-2);
+
+               CASE "File Type" OF
+                 "File Type"::OCR:
+                   BEGIN
+                     ClearEmailFile;
+                     ClearTiffFile;
+                     ClearPdfFile;
+                   END;
+                 "File Type"::XML:
+                   BEGIN
+                     ClearEmailFile;
+                     ClearXmlFile;
+                     ClearHtmlFile;
+                     ClearXmlAttachments;
+                   END;
+                 "File Type"::Miscellaneous:
+                   ClearMiscFile;
+               END;
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text001,TABLECAPTION);
+             END;
+
+    CaptionML=[DEU=Dokument;
+               ENU=Document];
+    LookupPageID=Page6085598;
+    DrillDownPageID=Page6085598;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Document Category Code;Code10      ;TableRelation="CDC Document Category";
+                                                   OnValidate=VAR
+                                                                NewDocument@1001 : Record 6085590;
+                                                                TempFile@1000 : TEMPORARY Record 6085614;
+                                                                CopyFiles@1160040000 : Boolean;
+                                                              BEGIN
+                                                                TESTFIELD(Status,Status::Open);
+
+                                                                VALIDATE("Source Record ID Tree ID",0);
+
+                                                                IF "Document Category Code" = xRec."Document Category Code" THEN
+                                                                  EXIT;
+
+                                                                GetDCSetup;
+
+                                                                IF (DCSetup."Document Storage Type" <> DCSetup."Document Storage Type"::"File System") OR
+                                                                  NOT DCSetup."Category Code in Archive"
+                                                                THEN
+                                                                  EXIT;
+
+                                                                // Only if using filesystem.
+                                                                CopyFiles := FALSE;
+
+                                                                IF xRec.GetTiffFile(TempFile) THEN
+                                                                  IF SetTiffFile(TempFile) THEN
+                                                                    CopyFiles := TRUE;
+
+                                                                IF xRec.GetPdfFile(TempFile) THEN
+                                                                  IF SetPdfFile(TempFile) THEN
+                                                                     CopyFiles := TRUE;
+
+                                                                IF xRec.GetMiscFile(TempFile) THEN
+                                                                  IF SetMiscFile(TempFile) THEN
+                                                                    CopyFiles := TRUE;
+
+                                                                IF xRec.GetEmailFile(TempFile) THEN
+                                                                  IF SetEmailFile(TempFile) THEN
+                                                                    CopyFiles := TRUE;
+
+                                                                COMMIT;
+
+                                                                IF NOT CopyFiles THEN
+                                                                  EXIT;
+
+                                                                IF xRec.HasTiffFile THEN
+                                                                  xRec.ClearTiffFile;
+
+                                                                IF xRec.HasPdfFile THEN
+                                                                  xRec.ClearPdfFile;
+
+                                                                IF xRec.HasMiscFile THEN
+                                                                  xRec.ClearMiscFile;
+
+                                                                IF xRec.HasEmailFile THEN
+                                                                  xRec.ClearEmailFile;
+                                                              END;
+
+                                                   CaptionML=[DEU=Belegkategoriencode;
+                                                              ENU=Document Category Code];
+                                                   NotBlank=Yes }
+    { 3   ;   ;TIFF Image File     ;BLOB          ;CaptionML=[DEU=TIFF Bilddatei;
+                                                              ENU=TIFF Image File] }
+    { 6   ;   ;Template No.        ;Code20        ;TableRelation=IF (File Type=FILTER(<>XML)) "CDC Template" WHERE (Category Code=FIELD(Document Category Code),
+                                                                                                                    Source Record ID Tree ID=FIELD(Source Record ID Tree ID),
+                                                                                                                    Data Type=CONST(PDF))
+                                                                                                                    ELSE IF (File Type=CONST(XML)) "CDC Template" WHERE (Category Code=FIELD(Document Category Code),
+                                                                                                                                                                         Source Record ID Tree ID=FIELD(Source Record ID Tree ID),
+                                                                                                                                                                         Data Type=CONST(XML),
+                                                                                                                                                                         XML Ident. Template No.=FIELD(XML Ident. Template No.));
+                                                   OnValidate=VAR
+                                                                Value@1160040001 : Record 6085593;
+                                                                PurchDocMatch@1160040000 : Record 6085700;
+                                                                Template@1000 : Record 6085579;
+                                                              BEGIN
+                                                                TestStatus;
+                                                                OK := FALSE;
+
+                                                                Value.SETRANGE("Document No.","No.");
+                                                                IF NOT Value.ISEMPTY THEN
+                                                                  Value.DELETEALL(TRUE);
+
+                                                                DeleteComments(-1);
+
+                                                                PurchDocMatch.SETRANGE("Document No.","No.");
+                                                                IF NOT PurchDocMatch.ISEMPTY THEN
+                                                                  PurchDocMatch.DELETEALL(TRUE);
+
+                                                                "Match Status" := "Match Status"::Unmatched;
+                                                                IF ("File Type" = "File Type"::XML) AND Template.GET("Template No.") THEN
+                                                                  "XML Master Template No." := Template."Master Template No.";
+                                                                MODIFY(TRUE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Vorlagennr.;
+                                                              ENU=Template No.] }
+    { 7   ;   ;Status              ;Option        ;OnValidate=BEGIN
+                                                                IF Status = Status::Open THEN BEGIN
+                                                                  "Amount Excl. VAT" := 0;
+                                                                  "Amount Incl. VAT" := 0;
+                                                                  "Created Doc. Table No." := 0;
+                                                                  "Created Doc. Subtype" := 0;
+                                                                  "Created Doc. No." := '';
+                                                                  "Created Doc. Ref. No." := 0;
+                                                                  Description := '';
+                                                                  EXIT;
+                                                                END;
+
+                                                                "Date-Time for Register/Reject" := CURRENTDATETIME;
+
+                                                                LogDocumentUsageIfValid;
+                                                              END;
+
+                                                   CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Registriert,Abgelehnt;
+                                                                    ENU=Open,Registered,Rejected];
+                                                   OptionString=Open,Registered,Rejected;
+                                                   Editable=No }
+    { 8   ;   ;No. of Pages        ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("CDC Document Page" WHERE (Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Anzahl Seiten;
+                                                              ENU=No. of Pages];
+                                                   Editable=No }
+    { 9   ;   ;OK                  ;Boolean       ;CaptionML=[DEU=OK;
+                                                              ENU=OK];
+                                                   Editable=No }
+    { 10  ;   ;Filename            ;Code100       ;CaptionML=[DEU=Dateiname;
+                                                              ENU=Filename];
+                                                   Editable=No }
+    { 11  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 12  ;   ;Template Description;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CDC Template".Description WHERE (No.=FIELD(Template No.)));
+                                                   CaptionML=[DEU=Vorlage Beschreibung;
+                                                              ENU=Template Description];
+                                                   Editable=No }
+    { 13  ;   ;Created Doc. Table No.;Integer     ;CaptionML=[DEU=Erzeugte Beleg Tabellenreferenznr.;
+                                                              ENU=Created Doc. Table No.];
+                                                   Editable=No }
+    { 14  ;   ;Created Doc. Subtype;Integer       ;CaptionML=[DEU=Erzeugte Belegunterart;
+                                                              ENU=Created Doc. Subtype];
+                                                   Editable=No }
+    { 15  ;   ;Created Doc. No.    ;Code20        ;CaptionML=[DEU=Erzeugte Beleg Nr.;
+                                                              ENU=Created Doc. No.];
+                                                   Editable=No }
+    { 16  ;   ;Created Doc. Ref. No.;Integer      ;CaptionML=[DEU=Erzeugte Belegreferenznr.;
+                                                              ENU=Created Doc. Ref. No.];
+                                                   Editable=No }
+    { 17  ;   ;Description         ;Text80        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 18  ;   ;Match Status        ;Option        ;CaptionML=[DEU=Abgleichstatus;
+                                                              ENU=Match Status];
+                                                   OptionCaptionML=[DEU=Nicht abgeglichen,Automatisch abgeglichen,Manuell abgeglichen;
+                                                                    ENU=Unmatched,Automatically Matched,Manually Matched];
+                                                   OptionString=Unmatched,Automatically Matched,Manually Matched;
+                                                   Editable=No }
+    { 19  ;   ;Show after Register ;Boolean       ;CaptionML=[DEU=Nach Registrierung anzeigen;
+                                                              ENU=Show After Register];
+                                                   Editable=No }
+    { 20  ;   ;PDF File            ;BLOB          ;CaptionML=[DEU=PDF Datei;
+                                                              ENU=PDF File] }
+    { 21  ;   ;Misc. File          ;BLOB          ;CaptionML=[DEU=Sonstige-Datei;
+                                                              ENU=Misc. File] }
+    { 22  ;   ;XML File            ;BLOB          ;CaptionML=[DEU=XML-Datei;
+                                                              ENU=XML File] }
+    { 23  ;   ;HTML File           ;BLOB          ;CaptionML=[DEU=HTML-Datei;
+                                                              ENU=HTML File] }
+    { 25  ;   ;Imported by         ;Code50        ;DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Importiert durch;
+                                                              ENU=Imported by];
+                                                   Editable=No }
+    { 26  ;   ;Imported Date-Time  ;DateTime      ;CaptionML=[DEU=Importiert Datum-Zeit;
+                                                              ENU=Imported Date-Time];
+                                                   Editable=No }
+    { 27  ;   ;Date-Time for Register/Reject;DateTime;
+                                                   CaptionML=[DEU=Datum-Uhrzeit von Registrierung/Ablehnung;
+                                                              ENU=Date-Time for Register/Reject];
+                                                   Editable=No }
+    { 28  ;   ;File Type           ;Option        ;CaptionML=[DEU=Dateiendung;
+                                                              ENU=File Type];
+                                                   OptionCaptionML=[DEU=OCR,,,,Diverses,XML;
+                                                                    ENU=OCR,,,,Miscellaneous,XML];
+                                                   OptionString=OCR,,,,Miscellaneous,XML;
+                                                   Editable=No }
+    { 29  ;   ;File Extension      ;Text30        ;CaptionML=[DEU=Dateityp;
+                                                              ENU=File Extension];
+                                                   Editable=No }
+    { 30  ;   ;Allow Delete        ;Boolean       ;CaptionML=[DEU=Lîschen zulassen;
+                                                              ENU=Allow Delete];
+                                                   Editable=No }
+    { 31  ;   ;From E-Mail Address ;Text200       ;CaptionML=[DEU=Von: E-Mail Adresse;
+                                                              ENU=From Email Address];
+                                                   Editable=No }
+    { 32  ;   ;From E-Mail Name    ;Text200       ;CaptionML=[DEU=Von: E-Mail Name;
+                                                              ENU=From Email Name];
+                                                   Editable=No }
+    { 33  ;   ;To E-Mail Address   ;Text200       ;CaptionML=[DEU=An: E-Mail Adresse;
+                                                              ENU=To Email Address];
+                                                   Editable=No }
+    { 34  ;   ;To E-Mail Name      ;Text200       ;CaptionML=[DEU=An: E-Mail Name;
+                                                              ENU=To Email Name];
+                                                   Editable=No }
+    { 35  ;   ;E-Mail Date         ;DateTime      ;CaptionML=[DEU=E-Mail Datum;
+                                                              ENU=Email Date];
+                                                   Editable=No }
+    { 36  ;   ;E-Mail Inbox Subfolder;Text200     ;CaptionML=[DEU=Eingangsordner Unterverzeichnis;
+                                                              ENU=Inbox Subfolder];
+                                                   Editable=No }
+    { 37  ;   ;E-Mail Subject      ;Text200       ;CaptionML=[DEU=E-Mail Betreff;
+                                                              ENU=Email Subject];
+                                                   Editable=No }
+    { 38  ;   ;E-Mail GUID         ;GUID          ;CaptionML=[DEU=GUID;
+                                                              ENU=Email GUID];
+                                                   Editable=No }
+    { 39  ;   ;Batch Register      ;Boolean       ;CaptionML=[DEU=Stapel registrieren;
+                                                              ENU=Batch Register];
+                                                   Editable=No }
+    { 40  ;   ;PDF File Hash       ;Text50        ;CaptionML=[DEU=Hashwert der PDF Datei;
+                                                              ENU=PDF File Hash];
+                                                   Editable=No }
+    { 41  ;   ;Status Code         ;Code10        ;TableRelation="CDC Document Status Code";
+                                                   OnValidate=VAR
+                                                                DocumentCommentLine@1160040000 : Record 6085577;
+                                                              BEGIN
+                                                                IF xRec."Status Code" <> "Status Code" THEN BEGIN
+                                                                  DocumentCommentLine.INIT;
+                                                                  DocumentCommentLine."Table ID" := DATABASE::"CDC Document";
+                                                                  DocumentCommentLine."No." := "No.";
+                                                                  DocumentCommentLine."Line No." := 0;
+                                                                  DocumentCommentLine.INSERT(TRUE);
+                                                                  DocumentCommentLine.Type := DocumentCommentLine.Type::"Status Code";
+                                                                  DocumentCommentLine.Comment := COPYSTR(STRSUBSTNO(ChangeCommentTxt,FIELDCAPTION("Status Code"),xRec."Status Code","Status Code",
+                                                                    USERID),1,MAXSTRLEN(DocumentCommentLine.Comment));
+                                                                  DocumentCommentLine.MODIFY;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Status Code;
+                                                              ENU=Status Code] }
+    { 42  ;   ;OCR Process Completed;DateTime     ;CaptionML=[DEU=OCR Verarbeitung abgeschlossen;
+                                                              ENU=OCR Process Completed];
+                                                   Editable=No }
+    { 45  ;   ;Source Record Table ID;Integer     ;CaptionML=[DEU=Herkunftsdatensatz Tabelle ID;
+                                                              ENU=Source Record Table ID];
+                                                   NotBlank=No }
+    { 46  ;   ;Source Record No.   ;Code50        ;CaptionML=[DEU=Herkunftsdatensatz Nr.;
+                                                              ENU=Source Record No.] }
+    { 47  ;   ;Source Record Name  ;Text100       ;CaptionML=[DEU=Herkunftsdatensatz Name;
+                                                              ENU=Source Record Name];
+                                                   Editable=No }
+    { 48  ;   ;Version             ;Integer       ;CaptionML=[DEU=Version;
+                                                              ENU=Version];
+                                                   Editable=No }
+    { 50  ;   ;Amount Excl. VAT    ;Decimal       ;CaptionML=[DEU=Betrag ohne MwSt.;
+                                                              ENU=Amount Excl. VAT];
+                                                   Editable=No }
+    { 51  ;   ;Amount Incl. VAT    ;Decimal       ;CaptionML=[DEU=Betrag inkl. MwSt.;
+                                                              ENU=Amount Incl. VAT];
+                                                   Editable=No }
+    { 53  ;   ;Import Day          ;Integer       ;CaptionML=[DEU=Import Tag;
+                                                              ENU=Import Day];
+                                                   Editable=No }
+    { 54  ;   ;Import Month        ;Integer       ;CaptionML=[DEU=Import Monat;
+                                                              ENU=Import Month];
+                                                   Editable=No }
+    { 55  ;   ;Import Year         ;Integer       ;CaptionML=[DEU=Import Jahr;
+                                                              ENU=Import Year] }
+    { 60  ;   ;Identification Barcode;Code50      ;CaptionML=[DEU=Identifikations-Barcode;
+                                                              ENU=Identification Barcode];
+                                                   Editable=No }
+    { 61  ;   ;Source Record ID Tree ID;Integer   ;TableRelation="CDC Record ID Tree";
+                                                   OnValidate=VAR
+                                                                RecRef@6085573 : RecordRef;
+                                                                RecIDMgt@6085574 : Codeunit 6085604;
+                                                                RecID@6085575 : RecordID;
+                                                                RecordIDTree@6085576 : Record 6085763;
+                                                                Template@1160040000 : Record 6085579;
+                                                              BEGIN
+                                                                TestStatus;
+
+                                                                "Source Record Table ID" := 0;
+                                                                "Source Record No." := '';
+                                                                "Source Record Name" := '';
+
+                                                                IF "Source Record ID Tree ID" = 0 THEN BEGIN
+                                                                  VALIDATE("Template No.",'');
+                                                                  "Identified by" := '';
+                                                                END ELSE BEGIN
+                                                                  IF RecIDMgt.GetRecIDFromTreeID("Source Record ID Tree ID",RecID) THEN BEGIN
+                                                                    RecRef := RecID.GETRECORD;
+                                                                    IF RecIDMgt.KeyIsOneFieldCodeType(RecRef) THEN BEGIN
+                                                                      "Source Record Table ID" := RecRef.NUMBER;
+                                                                      "Source Record No." := COPYSTR(GetSourceID,1,MAXSTRLEN("Source Record No."));
+                                                                      "Source Record Name" := GetSourceName;
+                                                                    END;
+                                                                    VALIDATE("Template No.",GetDefaultTemplate(FALSE));
+                                                                  END ELSE BEGIN
+                                                                    RecordIDTree.GET("Source Record ID Tree ID");
+                                                                    IF RecordIDTree."Table No." = DATABASE::Vendor THEN BEGIN
+                                                                      Template.GET(GetDefaultTemplate(FALSE));
+                                                                      ERROR(VendorNotFountErr,RecordIDTree."Value (Text)",Template."Search Text",Template."No.");
+                                                                    END ELSE
+                                                                      ERROR(SourceNotExist,RecordIDTree."Value (Text)",GetDefaultTemplate(FALSE));
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Herkunftsdatensatz-ID Baum-ID;
+                                                              ENU=Source Record ID Tree ID];
+                                                   Editable=No }
+    { 62  ;   ;Document Status Text;Text100       ;CaptionML=[DEU=Belegstatus Text;
+                                                              ENU=Document Status Text];
+                                                   Editable=No }
+    { 63  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("CDC Document Comment Line" WHERE (Table ID=CONST(6085590),
+                                                                                                        No.=FIELD(No.),
+                                                                                                        Type=CONST(User)));
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment];
+                                                   Editable=No }
+    { 65  ;   ;Force Register      ;Boolean       ;CaptionML=[DEU=Registrieren erzwingen;
+                                                              ENU=Force Register] }
+    { 70  ;   ;Usage Entry No.     ;Integer       ;CaptionML=[DEU=Verbrauch Posten Nr.;
+                                                              ENU=Usage Entry No.];
+                                                   Editable=No }
+    { 75  ;   ;Identified by       ;Text250       ;CaptionML=[DEU=Identifiziert durch;
+                                                              ENU=Identified by];
+                                                   Editable=No }
+    { 80  ;   ;Storage Migration Pending;Boolean  ;CaptionML=[DEU=Speichermigration ausstehend;
+                                                              ENU=Storage Migration Pending] }
+    { 100 ;   ;XML Master Template No.;Code20     ;TableRelation="CDC Template" WHERE (Category Code=FIELD(Document Category Code),
+                                                                                       Data Type=CONST(XML),
+                                                                                       Type=CONST(Master));
+                                                   OnValidate=BEGIN
+                                                                ClearHtmlFile;
+                                                              END;
+
+                                                   CaptionML=[DEU=XML-Master-Vorlage Nr.;
+                                                              ENU=XML Master Template No.] }
+    { 101 ;   ;XML Identification Points;Integer  ;CaptionML=[DEU=XML-Identifikationspunkte;
+                                                              ENU=XML Identification Points] }
+    { 102 ;   ;Temp Ident. Template No.;Code20    ;CaptionML=[DEU=Temp Ident. Vorlagen-Nr.;
+                                                              ENU=Temp Ident. Template No.] }
+    { 103 ;   ;XML Document Type   ;Option        ;CaptionML=[DEU=XML Belegart;
+                                                              ENU=XML Document Type];
+                                                   OptionCaptionML=[DEU=" ,Rechnung,Gutschrift";
+                                                                    ENU=" ,Invoice,Credit Memo"];
+                                                   OptionString=[ ,Invoice,CreditMemo] }
+    { 104 ;   ;Temp Master Template No.;Code20    ;CaptionML=[DEU=Temp Ident. Vorlagen-Nr.;
+                                                              ENU=Temp Ident. Template No.] }
+    { 105 ;   ;XML Ident. Template No.;Code20     ;CaptionML=[DEU=Ident. Vorlagen-Nr.;
+                                                              ENU=Ident. Template No.] }
+    { 106 ;   ;Clean XML File      ;BLOB          ;CaptionML=[DEU=XML-Datei ohne Namespaces;
+                                                              ENU=XML File without Namespaces] }
+    { 107 ;   ;Filename 2          ;Code99        ;CaptionML=[DEU=Dateiname 2;
+                                                              ENU=Filename 2];
+                                                   Editable=No }
+    { 108 ;   ;Delegated To User ID;Code50        ;TableRelation="CDC Continia User Setup";
+                                                   CaptionML=[DEU=Zugewiesene Benutzer-ID;
+                                                              ENU=Assigned to User ID] }
+    { 109 ;   ;Temp Page No.       ;Integer       ;CaptionML=[DEU=Temp. Seite Nr.;
+                                                              ENU=Temp Page No.] }
+    { 110 ;   ;Related Document No.;Code20        ;TableRelation="CDC Document";
+                                                   CaptionML=[DEU=VerknÅpfte Dokument Nr.;
+                                                              ENU=Related Document No.] }
+    { 200 ;   ;CDN GUID            ;GUID          ;CaptionML=[DEU=CDN-GUID;
+                                                              ENU=CDN GUID] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;Status                                   }
+    {    ;Document Category Code,Status            }
+    {    ;Template No.,Status                      }
+    {    ;Source Record ID Tree ID                 }
+    {    ;Filename                                 }
+    {    ;Created Doc. Table No.,Created Doc. Subtype,Created Doc. No.,Created Doc. Ref. No. }
+    {    ;Document Category Code                   }
+    {    ;E-Mail GUID                              }
+    {    ;Source Record Table ID,Source Record No.,Document Category Code }
+    {    ;Storage Migration Pending                }
+    {    ;Related Document No.                     }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      DCSetup@1000000002 : Record 6085573;
+      CaptureMgt@1000000006 : Codeunit 6085576;
+      DocumentFileInterface@1002 : Codeunit 6085635;
+      Text001@1160040001 : TextConst 'DEU=Sie kînnen einen %1 nicht umbenennen.;ENU=You cannot rename a %1.';
+      Text002@1160040000 : TextConst 'DEU=Mîchten Sie das Dokument zurÅckweisen?;ENU=Do you want to reject the document?';
+      Text004@1160040004 : TextConst 'DEU=%1 %2 ist nicht im Filterbereich von %3.;ENU=The %1 %2 is not within the filters of the %3.';
+      ContiniaLicenseMgt@1000 : Codeunit 6192771;
+      IsManual@161024014 : Boolean;
+      Text005@1160040003 : TextConst 'DEU=Es gibt keine mit diesem Beleg verbundene E-Mails.;ENU=There are no emails associated to this document.';
+      GotDCSetup@1160040005 : Boolean;
+      Text006@1160040006 : TextConst 'DEU=Eine Vorlage fÅr %1 %2 wurde in Mandant %3 gefunden, mîchten Sie diese kopieren?;ENU=A template for %1 %2 has been found in company %3, do you want to copy this template?';
+      DeleteCheckSuspended@1160040007 : Boolean;
+      Text007@1160040008 : TextConst 'DEU=Sie kînnen %1 %2 nicht lîschen weil in %3 ist %4 %5 deaktiviert.;ENU=You cannot delete %1 %2 because %3 in %4 %5 is disabled.';
+      ChangeCommentTxt@1160040009 : TextConst 'DEU=%1 geÑndert durch ''%2'' auf ''%3'' von %4;ENU=%1 changed from ''%2'' to ''%3'' by %4';
+      NoSourceAvailableTxt@6085600 : TextConst 'DEU=N/A;ENU=N/A';
+      NotOkErr@6085573 : TextConst 'DEU=Der Beleg kann noch nicht registriert werden.\\Bitte ÅberprÅfen Sie die Bemerkungsbereich.;ENU=The document is not ready to be registered.\\Please check the comment section.';
+      RejectedDocsDeleteErr@6085574 : TextConst 'DEU=%1 %2 kann nicht gelîscht werden, wenn %3 %4 ist.;ENU=%1 %2 can''t be deleted when %3 is %4.';
+      SourceNotExist@6085575 : TextConst 'DEU=%1 existiert nicht auf Vorlage %2;ENU=%1 used on template %2 does not exist.';
+      VendorNotFountErr@6085576 : TextConst 'DEU=Kreditor %1 existiert nicht! Bitte entfernen Sie den Identifikationstext %2 aus der Vorlage %3.;ENU=Vendor %1 doesn''t exist. Please, remove search text %2 from template %3.';
+      SelectVendorErr@6085577 : TextConst 'DEU=Sie mÅssen einen vorhandenen Kreditor auswÑhlen.;ENU=You must select an existing vendor.';
+      SourceRecordIDTreeIDErr@6085578 : TextConst 'DEU=Sie mÅssen %1 angeben, um das Beleg Nr. %2 zu registrieren;ENU="You must specify %1 to register Document. No.=%2"';
+      SourceIDText@6085579 : TextConst 'DEU=Herkunfts-ID;ENU=Source ID';
+      DocumentXmlBuffer@6085580 : TEMPORARY Record 6086200;
+      SkipConfirmMsg@6085581 : Boolean;
+      CopyMasterTemplQst@6085582 : TextConst 'DEU="Die Vorlage, die Sie kopieren mîchten, wird aus einer Master-Vorlage (%1) erstellt, die in dem aktuellen Mandanten nicht existiert. Diese Master-Vorlage muss ebenfalls kopiert werden, bevor Sie fortfahren kînnen. Mîchten Sie fortfahren und diese Vorlage auch kopieren? ";ENU="The Template you want to copy is created from a Master Template (%1) that does not exist in the current company. This Master Template must be copied as well before you can continue. Do you want to continue and copy this template as well? "';
+      UnregisteredFilename@6085602 : TextConst 'DEU=Offene Dokumente (%1);ENU=Un-registered document (%1)';
+      RejectedFilename@6085601 : TextConst 'DEU=Abgelehnte Dokumente (%1);ENU=Rejected document (%1)';
+
+    PROCEDURE GetSourceNoCaption@1000000001() : Text[50];
+    VAR
+      DocCat@161024012 : Record 6085575;
+      ObjWithCap@161024013 : Record 2000000058;
+    BEGIN
+      IF NOT DocCat.GET("Document Category Code") THEN
+        EXIT;
+
+      IF ObjWithCap.GET(ObjWithCap."Object Type"::Table,DocCat."Source Table No.") THEN
+        EXIT(ObjWithCap."Object Caption")
+      ELSE
+        EXIT(NoSourceAvailableTxt);
+    END;
+
+    PROCEDURE GetSourceNameCaption@1000000003() : Text[50];
+    VAR
+      Fld@161024012 : Record 2000000041;
+      DocCat@161024013 : Record 6085575;
+    BEGIN
+      IF NOT DocCat.GET("Document Category Code") THEN
+        EXIT;
+
+      IF Fld.GET(DocCat."Source Table No.",DocCat."Source Field No. (Name)") THEN
+        EXIT(Fld."Field Caption")
+      ELSE
+        EXIT(NoSourceAvailableTxt);
+    END;
+
+    PROCEDURE GetSourceName@1000000000() : Text[1024];
+    VAR
+      DocCat@1160040000 : Record 6085575;
+      RecIDMgt@1160040001 : Codeunit 6085604;
+      SourceName@1000 : Text[1024];
+    BEGIN
+      IF DocCat.GET("Document Category Code") THEN BEGIN
+        SourceName := RecIDMgt.GetFieldValue("Source Record ID Tree ID",DocCat."Source Field No. (Name)");
+        IF SourceName = '' THEN
+          SourceName := "Source Record Name";
+        EXIT(COPYSTR(SourceName,1,MAXSTRLEN("Source Record Name")));
+      END;
+    END;
+
+    [External]
+    PROCEDURE GetDefaultTemplate@1000000002(CreateNew@1000000001 : Boolean) : Code[20];
+    VAR
+      DocCat@1160040000 : Record 6085575;
+      Template@1000000000 : Record 6085579;
+      Template2@1160040004 : Record 6085579;
+      MasterTemplate@6085573 : Record 6085579;
+      FromCompany@1160040001 : Text[30];
+      SourceName@1160040002 : Text[250];
+      SourceID@1160040003 : Text[250];
+    BEGIN
+      Template.SETRANGE("Category Code","Document Category Code");
+      Template.SETRANGE("Source Record ID Tree ID","Source Record ID Tree ID");
+      Template.SETRANGE(Type,Template.Type::" ");
+      IF "File Type" = "File Type"::XML THEN BEGIN
+        Template.SETRANGE("Data Type",Template."Data Type"::XML);
+        Template.SETFILTER("XML Ident. Template No.","XML Ident. Template No.");
+      END ELSE
+        Template.SETRANGE("Data Type",Template."Data Type"::PDF);
+
+      Template.SETRANGE(Default,TRUE);
+      IF Template.FINDFIRST THEN BEGIN
+        IF Template.COUNT = 1 THEN
+          EXIT(Template."No.");
+
+        IF CreateNew THEN
+          EXIT(Template.CreateNew("Document Category Code","Source Record ID Tree ID",FALSE));
+
+        EXIT('');
+      END;
+
+      Template.SETRANGE(Default);
+      IF Template.FINDFIRST THEN BEGIN
+        IF Template.COUNT = 1 THEN
+          EXIT(Template."No.");
+
+        IF CreateNew THEN
+          EXIT(Template.CreateNew("Document Category Code","Source Record ID Tree ID",FALSE));
+
+        EXIT('');
+      END ELSE
+        IF IsManual OR CreateNew THEN BEGIN
+          DocCat.GET("Document Category Code");
+          IF NOT DocCat.HasMasterTemplate THEN
+            EXIT('');
+
+          SourceName := GetSourceName;
+          SourceID := GetSourceID;
+
+          IF NOT SkipConfirmMsg THEN BEGIN
+            IF FindTemplateInCompanies(FromCompany,Template,SourceName) THEN
+              IF CONFIRM(Text006,TRUE,SourceID,SourceName,FromCompany) THEN BEGIN
+                IF NOT MasterTemplate.GET(Template."Master Template No.") THEN
+                  IF CONFIRM(CopyMasterTemplQst,TRUE,Template."Master Template No.") THEN BEGIN
+                    MasterTemplate.CHANGECOMPANY(FromCompany);
+                    MasterTemplate.GET(Template."Master Template No.");
+                    Template2.Clone(FromCompany,MasterTemplate,Template."Category Code",
+                      MasterTemplate."No.",MasterTemplate.Type,TRUE,FALSE);
+                  END ELSE
+                    ERROR('');
+
+                Template2.GET(Template.Clone(FromCompany,Template,Template."Category Code",'',Template.Type,TRUE,FALSE));
+                Template2.VALIDATE("Source Record ID Tree ID","Source Record ID Tree ID");
+                Template2.MODIFY;
+                EXIT(Template2."No.");
+              END ELSE BEGIN
+                SkipConfirmMsg := TRUE;
+                CLEAR(Template);
+              END;
+
+            IF Rec."File Type" = Rec."File Type"::XML THEN BEGIN
+              CLEAR(Template);
+              Template.GET(Rec."XML Master Template No.");
+            END;
+
+            EXIT(Template.CreateNew("Document Category Code","Source Record ID Tree ID",FALSE));
+          END;
+        END;
+
+      EXIT('');
+    END;
+
+    [External]
+    PROCEDURE DeleteComments@1000000004(Area@1000000001 : Integer);
+    VAR
+      Comment@1000000000 : Record 6085594;
+    BEGIN
+      Comment.SETCURRENTKEY("Document No.");
+      Comment.SETRANGE("Document No.","No.");
+      IF Area = -2 THEN
+        Comment.SETFILTER(Area,'<>%1',Comment.Area::Import)
+      ELSE
+        IF Area >= 0 THEN
+          Comment.SETRANGE(Area,Area);
+      IF NOT Comment.ISEMPTY THEN
+        Comment.DELETEALL;
+    END;
+
+    [External]
+    PROCEDURE HasWarningComments@1160040013() : Boolean;
+    VAR
+      Comment@1000000000 : Record 6085594;
+    BEGIN
+      Comment.SETCURRENTKEY("Document No.");
+      Comment.SETRANGE("Document No.","No.");
+      Comment.SETRANGE("Comment Type",Comment."Comment Type"::Warning);
+      EXIT(NOT Comment.ISEMPTY);
+    END;
+
+    PROCEDURE HasDocumentLines@6085573() : Boolean;
+    VAR
+      DocValue@6085573 : Record 6085593;
+    BEGIN
+      DocValue.SETRANGE("Document No.","No.");
+      DocValue.SETRANGE(Type,DocValue.Type::Line);
+      DocValue.SETRANGE("Is Value",TRUE);
+      EXIT(NOT(DocValue.ISEMPTY));
+    END;
+
+    [External]
+    PROCEDURE BuildTempLinesTable@1000000005(VAR DocumentLine@1000000001 : Record 6085596);
+    VAR
+      Template@1000000006 : Record 6085579;
+      Value@1000000000 : Record 6085593;
+      Field@1000000004 : Record 6085580;
+      FieldCodes@1000000005 : ARRAY [20] OF Code[20];
+      NoOfLines@1000000002 : Integer;
+      i@1000000003 : Integer;
+    BEGIN
+      BuildTempLinesTable2(DocumentLine,FALSE);
+    END;
+
+    PROCEDURE BuildTempLinesTable2@6085605(VAR DocumentLine@1000000001 : Record 6085596;CreateComments@6085573 : Boolean);
+    VAR
+      Template@1000000006 : Record 6085579;
+      Value@1000000000 : Record 6085593;
+      Field@1000000004 : Record 6085580;
+      FieldCodes@1000000005 : ARRAY [20] OF Code[20];
+      NoOfLines@1000000002 : Integer;
+      i@1000000003 : Integer;
+      LineTransl@1003 : Record 6085584;
+      SalesDocMgt@1001 : Codeunit 6085770;
+      PurchDocMgt@1000 : Codeunit 6085709;
+      AddField@1002 : Boolean;
+    BEGIN
+      IF "Template No." = '' THEN
+        EXIT;
+
+      Field.SETCURRENTKEY("Template No.",Type,"Sort Order");
+      Field.SETRANGE("Template No.","Template No.");
+      Field.SETRANGE(Type,Field.Type::Line);
+      IF Field.FINDSET THEN
+        REPEAT
+
+          AddField := TRUE;
+          IF "File Type" = "File Type"::XML THEN BEGIN
+            IF Field."Show Field" = Field."Show Field"::IfValue THEN
+              IF NOT CaptureMgt.LineFieldHasAnyValues(Rec,Field.Code) THEN
+                AddField := FALSE;
+
+            IF Field."Show Field" = Field."Show Field"::Never THEN
+              AddField := FALSE;
+          END;
+
+          IF AddField THEN BEGIN
+            i := i + 1;
+            FieldCodes[i] := Field.Code;
+          END;
+        UNTIL (Field.NEXT = 0) OR (i = 20);
+
+      Value.SETCURRENTKEY("Document No.","Is Value",Type,"Line No.");
+      Value.SETRANGE("Document No.","No.");
+      Value.SETRANGE("Is Value",TRUE);
+      Value.SETRANGE(Type,Value.Type::Line);
+      IF NOT Value.FINDLAST THEN
+        EXIT;
+
+      NoOfLines := Value."Line No.";
+
+      Template.GET("Template No.");
+
+      FOR i := 1 TO NoOfLines DO BEGIN
+        DocumentLine.INIT;
+        DocumentLine."Document No." := "No.";
+        DocumentLine."Template No." := "Template No.";
+        DocumentLine."Line No." := i;
+        Value.SETRANGE("Document No.","No.");
+        Value.SETRANGE("Line No.",i);
+        IF Value.FINDFIRST THEN BEGIN
+          DocumentLine."Page No." := Value."Page No.";
+          DocumentLine."Field Value 1" := GetValueAsText(FieldCodes[1],i);
+          DocumentLine."Field Value 2" := GetValueAsText(FieldCodes[2],i);
+          DocumentLine."Field Value 3" := GetValueAsText(FieldCodes[3],i);
+          DocumentLine."Field Value 4" := GetValueAsText(FieldCodes[4],i);
+          DocumentLine."Field Value 5" := GetValueAsText(FieldCodes[5],i);
+          DocumentLine."Field Value 6" := GetValueAsText(FieldCodes[6],i);
+          DocumentLine."Field Value 7" := GetValueAsText(FieldCodes[7],i);
+          DocumentLine."Field Value 8" := GetValueAsText(FieldCodes[8],i);
+          DocumentLine."Field Value 9" := GetValueAsText(FieldCodes[9],i);
+          DocumentLine."Field Value 10" := GetValueAsText(FieldCodes[10],i);
+          DocumentLine."Field Value 11" := GetValueAsText(FieldCodes[11],i);
+          DocumentLine."Field Value 12" := GetValueAsText(FieldCodes[12],i);
+          DocumentLine."Field Value 13" := GetValueAsText(FieldCodes[13],i);
+          DocumentLine."Field Value 14" := GetValueAsText(FieldCodes[14],i);
+          DocumentLine."Field Value 15" := GetValueAsText(FieldCodes[15],i);
+          DocumentLine."Field Value 16" := GetValueAsText(FieldCodes[16],i);
+          DocumentLine."Field Value 17" := GetValueAsText(FieldCodes[17],i);
+          DocumentLine."Field Value 18" := GetValueAsText(FieldCodes[18],i);
+          DocumentLine."Field Value 19" := GetValueAsText(FieldCodes[19],i);
+          DocumentLine."Field Value 20" := GetValueAsText(FieldCodes[20],i);
+
+          IF Template."Codeunit ID: Line Validation" <> 0 THEN BEGIN
+            DocumentLine."Create Comment" := CreateComments;
+            CODEUNIT.RUN(Template."Codeunit ID: Line Validation",DocumentLine);
+            DocumentLine."Create Comment" := FALSE;
+          END ELSE
+            DocumentLine.OK := TRUE;
+
+          CASE GetSourceTableNo OF
+            DATABASE::Customer:
+              IF SalesDocMgt.GetTranslLineInfo2(Rec,DocumentLine."Line No.",LineTransl) THEN BEGIN
+                DocumentLine."Translate to Type" := LineTransl."Translate to Type";
+                DocumentLine."Translate to No." := LineTransl."Translate to No.";
+              END;
+            DATABASE::Vendor:
+              IF PurchDocMgt.GetLineTranslation2(Rec,DocumentLine."Line No.",LineTransl) THEN BEGIN
+                DocumentLine."Translate to Type" := LineTransl."Translate to Type";
+                DocumentLine."Translate to No." := LineTransl."Translate to No.";
+              END;
+          END;
+
+          IF NOT PurchDocMgt.IsDocMatched(Rec) THEN
+            IF (DocumentLine."Translate to Type" = DocumentLine."Translate to Type"::" ") AND
+              (DocumentLine."Translate to No." = '') AND (PurchDocMgt.GetLineAccountNo(Rec,i) <> '')
+            THEN
+              DocumentLine.OK := FALSE;
+
+          IF NOT DocumentLine.Skip THEN
+            DocumentLine.INSERT;
+        END;
+      END;
+
+      IF DocumentLine.FINDFIRST THEN;
+    END;
+
+    PROCEDURE GetValueAsText@1000000008(FieldCode@1000000000 : Code[20];LineNo@1000000002 : Integer) : Text[250];
+    VAR
+      Field@1000000001 : Record 6085580;
+    BEGIN
+      IF Field.GET("Template No.",Field.Type::Line,FieldCode) THEN
+        EXIT(CaptureMgt.GetValueAsText("No.",LineNo,Field));
+    END;
+
+    [External]
+    PROCEDURE AfterCapture@1000000006();
+    VAR
+      Template@1000000000 : Record 6085579;
+    BEGIN
+      IF Template.GET("Template No.") THEN
+        IF Template."Codeunit ID: After Capture" <> 0 THEN
+          CODEUNIT.RUN(Template."Codeunit ID: After Capture",Rec);
+    END;
+
+    [External]
+    PROCEDURE ValidateDocument@1000000007();
+    VAR
+      DocCat@1160040000 : Record 6085575;
+      Template@1000000000 : Record 6085579;
+    BEGIN
+      TestStatus;
+      CheckSourceTableFilter;
+
+      IF Template.GET("Template No.") THEN BEGIN
+        IF Template."Codeunit ID: Doc. Validation" = 0 THEN BEGIN
+          DeleteComments(1);
+          Rec.OK := TRUE;
+          MODIFY;
+        END ELSE
+          CODEUNIT.RUN(Template."Codeunit ID: Doc. Validation",Rec);
+      END ELSE BEGIN
+        DocCat.GET("Document Category Code");
+        IF ("Source Record ID Tree ID" <> 0) AND (NOT DocCat.HasMasterTemplate ) THEN BEGIN
+          Rec.OK := TRUE;
+          MODIFY;
+        END;
+      END;
+    END;
+
+    [External]
+    PROCEDURE Register@1000000010();
+    VAR
+      DocCat@1160040000 : Record 6085575;
+      Template@1000000000 : Record 6085579;
+      CDCModuleLicense@1000 : Codeunit 6086008;
+    BEGIN
+      IsDCActivated(TRUE);
+      TestStatus;
+
+      DocCat.GET("Document Category Code");
+      DocCat.TESTFIELD("Source Table No.");
+
+      IF RegisterWithoutTemplate(TRUE) THEN
+        EXIT;
+
+      TestSourceNoAndTemplNo;
+      Template.GET("Template No.");
+      Template.TESTFIELD("Codeunit ID: Register");
+
+      CODEUNIT.RUN(Template."Codeunit ID: Register",Rec);
+      CDCModuleLicense.SendUsage;
+    END;
+
+    [External]
+    PROCEDURE RegisterYN@161024014();
+    VAR
+      DocCat@1160040000 : Record 6085575;
+      Template@1000000000 : Record 6085579;
+      CDCModuleLicense@1000 : Codeunit 6086008;
+    BEGIN
+      IsDCActivated(TRUE);
+      TestStatus;
+
+      IF RegisterWithoutTemplate(TRUE) THEN
+        EXIT;
+
+      DocCat.GET("Document Category Code");
+      IF DocCat."Source Table No." <> 0 THEN
+        TestSourceNoAndTemplNo;
+
+      Template.GET("Template No.");
+      Template.TESTFIELD("Codeunit ID: Register (Y/N)");
+
+      CODEUNIT.RUN(Template."Codeunit ID: Register (Y/N)",Rec);
+      CDCModuleLicense.SendUsage;
+    END;
+
+    LOCAL PROCEDURE RegisterWithoutTemplate@1(HideErrors@1000 : Boolean) : Boolean;
+    VAR
+      DocCat@1001 : Record 6085575;
+      TempKeyField@1160040001 : TEMPORARY Record 2000000041;
+      RecIDMgt@1160040000 : Codeunit 6085604;
+      RecIDText@1160040002 : Text[250];
+      FieldValueAsText@1160040003 : Text[250];
+      CDCModuleLicense@1002 : Codeunit 6086008;
+    BEGIN
+      DocCat.GET("Document Category Code");
+      IF DocCat.HasMasterTemplate THEN
+        EXIT(FALSE);
+
+      IF DocCat."Source Table No." <> 0 THEN BEGIN
+        IF "Source Record ID Tree ID" = 0 THEN
+          IF HideErrors THEN
+            EXIT(FALSE)
+          ELSE
+            ERROR(SourceRecordIDTreeIDErr,GetSourceIDCaption("Document Category Code"),"No.");
+
+        "Created Doc. Table No." := DocCat."Source Table No.";
+        "Created Doc. Subtype" := GetSubType;
+        "Created Doc. No." := GetSourceID;
+
+        IF Description = '' THEN BEGIN
+          RecIDMgt.GetKeyFields(DocCat."Source Table No.",TempKeyField);
+          IF TempKeyField.FINDSET THEN
+            REPEAT
+              FieldValueAsText := RecIDMgt.GetKeyValue("Source Record ID Tree ID",TempKeyField."No.");
+              IF TempKeyField.Type = TempKeyField.Type::Option THEN
+                FieldValueAsText := RecIDMgt.IntToOptionText(DocCat."Source Table No.",TempKeyField."No.",FieldValueAsText);
+
+              IF FieldValueAsText <> '' THEN BEGIN
+                IF Description = '' THEN
+                  Description := FieldValueAsText
+                ELSE
+                  Description := Description + ', ' + FieldValueAsText;
+              END;
+            UNTIL TempKeyField.NEXT = 0;
+
+          IF DocCat.Description <> '' THEN
+            Description := STRSUBSTNO('%1 (%2)',DocCat.Description,Description);
+        END;
+      END;
+
+      VALIDATE(Status,Status::Registered);
+      MODIFY;
+
+      CDCModuleLicense.SendUsage;
+
+      EXIT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE RegisterHideErrors@1160040012() : Boolean;
+    VAR
+      DocCat@1160040000 : Record 6085575;
+      Template@1000000000 : Record 6085579;
+      DocIsRegistered@6085574 : Boolean;
+      Handled@6085573 : Boolean;
+    BEGIN
+      IF NOT IsDCActivated(FALSE) THEN
+        EXIT(FALSE);
+
+      IF Status <> Status::Open THEN
+        EXIT(FALSE);
+
+      IF NOT DocCat.GET("Document Category Code") THEN
+        EXIT(FALSE);
+
+      OnBeforeRegisterHideErrors(Rec,DocIsRegistered,Handled);
+      IF Handled THEN
+        EXIT(DocIsRegistered);
+
+      IF RegisterWithoutTemplate(TRUE) THEN
+        EXIT(TRUE);
+
+      IF DocCat."Source Table No." <> 0 THEN BEGIN
+        IF "Source Record ID Tree ID" = 0 THEN
+          EXIT(FALSE);
+        IF NOT Template.GET("Template No.") THEN
+          EXIT(FALSE);
+      END;
+
+      IF Template."Codeunit ID: Register" = 0 THEN
+        EXIT(FALSE);
+
+      IF HasWarningComments THEN
+        EXIT(FALSE);
+
+      EXIT(CODEUNIT.RUN(Template."Codeunit ID: Register",Rec));
+    END;
+
+    PROCEDURE Reject@1000000011();
+    VAR
+      PurchDocMatch@1160040000 : Record 6085700;
+    BEGIN
+      TestStatus;
+
+      IF NOT CONFIRM(Text002) THEN
+        EXIT;
+
+      PurchDocMatch.SETRANGE("Document No.","No.");
+      IF NOT PurchDocMatch.ISEMPTY THEN
+        PurchDocMatch.DELETEALL(TRUE);
+
+      VALIDATE(Status,Status::Rejected);
+      MODIFY(TRUE);
+    END;
+
+    PROCEDURE Reopen@161024013();
+    VAR
+      DocCat@161024012 : Record 6085575;
+    BEGIN
+      DocCat.GET("Document Category Code");
+      IF DocCat."Codeunit ID: Reopen" <> 0 THEN
+        CODEUNIT.RUN(DocCat."Codeunit ID: Reopen",Rec)
+      ELSE
+        IF (DocCat."Codeunit ID: Reopen" = 0) AND (DocCat.IsPurchInvCrMemoCategory) THEN
+          CODEUNIT.RUN(CODEUNIT::"CDC Purch. Doc. - Reopen",Rec)
+        ELSE BEGIN
+          VALIDATE(Status,Status::Open);
+          MODIFY(TRUE);
+        END;
+    END;
+
+    PROCEDURE OpenTiffImageFile@1000000015();
+    VAR
+      TempFile@1000 : TEMPORARY Record 6085614;
+    BEGIN
+      GetTiffFile(TempFile);
+      TempFile.Open;
+    END;
+
+    [External]
+    PROCEDURE OpenPdfFile@1000000014();
+    VAR
+      TempFile@1000 : TEMPORARY Record 6085614;
+      WebClientMgt@6085573 : Codeunit 6085662;
+    BEGIN
+      IF "File Type" = "File Type"::OCR THEN
+        GetPdfFile(TempFile)
+      ELSE BEGIN
+        IF NOT GetMiscFile(TempFile) THEN
+          EXIT;
+        TempFile.LoadData;
+        TempFile."File Location" := TempFile."File Location"::Memory;
+        TempFile.Name := Description + '.' + "File Extension";
+      END;
+
+      TempFile.Open;
+    END;
+
+    [External]
+    PROCEDURE OpenEMailFile@1160040004();
+    VAR
+      TempFile@1000 : TEMPORARY Record 6085614;
+      EmptyGuid@1160040000 : GUID;
+    BEGIN
+      IF "E-Mail GUID" = EmptyGuid THEN
+        ERROR(Text005);
+
+      GetEmailFile(TempFile);
+      TempFile.Open;
+    END;
+
+    PROCEDURE OpenXmlFile@6085579();
+    VAR
+      TempFile@1000 : TEMPORARY Record 6085614;
+      WebClientMgt@6085573 : Codeunit 6085662;
+    BEGIN
+      IF "File Type" = "File Type"::XML THEN
+        GetXmlFile(TempFile);
+
+      TempFile.Open;
+    END;
+
+    PROCEDURE OpenHtmlFile@6086298();
+    VAR
+      TempFile@1000 : TEMPORARY Record 6085614;
+      WebClientMgt@6085573 : Codeunit 6085662;
+    BEGIN
+      IF "File Type" = "File Type"::XML THEN
+        GetHtmlFile(TempFile);
+
+      TempFile.Open;
+    END;
+
+    [External]
+    PROCEDURE OpenDocFile@6086299();
+    VAR
+      TempFile@1000 : TEMPORARY Record 6085614;
+      WebClientMgt@6085573 : Codeunit 6085662;
+    BEGIN
+      CASE "File Type" OF
+        "File Type"::OCR:
+          GetPdfFile(TempFile);
+        "File Type"::XML:
+          BEGIN
+            IF NOT GetHtmlFile(TempFile) THEN
+              GetXmlFile(TempFile);
+          END;
+        ELSE BEGIN
+          IF NOT GetMiscFile(TempFile) THEN
+            EXIT;
+          TempFile.LoadData;
+          TempFile."File Location" := TempFile."File Location"::Memory;
+          TempFile.Name := Description + '.' + "File Extension";
+        END;
+      END;
+
+      TempFile.Open;
+    END;
+
+    PROCEDURE ShowRegisteredDoc@1160040009();
+    VAR
+      DocCat@1160040000 : Record 6085575;
+    BEGIN
+      DocCat.GET("Document Category Code");
+      DocCat.TESTFIELD("Codeunit ID: Show Reg. Doc.");
+      CODEUNIT.RUN(DocCat."Codeunit ID: Show Reg. Doc.",Rec);
+    END;
+
+    [External]
+    PROCEDURE TestStatus@1000000012();
+    BEGIN
+      TESTFIELD(Status,Status::Open);
+    END;
+
+    PROCEDURE TestSourceNoAndTemplNo@161024012();
+    BEGIN
+      IF "Source Record ID Tree ID" = 0 THEN
+        ERROR(SourceRecordIDTreeIDErr,GetSourceIDCaption("Document Category Code"),"No.");
+      TESTFIELD("Template No.");
+    END;
+
+    [External]
+    PROCEDURE GetTiffFileName@1000000017() FullFileName : Text[1024];
+    VAR
+      TempFile@1000 : TEMPORARY Record 6085614;
+    BEGIN
+      IF "No."= '' THEN
+        EXIT('');
+
+      IF GetTiffFile(TempFile) THEN
+        FullFileName := TempFile.GetClientFilePath;
+    END;
+
+    [External]
+    PROCEDURE GetPdfFileName@1000000019() : Text[1024];
+    VAR
+      TempFile@1000 : TEMPORARY Record 6085614;
+    BEGIN
+      IF "No."= '' THEN
+        EXIT('');
+
+      GetPdfFile(TempFile);
+
+      EXIT(TempFile.GetClientFilePath);
+    END;
+
+    [External]
+    PROCEDURE GetMiscFileName@161024015(WriteProtected@1160040000 : Boolean) : Text[1024];
+    VAR
+      TempFile@1000 : TEMPORARY Record 6085614;
+    BEGIN
+      IF "No."= '' THEN
+        EXIT('');
+
+      GetMiscFile(TempFile);
+
+      EXIT(TempFile.GetClientFilePath);
+    END;
+
+    [External]
+    PROCEDURE GetEMailFileName@1160040000() : Text[1024];
+    VAR
+      TempFile@1000 : TEMPORARY Record 6085614;
+    BEGIN
+      IF "No."= '' THEN
+        EXIT('');
+
+      GetEmailFile(TempFile);
+
+      EXIT(TempFile.GetClientFilePath);
+    END;
+
+    PROCEDURE GetHtmlFileName@6085587() : Text[1024];
+    VAR
+      TempFile@1000 : TEMPORARY Record 6085614;
+    BEGIN
+      IF "No."= '' THEN
+        EXIT('');
+
+      IF NOT GetHtmlFile(TempFile) THEN
+        EXIT('');
+
+      EXIT(TempFile.GetClientFilePath);
+    END;
+
+    [External]
+    PROCEDURE GetXmlFileName@34() : Text[1024];
+    VAR
+      TempFile@1000 : TEMPORARY Record 6085614;
+    BEGIN
+      IF "No."= '' THEN
+        EXIT('');
+
+      IF NOT GetXmlFile(TempFile) THEN
+        EXIT('');
+
+      EXIT(TempFile.GetClientFilePath);
+    END;
+
+    PROCEDURE GetDocFileDescription@6085600() : Text[1024];
+    VAR
+      DocPage@6085600 : Record 6085591;
+    BEGIN
+      IF Description <> '' THEN
+        EXIT(Description)
+      ELSE BEGIN
+        CASE Status OF
+          Status::Open:
+            EXIT(STRSUBSTNO(UnregisteredFilename,"No."));
+          Status::Rejected:
+            EXIT(STRSUBSTNO(RejectedFilename,"No."));
+          ELSE BEGIN
+            IF DocPage.GET("No.",1) THEN
+              EXIT(COPYSTR(DocPage."Original Filename",1,MAXSTRLEN(Description)))
+            ELSE
+              EXIT("No.");
+          END;
+        END;
+      END;
+    END;
+
+    [External]
+    PROCEDURE HasTiffFile@13() : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.HasTiffFile(Rec));
+    END;
+
+    [External]
+    PROCEDURE HasPdfFile@18() : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.HasPdfFile(Rec));
+    END;
+
+    [External]
+    PROCEDURE HasMiscFile@19() : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.HasMiscFile(Rec));
+    END;
+
+    [External]
+    PROCEDURE HasEmailFile@20() : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.HasEmailFile(Rec));
+    END;
+
+    [External]
+    PROCEDURE HasXmlFile@9() : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.HasXmlFile(Rec));
+    END;
+
+    PROCEDURE HasCleanXmlFile@33() : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.HasCleanXmlFile(Rec));
+    END;
+
+    [External]
+    PROCEDURE HasHtmlFile@6085581() : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.HasHtmlFile(Rec));
+    END;
+
+    PROCEDURE HasPngFile@32(PageNo@1001 : Integer) : Boolean;
+    VAR
+      Page@6085573 : Record 6085591;
+      HasPngFile@1000 : Boolean;
+    BEGIN
+      IF Page.GET("No.",PageNo) THEN
+        EXIT(DocumentFileInterface.HasPngFile(Page));
+    END;
+
+    PROCEDURE HasVisualFile@6085585() : Boolean;
+    VAR
+      Page@6085573 : Record 6085591;
+      HasPngFile@1000 : Boolean;
+    BEGIN
+      IF Page.GET("No.",1) THEN
+        HasPngFile := DocumentFileInterface.HasPngFile(Page);
+
+      EXIT(HasTiffFile OR HasHtmlFile OR HasPngFile);
+    END;
+
+    PROCEDURE ClearTiffFile@17() : Boolean;
+    BEGIN
+      IF DocumentFileInterface.HasTiffFile(Rec) THEN
+        EXIT(DocumentFileInterface.ClearTiffFile(Rec))
+    END;
+
+    PROCEDURE ClearPdfFile@16() : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.ClearPdfFile(Rec))
+    END;
+
+    PROCEDURE ClearMiscFile@15() : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.ClearMiscFile(Rec))
+    END;
+
+    PROCEDURE ClearEmailFile@14() : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.ClearEmailFile(Rec))
+    END;
+
+    PROCEDURE ClearXmlFile@8() : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.ClearXmlFile(Rec))
+    END;
+
+    PROCEDURE ClearHtmlFile@6085582() : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.ClearHtmlFile(Rec))
+    END;
+
+    PROCEDURE ClearPngFiles@6085591() Succes : Boolean;
+    VAR
+      Page@6085573 : Record 6085591;
+    BEGIN
+      Succes := TRUE;
+      Page.SETRANGE("Document No.","No.");
+      IF Page.FINDSET THEN
+        REPEAT
+          Succes := DocumentFileInterface.ClearPngFile(Page) AND Succes;
+        UNTIL Page.NEXT = 0;
+    END;
+
+    PROCEDURE ClearXmlAttachments@6086200();
+    VAR
+      Document@6086200 : Record 6085590;
+    BEGIN
+      IF "No." <> '' THEN BEGIN
+        Document.SETRANGE("File Type",Document."File Type"::Miscellaneous);
+        Document.SETRANGE("Created Doc. Table No.",DATABASE::"CDC Document");
+        Document.SETRANGE("Created Doc. No.","No.");
+        Document.DELETEALL;
+      END;
+    END;
+
+    [External]
+    PROCEDURE GetTiffFile@22(VAR TempFile@1000 : TEMPORARY Record 6085614) : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.GetTiffFile(Rec,TempFile))
+    END;
+
+    [External]
+    PROCEDURE GetPdfFile@23(VAR TempFile@1000 : TEMPORARY Record 6085614) : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.GetPdfFile(Rec,TempFile))
+    END;
+
+    [External]
+    PROCEDURE GetMiscFile@24(VAR TempFile@1000 : TEMPORARY Record 6085614) : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.GetMiscFile(Rec,TempFile))
+    END;
+
+    [External]
+    PROCEDURE GetEmailFile@25(VAR TempFile@1000 : TEMPORARY Record 6085614) : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.GetEmailFile(Rec,TempFile))
+    END;
+
+    [External]
+    PROCEDURE GetPngFile@6085575(VAR TempFile@1000 : TEMPORARY Record 6085614;PageNo@6085573 : Integer) : Boolean;
+    VAR
+      Page@6085574 : Record 6085591;
+      ReadStream@6085575 : InStream;
+    BEGIN
+      IF NOT Page.GET("No.",PageNo) THEN
+        EXIT(FALSE);
+
+      EXIT(DocumentFileInterface.GetPngFile(Page,TempFile));
+    END;
+
+    [External]
+    PROCEDURE GetXmlFile@7(VAR TempFile@1000 : TEMPORARY Record 6085614) : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.GetXmlFile(Rec,TempFile))
+    END;
+
+    PROCEDURE GetCleanXmlFile@36(VAR TempFile@1000 : TEMPORARY Record 6085614) : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.GetCleanXmlFile(Rec,TempFile))
+    END;
+
+    [External]
+    PROCEDURE GetHtmlFile@6085583(VAR TempFile@1000 : TEMPORARY Record 6085614) : Boolean;
+    BEGIN
+      IF NOT HasHtmlFile THEN
+        EXIT(FALSE);
+
+      EXIT(DocumentFileInterface.GetHtmlFile(Rec,TempFile))
+    END;
+
+    PROCEDURE GetXmlDoc@6085578(VAR XmlDoc@6085573 : Codeunit 6192820) : Boolean;
+    VAR
+      TempFile@6085574 : Record 6085614;
+      Stream@6085575 : InStream;
+      XmlTransformer@6085577 : Codeunit 6086209;
+      WriteStream@1000 : OutStream;
+    BEGIN
+      IF NOT GetXmlFile(TempFile) THEN
+        EXIT(FALSE);
+
+      IF ContiniaLicenseMgt.HasLicenseAccessToDCXml THEN BEGIN
+        IF HasCleanXmlFile THEN
+          GetCleanXmlFile(TempFile)
+        ELSE
+          XmlTransformer.RemoveNamespaces(TempFile,TRUE);
+
+        TempFile.GetDataStream(Stream);
+        XmlDoc.LoadFromStream(Stream);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    [External]
+    PROCEDURE GetVisualFile@6085586(VAR TempFile@6085573 : Record 6085614) : Boolean;
+    BEGIN
+      CASE "File Type" OF
+        "File Type"::OCR :
+          EXIT(GetTiffFile(TempFile));
+        "File Type"::XML :
+          EXIT(GetHtmlFile(TempFile));
+        ELSE
+          EXIT(FALSE);
+      END;
+    END;
+
+    [External]
+    PROCEDURE SetTiffFile@29(VAR TempFile@1000 : TEMPORARY Record 6085614) : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.SetTiffFile(Rec,TempFile))
+    END;
+
+    [External]
+    PROCEDURE SetPdfFile@28(VAR TempFile@1000 : TEMPORARY Record 6085614) : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.SetPdfFile(Rec,TempFile))
+    END;
+
+    [External]
+    PROCEDURE SetMiscFile@27(VAR TempFile@1000 : TEMPORARY Record 6085614) : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.SetMiscFile(Rec,TempFile))
+    END;
+
+    [External]
+    PROCEDURE SetEmailFile@26(VAR TempFile@1000 : TEMPORARY Record 6085614) : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.SetEmailFile(Rec,TempFile))
+    END;
+
+    [External]
+    PROCEDURE SetXmlFile@5(VAR TempFile@1000 : TEMPORARY Record 6085614;CreateHtmlStylesheet@6085574 : Boolean) Result : Boolean;
+    VAR
+      TransformXmltoHtml@6085573 : Codeunit 6086209;
+    BEGIN
+      Result := DocumentFileInterface.SetXmlFile(Rec,TempFile);
+      IF CreateHtmlStylesheet AND ContiniaLicenseMgt.HasLicenseAccessToDCXml THEN BEGIN
+        TransformXmltoHtml.CreateDocumentHtml(Rec);
+        TransformXmltoHtml.CreateDocumentCleanXml(Rec);
+      END;
+      EXIT(Result)
+    END;
+
+    PROCEDURE SetCleanXmlFile@38(VAR TempFile@1000 : TEMPORARY Record 6085614) Result : Boolean;
+    VAR
+      TransformXmltoHtml@6085573 : Codeunit 6086209;
+    BEGIN
+      Result := DocumentFileInterface.SetCleanXmlFile(Rec,TempFile);
+      EXIT(Result)
+    END;
+
+    PROCEDURE SetHtmlFile@6085584(VAR TempFile@1000 : TEMPORARY Record 6085614) : Boolean;
+    BEGIN
+      EXIT(DocumentFileInterface.SetHtmlFile(Rec,TempFile))
+    END;
+
+    PROCEDURE SetPngFile@6085590(VAR TempFile@1000 : TEMPORARY Record 6085614;PageNo@6085573 : Integer) : Boolean;
+    VAR
+      Page@6085574 : Record 6085591;
+    BEGIN
+      IF NOT Page.GET("No.",PageNo) THEN
+        EXIT(FALSE);
+
+      EXIT(DocumentFileInterface.SetPngFile(Page,TempFile))
+    END;
+
+    PROCEDURE CreateHtmlFile@11(Overwrite@1001 : Boolean) : Boolean;
+    VAR
+      TransformXmltoHtml@1000 : Codeunit 6086209;
+    BEGIN
+      IF NOT ContiniaLicenseMgt.HasLicenseAccessToDCXml THEN
+        EXIT(FALSE);
+
+      IF NOT Overwrite THEN
+        IF HasHtmlFile THEN
+          EXIT(FALSE);
+
+      EXIT(TransformXmltoHtml.CreateDocumentHtml(Rec));
+    END;
+
+    PROCEDURE GetEmailGUIDAsText@1160040016() : Text[50];
+    BEGIN
+      EXIT(COPYSTR(FORMAT("E-Mail GUID"),2,36));
+    END;
+
+    PROCEDURE CheckSourceTableFilter@1160040003();
+    VAR
+      DocCat@1160040005 : Record 6085575;
+      Field@1160040006 : Record 6085580;
+      Comment@1160040001 : Record 6085594;
+      RecIDMgt@1160040002 : Codeunit 6085604;
+      RecRef@1160040003 : RecordRef;
+      FieldRef@1160040000 : FieldRef;
+    BEGIN
+      IF "Source Record ID Tree ID" = 0 THEN
+        EXIT;
+
+      RecRef.GETTABLE(Rec);
+
+      DocCat.GET("Document Category Code");
+      IF NOT RecIDMgt.IsValueWithinFilters(DocCat."Source Table No.",DocCat."Source Field No.",
+        DocCat."Document Category GUID",
+        RecIDMgt.GetFieldValue("Source Record ID Tree ID",DocCat."Source Field No."))
+      THEN
+        Comment.Add(Rec,Field,0,Comment.Area::Validation,Comment."Comment Type"::Error,
+          STRSUBSTNO(Text004,RecRef.CAPTION,RecIDMgt.GetFieldValue("Source Record ID Tree ID",DocCat."Source Field No."),
+          DocCat.FIELDCAPTION("Source Table No.")));
+    END;
+
+    [External]
+    PROCEDURE SetSourceID@1160040002(KeyValues@1160040000 : Text[250]);
+    VAR
+      DocCat@1160040001 : Record 6085575;
+      RecIDMgt@1160040002 : Codeunit 6085604;
+      SourceID@1160040003 : Integer;
+    BEGIN
+      IF DELCHR(KeyValues,'=',' ') = '' THEN
+        KeyValues := '';
+
+      "Identified by" := '';
+
+      DocCat.GET("Document Category Code");
+      IF IsManual THEN BEGIN
+        SourceID := RecIDMgt.SetKeyValueWithGUID(DocCat."Source Table No.",DocCat."Source Field No.",DocCat."Source Search Field No.",
+          DocCat."Document Category GUID",KeyValues,TRUE);
+        COMMIT;
+
+        VALIDATE("Source Record ID Tree ID",SourceID);
+      END ELSE
+        VALIDATE("Source Record ID Tree ID",
+          RecIDMgt.SetKeyValueWithGUID(DocCat."Source Table No.",DocCat."Source Field No.",0,
+            DocCat."Document Category GUID",KeyValues,FALSE));
+
+      MODIFY;
+    END;
+
+    [External]
+    PROCEDURE GetSourceID@1160040001() : Text[250];
+    VAR
+      DocCat@1160040001 : Record 6085575;
+      RecIDMgt@1160040000 : Codeunit 6085604;
+    BEGIN
+      IF DocCat.GET("Document Category Code") THEN
+        EXIT(RecIDMgt.GetKeyValue("Source Record ID Tree ID",DocCat."Source Field No."));
+    END;
+
+    [External]
+    PROCEDURE SetManual@161024016(NewIsManual@161024012 : Boolean);
+    BEGIN
+      IsManual := NewIsManual;
+    END;
+
+    PROCEDURE GetDCSetup@1160040005();
+    BEGIN
+      IF NOT GotDCSetup THEN
+        GotDCSetup := DCSetup.GET;
+    END;
+
+    PROCEDURE SetDCSetup@1160040006(VAR NewDCSetup@1160040000 : Record 6085573);
+    BEGIN
+      DCSetup := NewDCSetup;
+      GotDCSetup := TRUE;
+      DocumentFileInterface.SetDCSetup(NewDCSetup);
+    END;
+
+    PROCEDURE SetCurrentCompany@21(NewCompanyName@1000 : Text[50]);
+    BEGIN
+      CHANGECOMPANY(NewCompanyName);
+      DocumentFileInterface.SetCurrentCompany(NewCompanyName);
+    END;
+
+    PROCEDURE ShowAttachedDocuments@6085595();
+    VAR
+      DocumentFilesFactbox@6085574 : Page 6085759;
+      DocCat@6085576 : Record 6085575;
+      RecRef@6085573 : RecordRef;
+      RecID@6085575 : RecordID;
+    BEGIN
+      IF Status = Status::Registered THEN BEGIN
+        DocumentFilesFactbox.LoadDocuments(2,RecID,"Created Doc. Table No.","Created Doc. Subtype","Created Doc. No.",
+          "Created Doc. Ref. No.",TRUE);
+        DocumentFilesFactbox.RUN;
+      END ELSE BEGIN
+        RecRef.GETTABLE(Rec);
+        DocCat.GET("Document Category Code");
+        IF DocCat."Destination Header Table No." <> 0 THEN
+          DocumentFilesFactbox.SetTargetTableNo(DocCat."Destination Header Table No.");
+        DocumentFilesFactbox.LoadDocuments(1,RecRef.RECORDID,0,0,'',0,TRUE);
+        DocumentFilesFactbox.RUN;
+      END;
+    END;
+
+    PROCEDURE UpdateStatusText@1160040008();
+    VAR
+      DocCat@1160040000 : Record 6085575;
+    BEGIN
+      IF DocCat.GET("Document Category Code") THEN
+        IF DocCat."Codeunit ID: Get Doc. Status" <> 0 THEN
+          CODEUNIT.RUN(DocCat."Codeunit ID: Get Doc. Status",Rec);
+    END;
+
+    PROCEDURE GetSourceTableNo@1160040010() : Integer;
+    VAR
+      DocCat@1160040000 : Record 6085575;
+    BEGIN
+      IF "Document Category Code" = '' THEN
+        EXIT;
+
+      DocCat.GET("Document Category Code");
+      EXIT(DocCat."Source Table No.");
+    END;
+
+    PROCEDURE FindTemplateInCompanies@1160040011(VAR FromCompany@1160040001 : Text[30];VAR FromTemplate@1160040006 : Record 6085579;SourceName@1160040000 : Text[250]) : Boolean;
+    VAR
+      Comp@1160040002 : Record 2000000006;
+      DocCat@1160040004 : Record 6085575;
+      RecIDMgt@1160040003 : Codeunit 6085604;
+    BEGIN
+      Comp.SETFILTER(Name,'<>%1',COMPANYNAME);
+      IF Comp.FINDSET THEN
+        REPEAT
+          IF DocCat.CHANGECOMPANY(Comp.Name) THEN BEGIN
+            IF DocCat.READPERMISSION THEN BEGIN
+              IF DocCat.GET("Document Category Code") THEN BEGIN
+                FromTemplate.CHANGECOMPANY(Comp.Name);
+                IF FromTemplate.READPERMISSION THEN BEGIN
+                  FromTemplate.SETRANGE("Category Code","Document Category Code");
+                  FromTemplate.SETFILTER("Source Record ID Tree ID",'>%1',0);
+                  FromTemplate.SETRANGE(Type,FromTemplate.Type::" ");
+                  FromTemplate.SETRANGE(Default,TRUE);
+                  IF "File Type" = "File Type"::XML THEN BEGIN
+                    FromTemplate.SETRANGE("Data Type",FromTemplate."Data Type"::XML);
+                    FromTemplate.SETRANGE("Master Template No.","XML Master Template No.");
+                  END ELSE
+                    FromTemplate.SETRANGE("Data Type",FromTemplate."Data Type"::PDF);
+
+                  IF FromTemplate.FINDSET THEN
+                    REPEAT
+                      IF SourceName = RecIDMgt.GetFieldValueInCompany(Comp.Name,FromTemplate."Source Record ID Tree ID",
+                        DocCat."Source Field No. (Name)")
+                      THEN BEGIN
+                        FromCompany := Comp.Name;
+                        EXIT(TRUE);
+                      END;
+                    UNTIL FromTemplate.NEXT = 0;
+
+                  FromTemplate.SETRANGE(Default,FALSE);
+                  IF FromTemplate.FINDSET THEN
+                    REPEAT
+                      IF SourceName = RecIDMgt.GetFieldValueInCompany(Comp.Name,FromTemplate."Source Record ID Tree ID",
+                        DocCat."Source Field No. (Name)")
+                      THEN BEGIN
+                        FromCompany := Comp.Name;
+                        EXIT(TRUE);
+                      END;
+                    UNTIL FromTemplate.NEXT = 0;
+                END;
+              END;
+            END;
+          END;
+        UNTIL Comp.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetSubType@2() SubType : Integer;
+    VAR
+      DocCat@1001 : Record 6085575;
+      RecIDMgt@1000 : Codeunit 6085604;
+      TempKeyField@1160040000 : TEMPORARY Record 2000000041;
+    BEGIN
+      IF NOT DocCat.GET("Document Category Code") THEN
+        EXIT(0);
+
+      RecIDMgt.GetKeyFields(DocCat."Source Table No.",TempKeyField);
+      TempKeyField.SETRANGE(Type,TempKeyField.Type::Option);
+      IF TempKeyField.FINDFIRST THEN
+        IF EVALUATE(SubType,RecIDMgt.GetKeyValue("Source Record ID Tree ID",TempKeyField."No.")) THEN;
+    END;
+
+    [External]
+    PROCEDURE SuspendDeleteCheck@1160040014(Suspend@1160040000 : Boolean);
+    BEGIN
+      DeleteCheckSuspended := Suspend;
+    END;
+
+    [External]
+    PROCEDURE CheckOkToRegister@6085574();
+    BEGIN
+      IF NOT OK THEN
+        ERROR(NotOkErr);
+    END;
+
+    PROCEDURE BuildTempLinesTransLookup@3(VAR DocumentLine@1000000001 : Record 6085596) : Boolean;
+    VAR
+      Template@1000000006 : Record 6085579;
+      Value@1000000000 : Record 6085593;
+      Field@1000000004 : Record 6085580;
+      FieldCodes@1000000005 : ARRAY [20] OF Code[20];
+      NoOfLines@1000000002 : Integer;
+      i@1000000003 : Integer;
+    BEGIN
+      IF "Template No." = '' THEN
+        EXIT(FALSE);
+
+      DocumentLine.RESET;
+      DocumentLine.DELETEALL;
+
+      Value.SETCURRENTKEY("Document No.","Is Value",Type,"Line No.");
+      Value.SETRANGE("Document No.","No.");
+      Value.SETRANGE("Is Value",TRUE);
+      Value.SETRANGE(Type,Value.Type::Line);
+      Value.SETRANGE(Code,'NO');
+      IF Value.FINDSET THEN
+        REPEAT
+          i += 1;
+          DocumentLine.INIT;
+          DocumentLine."Document No." := "No.";
+          DocumentLine."Template No." := "Template No.";
+          DocumentLine."Line No." := i;
+          DocumentLine.UpdateTranslInfo;
+          DocumentLine.INSERT;
+          IF DocumentLine."Translate to Type" <> DocumentLine."Translate to Type"::" " THEN
+            EXIT(TRUE);
+        UNTIL Value.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE IsDCActivated@6085576(ShowError@6085573 : Boolean) : Boolean;
+    VAR
+      CDCModuleLicense@6085574 : Codeunit 6086008;
+    BEGIN
+      EXIT(CDCModuleLicense.IsDCActivated(ShowError));
+    END;
+
+    LOCAL PROCEDURE GetSourceIDCaption@6085577(CurrentDocCat@6085573 : Code[20]) Caption : Text[250];
+    VAR
+      DocCat@1160040001 : Record 6085575;
+      AllObjWithCaption@1160040000 : Record 2000000058;
+      RecIDMgt@1160040002 : Codeunit 6085604;
+    BEGIN
+      Caption := SourceIDText;
+      IF DocCat.GET(CurrentDocCat) THEN
+        IF DocCat."Source Table No." <> 0 THEN
+          Caption := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Table,DocCat."Source Table No.");
+    END;
+
+    [External]
+    PROCEDURE BuildXmlBuffer@6(VAR XMLBuffer@1000 : TEMPORARY Record 6086200) : Boolean;
+    VAR
+      TempFile@1001 : Record 6085614;
+      ReadStream@1002 : InStream;
+      XmlTransformer@6085573 : Codeunit 6086209;
+    BEGIN
+      IF NOT ContiniaLicenseMgt.HasLicenseAccessToDCXml THEN
+        EXIT(FALSE);
+
+      DocumentXmlBuffer.SETRANGE("Document No.","No.");
+      IF DocumentXmlBuffer.ISEMPTY THEN
+        IF GetXmlFile(TempFile) THEN BEGIN
+          IF HasCleanXmlFile THEN
+            GetCleanXmlFile(TempFile)
+          ELSE
+            XmlTransformer.RemoveNamespaces(TempFile,TRUE);
+
+          TempFile.GetDataStream(ReadStream);
+          DocumentXmlBuffer.LoadFromStream(ReadStream);
+        END;
+
+      XMLBuffer.DELETEALL;
+      IF DocumentXmlBuffer.FINDSET THEN
+        REPEAT
+          XMLBuffer.INIT;
+          XMLBuffer.TRANSFERFIELDS(DocumentXmlBuffer);
+          XMLBuffer.INSERT;
+        UNTIL DocumentXmlBuffer.NEXT = 0;
+
+      EXIT(NOT XMLBuffer.ISEMPTY);
+    END;
+
+    PROCEDURE OpenXmlViewer@6085580();
+    VAR
+      XmlViewer@6085573 : Page 6086201;
+    BEGIN
+      XmlViewer.LoadXMLFile(Rec);
+      XmlViewer.RUN;
+    END;
+
+    PROCEDURE HasXmlAttachments@6085588() : Boolean;
+    VAR
+      Document@6085573 : Record 6085590;
+    BEGIN
+      Document.SETRANGE("File Type",Document."File Type"::Miscellaneous);
+      IF Status = Status::Registered THEN BEGIN
+        Document.SETRANGE("Created Doc. Table No.","Created Doc. Table No.");
+        Document.SETRANGE("Created Doc. Subtype","Created Doc. Subtype");
+        Document.SETRANGE("Created Doc. No.","Created Doc. No.");
+      END ELSE BEGIN
+        Document.SETRANGE("Created Doc. Table No.",DATABASE::"CDC Document");
+        Document.SETRANGE("Created Doc. No.","No.");
+      END;
+
+      IF NOT Document.ISEMPTY THEN
+        EXIT(TRUE);
+    END;
+
+    PROCEDURE OpenXmlAttachments@4();
+    VAR
+      Document@1000 : Record 6085590;
+    BEGIN
+      Document.FILTERGROUP(4);
+      Document.SETRANGE("File Type",Document."File Type"::Miscellaneous);
+      IF Status = Status::Registered THEN BEGIN
+        Document.SETRANGE("Created Doc. Table No.","Created Doc. Table No.");
+        Document.SETRANGE("Created Doc. Subtype","Created Doc. Subtype");
+        Document.SETRANGE("Created Doc. No.","Created Doc. No.");
+      END ELSE BEGIN
+        Document.SETRANGE("Created Doc. Table No.",DATABASE::"CDC Document");
+        Document.SETRANGE("Created Doc. No.","No.");
+      END;
+      Document.FILTERGROUP(0);
+
+      PAGE.RUNMODAL(PAGE::"CDC File List",Document);
+    END;
+
+    PROCEDURE ResetSkipConfirmMsg@6085589();
+    BEGIN
+      SkipConfirmMsg := FALSE;
+    END;
+
+    PROCEDURE LogDocumentUsageIfValid@30() IsLogged : Boolean;
+    VAR
+      DCVersion@1003 : Codeunit 6085589;
+      ModuleLicensMgt@1002 : Codeunit 6086008;
+      DocumentRecID@1005 : RecordID;
+      NextUsageEntryNo@1001 : Integer;
+      ModuleLicense@1000 : Codeunit 6086008;
+    BEGIN
+      IF IsDocumentValidToLog THEN BEGIN
+        GetRecordID(DocumentRecID);
+        NextUsageEntryNo := ModuleLicense.LogUsageExtended(ModuleLicensMgt.GetEssentialModuleCode,
+          1,GetUsagesDescription,DocumentRecID,FORMAT("File Type"),'','',COMPANYNAME);
+        "Usage Entry No." := NextUsageEntryNo;
+        IsLogged := TRUE;
+      END;
+    END;
+
+    LOCAL PROCEDURE IsDocumentValidToLog@12() : Boolean;
+    BEGIN
+      EXIT((Status = Status::Registered) AND ("Usage Entry No." = 0) AND
+        ("File Type" IN  ["File Type"::OCR,"File Type"::XML]));
+    END;
+
+    LOCAL PROCEDURE GetUsagesDescription@10() : Text[250];
+    BEGIN
+      EXIT(STRSUBSTNO('%1 %2',TABLECAPTION,"No."));
+    END;
+
+    LOCAL PROCEDURE GetRecordID@31(VAR RecID@1001 : RecordID);
+    VAR
+      RecRef@1002 : RecordRef;
+    BEGIN
+      RecRef.GETTABLE(Rec);
+      RecID := RecRef.RECORDID;
+      RecRef.CLOSE;
+    END;
+
+    PROCEDURE GetFileName@35() : Code[199];
+    BEGIN
+      EXIT(Filename + "Filename 2");
+    END;
+
+    PROCEDURE SplitFileName@37(Filename@1000 : Text[199];VAR FileName1@1001 : Text[100];VAR Filename2@1002 : Text[99]);
+    BEGIN
+      FileName1 := COPYSTR(Filename,1,MAXSTRLEN(FileName1));
+      Filename2 := COPYSTR(Filename,MAXSTRLEN(FileName1) + 1,MAXSTRLEN(Filename2));
+    END;
+
+    PROCEDURE SetFileName@6085593(InputFilename@6085573 : Text[199]);
+    VAR
+      FileName1@6085575 : Text[100];
+      Filename2@6085574 : Text[99];
+    BEGIN
+      SplitFileName(InputFilename,FileName1,Filename2);
+      Filename := FileName1;
+      "Filename 2" := Filename2;
+    END;
+
+    PROCEDURE CanBeSplitOrMerged@6085594() : Boolean;
+    VAR
+      Template@6085573 : Record 6085579;
+    BEGIN
+      IF "File Type" = "File Type"::XML THEN BEGIN
+        IF NOT Template.GET("Template No.") THEN
+          IF NOT Template.GET("XML Master Template No.") THEN
+            EXIT(FALSE);
+
+        IF (Template."Split XML at XPath Invoice" = '') OR (Template."Split XML at XPath Cr. Memo" = '') THEN
+          EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeRegisterHideErrors@6085592(VAR Document@6085573 : Record 6085590;VAR DocIsRegistered@6085574 : Boolean;VAR Handled@6085575 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

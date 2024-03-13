@@ -1,0 +1,60 @@
+OBJECT Page 5408943 DocType Translation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.07.17;
+    Time=12:00:00;
+    Version List=ECM2.1.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Dokumenttyp šbersetzung;
+               ENU=Document Type Translation];
+    SourceTable=Table5408926;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1000000000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1000000002;2;Field  ;
+                SourceExpr="Table ID";
+                ImplicitType=Integer }
+
+    { 1000000003;2;Field  ;
+                SourceExpr="Document Type";
+                ImplicitType=Integer }
+
+    { 1000000004;2;Field  ;
+                SourceExpr="Schema Extension";
+                ImplicitType=Text100 }
+
+  }
+  CODE
+  {
+    VAR
+      Fields@1000000000 : Record 2000000041;
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge ()
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/kh    Klaus Haslach
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2015-01-30  HAG/kh              Create page ...
+    }
+    END.
+  }
+}
+

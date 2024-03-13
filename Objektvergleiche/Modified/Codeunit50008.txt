@@ -1,0 +1,157 @@
+OBJECT Codeunit 50008 Workflow Nofification Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ManualCompleteTxt@50000 : TextConst 'DEU=-- %1: %2: Manuell abgeschlossen von %3 --;ENU=-- %1: %2: manual completion by %3 --';
+      FieldExaminationTxt@50001 : TextConst 'DEU=-- %1: %2: FeldwertprÅfung erfolgreich abgeschlossen durch %3 --;ENU=-- %1: %2: field examinatino completed by %3 --';
+      UserNameTextLbl@60000 : TextConst 'DEU=-- %1 --;ENU=-- %1 --';
+
+    [EventSubscriber(Codeunit,5128411,OnSendMailBySMTPBeforeSMTPMailCreateMessage)]
+    LOCAL PROCEDURE CustomizeMailSubjectBeforeCreateSMTPMail@50000(VAR SenderName@50000 : Text;VAR SenderAddress@50001 : Text;VAR RecipientAddress@50002 : Text;VAR Subject@50003 : Text;VAR Body@50004 : Text;VAR aWFNotifiBodyTextBufferKeywordTemp@50005 : TEMPORARY Record 5128044;VAR aWFNotifiBodyTextBufferCommentTemp@50006 : TEMPORARY Record 5128044;Todo@50007 : Record 5128078;xTodo@50008 : Record 5128078;TodoStatusName@50009 : Text[30];xTodoStatusName@50010 : Text[30];UrlRTCSource@50011 : Text;UrlRTCTodo@50012 : Text;UrlWebClientSource@50013 : Text;UrlWebClientTodo@50014 : Text;RepetitionofNotification@50015 : Integer);
+    VAR
+      TemplateLoc@50016 : Record 5128004;
+      RecRefLoc@50017 : RecordRef;
+      FieldRefLoc@50018 : FieldRef;
+      DocumentNoLoc@50019 : Code[20];
+      DocTypeLoc@50020 : Text;
+      SalesHeaderLoc@50021 : Record 36;
+      PurchaseHeaderLoc@50022 : Record 38;
+    BEGIN
+      TemplateLoc.GET(Todo."Reference Type No.",Todo."Template Code");
+      IF TemplateLoc."E-Mail Subject" <> '' THEN BEGIN
+        DocumentNoLoc := '';
+        DocTypeLoc := '';
+        IF Todo."Reference Type No." IN [DATABASE::"Sales Header",DATABASE::"Purchase Header"] THEN BEGIN
+          RecRefLoc.GET(Todo."Assigned To RecordID");
+          FieldRefLoc := RecRefLoc.FIELD(3); // Document No.
+          DocumentNoLoc := FieldRefLoc.VALUE;
+          FieldRefLoc := RecRefLoc.FIELD(1); // Document Type
+          IF Todo."Reference Type No." = DATABASE::"Sales Header" THEN BEGIN
+            SalesHeaderLoc.GET(FieldRefLoc.VALUE,DocumentNoLoc);
+            DocTypeLoc := FORMAT(SalesHeaderLoc."Document Type");
+          END ELSE BEGIN
+            PurchaseHeaderLoc.GET(FieldRefLoc.VALUE,DocumentNoLoc);
+            DocTypeLoc := FORMAT(PurchaseHeaderLoc."Document Type");
+          END;
+        END;
+        Subject := STRSUBSTNO(TemplateLoc."E-Mail Subject",Todo."Workflow Code",DocTypeLoc,DocumentNoLoc);
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5128002,OnCalcWorkflowStatusEnd)]
+    LOCAL PROCEDURE CreateRecordNotesOnAfterCalcWorkflowStatus@50002(VAR Todo@50000 : Record 5128078);
+    VAR
+      TodoTemplateLoc@50003 : Record 5128004;
+      RecordLinkLoc@50001 : Record 2000000068;
+      FinishedByLoc@50002 : Text;
+      CommentTextLoc@50005 : Text;
+      UserLoc@60000 : Record 2000000120;
+      CommentLineLoc@50004 : Record 5128012;
+      CRStringChar@50007 : Text[1];
+      LFStringChar@50006 : Text[1];
+    BEGIN
+      IF NOT Todo.Closed OR
+         NOT GUIALLOWED OR
+         NOT (Todo."To-do Type" IN[Todo."To-do Type"::"Manual Completion",Todo."To-do Type"::"Field Examination"])
+      THEN
+        EXIT;
+      TodoTemplateLoc.GET(Todo."Reference Type No.",Todo."Template Code");
+      IF NOT TodoTemplateLoc."Show in Notes" THEN
+        EXIT;
+
+      CRStringChar[1] := 13;
+      LFStringChar[1] := 10;
+
+      CommentLineLoc.SETRANGE(Type,CommentLineLoc.Type::"To-do Template");
+      CommentLineLoc.SETRANGE("Reference Type No.",TodoTemplateLoc."Reference Type No.");
+      CommentLineLoc.SETRANGE(Code,TodoTemplateLoc.Code);
+      CommentLineLoc.SETRANGE("Text Type",CommentLineLoc."Text Type"::Comment);
+      CommentLineLoc.SETRANGE("Show in Notes",TRUE);
+      IF CommentLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        CommentTextLoc += CRStringChar + LFStringChar;
+        REPEAT
+          CommentTextLoc += CommentLineLoc.Text + CRStringChar + LFStringChar;
+        UNTIL CommentLineLoc.NEXT = 0;
+      END;
+
+      UserLoc.GET(USERSECURITYID);
+      FinishedByLoc := UserLoc."Full Name";
+
+      CASE Todo."To-do Type" OF
+        Todo."To-do Type"::"Manual Completion":
+          BEGIN
+            WriteNoteForPublicWorkflowComment(Todo,STRSUBSTNO(ManualCompleteTxt,Todo."No.",Todo.Description,FinishedByLoc) + CommentTextLoc);
+          END;
+        Todo."To-do Type"::"Field Examination":
+          BEGIN
+            WriteNoteForPublicWorkflowComment(Todo,STRSUBSTNO(FieldExaminationTxt,Todo."No.",Todo.Description,FinishedByLoc) + CommentTextLoc);
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE WriteNoteForPublicWorkflowComment@1118100021(VAR ToDo@1118100012 : Record 5128078;MyNoteText@1118100001 : Text);
+    VAR
+      Workflow@1118100004 : Record 5128007;
+      UserLoc@60000 : Record 2000000120;
+      AssignRecRef@1118100003 : RecordRef;
+      WKFLMiscManagement@1118100002 : Codeunit 5128100;
+      TargetAssgntURIMgt@1118100005 : Codeunit 5128013;
+      MyUrl@1118100006 : Text[1024];
+      MyDescription@1118100011 : Text[250];
+      HideDialog@1118100008 : Boolean;
+      Notify@1118100009 : Boolean;
+      MyStringChar1@60001 : Text[1];
+    BEGIN
+      // Based on WriteNoteForPublicWorkflowComment in Codeunit 5128027
+      WITH ToDo DO BEGIN
+        IF NOT Workflow.GET("Workflow Code") THEN
+          EXIT;
+
+        MyStringChar1[1] := 10;
+
+        UserLoc.GET(USERSECURITYID);
+        MyNoteText :=
+          STRSUBSTNO(UserNameTextLbl,UserLoc."Full Name") + MyStringChar1 +
+          MyNoteText;
+
+        HideDialog := FALSE;
+        Notify := FALSE;
+        AssignRecRef.GET(Workflow."Assigned To RecordID");
+        MyUrl := TargetAssgntURIMgt.PickRecordAndBuildURI(AssignRecRef,HideDialog);
+        AssignRecRef.GET(Workflow."Assigned To RecordID");
+        MyDescription := FORMAT(AssignRecRef.RECORDID);
+        IF "Copy Comment as Note to User" <> '' THEN
+          Notify := TRUE;
+        WKFLMiscManagement.AddLinkNote(AssignRecRef,MyUrl,MyDescription,MyNoteText,Notify,"Copy Comment as Note to User");
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     1428         Created
+                              1466         New Functions:
+                                           - CreateRecordNotesOnAfterCalcWorkflowStatus
+                                           - WriteNoteForPublicWorkflowComment
+    }
+    END.
+  }
+}
+

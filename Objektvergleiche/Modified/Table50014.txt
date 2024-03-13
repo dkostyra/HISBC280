@@ -1,0 +1,77 @@
+OBJECT Table 50014 Equipment Test Type
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=PrÅfungsart;
+               ENU=Test Type];
+    LookupPageID=Page50029;
+    DrillDownPageID=Page50029;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Test Interval       ;DateFormula   ;CaptionML=[DEU=PrÅfungsintervall;
+                                                              ENU=Test Interval] }
+    { 5   ;   ;Test Mandatory      ;Boolean       ;CaptionML=[DEU=PflichtprÅfung;
+                                                              ENU=Test Mandatory] }
+    { 10  ;   ;Comment             ;Text250       ;CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment] }
+    { 20  ;   ;Expire Date         ;Date          ;CaptionML=[DEU=Ablaufdatum;
+                                                              ENU=Expire Date] }
+    { 21  ;   ;Substitute Test Type;Code10        ;TableRelation="Equipment Test Type".Code WHERE (Blocked=CONST(No));
+                                                   CaptionML=[DEU=Ersatz PrÅfungsartencode;
+                                                              ENU=Substitute Test Type Code] }
+    { 22  ;   ;Blocked             ;Boolean       ;CaptionML=[DEU=Gesperrt;
+                                                              ENU=Blocked] }
+    { 50  ;   ;Document Test       ;Boolean       ;OnValidate=VAR
+                                                                irTestType@50000 : Record 50014;
+                                                              BEGIN
+                                                                IF "Document Test" THEN BEGIN
+                                                                  irTestType.SETRANGE("Document Test",TRUE);
+                                                                  irTestType.SETFILTER(Code,'<>%1',Code);
+                                                                  IF irTestType.FINDFIRST THEN BEGIN
+                                                                    irTestType."Document Test" := FALSE;
+                                                                    irTestType.MODIFY;
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=DokumentprÅfung;
+                                                              ENU=Document Test] }
+    { 60  ;   ;Internal Test       ;Boolean       ;CaptionML=[DEU=Interne PrÅfung;
+                                                              ENU=Internal Test] }
+    { 61  ;   ;Test Responsibility ;Code20        ;TableRelation=IF (Internal Test=CONST(No)) Vendor.No.
+                                                                 ELSE IF (Internal Test=CONST(Yes)) Resource.No.;
+                                                   CaptionML=[DEU=PrÅfungsverantwortung;
+                                                              ENU=Test Responsibility] }
+    { 70  ;   ;Type                ;Option        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Typ;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,Inventar,Ressource,Dimension,Dokument,Lizenz,Arbeitssicherheit";
+                                                                    ENU=" ,Equipment,Resource,Dimension,Document,License,Occupational safety"];
+                                                   OptionString=[ ,Equipment,Resource,Dimension,Document,License,Occupational safety] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

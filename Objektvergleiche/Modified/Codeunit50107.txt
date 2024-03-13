@@ -1,0 +1,60 @@
+OBJECT Codeunit 50107 Ext. Job Journal Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      AdditionMgt@50000 : Codeunit 50501;
+
+    [EventSubscriber(Table,210,OnAfterValidateEvent,"Job No.")]
+    LOCAL PROCEDURE UpdateUnitCostWithAdditionalRatesAfterValidateJobNo@50001(VAR Rec@50000 : Record 210;VAR xRec@50001 : Record 210;CurrFieldNo@50002 : Integer);
+    BEGIN
+      UpdateUnitCostWithAdditionRates(Rec,FALSE);
+    END;
+
+    [EventSubscriber(Table,210,OnAfterValidateEvent,"Direct Unit Cost (LCY)")]
+    LOCAL PROCEDURE ValidateItemDirectUnitCostAfterValidateDirectUnitCostLCY@50000(VAR Rec@50000 : Record 210;VAR xRec@50001 : Record 210;CurrFieldNo@50002 : Integer);
+    VAR
+      ItemLoc@50003 : Record 27;
+    BEGIN
+      IF (Rec.Type = Rec.Type::Item) AND
+         (Rec."No." <> '')
+      THEN BEGIN
+        ItemLoc.GET(Rec."No.");
+      END;
+      Rec.VALIDATE("Unit Cost (LCY)",AdditionMgt.CalculateUnitCostFromDirectCostWithAddition(Rec."Direct Unit Cost (LCY)",ItemLoc."Indirect Cost %",Rec."Job No.",Rec."Gen. Prod. Posting Group",Rec."Posting Date"));
+    END;
+
+    PROCEDURE UpdateUnitCostWithAdditionRates@50002(VAR JobJournalLineVar@50000 : Record 210;WithModifyPar@50001 : Boolean);
+    BEGIN
+      JobJournalLineVar.VALIDATE("Direct Unit Cost (LCY)");
+      IF WithModifyPar THEN BEGIN
+        JobJournalLineVar.MODIFY(TRUE);
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-08  stw     112          Job Specific Addition rates
+                              957          Indirect Cost from item
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,85 @@
+OBJECT Page 71165 Report Periods
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.06.12;
+    Time=11:11:41;
+    Version List=GL6.00.11;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Berichtsperioden;
+               ENU=Report Periods];
+    SourceTable=Table71159;
+    PageType=List;
+    RefreshOnActivate=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 56016;1  ;Group     ;
+                CaptionML=[DEU=Optionen;
+                           ENU=Options] }
+
+    { 56000;2  ;Group     ;
+                GroupType=Repeater }
+
+    { 56001;3  ;Field     ;
+                SourceExpr="Report Period";
+                ImplicitType=Code10 }
+
+    { 56003;3  ;Field     ;
+                SourceExpr="Use for report";
+                ImplicitType=Integer }
+
+    { 56005;3  ;Field     ;
+                SourceExpr="Report Name";
+                ImplicitType=Text50 }
+
+    { 56007;3  ;Field     ;
+                SourceExpr="From No. of days";
+                ImplicitType=Integer }
+
+    { 56009;3  ;Field     ;
+                SourceExpr="To No. of days";
+                ImplicitType=Integer }
+
+    { 56011;3  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+  }
+  CODE
+  {
+    VAR
+      ObjectTab@56001 : Record 2000000001;
+      C_GL001@56002 : TextConst 'DEU=%1 existiert nicht.;ENU=%1 not exists.';
+
+    LOCAL PROCEDURE CodeSelectSortOnPush@19012664();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ReportSelectSortOnValidate@19005795();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CodeSelectSortOnValidate@19012565();
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------
+      KUMAvision AG: G/L PRO-Module (GL)
+      ---------------------------------------------
+      Nr. Update Date     SS     Description
+      ---------------------------------------------
+      00         14.02.12 sk     created
+      01         12.06.12 JHO    Name of Text Constant changed in accordance with coding guide
+    }
+    END.
+  }
+}
+

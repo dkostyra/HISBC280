@@ -1,0 +1,493 @@
+OBJECT Page 5050324 CRK Entry Voucher Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.09.22;
+    Time=12:00:00;
+    Version List=CRK10.13.04.05;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=RK-Belegerfassung;
+               ENU=TE-Entry Voucher Line];
+    MultipleNewLines=No;
+    SourceTable=Table5050256;
+    DelayedInsert=Yes;
+    PopulateAllFields=Yes;
+    PageType=List;
+    AutoSplitKey=No;
+    RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,4x,5x,Allgemein,Dokumente;
+                                ENU=New,Process,Report,4x,5x,General,Documents];
+    OnOpenPage=VAR
+                 lTEEmployee@1113400001 : Record 5050250;
+                 lEmployee2@1113400000 : Code[20];
+               BEGIN
+                 PageMgt.SetDocumentEntryFilter(Rec);
+                 PageMgt.GetActionVisibilities(ScanDocumentVisible);
+
+                 //Returncode Warranty
+                 //1 no filter
+                 //2 Employee
+                 // 3 Calculate warranty employee
+                 // 4 calculate warranty group
+
+                 FILTERGROUP(2);
+                 CASE lTEEmployee.AuthorizationAccAndEntry(lEmployee2,"Account Group Filter") OF
+                    2: SETRANGE("Employee No.",lEmployee2);
+                    3: SETRANGE("Employee Authorization",TRUE);
+                    4: SETRANGE("Group Authorization",TRUE);
+                 END;
+                 SETFILTER("Account Group Filter","Account Group Filter");
+                 FILTERGROUP(0);
+
+                 CALCFIELDS("Group Authorization");
+                 CALCFIELDS("Employee Authorization");
+               END;
+
+    OnAfterGetRecord=VAR
+                       lVoucherType@1113400000 : Record 5050251;
+                     BEGIN
+                       ShowShortcutDimCode(Shortcutdimcode);
+                       CALCFIELDS(HasEntertainmentEntry);
+                       EntertainmentDocExists := HasEntertainmentEntry;
+                       EntertainmentEnabled := lVoucherType.VoucherTypeIsEntertainment(Rec."Voucher Type");
+                     END;
+
+    OnNewRecord=BEGIN
+                  CALCFIELDS(HasEntertainmentEntry);
+                  EntertainmentDocExists := HasEntertainmentEntry;
+                  CALCFIELDS(NoOfDocuments);
+                  OneDocumentAvailable := NoOfDocuments = 1;
+                END;
+
+    OnModifyRecord=BEGIN
+                     IF Rec."Vouch-Type Category" = Rec."Vouch-Type Category"::"Payment in advance" THEN
+                       ERROR(NoModificationAllowedInPaymentInAdvanceErr,Rec."Vouch-Type Category");
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF Rec."Vouch-Type Category" = Rec."Vouch-Type Category"::"Payment in advance" THEN
+                       ERROR(NoDeleteAllowedInPaymentInAdvanceErr,Rec."Vouch-Type Category");
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           CALCFIELDS(NoOfDocuments);
+                           OneDocumentAvailable := NoOfDocuments = 1;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1113400009;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1113400015;1 ;Action    ;
+                      Name=CustomerGifts;
+                      CaptionML=[DEU=Bewirtungsbeleg/ Kundengeschenke;
+                                 ENU=Entertainment / Gifts];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=EntertainmentEnabled;
+                      PromotedIsBig=Yes;
+                      Image=DepositSlip;
+                      PromotedCategory=Category6;
+                      OnAction=BEGIN
+                                 PartAccountLineHooks.StartEntertainmentEntry(Rec);
+                               END;
+                                }
+      { 1113400018;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1113400014;1 ;ActionGroup;
+                      CaptionML=[DEU=Doumente;
+                                 ENU=Documents];
+                      Visible=NOT ScanDocumentVisible;
+                      Image=ElectronicDoc }
+      { 1113400007;2 ;Action    ;
+                      Name=Dokument hochladen;
+                      CaptionML=[DEU=Dokument hochladen;
+                                 ENU=Upload Document];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Insert;
+                      PromotedCategory=Category7;
+                      OnAction=BEGIN
+                                 DocScanHook.LoadDocumentPartAccLine(Rec);
+                               END;
+                                }
+      { 1113400005;2 ;Action    ;
+                      Name=Dokument anzeigen;
+                      CaptionML=[DEU=Dokument anzeigen;
+                                 ENU=Show Document];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=OneDocumentAvailable;
+                      PromotedIsBig=Yes;
+                      Image=ShowSelected;
+                      PromotedCategory=Category7;
+                      OnAction=BEGIN
+                                 DocScanHook.ShowDocumentPartAccLine(Rec);
+                               END;
+                                }
+      { 1113400003;2 ;Action    ;
+                      Name=Dokument lîschen;
+                      CaptionML=[DEU=Dokument lîschen;
+                                 ENU=Delete Document];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=OneDocumentAvailable;
+                      PromotedIsBig=Yes;
+                      Image=Delete;
+                      PromotedCategory=Category7;
+                      OnAction=BEGIN
+                                 DocScanHook.DeleteDocumentPartAccLine(Rec);
+                               END;
+                                }
+      { 1113400001;2 ;Action    ;
+                      Name=ManageDocuments;
+                      CaptionML=[DEU=Dokumente verwalten;
+                                 ENU=Manage Documents];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ElectronicDoc;
+                      PromotedCategory=Category7;
+                      OnAction=BEGIN
+                                 Rec.DrillDownNoOfDocuments();
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 60  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Voucher No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Date;
+                ImplicitType=Date }
+
+    { 2   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Voucher Type";
+                OnValidate=BEGIN
+                             PageMgt.ErrorIfNotShowAtDocumentEntryVoucherType(Rec);
+                             //PageMgt.ErrorIfTaxLiableVoucherType(Rec);
+                             PageMgt.MessageIfTaxLiableVoucherType(Rec);
+                             CurrPage.UPDATE;
+                           END;
+
+                OnLookup=VAR
+                           lLookupOk@1113400001 : Action;
+                         BEGIN
+                           PageMgt.LookupVoucherType("Voucher Type",lLookupOk);
+                           IF lLookupOk = ACTION::LookupOK THEN BEGIN
+                             VALIDATE("Voucher Type");
+                             PageMgt.ErrorIfNotShowAtDocumentEntryVoucherType(Rec);
+                             PageMgt.MessageIfTaxLiableVoucherType(Rec);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 1113400019;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="External Document-No.";
+                Visible=FALSE;
+                ImplicitType=Code35 }
+
+    { 28  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Time From";
+                Visible=FALSE;
+                ImplicitType=Time }
+
+    { 30  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Time Until";
+                Visible=FALSE;
+                ImplicitType=Time }
+
+    { 26  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Country Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 12  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Reason Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 32  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Paid By";
+                ImplicitType=Option }
+
+    { 24  ;2   ;Field     ;
+                ApplicationArea=#All;
+                DecimalPlaces=0:2;
+                SourceExpr=Quantity;
+                ImplicitType=Decimal }
+
+    { 54  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Amount;
+                ImplicitType=Decimal }
+
+    { 56  ;2   ;Field     ;
+                AssistEdit=Yes;
+                ApplicationArea=#All;
+                SourceExpr="Currency Code";
+                Visible=FALSE;
+                OnAssistEdit=BEGIN
+                               ChangeExchangeRate.SetParameter("Currency Code","Currency Factor",Date);
+                               IF ChangeExchangeRate.RUNMODAL = ACTION::OK THEN BEGIN
+                                 VALIDATE("Currency Factor",ChangeExchangeRate.GetParameter);
+
+                               END;
+                               CLEAR(ChangeExchangeRate);
+                               CurrPage.UPDATE;
+                             END;
+
+                ImplicitType=Code10 }
+
+    { 8   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Amount (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 10  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Paid Amount (LCY)";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 16  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Charged Job Amount (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 34  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="VAT %";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 18  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Total Amount (LCY)";
+                Visible=false;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 20  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Total Paid Amount (LCY)";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 62  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Total Charged Job Amount (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 1113400000;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Voucher Amount";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 48  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=false;
+                ImplicitType=Code20 }
+
+    { 1113400002;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=false;
+                ImplicitType=Code20 }
+
+    { 1113400010;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Shortcutdimcode[3];
+                CaptionClass='1,2,3';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(3,Shortcutdimcode[3]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(3,Shortcutdimcode[3]);
+                         END;
+                          }
+
+    { 1113400012;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Shortcutdimcode[4];
+                CaptionClass='1,2,4';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(4,Shortcutdimcode[4]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(4,Shortcutdimcode[4]);
+                         END;
+                          }
+
+    { 1113400004;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Shortcutdimcode[5];
+                CaptionClass='1,2,5';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(5,Shortcutdimcode[5]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(5,Shortcutdimcode[5]);
+                         END;
+                          }
+
+    { 1113400006;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Shortcutdimcode[6];
+                CaptionClass='1,2,6';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(6,Shortcutdimcode[6]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(6,Shortcutdimcode[6]);
+                         END;
+                          }
+
+    { 1113400008;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Shortcutdimcode[7];
+                CaptionClass='1,2,7';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(7,Shortcutdimcode[7]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(7,Shortcutdimcode[7]);
+                         END;
+                          }
+
+    { 50  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Shortcutdimcode[8];
+                CaptionClass='1,2,8';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(8,Shortcutdimcode[8]);
+                           END;
+
+                OnLookup=BEGIN
+                           LookupShortcutDimCode(8,Shortcutdimcode[8]);
+                         END;
+                          }
+
+    { 52  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Job No./Customer";
+                Visible=false;
+                ImplicitType=Code20 }
+
+    { 1113400011;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Job Task Code";
+                Visible=false;
+                ImplicitType=Code20 }
+
+    { 1113400013;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Job Line Type";
+                Visible=false;
+                ImplicitType=Option }
+
+    { 22  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Currency Factor";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 14  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Task;
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113400017;2;Field  ;
+                CaptionML=[DEU=Dokument vorhanden;
+                           ENU=Document uploaded];
+                ApplicationArea=#All;
+                SourceExpr=NoOfDocuments;
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           CurrPage.UPDATE(TRUE);
+                           Rec.DrillDownNoOfDocuments();
+                           CurrPage.UPDATE(FALSE);
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1113400016;2;Field  ;
+                CaptionML=[DEU=Bewirtungsbeleg / Kundengeschenke;
+                           ENU=Entertainement / Cursomer Gifts];
+                ApplicationArea=#All;
+                SourceExpr=EntertainmentDocExists;
+                Editable=FALSE;
+                OnAssistEdit=BEGIN
+                               Rec.StartEntertainmentEntry();
+                             END;
+
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+    VAR
+      Shortcutdimcode@1113400000 : ARRAY [8] OF Code[20];
+      ChangeExchangeRate@1113400005 : Page 511;
+      PageMgt@1113400024 : Codeunit 5050264;
+      DocScanHook@1113400004 : Codeunit 5050269;
+      PartAccountLineHooks@1113400016 : Codeunit 5050275;
+      EntertainmentDocExists@1113400003 : Boolean;
+      ScanDocumentVisible@1113400002 : Boolean;
+      OneDocumentAvailable@1113400001 : Boolean;
+      NoModificationAllowedInPaymentInAdvanceErr@1113400006 : TextConst 'DEU=Sie dÅrfen in einer Belegart mit Kategorie "%1" keine énderung vornehmen.;ENU=You are not allowed to make any changes in a voucher type with category "%1".';
+      NoDeleteAllowedInPaymentInAdvanceErr@1113400007 : TextConst 'DEU=Sie dÅrfen eine Belegartzeile mit Kategorie "%1" nicht lîschen.;ENU=You are not allowed to delete a voucher type line with category "%1".';
+      EntertainmentEnabled@1113400008 : Boolean;
+
+    BEGIN
+    END.
+  }
+}
+

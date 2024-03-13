@@ -1,0 +1,131 @@
+OBJECT Table 50611 Job Reporting Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF NOT ISTEMPORARY THEN BEGIN
+                 ERROR(C_KVS_MustBeusedTemporary);
+               END;
+             END;
+
+    CaptionML=[DEU=Projektauswertungspuffer;
+               ENU=Job Reporting Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.];
+                                                   Editable=No }
+    { 10  ;   ;Effort Type Code    ;Code20        ;TableRelation="Effort Type";
+                                                   OnValidate=VAR
+                                                                EffortTypeLoc@50000 : Record 50612;
+                                                              BEGIN
+                                                                IF "Effort Type Code" <> '' THEN BEGIN
+                                                                  EffortTypeLoc.GET("Effort Type Code");
+                                                                  CASE EffortTypeLoc."Effort Source" OF
+                                                                    EffortTypeLoc."Effort Source"::Internal:
+                                                                      Type := Type::"In House Effort";
+                                                                    EffortTypeLoc."Effort Source"::External:
+                                                                      Type := Type::"External Effort";
+                                                                    // START KVS001.stw
+                                                                    EffortTypeLoc."Effort Source"::"Travel Costs":
+                                                                      Type := Type::"Travel Costs";
+                                                                    // STOP KVS001.stw
+                                                                    ELSE
+                                                                      EffortTypeLoc.TESTFIELD("Effort Source");
+                                                                  END;
+                                                                  Description := EffortTypeLoc.Description;
+                                                                  Sequence := EffortTypeLoc.Sequence;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Leistungsartencode;
+                                                              ENU=Effort Type Code] }
+    { 11  ;   ;Effort Range Code   ;Code20        ;TableRelation="Effort Range";
+                                                   OnValidate=VAR
+                                                                EffortRangeLoc@50000 : Record 50613;
+                                                              BEGIN
+                                                                IF "Effort Range Code" <> '' THEN BEGIN
+                                                                  EffortRangeLoc.GET("Effort Range Code");
+                                                                  Type := Type::"Section Of Performance";
+                                                                  Description := EffortRangeLoc.Description;
+                                                                  Sequence := EffortRangeLoc.Sequence;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Leistungsbereichscode;
+                                                              ENU=Effort Range Code] }
+    { 15  ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Leistungsbereiche,Eigenleistung,Fremdleister,Reisekosten;
+                                                                    ENU=Section Of Performance,In House Effort,External Effort,Travel Costs];
+                                                   OptionString=Section Of Performance,In House Effort,External Effort,Travel Costs;
+                                                   Editable=No }
+    { 16  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 17  ;   ;Sequence            ;Integer       ;CaptionML=[DEU=Reihenfolge;
+                                                              ENU=Sequence] }
+    { 20  ;   ;Plan Qty.           ;Decimal       ;CaptionML=[DEU=Planmenge;
+                                                              ENU=Plan Qty.];
+                                                   DecimalPlaces=0:2 }
+    { 21  ;   ;Plan Unit Cost (LCY);Decimal       ;CaptionML=[DEU=Plan Einstandspreis (MW);
+                                                              ENU=Plan Unit Cost (LCY)];
+                                                   AutoFormatType=2 }
+    { 22  ;   ;Plan Total Cost (LCY);Decimal      ;CaptionML=[DEU=Plan Einstandsbetrag (MW);
+                                                              ENU=Plan Total Cost (LCY)];
+                                                   AutoFormatType=1 }
+    { 30  ;   ;Actual Qty.         ;Decimal       ;CaptionML=[DEU=Istmenge;
+                                                              ENU=Actual Qty.];
+                                                   DecimalPlaces=0:2 }
+    { 31  ;   ;Actual Unit Cost (LCY);Decimal     ;CaptionML=[DEU=Ist Einstandspreis (MW);
+                                                              ENU=Actual Unit Cost (LCY)];
+                                                   AutoFormatType=2 }
+    { 32  ;   ;Actual Total Cost (LCY);Decimal    ;CaptionML=[DEU=Ist Einstandsbetrag (MW);
+                                                              ENU=Actual Total Cost (LCY)];
+                                                   AutoFormatType=1 }
+    { 40  ;   ;Forecast Qty.       ;Decimal       ;CaptionML=[DEU=Prognosemenge;
+                                                              ENU=Forecast Qty.];
+                                                   DecimalPlaces=0:2 }
+    { 41  ;   ;Forecast Unit Cost (LCY);Decimal   ;CaptionML=[DEU=Prognose Einstandspreis (MW);
+                                                              ENU=Forecast Unit Cost (LCY)];
+                                                   AutoFormatType=2 }
+    { 42  ;   ;Forecast Total Cost (LCY);Decimal  ;CaptionML=[DEU=Prognose Einstandsbetrag (MW);
+                                                              ENU=Forecast Total Cost (LCY)];
+                                                   AutoFormatType=1 }
+    { 50  ;   ;Difference (LCY)    ;Decimal       ;CaptionML=[DEU=Abweichung (MW);
+                                                              ENU=Difference (LCY)];
+                                                   AutoFormatType=2 }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Type,Sequence                            }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      C_KVS_MustBeusedTemporary@50000 : TextConst 'DEU=Buffertabelle muss tempor„r verwendet werden.;ENU=Buffer Table must be used temporary.';
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw     51, 181, 517 created
+    }
+    END.
+  }
+}
+

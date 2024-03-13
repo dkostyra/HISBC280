@@ -1,0 +1,63 @@
+OBJECT Page 50612 Effort Ranges
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Leistungsbereiche;
+               ENU=Effort Ranges];
+    SourceTable=Table50613;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr=Code;
+                ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr=Sequence;
+                ImplicitType=Integer }
+
+    { 50006;   ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 50008;1  ;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 50007;1  ;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     51           created
+    }
+    END.
+  }
+}
+

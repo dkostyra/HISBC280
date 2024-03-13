@@ -1,0 +1,22 @@
+OBJECT Codeunit 5050257 CRK AL Placeh. CSM Integr.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.01.22;
+    Time=12:00:00;
+    Version List=CRK7.13.03.07;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

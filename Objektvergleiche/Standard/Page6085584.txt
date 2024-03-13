@@ -1,0 +1,1262 @@
+OBJECT Page 6085584 CDC Template Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.02.21;
+    Time=01:00:00;
+    Version List=DCW17.00.00.7.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Vorlagenkarte;
+               ENU=Template Card];
+    InsertAllowed=No;
+    SourceTable=Table6085579;
+    DataCaptionExpr=GetCaption;
+    PageType=Card;
+    RefreshOnActivate=Yes;
+    OnOpenPage=VAR
+                 DCApprovalsBridge@6085574 : Codeunit 6085790;
+                 PurchaseHeader@6085573 : Record 38;
+                 CDCModuleLicense@6085575 : Codeunit 6086008;
+                 DocCat@6085576 : Record 6085575;
+               BEGIN
+                 IF "No." <> '' THEN
+                   CategoryCodeVisible := FALSE
+                 ELSE
+                   CategoryCodeVisible := TRUE;
+
+                 ShowApproval := ((DCApprovalsBridge.IsPurchApprovalEnabledDocType(PurchaseHeader."Document Type"::Invoice)) OR
+                   (DCApprovalsBridge.IsPurchApprovalEnabledDocType(PurchaseHeader."Document Type"::"Credit Memo"))) AND CDCModuleLicense.
+                 IsApprovalActivated(FALSE);
+
+                 AdvCaptureActivated := CDCModuleLicense.IsAdvCaptureActivated(FALSE);
+
+                 IF NOT DocCat.GET("Category Code") THEN
+                   CLEAR(DocCat);
+
+                 HasSourceTableNo := DocCat."Source Table No." <> 0;
+               END;
+
+    OnAfterGetRecord=VAR
+                       DocCat@1160040000 : Record 6085575;
+                       TemplateSearchText@1160040001 : Record 6085588;
+                     BEGIN
+                       SETRANGE("No.");
+                       SourceID := GetSourceID;
+                       SourceName := GetSourceName;
+
+                       CodeunitLineCapture := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Codeunit,"Codeunit ID: Line Capture");
+                       CodeunitAfterCapture := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Codeunit,"Codeunit ID: After Capture");
+                       CodeunitLineVal := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Codeunit,"Codeunit ID: Line Validation");
+                       CodeunitDocVal := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Codeunit,"Codeunit ID: Doc. Validation");
+                       CodeunitRegister := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Codeunit,"Codeunit ID: Register");
+                       CodeunitRegisterYN := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Codeunit,"Codeunit ID: Register (Y/N)");
+                       CodeunitAfterStep1 := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Codeunit,"Codeunit ID: After Step 1");
+                       CodeunitAfterStep2 := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Codeunit,"Codeunit ID: After Step 2");
+                       CodeunitTransl := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Codeunit,"Codeunit ID: Translations");
+                       CodeunitShowMatch := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Codeunit,"Codeunit ID: Show Match");
+
+                       LineRecognitionEnabled := "Recognize Lines" = "Recognize Lines"::Yes;
+                       RecognizeLinesBoolean := LineRecognitionEnabled;
+                       PurchUpdateOrder := "Purch. Inv. Reg. Step 1" = "Purch. Inv. Reg. Step 1"::"Match & Update Order";
+                       PurchUpdateRetOrder := "Purch. Cr.Memo Reg. Step 1" = "Purch. Cr.Memo Reg. Step 1"::"Match & Update Return Order";
+
+                       IF NOT DocCat.GET("Category Code") THEN
+                         CLEAR(DocCat);
+                       IsSales := DocCat."Destination Header Table No." = DATABASE::"Sales Header";
+                       IsPurchases := DocCat."Destination Header Table No." = DATABASE::"Purchase Header";
+                       ShowInteractionTemplateCode := "Codeunit ID: Register" = CODEUNIT::"CDC Doc. - Reg. (Log Interact)";
+                       ShowFirstLineHasCaptions := ("Recognize Lines" = "Recognize Lines"::Yes) OR (Type = Type::Master);
+                       ShowDescription := SetShowDescription;
+                       IsMasterTemplate := Type = Type::Master;
+                       IsIdentificationTemplate := Type = Type::Identification;
+                       PageIsEditable := CurrPage.EDITABLE;
+
+                       HasSourceTableNo := DocCat."Source Table No." <> 0;
+
+                       CurrPage.Fields.PAGE.SetTemplateNo("No.");
+                       ShowMatching := ShowMatchingGroup;
+                       ShowAutoOrderVarianceInv := "Purch. Inv. Reg. Step 1" = "Purch. Inv. Reg. Step 1"::"Match & Update Order";
+                       ShowAutoOrderVarianceCrM := "Purch. Cr.Memo Reg. Step 1" = "Purch. Cr.Memo Reg. Step 1"::"Match & Update Return Order";
+
+                       SearchTextEditable := TRUE AND PageIsEditable;
+                       SearchText := "Search Text";
+                       TemplateSearchText.SETRANGE("Template No.","No.");
+                       IF NOT TemplateSearchText.ISEMPTY THEN BEGIN
+                         SearchTextEditable := FALSE;
+                         TemplateSearchText.FINDFIRST;
+                         SearchText := TemplateSearchText."Search Text" + ' ' + STRSUBSTNO(TotalSearchTextsTxt,TemplateSearchText.COUNT);
+                       END;
+
+                       ShowXMLFields := "Data Type" = "Data Type"::XML;
+                       StylesheetImported := "XML Stylesheet File".HASVALUE;
+                       ShowUnitCostVariance := "Purch. Match Unit Cost" <> "Purch. Match Unit Cost"::No;
+                     END;
+
+    OnNewRecord=BEGIN
+                  IF GETFILTER("Category Code") <> '' THEN
+                    "Category Code" := GETRANGEMIN("Category Code");
+                  SourceID := '';
+
+                  CodeunitLineCapture := '';
+                  CodeunitAfterCapture := '';
+                  CodeunitLineVal := '';
+                  CodeunitDocVal := '';
+                  CodeunitRegister := '';
+                  CodeunitRegisterYN := '';
+                  CodeunitAfterStep1 := '';
+                  CodeunitAfterStep2 := '';
+                  CodeunitTransl := '';
+                  CodeunitShowMatch := '';
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 161024038;   ;ActionContainer;
+                      Name=ActionItems;
+                      ActionContainerType=ActionItems }
+      { 161024037;1  ;ActionGroup;
+                      Name=Functions;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 161024036;2  ;Action    ;
+                      Name=Copy;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Kopie;
+                                 ENU=&Copy];
+                      ToolTipML=[DEU="™ffnen Sie ein Fenster, um eine neue Vorlage basierend auf dieser Vorlage zu erstellen. ";
+                                 ENU="Open a window to create a new template based on this template. "];
+                      Image=Copy;
+                      OnAction=VAR
+                                 CopyTempl@161024012 : Report 6085583;
+                               BEGIN
+                                 CopyTempl.SetFromTemplate(Rec);
+                                 CopyTempl.RUNMODAL;
+                               END;
+                                }
+      { 6085589 ;1   ;ActionGroup;
+                      Name=Xml;
+                      CaptionML=[DEU=Xml;
+                                 ENU=Xml] }
+      { 6085590 ;2   ;Action    ;
+                      Name=ImportXslt;
+                      CaptionML=[DEU=Stylesheet importieren;
+                                 ENU=Import Stylesheet];
+                      ToolTipML=[DEU=™ffnen Sie ein Fenster, um eine Stylesheet-Datei zu importieren.;
+                                 ENU=Open a window to import a Stylesheet file.];
+                      Visible=ShowXMLFields AND IsMasterTemplate;
+                      Image=Import;
+                      OnAction=BEGIN
+                                 ImportStylesheet;
+                               END;
+                                }
+      { 6085591 ;2   ;Action    ;
+                      Name=ExportXslt;
+                      CaptionML=[DEU=Stylesheet exportieren;
+                                 ENU=Export Stylesheet];
+                      ToolTipML=[DEU=™ffnen Sie ein Fenster, um die Stylesheet-Datei der Vorlage zu exportieren.;
+                                 ENU=Open a window to export the Template's Stylesheet file.];
+                      Visible=ShowXMLFields AND IsMasterTemplate;
+                      Enabled=StylesheetImported;
+                      Image=Export;
+                      OnAction=BEGIN
+                                 ExportStylesheet;
+                               END;
+                                }
+      { 161024025;   ;ActionContainer;
+                      Name=RelatedInformation;
+                      ActionContainerType=RelatedInformation }
+      { 161024024;1  ;ActionGroup;
+                      Name=Template;
+                      CaptionML=[DEU=&Vorlage;
+                                 ENU=&Template] }
+      { 6085599 ;2   ;Action    ;
+                      Name=Network Profile;
+                      CaptionML=[DEU=Netzwerkprofile;
+                                 ENU=Network Profiles];
+                      Image=Relationship;
+                      OnAction=BEGIN
+                                 ShowCDNNetworkProfiles;
+                               END;
+                                }
+      { 161024022;2  ;ActionGroup;
+                      Name=TranslationsGr;
+                      CaptionML=[DEU=šbersetzungen;
+                                 ENU=&Translations];
+                      Image=Track }
+      { 6       ;3   ;Action    ;
+                      Name=Accounts for Amounts;
+                      ShortCutKey=Ctrl+T;
+                      CaptionML=[DEU=Konten fr Betr„ge;
+                                 ENU=Accounts for Amounts];
+                      ToolTipML=[DEU=šbersetzungen fr Konten fr Betr„ge anzeigen oder bearbeiten.;
+                                 ENU=View or edit Account for Amounts translations of the template.];
+                      Image=Track;
+                      OnAction=VAR
+                                 PurchSaleTranslTempl@1000 : Codeunit 6085710;
+                               BEGIN
+                                 PurchSaleTranslTempl.ShowAccountsForAmountsTrans(Rec);
+                               END;
+                                }
+      { 7       ;3   ;Action    ;
+                      Name=Salesperson/Purchaser;
+                      CaptionML=[DEU=Verk„ufer/Eink„ufer;
+                                 ENU=Salesperson/Purchaser];
+                      ToolTipML=[DEU=šbersetzungen fr Verk„ufer/Eink„ufer anzeigen oder bearbeiten.;
+                                 ENU=View or edit Salesperson/Purchaser translations of the template.];
+                      Image=Track;
+                      OnAction=VAR
+                                 PurchSaleTranslTempl@1000 : Codeunit 6085710;
+                               BEGIN
+                                 PurchSaleTranslTempl.ShowSalespersonPurchaserTrans(Rec);
+                               END;
+                                }
+      { 4       ;3   ;Action    ;
+                      Name=NoTranslation;
+                      CaptionML=[DEU=Nr.;
+                                 ENU=No.];
+                      ToolTipML=[DEU=šbersetzungen fr Nr. anzeigen oder bearbeiten.;
+                                 ENU=View or edit No. translations of the template.];
+                      Image=Track;
+                      OnAction=VAR
+                                 PurchSaleTranslTempl@1000 : Codeunit 6085710;
+                               BEGIN
+                                 PurchSaleTranslTempl.ShowItemNoTrans(Rec);
+                               END;
+                                }
+      { 5       ;3   ;Action    ;
+                      Name=DescriptionTranslation;
+                      CaptionML=[DEU=Beschreibung;
+                                 ENU=Description];
+                      ToolTipML=[DEU=šbersetzungen fr Beschreibung anzeigen oder bearbeiten.;
+                                 ENU=View or edit Description translations of the template.];
+                      Image=Track;
+                      OnAction=VAR
+                                 PurchSaleTranslTempl@1000 : Codeunit 6085710;
+                               BEGIN
+                                 PurchSaleTranslTempl.ShowDescriptionTrans(Rec);
+                               END;
+                                }
+      { 9       ;3   ;Action    ;
+                      Name=UOM;
+                      CaptionML=[DEU=Einheit;
+                                 ENU=Unit of Measure];
+                      ToolTipML=[DEU=šbersetzungen fr Einheit anzeigen oder bearbeiten.;
+                                 ENU=View or edit Unit of Measure translations.];
+                      Image=Track;
+                      OnAction=VAR
+                                 PurchSaleTranslTempl@1000 : Codeunit 6085710;
+                               BEGIN
+                                 PurchSaleTranslTempl.ShowUOMTrans(Rec);
+                               END;
+                                }
+      { 1       ;3   ;Action    ;
+                      Name=CrossReferences;
+                      CaptionML=[DEU=Artikelre&ferenzen;
+                                 ENU=Cross Re&ferences];
+                      ToolTipML=[DEU=Richtet eine eigene šbersetzung des ausgew„hlten Artikel fr den Debitor oder Kreditor ein. Artikelreferenzen auf die Artikelnummer des Debitors bedeuten, dass ihre Artikelnummer automatisch anstelle der von Ihnen verwendeten Nummer auf den Verkaufsbelegen angezeigt wird.;
+                                 ENU=Set up a customer's or vendor's own identification of the selected item. Cross-references to the customer's item number means that the item number is automatically shown on sales documents instead of the number that you use.];
+                      Image=Change;
+                      PromotedCategory=Category6;
+                      OnAction=VAR
+                                 ItemReferenceMgt@6085574 : Codeunit 6086026;
+                               BEGIN
+                                 ItemReferenceMgt.ShowItemReference("Source Record Table ID","Source Record No.");
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1000000000;;Container;
+                Name=ContentArea;
+                ContainerType=ContentArea }
+
+    { 1000000001;1;Group  ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 1000000002;2;Field  ;
+                Name=No.;
+                SourceExpr="No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1160040020;2;Field  ;
+                Name=Category Code;
+                ToolTipML=[DEU=Gibt die Belegkategorie an, zu der die Vorlage geh”rt.;
+                           ENU=Specifies the category that the template belongs to.];
+                SourceExpr="Category Code";
+                Visible=CategoryCodeVisible;
+                ImplicitType=Code10 }
+
+    { 6085575;2;Field     ;
+                Name=SourceID;
+                ToolTipML=[DEU=Gibt den Prim„rschlssel des Datensatzes an, zu dem diese Vorlage geh”rt. Bei Einkaufsvorlagen wird die Kreditorennummer angezeigt.;
+                           ENU=Specifies the primary key of the record this template belong. For purchase related templates this will show the number of the vendor.];
+                SourceExpr=SourceID;
+                CaptionClass=GetSourceIDCaption;
+                Importance=Promoted;
+                Visible=FALSE;
+                Editable=NOT IsMasterTemplate;
+                OnValidate=BEGIN
+                             SetSourceID(SourceID);
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           IF Type = Type::Master THEN
+                             EXIT;
+
+                           EXIT(RecIDMgt.LookupRecordID("Category Code",Text));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 161024031;2;Field   ;
+                Name=SourceName;
+                ToolTipML=[DEU=Gibt den Namen des Datensatzes an, zu dem diese Vorlage geh”rt. Bei Einkaufsvorlagen wird der Name des Lieferanten angezeigt.;
+                           ENU=Specifies the name of the record this template belong. For purchase related templates this will show the name of the vendor.];
+                SourceExpr=SourceName;
+                CaptionClass=GetSourceIDCaption;
+                Visible=HasSourceTableNo;
+                Editable=NOT IsMasterTemplate AND PageIsEditable;
+                OnValidate=BEGIN
+                             SetSourceID(SourceName);
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=VAR
+                           Text2@6085573 : Text[250];
+                         BEGIN
+                           IF Type = Type::Master THEN
+                             EXIT;
+
+                           Text2 := GetSourceID;
+                           IF NOT RecIDMgt.LookupRecordID("Category Code",Text2) THEN
+                             EXIT;
+
+                           SetSourceID(Text2);
+                           CurrPage.UPDATE(TRUE);
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 6085578;2;Group     ;
+                Name=DescriptionGroup;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=ShowDescription;
+                GroupType=Group }
+
+    { 1000000007;3;Field  ;
+                Name=Description;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Vorlage an.;
+                           ENU=Specifies the description of the template.];
+                SourceExpr=Description;
+                ImplicitType=Text30 }
+
+    { 1000000010;3;Field  ;
+                Name=Default;
+                ToolTipML=[DEU=Gibt an, ob dies die Standardvorlage fr diesen Datensatz ist.;
+                           ENU=Specifies whether this is the default template for this record.];
+                SourceExpr=Default;
+                ImplicitType=Boolean }
+
+    { 6085588;2;Field     ;
+                Name=Data Type;
+                SourceExpr="Data Type";
+                Editable=IsIdentificationTemplate OR IsMasterTemplate;
+                ImplicitType=Option }
+
+    { 6085587;2;Group     ;
+                Name=XML Data;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=ShowXMLFields;
+                GroupType=Group }
+
+    { 6085585;3;Group     ;
+                Name=Control6085585;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=IsMasterTemplate;
+                GroupType=Group }
+
+    { 6085586;4;Field     ;
+                Name=XML Identification Template No.;
+                ToolTipML=[DEU=Gibt die XML-Master-Vorlage an, die sich auf die aktuelle Identifikationsvorlage bezieht.;
+                           ENU=Specifies the XML Identification Template related to the current Master Template.];
+                SourceExpr="XML Ident. Template No.";
+                Editable=IsMasterTemplate;
+                ImplicitType=Code20 }
+
+    { 6085595;3;Group     ;
+                Name=Control6085595;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=IsMasterTemplate;
+                GroupType=Group }
+
+    { 6085593;4;Field     ;
+                Name=StylesheetImported;
+                CaptionML=[DEU=Stylesheet importiert;
+                           ENU=Stylesheet Imported];
+                ToolTipML=[DEU=Gibt an, ob fr die Vorlage ein XML-Stylesheet importiert wurde.;
+                           ENU=Specifies whether the Template has a XML Stylesheet imported.];
+                SourceExpr=StylesheetImported;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 6085592;2;Group     ;
+                Name=Invoice;
+                CaptionML=[DEU=Rechnung;
+                           ENU=Invoice];
+                Visible=ShowXMLFields;
+                GroupType=Group }
+
+    { 6085584;3;Field     ;
+                Name=Invoice XML Header Tag;
+                CaptionML=[DEU=XML-Header-Tag;
+                           ENU=XML Header Tag];
+                ToolTipML=[DEU=Gibt das XML-Header-Tag fr Rechnungen an.;
+                           ENU=Specifies the XML Header tag for Invoice Documents.];
+                SourceExpr="Invoice XML Header Tag";
+                OnAssistEdit=BEGIN
+                               CaptureMgt.XmlPathAssistEdit(DocumentNo,"No.",0,'',"Invoice XML Header Tag");
+                             END;
+
+                ImplicitType=Text150 }
+
+    { 6085583;3;Field     ;
+                Name=Invoice XML Line Tag;
+                CaptionML=[DEU=XML-Zeilen-Tag;
+                           ENU=XML Line Tag];
+                ToolTipML=[DEU="Gibt das XML-Zeilen-Tag fr Rechnungen an. Hiermit wird angegeben, wo die Rechnungszeilen im XML-Dokument platziert werden. ";
+                           ENU="Specifies the XML Line tag for Invoice Documents. This will be used to indicate where the Invoice lines are placed in the XML Document. "];
+                SourceExpr="Invoice XML Line Tag";
+                OnAssistEdit=BEGIN
+                               CaptureMgt.XmlPathAssistEdit(DocumentNo,"No.",0,'',"Invoice XML Line Tag");
+                             END;
+
+                ImplicitType=Text150 }
+
+    { 6085698;3;Field     ;
+                Name=Split XML at XPath Invoice;
+                CaptionML=[DEU=Bei XML-Pfad teilen;
+                           ENU=Split at XML Path];
+                ToolTipML=[DEU=Gibt den XML-Pfad an, bei dem die Rechnungsdokumente aufgeteilt werden sollen.;
+                           ENU=Specifies the XML Path where the invoice documents will be split.];
+                SourceExpr="Split XML at XPath Invoice";
+                ImplicitType=Text250 }
+
+    { 6085594;2;Group     ;
+                Name=Cr.Memo;
+                CaptionML=[DEU=Gutschrift;
+                           ENU=Credit Memo];
+                Visible=ShowXMLFields;
+                GroupType=Group }
+
+    { 2   ;3   ;Field     ;
+                Name=Cr.Memo XML Header Tag;
+                CaptionML=[DEU=XML-Header-Tag;
+                           ENU=XML Header Tag];
+                ToolTipML=[DEU=Gibt das XML-Header-Tag fr Gutschriften an.;
+                           ENU=Specifies the XML Header tag for Credit Memo Documents.];
+                SourceExpr="Cr.Memo XML Header Tag";
+                OnAssistEdit=BEGIN
+                               CaptureMgt.XmlPathAssistEdit(DocumentNo,"No.",0,'',"Cr.Memo XML Header Tag");
+                             END;
+
+                ImplicitType=Text150 }
+
+    { 3   ;3   ;Field     ;
+                Name=Cr.Memo XML Line Tag;
+                CaptionML=[DEU=XML-Zeilen-Tag;
+                           ENU=XML Line Tag];
+                ToolTipML=[DEU="Gibt das XML-Zeilen-Tag fr Gutschriften an. Hiermit wird angegeben, wo die Gutschriftszeilen im XML-Dokument platziert werden. ";
+                           ENU="Specifies the XML Line tag for Credit Memo Documents. This will be used to indicate where the Credit Memo lines are placed in the XML Document. "];
+                SourceExpr="Cr.Memo XML Line Tag";
+                OnAssistEdit=BEGIN
+                               CaptureMgt.XmlPathAssistEdit(DocumentNo,"No.",0,'',"Cr.Memo XML Line Tag");
+                             END;
+
+                ImplicitType=Text150 }
+
+    { 6085699;3;Field     ;
+                Name=Split XML at XPath Cr. Memo;
+                CaptionML=[DEU=Bei XML-Pfad teilen;
+                           ENU=Split at XML Path];
+                ToolTipML=[DEU=Gibt den XML-Pfad an, bei dem die Gutschriftsdokumente aufgeteilt werden sollen.;
+                           ENU=Specifies the XML Path where the credit memo documents will be split.];
+                SourceExpr="Split XML at XPath Cr. Memo";
+                ImplicitType=Text250 }
+
+    { 1000000012;2;Field  ;
+                Name=SearchTexts;
+                ToolTipML=[DEU=Gibt einen oder mehrere eindeutige Texte an, die beim Identifizieren der Vorlage fr ein Dokument verwendet werden. Wenn alle Texte in einem Dokument vorhanden sind, wird die Vorlage automatisch auf dieses Dokument angewendet.;
+                           ENU=Specifies one or more unique texts used when identifying the template for a document. If all texts exist in a document, then the template will automatically be applied to that document.];
+                SourceExpr=SearchText;
+                CaptionClass=FIELDCAPTION("Search Text");
+                Visible=NOT IsMasterTemplate;
+                Editable=SearchTextEditable;
+                OnValidate=BEGIN
+                             IF SearchTextEditable THEN BEGIN
+                               "Search Text" := SearchText;
+                               CurrPage.UPDATE(TRUE);
+                             END ELSE
+                               CurrPage.UPDATE(FALSE);
+                           END;
+
+                OnDrillDown=BEGIN
+                              DrillDownSearchTexts;
+                              CurrPage.UPDATE(FALSE);
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000027;2;Field  ;
+                Name=Language Code;
+                ToolTipML=[DEU=Gibt die Sprache an, in der Datumsangaben erkannt werden, wenn Monate in Worten und nicht in Zahlen geschrieben werden. Um beispielsweise "October" zu erkennen, muss die Sprache Englisch sein. Bei allen Vorlagenfeldern wird die Sprache von der Vorlage bernommen.;
+                           ENU=Specifies the language used to recognize dates when months are written in words and not numerical. For example, to recognize "Oktober" the language must be Danish. All template fields will have the language inherited from the template.];
+                SourceExpr="Language Code";
+                Importance=Additional;
+                ImplicitType=Code10 }
+
+    { 161024035;2;Field   ;
+                Name=Date Format;
+                ToolTipML=[DEU=Gibt das Datumsformat an, das zum Erkennen von Datumsangaben in Dokumenten verwendet wird. Alle Vorlagenfelder nutzen das von der Vorlage bernommene Datumsformat.;
+                           ENU=Specifies the date format used to recognize dates in documents. All template fields will have the date format inherited from the template.];
+                SourceExpr="Date Format";
+                Importance=Additional;
+                ImplicitType=Option }
+
+    { 6085577;2;Group     ;
+                Name=Lines;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=ShowFirstLineHasCaptions AND AdvCaptureActivated AND NOT ShowXMLFields;
+                GroupType=Group }
+
+    { 161024015;3;Field   ;
+                Name=First Table Line Has Captions;
+                ToolTipML=[DEU=Gibt an, ob die erste Zeile der erfassten Belegzeilen die Suchtexte enth„lt.;
+                           ENU=Specifies whether the first line of captured document lines is a caption line.];
+                SourceExpr="First Table Line Has Captions";
+                Importance=Additional;
+                ImplicitType=Boolean }
+
+    { 1000000008;2;Field  ;
+                Name=Show Document After Register;
+                ToolTipML=[DEU=Gibt an, ob Dokumente nach der Registrierung angezeigt werden sollen.;
+                           ENU=Specifies whether to show documents after registration.];
+                SourceExpr="Show Document After Register";
+                ImplicitType=Option }
+
+    { 6085576;2;Group     ;
+                Name=Interactions;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=ShowInteractionTemplateCode;
+                GroupType=Group }
+
+    { 1000000026;3;Field  ;
+                Name=Interaction Template Code;
+                ToolTipML=[DEU=Gibt den Code der Aktivit„tenvorlage an, die beim Erstellen von Aktivit„tenprotokollposten verwendet wird.;
+                           ENU=Specifies the code of the interaction template used when creating interaction log entries.];
+                SourceExpr="Interaction Template Code";
+                Importance=Additional;
+                ImplicitType=Code10 }
+
+    { 6085581;2;Group     ;
+                Name=MergeEMailGroup;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=AdvCaptureActivated AND NOT ShowXMLFields;
+                GroupType=Group }
+
+    { 1160040013;3;Field  ;
+                Name=Merge from same E-mail;
+                ToolTipML=[DEU=Gibt an, ob beim Importieren von Dokumenten alle angeh„ngten PDF Dokumente aus derselben E-Mail in ein Dokument zusammengefhrt werden sollen.;
+                           ENU=Specifies whether to merge all documents from the same email when importing documents.];
+                SourceExpr="Merge from same E-mail";
+                Importance=Additional;
+                ImplicitType=Boolean }
+
+    { 6085574;2;Group     ;
+                Name=RecognizeLines;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=AdvCaptureActivated;
+                GroupType=Group }
+
+    { 6085582;3;Field     ;
+                Name=RecognizeLinesBoolean;
+                CaptionML=[DEU=Zeilen erkennen;
+                           ENU=Recognize Lines];
+                ToolTipML=[DEU=Gibt an, ob Dokumentenzeilen erfasst werden sollen. Dies wird automatisch aktiviert, wenn Sie die Zeilenerkennung in einem Dokument einrichten.;
+                           ENU=Specifies whether to capture document lines. This is automatically enabled when you set up line capturing in a document.];
+                SourceExpr=RecognizeLinesBoolean;
+                Importance=Promoted;
+                OnValidate=BEGIN
+                             IF RecognizeLinesBoolean THEN
+                               VALIDATE("Recognize Lines","Recognize Lines"::Yes)
+                             ELSE
+                               VALIDATE("Recognize Lines","Recognize Lines"::No);
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1160040025;2;Group  ;
+                Name=Line Recognition;
+                CaptionML=[DEU=Zeilenerkennung;
+                           ENU=Line Recognition];
+                Visible=LineRecognitionEnabled OR IsMasterTemplate;
+                GroupType=Group }
+
+    { 1160040001;3;Field  ;
+                Name=Use Vendor/Customer Item Nos.;
+                CaptionML=[DEU=Kreditor nutzt unsere Artikelnummern;
+                           ENU=Vendor uses your Item Nos.];
+                ToolTipML=[DEU=Gibt an, ob der Kreditor die gleichen Nummern wie Ihre Artikelnummern verwendet und Sie daher keine šbersetzung von der Kreditor-Artikelnr. in Ihre Artikelnummer erstellen mssen.;
+                           ENU=Specifies if the vendor is using the same numbers as your item numbers and thereby you do not need to create a translation from the vendor item number to your item number.];
+                SourceExpr="Use Vendor/Customer Item Nos.";
+                ImplicitType=Boolean }
+
+    { 1000000015;1;Group  ;
+                Name=Purchase Documents;
+                CaptionML=[DEU=Einkaufsbelege;
+                           ENU=Purchase Documents];
+                Visible=IsPurchases;
+                GroupType=Group }
+
+    { 1160040022;2;Group  ;
+                Name=Registration;
+                CaptionML=[DEU=Registrierung;
+                           ENU=Registration];
+                GroupType=Group }
+
+    { 161024027;3;Field   ;
+                Name=Purch. Inv. Reg. Step 1;
+                ToolTipML=[DEU=Gibt den ersten Schritt an, der bei der Registrierung von Einkaufsrechnungen ausgefhrt werden muss.;
+                           ENU=Specifies the first step to perform when registering purchase invoices.];
+                SourceExpr="Purch. Inv. Reg. Step 1";
+                Importance=Promoted;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                ImplicitType=Option }
+
+    { 161024026;3;Field   ;
+                Name=Purch. Inv. Reg. Step 2;
+                ToolTipML=[DEU=Gibt den zweiten Schritt an, der bei der Registrierung von Einkaufsrechnungen ausgefhrt werden muss.;
+                           ENU=Specifies the second step to perform when registering purchase invoices.];
+                SourceExpr="Purch. Inv. Reg. Step 2";
+                Importance=Promoted;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                ImplicitType=Option }
+
+    { 161024019;3;Field   ;
+                Name=Purch. Cr.Memo Reg. Step 1;
+                ToolTipML=[DEU=Gibt den ersten Schritt an, der bei der Registrierung von Einkaufsgutschriften ausgefhrt werden muss.;
+                           ENU=Specifies the first step to perform when registering purchase credit memos.];
+                SourceExpr="Purch. Cr.Memo Reg. Step 1";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                ImplicitType=Option }
+
+    { 161024018;3;Field   ;
+                Name=Purch. Cr.Memo Reg. Step 2;
+                ToolTipML=[DEU=Gibt den zweiten Schritt an, der bei der Registrierung von Einkaufsgutschriften ausgefhrt werden muss.;
+                           ENU=Specifies the second step to perform when registering purchase credit memos.];
+                SourceExpr="Purch. Cr.Memo Reg. Step 2";
+                ImplicitType=Option }
+
+    { 161024034;3;Field   ;
+                Name=Posting Date;
+                ToolTipML=[DEU=Gibt an, welches Datum bei der Registrierung von Einkaufsbelegen als Buchungsdatum verwendet werden soll.;
+                           ENU=Specifies which date to use as the posting date when registering purchase documents.];
+                SourceExpr="Posting Date";
+                ImplicitType=Option }
+
+    { 161024039;3;Field   ;
+                Name=Prices Including VAT;
+                ToolTipML=[DEU=Gibt an, ob Einkaufsbelege mit Preisen inkl. MwSt. erstellt werden sollen. Wenn eine Vorlage erstellt wird, wird diese Einstellung vom Kreditor bernommen.;
+                           ENU=Specifies whether to create purchase documents with prices including VAT. When a template is created this setting defaults from the vendor.];
+                SourceExpr="Prices Including VAT";
+                ImplicitType=Boolean }
+
+    { 161024020;3;Field   ;
+                Name=Allow Register without Amounts;
+                ToolTipML=[DEU=Gibt an, ob Dokumente ohne Auswahl eines Sachkontos, einer Anlage, eines Artikels oder eines Artikel Zu-/Abschlag registriert werden drfen. Dadurch werden Einkaufsbelege ohne Zeilen erstellt.;
+                           ENU=Specifies whether it should be allowed to register documents without assigning any G/L account, fixed asset, item or item charge before registering. Doing so will create purchase documents without any lines.];
+                SourceExpr="Allow Register without Amounts";
+                ImplicitType=Boolean }
+
+    { 1000000014;3;Field  ;
+                Name=Purch. Validate VAT Calc.;
+                ToolTipML=[DEU=Gibt an, ob die MwSt.-Berechnung berprft wird, wenn Einkaufsbelege registriert werden. Document Capture prft, ob der Betrag ohne MwSt. und der MwSt.-Betrag gleich dem Betrag inkl. MwSt. entspricht und erlaubt nur die Registrierung, wenn er gltig ist.;
+                           ENU=Specifies whether to validate the VAT calculation when registering purchase documents. Document Capture checks if the amount excl. VAT and the VAT amount equal to the amount incl. VAT, and only allows you to register if it is valid.];
+                SourceExpr="Purch. Validate VAT Calc.";
+                Importance=Promoted;
+                ImplicitType=Boolean }
+
+    { 1160040024;2;Group  ;
+                Name=Approval;
+                CaptionML=[DEU=Genehmigung;
+                           ENU=Approval];
+                Visible=ShowApproval;
+                GroupType=Group }
+
+    { 161024041;3;Field   ;
+                Name=Approval Flow Code;
+                ToolTipML=[DEU=Gibt einen Genehmigungsablaufcode an, der fr alle mit dieser Vorlage erstellten Einkaufsbelege verwendet werden soll.;
+                           ENU=Specifies an approval flow code to use on all purchase documents created with this template.];
+                SourceExpr="Approval Flow Code";
+                ImplicitType=Code10 }
+
+    { 161024016;3;Field   ;
+                Name=Amount Validation;
+                ToolTipML=[DEU=Gibt an, ob w„hrend der Genehmigung die Gesamt-Zeilenbetr„ge bei der Registrierung oder Genehmigung berprft werden sollen, um sicherzustellen, dass sie mit den ursprnglichen Betr„gen auf den importierten Dokumenten bereinstimmen.;
+                           ENU=Specifies whether to check the sum of line amounts when registering or approving purchase documents to ensure they match the original amounts on imported documents.];
+                SourceExpr="Amount Validation";
+                ImplicitType=Option }
+
+    { 161024014;3;Field   ;
+                Name=Purch. Auto App. within Var.;
+                ToolTipML=[DEU=Gibt an, ob Einkaufsbelege bei der Registrierung automatisch genehmigt werden sollen, wenn sie mit einer Bestellung oder einer Rcklieferung innerhalb der erlaubten Abweichung bereinstimmen.;
+                           ENU=Specifies whether to automatically approve purchase documents when registering if they match with a purchase order or a purchase return order within the allowed variance.];
+                SourceExpr="Purch. Auto App. within Var.";
+                ImplicitType=Boolean }
+
+    { 1160040023;2;Group  ;
+                Name=Matching;
+                CaptionML=[DEU=Bestellabgleich;
+                           ENU=Matching];
+                Visible=ShowMatching;
+                GroupType=Group }
+
+    { 6085573;3;Field     ;
+                Name=Purch. Auto Match;
+                ToolTipML=[DEU=Gibt an, ob Dokumente bei der Verarbeitung automatisch abgeglichen werden.;
+                           ENU=Specifies whether to match documents automatically when processed.];
+                SourceExpr="Purch. Auto Match";
+                ImplicitType=Boolean }
+
+    { 161024028;3;Field   ;
+                Name=Purch. Match Invoice;
+                ToolTipML=[DEU=Gibt an, welche Art von Dokumenten mit Rechnungen abgeglichen werden sollen.;
+                           ENU=Specifies which type of documents to match invoices.];
+                SourceExpr="Purch. Match Invoice";
+                ImplicitType=Option }
+
+    { 1160040019;3;Field  ;
+                Name=Purch. Match Credit Memo;
+                ToolTipML=[DEU=Gibt an, welche Art von Dokumenten mit Gutschriften abgeglichen werden sollen.;
+                           ENU=Specifies which type of documents to match credit memos.];
+                SourceExpr="Purch. Match Credit Memo";
+                ImplicitType=Option }
+
+    { 1000000019;3;Field  ;
+                Name=Max. Variance Amt Allowed LCY;
+                ToolTipML=[DEU=Gibt die maximal zul„ssige Differenz an, wenn eine Rechnung oder Gutschrift automatisch einer Lieferung oder Rcklieferung zugeordnet wird. Document Capture akzeptiert einen automatischen Abgleich, auch wenn zwischen dem Betrag auf der importierten Rechnung oder Gutschrift und dem abgeglichenen Beleg eine Abweichung besteht, sofern er innerhalb dieses Betrags liegt.;
+                           ENU=Specifies the maximum difference allowed when automatically matching an invoice or credit memo to either a receivable or deliverable document. Document Capture accepts an automatic match, even if there is a discrepancy between the amount on the imported invoice or credit memo and the matched document, if it is within this amount.];
+                SourceExpr="Max. Variance Amt Allowed LCY";
+                ImplicitType=Decimal }
+
+    { 1160040011;3;Field  ;
+                Name=Allowed Variance %;
+                ToolTipML=[DEU=Gibt die maximal zul„ssige Differenz in % an, wenn eine Rechnung oder Gutschrift automatisch einer Lieferung oder Rcklieferung zugeordnet wird. Document Capture akzeptiert einen automatischen Abgleich, auch wenn zwischen dem Betrag auf der importierten Rechnung oder Gutschrift und dem abgeglichenen Beleg eine Abweichung besteht, sofern er innerhalb dieses Prozentsatzes liegt.;
+                           ENU=Specifies the maximum percentage difference allowed when automatically matching an invoice or credit memo to either a receivable or deliverable document. Document Capture accepts an automatic match, even if there is a discrepancy between the amount on the imported invoice or credit memo and the matched document, if it is within the allowed percentage.];
+                SourceExpr="Allowed Variance %";
+                ImplicitType=Decimal }
+
+    { 161024023;3;Field   ;
+                Name=Variance Posting Account;
+                ToolTipML=[DEU=Gibt das Sachkonto an, das zum Buchen eines potenziellen Abweichungsbetrags verwendet wird.;
+                           ENU=Specifies the G/L account used to post a potential variance amount.];
+                SourceExpr="Variance Posting Account";
+                ImplicitType=Code20 }
+
+    { 1160040016;3;Field  ;
+                Name=Copy Matched Header Dimensions;
+                ToolTipML=[DEU=Gibt an, ob die Kopfdimensionen des abgeglichenen Belegs bei der Registrierung in die Einkaufsrechnung oder -gutschrift kopiert werden sollen.;
+                           ENU=Specifies whether to copy the header dimensions of the matched document to the purchase invoice or credit memo when registering.];
+                SourceExpr="Copy Matched Header Dimensions";
+                ImplicitType=Boolean }
+
+    { 6085579;3;Group     ;
+                Name=ShowAutoOrderVarianceInv;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=ShowAutoOrderVarianceInv;
+                GroupType=Group }
+
+    { 161024032;4;Field   ;
+                Name=Auto Receive Order Variance;
+                ToolTipML=[DEU=Gibt an, ob die mit der erlaubten Abweichung hinzugefgte Bestellzeile automatisch geliefert werden soll.;
+                           ENU=Specifies whether to automatically receive the allowed variance line created on a purchase order.];
+                SourceExpr="Auto Receive Order Variance";
+                ImplicitType=Boolean }
+
+    { 6085580;3;Group     ;
+                Name=ShowAutoOrderVarianceCrM;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=ShowAutoOrderVarianceCrM;
+                GroupType=Group }
+
+    { 161024033;4;Field   ;
+                Name=Auto Ship Return Order Var.;
+                ToolTipML=[DEU=Gibt an, ob die mit der erlaubten Abweichung hinzugefgte Reklamationzeile automatisch geliefert werden soll.;
+                           ENU=Specifies whether to automatically ship the allowed variance line created on a purchase return order.];
+                SourceExpr="Auto Ship Return Order Var.";
+                ImplicitType=Boolean }
+
+    { 1160040021;2;Group  ;
+                Name=Line Matching;
+                CaptionML=[DEU=Zeilen matching;
+                           ENU=Line Matching];
+                Visible=LineRecognitionEnabled;
+                GroupType=Group }
+
+    { 1000000022;3;Field  ;
+                Name=Purch. Match Order No.;
+                ToolTipML=[DEU=Gibt an, ob die im Kopf oder in den Belegzeilen angegebene Bestellnummer bereinstimmen soll, wenn die Rechnung oder Gutschrift automatisch abgeglichen wird.;
+                           ENU=Specifies whether to match the order number identified in the document header or lines, when automatically matching the invoice or credit memo.];
+                SourceExpr="Purch. Match Order No.";
+                ImplicitType=Option }
+
+    { 1000000023;3;Field  ;
+                Name=Purch. Match Item No.;
+                ToolTipML=[DEU=Gibt an, ob die erkannte Artikelnr. in den Zeilen bereinstimmen soll, wenn die Rechnung oder Gutschrift automatisch abgeglichen wird. Die Artikelnr. muss bereits einem internen Konto / Artikel zugeordnet sein, bevor dies funktioniert.;
+                           ENU=Specifies whether to match the vendor item number on the lines when automatically matching the invoice or credit memo. The vendor item number must already be mapped to an internal account/item before this works.];
+                SourceExpr="Purch. Match Item No.";
+                ImplicitType=Option }
+
+    { 1000000024;3;Field  ;
+                Name=Purch. Match Quantity;
+                ToolTipML=[DEU=Gibt an, ob die Menge in den Zeilen abgeglichen werden soll, wenn die Rechnung oder Gutschrift automatisch abgeglichen wird.;
+                           ENU=Specifies whether to match the quantity on the lines when automatically matching the invoice or credit memo.];
+                SourceExpr="Purch. Match Quantity";
+                ImplicitType=Option }
+
+    { 1000000025;3;Field  ;
+                Name=Purch. Match Unit Cost>;
+                ToolTipML=[DEU=Gibt an, ob der EK-Preis in den Zeilen abgeglichen werden soll, wenn die Rechnung oder Gutschrift automatisch abgeglichen wird.;
+                           ENU=Specifies whether to match the unit cost on the lines when automatically matching the invoice or credit memo.];
+                SourceExpr="Purch. Match Unit Cost";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                ImplicitType=Option }
+
+    { 6085596;3;Group     ;
+                Name=Unit Cost - Variance;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=ShowUnitCostVariance;
+                GroupType=Group }
+
+    { 6085597;4;Field     ;
+                ToolTipML=[DEU=Gibt die maximal erlaubte Abweichung zwischen dem erkannten Einstandspreis und dem Einstandspreis in der Bestellung an. Der Toleranzbetrag wird in MW angegeben, jedoch in die Fremdw„hrung umgerechnet, wenn die Bestellung in Fremdw„hrung erfolgt.;
+                           ENU=Specifies the maximum variance between the recognized Unit Cost and the Unit Cost on the Purchase Order(PO). The variance amount is specified in LCY but it is converted to FCY if the PO is in foreign currency.];
+                SourceExpr="Unit Cost - Variance Amt (LCY)";
+                ImplicitType=Decimal }
+
+    { 6085598;4;Field     ;
+                ToolTipML=[DEU="Gibt die maximale Abweichung zwischen dem erkannten Einstandspreis und dem Einstandspreis in der Bestellung als Prozentsatz des erkannten Werts an (""Einstandspreis"" auf der Rechnung). Beispiel: Wenn auf der Rechnung ein Einstandspreis von 100, - erfasst wurde und die Vorlage ""Einstandspreis - Toleranz %"" = 10% enth„lt, stimmt der ""Bestellabgleich"" mit Bestellpositionen mit Einstandspreisen zwischen 90,- und 110,- berein. Wenn sowohl ""Einstandspreis - Toleranz %"" als auch ""Einstandspreis - Toleranzbetrag (MW)"" mit Werten gefllt sind, die sich von 0 (Null) unterscheiden, wird der kleinere der beiden Werte verwendet. ";
+                           ENU="Specifies the maximum variance between the recognized Unit Cost and the Unit Cost on the Purchase Order(PO) as a percentage of the recognized value (""Unit Cost"" on the invoice). As an example: If a Unit Cost of 100,- has been recognized on the invoice, and the template has ""Unit Cost - Variance %"" = 10%, then ""Auto Match"" will match against PO lines with Unit Cost between 90,- and 110,-. If both ""Unit Cost - Variance %"" and ""Unit Cost - Variance Amt (LCY)"" are populated with values different from 0 (zero) the lesser of the two is used. "];
+                SourceExpr="Unit Cost - Variance %";
+                ImplicitType=Decimal }
+
+    { 1160040003;1;Group  ;
+                Name=Sales Documents;
+                CaptionML=[DEU=Verkaufsbelege;
+                           ENU=Sales Documents];
+                Visible=IsSales;
+                GroupType=Group }
+
+    { 1160040026;2;Group  ;
+                Name=Registration2;
+                CaptionML=[DEU=Registrierung;
+                           ENU=Registration];
+                GroupType=Group }
+
+    { 1160040002;3;Field  ;
+                Name=Sales Order Reg. Step 1;
+                ToolTipML=[DEU=Gibt den ersten Schritt an, der bei der Registrierung von Verkaufsauftr„gen ausgefhrt werden muss.;
+                           ENU=Specifies the first step to perform when registering sales orders.];
+                SourceExpr="Sales Order Reg. Step 1";
+                Importance=Promoted;
+                ImplicitType=Option }
+
+    { 1160040004;3;Field  ;
+                Name=Sales Order Reg. Step 2;
+                ToolTipML=[DEU=Gibt den zweiten Schritt an, der bei der Registrierung von Verkaufsauftr„gen ausgefhrt werden muss.;
+                           ENU=Specifies the second step to perform when registering sales orders.];
+                SourceExpr="Sales Order Reg. Step 2";
+                ImplicitType=Option }
+
+    { 1160040017;3;Field  ;
+                Name=Sales Cr.Memo Reg. Step 1;
+                ToolTipML=[DEU=Gibt den ersten Schritt an, der bei der Registrierung von Verkaufsgutschriften ausgefhrt werden muss.;
+                           ENU=Specifies the first step to perform when registering sales credit memos.];
+                SourceExpr="Sales Cr.Memo Reg. Step 1";
+                ImplicitType=Option }
+
+    { 1160040018;3;Field  ;
+                Name=Sales Cr.Memo Reg. Step 2;
+                ToolTipML=[DEU=Gibt den zweiten Schritt an, der bei der Registrierung von Verkaufsgutschriften ausgefhrt werden muss.;
+                           ENU=Specifies the second step to perform when registering sales credit memos.];
+                SourceExpr="Sales Cr.Memo Reg. Step 2";
+                ImplicitType=Option }
+
+    { 1160040005;3;Field  ;
+                Name=SalesPostingDate;
+                ToolTipML=[DEU=Gibt an, welches Datum bei der Registrierung von Verkaufsbelegen als Buchungsdatum verwendet werden soll.;
+                           ENU=Specifies which date to use as the posting date when registering sales documents.];
+                SourceExpr="Posting Date";
+                ImplicitType=Option }
+
+    { 1160040027;2;Group  ;
+                Name=Line Recognition2;
+                CaptionML=[DEU=Zeilenerkennung;
+                           ENU=Line Recognition];
+                Visible=LineRecognitionEnabled;
+                GroupType=Group }
+
+    { 1160040007;3;Field  ;
+                Name=SalesUseVendorCustomerItemNos;
+                CaptionML=[DEU=Debitor nutzt unsere Artikelnummern;
+                           ENU=Customer uses your Item Nos.];
+                ToolTipML=[DEU=Gibt an, ob der Debitor die gleichen Nummern wie Ihre Artikelnummern verwendet und Sie daher keine šbersetzung von der Debitor-Artikelnr. in Ihre Artikelnummer erstellen mssen.;
+                           ENU=Specifies if the customer is using the same numbers as your item numbers and thereby you do not need to create a translation from the customer item number to your item number.];
+                SourceExpr="Use Vendor/Customer Item Nos.";
+                ImplicitType=Boolean }
+
+    { 1160040010;3;Field  ;
+                Name=SalesValidateLineTotals;
+                ToolTipML=[DEU=Gibt an, ob der Betrag aller erkannten Zeilen gegen das Feld Betrag ohne MwSt. geprft werden soll. Bei einer erkannten Differenz wird damit die Registrierung eines Dokuments verhindert.;
+                           ENU=Specifies whether to validate the amount of all recognized lines against the field amount excl. VAT and thereby prevent from registering a document there is a difference.];
+                SourceExpr="Validate Line Totals";
+                Importance=Promoted;
+                ImplicitType=Boolean }
+
+    { 161024040;1;Part    ;
+                Name=Fields;
+                CaptionML=[DEU=Felder;
+                           ENU=Fields];
+                PagePartID=Page6085585 }
+
+    { 1000000017;1;Group  ;
+                Name=Codeunits;
+                CaptionML=[DEU=Codeunits;
+                           ENU=Codeunits];
+                Visible=AdvCaptureActivated;
+                Editable=PageIsEditable;
+                GroupType=Group }
+
+    { 161024017;2;Field   ;
+                Name=CodeunitLineCapture;
+                CaptionML=[DEU=Zeilencapture;
+                           ENU=Line Capture];
+                ToolTipML=[DEU=Gibt eine Codeunit an, die beim Capturen von Dokumenten ausgefhrt werden soll.;
+                           ENU=Specifies a codeunit to run when capturing lines of documents.];
+                SourceExpr=CodeunitLineCapture;
+                LookupPageID=Objects;
+                OnValidate=BEGIN
+                             VALIDATE("Codeunit ID: Line Capture",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Codeunit,CodeunitLineCapture));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupObject(AllObjWithCaption."Object Type"::Codeunit,Text));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 1000000034;2;Field  ;
+                Name=CodeunitAfterCapture;
+                CaptionML=[DEU=Nach Capture;
+                           ENU=After Capture];
+                ToolTipML=[DEU=Gibt eine Codeunit an, die nach der Erkennung von Feldern und Zeilen ausgefhrt werden soll, jedoch bevor dem Benutzer Werte angezeigt werden.;
+                           ENU=Specifies a codeunit to run after capturing fields and lines, but before values are shown to the user.];
+                SourceExpr=CodeunitAfterCapture;
+                LookupPageID=Objects;
+                OnValidate=BEGIN
+                             VALIDATE("Codeunit ID: After Capture",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Codeunit,CodeunitAfterCapture));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupObject(AllObjWithCaption."Object Type"::Codeunit,Text));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 1000000035;2;Field  ;
+                Name=CodeunitLineVal;
+                CaptionML=[DEU=Zeilenvalidierung;
+                           ENU=Line Validation];
+                ToolTipML=[DEU=Gibt eine Codeunit an, die ausgefhrt werden soll, um die Werte von erkannten Zeilen zu berprfen.;
+                           ENU=Specifies a codeunit to run to validate values of captured lines.];
+                SourceExpr=CodeunitLineVal;
+                LookupPageID=Objects;
+                OnValidate=BEGIN
+                             VALIDATE("Codeunit ID: Line Validation",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Codeunit,CodeunitLineVal));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupObject(AllObjWithCaption."Object Type"::Codeunit,Text));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 1000000036;2;Field  ;
+                Name=CodeunitDocVal;
+                CaptionML=[DEU=Belegvalidierung;
+                           ENU=Document Validation];
+                ToolTipML=[DEU=Gibt eine Codeunit an, die ausgefhrt werden soll, um zu berprfen, ob ein Dokument fr die Registrierung gltig ist.;
+                           ENU=Specifies a codeunit to run to check if a document is valid for registration.];
+                SourceExpr=CodeunitDocVal;
+                LookupPageID=Objects;
+                OnValidate=BEGIN
+                             VALIDATE("Codeunit ID: Doc. Validation",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Codeunit,CodeunitDocVal));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupObject(AllObjWithCaption."Object Type"::Codeunit,Text));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 1000000037;2;Field  ;
+                Name=CodeunitRegister;
+                CaptionML=[DEU=Registrierung;
+                           ENU=Register];
+                ToolTipML=[DEU=Gibt eine Codeunit an, die beim Registrieren von Dokumenten ausgefhrt werden soll.;
+                           ENU=Specifies a codeunit to run when registering documents.];
+                SourceExpr=CodeunitRegister;
+                LookupPageID=Objects;
+                OnValidate=BEGIN
+                             VALIDATE("Codeunit ID: Register",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Codeunit,CodeunitRegister));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupObject(AllObjWithCaption."Object Type"::Codeunit,Text));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 1000000038;2;Field  ;
+                Name=CodeunitRegisterYN;
+                CaptionML=[DEU=Registrieren (Ja/Nein);
+                           ENU=Register (Y/N)];
+                ToolTipML=[DEU=Gibt eine Codeunit an, die ausgefhrt werden soll, wenn die Dokumentregistrierung manuell aktiviert wird, jedoch bevor die Codeunit zum Registrieren von Dokumenten ausgefhrt wird.;
+                           ENU=Specifies a codeunit to run when manually activating document registration but before the codeunit to register documents is run.];
+                SourceExpr=CodeunitRegisterYN;
+                LookupPageID=Objects;
+                OnValidate=BEGIN
+                             VALIDATE("Codeunit ID: Register (Y/N)",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Codeunit,CodeunitRegisterYN));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupObject(AllObjWithCaption."Object Type"::Codeunit,Text));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 161024012;2;Field   ;
+                Name=CodeunitAfterStep1;
+                CaptionML=[DEU=Nach Schritt 1;
+                           ENU=After Step 1];
+                ToolTipML=[DEU=Gibt eine Codeunit an, die nach dem ersten Registrierungsschritt ausgefhrt werden soll.;
+                           ENU=Specifies a codeunit to run after performing the first registration step.];
+                SourceExpr=CodeunitAfterStep1;
+                LookupPageID=Objects;
+                OnValidate=BEGIN
+                             VALIDATE("Codeunit ID: After Step 1",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Codeunit,CodeunitAfterStep1));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupObject(AllObjWithCaption."Object Type"::Codeunit,Text));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 161024013;2;Field   ;
+                Name=CodeunitAfterStep2;
+                CaptionML=[DEU=Nach Schritt 2;
+                           ENU=After Step 2];
+                ToolTipML=[DEU=Gibt eine Codeunit an, die nach dem zweiten Registrierungsschritt ausgefhrt werden soll.;
+                           ENU=Specifies a codeunit to run after performing the second registration step.];
+                SourceExpr=CodeunitAfterStep2;
+                LookupPageID=Objects;
+                OnValidate=BEGIN
+                             VALIDATE("Codeunit ID: After Step 2",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Codeunit,CodeunitAfterStep2));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupObject(AllObjWithCaption."Object Type"::Codeunit,Text));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 1000000040;2;Field  ;
+                Name=CodeunitTranslations;
+                CaptionML=[DEU=šbersetzungen anzeigen;
+                           ENU=Show Translations];
+                ToolTipML=[DEU=Gibt eine Codeunit an, die zum Anzeigen von Vorlagenbersetzungen ausgefhrt werden soll.;
+                           ENU=Specifies a codeunit to run to show template translations.];
+                SourceExpr=CodeunitTransl;
+                LookupPageID=Objects;
+                OnValidate=BEGIN
+                             VALIDATE("Codeunit ID: Translations",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Codeunit,CodeunitTransl));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupObject(AllObjWithCaption."Object Type"::Codeunit,Text));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 1000000041;2;Field  ;
+                Name=CodeunitShowMatch;
+                CaptionML=[DEU=Zuordnung zeigen;
+                           ENU=Show Match];
+                ToolTipML=[DEU=Gibt eine Codeunit an, die ausgefhrt werden soll, um bereinstimmende Zeilen anzuzeigen.;
+                           ENU=Specifies a codeunit to run to show matched lines.];
+                SourceExpr=CodeunitShowMatch;
+                LookupPageID=Objects;
+                OnValidate=BEGIN
+                             VALIDATE("Codeunit ID: Show Match",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Codeunit,CodeunitShowMatch));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupObject(AllObjWithCaption."Object Type"::Codeunit,Text));
+                         END;
+
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+    VAR
+      AllObjWithCaption@1000 : Record 2000000058;
+      RecIDMgt@1001 : Codeunit 6085604;
+      CaptureMgt@6085588 : Codeunit 6085576;
+      SourceID@161024012 : Text[250];
+      SourceName@6085578 : Text[250];
+      SearchText@1160040013 : Text[250] INDATASET;
+      CodeunitLineCapture@1160040001 : Text[250];
+      CodeunitAfterCapture@1160040002 : Text[250];
+      CodeunitLineVal@1160040003 : Text[250];
+      CodeunitDocVal@1160040004 : Text[250];
+      CodeunitRegister@1160040005 : Text[250];
+      CodeunitRegisterYN@1160040006 : Text[250];
+      CodeunitAfterStep1@1160040007 : Text[250];
+      CodeunitAfterStep2@1160040008 : Text[250];
+      CodeunitTransl@1160040010 : Text[250];
+      CodeunitShowMatch@1160040011 : Text[250];
+      CategoryCodeVisible@1160040000 : Boolean INDATASET;
+      IsSales@1160040015 : Boolean INDATASET;
+      IsPurchases@6085590 : Boolean INDATASET;
+      PurchUpdateOrder@1160040014 : Boolean INDATASET;
+      PurchUpdateRetOrder@1160040016 : Boolean INDATASET;
+      LineRecognitionEnabled@1160040017 : Boolean INDATASET;
+      ShowInteractionTemplateCode@6085573 : Boolean INDATASET;
+      ShowFirstLineHasCaptions@6085574 : Boolean INDATASET;
+      ShowApproval@6085575 : Boolean INDATASET;
+      ShowMatching@6085576 : Boolean INDATASET;
+      ShowDescription@6085580 : Boolean INDATASET;
+      IsMasterTemplate@6085577 : Boolean INDATASET;
+      PageIsEditable@6085579 : Boolean INDATASET;
+      TotalSearchTextsTxt@1160040012 : TextConst 'DEU=(%1 Texte insgesamt);ENU=(%1 texts in total)';
+      SearchTextEditable@1160040018 : Boolean INDATASET;
+      ShowAutoOrderVarianceInv@6085581 : Boolean INDATASET;
+      ShowAutoOrderVarianceCrM@6085582 : Boolean INDATASET;
+      AdvCaptureActivated@6085583 : Boolean INDATASET;
+      RecognizeLinesBoolean@6085584 : Boolean INDATASET;
+      HasSourceTableNo@6085585 : Boolean INDATASET;
+      ShowXMLFields@6085586 : Boolean INDATASET;
+      IsIdentificationTemplate@6085587 : Boolean INDATASET;
+      StylesheetImported@6085589 : Boolean INDATASET;
+      DocumentNo@6085600 : Code[20];
+      ShowUnitCostVariance@6085591 : Boolean INDATASET;
+
+    LOCAL PROCEDURE SetShowDescription@6085574() : Boolean;
+    VAR
+      Template@6085573 : Record 6085579;
+    BEGIN
+      CASE Type OF
+        Type::Identification:
+          EXIT(FALSE);
+        Type::Master:
+          BEGIN
+            Template.SETCURRENTKEY("Category Code",Type);
+            Template.SETRANGE("Category Code","Category Code");
+            Template.SETRANGE(Type,Type);
+          END;
+        Type::" ":
+          BEGIN
+            Template.SETCURRENTKEY("Category Code","Source Record ID Tree ID");
+            Template.SETRANGE("Category Code","Category Code");
+            Template.SETRANGE("Source Record ID Tree ID","Source Record ID Tree ID");
+          END;
+      END;
+      EXIT(Template.COUNT > 1);
+    END;
+
+    PROCEDURE GetCaption@1160040000() : Text[250];
+    BEGIN
+      CASE Type OF
+        Type::Identification,Type::Master:
+          EXIT(STRSUBSTNO('%1 - %2',Type,"No."));
+        Type::" ":
+          EXIT(STRSUBSTNO('%1 - %2 - %3',"No.",GetSourceID,GetSourceName));
+      END;
+    END;
+
+    PROCEDURE SetDocumentNo@6085600(NewDocumentNo@6085600 : Code[20]);
+    BEGIN
+      DocumentNo := NewDocumentNo;
+      CurrPage.Fields.PAGE.SetDocumentNo(DocumentNo);
+    END;
+
+    LOCAL PROCEDURE ShowCDNNetworkProfiles@1();
+    VAR
+      TemplateProfileRel@1001 : Record 6086235;
+    BEGIN
+      TemplateProfileRel.FILTERGROUP := 2;
+
+      TemplateProfileRel.SETRANGE("Document Category",Rec."Category Code");
+      TemplateProfileRel.SETRANGE("XML Master Template",Rec."No.");
+
+      PAGE.RUN(PAGE::"CTS-CDN DC Templ. Profile Rel.",TemplateProfileRel);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

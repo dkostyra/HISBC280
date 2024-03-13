@@ -1,0 +1,61 @@
+OBJECT Codeunit 50074 Ext. Release Sales Document
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.04.23;
+    Time=11:11:39;
+    Version List=HIS14.00,KVS14.31;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,414,OnBeforeCheckCustomerCreated)]
+    LOCAL PROCEDURE CheckCustomerReferenceBeforeCheckCustomerCreated@50000(VAR SalesHeader@50000 : Record 36;VAR IsHandled@50001 : Boolean);
+    VAR
+      HISManagementLoc@50002 : Codeunit 50005;
+    BEGIN
+      // HIS126.DAKO++
+      HISManagementLoc.CheckCustomerReference(SalesHeader);
+      // HIS126.DAKO--
+    END;
+
+    [EventSubscriber(Codeunit,414,OnCodeOnAfterCheck)]
+    LOCAL PROCEDURE CheckSalesLinePrintingCodeOnAfterCheck@50001(SalesHeader@50000 : Record 36;VAR SalesLine@50001 : Record 37;VAR LinesWereModified@50002 : Boolean);
+    VAR
+      HISManagementLoc@50003 : Codeunit 50005;
+    BEGIN
+      // HIS110.DAKO++
+      HISManagementLoc.CheckSalesLinePrinting(SalesHeader);
+      // HIS110.DAKO--
+    END;
+
+    [EventSubscriber(Codeunit,414,OnBeforeReleaseSalesDoc)]
+    PROCEDURE CheckSalesAmountwithPSP@50002(VAR SalesHeader@50000 : Record 36;PreviewMode@50001 : Boolean);
+    VAR
+      HISManagementLoc@50002 : Codeunit 50005;
+    BEGIN
+      // HIS.DAKO++
+      HISManagementLoc.CheckSalesAmtwithPSP(SalesHeader);
+      // HIS.DAKO--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS110  2020-08-13  DAKO    KT1281       Check SalesLine Printing
+      002 HIS126  2020-10-13  DAKO    KT1296       Check Customer Reference
+    }
+    END.
+  }
+}
+

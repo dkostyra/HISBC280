@@ -1,0 +1,68 @@
+OBJECT Page 50081 Posted Assembly Spare Parts
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Gebuchtes Montagezubeh”r;
+               ENU=Posted Assembly Spare Parts];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table50043;
+    SourceTableView=SORTING(No.,Type,Line No.)
+                    ORDER(Ascending)
+                    WHERE(Type=CONST(Spare Part));
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Item No.";
+                ImplicitType=Code20 }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Bin Code";
+                ImplicitType=Code10 }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Item Description";
+                ImplicitType=Text100 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Item Description 2";
+                ImplicitType=Text50 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr=Quantity;
+                OnValidate=BEGIN
+                             IF Type = Type::"Spare Part" THEN
+                               IF AssHeader.GET(AssHeader."Document Type"::Order,"No.") THEN
+                                 "Total Quantity" := AssHeader."Quantity to Assemble (Base)" * Quantity;
+                           END;
+
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+    VAR
+      AssHeader@50000 : Record 900;
+
+    BEGIN
+    END.
+  }
+}
+

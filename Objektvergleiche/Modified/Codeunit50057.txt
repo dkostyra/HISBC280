@@ -1,0 +1,505 @@
+OBJECT Codeunit 50057 Import PSP with Budget
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.02.24;
+    Time=14:28:18;
+    Version List=KVS14.39;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            DoImport := FALSE;
+            SortImport;
+            COMMIT;
+            IF ImpSheet.RUNMODAL = ACTION::OK THEN
+              DoImport := TRUE;
+
+            IF NOT DoImport THEN BEGIN
+              Imp.DELETEALL;
+              ERROR('Abbruch durch Benutzer');
+            END;
+            f.OPEN('PSP wird verarbeitet #####1');
+            SortImport;
+
+            NextPSPLineNo := 10000;
+            //NextBudgetLineNo := 10000;
+            Imp.RESET;
+            //Imp.SETCURRENTKEY("Parent Sorting",Sorting);
+            Imp.SETCURRENTKEY(IntSortH1,IntSortH2);
+            Imp.SETFILTER(Arbeitspaketcode,'<>%1&<>%2','','~');
+            //Imp.SETFILTER("LV-Nr.",'..%1','99');
+            Imp.SETFILTER(DecSort,'<100');
+            Imp.SETFILTER(IntSortH1,'>0');
+
+            IF Imp.FINDSET THEN BEGIN
+              Job.GET(Imp.Projektnummer);
+              PSPHeader.SETRANGE("Job No.",Imp.Projektnummer);
+              PSPHeader.SETRANGE("Job Budget Name",'PROJEKT');
+              IF PSPHeader.FINDLAST THEN
+                NextVersionNo := INCSTR(PSPHeader."Version No.")
+              ELSE
+                NextVersionNo := '1';
+              PSPHeader.INIT;
+              PSPHeader."Job No." := Imp.Projektnummer;
+              PSPHeader."Job Budget Name" := 'PROJEKT';
+              PSPHeader."Version No." := NextVersionNo;
+              PSPHeader.INSERT(TRUE);
+              PSPHeader.VALIDATE(Active,TRUE);
+              PSPHeader.MODIFY;
+              CurrAPCode := Imp."Hierarchy1 Description";
+              CurrH1 := Imp.IntSortH1;
+              CurrH2 := Imp.IntSortH2;
+              NextPSPPosNo := 1;
+              IF CurrH1 <> 0 THEN
+                InsertPSPSumBegin(1);
+              IF CurrH2 <> 0 THEN
+                InsertPSPSumBegin(2);
+              //IF UPPERCASE(CurrAPCode) <> 'ERL™SE' THEN
+              //  InsertPSPSumBegin(2);
+              REPEAT
+                f.UPDATE(1,STRSUBSTNO('%1.%2',CurrH1,CurrH2));
+                IF NOT WorkPackage.GET(Imp.Arbeitspaketcode) THEN
+                  MESSAGE('Arbeitspaket %1 nicht gefunden',Imp.Arbeitspaketcode);
+                NewAPCode := Imp."Hierarchy1 Description";
+                NewH1 := Imp.IntSortH1;
+                NewH2 := Imp.IntSortH2;
+
+                IF (NewH1 <> CurrH1) AND (NewH2 <> CurrH2) THEN BEGIN
+                  InsertPSPSumEnd(CurrLevel);
+                  IF CurrLevel > 0 THEN
+                    InsertPSPSumEnd(CurrLevel);
+                  InsertPSPSumBegin(1);
+                  IF NewH2 <> 0 THEN
+                    InsertPSPSumBegin(2);
+                END ELSE
+                  IF (NewH1 = CurrH1) AND (NewH2 <> CurrH2) THEN BEGIN
+                    InsertPSPSumEnd(2);
+                    InsertPSPSumBegin(2);
+                  END ELSE
+                    IF (NewH1 <> CurrH1) AND (NewH2 = CurrH2) THEN BEGIN
+                      InsertPSPSumEnd(CurrLevel);
+                      IF CurrLevel > 0 THEN
+                        InsertPSPSumEnd(CurrLevel);
+                      InsertPSPSumBegin(1);
+                      IF NewH2 <> 0 THEN
+                        InsertPSPSumBegin(2);
+                    END;
+                CurrH1 := NewH1;
+                CurrH2 := NewH2;
+
+            {
+
+                IF (NewH2 <> CurrH2) AND
+                   (CurrH2 <> 0) THEN
+                  InsertPSPSumEnd(2);
+                IF (NewH1 <> CurrH1) THEN BEGIN
+                    //AND (NewH1 <> 0) THEN BEGIN
+                  InsertPSPSumEnd(1);
+                  CurrAPCode := Imp."Hierarchy1 Description";
+                  CurrH1 := Imp.IntSortH1;
+                  CurrH2 := Imp.IntSortH2;
+                  InsertPSPSumBegin(1);
+
+                  //IF CurrH2 <> 0 THEN
+                  //  InsertPSPSumBegin(2);
+                  NextPSPPosNo := 1;
+                END; // ELSE
+                  IF (NewH2 <> CurrH2) AND
+                      (NewH2 <> 0) THEN BEGIN
+                    //IF CurrLevel = 2 THEN
+                    //  InsertPSPSumEnd(2);
+                    CurrAPCode := Imp."Hierarchy2 Description";
+                    CurrH2 := Imp.IntSortH2;
+                    //IF WorkPackage."Hierarchy 2" <> '' THEN BEGIN
+                    IF CurrH2 <> 0 THEN BEGIN
+                      InsertPSPSumBegin(2);
+                      NextPSPPosNo := 1;
+                    END;
+                  END;
+                  }
+                IF NOT PSPLineExists(Imp.Projektnummer,Imp.Arbeitspaketcode) THEN
+                  InsertPSPLine(Imp.Projektnummer,Imp.Arbeitspaketcode);
+                InsertBudgetLine;
+                PSPLine.CALCFIELDS(
+                  "Total Cost (Budget LCY)","Total Price (Budget LCY)","Budget Line Disc. Amount (LCY)",
+                  "Total Price Budget (ICY)","Budget Line Disc. Amount (ICY)");
+                PSPLine.BudgetIntoPSPLine(
+                  PSPLine."Total Cost (Budget LCY)",PSPLine."Total Price (Budget LCY)",PSPLine."Budget Line Disc. Amount (LCY)",
+                  PSPLine."Total Price Budget (ICY)",PSPLine."Budget Line Disc. Amount (ICY)");
+              UNTIL Imp.NEXT = 0;
+              //IF CurrLevel = 2 THEN
+              IF CurrH2 <> 0 THEN
+                InsertPSPSumEnd(2);
+              InsertPSPSumEnd(1);
+              f.CLOSE;
+              //Subtotals.UpdateBudgetFromPSPLines(PSPLine."Job No.",PSPLine."Job Budget Name",PSPLine."Version No.");
+              //Subtotals.UpdateSumLines(PSPHeader);
+              //PSPHeader.RenumberPSPLines;
+              COMMIT;
+              Subtotals.EvaluatePSPLine(PSPHeader,TRUE);
+              PSPHeader.CalculatePrecursor;
+              Job."Active Version No." := NextVersionNo;
+              Job.MODIFY;
+              COMMIT;
+            END;
+
+            Imp.DELETEALL;
+            //PSPHeader.RenumberPSPLines;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Imp@50000 : Record 50046;
+      CurrAPCode@50001 : Text[50];
+      NewAPCode@60001 : Text[50];
+      NextPSPLineNo@50004 : Integer;
+      NextBudgetLineNo@50002 : Integer;
+      NextBudgetEntryLineNo@60003 : Integer;
+      NextBudgetEntryNo@60004 : Integer;
+      NextPSPPosNo@60008 : Integer;
+      PSPLine@50003 : Record 5026264;
+      PSPHeader@50005 : Record 5026266;
+      NextVersionNo@60000 : Code[10];
+      Job@60002 : Record 167;
+      DummyCode@60005 : Code[20];
+      DummyText@60006 : Text[50];
+      DescrEndSum1@60007 : Text[50];
+      DescrEndSum2@50010 : Text[50];
+      NewH1@50006 : Integer;
+      CurrH1@50007 : Integer;
+      NewH2@50008 : Integer;
+      CurrH2@50009 : Integer;
+      WorkPackage@50011 : Record 5026269;
+      DifferBudget@60009 : Boolean;
+      CurrLevel@60010 : Integer;
+      Subtotals@60011 : Codeunit 5025948;
+      ImpSheet@60012 : Page 50120;
+      DoImport@60013 : Boolean;
+      f@60014 : Dialog;
+
+    LOCAL PROCEDURE PSPLineExists@50003(Projektnummer@50001 : Code[10];Arbeitspaketcode@50000 : Code[20]) : Boolean;
+    BEGIN
+      PSPLine.SETRANGE("Job No.",Projektnummer);
+      PSPLine.SETRANGE(Type,PSPLine.Type::"Work Package");
+      PSPLine.SETRANGE("No.",Arbeitspaketcode);
+      PSPLine.SETRANGE("Version No.",NextVersionNo);
+      EXIT(PSPLine.FINDFIRST);
+    END;
+
+    LOCAL PROCEDURE InsertPSPLine@50004(Projektnummer@50001 : Code[10];Arbeitspaketcode@50000 : Code[20]);
+    BEGIN
+      PSPLine.INIT;
+      PSPLine.VALIDATE("Job No.",Projektnummer);
+      PSPLine."Job Budget Name" := 'PROJEKT';
+      PSPLine."Version No." := NextVersionNo;
+      PSPLine."Line No." := NextPSPLineNo;
+      NextPSPLineNo += 10000;
+      PSPLine.Type := PSPLine.Type::"Work Package";
+      PSPLine.VALIDATE("No.", Imp.Arbeitspaketcode);
+      //GetHierarchy(PSPLine."No.",DummyCode,DummyText,PSPLine."Position No.",PSPLine.Description);
+      IF WorkPackage."Hierarchy 2" <> '' THEN
+        PSPLine."Position No." := Imp.Sorting + '.' + FORMAT(NextPSPPosNo)
+      ELSE
+        PSPLine."Position No." := Imp."Parent Sorting" + '.' + FORMAT(NextPSPPosNo);
+      PSPLine."Description 2" := COPYSTR(Imp.Beschreibung,1,MAXSTRLEN(PSPLine."Description 2"));
+      PSPLine.Description := WorkPackage.Description;
+      PSPLine."Starting Date" := Job."Starting Date";
+      IF PSPLine."Starting Date" = 0D THEN
+        PSPLine."Starting Date" := WORKDATE;
+      IF WorkPackage."Budget Calculation" = WorkPackage."Budget Calculation"::Yes THEN
+        PSPLine.VALIDATE("Budget calculation",TRUE);
+      PSPLine.VALIDATE("Differ. Budget Calculation",WorkPackage."Differ. Budget Calculation");
+      IF Job.Status = Job.Status::Quote THEN
+        PSPLine.VALIDATE(Status,PSPLine.Status::Quote);
+      IF Job.Status = Job.Status::Open THEN
+        PSPLine.VALIDATE(Status,PSPLine.Status::Order);
+      IF PSPLine."Unit of Measure Code" = 'STD' THEN
+        PSPLine.VALIDATE(Quantity,ROUND(PSPLine.Quantity,1));
+      PSPLine.Indentation := CurrLevel + 1;
+      PSPLine.INSERT(TRUE);
+      PSPLine.FillSumLinesForPage;
+      //NextBudgetLineNo := 10000;
+      NextBudgetEntryLineNo := 10000;
+      NextPSPPosNo += 1;
+    END;
+
+    LOCAL PROCEDURE InsertPSPSumBegin@50005(pType@50000 : Integer);
+    BEGIN
+      CurrLevel := pType;
+      PSPLine.INIT;
+      PSPLine.VALIDATE("Job No.",Imp.Projektnummer);
+      PSPLine."Job Budget Name" := 'PROJEKT';
+      PSPLine."Version No." := NextVersionNo;
+      PSPLine."Line No." := NextPSPLineNo;
+      NextPSPLineNo += 10000;
+      PSPLine.Type := PSPLine.Type::"Begin-Total";
+      IF pType = 1 THEN BEGIN
+        PSPLine."Position No." := Imp."Parent Sorting";
+        //PSPLine."Description 2" := WorkPackage.Description;
+        PSPLine.Description := Imp."Hierarchy1 Description";
+        DescrEndSum1 := PSPLine.Description;
+      END ELSE BEGIN
+        PSPLine."Position No." := Imp.Sorting;
+        //PSPLine."Description 2":= WorkPackage.Description;
+        PSPLine.Description := COPYSTR(Imp."Hierarchy2 Description",1,MAXSTRLEN(PSPLine.Description));
+        DescrEndSum2 := PSPLine.Description;
+      END;
+      PSPLine.Indentation := pType;
+      PSPLine.INSERT(TRUE);
+      NextPSPPosNo := 1;
+
+      DifferBudget := FALSE;
+      IF (STRPOS(PSPLine.Description, 'AT-FT') <> 0 ) OR
+        (STRPOS(PSPLine.Description, 'AT-RBG') <> 0 ) THEN
+        IF pType = 2 THEN
+          DifferBudget := TRUE;
+    END;
+
+    LOCAL PROCEDURE InsertPSPSumEnd@50006(pType@50000 : Integer);
+    BEGIN
+      CurrLevel := pType - 1;
+      PSPLine.INIT;
+      PSPLine.VALIDATE("Job No.",Imp.Projektnummer);
+      PSPLine."Job Budget Name" := 'PROJEKT';
+      PSPLine."Version No." := NextVersionNo;
+      PSPLine."Line No." := NextPSPLineNo;
+      NextPSPLineNo += 10000;
+      PSPLine.Type := PSPLine.Type::"End-Total";
+      IF pType = 1 THEN BEGIN
+        //PSPLine."Position No." := Imp."Parent Sorting";
+        PSPLine.Description := 'Summe ' + DescrEndSum1;
+      END ELSE BEGIN
+        //PSPLine."Position No." := Imp.Sorting;
+        PSPLine.Description := 'Summe ' + DescrEndSum2;
+      END;
+      PSPLine.Indentation := pType;
+      PSPLine.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE InsertBudgetLine@50007();
+    VAR
+      BudgetLine@50003 : Record 5026261;
+      BudgetEntry@60000 : Record 5026262;
+      ResGrp@50000 : Record 152;
+      ResCost@50001 : Record 202;
+    BEGIN
+      IF PSPLine."No." = 'ERL™SE' THEN BEGIN
+        // Budget Line for Erl”se
+        BudgetLine.RESET;
+        BudgetLine.SETRANGE("Job No.",Imp.Projektnummer);
+        BudgetLine.SETRANGE("Job Budget Name",PSPLine."Job Budget Name");
+        BudgetLine.SETRANGE("Version No.",PSPHeader."Version No.");
+        BudgetLine.SETRANGE("PSP Line No.",PSPLine."Line No.");
+        BudgetLine.SETRANGE("Work Package Code",PSPLine."No.");
+        //BudgetLine.SETRANGE(Type,GetBudgetLineType);
+        BudgetLine.SETRANGE(Type,Imp.Budgetart);
+        BudgetLine.SETRANGE("No.",Imp.Budgetzeile);
+        IF NOT BudgetLine.FINDFIRST THEN BEGIN
+          BudgetLine.INIT;
+          BudgetLine.VALIDATE("Job No.",Imp.Projektnummer);
+          BudgetLine."Job Budget Name" := PSPLine."Job Budget Name";
+          BudgetLine."Version No." := PSPHeader."Version No.";
+          BudgetLine."PSP Line No." := PSPLine."Line No.";
+          BudgetLine.VALIDATE(Type, Imp.Budgetart);
+          BudgetLine.VALIDATE("No.",Imp.Budgetzeile);
+          BudgetLine."Line No." := GetNextBudgetLineNo;
+          BudgetLine.INSERT(TRUE);
+          BudgetLine.VALIDATE("Work Package Code", PSPLine."No.");
+          //NextBudgetLineNo += 10000;
+          IF Imp.Startdatum = 0D THEN
+            BudgetLine."Starting Date" := WORKDATE
+          ELSE
+            BudgetLine."Starting Date" := Imp.Startdatum;
+          BudgetLine.Description := COPYSTR(Imp.Beschreibung,1,MAXSTRLEN(BudgetLine.Description));
+          BudgetLine.VALIDATE("Budget Calculation",WorkPackage."Differ. Budget Calculation");
+          BudgetLine.MODIFY;
+
+        END;
+        PSPLine.SetForceCalcUnitPriceFCY(TRUE);
+        PSPLine.VALIDATE("Unit Price (LCY)",PSPLine."Unit Price (LCY)" + Imp."Verkaufsbetrag adjust");
+        PSPLine.VALIDATE(Quantity,1);
+        PSPLine.MODIFY;
+
+      END ELSE BEGIN
+        // Budget Line for <> Erl”se
+        BudgetLine.INIT;
+        BudgetLine."Job No." := Imp.Projektnummer;
+        BudgetLine."Job Budget Name" := PSPLine."Job Budget Name";
+        BudgetLine."Version No." := PSPHeader."Version No.";
+        BudgetLine."PSP Line No." := PSPLine."Line No.";
+        BudgetLine.VALIDATE(Type, Imp.Budgetart);
+        BudgetLine.SetCurrentFieldNo(BudgetLine.FIELDNO("No."));
+        BudgetLine.VALIDATE("No.",Imp.Budgetzeile);
+        BudgetLine."Line No." := GetNextBudgetLineNo;
+        BudgetLine.INSERT(TRUE);
+        BudgetLine.VALIDATE("Work Package Code", PSPLine."No.");
+        //NextBudgetLineNo += 10000;
+        IF Imp.Startdatum = 0D THEN
+          BudgetLine."Starting Date" := WORKDATE
+        ELSE
+          BudgetLine."Starting Date" := Imp.Startdatum;
+
+
+        //BudgetEntry."No." := Imp.Budgetzeile;
+        BudgetLine.Description := COPYSTR(Imp.Beschreibung,1,MAXSTRLEN(BudgetLine.Description));
+        BudgetLine.VALIDATE("Budget Calculation",WorkPackage."Differ. Budget Calculation");
+
+        BudgetLine.VALIDATE("Job No.");
+        BudgetLine.MODIFY;
+
+      END;
+
+      IF PSPLine."No." <> 'ERL™SE' THEN BEGIN
+        BudgetEntry.RESET;
+        BudgetEntry.FINDLAST;
+        NextBudgetEntryNo := BudgetEntry."Entry No." + 1;
+        BudgetEntry.INIT;
+        BudgetEntry."Entry No." := NextBudgetEntryNo;
+        NextBudgetEntryLineNo += 10000;
+
+        BudgetEntry."Job No." := BudgetLine."Job No.";
+        BudgetEntry.VALIDATE("Work Package Code", BudgetLine."Work Package Code");
+        BudgetEntry.Type := BudgetLine.Type;
+        BudgetEntry."No." := BudgetLine."No.";
+        BudgetEntry."Job Budget Name" := BudgetLine."Job Budget Name";
+        BudgetEntry."Version No." := BudgetLine."Version No.";
+        BudgetEntry."PSP Line No." := PSPLine."Line No.";
+        BudgetEntry."Line No." := BudgetLine."Line No.";
+        BudgetEntry.INSERT(TRUE);
+        BudgetEntry.VALIDATE("Job No.");
+        BudgetEntry.VALIDATE("Total Cost (LCY)",ROUND(Imp.Einstandspreis,0.01));
+
+        BudgetEntry.VALIDATE(Quantity,Imp.Menge);
+        IF PSPLine."Unit of Measure Code" = 'STD' THEN
+          BudgetEntry.VALIDATE(Quantity,ROUND(BudgetEntry.Quantity,1));
+        BudgetEntry.MODIFY(TRUE);
+        BudgetLine.VALIDATE("Direct Unit Cost (LCY)",ROUND(Imp.Einstandspreis,0.01));
+        BudgetLine.MODIFY(TRUE);
+        IF BudgetLine.Type = BudgetLine.Type::"Group (Resource)" THEN BEGIN
+          IF ResGrp.GET(BudgetLine."No.") THEN BEGIN
+            ResCost.SETRANGE(Type,ResCost.Type::"Group(Resource)");
+            ResCost.SETRANGE(Code,ResGrp."No.");
+            IF ResCost.FINDLAST THEN BEGIN
+              BudgetEntry.VALIDATE("Total Cost (LCY)",ResCost."Direct Unit Cost");
+              BudgetLine.MODIFY;
+              BudgetLine.VALIDATE("Direct Unit Cost (LCY)",ResCost."Direct Unit Cost");
+              BudgetLine.MODIFY(TRUE);
+            END;
+          END;
+        END;
+      END;
+
+      //Sum("PSA Job Budget Entry".Quantity WHERE (Job No.=FIELD(Job No.),Job Budget Name=FIELD(Job Budget Name),Version No.=FIELD(Version No.),PSP Line No.=FIELD(PSP Line No.),Line No.=FIELD(Line No.),Date=FIELD(Date Filter),Sales Budget=CONST(No)))
+    END;
+
+    LOCAL PROCEDURE GetBudgetLineType@50013() : Integer;
+    VAR
+      ResourceGroup@50002 : Record 152;
+      Resource@50001 : Record 156;
+      Item@50000 : Record 27;
+      BudgetLine@50003 : Record 5026261;
+    BEGIN
+      IF ResourceGroup.GET(Imp.Budgetzeile) THEN
+        EXIT(BudgetLine.Type::"Group (Resource)");
+      IF Resource.GET(Imp.Budgetzeile) THEN
+        EXIT(BudgetLine.Type::Resource);
+      IF Item.GET(Imp.Budgetzeile) THEN
+        EXIT(BudgetLine.Type::Item);
+      EXIT(BudgetLine.Type::"Account (G/L)");
+    END;
+
+    LOCAL PROCEDURE GetHierarchy@60001(pWP@60004 : Code[20];VAR pH1@60000 : Code[20];VAR pH1Name@60001 : Text[50];VAR pH2@60002 : Code[20];VAR pH2Name@60003 : Text[50]);
+    VAR
+      WorkPackage@60005 : Record 5026269;
+    BEGIN
+      IF pWP = '' THEN
+        EXIT;
+
+      WorkPackage.GET(pWP);
+      IF WorkPackage."Hierarchy 1" <> '' THEN BEGIN
+        IF STRPOS(WorkPackage."Hierarchy 1",' ') <> 0 THEN BEGIN
+          pH1 := COPYSTR(WorkPackage."Hierarchy 1",1,STRPOS(WorkPackage."Hierarchy 1",' ') -1);
+          pH1Name := COPYSTR(WorkPackage."Hierarchy 1",STRPOS(WorkPackage."Hierarchy 1",' ') +1);
+        END;
+        IF STRPOS(WorkPackage."Hierarchy 2",' ') <> 0 THEN BEGIN
+          pH2 := COPYSTR(WorkPackage."Hierarchy 2",1,STRPOS(WorkPackage."Hierarchy 2",' ') -1);
+          pH2Name := COPYSTR(WorkPackage."Hierarchy 2",STRPOS(WorkPackage."Hierarchy 2",' ') +1);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE SortImport@60000();
+    VAR
+      WorkPackage@60000 : Record 5026269;
+      CurrParentSort@50000 : Code[10];
+      CurrSort@50001 : Code[10];
+    BEGIN
+      Imp.SETCURRENTKEY(Arbeitspaketcode,Budgetzeile);
+      Imp.SETFILTER(Arbeitspaketcode,'<>%1&<>%2','','~');
+
+      IF Imp.FINDSET(TRUE) THEN REPEAT
+        IF NOT EVALUATE(Imp.DecSort,Imp."LV-Nr.") THEN
+          Imp.DecSort := 1000;
+        IF WorkPackage.GET(Imp.Arbeitspaketcode) THEN BEGIN
+          IF WorkPackage."Hierarchy 1" <> '' THEN BEGIN
+            IF STRPOS(WorkPackage."Hierarchy 1",' ') <> 0 THEN BEGIN
+              //pH1 := COPYSTR(WorkPackage."Hierarchy 1",1,STRPOS(WorkPackage."Hierarchy 1",' ') -1);
+              Imp."Hierarchy1 Description" := COPYSTR(WorkPackage."Hierarchy 1",STRPOS(WorkPackage."Hierarchy 1",' ') +1);
+              Imp."Parent Sorting" := COPYSTR(WorkPackage."Hierarchy 1",1,STRPOS(WorkPackage."Hierarchy 1",' ') -1);
+              EVALUATE(Imp.IntSortH1,Imp."Parent Sorting");
+              IF CurrParentSort <> Imp."Parent Sorting" THEN
+                CurrSort := '';
+              CurrParentSort := Imp."Parent Sorting";
+            END;
+
+            IF STRPOS(WorkPackage."Hierarchy 2",' ') <> 0 THEN BEGIN
+              Imp.Sorting := COPYSTR(WorkPackage."Hierarchy 2",1,STRPOS(WorkPackage."Hierarchy 2",' ') -1);
+              Imp."Hierarchy2 Description" := COPYSTR(WorkPackage."Hierarchy 2",STRPOS(WorkPackage."Hierarchy 2",' ') +1);
+              EVALUATE(Imp.IntSortH2,GetSubH2(Imp.Sorting));
+            END ELSE BEGIN
+              IF CurrSort = '' THEN BEGIN
+                Imp.Sorting := '1';
+              END ELSE BEGIN
+                Imp.Sorting := INCSTR(CurrSort);
+              END;
+            END;
+            CurrSort := Imp.Sorting;
+            Imp.MODIFY;
+          END;
+        END;
+        //END ELSE BEGIN
+        //  Imp.Sorting := '-1';
+        //  Imp.MODIFY;
+        //END;
+
+      UNTIL Imp.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetNextBudgetLineNo@60005() : Integer;
+    VAR
+      MyBudgetLine@60000 : Record 5026261;
+    BEGIN
+      MyBudgetLine.RESET;
+      MyBudgetLine.SETRANGE("Job No.",Imp.Projektnummer);
+      MyBudgetLine.SETRANGE("Job Budget Name",PSPLine."Job Budget Name");
+      MyBudgetLine.SETRANGE("Version No.",PSPHeader."Version No.");
+      MyBudgetLine.SETRANGE("PSP Line No.",PSPLine."Line No.");
+      IF MyBudgetLine.FINDLAST THEN
+        EXIT(MyBudgetLine."Line No." + 10000)
+      ELSE
+        EXIT(10000);
+    END;
+
+    LOCAL PROCEDURE GetSubH2@60002(H2@60000 : Code[10]) : Code[10];
+    BEGIN
+      EXIT(COPYSTR(H2,STRLEN(H2),1));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

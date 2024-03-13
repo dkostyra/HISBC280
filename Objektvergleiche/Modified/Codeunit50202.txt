@@ -1,0 +1,311 @@
+OBJECT Codeunit 50202 SAP Payroll Data Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.10.22;
+    Time=14:47:35;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 25=rimd;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      C_CRKPeriodError@50000 : TextConst 'DEU=Es existiert bereits eine Reise innerhalb des Zeitraums in RK-Abrechnung %1.;ENU=A Travel already exists within the period in TE-Account %1.';
+
+    PROCEDURE FillPayrollDataBuffer@50000(AccountNoPar@50002 : Code[20];PartAccNoPar@50003 : Integer;ReversePar@50007 : Boolean);
+    VAR
+      PayrollExpBufferLoc@50000 : Record 50202;
+      SAPInterfaceSetupLoc@50001 : Record 50200;
+      TEPstdPartAccountLineLoc@50004 : Record 5050266;
+      TVSetupVol1TLoc@50006 : Record 5056250;
+      LineNoLoc@50005 : Integer;
+      PayrollExpBufferLoc2@1000000001 : Record 50202;
+    BEGIN
+      SAPInterfaceSetupLoc.GET;
+      IF NOT SAPInterfaceSetupLoc."SAP Interface active" THEN BEGIN
+        EXIT;
+      END;
+      TVSetupVol1TLoc.GET('1');
+      WITH TEPstdPartAccountLineLoc DO BEGIN
+        SETRANGE("Account No.",AccountNoPar);
+        IF NOT ReversePar THEN BEGIN
+          SETRANGE("Part Account No.",PartAccNoPar);
+        END;
+        IF TEPstdPartAccountLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            PayrollExpBufferLoc.SETRANGE("Pay Type","Pay Type");
+            PayrollExpBufferLoc.SETRANGE("Employee No.","Employee No.");
+            PayrollExpBufferLoc.SETRANGE(Date,Date);
+            IF NOT PayrollExpBufferLoc.FINDLAST THEN BEGIN
+              PayrollExpBufferLoc.RESET;
+              IF PayrollExpBufferLoc.FINDLAST THEN BEGIN
+                LineNoLoc := PayrollExpBufferLoc."Line No." + 1;
+              END ELSE BEGIN
+                LineNoLoc := 1;
+              END;
+              PayrollExpBufferLoc.INIT;
+              PayrollExpBufferLoc."Line No." := LineNoLoc;
+              PayrollExpBufferLoc."Pay Type" := "Pay Type";
+              PayrollExpBufferLoc.Date := Date;
+              PayrollExpBufferLoc."Employee No." := "Employee No.";
+              PayrollExpBufferLoc.Value := "Total Payed Amount (LCY)";
+              PayrollExpBufferLoc."In Period" := TVSetupVol1TLoc."GE/Begin of Current Period";
+              PayrollExpBufferLoc."Record Origin" := PayrollExpBufferLoc."Record Origin"::"Travel Expenses";
+              PayrollExpBufferLoc.INSERT(FALSE);
+            END ELSE BEGIN
+              PayrollExpBufferLoc2.RESET;
+              IF PayrollExpBufferLoc2.FINDLAST THEN BEGIN
+                LineNoLoc := PayrollExpBufferLoc2."Line No." + 1;
+              END ELSE BEGIN
+                LineNoLoc := 1;
+              END;
+              IF ReversePar THEN BEGIN
+                IF TVSetupVol1TLoc."GE/Begin of Current Period" = PayrollExpBufferLoc."In Period" THEN BEGIN
+                  IF PayrollExpBufferLoc.Cancelled THEN BEGIN
+                    PayrollExpBufferLoc.Value += "Total Payed Amount (LCY)";
+                  END ELSE BEGIN
+                    PayrollExpBufferLoc.Value -= "Total Payed Amount (LCY)";
+                  END;
+                END ELSE BEGIN
+                  PayrollExpBufferLoc.INIT;
+                  PayrollExpBufferLoc."Line No." := LineNoLoc;
+                  PayrollExpBufferLoc."Pay Type" := "Pay Type";
+                  PayrollExpBufferLoc.Date := Date;
+                  PayrollExpBufferLoc."Employee No." := "Employee No.";
+                  PayrollExpBufferLoc.Value := "Total Payed Amount (LCY)";
+                  PayrollExpBufferLoc."In Period" := TVSetupVol1TLoc."GE/Begin of Current Period";
+                  PayrollExpBufferLoc.Cancelled := TRUE;
+                  PayrollExpBufferLoc."Cancel Date" := TODAY;
+                  PayrollExpBufferLoc."Cancel Time" := TIME;
+                  PayrollExpBufferLoc."Record Origin" := PayrollExpBufferLoc."Record Origin"::"Travel Expenses";
+                  PayrollExpBufferLoc.INSERT(FALSE);
+                END;
+              END ELSE BEGIN
+                IF PayrollExpBufferLoc.Cancelled THEN BEGIN
+                  PayrollExpBufferLoc.INIT;
+                  PayrollExpBufferLoc."Line No." := LineNoLoc;
+                  PayrollExpBufferLoc."Pay Type" := "Pay Type";
+                  PayrollExpBufferLoc.Date := Date;
+                  PayrollExpBufferLoc."Employee No." := "Employee No.";
+                  PayrollExpBufferLoc.Value := "Total Payed Amount (LCY)";
+                  PayrollExpBufferLoc."In Period" := TVSetupVol1TLoc."GE/Begin of Current Period";
+                  PayrollExpBufferLoc."Record Origin" := PayrollExpBufferLoc."Record Origin"::"Travel Expenses";
+                  PayrollExpBufferLoc.INSERT(FALSE);
+                END ELSE BEGIN
+                  PayrollExpBufferLoc.Value += "Total Payed Amount (LCY)";
+                END;
+              END;
+              PayrollExpBufferLoc."Record Origin" := PayrollExpBufferLoc."Record Origin"::"Travel Expenses";
+              PayrollExpBufferLoc.MODIFY(FALSE);
+            END;
+          UNTIL TEPstdPartAccountLineLoc.NEXT = 0;
+          FillAndPostGenJnlLine(AccountNoPar,ReversePar);
+        END;
+      END;
+    END;
+
+    PROCEDURE FillAndPostGenJnlLine@50001(DocumentNoPar@50000 : Code[20];ReversePar@50002 : Boolean);
+    VAR
+      SAPInterfaceSetupLoc@50009 : Record 50200;
+      VendorLedgerEntryLoc@50001 : Record 25;
+      GenJournalLineLoc@50010 : Record 81;
+      OPplusPmtSetupLoc@50003 : Record 5157892;
+      C_PmtFrom@50004 : TextConst 'DEU="Zahlung vom: ";ENU=Payment from:';
+      PaymentMethodLoc@50007 : Record 289;
+      GenJournalBatchLoc@50012 : Record 232;
+      NoSeriesManagementLoc@50005 : Codeunit 396;
+      C_JnlTemplName@50008 : TextConst 'DEU=ALLGEMEIN;ENU=TE-Lines';
+      LineNoLoc@50011 : Integer;
+      C_RefundFrom@50006 : TextConst 'DEU="Storno vom: ";ENU="Refund from: "';
+    BEGIN
+      OPplusPmtSetupLoc.GET;
+      SAPInterfaceSetupLoc.GET;
+      SAPInterfaceSetupLoc.TESTFIELD("Jnl. Tmp. Name f. bal. Vend.");
+      SAPInterfaceSetupLoc.TESTFIELD("Jnl. Batch f. bal. Vend");
+      GenJournalBatchLoc.GET(SAPInterfaceSetupLoc."Jnl. Tmp. Name f. bal. Vend.",SAPInterfaceSetupLoc."Jnl. Batch f. bal. Vend");
+      GenJournalLineLoc.SETRANGE("Journal Batch Name",SAPInterfaceSetupLoc."Jnl. Batch f. bal. Vend");
+      GenJournalLineLoc.SETRANGE("Journal Template Name",SAPInterfaceSetupLoc."Jnl. Tmp. Name f. bal. Vend.");
+      IF GenJournalLineLoc.FINDLAST THEN BEGIN
+        LineNoLoc := GenJournalLineLoc."Line No." + 10000;
+      END ELSE BEGIN
+        LineNoLoc := 10000;
+      END;
+
+      GenJournalLineLoc.RESET;
+      VendorLedgerEntryLoc.SETRANGE("Document No.",DocumentNoPar);
+      VendorLedgerEntryLoc.SETRANGE(Open,TRUE);
+      VendorLedgerEntryLoc.SETAUTOCALCFIELDS(Amount,"Amount (LCY)");
+      IF VendorLedgerEntryLoc.FINDFIRST THEN BEGIN
+        GenJournalLineLoc.INIT;
+        // START KVS001.stw
+        GenJournalLineLoc.SetSuppressCommit := TRUE;
+        // STOP KVS001.stw
+        GenJournalLineLoc."Journal Template Name" := SAPInterfaceSetupLoc."Jnl. Tmp. Name f. bal. Vend.";
+        GenJournalLineLoc."Journal Batch Name" := SAPInterfaceSetupLoc."Jnl. Batch f. bal. Vend";
+        GenJournalLineLoc."Line No." := LineNoLoc;
+        GenJournalLineLoc."Posting Date" := VendorLedgerEntryLoc."Posting Date";
+        GenJournalLineLoc."Document Date" := VendorLedgerEntryLoc."Document Date";
+        GenJournalLineLoc."Account Type" := GenJournalLineLoc."Account Type"::Vendor;
+        GenJournalLineLoc.VALIDATE("Account No.",VendorLedgerEntryLoc."Vendor No.");
+        GenJournalLineLoc."Document No." := VendorLedgerEntryLoc."Document No.";
+        IF ReversePar THEN BEGIN
+          GenJournalLineLoc.VALIDATE("Document Type",GenJournalLineLoc."Document Type"::Refund);
+          GenJournalLineLoc.VALIDATE("Applies-to Doc. Type",GenJournalLineLoc."Applies-to Doc. Type"::"Credit Memo");
+          GenJournalLineLoc.Description := C_RefundFrom + FORMAT(VendorLedgerEntryLoc."Posting Date");
+        END ELSE BEGIN
+          GenJournalLineLoc.VALIDATE("Document Type",GenJournalLineLoc."Document Type"::Payment);
+          GenJournalLineLoc.VALIDATE("Applies-to Doc. Type",GenJournalLineLoc."Applies-to Doc. Type"::Invoice);
+          GenJournalLineLoc.Description := C_PmtFrom + FORMAT(VendorLedgerEntryLoc."Posting Date");
+        END;
+        GenJournalLineLoc.VALIDATE("Applies-to Doc. No.",VendorLedgerEntryLoc."Document No.");
+        GenJournalLineLoc."Due Date" := CALCDATE(OPplusPmtSetupLoc."Pmt. Interval Due Date",WORKDATE);
+        GenJournalLineLoc."External Document No." := VendorLedgerEntryLoc."Document No.";
+        GenJournalLineLoc.VALIDATE("Currency Code",VendorLedgerEntryLoc."Currency Code");
+        GenJournalLineLoc."Reason Code" := VendorLedgerEntryLoc."Reason Code";
+        GenJournalLineLoc."System-Created Entry" := TRUE;
+        GenJournalLineLoc."Source Code" := VendorLedgerEntryLoc."Source Code";
+        GenJournalLineLoc."Payment Method Code" := SAPInterfaceSetupLoc."SAP Payment Method Code";
+        GenJournalLineLoc."Source Code" := SAPInterfaceSetupLoc."SAP Source Code";
+        GenJournalLineLoc."Bal. Account Type" := GenJournalLineLoc."Bal. Account Type"::"G/L Account";
+        GenJournalLineLoc.VALIDATE("Bal. Account No.",GenJournalBatchLoc."Bal. Account No.");
+        GenJournalLineLoc.VALIDATE("Shortcut Dimension 1 Code",VendorLedgerEntryLoc."Global Dimension 1 Code");
+        GenJournalLineLoc.VALIDATE("Shortcut Dimension 2 Code",VendorLedgerEntryLoc."Global Dimension 2 Code");
+        GenJournalLineLoc.INSERT(TRUE);
+        // START KVS001.stw
+        GenJournalLineLoc.SetSuppressCommit := FALSE;
+        // STOP KVS001.stw
+        PostGenJnlLine(GenJournalLineLoc."Document No.");
+      END;
+    END;
+
+    PROCEDURE PostGenJnlLine@50002(DocumentNoPar@50000 : Code[20]);
+    VAR
+      GenJournalLineLoc@50001 : Record 81;
+      GenJournalLineLoc2@50004 : Record 81;
+      SAPInterfaceSetupLoc@50002 : Record 50200;
+      GenJnlPostLineLoc@50003 : Codeunit 12;
+    BEGIN
+      SAPInterfaceSetupLoc.GET;
+      IF NOT SAPInterfaceSetupLoc."SAP Interface active" THEN BEGIN
+        EXIT;
+      END;
+      SAPInterfaceSetupLoc.TESTFIELD("Jnl. Tmp. Name f. bal. Vend.");
+      SAPInterfaceSetupLoc.TESTFIELD("Jnl. Batch f. bal. Vend");
+      GenJournalLineLoc.RESET;
+      GenJournalLineLoc.SETRANGE("Journal Batch Name",SAPInterfaceSetupLoc."Jnl. Batch f. bal. Vend");
+      GenJournalLineLoc.SETRANGE("Journal Template Name",SAPInterfaceSetupLoc."Jnl. Tmp. Name f. bal. Vend.");
+      GenJournalLineLoc.SETRANGE("Document No.",DocumentNoPar);
+      IF GenJournalLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        IF SAPInterfaceSetupLoc."Auto close Vend. Ledg. Entry" THEN BEGIN
+          REPEAT
+            CLEAR(GenJnlPostLineLoc);
+            GenJnlPostLineLoc.RunWithCheck(GenJournalLineLoc);
+            IF GenJournalLineLoc2.GET(GenJournalLineLoc."Journal Template Name",GenJournalLineLoc."Journal Batch Name",GenJournalLineLoc."Line No.") THEN BEGIN
+              GenJournalLineLoc2.DELETE(FALSE);
+            END;
+          UNTIL GenJournalLineLoc.NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE _Subscriber_@50003();
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,5050255,OnAfterValidateEvent,"Departure Date")]
+    LOCAL PROCEDURE CheckStartPeriodOnCRKAccount@50004(VAR Rec@50000 : Record 5050255;VAR xRec@50001 : Record 5050255;CurrFieldNo@50002 : Integer);
+    VAR
+      SAPInterfaceSetupLoc@50003 : Record 50200;
+      CRKAccountLoc@50004 : Record 5050255;
+      CRKPostedPartAccountLoc@50005 : Record 5050265;
+    BEGIN
+      SAPInterfaceSetupLoc.GET;
+      IF NOT SAPInterfaceSetupLoc."SAP Interface active" OR Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      CRKAccountLoc.SETRANGE("Employee No.",Rec."Employee No.");
+      CRKAccountLoc.SETFILTER("Account No.",'<>%1',Rec."Account No.");
+      IF CRKAccountLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          IF (CRKAccountLoc."Arrival Date" >= Rec."Departure Date") AND
+             (CRKAccountLoc."Departure Date" <= Rec."Departure Date")
+          THEN BEGIN
+            ERROR(C_CRKPeriodError,CRKAccountLoc."Account No.");
+          END;
+        UNTIL CRKAccountLoc.NEXT = 0;
+      END;
+      CRKPostedPartAccountLoc.SETRANGE("Employee No.",Rec."Employee No.");
+      CRKPostedPartAccountLoc.SETRANGE("Account State",CRKPostedPartAccountLoc."Account State"::Posted);
+      CRKPostedPartAccountLoc.SETFILTER("Account No.",'<>%1',CRKPostedPartAccountLoc."Account No.");
+      IF CRKPostedPartAccountLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          IF (CRKPostedPartAccountLoc."Arrival Date" >= Rec."Departure Date") AND
+             (CRKPostedPartAccountLoc."Departure Date" <= Rec."Departure Date")
+          THEN BEGIN
+            ERROR(C_CRKPeriodError,CRKPostedPartAccountLoc."Account No.");
+          END;
+        UNTIL CRKAccountLoc.NEXT = 0;
+      END;
+    END;
+
+    [EventSubscriber(Table,5050255,OnAfterValidateEvent,"Arrival Date")]
+    LOCAL PROCEDURE CheckEndPeriodOnCRKAccount@50005(VAR Rec@50000 : Record 5050255;VAR xRec@50001 : Record 5050255;CurrFieldNo@50002 : Integer);
+    VAR
+      SAPInterfaceSetupLoc@50003 : Record 50200;
+      CRKAccountLoc@50004 : Record 5050255;
+      CRKPostedPartAccountLoc@50005 : Record 5050265;
+    BEGIN
+      SAPInterfaceSetupLoc.GET;
+      IF NOT SAPInterfaceSetupLoc."SAP Interface active" OR Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      CRKAccountLoc.SETRANGE("Employee No.",Rec."Employee No.");
+      CRKAccountLoc.SETFILTER("Account No.",'<>%1',Rec."Account No.");
+      IF CRKAccountLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          IF (CRKAccountLoc."Departure Date" <= Rec."Arrival Date") AND
+             (CRKAccountLoc."Arrival Date" >= Rec."Arrival Date")
+          THEN BEGIN
+            ERROR(C_CRKPeriodError,CRKAccountLoc."Account No.");
+          END;
+        UNTIL CRKAccountLoc.NEXT = 0;
+      END;
+      CRKPostedPartAccountLoc.SETRANGE("Employee No.",Rec."Employee No.");
+      CRKPostedPartAccountLoc.SETRANGE("Account State",CRKPostedPartAccountLoc."Account State"::Posted);
+      CRKPostedPartAccountLoc.SETFILTER("Account No.",'<>%1',CRKPostedPartAccountLoc."Account No.");
+      IF CRKPostedPartAccountLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          IF (CRKPostedPartAccountLoc."Arrival Date" >= Rec."Departure Date") AND
+             (CRKPostedPartAccountLoc."Departure Date" <= Rec."Departure Date")
+          THEN BEGIN
+            ERROR(C_CRKPeriodError,CRKPostedPartAccountLoc."Account No.");
+          END;
+        UNTIL CRKAccountLoc.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     132          Created
+                              218          Added new Functions
+                              296          Handle "Record Origin"
+                              534          Bugfix
+      001 2022-03-31  stw     HOER46-15    SuppressCommit in GenJnlLine
+    }
+    END.
+  }
+}
+

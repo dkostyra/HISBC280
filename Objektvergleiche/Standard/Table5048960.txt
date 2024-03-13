@@ -1,0 +1,50 @@
+OBJECT Table 5048960 UPG GDPR Search Strings
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.06.21;
+    Time=01:00:00;
+    Version List=ZPEUPG14.00.00;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Request Log Entry No.;Integer      ;TableRelation="GDPR Request LOG";
+                                                   CaptionML=[DEU=Anfragepostennr.;
+                                                              ENU=Request Log Entry No.;
+                                                              ITA=Nr. movimento Log richieste] }
+    { 2   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.;
+                                                              ITA=Nr. movimento] }
+    { 3   ;   ;Search String       ;Text250       ;CaptionML=[DEU=Suchbegriff;
+                                                              ENU=Search String;
+                                                              ITA=Stringa di ricerca] }
+    { 4   ;   ;Exact Match         ;Boolean       ;CaptionML=[DEU=Genaue šbereinstimmung;
+                                                              ENU=Exact Match;
+                                                              ITA=Corrispondenza esatta] }
+  }
+  KEYS
+  {
+    {    ;Request Log Entry No.,Entry No.         ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      --------------------------------------------------------------
+      000 2019-05-25  tme 0590  created for Upgrade BC14
+    }
+    END.
+  }
+}
+

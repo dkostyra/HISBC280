@@ -1,0 +1,359 @@
+OBJECT Report 50102 Build up Job Commission
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.06.23;
+    Time=11:36:06;
+    Version List=KFW10.00.50,ZPE13.00.00,KVS14.34;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Provision aufbauen;
+               ENU=Build up Commission];
+    ProcessingOnly=Yes;
+    OnPreReport=VAR
+                  comJnlLineLoc@1140000 : Record 5048885;
+                BEGIN
+                  IF ComJnlBatch.Name = '' THEN
+                    ERROR(Text000);
+
+                  IF PostDate = 0D THEN
+                    ERROR(Text003);
+
+                  comJnlLineLoc.LOCKTABLE;
+                  comJnlLineLoc.RESET;
+                  comJnlLineLoc.SETRANGE("Journal Template Name", ComJnlBatch."Journal Template Name");
+                  comJnlLineLoc.SETRANGE("Journal Batch Name", ComJnlBatch.Name);
+                  IF comJnlLineLoc.FINDLAST THEN
+                    NextLineNo := comJnlLineLoc."Line No." + 10000
+                  ELSE
+                    NextLineNo := 10000;
+
+                  Window.OPEN(
+                    Text010 + '\' +
+                    Text011 + '\' +
+                    Text012);
+                END;
+
+    OnPostReport=BEGIN
+                   Window.CLOSE;
+                 END;
+
+  }
+  DATASET
+  {
+    { 3065;    ;DataItem;Salesperson/Purchaser;
+               DataItemTable=Table13;
+               OnAfterGetRecord=BEGIN
+                                  {
+                                  UserSetup.RESET;
+                                  UserSetup.SETRANGE("Salespers./Purch. Code","Salesperson/Purchaser".Code);
+                                  IF NOT UserSetup.FINDFIRST THEN
+                                    CurrReport.SKIP;
+                                  IF NOT Resource.GET(UserSetup."Resource No.") THEN
+                                    CurrReport.SKIP;
+                                  }
+                                END;
+
+               ReqFilterFields=Code }
+
+    { 50002;1  ;DataItem;User Setup          ;
+               DataItemTable=Table91;
+               DataItemTableView=SORTING(Salespers./Purch. Code)
+                                 WHERE(Resource No.=FILTER(<>''));
+               DataItemLink=Salespers./Purch. Code=FIELD(Code) }
+
+    { 50001;2  ;DataItem;Resource            ;
+               DataItemTable=Table156;
+               DataItemTableView=SORTING(No.);
+               DataItemLink=No.=FIELD(Resource No.) }
+
+    { 7672;3   ;DataItem;CalculationForSPLoop;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number);
+               OnPreDataItem=BEGIN
+                               SETRANGE(Number, 1, 2);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  CASE Number OF
+                                    1:
+                                      BEGIN
+                                        IF NOT (CalculationForSP IN [CalculationForSP::Both, CalculationForSP::SP]) THEN BEGIN
+                                          CurrReport.SKIP;
+                                        END;
+                                      END;
+                                    2:
+                                      BEGIN
+                                        IF NOT (CalculationForSP IN [CalculationForSP::Both, CalculationForSP::SP2]) THEN BEGIN
+                                          CurrReport.SKIP;
+                                        END;
+                                      END;
+                                    ELSE BEGIN
+                                      CurrReport.SKIP;
+                                    END;
+                                  END;
+                                END;
+                                 }
+
+    { 50000;4  ;DataItem;Job                 ;
+               DataItemTable=Table167;
+               DataItemTableView=SORTING(No.)
+                                 WHERE(Closing Invoice created=CONST(Yes));
+               OnPreDataItem=BEGIN
+                               CASE CalculationForSPLoop.Number OF
+                                 1:
+                                   BEGIN
+                                     //SETCURRENTKEY("Salesperson Code", "Document Date");
+                                     SETRANGE("Person Responsible", Resource."No.");
+                                     SETRANGE("Person Responsible Substitute");
+                                   END;
+                                 2:
+                                   BEGIN
+                                     //SETCURRENTKEY("Salesperson Code 2", "Document Date");
+                                     SETRANGE("Person Responsible Substitute", Resource."No.");
+                                     SETRANGE("Person Responsible");
+                                   END;
+                               END;
+
+                               //Job.SETRANGE("Person Responsible",Resource."No.");
+                               IF DocDateFilter <> '' THEN
+                                 SETFILTER("Postings Allowed Until", DocDateFilter)
+                               ELSE
+                                 SETRANGE("Postings Allowed Until");
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  comJnlLineLoc@50001 : Record 5048885;
+                                  comRateTempLoc@50000 : TEMPORARY Record 5048882;
+                                BEGIN
+                                  Window.UPDATE(1, "No.");
+
+                                  CASE CalculationForSPLoop.Number OF
+                                    1:
+                                      BEGIN
+                                        IF "Commission Posted (SP)" THEN
+                                          CurrReport.SKIP;
+                                        IF NOT ComLib.CreateNewJnlLineToJob(
+                                          comJnlLineLoc,
+                                          ComJnlBatch."Journal Template Name", ComJnlBatch.Name, NextLineNo,
+                                          Job) THEN
+                                          CurrReport.SKIP;
+                                        comJnlLineLoc."Calculation For" := comJnlLineLoc."Calculation For"::Salesperson;
+                                        comJnlLineLoc."Salesperson Code" := "Salesperson/Purchaser".Code;
+                                        comJnlLineLoc."Posting Date" := PostDate;
+                                        comJnlLineLoc."Posting Description" := Job.Description;
+                                        comJnlLineLoc."Job Postings Allowed Until" := Job."Postings Allowed Until";
+                                      END;
+                                    2:
+                                      BEGIN
+                                        IF "Commission Posted (SP2)" THEN
+                                          CurrReport.SKIP;
+                                        IF NOT ComLib.CreateNewJnlLineToJob(
+                                          comJnlLineLoc,
+                                          ComJnlBatch."Journal Template Name", ComJnlBatch.Name, NextLineNo,
+                                          Job) THEN
+                                            CurrReport.SKIP;
+                                        comJnlLineLoc."Calculation For" := comJnlLineLoc."Calculation For"::"2. Salesperson";
+                                        comJnlLineLoc."Salesperson Code" := "Salesperson/Purchaser".Code;
+                                        comJnlLineLoc."Posting Date" := PostDate;
+                                        comJnlLineLoc."Posting Description" := Job.Description;
+                                        comJnlLineLoc."Job Postings Allowed Until" := Job."Postings Allowed Until";
+                                      END;
+                                  END;
+
+                                  {
+                                  IF ComLib.CreateNewJnlLineToJob(comJnlLineLoc, ComJnlBatch."Journal Template Name", ComJnlBatch.Name, NextLineNo,Job) THEN BEGIN
+                                    comJnlLineLoc."Salesperson Code" := "Salesperson/Purchaser".Code;
+                                    comJnlLineLoc."Posting Date" := PostDate;
+                                    comJnlLineLoc."Posting Description" := Job.Description;
+                                    comJnlLineLoc."Job Postings Allowed Until" := Job."Postings Allowed Until";
+                                  }
+                                  IF ComLib.FindJobCommissionRate(
+                                    comJnlLineLoc."Calculation For", comJnlLineLoc."Salesperson Code",
+                                    comJnlLineLoc."Customer No.", comJnlLineLoc."Customer Commission Group",
+                                    Job."Product Comm. Grp. Code", comJnlLineLoc.Type, comJnlLineLoc."No.",
+                                    comJnlLineLoc."Document Date",
+                                    comRateTempLoc) > 0
+                                  THEN BEGIN
+                                    comRateTempLoc.RESET;
+                                    comRateTempLoc.SETCURRENTKEY("Level of Detail", "Starting Date");
+                                    comRateTempLoc.FINDLAST;
+                                    comJnlLineLoc."Product Commission Group" := Job."Product Comm. Grp. Code";
+                                    comJnlLineLoc.VALIDATE("Commission Base", comRateTempLoc."Commission Base");
+                                    comJnlLineLoc.VALIDATE("Commission %", comRateTempLoc."Commission %");
+                                    comJnlLineLoc."Count of valid Comm.-Rates" := comRateTempLoc.COUNT;
+                                  END ELSE BEGIN
+                                    comJnlLineLoc."Count of valid Comm.-Rates" := 0;
+                                  END;
+                                  IF comJnlLineLoc."Commission %" <> 0 THEN BEGIN
+                                    comJnlLineLoc.INSERT(TRUE);
+                                    NextLineNo := NextLineNo + 10000;
+                                  END;
+                                END;
+
+               ReqFilterFields=No.,Person Responsible,Status,Closing Date }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      CaptionML=[DEU=Als VerkÑufercode;
+                 ENU=As Salesperson Code];
+      SaveValues=Yes;
+      OnOpenPage=BEGIN
+                   IF ComJnlBatch.Name = '' THEN
+                     ERROR(Text000);
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 1140002;2;Group     ;
+                  CaptionML=[DEU=Weitere Belegfilter:;
+                             ENU=Other document filters:] }
+
+      { 11  ;3   ;Field     ;
+                  CaptionML=[DEU=Belegdatumfilter;
+                             ENU=Document Date Filter];
+                  ApplicationArea=#KVSComm;
+                  SourceExpr=DocDateFilter;
+                  OnValidate=BEGIN
+                               SetDate(DocDateFilter);
+                             END;
+                              }
+
+      { 1140003;3;Field     ;
+                  CaptionML=[DEU=Rechnungen nur berÅcksichtigen wenn Debitorposten Status:;
+                             ENU=Consider Invoices only if  Cust.-Ledger Entry has Status];
+                  OptionCaptionML=[DEU=Offen oder geschlossen,Nur Offene Posten,Nur Geschlossen Posten;
+                                   ENU=Open or Closed,Open Entries only,Closed Entries Only];
+                  ApplicationArea=#KVSComm;
+                  SourceExpr=InvoiceStatusOnly;
+                  Visible=FALSE }
+
+      { 1140011;2;Field     ;
+                  CaptionML=[DEU=Gutschriften nur berÅcksichtigen wenn Debitorposten Status:;
+                             ENU=ConsiderCredit Memos only if  Cust.-Ledger Entry has Status];
+                  OptionCaptionML=[DEU=Offen oder geschlossen,Nur Offene Posten,Nur Geschlossen Posten;
+                                   ENU=Open or Closed,Open Entries only,Closed Entries Only];
+                  ApplicationArea=#KVSComm;
+                  SourceExpr=CreditMemoStatusOnly;
+                  Visible=FALSE }
+
+      { 1140012;2;Field     ;
+                  CaptionML=[DEU=Abrechnung fÅr;
+                             ENU=Calculation for];
+                  OptionCaptionML=[DEU=Beide VerkÑufercodes,VerkÑufercode,VerkÑufercode 2;
+                                   ENU=Both Salesperson Codes,Salesperson Code,Salesperson Code 2];
+                  ApplicationArea=#KVSComm;
+                  SourceExpr=CalculationForSP }
+
+      { 1140014;2;Group     ;
+                  CaptionML=[DEU=Daten fÅr Buchblatt:;
+                             ENU=Data for Journal:] }
+
+      { 1   ;3   ;Field     ;
+                  CaptionML=[DEU=Buchungsdatum;
+                             ENU=Posting Date];
+                  ApplicationArea=#KVSComm;
+                  SourceExpr=PostDate }
+
+      { 3   ;3   ;Field     ;
+                  CaptionML=[DEU=Buchungsbeschreibung;
+                             ENU=Posting Description];
+                  ApplicationArea=#KVSComm;
+                  SourceExpr=PostDescript;
+                  Visible=FALSE }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      ComJnlBatch@1113300002 : Record 5048886;
+      CustLedgEntry@1140012 : Record 21;
+      ComLib@1140005 : Codeunit 5048901;
+      Window@1113300015 : Dialog;
+      DocDateFilter@1113300017 : Text[250];
+      PostDescript@1113300019 : Text[30];
+      Text000@1140000 : TextConst 'DEU=Der Aufruf des Reports ist an dieser Stelle nicht gestattet.;ENU=Calling the report is not valid on this place.';
+      NextLineNo@1140011 : Integer;
+      PostDate@1113300012 : Date;
+      Text001@1140001 : TextConst 'DEU=Sie mÅssen einen VerkÑufer wÑhlen.;ENU=You must choose a Salesperson.';
+      Text002@1140003 : TextConst 'DEU=Sie mÅssen einen Belegdatumfilter angeben.;ENU=You must put in a Document Date Filter.';
+      Text003@1140002 : TextConst 'DEU=Sie mÅssen ein Buchungsdatum angeben.;ENU=You must put in a Posting Date.';
+      CalculationForSP@1140004 : 'Both,SP,SP2';
+      Text010@1140008 : TextConst 'DEU=Gebuchte Verkaufsbelege werden verarbeitet ...;ENU=Posted Sales Documents will be handeld ...';
+      Text011@1140009 : TextConst 'DEU=Rechnungen   #1########;ENU=Invoices #1########';
+      Text012@1140010 : TextConst 'DEU=Gutschriften #2########;ENU=Cr. Memos #2########';
+      InvoiceStatusOnly@1140006 : 'All,Open,Closed';
+      CreditMemoStatusOnly@1140007 : 'All,Open,Closed';
+      Text19014806@19011040 : TextConst 'DEU=Weitere Belegfilter:;ENU=Other document filters:';
+      Text19051443@19042551 : TextConst 'DEU=Daten fÅr Buchblatt:;ENU=Data for Journal:';
+      Text19009275@19008976 : TextConst 'DEU=Abrechnung fÅr;ENU=Calculation for';
+      UserSetup@50000 : Record 91;
+      Salesperson@50002 : Record 13;
+
+    PROCEDURE SetCurrentJnlBatch@2(comJnlBatchPar@1113300000 : Record 5048886);
+    BEGIN
+      ComJnlBatch := comJnlBatchPar;
+    END;
+
+    PROCEDURE SetDate@1113300000(dateFilterTextPar@1113300000 : Text[250]);
+    VAR
+      TextManagementLoc@1113300001 : Codeunit 41;
+      glAccLoc@1140000 : Record 15;
+    BEGIN
+      // Start ZPEBC001.dm
+      //IF applManagementLoc.MakeDateFilter(dateFilterTextPar) = 0 THEN;
+      IF TextManagementLoc.MakeDateFilter(dateFilterTextPar) = 0 THEN;
+      // Stop ZPEBC001.dm
+      glAccLoc.SETFILTER("Date Filter", dateFilterTextPar);
+      DocDateFilter := glAccLoc.GETFILTER("Date Filter");
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Modul : KUMAVISION Framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      MS  Matthias Schubert
+      DM   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      00  2007-08-24  MS   43-04        Created
+      01  2009-10-13  MS   43-04.KuQS02 Bugfixing in "Sales Cr.Memo Header - OnAfterGetRecord:
+                                        - Dont use variable InvoiceStatusOnly, but use the own variable CreditMemoStatusOnly
+      02  2010-04-30  MS   00-02.02     Changes on RequestForm for RTC-Transformation
+      003 2017-09-21  DM   1707         OMA Tool suggestions applied
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2018-10-30  DM        Transfer ZPE to BC
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

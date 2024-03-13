@@ -1,0 +1,515 @@
+OBJECT Page 5056407 TP.Roundings/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.10.12;
+    Time=10:43:26;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ZV.Karenzierung;
+               ENU=TP.Rounding];
+    DataCaptionExpr=GtTitle;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 25  ;2   ;Field     ;
+                CaptionML=[DEU=Karenzgruppe aktivieren;
+                           ENU=Enable Rounding Group];
+                SourceExpr=GcRoundGroup;
+                TableRelation="Rounding Group/T".No.;
+                OnLookup=BEGIN
+                           GrRoundGroup.RESET;
+                           CLEAR(GfRoundGroup);
+                           GfRoundGroup.SETTABLEVIEW(GrRoundGroup);
+                           GfRoundGroup.LOOKUPMODE(TRUE);
+                           IF GfRoundGroup.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfRoundGroup.GETRECORD(GrRoundGroup);
+                             GcRoundGroup := GrRoundGroup."No.";
+                           END;
+                         END;
+                          }
+
+    { 23  ;2   ;Field     ;
+                CaptionML=[DEU=Karenzobjekt deaktivieren;
+                           ENU=Disable Rounding Object];
+                SourceExpr=GcRObjDea1;
+                TableRelation="Rounding Object/T".No.;
+                OnLookup=BEGIN
+                           GrRoundObj.RESET;
+                           CLEAR(GfRoundObj);
+                           GfRoundObj.SETTABLEVIEW(GrRoundObj);
+                           GfRoundObj.LOOKUPMODE(TRUE);
+                           IF GfRoundObj.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfRoundObj.GETRECORD(GrRoundObj);
+                             GcRObjDea1 := GrRoundObj."No.";
+                           END;
+                         END;
+                          }
+
+    { 31  ;2   ;Field     ;
+                CaptionML=[DEU=Karenzobjekt deaktivieren;
+                           ENU=Disable Rounding Object];
+                SourceExpr=GcRObjDea2;
+                TableRelation="Rounding Object/T".No.;
+                OnLookup=BEGIN
+                           GrRoundObj.RESET;
+                           CLEAR(GfRoundObj);
+                           GfRoundObj.SETTABLEVIEW(GrRoundObj);
+                           GfRoundObj.LOOKUPMODE(TRUE);
+                           IF GfRoundObj.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfRoundObj.GETRECORD(GrRoundObj);
+                             GcRObjDea2 := GrRoundObj."No.";
+                           END;
+                         END;
+                          }
+
+    { 35  ;2   ;Field     ;
+                CaptionML=[DEU=Karenzobjekt deaktivieren;
+                           ENU=Disable Rounding Object];
+                SourceExpr=GcRObjDea3;
+                TableRelation="Rounding Object/T".No.;
+                OnLookup=BEGIN
+                           GrRoundObj.RESET;
+                           CLEAR(GfRoundObj);
+                           GfRoundObj.SETTABLEVIEW(GrRoundObj);
+                           GfRoundObj.LOOKUPMODE(TRUE);
+                           IF GfRoundObj.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfRoundObj.GETRECORD(GrRoundObj);
+                             GcRObjDea3 := GrRoundObj."No.";
+                           END;
+                         END;
+                          }
+
+    { 39  ;2   ;Field     ;
+                CaptionML=[DEU=Karenzobjekt deaktivieren;
+                           ENU=Disable Rounding Object];
+                SourceExpr=GcRObjDea4;
+                TableRelation="Rounding Object/T".No.;
+                OnLookup=BEGIN
+                           GrRoundObj.RESET;
+                           CLEAR(GfRoundObj);
+                           GfRoundObj.SETTABLEVIEW(GrRoundObj);
+                           GfRoundObj.LOOKUPMODE(TRUE);
+                           IF GfRoundObj.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfRoundObj.GETRECORD(GrRoundObj);
+                             GcRObjDea4 := GrRoundObj."No.";
+                           END;
+                         END;
+                          }
+
+    { 63  ;2   ;Field     ;
+                CaptionML=[DEU=Karenzobjekt aktiviert;
+                           ENU=Rounding Object activated];
+                SourceExpr=GbRObjActiv }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Karenzobjekt aktivieren;
+                           ENU=Rounding Object activate];
+                SourceExpr=GcRObjActiv1;
+                TableRelation="Rounding Object/T".No.;
+                OnValidate=BEGIN
+                             GbRObjActiv := TRUE;
+                           END;
+
+                OnLookup=BEGIN
+                           GrRoundObj.RESET;
+                           CLEAR(GfRoundObj);
+                           GfRoundObj.SETTABLEVIEW(GrRoundObj);
+                           GfRoundObj.LOOKUPMODE(TRUE);
+                           IF GfRoundObj.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfRoundObj.GETRECORD(GrRoundObj);
+                             GcRObjActiv1 := GrRoundObj."No.";
+                             GbRObjActiv := TRUE;
+                           END;
+                         END;
+                          }
+
+    { 11  ;2   ;Field     ;
+                CaptionML=[DEU=Karenzobjekt aktivieren;
+                           ENU=Rounding Object activate];
+                SourceExpr=GcRObjActiv2;
+                TableRelation="Rounding Object/T".No.;
+                OnValidate=BEGIN
+                             GbRObjActiv := TRUE;
+                           END;
+
+                OnLookup=BEGIN
+                           GrRoundObj.RESET;
+                           CLEAR(GfRoundObj);
+                           GfRoundObj.SETTABLEVIEW(GrRoundObj);
+                           GfRoundObj.LOOKUPMODE(TRUE);
+                           IF GfRoundObj.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfRoundObj.GETRECORD(GrRoundObj);
+                             GcRObjActiv2 := GrRoundObj."No.";
+                             GbRObjActiv := TRUE;
+                           END;
+                         END;
+                          }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Karenzobjekt aktivieren;
+                           ENU=Rounding Object activate];
+                SourceExpr=GcRObjActiv3;
+                TableRelation="Rounding Object/T".No.;
+                OnValidate=BEGIN
+                             GbRObjActiv := TRUE;
+                           END;
+
+                OnLookup=BEGIN
+                           GrRoundObj.RESET;
+                           CLEAR(GfRoundObj);
+                           GfRoundObj.SETTABLEVIEW(GrRoundObj);
+                           GfRoundObj.LOOKUPMODE(TRUE);
+                           IF GfRoundObj.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfRoundObj.GETRECORD(GrRoundObj);
+                             GcRObjActiv3 := GrRoundObj."No.";
+                             GbRObjActiv := TRUE;
+                           END;
+                         END;
+                          }
+
+    { 13  ;2   ;Field     ;
+                CaptionML=[DEU=Karenzobjekt aktivieren;
+                           ENU=Rounding Object activate];
+                SourceExpr=GcRObjActiv4;
+                TableRelation="Rounding Object/T".No.;
+                OnValidate=BEGIN
+                             GbRObjActiv := TRUE;
+                           END;
+
+                OnLookup=BEGIN
+                           GrRoundObj.RESET;
+                           CLEAR(GfRoundObj);
+                           GfRoundObj.SETTABLEVIEW(GrRoundObj);
+                           GfRoundObj.LOOKUPMODE(TRUE);
+                           IF GfRoundObj.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfRoundObj.GETRECORD(GrRoundObj);
+                             GcRObjActiv4 := GrRoundObj."No.";
+                             GbRObjActiv := TRUE;
+                           END;
+                         END;
+                          }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Karenzobjekt aktivieren;
+                           ENU=Rounding Object activate];
+                SourceExpr=GcRObjActiv5;
+                TableRelation="Rounding Object/T".No.;
+                OnValidate=BEGIN
+                             GbRObjActiv := TRUE;
+                           END;
+
+                OnLookup=BEGIN
+                           GrRoundObj.RESET;
+                           CLEAR(GfRoundObj);
+                           GfRoundObj.SETTABLEVIEW(GrRoundObj);
+                           GfRoundObj.LOOKUPMODE(TRUE);
+                           IF GfRoundObj.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfRoundObj.GETRECORD(GrRoundObj);
+                             GcRObjActiv5 := GrRoundObj."No.";
+                             GbRObjActiv := TRUE;
+                           END;
+                         END;
+                          }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=Karenzobjekt aktivieren;
+                           ENU=Rounding Object activate];
+                SourceExpr=GcRObjActiv6;
+                TableRelation="Rounding Object/T".No.;
+                OnValidate=BEGIN
+                             GbRObjActiv := TRUE;
+                           END;
+
+                OnLookup=BEGIN
+                           GrRoundObj.RESET;
+                           CLEAR(GfRoundObj);
+                           GfRoundObj.SETTABLEVIEW(GrRoundObj);
+                           GfRoundObj.LOOKUPMODE(TRUE);
+                           IF GfRoundObj.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfRoundObj.GETRECORD(GrRoundObj);
+                             GcRObjActiv6 := GrRoundObj."No.";
+                             GbRObjActiv := TRUE;
+                           END;
+                         END;
+                          }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Karenzobjekt aktivieren;
+                           ENU=Rounding Object activate];
+                SourceExpr=GcRObjActiv7;
+                TableRelation="Rounding Object/T".No.;
+                OnValidate=BEGIN
+                             GbRObjActiv := TRUE;
+                           END;
+
+                OnLookup=BEGIN
+                           GrRoundObj.RESET;
+                           CLEAR(GfRoundObj);
+                           GfRoundObj.SETTABLEVIEW(GrRoundObj);
+                           GfRoundObj.LOOKUPMODE(TRUE);
+                           IF GfRoundObj.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfRoundObj.GETRECORD(GrRoundObj);
+                             GcRObjActiv7 := GrRoundObj."No.";
+                             GbRObjActiv := TRUE;
+                           END;
+                         END;
+                          }
+
+    { 21  ;2   ;Field     ;
+                CaptionML=[DEU=Karenzobjekt aktivieren;
+                           ENU=Rounding Object activate];
+                SourceExpr=GcRObjActiv8;
+                TableRelation="Rounding Object/T".No.;
+                OnValidate=BEGIN
+                             GbRObjActiv := TRUE;
+                           END;
+
+                OnLookup=BEGIN
+                           GrRoundObj.RESET;
+                           CLEAR(GfRoundObj);
+                           GfRoundObj.SETTABLEVIEW(GrRoundObj);
+                           GfRoundObj.LOOKUPMODE(TRUE);
+                           IF GfRoundObj.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfRoundObj.GETRECORD(GrRoundObj);
+                             GcRObjActiv8 := GrRoundObj."No.";
+                             GbRObjActiv := TRUE;
+                           END;
+                         END;
+                          }
+
+    { 44  ;2   ;Field     ;
+                CaptionML=[DEU=Karenzobjekt aktivieren;
+                           ENU=Rounding Object activate];
+                SourceExpr=GcRObjActiv9;
+                TableRelation="Rounding Object/T".No.;
+                OnValidate=BEGIN
+                             GbRObjActiv := TRUE;
+                           END;
+
+                OnLookup=BEGIN
+                           GrRoundObj.RESET;
+                           CLEAR(GfRoundObj);
+                           GfRoundObj.SETTABLEVIEW(GrRoundObj);
+                           GfRoundObj.LOOKUPMODE(TRUE);
+                           IF GfRoundObj.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfRoundObj.GETRECORD(GrRoundObj);
+                             GcRObjActiv9 := GrRoundObj."No.";
+                             GbRObjActiv := TRUE;
+                           END;
+                         END;
+                          }
+
+    { 43  ;2   ;Field     ;
+                CaptionML=[DEU=Karenzobjekt aktivieren;
+                           ENU=Rounding Object activate];
+                SourceExpr=GcRObjActiv10;
+                TableRelation="Rounding Object/T".No.;
+                OnValidate=BEGIN
+                             GbRObjActiv := TRUE;
+                           END;
+
+                OnLookup=BEGIN
+                           GrRoundObj.RESET;
+                           CLEAR(GfRoundObj);
+                           GfRoundObj.SETTABLEVIEW(GrRoundObj);
+                           GfRoundObj.LOOKUPMODE(TRUE);
+                           IF GfRoundObj.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfRoundObj.GETRECORD(GrRoundObj);
+                             GcRObjActiv10 := GrRoundObj."No.";
+                             GbRObjActiv := TRUE;
+                           END;
+                         END;
+                          }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Karenzgruppe aus Tagesobjekt;
+                           ENU=Rounding Group from Day Object];
+                SourceExpr=GcDObjRoundgroup;
+                TableRelation="Rounding Group/T".No.;
+                Editable=FALSE }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=aktive Karenzgruppe;
+                           ENU=Rounding Group activated];
+                SourceExpr=GcRoundGroupActiv;
+                Editable=FALSE }
+
+    { 26  ;2   ;Field     ;
+                CaptionML=[DEU=1. aktives Karenzobjekt;
+                           ENU=1. Rounding Object activated];
+                SourceExpr=GcmRoundObj[1];
+                Editable=FALSE }
+
+    { 29  ;2   ;Field     ;
+                CaptionML=[DEU=2. aktives Karenzobjekt;
+                           ENU=2. Rounding Object activated];
+                SourceExpr=GcmRoundObj[2];
+                Editable=FALSE }
+
+    { 33  ;2   ;Field     ;
+                CaptionML=[DEU=3. aktives Karenzobjekt;
+                           ENU=3. Rounding Object activated];
+                SourceExpr=GcmRoundObj[3];
+                Editable=FALSE }
+
+    { 37  ;2   ;Field     ;
+                CaptionML=[DEU=4. aktives Karenzobjekt;
+                           ENU=4. Rounding Object activated];
+                SourceExpr=GcmRoundObj[4];
+                Editable=FALSE }
+
+    { 48  ;2   ;Field     ;
+                CaptionML=[DEU=5. aktives Karenzobjekt;
+                           ENU=5. Rounding Object activated];
+                SourceExpr=GcmRoundObj[5];
+                Editable=FALSE }
+
+    { 50  ;2   ;Field     ;
+                CaptionML=[DEU=6. aktives Karenzobjekt;
+                           ENU=6. Rounding Object activated];
+                SourceExpr=GcmRoundObj[6];
+                Editable=FALSE }
+
+    { 52  ;2   ;Field     ;
+                CaptionML=[DEU=7. aktives Karenzobjekt;
+                           ENU=7. Rounding Object activated];
+                SourceExpr=GcmRoundObj[7];
+                Editable=FALSE }
+
+    { 54  ;2   ;Field     ;
+                CaptionML=[DEU=8. aktives Karenzobjekt;
+                           ENU=8. Rounding Object activated];
+                SourceExpr=GcmRoundObj[8];
+                Editable=FALSE }
+
+    { 56  ;2   ;Field     ;
+                CaptionML=[DEU=9. aktives Karenzobjekt;
+                           ENU=9. Rounding Object activated];
+                SourceExpr=GcmRoundObj[9];
+                Editable=FALSE }
+
+    { 58  ;2   ;Field     ;
+                CaptionML=[DEU=10. aktives Karenzobjekt;
+                           ENU=10. Rounding Object activated];
+                SourceExpr=GcmRoundObj[10];
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      GfRoundGroup@1113500021 : Page 5056348;
+      GfRoundObj@1113500020 : Page 5056351;
+      GrRoundGroup@1113500023 : Record 5056309;
+      GrRoundObj@1113500022 : Record 5056311;
+      GtTitle@1113500000 : Text[80];
+      GcRoundGroup@1113500001 : Code[10];
+      GcDObjRoundgroup@1113500002 : Code[10];
+      GcRoundGroupActiv@1113500003 : Code[10];
+      GcmRoundObj@1113500004 : ARRAY [10] OF Code[10];
+      GcRObjDea1@1113500005 : Code[10];
+      GcRObjDea2@1113500006 : Code[10];
+      GcRObjDea3@1113500007 : Code[10];
+      GcRObjDea4@1113500008 : Code[10];
+      GcRObjActiv1@1113500009 : Code[10];
+      GcRObjActiv2@1113500010 : Code[10];
+      GcRObjActiv3@1113500011 : Code[10];
+      GcRObjActiv4@1113500012 : Code[10];
+      GcRObjActiv5@1113500013 : Code[10];
+      GcRObjActiv6@1113500014 : Code[10];
+      GcRObjActiv7@1113500015 : Code[10];
+      GcRObjActiv8@1113500016 : Code[10];
+      GcRObjActiv9@1113500017 : Code[10];
+      GcRObjActiv10@1113500018 : Code[10];
+      GbRObjActiv@1113500019 : Boolean;
+
+    PROCEDURE Title@3(PtTitle@1113500000 : Text[80]);
+    VAR
+      LiI@1113500001 : Integer;
+      LiJ@1113500002 : Integer;
+    BEGIN
+      GtTitle := PtTitle;
+    END;
+
+    PROCEDURE Def@1(PcRoundGroup@1113500000 : Code[10];PcDObjRoundGroup@1113500001 : Code[10];PcRoundGroupActiv@1113500002 : Code[10];PcmRoundObj@1113500003 : ARRAY [10] OF Code[10];PcRObjDea1@1113500004 : Code[10];PcRObjDea2@1113500005 : Code[10];PcRObjDea3@1113500006 : Code[10];PcRObjDea4@1113500007 : Code[10]);
+    VAR
+      LiI@1113500008 : Integer;
+    BEGIN
+      GcRoundGroup := PcRoundGroup;
+      GcDObjRoundgroup := PcDObjRoundGroup;
+      GcRoundGroupActiv := PcRoundGroupActiv;
+      FOR LiI := 1 TO 10 DO BEGIN
+        GcmRoundObj[LiI] := PcmRoundObj[LiI]
+      END;
+      GcRObjDea1 := PcRObjDea1;
+      GcRObjDea2 := PcRObjDea2;
+      GcRObjDea3 := PcRObjDea3;
+      GcRObjDea4 := PcRObjDea4;
+    END;
+
+    PROCEDURE Def1@4(PcRObjActiv1@1113500000 : Code[10];PcRObjActiv2@1113500001 : Code[10];PcRObjActiv3@1113500002 : Code[10];PcRObjActiv4@1113500003 : Code[10];PcRObjActiv5@1113500004 : Code[10];PcRObjActiv6@1113500005 : Code[10];PcRObjActiv7@1113500006 : Code[10];PcRObjActiv8@1113500007 : Code[10];PcRObjActiv9@1113500008 : Code[10];PcRObjActiv10@1113500009 : Code[10];PbRObjActiv@1113500010 : Boolean);
+    VAR
+      LiI@1113500011 : Integer;
+    BEGIN
+      GcRObjActiv1 := PcRObjActiv1;
+      GcRObjActiv2 := PcRObjActiv2;
+      GcRObjActiv3 := PcRObjActiv3;
+      GcRObjActiv4 := PcRObjActiv4;
+      GcRObjActiv5 := PcRObjActiv5;
+      GcRObjActiv6 := PcRObjActiv6;
+      GcRObjActiv7 := PcRObjActiv7;
+      GcRObjActiv8 := PcRObjActiv8;
+      GcRObjActiv9 := PcRObjActiv9;
+      GcRObjActiv10 := PcRObjActiv10;
+      GbRObjActiv := PbRObjActiv;
+    END;
+
+    PROCEDURE Back@2(VAR BcRoundGroup@1113500000 : Code[10];VAR BcDObjRoundGroup@1113500001 : Code[10];VAR BcRoundGroupActiv@1113500002 : Code[10];VAR BcmRoundObj@1113500003 : ARRAY [10] OF Code[10];VAR BcRObjDea1@1113500004 : Code[10];VAR BcRObjDea2@1113500005 : Code[10];VAR BcRObjDea3@1113500006 : Code[10];VAR BcRObjDea4@1113500007 : Code[10]);
+    VAR
+      LiI@1113500008 : Integer;
+    BEGIN
+      BcRoundGroup := GcRoundGroup;
+      BcDObjRoundGroup := GcDObjRoundgroup;
+      BcRoundGroupActiv := GcRoundGroupActiv;
+      FOR LiI := 1 TO 10 DO BEGIN
+        BcmRoundObj[LiI] := GcmRoundObj[LiI]
+      END;
+      BcRObjDea1 := GcRObjDea1;
+      BcRObjDea2 := GcRObjDea2;
+      BcRObjDea3 := GcRObjDea3;
+      BcRObjDea4 := GcRObjDea4;
+    END;
+
+    PROCEDURE Back1@5(VAR BcRObjActiv1@1113500000 : Code[10];VAR BcRObjActiv2@1113500001 : Code[10];VAR BcRObjActiv3@1113500002 : Code[10];VAR BcRObjActiv4@1113500003 : Code[10];VAR BcRObjActiv5@1113500004 : Code[10];VAR BcRObjActiv6@1113500005 : Code[10];VAR BcRObjActiv7@1113500006 : Code[10];VAR BcRObjActiv8@1113500007 : Code[10];VAR BcRObjActiv9@1113500008 : Code[10];VAR BcRObjActiv10@1113500009 : Code[10];VAR BbRObjActiv@1113500010 : Boolean);
+    VAR
+      LiI@1113500011 : Integer;
+    BEGIN
+      BcRObjActiv1 := GcRObjActiv1;
+      BcRObjActiv2 := GcRObjActiv2;
+      BcRObjActiv3 := GcRObjActiv3;
+      BcRObjActiv4 := GcRObjActiv4;
+      BcRObjActiv5 := GcRObjActiv5;
+      BcRObjActiv6 := GcRObjActiv6;
+      BcRObjActiv7 := GcRObjActiv7;
+      BcRObjActiv8 := GcRObjActiv8;
+      BcRObjActiv9 := GcRObjActiv9;
+      BcRObjActiv10 := GcRObjActiv10;
+      BbRObjActiv := GbRObjActiv;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

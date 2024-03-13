@@ -1,0 +1,62 @@
+OBJECT Table 5048995 UPG ZPE Prod. Order Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.07.18;
+    Time=01:00:00;
+    Version List=ZPEUPG11.00.20;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Status              ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Simuliert,Geplant,Fest geplant,Freigegeben,Beendet;
+                                                                    ENU=Simulated,Planned,Firm Planned,Released,Finished];
+                                                   OptionString=Simulated,Planned,Firm Planned,Released,Finished }
+    { 2   ;   ;Prod. Order No.     ;Code20        ;TableRelation="Production Order".No. WHERE (Status=FIELD(Status));
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=FA-Nr.;
+                                                              ENU=Prod. Order No.] }
+    { 3   ;   ;Line No.            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 5232900;;Single-Level Mat. Ovhd Cost;Decimal;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einstufige Materialgemeinkosten;
+                                                              ENU=Single-Level Material Ovhd. Cost];
+                                                   Editable=No;
+                                                   AutoFormatType=2 }
+    { 5232901;;Single-Level Subcon. Ovhd Cost;Decimal;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einstufige Fremdarbeitsgemeinkosten;
+                                                              ENU=Single-Level Subcontracted Ovhd Cost];
+                                                   Editable=No;
+                                                   AutoFormatType=2 }
+  }
+  KEYS
+  {
+    {    ;Status,Prod. Order No.,Line No.         ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      000 2018-07-26  tme 0433  Create Updatetable for Deleted Fields in "Prod. Order Line" (KT 0432)
+                                Update ZPE11.00.20
+    }
+    END.
+  }
+}
+

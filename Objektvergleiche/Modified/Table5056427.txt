@@ -1,0 +1,113 @@
+OBJECT Table 5056427 JobDescrPropGroup/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.05.19;
+    Time=13:11:38;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnDelete=BEGIN
+               GrJobPropGroupLine.RESET;
+               GrJobPropGroupLine.SETRANGE(GrJobPropGroupLine.JobDescriptionNo,Rec.JobDescriptionNo);
+               GrJobPropGroupLine.SETRANGE(GrJobPropGroupLine.JobDescriptionLineNo,Rec.JobDescriptionLineNo);
+               GrJobPropGroupLine.SETRANGE(GrJobPropGroupLine.PropertyGroupNo,Rec.PropertyGroupNo);
+               GrJobPropGroupLine.SETRANGE(GrJobPropGroupLine.PropertyGroupLineNo,Rec.PropertyGroupLineNo);
+               IF GrJobPropGroupLine.FIND('-') THEN BEGIN
+                 GrJobPropGroupLine.DELETEALL;
+               END;
+             END;
+
+    OnRename=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Stellenbeschreibung Eigenschaft Gruppe;
+               ENU=Job Description Property Group];
+    Description=GrJobPropGroup;
+  }
+  FIELDS
+  {
+    { 1   ;   ;JobDescriptionNo    ;Code20        ;TableRelation=JobDescription/TM.No.;
+                                                   CaptionML=[DEU=Stellenbeschreibung Nr.;
+                                                              ENU=JobDescriptionNo];
+                                                   NotBlank=Yes }
+    { 2   ;   ;JobDescriptionLineNo;Integer       ;TableRelation=JobDescription/TM."Line No.";
+                                                   CaptionML=[DEU=Stellenbeschreibung Zeilennr.;
+                                                              ENU=JobDescriptionLineNo];
+                                                   NotBlank=Yes;
+                                                   BlankZero=Yes }
+    { 3   ;   ;PropertyGroupNo     ;Code20        ;TableRelation=PropertyGroup/TM.PropertyGroupNo;
+                                                   CaptionML=[DEU=Eigenschaft Gruppennr.;
+                                                              ENU=PropertyGroupNo];
+                                                   NotBlank=Yes }
+    { 4   ;   ;PropertyGroupLineNo ;Integer       ;CaptionML=[DEU=Eigenschaft Gruppe Zeilennr.;
+                                                              ENU=PropertyGroupLineNo];
+                                                   NotBlank=Yes }
+    { 5010;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5020;   ;Description2        ;Text30        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description2] }
+    { 5100;   ;DimensionCode       ;Code20        ;TableRelation=DimensionCode/TM.No.;
+                                                   CaptionML=[DEU=Dimension Code;
+                                                              ENU=DimensionCode] }
+    { 5101;   ;DimensionValue      ;Code20        ;TableRelation=DimensionValue/TM.DimensionValue WHERE (DimensionCode=FIELD(DimensionCode),
+                                                                                                         DimensionValue=FIELD(DimensionValue));
+                                                   CaptionML=[DEU=Dimension Wert;
+                                                              ENU=DimensionValue] }
+    { 5103;   ;DimensionValueDescription;Text250  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionValue/TM.DimensionDescription WHERE (DimensionCode=FIELD(DimensionCode),
+                                                                                                                    DimensionValue=FIELD(DimensionValue)));
+                                                   CaptionML=[DEU=Dimension Wert Beschreibung;
+                                                              ENU=DimensionValueDescription];
+                                                   Editable=No }
+    { 5110;   ;DimensionFromDate   ;Date          ;CaptionML=[DEU=Dimension Von Datum;
+                                                              ENU=DimensionFromDate] }
+    { 5111;   ;DimensionToDate     ;Date          ;CaptionML=[DEU=Dimension Bis Datum;
+                                                              ENU=DimensionToDate] }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte Žnderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte Žnderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte Žnderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;JobDescriptionNo,JobDescriptionLineNo,PropertyGroupNo,PropertyGroupLineNo;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GrUserLineTM@1000000000 : Record 5056261;
+      GrJobPropGroupLine@1000000001 : Record 5056428;
+
+    BEGIN
+    END.
+  }
+}
+

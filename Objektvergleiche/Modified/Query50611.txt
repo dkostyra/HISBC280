@@ -1,0 +1,74 @@
+OBJECT Query 50611 PSP Lines Per Effort Range
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=PSPZeilen pro Leistungsbereich;
+               ENU=PSP Lines Per Effort Range];
+  }
+  ELEMENTS
+  {
+    { 50000;0  ;DataItem;PSA_Job_PSP_Line    ;
+               DataItemTable=Table5026264;
+               DataItemTableFilter=Active=CONST(Yes),
+                                   Type=CONST(Work Package) }
+
+    { 50010;1  ;Column  ;Job_No              ;
+               DataSource=Job No. }
+
+    { 50002;1  ;Column  ;Effort_Range_Code   ;
+               ColumnFilter=Effort_Range_Code=FILTER(<>'');
+               DataSource=Effort Range Code }
+
+    { 50001;1  ;Filter  ;JobNoFilter         ;
+               DataSource=Job No. }
+
+    { 50003;1  ;Filter  ;DateFilter          ;
+               DataSource=Date Filter }
+
+    { 50009;1  ;Filter  ;StartingDateFilter  ;
+               DataSource=Starting Date }
+
+    { 50004;1  ;Column  ;Sum_Quantity        ;
+               DataSource=Quantity;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 50005;1  ;Column  ;Sum_PSP_Total_Cost_with_Oh_LCY;
+               DataSource=PSP Total Cost with Oh. (LCY);
+               MethodType=Totals;
+               Method=Sum }
+
+    { 50006;1  ;Column  ;Sum_Usage_Quantity_Base;
+               DataSource=Usage Quantity (Base);
+               MethodType=Totals;
+               Method=Sum }
+
+    { 50007;1  ;Column  ;Sum_Usg_Total_Cost_with_Oh_LCY;
+               DataSource=Usg. Total Cost with Oh. (LCY);
+               MethodType=Totals;
+               Method=Sum }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-19  stw     51           created
+                              97           Add Datefilter Column, Starting Date
+    }
+    END.
+  }
+}
+

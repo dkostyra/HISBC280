@@ -1,0 +1,75 @@
+OBJECT Table 6086112 CDC UPG Approval Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.02.20;
+    Time=01:00:00;
+    Version List=DCW13.70.00.6.50;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Genehmigungsposten;
+               ENU=Approval Entry];
+  }
+  FIELDS
+  {
+    { 29  ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 6085573;;CDC Amount Incl. VAT;Decimal       ;CaptionML=[DEU=Betrag inkl. MwSt.;
+                                                              ENU=Amount Incl. VAT] }
+    { 6085574;;CDC Amount Incl. VAT (LCY);Decimal ;CaptionML=[DEU=Betrag inkl. MwSt. (MW);
+                                                              ENU=Amount Incl. VAT (LCY)] }
+    { 6085575;;CDC Original Approver ID;Code50    ;CaptionML=[DEU=Urspr. Genehmiger-ID;
+                                                              ENU=Original Approver ID] }
+    { 6085576;;CDC Temp. Entry Type;Option        ;CaptionML=[DEU=Temp. Postenart;
+                                                              ENU=Temp. Entry Type];
+                                                   OptionCaptionML=[DEU=Normal,Teilen bei Abwesenheit,Normales Teilen;
+                                                                    ENU=Normal,Out of Office Sharing,Normal Sharing];
+                                                   OptionString=Normal,Out of Office Sharing,Normal Sharing }
+    { 6085577;;CDC Temp. Display Sorting;Integer  ;CaptionML=[DEU=Temp. Sortierung fÅr Anzeige;
+                                                              ENU=Temp. Display Sorting] }
+    { 6085578;;CDC Reminder Level  ;Integer       ;CaptionML=[DEU=Mahnstufe;
+                                                              ENU=Reminder Level] }
+    { 6085579;;CDC Version No.     ;Integer       ;CaptionML=[DEU=Versionsnr.;
+                                                              ENU=Version No.] }
+    { 6085580;;CDC Doc. No. Occurrence;Integer    ;CaptionML=[DEU=Belegnr.-HÑufigkeit;
+                                                              ENU=Doc. No. Occurrence] }
+    { 6085581;;CDC Approved using Pms. of;Option  ;CaptionML=[DEU=Genehmigt mit den Rechten von;
+                                                              ENU=Approved using Permissions];
+                                                   OptionCaptionML=[DEU=Genehmiger,Besitzer,Beide Genehmiger und Besitzer;
+                                                                    ENU=Own,Owner,Both owner and own];
+                                                   OptionString=Approver,Owner,Both Approver and Owner }
+    { 6085582;;CDC Owner Approver ID;Code50       ;CaptionML=[DEU=Inhaber Genehmiger-ID;
+                                                              ENU=Owner Approver ID] }
+    { 6085583;;CDC Forced Approval ;Boolean       ;CaptionML=[DEU=Erzwungene Genehmigung;
+                                                              ENU=Forced Approval];
+                                                   Editable=No }
+    { 6085787;;CDC Delegated By User ID;Code50    ;CaptionML=[DEU=Weitergeleitet von Bentzer;
+                                                              ENU=Delegated By User ID] }
+    { 6085788;;CDC Delegated To User ID;Code50    ;CaptionML=[DEU=Weitergeleitet an Bentzer;
+                                                              ENU=Delegated To User ID] }
+    { 6085789;;CDC Remember Approver ID;Code50    ;CaptionML=[DEU=Erinnerung Genehmiger-ID;
+                                                              ENU=Remember Approver ID] }
+    { 6085790;;CDC Advanced Approval;Boolean      ;CaptionML=[DEU=Erweiterte Genehmigung;
+                                                              ENU=Advanced Approval] }
+    { 6085791;;CDC Source Name     ;Text100       ;CaptionML=[DEU=Herkunftsname;
+                                                              ENU=Source Name] }
+    { 6085792;;CDC Source No.      ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

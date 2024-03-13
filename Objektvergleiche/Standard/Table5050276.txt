@@ -1,0 +1,228 @@
+OBJECT Table 5050276 CRK Account Relation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.09.21;
+    Time=12:00:00;
+    Version List=CRK13.13.03.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=RK-Matrix Kontozuordnung;
+               ENU=TE-Account Relation];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Globaler Dimensionscode 1;
+                                                              ENU=Shortcut Dimension 1 Code];
+                                                   CaptionClass='1,2,1' }
+    { 2   ;   ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Globaler Dimensionscode 2;
+                                                              ENU=Shortcut Dimension 2 Code];
+                                                   CaptionClass='1,2,2' }
+    { 3   ;   ;Voucher Type        ;Code20        ;TableRelation="CRK Voucher Type";
+                                                   CaptionML=[DEU=Belegart;
+                                                              ENU=Voucher Type] }
+    { 4   ;   ;Expenses Group      ;Code20        ;TableRelation="CRK Expenses Group";
+                                                   CaptionML=[DEU=Spesengruppe;
+                                                              ENU=Expenses Group] }
+    { 5   ;   ;Job/ Customer       ;Code20        ;TableRelation=IF (Job-Integration=CONST(Job)) Job
+                                                                 ELSE IF (Job-Integration=CONST(Customer)) Customer;
+                                                   CaptionML=[DEU=Projekt/ Debitor;
+                                                              ENU=Job/ Customer] }
+    { 6   ;   ;Travel Type         ;Code20        ;TableRelation="CRK Travel Type";
+                                                   CaptionML=[DEU=Reiseart;
+                                                              ENU=Travel Type] }
+    { 7   ;   ;Dimension-Code 1 Value;Option      ;CaptionML=[DEU=Dimension-Code 1 Wert;
+                                                              ENU=Dimension-Code 1 Value];
+                                                   OptionCaptionML=[DEU=Undefiniert,GefÅllt,Leer;
+                                                                    ENU=Undefined,Filled,Empty];
+                                                   OptionString=Undefiniert,GefÅllt,Leer }
+    { 8   ;   ;Dimension-Code 2 Value;Option      ;CaptionML=[DEU=Dimension Code 2 Value;
+                                                              ENU=Dimension-Code 2 Value];
+                                                   OptionCaptionML=[DEU=Undefiniert,GefÅllt,Leer;
+                                                                    ENU=Undefined,Filled,Empty];
+                                                   OptionString=Undefiniert,GefÅllt,Leer }
+    { 9   ;   ;Job-Value           ;Option        ;CaptionML=[DEU=Projektwert;
+                                                              ENU=Job-Value];
+                                                   OptionCaptionML=[DEU=Undefiniert,GefÅllt,Leer;
+                                                                    ENU=Undefined,Filled,Empty];
+                                                   OptionString=Undefiniert,GefÅllt,Leer }
+    { 10  ;   ;Country Code        ;Code20        ;TableRelation="CRK Country";
+                                                   CaptionML=[DEU=LÑndercode;
+                                                              ENU=Country Code] }
+    { 11  ;   ;Valid Until         ;Date          ;CaptionML=[DEU=GÅltig ab;
+                                                              ENU=Valid Until] }
+    { 12  ;   ;Substraction Mode   ;Option        ;CaptionML=[DEU=Abzugsmethode;
+                                                              ENU=Substraction Mode];
+                                                   OptionCaptionML=[DEU=" ,Sachbezug,Pauschal,Komplett";
+                                                                    ENU=" ,PIK,Percentage,Complete"];
+                                                   OptionString=[ ,PIK,Percentage,Complete] }
+    { 14  ;   ;With Meals          ;Option        ;CaptionML=[DEU=Mit Mahlzeitenabzug;
+                                                              ENU=With Meals];
+                                                   OptionCaptionML=[DEU=" ,Mit Mahlzeiten,Ohne Mahlzeiten";
+                                                                    ENU=" ,With Meals,Without Meals"];
+                                                   OptionString=[ ,Mit Mahlzeiten,Ohne Mahlzeiten] }
+    { 15  ;   ;Company             ;Text30        ;TableRelation=Company;
+                                                   CaptionML=[DEU=Mandant;
+                                                              ENU=Company] }
+    { 20  ;   ;G/L Account No.     ;Code20        ;TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                IF CurrFieldNo <> FIELDNO("G/L Account No.") THEN
+                                                                  EXIT;
+
+                                                                IF ("G/L Account No." <> '') AND ("G/L Account No." <> xRec."G/L Account No.") THEN BEGIN
+                                                                  IF Sachkonto.GET("G/L Account No.") THEN BEGIN
+                                                                      IF ("Post Type" <> Sachkonto."Gen. Posting Type") OR
+                                                                         ("Gen. Business Posting Group" <> Sachkonto."Gen. Bus. Posting Group") OR
+                                                                         ("VAT Business Posting Group" <> Sachkonto."VAT Bus. Posting Group") OR
+                                                                         ("Gen. Product Posting Group" <> Sachkonto."Gen. Prod. Posting Group") OR
+                                                                         ("VAT- Product Post Group" <> Sachkonto."VAT Prod. Posting Group") THEN
+                                                                        IF CONFIRM(Text006 + Text007 + Text008 + Text009 + Text010 + Text011,FALSE,
+                                                                                    "Post Type", Sachkonto."Gen. Posting Type",
+                                                                                    "Gen. Business Posting Group", Sachkonto."Gen. Bus. Posting Group",
+                                                                                    "VAT Business Posting Group", Sachkonto."VAT Bus. Posting Group",
+                                                                                    "Gen. Product Posting Group", Sachkonto."Gen. Prod. Posting Group",
+                                                                                   "VAT- Product Post Group", Sachkonto."VAT Prod. Posting Group") THEN BEGIN
+                                                                          "Post Type" := Sachkonto."Gen. Posting Type";
+                                                                          "Gen. Business Posting Group" := Sachkonto."Gen. Bus. Posting Group";
+                                                                          "VAT Business Posting Group" := Sachkonto."VAT Bus. Posting Group";
+                                                                          "Gen. Product Posting Group" := Sachkonto."Gen. Prod. Posting Group";
+                                                                          "VAT- Product Post Group" := Sachkonto."VAT Prod. Posting Group";
+                                                                        END;
+                                                                    END;
+                                                                 END;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              GLAccount@1113400000 : Record 15;
+                                                            BEGIN
+                                                              //CRK7.12.144.08
+
+                                                              IF Company <> '' THEN
+                                                                GLAccount.CHANGECOMPANY(Company);
+                                                              IF PAGE.RUNMODAL(0,GLAccount) = ACTION::LookupOK THEN
+                                                                 "G/L Account No." := GLAccount."No.";
+
+                                                              //CRK7.12.144.08
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Sachkontonummer;
+                                                              ENU=G/L Account No.] }
+    { 24  ;   ;Post Type           ;Option        ;OnValidate=BEGIN
+                                                                IF "Post Type" = 0 THEN BEGIN
+                                                                  "Gen. Business Posting Group" := '';
+                                                                  VALIDATE("Gen. Business Posting Group");
+                                                                  "VAT Business Posting Group" := '';
+                                                                  "Gen. Product Posting Group" := '';
+                                                                   "VAT- Product Post Group" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Buchungsart;
+                                                              ENU=Post Type];
+                                                   OptionCaptionML=[DEU=" ,Einkauf";
+                                                                    ENU=" ,Purchase"];
+                                                   OptionString=[ ,Purchase] }
+    { 25  ;   ;Gen. Business Posting Group;Code20 ;TableRelation="Gen. Business Posting Group";
+                                                   OnValidate=BEGIN
+                                                                IF xRec."Gen. Business Posting Group" <> "Gen. Business Posting Group" THEN
+                                                                  IF GeschBuchungsgruppe.ValidateVatBusPostingGroup(GeschBuchungsgruppe,"Gen. Business Posting Group") THEN
+                                                                    VALIDATE("VAT Business Posting Group",GeschBuchungsgruppe."Def. VAT Bus. Posting Group");
+                                                              END;
+
+                                                   CaptionML=[DEU=GeschÑftsbuchungsgruppe;
+                                                              ENU=Gen. Business Posting Group] }
+    { 26  ;   ;VAT Business Posting Group;Code20  ;TableRelation="VAT Business Posting Group";
+                                                   OnValidate=BEGIN
+                                                                VALIDATE("VAT- Product Post Group");
+                                                              END;
+
+                                                   CaptionML=[DEU=MWST. -GeschÑftsbuchungsgruppe;
+                                                              ENU=VAT Business Posting Group] }
+    { 27  ;   ;Gen. Product Posting Group;Code20  ;TableRelation="Gen. Product Posting Group";
+                                                   OnValidate=BEGIN
+                                                                IF xRec."Gen. Product Posting Group" <> "Gen. Product Posting Group" THEN
+                                                                  IF Prodbuchungsgruppe.ValidateVatProdPostingGroup(Prodbuchungsgruppe,"Gen. Product Posting Group") THEN
+                                                                    VALIDATE("VAT- Product Post Group",Prodbuchungsgruppe."Def. VAT Prod. Posting Group");
+                                                              END;
+
+                                                   CaptionML=[DEU=Produktbuchungsgruppe;
+                                                              ENU=Gen. Product Posting Group] }
+    { 28  ;   ;VAT- Product Post Group;Code20     ;TableRelation="VAT Product Posting Group";
+                                                   CaptionML=[DEU=MWSt Produktbuchungsgruppe;
+                                                              ENU=VAT- Product Post Group] }
+    { 29  ;   ;Job-Integration     ;Option        ;FieldClass=FlowField;
+                                                   CalcFormula=Min("CRK Setup"."Job Integration");
+                                                   CaptionML=[DEU=Projektintegration;
+                                                              ENU=Job-Integration];
+                                                   OptionCaptionML=[DEU=Projekt,Debitor;
+                                                                    ENU=Job,Customer];
+                                                   OptionString=Job,Customer }
+    { 30  ;   ;Pay Type            ;Code20        ;OnLookup=VAR
+                                                              PayLessor@1140000 : Codeunit 5050251;
+                                                              PayNapa@1140001 : Codeunit 5050255;
+                                                            BEGIN
+                                                              CALCFIELDS("Payroll Version");
+                                                              IF "Payroll Version" = "Payroll Version"::Lessor THEN
+                                                                PayLessor.LookupPayType("Pay Type");
+                                                              IF "Payroll Version" = "Payroll Version"::Napa THEN
+                                                                PayNapa.LookupPayType("Pay Type");
+                                                            END;
+
+                                                   CaptionML=[DEU=Lohnart;
+                                                              ENU=Pay Type] }
+    { 31  ;   ;Payroll Version     ;Option        ;FieldClass=FlowField;
+                                                   CalcFormula=Min("CRK Setup"."Payroll Version");
+                                                   CaptionML=[DEU=Lohnart Version;
+                                                              ENU=Payroll Version];
+                                                   OptionCaptionML=[DEU=Lessor,Napa,Sonstige,Keine;
+                                                                    ENU=Lessor,Napa,Others,None];
+                                                   OptionString=Lessor,Napa,Others,None }
+    { 32  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 33  ;   ;Pay Type Reverse    ;Code20        ;OnLookup=VAR
+                                                              PayLessor@1140000 : Codeunit 5050251;
+                                                              PayNapa@1140001 : Codeunit 5050255;
+                                                            BEGIN
+                                                              CALCFIELDS("Payroll Version");
+                                                              IF "Payroll Version" = "Payroll Version"::Lessor THEN
+                                                                PayLessor.LookupPayType("Pay Type Reverse");
+                                                              IF "Payroll Version" = "Payroll Version"::Napa THEN
+                                                                PayNapa.LookupPayType("Pay Type Reverse");
+                                                            END;
+
+                                                   CaptionML=[DEU=Lohnart Storno;
+                                                              ENU=Pay Type Reverse] }
+  }
+  KEYS
+  {
+    {    ;Voucher Type,Dimension-Code 1 Value,Dimension-Code 2 Value,Job-Value,Shortcut Dimension 1 Code,Shortcut Dimension 2 Code,Travel Type,Expenses Group,Job/ Customer,Country Code,Valid Until,Substraction Mode,With Meals,Company;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Sachkonto@1000 : Record 15;
+      GeschBuchungsgruppe@1001 : Record 250;
+      Prodbuchungsgruppe@1002 : Record 251;
+      PayLessor@1113400001 : Codeunit 5050251;
+      PayNapa@1113400000 : Codeunit 5050255;
+      Text006@1113400007 : TextConst 'DEU=Sollen Zeilenfelder gegen Vorgaben vom Fibukonto ausgetauscht werden?\;ENU=Should Line-Fields changed against accounts?';
+      Text007@1113400006 : TextConst 'DEU=Buchungsart "%1" -> "%2"\;ENU=Post Type "%1" -> "%2"\';
+      Text008@1113400005 : TextConst 'DEU=GeschÑftsbuchungsgruppe "%3" -> "%4"\;ENU=Business Post Group "%3" -> "%4"\';
+      Text009@1113400004 : TextConst 'DEU=MwSt. GeschÑftsbuchungsgruppe "%5" -> "%6"\;ENU=VAT Business Post Group "%5" -> "%6"\';
+      Text010@1113400003 : TextConst 'DEU=Produktbuchungsgruppe "%7" -> "%8"\;ENU=Productposttype  "%7" -> "%8"\';
+      Text011@1113400002 : TextConst 'DEU=MwSt. Prouktbuchungsgruppe "%9" -> "%10";ENU=VAT Businessgroup "%9" -> "%10"';
+
+    BEGIN
+    END.
+  }
+}
+

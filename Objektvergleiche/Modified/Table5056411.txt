@@ -1,0 +1,78 @@
+OBJECT Table 5056411 SetupCockpitLine/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.05.19;
+    Time=13:07:33;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnRename=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Einrichtung Cockpit Zeile;
+               ENU=Setup Cockpit Line];
+    Description=GrSetupCockLine;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Setup No.           ;Code20        ;TableRelation=TempVisionSetup/TM.No.;
+                                                   CaptionML=[DEU=Einrichtungsnr.;
+                                                              ENU=Setup No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   NotBlank=Yes }
+    { 9000;   ;CockpitControlNo    ;Code20        ;TableRelation=CockpitControl/TM.No.;
+                                                   CaptionML=[DEU=Cockpit Steuerung Nr.;
+                                                              ENU=CockpitControlNo] }
+    { 9002;   ;CockpitControlDescr ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CockpitControl/TM.Description WHERE (No.=FIELD(CockpitControlNo)));
+                                                   CaptionML=[DEU=Cockpit Steuerung Beschreibung;
+                                                              ENU=CockpitControlDescr];
+                                                   Editable=No }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte Žnderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte Žnderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte Žnderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Setup No.,Line No.                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GrUserLineTM@1000000000 : Record 5056261;
+
+    BEGIN
+    END.
+  }
+}
+

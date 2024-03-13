@@ -1,0 +1,121 @@
+OBJECT Page 5025980 Job FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.07.21;
+    Time=12:00:00;
+    Version List=PSA14.00.40;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projekt Soll-Ist Vergleich;
+               ENU=Job Budget-Actual Comparision];
+    SourceTable=Table167;
+    PageType=CardPart;
+    OnAfterGetRecord=BEGIN
+                       CALCFIELDS("Active Job Budget Name","Active Version No.");
+                       IF "Active Job Budget Name" <> '' THEN BEGIN
+                         SETRANGE("PSP Job-Budgetfilter","Active Job Budget Name");
+                         SETRANGE("PSP Job-Version Filter","Active Version No.");
+                       END ELSE BEGIN
+                         SETRANGE("PSP Job-Budgetfilter");
+                         SETRANGE("PSP Job-Version Filter");
+                       END;
+
+                       CALCFIELDS("Budgeted Cost PSP","Usage Cost (LCY)","Time Liability (LCY)","Purchase Liability (LCY)");
+                       StockLiability := CalcStockLiability;
+                       UpdateSums;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1119300028;1;Field  ;
+                CaptionML=[DEU=Budget (MW);
+                           ENU=Budget (LCY)];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Budgeted Cost PSP";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 1119300031;1;Field  ;
+                CaptionML=[DEU=Verbrauch (MW);
+                           ENU=Actual Cost (LCY)];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Usage Cost (LCY)";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025851;1;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Time Liability (LCY)";
+                ImplicitType=Decimal }
+
+    { 5025852;1;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Purchase Liability (LCY)";
+                ImplicitType=Decimal }
+
+    { 5025853;1;Field     ;
+                CaptionML=[DEU=Lagerobligo (MW);
+                           ENU=Stock Liability (LCY)];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=StockLiability;
+                ImplicitType=Decimal }
+
+    { 5025850;1;Field     ;
+                CaptionML=[DEU=Restbudget (MW);
+                           ENU=Budget left (LCY)];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=RestAmount;
+                Style=Attention;
+                StyleExpr=NegRestBudget;
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+    VAR
+      RestAmount@5025850 : Decimal;
+      StockLiability@5025852 : Decimal;
+      NegRestBudget@5025851 : Boolean INDATASET;
+
+    LOCAL PROCEDURE UpdateSums@5025852();
+    BEGIN
+      RestAmount := "Budgeted Cost PSP" - "Usage Cost (LCY)" - "Time Liability (LCY)" - "Purchase Liability (LCY)" - StockLiability;
+      NegRestBudget := RestAmount <= 0;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : Project PSA
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2010-07-06  mr   3295         Created
+      01  2014-01-30  mr                Lookup in "Budgeted Cost PSP"
+      002 2014-03-05  stw  94           Function UpdateSums to Local=Yes
+      003 2017-09-11  dm   1694         OMA Tool suggestions applied
+
+      {
+      budgetEntriesLoc.SETCURRENTKEY("Job No.","No.",Type,Active,"PSP Status");
+      budgetEntriesLoc.SETRANGE("Job No.","No.");
+      budgetEntriesLoc.SETRANGE(Active,TRUE);
+      budgetEntriesPageLoc.SETTABLEVIEW(budgetEntriesLoc);
+      budgetEntriesPageLoc.RUN;
+      }
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,80 @@
+OBJECT Report 50800 Create Job Accrual Suggestion
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erzeuge ProjektrÅckstellungsvorschlag;
+               ENU=Create Job Accrual Suggestion];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Job                 ;
+               DataItemTable=Table167;
+               OnPreDataItem=BEGIN
+                               NumberOfProcessedJobs := 0;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF OutlineAgreementAccrualMgt.InsertAccrualForJob("No.") THEN BEGIN
+                                    NumberOfProcessedJobs := NumberOfProcessedJobs + 1;
+                                  END;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                IF NumberOfProcessedJobs <> 0 THEN BEGIN
+                                  MESSAGE(C_KVS_SuccessMsg,NumberOfProcessedJobs);
+                                  COMMIT;
+                                  IF CONFIRM(C_KVS_OpenJnlQst) THEN BEGIN
+                                    OutlineAgreementAccrualMgt.OpenJobJnl;
+                                  END;
+                                END ELSE BEGIN
+                                  MESSAGE(C_KVS_AlreadyFinishedMsg);
+                                END;
+                              END;
+
+               ReqFilterFields=No.,Status,Outline Agreement No.,Sell-to Customer No.,Bill-to Customer No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      OutlineAgreementAccrualMgt@50000 : Codeunit 50801;
+      NumberOfProcessedJobs@50001 : Integer;
+      C_KVS_SuccessMsg@50002 : TextConst 'DEU=%1 Zeile(n) wurde(n) erzeugt.;ENU=%1 Line(s) had been created.';
+      C_KVS_AlreadyFinishedMsg@50003 : TextConst 'DEU=Es wurden keine RÅckstellungen mehr gefunden. Alle Arbeit ist schon erledigt.;ENU=No Accruals had been found. All work is already done.';
+      C_KVS_OpenJnlQst@50004 : TextConst 'DEU=Wollen Sie das Buchblatt îffnen?;ENU=Do you want to open the journal?';
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-18  stw     39           created
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

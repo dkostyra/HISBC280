@@ -1,0 +1,309 @@
+OBJECT Table 5056438 EmployeeToDo/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.11.15;
+    Time=02:00:39;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               LbSyncPersNr@1113500000 : Boolean;
+               LcSyncMandantAlt@1113500001 : Code[20];
+               LcSyncMandantNeu@1113500002 : Code[20];
+             BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageEmployeeToDo = GrUserLineTM.PageEmployeeToDo::read) OR
+                      (GrUserLineTM.PageEmployeeToDo = GrUserLineTM.PageEmployeeToDo::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               NewLineNumber;
+               Rec."Line No." := GiLineNo;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=VAR
+               LbSyncPersNr@1113500002 : Boolean;
+               LcSyncMandantNeu@1113500000 : Code[20];
+             BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageEmployeeToDo = GrUserLineTM.PageEmployeeToDo::read) OR
+                      (GrUserLineTM.PageEmployeeToDo = GrUserLineTM.PageEmployeeToDo::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnDelete=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageEmployeeToDo = GrUserLineTM.PageEmployeeToDo::read) OR
+                      (GrUserLineTM.PageEmployeeToDo = GrUserLineTM.PageEmployeeToDo::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+             END;
+
+    OnRename=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageEmployeeToDo = GrUserLineTM.PageEmployeeToDo::read) OR
+                      (GrUserLineTM.PageEmployeeToDo = GrUserLineTM.PageEmployeeToDo::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Personal To-Do;
+               ENU=Employee To-Do];
+    Description=GrEmplToDo;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Employee No.        ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Personalnr.;
+                                                              ENU=Employee No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Name                ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Employee No.)));
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   Editable=No }
+    { 5000;   ;ProcessingType      ;Option        ;CaptionML=[DEU=Verarbeitung Art;
+                                                              ENU=ProcessingType];
+                                                   OptionCaptionML=[DEU=" ,Eigenschaft,Rollencenter";
+                                                                    ENU=" ,Property,Role Center"];
+                                                   OptionString=[ ,Property,Role Center] }
+    { 5100;   ;PropertyFromDate    ;Date          ;CaptionML=[DEU=Eigenschaft Von Datum;
+                                                              ENU=PropertyFromDate] }
+    { 5110;   ;PropertyToDate      ;Date          ;CaptionML=[DEU=Eigenschaft Bis Datum;
+                                                              ENU=PropertyToDate] }
+    { 5500;   ;PropertyType        ;Option        ;CaptionML=[DEU=Eigenschaft Art;
+                                                              ENU=PropertyType];
+                                                   OptionCaptionML=[DEU=" ,Stelle,Position,Funktion,Titel,Beruf,Konfession,Besondere Kenntnis/Projekt,Ausstattung/Sachbezug,Individuelle Perspektive,Ausbildung,Qualifikation,Zertifikat,TÑtigkeit,Institut,Vertrag,Status Historie,Anhang,Vorlage,Bewertungsgrad,Aufgabe,Ort,Sprache,Berufserfahrung,Arbeitsplan,Favoriten,Mitgliedschaft,Auszeichnung,Allgemeine Info Art,Budget/VergÅtung,Grund,GesprÑch,Allgemeine Info";
+                                                                    ENU=" ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info"];
+                                                   OptionString=[ ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info] }
+    { 5510;   ;PropertyNo          ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=FIELD(PropertyType));
+                                                   CaptionML=[DEU=Eigenschaft Nr.;
+                                                              ENU=PropertyNo] }
+    { 5520;   ;PropertyLineNo      ;Integer       ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(PropertyNo));
+                                                   CaptionML=[DEU=Eigenschaft Zeile Nr.;
+                                                              ENU=PropertyLineNo];
+                                                   BlankZero=Yes }
+    { 5530;   ;PropertyDescription ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(PropertyNo),
+                                                                                                             Line No.=FIELD(PropertyLineNo)));
+                                                   CaptionML=[DEU=Eigenschaft Beschreibung;
+                                                              ENU=PropertyDescription];
+                                                   Editable=No }
+    { 5540;   ;PropertyDescription2;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription2 WHERE (No.=FIELD(PropertyNo),
+                                                                                                              Line No.=FIELD(PropertyLineNo)));
+                                                   CaptionML=[DEU=Eigenschaft Beschreibung 2;
+                                                              ENU=PropertyDescription2];
+                                                   Editable=No }
+    { 5600;   ;CockpitToDoNo       ;Code20        ;TableRelation=CockpitToDo/TM.No.;
+                                                   CaptionML=[DEU=Cockpit To-Do Nr.;
+                                                              ENU=CockpitToDoNo] }
+    { 5610;   ;CockpitToDoDescr    ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CockpitToDo/TM.Description WHERE (No.=FIELD(CockpitToDoNo)));
+                                                   CaptionML=[DEU=Cockpit To-Do Beschreibung;
+                                                              ENU=CockpitToDoDescr];
+                                                   Editable=No }
+    { 5700;   ;Comment             ;Text250       ;CaptionML=[DEU=Kommentar;
+                                                              ENU=Comment] }
+    { 5800;   ;ToBeFinishedEmplGroupNo;Code20     ;TableRelation=EmployeeGroup/TM.EmployeeGroupNo;
+                                                   CaptionML=[DEU=Zu erledigen von Personal Gruppe Nr.;
+                                                              ENU=ToBeFinishedEmplGroupNo] }
+    { 5801;   ;ToBeFinishedEmplGroupDescr;Text50  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(EmployeeGroup/TM.Description WHERE (EmployeeGroupNo=FIELD(ToBeFinishedEmplGroupNo)));
+                                                   CaptionML=[DEU=Zu erledigen von Personal Gruppe Beschreibung;
+                                                              ENU=ToBeFinishedEmplGroupDescr];
+                                                   Editable=No }
+    { 5810;   ;ToBeFinishedEmplNo  ;Code20        ;TableRelation=Employee/T.No.;
+                                                   CaptionML=[DEU=Zu erledigen von Personal Nr.;
+                                                              ENU=ToBeFinishedEmplNo] }
+    { 5811;   ;ToBeFinishedEmplName;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(ToBeFinishedEmplNo)));
+                                                   CaptionML=[DEU=Zu erledigen von Personal Name;
+                                                              ENU=ToBeFinishedEmplName];
+                                                   Editable=No }
+    { 5850;   ;ToBeFinishedDate    ;Date          ;CaptionML=[DEU=Zu erledigen bis Datum;
+                                                              ENU=ToBeFinishedDate] }
+    { 5860;   ;ToBeFinishedTime    ;Time          ;CaptionML=[DEU=Zu erledigen bis Uhrzeit;
+                                                              ENU=ToBeFinishedTime] }
+    { 5900;   ;FinishedEmplGroupNo ;Code20        ;TableRelation=EmployeeGroup/TM.EmployeeGroupNo;
+                                                   OnValidate=BEGIN
+                                                                IF Rec.FinishedEmplGroupNo <> '' THEN BEGIN
+                                                                  Rec.Finished := TRUE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Erledigt von Personal Gruppe Nr.;
+                                                              ENU=FinishedEmplGroupNo] }
+    { 5901;   ;FinishedEmplGroupDescr;Text50      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(EmployeeGroup/TM.Description WHERE (EmployeeGroupNo=FIELD(FinishedEmplGroupNo)));
+                                                   CaptionML=[DEU=Erledigt von Personal Gruppe Beschreibung;
+                                                              ENU=FinishedEmplGroupDescr];
+                                                   Editable=No }
+    { 5910;   ;FinishedEmplNo      ;Code20        ;TableRelation=Employee/T.No.;
+                                                   OnValidate=BEGIN
+                                                                IF Rec.FinishedEmplNo <> '' THEN BEGIN
+                                                                  Rec.Finished := TRUE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Erledigt von Personal Nr.;
+                                                              ENU=FinishedEmplNo] }
+    { 5911;   ;FinishedEmplName    ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(FinishedEmplNo)));
+                                                   CaptionML=[DEU=Erledigt von Personal Name;
+                                                              ENU=FinishedEmplName];
+                                                   Editable=No }
+    { 5950;   ;Finished            ;Boolean       ;CaptionML=[DEU=Erledigt;
+                                                              ENU=Finished] }
+    { 5960;   ;FinishedDate        ;Date          ;OnValidate=BEGIN
+                                                                IF Rec.FinishedDate <> 0D THEN BEGIN
+                                                                  Rec.Finished := TRUE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Erledigt Datum;
+                                                              ENU=FinishedDate] }
+    { 5970;   ;FinishedTime        ;Time          ;CaptionML=[DEU=Erledigt Uhrzeit;
+                                                              ENU=FinishedTime] }
+    { 7000;   ;RCCockpitToDoLineNo ;Integer       ;CaptionML=[DEU=RC Cockpit To-Do Zeile Nr.;
+                                                              ENU=RCCockpitToDoLineNo];
+                                                   NotBlank=Yes }
+    { 7010;   ;RCCockpitToDoLineDescription;Text250;
+                                                   CaptionML=[DEU=RC Cockpit To-Do Zeile Beschreibung;
+                                                              ENU=RCCockpitToDoLineDescription] }
+    { 7020;   ;RCCockpitToDoLineDescription2;Text30;
+                                                   CaptionML=[DEU=RC Cockpit To-Do Zeile Beschreibung 2;
+                                                              ENU=RCCockpitToDoLineDescription2] }
+    { 7050;   ;RCEmployeeDateType  ;Option        ;CaptionML=[DEU=RC Personal Datum Typ;
+                                                              ENU=RCEmployeeDateType];
+                                                   OptionCaptionML=[DEU=" ,Geburtsdatum,Eintrittsdatum,Austrittsdatum,Befristeter Vertrag bis,Medizinische Untersuchung,Beginn Probezeit,Ende Probezeit,Beginn Arbeitserlaubnis,Ende Arbeitserlaubnis,Ruhestandsbeginn voraussichtlich,Betriebszugehîrigkeitsdatum,Beginn Aufenthaltserlaubnis,Ende Aufenthaltserlaubnis,Aufenthaltserlaubnis ausgestellt am,Arbeitserlaubnis ausgestellt am,JubilÑum,Bewerbung Wiedervorlage,Bewerbung RÅckmeldung erwartet bis Datum,Bewerbung ToDo's";
+                                                                    ENU=" ,Date of Birth,Employment Date,Leaving Date,Fixed-term Contract until,Medical Checkup,Begin Time of Probation,End Time of Probation,Begin Work Permit,End Work Permit,Begin Retirement Expected,Seniority Date,Begin Residence Permit,End Residence Permit,Residence Permit Exposed,Work Permit Exposed,Jubilee,Application Reminder,Application Feedback Expected To Date,Application ToDo's"];
+                                                   OptionString=[ ,Date of Birth,Employment Date,Leaving Date,Fixed-term Contract until,Medical Checkup,Begin Time of Probation,End Time of Probation,Begin Work Permit,End Work Permit,Begin Retirement Expected,Seniority Date,Begin Residence Permit,End Residence Permit,Residence Permit Exposed,Work Permit Exposed,Jubilee,Application Reminder,Application Feedback Expected To Date,Application ToDo's] }
+    { 7060;   ;RCEmployeeDatePriority;Option      ;CaptionML=[DEU=RC Personal Datum PrioritÑt;
+                                                              ENU=RCEmployeeDatePriority];
+                                                   OptionCaptionML=[DEU=" ,sehr hoch,hoch,mittel,niedrig,sehr niedrig";
+                                                                    ENU=" ,very high,high,medium,low,very low"];
+                                                   OptionString=[ ,very high,high,medium,low,very low] }
+    { 7070;   ;RCEmployeeDateCheck ;Date          ;CaptionML=[DEU=RC Personal Datum Check;
+                                                              ENU=RCEmployeeDateCheck] }
+    { 7080;   ;RCEmployeeDateYears ;Integer       ;CaptionML=[DEU=RC Personal Datum Jahre;
+                                                              ENU=RCEmployeeDateYears];
+                                                   BlankZero=Yes }
+    { 7090;   ;RCEmployeeDateComment;Text250      ;CaptionML=[DEU=RC Personal Datum Kommentar;
+                                                              ENU=RCEmployeeDateComment] }
+    { 7100;   ;RCPropertyType      ;Option        ;CaptionML=[DEU=RC Eigenschaft Art;
+                                                              ENU=RCPropertyType];
+                                                   OptionCaptionML=[DEU=" ,Stelle,Position,Funktion,Titel,Beruf,Konfession,Besondere Kenntnis/Projekt,Ausstattung/Sachbezug,Individuelle Perspektive,Ausbildung,Qualifikation,Zertifikat,TÑtigkeit,Institut,Vertrag,Status Historie,Anhang,Vorlage,Bewertungsgrad,Aufgabe,Ort,Sprache,Berufserfahrung,Arbeitsplan,Favoriten,Mitgliedschaft,Auszeichnung,Allgemeine Info Art,Budget/VergÅtung,Grund,GesprÑch,Allgemeine Info,Dimension,Personal Beziehungsmatrix,Kompetenz/Ziel/Potenzial/Eigenschaft";
+                                                                    ENU=" ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence/Goal/Potential/Property"];
+                                                   OptionString=[ ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence/Goal/Potential/Property] }
+    { 7110;   ;RCPropertySubType   ;Option        ;CaptionML=[DEU=RC Eigenschaft Sub-Art;
+                                                              ENU=RCPropertySubType];
+                                                   OptionCaptionML=[DEU=" ,Von Datum,Bis Datum,Dim. Leiter Von Datum,Dim. Leiter Bis Datum,Dim. stellvertr. Leiter Von Datum,Dim. stellvertr.  Leiter Bis Datum,Schwerbeh. Ausweis gÅltig von,Schwerbeh. Ausweis gÅltig bis,Ausstattung Anschaffung,Ausstattung Garantie Ablauf,Ausstattung Herausgabe,Ausstattung Genehmigung,Ausstattung RÅcknahme,Stat./Hist. Eintrittsdatum,Stat./Hist. Austrittsdatum,Stat./Hist. Betriebszug.,Stat./Hist. Ende Probe,Auszeichnung verliehen,Stellen-Vorschlag,Stellen-Fîrderung,BefÅrwortung Vorgesetzter,BefÅrwortung Stelleninhaber,GesprÑch geplant,GesprÑch stattgefunden,GesprÑch nÑchster Termin,Arbeitsplan Periode bestanden";
+                                                                    ENU=" ,From Date,To Date,Dimension Head From Date,Dimension Head To Date,Dimension Head Stand In From Date,Dimension Head Stand In To Date,Gen Info Disabled Cert Valid From,Gen Info Disabled Cert Valid To,Equip Pay Purchase Date,Equip Pay Warranty Expiry Date,Equip Pay Date Of Handing Out,Equip Pay Date Of Approve,Equip Pay Date Of Take Back,Status Hist Employment Date,Status Hist Leaving Date,Status Hist Seniority Date,Status Hist End Time Of Probation,Award Date,Job Proposed Date,Job Promoted Date,Job Accepted SV Date,Job Accepted JH Date,Interview Date Scheduled,Interview Date Happened,Interview Next Appointment,Working Prog Period Passed Date"];
+                                                   OptionString=[ ,From Date,To Date,Dimension Head From Date,Dimension Head To Date,Dimension Head Stand In From Date,Dimension Head Stand In To Date,Gen Info Disabled Cert Valid From,Gen Info Disabled Cert Valid To,Equip Pay Purchase Date,Equip Pay Warranty Expiry Date,Equip Pay Date Of Handing Out,Equip Pay Date Of Approve,Equip Pay Date Of Take Back,Status Hist Employment Date,Status Hist Leaving Date,Status Hist Seniority Date,Status Hist End Time Of Probation,Award Date,Job Proposed Date,Job Promoted Date,Job Accepted SV Date,Job Accepted JH Date,Interview Date Scheduled,Interview Date Happened,Interview Next Appointment,Working Prog Period Passed Date] }
+    { 7120;   ;RCPropertyPriority  ;Option        ;CaptionML=[DEU=RC Eigenschaft PrioritÑt;
+                                                              ENU=RCPropertyPriority];
+                                                   OptionCaptionML=[DEU=" ,sehr hoch,hoch,mittel,niedrig,sehr niedrig";
+                                                                    ENU=" ,very high,high,medium,low,very low"];
+                                                   OptionString=[ ,very high,high,medium,low,very low] }
+    { 7130;   ;RCPropertyNo        ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=FIELD(RCPropertyType));
+                                                   CaptionML=[DEU=RC Eigenschaft Nr.;
+                                                              ENU=RCPropertyNo] }
+    { 7131;   ;RCPropertyLineNo    ;Integer       ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(RCPropertyNo));
+                                                   CaptionML=[DEU=RC Eigenschaft Zeile Nr.;
+                                                              ENU=RCPropertyLineNo];
+                                                   BlankZero=Yes }
+    { 7133;   ;RCPropertyDescr     ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(RCPropertyNo),
+                                                                                                             Line No.=FIELD(RCPropertyLineNo)));
+                                                   CaptionML=[DEU=RC Eigenschaft Beschreibung;
+                                                              ENU=RCPropertyDescr];
+                                                   Editable=No }
+    { 7140;   ;RCPropertyDateCheck ;Date          ;CaptionML=[DEU=RC Eigenschaft Datum Check;
+                                                              ENU=RCPropertyDateCheck] }
+    { 7150;   ;RCPropertyComment   ;Text250       ;CaptionML=[DEU=RC Eigenschaft Kommentar;
+                                                              ENU=RCPropertyComment] }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte énderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Employee No.,Line No.                   ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GuApplServices@1113500006 : Codeunit 5056255;
+      GrEmployee@1113500007 : Record 5056260;
+      GrSetupTM@1113500005 : Record 5056275;
+      GrUserLineTM@1000000000 : Record 5056261;
+      GrEmplToDo@1113500000 : Record 5056438;
+      GiLineNo@1113500001 : Integer;
+      TgError001@1113500002 : TextConst 'DEU=Der Datensatz wurde nicht vollstÑndig erfasst - Abbruch mit ESC;ENU=The record is not complete - Cancel with ESC';
+      TgError900@1113500004 : TextConst 'DEU=Es sollten keine DatensÑtze gelîscht werden, bei denen das Feld "Referenz Personal Tabelle" aktiviert ist - mîchten Sie dennoch fortfahren?;ENU=Records with an activated field "reference employee table" should not be deleted - do you want to continue?';
+      TgError999@1000000001 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE NewLineNumber@1();
+    BEGIN
+      GiLineNo := 1;
+      GrEmplToDo.RESET;
+      GrEmplToDo.SETRANGE(GrEmplToDo."Employee No.",Rec."Employee No.");
+      IF GrEmplToDo.FIND('+') THEN BEGIN
+        GiLineNo := GrEmplToDo."Line No." + 1;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

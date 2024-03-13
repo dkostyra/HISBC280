@@ -1,0 +1,2212 @@
+OBJECT Page 5056702 Approve Absences Appl. List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.11.17;
+    Time=13:57:59;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=FehlzeitenantrÑge genehmigen öbersicht;
+               ENU=Approve Absences Applications];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5056262;
+    PageType=List;
+    CardPageID=Approve Absences Appl./T;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Berichte,Ansicht;
+                                ENU=New,Process,Report,View];
+    OnOpenPage=BEGIN
+                 GrSetup.GET('1');
+                 GrSetup2.GET('1');
+
+                 IF GcDefEmplNo <> '' THEN BEGIN
+                   GrEmployee.RESET;
+                   GrEmployee.SETRANGE(GrEmployee."No.",GcDefEmplNo);
+                   IF GrEmployee.FIND('-') THEN BEGIN
+                     IF GrEmployee."Soft-Term. Appr. Vac. Inactive" THEN BEGIN
+                       ERROR(TgError002);
+                     END;
+                   END ELSE BEGIN
+                     ERROR(TgError004);
+                   END;
+                 END ELSE BEGIN
+                   IF UPPERCASE(USERID) <> '' THEN BEGIN
+                     GrEmployee.RESET;
+                     GrEmployee.SETRANGE(GrEmployee."Employee User ID",UPPERCASE(USERID));
+                     IF GrEmployee.FIND('-') THEN BEGIN
+                       GcDefEmplNo := GrEmployee."No.";
+                       IF GrEmployee."Soft-Term. Appr. Vac. Inactive" THEN BEGIN
+                         ERROR(TgError002);
+                       END;
+                     END ELSE BEGIN
+                       ERROR(TgError001);
+                     END;
+                   END;
+                 END;
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLine.RESET;
+                   GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                   IF GrUserLine.FIND('-') THEN BEGIN
+                     GoLicenseType := GrUserLine."CC/Soft-Term. License Type";
+                   END;
+                 END;
+
+                 RESET;
+                 FILTERGROUP(4);
+                 SETRANGE("Employee No.",GrEmployee."No.");
+                 SETRANGE("Empl. Field No.",'WORKFLOWLINE');
+                 SETRANGE("W/Status Processing",TRUE);
+                 SETRANGE("W/Status Appl. Management",1,4);
+                 FILTERGROUP(0);
+
+                 GbTimeAccVisible := FALSE;
+                 GrTimeAcc.RESET;
+                 GrTimeAcc.SETRANGE(GrTimeAcc."Time Account Workflow active",TRUE);
+                 IF GrTimeAcc.FIND('-') THEN BEGIN
+                   GbTimeAccVisible := TRUE;
+                 END;
+
+                 GbMatrixVisible := NOT GrSetup2."GE/AT-Workflow wo. Matrix";
+
+                 SETRANGE("W/Status Appl. Management",1);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       GtStatusApproval := '';
+                       IF ("W/Superior No. 1" = GrEmployee."No.") OR
+                          ("W/Superior No. 2" = GrEmployee."No.") OR
+                          ("W/Superior No. 3" = GrEmployee."No.") OR
+                          ("W/Superior No. 4" = GrEmployee."No.") OR
+                          ("W/Superior No. 5" = GrEmployee."No.") OR
+                          ("W/Superior No. 6" = GrEmployee."No.") THEN BEGIN
+                         GtStatusApproval := TgText021;
+                       END ELSE BEGIN
+                         GtStatusApproval := TgText020;
+                       END;
+
+                       GbProcessed := GetStatusProcessed;
+                     END;
+
+    OnModifyRecord=VAR
+                     LbFlag@1113500000 : Boolean;
+                   BEGIN
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           IF "From Date" = 010101D THEN BEGIN
+                             CurrPage.MyMatrix.PAGE.SetDateFilter(GrSetup."GE/Begin of Current Period");
+                           END ELSE BEGIN
+                             CurrPage.MyMatrix.PAGE.SetDateFilter("From Date");
+                           END;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1113500003;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1113500021;1 ;ActionGroup;
+                      Name=<Action1113500021>;
+                      CaptionML=[DEU=Ansicht;
+                                 ENU=View] }
+      { 1113500022;2 ;Action    ;
+                      CaptionML=[DEU=Details;
+                                 ENU=Details];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF NOT Rec.ISEMPTY THEN BEGIN
+                                   CLEAR(GfApplApprove);
+                                   GfApplApprove.Def(GrEmployee."No.",Rec);
+                                   GfApplApprove.RUNMODAL;
+                                 END;
+                               END;
+                                }
+      { 1113500005;2 ;Action    ;
+                      Name=<Action1113500005>;
+                      CaptionML=[DEU=Genehmigen;
+                                 ENU=Approve];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ApproveApplication(FALSE);
+                               END;
+                                }
+      { 1000000001;2 ;Action    ;
+                      CaptionML=[DEU=Genehmigen mit Kommentar;
+                                 ENU=Approve with remark];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ApproveApplication(TRUE);
+                               END;
+                                }
+      { 1113500008;2 ;Action    ;
+                      Name=<Action1113500007>;
+                      CaptionML=[DEU=Ablehnen;
+                                 ENU=Reject];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Reject;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 RejectApplication(FALSE);
+                               END;
+                                }
+      { 1000000002;2 ;Action    ;
+                      Name=<Action1113500008>;
+                      CaptionML=[DEU=Ablehnen mit Kommentar;
+                                 ENU=Reject with remark];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Reject;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LtRemark@1000000000 : Text[1024];
+                               BEGIN
+                                 RejectApplication(TRUE);
+                               END;
+                                }
+      { 1113500006;2 ;Action    ;
+                      CaptionML=[DEU=Offene AntrÑge;
+                                 ENU=Open Applications];
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 FILTERGROUP(4);
+                                 SETRANGE("W/Status Processing",TRUE);
+                                 FILTERGROUP(0);
+
+                                 SETRANGE("W/Status Appl. Management",1);
+                               END;
+                                }
+      { 1113500018;2 ;Action    ;
+                      CaptionML=[DEU=Genehmigte AntrÑge;
+                                 ENU=Approved Applications];
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 FILTERGROUP(4);
+                                 SETRANGE("W/Status Processing",FALSE);
+                                 FILTERGROUP(0);
+
+                                 SETRANGE("W/Status Appl. Management",3);
+                               END;
+                                }
+      { 1113500019;2 ;Action    ;
+                      Name=<Action1113500019>;
+                      CaptionML=[DEU=Abgelehnte AntrÑge;
+                                 ENU=Rejected Applications];
+                      Promoted=Yes;
+                      Image=Reject;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 FILTERGROUP(4);
+                                 SETRANGE("W/Status Processing",FALSE);
+                                 FILTERGROUP(0);
+
+                                 SETRANGE("W/Status Appl. Management",2);
+                               END;
+                                }
+      { 1113500020;2 ;Action    ;
+                      CaptionML=[DEU=Stornierte AntrÑge;
+                                 ENU=Canceled Applications];
+                      Promoted=Yes;
+                      Image=Reject;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 FILTERGROUP(4);
+                                 SETRANGE("W/Status Processing",FALSE);
+                                 FILTERGROUP(0);
+
+                                 SETRANGE("W/Status Appl. Management",4);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1113500000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1113500001;1;Group  ;
+                Name=Group;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 1113500017;2;Field  ;
+                CaptionML=[DEU=Status Antragsverwaltung;
+                           ENU=Status Appl. Management];
+                SourceExpr="W/Status Appl. Management";
+                ImplicitType=Option }
+
+    { 1000000003;2;Field  ;
+                CaptionML=[DEU=Status Genehmiger;
+                           ENU=Status Approval];
+                SourceExpr=GtStatusApproval;
+                ImplicitType=Text30 }
+
+    { 1000000007;2;Field  ;
+                CaptionML=[DEU=Bearbeitet;
+                           ENU=Status Approval];
+                SourceExpr=GbProcessed;
+                ImplicitType=Boolean }
+
+    { 1113500002;2;Field  ;
+                CaptionML=[DEU=Personalnr.;
+                           ENU=Employee No.];
+                SourceExpr="W/Employee No.";
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           //INACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //INACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1113500013;2;Field  ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr="W/Name";
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           //INACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //INACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1113500004;2;Field  ;
+                CaptionML=[DEU=Von Datum;
+                           ENU=From Date];
+                SourceExpr="W/From Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 1113500007;2;Field  ;
+                CaptionML=[DEU=Bis Datum;
+                           ENU=To Date];
+                SourceExpr="W/To Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 1113500009;2;Field  ;
+                CaptionML=[DEU=Zeitkontennr. 1. TageshÑlfte;
+                           ENU=Time Acc. No. - Miss. Day 1];
+                SourceExpr="W/Time Acc. No. - Miss. Day 1";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 1113500010;2;Field  ;
+                CaptionML=[DEU=Zeitkontenbeschr. 1. TageshÑlfte;
+                           ENU=Time Acc. Des. - Miss. Day 1];
+                SourceExpr="W/Time Acc. Des. - Miss. Day 1";
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           //INACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //INACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1113500011;2;Field  ;
+                CaptionML=[DEU=Zeitkontennr. 2. TageshÑlfte;
+                           ENU=Time Acc. No. - Miss. Day 2];
+                SourceExpr="W/Time Acc. No. - Miss. Day 2";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 1113500012;2;Field  ;
+                CaptionML=[DEU=Zeitkontenbeschr. 2. TageshÑlfte;
+                           ENU=Time Acc. Des. - Miss. Day 2];
+                SourceExpr="W/Time Acc. Des. - Miss. Day 2";
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           //INACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //INACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1000000005;2;Field  ;
+                SourceExpr="W/TA No. Workflow";
+                Visible=GbTimeAccVisible;
+                OnLookup=BEGIN
+                           //INACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //INACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code10 }
+
+    { 1000000004;2;Field  ;
+                SourceExpr="W/TA Desc. Workflow";
+                Visible=GbTimeAccVisible;
+                OnLookup=BEGIN
+                           //INACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //INACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1000000006;2;Field  ;
+                SourceExpr="W/TA Value Workflow";
+                Visible=GbTimeAccVisible;
+                OnLookup=BEGIN
+                           //INACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //INACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Decimal }
+
+    { 1113500023;2;Field  ;
+                CaptionML=[DEU=Bemerkung;
+                           ENU=Comment];
+                SourceExpr="W/Comment";
+                Editable=FALSE;
+                ImplicitType=Text80 }
+
+    { 1113500014;2;Field  ;
+                CaptionML=[DEU=Datum Erfassung;
+                           ENU=Entry Date];
+                SourceExpr="W/Entry Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 1113500015;2;Field  ;
+                CaptionML=[DEU=Uhrzeit Erfassung;
+                           ENU=Entry Time];
+                SourceExpr="W/Entry Time";
+                Editable=FALSE;
+                ImplicitType=Time }
+
+    { 1113500016;2;Field  ;
+                CaptionML=[DEU=Benutzernr. Erfassung;
+                           ENU=Entered by User No.];
+                SourceExpr="W/Entered by User No.";
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           //INACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //INACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code50 }
+
+    { 1000000000;1;Part   ;
+                Name=MyMatrix;
+                SubPageLink=Division No.=FIELD(W/Division No.);
+                PagePartID=Page5056796;
+                Visible=GbMatrixVisible;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      TgError001@1113500000 : TextConst 'DEU=UnvollstÑndige Benutzereinrichtung!;ENU=Incomplete User Setup!';
+      GuStdServices@1113500009 : Codeunit 5056250;
+      GuExpServices@1113500005 : Codeunit 5056251;
+      GuSoftTermServices@1000000005 : Codeunit 5056400;
+      GfRemark@1000000000 : Page 5056823;
+      GrSetup@1113500002 : Record 5056250;
+      GrSetup2@1113500013 : Record 5056318;
+      GrUserLine@1000000006 : Record 5056251;
+      GrTimeAcc@1000000012 : Record 5056290;
+      GrEmployee@1113500003 : Record 5056260;
+      GrEmplFieldLine@1113500008 : Record 5056262;
+      GrEmplFieldLine1@1000000016 : Record 5056262;
+      GfApplApprove@1113500004 : Page 5056703;
+      TgError002@1113500001 : TextConst 'DEU=Benutzerzugriff auf diesen Programmpunkt nicht gestattet;ENU=User-Access for this program not allowed';
+      TgError003@1113500010 : TextConst 'DEU=Es kînnen nur offene AntrÑge genehmigt oder abgelehnt werden!;ENU=Only open Applications can be approved or rejected!';
+      TgError004@1113500015 : TextConst 'DEU=UngÅltige Personalnummer!;ENU=Invalid Employee No.!';
+      TgError005@1000000013 : TextConst 'DEU=Es muss eine Bemerkung erfasst werden!;ENU=You have to enter an remark!';
+      TgText001@1113500012 : TextConst 'DEU=Soll dieser Antrag geÑndert werden ?;ENU=Do you want to modify this application?';
+      TgText002@1113500011 : TextConst 'DEU=énderung wurde annuliert;ENU=Modification has been canceled';
+      TgText010@1113500007 : TextConst 'DEU=Wollen Sie den Antrag wirklich genehmigen?;ENU=Do you really want to approve this Application?';
+      TgText011@1113500006 : TextConst 'DEU=Wollen Sie den Antrag wirklich ablehnen?;ENU=Do you really want to reject this Application?';
+      GcDefEmplNo@1113500014 : Code[20];
+      GoLicenseType@1000000009 : 'Full User,Limited User';
+      GtStatusApproval@1000000001 : Text[30];
+      TgText020@1000000003 : TextConst 'DEU=Vertreter;ENU=Stand-In';
+      TgText021@1000000002 : TextConst 'DEU=Vorgesetzter;ENU=Superior';
+      GbProcessed@1000000017 : Boolean;
+      GtRemark@1000000004 : Text[1024];
+      GbError@1000000008 : Boolean;
+      GtError@1000000007 : Text[100];
+      TgText100@1000000010 : TextConst 'DEU=Hinweis: Die Verarbeitung des Antrags kann einige Minuten in Anspruch nehmen.;ENU=Note: Processing of applications can take serveral minutes.';
+      GbLimitedUserMessageAlreadyShown@1000000011 : Boolean;
+      GbTimeAccVisible@1000000014 : Boolean;
+      GbMatrixVisible@1000000015 : Boolean;
+
+    PROCEDURE WorkFlowLineNew@5(PcEmplNo@1113500000 : Code[20]);
+    VAR
+      LiLineNo@1113500001 : Integer;
+    BEGIN
+      IF GoLicenseType = GoLicenseType::"Full User" THEN BEGIN
+        IF NOT Rec.ISEMPTY THEN BEGIN
+          GrEmplFieldLine1.RESET;
+          GrEmplFieldLine1.SETRANGE(GrEmplFieldLine1."Employee No.",PcEmplNo);
+          GrEmplFieldLine1.SETRANGE(GrEmplFieldLine1."Empl. Field No.",'WORKFLOWLINE');
+          GrEmplFieldLine1.SETRANGE(GrEmplFieldLine1."W/Employee No.",GrEmplFieldLine."W/Employee No.");
+          GrEmplFieldLine1.SETRANGE(GrEmplFieldLine1."W/From Date",GrEmplFieldLine."W/From Date");
+          GrEmplFieldLine1.SETRANGE(GrEmplFieldLine1."W/To Date",GrEmplFieldLine."W/To Date");
+          GrEmplFieldLine1.SETRANGE(GrEmplFieldLine1."W/Process No.",GrEmplFieldLine."W/Process No.");
+          IF NOT GrEmplFieldLine1.FIND('-') THEN BEGIN
+            LiLineNo := 10000;
+            GrEmplFieldLine1.RESET;
+            GrEmplFieldLine1.SETRANGE(GrEmplFieldLine1."Employee No.",PcEmplNo);
+            GrEmplFieldLine1.SETRANGE(GrEmplFieldLine1."Empl. Field No.",'WORKFLOWLINE');
+            IF GrEmplFieldLine1.FIND('+') THEN BEGIN
+              LiLineNo := GrEmplFieldLine1."Line No." + 10000;
+            END;
+            GrEmplFieldLine1.INIT;
+            GrEmplFieldLine1."Employee No." := PcEmplNo;
+            GrEmplFieldLine1."Empl. Field No." := 'WORKFLOWLINE';
+            GrEmplFieldLine1."Line No." := LiLineNo;
+            GrEmplFieldLine1.INSERT;
+          END;
+          GrEmplFieldLine1."W/Employee No." := GrEmplFieldLine."W/Employee No.";
+          GrEmplFieldLine1."W/From Date" := GrEmplFieldLine."W/From Date";
+          GrEmplFieldLine1."W/To Date" := GrEmplFieldLine."W/To Date";
+          GrEmplFieldLine1."W/Line No." := GrEmplFieldLine."W/Line No.";
+          GrEmplFieldLine1."W/Process No." := GrEmplFieldLine."W/Process No.";
+          GrEmplFieldLine1."W/Division No." := GrEmplFieldLine."W/Division No.";
+          GrEmplFieldLine1."W/Time Acc. No. - Miss. Day 1" := GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1";
+          GrEmplFieldLine1."W/Time Acc. No. - Miss. Day 2" := GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2";
+          GrEmplFieldLine1."W/Stand-In No. 1" := GrEmplFieldLine."W/Stand-In No. 1";
+          GrEmplFieldLine1."W/Stand-In Confirmation y 1" := GrEmplFieldLine."W/Stand-In Confirmation y 1";
+          GrEmplFieldLine1."W/Stand-In Confirmation n 1" := GrEmplFieldLine."W/Stand-In Confirmation n 1";
+          GrEmplFieldLine1."W/Comment on Stand-In 1" := GrEmplFieldLine."W/Comment on Stand-In 1";
+          GrEmplFieldLine1."W/Stand-In Date 1" := GrEmplFieldLine."W/Stand-In Date 1";
+          GrEmplFieldLine1."W/Stand-In No. 2" := GrEmplFieldLine."W/Stand-In No. 2";
+          GrEmplFieldLine1."W/Stand-In Confirmation y 2" := GrEmplFieldLine."W/Stand-In Confirmation y 2";
+          GrEmplFieldLine1."W/Stand-In Confirmation n 2" := GrEmplFieldLine."W/Stand-In Confirmation n 2";
+          GrEmplFieldLine1."W/Comment on Stand-In 2" := GrEmplFieldLine."W/Comment on Stand-In 2";
+          GrEmplFieldLine1."W/Stand-In Date 2" := GrEmplFieldLine."W/Stand-In Date 2";
+          GrEmplFieldLine1."W/Stand-In No. 3" := GrEmplFieldLine."W/Stand-In No. 3";
+          GrEmplFieldLine1."W/Stand-In Confirmation y 3" := GrEmplFieldLine."W/Stand-In Confirmation y 3";
+          GrEmplFieldLine1."W/Stand-In Confirmation n 3" := GrEmplFieldLine."W/Stand-In Confirmation n 3";
+          GrEmplFieldLine1."W/Comment on Stand-In 3" := GrEmplFieldLine."W/Comment on Stand-In 3";
+          GrEmplFieldLine1."W/Stand-In Date 3" := GrEmplFieldLine."W/Stand-In Date 3";
+          GrEmplFieldLine1."W/Stand-In No. 4" := GrEmplFieldLine."W/Stand-In No. 4";
+          GrEmplFieldLine1."W/Stand-In Confirmation y 4" := GrEmplFieldLine."W/Stand-In Confirmation y 4";
+          GrEmplFieldLine1."W/Stand-In Confirmation n 4" := GrEmplFieldLine."W/Stand-In Confirmation n 4";
+          GrEmplFieldLine1."W/Comment on Stand-In 4" := GrEmplFieldLine."W/Comment on Stand-In 4";
+          GrEmplFieldLine1."W/Stand-In Date 4" := GrEmplFieldLine."W/Stand-In Date 4";
+          GrEmplFieldLine1."W/Stand-In No. 5" := GrEmplFieldLine."W/Stand-In No. 5";
+          GrEmplFieldLine1."W/Stand-In Confirmation y 5" := GrEmplFieldLine."W/Stand-In Confirmation y 5";
+          GrEmplFieldLine1."W/Stand-In Confirmation n 5" := GrEmplFieldLine."W/Stand-In Confirmation n 5";
+          GrEmplFieldLine1."W/Comment on Stand-In 5" := GrEmplFieldLine."W/Comment on Stand-In 5";
+          GrEmplFieldLine1."W/Stand-In Date 5" := GrEmplFieldLine."W/Stand-In Date 5";
+          GrEmplFieldLine1."W/Stand-In No. 6" := GrEmplFieldLine."W/Stand-In No. 6";
+          GrEmplFieldLine1."W/Stand-In Confirmation y 6" := GrEmplFieldLine."W/Stand-In Confirmation y 6";
+          GrEmplFieldLine1."W/Stand-In Confirmation n 6" := GrEmplFieldLine."W/Stand-In Confirmation n 6";
+          GrEmplFieldLine1."W/Comment on Stand-In 6" := GrEmplFieldLine."W/Comment on Stand-In 6";
+          GrEmplFieldLine1."W/Stand-In Date 6" := GrEmplFieldLine."W/Stand-In Date 6";
+          GrEmplFieldLine1."W/Superior No. 1" := GrEmplFieldLine."W/Superior No. 1";
+          GrEmplFieldLine1."W/Superior Confirmation y 1" := GrEmplFieldLine."W/Superior Confirmation y 1";
+          GrEmplFieldLine1."W/Superior Confirmation n 1" := GrEmplFieldLine."W/Superior Confirmation n 1";
+          GrEmplFieldLine1."W/Comment on Superior 1" := GrEmplFieldLine."W/Comment on Superior 1";
+          GrEmplFieldLine1."W/Superior Date 1" := GrEmplFieldLine."W/Superior Date 1";
+          GrEmplFieldLine1."W/Superior No. 2" := GrEmplFieldLine."W/Superior No. 2";
+          GrEmplFieldLine1."W/Superior Confirmation y 2" := GrEmplFieldLine."W/Superior Confirmation y 2";
+          GrEmplFieldLine1."W/Superior Confirmation n 2" := GrEmplFieldLine."W/Superior Confirmation n 2";
+          GrEmplFieldLine1."W/Comment on Superior 2" := GrEmplFieldLine."W/Comment on Superior 2";
+          GrEmplFieldLine1."W/Superior Date 2" := GrEmplFieldLine."W/Superior Date 2";
+          GrEmplFieldLine1."W/Superior No. 3" := GrEmplFieldLine."W/Superior No. 3";
+          GrEmplFieldLine1."W/Superior Confirmation y 3" := GrEmplFieldLine."W/Superior Confirmation y 3";
+          GrEmplFieldLine1."W/Superior Confirmation n 3" := GrEmplFieldLine."W/Superior Confirmation n 3";
+          GrEmplFieldLine1."W/Comment on Superior 3" := GrEmplFieldLine."W/Comment on Superior 3";
+          GrEmplFieldLine1."W/Superior Date 3" := GrEmplFieldLine."W/Superior Date 3";
+          GrEmplFieldLine1."W/Superior No. 4" := GrEmplFieldLine."W/Superior No. 4";
+          GrEmplFieldLine1."W/Superior Confirmation y 4" := GrEmplFieldLine."W/Superior Confirmation y 4";
+          GrEmplFieldLine1."W/Superior Confirmation n 4" := GrEmplFieldLine."W/Superior Confirmation n 4";
+          GrEmplFieldLine1."W/Comment on Superior 4" := GrEmplFieldLine."W/Comment on Superior 4";
+          GrEmplFieldLine1."W/Superior Date 4" := GrEmplFieldLine."W/Superior Date 4";
+          GrEmplFieldLine1."W/Superior No. 5" := GrEmplFieldLine."W/Superior No. 5";
+          GrEmplFieldLine1."W/Superior Confirmation y 5" := GrEmplFieldLine."W/Superior Confirmation y 5";
+          GrEmplFieldLine1."W/Superior Confirmation n 5" := GrEmplFieldLine."W/Superior Confirmation n 5";
+          GrEmplFieldLine1."W/Comment on Superior 5" := GrEmplFieldLine."W/Comment on Superior 5";
+          GrEmplFieldLine1."W/Superior Date 5" := GrEmplFieldLine."W/Superior Date 5";
+          GrEmplFieldLine1."W/Superior No. 6" := GrEmplFieldLine."W/Superior No. 6";
+          GrEmplFieldLine1."W/Superior Confirmation y 6" := GrEmplFieldLine."W/Superior Confirmation y 6";
+          GrEmplFieldLine1."W/Superior Confirmation n 6" := GrEmplFieldLine."W/Superior Confirmation n 6";
+          GrEmplFieldLine1."W/Comment on Superior 6" := GrEmplFieldLine."W/Comment on Superior 6";
+          GrEmplFieldLine1."W/Superior Date 6" := GrEmplFieldLine."W/Superior Date 6";
+          GrEmplFieldLine1."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management";
+          GrEmplFieldLine1."W/Source Employee Planning" := GrEmplFieldLine."W/Source Employee Planning";
+          GrEmplFieldLine1."W/Entry Date" := GrEmplFieldLine."W/Entry Date";
+          GrEmplFieldLine1."W/Entry Time" := GrEmplFieldLine."W/Entry Time";
+          GrEmplFieldLine1."W/Entered by User No." := GrEmplFieldLine."W/Entered by User No.";
+          GrEmplFieldLine1."W/Comment" := GrEmplFieldLine."W/Comment";
+          GrEmplFieldLine1."W/Stand-In No. 1 mandatory" := GrEmplFieldLine."W/Stand-In No. 1 mandatory";
+          GrEmplFieldLine1."W/Stand-In No. 1 optional" := GrEmplFieldLine."W/Stand-In No. 1 optional";
+          GrEmplFieldLine1."W/Stand-In No. 2 mandatory" := GrEmplFieldLine."W/Stand-In No. 2 mandatory";
+          GrEmplFieldLine1."W/Stand-In No. 2 optional" := GrEmplFieldLine."W/Stand-In No. 2 optional";
+          GrEmplFieldLine1."W/Stand-In No. 3 mandatory" := GrEmplFieldLine."W/Stand-In No. 3 mandatory";
+          GrEmplFieldLine1."W/Stand-In No. 3 optional" := GrEmplFieldLine."W/Stand-In No. 3 optional";
+          GrEmplFieldLine1."W/Stand-In No. 4 mandatory" := GrEmplFieldLine."W/Stand-In No. 4 mandatory";
+          GrEmplFieldLine1."W/Stand-In No. 4 optional" := GrEmplFieldLine."W/Stand-In No. 4 optional";
+          GrEmplFieldLine1."W/Stand-In No. 5 mandatory" := GrEmplFieldLine."W/Stand-In No. 5 mandatory";
+          GrEmplFieldLine1."W/Stand-In No. 5 optional" := GrEmplFieldLine."W/Stand-In No. 5 optional";
+          GrEmplFieldLine1."W/Stand-In No. 6 mandatory" := GrEmplFieldLine."W/Stand-In No. 6 mandatory";
+          GrEmplFieldLine1."W/Stand-In No. 6 optional" := GrEmplFieldLine."W/Stand-In No. 6 optional";
+          GrEmplFieldLine1."W/Superior No. 1 mandatory" := GrEmplFieldLine."W/Superior No. 1 mandatory";
+          GrEmplFieldLine1."W/Superior No. 1 optional" := GrEmplFieldLine."W/Superior No. 1 optional";
+          GrEmplFieldLine1."W/Superior No. 2 mandatory" := GrEmplFieldLine."W/Superior No. 2 mandatory";
+          GrEmplFieldLine1."W/Superior No. 2 optional" := GrEmplFieldLine."W/Superior No. 2 optional";
+          GrEmplFieldLine1."W/Superior No. 3 mandatory" := GrEmplFieldLine."W/Superior No. 3 mandatory";
+          GrEmplFieldLine1."W/Superior No. 3 optional" := GrEmplFieldLine."W/Superior No. 3 optional";
+          GrEmplFieldLine1."W/Superior No. 4 mandatory" := GrEmplFieldLine."W/Superior No. 4 mandatory";
+          GrEmplFieldLine1."W/Superior No. 4 optional" := GrEmplFieldLine."W/Superior No. 4 optional";
+          GrEmplFieldLine1."W/Superior No. 5 mandatory" := GrEmplFieldLine."W/Superior No. 5 mandatory";
+          GrEmplFieldLine1."W/Superior No. 5 optional" := GrEmplFieldLine."W/Superior No. 5 optional";
+          GrEmplFieldLine1."W/Superior No. 6 mandatory" := GrEmplFieldLine."W/Superior No. 6 mandatory";
+          GrEmplFieldLine1."W/Superior No. 6 optional" := GrEmplFieldLine."W/Superior No. 6 optional";
+          GrEmplFieldLine1.MODIFY;
+
+          GuExpServices.CreateEMail(GrEmplFieldLine."W/Employee No.",PcEmplNo,GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+            GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment",0,FORMAT(GrEmplFieldLine."W/Process No."));
+        END;
+      END;
+    END;
+
+    PROCEDURE Def@2(PcDefEmplNo@1113500000 : Code[20]);
+    BEGIN
+      GcDefEmplNo := PcDefEmplNo;
+    END;
+
+    PROCEDURE ApproveApplication@1000000003(PbComment@1000000000 : Boolean);
+    BEGIN
+      IF NOT Rec.ISEMPTY THEN BEGIN
+        IF "W/Status Appl. Management" <> "W/Status Appl. Management"::Open THEN BEGIN
+          ERROR(TgError003);
+        END;
+
+        IF CONFIRM(TgText010,FALSE) THEN BEGIN
+          GtRemark := '';
+          IF PbComment THEN BEGIN
+            CLEAR(GfRemark);
+            IF GfRemark.RUNMODAL = ACTION::OK THEN BEGIN
+              IF GfRemark.RemarkBack <> '' THEN BEGIN
+                GtRemark := GfRemark.RemarkBack;
+              END;
+            END;
+          END;
+
+          GbLimitedUserMessageAlreadyShown := FALSE;
+          GrEmplFieldLine.RESET;
+          CurrPage.SETSELECTIONFILTER(GrEmplFieldLine);
+
+          IF GoLicenseType = GoLicenseType::"Full User" THEN BEGIN
+            IF GrEmplFieldLine.FIND('-') THEN BEGIN
+              REPEAT
+                IF GtRemark = '' THEN BEGIN
+                  IF GrEmplFieldLine."W/TA No. Workflow" <> '' THEN BEGIN
+                    IF GrTimeAcc.GET(GrEmplFieldLine."W/TA No. Workflow") THEN BEGIN
+                      IF (GrTimeAcc."AT-Wf Approve Remark mandatory") THEN BEGIN
+                        ERROR(TgError005);
+                      END;
+                    END;
+                  END ELSE BEGIN
+                    IF GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1" <> '' THEN BEGIN
+                      IF GrTimeAcc.GET(GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1") THEN BEGIN
+                        IF (GrTimeAcc."AT-Wf Approve Remark mandatory") THEN BEGIN
+                          ERROR(TgError005);
+                        END;
+                      END;
+                    END;
+                    IF GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2" <> '' THEN BEGIN
+                      IF GrTimeAcc.GET(GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2") THEN BEGIN
+                        IF (GrTimeAcc."AT-Wf Approve Remark mandatory") THEN BEGIN
+                          ERROR(TgError005);
+                        END;
+                      END;
+                    END;
+                  END;
+                END;
+              UNTIL GrEmplFieldLine.NEXT = 0;
+            END;
+          END;
+
+          IF GrEmplFieldLine.FIND('-') THEN BEGIN
+            REPEAT
+              IF GoLicenseType = GoLicenseType::"Full User" THEN BEGIN
+                IF GrEmplFieldLine."W/Stand-In No. 1" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Stand-In Confirmation y 1" := TRUE;
+                  GrEmplFieldLine."W/Stand-In Confirmation n 1" := FALSE;
+                  GrEmplFieldLine."W/Comment on Stand-In 1" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Stand-In No. 2" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Stand-In Confirmation y 2" := TRUE;
+                  GrEmplFieldLine."W/Stand-In Confirmation n 2" := FALSE;
+                  GrEmplFieldLine."W/Comment on Stand-In 2" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Stand-In No. 3" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Stand-In Confirmation y 3" := TRUE;
+                  GrEmplFieldLine."W/Stand-In Confirmation n 3" := FALSE;
+                  GrEmplFieldLine."W/Comment on Stand-In 3" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Stand-In No. 4" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Stand-In Confirmation y 4" := TRUE;
+                  GrEmplFieldLine."W/Stand-In Confirmation n 4" := FALSE;
+                  GrEmplFieldLine."W/Comment on Stand-In 4" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Stand-In No. 5" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Stand-In Confirmation y 5" := TRUE;
+                  GrEmplFieldLine."W/Stand-In Confirmation n 5" := FALSE;
+                  GrEmplFieldLine."W/Comment on Stand-In 5" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Stand-In No. 6" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Stand-In Confirmation y 6" := TRUE;
+                  GrEmplFieldLine."W/Stand-In Confirmation n 6" := FALSE;
+                  GrEmplFieldLine."W/Comment on Stand-In 6" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Superior No. 1" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Superior Confirmation y 1" := TRUE;
+                  GrEmplFieldLine."W/Superior Confirmation n 1" := FALSE;
+                  GrEmplFieldLine."W/Comment on Superior 1" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Superior No. 2" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Superior Confirmation y 2" := TRUE;
+                  GrEmplFieldLine."W/Superior Confirmation n 2" := FALSE;
+                  GrEmplFieldLine."W/Comment on Superior 2" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Superior No. 3" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Superior Confirmation y 3" := TRUE;
+                  GrEmplFieldLine."W/Superior Confirmation n 3" := FALSE;
+                  GrEmplFieldLine."W/Comment on Superior 3" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Superior No. 4" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Superior Confirmation y 4" := TRUE;
+                  GrEmplFieldLine."W/Superior Confirmation n 4" := FALSE;
+                  GrEmplFieldLine."W/Comment on Superior 4" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Superior No. 5" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Superior Confirmation y 5" := TRUE;
+                  GrEmplFieldLine."W/Superior Confirmation n 5" := FALSE;
+                  GrEmplFieldLine."W/Comment on Superior 5" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Superior No. 6" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Superior Confirmation y 6" := TRUE;
+                  GrEmplFieldLine."W/Superior Confirmation n 6" := FALSE;
+                  GrEmplFieldLine."W/Comment on Superior 6" := GtRemark;
+                END;
+
+                OnModifyRecordPageTrigger;
+                GrEmplFieldLine.ApplicationHasBeenApprovedOrRejected(TRUE);
+                GrEmplFieldLine.MODIFY(TRUE);
+                CurrPage.UPDATE;
+                GrEmplFieldLine.ApplicationHasBeenApprovedOrRejected(FALSE);
+              END ELSE BEGIN
+                GuSoftTermServices.AntragGenehmigen(GrEmplFieldLine."W/Process No.",
+                                                    GrEmployee."No.",GtRemark,TRUE,GbError,GtError);
+
+                IF GtError <> '' THEN BEGIN
+                  IF GbError THEN BEGIN
+                    ERROR(GtError);
+                  END ELSE BEGIN
+                    MESSAGE(GtError);
+                  END;
+                END;
+
+                IF GrSetup2."CC/ST LimitedUser w.Message" THEN BEGIN
+                  IF GbLimitedUserMessageAlreadyShown THEN BEGIN
+                    GbLimitedUserMessageAlreadyShown := TRUE;
+
+                    MESSAGE(TgText100);
+                  END;
+                END;
+              END;
+            UNTIL GrEmplFieldLine.NEXT = 0;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE RejectApplication@1000000006(PbComment@1000000000 : Boolean);
+    BEGIN
+      IF NOT Rec.ISEMPTY THEN BEGIN
+        IF "W/Status Appl. Management" <> "W/Status Appl. Management"::Open THEN BEGIN
+          ERROR(TgError003);
+        END;
+
+        IF CONFIRM(TgText011,FALSE) THEN BEGIN
+          GtRemark := '';
+          IF PbComment THEN BEGIN
+            CLEAR(GfRemark);
+            IF GfRemark.RUNMODAL = ACTION::OK THEN BEGIN
+              IF GfRemark.RemarkBack <> '' THEN BEGIN
+                GtRemark := GfRemark.RemarkBack;
+              END;
+            END;
+          END;
+
+          GbLimitedUserMessageAlreadyShown := FALSE;
+          GrEmplFieldLine.RESET;
+          CurrPage.SETSELECTIONFILTER(GrEmplFieldLine);
+
+          IF GoLicenseType = GoLicenseType::"Full User" THEN BEGIN
+            IF GrEmplFieldLine.FIND('-') THEN BEGIN
+              REPEAT
+                IF GtRemark = '' THEN BEGIN
+                  IF GrEmplFieldLine."W/TA No. Workflow" <> '' THEN BEGIN
+                    IF GrTimeAcc.GET(GrEmplFieldLine."W/TA No. Workflow") THEN BEGIN
+                      IF (GrTimeAcc."AT-Wf Approve Remark mandatory") THEN BEGIN
+                        ERROR(TgError005);
+                      END;
+                    END;
+                  END ELSE BEGIN
+                    IF GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1" <> '' THEN BEGIN
+                      IF GrTimeAcc.GET(GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1") THEN BEGIN
+                        IF (GrTimeAcc."AT-Wf Reject Remark mandatory") THEN BEGIN
+                          ERROR(TgError005);
+                        END;
+                      END;
+                    END;
+                    IF GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2" <> '' THEN BEGIN
+                      IF GrTimeAcc.GET(GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2") THEN BEGIN
+                        IF (GrTimeAcc."AT-Wf Reject Remark mandatory") THEN BEGIN
+                          ERROR(TgError005);
+                        END;
+                      END;
+                    END;
+                  END;
+                END;
+              UNTIL GrEmplFieldLine.NEXT = 0;
+            END;
+          END;
+
+          IF GrEmplFieldLine.FIND('-') THEN BEGIN
+            REPEAT
+              IF GoLicenseType = GoLicenseType::"Full User" THEN BEGIN
+                IF GrEmplFieldLine."W/Stand-In No. 1" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Stand-In Confirmation y 1" := FALSE;
+                  GrEmplFieldLine."W/Stand-In Confirmation n 1" := TRUE;
+                  GrEmplFieldLine."W/Comment on Stand-In 1" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Stand-In No. 2" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Stand-In Confirmation y 2" := FALSE;
+                  GrEmplFieldLine."W/Stand-In Confirmation n 2" := TRUE;
+                  GrEmplFieldLine."W/Comment on Stand-In 2" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Stand-In No. 3" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Stand-In Confirmation y 3" := FALSE;
+                  GrEmplFieldLine."W/Stand-In Confirmation n 3" := TRUE;
+                  GrEmplFieldLine."W/Comment on Stand-In 3" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Stand-In No. 4" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Stand-In Confirmation y 4" := FALSE;
+                  GrEmplFieldLine."W/Stand-In Confirmation n 4" := TRUE;
+                  GrEmplFieldLine."W/Comment on Stand-In 4" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Stand-In No. 5" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Stand-In Confirmation y 5" := FALSE;
+                  GrEmplFieldLine."W/Stand-In Confirmation n 5" := TRUE;
+                  GrEmplFieldLine."W/Comment on Stand-In 5" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Stand-In No. 6" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Stand-In Confirmation y 6" := FALSE;
+                  GrEmplFieldLine."W/Stand-In Confirmation n 6" := TRUE;
+                  GrEmplFieldLine."W/Comment on Stand-In 6" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Superior No. 1" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Superior Confirmation y 1" := FALSE;
+                  GrEmplFieldLine."W/Superior Confirmation n 1" := TRUE;
+                  GrEmplFieldLine."W/Comment on Superior 1" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Superior No. 2" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Superior Confirmation y 2" := FALSE;
+                  GrEmplFieldLine."W/Superior Confirmation n 2" := TRUE;
+                  GrEmplFieldLine."W/Comment on Superior 2" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Superior No. 3" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Superior Confirmation y 3" := FALSE;
+                  GrEmplFieldLine."W/Superior Confirmation n 3" := TRUE;
+                  GrEmplFieldLine."W/Comment on Superior 3" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Superior No. 4" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Superior Confirmation y 4" := FALSE;
+                  GrEmplFieldLine."W/Superior Confirmation n 4" := TRUE;
+                  GrEmplFieldLine."W/Comment on Superior 4" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Superior No. 5" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Superior Confirmation y 5" := FALSE;
+                  GrEmplFieldLine."W/Superior Confirmation n 5" := TRUE;
+                  GrEmplFieldLine."W/Comment on Superior 5" := GtRemark;
+                END;
+                IF GrEmplFieldLine."W/Superior No. 6" = GrEmployee."No." THEN BEGIN
+                  GrEmplFieldLine."W/Superior Confirmation y 6" := FALSE;
+                  GrEmplFieldLine."W/Superior Confirmation n 6" := TRUE;
+                  GrEmplFieldLine."W/Comment on Superior 6" := GtRemark;
+                END;
+
+                OnModifyRecordPageTrigger;
+                GrEmplFieldLine.ApplicationHasBeenApprovedOrRejected(TRUE);
+                GrEmplFieldLine.MODIFY(TRUE);
+                CurrPage.UPDATE;
+                GrEmplFieldLine.ApplicationHasBeenApprovedOrRejected(FALSE);
+              END ELSE BEGIN
+                GuSoftTermServices.AntragGenehmigen(GrEmplFieldLine."W/Process No.",GrEmployee."No.",GtRemark,FALSE,GbError,GtError);
+
+                IF GtError <> '' THEN BEGIN
+                  IF GbError THEN BEGIN
+                    ERROR(GtError);
+                  END ELSE BEGIN
+                    MESSAGE(GtError);
+                  END;
+                END;
+
+                IF GrSetup2."CC/ST LimitedUser w.Message" THEN BEGIN
+                  IF GbLimitedUserMessageAlreadyShown THEN BEGIN
+                    GbLimitedUserMessageAlreadyShown := TRUE;
+                    MESSAGE(TgText100);
+                  END;
+                END;
+              END;
+            UNTIL GrEmplFieldLine.NEXT = 0;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE OnModifyRecordPageTrigger@1000000000();
+    VAR
+      LbFlag@1000000000 : Boolean;
+    BEGIN
+      IF GrEmplFieldLine."W/Stand-In No. 1" = GrEmployee."No." THEN BEGIN
+        IF (GrEmplFieldLine."W/Stand-In Confirmation y 1" = FALSE) AND
+           (GrEmplFieldLine."W/Stand-In Confirmation n 1" = FALSE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF (GrEmplFieldLine."W/Stand-In Confirmation y 1" = TRUE) AND
+           (GrEmplFieldLine."W/Stand-In Confirmation n 1" = TRUE) THEN BEGIN
+          ERROR(TgError001);
+        END;
+        GrEmplFieldLine."W/Stand-In Date 1" := TODAY;
+        IF GrEmplFieldLine."W/Stand-In Confirmation n 1" THEN BEGIN
+          GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Rejected;
+          GrEmplFieldLine."W/Status Processing" := FALSE;
+          IF GrSetup2."GE/AT-Workflow to Sup. at Canc" THEN BEGIN
+            IF (GrEmplFieldLine."W/Superior No. 1" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 2" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 3" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 4" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 5" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 6" <> '') THEN BEGIN
+              GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Open;
+              GrEmplFieldLine."W/Status Processing" := TRUE;
+            END ELSE BEGIN
+              GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+                GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Stand-In 1",2,FORMAT(GrEmplFieldLine."W/Process No."));
+            END;
+            IF NOT GrSetup2."GE/AT-Workflow Parallel Si/Su" THEN BEGIN
+              IF GrEmplFieldLine."W/Superior No. 1" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 1");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 2" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 2");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 3" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 3");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 4" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 4");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 5" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 5");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 6" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 6");
+              END;
+            END;
+          END ELSE BEGIN
+            GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+              GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Stand-In 1",2,FORMAT(GrEmplFieldLine."W/Process No."));
+          END;
+        END ELSE BEGIN
+          LbFlag := TRUE;
+          IF GrEmplFieldLine."W/Stand-In No. 2" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 2" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 2 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 2" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 3" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 3" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 3 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 3" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 4" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 4" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 4 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 4" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 5" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 5" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 5 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 5" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 6" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 6" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 6 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 6" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF LbFlag THEN BEGIN
+            IF (GrEmplFieldLine."W/Superior No. 1" = '') AND
+               (GrEmplFieldLine."W/Superior No. 2" = '') AND
+               (GrEmplFieldLine."W/Superior No. 3" = '') AND
+               (GrEmplFieldLine."W/Superior No. 4" = '') AND
+               (GrEmplFieldLine."W/Superior No. 5" = '') AND
+               (GrEmplFieldLine."W/Superior No. 6" = '') THEN BEGIN
+              GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Approved;
+              GrEmplFieldLine."W/Status Processing" := FALSE;
+              GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+                 GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Stand-In 1",1,FORMAT(GrEmplFieldLine."W/Process No."));
+            END ELSE BEGIN
+              IF NOT GrSetup2."GE/AT-Workflow Parallel Si/Su" THEN BEGIN
+                IF GrEmplFieldLine."W/Superior No. 1" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 1");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 2" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 2");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 3" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 3");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 4" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 4");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 5" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 5");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 6" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 6");
+                END;
+              END;
+            END;
+          END;
+        END;
+      END;
+      IF GrEmplFieldLine."W/Stand-In No. 2" = GrEmployee."No." THEN BEGIN
+        IF (GrEmplFieldLine."W/Stand-In Confirmation y 2" = FALSE) AND
+           (GrEmplFieldLine."W/Stand-In Confirmation n 2" = FALSE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF (GrEmplFieldLine."W/Stand-In Confirmation y 2" = TRUE) AND
+           (GrEmplFieldLine."W/Stand-In Confirmation n 2" = TRUE) THEN BEGIN
+          ERROR(TgError001);
+        END;
+        GrEmplFieldLine."W/Stand-In Date 2" := TODAY;
+        IF GrEmplFieldLine."W/Stand-In Confirmation n 2" THEN BEGIN
+          GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Rejected;
+          GrEmplFieldLine."W/Status Processing" := FALSE;
+          IF GrSetup2."GE/AT-Workflow to Sup. at Canc" THEN BEGIN
+            IF (GrEmplFieldLine."W/Superior No. 1" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 2" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 3" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 4" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 5" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 6" <> '') THEN BEGIN
+              GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Open;
+              GrEmplFieldLine."W/Status Processing" := TRUE;
+            END ELSE BEGIN
+              GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+                GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Stand-In 2",2,FORMAT(GrEmplFieldLine."W/Process No."));
+            END;
+            IF NOT GrSetup2."GE/AT-Workflow Parallel Si/Su" THEN BEGIN
+              IF GrEmplFieldLine."W/Superior No. 1" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 1");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 2" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 2");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 3" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 3");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 4" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 4");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 5" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 5");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 6" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 6");
+              END;
+            END;
+          END ELSE BEGIN
+            GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+              GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Stand-In 2",2,FORMAT(GrEmplFieldLine."W/Process No."));
+          END;
+        END ELSE BEGIN
+          LbFlag := TRUE;
+          IF GrEmplFieldLine."W/Stand-In No. 1" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 1" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 1 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 1" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 3" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 3" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 3 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 3" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 4" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 4" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 4 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 4" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 5" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 5" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 5 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 5" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 6" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 6" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 6 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 6" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF LbFlag THEN BEGIN
+            IF (GrEmplFieldLine."W/Superior No. 1" = '') AND
+               (GrEmplFieldLine."W/Superior No. 2" = '') AND
+               (GrEmplFieldLine."W/Superior No. 3" = '') AND
+               (GrEmplFieldLine."W/Superior No. 4" = '') AND
+               (GrEmplFieldLine."W/Superior No. 5" = '') AND
+               (GrEmplFieldLine."W/Superior No. 6" = '') THEN BEGIN
+              GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Approved;
+              GrEmplFieldLine."W/Status Processing" := FALSE;
+              GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+                 GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Stand-In 2",1,FORMAT(GrEmplFieldLine."W/Process No."));
+            END ELSE BEGIN
+              IF NOT GrSetup2."GE/AT-Workflow Parallel Si/Su" THEN BEGIN
+                IF GrEmplFieldLine."W/Superior No. 1" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 1");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 2" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 2");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 3" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 3");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 4" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 4");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 5" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 5");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 6" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 6");
+                END;
+              END;
+            END;
+          END;
+        END;
+      END;
+      IF GrEmplFieldLine."W/Stand-In No. 3" = GrEmployee."No." THEN BEGIN
+        IF (GrEmplFieldLine."W/Stand-In Confirmation y 3" = FALSE) AND
+           (GrEmplFieldLine."W/Stand-In Confirmation n 3" = FALSE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF (GrEmplFieldLine."W/Stand-In Confirmation y 3" = TRUE) AND
+           (GrEmplFieldLine."W/Stand-In Confirmation n 3" = TRUE) THEN BEGIN
+          ERROR(TgError001);
+        END;
+        GrEmplFieldLine."W/Stand-In Date 3" := TODAY;
+        IF GrEmplFieldLine."W/Stand-In Confirmation n 3" THEN BEGIN
+          GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Rejected;
+          GrEmplFieldLine."W/Status Processing" := FALSE;
+          IF GrSetup2."GE/AT-Workflow to Sup. at Canc" THEN BEGIN
+            IF (GrEmplFieldLine."W/Superior No. 1" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 2" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 3" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 4" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 5" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 6" <> '') THEN BEGIN
+              GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Open;
+              GrEmplFieldLine."W/Status Processing" := TRUE;
+            END ELSE BEGIN
+              GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+                GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Stand-In 3",2,FORMAT(GrEmplFieldLine."W/Process No."));
+            END;
+            IF NOT GrSetup2."GE/AT-Workflow Parallel Si/Su" THEN BEGIN
+              IF GrEmplFieldLine."W/Superior No. 1" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 1");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 2" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 2");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 3" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 3");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 4" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 4");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 5" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 5");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 6" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 6");
+              END;
+            END;
+          END ELSE BEGIN
+            GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+              GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Stand-In 3",2,FORMAT(GrEmplFieldLine."W/Process No."));
+          END;
+        END ELSE BEGIN
+          LbFlag := TRUE;
+          IF GrEmplFieldLine."W/Stand-In No. 1" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 1" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 1 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 1" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 2" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 2" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 2 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 2" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 4" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 4" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 4 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 4" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 5" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 5" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 5 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 5" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 6" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 6" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 6 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 6" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF LbFlag THEN BEGIN
+            IF (GrEmplFieldLine."W/Superior No. 1" = '') AND
+               (GrEmplFieldLine."W/Superior No. 2" = '') AND
+               (GrEmplFieldLine."W/Superior No. 3" = '') AND
+               (GrEmplFieldLine."W/Superior No. 4" = '') AND
+               (GrEmplFieldLine."W/Superior No. 5" = '') AND
+               (GrEmplFieldLine."W/Superior No. 6" = '') THEN BEGIN
+              GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Approved;
+              GrEmplFieldLine."W/Status Processing" := FALSE;
+              GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+                 GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Stand-In 3",1,FORMAT(GrEmplFieldLine."W/Process No."));
+            END ELSE BEGIN
+              IF NOT GrSetup2."GE/AT-Workflow Parallel Si/Su" THEN BEGIN
+                IF GrEmplFieldLine."W/Superior No. 1" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 1");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 2" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 2");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 3" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 3");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 4" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 4");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 5" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 5");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 6" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 6");
+                END;
+              END;
+            END;
+          END;
+        END;
+      END;
+      IF GrEmplFieldLine."W/Stand-In No. 4" = GrEmployee."No." THEN BEGIN
+        IF (GrEmplFieldLine."W/Stand-In Confirmation y 4" = FALSE) AND
+           (GrEmplFieldLine."W/Stand-In Confirmation n 4" = FALSE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF (GrEmplFieldLine."W/Stand-In Confirmation y 4" = TRUE) AND
+           (GrEmplFieldLine."W/Stand-In Confirmation n 4" = TRUE) THEN BEGIN
+          ERROR(TgError001);
+        END;
+        GrEmplFieldLine."W/Stand-In Date 4" := TODAY;
+        IF GrEmplFieldLine."W/Stand-In Confirmation n 4" THEN BEGIN
+          GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Rejected;
+          GrEmplFieldLine."W/Status Processing" := FALSE;
+          IF GrSetup2."GE/AT-Workflow to Sup. at Canc" THEN BEGIN
+            IF (GrEmplFieldLine."W/Superior No. 1" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 2" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 3" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 4" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 5" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 6" <> '') THEN BEGIN
+              GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Open;
+              GrEmplFieldLine."W/Status Processing" := TRUE;
+            END ELSE BEGIN
+              GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+                GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Stand-In 4",2,FORMAT(GrEmplFieldLine."W/Process No."));
+            END;
+            IF NOT GrSetup2."GE/AT-Workflow Parallel Si/Su" THEN BEGIN
+              IF GrEmplFieldLine."W/Superior No. 1" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 1");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 2" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 2");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 3" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 3");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 4" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 4");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 5" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 5");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 6" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 6");
+              END;
+            END;
+          END ELSE BEGIN
+            GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+              GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Stand-In 4",2,FORMAT(GrEmplFieldLine."W/Process No."));
+          END;
+        END ELSE BEGIN
+          LbFlag := TRUE;
+          IF GrEmplFieldLine."W/Stand-In No. 1" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 1" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 1 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 1" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 2" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 2" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 2 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 2" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 3" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 3" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 3 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 3" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 5" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 5" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 5 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 5" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 6" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 6" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 6 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 6" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF LbFlag THEN BEGIN
+            IF (GrEmplFieldLine."W/Superior No. 1" = '') AND
+               (GrEmplFieldLine."W/Superior No. 2" = '') AND
+               (GrEmplFieldLine."W/Superior No. 3" = '') AND
+               (GrEmplFieldLine."W/Superior No. 4" = '') AND
+               (GrEmplFieldLine."W/Superior No. 5" = '') AND
+               (GrEmplFieldLine."W/Superior No. 6" = '') THEN BEGIN
+              GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Approved;
+              GrEmplFieldLine."W/Status Processing" := FALSE;
+              GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+                 GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Stand-In 4",1,FORMAT(GrEmplFieldLine."W/Process No."));
+            END ELSE BEGIN
+              IF NOT GrSetup2."GE/AT-Workflow Parallel Si/Su" THEN BEGIN
+                IF GrEmplFieldLine."W/Superior No. 1" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 1");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 2" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 2");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 3" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 3");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 4" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 4");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 5" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 5");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 6" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 6");
+                END;
+              END;
+            END;
+          END;
+        END;
+      END;
+      IF GrEmplFieldLine."W/Stand-In No. 5" = GrEmployee."No." THEN BEGIN
+        IF (GrEmplFieldLine."W/Stand-In Confirmation y 5" = FALSE) AND
+           (GrEmplFieldLine."W/Stand-In Confirmation n 5" = FALSE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF (GrEmplFieldLine."W/Stand-In Confirmation y 5" = TRUE) AND
+           (GrEmplFieldLine."W/Stand-In Confirmation n 5" = TRUE) THEN BEGIN
+          ERROR(TgError001);
+        END;
+        GrEmplFieldLine."W/Stand-In Date 5" := TODAY;
+        IF GrEmplFieldLine."W/Stand-In Confirmation n 5" THEN BEGIN
+          GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Rejected;
+          GrEmplFieldLine."W/Status Processing" := FALSE;
+          IF GrSetup2."GE/AT-Workflow to Sup. at Canc" THEN BEGIN
+            IF (GrEmplFieldLine."W/Superior No. 1" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 2" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 3" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 4" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 5" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 6" <> '') THEN BEGIN
+              GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Open;
+              GrEmplFieldLine."W/Status Processing" := TRUE;
+            END ELSE BEGIN
+              GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+                GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Stand-In 5",2,FORMAT(GrEmplFieldLine."W/Process No."));
+            END;
+            IF NOT GrSetup2."GE/AT-Workflow Parallel Si/Su" THEN BEGIN
+              IF GrEmplFieldLine."W/Superior No. 1" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 1");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 2" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 2");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 3" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 3");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 4" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 4");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 5" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 5");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 6" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 6");
+              END;
+            END;
+          END ELSE BEGIN
+            GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+              GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Stand-In 5",2,FORMAT(GrEmplFieldLine."W/Process No."));
+          END;
+        END ELSE BEGIN
+          LbFlag := TRUE;
+          IF GrEmplFieldLine."W/Stand-In No. 1" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 1" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 1 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 1" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 2" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 2" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 2 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 2" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 3" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 3" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 3 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 3" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 4" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 4" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 4 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 4" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 6" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 6" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 6 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 6" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF LbFlag THEN BEGIN
+            IF (GrEmplFieldLine."W/Superior No. 1" = '') AND
+               (GrEmplFieldLine."W/Superior No. 2" = '') AND
+               (GrEmplFieldLine."W/Superior No. 3" = '') AND
+               (GrEmplFieldLine."W/Superior No. 4" = '') AND
+               (GrEmplFieldLine."W/Superior No. 5" = '') AND
+               (GrEmplFieldLine."W/Superior No. 6" = '') THEN BEGIN
+              GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Approved;
+              GrEmplFieldLine."W/Status Processing" := FALSE;
+              GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+                 GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Stand-In 5",1,FORMAT(GrEmplFieldLine."W/Process No."));
+            END ELSE BEGIN
+              IF NOT GrSetup2."GE/AT-Workflow Parallel Si/Su" THEN BEGIN
+                IF GrEmplFieldLine."W/Superior No. 1" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 1");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 2" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 2");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 3" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 3");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 4" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 4");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 5" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 5");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 6" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 6");
+                END;
+              END;
+            END;
+          END;
+        END;
+      END;
+      IF GrEmplFieldLine."W/Stand-In No. 6" = GrEmployee."No." THEN BEGIN
+        IF (GrEmplFieldLine."W/Stand-In Confirmation y 6" = FALSE) AND
+           (GrEmplFieldLine."W/Stand-In Confirmation n 6" = FALSE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF (GrEmplFieldLine."W/Stand-In Confirmation y 6" = TRUE) AND
+           (GrEmplFieldLine."W/Stand-In Confirmation n 6" = TRUE) THEN BEGIN
+          ERROR(TgError001);
+        END;
+        GrEmplFieldLine."W/Stand-In Date 6" := TODAY;
+        IF GrEmplFieldLine."W/Stand-In Confirmation n 6" THEN BEGIN
+          GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Rejected;
+          GrEmplFieldLine."W/Status Processing" := FALSE;
+          IF GrSetup2."GE/AT-Workflow to Sup. at Canc" THEN BEGIN
+            IF (GrEmplFieldLine."W/Superior No. 1" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 2" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 3" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 4" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 5" <> '') OR
+               (GrEmplFieldLine."W/Superior No. 6" <> '') THEN BEGIN
+              GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Open;
+              GrEmplFieldLine."W/Status Processing" := TRUE;
+            END ELSE BEGIN
+              GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+                GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Stand-In 6",2,FORMAT(GrEmplFieldLine."W/Process No."));
+            END;
+            IF NOT GrSetup2."GE/AT-Workflow Parallel Si/Su" THEN BEGIN
+              IF GrEmplFieldLine."W/Superior No. 1" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 1");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 2" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 2");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 3" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 3");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 4" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 4");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 5" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 5");
+              END;
+              IF GrEmplFieldLine."W/Superior No. 6" <> '' THEN BEGIN
+                WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 6");
+              END;
+            END;
+          END ELSE BEGIN
+            GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+              GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Stand-In 6",2,FORMAT(GrEmplFieldLine."W/Process No."));
+          END;
+        END ELSE BEGIN
+          LbFlag := TRUE;
+          IF GrEmplFieldLine."W/Stand-In No. 1" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 1" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 1 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 1" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 2" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 2" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 2 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 2" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 3" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 3" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 3 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 3" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 4" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 4" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 4 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 4" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Stand-In No. 5" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Stand-In Confirmation n 5" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Stand-In No. 5 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Stand-In Confirmation y 5" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF LbFlag THEN BEGIN
+            IF (GrEmplFieldLine."W/Superior No. 1" = '') AND
+               (GrEmplFieldLine."W/Superior No. 2" = '') AND
+               (GrEmplFieldLine."W/Superior No. 3" = '') AND
+               (GrEmplFieldLine."W/Superior No. 4" = '') AND
+               (GrEmplFieldLine."W/Superior No. 5" = '') AND
+               (GrEmplFieldLine."W/Superior No. 6" = '') THEN BEGIN
+              GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Approved;
+              GrEmplFieldLine."W/Status Processing" := FALSE;
+              GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+                 GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Stand-In 6",1,FORMAT(GrEmplFieldLine."W/Process No."));
+            END ELSE BEGIN
+              IF NOT GrSetup2."GE/AT-Workflow Parallel Si/Su" THEN BEGIN
+                IF GrEmplFieldLine."W/Superior No. 1" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 1");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 2" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 2");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 3" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 3");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 4" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 4");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 5" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 5");
+                END;
+                IF GrEmplFieldLine."W/Superior No. 6" <> '' THEN BEGIN
+                  WorkFlowLineNew(GrEmplFieldLine."W/Superior No. 6");
+                END;
+              END;
+            END;
+          END;
+        END;
+      END;
+      IF GrEmplFieldLine."W/Superior No. 1" = GrEmployee."No." THEN BEGIN
+        IF (GrEmplFieldLine."W/Superior Confirmation y 1" = FALSE) AND
+           (GrEmplFieldLine."W/Superior Confirmation n 1" = FALSE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF (GrEmplFieldLine."W/Superior Confirmation y 1" = TRUE) AND
+           (GrEmplFieldLine."W/Superior Confirmation n 1" = TRUE) THEN BEGIN
+          ERROR(TgError001);
+        END;
+        GrEmplFieldLine."W/Superior Date 1" := TODAY;
+        IF GrEmplFieldLine."W/Superior Confirmation n 1" THEN BEGIN
+          GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Rejected;
+          GrEmplFieldLine."W/Status Processing" := FALSE;
+          GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+             GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Superior 1",2,FORMAT(GrEmplFieldLine."W/Process No."));
+        END ELSE BEGIN
+          LbFlag := TRUE;
+          IF GrEmplFieldLine."W/Superior No. 2" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 2" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 2 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 2" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 3" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 3" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 3 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 3" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 4" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 4" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 4 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 4" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 5" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 5" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 5 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 5" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 6" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 6" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 6 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 6" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF LbFlag THEN BEGIN
+            GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Approved;
+            GrEmplFieldLine."W/Status Processing" := FALSE;
+            GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+               GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Superior 1",1,FORMAT(GrEmplFieldLine."W/Process No."));
+          END;
+        END;
+      END;
+      IF GrEmplFieldLine."W/Superior No. 2" = GrEmployee."No." THEN BEGIN
+        IF (GrEmplFieldLine."W/Superior Confirmation y 2" = FALSE) AND
+           (GrEmplFieldLine."W/Superior Confirmation n 2" = FALSE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF (GrEmplFieldLine."W/Superior Confirmation y 2" = TRUE) AND
+           (GrEmplFieldLine."W/Superior Confirmation n 2" = TRUE) THEN BEGIN
+          ERROR(TgError001);
+        END;
+        GrEmplFieldLine."W/Superior Date 2" := TODAY;
+        IF GrEmplFieldLine."W/Superior Confirmation n 2" THEN BEGIN
+          GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Rejected;
+          GrEmplFieldLine."W/Status Processing" := FALSE;
+          GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+             GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Superior 2",2,FORMAT(GrEmplFieldLine."W/Process No."));
+        END ELSE BEGIN
+          LbFlag := TRUE;
+          IF GrEmplFieldLine."W/Superior No. 1" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 1" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 1 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 1" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 3" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 3" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 3 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 3" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 4" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 4" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 4 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 4" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 5" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 5" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 5 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 5" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 6" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 6" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 6 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 6" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF LbFlag THEN BEGIN
+            GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Approved;
+            GrEmplFieldLine."W/Status Processing" := FALSE;
+            GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+               GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Superior 2",1,FORMAT(GrEmplFieldLine."W/Process No."));
+          END;
+        END;
+      END;
+      IF GrEmplFieldLine."W/Superior No. 3" = GrEmployee."No." THEN BEGIN
+        IF (GrEmplFieldLine."W/Superior Confirmation y 3" = FALSE) AND
+           (GrEmplFieldLine."W/Superior Confirmation n 3" = FALSE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF (GrEmplFieldLine."W/Superior Confirmation y 3" = TRUE) AND
+           (GrEmplFieldLine."W/Superior Confirmation n 3" = TRUE) THEN BEGIN
+          ERROR(TgError001);
+        END;
+        GrEmplFieldLine."W/Superior Date 3" := TODAY;
+        IF GrEmplFieldLine."W/Superior Confirmation n 3" THEN BEGIN
+          GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Rejected;
+          GrEmplFieldLine."W/Status Processing" := FALSE;
+          GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+             GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Superior 3",2,FORMAT(GrEmplFieldLine."W/Process No."));
+        END ELSE BEGIN
+          LbFlag := TRUE;
+          IF GrEmplFieldLine."W/Superior No. 1" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 1" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 1 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 1" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 2" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 2" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 2 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 2" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 4" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 4" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 4 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 4" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 5" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 5" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 5 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 5" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 6" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 6" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 6 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 6" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF LbFlag THEN BEGIN
+            GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Approved;
+            GrEmplFieldLine."W/Status Processing" := FALSE;
+            GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+               GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Superior 3",1,FORMAT(GrEmplFieldLine."W/Process No."));
+          END;
+        END;
+      END;
+      IF GrEmplFieldLine."W/Superior No. 4" = GrEmployee."No." THEN BEGIN
+        IF (GrEmplFieldLine."W/Superior Confirmation y 4" = FALSE) AND
+           (GrEmplFieldLine."W/Superior Confirmation n 4" = FALSE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF (GrEmplFieldLine."W/Superior Confirmation y 4" = TRUE) AND
+           (GrEmplFieldLine."W/Superior Confirmation n 4" = TRUE) THEN BEGIN
+          ERROR(TgError001);
+        END;
+        GrEmplFieldLine."W/Superior Date 4" := TODAY;
+        IF GrEmplFieldLine."W/Superior Confirmation n 4" THEN BEGIN
+          GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Rejected;
+          GrEmplFieldLine."W/Status Processing" := FALSE;
+          GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+             GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Superior 4",2,FORMAT(GrEmplFieldLine."W/Process No."));
+        END ELSE BEGIN
+          LbFlag := TRUE;
+          IF GrEmplFieldLine."W/Superior No. 1" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 1" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 1 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 1" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 2" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 2" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 2 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 2" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 3" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 3" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 3 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 3" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 5" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 5" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 5 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 5" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 6" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 6" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 6 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 6" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF LbFlag THEN BEGIN
+            GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Approved;
+            GrEmplFieldLine."W/Status Processing" := FALSE;
+            GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+               GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Superior 4",1,FORMAT(GrEmplFieldLine."W/Process No."));
+          END;
+        END;
+      END;
+      IF GrEmplFieldLine."W/Superior No. 5" = GrEmployee."No." THEN BEGIN
+        IF (GrEmplFieldLine."W/Superior Confirmation y 5" = FALSE) AND
+           (GrEmplFieldLine."W/Superior Confirmation n 5" = FALSE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF (GrEmplFieldLine."W/Superior Confirmation y 5" = TRUE) AND
+           (GrEmplFieldLine."W/Superior Confirmation n 5" = TRUE) THEN BEGIN
+          ERROR(TgError001);
+        END;
+        GrEmplFieldLine."W/Superior Date 5" := TODAY;
+        IF GrEmplFieldLine."W/Superior Confirmation n 5" THEN BEGIN
+          GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Rejected;
+          GrEmplFieldLine."W/Status Processing" := FALSE;
+          GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+             GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Superior 5",2,FORMAT(GrEmplFieldLine."W/Process No."));
+        END ELSE BEGIN
+          LbFlag := TRUE;
+          IF GrEmplFieldLine."W/Superior No. 1" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 1" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 1 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 1" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 2" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 2" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 2 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 2" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 3" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 3" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 3 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 3" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 4" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 4" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 4 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 4" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 6" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 6" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 6 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 6" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF LbFlag THEN BEGIN
+            GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Approved;
+            GrEmplFieldLine."W/Status Processing" := FALSE;
+            GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+               GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Superior 5",1,FORMAT(GrEmplFieldLine."W/Process No."));
+          END;
+        END;
+      END;
+      IF GrEmplFieldLine."W/Superior No. 6" = GrEmployee."No." THEN BEGIN
+        IF (GrEmplFieldLine."W/Superior Confirmation y 6" = FALSE) AND
+           (GrEmplFieldLine."W/Superior Confirmation n 6" = FALSE) THEN BEGIN
+          ERROR(TgError003);
+        END;
+        IF (GrEmplFieldLine."W/Superior Confirmation y 6" = TRUE) AND
+           (GrEmplFieldLine."W/Superior Confirmation n 6" = TRUE) THEN BEGIN
+          ERROR(TgError001);
+        END;
+        GrEmplFieldLine."W/Superior Date 6" := TODAY;
+        IF GrEmplFieldLine."W/Superior Confirmation n 6" THEN BEGIN
+          GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Rejected;
+          GrEmplFieldLine."W/Status Processing" := FALSE;
+          GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+             GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Superior 6",2,FORMAT(GrEmplFieldLine."W/Process No."));
+        END ELSE BEGIN
+          LbFlag := TRUE;
+          IF GrEmplFieldLine."W/Superior No. 1" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 1" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 1 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 1" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 2" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 2" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 2 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 2" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 3" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 3" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 3 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 3" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 4" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 4" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 4 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 4" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF GrEmplFieldLine."W/Superior No. 5" <> '' THEN BEGIN
+            IF GrEmplFieldLine."W/Superior Confirmation n 5" THEN BEGIN
+              LbFlag := FALSE;
+            END;
+            IF (GrEmplFieldLine."W/Superior No. 5 mandatory" = TRUE) AND
+               (GrEmplFieldLine."W/Superior Confirmation y 5" = FALSE) THEN BEGIN
+              LbFlag := FALSE;
+            END;
+          END;
+          IF LbFlag THEN BEGIN
+            GrEmplFieldLine."W/Status Appl. Management" := GrEmplFieldLine."W/Status Appl. Management"::Approved;
+            GrEmplFieldLine."W/Status Processing" := FALSE;
+            GuExpServices.CreateEMail(GrEmployee."No.",GrEmplFieldLine."W/Employee No.",GrEmplFieldLine."W/From Date",GrEmplFieldLine."W/To Date",
+               GrEmplFieldLine."W/Time Acc. No. - Miss. Day 1",GrEmplFieldLine."W/Time Acc. No. - Miss. Day 2",GrEmplFieldLine."W/Comment on Superior 6",1,FORMAT(GrEmplFieldLine."W/Process No."));
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetStatusProcessed@1000000001() : Boolean;
+    BEGIN
+      IF "W/Stand-In No. 1" = GrEmployee."No." THEN BEGIN
+        IF ("W/Stand-In Confirmation y 1" = TRUE) OR
+           ("W/Stand-In Confirmation n 1" = TRUE) THEN BEGIN
+          EXIT(TRUE);
+        END;
+      END;
+      IF "W/Stand-In No. 2" = GrEmployee."No." THEN BEGIN
+        IF ("W/Stand-In Confirmation y 2" = TRUE) OR
+           ("W/Stand-In Confirmation n 2" = TRUE) THEN BEGIN
+          EXIT(TRUE);
+        END;
+      END;
+      IF "W/Stand-In No. 3" = GrEmployee."No." THEN BEGIN
+        IF ("W/Stand-In Confirmation y 3" = TRUE) OR
+           ("W/Stand-In Confirmation n 3" = TRUE) THEN BEGIN
+          EXIT(TRUE);
+        END;
+      END;
+      IF "W/Stand-In No. 4" = GrEmployee."No." THEN BEGIN
+        IF ("W/Stand-In Confirmation y 4" = TRUE) OR
+           ("W/Stand-In Confirmation n 4" = TRUE) THEN BEGIN
+          EXIT(TRUE);
+        END;
+      END;
+      IF "W/Stand-In No. 5" = GrEmployee."No." THEN BEGIN
+        IF ("W/Stand-In Confirmation y 5" = TRUE) OR
+           ("W/Stand-In Confirmation n 5" = TRUE) THEN BEGIN
+          EXIT(TRUE);
+        END;
+      END;
+      IF "W/Stand-In No. 6" = GrEmployee."No." THEN BEGIN
+        IF ("W/Stand-In Confirmation y 6" = TRUE) OR
+           ("W/Stand-In Confirmation n 6" = TRUE) THEN BEGIN
+          EXIT(TRUE);
+        END;
+      END;
+      IF "W/Superior No. 1" = GrEmployee."No." THEN BEGIN
+        IF ("W/Superior Confirmation y 1" = TRUE) OR
+           ("W/Superior Confirmation n 1" = TRUE) THEN BEGIN
+          EXIT(TRUE);
+        END;
+      END;
+      IF "W/Superior No. 2" = GrEmployee."No." THEN BEGIN
+        IF ("W/Superior Confirmation y 2" = TRUE) OR
+           ("W/Superior Confirmation n 2" = TRUE) THEN BEGIN
+          EXIT(TRUE);
+        END;
+      END;
+      IF "W/Superior No. 3" = GrEmployee."No." THEN BEGIN
+        IF ("W/Superior Confirmation y 3" = TRUE) OR
+           ("W/Superior Confirmation n 3" = TRUE) THEN BEGIN
+          EXIT(TRUE);
+        END;
+      END;
+      IF "W/Superior No. 4" = GrEmployee."No." THEN BEGIN
+        IF ("W/Superior Confirmation y 4" = TRUE) OR
+           ("W/Superior Confirmation n 4" = TRUE) THEN BEGIN
+          EXIT(TRUE);
+        END;
+      END;
+      IF "W/Superior No. 5" = GrEmployee."No." THEN BEGIN
+        IF ("W/Superior Confirmation y 5" = TRUE) OR
+           ("W/Superior Confirmation n 5" = TRUE) THEN BEGIN
+          EXIT(TRUE);
+        END;
+      END;
+      IF "W/Superior No. 6" = GrEmployee."No." THEN BEGIN
+        IF ("W/Superior Confirmation y 6" = TRUE) OR
+           ("W/Superior Confirmation n 6" = TRUE) THEN BEGIN
+          EXIT(TRUE);
+        END;
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

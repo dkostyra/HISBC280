@@ -1,0 +1,122 @@
+OBJECT Page 5056854 Terminal Upload List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.10.20;
+    Time=15:43:12;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Terminal Upload šbersicht;
+               ENU=Terminal Upload List];
+    SourceTable=Table5056453;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1000000000;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Line No.";
+                ImplicitType=Integer }
+
+    { 1000000001;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Terminal Interface";
+                ImplicitType=Option }
+
+    { 1000000002;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Record;
+                ImplicitType=Text250 }
+
+    { 1000000003;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Status;
+                ImplicitType=Option }
+
+    { 1000000004;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Empl.Dat";
+                ImplicitType=Boolean }
+
+    { 1000000005;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="FDC-Scrap.Dat";
+                ImplicitType=Boolean }
+
+    { 1000000006;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="GARBAGE.DAT";
+                ImplicitType=Boolean }
+
+    { 1000000007;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Source File";
+                ImplicitType=Text250 }
+
+    { 1000000008;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Source Server";
+                ImplicitType=Text250 }
+
+    { 1000000009;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Entry Date";
+                ImplicitType=Date }
+
+    { 1000000010;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Entry Time";
+                ImplicitType=Time }
+
+    { 1000000011;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Entry User No.";
+                ImplicitType=Code50 }
+
+    { 1000000012;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Processed Date";
+                ImplicitType=Date }
+
+    { 1000000013;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Processed Time";
+                ImplicitType=Time }
+
+    { 1000000014;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Processed User No.";
+                ImplicitType=Code50 }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1000000002 : Codeunit 5056250;
+      GoPermissionType@1000000001 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000000 : Boolean;
+
+    BEGIN
+    END.
+  }
+}
+

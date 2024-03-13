@@ -1,0 +1,322 @@
+OBJECT Page 5056771 JobDescrCGPGroupList/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.09.19;
+    Time=17:47:37;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stellenbeschreibung Kompetenz/Ziel/Potenzial Gruppe öbersicht;
+               ENU=Job Description Competence/Goal/Potential Group List];
+    DeleteAllowed=No;
+    SourceTable=Table5056422;
+    PageType=List;
+    CardPageID=JobDescrCGPGroupCard/TM;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetupTM.GET('1');
+
+                 IF (GcJobDescrNo <> '') AND (GiJobDescrLineNo > 0) THEN BEGIN
+                   Rec.RESET;
+                   FILTERGROUP(4);
+                   Rec.SETRANGE(Rec.JobDescriptionNo,GcJobDescrNo);
+                   Rec.SETRANGE(Rec.JobDescriptionLineNo,GiJobDescrLineNo);
+                   IF Rec.FIND('-') THEN;
+                   FILTERGROUP(0);
+                 END;
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000012;  ;ActionContainer;
+                      Name=<Action1113500001>;
+                      CaptionML=DEU=<Action1113500001>;
+                      ActionContainerType=ActionItems }
+      { 1000000001;1 ;ActionGroup;
+                      Name=<Action1113500135>;
+                      CaptionML=[DEU=Funktionen;
+                                 ENU=F&unctions] }
+      { 1000000000;2 ;Action    ;
+                      Name=<Action1113500165>;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=AddAction;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LoRelatedInformation@1113500000 : ' ,Job,Position,Function,Title,Profession,Denomination,Special Skill/Project,Equipment/Payment in Kind,Individual Perspective,Education,Qualification,Certificate,Activity,Institute,Contract,Status History,Attachment,Template,Assessment Level,Task,Location,Language,Professional Experience,Working Program,Favourites,Membership,Award,General Info Type,Budget/Compensation,Reason,Interview,General Info,Dimension,Employee Relation Matrix,Competence-Group,Goal-Group,Potential-Group,Property-Group,All,Job Matrix';
+                                 LoGeneralInfoTypeDefault@1113500002 : ' ,Salutation,Authority,Education Major Subject,Complaint Facts,Complaint Activity,Complaint Consequence,Disabled';
+                               BEGIN
+                                 IF (Rec.JobDescriptionNo <> '') AND (Rec.JobDescriptionLineNo > 0) AND
+                                    (Rec.CompGoalPotGroupNo <> '') AND (Rec.CompGoalPotGroupLineNo > 0) THEN BEGIN
+                                   CLEAR(GfJobCGPGroupCard);
+                                   GfJobCGPGroupCard.Def(Rec.JobDescriptionNo,Rec.JobDescriptionLineNo,Rec.CompGoalPotGroupNo,Rec.CompGoalPotGroupLineNo);
+                                   GfJobCGPGroupCard.RUN;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1000000015;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000016;1;Group  ;
+                GroupType=Repeater }
+
+    { 1000000002;2;Field  ;
+                Name=Type;
+                CaptionML=[DEU=Art;
+                           ENU=Type];
+                ApplicationArea=#All;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 1000000011;2;Field  ;
+                Name=CompGoalPotGroupNo;
+                CaptionML=[DEU=Kompetenz/Ziel/Potenzial Gruppennr.;
+                           ENU=Comp Goal Pot Group No];
+                ApplicationArea=#All;
+                SourceExpr=CompGoalPotGroupNo;
+                OnValidate=BEGIN
+                             IF xRec.CompGoalPotGroupNo <> '' THEN BEGIN
+                               MESSAGE(TgText002);
+                             END ELSE BEGIN
+                               IF Rec.CompGoalPotGroupNo <> '' THEN BEGIN
+                                 IF GrCGPGroup.GET(Rec.CompGoalPotGroupNo) THEN BEGIN
+                                   FillJobCGPGroupLine;
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           IF xRec.CompGoalPotGroupNo <> '' THEN BEGIN
+                             MESSAGE(TgText002);
+                           END ELSE BEGIN
+                             GrCGPGroup.RESET;
+                             CLEAR(GfCGPGroupList);
+                             GfCGPGroupList.SETTABLEVIEW(GrCGPGroup);
+                             GfCGPGroupList.LOOKUPMODE(TRUE);
+                             IF GfCGPGroupList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfCGPGroupList.GETRECORD(GrCGPGroup);
+                               Rec.CompGoalPotGroupNo := GrCGPGroup.CompGoalPotGroupNo;
+                               FillJobCGPGroupLine;
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000010;2;Field  ;
+                Name=CompGoalPotGroupLineNo;
+                CaptionML=[DEU=Kompetenz/Ziel/Potenzial Gruppe Zeilennr.;
+                           ENU=Comp Goal Pot Group LineNo];
+                ApplicationArea=#All;
+                SourceExpr=CompGoalPotGroupLineNo;
+                ImplicitType=Integer }
+
+    { 1000000008;2;Field  ;
+                Name=Description;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                Editable=FALSE;
+                ImplicitType=Text250 }
+
+    { 1000000007;2;Field  ;
+                Name=Description2;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description2];
+                ApplicationArea=#All;
+                SourceExpr=Description2;
+                Editable=FALSE;
+                ImplicitType=Text30 }
+
+    { 1000000006;2;Field  ;
+                Name=DimensionFromDate;
+                CaptionML=[DEU=Von Datum;
+                           ENU=From Date];
+                ApplicationArea=#All;
+                SourceExpr=DimensionFromDate;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 1000000005;2;Field  ;
+                Name=DimensionToDate;
+                CaptionML=[DEU=Bis Datum;
+                           ENU=To Date];
+                ApplicationArea=#All;
+                SourceExpr=DimensionToDate;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 1000000009;2;Field  ;
+                Name=DimensionCode;
+                CaptionML=[DEU=Dim.Code;
+                           ENU=Dimension Code];
+                ApplicationArea=#All;
+                SourceExpr=DimensionCode;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 1000000004;2;Field  ;
+                Name=DimensionValue;
+                CaptionML=[DEU=Dim.Wert;
+                           ENU=Dimension Value];
+                ApplicationArea=#All;
+                SourceExpr=DimensionValue;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 1000000003;2;Field  ;
+                Name=DimensionValueDescription;
+                CaptionML=[DEU=Beschreibung (Dim);
+                           ENU=Dimension Value Description];
+                ApplicationArea=#All;
+                SourceExpr=DimensionValueDescription;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+    VAR
+      GfJobCGPGroupCard@1000000009 : Page 5056770;
+      GfCGPGroupList@1000000004 : Page 5056392;
+      GuStdServices@1000000010 : Codeunit 5056250;
+      GuApplServices@1113500012 : Codeunit 5056255;
+      GrSetupTM@1113500013 : Record 5056275;
+      TgText001@1113500006 : TextConst 'DEU=Keine DatensÑtze innerhalb der Funktion <Diagnose> gefunden;ENU=No records found in function <Diagnostics>';
+      GrCGPGroup@1000000006 : Record 5056273;
+      GrCGPGroupLine@1000000005 : Record 5056274;
+      GrJobCGPGroup@1000000003 : Record 5056422;
+      GrJobCGPGroupLine@1000000002 : Record 5056423;
+      GoPermissionType@1000000012 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000011 : Boolean;
+      GcJobDescrNo@1000000001 : Code[20];
+      GiJobDescrLineNo@1000000000 : Integer;
+      TgText002@1000000008 : TextConst 'DEU=Existierende Zeilen dÅrfen an dieser Stelle nicht verÑndert werden;ENU=Existing lines can not be changed at this position';
+      TgText003@1000000007 : TextConst 'DEU=Sollen die erzeugten Daten der aktuellen Periode zugeordnet werden?;ENU=Do you want to assign the data to the current period?';
+      TgError999@1000000013 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE Def@1000000000(PcJobDescrNo@1000000000 : Code[20];PiJobDescrLineNo@1000000001 : Integer);
+    BEGIN
+      GcJobDescrNo := PcJobDescrNo;
+      GiJobDescrLineNo := PiJobDescrLineNo;
+    END;
+
+    PROCEDURE FillJobCGPGroupLine@1000000001();
+    BEGIN
+      IF (GrSetupTM.BeginOfCurrentPeriod <> 0D) AND (GrSetupTM.EndOfCurrentPeriod <> 0D) THEN BEGIN
+        IF CONFIRM(TgText003,FALSE) THEN BEGIN
+          Rec.DimensionFromDate := GrSetupTM.BeginOfCurrentPeriod;
+          Rec.DimensionToDate := GrSetupTM.EndOfCurrentPeriod;
+        END;
+      END;
+
+      IF Rec.Description = '' THEN BEGIN
+        Rec.Description := GrCGPGroup.Description;
+      END;
+      IF Rec.Description2 = '' THEN BEGIN
+        Rec.Description2 := GrCGPGroup.Description2;
+      END;
+      IF Rec.CompGoalPotGroupLineNo = 0 THEN BEGIN
+        Rec.CompGoalPotGroupLineNo := 1;
+        GrJobCGPGroup.RESET;
+        GrJobCGPGroup.SETRANGE(GrJobCGPGroup.JobDescriptionNo,Rec.JobDescriptionNo);
+        GrJobCGPGroup.SETRANGE(GrJobCGPGroup.JobDescriptionLineNo,Rec.JobDescriptionLineNo);
+        GrJobCGPGroup.SETRANGE(GrJobCGPGroup.CompGoalPotGroupNo,Rec.CompGoalPotGroupNo);
+        IF GrJobCGPGroup.FINDLAST THEN BEGIN
+          Rec.CompGoalPotGroupLineNo := GrJobCGPGroup.CompGoalPotGroupLineNo + 100;
+        END;
+      END;
+      GrJobCGPGroupLine.RESET;
+      GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.JobDescriptionNo,Rec.JobDescriptionNo);
+      GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.JobDescriptionLineNo,Rec.JobDescriptionLineNo);
+      GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.CompGoalPotGroupNo,Rec.CompGoalPotGroupNo);
+      GrJobCGPGroupLine.SETRANGE(GrJobCGPGroupLine.CompGoalPotGroupLineNo,Rec.CompGoalPotGroupLineNo);
+      IF GrJobCGPGroupLine.FIND('-') THEN BEGIN
+        GrJobCGPGroupLine.DELETEALL;
+      END;
+      GrCGPGroupLine.RESET;
+      GrCGPGroupLine.SETRANGE(GrCGPGroupLine.CompGoalPotGroupNo,Rec.CompGoalPotGroupNo);
+      IF GrCGPGroupLine.FIND('-') THEN BEGIN
+        REPEAT
+          GrJobCGPGroupLine.INIT;
+          GrJobCGPGroupLine.JobDescriptionNo := Rec.JobDescriptionNo;
+          GrJobCGPGroupLine.JobDescriptionLineNo := Rec.JobDescriptionLineNo;
+          GrJobCGPGroupLine.CompGoalPotGroupNo := Rec.CompGoalPotGroupNo;
+          GrJobCGPGroupLine.CompGoalPotGroupLineNo := Rec.CompGoalPotGroupLineNo;
+          GrJobCGPGroupLine.LineNo := GrCGPGroupLine.LineNo;
+          GrJobCGPGroupLine.INSERT(TRUE);
+          GrJobCGPGroupLine.StructureNo1 := GrCGPGroupLine.StructureNo1;
+          GrJobCGPGroupLine.StructureNo2 := GrCGPGroupLine.StructureNo2;
+          GrJobCGPGroupLine.StructureNo3 := GrCGPGroupLine.StructureNo3;
+          GrJobCGPGroupLine.StructureNo4 := GrCGPGroupLine.StructureNo4;
+          GrJobCGPGroupLine.StructureNo5 := GrCGPGroupLine.StructureNo5;
+          GrJobCGPGroupLine.StructureNo6 := GrCGPGroupLine.StructureNo6;
+          GrJobCGPGroupLine.StructureNo7 := GrCGPGroupLine.StructureNo7;
+          GrJobCGPGroupLine.StructureNo8 := GrCGPGroupLine.StructureNo8;
+          GrJobCGPGroupLine.AssessmentLevelNo := GrCGPGroupLine.AssessmentLevelNo;
+          GrJobCGPGroupLine.AssessmentLevelLineNo := GrCGPGroupLine.AssessmentLevelLineNo;
+          GrJobCGPGroupLine.AssessmentRequirementType := GrCGPGroupLine.AssessmentRequirementType;
+          GrJobCGPGroupLine.AssessmentLevelSource := GrJobCGPGroupLine.AssessmentLevelSource::"Job Description Evaluation Target";
+          GrJobCGPGroupLine.AssessmentScale1 := GrCGPGroupLine.AssessmentScale1;
+          GrJobCGPGroupLine.AssessmentScale2 := GrCGPGroupLine.AssessmentScale2;
+          GrJobCGPGroupLine.AssessmentScale3 := GrCGPGroupLine.AssessmentScale3;
+          GrJobCGPGroupLine.AssessmentScale4 := GrCGPGroupLine.AssessmentScale4;
+          GrJobCGPGroupLine.AssessmentScale5 := GrCGPGroupLine.AssessmentScale5;
+          GrJobCGPGroupLine.AssessmentScale6 := GrCGPGroupLine.AssessmentScale6;
+          GrJobCGPGroupLine.AssessmentScale7 := GrCGPGroupLine.AssessmentScale7;
+          GrJobCGPGroupLine.AssessmentScale8 := GrCGPGroupLine.AssessmentScale8;
+          GrJobCGPGroupLine.AssessmentScale9 := GrCGPGroupLine.AssessmentScale9;
+          GrJobCGPGroupLine.AssessmentScale10 := GrCGPGroupLine.AssessmentScale10;
+          GrJobCGPGroupLine.DimensionCode := Rec.DimensionCode;
+          GrJobCGPGroupLine.DimensionValue := Rec.DimensionValue;
+          GrJobCGPGroupLine.DimensionFromDate := Rec.DimensionFromDate;
+          GrJobCGPGroupLine.DimensionToDate := Rec.DimensionToDate;
+          GrJobCGPGroupLine.MODIFY(TRUE);
+        UNTIL GrCGPGroupLine.NEXT = 0;
+      END;
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

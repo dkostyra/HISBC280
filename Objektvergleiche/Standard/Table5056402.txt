@@ -1,0 +1,276 @@
+OBJECT Table 5056402 CompGoalPotStructTree/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.08.16;
+    Time=09:52:49;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageCompGoalPotStructTree = GrUserLineTM.PageCompGoalPotStructTree::read) OR
+                      (GrUserLineTM.PageCompGoalPotStructTree = GrUserLineTM.PageCompGoalPotStructTree::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageCompGoalPotStructTree = GrUserLineTM.PageCompGoalPotStructTree::read) OR
+                      (GrUserLineTM.PageCompGoalPotStructTree = GrUserLineTM.PageCompGoalPotStructTree::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnDelete=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageCompGoalPotStructTree = GrUserLineTM.PageCompGoalPotStructTree::read) OR
+                      (GrUserLineTM.PageCompGoalPotStructTree = GrUserLineTM.PageCompGoalPotStructTree::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               GrCGPAssTree.RESET;
+               GrCGPAssTree.SETRANGE(GrCGPAssTree.StructureNo1,Rec.StructureNo1);
+               GrCGPAssTree.SETRANGE(GrCGPAssTree.StructureNo2,Rec.StructureNo2);
+               GrCGPAssTree.SETRANGE(GrCGPAssTree.StructureNo3,Rec.StructureNo3);
+               GrCGPAssTree.SETRANGE(GrCGPAssTree.StructureNo4,Rec.StructureNo4);
+               GrCGPAssTree.SETRANGE(GrCGPAssTree.StructureNo5,Rec.StructureNo5);
+               GrCGPAssTree.SETRANGE(GrCGPAssTree.StructureNo6,Rec.StructureNo6);
+               GrCGPAssTree.SETRANGE(GrCGPAssTree.StructureNo7,Rec.StructureNo7);
+               GrCGPAssTree.SETRANGE(GrCGPAssTree.StructureNo8,Rec.StructureNo8);
+               IF GrCGPAssTree.FIND('-') THEN
+                 ERROR(TgError001,GrCGPAssTree.TABLECAPTION,
+                   GrCGPAssTree.StructureNo1,GrCGPAssTree.StructureNo2,GrCGPAssTree.StructureNo3,
+                   GrCGPAssTree.StructureNo4,GrCGPAssTree.StructureNo5,GrCGPAssTree.StructureNo6,
+                   GrCGPAssTree.StructureNo7,GrCGPAssTree.StructureNo8);
+             END;
+
+    OnRename=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageCompGoalPotStructTree = GrUserLineTM.PageCompGoalPotStructTree::read) OR
+                      (GrUserLineTM.PageCompGoalPotStructTree = GrUserLineTM.PageCompGoalPotStructTree::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Kompetenz/Ziel/Potenzial Struktur-Baum;
+               ENU=Competence/Goal/Potential Structure-Tree];
+    Description=GrCGPStructTree;
+  }
+  FIELDS
+  {
+    { 1   ;   ;StructureNo1        ;Code20        ;TableRelation=CompGoalPotStructElement/TM.StructureNo WHERE (StructureType=CONST(1. Structure-Element));
+                                                   CaptionML=[DEU=Struktur Nr. 1;
+                                                              ENU=StructureNo1];
+                                                   NotBlank=Yes }
+    { 2   ;   ;StructureNo2        ;Code20        ;TableRelation=CompGoalPotStructElement/TM.StructureNo WHERE (StructureType=CONST(2. Structure-Element));
+                                                   CaptionML=[DEU=Struktur Nr. 2;
+                                                              ENU=StructureNo2] }
+    { 3   ;   ;StructureNo3        ;Code20        ;TableRelation=CompGoalPotStructElement/TM.StructureNo WHERE (StructureType=CONST(3. Structure-Element));
+                                                   CaptionML=[DEU=Struktur Nr. 3;
+                                                              ENU=StructureNo3] }
+    { 4   ;   ;StructureNo4        ;Code20        ;TableRelation=CompGoalPotStructElement/TM.StructureNo WHERE (StructureType=CONST(4. Structure-Element));
+                                                   CaptionML=[DEU=Struktur Nr. 4;
+                                                              ENU=StructureNo4] }
+    { 5   ;   ;StructureNo5        ;Code20        ;TableRelation=CompGoalPotStructElement/TM.StructureNo WHERE (StructureType=CONST(5. Structure-Element));
+                                                   CaptionML=[DEU=Struktur Nr. 5;
+                                                              ENU=StructureNo5] }
+    { 6   ;   ;StructureNo6        ;Code20        ;TableRelation=CompGoalPotStructElement/TM.StructureNo WHERE (StructureType=CONST(6. Structure-Element));
+                                                   CaptionML=[DEU=Struktur Nr. 6;
+                                                              ENU=StructureNo6] }
+    { 7   ;   ;StructureNo7        ;Code20        ;TableRelation=CompGoalPotStructElement/TM.StructureNo WHERE (StructureType=CONST(7. Structure-Element));
+                                                   CaptionML=[DEU=Struktur Nr. 7;
+                                                              ENU=StructureNo7] }
+    { 8   ;   ;StructureNo8        ;Code20        ;TableRelation=CompGoalPotStructElement/TM.StructureNo WHERE (StructureType=CONST(8. Structure-Element));
+                                                   CaptionML=[DEU=Struktur Nr. 8;
+                                                              ENU=StructureNo8] }
+    { 9   ;   ;CompGoalPotType     ;Option        ;CaptionML=[DEU=Kompetenz/Ziel/Potenzial Art;
+                                                              ENU=CompGoalPotType];
+                                                   OptionCaptionML=[DEU=" ,Kompetenz,Ziel,Potenzial";
+                                                                    ENU=" ,Competence,Goal,Potential"];
+                                                   OptionString=[ ,Competence,Goal,Potential] }
+    { 5000;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5010;   ;Description2        ;Text30        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description2] }
+    { 5100;   ;Structure1Description;Text250      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description WHERE (StructureNo=FIELD(StructureNo1),
+                                                                                                                     StructureType=CONST(1. Structure-Element),
+                                                                                                                     CompGoalPotType=FIELD(CompGoalPotType)));
+                                                   CaptionML=[DEU=Struktur 1 Beschreibung;
+                                                              ENU=Structure1Description];
+                                                   Editable=No }
+    { 5105;   ;Structure1Description2;Text30      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description2 WHERE (StructureNo=FIELD(StructureNo1),
+                                                                                                                      StructureType=CONST(1. Structure-Element),
+                                                                                                                      CompGoalPotType=FIELD(CompGoalPotType)));
+                                                   CaptionML=[DEU=Struktur 1 Beschreibung 2;
+                                                              ENU=Structure1Description2];
+                                                   Editable=No }
+    { 5110;   ;Structure2Description;Text250      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description WHERE (StructureNo=FIELD(StructureNo2),
+                                                                                                                     StructureType=CONST(2. Structure-Element),
+                                                                                                                     CompGoalPotType=FIELD(CompGoalPotType)));
+                                                   CaptionML=[DEU=Struktur 2 Beschreibung;
+                                                              ENU=Structure2Description];
+                                                   Editable=No }
+    { 5115;   ;Structure2Description2;Text30      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description2 WHERE (StructureNo=FIELD(StructureNo2),
+                                                                                                                      StructureType=CONST(2. Structure-Element),
+                                                                                                                      CompGoalPotType=FIELD(CompGoalPotType)));
+                                                   CaptionML=[DEU=Struktur 2 Beschreibung 2;
+                                                              ENU=Structure2Description2];
+                                                   Editable=No }
+    { 5120;   ;Structure3Description;Text250      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description WHERE (StructureNo=FIELD(StructureNo3),
+                                                                                                                     StructureType=CONST(3. Structure-Element),
+                                                                                                                     CompGoalPotType=FIELD(CompGoalPotType)));
+                                                   CaptionML=[DEU=Struktur 3 Beschreibung;
+                                                              ENU=Structure3Description];
+                                                   Editable=No }
+    { 5125;   ;Structure3Description2;Text30      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description2 WHERE (StructureNo=FIELD(StructureNo3),
+                                                                                                                      StructureType=CONST(3. Structure-Element),
+                                                                                                                      CompGoalPotType=FIELD(CompGoalPotType)));
+                                                   CaptionML=[DEU=Struktur 3 Beschreibung 2;
+                                                              ENU=Structure3Description2];
+                                                   Editable=No }
+    { 5130;   ;Structure4Description;Text250      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description WHERE (StructureNo=FIELD(StructureNo4),
+                                                                                                                     StructureType=CONST(4. Structure-Element),
+                                                                                                                     CompGoalPotType=FIELD(CompGoalPotType)));
+                                                   CaptionML=[DEU=Struktur 4 Beschreibung;
+                                                              ENU=Structure4Description];
+                                                   Editable=No }
+    { 5135;   ;Structure4Description2;Text30      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description2 WHERE (StructureNo=FIELD(StructureNo4),
+                                                                                                                      StructureType=CONST(4. Structure-Element),
+                                                                                                                      CompGoalPotType=FIELD(CompGoalPotType)));
+                                                   CaptionML=[DEU=Struktur 4 Beschreibung 2;
+                                                              ENU=Structure4Description2];
+                                                   Editable=No }
+    { 5140;   ;Structure5Description;Text250      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description WHERE (StructureNo=FIELD(StructureNo5),
+                                                                                                                     StructureType=CONST(5. Structure-Element),
+                                                                                                                     CompGoalPotType=FIELD(CompGoalPotType)));
+                                                   CaptionML=[DEU=Struktur 5 Beschreibung;
+                                                              ENU=Structure5Description];
+                                                   Editable=No }
+    { 5145;   ;Structure5Description2;Text30      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description2 WHERE (StructureNo=FIELD(StructureNo5),
+                                                                                                                      StructureType=CONST(5. Structure-Element),
+                                                                                                                      CompGoalPotType=FIELD(CompGoalPotType)));
+                                                   CaptionML=[DEU=Struktur 5 Beschreibung 2;
+                                                              ENU=Structure5Description2];
+                                                   Editable=No }
+    { 5150;   ;Structure6Description;Text250      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description WHERE (StructureNo=FIELD(StructureNo6),
+                                                                                                                     StructureType=CONST(6. Structure-Element),
+                                                                                                                     CompGoalPotType=FIELD(CompGoalPotType)));
+                                                   CaptionML=[DEU=Struktur 6 Beschreibung;
+                                                              ENU=Structure6Description];
+                                                   Editable=No }
+    { 5155;   ;Structure6Description2;Text30      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description2 WHERE (StructureNo=FIELD(StructureNo6),
+                                                                                                                      StructureType=CONST(6. Structure-Element),
+                                                                                                                      CompGoalPotType=FIELD(CompGoalPotType)));
+                                                   CaptionML=[DEU=Struktur 6 Beschreibung 2;
+                                                              ENU=Structure6Description2];
+                                                   Editable=No }
+    { 5160;   ;Structure7Description;Text250      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description WHERE (StructureNo=FIELD(StructureNo7),
+                                                                                                                     StructureType=CONST(7. Structure-Element),
+                                                                                                                     CompGoalPotType=FIELD(CompGoalPotType)));
+                                                   CaptionML=[DEU=Struktur 7 Beschreibung;
+                                                              ENU=Structure7Description];
+                                                   Editable=No }
+    { 5165;   ;Structure7Description2;Text30      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description2 WHERE (StructureNo=FIELD(StructureNo7),
+                                                                                                                      StructureType=CONST(7. Structure-Element),
+                                                                                                                      CompGoalPotType=FIELD(CompGoalPotType)));
+                                                   CaptionML=[DEU=Struktur 7 Beschreibung 2;
+                                                              ENU=Structure7Description2];
+                                                   Editable=No }
+    { 5170;   ;Structure8Description;Text250      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description WHERE (StructureNo=FIELD(StructureNo8),
+                                                                                                                     StructureType=CONST(8. Structure-Element),
+                                                                                                                     CompGoalPotType=FIELD(CompGoalPotType)));
+                                                   CaptionML=[DEU=Struktur 8 Beschreibung;
+                                                              ENU=Structure8Description];
+                                                   Editable=No }
+    { 5175;   ;Structure8Description2;Text30      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description2 WHERE (StructureNo=FIELD(StructureNo8),
+                                                                                                                      StructureType=CONST(8. Structure-Element),
+                                                                                                                      CompGoalPotType=FIELD(CompGoalPotType)));
+                                                   CaptionML=[DEU=Struktur 8 Beschreibung 2;
+                                                              ENU=Structure8Description2];
+                                                   Editable=No }
+    { 5200;   ;Points              ;Integer       ;CaptionML=[DEU=Punkte;
+                                                              ENU=Points] }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte énderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;StructureNo1,StructureNo2,StructureNo3,StructureNo4,StructureNo5,StructureNo6,StructureNo7,StructureNo8,CompGoalPotType;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GrUserLineTM@1000000000 : Record 5056261;
+      GrCGPAssTree@1113500000 : Record 5056403;
+      TgError001@1113500001 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit den ZugriffsschlÅsseln %2,%3,%4,%5,%6,%7,%8,%9 zugeordnet und daher nicht lîschbar ";ENU=This record is still allocated to table %1 with the keys %2 and %3 and thus cannot be deleted.';
+      TgError999@1000000001 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    BEGIN
+    END.
+  }
+}
+

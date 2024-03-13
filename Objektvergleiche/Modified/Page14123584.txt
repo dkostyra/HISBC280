@@ -1,0 +1,106 @@
+OBJECT Page 14123584 ES Object FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Objektstatistiken;
+               ENU=Object Statistics];
+    ApplicationArea=#All;
+    SourceTable=Table14123509;
+    PopulateAllFields=Yes;
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520001;1;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Type";
+                ImplicitType=Option }
+
+    { 1240520003;1;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object ID";
+                ImplicitType=Integer }
+
+    { 1240520023;1;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Name";
+                ImplicitType=Text30 }
+
+    { 1240520005;1;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Caption";
+                ImplicitType=Text249 }
+
+    { 1240520025;1;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Source/DataItem Table ID";
+                ImplicitType=Integer }
+
+    { 1240520007;1;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Role Permissions";
+                ImplicitType=Integer }
+
+    { 1240520021;1;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Summary Permissions";
+                ImplicitType=Integer }
+
+    { 1240520009;1;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Relations;
+                ImplicitType=Integer }
+
+    { 1240520011;1;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Used as Relations";
+                ImplicitType=Integer }
+
+    { 1240520029;1;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Quick Security Type";
+                ImplicitType=Option }
+
+    { 1240520013;1;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Limited Access Objects";
+                ImplicitType=Integer }
+
+    { 1240520015;1;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Free Access Objects";
+                ImplicitType=Integer }
+
+    { 1240520017;1;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Security Filter Objects";
+                ImplicitType=Integer }
+
+    { 1240520019;1;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Limited License Objects";
+                ImplicitType=Integer }
+
+    { 1240520027;1;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Limited User Included Objects";
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

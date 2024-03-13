@@ -1,0 +1,175 @@
+OBJECT Codeunit 50510 Job Posting Approval Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE IsJobPostingAllowed@50000(JobNoPar@50000 : Code[20];PostingDatePar@50002 : Date);
+    VAR
+      JobLoc@50001 : Record 167;
+      C_NoPostingAllowedErr@50003 : TextConst 'DEU=FÅr das Projekt %1 sind keine weiteren Buchungen ab dem %2 erlaubt.;ENU=For the job %1 no further postings after %2 are allowed.';
+      UserSetup@50004 : Record 91;
+    BEGIN
+      // called in codeunit 86
+      UserSetup.GET(USERID);
+      IF UserSetup."Edit Job Closing" THEN BEGIN
+        EXIT;
+      END;
+      JobLoc.GET(JobNoPar);
+      IF (JobLoc."Postings Allowed Until" < PostingDatePar) AND
+         (JobLoc."Postings Allowed Until" <> 0D)
+      THEN BEGIN
+        ERROR(C_NoPostingAllowedErr,JobNoPar,JobLoc."Postings Allowed Until");
+      END;
+    END;
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,"Posting Date")]
+    LOCAL PROCEDURE CheckPostingDateApprovalOnValidatePostingDateOnPurchHeader@50003(VAR Rec@50000 : Record 38;VAR xRec@50001 : Record 38;CurrFieldNo@50002 : Integer);
+    VAR
+      PurchaseLineLoc@50003 : Record 39;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+      IF Rec."Job No." <> '' THEN BEGIN
+        IsJobPostingAllowed(Rec."Job No.",Rec."Posting Date");
+      END ELSE BEGIN
+        PurchaseLineLoc.SETRANGE("Document Type",Rec."Document Type");
+        PurchaseLineLoc.SETRANGE("Document No.",Rec."No.");
+        PurchaseLineLoc.SETFILTER("Job No.",'<>%1','');
+        IF PurchaseLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            IsJobPostingAllowed(PurchaseLineLoc."Job No.",Rec."Posting Date");
+          UNTIL PurchaseLineLoc.NEXT = 0;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,39,OnAfterValidateEvent,"Job No.")]
+    LOCAL PROCEDURE CheckPostingDateApprovalOnValidateJobNoOnPurchLine@50002(VAR Rec@50000 : Record 39;VAR xRec@50001 : Record 39;CurrFieldNo@50002 : Integer);
+    VAR
+      PurchaseHeaderLoc@50003 : Record 38;
+    BEGIN
+      IF Rec.ISTEMPORARY OR
+         (Rec."Job No." = '')
+      THEN BEGIN
+        EXIT;
+      END;
+      PurchaseHeaderLoc.GET(Rec."Document Type",Rec."Document No.");
+      IsJobPostingAllowed(Rec."Job No.",PurchaseHeaderLoc."Posting Date");
+    END;
+
+    [EventSubscriber(Table,5050255,OnAfterValidateEvent,"Job No./Customer")]
+    LOCAL PROCEDURE CheckPostingDateApprovalAfterValidateJobNoOnTEPartAccLine@50006(VAR Rec@50000 : Record 5050255;VAR xRec@50001 : Record 5050255;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec.ISTEMPORARY OR
+         (Rec."Job No./Customer" = '')
+      THEN BEGIN
+        EXIT;
+      END;
+
+      IF Rec."Departure Date" <> 0D THEN BEGIN
+        IsJobPostingAllowed(Rec."Job No./Customer",Rec."Departure Date");
+      END;
+      IF Rec."Arrival Date" <> 0D THEN BEGIN
+        IsJobPostingAllowed(Rec."Job No./Customer",Rec."Arrival Date");
+      END;
+    END;
+
+    [EventSubscriber(Table,5050255,OnAfterValidateEvent,"Arrival Date")]
+    LOCAL PROCEDURE CheckPostingDateApprovalAfterValidateArrivalDateOnTEPartAccLine@50008(VAR Rec@50000 : Record 5050255;VAR xRec@50001 : Record 5050255;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec.ISTEMPORARY OR
+         (Rec."Job No./Customer" = '') OR
+         (Rec."Arrival Date" = 0D)
+      THEN BEGIN
+        EXIT;
+      END;
+
+      IsJobPostingAllowed(Rec."Job No./Customer",Rec."Arrival Date");
+    END;
+
+    [EventSubscriber(Table,5050255,OnAfterValidateEvent,"Departure Date")]
+    LOCAL PROCEDURE CheckPostingDateApprovalAfterValidateDepatureDateOnTEPartAccLine@50009(VAR Rec@50000 : Record 5050255;VAR xRec@50001 : Record 5050255;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec.ISTEMPORARY OR
+         (Rec."Job No./Customer" = '') OR
+         (Rec."Departure Date" = 0D)
+      THEN BEGIN
+        EXIT;
+      END;
+
+      IsJobPostingAllowed(Rec."Job No./Customer",Rec."Departure Date");
+    END;
+
+    PROCEDURE IsJobDeactivated@50001(JobNoPar@50000 : Code[20]);
+    VAR
+      UserSetup@50001 : Record 91;
+      JobLoc@50002 : Record 167;
+      C_JobIsDeactivatedMsg@50003 : TextConst 'DEU=FÅr Projekt %1 wurde bereits eine Deaktivierung gebucht.;ENU=For Job %1 a deactivation was already posted.';
+    BEGIN
+      JobLoc.GET(JobNoPar);
+      IF NOT JobLoc."Deactivated with Cl. Invoice" THEN BEGIN
+        EXIT;
+      END;
+
+      UserSetup.GET(USERID);
+      IF UserSetup."Edit Job Closing" OR UserSetup."Edit Job Sales Correction" THEN BEGIN
+        MESSAGE(C_JobIsDeactivatedMsg,JobNoPar);
+      END;
+    END;
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,"Posting Date")]
+    LOCAL PROCEDURE CheckJobDeactivatedOnValidatePostingDatePurchHeader@50004(VAR Rec@50000 : Record 38;VAR xRec@50001 : Record 38;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec.ISTEMPORARY OR
+         (Rec."Posting Date" = 0D) OR
+         (Rec."Job No." = '')
+      THEN BEGIN
+        EXIT;
+      END;
+
+      IsJobDeactivated(Rec."Job No.");
+    END;
+
+    [EventSubscriber(Table,36,OnAfterValidateEvent,"Posting Date")]
+    LOCAL PROCEDURE CheckJobDeactivatedOnValidatePostingDateSalesHeader@50005(VAR Rec@50000 : Record 36;VAR xRec@50001 : Record 36;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec.ISTEMPORARY OR
+         (Rec."Posting Date" = 0D) OR
+         (Rec."Job No." = '')
+      THEN BEGIN
+        EXIT;
+      END;
+
+      IsJobDeactivated(Rec."Job No.");
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     540          Created
+                              922          IsJobPostingAllowed: check User Setup
+                              1055         new functions: IsJobDeactivated, CheckJobDeactivatedOnValidatePostingDatePurchHeader,
+                                           CheckJobDeactivatedOnValidatePostingDateSalesHeader
+                              1055/HF      Handle Empty JobNo.
+    }
+    END.
+  }
+}
+

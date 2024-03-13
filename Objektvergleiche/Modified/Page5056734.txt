@@ -1,0 +1,198 @@
+OBJECT Page 5056734 CockpitControlList/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.12.20;
+    Time=23:52:35;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Cockpit Steuerung öbersicht;
+               ENU=Cockpit Control List];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    SourceTable=Table5056409;
+    PageType=List;
+    UsageCategory=Administration;
+    CardPageID=CockpitControlCard/TM;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetupTM.GET('1');
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1113500000;2;Field  ;
+                Name=No.;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 1113500088;2;Field  ;
+                Name=Description;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                ImplicitType=Text250 }
+
+    { 1113500089;2;Field  ;
+                Name=Description2;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description2];
+                ApplicationArea=#All;
+                SourceExpr=Description2;
+                ImplicitType=Text30 }
+
+    { 1113500001;2;Field  ;
+                Name=EmployeeDateType;
+                CaptionML=[DEU=Pers.Datum Typ;
+                           ENU=Employee Date Type];
+                ApplicationArea=#All;
+                SourceExpr=EmployeeDateType;
+                ImplicitType=Option }
+
+    { 1113500004;2;Field  ;
+                Name=EmployeeDatePriority;
+                CaptionML=[DEU=Pers.Datum PrioritÑt;
+                           ENU=Employee Date Priority];
+                ApplicationArea=#All;
+                SourceExpr=EmployeeDatePriority;
+                ImplicitType=Option }
+
+    { 1113500002;2;Field  ;
+                Name=PropertyProcessing;
+                CaptionML=[DEU=Eig.Verarbeitung;
+                           ENU=Property Processing];
+                ApplicationArea=#All;
+                SourceExpr=PropertyProcessing;
+                ImplicitType=Option }
+
+    { 1113500009;2;Field  ;
+                Name=PropertyAll;
+                CaptionML=[DEU=Alle Eigenschaften;
+                           ENU=Property All];
+                ApplicationArea=#All;
+                SourceExpr=PropertyAll;
+                ImplicitType=Boolean }
+
+    { 1113500010;2;Field  ;
+                Name=PropertyType;
+                CaptionML=[DEU=Eig.Art;
+                           ENU=Property Type];
+                ApplicationArea=#All;
+                SourceExpr=PropertyType;
+                ImplicitType=Option }
+
+    { 1000000002;2;Field  ;
+                Name=ClassPropertyNo;
+                CaptionML=[DEU=Kat.Eigens.Nr.;
+                           ENU=Class Property No];
+                ApplicationArea=#All;
+                SourceExpr=ClassPropertyNo;
+                ImplicitType=Code20 }
+
+    { 1000000001;2;Field  ;
+                Name=ClassPropertyLineNo;
+                CaptionML=[DEU=Zeile Nr. (KAT);
+                           ENU=Class Property LineNo];
+                ApplicationArea=#All;
+                SourceExpr=ClassPropertyLineNo;
+                ImplicitType=Integer }
+
+    { 1000000000;2;Field  ;
+                Name=ClassPropertyDescr;
+                CaptionML=[DEU=Beschreibung (KAT);
+                           ENU=Class Property Descr];
+                ApplicationArea=#All;
+                SourceExpr=ClassPropertyDescr;
+                ImplicitType=Text250 }
+
+    { 1113500003;2;Field  ;
+                Name=PropertySubType;
+                CaptionML=[DEU=Eig.Sub-Art;
+                           ENU=Property Sub Type];
+                ApplicationArea=#All;
+                SourceExpr=PropertySubType;
+                ImplicitType=Option }
+
+    { 1113500011;2;Field  ;
+                Name=PropertyPriority;
+                CaptionML=[DEU=Eig.PrioritÑt;
+                           ENU=Property Priority];
+                ApplicationArea=#All;
+                SourceExpr=PropertyPriority;
+                ImplicitType=Option }
+
+    { 1113500006;2;Field  ;
+                Name=CockpitToDoNo;
+                CaptionML=[DEU=To-Do Nr.;
+                           ENU=Cockpit ToDo No];
+                ApplicationArea=#All;
+                SourceExpr=CockpitToDoNo;
+                ImplicitType=Code20 }
+
+    { 1113500007;2;Field  ;
+                Name=CockpitToDoDescr;
+                CaptionML=[DEU=To-Do Beschreibung;
+                           ENU=Cockpit ToDo Descr];
+                ApplicationArea=#All;
+                SourceExpr=CockpitToDoDescr;
+                ImplicitType=Text250 }
+
+    { 1113500015;2;Field  ;
+                Name=IndividualDateYearlyChecked;
+                CaptionML=[DEU=Individuelles Datum jÑhrlich prÅfen;
+                           ENU=Individual Date Yearly Checked];
+                ApplicationArea=#All;
+                SourceExpr=IndividualDateYearlyChecked;
+                ImplicitType=Date }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1000000000 : Codeunit 5056250;
+      GuApplServices@1113500015 : Codeunit 5056255;
+      GrSetupTM@1113500009 : Record 5056275;
+      GoPermissionType@1000000002 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000001 : Boolean;
+      TgError999@1000000003 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    BEGIN
+    END.
+  }
+}
+

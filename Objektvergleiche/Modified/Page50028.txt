@@ -1,0 +1,187 @@
+OBJECT Page 50028 Equipment Entry SubPage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.02.23;
+    Time=11:28:31;
+    Version List=HIS14.00,KVS14.24;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Ausstattung SubPage;
+               ENU=Equipment Entry SubPage];
+    SourceTable=Table50013;
+    SourceTableView=SORTING(Entry Date)
+                    ORDER(Ascending);
+    PageType=ListPart;
+    OnNewRecord=BEGIN
+                  "Entry Date" := TODAY;
+                  Date := TODAY;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 50014   ;    ;ActionContainer;
+                      Name=Aktion;
+                      ActionContainerType=ActionItems }
+      { 50016   ;1   ;ActionGroup;
+                      Name=Test;
+                      CaptionML=[DEU=PrÅfung;
+                                 ENU=Test] }
+      { 50015   ;2   ;Action    ;
+                      Name=Calculate next Test;
+                      CaptionML=[DEU=NÑchste PrÅfung berechnen;
+                                 ENU=Calculate next Test];
+                      Image=NewToDo;
+                      OnAction=BEGIN
+                                 Rec.CreateNewTestEntry;
+                               END;
+                                }
+      { 50017   ;1   ;ActionGroup;
+                      Name=Test Result;
+                      CaptionML=[DEU=PrÅfergebnis;
+                                 ENU=Test Result];
+                      Image=Confirm }
+      { 50018   ;2   ;Action    ;
+                      Name=passed;
+                      CaptionML=[DEU=bestanden;
+                                 ENU=passed];
+                      Image=Approve;
+                      OnAction=BEGIN
+                                 VALIDATE("Test Result","Test Result"::okay);
+                                 MODIFY;
+                               END;
+                                }
+      { 50019   ;2   ;Action    ;
+                      Name=not passed;
+                      CaptionML=[DEU=nicht bestanden;
+                                 ENU=not passed];
+                      Image=ClearLog;
+                      OnAction=BEGIN
+                                 VALIDATE("Test Result","Test Result"::"not okay");
+                                 MODIFY;
+                               END;
+                                }
+      { 50020   ;2   ;Action    ;
+                      Name=omitted;
+                      CaptionML=[DEU=entfallen;
+                                 ENU=omitted];
+                      Image=Reject;
+                      OnAction=BEGIN
+                                 VALIDATE("Test Result","Test Result"::"not applicable");
+                                 MODIFY;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Equipment No.";
+                ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Entry No.";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Entry Type";
+                ImplicitType=Option }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Entry Date";
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 50006;2  ;Field     ;
+                SourceExpr=Date;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Date }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Test Type";
+                ImplicitType=Code10 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Test Result";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Option }
+
+    { 50009;2  ;Field     ;
+                SourceExpr=Open;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 50026;2  ;Field     ;
+                SourceExpr="Promised Test Date";
+                ImplicitType=Date }
+
+    { 50022;2  ;Field     ;
+                SourceExpr="Internal Test";
+                ImplicitType=Boolean }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Test Description";
+                ImplicitType=Text50 }
+
+    { 50021;2  ;Field     ;
+                SourceExpr="Test Comment";
+                ImplicitType=Text150 }
+
+    { 50023;2  ;Field     ;
+                SourceExpr="Test Responsibility";
+                ImplicitType=Code20 }
+
+    { 50027;2  ;Field     ;
+                SourceExpr="Test Responsible Name";
+                ImplicitType=Text100 }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Handover to Resource No.";
+                ImplicitType=Code20 }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Handover to Resouce Name";
+                ImplicitType=Text100 }
+
+    { 50024;2  ;Field     ;
+                SourceExpr=Responsible;
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50025;2  ;Field     ;
+                SourceExpr="Responsible Name";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="User ID";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

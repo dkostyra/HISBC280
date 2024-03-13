@@ -1,0 +1,161 @@
+OBJECT Page 5050328 CRK Rate Stage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.09.21;
+    Time=12:00:00;
+    Version List=CRK10.13.03.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=RK-Stufen;
+               ENU=TE-Rate Steps];
+    SourceTable=Table5050288;
+    DelayedInsert=Yes;
+    PopulateAllFields=Yes;
+    SourceTableView=SORTING(TE Voucher Type,Expenses Group,TE Country,Valid From,Duration (Hours),Distance,Voucher Type Driving,Regular Worktime,Day Of Journey,Time of Departure,Kilometer Private Car Total,Kilometer Staff Car Total,Step,Travel Days,Difference,Maximum Days);
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr=Step;
+                ImplicitType=Integer }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Duration (Hours)";
+                ImplicitType=Integer }
+
+    { 13  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr=Distance;
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 1113400002;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Voucher Type Driving";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 17  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Day Of Journey";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 19  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Time of Departure";
+                Visible=FALSE;
+                ImplicitType=Time }
+
+    { 1113400004;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Kilometer Private Car Total";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 1113400010;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Kilometer Staff Car Total";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 1113400012;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Travel Days";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 1113400014;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Maximum Days";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1113400016;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Difference;
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Taxfree Amount";
+                ImplicitType=Decimal }
+
+    { 11  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr=Surcharge;
+                ImplicitType=Decimal }
+
+    { 1113400005;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=AdditionalVoucherTypeNotActive;
+                ImplicitType=Boolean }
+
+    { 1113400006;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Alternate Amount";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 1113400008;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Currency Alternate Amount";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 1113400000;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 1113400018;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Job Item";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113400020;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Job Item Variant Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 1113400001;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Check Accomodation";
+                ImplicitType=Boolean }
+
+    { 1113400003;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Regular Worktime";
+                ImplicitType=Option }
+
+  }
+  CODE
+  {
+
+    PROCEDURE FillTable@1();
+    BEGIN
+    END;
+
+    PROCEDURE Tableupdate@2();
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,73 @@
+OBJECT Query 50610 Budget Lines Per Effort Type
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Budgetzeilen pro Leistungsart;
+               ENU=Budget Lines Per Effort Type];
+  }
+  ELEMENTS
+  {
+    { 50000;0  ;DataItem;PSA_Job_Budget_Line ;
+               DataItemTable=Table5026261;
+               DataItemTableFilter=Active=CONST(Yes) }
+
+    { 50010;1  ;Column  ;Job_No              ;
+               DataSource=Job No. }
+
+    { 50011;1  ;Column  ;Effort_Type_Code    ;
+               ColumnFilter=Effort_Type_Code=FILTER(<>'');
+               DataSource=Effort Type Code }
+
+    { 50001;1  ;Filter  ;JobNoFilter         ;
+               DataSource=Job No. }
+
+    { 50005;1  ;Filter  ;DateFilter          ;
+               DataSource=Date Filter }
+
+    { 50007;1  ;Filter  ;StartingDateFilter  ;
+               DataSource=Starting Date }
+
+    { 50004;1  ;Column  ;Sum_Quantity_Base   ;
+               DataSource=Quantity (Base);
+               MethodType=Totals;
+               Method=Sum }
+
+    { 50006;1  ;Column  ;Sum_Budget_Total_Cost_w_Oh_LCY;
+               DataSource=Budget Total Cost w. Oh. (LCY);
+               MethodType=Totals;
+               Method=Sum }
+
+    { 50002;1  ;Column  ;Sum_Usage_Qty_Base  ;
+               DataSource=Usage Qty. (Base);
+               MethodType=Totals;
+               Method=Sum }
+
+    { 50003;1  ;Column  ;Sum_Usg_Total_Cost_with_Oh_LCY;
+               DataSource=Usg. Total Cost with Oh. (LCY);
+               MethodType=Totals;
+               Method=Sum }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-19  stw     51           created
+                              97           Add Datefilter Column, Colum Starting Date
+    }
+    END.
+  }
+}
+

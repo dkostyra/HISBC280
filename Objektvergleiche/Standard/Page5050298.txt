@@ -1,0 +1,607 @@
+OBJECT Page 5050298 CRK Hotel and Meals
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.09.21;
+    Time=12:00:00;
+    Version List=CRK10.13.03.03,PSA14.00.30.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=RK-Hotel und Mahlzeiten;
+               ENU=TE-Hotel and Meals];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5050278;
+    SourceTableView=SORTING(Number,Account No,Part Account No);
+    PageType=ListPlus;
+    RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Berichte,Dokumente;
+                                ENU=New,Process,Report,Documents];
+    OnOpenPage=BEGIN
+                 TESetup.GET;
+                 TESetup.TESTFIELD("Voucher Type PIK Breakfast");
+                 TESetup.TESTFIELD("Voucher Type PIK Lunch");
+                 TESetup.TESTFIELD("Voucher Type PIK Dinner");
+                 TESetup.TESTFIELD("Voucher Type Hotel w/o Breakf.");
+                 TESetup.TESTFIELD("Voucher Type Hotel w. Breakf.");
+                 TESetup.TESTFIELD("Voucher Type Htl. w. Brkf. abr");
+                 TESetup.TESTFIELD("VoucherType Htl. w/o Brkf. ab.");
+                 TESetup.TESTFIELD("Voucher Type Breakfast Amount");
+                 //Standard sollte Wizard Meals Tickmark sein => Mahlzeiten Eingabe mit HÑkchen
+                 //Im Spaltenlayout sieht man alle Felder
+                 MealTickmark := TESetup."Wizard Meals Tickmark";
+
+                 SetActionVisibilities();
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       SetfieldstoEditable();
+                       Rec.ShowShortcutDimCode(Shortcutdimcode);
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           CALCFIELDS(NoOfDocuments);
+                           OneDocumentAvailable := NoOfDocuments = 1;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1113400007;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1113400008;2 ;Action    ;
+                      CaptionML=[DEU=&FrÅhstÅckabzug belegen;
+                                 ENU=&Breakfast deduction allocate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Apply;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 HotelAndMealsFunc.SetDeductionTypeBreakfast("Account No","Part Account No");
+                               END;
+                                }
+      { 1113400009;2 ;Action    ;
+                      CaptionML=[DEU=&Mittagabzug belegen;
+                                 ENU=&Lunch deduction allocate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Apply;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 HotelAndMealsFunc.SetDeductionTypeLunch("Account No","Part Account No",Abzug);
+                               END;
+                                }
+      { 1113400010;2 ;Action    ;
+                      CaptionML=[DEU=&Abendabzug belegen;
+                                 ENU=&Dinner deduction allocate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Apply;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 HotelAndMealsFunc.SetDeductionTypeDinner("Account No","Part Account No",Abzug);
+                               END;
+                                }
+      { 1113400011;2 ;Action    ;
+                      CaptionML=[DEU=&Pauschale öbernachtung belegen;
+                                 ENU=&Flat rate Accommodation Allocate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=AddToHome;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 HotelAndMealsFunc.SetFlatRateAccomodation("Account No","Part Account No");
+                               END;
+                                }
+      { 1113400012;2 ;Action    ;
+                      CaptionML=[DEU=&Hotelkosten kopieren;
+                                 ENU=&Hotel Amount Duplicate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Copy;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 HotelAndMealsFunc.CopyHotelCosts("Account No","Part Account No");
+                               END;
+                                }
+      { 1113400013;2 ;Action    ;
+                      CaptionML=[DEU=Hotelkosten &verteilen;
+                                 ENU=Hotel Expenses &Splittings];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Split;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 HotelAndMealsFunc.ScatterCosts("Account No","Part Account No",No1);
+                               END;
+                                }
+      { 1113400006;2 ;Action    ;
+                      CaptionML=[DEU=Form &leeren;
+                                 ENU=Form &empty];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=Cancel;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 HotelAndMealsFunc.SetFieldsEmpty("Account No","Part Account No");
+                               END;
+                                }
+      { 1113400028;2 ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ApplicationArea=#All;
+                      Visible=true;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 Rec.ShowDimensions;
+                               END;
+                                }
+      { 1113400035;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1113400033;1 ;ActionGroup;
+                      CaptionML=[DEU=Dokumente;
+                                 ENU=Documents];
+                      Visible=NOT ScanDocumentVisible;
+                      Image=ElectronicDoc }
+      { 1113400034;2 ;Action    ;
+                      Name=Dokument hochladen;
+                      ApplicationArea=#All;
+                      Image=Insert;
+                      OnAction=BEGIN
+                                 DocScanHook.LoadDocumentDay(Rec);
+                               END;
+                                }
+      { 1113400031;2 ;Action    ;
+                      Name=Dokument anzeigen;
+                      ApplicationArea=#All;
+                      Enabled=OneDocumentAvailable;
+                      Image=ShowSelected;
+                      OnAction=BEGIN
+                                 DocScanHook.ShowDocumentDay(Rec);
+                               END;
+                                }
+      { 1113400032;2 ;Action    ;
+                      Name=Dokument lîschen;
+                      ApplicationArea=#All;
+                      Enabled=OneDocumentAvailable;
+                      Image=Delete;
+                      OnAction=BEGIN
+                                 DocScanHook.DeleteDocumentDay(Rec);
+                               END;
+                                }
+      { 1113400030;2 ;Action    ;
+                      Name=ManageDocuments;
+                      CaptionML=[DEU=Dokumente verwalten;
+                                 ENU=Manage Documents];
+                      ApplicationArea=#All;
+                      RunObject=Page 5050338;
+                      RunPageLink=Account No.=FIELD(Account No),
+                                  Part Account No.=FIELD(Part Account No),
+                                  Part Account Line No.=CONST(0),
+                                  Document Line No.=FIELD(Number);
+                      Image=ElectronicDoc }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;;Container;
+                Name=9;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Tag;
+                           ENU=Day];
+                ApplicationArea=#ALL;
+                SourceExpr=Day;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 1140000;2;Field     ;
+                CaptionML=[DEU=Hotelbezeichnung;
+                           ENU=Hotel Description];
+                ApplicationArea=#ALL;
+                SourceExpr="Hotel Description";
+                Editable=HotelDescriptionEditable;
+                ImplicitType=Text50 }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU="öbernachtungskosten ";
+                           ENU=Boarding];
+                ApplicationArea=#ALL;
+                SourceExpr="Cost Hotel";
+                Editable=CostHotelEditable;
+                ImplicitType=Decimal }
+
+    { 1000000002;2;Field  ;
+                CaptionML=[DEU=FrÅhstÅckskosten;
+                           ENU=Amount Breakfast];
+                ApplicationArea=#ALL;
+                SourceExpr="Cost Breakfast";
+                CaptionClass=GetFieldCaptionOtherCosts(4);
+                Editable=CostBreakfastEditable;
+                ImplicitType=Decimal }
+
+    { 1113400040;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=OtherCosts1;
+                CaptionClass=GetFieldCaptionOtherCosts(1);
+                Visible=OtherCost1Visible;
+                ImplicitType=Decimal }
+
+    { 1113400041;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=OtherCosts2;
+                CaptionClass=GetFieldCaptionOtherCosts(2);
+                Visible=OtherCost2Visible;
+                ImplicitType=Decimal }
+
+    { 1113400038;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=OtherCosts3;
+                CaptionClass=GetFieldCaptionOtherCosts(3);
+                Visible=OtherCost3Visible;
+                ImplicitType=Decimal }
+
+    { 19  ;2   ;Field     ;
+                CaptionML=DEU=Private öbernachtung;
+                ApplicationArea=#ALL;
+                SourceExpr="Flat Rate Accomodation";
+                Editable=FlatRateEditable;
+                ImplicitType=Boolean }
+
+    { 1113400000;2;Field  ;
+                Lookup=Yes;
+                AssistEdit=Yes;
+                CaptionML=[DEU=WÑhrungscode;
+                           ENU=Currency Code];
+                ApplicationArea=#ALL;
+                SourceExpr=Currency;
+                Visible=false;
+                OnAssistEdit=BEGIN
+                               HotelAndMealsFunc.OnAssistCurrency(Rec);
+                             END;
+
+                ImplicitType=Code10 }
+
+    { 1113400004;2;Field  ;
+                CaptionML=[DEU=WÑhrungsfaktor;
+                           ENU=Currency Factor];
+                ApplicationArea=#ALL;
+                SourceExpr="Currency Rate";
+                Visible=FALSE;
+                Enabled=FALSE;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 1113400003;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Amount (LCY)";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 1113400025;2;Field  ;
+                CaptionML=[DEU=FrÅhstÅck;
+                           ENU=Breakfast];
+                ApplicationArea=#ALL;
+                SourceExpr="Type Breakfast";
+                Visible=NOT MealTickmark;
+                Editable=TypeBreakfastEditable;
+                MultiLine=Yes;
+                ImplicitType=Option }
+
+    { 1113400014;2;Field  ;
+                CaptionML=[DEU=Mittag;
+                           ENU=Lunch];
+                ApplicationArea=#ALL;
+                SourceExpr="Type Lunch";
+                Visible=NOT MealTickmark;
+                ImplicitType=Option }
+
+    { 1113400016;2;Field  ;
+                CaptionML=[DEU=Abend;
+                           ENU=Lunch];
+                ApplicationArea=#ALL;
+                SourceExpr="Type Dinner";
+                Visible=NOT MealTickmark;
+                ImplicitType=Option }
+
+    { 1113400018;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Breakfast;
+                Visible=MealTickmark;
+                Editable=BreakfastEditable;
+                Style=None;
+                StyleExpr=TRUE;
+                OnValidate=BEGIN
+                             IF Rec."Flat Rate Accomodation" AND Rec.Breakfast THEN
+                               ERROR(FlatRateAccomodationAndBreakfastErr);
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1113400023;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Lunch;
+                Visible=MealTickmark;
+                ImplicitType=Boolean }
+
+    { 1113400021;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Dinner;
+                Visible=MealTickmark;
+                ImplicitType=Boolean }
+
+    { 1113400002;2;Field  ;
+                CaptionML=[DEU=Bezahlt durch;
+                           ENU=Payed By];
+                OptionCaptionML=[DEU=Privat,Arbeitgeber,Kreditkarte 1,Kreditkarte 2;
+                                 ENU=Private,Employer,Credit Card 1,Credit Card 2];
+                ApplicationArea=#ALL;
+                SourceExpr="Paid By";
+                ImplicitType=Option }
+
+    { 1140001;2;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Full Accomodation";
+                Visible=false;
+                ImplicitType=Boolean }
+
+    { 1113400001;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Accomodation;
+                Visible=false;
+                ImplicitType=Boolean }
+
+    { 1113400029;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Three Month Travel";
+                Visible=false;
+                ImplicitType=Boolean }
+
+    { 1113400015;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=false;
+                ImplicitType=Code20 }
+
+    { 1113400017;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=false;
+                ImplicitType=Code20 }
+
+    { 1113400027;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Shortcutdimcode[3];
+                CaptionClass='1,2,3';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             Rec.ValidateShortcutDimCode(3,Shortcutdimcode[3]);
+                           END;
+
+                OnLookup=BEGIN
+                           Rec.LookupShortcutDimCode(3,Shortcutdimcode[3]);
+                           Rec.ValidateShortcutDimCode(3,Shortcutdimcode[3]);
+                         END;
+                          }
+
+    { 1113400026;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Shortcutdimcode[4];
+                CaptionClass='1,2,4';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             Rec.ValidateShortcutDimCode(4,Shortcutdimcode[4]);
+                           END;
+
+                OnLookup=BEGIN
+                           Rec.LookupShortcutDimCode(4,Shortcutdimcode[4]);
+                           Rec.ValidateShortcutDimCode(4,Shortcutdimcode[4]);
+                         END;
+                          }
+
+    { 1113400024;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Shortcutdimcode[5];
+                CaptionClass='1,2,5';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             Rec.ValidateShortcutDimCode(5,Shortcutdimcode[5]);
+                           END;
+
+                OnLookup=BEGIN
+                           Rec.LookupShortcutDimCode(5,Shortcutdimcode[5]);
+                           Rec.ValidateShortcutDimCode(5,Shortcutdimcode[5]);
+                         END;
+                          }
+
+    { 1113400022;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Shortcutdimcode[6];
+                CaptionClass='1,2,6';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             Rec.ValidateShortcutDimCode(6,Shortcutdimcode[6]);
+                           END;
+
+                OnLookup=BEGIN
+                           Rec.LookupShortcutDimCode(6,Shortcutdimcode[6]);
+                           Rec.ValidateShortcutDimCode(6,Shortcutdimcode[6]);
+                         END;
+                          }
+
+    { 1113400020;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Shortcutdimcode[7];
+                CaptionClass='1,2,7';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             Rec.ValidateShortcutDimCode(7,Shortcutdimcode[7]);
+                           END;
+
+                OnLookup=BEGIN
+                           Rec.LookupShortcutDimCode(7,Shortcutdimcode[7]);
+                           Rec.ValidateShortcutDimCode(7,Shortcutdimcode[7]);
+                         END;
+                          }
+
+    { 1113400019;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Shortcutdimcode[8];
+                CaptionClass='1,2,8';
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             Rec.ValidateShortcutDimCode(8,Shortcutdimcode[8]);
+                           END;
+
+                OnLookup=BEGIN
+                           Rec.LookupShortcutDimCode(8,Shortcutdimcode[8]);
+                           Rec.ValidateShortcutDimCode(8,Shortcutdimcode[8]);
+                         END;
+                          }
+
+    { 1113400036;2;Field  ;
+                CaptionML=[DEU=Dokument vorhanden;
+                           ENU=Document uploaded];
+                ApplicationArea=#ALL;
+                SourceExpr=NoOfDocuments;
+                Editable=FALSE;
+                OnLookup=BEGIN
+                           CurrPage.UPDATE(TRUE);
+                           Rec.DrillDownNoOfDocuments();
+                           CurrPage.UPDATE(FALSE);
+                         END;
+
+                ImplicitType=Integer }
+
+    { 1113400037;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="External Document-No.";
+                Visible=FALSE;
+                ImplicitType=Code35 }
+
+  }
+  CODE
+  {
+    VAR
+      TESetup@1113400002 : Record 5050253;
+      HotelAndMealsFunc@1113400066 : Codeunit 5050267;
+      CommonHooks@1113400000 : Codeunit 5050277;
+      DocScanHook@1113400001 : Codeunit 5050269;
+      FromDate@1113400011 : Date;
+      UntilDate@1113400012 : Date;
+      RNo@1113400013 : Integer;
+      No1@1113400005 : Integer;
+      RANo@1113400014 : Code[20];
+      ABrNo@1113400015 : Code[20];
+      Shortcutdimcode@1113400004 : ARRAY [8] OF Code[20];
+      Abzug@1113400020 : ' ,Sachbezug,Pauschale Versteuerung,Komplettabzug';
+      MealTickmark@1113400053 : Boolean;
+      FlatRateAccomodationAndBreakfastErr@1113400054 : TextConst 'DEU=Bei öbernachtungspauschale ist FrÅhstÅck nicht mîglich;ENU=Boarding Flatrate combined with breakfast is impossible';
+      CostBreakfastEditable@1113400060 : Boolean;
+      TypeBreakfastEditable@1113400061 : Boolean;
+      BreakfastEditable@1113400062 : Boolean;
+      FlatRateEditable@1113400063 : Boolean;
+      CostHotelEditable@1113400064 : Boolean;
+      HotelDescriptionEditable@1113400065 : Boolean;
+      ScanDocumentVisible@1113400003 : Boolean;
+      OneDocumentAvailable@1113400067 : Boolean;
+      OtherCost1Visible@1113400068 : Boolean;
+      OtherCost2Visible@1113400069 : Boolean;
+      OtherCost3Visible@1113400070 : Boolean;
+      ParameterNotSetErr@1113400006 : TextConst 'DEU="Reise nicht korrekt gefiltert. Bitte Funktion ""Parameter"" mit korrekten Daten aufrufen. ";ENU=PartAccount not filtered correctly. Please call function "Parameter" with correct data.';
+
+    PROCEDURE Parameter@1(Date1@1113400000 : Date;Date2@1113400001 : Date;AccountNo@1113400002 : Code[20];TravelNo@1113400003 : Integer;TravelType@1113400004 : Code[20]);
+    BEGIN
+      FromDate := Date1;
+      UntilDate := Date2;
+      ABrNo := AccountNo;
+      RNo := TravelNo;
+      RANo := TravelType;
+    END;
+
+    PROCEDURE Berechnung@1117600000(Wizard@1113400000 : Boolean);
+    BEGIN
+      IF (ABrNo = '') OR (RNo = 0) THEN
+        ERROR(ParameterNotSetErr);
+
+      Rec.SETRANGE("Account No",ABrNo);
+      Rec.SETRANGE("Part Account No",RNo);
+      HotelAndMealsFunc.Berechnung(FromDate,UntilDate,ABrNo,RNo,Wizard,Abzug,No1);
+      IF Wizard THEN
+        CurrPage.UPDATE;
+    END;
+
+    PROCEDURE Abspeichern@1113400000();
+    BEGIN
+      HotelAndMealsFunc.Abspeichern("Account No","Part Account No",No1);
+    END;
+
+    PROCEDURE "-- local Functions"@1113400003();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetfieldstoEditable@1113400002();
+    BEGIN
+      IF Number = 1 THEN BEGIN
+        CostBreakfastEditable := TRUE;
+        TypeBreakfastEditable := TRUE;
+        FlatRateEditable := FALSE;
+        BreakfastEditable := TRUE;
+        CostHotelEditable := FALSE;
+        HotelDescriptionEditable := FALSE;
+      END ELSE BEGIN
+        FlatRateEditable := TRUE;
+        CostHotelEditable := TRUE;
+        CostBreakfastEditable := TRUE;
+        TypeBreakfastEditable := TRUE;
+        BreakfastEditable := TRUE;
+        HotelDescriptionEditable := TRUE;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetActionVisibilities@1113400011();
+    VAR
+      lSetup@1113400000 : Record 5050253;
+      lPageMgt@1113400001 : Codeunit 5050264;
+    BEGIN
+      lPageMgt.GetActionVisibilities(ScanDocumentVisible);
+      lSetup.GET;
+      OtherCost1Visible := lSetup.VoucherTypeOtherCosts1 <> '';
+      OtherCost2Visible := lSetup.VoucherTypeOtherCosts2 <> '';
+      OtherCost3Visible := lSetup.VoucherTypeOtherCosts3 <> '';
+    END;
+
+    LOCAL PROCEDURE GetFieldCaptionOtherCosts@1113400012(pCostsNo@1113400000 : Integer) rCaption : Text;
+    BEGIN
+      rCaption := CommonHooks.GetFieldCaptionVoucherTypeOtherCosts(pCostsNo);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      dm   David Maravic
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2019-07-30  stw  2237 /QS     use dim from daytable only if filled
+      002 2020-09-11  dm   2828         Merge to new version
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,86 @@
+OBJECT Page 5056760 EmployeeGroupSub/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.03.15;
+    Time=11:53:16;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Personal Gruppe Sub;
+               ENU=Employee Group Sub];
+    SourceTable=Table5056277;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnOpenPage=BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056760');
+
+                 GrSetupTM.GET('1');
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1000000000;2;Field  ;
+                Name=EmployeeNo;
+                CaptionML=[DEU=Personal Nr.;
+                           ENU=Employee No];
+                SourceExpr=EmployeeNo;
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec.EmployeeName);
+                           END;
+
+                OnLookup=BEGIN
+                           CLEAR(GfEmployeeList1TM);
+                           GfEmployeeList1TM.Def(TRUE,TRUE,FALSE,FALSE);
+                           GfEmployeeList1TM.LOOKUPMODE(TRUE);
+                           IF GfEmployeeList1TM.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             GfEmployeeList1TM.GETRECORD(GrEmployee);
+                             Rec.EmployeeNo := GrEmployee."No.";
+                             Rec.CALCFIELDS(Rec.EmployeeName);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000001;2;Field  ;
+                Name=EmployeeName;
+                CaptionML=[DEU=Personal Name;
+                           ENU=Employee Name];
+                SourceExpr=EmployeeName;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+  }
+  CODE
+  {
+    VAR
+      GfEmployeeList1TM@1000000000 : Page 5056800;
+      GfDimCodeList@1113500020 : Page 5056394;
+      GfDimValueList@1113500011 : Page 5056250;
+      GuApplServices@1113500002 : Codeunit 5056255;
+      GrEmployee@1000000002 : Record 5056260;
+      GrSetupTM@1113500001 : Record 5056275;
+      GrDimCode@1113500000 : Record 5056270;
+      GrDimValue@1113500004 : Record 5056315;
+
+    BEGIN
+    END.
+  }
+}
+

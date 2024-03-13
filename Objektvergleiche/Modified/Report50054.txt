@@ -1,0 +1,55 @@
+OBJECT Report 50054 Update Job FC Detail Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktualisiere Projektforcastzeile;
+               ENU=Update Job Forecast Detail Line];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Job Forecast Detail Line;
+               DataItemTable=Table50600;
+               OnAfterGetRecord=VAR
+                                  Job@50000 : Record 167;
+                                BEGIN
+                                  "Gen. Prod. Posting Group" := GetGenProdPostingGrp;
+                                  IF Job.GET("Job No.") THEN
+                                    "Responsibility Center" := Job."Responsibility Center";
+                                  MODIFY(FALSE);
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      HIS130_tmp
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

@@ -1,0 +1,139 @@
+OBJECT Report 50051 Set Audit Mandatory
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.01.23;
+    Time=12:03:14;
+    Version List=HIS14.01,KVS14.15;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Setze Audit als Pflicht;
+               ENU=Set Audit Mandatory];
+    ShowPrintStatus=No;
+    ProcessingOnly=Yes;
+    UseRequestPage=No;
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Purchase Header     ;
+               DataItemTable=Table38;
+               DataItemTableView=SORTING(Document Type,No.)
+                                 ORDER(Ascending)
+                                 WHERE(Document Type=CONST(Invoice),
+                                       Finish Entry=CONST(Yes),
+                                       Audit mandatory=CONST(No),
+                                       aWF - Project No.=FILTER(<>''));
+               OnPreDataItem=BEGIN
+                               SETRANGE("Document Date",WORKDATE);
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  rJob@50002 : Record 167;
+                                  dDateBegin@50000 : Date;
+                                BEGIN
+                                  AuditSeq.SETCURRENTKEY("Starting Date");
+                                  AuditSeq.SETRANGE("Audit Type",AuditSeq."Audit Type"::Vendor);
+                                  AuditSeq.SETRANGE("Audit Reference","Buy-from Vendor No.");
+                                  AuditSeq.SETFILTER("Starting Date",'<=%1|%2',"Purchase Header"."Document Date",0D);
+                                  AuditSeq.SETFILTER("Ending Date",'>=%1|%2',"Purchase Header"."Document Date",0D);
+                                  IF NOT AuditSeq.FINDLAST THEN
+                                    AuditSeq.SETRANGE("Audit Reference");
+                                  IF NOT AuditSeq.FINDLAST THEN
+                                    CurrReport.SKIP;
+
+                                  dDateBegin := CalculateBeginDate(AuditSeq);
+
+                                  CALCFIELDS(Amount);
+                                  IF AuditSeq."Audit Period" <> AuditSeq."Audit Period"::Always THEN BEGIN
+                                    AuditHeader.SETRANGE("Audit Type",AuditHeader."Audit Type"::Vendor);
+                                    AuditHeader.SETRANGE("Audit Reference","Buy-from Vendor No.");
+                                    IF "aWF - Project No." <> '' THEN
+                                      IF rJob.GET("aWF - Project No.") THEN
+                                        IF rJob."Person Responsible" <> '' THEN
+                                          AuditHeader.SETRANGE("Responsible Resource No.",rJob."Person Responsible");
+                                    AuditHeader.SETFILTER(Date,'%1..',dDateBegin);
+                                    IF NOT AuditHeader.FINDFIRST THEN BEGIN
+                                      IF Amount >= AuditSeq."Min. Net Amount" THEN BEGIN
+                                        VALIDATE("Audit mandatory",TRUE);
+                                        MODIFY;
+                                        HISMgt.CreateAudit(1,"Buy-from Vendor No.",2,"No.",AuditSeq."Audit Type Code");
+                                      END;
+                                    END;
+                                  END ELSE BEGIN
+                                    IF Amount >= AuditSeq."Min. Net Amount" THEN BEGIN
+                                      VALIDATE("Audit mandatory",TRUE);
+                                      MODIFY;
+                                      HISMgt.CreateAudit(1,"Buy-from Vendor No.",2,"No.",AuditSeq."Audit Type Code");
+                                    END;
+                                  END;
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      AuditSeq@50000 : Record 50029;
+      AuditHeader@50001 : Record 50024;
+      HISMgt@50002 : Codeunit 50005;
+
+    LOCAL PROCEDURE CalculateBeginDate@50000(prAuditSeq@50000 : Record 50029) : Date;
+    VAR
+      dDateBegin@50002 : Date;
+      rCalendar@50001 : Record 2000000007;
+    BEGIN
+      CASE AuditSeq."Audit Period" OF
+        AuditSeq."Audit Period"::Year:
+          BEGIN
+            dDateBegin := DMY2DATE(1,1,DATE2DMY(WORKDATE,3));
+          END;
+        AuditSeq."Audit Period"::Month:
+          BEGIN
+            dDateBegin := DMY2DATE(1,DATE2DMY(WORKDATE,2),DATE2DMY(WORKDATE,3));
+          END;
+        AuditSeq."Audit Period"::Week:
+          BEGIN
+            rCalendar.SETRANGE("Period Type",rCalendar."Period Type"::Week);
+            rCalendar.SETFILTER("Period Start",'<=%1',WORKDATE);
+            rCalendar.FINDLAST;
+            dDateBegin := rCalendar."Period Start";
+          END;
+        AuditSeq."Audit Period"::Always:
+          BEGIN
+            dDateBegin := 0D;
+          END;
+        AuditSeq."Audit Period"::Quarter:
+          BEGIN
+            rCalendar.SETRANGE("Period Type",rCalendar."Period Type"::Quarter);
+            rCalendar.SETFILTER("Period Start",'<=%1',WORKDATE);
+            rCalendar.FINDLAST;
+            dDateBegin := rCalendar."Period Start";
+          END;
+      END; //CASE
+      EXIT(dDateBegin);
+    END;
+
+    BEGIN
+    {
+      HIS
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

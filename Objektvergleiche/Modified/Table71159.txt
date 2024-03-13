@@ -1,0 +1,65 @@
+OBJECT Table 71159 Report Period
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.03.12;
+    Time=12:00:00;
+    Version List=GL6.00.10;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Berichtsperiode;
+               ENU=Report Period];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Report Period       ;Code10        ;CaptionML=[DEU=Berichtsperiode;
+                                                              ENU=Report Period] }
+    { 2   ;   ;Use for report      ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Report));
+                                                   OnValidate=BEGIN
+                                                                IF Obj.GET(Obj.Type::Report,'',"Use for report") THEN BEGIN
+                                                                  Obj.CALCFIELDS(Caption);
+                                                                  "Report Name" := Obj.Caption;
+                                                                END;
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=FÅr Bericht;
+                                                              ENU=Use for report] }
+    { 3   ;   ;From No. of days    ;Integer       ;CaptionML=[DEU=Von Tag Nr.;
+                                                              ENU=From No. of days] }
+    { 4   ;   ;To No. of days      ;Integer       ;CaptionML=[DEU=Bis Tag Nr.;
+                                                              ENU=To No. of days] }
+    { 5   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 6   ;   ;Report Name         ;Text50        ;CaptionML=[DEU=Berichtsname;
+                                                              ENU=Report Name];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Report Period,Use for report            ;Clustered=Yes }
+    {    ;Use for report                           }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Obj@1105100000 : Record 2000000001;
+
+    BEGIN
+    {
+      ---------------------------------------------
+      KUMAvision AG: G/L PRO-Module (GL)
+      ---------------------------------------------
+      Nr. Update Date     SS     Description
+      ---------------------------------------------
+      00         10.02.12 sk     created
+    }
+    END.
+  }
+}
+

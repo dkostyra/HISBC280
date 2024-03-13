@@ -1,0 +1,1142 @@
+OBJECT Table 67421 Advance Closing Cred.M. Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.06.18;
+    Time=12:00:00;
+    Version List=AZ9.00.20,PSA11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Anz. Schlussgutschriftsposten;
+               ENU=Advance Closing Cred.M. Entry];
+    LookupPageID=Page67430;
+    DrillDownPageID=Page67430;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;CV Ledger Entry No. AdvCCM;Integer ;TableRelation="Cust. Ledger Entry";
+                                                   CaptionML=[DEU=DK Posten.Lfd.Nr. AZ Schlussg.;
+                                                              ENU=Cust. Ledger Entry No.] }
+    { 3   ;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postenart;
+                                                              ENU=Entry Type];
+                                                   OptionCaptionML=[DEU=" ,Schlussgutschrift,Kursdifferenz";
+                                                                    ENU=" ,Closing Credit Memo,Exchange Rate Difference"];
+                                                   OptionString=[ ,Closing Credit Memo,Exchange Rate Difference] }
+    { 4   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 5   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
+    { 6   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 7   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 8   ;   ;Amount (LCY)        ;Decimal       ;CaptionML=[DEU=Betrag (MW);
+                                                              ENU=Amount (LCY)];
+                                                   AutoFormatType=1 }
+    { 9   ;   ;Cust./Vend. No.     ;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Deb./Kred.Nr.;
+                                                              ENU=Customer No.] }
+    { 10  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=WÑhrungscode;
+                                                              ENU=Currency Code] }
+    { 11  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnLookup=VAR
+                                                              LoginMgt@67420 : Codeunit 418;
+                                                            BEGIN
+                                                              LoginMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer ID;
+                                                              ENU=User ID] }
+    { 12  ;   ;Source Code         ;Code10        ;TableRelation="Source Code";
+                                                   CaptionML=[DEU=Herkunftscode;
+                                                              ENU=Source Code] }
+    { 13  ;   ;Transaction No.     ;Integer       ;CaptionML=[DEU=Transaktionsnr.;
+                                                              ENU=Transaction No.] }
+    { 14  ;   ;Journal Batch Name  ;Code10        ;TestTableRelation=No;
+                                                   CaptionML=[DEU=Buch.-Blatt Name;
+                                                              ENU=Journal Batch Name] }
+    { 15  ;   ;Reason Code         ;Code10        ;TableRelation="Reason Code";
+                                                   CaptionML=[DEU=Ursachencode;
+                                                              ENU=Reason Code] }
+    { 16  ;   ;Document Line No.   ;Integer       ;CaptionML=[DEU=Beleg Zeilennr.;
+                                                              ENU=Document Line No.];
+                                                   Description=Zeilennr. in SR }
+    { 17  ;   ;Source Type         ;Option        ;CaptionML=[DEU=Quellart;
+                                                              ENU=Source Type];
+                                                   OptionCaptionML=[DEU=Verkauf,Projekt,Einkauf;
+                                                                    ENU=Sales,Job,Purchase];
+                                                   OptionString=Sales,Job,Purchase }
+    { 18  ;   ;Source No.          ;Code20        ;CaptionML=[DEU=Quellnr.;
+                                                              ENU=Source No.] }
+    { 67420;  ;Advance             ;Boolean       ;CaptionML=[DEU=Anzahlung;
+                                                              ENU=Advance] }
+    { 67421;  ;Advance Document Type;Option       ;CaptionML=[DEU=Anzahlung Belegart;
+                                                              ENU=Advance Document Type];
+                                                   OptionCaptionML=[DEU=" ,AZZahlung,AZRechnung,AZGutschrift,AZSchlussgutschrift";
+                                                                    ENU=" ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo"];
+                                                   OptionString=[ ,AdvPayment,AdvInvoice,AdvCredit Memo,AdvClos. Credit Memo] }
+    { 67422;  ;Net Amount          ;Decimal       ;CaptionML=[DEU=Nettobetrag;
+                                                              ENU=Net Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 67423;  ;Net Amount (LCY)    ;Decimal       ;CaptionML=[DEU=Nettobetrag (MW);
+                                                              ENU=Net Amount (LCY)];
+                                                   AutoFormatType=1 }
+    { 67424;  ;Correction          ;Boolean       ;CaptionML=[DEU=Storno;
+                                                              ENU=Correction] }
+    { 67430;  ;C/V Ledg. Entry No. Adv. Pay.;Integer;
+                                                   TableRelation=IF (Entry Sourcetype=CONST(Customer)) "Cust. Ledger Entry"
+                                                                 ELSE IF (Entry Sourcetype=CONST(Vendor)) "Vendor Ledger Entry";
+                                                   CaptionML=[DEU=DK Posten.Lfd.Nr. AZ Zahl.;
+                                                              ENU=Cust./Vend. Ledg. Entry No. Adv. Pay.] }
+    { 67431;  ;Adv. Payment Amount ;Decimal       ;CaptionML=[DEU=Betrag AZZahlung;
+                                                              ENU=Adv. Payment Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 67432;  ;Adv. Payment Amount (LCY);Decimal  ;CaptionML=[DEU=Betrag (MW) AZZahlung;
+                                                              ENU=Adv. Payment Amount (LCY)];
+                                                   AutoFormatType=1 }
+    { 67433;  ;Adv. Payment Net Amount;Decimal    ;CaptionML=[DEU=Nettobetrag AZZahlung;
+                                                              ENU=Adv. Payment Net Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 67434;  ;Adv. Payment Net Amount (LCY);Decimal;
+                                                   CaptionML=[DEU=Nettobetrag (MW) AZZahlung;
+                                                              ENU=Adv. Payment Net Amount (LCY)];
+                                                   AutoFormatType=1 }
+    { 67435;  ;C/V Ledg. Entry No. Adv. Inv.;Integer;
+                                                   TableRelation=IF (Entry Sourcetype=CONST(Customer)) "Cust. Ledger Entry"
+                                                                 ELSE IF (Entry Sourcetype=CONST(Vendor)) "Vendor Ledger Entry";
+                                                   CaptionML=[DEU=DK Posten.Lfd.Nr. AZ Rechn.;
+                                                              ENU=Cust./Vend. Ledg. Entry No. Adv. Inv.] }
+    { 67436;  ;Entry Sourcetype    ;Option        ;CaptionML=[DEU=Posten Herkunftsart;
+                                                              ENU=Entry Sourcetype];
+                                                   OptionCaptionML=[DEU=" ,Debitor,Kreditor";
+                                                                    ENU=" ,Customer,Vendor"];
+                                                   OptionString=[ ,Customer,Vendor] }
+    { 67437;  ;Adv. Closing Amount (LCY);Decimal  ;CaptionML=[DEU=Betrag (MW) AZSchlussg.;
+                                                              ENU=Adv. Closing Amount (LCY)];
+                                                   AutoFormatType=1 }
+    { 67438;  ;Adv. Closing Net Amount (LCY);Decimal;
+                                                   CaptionML=[DEU=Nettobetrag (MW) AZSchlussg.;
+                                                              ENU=Adv. Closing Net Amount (LCY)];
+                                                   AutoFormatType=1 }
+    { 67439;  ;Adv. Cl. Exch. Rate. Diff.;Decimal ;CaptionML=[DEU=Anz. Kursdiff. Schlussg.;
+                                                              ENU=Adv. Cl. Exch. Rate. Diff.] }
+    { 67440;  ;Adv. Cl. Exch. Rate. Net Diff.;Decimal;
+                                                   CaptionML=[DEU=Netto Anz. Kursdiff. Schlussg.;
+                                                              ENU=Adv. Cl. Exch. Rate. Net Diff.] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Document Type,Document No.,Document Line No.,Entry Type;
+                                                   SumIndexFields=Adv. Cl. Exch. Rate. Diff.,Adv. Closing Amount (LCY),Adv. Closing Net Amount (LCY),Adv. Payment Amount }
+    {    ;C/V Ledg. Entry No. Adv. Pay.            }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      AdvPayCustLedgEntry@67420 : Record 21;
+      AdvPayCustLedgEntry2@67421 : Record 21;
+      AdvInvCustLedgEntry2@67422 : Record 21;
+      AdvPayVendLedgEntry@67423 : Record 25;
+      AdvPayVendLedgEntry2@67424 : Record 25;
+      AdvInvVendLedgEntry2@67425 : Record 25;
+      AdvClCredMemoEntry@67426 : Record 67421;
+      CurrencyClInv@67427 : Record 4;
+      CurrExchRate@67428 : Record 330;
+      SalesHeader@67429 : Record 36;
+      PurchHeader@67430 : Record 38;
+      SalesAdvMgt@67431 : Codeunit 67421;
+      AdvInvRemAmtinclVAT@67432 : Decimal;
+      AdvInvRemAmtexclVAT@67433 : Decimal;
+      AdvPayRemAmtinclVAT@67434 : Decimal;
+      AdvPayRemAmtexclVAT@67435 : Decimal;
+      AdvPayCurrencyFactor@67436 : Decimal;
+      LastCLInvEntryNo@67437 : Integer;
+      Text67420@67438 : TextConst 'DEU=Die Schlussrechnung %1 muss zuerst verbucht werden.;ENU=The Closing Invoice %1 have first to be posted.';
+      Text67421@67439 : TextConst 'DEU=Der max. schlusszuver. Betrag ist %1.;ENU=Maximum Amount to close is %1.';
+      AdvInvRemAmtinclVATFactor@67440 : Decimal;
+      PartInvAmt@67441 : Boolean;
+
+    PROCEDURE CreateClCMEntryFromSalesLine@67420(AdvInvCustLedgEntry@67420 : Record 21;SalesLine@67421 : Record 37;SHCurrFactor@67422 : Decimal);
+    VAR
+      DtldCustLedgEntryLoc@67423 : Record 379;
+    BEGIN
+      // start az02.mz
+      // Umrechnung der Schlussrechnungszeile ohne WÑhrung in die ZahlungswÑhrung zurÅckgestellt: vorerst wird keine Kurssdiff. errechnet
+      IF (SalesLine."Currency Code" = '') OR (SHCurrFactor = 0) THEN
+        EXIT;
+
+      SalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.");
+      AdvInvRemAmtexclVAT := AdvInvCustLedgEntry."Net Amount";
+      // + AdvInvCustLedgEntry."Net Amount Credit"+
+      //   AdvInvCustLedgEntry."Net Amount Closing";
+
+      AdvInvRemAmtinclVAT := AdvInvCustLedgEntry.Amount;
+      // + AdvInvCustLedgEntry."Amount Credit"+ AdvInvCustLedgEntry."Amount Closing"; bereit in Vorbereitung in Tab36 abgezoagen
+      IF SalesLine."Amount Including VAT" <> 0 THEN
+        IF SalesLine."Amount Including VAT" < AdvInvRemAmtinclVAT THEN BEGIN
+          AdvInvRemAmtexclVAT := SalesLine.Amount;
+          AdvInvRemAmtinclVAT := SalesLine."Amount Including VAT";
+        END;
+
+      AdvClCredMemoEntry.RESET;
+      AdvClCredMemoEntry.SETCURRENTKEY("Document Type","Document No.","Document Line No.","Entry Type");
+      AdvClCredMemoEntry.SETRANGE("Document Type",AdvClCredMemoEntry."Document Type"::"Credit Memo");
+      AdvClCredMemoEntry.SETRANGE("Document No.",SalesLine."Document No.");
+      AdvClCredMemoEntry.SETRANGE("Document Line No.",SalesLine."Line No.");
+      AdvClCredMemoEntry.SETRANGE("Entry Type",AdvClCredMemoEntry."Entry Type"::"Exchange Rate Difference");
+      AdvClCredMemoEntry.DELETEALL;
+
+      AdvClCredMemoEntry.RESET;
+      LastCLInvEntryNo := 0;
+      IF AdvClCredMemoEntry.FINDLAST THEN
+        LastCLInvEntryNo := AdvClCredMemoEntry."Entry No.";
+
+      IF SalesLine."Currency Code" <> '' THEN
+        CurrencyClInv.GET(SalesLine."Currency Code")
+      ELSE
+        CLEAR(CurrencyClInv);
+
+      // start az07.mz
+      DtldCustLedgEntryLoc.RESET;
+      DtldCustLedgEntryLoc.SETCURRENTKEY("Cust. Ledger Entry No.","Entry Type","Document Type","Posting Date");
+      DtldCustLedgEntryLoc.SETRANGE("Cust. Ledger Entry No.",AdvInvCustLedgEntry."Entry No.");
+      DtldCustLedgEntryLoc.SETRANGE("Entry Type",DtldCustLedgEntryLoc."Entry Type"::Application);
+      DtldCustLedgEntryLoc.SETRANGE("Document Type",DtldCustLedgEntryLoc."Document Type"::Payment);
+      // start az10.mz
+      DtldCustLedgEntryLoc.SETRANGE(Unapplied,FALSE);
+      // stop az10.mz
+      // start az08.mz
+      DtldCustLedgEntryLoc.SETRANGE("Applied Cust. Ledger Entry No.",0);
+      IF DtldCustLedgEntryLoc.FINDFIRST THEN BEGIN
+        // alte Logik zum finden der Ausgleichsposten
+        AdvPayCustLedgEntry.RESET;
+        AdvPayCustLedgEntry.SETCURRENTKEY("Closed by Entry No.");
+        AdvPayCustLedgEntry.SETRANGE("Closed by Entry No.",AdvInvCustLedgEntry."Entry No.");
+        AdvPayCustLedgEntry.SETRANGE("Document Type",AdvPayCustLedgEntry."Document Type"::Payment);
+        AdvPayCustLedgEntry.SETRANGE(Reversed,FALSE);
+        IF AdvPayCustLedgEntry.FINDSET THEN
+          REPEAT
+            InsertClCMEntryFromSalesLine(AdvInvCustLedgEntry,SalesLine,SHCurrFactor);
+          UNTIL (AdvPayCustLedgEntry.NEXT = 0) OR (AdvInvRemAmtinclVAT = 0);
+
+        IF (AdvInvCustLedgEntry."Closed by Entry No." <> 0) AND (AdvInvRemAmtinclVAT <> 0) THEN BEGIN
+          AdvPayCustLedgEntry.GET(AdvInvCustLedgEntry."Closed by Entry No.");
+          IF (AdvPayCustLedgEntry."Document Type" = AdvPayCustLedgEntry."Document Type"::Payment)
+        // start az07.mz
+        //    AND (AdvPayCustLedgEntry."Currency Code" = CurrencyClInv.Code)
+        // stop az07.mz
+             AND NOT AdvPayCustLedgEntry.Reversed
+          THEN BEGIN
+            InsertClCMEntryFromSalesLine(AdvInvCustLedgEntry,SalesLine,SHCurrFactor);
+          END;
+        END;
+      END ELSE BEGIN
+        DtldCustLedgEntryLoc.SETRANGE("Applied Cust. Ledger Entry No.");
+      // stop az08.mz
+        IF DtldCustLedgEntryLoc.FINDSET THEN
+          REPEAT
+            AdvPayCustLedgEntry.GET(DtldCustLedgEntryLoc."Applied Cust. Ledger Entry No.");
+            InsertClCMEntryFromSalesLine(AdvInvCustLedgEntry,SalesLine,SHCurrFactor);
+          UNTIL (DtldCustLedgEntryLoc.NEXT = 0) OR (AdvInvRemAmtinclVAT = 0);
+      // start az08.mz
+      END;
+      // stop az02.mz + az07.mz + az08.mz
+    END;
+
+    PROCEDURE CreateClCMEntryFromPurchLine@67421(AdvInvVendLedgEntry@67420 : Record 25;PurchLine@67421 : Record 39;SHCurrFactor@67422 : Decimal);
+    VAR
+      DtldVendLedgEntryLoc@67423 : Record 380;
+    BEGIN
+      // start az02.mz
+      // Umrechnung der Schlussrechnungszeile ohne WÑhrung in die ZahlungswÑhrung zurÅckgestellt: vorerst wird keine Kurssdiff. errechnet
+      IF (PurchLine."Currency Code" = '') OR (SHCurrFactor = 0) THEN
+        EXIT;
+
+      PurchHeader.GET(PurchLine."Document Type",PurchLine."Document No.");
+      AdvInvRemAmtexclVAT := AdvInvVendLedgEntry."Net Amount";
+      // + AdvInvVendLedgEntry."Net Amount Credit"+
+      //  AdvInvVendLedgEntry."Net Amount Closing";
+
+      AdvInvRemAmtinclVAT := AdvInvVendLedgEntry.Amount;
+
+      IF PurchLine."Amount Including VAT" <> 0 THEN
+        IF PurchLine."Amount Including VAT" < AdvInvRemAmtinclVAT THEN BEGIN
+          AdvInvRemAmtexclVAT := PurchLine.Amount;
+          AdvInvRemAmtinclVAT := PurchLine."Amount Including VAT";
+        END;
+
+      AdvClCredMemoEntry.RESET;
+      AdvClCredMemoEntry.SETCURRENTKEY("Document Type","Document No.","Document Line No.","Entry Type");
+      AdvClCredMemoEntry.SETRANGE("Document Type",AdvClCredMemoEntry."Document Type"::"Credit Memo");
+      AdvClCredMemoEntry.SETRANGE("Document No.",PurchLine."Document No.");
+      AdvClCredMemoEntry.SETRANGE("Document Line No.",PurchLine."Line No.");
+      AdvClCredMemoEntry.SETRANGE("Entry Type",AdvClCredMemoEntry."Entry Type"::"Exchange Rate Difference");
+      AdvClCredMemoEntry.DELETEALL;
+
+      AdvClCredMemoEntry.RESET;
+      LastCLInvEntryNo := 0;
+      IF AdvClCredMemoEntry.FINDLAST THEN
+        LastCLInvEntryNo := AdvClCredMemoEntry."Entry No.";
+
+      IF PurchLine."Currency Code" <> '' THEN
+        CurrencyClInv.GET(PurchLine."Currency Code")
+      ELSE
+        CLEAR(CurrencyClInv);
+
+      // start az07.mz
+      // Block umgestellt auf die Logik von Detail. Posten (wegen Teilausgleichen)
+      DtldVendLedgEntryLoc.RESET;
+      DtldVendLedgEntryLoc.SETCURRENTKEY("Vendor Ledger Entry No.","Entry Type","Document Type","Posting Date");
+      DtldVendLedgEntryLoc.SETRANGE("Vendor Ledger Entry No.",AdvInvVendLedgEntry."Entry No.");
+      DtldVendLedgEntryLoc.SETRANGE("Entry Type",DtldVendLedgEntryLoc."Entry Type"::Application);
+      DtldVendLedgEntryLoc.SETRANGE("Document Type",DtldVendLedgEntryLoc."Document Type"::Payment);
+      // start az10.mz
+      DtldVendLedgEntryLoc.SETRANGE(Unapplied,FALSE);
+      // stop az10.mz
+      // start az08.mz
+      DtldVendLedgEntryLoc.SETRANGE("Applied Vend. Ledger Entry No.",0);
+      IF DtldVendLedgEntryLoc.FINDFIRST THEN BEGIN
+        // alte Logik zum finden der Ausgleichsposten
+        AdvPayVendLedgEntry.RESET;
+        AdvPayVendLedgEntry.SETCURRENTKEY("Closed by Entry No.");
+        AdvPayVendLedgEntry.SETRANGE("Closed by Entry No.",AdvInvVendLedgEntry."Entry No.");
+        AdvPayVendLedgEntry.SETRANGE("Document Type",AdvPayVendLedgEntry."Document Type"::Payment);
+        AdvPayVendLedgEntry.SETRANGE(Reversed,FALSE);
+        IF AdvPayVendLedgEntry.FINDSET THEN
+          REPEAT
+            InsertClCMEntryFromPurchLine(AdvInvVendLedgEntry,PurchLine,SHCurrFactor);
+          UNTIL (AdvPayVendLedgEntry.NEXT = 0) OR (AdvInvRemAmtinclVAT = 0);
+
+        IF (AdvInvVendLedgEntry."Closed by Entry No." <> 0) AND (AdvInvRemAmtinclVAT <> 0) THEN BEGIN
+          AdvPayVendLedgEntry.GET(AdvInvVendLedgEntry."Closed by Entry No.");
+          IF (AdvPayVendLedgEntry."Document Type" = AdvPayVendLedgEntry."Document Type"::Payment)
+        // start az07.mz
+        //    AND (AdvPayVendLedgEntry."Currency Code" = CurrencyClInv.Code)
+        // stop az07.mz
+             AND NOT AdvPayVendLedgEntry.Reversed
+          THEN BEGIN
+            InsertClCMEntryFromPurchLine(AdvInvVendLedgEntry,PurchLine,SHCurrFactor);
+          END;
+        END;
+      END ELSE BEGIN
+        DtldVendLedgEntryLoc.SETRANGE("Applied Vend. Ledger Entry No.");
+      // stop az08.mz
+        IF DtldVendLedgEntryLoc.FINDSET THEN
+          REPEAT
+            AdvPayVendLedgEntry.GET(DtldVendLedgEntryLoc."Applied Vend. Ledger Entry No.");
+            InsertClCMEntryFromPurchLine(AdvInvVendLedgEntry,PurchLine,SHCurrFactor);
+          UNTIL (DtldVendLedgEntryLoc.NEXT = 0) OR (AdvInvRemAmtinclVAT = 0);
+      // start az08.mz
+      END;
+      // stop az02.mz + az07.mz + az08.mz
+    END;
+
+    PROCEDURE InsertClCMEntryFromSalesLine@67422(VAR AdvInvCustLedgEntry@67420 : Record 21;VAR SalesLine@67421 : Record 37;SHCurrFactor@67422 : Decimal);
+    VAR
+      AdvInvCustLedgEntryLoc@67423 : Record 21;
+      AdvPayDtldCustLedgEntryLoc@67424 : Record 379;
+      SalesSetupLoc@67425 : Record 311;
+      CurrLoc@67426 : Record 4;
+      PayRatioOfInv@67427 : Decimal;
+    BEGIN
+      // start az02.mz
+      IF (AdvPayCustLedgEntry."Currency Code" = '') AND
+         (SalesLine."Currency Code" = '')
+      THEN
+        EXIT;
+
+      // Umrechnung der Schlussrechnungszeile in die WÑhrung der Zahlung vorerst zurÅckgestellt
+      // if (SalesLine."Currency Code" = '') and (SHCurrFactor = 0) then begin
+      // AdvInvCustLedgEntry2 := AdvPayCustLedgEntry;
+      // AdvPayCustLedgEntry := AdvInvCustLedgEntry;
+      // AdvInvCustLedgEntry := AdvInvCustLedgEntry2;
+      // end;
+
+      // start az06.mz
+      // AdvPayCustLedgEntry.CALCFIELDS(Amount,"Amount Closing of Paym.","Original Amt. (LCY)",
+      AdvPayCustLedgEntry.CALCFIELDS(Amount,"Original Amount","Amount Closing of Paym.","Original Amt. (LCY)",
+      // stop az06.mz
+        "Amount (LCY)","Amount Closing (LCY) of Paym.",
+        "Net Amount","Net Amount (LCY)","Net Amount Closing of Paym.","Net Amount Closing (LCY) of Pa");
+
+      AdvPayCustLedgEntry2 := AdvPayCustLedgEntry;
+
+      // start az07.mz ZahlungsAnteil von Anz.Rechn. ermitteln
+      SalesSetupLoc.GET;
+      AdvInvCustLedgEntryLoc.GET(SalesLine."Entry No. Advance Entry");
+      AdvInvCustLedgEntryLoc.CALCFIELDS(Amount,"Amount (LCY)","Original Amount","Amount Paid","Original Amt. (LCY)","Amount Paid (LCY)");
+
+      // Fall 1 Zahlung -> ausgl.mit mehreren Rechn.Posten
+      AdvPayDtldCustLedgEntryLoc.RESET;
+      // AdvPayDtldCustLedgEntryLoc.SETCURRENTKEY("Applied Cust. Ledger Entry No.","Entry Type");
+      AdvPayDtldCustLedgEntryLoc.SETRANGE("Cust. Ledger Entry No.",AdvInvCustLedgEntryLoc."Entry No."); // Rechnungsposten
+      // start az13.mz
+      // AdvPayDtldCustLedgEntryLoc.SETRANGE("Applied Cust. Ledger Entry No.",AdvPayCustLedgEntry."Entry No."); // Zahlungsposten
+      // stop az13.mz
+      AdvPayDtldCustLedgEntryLoc.SETRANGE("Entry Type",AdvPayDtldCustLedgEntryLoc."Entry Type"::Application);
+      // start az12.mz
+      AdvPayDtldCustLedgEntryLoc.SETRANGE(Unapplied,FALSE);
+      // stop az12.mz
+      IF AdvPayDtldCustLedgEntryLoc.FINDSET THEN BEGIN
+        // start az13.mz
+        AdvPayCustLedgEntry."Amount (LCY)" := 0;
+        AdvPayCustLedgEntry.Amount := 0;
+        REPEAT
+          // AdvPayCustLedgEntry."Amount (LCY)" := AdvPayDtldCustLedgEntryLoc."Amount (LCY)";
+          // AdvPayCustLedgEntry.Amount := AdvPayDtldCustLedgEntryLoc.Amount;
+          AdvPayCustLedgEntry."Amount (LCY)" := AdvPayCustLedgEntry."Amount (LCY)" + AdvPayDtldCustLedgEntryLoc."Amount (LCY)";
+          AdvPayCustLedgEntry.Amount := AdvPayCustLedgEntry.Amount + AdvPayDtldCustLedgEntryLoc.Amount;
+        UNTIL AdvPayDtldCustLedgEntryLoc.NEXT = 0;
+        // stop az13.mz
+      END;
+
+      IF SalesSetupLoc."Adv. Invoice in Closing CM" = SalesSetupLoc."Adv. Invoice in Closing CM"::All THEN BEGIN
+        IF AdvInvCustLedgEntryLoc."Currency Code" <> AdvPayCustLedgEntry."Currency Code" THEN BEGIN
+          IF AdvPayCustLedgEntry."Currency Code" <> '' THEN BEGIN
+            CurrLoc.GET(AdvPayCustLedgEntry."Currency Code");
+            AdvInvCustLedgEntryLoc.Amount :=
+              ROUND(
+              CurrExchRate.ExchangeAmtLCYToFCY(
+                WORKDATE,
+                AdvPayCustLedgEntry."Currency Code",
+                AdvInvCustLedgEntryLoc."Amount (LCY)",
+                AdvPayCustLedgEntry."Original Currency Factor"),CurrLoc."Amount Rounding Precision");
+          END ELSE
+            AdvInvCustLedgEntryLoc.Amount := AdvInvCustLedgEntryLoc."Amount (LCY)";
+        END;
+        IF ABS(AdvInvCustLedgEntryLoc.Amount) <> ABS(AdvPayCustLedgEntry.Amount) THEN
+          PayRatioOfInv := ABS(AdvPayCustLedgEntry.Amount) / ABS(AdvInvCustLedgEntryLoc.Amount)
+        ELSE
+          PayRatioOfInv := 1;
+      END ELSE BEGIN  // Gezahlte
+        IF ABS(AdvInvCustLedgEntryLoc."Amount Paid (LCY)") <> ABS(AdvPayCustLedgEntry."Amount (LCY)") THEN
+          PayRatioOfInv := ABS(AdvPayCustLedgEntry."Amount (LCY)") / ABS(AdvInvCustLedgEntryLoc."Amount Paid (LCY)")
+        ELSE
+          PayRatioOfInv := 1;
+      END;
+      // stop az07.mz
+
+      IF AdvPayCustLedgEntry."Currency Code" <> CurrencyClInv.Code THEN BEGIN
+        // Umrechnung Zahlungsbetrag in MW -> Ursp. Betrag ist abzgl Skonto, daher dieser nicht verwendbar
+        // start az07.mz
+        IF AdvPayCustLedgEntry."Currency Code" <> '' THEN BEGIN
+          CurrLoc.GET(AdvPayCustLedgEntry."Currency Code");
+          AdvPayCustLedgEntry."Amount (LCY)" :=
+            ROUND(
+            CurrExchRate.ExchangeAmtFCYToLCY(
+              WORKDATE,
+              AdvPayCustLedgEntry."Currency Code",
+              AdvPayCustLedgEntry.Amount,
+              AdvPayCustLedgEntry."Original Currency Factor"),CurrLoc."Amount Rounding Precision");
+        END;
+        // stop az07.mz
+        IF CurrencyClInv.Code = '' THEN BEGIN
+          AdvPayCustLedgEntry.Amount := AdvPayCustLedgEntry."Amount (LCY)";
+          AdvPayCustLedgEntry."Amount Closing of Paym." := AdvPayCustLedgEntry."Amount Closing (LCY) of Paym.";
+        END ELSE BEGIN
+          AdvPayCustLedgEntry.Amount :=
+            ROUND(
+            CurrExchRate.ExchangeAmtLCYToFCY(
+                                              // start az07.mz
+                                              //0D,
+              WORKDATE,
+                                              // stop az07.mz
+              CurrencyClInv.Code,
+              AdvPayCustLedgEntry."Amount (LCY)",
+              SHCurrFactor),CurrencyClInv."Amount Rounding Precision");
+
+          AdvPayCustLedgEntry."Amount Closing of Paym." :=
+            ROUND(
+            CurrExchRate.ExchangeAmtLCYToFCY(
+                                              // start az07.mz
+                                              //0D,
+              WORKDATE,
+                                              // stop az07.mz
+              CurrencyClInv.Code,
+              AdvPayCustLedgEntry."Amount Closing (LCY) of Paym.",
+              SHCurrFactor),CurrencyClInv."Amount Rounding Precision");
+        END;
+        AdvPayCustLedgEntry."Currency Code" := CurrencyClInv.Code;
+        // start az07.mz
+        AdvPayCustLedgEntry."Original Currency Factor" := SHCurrFactor;
+        // stop az07.mz
+      END;
+
+      IF AdvPayCustLedgEntry."Currency Code" = CurrencyClInv.Code THEN BEGIN
+        IF AdvInvRemAmtinclVAT <> 0 THEN BEGIN
+          AdvPayRemAmtexclVAT := AdvPayCustLedgEntry."Net Amount" - AdvPayCustLedgEntry."Net Amount Closing of Paym.";
+          // start az12.mz
+          // AdvPayRemAmtinclVAT := AdvPayCustLedgEntry.Amount - AdvPayCustLedgEntry."Amount Closing of Paym.";
+          GetFactorOfAdvLine(0,AdvInvCustLedgEntry,AdvInvVendLedgEntry2,SalesLine."Adv.Invoice Line No.");
+          AdvPayRemAmtinclVAT := AdvPayCustLedgEntry.Amount * AdvInvRemAmtinclVATFactor;
+          // stop az12.mz
+          IF AdvPayRemAmtinclVAT <> 0 THEN BEGIN
+            IF (AdvInvRemAmtinclVAT + AdvPayRemAmtinclVAT) < 0 THEN BEGIN
+              AdvPayRemAmtexclVAT := - AdvInvRemAmtexclVAT;
+              AdvPayRemAmtinclVAT := - AdvInvRemAmtinclVAT;
+            END;
+            AdvInvRemAmtexclVAT := AdvInvRemAmtexclVAT + AdvPayRemAmtexclVAT;
+            AdvInvRemAmtinclVAT := AdvInvRemAmtinclVAT + AdvPayRemAmtinclVAT;
+            // start az06.mz az07.mz zurÅckgeÑndert (WÑhrung / Kurs von SR) Kurs aus Deb.Posten
+            // AdvPayCurrencyFactor := AdvPayCustLedgEntry.Amount / AdvPayCustLedgEntry."Original Amt. (LCY)";
+            // AdvPayCurrencyFactor := AdvPayCustLedgEntry."Original Amount" / AdvPayCustLedgEntry."Original Amt. (LCY)";
+            // stop az06.mz az07.mz
+            AdvClCredMemoEntry.RESET;
+            AdvClCredMemoEntry.SETCURRENTKEY("C/V Ledg. Entry No. Adv. Pay.");
+            AdvClCredMemoEntry.SETRANGE("C/V Ledg. Entry No. Adv. Pay.",AdvPayCustLedgEntry."Entry No.");
+            AdvClCredMemoEntry.SETRANGE("C/V Ledg. Entry No. Adv. Inv.",AdvInvCustLedgEntry."Entry No.");
+            // start az04.mz
+            AdvClCredMemoEntry.SETFILTER("Document No.",'<>%1',SalesLine."Document No.");
+            // stop az04.mz
+            IF AdvClCredMemoEntry.FINDFIRST THEN
+              ERROR(Text67420,AdvClCredMemoEntry."Document No.");
+
+            AdvClCredMemoEntry.RESET;
+            AdvClCredMemoEntry.INIT;
+            LastCLInvEntryNo := LastCLInvEntryNo + 1;
+            AdvClCredMemoEntry."Entry No." := LastCLInvEntryNo;
+            AdvClCredMemoEntry.INSERT;
+            AdvClCredMemoEntry."Entry Type" := AdvClCredMemoEntry."Entry Type"::"Exchange Rate Difference";
+            AdvClCredMemoEntry."Document Type" := AdvClCredMemoEntry."Document Type"::"Credit Memo";
+            AdvClCredMemoEntry."Document No." := SalesLine."Document No.";
+            AdvClCredMemoEntry."Document Line No." := SalesLine."Line No.";
+            AdvClCredMemoEntry."C/V Ledg. Entry No. Adv. Pay." := AdvPayCustLedgEntry."Entry No.";
+            AdvClCredMemoEntry."Currency Code" := SalesLine."Currency Code";
+            AdvClCredMemoEntry.Advance := FALSE;
+            AdvClCredMemoEntry."Advance Document Type" := AdvClCredMemoEntry."Advance Document Type"::"AdvClos. Credit Memo";
+            AdvClCredMemoEntry."C/V Ledg. Entry No. Adv. Inv." := AdvInvCustLedgEntry."Entry No.";
+            AdvClCredMemoEntry."Adv. Payment Amount" := AdvPayRemAmtinclVAT;
+            // start az07.mz
+            // AdvClCredMemoEntry."Adv. Payment Amount (LCY)" := ROUND(AdvPayRemAmtinclVAT / AdvPayCurrencyFactor);
+            // AdvClCredMemoEntry."Adv. Closing Amount (LCY)" := ROUND(AdvPayRemAmtinclVAT / SHCurrFactor);
+            AdvClCredMemoEntry."Adv. Payment Amount (LCY)" := ROUND(AdvPayRemAmtinclVAT / AdvPayCustLedgEntry."Original Currency Factor");
+            AdvClCredMemoEntry."Adv. Closing Amount (LCY)" := ROUND(((-AdvInvCustLedgEntry.Amount) * PayRatioOfInv) / SHCurrFactor);
+            // stop az07.mz
+            AdvClCredMemoEntry."Adv. Cl. Exch. Rate. Diff." :=
+              AdvClCredMemoEntry."Adv. Payment Amount (LCY)" - AdvClCredMemoEntry."Adv. Closing Amount (LCY)";
+
+            // start az09.mz
+            IF AdvInvCustLedgEntryLoc."VAT Factor" <> 0 THEN BEGIN
+              AdvClCredMemoEntry."Adv. Payment Net Amount" :=
+                ROUND(
+                 AdvClCredMemoEntry."Adv. Payment Amount" / (1 + (AdvInvCustLedgEntryLoc."VAT Factor" / 100)));
+              AdvClCredMemoEntry."Adv. Payment Net Amount (LCY)" :=
+                ROUND(
+                 AdvClCredMemoEntry."Adv. Payment Amount (LCY)" / (1 + (AdvInvCustLedgEntryLoc."VAT Factor" / 100)));
+              AdvClCredMemoEntry."Adv. Closing Net Amount (LCY)" :=
+                ROUND(
+                 AdvClCredMemoEntry."Adv. Closing Amount (LCY)" / (1 + (AdvInvCustLedgEntryLoc."VAT Factor" / 100)));
+            END ELSE BEGIN
+              AdvClCredMemoEntry."Adv. Payment Net Amount" := AdvClCredMemoEntry."Adv. Payment Amount";
+              AdvClCredMemoEntry."Adv. Payment Net Amount (LCY)" := AdvClCredMemoEntry."Adv. Payment Amount (LCY)";
+              AdvClCredMemoEntry."Adv. Closing Net Amount (LCY)" := AdvClCredMemoEntry."Adv. Closing Amount (LCY)";
+            END;
+            AdvClCredMemoEntry."Adv. Cl. Exch. Rate. Net Diff." :=
+              AdvClCredMemoEntry."Adv. Payment Net Amount (LCY)" - AdvClCredMemoEntry."Adv. Closing Net Amount (LCY)";
+            // stop az09.mz
+
+            AdvClCredMemoEntry."Posting Date" := SalesHeader."Posting Date";
+            AdvClCredMemoEntry."Cust./Vend. No." := SalesLine."Bill-to Customer No.";
+            AdvClCredMemoEntry."Entry Sourcetype" := AdvClCredMemoEntry."Entry Sourcetype"::Customer;
+            AdvClCredMemoEntry."Source Type" := AdvInvCustLedgEntry."Adv. Source Type";
+            AdvClCredMemoEntry."Source No." := AdvInvCustLedgEntry."Adv. Source No.";
+            AdvClCredMemoEntry.MODIFY;
+          END;
+        END;
+      END;
+      // stop az02.mz
+    END;
+
+    PROCEDURE InsertClCMEntryFromPurchLine@67423(VAR AdvInvVendLedgEntry@67420 : Record 25;VAR PurchLine@67421 : Record 39;SHCurrFactor@67422 : Decimal);
+    VAR
+      PurchSetupLoc@67423 : Record 312;
+      AdvInvVendLedgEntryLoc@67424 : Record 25;
+      AdvPayDtldVendLedgEntryLoc@67425 : Record 380;
+      CurrLoc@67426 : Record 4;
+      PayRatioOfInv@67427 : Decimal;
+    BEGIN
+      // start az02.mz
+      IF (AdvPayVendLedgEntry."Currency Code" = '') AND
+         (PurchLine."Currency Code" = '')
+      THEN
+        EXIT;
+
+      // Umrechnung der Schlussrechnungszeile in die WÑhrung der Zahlung vorerst zurÅckgestellt
+      // if (PurchLine."Currency Code" = '') and (SHCurrFactor = 0) then begin
+      // AdvInvVendLedgEntry2 := AdvPayVendLedgEntry;
+      // AdvPayVendLedgEntry := AdvInvVendLedgEntry;
+      // AdvInvVendLedgEntry := AdvInvVendLedgEntry2;
+      // end;
+
+      // start az06.mz
+      // AdvPayVendLedgEntry.CALCFIELDS(Amount,"Amount Closing of Paym.","Original Amt. (LCY)",
+      AdvPayVendLedgEntry.CALCFIELDS(Amount,"Original Amount","Amount Closing of Paym.","Original Amt. (LCY)",
+      // stop az06.mz
+        "Amount (LCY)","Amount Closing (LCY) of Paym.",
+        "Net Amount","Net Amount (LCY)","Net Amount Closing of Paym.","Net Amount Closing (LCY) of Pa");
+      AdvPayVendLedgEntry2 := AdvPayVendLedgEntry;
+
+      // start az07.mz ZahlungsAnteil von Anz.Rechn. ermitteln
+      PurchSetupLoc.GET;
+      AdvInvVendLedgEntryLoc.GET(PurchLine."Entry No. Advance Entry");
+      AdvInvVendLedgEntryLoc.CALCFIELDS(Amount,"Amount (LCY)","Original Amount","Amount Paid","Original Amt. (LCY)","Amount Paid (LCY)");
+      // Fall 1 Zahlung -> ausgl.mit mehreren Rechn.Posten
+      AdvPayDtldVendLedgEntryLoc.RESET;
+      // AdvPayDtldVendLedgEntryLoc.SETCURRENTKEY("Applied Vend. Ledger Entry No.","Entry Type");
+      AdvPayDtldVendLedgEntryLoc.SETRANGE("Vendor Ledger Entry No.",AdvInvVendLedgEntryLoc."Entry No."); // Rechnungsposten
+      // start az13.mz
+      // AdvPayDtldVendLedgEntryLoc.SETRANGE("Applied Vend. Ledger Entry No.",AdvPayVendLedgEntry."Entry No."); // Zahlungsposten
+      // sop az13.mz
+      AdvPayDtldVendLedgEntryLoc.SETRANGE("Entry Type",AdvPayDtldVendLedgEntryLoc."Entry Type"::Application);
+      // start az12.mz
+      AdvPayDtldVendLedgEntryLoc.SETRANGE(Unapplied,FALSE);
+      // stop az12.mz
+      IF AdvPayDtldVendLedgEntryLoc.FINDSET THEN BEGIN
+        // start az13.mz
+        AdvPayVendLedgEntry."Amount (LCY)" := 0;
+        AdvPayVendLedgEntry.Amount := 0;
+        REPEAT
+          // AdvPayVendLedgEntry."Amount (LCY)" := AdvPayDtldVendLedgEntryLoc."Amount (LCY)";
+          // AdvPayVendLedgEntry.Amount := AdvPayDtldVendLedgEntryLoc.Amount;
+          AdvPayVendLedgEntry."Amount (LCY)" := AdvPayVendLedgEntry."Amount (LCY)" + AdvPayDtldVendLedgEntryLoc."Amount (LCY)";
+          AdvPayVendLedgEntry.Amount := AdvPayVendLedgEntry.Amount + AdvPayDtldVendLedgEntryLoc.Amount;
+        UNTIL AdvPayDtldVendLedgEntryLoc.NEXT = 0;
+        // stop az13.mz
+      END;
+
+      IF PurchSetupLoc."Adv. Invoice in Closing CM" = PurchSetupLoc."Adv. Invoice in Closing CM"::All THEN BEGIN
+        IF AdvInvVendLedgEntryLoc."Currency Code" <> AdvPayVendLedgEntry."Currency Code" THEN BEGIN
+          IF AdvPayVendLedgEntry."Currency Code" <> '' THEN BEGIN
+            CurrLoc.GET(AdvPayVendLedgEntry."Currency Code");
+            AdvInvVendLedgEntryLoc.Amount :=
+              ROUND(
+              CurrExchRate.ExchangeAmtLCYToFCY(
+                WORKDATE,
+                AdvPayVendLedgEntry."Currency Code",
+                AdvInvVendLedgEntryLoc."Amount (LCY)",
+                AdvPayVendLedgEntry."Original Currency Factor"),CurrLoc."Amount Rounding Precision");
+          END ELSE
+            AdvInvVendLedgEntryLoc.Amount := AdvInvVendLedgEntryLoc."Amount (LCY)";
+        END;
+        IF ABS(AdvInvVendLedgEntryLoc.Amount) <> ABS(AdvPayVendLedgEntry.Amount) THEN
+          PayRatioOfInv := ABS(AdvPayVendLedgEntry.Amount) / ABS(AdvInvVendLedgEntryLoc.Amount)
+        ELSE
+          PayRatioOfInv := 1;
+      END ELSE BEGIN  // Gezahlte
+        IF ABS(AdvInvVendLedgEntryLoc."Amount Paid (LCY)") <> ABS(AdvPayVendLedgEntry."Amount (LCY)") THEN
+          PayRatioOfInv := ABS(AdvPayVendLedgEntry."Amount (LCY)") / ABS(AdvInvVendLedgEntryLoc."Amount Paid (LCY)")
+        ELSE
+          PayRatioOfInv := 1;
+      END;
+      // stop az07.mz
+
+      IF AdvPayVendLedgEntry."Currency Code" <> CurrencyClInv.Code THEN BEGIN
+        // Umrechnung Zahlungsbetrag in MW -> Ursp. Betrag ist abzgl Skonto, daher dieser nicht verwendbar
+        // start az07.mz
+        IF AdvPayVendLedgEntry."Currency Code" <> '' THEN BEGIN
+          CurrLoc.GET(AdvPayVendLedgEntry."Currency Code");
+          AdvPayVendLedgEntry."Amount (LCY)" :=
+            ROUND(
+            CurrExchRate.ExchangeAmtFCYToLCY(
+              WORKDATE,
+              AdvPayVendLedgEntry."Currency Code",
+              AdvPayVendLedgEntry.Amount,
+              AdvPayVendLedgEntry."Original Currency Factor"),CurrLoc."Amount Rounding Precision");
+        END;
+        // stop az07.mz
+        IF CurrencyClInv.Code = '' THEN BEGIN
+          AdvPayVendLedgEntry.Amount := AdvPayVendLedgEntry."Amount (LCY)";
+          AdvPayVendLedgEntry."Net Amount" := AdvPayVendLedgEntry."Net Amount (LCY)";
+          AdvPayVendLedgEntry."Amount Closing of Paym." := AdvPayVendLedgEntry."Amount Closing (LCY) of Paym.";
+          AdvPayVendLedgEntry."Net Amount Closing of Paym." := AdvPayVendLedgEntry."Net Amount Closing (LCY) of Pa";
+        END ELSE BEGIN
+          AdvPayVendLedgEntry.Amount :=
+            ROUND(
+            CurrExchRate.ExchangeAmtLCYToFCY(
+                                              // start az07.mz
+                                              //0D,
+              WORKDATE,
+                                              // stop az07.mz
+              CurrencyClInv.Code,
+              AdvPayVendLedgEntry."Amount (LCY)",
+              SHCurrFactor),CurrencyClInv."Amount Rounding Precision");
+          AdvPayVendLedgEntry."Amount Closing of Paym." :=
+            ROUND(
+            CurrExchRate.ExchangeAmtLCYToFCY(
+                                              // start az07.mz
+                                              //0D,
+              WORKDATE,
+                                              // stop az07.mz
+              CurrencyClInv.Code,
+              AdvPayVendLedgEntry."Amount Closing (LCY) of Paym.",
+              SHCurrFactor),CurrencyClInv."Amount Rounding Precision");
+        END;
+        AdvPayVendLedgEntry."Currency Code" := CurrencyClInv.Code;
+        // start az07.mz
+        AdvPayVendLedgEntry."Original Currency Factor" := SHCurrFactor;
+        // stop az07.mz
+      END;
+
+      IF AdvPayVendLedgEntry."Currency Code" = CurrencyClInv.Code THEN BEGIN
+        IF AdvInvRemAmtinclVAT <> 0 THEN BEGIN
+          // AdvPayRemAmtexclVAT := AdvPayVendLedgEntry."Net Amount" - AdvPayVendLedgEntry."Net Amount Closing of Paym.";
+          // start az12.mz
+          // AdvPayRemAmtinclVAT := AdvPayVendLedgEntry.Amount - AdvPayVendLedgEntry."Amount Closing of Paym.";
+          GetFactorOfAdvLine(1,AdvInvCustLedgEntry2,AdvInvVendLedgEntry,PurchLine."Adv.Invoice Line No.");
+          AdvPayRemAmtinclVAT := AdvPayVendLedgEntry.Amount * AdvInvRemAmtinclVATFactor;
+          // stop az12.mz
+          IF AdvPayRemAmtinclVAT <> 0 THEN BEGIN
+            IF (AdvInvRemAmtinclVAT - AdvPayRemAmtinclVAT) < 0 THEN BEGIN
+              AdvPayRemAmtexclVAT := AdvInvRemAmtexclVAT;
+              AdvPayRemAmtinclVAT := AdvInvRemAmtinclVAT;
+            END;
+            AdvInvRemAmtexclVAT := AdvInvRemAmtexclVAT + AdvPayRemAmtexclVAT;
+            AdvInvRemAmtinclVAT := AdvInvRemAmtinclVAT + AdvPayRemAmtinclVAT;
+            // start az06.mz + az07.mz
+            //// AdvPayCurrencyFactor := AdvPayVendLedgEntry.Amount / AdvPayVendLedgEntry."Original Amt. (LCY)";
+            //AdvPayCurrencyFactor := AdvPayVendLedgEntry."Original Amount" / AdvPayVendLedgEntry."Original Amt. (LCY)";
+            // stop az06.mz + az07.mz
+            AdvClCredMemoEntry.RESET;
+            AdvClCredMemoEntry.SETCURRENTKEY("C/V Ledg. Entry No. Adv. Pay.");
+            AdvClCredMemoEntry.SETRANGE("C/V Ledg. Entry No. Adv. Pay.",AdvPayVendLedgEntry."Entry No.");
+            AdvClCredMemoEntry.SETRANGE("C/V Ledg. Entry No. Adv. Inv.",AdvInvVendLedgEntry."Entry No.");
+            // start az04.mz
+            AdvClCredMemoEntry.SETFILTER("Document No.",'<>%1',PurchLine."Document No.");
+            // stop az04.mz
+            IF AdvClCredMemoEntry.FINDFIRST THEN
+              ERROR(Text67420,AdvClCredMemoEntry."Document No.");
+
+            AdvClCredMemoEntry.RESET;
+            AdvClCredMemoEntry.INIT;
+            LastCLInvEntryNo := LastCLInvEntryNo + 1;
+            AdvClCredMemoEntry."Entry No." := LastCLInvEntryNo;
+            AdvClCredMemoEntry.INSERT;
+            AdvClCredMemoEntry."Entry Type" := AdvClCredMemoEntry."Entry Type"::"Exchange Rate Difference";
+            AdvClCredMemoEntry."Document Type" := AdvClCredMemoEntry."Document Type"::"Credit Memo";
+            AdvClCredMemoEntry."Document No." := PurchLine."Document No.";
+            AdvClCredMemoEntry."Document Line No." := PurchLine."Line No.";
+            AdvClCredMemoEntry."C/V Ledg. Entry No. Adv. Pay." := AdvPayVendLedgEntry."Entry No.";
+            AdvClCredMemoEntry."Currency Code" := PurchLine."Currency Code";
+            AdvClCredMemoEntry.Advance := FALSE;
+            AdvClCredMemoEntry."Advance Document Type" := AdvClCredMemoEntry."Advance Document Type"::"AdvClos. Credit Memo";
+            AdvClCredMemoEntry."C/V Ledg. Entry No. Adv. Inv." := AdvInvVendLedgEntry."Entry No.";
+
+            // start az07.mz
+            // AdvClCredMemoEntry."Adv. Payment Amount (LCY)" := ROUND(AdvPayRemAmtinclVAT / AdvPayCurrencyFactor);
+            // AdvClCredMemoEntry."Adv. Closing Amount (LCY)" := ROUND(AdvPayRemAmtinclVAT / SHCurrFactor);
+            AdvClCredMemoEntry."Adv. Payment Amount" := AdvPayRemAmtinclVAT;
+            AdvClCredMemoEntry."Adv. Payment Amount (LCY)" := ROUND(AdvPayRemAmtinclVAT / AdvPayVendLedgEntry."Original Currency Factor");
+            AdvClCredMemoEntry."Adv. Closing Amount (LCY)" := ROUND(((AdvInvVendLedgEntry.Amount) * PayRatioOfInv) / SHCurrFactor);
+            AdvClCredMemoEntry."Adv. Cl. Exch. Rate. Diff." :=
+              AdvClCredMemoEntry."Adv. Payment Amount (LCY)" - AdvClCredMemoEntry."Adv. Closing Amount (LCY)";
+
+            // start az07.mz
+      //      keine NettobetrÑge: hierzu mÅsste noch der richtige Nettobetrag in der Schlusszeilenrechnung ermittelt werden.
+      //      AdvClCredMemoEntry."Adv. Payment Net Amount" := AdvPayRemAmtexclVAT;
+      //      AdvClCredMemoEntry."Adv. Payment Net Amount (LCY)" := ROUND(AdvPayRemAmtexclVAT / AdvPayCurrencyFactor);
+      //      AdvClCredMemoEntry."Adv. Closing Net Amount (LCY)" := ROUND(AdvPayRemAmtexclVAT / SHCurrFactor);
+      //      AdvClCredMemoEntry."Adv. Cl. Exch.Rate. Net Diff." :=
+      //      AdvClCredMemoEntry."Adv. Payment Net Amount (LCY)" - AdvClCredMemoEntry."Adv. Closing Net Amount (LCY)";
+
+            // start az09.mz -> einfache Umrechnung mit Steuersatz aus AZ-Rechnung
+            IF AdvInvVendLedgEntryLoc."VAT Factor" <> 0 THEN BEGIN
+              AdvClCredMemoEntry."Adv. Payment Net Amount" :=
+                ROUND(
+                 AdvClCredMemoEntry."Adv. Payment Amount" / (1 + (AdvInvVendLedgEntryLoc."VAT Factor" / 100)));
+              AdvClCredMemoEntry."Adv. Payment Net Amount (LCY)" :=
+                ROUND(
+                 AdvClCredMemoEntry."Adv. Payment Amount (LCY)" / (1 + (AdvInvVendLedgEntryLoc."VAT Factor" / 100)));
+              AdvClCredMemoEntry."Adv. Closing Net Amount (LCY)" :=
+                ROUND(
+                 AdvClCredMemoEntry."Adv. Closing Amount (LCY)" / (1 + (AdvInvVendLedgEntryLoc."VAT Factor" / 100)));
+            END ELSE BEGIN
+              AdvClCredMemoEntry."Adv. Payment Net Amount" := AdvClCredMemoEntry."Adv. Payment Amount";
+              AdvClCredMemoEntry."Adv. Payment Net Amount (LCY)" := AdvClCredMemoEntry."Adv. Payment Amount (LCY)";
+              AdvClCredMemoEntry."Adv. Closing Net Amount (LCY)" := AdvClCredMemoEntry."Adv. Closing Amount (LCY)";
+            END;
+            AdvClCredMemoEntry."Adv. Cl. Exch. Rate. Net Diff." :=
+              AdvClCredMemoEntry."Adv. Payment Net Amount (LCY)" - AdvClCredMemoEntry."Adv. Closing Net Amount (LCY)";
+            // stop az09.mz
+            // stop az07.mz
+
+            AdvClCredMemoEntry."Posting Date" := PurchHeader."Posting Date";
+            AdvClCredMemoEntry."Cust./Vend. No." := PurchLine."Pay-to Vendor No.";
+            AdvClCredMemoEntry."Entry Sourcetype" := AdvClCredMemoEntry."Entry Sourcetype"::Vendor;
+            AdvClCredMemoEntry."Source Type" := AdvClCredMemoEntry."Source Type"::Purchase;
+            AdvClCredMemoEntry."Source No." := AdvInvVendLedgEntry."Adv. Source No.";
+
+            AdvClCredMemoEntry.MODIFY;
+          END;
+        END;
+      END;
+      // stop az02.mz
+    END;
+
+    PROCEDURE UpdateClCMEntryFromSalesLine@67424(SalesHeader@67420 : Record 36;SalesLine@67421 : Record 37);
+    VAR
+      AdvClCMEntry@67422 : Record 67421;
+      AdvInvCustLedgEntry@67423 : Record 21;
+      Currency@67424 : Record 4;
+      SalesSetup@67425 : Record 311;
+    BEGIN
+      // start az02.mz
+      IF SalesLine."Advance Document Type" <> SalesLine."Advance Document Type"::"AdvClos. Credit Memo" THEN
+        EXIT;
+
+      SalesHeader.TESTFIELD("Prices Including VAT",TRUE);
+      IF AdvInvCustLedgEntry.GET(SalesLine."Entry No. Advance Entry") THEN BEGIN
+        AdvInvCustLedgEntry.CALCFIELDS(
+          Amount,
+          "Amount (LCY)",
+          "Amount Paid",
+          "Amount Paid (LCY)",
+          "Amount Credit",
+          "Amount Credit (LCY)",
+          "Amount Closing",
+          "Amount Closing (LCY)");
+        SalesSetup.GET;
+        IF SalesHeader."Currency Code" = '' THEN
+          Currency.InitRoundingPrecision
+        ELSE
+          Currency.GET(SalesHeader."Currency Code");
+
+        IF AdvInvCustLedgEntry."Currency Code" <> SalesLine."Currency Code" THEN BEGIN
+          IF SalesLine."Currency Code" = '' THEN BEGIN
+            AdvInvCustLedgEntry.Amount := AdvInvCustLedgEntry."Amount (LCY)";
+            AdvInvCustLedgEntry."Amount Paid" := AdvInvCustLedgEntry."Amount Paid (LCY)";
+            AdvInvCustLedgEntry."Amount Credit" := AdvInvCustLedgEntry."Amount Credit (LCY)";
+            AdvInvCustLedgEntry."Amount Closing" := AdvInvCustLedgEntry."Amount Closing (LCY)";
+          END ELSE BEGIN
+            AdvInvCustLedgEntry.Amount :=
+              ROUND(
+              CurrExchRate.ExchangeAmtLCYToFCY(
+               SalesHeader."Posting Date", SalesLine."Currency Code",
+               AdvInvCustLedgEntry."Amount (LCY)",
+               SalesHeader."Currency Factor"),Currency."Amount Rounding Precision");
+            AdvInvCustLedgEntry."Amount Paid" :=
+              ROUND(
+              CurrExchRate.ExchangeAmtLCYToFCY(
+               SalesHeader."Posting Date", SalesHeader."Currency Code",
+               AdvInvCustLedgEntry."Amount Paid (LCY)",
+               SalesHeader."Currency Factor"),Currency."Amount Rounding Precision");
+            AdvInvCustLedgEntry."Amount Credit" :=
+              ROUND(
+              CurrExchRate.ExchangeAmtLCYToFCY(
+               SalesHeader."Posting Date", SalesHeader."Currency Code",
+               AdvInvCustLedgEntry."Amount Credit (LCY)",
+               SalesHeader."Currency Factor"),Currency."Amount Rounding Precision");
+            AdvInvCustLedgEntry."Amount Closing" :=
+              ROUND(
+              CurrExchRate.ExchangeAmtLCYToFCY(
+               SalesHeader."Posting Date", SalesHeader."Currency Code",
+               AdvInvCustLedgEntry."Amount Closing (LCY)",
+               SalesHeader."Currency Factor"),Currency."Amount Rounding Precision");
+          END;
+        END;
+        IF SalesSetup."Adv. Invoice in Closing CM" = SalesSetup."Adv. Invoice in Closing CM"::Paid THEN BEGIN
+          AdvInvCustLedgEntry.Amount := (AdvInvCustLedgEntry."Amount Paid" * -1) -
+              (AdvInvCustLedgEntry."Amount Closing" * -1);
+        END ELSE BEGIN
+          AdvInvCustLedgEntry.Amount := AdvInvCustLedgEntry.Amount +
+              AdvInvCustLedgEntry."Amount Credit" +
+              // start az019.mz
+              SalesAdvMgt.CalcRealAmt(AdvInvCustLedgEntry) +
+              // stop az019.mz
+              AdvInvCustLedgEntry."Amount Closing";
+        END;
+
+        // start az12.mz
+        GetFactorOfAdvLine(1,AdvInvCustLedgEntry,AdvInvVendLedgEntry2,SalesLine."Adv.Invoice Line No.");
+        AdvInvCustLedgEntry.Amount := AdvInvCustLedgEntry.Amount * AdvInvRemAmtinclVATFactor;
+        // stop az12.mz
+        IF SalesLine."Line Amount" > AdvInvCustLedgEntry.Amount THEN
+          ERROR(Text67421,AdvInvCustLedgEntry.Amount);
+        AdvInvCustLedgEntry.Amount := SalesLine."Line Amount";
+        CreateClCMEntryFromSalesLine(AdvInvCustLedgEntry,SalesLine,SalesHeader."Currency Factor");
+      END;
+      //  stop az02.mz
+    END;
+
+    PROCEDURE UpdateClCMEntryFromPurchLine@67425(PurchHeader@67420 : Record 38;PurchLine@67421 : Record 39);
+    VAR
+      AdvClCMEntry@67422 : Record 67421;
+      AdvInvVendLedgEntry@67423 : Record 25;
+      Currency@67424 : Record 4;
+      PurchSetup@67425 : Record 312;
+    BEGIN
+      // start az02.mz
+      IF PurchLine."Advance Document Type" <> PurchLine."Advance Document Type"::"AdvClos. Credit Memo" THEN
+        EXIT;
+
+      PurchHeader.TESTFIELD("Prices Including VAT",TRUE);
+      IF AdvInvVendLedgEntry.GET(PurchLine."Entry No. Advance Entry") THEN BEGIN
+        AdvInvVendLedgEntry.CALCFIELDS(
+          Amount,
+          "Amount (LCY)",
+          "Amount Paid",
+          "Amount Paid (LCY)",
+          "Amount Credit",
+          "Amount Credit (LCY)",
+          "Amount Closing",
+          "Amount Closing (LCY)");
+        PurchSetup.GET;
+        IF PurchHeader."Currency Code" = '' THEN
+          Currency.InitRoundingPrecision
+        ELSE
+          Currency.GET(PurchHeader."Currency Code");
+
+        IF AdvInvVendLedgEntry."Currency Code" <> PurchLine."Currency Code" THEN BEGIN
+          IF PurchLine."Currency Code" = '' THEN BEGIN
+            AdvInvVendLedgEntry.Amount := AdvInvVendLedgEntry."Amount (LCY)";
+            AdvInvVendLedgEntry."Amount Paid" := AdvInvVendLedgEntry."Amount Paid (LCY)";
+            AdvInvVendLedgEntry."Amount Credit" := AdvInvVendLedgEntry."Amount Credit (LCY)";
+            AdvInvVendLedgEntry."Amount Closing" := AdvInvVendLedgEntry."Amount Closing (LCY)";
+          END ELSE BEGIN
+            AdvInvVendLedgEntry.Amount :=
+              ROUND(
+              CurrExchRate.ExchangeAmtLCYToFCY(
+               PurchHeader."Posting Date", PurchLine."Currency Code",
+               AdvInvVendLedgEntry."Amount (LCY)",
+               PurchHeader."Currency Factor"),Currency."Amount Rounding Precision");
+            AdvInvVendLedgEntry."Amount Paid" :=
+              ROUND(
+              CurrExchRate.ExchangeAmtLCYToFCY(
+               PurchHeader."Posting Date", PurchHeader."Currency Code",
+               AdvInvVendLedgEntry."Amount Paid (LCY)",
+               PurchHeader."Currency Factor"),Currency."Amount Rounding Precision");
+            AdvInvVendLedgEntry."Amount Credit" :=
+              ROUND(
+              CurrExchRate.ExchangeAmtLCYToFCY(
+               PurchHeader."Posting Date", PurchHeader."Currency Code",
+               AdvInvVendLedgEntry."Amount Credit (LCY)",
+               PurchHeader."Currency Factor"),Currency."Amount Rounding Precision");
+            AdvInvVendLedgEntry."Amount Closing" :=
+              ROUND(
+              CurrExchRate.ExchangeAmtLCYToFCY(
+               PurchHeader."Posting Date", PurchHeader."Currency Code",
+               AdvInvVendLedgEntry."Amount Closing (LCY)",
+               PurchHeader."Currency Factor"),Currency."Amount Rounding Precision");
+          END;
+        END;
+        IF PurchSetup."Adv. Invoice in Closing CM" = PurchSetup."Adv. Invoice in Closing CM"::Paid THEN BEGIN
+          AdvInvVendLedgEntry.Amount := (AdvInvVendLedgEntry."Amount Paid" * -1) -
+              (AdvInvVendLedgEntry."Amount Closing" * -1);
+        END ELSE BEGIN
+          AdvInvVendLedgEntry.Amount := AdvInvVendLedgEntry.Amount +
+              AdvInvVendLedgEntry."Amount Credit" +
+              AdvInvVendLedgEntry."Amount Closing";
+        END;
+
+        AdvInvVendLedgEntry.Amount := -AdvInvVendLedgEntry.Amount;
+        // start az12.mz
+        GetFactorOfAdvLine(1,AdvInvCustLedgEntry2,AdvInvVendLedgEntry,PurchLine."Adv.Invoice Line No.");
+        AdvInvVendLedgEntry.Amount := AdvInvVendLedgEntry.Amount * AdvInvRemAmtinclVATFactor;
+        // stop az12.mz
+        IF PurchLine."Line Amount" > AdvInvVendLedgEntry.Amount THEN
+          ERROR(Text67421,AdvInvVendLedgEntry.Amount);
+
+        AdvInvVendLedgEntry.Amount := PurchLine."Line Amount";
+        CreateClCMEntryFromPurchLine(AdvInvVendLedgEntry,PurchLine,PurchHeader."Currency Factor");
+      END;
+      // stop az02.mz
+    END;
+
+    PROCEDURE UpdateWhilePostSalesDoc@67426(ClCMSalesLine@67420 : Record 37);
+    VAR
+      AdvClCredMemoEntry2@67421 : Record 67421;
+      OrigSalesLineLoc@67422 : Record 37;
+      Diff@67423 : Decimal;
+      DiffInclVAT@67424 : Decimal;
+      FactorPaid@67425 : Decimal;
+    BEGIN
+      // start az04.mz
+      AdvClCredMemoEntry.RESET;
+      AdvClCredMemoEntry.SETCURRENTKEY("Document Type","Document No.","Document Line No.","Entry Type");
+      AdvClCredMemoEntry.SETRANGE("Document Type",AdvClCredMemoEntry."Document Type"::"Credit Memo");
+      AdvClCredMemoEntry.SETRANGE("Document No.",ClCMSalesLine."Document No.");
+      AdvClCredMemoEntry.SETRANGE("Document Line No.",ClCMSalesLine."Line No.");
+      AdvClCredMemoEntry.SETRANGE("Entry Type",AdvClCredMemoEntry."Entry Type"::"Exchange Rate Difference");
+      // start az17.mz
+      IF AdvClCredMemoEntry.ISEMPTY THEN
+        EXIT;
+      // stop az17.mz
+      AdvClCredMemoEntry.CALCSUMS("Adv. Closing Net Amount (LCY)","Adv. Closing Amount (LCY)",
+      // start az17.nz
+        AdvClCredMemoEntry."Adv. Payment Amount");
+
+      IF OrigSalesLineLoc.GET(ClCMSalesLine."Document Type",ClCMSalesLine."Document No.",ClCMSalesLine."Line No.") THEN BEGIN
+        IF (OrigSalesLineLoc."Amount Including VAT" <> 0) AND
+           (ABS(OrigSalesLineLoc."Amount Including VAT") <> ABS(AdvClCredMemoEntry."Adv. Payment Amount"))
+        THEN
+          FactorPaid := ABS(AdvClCredMemoEntry."Adv. Payment Amount") / ABS(OrigSalesLineLoc."Amount Including VAT")
+        ELSE
+          FactorPaid := 1;
+      END ELSE
+        EXIT;
+      // Diff := AdvClCredMemoEntry."Adv. Closing Net Amount (LCY)" + ClCMSalesLine.Amount;
+      // DiffInclVAT := AdvClCredMemoEntry."Adv. Closing Amount (LCY)" + ClCMSalesLine."Amount Including VAT";
+      Diff := ROUND(AdvClCredMemoEntry."Adv. Closing Net Amount (LCY)" + (ClCMSalesLine.Amount * FactorPaid));
+      DiffInclVAT := ROUND(AdvClCredMemoEntry."Adv. Closing Amount (LCY)" + (ClCMSalesLine."Amount Including VAT" * FactorPaid));
+      // stop az17.mz
+
+      AdvClCredMemoEntry2.COPYFILTERS(AdvClCredMemoEntry);
+      IF (Diff <> 0) OR (DiffInclVAT <> 0) THEN BEGIN
+        // start az15m.mz
+        IF AdvClCredMemoEntry2.FINDLAST THEN BEGIN
+        // stop az15.mz
+          AdvClCredMemoEntry2."Adv. Closing Net Amount (LCY)" := AdvClCredMemoEntry2."Adv. Closing Net Amount (LCY)" - Diff;
+          AdvClCredMemoEntry2."Adv. Cl. Exch. Rate. Net Diff." :=
+            AdvClCredMemoEntry2."Adv. Payment Net Amount (LCY)" - AdvClCredMemoEntry2."Adv. Closing Net Amount (LCY)";
+          AdvClCredMemoEntry2."Adv. Closing Amount (LCY)" := AdvClCredMemoEntry2."Adv. Closing Amount (LCY)" - DiffInclVAT;
+          AdvClCredMemoEntry2."Adv. Cl. Exch. Rate. Diff." :=
+            AdvClCredMemoEntry2."Adv. Payment Amount (LCY)" - AdvClCredMemoEntry2."Adv. Closing Amount (LCY)";
+          AdvClCredMemoEntry2.MODIFY;
+        END;
+      END;
+      // stop az04.mz
+    END;
+
+    PROCEDURE UpdateWhilePostPurchDoc@67427(ClCMPurchLine@67420 : Record 39);
+    VAR
+      AdvClCredMemoEntry2@67421 : Record 67421;
+      OrigPurchLineLoc@67422 : Record 39;
+      Diff@67423 : Decimal;
+      DiffInclVAT@67424 : Decimal;
+      FactorPaid@67425 : Decimal;
+    BEGIN
+      // start az04.mz
+      AdvClCredMemoEntry.RESET;
+      AdvClCredMemoEntry.SETCURRENTKEY("Document Type","Document No.","Document Line No.","Entry Type");
+      AdvClCredMemoEntry.SETRANGE("Document Type",AdvClCredMemoEntry."Document Type"::"Credit Memo");
+      AdvClCredMemoEntry.SETRANGE("Document No.",ClCMPurchLine."Document No.");
+      AdvClCredMemoEntry.SETRANGE("Document Line No.",ClCMPurchLine."Line No.");
+      AdvClCredMemoEntry.SETRANGE("Entry Type",AdvClCredMemoEntry."Entry Type"::"Exchange Rate Difference");
+      // start az17.mz
+      IF AdvClCredMemoEntry.ISEMPTY THEN
+        EXIT;
+      // stop az17.mz
+      AdvClCredMemoEntry.CALCSUMS("Adv. Closing Net Amount (LCY)","Adv. Closing Amount (LCY)",
+      // start az17.mz
+        AdvClCredMemoEntry."Adv. Payment Amount");
+
+      IF OrigPurchLineLoc.GET(ClCMPurchLine."Document Type",ClCMPurchLine."Document No.",ClCMPurchLine."Line No.") THEN BEGIN
+        IF (OrigPurchLineLoc."Amount Including VAT" <> 0) AND
+           (ABS(OrigPurchLineLoc."Amount Including VAT") <> ABS(AdvClCredMemoEntry."Adv. Payment Amount"))
+        THEN
+          FactorPaid := ABS(AdvClCredMemoEntry."Adv. Payment Amount") / ABS(OrigPurchLineLoc."Amount Including VAT")
+        ELSE
+          FactorPaid := 1;
+      END ELSE
+        EXIT;
+      // // start az11.mz
+      // // Diff := AdvClCredMemoEntry."Adv. Closing Net Amount (LCY)" + ClCMPurchLine.Amount;
+      // // DiffInclVAT := AdvClCredMemoEntry."Adv. Closing Amount (LCY)" + ClCMPurchLine."Amount Including VAT";
+      // Diff := AdvClCredMemoEntry."Adv. Closing Net Amount (LCY)" - ClCMPurchLine.Amount;
+      // DiffInclVAT := AdvClCredMemoEntry."Adv. Closing Amount (LCY)" - ClCMPurchLine."Amount Including VAT";
+      Diff := ROUND(AdvClCredMemoEntry."Adv. Closing Net Amount (LCY)" - (ClCMPurchLine.Amount * FactorPaid));
+      DiffInclVAT := ROUND(AdvClCredMemoEntry."Adv. Closing Amount (LCY)" - (ClCMPurchLine."Amount Including VAT" * FactorPaid));
+      // stop az17.mz
+      // stop az11.mz
+
+      AdvClCredMemoEntry2.COPYFILTERS(AdvClCredMemoEntry);
+      IF (Diff <> 0) OR (DiffInclVAT <> 0) THEN BEGIN
+        // start az15.mz
+        IF AdvClCredMemoEntry2.FINDLAST THEN BEGIN
+        // stop az15.mz
+          AdvClCredMemoEntry2."Adv. Closing Net Amount (LCY)" := AdvClCredMemoEntry2."Adv. Closing Net Amount (LCY)" - Diff;
+          AdvClCredMemoEntry2."Adv. Cl. Exch. Rate. Net Diff." :=
+            AdvClCredMemoEntry2."Adv. Payment Net Amount (LCY)" - AdvClCredMemoEntry2."Adv. Closing Net Amount (LCY)";
+          AdvClCredMemoEntry2."Adv. Closing Amount (LCY)" := AdvClCredMemoEntry2."Adv. Closing Amount (LCY)" - DiffInclVAT;
+          AdvClCredMemoEntry2."Adv. Cl. Exch. Rate. Diff." :=
+            AdvClCredMemoEntry2."Adv. Payment Amount (LCY)" - AdvClCredMemoEntry2."Adv. Closing Amount (LCY)";
+          AdvClCredMemoEntry2.MODIFY;
+        END;
+      END;
+      // stop az04.mz
+    END;
+
+    PROCEDURE GetFactorOfAdvLine@67428(typePar@67420 : 'Sales,Purchase';custLedgEntryPar@67421 : Record 21;vendLedgEntryPar@67422 : Record 25;lineNoPar@67423 : Integer) FactorRetV : Decimal;
+    VAR
+      salesInvHeaderLoc@67424 : Record 112;
+      salesInvLineLoc@67425 : Record 113;
+      purchInvHeaderLoc@67426 : Record 122;
+      purchInvLineLoc@67427 : Record 123;
+      custLedgEntryLoc@67428 : Record 21;
+      vendLedgEntryLoc@67429 : Record 25;
+    BEGIN
+      // start az12.mz + az13.mz
+      AdvInvRemAmtinclVATFactor := 1;
+      // stop az12.mz + az013.mz
+    END;
+
+    BEGIN
+    {
+      ----------------------------------------------
+      Kumavision AG : Modul Advance (Anzahlungen)
+      ----------------------------------------------
+      No. Date     Sign   Description
+      ----------------------------------------------
+      01  07.04.03 AZ.mf  created
+      02  02.08.07 az.mz  new fields for Exchange Rate diff.
+                          - 16 Document Line No
+                          - 17 Source Type
+                          - 18 Source No.
+                          - 67437 Adv. Closing Amount (LCY)
+                          - 67438 Adv. Closing Net Amount (LCY)
+                          - 67439 Adv. Closing Currency Diff.
+                          new key Document Type,Document No.,Document Line No.,Entry Type
+                          new key CV. Ledger Entry No. AdvPay.
+                          6 new function Create/Insert/UpdateLineFromSalesLine/PurchLine
+      03  22.11.07 az.mz  new sumfields at key Document Type,Document No.,Document Line No.,Entry Type
+                            Adv. Closing Amount (LCY)
+                            Adv. Closing Net Amount (LCY)
+      04  27.11.07 az.mz  check of double calling of ClCMEntries changed
+                          change Amt of ClosingAmt while Posting ExchangeRate
+                          change of fieldnames / Captions
+      05  16.04.08 az.mr  english Captions in some fields
+      06  21.04.08 az.mz  calc. of ExchangeRate of payment changed
+      07  10.06.08 az.mz  Date in ExchangeRate-Calculation changed from 0D to Workdate
+                          Diffenent between All/Paid ClosingInvLines Rate of payment
+                          No Calcutate of Net-Amounts for Exchange-Rate-Diff
+                          change TableRelation in field "CV Ledger Entry No. AdvPay."
+      08  17.07.08 az.mz  re-activate of old logic of find Applying Payments (only for migrated data nessecary)
+      09  12.09.08 az.mz  Calc NetAmounts
+      10  25.09.08 az.mz  Expand filter of Apply-Find with 'Unapplied'
+      11  27.10.08 az.mz  Delete message for Tests + changed sign of Purchase Exchrate ClosingCredMemo
+      12  06.11.09 az.mz  use Factor from Invoiceline to handel more then one Inv.Sales Line (new function GetFactorOfAdvLine)
+      13  26.07.10 az.mz  deactivate point 12
+                          changed calculate of PayRatioOfInv (change az07.mz)
+      14  02.11.11 stw    Add Missing Captions
+      15  29.11.11 mz     in UpdateWhilePostSalesDoc and UpdateWhilePostPurchDoc Findlast with 'if'
+      16  13.08.13 mr     223 Fields for UserID enlarged to 50
+      17  01.07.14 az.mz  check, if Closing Entries exist
+      17  21.04.15 mz     Error in UpdateWhilePostSalesDoc/UpdateWhilePostPurchDoc and not all was paid:
+                          Key 'Document Type,Document No.,Document Line No.,Entry Type' expand with Sumfield 'Adv. Payment Amount'
+      18  25.02.16 stw    Delete Old Code in Brackets (2010 or older)
+                          Automatic Line Breaking..
+                          English Captions adapted to FieldNames
+      019 2016-04-22  mz  Correction UpdateClCMEntryFromSalesLine consider Real.Inv
+    }
+    END.
+  }
+}
+

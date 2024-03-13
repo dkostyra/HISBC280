@@ -1,0 +1,230 @@
+OBJECT Table 5025989 Posted Job Eval. Templ. Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA7.00,KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5025990=d;
+    OnDelete=BEGIN
+               PostJobEvalTemplLine.RESET;
+               PostJobEvalTemplLine.SETRANGE("Job No.","Job No.");
+               PostJobEvalTemplLine.SETRANGE("Evaluation Book Code","Evaluation Book Code");
+               PostJobEvalTemplLine.SETRANGE("Posting Period","Posting Period");
+               PostJobEvalTemplLine.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Geb. Proj.bewert.vorlagenkopf;
+               ENU=Posted Job Eval. Templ. Header];
+    LookupPageID=Page5025991;
+    DrillDownPageID=Page5025991;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Evaluation Book Code;Code10        ;TableRelation="Evaluation Book";
+                                                   CaptionML=[DEU=Bewertungsbuchcode;
+                                                              ENU=Evaluation Book Code];
+                                                   NotBlank=Yes }
+    { 4   ;   ;Posting Period      ;Date          ;TableRelation="Accounting Period";
+                                                   CaptionML=[DEU=Buchungsperiode;
+                                                              ENU=Posting Period];
+                                                   NotBlank=Yes }
+    { 5   ;   ;Mark as Posted      ;Boolean       ;CaptionML=[DEU=Als gebucht kennzeichnen;
+                                                              ENU=Mark as Posted] }
+    { 50000;  ;Responsibility Center;Code10       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Job."Responsibility Center" WHERE (No.=FIELD(Job No.)));
+                                                   TableRelation="Responsibility Center";
+                                                   CaptionML=[DEU=Zust„ndigkeitseinheitencode;
+                                                              ENU=Responsibility Center];
+                                                   Description=HIS104.dako }
+    { 50600;  ;Job Description     ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Job.Description WHERE (No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektbeschreibung;
+                                                              ENU=Job Description];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50601;  ;Value 1             ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wert 1;
+                                                              ENU=Value 1];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50602;  ;Value 2             ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wert 2;
+                                                              ENU=Value 2];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50603;  ;Value 3             ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wert 3;
+                                                              ENU=Value 3];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50604;  ;Value 4             ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wert 4;
+                                                              ENU=Value 4];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50605;  ;Value 5             ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wert 5;
+                                                              ENU=Value 5];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50606;  ;Value 6             ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wert 6;
+                                                              ENU=Value 6];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50607;  ;Value 7             ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wert 7;
+                                                              ENU=Value 7];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50608;  ;Value 8             ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wert 8;
+                                                              ENU=Value 8];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50609;  ;Value 9             ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wert 9;
+                                                              ENU=Value 9];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50610;  ;Value 10            ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wert 10;
+                                                              ENU=Value 10];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50611;  ;Value Type 1        ;Code20        ;TableRelation="G/L Integration Code".Code;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wertart 1;
+                                                              ENU=Value Type 1];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50612;  ;Value Type 2        ;Code20        ;TableRelation="G/L Integration Code".Code;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wertart 2;
+                                                              ENU=Value Type 2];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50613;  ;Value Type 3        ;Code20        ;TableRelation="G/L Integration Code".Code;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wertart 3;
+                                                              ENU=Value Type 3];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50614;  ;Value Type 4        ;Code20        ;TableRelation="G/L Integration Code".Code;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wertart 4;
+                                                              ENU=Value Type 4];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50615;  ;Value Type 5        ;Code20        ;TableRelation="G/L Integration Code".Code;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wertart 5;
+                                                              ENU=Value Type 5];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50616;  ;Value Type 6        ;Code20        ;TableRelation="G/L Integration Code".Code;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wertart 6;
+                                                              ENU=Value Type 6];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50617;  ;Value Type 7        ;Code20        ;TableRelation="G/L Integration Code".Code;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wertart 7;
+                                                              ENU=Value Type 7];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50618;  ;Value Type 8        ;Code20        ;TableRelation="G/L Integration Code".Code;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wertart 8;
+                                                              ENU=Value Type 8];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50619;  ;Value Type 9        ;Code20        ;TableRelation="G/L Integration Code".Code;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wertart 9;
+                                                              ENU=Value Type 9];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50620;  ;Value Type 10       ;Code20        ;TableRelation="G/L Integration Code".Code;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wertart 10;
+                                                              ENU=Value Type 10];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Posted Job Eval. Templ. Header"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Job No.,Evaluation Book Code,Posting Period;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      PostJobEvalTemplLine@1000 : Record 5025990;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : Project 500
+      ---------------------------------------------------------------
+      Extended Job Evaluation
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      stw Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  25.07.08    stw  3128         created
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-15  stw     187          new fields:
+                                            50600 Job Description (Text100)
+                                            50601 - 50610 Value 1 - Value 10 (Decimal)
+                                            50611 - 50620 Value Type 1 - Value Type 10 (Code20)
+                              195          New Field 90000 "Job No. Filter" Code20
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS104  2020-07-31  DAKO    100057732    New Field "Responsibility Center"
+    }
+    END.
+  }
+}
+

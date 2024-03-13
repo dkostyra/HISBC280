@@ -1,0 +1,307 @@
+OBJECT Page 34 Vendor Lookup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.10.22;
+    Time=11:50:11;
+    Version List=NAVW114.18,HIS14.02,KVS14.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Kreditoren;
+               ENU=Vendors];
+    SourceTable=Table23;
+    PageType=List;
+    CardPageID=Vendor Card;
+    OnOpenPage=BEGIN
+                 // HIS.DAKO++
+                 SetVendorFilter;
+                 // HIS.DAKO--
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 10      ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 11      ;1   ;Action    ;
+                      Name=VendorList;
+                      CaptionML=[DEU=Erweiterte Ansicht;
+                                 ENU=Advanced View];
+                      ToolTipML=[DEU=ôffnet die Kreditorenseite und zeigt alle mîglichen Spalten an.;
+                                 ENU="Open the Vendors page showing all possible columns. "];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Image=CustomerList;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 VendorList@1000 : Page 27;
+                               BEGIN
+                                 VendorList.SETTABLEVIEW(Rec);
+                                 VendorList.SETRECORD(Rec);
+                                 VendorList.LOOKUPMODE := TRUE;
+                                 IF VendorList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                   VendorList.GETRECORD(Rec);
+                                   CurrPage.CLOSE;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer an.;
+                           ENU=Specifies the number.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                ImplicitType=Text100 }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der ZustÑndigkeitseinheit (z.ˇB. ein Logistikhub) an, die dem beteiligten Benutzer, Mandanten, Kreditor oder Debitor zugeordnet ist.;
+                           ENU=Specifies the code of the responsibility center, such as a distribution hub, that is associated with the involved user, company, customer, or vendor.];
+                ApplicationArea=#Advanced;
+                SourceExpr="Responsibility Center";
+                ImplicitType=Code10 }
+
+    { 35  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerort an, an den Artikel vom Kreditor standardmÑ·ig geliefert werden mÅssen.;
+                           ENU=Specifies the warehouse location where items from the vendor must be received by default.];
+                ApplicationArea=#Location;
+                SourceExpr="Location Code";
+                ImplicitType=Code10 }
+
+    { 5   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Address;
+                ImplicitType=Text100 }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=City;
+                ImplicitType=Text30 }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the post code.];
+                ApplicationArea=#All;
+                SourceExpr="Post Code";
+                ImplicitType=Code20 }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Country/Region Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Telefonnummer an.;
+                           ENU=Specifies the phone number.];
+                ApplicationArea=#All;
+                SourceExpr="Phone No.";
+                ImplicitType=Text30 }
+
+    { 7   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Contact;
+                ImplicitType=Text100 }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Faxnummer des Kreditors an.;
+                           ENU=Specifies the vendor's fax number.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Fax No.";
+                Visible=FALSE;
+                ImplicitType=Text30 }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Intercompanypartnercode des Kreditors an.;
+                           ENU=Specifies the vendor's intercompany partner code.];
+                ApplicationArea=#Intercompany;
+                SourceExpr="IC Partner Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welcher EinkÑufer dem Kreditor zugewiesen ist.;
+                           ENU=Specifies which purchaser is assigned to the vendor.];
+                ApplicationArea=#Suite;
+                SourceExpr="Purchaser Code";
+                ImplicitType=Code20 }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Markttyp des Kreditors an, um GeschÑftstransaktionen fÅr den Kreditor mit dem entsprechenden Konto in der Finanzbuchhaltung zu verknÅpfen.;
+                           ENU=Specifies the vendor's market type to link business transactions made for the vendor with the appropriate account in the general ledger.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Vendor Posting Group";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Handelstyp des Kreditors an, um Transaktionen fÅr diesen Kreditor mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknÅpfen.;
+                           ENU=Specifies the vendor's trade type to link transactions made for this vendor with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Gen. Bus. Posting Group";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die MwSt.-ErklÑrung des beteiligten Debitors oder Kreditors an, um Transaktionen fÅr diesen Datensatz mit dem entsprechenden Sachkonto entsprechend der MwSt.-Buchungsmatrix Einrichtung zu verknÅpfen.;
+                           ENU=Specifies the VAT specification of the involved customer or vendor to link transactions made for this record with the appropriate general ledger account according to the VAT posting setup.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Bus. Posting Group";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Formel an, die das FÑlligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
+                           ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Payment Terms Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code fÅr die betreffenden Zinsen bei Zahlungsverzug an.;
+                           ENU=Specifies the code for the involved finance charges in case of late payment.];
+                ApplicationArea=#Suite;
+                SourceExpr="Fin. Charge Terms Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den WÑhrungscode an, der standardmÑ·ig eingefÅgt wird, wenn Sie Einkaufsbelege oder Buch.-Blattzeilen fÅr den Kreditor erstellen.;
+                           ENU=Specifies the currency code that is inserted by default when you create purchase documents or journal lines for the vendor.];
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Sprache an, die verwendet wird, wenn der angegebene Text auf Belegen fÅr auslÑndische GeschÑftspartner Åbersetzt wird, z. B. eine Beschreibung des Artikels auf einer AuftragsbestÑtigung.;
+                           ENU=Specifies the language that is used when translating specified text on documents to foreign business partner, such as an item description on an order confirmation.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Language Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen alternativen Namen an, den Sie zur Suche nach dem fraglichen Datensatz verwenden kînnen, wenn Sie sich nicht an den Wert im Feld "Name" erinnern kînnen.;
+                           ENU=Specifies an alternate name that you can use to search for the record in question when you cannot remember the value in the Name field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Search Name";
+                Visible=FALSE;
+                ImplicitType=Code100 }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Transaktionen an, deren Kreditor nicht verarbeitet werden kann, z.ˇB. wenn ein Kreditor als zahlungsunfÑhig deklariert wurde.;
+                           ENU=Specifies which transactions with the vendor that cannot be processed, for example a vendor that is declared insolvent.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Blocked;
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Zugriff auf Daten des Datensubjekts im tÑglichen Betrieb beschrÑnkt werden soll. Dies empfiehlt sich beispielsweise, um Daten vor énderungen zu schÅtzen, wenn sie datenschutzrechtlich ÅberprÅft werden.;
+                           ENU=Specifies whether to limit access to data for the data subject during daily operations. This is useful, for example, when protecting data from changes while it is under privacy review.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Privacy Blocked";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die Kreditorenkarte zuletzt geÑndert wurde.;
+                           ENU=Specifies when the vendor card was last modified.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Last Date Modified";
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie Zahlungen von Posten fÅr diesen Kreditor ausgeglichen werden.;
+                           ENU=Specifies how to apply payments to entries for this vendor.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Application Method";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 15  ;2   ;Field     ;
+                Name=Location Code2;
+                ToolTipML=[DEU=Gibt den Lagerort an, an den Artikel vom Kreditor standardmÑ·ig geliefert werden mÅssen.;
+                           ENU=Specifies the warehouse location where items from the vendor must be received by default.];
+                ApplicationArea=#Location;
+                SourceExpr="Location Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Lieferbedingungen der zugehîrigen Lieferung an, z. B. "Frei an Bord" (FOB).;
+                           ENU=Specifies the delivery conditions of the related shipment, such as free on board (FOB).];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Shipment Method Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Datumsformel fÅr die Beschaffungszeit des Artikels an.;
+                           ENU=Specifies a date formula for the amount of time it takes to replenish the item.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Lead Time Calculation";
+                Visible=FALSE;
+                ImplicitType=DateFormula }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen anpassbaren Kalender zur Lieferungsplanung an, der die Arbeitstage und die Feiertage des Kreditors enthÑlt.;
+                           ENU=Specifies a customizable calendar for delivery planning that holds the vendor's working days and holidays.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Base Calendar Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE _HIS_@50002();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetVendorFilter@50003();
+    VAR
+      rUserSetup@50001 : Record 91;
+      rPurchSetup@50000 : Record 312;
+    BEGIN
+      rUserSetup.GET(USERID);
+      IF rUserSetup."All Vendors visible" THEN
+        EXIT;
+      rPurchSetup.GET;
+      IF rPurchSetup."Vendor Filter" <> '' THEN BEGIN
+        FILTERGROUP(2);
+        SETFILTER("No.",rPurchSetup."Vendor Filter");
+        FILTERGROUP(0);
+      END;
+    END;
+
+    BEGIN
+    {
+      HIS.DAKO  2022-10-26  SetVendorFilter
+    }
+    END.
+  }
+}
+

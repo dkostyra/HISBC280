@@ -1,0 +1,426 @@
+OBJECT Codeunit 50056 Klatt Projekt Import
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.01.23;
+    Time=14:11:22;
+    Modified=Yes;
+    Version List=HIS14.01;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            TempJnlLine@50000 : Record 50046;
+          BEGIN
+            LoadXMLtoTmpJournalLine('',TempJnlLine);
+            MESSAGE('%1',TempJnlLine.COUNT);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      XMLInStream@50007 : InStream;
+      TempBlob@50006 : TEMPORARY Record 99008535;
+      CurrAttrib@50005 : Text[250];
+      CurrFileName@50004 : Text[250];
+      CurrMainName@50003 : Text[250];
+      CurrGroupName@50002 : Text[250];
+      CurrGroupAmount@50001 : Decimal;
+      CurrBOMElementName@50000 : Text[50];
+      XMLDomDocDN@50010 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      XMLNodeListDN@50009 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      XMLNodeDN@50008 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      f@50011 : Dialog;
+      CurrJobNo@50012 : Code[20];
+      fGoldEd@50014 : Page 50092;
+      NextLineNo@50015 : Integer;
+
+    LOCAL PROCEDURE LoadXMLtoTmpJournalLine@50000(pFilename@50000 : Text[250];VAR rTempJnlLine@50002 : Record 50046);
+    VAR
+      i@50001 : Integer;
+    BEGIN
+      XMLDomDocDN := XMLDomDocDN.XmlDocument;
+      IF pFilename = '' THEN
+        CurrFileName := 'C:\Users\HIADKADM\Desktop\20221212_170428.xml'
+        //ERROR('')
+      ELSE
+        CurrFileName := pFilename;
+      IF GUIALLOWED THEN
+        f.OPEN('Reading xml File ########1#');
+      XMLDomDocDN.Load(CurrFileName);
+      XMLNodeListDN := XMLDomDocDN.ChildNodes;
+      //MESSAGE(FORMAT(XMLNodeListDN.Count));
+      FOR i := 0 TO XMLNodeListDN.Count -1 DO BEGIN
+
+        XMLNodeDN := XMLNodeListDN.Item(i);
+        IF GUIALLOWED THEN
+          f.UPDATE(1,i);
+        ReadChildNode(XMLNodeDN,rTempJnlLine);
+      END;
+      f.CLOSE;
+      //CreateJob(rTempJnlLine);
+    END;
+
+    LOCAL PROCEDURE ReadChildNode@50001(CurrXMLNode@50000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";VAR rTempJnlLine@50006 : Record 50046);
+    VAR
+      TempXMLNodeList@50001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      TempXMLAttribList@50002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlAttributeCollection";
+      j@50003 : Integer;
+      k@50004 : Integer;
+      CurrXMLNode1@50005 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      CurrElementName@50007 : Text[50];
+      CurrValue@50008 : Text[250];
+      CurrDate@50009 : Date;
+    BEGIN
+      CurrXMLNode1 := CurrXMLNode;
+      //MESSAGE('%1 %2',CurrXMLNode1.NodeType,CurrXMLNode1.Name);
+      CASE FORMAT(CurrXMLNode1.NodeType) OF
+        'Element':
+          BEGIN
+            CurrElementName := CurrXMLNode1.Name;
+            CurrAttrib := CurrElementName;
+            IF CurrElementName = 'ROW' THEN BEGIN
+              IF NextLineNo = 0 THEN
+                NextLineNo := 1;
+              rTempJnlLine.INIT;
+              rTempJnlLine.Index := NextLineNo;
+              rTempJnlLine."Line Type" := rTempJnlLine."Line Type"::"0";
+              rTempJnlLine.INSERT;
+              NextLineNo += 1;
+            END;
+            IF CurrElementName = 'AUFTRAGPOS_ROW' THEN BEGIN
+              rTempJnlLine.INIT;
+              rTempJnlLine.Index := NextLineNo;
+              rTempJnlLine."Line Type" := rTempJnlLine."Line Type"::"1";
+              rTempJnlLine.Organisationseinheit := CurrJobNo;
+              rTempJnlLine.Projektnummer := CurrDate;
+              rTempJnlLine.INSERT;
+              NextLineNo += 1;
+            END;
+
+            TempXMLAttribList := CurrXMLNode1.Attributes;
+            FOR k := 0 TO TempXMLAttribList.Count - 1 DO
+              ReadChildNode(TempXMLAttribList.Item(k),rTempJnlLine);
+            TempXMLNodeList := CurrXMLNode1.ChildNodes;
+            FOR j := 0 TO TempXMLNodeList.Count - 1 DO
+              ReadChildNode(TempXMLNodeList.Item(j),rTempJnlLine);
+
+          END;
+        'Attribute':
+          BEGIN
+            EVALUATE(CurrAttrib,CurrXMLNode1.Name);
+          END;
+        'Text':
+          BEGIN
+            CurrValue := CurrXMLNode1.Value;
+            CASE CurrAttrib OF
+              'ATK_NUMMER':
+                BEGIN
+                  rTempJnlLine.Organisationseinheit:= CurrValue;
+                  CurrJobNo := CurrValue;
+                  rTempJnlLine.MODIFY;
+                END;
+              'ATK_DATUM':
+                BEGIN
+                  EVALUATE(rTempJnlLine.Projektnummer,CurrValue);
+                  rTempJnlLine.MODIFY;
+                  CurrDate := rTempJnlLine.Projektnummer;
+                END;
+              'ATK_KUNDE':
+                BEGIN
+                  rTempJnlLine.Nachtragsnummer := CurrValue;
+                  rTempJnlLine.MODIFY;
+                END;
+              'ATK_KOMMISSION':
+                BEGIN
+                  rTempJnlLine.Kostenstelle := CurrValue;
+                  rTempJnlLine.MODIFY;
+                END;
+              'ATK_WAEHRUNG':
+                BEGIN
+                  rTempJnlLine.Startdatum:= CurrValue;
+                  rTempJnlLine.MODIFY;
+                END;
+              'ATK_WERT':
+                BEGIN
+                  IF CurrXMLNode1.Value <> '0' THEN BEGIN
+                    EVALUATE(rTempJnlLine.Enddatum, FORMAT(CurrValue));
+                    rTempJnlLine.MODIFY;
+                  END;
+                END;
+              'MATERIALKOSTEN_IST':
+                BEGIN
+                  IF CurrXMLNode1.Value <> '0' THEN BEGIN
+                    EVALUATE(rTempJnlLine."GK-Zuschlag Stunden", FORMAT(CurrValue));
+                    rTempJnlLine.MODIFY;
+                  END;
+                END;
+              'ARBEITSKOSTEN_IST':
+                BEGIN
+                  IF CurrXMLNode1.Value <> '0' THEN BEGIN
+                    EVALUATE(rTempJnlLine."GK-Zuschlag Material" , FORMAT(CurrValue));
+                    rTempJnlLine.MODIFY;
+                  END;
+                END;
+              'ATP_POSNUM':
+                BEGIN
+                  IF CurrXMLNode1.Value <> '0' THEN BEGIN
+                    EVALUATE(rTempJnlLine.Sorting , FORMAT(CurrValue));
+                    rTempJnlLine.MODIFY;
+                  END;
+                END;
+              'ATP_MENGE':
+                BEGIN
+                  IF CurrXMLNode1.Value <> '0' THEN BEGIN
+                    EVALUATE(rTempJnlLine."Hierarchy1 Description" , FORMAT(CurrValue));
+                    rTempJnlLine.MODIFY;
+                  END;
+                END;
+              'ATP_EINHEIT':
+                BEGIN
+                  rTempJnlLine."Hierarchy2 Description" := CurrValue;
+                  rTempJnlLine.MODIFY;
+                END;
+              'ATP_ARTIKELNUMMER':
+                BEGIN
+                  rTempJnlLine."Parent Sorting" := CurrValue;
+                  rTempJnlLine.MODIFY;
+                END;
+              'ATP_BEZEICHNUNG1':
+                BEGIN
+                  rTempJnlLine.DecSort := CurrValue;
+                  rTempJnlLine.MODIFY;
+                END;
+              'ATP_BEZEICHNUNG2':
+                BEGIN
+                  rTempJnlLine.IntSortH1 := CurrValue;
+                  rTempJnlLine.MODIFY;
+                END;
+              'ATP_WERT':
+                BEGIN
+                  IF CurrXMLNode1.Value <> '0' THEN BEGIN
+                    EVALUATE(rTempJnlLine.IntSortH2 , FORMAT(CurrValue));
+                    rTempJnlLine.MODIFY;
+                  END;
+                END;
+              END; // CASE2
+          END;
+      END;  //CASE
+    END;
+
+    LOCAL PROCEDURE CreateJob@50002(VAR rTempJnlLine@50002 : Record 50046);
+    VAR
+      Job@50000 : Record 167;
+      JobsSetup@50001 : Record 315;
+      i@50003 : Integer;
+      CopyPSPTemplateMgt@50004 : Codeunit 5026252;
+    BEGIN
+      JobsSetup.GET;
+      JobsSetup.TESTFIELD("GoldEd Job Template Code");
+      rTempJnlLine.SETRANGE("Line Type",rTempJnlLine."Line Type"::"0");
+      IF rTempJnlLine.FINDSET THEN BEGIN
+        REPEAT
+          IF NOT Job.GET(rTempJnlLine.Organisationseinheit) THEN BEGIN
+            Job.INIT;
+            Job."No." := rTempJnlLine.Organisationseinheit;
+            Job.CreateJob(JobsSetup."GoldEd Job Template Code");
+            Job."Starting Date" := rTempJnlLine.Projektnummer;
+            Job.Description := rTempJnlLine.Kostenstelle;
+
+            Job.INSERT;
+            i+=1;
+            CopyPSPTemplateMgt.SetHideMessage(TRUE);
+            CopyPSPTemplateMgt.InsertFirstPSPFromTemplate(Job);
+          END;
+        UNTIL rTempJnlLine.NEXT = 0;
+      END;
+      rTempJnlLine.RESET;
+      MESSAGE('%1',i);
+      CreateJobJournal(rTempJnlLine);
+    END;
+
+    PROCEDURE CreateJobJournal@50007(VAR pTempLines@50000 : Record 50046);
+    VAR
+      JobJnlLine@50001 : Record 210;
+      iNextLineNo@50002 : Integer;
+      JobAccSetup@50003 : Record 5025979;
+      JobsSetup@50004 : Record 315;
+      JobTemplHeader@50005 : Record 5025876;
+      JobTemplLine@50006 : Record 5025878;
+      Job@50007 : Record 167;
+      SalesAccHour@50008 : Code[20];
+      SalesAccPce@50010 : Code[20];
+      PurchAccHour@50009 : Code[20];
+      PurchAccPce@50011 : Code[20];
+      WorkPackageHour@50012 : Code[20];
+      WorkPackagePce@50013 : Code[20];
+      ATKDate@50014 : Date;
+    BEGIN
+      JobsSetup.GET;
+      JobsSetup.TESTFIELD("GoldEd Job Template Code");
+
+      JobTemplHeader.GET(JobsSetup."GoldEd Job Template Code");
+      JobTemplLine.SETRANGE("Template No.",JobTemplHeader.Code);
+      JobTemplLine.SETRANGE(Type,JobTemplLine.Type::"Work Package");
+      IF JobTemplLine.FINDSET THEN REPEAT
+        JobAccSetup.RESET;
+        JobAccSetup.SETRANGE("Gen. Prod. Posting Group",'SONST');
+        JobAccSetup.SETRANGE("Work Package Code",JobTemplLine."No.");
+        IF JobAccSetup.FINDFIRST THEN BEGIN
+          IF JobTemplLine."Unit of Measure Code" = 'STšCK' THEN BEGIN
+            IF PurchAccPce = '' THEN
+              PurchAccPce := JobAccSetup."Usage Account No.";
+            IF SalesAccPce = '' THEN
+              SalesAccPce := JobAccSetup."Sales Account No.";
+            IF WorkPackagePce = '' THEN
+              WorkPackagePce := JobTemplLine."No.";
+          END;
+          IF JobTemplLine."Unit of Measure Code" = 'STUNDE' THEN BEGIN
+            IF PurchAccHour = '' THEN
+              PurchAccHour := JobAccSetup."Usage Account No.";
+            IF SalesAccHour = '' THEN
+              SalesAccHour := JobAccSetup."Sales Account No.";
+            IF WorkPackageHour = '' THEN
+              WorkPackageHour := JobTemplLine."No.";
+          END;
+        END;
+      UNTIL JobTemplLine.NEXT = 0;
+
+
+      JobJnlLine.SETRANGE("Journal Template Name",'STANDARD');
+      JobJnlLine.SETRANGE("Journal Batch Name",'STANDARD');
+      IF JobJnlLine.FINDLAST THEN
+        iNextLineNo :=JobJnlLine."Line No." + 10000
+      ELSE
+        iNextLineNo := 10000;
+
+
+      WITH pTempLines DO BEGIN
+        IF FINDSET THEN BEGIN
+          REPEAT
+            IF "Line Type" = "Line Type"::"0" THEN BEGIN
+              ATKDate := Projektnummer;
+              IF "GK-Zuschlag Stunden" <> 0 THEN BEGIN
+                JobJnlLine.INIT;
+                JobJnlLine."Journal Template Name" := 'STANDARD';
+                JobJnlLine."Journal Batch Name" := 'STANDARD';
+                JobJnlLine."Line No." := iNextLineNo;
+                iNextLineNo += 10000;
+                JobJnlLine."Document Date" := Projektnummer;
+                JobJnlLine."Posting Date" := TODAY;
+                //JobJnlLine.VALIDATE("Posting Date",ATK_Datum);
+                JobJnlLine."Job No." := Organisationseinheit;
+                JobJnlLine.VALIDATE("Work Package Code",WorkPackagePce);
+
+                JobJnlLine.VALIDATE("Entry Type", JobJnlLine."Entry Type"::Usage);
+                JobJnlLine.VALIDATE(Type, JobJnlLine.Type::"G/L Account");
+                JobJnlLine.VALIDATE("No.",PurchAccPce);
+                JobJnlLine.VALIDATE(Quantity,1);
+                JobJnlLine.VALIDATE("Unit Cost","GK-Zuschlag Stunden");
+                JobJnlLine.Description := 'Materialkosten Ist';
+                JobJnlLine.INSERT(TRUE);
+              END;
+              IF "GK-Zuschlag Material" <> 0 THEN BEGIN
+                JobJnlLine.INIT;
+                JobJnlLine."Journal Template Name" := 'STANDARD';
+                JobJnlLine."Journal Batch Name" := 'STANDARD';
+                JobJnlLine."Line No." := iNextLineNo;
+                //JobJnlLine.VALIDATE("Posting Date",ATK_Datum);
+                JobJnlLine."Document Date" := Projektnummer;
+                JobJnlLine."Posting Date" := TODAY;
+                iNextLineNo += 10000;
+                JobJnlLine."Job No." := Organisationseinheit;
+                JobJnlLine.VALIDATE("Work Package Code",WorkPackageHour);
+
+                JobJnlLine.VALIDATE("Entry Type", JobJnlLine."Entry Type"::Usage);
+                JobJnlLine.VALIDATE(Type, JobJnlLine.Type::"G/L Account");
+                JobJnlLine.VALIDATE("No.",PurchAccHour);
+                JobJnlLine.VALIDATE(Quantity,1);
+                JobJnlLine.VALIDATE("Unit Cost","GK-Zuschlag Material");
+                JobJnlLine.Description := 'Arbeitskosten Ist';
+                JobJnlLine.INSERT(TRUE);
+              END;
+            END;
+            IF "Line Type" = "Line Type"::"1" THEN BEGIN
+              IF IntSortH2 <> 0 THEN BEGIN
+                IF "Hierarchy2 Description" = 'STUNDE' THEN BEGIN
+                  JobJnlLine.INIT;
+                  JobJnlLine."Journal Template Name" := 'STANDARD';
+                  JobJnlLine."Journal Batch Name" := 'STANDARD';
+                  JobJnlLine."Line No." := iNextLineNo;
+                  //JobJnlLine.VALIDATE("Posting Date",ATK_Datum);
+                  JobJnlLine."Posting Date" := TODAY;
+                  JobJnlLine."Document Date" := ATKDate;
+                  iNextLineNo += 10000;
+                  JobJnlLine."Job No." := Organisationseinheit;
+                  JobJnlLine.VALIDATE("Work Package Code",WorkPackageHour);
+                  JobJnlLine.VALIDATE("Entry Type", JobJnlLine."Entry Type"::Sale);
+                  JobJnlLine.VALIDATE(Type, JobJnlLine.Type::"G/L Account");
+                  JobJnlLine.VALIDATE("No.",SalesAccHour);
+                  JobJnlLine.VALIDATE(Quantity,1);
+                  JobJnlLine.VALIDATE("Unit Price",IntSortH2);
+                  JobJnlLine.Description := DecSort;
+                  JobJnlLine."Description 2" := IntSortH1;
+                  JobJnlLine.INSERT(TRUE);
+                END;
+                IF "Hierarchy2 Description" = 'STšCK' THEN BEGIN
+                  JobJnlLine.INIT;
+                  JobJnlLine."Journal Template Name" := 'STANDARD';
+                  JobJnlLine."Journal Batch Name" := 'STANDARD';
+                  JobJnlLine."Line No." := iNextLineNo;
+                  JobJnlLine."Posting Date" := TODAY;
+                  JobJnlLine."Document Date" := ATKDate;
+                  iNextLineNo += 10000;
+                  JobJnlLine."Job No." := Organisationseinheit;
+                  JobJnlLine.VALIDATE("Work Package Code",WorkPackagePce);
+                  JobJnlLine.VALIDATE("Entry Type", JobJnlLine."Entry Type"::Sale);
+                  JobJnlLine.VALIDATE(Type, JobJnlLine.Type::"G/L Account");
+                  JobJnlLine.VALIDATE("No.",SalesAccPce);
+                  JobJnlLine.VALIDATE(Quantity,1);
+                  JobJnlLine.VALIDATE("Unit Price",IntSortH2);
+                  JobJnlLine.Description := DecSort;
+                  JobJnlLine."Description 2" := IntSortH1;
+                  JobJnlLine.INSERT(TRUE);
+                END;
+              END;
+            END;
+          UNTIL NEXT = 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetData@50012(VAR rTempJnlLine@50000 : TEMPORARY Record 50046);
+    BEGIN
+      LoadXMLtoTmpJournalLine('',rTempJnlLine);
+    END;
+
+    EVENT XMLDomDocDN@50010::NodeInserting@94(sender@50001 : Variant;e@50000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT XMLDomDocDN@50010::NodeInserted@95(sender@50001 : Variant;e@50000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT XMLDomDocDN@50010::NodeRemoving@96(sender@50001 : Variant;e@50000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT XMLDomDocDN@50010::NodeRemoved@97(sender@50001 : Variant;e@50000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT XMLDomDocDN@50010::NodeChanging@98(sender@50001 : Variant;e@50000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeChangedEventArgs");
+    BEGIN
+    END;
+
+    EVENT XMLDomDocDN@50010::NodeChanged@99(sender@50001 : Variant;e@50000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeChangedEventArgs");
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

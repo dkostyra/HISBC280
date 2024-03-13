@@ -1,0 +1,2479 @@
+OBJECT Page 5056798 Current Orders/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.10.20;
+    Time=13:57:24;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktuelle Auftr„ge;
+               ENU=Current Orders];
+    ApplicationArea=#All;
+    SourceTable=Table5056327;
+    DataCaptionExpr='';
+    PageType=ListPlus;
+    UsageCategory=ReportsAndAnalysis;
+    SourceTableTemporary=Yes;
+    OnInit=BEGIN
+             TitleInit;
+             GIDCurrentVisible := TRUE;
+             GIDDim4NoVisible := TRUE;
+             GIDDim3NoVisible := TRUE;
+             GIDDim2DescVisible := TRUE;
+             GIDDim2NoVisible := TRUE;
+             GIDDim1DescVisible := TRUE;
+             GIDDim1NoVisible := TRUE;
+             GIDTaskDescVisible := TRUE;
+             GIDTaskNoVisible := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetup.GET('1');
+                 GrSetup2.GET('1');
+                 GdFrDate := GrSetup."GE/Begin of Current Period";
+                 GdToDate := TODAY;
+
+                 InitTable;
+               END;
+
+    OnFindRecord=BEGIN
+                   GvVarRec := Rec;
+                   IF NOT GvVarRec.FIND('-') THEN
+                     EXIT(FALSE);
+                   Rec := GvVarRec;
+                   EXIT(TRUE);
+                 END;
+
+    OnNextRecord=BEGIN
+                   GvVarRec := Rec;
+                   GiCurrentSteps := GvVarRec.NEXT(Steps);
+                   IF GiCurrentSteps <> 0 THEN
+                     Rec := GvVarRec;
+                   EXIT(GiCurrentSteps);
+                 END;
+
+    OnAfterGetRecord=BEGIN
+                       GbDescriptionStrong1 := FALSE;
+                       IF (GvVarRec."Boolean 20") OR (GvVarRec."Boolean 21") THEN BEGIN
+                         GbDescriptionStrong1 := TRUE;
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1113500000;1 ;ActionGroup;
+                      Name=<Action1113500002>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 125     ;2   ;Action    ;
+                      Name=<Action125>;
+                      CaptionML=[DEU=Vorherige Periode;
+                                 ENU=Previous Period];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=PreviousSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GdFrDate := GuStdServices.TvGoMonth(GdFrDate,-1,FALSE,FALSE);
+                                 GdToDate := GuStdServices.TvGoMonth(GdFrDate,1,FALSE,FALSE) - 1;
+                               END;
+                                }
+      { 1113500006;2 ;Action    ;
+                      CaptionML=[DEU=&Heute;
+                                 ENU=Today];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GdFrDate := TODAY;
+                                 GdToDate := TODAY;
+                               END;
+                                }
+      { 124     ;2   ;Action    ;
+                      Name=<Action124>;
+                      ShortCutKey=Ctrl+Ž;
+                      CaptionML=[DEU=N„chste Periode;
+                                 ENU=Next Period];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GdFrDate := GuStdServices.TvGoMonth(GdFrDate,1,FALSE,FALSE);
+                                 GdToDate := GuStdServices.TvGoMonth(GdFrDate,1,FALSE,FALSE) - 1;
+                               END;
+                                }
+      { 23      ;2   ;Action    ;
+                      CaptionML=[DEU=B&erechnen;
+                                 ENU=Calculate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PreProcOrderData;
+                                 VarRecCreate;
+
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 73  ;2   ;Field     ;
+                CaptionML=[DEU=Von Datum;
+                           ENU=From Date];
+                ApplicationArea=#All;
+                SourceExpr=GdFrDate;
+                ImplicitType=Date }
+
+    { 74  ;2   ;Field     ;
+                CaptionML=[DEU=Bis Datum;
+                           ENU=To Date];
+                ApplicationArea=#All;
+                SourceExpr=GdToDate;
+                ImplicitType=Date }
+
+    { 120 ;2   ;Field     ;
+                CaptionML=[DEU=Ausgabe Minuten;
+                           ENU=Output Minutes];
+                ApplicationArea=#All;
+                SourceExpr=GbOutputMin;
+                ImplicitType=Boolean }
+
+    { 1113500007;2;Field  ;
+                CaptionML=[DEU=Ausgabe Mitarbeiter;
+                           ENU=Output Employee];
+                ApplicationArea=#All;
+                SourceExpr=GbEmployee;
+                OnValidate=BEGIN
+                             IF NOT GbEmployee THEN BEGIN
+                               GbOutputDay := FALSE
+                             END;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000003;2;Field  ;
+                Name=<GbOutputDay>;
+                CaptionML=[DEU=Ausgabe Tage;
+                           ENU=Output Days];
+                ApplicationArea=#All;
+                SourceExpr=GbOutputDay;
+                OnValidate=BEGIN
+                             IF GbOutputDay THEN BEGIN
+                               GbEmployee := TRUE;
+                             END;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000002;2;Field  ;
+                Name=<GbExklusivSer>;
+                CaptionML=[DEU=Ausgabe Seriell;
+                           ENU=Output Serial];
+                ApplicationArea=#All;
+                SourceExpr=GbExclusivSer;
+                OnValidate=BEGIN
+                             IF GbExclusivSer THEN BEGIN
+                               GrTimeAcc.RESET;
+                               GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::"Presence Time");
+                               GrTimeAcc.SETRANGE(GrTimeAcc."FDC Integration Active",TRUE);
+                               GrTimeAcc.SETRANGE(GrTimeAcc."Exclusive Processing Serial",TRUE);
+                               IF GrTimeAcc.FIND('-') THEN BEGIN
+                                 GcmTAPresent[1] := GrTimeAcc."No.";
+                               END;
+                             END ELSE BEGIN
+                               GcmTAPresent[1] := '';
+                             END;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000001;2;Field  ;
+                Name=<GbExclusivPar>;
+                CaptionML=[DEU=Ausgabe Parallel;
+                           ENU=Output Parallel];
+                ApplicationArea=#All;
+                SourceExpr=GbExclusivPar;
+                OnValidate=BEGIN
+                             IF GbExclusivPar THEN BEGIN
+                               GrTimeAcc.RESET;
+                               GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::"Presence Time");
+                               GrTimeAcc.SETRANGE(GrTimeAcc."FDC Integration Active",TRUE);
+                               GrTimeAcc.SETRANGE(GrTimeAcc."Exclusive Processing Parallel",TRUE);
+                               IF GrTimeAcc.FIND('-') THEN BEGIN
+                                 GcmTAPresent[2] := GrTimeAcc."No.";
+                               END;
+                             END ELSE BEGIN
+                               GcmTAPresent[2] := '';
+                             END;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000000;2;Field  ;
+                Name=<GbExclusivCol>;
+                CaptionML=[DEU=Ausgabe Sammel;
+                           ENU=Output Collect];
+                ApplicationArea=#All;
+                SourceExpr=GbExclusivCol;
+                OnValidate=BEGIN
+                             IF GbExclusivCol THEN BEGIN
+                               GrTimeAcc.RESET;
+                               GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::"Presence Time");
+                               GrTimeAcc.SETRANGE(GrTimeAcc."FDC Integration Active",TRUE);
+                               GrTimeAcc.SETRANGE(GrTimeAcc."Exclusive Processing Collect",TRUE);
+                               IF GrTimeAcc.FIND('-') THEN BEGIN
+                                 GcmTAPresent[3] := GrTimeAcc."No.";
+                               END;
+                             END ELSE BEGIN
+                               GcmTAPresent[3] := '';
+                             END;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1113500033;1;Group  ;
+                Name=TableVarSatz;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 1113500001;2;Field  ;
+                CaptionML=[DEU=Aktuell;
+                           ENU=Current];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 10";
+                ImplicitType=Boolean }
+
+    { 1113500034;2;Field  ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Code 2";
+                CaptionClass='3,' + GtmCodeCaption[2];
+                Style=Standard;
+                StyleExpr=GbDescriptionStrong1;
+                ImplicitType=Code20 }
+
+    { 1113500036;2;Field  ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Longtext 1";
+                CaptionClass='3,' + GtmLongtextCaption[1];
+                Style=Standard;
+                StyleExpr=GbDescriptionStrong1;
+                ImplicitType=Text80 }
+
+    { 1113500038;2;Field  ;
+                Name=GIDTaskNo;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Code 3";
+                CaptionClass='3,' + GtmCodeCaption[3];
+                Visible=GIDTaskNoVisible;
+                Style=Standard;
+                StyleExpr=GbDescriptionStrong1;
+                ImplicitType=Code50 }
+
+    { 1113500040;2;Field  ;
+                Name=GIDTaskDesc;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Longtext 2";
+                CaptionClass='3,' + GtmLongtextCaption[2];
+                Visible=GIDTaskDescVisible;
+                Style=Standard;
+                StyleExpr=GbDescriptionStrong1;
+                ImplicitType=Text80 }
+
+    { 1113500042;2;Field  ;
+                Name=GIDDim1No;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Code 4";
+                CaptionClass='3,' + GtmCodeCaption[4];
+                Visible=GIDDim1NoVisible;
+                Style=Standard;
+                StyleExpr=GbDescriptionStrong1;
+                ImplicitType=Code20 }
+
+    { 1113500044;2;Field  ;
+                Name=GIDDim1Desc;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Longtext 3";
+                CaptionClass='3,' + GtmLongtextCaption[3];
+                Visible=GIDDim1DescVisible;
+                Style=Standard;
+                StyleExpr=GbDescriptionStrong1;
+                ImplicitType=Text80 }
+
+    { 1113500046;2;Field  ;
+                Name=GIDDim2No;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Code 5";
+                CaptionClass='3,' + GtmCodeCaption[5];
+                Visible=GIDDim2NoVisible;
+                Style=Standard;
+                StyleExpr=GbDescriptionStrong1;
+                ImplicitType=Code20 }
+
+    { 1113500048;2;Field  ;
+                Name=GIDDim2Desc;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Longtext 4";
+                CaptionClass='3,' + GtmLongtextCaption[4];
+                Visible=GIDDim2DescVisible;
+                Style=Standard;
+                StyleExpr=GbDescriptionStrong1;
+                ImplicitType=Text80 }
+
+    { 1113500050;2;Field  ;
+                Name=GIDDim3No;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Code 6";
+                CaptionClass='3,' + GtmCodeCaption[6];
+                Visible=GIDDim3NoVisible;
+                Style=Standard;
+                StyleExpr=GbDescriptionStrong1;
+                ImplicitType=Code20 }
+
+    { 1113500052;2;Field  ;
+                Name=GIDDim4No;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Code 7";
+                CaptionClass='3,' + GtmCodeCaption[7];
+                Visible=GIDDim4NoVisible;
+                Style=Standard;
+                StyleExpr=GbDescriptionStrong1;
+                ImplicitType=Code20 }
+
+    { 1113500054;2;Field  ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Shorttext 1";
+                CaptionClass='3,' + GtmShorttextCaption[1];
+                Style=Standard;
+                StyleExpr=GbDescriptionStrong1;
+                ImplicitType=Text30 }
+
+    { 1113500056;2;Field  ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Shorttext 2";
+                CaptionClass='3,' + GtmShorttextCaption[2];
+                Style=Standard;
+                StyleExpr=GbDescriptionStrong1;
+                ImplicitType=Text30 }
+
+    { 1113500058;2;Field  ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Shorttext 3";
+                CaptionClass='3,' + GtmShorttextCaption[3];
+                Style=Standard;
+                StyleExpr=GbDescriptionStrong1;
+                ImplicitType=Text30 }
+
+    { 1113500060;2;Field  ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Shorttext 4";
+                CaptionClass='3,' + GtmShorttextCaption[4];
+                Style=Standard;
+                StyleExpr=GbDescriptionStrong1;
+                ImplicitType=Text30 }
+
+    { 1113500062;2;Field  ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Shorttext 5";
+                CaptionClass='3,' + GtmShorttextCaption[5];
+                Style=Standard;
+                StyleExpr=GbDescriptionStrong1;
+                ImplicitType=Text30 }
+
+    { 1000000004;2;Field  ;
+                Name=<Date 9>;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Date 9";
+                CaptionClass='3,' + GtmDateCaption[1];
+                Style=Standard;
+                StyleExpr=GbDescriptionStrong1;
+                ImplicitType=Date }
+
+    { 1113500094;2;Field  ;
+                CaptionML=[DEU=Code 3;
+                           ENU=Code 3];
+                ApplicationArea=#All;
+                SourceExpr="Code 3";
+                Visible=FALSE;
+                ImplicitType=Code50 }
+
+    { 1113500098;2;Field  ;
+                CaptionML=[DEU=Boolean 1;
+                           ENU=Boolean 1];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 1";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1113500100;2;Field  ;
+                CaptionML=[DEU=Boolean 2;
+                           ENU=Boolean 2];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 2";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1113500102;2;Field  ;
+                CaptionML=[DEU=Boolean 3;
+                           ENU=Boolean 3];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 3";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1113500104;2;Field  ;
+                CaptionML=[DEU=Boolean 4;
+                           ENU=Boolean 4];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 4";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1113500106;2;Field  ;
+                CaptionML=[DEU=Boolean 5;
+                           ENU=Boolean 5];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 5";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1113500108;2;Field  ;
+                CaptionML=[DEU=Boolean 6;
+                           ENU=Boolean 6];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 6";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1113500110;2;Field  ;
+                CaptionML=[DEU=Boolean 7;
+                           ENU=Boolean 7];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 7";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1113500112;2;Field  ;
+                CaptionML=[DEU=Boolean 8;
+                           ENU=Boolean 8];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 8";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1113500114;2;Field  ;
+                CaptionML=[DEU=Boolean 9;
+                           ENU=Boolean 9];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 9";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1000000007;2;Field  ;
+                CaptionML=[DEU=Seriell;
+                           ENU=Serial];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 11";
+                ImplicitType=Boolean }
+
+    { 1000000006;2;Field  ;
+                CaptionML=[DEU=Parallell;
+                           ENU=Parallel];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 12";
+                ImplicitType=Boolean }
+
+    { 1000000005;2;Field  ;
+                CaptionML=[DEU=Sammel;
+                           ENU=Collect];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 13";
+                ImplicitType=Boolean }
+
+    { 1113500122;2;Field  ;
+                CaptionML=[DEU=Boolean 14;
+                           ENU=Boolean 14];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 14";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1113500124;2;Field  ;
+                CaptionML=[DEU=Boolean 15;
+                           ENU=Boolean 15];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 15";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1113500126;2;Field  ;
+                CaptionML=[DEU=Boolean 16;
+                           ENU=Boolean 16];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 16";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1113500128;2;Field  ;
+                CaptionML=[DEU=Boolean 17;
+                           ENU=Boolean 17];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 17";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1113500130;2;Field  ;
+                CaptionML=[DEU=Boolean 18;
+                           ENU=Boolean 18];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 18";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1113500132;2;Field  ;
+                CaptionML=[DEU=Boolean 19;
+                           ENU=Boolean 19];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 19";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1113500134;2;Field  ;
+                CaptionML=[DEU=Boolean 20;
+                           ENU=Boolean 20];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 20";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1113500136;2;Field  ;
+                CaptionML=[DEU=Boolean 22;
+                           ENU=Boolean 22];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 22";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1904176901;1;Group  ;
+                CaptionML=[DEU=Filter;
+                           ENU=Filter] }
+
+    { 39  ;2   ;Field     ;
+                CaptionML=[DEU=Personalfilter;
+                           ENU=Employee Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterEmployee;
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 GtFilterEmployee := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               IF LcEmplNo <> '' THEN BEGIN
+                                 GtFilterEmployee := LcEmplNo;
+                               END;
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Text30 }
+
+    { 32  ;2   ;Field     ;
+                CaptionML=[DEU=Kostenstellenfilter;
+                           ENU=Department Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterDepartment;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                ImplicitType=Text30 }
+
+    { 36  ;2   ;Field     ;
+                CaptionML=[DEU=Abteilungsfilter;
+                           ENU=Division Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterDivision;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Division));
+                ImplicitType=Text30 }
+
+    { 37  ;2   ;Field     ;
+                CaptionML=[DEU=T„tigkeitsfilter;
+                           ENU=Activity Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterActivity;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Activity));
+                ImplicitType=Text30 }
+
+    { 38  ;2   ;Field     ;
+                CaptionML=[DEU=Firmenfilter;
+                           ENU=Company Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterComp;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Company));
+                ImplicitType=Text30 }
+
+    { 70  ;2   ;Field     ;
+                CaptionML=[DEU=Abrechnungskreisfilter;
+                           ENU=Pay Group Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterPayGroup;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Pay Group));
+                ImplicitType=Text30 }
+
+    { 29  ;2   ;Field     ;
+                CaptionML=[DEU=Gruppe 1 Filter;
+                           ENU=Group 1 Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterGroup1;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 1));
+                ImplicitType=Text30 }
+
+    { 27  ;2   ;Field     ;
+                CaptionML=[DEU=Gruppe 2 Filter;
+                           ENU=Group 2 Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterGroup2;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 2));
+                ImplicitType=Text30 }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=Gruppe 3 Filter;
+                           ENU=Group 3 Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterGroup3;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 3));
+                ImplicitType=Text30 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Zeitobjektfilter;
+                           ENU=Time Object Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterTimeObj;
+                TableRelation="Time Object/T".No.;
+                ImplicitType=Text30 }
+
+    { 1903311501;1;Group  ;
+                CaptionML=[DEU=Filter Auftragsdaten;
+                           ENU=Filter Oderdata] }
+
+    { 1113500029;2;Field  ;
+                CaptionML=[DEU=Auftragsfilter Eingabe;
+                           ENU=Order Filter Input];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterAuftragEingabe;
+                ImplicitType=Text250 }
+
+    { 1113500023;2;Field  ;
+                CaptionML=[DEU=Arbeitsgangfilter Eingabe;
+                           ENU=Task Filter Input];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterArbeitsgangEingabe;
+                ImplicitType=Text250 }
+
+    { 1113500021;2;Field  ;
+                CaptionML=[DEU=Dimension 1 Filter Eingabe;
+                           ENU=Dimension 1 Filter Input];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterDimension1Eingabe;
+                ImplicitType=Text250 }
+
+    { 1113500022;2;Field  ;
+                CaptionML=[DEU=Dimension 2 Filter Eingabe;
+                           ENU=Dimension 2 Filter Input];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterDimension2Eingabe;
+                ImplicitType=Text250 }
+
+    { 1113500031;2;Field  ;
+                CaptionML=[DEU=Dimension 3 Filter Eingabe;
+                           ENU=Dimension 3 Filter Input];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterDimension3Eingabe;
+                ImplicitType=Text250 }
+
+    { 1113500024;2;Field  ;
+                CaptionML=[DEU=Dimension 4 Filter Eingabe;
+                           ENU=Dimension 4 Filter Input];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterDimension4Eingabe;
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+    VAR
+      GfEmployeeList2@1113500008 : Page 5056291;
+      GuStdServices@1113500002 : Codeunit 5056250;
+      GrInteger@1113500003 : Record 2000000026;
+      GvVarRec@1113500004 : TEMPORARY Record 5056327;
+      GvVarRecReport@1113500085 : TEMPORARY Record 5056326;
+      GrSetup@1113500005 : Record 5056250;
+      GrSetup2@1113500050 : Record 5056318;
+      GrEmployee@1113500006 : Record 5056260;
+      GrEmployee1@1113500007 : Record 5056260;
+      GvEmployee@1113500001 : TEMPORARY Record 5056260;
+      GrDepartment@1113500009 : Record 5056316;
+      GrDivision@1113500010 : Record 5056316;
+      GrActivity@1113500011 : Record 5056316;
+      GrComp@1113500012 : Record 5056316;
+      GrPayGroup@1113500013 : Record 5056316;
+      GrGroup1@1113500014 : Record 5056316;
+      GrGroup2@1113500015 : Record 5056316;
+      GrGroup3@1113500016 : Record 5056316;
+      GrTimeObj@1113500017 : Record 5056300;
+      GrTimeAcc@1113500018 : Record 5056290;
+      GrTimePlan@1000000005 : Record 5056320;
+      GrTimeEntry@1000000004 : Record 5056324;
+      GvTimeEntry@1000000003 : TEMPORARY Record 5056324;
+      GrTimeClock@1000000002 : Record 5056323;
+      GvTimeClock@1000000001 : TEMPORARY Record 5056323;
+      GvTimeClock1@1000000000 : TEMPORARY Record 5056323;
+      GrBreakObj@1113500035 : Record 5056306;
+      GrDayObj@1113500034 : Record 5056304;
+      GrOrder@1113500101 : Record 5405;
+      GrPOLine@1113500100 : Record 5406;
+      GrItem@1113500099 : Record 27;
+      GrPORoutLine@1113500098 : Record 5409;
+      GrMachineCenter@1113500093 : Record 99000758;
+      GrWorkCenter@1113500092 : Record 99000754;
+      GrOrder1@1113500069 : Record 5405;
+      GrPOLine1@1113500068 : Record 5406;
+      GrItem1@1113500067 : Record 27;
+      GrPORoutLine1@1113500066 : Record 5409;
+      GoPermissionType@1000000018 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000017 : Boolean;
+      GwWindowVarRec@1113500022 : Dialog;
+      GtmCodeCaption@1113500109 : ARRAY [7] OF Text[50];
+      GtmLongtextCaption@1113500108 : ARRAY [4] OF Text[50];
+      GtmShorttextCaption@1113500106 : ARRAY [30] OF Text[50];
+      GtmDateCaption@1000000023 : ARRAY [30] OF Text[50];
+      GiCurrentSteps@1113500000 : Integer;
+      GtFilterEmployee@1113500024 : Text[30];
+      GtFilterDepartment@1113500025 : Text[30];
+      GtFilterDivision@1113500026 : Text[30];
+      GtFilterActivity@1113500027 : Text[30];
+      GtFilterComp@1113500028 : Text[30];
+      GtFilterPayGroup@1113500029 : Text[30];
+      GtFilterGroup1@1113500030 : Text[30];
+      GtFilterGroup2@1113500031 : Text[30];
+      GtFilterGroup3@1113500032 : Text[30];
+      GtFilterTimeObj@1113500033 : Text[30];
+      GtFilterAuftragEingabe@1113500044 : Text[250];
+      GtFilterArbeitsgangEingabe@1113500043 : Text[250];
+      GtFilterDimension1Eingabe@1113500042 : Text[250];
+      GtFilterDimension2Eingabe@1113500041 : Text[250];
+      GtFilterDimension3Eingabe@1113500040 : Text[250];
+      GtFilterDimension4Eingabe@1113500039 : Text[250];
+      GdFrDate@1113500036 : Date;
+      GdFrDate1@1000000021 : Date;
+      GdToDate@1000000020 : Date;
+      GdToDate1@1000000019 : Date;
+      GbInclAllModDea@1113500021 : Boolean;
+      GbInclProcDea@1113500020 : Boolean;
+      GbOnlyMovement@1113500091 : Boolean;
+      GbOutputMin@1113500047 : Boolean;
+      GiRecCount@1113500052 : Integer;
+      GiRecCount1@1113500045 : Integer;
+      GnmTASum@1113500057 : ARRAY [20] OF Decimal;
+      GnmTASumEmpl@1113500038 : ARRAY [1024,20] OF Decimal;
+      GnmTASumEmpl1@1000000022 : ARRAY [1024,20] OF Decimal;
+      GiI@1113500059 : Integer;
+      GnI@1113500060 : Decimal;
+      GcmPersNr@1113500090 : ARRAY [1024] OF Code[20];
+      GtmName@1113500089 : ARRAY [1024] OF Text[80];
+      GbmCurrentOrder@1113500088 : ARRAY [1024] OF Boolean;
+      GbCurrentOrder@1113500046 : Boolean;
+      GcTAPresence@1113500051 : Code[20];
+      GbEmployee@1113500023 : Boolean;
+      TgField001@1113500083 : TextConst 'DEU=Personalnummer: ##############1#\;ENU=Employee No.: ##############1#\';
+      TgField002@1113500082 : TextConst 'DEU=Name:           ##############2#\;ENU=Name:           ##############2#\';
+      TgTTTitle1@1113500081 : TextConst 'DEU=Sollzeit;ENU=Target Time';
+      TgTTTitle2@1113500080 : TextConst 'DEU=Gesamtzeit;ENU=Total Time';
+      TgTTTitle3@1113500079 : TextConst 'DEU=Aktuell;ENU=Current';
+      TgTTTitle4@1113500078 : TextConst 'DEU=Menge;ENU=Quantity';
+      TgTTTitle5@1113500077 : TextConst 'DEU=Ausschuss;ENU=Scrap';
+      TgTTTitle6@1113500076 : TextConst 'DEU=Beendet;ENU=End';
+      TgTTTitle7@1000000024 : TextConst 'DEU=Datum;ENU=Date';
+      TgText001@1113500075 : TextConst 'DEU=NUMMER;ENU=Number';
+      TgText002@1113500074 : TextConst 'DEU=ALLE;ENU=All';
+      TgText003@1113500073 : TextConst 'DEU=AUFTRAG;ENU=Order';
+      TgText004@1113500072 : TextConst 'DEU=ARBEITSGANG;ENU=Task';
+      TgText005@1113500071 : TextConst 'DEU=DIMENSION 1;ENU=DIMENSION 1';
+      TgText006@1113500070 : TextConst 'DEU=DIMENSION 2;ENU=DIMENSION 2';
+      TgText007@1113500065 : TextConst 'DEU=DIMENSION 3;ENU=DIMENSION 3';
+      TgText008@1113500064 : TextConst 'DEU=DIMENSION 4;ENU=DIMENSION 4';
+      TgText013@1113500063 : TextConst 'DEU=Falsche Datumsanwahl;ENU=Date invalid';
+      TgText014@1000000016 : TextConst 'DEU=Keine Daten vorhanden;ENU=No Data';
+      TgError003@1113500062 : TextConst 'DEU=Auftrag ungltig;ENU=Order not correct';
+      TgError004@1113500061 : TextConst 'DEU=Artikel ungltig;ENU=Item invalid';
+      TgError005@1113500058 : TextConst 'DEU=Arbeitsgang ungltig;ENU=Task invalid';
+      TgError006@1113500056 : TextConst 'DEU=Ausschuss Code ungltig;ENU=Scrap Code invalid';
+      TgError007@1113500055 : TextConst 'DEU=Kostenstelle ungltig;ENU=Department invalid';
+      TgError008@1113500054 : TextConst 'DEU=Arbeitsplatz ungltig;ENU=Work Center not correct';
+      GtBDETitle1@1113500095 : Text[30];
+      GtBDETitle2@1113500087 : Text[30];
+      GtBDETitle3@1113500086 : Text[30];
+      GtBDETitle4@1113500084 : Text[30];
+      GtBDETitle5@1113500049 : Text[30];
+      GtBDETitle6@1113500048 : Text[30];
+      GIDCurrentVisible@1113500105 : Boolean INDATASET;
+      GIDTaskNoVisible@19046146 : Boolean INDATASET;
+      GIDTaskDescVisible@19042504 : Boolean INDATASET;
+      GIDDim1NoVisible@19044563 : Boolean INDATASET;
+      GIDDim1DescVisible@19045290 : Boolean INDATASET;
+      GIDDim2NoVisible@19077672 : Boolean INDATASET;
+      GIDDim2DescVisible@19057917 : Boolean INDATASET;
+      GIDDim3NoVisible@19024077 : Boolean INDATASET;
+      GIDDim4NoVisible@19022154 : Boolean INDATASET;
+      GbDescriptionStrong1@1113500104 : Boolean INDATASET;
+      GbDescriptionStrong2@1113500103 : Boolean INDATASET;
+      GbDescriptionStrong3@1113500102 : Boolean INDATASET;
+      GbOutputDay@1000000015 : Boolean;
+      GdmDate@1000000014 : ARRAY [1024] OF Date;
+      GdDate@1000000013 : Date;
+      GcmTAPresent@1000000012 : ARRAY [3] OF Code[10];
+      GbExclusivSer@1000000011 : Boolean;
+      GbExclusivPar@1000000010 : Boolean;
+      GbExclusivCol@1000000009 : Boolean;
+      GbSerial@1000000008 : Boolean;
+      GbParallel@1000000007 : Boolean;
+      GbCollect@1000000006 : Boolean;
+
+    PROCEDURE InitTable@1113500039();
+    VAR
+      LiLineNo@1113500000 : Integer;
+    BEGIN
+      GIDCurrentVisible := FALSE;
+      GIDTaskNoVisible := FALSE;
+      GIDTaskDescVisible := FALSE;
+      GIDDim1NoVisible := FALSE;
+      GIDDim1DescVisible := FALSE;
+      GIDDim2NoVisible := FALSE;
+      GIDDim2DescVisible := FALSE;
+      GIDDim3NoVisible := FALSE;
+      GIDDim4NoVisible := FALSE;
+
+      IF GrSetup2."CC/ST FDC Item/Line-No" > 0 THEN BEGIN
+        GIDTaskNoVisible := TRUE;
+        GIDDim1NoVisible := TRUE;
+        GIDDim1DescVisible := TRUE;
+
+        IF GrSetup2."CC/ST FDC Work Center" > 0 THEN BEGIN
+          GIDDim2NoVisible := TRUE;
+          GIDDim2DescVisible := TRUE;
+          IF GrSetup2."CC/ST FDC Run/Setup Time" > 0 THEN BEGIN
+            GIDDim3NoVisible := TRUE;
+          END;
+        END ELSE BEGIN
+          IF GrSetup2."CC/ST FDC Run/Setup Time" > 0 THEN BEGIN
+            GIDDim2NoVisible := TRUE;
+          END;
+        END;
+      END ELSE BEGIN
+        GIDTaskNoVisible := TRUE;
+        GIDTaskDescVisible := TRUE;
+        GIDDim1NoVisible := TRUE;
+        GIDDim1DescVisible := TRUE;
+
+        IF GrSetup2."CC/ST FDC Work Center" > 0 THEN BEGIN
+          IF GrSetup2."CC/ST FDC Run/Setup Time" > 0 THEN BEGIN
+            GIDDim2NoVisible := TRUE;
+          END;
+        END ELSE BEGIN
+          IF GrSetup2."CC/ST FDC Run/Setup Time" > 0 THEN BEGIN
+            GIDDim1NoVisible := TRUE;
+          END;
+        END;
+      END;
+
+      IF GbEmployee THEN BEGIN
+        GIDCurrentVisible := TRUE;
+      END;
+    END;
+
+    PROCEDURE FDCTimeAccounts@1140013();
+    BEGIN
+      GcmTAPresent[1] := '100';
+      GcmTAPresent[2] := '';
+      GcmTAPresent[3] := '';
+
+      GrTimeAcc.RESET;
+      GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::"Presence Time");
+      GrTimeAcc.SETRANGE(GrTimeAcc."FDC Integration Active",TRUE);
+      IF GrTimeAcc.FIND('-') THEN BEGIN
+        GcmTAPresent[1] := GrTimeAcc."No.";
+      END;
+
+      GrTimeAcc.RESET;
+      GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::"Presence Time");
+      GrTimeAcc.SETRANGE(GrTimeAcc."FDC Integration Active",TRUE);
+      GrTimeAcc.SETRANGE(GrTimeAcc."Exclusive Processing Serial",TRUE);
+      IF GrTimeAcc.FIND('-') THEN BEGIN
+        GcmTAPresent[1] := GrTimeAcc."No.";
+      END;
+
+      GrTimeAcc.RESET;
+      GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::"Presence Time");
+      GrTimeAcc.SETRANGE(GrTimeAcc."FDC Integration Active",TRUE);
+      GrTimeAcc.SETRANGE(GrTimeAcc."Exclusive Processing Parallel",TRUE);
+      IF GrTimeAcc.FIND('-') THEN BEGIN
+        GcmTAPresent[2] := GrTimeAcc."No.";
+      END;
+
+      GrTimeAcc.RESET;
+      GrTimeAcc.SETRANGE(GrTimeAcc."Class (General)",GrTimeAcc."Class (General)"::"Presence Time");
+      GrTimeAcc.SETRANGE(GrTimeAcc."FDC Integration Active",TRUE);
+      GrTimeAcc.SETRANGE(GrTimeAcc."Exclusive Processing Collect",TRUE);
+      IF GrTimeAcc.FIND('-') THEN BEGIN
+        GcmTAPresent[3] := GrTimeAcc."No.";
+      END;
+    END;
+
+    PROCEDURE PreProcOrderData@1113500003();
+    VAR
+      LbLoop@1000000000 : Boolean;
+    BEGIN
+      GvVarRecReport.RESET;
+      IF GvVarRecReport.FIND('-') THEN BEGIN
+        GvVarRecReport.DELETEALL;
+      END;
+      GiRecCount1 := 100000;
+
+      GvTimeClock.RESET;
+      IF GvTimeClock.FIND('-') THEN BEGIN
+        GvTimeClock.DELETEALL;
+      END;
+
+      GvTimeClock1.RESET;
+      IF GvTimeClock1.FIND('-') THEN BEGIN
+        GvTimeClock1.DELETEALL;
+      END;
+
+      GvTimeEntry.RESET;
+      IF GvTimeEntry.FIND('-') THEN BEGIN
+        GvTimeEntry.DELETEALL;
+      END;
+
+      GrEmployee.RESET;
+      IF GtFilterEmployee <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."No.",GtFilterEmployee);
+      IF GtFilterDepartment <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Department No.",GtFilterDepartment);
+      IF GtFilterDivision <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Division No.",GtFilterDivision);
+      IF GtFilterActivity <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Activity No.",GtFilterActivity);
+      IF GtFilterComp <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Company No.",GtFilterComp);
+      IF GtFilterPayGroup <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Pay Group No.",GtFilterPayGroup);
+      IF GtFilterGroup1 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 1",GtFilterGroup1);
+      IF GtFilterGroup2 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 2",GtFilterGroup2);
+      IF GtFilterGroup3 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 3",GtFilterGroup3);
+      IF GtFilterTimeObj <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Time Object No.",GtFilterTimeObj);
+      IF GrEmployee.FIND('-') THEN BEGIN
+        REPEAT
+          GrTimeClock.RESET;
+          GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+          GrTimeClock.SETRANGE(GrTimeClock."Current Date",GdFrDate,GdToDate);
+          IF GrTimeClock.FIND('-') THEN BEGIN
+            REPEAT
+              GvTimeClock.COPY(GrTimeClock);
+              GvTimeClock.INSERT;
+              GvTimeClock1.COPY(GrTimeClock);
+              GvTimeClock1.INSERT;
+            UNTIL GrTimeClock.NEXT = 0;
+          END;
+
+          GrTimeEntry.RESET;
+          GrTimeEntry.SETRANGE(GrTimeEntry."Employee No.",GrEmployee."No.");
+          GrTimeEntry.SETRANGE(GrTimeEntry."Current Date",GdFrDate,GdToDate);
+          IF GrTimeEntry.FIND('-') THEN BEGIN
+            REPEAT
+              IF GrTimeEntry."Time Account No." <> '' THEN BEGIN
+                IF GrTimeAcc.GET(GrTimeEntry."Time Account No.") THEN BEGIN
+                  IF GrTimeAcc."FDC Splitting" THEN BEGIN
+                    GvTimeEntry.COPY(GrTimeEntry);
+                    GvTimeEntry.INSERT;
+                  END;
+                END;
+              END;
+            UNTIL GrTimeEntry.NEXT = 0;
+          END;
+        UNTIL GrEmployee.NEXT = 0;
+      END;
+
+      GbSerial := FALSE;
+      GbParallel := FALSE;
+      GbCollect := FALSE;
+      IF (NOT GbExclusivSer) AND (NOT GbExclusivPar) AND (NOT GbExclusivCol) THEN BEGIN
+        GbSerial := TRUE;
+        GbParallel := TRUE;
+        GbCollect := TRUE;
+      END ELSE BEGIN
+        IF GbExclusivSer THEN BEGIN
+          GbSerial := TRUE;
+        END;
+        IF GbExclusivPar THEN BEGIN
+          GbParallel := TRUE;
+        END;
+        IF GbExclusivCol THEN BEGIN
+          GbCollect := TRUE;
+        END;
+      END;
+
+      GrEmployee.RESET;
+      IF GtFilterEmployee <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."No.",GtFilterEmployee);
+      IF GtFilterDepartment <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Department No.",GtFilterDepartment);
+      IF GtFilterDivision <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Division No.",GtFilterDivision);
+      IF GtFilterActivity <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Activity No.",GtFilterActivity);
+      IF GtFilterComp <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Company No.",GtFilterComp);
+      IF GtFilterPayGroup <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Pay Group No.",GtFilterPayGroup);
+      IF GtFilterGroup1 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 1",GtFilterGroup1);
+      IF GtFilterGroup2 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 2",GtFilterGroup2);
+      IF GtFilterGroup3 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 3",GtFilterGroup3);
+      IF GtFilterTimeObj <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Time Object No.",GtFilterTimeObj);
+      IF GrEmployee.FIND('-') THEN BEGIN
+        REPEAT
+          GdFrDate1 := GdFrDate;
+          GdToDate1 := GdToDate;
+          LbLoop := FALSE;
+          IF (GbInclAllModDea = TRUE) AND (GbInclProcDea = TRUE) THEN BEGIN
+            IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) THEN BEGIN
+              LbLoop := TRUE;
+            END;
+          END ELSE BEGIN
+            IF GbInclAllModDea THEN BEGIN
+              IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+                 (GrEmployee."Time Processing Inactive" = TRUE) THEN BEGIN
+                LbLoop := TRUE;
+              END;
+            END ELSE BEGIN
+              IF GbInclProcDea THEN BEGIN
+                IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+                   (GrEmployee."All Modules Inactive" = TRUE) THEN BEGIN
+                  LbLoop := TRUE;
+                END;
+              END ELSE BEGIN
+                IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+                   (GrEmployee."All Modules Inactive" = TRUE) OR (GrEmployee."Time Processing Inactive" = TRUE) OR
+                   (GrEmployee."Integration FDC Inactive" = TRUE) OR
+                   ((GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdToDate)) OR
+                   ((GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdFrDate)) THEN BEGIN
+                  LbLoop := TRUE;
+                END;
+              END;
+            END;
+          END;
+
+          IF NOT LbLoop THEN BEGIN
+            GvTimeClock.RESET;
+            GvTimeClock.SETRANGE(GvTimeClock."Employee No.",GrEmployee."No.");
+            GvTimeClock.SETRANGE(GvTimeClock."Current Date",GdFrDate,GdToDate);
+            IF GvTimeClock.FIND('-') THEN BEGIN
+              REPEAT
+                IF GbSerial THEN BEGIN
+                  IF (GvTimeClock."Order Begin Entry" <> '') AND (GvTimeClock."Order Begin Entry" <> 'C') THEN BEGIN
+                    GiRecCount1 := GiRecCount1 + 1;
+                    GvVarRecReport.RESET;
+                    GvVarRecReport.SETRANGE(GvVarRecReport."Code 2",GvTimeClock."Order Begin Entry");
+                    GvVarRecReport.SETRANGE(GvVarRecReport."Code 3",GvTimeClock."Task Begin Entry");
+                    GvVarRecReport.SETRANGE(GvVarRecReport."Code 4",GvTimeClock."Dimension 1 Begin Entry");
+                    GvVarRecReport.SETRANGE(GvVarRecReport."Code 5",GvTimeClock."Dimension 2 Begin Entry");
+                    GvVarRecReport.SETRANGE(GvVarRecReport."Code 6",GvTimeClock."Dimension 3 Begin Entry");
+                    GvVarRecReport.SETRANGE(GvVarRecReport."Code 7",GvTimeClock."Dimension 4 Begin Entry");
+                    IF NOT GvVarRecReport.FIND('-') THEN BEGIN
+                      GvVarRecReport.RESET;
+                      GvVarRecReport.INIT;
+                      GvVarRecReport."Code 1" := FORMAT(GiRecCount1);
+                      GvVarRecReport."Code 2" := GvTimeClock."Order Begin Entry";
+                      GvVarRecReport."Code 3" := GvTimeClock."Task Begin Entry";
+                      GvVarRecReport."Code 4" := GvTimeClock."Dimension 1 Begin Entry";
+                      GvVarRecReport."Code 5" := GvTimeClock."Dimension 2 Begin Entry";
+                      GvVarRecReport."Code 6" := GvTimeClock."Dimension 3 Begin Entry";
+                      GvVarRecReport."Code 7" := GvTimeClock."Dimension 4 Begin Entry";
+                      GvVarRecReport.INSERT;
+                    END;
+                  END;
+                END;
+                IF GbParallel THEN BEGIN
+                  IF GvTimeClock."Order Begin Entry PAR" <> '' THEN BEGIN
+                    GiRecCount1 := GiRecCount1 + 1;
+                    GvVarRecReport.RESET;
+                    GvVarRecReport.SETRANGE(GvVarRecReport."Code 2",GvTimeClock."Order Begin Entry PAR");
+                    GvVarRecReport.SETRANGE(GvVarRecReport."Code 3",GvTimeClock."Task Begin Entry PAR");
+                    GvVarRecReport.SETRANGE(GvVarRecReport."Code 4",GvTimeClock."Dimension 1 Begin Entry PAR");
+                    GvVarRecReport.SETRANGE(GvVarRecReport."Code 5",GvTimeClock."Dimension 2 Begin Entry PAR");
+                    GvVarRecReport.SETRANGE(GvVarRecReport."Code 6",GvTimeClock."Dimension 3 Begin Entry PAR");
+                    GvVarRecReport.SETRANGE(GvVarRecReport."Code 7",GvTimeClock."Dimension 4 Begin Entry PAR");
+                    IF NOT GvVarRecReport.FIND('-') THEN BEGIN
+                      GvVarRecReport.RESET;
+                      GvVarRecReport.INIT;
+                      GvVarRecReport."Code 1" := FORMAT(GiRecCount1);
+                      GvVarRecReport."Code 2" := GvTimeClock."Order Begin Entry PAR";
+                      GvVarRecReport."Code 3" := GvTimeClock."Task Begin Entry PAR";
+                      GvVarRecReport."Code 4" := GvTimeClock."Dimension 1 Begin Entry PAR";
+                      GvVarRecReport."Code 5" := GvTimeClock."Dimension 2 Begin Entry PAR";
+                      GvVarRecReport."Code 6" := GvTimeClock."Dimension 3 Begin Entry PAR";
+                      GvVarRecReport."Code 7" := GvTimeClock."Dimension 4 Begin Entry PAR";
+                      GvVarRecReport.INSERT;
+                    END;
+                  END;
+                END;
+                IF GbCollect THEN BEGIN
+                  IF GvTimeClock."Order Begin Entry COL" <> '' THEN BEGIN
+                    GiRecCount1 := GiRecCount1 + 1;
+                    GvVarRecReport.RESET;
+                    GvVarRecReport.SETRANGE(GvVarRecReport."Code 2",GvTimeClock."Order Begin Entry COL");
+                    GvVarRecReport.SETRANGE(GvVarRecReport."Code 3",GvTimeClock."Task Begin Entry COL");
+                    GvVarRecReport.SETRANGE(GvVarRecReport."Code 4",GvTimeClock."Dimension 1 Begin Entry COL");
+                    GvVarRecReport.SETRANGE(GvVarRecReport."Code 5",GvTimeClock."Dimension 2 Begin Entry COL");
+                    GvVarRecReport.SETRANGE(GvVarRecReport."Code 6",GvTimeClock."Dimension 3 Begin Entry COL");
+                    GvVarRecReport.SETRANGE(GvVarRecReport."Code 7",GvTimeClock."Dimension 4 Begin Entry COL");
+                    IF NOT GvVarRecReport.FIND('-') THEN BEGIN
+                      GvVarRecReport.RESET;
+                      GvVarRecReport.INIT;
+                      GvVarRecReport."Code 1" := FORMAT(GiRecCount1);
+                      GvVarRecReport."Code 2" := GvTimeClock."Order Begin Entry COL";
+                      GvVarRecReport."Code 3" := GvTimeClock."Task Begin Entry COL";
+                      GvVarRecReport."Code 4" := GvTimeClock."Dimension 1 Begin Entry COL";
+                      GvVarRecReport."Code 5" := GvTimeClock."Dimension 2 Begin Entry COL";
+                      GvVarRecReport."Code 6" := GvTimeClock."Dimension 3 Begin Entry COL";
+                      GvVarRecReport."Code 7" := GvTimeClock."Dimension 4 Begin Entry COL";
+                      GvVarRecReport.INSERT;
+                    END;
+                  END;
+                END;
+                IF GvTimeClock.Quantity <> 0 THEN BEGIN
+                  GiRecCount1 := GiRecCount1 + 1;
+                  GvVarRecReport.RESET;
+                  GvVarRecReport.SETRANGE(GvVarRecReport."Code 2",GvTimeClock."Order Quantity Entry");
+                  GvVarRecReport.SETRANGE(GvVarRecReport."Code 3",GvTimeClock."Task Quantity Entry");
+                  GvVarRecReport.SETRANGE(GvVarRecReport."Code 4",GvTimeClock."Dimension 1 Quantity Entry");
+                  GvVarRecReport.SETRANGE(GvVarRecReport."Code 5",GvTimeClock."Dimension 2 Quantity Entry");
+                  GvVarRecReport.SETRANGE(GvVarRecReport."Code 6",GvTimeClock."Dimension 3 Quantity Entry");
+                  GvVarRecReport.SETRANGE(GvVarRecReport."Code 7",GvTimeClock."Dimension 4 Quantity Entry");
+                  IF NOT GvVarRecReport.FIND('-') THEN BEGIN
+                    GvVarRecReport.RESET;
+                    GvVarRecReport.INIT;
+                    GvVarRecReport."Code 1" := FORMAT(GiRecCount1);
+                    GvVarRecReport."Code 2" := GvTimeClock."Order Quantity Entry";
+                    GvVarRecReport."Code 3" := GvTimeClock."Task Quantity Entry";
+                    GvVarRecReport."Code 4" := GvTimeClock."Dimension 1 Quantity Entry";
+                    GvVarRecReport."Code 5" := GvTimeClock."Dimension 2 Quantity Entry";
+                    GvVarRecReport."Code 6" := GvTimeClock."Dimension 3 Quantity Entry";
+                    GvVarRecReport."Code 7" := GvTimeClock."Dimension 4 Quantity Entry";
+                    GvVarRecReport.INSERT;
+                  END;
+                END;
+                IF GvTimeClock."Quantity Scrap" <> 0 THEN BEGIN
+                  GiRecCount1 := GiRecCount1 + 1;
+                  GvVarRecReport.RESET;
+                  GvVarRecReport.SETRANGE(GvVarRecReport."Code 2",GvTimeClock."Order Scrap Entry");
+                  GvVarRecReport.SETRANGE(GvVarRecReport."Code 3",GvTimeClock."Task Scrap Entry");
+                  GvVarRecReport.SETRANGE(GvVarRecReport."Code 4",GvTimeClock."Dimension 1 Scrap Entry");
+                  GvVarRecReport.SETRANGE(GvVarRecReport."Code 5",GvTimeClock."Dimension 2 Scrap Entry");
+                  GvVarRecReport.SETRANGE(GvVarRecReport."Code 6",GvTimeClock."Dimension 3 Scrap Entry");
+                  GvVarRecReport.SETRANGE(GvVarRecReport."Code 7",GvTimeClock."Dimension 4 Scrap Entry");
+                  IF NOT GvVarRecReport.FIND('-') THEN BEGIN
+                    GvVarRecReport.RESET;
+                    GvVarRecReport.INIT;
+                    GvVarRecReport."Code 1" := FORMAT(GiRecCount1);
+                    GvVarRecReport."Code 2" := GvTimeClock."Order Scrap Entry";
+                    GvVarRecReport."Code 3" := GvTimeClock."Task Scrap Entry";
+                    GvVarRecReport."Code 4" := GvTimeClock."Dimension 1 Scrap Entry";
+                    GvVarRecReport."Code 5" := GvTimeClock."Dimension 2 Scrap Entry";
+                    GvVarRecReport."Code 6" := GvTimeClock."Dimension 3 Scrap Entry";
+                    GvVarRecReport."Code 7" := GvTimeClock."Dimension 4 Scrap Entry";
+                    GvVarRecReport.INSERT;
+                  END;
+                END;
+                IF GvTimeClock."Status Finished" <> '' THEN BEGIN
+                  GiRecCount1 := GiRecCount1 + 1;
+                  GvVarRecReport.RESET;
+                  GvVarRecReport.SETRANGE(GvVarRecReport."Code 2",GvTimeClock."Order Finished Entry");
+                  GvVarRecReport.SETRANGE(GvVarRecReport."Code 3",GvTimeClock."Task Finished Entry");
+                  GvVarRecReport.SETRANGE(GvVarRecReport."Code 4",GvTimeClock."Dimension 1 Finished Entry");
+                  GvVarRecReport.SETRANGE(GvVarRecReport."Code 5",GvTimeClock."Dimension 2 Finished Entry");
+                  GvVarRecReport.SETRANGE(GvVarRecReport."Code 6",GvTimeClock."Dimension 3 Finished Entry");
+                  GvVarRecReport.SETRANGE(GvVarRecReport."Code 7",GvTimeClock."Dimension 4 Finished Entry");
+                  IF NOT GvVarRecReport.FIND('-') THEN BEGIN
+                    GvVarRecReport.RESET;
+                    GvVarRecReport.INIT;
+                    GvVarRecReport."Code 1" := FORMAT(GiRecCount1);
+                    GvVarRecReport."Code 2" := GvTimeClock."Order Finished Entry";
+                    GvVarRecReport."Code 3" := GvTimeClock."Task Finished Entry";
+                    GvVarRecReport."Code 4" := GvTimeClock."Dimension 1 Finished Entry";
+                    GvVarRecReport."Code 5" := GvTimeClock."Dimension 2 Finished Entry";
+                    GvVarRecReport."Code 6" := GvTimeClock."Dimension 3 Finished Entry";
+                    GvVarRecReport."Code 7" := GvTimeClock."Dimension 4 Finished Entry";
+                    GvVarRecReport.INSERT;
+                  END;
+                END;
+              UNTIL GvTimeClock.NEXT = 0;
+            END;
+          END;
+        UNTIL GrEmployee.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE VarRecCreate@3();
+    VAR
+      LbLoop@1113500000 : Boolean;
+      LiI@1113500001 : Integer;
+      LiJ@1113500002 : Integer;
+      LdFrDate@1113500003 : Date;
+      LdToDate@1113500004 : Date;
+      LbFirst@1113500005 : Boolean;
+      LdDate@1000000000 : Date;
+      LnFDCHoursSer@1140005 : Decimal;
+      LnFDCHoursPar@1140004 : Decimal;
+      LnFDCHoursCol@1140003 : Decimal;
+      LnFDCQtyDay@1140002 : Decimal;
+      LnFDCScrapDay@1140001 : Decimal;
+      LnFDCEndDay@1140000 : Decimal;
+    BEGIN
+      GwWindowVarRec.OPEN(TgField001 + TgField002);
+
+      GvVarRec.RESET;
+      IF GvVarRec.FIND('-') THEN BEGIN
+        GvVarRec.DELETEALL;
+      END;
+
+      GiRecCount := 100000;
+
+      GvVarRec.INIT;
+      GvVarRec."Code 1" := FORMAT(GiRecCount);
+      GvVarRec.INSERT;
+      TitleDefault;
+      GvVarRec."Boolean 21" := TRUE;
+      GvVarRec.MODIFY;
+
+      FDCTimeAccounts;
+      SumInit;
+      GvVarRecReport.RESET;
+      IF GtFilterAuftragEingabe <> '' THEN BEGIN
+        GvVarRecReport.SETFILTER(GvVarRecReport."Code 2",GtFilterAuftragEingabe);
+      END;
+      IF GtFilterArbeitsgangEingabe <> '' THEN BEGIN
+        GvVarRecReport.SETFILTER(GvVarRecReport."Code 3",GtFilterArbeitsgangEingabe);
+      END;
+      IF GtFilterDimension1Eingabe <> '' THEN BEGIN
+        GvVarRecReport.SETFILTER(GvVarRecReport."Code 4",GtFilterDimension1Eingabe);
+      END;
+      IF GtFilterDimension2Eingabe <> '' THEN BEGIN
+        GvVarRecReport.SETFILTER(GvVarRecReport."Code 5",GtFilterDimension2Eingabe);
+      END;
+      IF GtFilterDimension3Eingabe <> '' THEN BEGIN
+        GvVarRecReport.SETFILTER(GvVarRecReport."Code 6",GtFilterDimension3Eingabe);
+      END;
+      IF GtFilterDimension4Eingabe <> '' THEN BEGIN
+        GvVarRecReport.SETFILTER(GvVarRecReport."Code 7",GtFilterDimension4Eingabe);
+      END;
+      GvVarRecReport.SETCURRENTKEY("Code 2","Code 3","Code 4","Code 5","Code 6","Code 7");
+
+      IF GvVarRecReport.FIND('-') THEN BEGIN
+        REPEAT
+          SumInit;
+          SumInitEmpl;
+
+          LiI := 0;
+          LbFirst := TRUE;
+          GrEmployee.RESET;
+          IF GtFilterEmployee <> '' THEN
+            GrEmployee.SETFILTER(GrEmployee."No.",GtFilterEmployee);
+          IF GtFilterDepartment <> '' THEN
+            GrEmployee.SETFILTER(GrEmployee."Department No.",GtFilterDepartment);
+          IF GtFilterDivision <> '' THEN
+            GrEmployee.SETFILTER(GrEmployee."Division No.",GtFilterDivision);
+          IF GtFilterActivity <> '' THEN
+            GrEmployee.SETFILTER(GrEmployee."Activity No.",GtFilterActivity);
+          IF GtFilterComp <> '' THEN
+            GrEmployee.SETFILTER(GrEmployee."Company No.",GtFilterComp);
+          IF GtFilterPayGroup <> '' THEN
+            GrEmployee.SETFILTER(GrEmployee."Pay Group No.",GtFilterPayGroup);
+          IF GtFilterGroup1 <> '' THEN
+            GrEmployee.SETFILTER(GrEmployee."Group No. 1",GtFilterGroup1);
+          IF GtFilterGroup2 <> '' THEN
+            GrEmployee.SETFILTER(GrEmployee."Group No. 2",GtFilterGroup2);
+          IF GtFilterGroup3 <> '' THEN
+            GrEmployee.SETFILTER(GrEmployee."Group No. 3",GtFilterGroup3);
+          IF GtFilterTimeObj <> '' THEN
+            GrEmployee.SETFILTER(GrEmployee."Time Object No.",GtFilterTimeObj);
+          IF GrEmployee.FIND('-') THEN BEGIN
+            REPEAT
+              GdFrDate1 := GdFrDate;
+              GdToDate1 := GdToDate;
+              LbLoop := FALSE;
+              IF (GbInclAllModDea = TRUE) AND (GbInclProcDea = TRUE) THEN BEGIN
+                IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) THEN BEGIN
+                  LbLoop := TRUE;
+                END;
+              END ELSE BEGIN
+                IF GbInclAllModDea THEN BEGIN
+                  IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+                     (GrEmployee."Time Processing Inactive" = TRUE) THEN BEGIN
+                    LbLoop := TRUE;
+                  END;
+                END ELSE BEGIN
+                  IF GbInclProcDea THEN BEGIN
+                    IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+                       (GrEmployee."All Modules Inactive" = TRUE) THEN BEGIN
+                      LbLoop := TRUE;
+                    END;
+                  END ELSE BEGIN
+                    IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+                       (GrEmployee."All Modules Inactive" = TRUE) OR (GrEmployee."Time Processing Inactive" = TRUE) OR
+                       (GrEmployee."Integration FDC Inactive" = TRUE) OR
+                       ((GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdToDate)) OR
+                       ((GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdFrDate)) THEN BEGIN
+                      LbLoop := TRUE;
+                    END;
+                  END;
+                END;
+              END;
+
+              IF NOT LbLoop THEN BEGIN
+                IF (GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdFrDate1) THEN BEGIN
+                  GdFrDate1 := GrEmployee."Employment Date";
+                END;
+                IF (GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdToDate1) THEN BEGIN
+                  GdToDate1 := GrEmployee."Leaving Date";
+                END;
+
+                GwWindowVarRec.UPDATE(1,GrEmployee."No.");
+                GwWindowVarRec.UPDATE(2,GvVarRecReport."Code 2");
+
+                LiI := LiI + 1;
+                IF LbFirst THEN BEGIN
+                  GnmTASum[1] := FDCTarget(GvVarRecReport."Code 2",GvVarRecReport."Code 3",GvVarRecReport."Code 4",
+                                          GvVarRecReport."Code 5",GvVarRecReport."Code 6",GvVarRecReport."Code 7");
+                  LbFirst := FALSE;
+                END;
+                GcmPersNr[LiI] := GrEmployee."No.";
+                GtmName[LiI] := GrEmployee.Name;
+                GbmCurrentOrder[LiI] := FALSE;
+
+                LnFDCHoursSer := FDCHoursDaySer(GrEmployee."No.",GdFrDate1,GdToDate1,GvVarRecReport."Code 2",GvVarRecReport."Code 3",
+                                                GvVarRecReport."Code 4",GvVarRecReport."Code 5",GvVarRecReport."Code 6",
+                                                GvVarRecReport."Code 7");
+                IF GbCurrentOrder THEN BEGIN
+                  GbmCurrentOrder[LiI] := TRUE;
+                END;
+
+                LnFDCHoursPar := FDCHoursDayPar(GrEmployee."No.",GdFrDate1,GdToDate1,GvVarRecReport."Code 2",GvVarRecReport."Code 3",
+                                                GvVarRecReport."Code 4",GvVarRecReport."Code 5",GvVarRecReport."Code 6",
+                                                GvVarRecReport."Code 7");
+                IF GbCurrentOrder THEN BEGIN
+                  GbmCurrentOrder[LiI] := TRUE;
+                END;
+
+                LnFDCHoursCol := FDCHoursDayCol(GrEmployee."No.",GdFrDate1,GdToDate1,GvVarRecReport."Code 2",GvVarRecReport."Code 3",
+                                                GvVarRecReport."Code 4",GvVarRecReport."Code 5",GvVarRecReport."Code 6",
+                                                GvVarRecReport."Code 7");
+                IF GbCurrentOrder THEN BEGIN
+                  GbmCurrentOrder[LiI] := TRUE;
+                END;
+
+                GnmTASumEmpl[LiI,2] := LnFDCHoursSer + LnFDCHoursPar + LnFDCHoursCol;
+
+                GnmTASumEmpl[LiI,3] := FDCQty(GrEmployee."No.",GdFrDate1,GdToDate1,GvVarRecReport."Code 2",GvVarRecReport."Code 3",
+                                                GvVarRecReport."Code 4",
+                                                GvVarRecReport."Code 5",GvVarRecReport."Code 6",GvVarRecReport."Code 7");
+                GnmTASumEmpl[LiI,4] := FDCScrap(GrEmployee."No.",GdFrDate1,GdToDate1,GvVarRecReport."Code 2",GvVarRecReport."Code 3",
+                                                GvVarRecReport."Code 4",GvVarRecReport."Code 5",GvVarRecReport."Code 6",
+                                                GvVarRecReport."Code 7");
+                GnmTASumEmpl[LiI,5] := FDCEnd(GrEmployee."No.",GdFrDate1,GdToDate1,GvVarRecReport."Code 2",GvVarRecReport."Code 3",
+                                                GvVarRecReport."Code 4",GvVarRecReport."Code 5",GvVarRecReport."Code 6",
+                                                GvVarRecReport."Code 7");
+                GnmTASumEmpl[LiI,6] := GnmTASumEmpl[LiI,6] + LnFDCHoursSer;
+                GnmTASumEmpl[LiI,7] := GnmTASumEmpl[LiI,7] + LnFDCHoursPar;
+                GnmTASumEmpl[LiI,8] := GnmTASumEmpl[LiI,8] + LnFDCHoursCol;
+
+                GnmTASum[2] := GnmTASum[2] + GnmTASumEmpl[LiI,2];
+                GnmTASum[3] := GnmTASum[3] + GnmTASumEmpl[LiI,3];
+                GnmTASum[4] := GnmTASum[4] + GnmTASumEmpl[LiI,4];
+                GnmTASum[5] := GnmTASum[5] + GnmTASumEmpl[LiI,5];
+                GnmTASum[6] := GnmTASum[6] + GnmTASumEmpl[LiI,6];
+                GnmTASum[7] := GnmTASum[7] + GnmTASumEmpl[LiI,7];
+                GnmTASum[8] := GnmTASum[8] + GnmTASumEmpl[LiI,8];
+              END;
+            UNTIL (GrEmployee.NEXT = 0) OR (LiI >= 1024);
+
+            IF SumCheck THEN BEGIN
+              GiRecCount := GiRecCount + 1;
+              GvVarRec.INIT;
+              GvVarRec."Code 1" := FORMAT(GiRecCount);
+              GvVarRec.INSERT;
+              GvVarRec."Code 2" := GvVarRecReport."Code 2";
+              GvVarRec."Code 3" := GvVarRecReport."Code 3";
+              GvVarRec."Code 4" := GvVarRecReport."Code 4";
+              GvVarRec."Code 5" := GvVarRecReport."Code 5";
+              GvVarRec."Code 6" := GvVarRecReport."Code 6";
+              GvVarRec."Code 7" := GvVarRecReport."Code 7";
+              FDCDescription;
+              GvVarRec."Decimal 1" :=  GrOrder.Quantity;
+              GvVarRec."Decimal 2" := GvTimeClock."Quantity Scrap";
+              GvVarRec."Code 8" := GvTimeClock."Status Finished";
+              IF GbEmployee THEN BEGIN
+                GvVarRec."Boolean 20" := TRUE;
+              END;
+              SumAssign;
+              GvVarRec.MODIFY;
+
+              IF GbEmployee THEN BEGIN
+                FOR LiJ := 1 TO 1024 DO BEGIN
+                  IF (GnmTASumEmpl[LiJ,2] > 0) OR (GnmTASumEmpl[LiJ,3] > 0) OR (GnmTASumEmpl[LiJ,4] > 0) OR
+                     (GnmTASumEmpl[LiJ,5] > 0) THEN BEGIN
+                    GiRecCount := GiRecCount + 1;
+                    GvVarRec.INIT;
+                    GvVarRec."Code 1" := FORMAT(GiRecCount);
+                    GvVarRec.INSERT;
+                    GvVarRec."Code 2" := GcmPersNr[LiJ];
+                    GvVarRec."Longtext 1" := GtmName[LiJ];
+                    SumAssignEmpl(LiJ);
+                    GvVarRec."Boolean 10" := GbmCurrentOrder[LiJ];
+                    IF GbEmployee AND GbOutputDay THEN BEGIN
+                      GvVarRec."Boolean 20" := TRUE;
+                    END;
+                    GvVarRec.MODIFY;
+
+                    IF GbOutputDay THEN BEGIN
+                      GdDate := GdFrDate1;
+                      REPEAT
+                        IF GcmTAPresent[1]  <> '' THEN BEGIN
+                          LnFDCHoursSer := FDCHoursDaySer(GcmPersNr[LiJ],GdDate,GdDate,GvVarRecReport."Code 2",GvVarRecReport."Code 3",
+                                                          GvVarRecReport."Code 4",GvVarRecReport."Code 5",GvVarRecReport."Code 6",
+                                                          GvVarRecReport."Code 7");
+                        END;
+
+                        IF GcmTAPresent[2] <> '' THEN BEGIN
+                          LnFDCHoursPar := FDCHoursDayPar(GcmPersNr[LiJ],GdDate,GdDate,GvVarRecReport."Code 2",GvVarRecReport."Code 3",
+                                                          GvVarRecReport."Code 4",GvVarRecReport."Code 5",GvVarRecReport."Code 6",
+                                                          GvVarRecReport."Code 7");
+                        END;
+
+                        IF GcmTAPresent[3] <> '' THEN BEGIN
+                          LnFDCHoursCol := FDCHoursDayCol(GcmPersNr[LiJ],GdDate,GdDate,GvVarRecReport."Code 2",GvVarRecReport."Code 3",
+                                                          GvVarRecReport."Code 4",GvVarRecReport."Code 5",GvVarRecReport."Code 6",
+                                                          GvVarRecReport."Code 7");
+                        END;
+
+                        IF GbOutputMin THEN BEGIN
+                          LnFDCHoursSer := LnFDCHoursSer * 60;
+                          LnFDCHoursPar := LnFDCHoursPar * 60;
+                          LnFDCHoursCol := LnFDCHoursCol * 60;
+                        END;
+
+                        LnFDCQtyDay := FDCQty(GcmPersNr[LiJ],GdDate,GdDate,GvVarRecReport."Code 2",GvVarRecReport."Code 3",
+                                                  GvVarRecReport."Code 4",GvVarRecReport."Code 5",GvVarRecReport."Code 6",
+                                                  GvVarRecReport."Code 7");
+
+                        LnFDCScrapDay := FDCScrap(GcmPersNr[LiJ],GdDate,GdDate,GvVarRecReport."Code 2",GvVarRecReport."Code 3",
+                                                      GvVarRecReport."Code 4",GvVarRecReport."Code 5",GvVarRecReport."Code 6",
+                                                      GvVarRecReport."Code 7");
+
+                        LnFDCEndDay := FDCEnd(GcmPersNr[LiJ],GdDate,GdDate,GvVarRecReport."Code 2",GvVarRecReport."Code 3",
+                                                  GvVarRecReport."Code 4",GvVarRecReport."Code 5",GvVarRecReport."Code 6",
+                                                  GvVarRecReport."Code 7");
+
+                        IF (LnFDCHoursSer <> 0) OR (LnFDCHoursPar <> 0) OR (LnFDCHoursCol <> 0) OR
+                          (LnFDCQtyDay <> 0) OR (LnFDCScrapDay <> 0) OR (LnFDCEndDay <> 0) THEN BEGIN
+                          GiRecCount := GiRecCount + 1;
+                          GvVarRec.INIT;
+                          GvVarRec."Code 1" := FORMAT(GiRecCount);
+                          GvVarRec.INSERT;
+                          GvVarRec."Code 2" := GcmPersNr[LiJ];
+                          GvVarRec."Longtext 1" := GtmName[LiJ];
+                          IF LnFDCHoursSer <> 0 THEN BEGIN
+                            GvVarRec."Shorttext 2" := DecimalToText(LnFDCHoursSer);
+                            GvVarRec."Boolean 11" := TRUE;
+                          END;
+                          IF LnFDCHoursPar <> 0 THEN BEGIN
+                            GvVarRec."Shorttext 2" := DecimalToText(LnFDCHoursPar);
+                            GvVarRec."Boolean 12" := TRUE;
+                          END;
+                          IF LnFDCHoursCol <> 0 THEN BEGIN
+                            GvVarRec."Shorttext 2" := DecimalToText(LnFDCHoursCol);
+                            GvVarRec."Boolean 13" := TRUE;
+                          END;
+                          GvVarRec."Shorttext 3" := DecimalToText(LnFDCQtyDay);
+                          GvVarRec."Shorttext 4" := DecimalToText(LnFDCScrapDay);
+                          GvVarRec."Shorttext 5" := DecimalToText(LnFDCEndDay);
+                          GvVarRec."Date 9" := GdDate;
+                          GvVarRec.MODIFY;
+                        END;
+
+                        GdDate := GdDate + 1;
+                      UNTIL (GdDate > GdToDate1);
+                    END;
+                  END;
+                END;
+              END;
+            END;
+          END;
+        UNTIL GvVarRecReport.NEXT = 0;
+      END;
+
+      IF NOT GvVarRec.FIND('-') THEN BEGIN
+        GiRecCount := 100000;
+        GvVarRec.INIT;
+        GvVarRec."Code 1" := FORMAT(GiRecCount);
+        GvVarRec.INSERT;
+        GvVarRec."Longtext 1" := TgText014;
+        GvVarRec."Boolean 21" := TRUE;
+        GvVarRec.MODIFY;
+      END;
+
+      GwWindowVarRec.CLOSE();
+    END;
+
+    PROCEDURE SumInit@4();
+    VAR
+      LiI@1113500000 : Integer;
+      LiJ@1113500001 : Integer;
+    BEGIN
+      FOR LiI := 1 TO 20 DO BEGIN
+        GnmTASum[LiI] := 0;
+      END;
+    END;
+
+    PROCEDURE SumInitEmpl@1113500034();
+    VAR
+      LiI@1113500000 : Integer;
+      LiJ@1113500001 : Integer;
+    BEGIN
+      FOR LiI := 1 TO 1024 DO BEGIN
+        FOR LiJ := 1 TO 20 DO BEGIN
+          GnmTASumEmpl[LiI,LiJ] := 0;
+        END;
+
+      END;
+    END;
+
+    PROCEDURE SumCheck@10() : Boolean;
+    VAR
+      LiI@1113500000 : Integer;
+      LbFlag@1113500001 : Boolean;
+    BEGIN
+      LbFlag := FALSE;
+      FOR LiI := 1 TO 20 DO BEGIN
+        IF GnmTASum[LiI] <> 0 THEN BEGIN
+          LbFlag := TRUE;
+        END;
+      END;
+      IF LbFlag THEN BEGIN
+        EXIT(TRUE);
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+    END;
+
+    PROCEDURE SumCheckEmpl@1000000002(PiIndex@1000000000 : Integer) : Boolean;
+    VAR
+      LiI@1113500000 : Integer;
+      LbFlag@1113500001 : Boolean;
+    BEGIN
+      LbFlag := FALSE;
+      FOR LiI := 1 TO 20 DO BEGIN
+        IF GnmTASumEmpl[PiIndex,LiI] <> 0 THEN BEGIN
+          LbFlag := TRUE;
+        END;
+      END;
+      IF LbFlag THEN BEGIN
+        EXIT(TRUE);
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+    END;
+
+    PROCEDURE SumAssign@8();
+    BEGIN
+      IF GbOutputMin THEN BEGIN
+        GvVarRec."Shorttext 1" := DecimalToText(GnmTASum[1] / 60000);
+        GvVarRec."Shorttext 2" := DecimalToText(GnmTASum[2] * 60);
+        GvVarRec."Shorttext 3" := DecimalToText(GnmTASum[3]);
+        GvVarRec."Shorttext 4" := DecimalToText(GnmTASum[4]);
+        GvVarRec."Shorttext 5" := DecimalToText(GnmTASum[5]);
+      END ELSE BEGIN
+        GvVarRec."Shorttext 1" := DecimalToText(GnmTASum[1] / 60000);
+        GvVarRec."Shorttext 2" := DecimalToText(GnmTASum[2]);
+        GvVarRec."Shorttext 3" := DecimalToText(GnmTASum[3]);
+        GvVarRec."Shorttext 4" := DecimalToText(GnmTASum[4]);
+        GvVarRec."Shorttext 5" := DecimalToText(GnmTASum[5]);
+      END;
+    END;
+
+    PROCEDURE SumAssignEmpl@1113500036(PiIndex@1113500000 : Integer);
+    BEGIN
+      IF GbOutputMin THEN BEGIN
+        GvVarRec."Shorttext 1" := DecimalToText(GnmTASumEmpl[PiIndex,1]);
+        GvVarRec."Shorttext 2" := DecimalToText(GnmTASumEmpl[PiIndex,2] * 60);
+        GvVarRec."Shorttext 3" := DecimalToText(GnmTASumEmpl[PiIndex,3]);
+        GvVarRec."Shorttext 4" := DecimalToText(GnmTASumEmpl[PiIndex,4]);
+        GvVarRec."Shorttext 5" := DecimalToText(GnmTASumEmpl[PiIndex,5]);
+      END ELSE BEGIN
+        GvVarRec."Shorttext 1" := DecimalToText(GnmTASumEmpl[PiIndex,1] / 60);
+        GvVarRec."Shorttext 2" := DecimalToText(GnmTASumEmpl[PiIndex,2]);
+        GvVarRec."Shorttext 3" := DecimalToText(GnmTASumEmpl[PiIndex,3]);
+        GvVarRec."Shorttext 4" := DecimalToText(GnmTASumEmpl[PiIndex,4]);
+        GvVarRec."Shorttext 5" := DecimalToText(GnmTASumEmpl[PiIndex,5]);
+      END;
+    END;
+
+    PROCEDURE TitleInit@1113500002();
+    VAR
+      LiI@1113500000 : Integer;
+    BEGIN
+      FOR LiI := 1 TO ARRAYLEN(GtmCodeCaption) DO BEGIN
+        GtmCodeCaption[LiI] := SetColumnCaption('.');
+      END;
+      FOR LiI := 1 TO ARRAYLEN(GtmLongtextCaption) DO BEGIN
+        GtmLongtextCaption[LiI] := SetColumnCaption('.');
+      END;
+      FOR LiI := 1 TO ARRAYLEN(GtmShorttextCaption) DO BEGIN
+        GtmShorttextCaption[LiI] := SetColumnCaption('.');
+      END;
+      FOR LiI := 1 TO ARRAYLEN(GtmDateCaption) DO BEGIN
+        GtmDateCaption[LiI] := SetColumnCaption('.');
+      END;
+    END;
+
+    PROCEDURE TitleDefault@7();
+    BEGIN
+      GtBDETitle1 := TgText003;
+      GtBDETitle2 := TgText004;
+      GtBDETitle3 := TgText005;
+      GtBDETitle4 := TgText006;
+      GtBDETitle5 := TgText007;
+      GtBDETitle6 := TgText008;
+      IF GrSetup2."TP/Default Text Order" <> '' THEN BEGIN
+        GtBDETitle1 := GrSetup2."TP/Default Text Order";
+      END;
+      IF GrSetup2."TP/Default Text Task" <> '' THEN BEGIN
+        GtBDETitle2 := GrSetup2."TP/Default Text Task";
+      END;
+      IF GrSetup2."TP/Default Text Dim.1" <> '' THEN BEGIN
+        GtBDETitle3 := GrSetup2."TP/Default Text Dim.1";
+      END;
+      IF GrSetup2."TP/Default Text Dim.2" <> '' THEN BEGIN
+        GtBDETitle4 := GrSetup2."TP/Default Text Dim.2";
+      END;
+      IF GrSetup2."TP/Default Text Dim.3" <> '' THEN BEGIN
+        GtBDETitle5 := GrSetup2."TP/Default Text Dim.3";
+      END;
+      IF GrSetup2."TP/Default Text Dim.4" <> '' THEN BEGIN
+        GtBDETitle6 := GrSetup2."TP/Default Text Dim.4";
+      END;
+
+      GtmCodeCaption[2] := SetColumnCaption(GtBDETitle1);
+      GtmCodeCaption[3] := SetColumnCaption(GtBDETitle2);
+      GtmCodeCaption[4] := SetColumnCaption(GtBDETitle3);
+      GtmCodeCaption[5] := SetColumnCaption(GtBDETitle4);
+      GtmCodeCaption[6] := SetColumnCaption(GtBDETitle5);
+      GtmCodeCaption[7] := SetColumnCaption(GtBDETitle6);
+
+      GtmLongtextCaption[1] := SetColumnCaption(GtBDETitle1);
+      GtmLongtextCaption[2] := SetColumnCaption(GtBDETitle2);
+      GtmLongtextCaption[3] := SetColumnCaption(GtBDETitle3);
+      GtmLongtextCaption[4] := SetColumnCaption(GtBDETitle4);
+
+      GtmShorttextCaption[1] := SetColumnCaption(TgTTTitle1);
+      GtmShorttextCaption[2] := SetColumnCaption(TgTTTitle2);
+      GtmShorttextCaption[3] := SetColumnCaption(TgTTTitle4);
+      GtmShorttextCaption[4] := SetColumnCaption(TgTTTitle5);
+      GtmShorttextCaption[5] := SetColumnCaption(TgTTTitle6);
+
+      GtmDateCaption[1] := SetColumnCaption(TgTTTitle7);
+    END;
+
+    PROCEDURE SetColumnCaption@1113500001(PtText@1113500000 : Text[50]) : Text[50];
+    BEGIN
+      IF PtText = '' THEN BEGIN
+        PtText := '.';
+      END;
+
+      EXIT(PtText);
+    END;
+
+    PROCEDURE DecimalToText@11(PnDecimal@1113500000 : Decimal) RtText : Text[10];
+    BEGIN
+      PnDecimal := ROUND(PnDecimal,0.01,'=');
+      IF PnDecimal <> 0 THEN BEGIN
+        GnI := ROUND(PnDecimal,1,'=');
+        IF GnI = PnDecimal THEN BEGIN
+          RtText := FORMAT(PnDecimal,7,0) + ',00';
+        END ELSE BEGIN
+          GnI := ROUND(PnDecimal*10,1,'=');
+          IF GnI = PnDecimal*10 THEN BEGIN
+            RtText := FORMAT(PnDecimal,9,0) + '0';
+          END ELSE BEGIN
+            RtText := FORMAT(PnDecimal,10,0);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE FDCDescription@1113500062();
+    VAR
+      LiLineNo@1113500000 : Integer;
+    BEGIN
+      IF GvVarRecReport."Code 2" <> '' THEN BEGIN
+        GrOrder.RESET;
+        GrOrder.SETFILTER(GrOrder.Status,'%1|%2',GrOrder.Status::Released,GrOrder.Status::Finished);
+        GrOrder.SETRANGE(GrOrder."No.",GvVarRecReport."Code 2");
+        IF GrOrder.FIND('-') THEN BEGIN
+          GvVarRec."Longtext 1" := GrOrder.Description;
+        END;
+      END;
+
+      CASE GrSetup2."CC/ST FDC Item/Line-No" OF
+        GrSetup2."CC/ST FDC Item/Line-No"::Item:
+          BEGIN
+            GrPOLine.RESET;
+            GrPOLine.SETFILTER(GrPOLine.Status,'%1|%2',GrPOLine.Status::Released,GrPOLine.Status::Finished);
+            GrPOLine.SETRANGE(GrPOLine."Prod. Order No.",GvVarRecReport."Code 2");
+            GrPOLine.SETRANGE(GrPOLine."Item No.",GvVarRecReport."Code 3");
+            IF GrPOLine.FIND('-') THEN BEGIN
+              IF GrItem.GET(GvVarRecReport."Code 3") THEN BEGIN
+                GvVarRec."Longtext 2" := GrItem.Description;
+              END;
+
+              GrPORoutLine.RESET;
+              GrPORoutLine.SETFILTER(GrPORoutLine.Status,'%1|%2',GrPORoutLine.Status::Released,GrPORoutLine.Status::Finished);
+              GrPORoutLine.SETRANGE(GrPORoutLine."Prod. Order No.",GvVarRecReport."Code 2");
+              GrPORoutLine.SETRANGE(GrPORoutLine."Routing Reference No.",GrPOLine."Routing Reference No.");
+              GrPORoutLine.SETRANGE(GrPORoutLine."Routing No.",GrPOLine."Routing No.");
+              GrPORoutLine.SETRANGE(GrPORoutLine."Operation No.",GvVarRecReport."Code 4");
+              IF GrPORoutLine.FIND('-') THEN BEGIN
+                GvVarRec."Longtext 3" := GrPORoutLine.Description;
+
+                IF GrSetup2."CC/ST FDC Work Center" > 0 THEN BEGIN
+                  CASE GrSetup2."CC/ST FDC Work Center" OF
+                    GrSetup2."CC/ST FDC Work Center"::"Work Center":
+                      BEGIN
+                        IF GrPORoutLine.Type = GrPORoutLine.Type::"Work Center" THEN BEGIN
+                          IF GrWorkCenter.GET(GvVarRecReport."Code 5") THEN BEGIN
+                            GvVarRec."Longtext 4" := GrWorkCenter.Name;
+                          END;
+                        END;
+                      END;
+                    GrSetup2."CC/ST FDC Work Center"::"Machine Center":
+                      BEGIN
+                        IF GrPORoutLine.Type = GrPORoutLine.Type::"Machine Center" THEN BEGIN
+                          IF GrMachineCenter.GET(GvVarRecReport."Code 5") THEN BEGIN
+                            GvVarRec."Longtext 4" := GrMachineCenter.Name;
+                          END;
+                        END;
+                      END;
+                  END;
+                END;
+              END;
+            END;
+          END;
+        GrSetup2."CC/ST FDC Item/Line-No"::"Line-No.":
+          BEGIN
+            GrPOLine.RESET;
+            GrPOLine.SETFILTER(GrPOLine.Status,'%1|%2',GrPOLine.Status::Released,GrPOLine.Status::Finished);
+            GrPOLine.SETRANGE(GrPOLine."Prod. Order No.",GvVarRecReport."Code 2");
+            CASE GrSetup2."CC/ST FDC Item/Line-No" OF
+              GrSetup2."CC/ST FDC Item/Line-No"::Item:
+                BEGIN
+                  GrPOLine.SETRANGE(GrPOLine."Item No.",GvVarRecReport."Code 3");
+                END;
+              GrSetup2."CC/ST FDC Item/Line-No"::"Line-No.":
+                BEGIN
+                  IF EVALUATE(LiLineNo,GvVarRecReport."Code 3") THEN BEGIN
+                    GrPOLine.SETRANGE(GrPOLine."Line No.",LiLineNo);
+                  END;
+                END;
+            END;
+            IF GrPOLine.FIND('-') THEN BEGIN
+              GrPORoutLine.RESET;
+              GrPORoutLine.SETFILTER(GrPORoutLine.Status,'%1|%2',GrPORoutLine.Status::Released,GrPORoutLine.Status::Finished);
+              GrPORoutLine.SETRANGE(GrPORoutLine."Prod. Order No.",GvVarRecReport."Code 2");
+              GrPORoutLine.SETRANGE(GrPORoutLine."Routing Reference No.",GrPOLine."Routing Reference No.");
+              GrPORoutLine.SETRANGE(GrPORoutLine."Routing No.",GrPOLine."Routing No.");
+              GrPORoutLine.SETRANGE(GrPORoutLine."Operation No.",GvVarRecReport."Code 4");
+              IF GrPORoutLine.FIND('-') THEN BEGIN
+                GvVarRec."Longtext 3" := GrPORoutLine.Description;
+
+                IF GrSetup2."CC/ST FDC Work Center" > 0 THEN BEGIN
+                  CASE GrSetup2."CC/ST FDC Work Center" OF
+                    GrSetup2."CC/ST FDC Work Center"::"Work Center":
+                      BEGIN
+                        IF GrPORoutLine.Type = GrPORoutLine.Type::"Work Center" THEN BEGIN
+                          IF GrWorkCenter.GET(GvVarRecReport."Code 5") THEN BEGIN
+                            GvVarRec."Longtext 4" := GrWorkCenter.Name;
+                          END;
+                        END;
+                      END;
+                    GrSetup2."CC/ST FDC Work Center"::"Machine Center":
+                      BEGIN
+                        IF GrPORoutLine.Type = GrPORoutLine.Type::"Machine Center" THEN BEGIN
+                          IF GrMachineCenter.GET(GvVarRecReport."Code 5") THEN BEGIN
+                            GvVarRec."Longtext 4" := GrMachineCenter.Name;
+                          END;
+                        END;
+                      END;
+                  END;
+                END;
+              END;
+            END;
+          END;
+      ELSE
+        GrPORoutLine.RESET;
+        GrPORoutLine.SETFILTER(GrPORoutLine.Status,'%1|%2',GrPORoutLine.Status::Released,GrPORoutLine.Status::Finished);
+        GrPORoutLine.SETRANGE(GrPORoutLine."Prod. Order No.",GvVarRecReport."Code 2");
+        GrPORoutLine.SETRANGE(GrPORoutLine."Operation No.",GvVarRecReport."Code 3");
+        IF GrPORoutLine.FIND('-') THEN BEGIN
+          GvVarRec."Longtext 2" := GrPORoutLine.Description;
+
+          IF GrSetup2."CC/ST FDC Work Center" > 0 THEN BEGIN
+            CASE GrSetup2."CC/ST FDC Work Center" OF
+              GrSetup2."CC/ST FDC Work Center"::"Work Center":
+                BEGIN
+                  IF GrPORoutLine.Type = GrPORoutLine.Type::"Work Center" THEN BEGIN
+                    IF GrWorkCenter.GET(GvVarRecReport."Code 4") THEN BEGIN
+                      GvVarRec."Longtext 3" := GrWorkCenter.Name;
+                    END;
+                  END;
+                END;
+              GrSetup2."CC/ST FDC Work Center"::"Machine Center":
+                BEGIN
+                  IF GrPORoutLine.Type = GrPORoutLine.Type::"Machine Center" THEN BEGIN
+                    IF GrMachineCenter.GET(GvVarRecReport."Code 4") THEN BEGIN
+                      GvVarRec."Longtext 3" := GrMachineCenter.Name;
+                    END;
+                  END;
+                END;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE FDCHoursDaySer@1000000022(PcEmplNo@1113500010 : Code[20];PdFrDate@1140001 : Date;PdToDate@1140000 : Date;PcOrder@1113500005 : Code[20];PcTask@1113500004 : Code[20];PcDimension1@1113500003 : Code[20];PcDimension2@1113500002 : Code[20];PcDimension3@1113500001 : Code[20];PcDimension4@1113500000 : Code[20]) RnHours : Decimal;
+    VAR
+      LzBegin@1113500008 : Time;
+      LzEnd@1113500007 : Time;
+      LnBreak@1113500006 : Decimal;
+      LdToDate@1113500009 : Date;
+      LdDate@1000000000 : Date;
+      LdFrDate@1000000001 : Date;
+    BEGIN
+      RnHours := 0;
+      LdFrDate := PdFrDate;
+      LdToDate := PdToDate;
+      IF LdToDate >= TODAY THEN BEGIN
+        LdToDate := TODAY;
+      END;
+      IF NOT GbSerial THEN BEGIN
+        EXIT(0);
+      END;
+
+      IF LdFrDate < TODAY THEN BEGIN
+        GvTimeEntry.RESET;
+        GvTimeEntry.SETRANGE(GvTimeEntry."Employee No.",PcEmplNo);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Current Date",LdFrDate,LdToDate);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Order No.",PcOrder);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Task No.",PcTask);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 1",PcDimension1);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 2",PcDimension2);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 3",PcDimension3);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 4",PcDimension4);
+        GvTimeEntry.SETFILTER(GvTimeEntry."Time Account No.",'%1',GcmTAPresent[1]);
+        GvTimeEntry.CALCSUMS(GvTimeEntry."Time Account Value");
+        RnHours := GvTimeEntry."Time Account Value";
+      END;
+      GbCurrentOrder := FALSE;
+
+      IF LdToDate = TODAY THEN BEGIN
+        GvTimeClock.RESET;
+        GvTimeClock.SETRANGE(GvTimeClock."Employee No.",PcEmplNo);
+        GvTimeClock.SETRANGE(GvTimeClock."Current Date",LdToDate);
+        GvTimeClock.SETRANGE(GvTimeClock."Order Begin Entry",PcOrder);
+        GvTimeClock.SETRANGE(GvTimeClock."Task Begin Entry",PcTask);
+        GvTimeClock.SETRANGE(GvTimeClock."Dimension 1 Begin Entry",PcDimension1);
+        GvTimeClock.SETRANGE(GvTimeClock."Dimension 2 Begin Entry",PcDimension2);
+        GvTimeClock.SETRANGE(GvTimeClock."Dimension 3 Begin Entry",PcDimension3);
+        GvTimeClock.SETRANGE(GvTimeClock."Dimension 4 Begin Entry",PcDimension4);
+        IF GvTimeClock.FIND('-') THEN BEGIN
+          REPEAT
+            LzBegin := GvTimeClock."Order Begin Clock. Orig.";
+            LzEnd := 0T;
+
+            GvTimeClock1.RESET;
+            GvTimeClock1.SETRANGE(GvTimeClock1."Employee No.",PcEmplNo);
+            GvTimeClock1.SETRANGE(GvTimeClock1."Current Date",LdToDate);
+            GvTimeClock1.SETFILTER(GvTimeClock1."Line No.",'>%1',GvTimeClock."Line No.");
+            IF GvTimeClock1.FIND('-') THEN BEGIN
+              IF GvTimeClock1."Order Begin Clock. Orig." <> 0T THEN BEGIN
+                LzEnd := GvTimeClock1."Order Begin Clock. Orig.";
+              END;
+            END;
+
+            IF LzEnd = 0T THEN BEGIN
+              GvTimeClock1.RESET;
+              GvTimeClock1.SETRANGE(GvTimeClock1."Employee No.",PcEmplNo);
+              GvTimeClock1.SETRANGE(GvTimeClock1."Current Date",LdToDate);
+              GvTimeClock1.SETFILTER(GvTimeClock1."Leaving Clocking Original",'<>%1',0T);
+              IF GvTimeClock1.FIND('-') THEN BEGIN
+                LzEnd := GvTimeClock1."Leaving Clocking Original";
+              END;
+            END;
+
+            GbCurrentOrder := FALSE;
+            IF LzEnd = 0T THEN BEGIN
+              LzEnd := TIME;
+              GbCurrentOrder := TRUE;
+            END;
+
+            LnBreak := 0;
+            GrTimePlan.RESET;
+            GrTimePlan.SETRANGE(GrTimePlan."Employee No.",GvTimeClock."Employee No.");
+            GrTimePlan.SETRANGE(GrTimePlan."Current Date",GvTimeClock."Current Date");
+            IF GrTimePlan.FIND('-') THEN BEGIN
+              IF GrTimePlan."Day Object No. - Time Object" <> '' THEN BEGIN
+                IF GrDayObj.GET(GrTimePlan."Day Object No. - Time Object") THEN BEGIN
+                  IF GrDayObj."Break Object No. 1" <> '' THEN BEGIN
+                    IF GrBreakObj.GET(GrDayObj."Break Object No. 1") THEN BEGIN
+                      IF (GrBreakObj."Break Begin Clocking" <> 0T) AND (GrBreakObj."Break End Clocking" <> 0T) THEN BEGIN
+                        LnBreak := LnBreak + GuStdServices.TvTimeIncluded(
+                          GrBreakObj."Break Begin Clocking",GrBreakObj."Break Begin Reference",
+                          GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference",
+                          LzBegin,'',LzEnd,'');
+                      END;
+                    END;
+                  END;
+                  IF GrDayObj."Break Object No. 2" <> '' THEN BEGIN
+                    IF GrBreakObj.GET(GrDayObj."Break Object No. 2") THEN BEGIN
+                      IF (GrBreakObj."Break Begin Clocking" <> 0T) AND (GrBreakObj."Break End Clocking" <> 0T) THEN BEGIN
+                        LnBreak := LnBreak + GuStdServices.TvTimeIncluded(
+                          GrBreakObj."Break Begin Clocking",GrBreakObj."Break Begin Reference",
+                          GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference",
+                          LzBegin,'',LzEnd,'');
+                      END;
+                    END;
+                  END;
+                  IF GrDayObj."Break Object No. 3" <> '' THEN BEGIN
+                    IF GrBreakObj.GET(GrDayObj."Break Object No. 3") THEN BEGIN
+                      IF (GrBreakObj."Break Begin Clocking" <> 0T) AND (GrBreakObj."Break End Clocking" <> 0T) THEN BEGIN
+                        LnBreak := LnBreak + GuStdServices.TvTimeIncluded(
+                          GrBreakObj."Break Begin Clocking",GrBreakObj."Break Begin Reference",
+                          GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference",
+                          LzBegin,'',LzEnd,'');
+                      END;
+                    END;
+                  END;
+                  IF GrDayObj."Break Object No. 4" <> '' THEN BEGIN
+                    IF GrBreakObj.GET(GrDayObj."Break Object No. 4") THEN BEGIN
+                      IF (GrBreakObj."Break Begin Clocking" <> 0T) AND (GrBreakObj."Break End Clocking" <> 0T) THEN BEGIN
+                        LnBreak := LnBreak + GuStdServices.TvTimeIncluded(
+                          GrBreakObj."Break Begin Clocking",GrBreakObj."Break Begin Reference",
+                          GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference",
+                          LzBegin,'',LzEnd,'');
+                      END;
+                    END;
+                  END;
+                END;
+              END;
+            END;
+
+            LnBreak := LnBreak / 60;
+            RnHours := RnHours + (GuStdServices.TvTimeDiff(LzBegin,'',LzEnd,'') / 60) - LnBreak;
+          UNTIL GvTimeClock.NEXT = 0;
+        END;
+      END;
+
+      EXIT(RnHours);
+    END;
+
+    PROCEDURE FDCHoursDayPar@1000000000(PcEmplNo@1113500010 : Code[20];PdFrDate@1140001 : Date;PdToDate@1140000 : Date;PcOrder@1113500005 : Code[20];PcTask@1113500004 : Code[20];PcDimension1@1113500003 : Code[20];PcDimension2@1113500002 : Code[20];PcDimension3@1113500001 : Code[20];PcDimension4@1113500000 : Code[20]) RnHours : Decimal;
+    VAR
+      LzBegin@1113500008 : Time;
+      LzEnd@1113500007 : Time;
+      LnBreak@1113500006 : Decimal;
+      LdToDate@1113500009 : Date;
+      LdDate@1000000000 : Date;
+      LdFrDate@1000000001 : Date;
+    BEGIN
+      RnHours := 0;
+      LdFrDate := PdFrDate;
+      LdToDate := PdToDate;
+      IF LdToDate >= TODAY THEN BEGIN
+        LdToDate := TODAY;
+      END;
+      IF NOT GbParallel THEN BEGIN
+        EXIT(0);
+      END;
+
+      IF LdFrDate < TODAY THEN BEGIN
+        GvTimeEntry.RESET;
+        GvTimeEntry.SETRANGE(GvTimeEntry."Employee No.",PcEmplNo);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Current Date",LdFrDate,LdToDate);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Order No.",PcOrder);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Task No.",PcTask);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 1",PcDimension1);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 2",PcDimension2);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 3",PcDimension3);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 4",PcDimension4);
+        GvTimeEntry.SETFILTER(GvTimeEntry."Time Account No.",'%1',GcmTAPresent[2]);
+        GvTimeEntry.CALCSUMS(GvTimeEntry."Time Account Value");
+        RnHours := GvTimeEntry."Time Account Value";
+      END;
+      GbCurrentOrder := FALSE;
+
+      IF LdToDate = TODAY THEN BEGIN
+        GvTimeClock.RESET;
+        GvTimeClock.SETRANGE(GvTimeClock."Employee No.",PcEmplNo);
+        GvTimeClock.SETRANGE(GvTimeClock."Current Date",LdToDate);
+        GvTimeClock.SETRANGE(GvTimeClock."Order Begin Entry PAR",PcOrder);
+        GvTimeClock.SETRANGE(GvTimeClock."Task Begin Entry PAR",PcTask);
+        GvTimeClock.SETRANGE(GvTimeClock."Dimension 1 Begin Entry PAR",PcDimension1);
+        GvTimeClock.SETRANGE(GvTimeClock."Dimension 2 Begin Entry PAR",PcDimension2);
+        GvTimeClock.SETRANGE(GvTimeClock."Dimension 3 Begin Entry PAR",PcDimension3);
+        GvTimeClock.SETRANGE(GvTimeClock."Dimension 4 Begin Entry PAR",PcDimension4);
+        IF GvTimeClock.FIND('-') THEN BEGIN
+          REPEAT
+            LzBegin := GvTimeClock."Order Begin Clock. Orig. PAR";
+            LzEnd := GvTimeClock."Order End Clock. Orig. PAR";
+
+            IF LzEnd = 0T THEN BEGIN
+              GvTimeClock1.RESET;
+              GvTimeClock1.SETRANGE(GvTimeClock1."Employee No.",PcEmplNo);
+              GvTimeClock1.SETRANGE(GvTimeClock1."Current Date",LdToDate);
+              GvTimeClock1.SETFILTER(GvTimeClock1."Leaving Clocking Original",'<>%1&>=%2',0T,LzBegin);
+              IF GvTimeClock1.FIND('-') THEN BEGIN
+                LzEnd := GvTimeClock1."Leaving Clocking Original";
+              END;
+            END;
+
+            GbCurrentOrder := FALSE;
+            IF LzEnd = 0T THEN BEGIN
+              LzEnd := TIME;
+              GbCurrentOrder := TRUE;
+            END;
+
+            LnBreak := 0;
+            GrTimePlan.RESET;
+            GrTimePlan.SETRANGE(GrTimePlan."Employee No.",GvTimeClock."Employee No.");
+            GrTimePlan.SETRANGE(GrTimePlan."Current Date",GvTimeClock."Current Date");
+            IF GrTimePlan.FIND('-') THEN BEGIN
+              IF GrTimePlan."Day Object No. - Time Object" <> '' THEN BEGIN
+                IF GrDayObj.GET(GrTimePlan."Day Object No. - Time Object") THEN BEGIN
+                  IF GrDayObj."Break Object No. 1" <> '' THEN BEGIN
+                    IF GrBreakObj.GET(GrDayObj."Break Object No. 1") THEN BEGIN
+                      IF (GrBreakObj."Break Begin Clocking" <> 0T) AND (GrBreakObj."Break End Clocking" <> 0T) THEN BEGIN
+                        LnBreak := LnBreak + GuStdServices.TvTimeIncluded(
+                          GrBreakObj."Break Begin Clocking",GrBreakObj."Break Begin Reference",
+                          GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference",
+                          LzBegin,'',LzEnd,'');
+                      END;
+                    END;
+                  END;
+                  IF GrDayObj."Break Object No. 2" <> '' THEN BEGIN
+                    IF GrBreakObj.GET(GrDayObj."Break Object No. 2") THEN BEGIN
+                      IF (GrBreakObj."Break Begin Clocking" <> 0T) AND (GrBreakObj."Break End Clocking" <> 0T) THEN BEGIN
+                        LnBreak := LnBreak + GuStdServices.TvTimeIncluded(
+                          GrBreakObj."Break Begin Clocking",GrBreakObj."Break Begin Reference",
+                          GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference",
+                          LzBegin,'',LzEnd,'');
+                      END;
+                    END;
+                  END;
+                  IF GrDayObj."Break Object No. 3" <> '' THEN BEGIN
+                    IF GrBreakObj.GET(GrDayObj."Break Object No. 3") THEN BEGIN
+                      IF (GrBreakObj."Break Begin Clocking" <> 0T) AND (GrBreakObj."Break End Clocking" <> 0T) THEN BEGIN
+                        LnBreak := LnBreak + GuStdServices.TvTimeIncluded(
+                          GrBreakObj."Break Begin Clocking",GrBreakObj."Break Begin Reference",
+                          GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference",
+                          LzBegin,'',LzEnd,'');
+                      END;
+                    END;
+                  END;
+                  IF GrDayObj."Break Object No. 4" <> '' THEN BEGIN
+                    IF GrBreakObj.GET(GrDayObj."Break Object No. 4") THEN BEGIN
+                      IF (GrBreakObj."Break Begin Clocking" <> 0T) AND (GrBreakObj."Break End Clocking" <> 0T) THEN BEGIN
+                        LnBreak := LnBreak + GuStdServices.TvTimeIncluded(
+                          GrBreakObj."Break Begin Clocking",GrBreakObj."Break Begin Reference",
+                          GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference",
+                          LzBegin,'',LzEnd,'');
+                      END;
+                    END;
+                  END;
+                END;
+              END;
+            END;
+
+            LnBreak := LnBreak / 60;
+            RnHours := RnHours + (GuStdServices.TvTimeDiff(LzBegin,'',LzEnd,'') / 60) - LnBreak;
+          UNTIL GvTimeClock.NEXT = 0;
+        END;
+      END;
+
+      EXIT(RnHours);
+    END;
+
+    PROCEDURE FDCHoursDayCol@1000000001(PcEmplNo@1113500010 : Code[20];PdFrDate@1140001 : Date;PdToDate@1140000 : Date;PcOrder@1113500005 : Code[20];PcTask@1113500004 : Code[20];PcDimension1@1113500003 : Code[20];PcDimension2@1113500002 : Code[20];PcDimension3@1113500001 : Code[20];PcDimension4@1113500000 : Code[20]) RnHours : Decimal;
+    VAR
+      LzBegin@1113500008 : Time;
+      LzEnd@1113500007 : Time;
+      LnBreak@1113500006 : Decimal;
+      LdToDate@1113500009 : Date;
+      LdDate@1000000000 : Date;
+      LdFrDate@1000000001 : Date;
+    BEGIN
+      RnHours := 0;
+      LdFrDate := PdFrDate;
+      LdToDate := PdToDate;
+      IF LdToDate >= TODAY THEN BEGIN
+        LdToDate := TODAY;
+      END;
+      IF NOT GbCollect THEN BEGIN
+        EXIT(0);
+      END;
+
+      IF LdFrDate < TODAY THEN BEGIN
+        GvTimeEntry.RESET;
+        GvTimeEntry.SETRANGE(GvTimeEntry."Employee No.",PcEmplNo);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Current Date",LdFrDate,LdToDate);
+        GvTimeEntry.SETFILTER(GvTimeEntry."Order No.",PcOrder);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Task No.",PcTask);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 1",PcDimension1);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 2",PcDimension2);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 3",PcDimension3);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 4",PcDimension4);
+        GvTimeEntry.SETFILTER(GvTimeEntry."Time Account No.",'%1',GcmTAPresent[3]);
+        GvTimeEntry.CALCSUMS(GvTimeEntry."Time Account Value");
+        RnHours := GvTimeEntry."Time Account Value";
+      END;
+      GbCurrentOrder := FALSE;
+
+      IF LdToDate = TODAY THEN BEGIN
+        GvTimeClock.RESET;
+        GvTimeClock.SETRANGE(GvTimeClock."Employee No.",PcEmplNo);
+        GvTimeClock.SETRANGE(GvTimeClock."Current Date",LdToDate);
+        GvTimeClock.SETRANGE(GvTimeClock."Order Begin Entry COL",PcOrder);
+        GvTimeClock.SETRANGE(GvTimeClock."Task Begin Entry COL",PcTask);
+        GvTimeClock.SETRANGE(GvTimeClock."Dimension 1 Begin Entry COL",PcDimension1);
+        GvTimeClock.SETRANGE(GvTimeClock."Dimension 2 Begin Entry COL",PcDimension2);
+        GvTimeClock.SETRANGE(GvTimeClock."Dimension 3 Begin Entry COL",PcDimension3);
+        GvTimeClock.SETRANGE(GvTimeClock."Dimension 4 Begin Entry COL",PcDimension4);
+        IF GvTimeClock.FIND('-') THEN BEGIN
+          REPEAT
+            LzBegin := GvTimeClock."Order Begin Clock. Orig. COL";
+            LzEnd := GvTimeClock."Order End Clock. Orig. COL";
+
+            IF LzEnd = 0T THEN BEGIN
+              GvTimeClock1.RESET;
+              GvTimeClock1.SETRANGE(GvTimeClock1."Employee No.",PcEmplNo);
+              GvTimeClock1.SETRANGE(GvTimeClock1."Current Date",LdToDate);
+              GvTimeClock1.SETFILTER(GvTimeClock1."Leaving Clocking Original",'<>%1&>=%2',0T,LzBegin);
+              IF GvTimeClock1.FIND('-') THEN BEGIN
+                LzEnd := GvTimeClock1."Leaving Clocking Original";
+              END;
+            END;
+
+            GbCurrentOrder := FALSE;
+            IF LzEnd = 0T THEN BEGIN
+              LzEnd := TIME;
+              GbCurrentOrder := TRUE;
+            END;
+
+            LnBreak := 0;
+            GrTimePlan.RESET;
+            GrTimePlan.SETRANGE(GrTimePlan."Employee No.",GvTimeClock."Employee No.");
+            GrTimePlan.SETRANGE(GrTimePlan."Current Date",GvTimeClock."Current Date");
+            IF GrTimePlan.FIND('-') THEN BEGIN
+              IF GrTimePlan."Day Object No. - Time Object" <> '' THEN BEGIN
+                IF GrDayObj.GET(GrTimePlan."Day Object No. - Time Object") THEN BEGIN
+                  IF GrDayObj."Break Object No. 1" <> '' THEN BEGIN
+                    IF GrBreakObj.GET(GrDayObj."Break Object No. 1") THEN BEGIN
+                      IF (GrBreakObj."Break Begin Clocking" <> 0T) AND (GrBreakObj."Break End Clocking" <> 0T) THEN BEGIN
+                        LnBreak := LnBreak + GuStdServices.TvTimeIncluded(
+                          GrBreakObj."Break Begin Clocking",GrBreakObj."Break Begin Reference",
+                          GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference",
+                          LzBegin,'',LzEnd,'');
+                      END;
+                    END;
+                  END;
+                  IF GrDayObj."Break Object No. 2" <> '' THEN BEGIN
+                    IF GrBreakObj.GET(GrDayObj."Break Object No. 2") THEN BEGIN
+                      IF (GrBreakObj."Break Begin Clocking" <> 0T) AND (GrBreakObj."Break End Clocking" <> 0T) THEN BEGIN
+                        LnBreak := LnBreak + GuStdServices.TvTimeIncluded(
+                          GrBreakObj."Break Begin Clocking",GrBreakObj."Break Begin Reference",
+                          GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference",
+                          LzBegin,'',LzEnd,'');
+                      END;
+                    END;
+                  END;
+                  IF GrDayObj."Break Object No. 3" <> '' THEN BEGIN
+                    IF GrBreakObj.GET(GrDayObj."Break Object No. 3") THEN BEGIN
+                      IF (GrBreakObj."Break Begin Clocking" <> 0T) AND (GrBreakObj."Break End Clocking" <> 0T) THEN BEGIN
+                        LnBreak := LnBreak + GuStdServices.TvTimeIncluded(
+                          GrBreakObj."Break Begin Clocking",GrBreakObj."Break Begin Reference",
+                          GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference",
+                          LzBegin,'',LzEnd,'');
+                      END;
+                    END;
+                  END;
+                  IF GrDayObj."Break Object No. 4" <> '' THEN BEGIN
+                    IF GrBreakObj.GET(GrDayObj."Break Object No. 4") THEN BEGIN
+                      IF (GrBreakObj."Break Begin Clocking" <> 0T) AND (GrBreakObj."Break End Clocking" <> 0T) THEN BEGIN
+                        LnBreak := LnBreak + GuStdServices.TvTimeIncluded(
+                          GrBreakObj."Break Begin Clocking",GrBreakObj."Break Begin Reference",
+                          GrBreakObj."Break End Clocking",GrBreakObj."Break End Reference",
+                          LzBegin,'',LzEnd,'');
+                      END;
+                    END;
+                  END;
+                END;
+              END;
+            END;
+
+            LnBreak := LnBreak / 60;
+            RnHours := RnHours + (GuStdServices.TvTimeDiff(LzBegin,'',LzEnd,'') / 60) - LnBreak;
+          UNTIL GvTimeClock.NEXT = 0;
+        END;
+
+      END;
+      EXIT(RnHours);
+    END;
+
+    PROCEDURE FDCTarget@1113500010(PcOrder@1113500005 : Code[20];PcTask@1113500004 : Code[20];PcDimension1@1113500003 : Code[20];PcDimension2@1113500002 : Code[20];PcDimension3@1113500001 : Code[20];PcDimension4@1113500000 : Code[20]) RnTarget : Decimal;
+    VAR
+      LiLineNumber@1000000000 : Integer;
+    BEGIN
+      RnTarget := 0;
+
+      GrOrder1.RESET;
+      GrOrder1.SETFILTER(GrOrder1.Status,'%1|%2',GrOrder1.Status::Released,GrOrder1.Status::Finished);
+      GrOrder1.SETRANGE(GrOrder1."No.",PcOrder);
+      IF GrOrder1.FIND('-') THEN BEGIN
+        IF GrSetup2."CC/ST FDC Item/Line-No" > 0 THEN BEGIN
+          GrPOLine.RESET;
+          GrPOLine.SETRANGE(GrPOLine."Prod. Order No.",GrOrder1."No.");
+          CASE GrSetup2."CC/ST FDC Item/Line-No" OF
+            GrSetup2."CC/ST FDC Item/Line-No"::Item:
+              BEGIN
+                GrPOLine.SETRANGE(GrPOLine."Item No.",PcTask);
+              END;
+            GrSetup2."CC/ST FDC Item/Line-No"::"Line-No.":
+              BEGIN
+                EVALUATE(LiLineNumber,PcTask);
+                GrPOLine.SETRANGE(GrPOLine."Line No.",LiLineNumber);
+              END;
+          END;
+          IF GrPOLine.FIND('-') THEN BEGIN
+            GrPORoutLine1.RESET;
+            GrPORoutLine1.SETFILTER(GrPORoutLine1.Status,'%1|%2',GrPORoutLine1.Status::Released,GrPORoutLine1.Status::Finished);
+            GrPORoutLine1.SETRANGE(GrPORoutLine1."Prod. Order No.",GrOrder1."No.");
+            GrPORoutLine1.SETRANGE(GrPORoutLine1."Routing Reference No.",GrPOLine."Routing Reference No.");
+            GrPORoutLine1.SETRANGE(GrPORoutLine1."Routing No.",GrPOLine."Routing No.");
+            GrPORoutLine1.SETRANGE(GrPORoutLine1."Operation No.",PcDimension1);
+            IF GrPORoutLine1.FIND('-') THEN BEGIN
+              RnTarget := GrPORoutLine1."Expected Capacity Need";
+            END;
+          END;
+        END ELSE BEGIN
+          GrPORoutLine1.RESET;
+          GrPORoutLine1.SETFILTER(GrPORoutLine1.Status,'%1|%2',GrPORoutLine1.Status::Released,GrPORoutLine1.Status::Finished);
+          GrPORoutLine1.SETRANGE(GrPORoutLine1."Prod. Order No.",GrOrder1."No.");
+          GrPORoutLine1.SETRANGE(GrPORoutLine1."Operation No.",PcTask);
+          IF GrPORoutLine1.FIND('-') THEN BEGIN
+            RnTarget := GrPORoutLine1."Expected Capacity Need";
+          END;
+        END;
+      END;
+
+      EXIT(RnTarget);
+    END;
+
+    PROCEDURE FDCQty@1140000(PcEmplNo@1140010 : Code[20];PdFrDate@1140002 : Date;PdToDate@1140001 : Date;PcOrder@1140009 : Code[20];PcTask@1140008 : Code[20];PcDimension1@1140007 : Code[20];PcDimension2@1140006 : Code[20];PcDimension3@1140005 : Code[20];PcDimension4@1140000 : Code[20]) RnQty : Decimal;
+    VAR
+      LdFrDate@1000000001 : Date;
+      LdToDate@1000000002 : Date;
+    BEGIN
+      RnQty := 0;
+
+      IF GrSetup."CC/TA No. FDC Qty." <> '' THEN BEGIN
+        GvTimeEntry.RESET;
+        GvTimeEntry.SETRANGE(GvTimeEntry."Employee No.",PcEmplNo);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Current Date",PdFrDate,PdToDate);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Order No.",PcOrder);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Task No.",PcTask);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 1",PcDimension1);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 2",PcDimension2);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 3",PcDimension3);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 4",PcDimension4);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Time Account No.",GrSetup."CC/TA No. FDC Qty.");
+        GvTimeEntry.CALCSUMS(GvTimeEntry."Time Account Value");
+        RnQty := GvTimeEntry."Time Account Value";
+      END;
+      EXIT(RnQty);
+    END;
+
+    PROCEDURE FDCScrap@1140002(PcEmplNo@1140010 : Code[20];PdFrDate@1140002 : Date;PdToDate@1140001 : Date;PcOrder@1140009 : Code[20];PcTask@1140008 : Code[20];PcDimension1@1140007 : Code[20];PcDimension2@1140006 : Code[20];PcDimension3@1140005 : Code[20];PcDimension4@1140000 : Code[20]) RnScrap : Decimal;
+    VAR
+      LdFrDate@1000000002 : Date;
+      LdToDate@1000000001 : Date;
+    BEGIN
+      RnScrap := 0;
+
+      IF GrSetup."CC/TA No. FDC Scrap" <> '' THEN BEGIN
+        GvTimeEntry.RESET;
+        GvTimeEntry.SETRANGE(GvTimeEntry."Employee No.",PcEmplNo);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Current Date",PdFrDate,PdToDate);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Order No.",PcOrder);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Task No.",PcTask);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 1",PcDimension1);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 2",PcDimension2);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 3",PcDimension3);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 4",PcDimension4);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Time Account No.",GrSetup."CC/TA No. FDC Scrap");
+        GvTimeEntry.CALCSUMS(GvTimeEntry."Time Account Value");
+        RnScrap := GvTimeEntry."Time Account Value";
+      END;
+      EXIT(RnScrap);
+    END;
+
+    PROCEDURE FDCEnd@1140001(PcEmplNo@1140010 : Code[20];PdFrDate@1140002 : Date;PdToDate@1140001 : Date;PcOrder@1140009 : Code[20];PcTask@1140008 : Code[20];PcDimension1@1140007 : Code[20];PcDimension2@1140006 : Code[20];PcDimension3@1140005 : Code[20];PcDimension4@1140000 : Code[20]) RnEnd : Decimal;
+    VAR
+      LdFrDate@1000000001 : Date;
+      LdToDate@1000000000 : Date;
+    BEGIN
+      RnEnd := 0;
+
+      IF GrSetup."CC/TA No. FDC Finished" <> '' THEN BEGIN
+        GvTimeEntry.RESET;
+        GvTimeEntry.SETRANGE(GvTimeEntry."Employee No.",PcEmplNo);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Current Date",PdFrDate,PdToDate);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Order No.",PcOrder);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Task No.",PcTask);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 1",PcDimension1);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 2",PcDimension2);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 3",PcDimension3);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Dimension 4",PcDimension4);
+        GvTimeEntry.SETRANGE(GvTimeEntry."Time Account No.",GrSetup."CC/TA No. FDC Finished");
+        GvTimeEntry.CALCSUMS(GvTimeEntry."Time Account Value");
+        RnEnd := GvTimeEntry."Time Account Value";
+      END;
+      EXIT(RnEnd);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,92 @@
+OBJECT Page 5408918 Archiving Job
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.07.17;
+    Time=12:00:00;
+    Version List=ECM2.1.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5408916;
+    PageType=List;
+    TimerUpdate=1;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1000000001;2;Field  ;
+                SourceExpr="Entry No.";
+                ImplicitType=Integer }
+
+    { 1000000003;2;Field  ;
+                SourceExpr="Fieldmapping No.";
+                ImplicitType=Integer }
+
+    { 1000000005;2;Field  ;
+                SourceExpr="Table ID";
+                LookupPageID=Object;
+                ImplicitType=Integer }
+
+    { 1000000007;2;Field  ;
+                SourceExpr="Record Position";
+                ImplicitType=Text250 }
+
+    { 1000000009;2;Field  ;
+                SourceExpr="Action Type";
+                ImplicitType=Option }
+
+    { 1000000011;2;Field  ;
+                SourceExpr="Action Object";
+                ImplicitType=Option }
+
+    { 1000000017;2;Field  ;
+                SourceExpr=State;
+                ImplicitType=Option }
+
+    { 1000000019;2;Field  ;
+                SourceExpr="User ID";
+                ImplicitType=Code50 }
+
+    { 1000000024;2;Field  ;
+                SourceExpr="Archive History Entry No.";
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge ()
+      ------------------------------------------------------------------------------
+      Page for ECMBridge Addin
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/sr    Stefan Reck
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2012-12-17  HAG/sr              Create page ...
+    }
+    END.
+  }
+}
+

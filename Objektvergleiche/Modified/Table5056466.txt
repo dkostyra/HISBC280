@@ -1,0 +1,118 @@
+OBJECT Table 5056466 Employee Group/8
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.06.20;
+    Time=23:45:45;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnDelete=BEGIN
+               GrWorkflowLine8.RESET;
+               GrWorkflowLine8.SETRANGE(GrWorkflowLine8."Employee Group No",Rec."Employee Group No.");
+               IF GrWorkflowLine8.FIND('-') THEN BEGIN
+                 ERROR(TgError001,GrWorkflowLine8.TABLECAPTION,GrWorkflowLine8."Workflow No.",GrWorkflowLine8."Line No.");
+               END;
+
+               GrApprLevel8.RESET;
+               GrApprLevel8.SETRANGE(GrApprLevel8."Employee Group No",Rec."Employee Group No.");
+               IF GrApprLevel8.FIND('-') THEN BEGIN
+                 ERROR(TgError001,GrApprLevel8.TABLECAPTION,GrApprLevel8."Approval Level No.",GrApprLevel8."Employee Group No");
+               END;
+
+               GrEmplGroupLine8.RESET;
+               GrEmplGroupLine8.SETRANGE(GrEmplGroupLine8."Employee Group No.",Rec."Employee Group No.");
+               IF GrEmplGroupLine8.FIND('-') THEN BEGIN
+                 GrEmplGroupLine8.DELETEALL;
+               END;
+             END;
+
+    OnRename=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Personal Gruppe;
+               ENU=Employee Group];
+    Description=GrEmplGroup8;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Employee Group No.  ;Code20        ;CaptionML=[DEU=Personal Gruppe Nr.;
+                                                              ENU=Employee Group No.];
+                                                   NotBlank=Yes }
+    { 100 ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 110 ;   ;Description 2       ;Text30        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description2] }
+    { 300 ;   ;Level Passed No. Optional;Integer  ;CaptionML=[DEU=Ebene bestÑtigt durch Anzahl Kann-Genehmiger;
+                                                              ENU=Level Passed No. Optional];
+                                                   BlankZero=Yes }
+    { 310 ;   ;Level Passed No. Mandantory;Integer;CaptionML=[DEU=Ebene bestÑtigt durch Anzahl Muss-Genehmiger;
+                                                              ENU=Level Passed No. Mandantory];
+                                                   BlankZero=Yes }
+    { 500 ;   ;Timeout Management active;Boolean  ;CaptionML=[DEU=Timeout Management activ;
+                                                              ENU=Timeout Management active] }
+    { 510 ;   ;Timeout Number Working Days;Integer;CaptionML=[DEU=Timeout Anzahl Arbeitstage;
+                                                              ENU=Timeout Number Working Days] }
+    { 520 ;   ;Timeout Number Calender Days;Integer;
+                                                   CaptionML=[DEU=Timeout Anzahl Kalendertage;
+                                                              ENU=Timeout Number Calender Days] }
+    { 530 ;   ;Timeout Time Ending Time;Time      ;CaptionML=[DEU=Timeout Time Endzeit;
+                                                              ENU=Timeout Time Ending Time] }
+    { 540 ;   ;Timeout Result      ;Option        ;CaptionML=[DEU=Timeout Ergebnis;
+                                                              ENU=Timeout Result];
+                                                   OptionCaptionML=[DEU=" ,Genehmigung,Ablehnung,Neutral";
+                                                                    ENU=" ,Approval,Rejection,Neutral"];
+                                                   OptionString=[ ,Approval,Rejection,Neutral] }
+    { 900 ;   ;Escalation Method   ;Option        ;CaptionML=[DEU=Escalationsmethode;
+                                                              ENU=Escalation Method];
+                                                   OptionCaptionML=[DEU=" ,Alle Genehmiger gleichzeitig,Alle Genehmiger pro Workflow gleichzeitig,Alle Genehmiger pro Ebene gleichzeitig,Alle Genehmiger pro Ebene in Reihenfolge der Personal Gruppe";
+                                                                    ENU=" ,All approvers at once,All approvers per workflow at once,All approvers per level at once,All approvers per level in queue of employee group"];
+                                                   OptionString=[ ,All approvers at once,All approvers per workflow at once,All approvers per level at once,All approvers per level in queue of employee group] }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte énderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Employee Group No.                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      TgError001@1000000004 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit den ZugriffsschlÅsseln %2 und %3 zugeordnet und daher nicht lîschbar ";ENU=This record is still allocated to table %1 with the keys %2 and %3 and thus cannot be deleted.';
+      GrEmplGroupLine8@1000000003 : Record 5056467;
+      GrWorkflowLine8@1000000000 : Record 5056465;
+      GrApprLevel8@1000000001 : Record 5056461;
+
+    BEGIN
+    END.
+  }
+}
+

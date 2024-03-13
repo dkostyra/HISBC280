@@ -1,0 +1,49 @@
+OBJECT Page 5056766 MailEntrySub/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.13;
+    Time=15:46:11;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Mail Posten Sub;
+               ENU=Mail Entry Sub];
+    SourceTable=Table5056420;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnOpenPage=BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056752');
+
+                 GrSetupTM.GET('1');
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1113500002;2;Field  ;
+                Name=Body;
+                CaptionML=[DEU=Textk”rper;
+                           ENU=Body];
+                SourceExpr=Body;
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+    VAR
+      GuApplServices@1113500007 : Codeunit 5056255;
+      GrSetupTM@1113500003 : Record 5056275;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,235 @@
+OBJECT Table 5050282 CRK Cue
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.09.21;
+    Time=12:00:00;
+    Version List=CRK13.13.03.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=RK-Reisekostenstapel;
+               ENU=TE-Cue];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=PrimÑrschlÅssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;TE-Collection       ;Integer       ;TableRelation="CRK Account";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Erfassung;
+                                                              ENU=Entry];
+                                                   Editable=No }
+    { 3   ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter];
+                                                   Editable=No }
+    { 4   ;   ;Responsibility Center Filter;Code10;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=ZustÑndigkeitseinheitenfilter;
+                                                              ENU=Responsibility Center Filter];
+                                                   Editable=No }
+    { 5   ;   ;CurrentUserID Filter;Code50        ;FieldClass=FlowFilter }
+    { 6   ;   ;TE-Permission       ;Integer       ;CaptionML=[DEU=Genehmigung;
+                                                              ENU=Approval];
+                                                   Editable=No }
+    { 7   ;   ;TE-Professional Examination;Integer;CaptionML=[DEU=Fachliche PrÅfung;
+                                                              ENU=Professional Examination];
+                                                   Editable=No }
+    { 8   ;   ;TE-Factual Examination;Integer     ;CaptionML=[DEU=Sachliche PrÅfung;
+                                                              ENU=Factual Examination] }
+    { 9   ;   ;TE-Posted Account   ;Integer       ;CaptionML=[DEU=Gebuchte Abrechnungen;
+                                                              ENU=Posted Account] }
+    { 10  ;   ;TE-Permission Company;Integer      ;CaptionML=[DEU=Genehmigung Mandant;
+                                                              ENU=Approval Company] }
+    { 11  ;   ;TE-Professional Examination CO;Integer;
+                                                   CaptionML=[DEU=Fachliche PrÅfung Mandant;
+                                                              ENU=Professional Examination Company] }
+    { 12  ;   ;TE-Factual Examination CO;Integer  ;CaptionML=[DEU=Sachliche PrÅfung Mandant;
+                                                              ENU=Factual Examination Company] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Company@1113400000 : Record 2000000006;
+      ApprovalHooks@1113400001 : Codeunit 5050279;
+      ValidationHooks@1113400002 : Codeunit 5050284;
+
+    PROCEDURE SetRespCenterFilter@1();
+    VAR
+      UserSetupMgt@1000 : Codeunit 5700;
+      RespCenterCode@1001 : Code[10];
+    BEGIN
+      RespCenterCode := UserSetupMgt.GetServiceFilter;
+      IF RespCenterCode <> '' THEN BEGIN
+        FILTERGROUP(2);
+        SETRANGE("Responsibility Center Filter",RespCenterCode);
+        FILTERGROUP(0);
+      END;
+    END;
+
+    PROCEDURE SetCurrentFilter@1113400000();
+    BEGIN
+      SETRANGE("CurrentUserID Filter",USERID);
+    END;
+
+    PROCEDURE CountTEAccount@1113400002() NoAccount : Integer;
+    VAR
+      TEAccount@1113400004 : Record 5050254;
+      TEEmployee@1113400000 : Record 5050250;
+      TESetup@1113400002 : Record 5050253;
+      PermissionGroup@1113400003 : Record 5050267;
+      Employee@1113400001 : Code[20];
+    BEGIN
+      CASE TEEmployee.AuthorizationAccAndEntry(Employee,TEAccount."Account Group Filter") OF
+           2: TEAccount.SETRANGE("Employee-No.",Employee);
+           3: TEAccount.SETRANGE("Employee Authorization",TRUE);
+           4: TEAccount.SETRANGE("Account Group Authorization",TRUE);
+      END;
+
+      TESetup.GET;
+      IF TESetup.Authorization <> TESetup.Authorization::"without limit" THEN BEGIN
+        TEEmployee.GET(Employee);
+        IF TEEmployee."Subunit Filter" <> '' THEN
+          TEAccount.SETRANGE("Sub Unit",TEEmployee."Subunit Filter");
+      END;
+      IF (TEEmployee."Account Group" = '') AND (TEEmployee."Permission Group" <> '') THEN BEGIN
+        PermissionGroup.GET(TEEmployee."Permission Group");
+        IF PermissionGroup."Viewing Right" THEN
+          TEAccount.SETFILTER("Authorization Group Filter",TEEmployee."Permission Group")
+        ELSE
+          TEAccount.SETFILTER("Account Group Filter",TEAccount."Account Group Filter");
+      END ELSE
+        TEAccount.SETFILTER("Account Group Filter",TEAccount."Account Group Filter");
+      NoAccount := TEAccount.COUNT;
+    END;
+
+    PROCEDURE CountTEApproval@1113400001() NoPartTravel : Integer;
+    VAR
+      lTEPartAccountTemp@1113400000 : TEMPORARY Record 5050255;
+    BEGIN
+      NoPartTravel := ApprovalHooks.FillApprovalTempTable(2,0,COMPANYNAME,lTEPartAccountTemp);
+    END;
+
+    PROCEDURE CountTEAccountFinishEntry@1113400003() NoAccount : Integer;
+    VAR
+      TEAccount@1113400004 : Record 5050254;
+      TEEmployee@1113400000 : Record 5050250;
+      TESetup@1113400002 : Record 5050253;
+      PermissionGroup@1113400003 : Record 5050267;
+      Employee@1113400001 : Code[20];
+    BEGIN
+      CASE TEEmployee.AuthorizationAccAndEntry(Employee,TEAccount."Account Group Filter") OF
+           2: TEAccount.SETRANGE("Employee-No.",Employee);
+           3: TEAccount.SETRANGE("Employee Authorization",TRUE);
+           4: TEAccount.SETRANGE("Account Group Authorization",TRUE);
+      END;
+      TESetup.GET;
+      IF TESetup.Authorization <> TESetup.Authorization::"without limit" THEN BEGIN
+        TEEmployee.GET(Employee);
+        IF TEEmployee."Subunit Filter" <> '' THEN BEGIN
+          TEAccount.SETRANGE("Sub Unit",TEEmployee."Subunit Filter");
+        END;
+      END;
+      IF (TEEmployee."Account Group" = '') AND (TEEmployee."Permission Group" <> '') THEN BEGIN
+        PermissionGroup.GET(TEEmployee."Permission Group");
+        IF PermissionGroup."Viewing Right" THEN BEGIN
+          TEAccount.SETFILTER("Authorization Group Filter",TEEmployee."Permission Group");
+        END ELSE BEGIN
+          TEAccount.SETFILTER("Account Group Filter",TEAccount."Account Group Filter");
+        END;
+      END ELSE BEGIN
+        TEAccount.SETFILTER("Account Group Filter",TEAccount."Account Group Filter");
+      END;
+      TEAccount.SETFILTER(TEAccount."Account State",'%1|%2',TEAccount."Account State"::"Finish Entry",TEAccount."Account State"::"Factual Proofed");
+      NoAccount := TEAccount.COUNT;
+    END;
+
+    PROCEDURE CountTEAccountPosted@1113400005() NoAccount : Integer;
+    VAR
+      TEAccount@1113400004 : Record 5050264;
+      TEEmployee@1113400000 : Record 5050250;
+      TESetup@1113400002 : Record 5050253;
+      PermissionGroup@1113400003 : Record 5050267;
+      Employee@1113400001 : Code[20];
+    BEGIN
+      CASE TEEmployee.AuthorizationAccAndEntry(Employee,TEAccount."Account Group Filter") OF
+           2: TEAccount.SETRANGE("Employee-No.",Employee);
+           3: TEAccount.SETRANGE("Employee Authorization",TRUE);
+           4: TEAccount.SETRANGE("Account Group Authorization",TRUE);
+      END;
+      TESetup.GET;
+      IF (TEEmployee."Account Group" = '') AND (TEEmployee."Permission Group" <> '') THEN BEGIN
+        PermissionGroup.GET(TEEmployee."Permission Group");
+        IF PermissionGroup."Viewing Right" THEN BEGIN
+          TEAccount.SETFILTER("Authorization Group Filter",TEEmployee."Permission Group");
+        END ELSE BEGIN
+          TEAccount.SETFILTER("Account Group Filter",TEAccount."Account Group Filter");
+        END;
+      END ELSE BEGIN
+        TEAccount.SETFILTER("Account Group Filter",TEAccount."Account Group Filter");
+      END;
+      NoAccount := TEAccount.COUNT;
+    END;
+
+    PROCEDURE CountTEApprovalAccount@1113400004() NoApproval : Integer;
+    VAR
+      lTEAccountTemp@1113400000 : TEMPORARY Record 5050254;
+    BEGIN
+      NoApproval := ValidationHooks.FillExaminationTempTable(2,1,COMPANYNAME,lTEAccountTemp);
+    END;
+
+    PROCEDURE CountTEApprovalCompany@1113400006() NoPartTravel : Integer;
+    VAR
+      lTEPartAccountTemp@1113400000 : TEMPORARY Record 5050255;
+    BEGIN
+      NoPartTravel := 0;
+      IF Company.FINDSET() THEN
+        REPEAT
+          NoPartTravel += ApprovalHooks.FillApprovalTempTable(2,0,Company.Name,lTEPartAccountTemp);
+        UNTIL Company.NEXT() = 0;
+    END;
+
+    PROCEDURE CountTEApprovalAccountCompany@1113400007() NoApproval : Integer;
+    VAR
+      lTEAccountTemp@1113400000 : TEMPORARY Record 5050254;
+    BEGIN
+      NoApproval := 0;
+      IF Company.FINDSET() THEN
+        REPEAT
+          NoApproval += ValidationHooks.FillExaminationTempTable(2,1,Company.Name,lTEAccountTemp);
+        UNTIL Company.NEXT() = 0;
+    END;
+
+    PROCEDURE CountTEAccountFinishEntryCompany@1113400008() NoAccount : Integer;
+    VAR
+      TEAccount@1113400004 : Record 5050254;
+      TEEmployee@1113400000 : Record 5050250;
+      TESetup@1113400002 : Record 5050253;
+      PermissionGroup@1113400003 : Record 5050267;
+      Employee@1113400001 : Code[20];
+    BEGIN
+      NoAccount := 0;
+      IF Company.FINDSET() THEN
+        REPEAT
+          TEAccount.CHANGECOMPANY(Company.Name);
+          TEAccount.SETFILTER(TEAccount."Account State",'%1',TEAccount."Account State"::"Finish Entry");
+          NoAccount += TEAccount.COUNT();
+        UNTIL Company.NEXT() = 0;
+    END;
+
+    BEGIN
+    {
+      //C/CFO/111114 -- FELD 50000 HinzugefÅgt fÅr Rollencenter CRK
+    }
+    END.
+  }
+}
+

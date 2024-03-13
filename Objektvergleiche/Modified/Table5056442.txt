@@ -1,0 +1,137 @@
+OBJECT Table 5056442 Device/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.10.21;
+    Time=10:43:37;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=GerÑt;
+               ENU=Device];
+    Description=GrDevice;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Device No.          ;Text80        ;CaptionML=[DEU=GerÑtenr. (UUID);
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 2   ;   ;Description         ;Text80        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Description 2       ;Text10        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+    { 10  ;   ;Model               ;Text30        ;CaptionML=DEU=Modell;
+                                                   Editable=No }
+    { 11  ;   ;Platform            ;Text30        ;CaptionML=[DEU=Plattform;
+                                                              ENU=Platform];
+                                                   Editable=No }
+    { 12  ;   ;OS Version          ;Text30        ;CaptionML=[DEU=OS Version;
+                                                              ENU=OS Version];
+                                                   Editable=No }
+    { 13  ;   ;App Version         ;Text30        ;CaptionML=[DEU=App Version;
+                                                              ENU=App Version];
+                                                   Editable=No }
+    { 30  ;   ;Device Mode         ;Option        ;CaptionML=[DEU=GerÑtemodus;
+                                                              ENU=Device Mode];
+                                                   OptionCaptionML=[DEU=Einzelbenutzer,Mehrbenutzer;
+                                                                    ENU=Single User,Multiple Users];
+                                                   OptionString=Single User,Multiple Users }
+    { 40  ;   ;Employee No.        ;Code20        ;TableRelation=Employee/T.No.;
+                                                   OnValidate=BEGIN
+                                                                CALCFIELDS(Name);
+                                                              END;
+
+                                                   CaptionML=[DEU=Personalnr.;
+                                                              ENU=Employee No.] }
+    { 41  ;   ;Name                ;Text80        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Employee No.)));
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   Editable=No }
+    { 70  ;   ;Creation Date       ;Date          ;CaptionML=[DEU=Datum Erstellung;
+                                                              ENU=Creation Date];
+                                                   Editable=No }
+    { 71  ;   ;Creation Time       ;Time          ;CaptionML=[DEU=Uhrzeit Erstellung;
+                                                              ENU=Creation Time];
+                                                   Editable=No }
+    { 72  ;   ;Last Connection Date;Date          ;CaptionML=[DEU=Datum zuletzt verbunden;
+                                                              ENU=Last Connection Date];
+                                                   Editable=No }
+    { 73  ;   ;Last Connection Time;Time          ;CaptionML=[DEU=Uhrzeit zuletzt verbunden;
+                                                              ENU=Last Connection Time];
+                                                   Editable=No }
+    { 80  ;   ;Valid from          ;Date          ;CaptionML=[DEU=GÅltig von;
+                                                              ENU=Valid from] }
+    { 81  ;   ;Valid Until         ;Date          ;CaptionML=[DEU=GÅltig bis;
+                                                              ENU=Valid until] }
+    { 90  ;   ;Device State        ;Option        ;OnValidate=BEGIN
+                                                                IF "Device Mode" = "Device Mode"::"Single User" THEN BEGIN
+                                                                  IF "Employee No." = '' THEN BEGIN
+                                                                    ERROR(TgError001);
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=GerÑtestatus;
+                                                              ENU=Device State];
+                                                   OptionCaptionML=[DEU=Neu,Aktiv,Gesperrt;
+                                                                    ENU=New,Active,Blocked];
+                                                   OptionString=New,Active,Blocked }
+    { 190 ;   ;CC/Mobile-Term. Control;Boolean    ;CaptionML=[DEU=KB/Mobile-Term. Steuerung;
+                                                              ENU=CC/Mobile-Term. Control] }
+    { 200 ;   ;CC/Mobile Soft-Term. Inactive;Boolean;
+                                                   CaptionML=[DEU=KB/Mobile Soft-Term. deaktiv;
+                                                              ENU=CC/Mobile Soft-Term. Inactive] }
+    { 201 ;   ;CC/Mobile AT-Workflow Inactive;Boolean;
+                                                   CaptionML=[DEU=KB/Mobile FZ-Workflow deaktiv;
+                                                              ENU=CC/Mobile AT-Workflow Inactive] }
+    { 202 ;   ;CC/Mobile TC-Workflow Inactive;Boolean;
+                                                   CaptionML=[DEU=KB/Mobile ZK-Workflow deaktiv;
+                                                              ENU=CC/Mobile TC-Workflow Inactive] }
+    { 210 ;   ;CC/Mobile Coming Inactive;Boolean  ;CaptionML=[DEU=KB/Mobile Kommen deaktiv;
+                                                              ENU=CC/Mobile Coming Inactive] }
+    { 211 ;   ;CC/Mobile Leaving Inactive;Boolean ;CaptionML=[DEU=KB/Mobile Gehen deaktiv;
+                                                              ENU=CC/Mobile Leaving Inactive] }
+    { 212 ;   ;CC/Mobile Errand Inactive;Boolean  ;CaptionML=[DEU=KB/Mobile Die-gang deaktiv;
+                                                              ENU=CC/Mobile Errand Inactive] }
+    { 213 ;   ;CC/Mobile Break Inactive;Boolean   ;CaptionML=[DEU=KB/Mobile Pause deaktiv;
+                                                              ENU=CC/Mobile Break Inactive] }
+    { 214 ;   ;CC/Mobile Abs. Inactive;Boolean    ;CaptionML=[DEU=KB/Mobile Abw. deaktiv;
+                                                              ENU=CC/Mobile Abs. Inactive] }
+    { 215 ;   ;CC/Mobile Dept. Inactive;Boolean   ;CaptionML=[DEU=KB/Mobile Kost. deaktiv;
+                                                              ENU=CC/Mobile Dept. Inactive] }
+    { 216 ;   ;CC/Mobile Project Inactive;Boolean ;CaptionML=[DEU=KB/Mobile Projekt deaktiv;
+                                                              ENU=CC/Mobile Project Inactive] }
+    { 217 ;   ;CC/Mobile P. Info Inactive;Boolean ;CaptionML=[DEU=KB/Mobile P-Info deaktiv;
+                                                              ENU=CC/Mobile P. Info Inactive] }
+    { 218 ;   ;CC/Mobile Passw. Chg. ina.;Boolean ;CaptionML=[DEU=KB/Mobile Pass-én. deaktiv;
+                                                              ENU=CC/Mobile Passw. Chg. ina.] }
+    { 219 ;   ;CC/Mobile Mk.Vac.Appl. ina.;Boolean;CaptionML=[DEU=KB/Mobile Url-S. deaktiv;
+                                                              ENU=CC/Mobile Mk.Vac.Appl. ina.] }
+    { 220 ;   ;CC/Mobile A.Vac.Appl. ina.;Boolean ;CaptionML=[DEU=KB/Mobile Url-G. deaktiv;
+                                                              ENU=CC/Mobile A.Vac.Appl. ina.] }
+    { 221 ;   ;CC/Mobile Make Corr. ina.;Boolean  ;CaptionML=[DEU=KB/Mobile ZKorr. beantragen deaktiv;
+                                                              ENU=CC/Mobile Make Corr. ina.] }
+    { 222 ;   ;CC/Mobile Approve Corr. ina.;Boolean;
+                                                   CaptionML=[DEU=KB/Mobile ZKorr. genehmigen deaktiv;
+                                                              ENU=CC/Mobile Approve Corr. ina.] }
+  }
+  KEYS
+  {
+    {    ;Device No.                              ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      TgError001@1000000000 : TextConst 'DEU=Das GerÑt muss einem Mitarbeiter zugeordnet sein;ENU=The device must be assigned to an employee';
+      GrUserLine2@1000000001 : Record 5056445;
+
+    BEGIN
+    END.
+  }
+}
+

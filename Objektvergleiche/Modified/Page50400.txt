@@ -1,0 +1,73 @@
+OBJECT Page 50400 Job Shipment Pallet Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektlieferschein Palettenzeile;
+               ENU=Job Shipment Pallet Line];
+    MultipleNewLines=Yes;
+    LinksAllowed=No;
+    SourceTable=Table50400;
+    DelayedInsert=Yes;
+    PageType=CardPart;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr=Position;
+                ImplicitType=Text10 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr=Quantity;
+                ImplicitType=Integer }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Unit of Measure Code";
+                ImplicitType=Code10 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Unit of Measure";
+                ImplicitType=Text10 }
+
+    { 50006;2  ;Field     ;
+                SourceExpr=Measures;
+                ImplicitType=Text30 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr=Weight;
+                ImplicitType=Decimal }
+
+    { 50008;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text200 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     932          Created
+    }
+    END.
+  }
+}
+

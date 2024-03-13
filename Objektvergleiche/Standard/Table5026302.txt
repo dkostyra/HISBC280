@@ -1,0 +1,228 @@
+OBJECT Table 5026302 Resource-Job Planning Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.02.19;
+    Time=12:00:00;
+    Version List=PSA13.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               ERROR(C_PSA_NotAllowedInArchiveErr);
+             END;
+
+    OnModify=BEGIN
+               ERROR(C_PSA_NotAllowedInArchiveErr);
+             END;
+
+    OnDelete=BEGIN
+               ERROR(C_PSA_NotAllowedInArchiveErr);
+             END;
+
+    OnRename=BEGIN
+               ERROR(C_PSA_NotAllowedInArchiveErr);
+             END;
+
+    CaptionML=[DEU=Ressource & Projekt Archiv;
+               ENU=Resource & Job Archive];
+    LookupPageID=Page5026315;
+    DrillDownPageID=Page5026315;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.];
+                                                   Editable=No }
+    { 10  ;   ;Planned Time        ;Decimal       ;CaptionML=[DEU=Geplante Zeiten;
+                                                              ENU=Planned Time];
+                                                   DecimalPlaces=0:2;
+                                                   Editable=No }
+    { 11  ;   ;Week                ;Integer       ;CaptionML=[DEU=Woche;
+                                                              ENU=Week];
+                                                   Editable=No }
+    { 12  ;   ;Year                ;Integer       ;CaptionML=[DEU=Jahr;
+                                                              ENU=Year];
+                                                   Editable=No }
+    { 13  ;   ;Start Date          ;Date          ;CaptionML=[DEU=Start Datum;
+                                                              ENU=Start Date];
+                                                   Editable=No }
+    { 14  ;   ;End Date            ;Date          ;CaptionML=[DEU=End Datum;
+                                                              ENU=End Date];
+                                                   Editable=No }
+    { 15  ;   ;Planning Type       ;Code20        ;TableRelation="Type of Planned Time";
+                                                   CaptionML=[DEU=Planungsart;
+                                                              ENU=Planning Type];
+                                                   Editable=No }
+    { 16  ;   ;Fixed Date          ;Boolean       ;CaptionML=[DEU=Fixes Datum;
+                                                              ENU=Fixed Date];
+                                                   Editable=No }
+    { 17  ;   ;Order Type          ;Code10        ;CaptionML=[DEU=Art Sortierung;
+                                                              ENU=Order Type];
+                                                   Editable=No }
+    { 18  ;   ;Planning Type Description;Text250  ;CaptionML=[DEU=Planungsart Beschreibung;
+                                                              ENU=Planning Type Description];
+                                                   Editable=No }
+    { 20  ;   ;Planning Location Code;Code20      ;TableRelation="Planning Location";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Planungsstandort;
+                                                              ENU=Planning Location Code];
+                                                   Editable=No }
+    { 21  ;   ;Planning Location Desc;Text50      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Planning Location".Description WHERE (Code=FIELD(Planning Location Code)));
+                                                   AccessByPermission=TableData 5026307=R;
+                                                   CaptionML=[DEU=Planungsstandort Beschreibung;
+                                                              ENU=Planning Location Description];
+                                                   Editable=No }
+    { 23  ;   ;Planning Department Code;Code20    ;TableRelation="Planning Department";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Planungsabteilung Code;
+                                                              ENU=Planning Department Code];
+                                                   Editable=No }
+    { 24  ;   ;Planning Department Descr.;Text50  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Planning Department".Description WHERE (Code=FIELD(Planning Department Code)));
+                                                   AccessByPermission=TableData 5026308=R;
+                                                   CaptionML=[DEU=Planungsabteilung Beschreibung;
+                                                              ENU=Planning Department Description];
+                                                   Editable=No }
+    { 30  ;   ;To Do Code          ;Code20        ;CaptionML=[DEU=Aufgaben Nr.;
+                                                              ENU=To Do Code];
+                                                   Editable=No }
+    { 31  ;   ;ToDo Description    ;Text80        ;CaptionML=[DEU=Aufgaben Beschreibung;
+                                                              ENU=ToDo Description];
+                                                   Editable=No }
+    { 32  ;   ;Work Package Code   ;Code20        ;TableRelation="Work Package";
+                                                   CaptionML=[DEU=Arbeitspaket Nr.;
+                                                              ENU=Work Package Code];
+                                                   Editable=No }
+    { 33  ;   ;Work Package Description;Text80    ;CaptionML=[DEU=Arbeitspaket Beschreibung;
+                                                              ENU=Work Package Description];
+                                                   Editable=No }
+    { 40  ;   ;Requesting User     ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Anfrage von;
+                                                              ENU=Requesting User];
+                                                   Editable=No }
+    { 41  ;   ;Requesting Date     ;Date          ;CaptionML=[DEU=Anfrage am;
+                                                              ENU=Requesting Date];
+                                                   Editable=No }
+    { 42  ;   ;Requesting Type     ;Option        ;CaptionML=[DEU=Anfrage Art;
+                                                              ENU=Requesting Type];
+                                                   OptionCaptionML=[DEU=" ,Mail,Telefon,Pers”nlich,Messenger";
+                                                                    ENU=" ,Mail,Phone,Personal,Messenger"];
+                                                   OptionString=[ ,Mail,Phone,Personal,Messenger];
+                                                   Editable=No }
+    { 50  ;   ;Resource No.        ;Code20        ;TableRelation=Resource;
+                                                   CaptionML=[DEU=Ressource Nr.;
+                                                              ENU=Resource No.];
+                                                   Editable=No }
+    { 51  ;   ;Resource Name       ;Text50        ;CaptionML=[DEU=Ressource Name;
+                                                              ENU=Resource Name];
+                                                   Editable=No }
+    { 52  ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projekt Nr.;
+                                                              ENU=Job No.];
+                                                   Editable=No }
+    { 53  ;   ;Job Description     ;Text50        ;CaptionML=[DEU=Projekt Beschreibung;
+                                                              ENU=Job Description];
+                                                   Editable=No }
+    { 55  ;   ;Resource Group No.  ;Code20        ;TableRelation="Resource Group";
+                                                   CaptionML=[DEU=Res.-Gruppennr.;
+                                                              ENU=Resource Group No.];
+                                                   Editable=No }
+    { 56  ;   ;Job Responsible     ;Code20        ;TableRelation=Resource;
+                                                   CaptionML=[DEU=Projektleiter;
+                                                              ENU=Job Responsible];
+                                                   Editable=No }
+    { 57  ;   ;Job Responsible Name;Text50        ;CaptionML=[DEU=Projektleiter Name;
+                                                              ENU=Job Responsible Name];
+                                                   Editable=No }
+    { 80  ;   ;Comment             ;Text250       ;CaptionML=[DEU=Kommentar;
+                                                              ENU=Comment];
+                                                   Editable=No }
+    { 81  ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 82  ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Globaler Dimensionscode 1;
+                                                              ENU=Global Dimension 1 Code];
+                                                   NotBlank=Yes;
+                                                   Editable=No;
+                                                   CaptionClass='1,1,1' }
+    { 101 ;   ;Resource Planning Request No.;Integer;
+                                                   TableRelation="Res. Planning Request";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Ressourcenplanungsanfragenummer;
+                                                              ENU=Resource Planning Request No.];
+                                                   Editable=No }
+    { 102 ;   ;Res. Pl. Req. Det. Line No.;Integer;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Ressourcenplanungsanforderungzeilennr.;
+                                                              ENU=Resource Planning Request Detail Line No.];
+                                                   Editable=No }
+    { 200 ;   ;Created On          ;DateTime      ;CaptionML=[DEU=Erstellt am;
+                                                              ENU=Created On];
+                                                   Editable=No }
+    { 201 ;   ;Modified On         ;DateTime      ;CaptionML=[DEU=Ge„ndert am;
+                                                              ENU=Modified On];
+                                                   Editable=No }
+    { 202 ;   ;Modified By         ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Ge„ndert von;
+                                                              ENU=Modified By];
+                                                   Editable=No }
+    { 203 ;   ;Created By          ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Erstellt von;
+                                                              ENU=Created By];
+                                                   Editable=No }
+    { 204 ;   ;PSA Job Budget Line Link;Text70    ;CaptionML=[DEU=Verbindung zur PSA Projektbudgetzeile;
+                                                              ENU=PSA Job Budget Line Link];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Resource No.,Job No.                     }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      C_PSA_NotAllowedInArchiveErr@5025850 : TextConst 'DEU=Archivdaten drfen nicht manuell ge„ndert/gel”scht/eingefgt werden.;ENU=Data in Archive must not be manually changed or deleted or inserted.';
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Resource
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      DM   David Maravic (Ever Near)
+      fsc  Florian Schnitzer
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2017-06-07  fsc  1550         Object created
+      001 2017-09-13  mr                LookupPage deleted
+      002 2017-10-09  DM   1715         Changed Field name incl. captions for "Created..." fields
+                                        - "Last Modified" -> "Modified On"
+                                        - "Last Modified by" -> "Modified By"
+      003 2018-03-11  mz   1550         change field Work Package Code from 10 to 20
+      004 2018-09-03  stw  2063         Extend with Resource Request, Code Cleanup
+    }
+    END.
+  }
+}
+

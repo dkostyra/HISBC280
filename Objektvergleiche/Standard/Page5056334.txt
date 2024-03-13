@@ -1,0 +1,275 @@
+OBJECT Page 5056334 Time Object Sub/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.17;
+    Time=13:47:32;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeitobjekt Sub;
+               ENU=Time Object Sub];
+    SourceTable=Table5056301;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnFindRecord=BEGIN
+                   IF NOT IsOpenForm THEN BEGIN
+                     OnOpenForm1;
+                     IsOpenForm := TRUE;
+                   END;
+                   EXIT(FIND(Which));
+                 END;
+
+    OnAfterGetRecord=BEGIN
+                       TimeObjLineOnFormat;
+                     END;
+
+    OnNewRecord=VAR
+                  LiLineNumber@1113500000 : Integer;
+                BEGIN
+                  LiLineNumber := 0;
+                  GrTObjLine1.RESET;
+                  GrTObjLine1.SETRANGE(GrTObjLine1."Time Object No.","Time Object No.");
+                  IF GrTObjLine1.FIND('+') THEN BEGIN
+                    LiLineNumber := GrTObjLine1."Line No.";
+                  END;
+                  "Line No." := LiLineNumber + 10000;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Tagesobjektnr.;
+                           ENU=Day Object No.];
+                SourceExpr="Day Object No.";
+                Style=Attention;
+                StyleExpr=GbNonWorkingDay;
+                OnValidate=BEGIN
+                             CALCFIELDS("Day Object Description");
+                             RefreshTargetHours;
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Tagesobjektbeschr.;
+                           ENU=Day Object Description];
+                SourceExpr="Day Object Description";
+                Style=Attention;
+                StyleExpr=GbNonWorkingDay;
+                ImplicitType=Text50 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Alternativennr.;
+                           ENU=Alternative No.];
+                SourceExpr="Alternative No.";
+                Style=Attention;
+                StyleExpr=GbNonWorkingDay;
+                OnValidate=BEGIN
+                             CALCFIELDS("Alternative Description");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Alternativenbeschr.;
+                           ENU=Alternative Description];
+                SourceExpr="Alternative Description";
+                Style=Attention;
+                StyleExpr=GbNonWorkingDay;
+                ImplicitType=Text50 }
+
+    { 1113500000;2;Field  ;
+                CaptionML=[DEU=Zeilennr.;
+                           ENU=Line No.];
+                SourceExpr="Line No.";
+                Style=Attention;
+                StyleExpr=GbNonWorkingDay;
+                ImplicitType=Integer }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Woche;
+                           ENU=Week];
+                SourceExpr=Week;
+                Style=Attention;
+                StyleExpr=GbNonWorkingDay;
+                ImplicitType=Integer }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Wochentag;
+                           ENU=Weekday];
+                SourceExpr=Weekday;
+                Style=Attention;
+                StyleExpr=GbNonWorkingDay;
+                ImplicitType=Text10 }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Soll/Tag;
+                           ENU=Target/Day];
+                SourceExpr="Target Hrs. Day";
+                Style=Attention;
+                StyleExpr=GbNonWorkingDay;
+                ImplicitType=Decimal }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Soll/Summe;
+                           ENU=Target/Sum];
+                SourceExpr="Target Hrs. Sum";
+                Style=Attention;
+                StyleExpr=GbNonWorkingDay;
+                ImplicitType=Decimal }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Plan B;
+                           ENU=Plan B];
+                SourceExpr="Day Object No. Plan B";
+                Style=Attention;
+                StyleExpr=GbNonWorkingDay;
+                ImplicitType=Code10 }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Plan B Beschreibung;
+                           ENU=Plan B Description];
+                SourceExpr="Day Object Description Plan B";
+                Style=Attention;
+                StyleExpr=GbNonWorkingDay;
+                ImplicitType=Text50 }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500000 : Codeunit 5056250;
+      GrSetup2@1113500001 : Record 5056318;
+      GrTObjLine1@1113500002 : Record 5056301;
+      TgError001@1113500003 : TextConst 'DEU=Kein EinfÅgen an dieser Stelle gestattet;ENU=Insert not allowed';
+      IsOpenForm@1113500004 : Boolean;
+      GbNonWorkingDay@1000000000 : Boolean;
+
+    LOCAL PROCEDURE OnOpenForm1@1113500004();
+    BEGIN
+      GrSetup2.GET('1');
+    END;
+
+    LOCAL PROCEDURE TimeObjLineOnFormat@1113500005();
+    BEGIN
+      GbNonWorkingDay := FALSE;
+
+      IF GrSetup2."GE/Control Working Days" THEN BEGIN
+        CASE "Weekday Number" OF
+          1:
+            BEGIN
+              IF NOT GrSetup2."GE/Monday Working Day" THEN BEGIN
+                GbNonWorkingDay := TRUE;
+              END;
+            END;
+          2:
+            BEGIN
+              IF NOT GrSetup2."GE/Tuesday Working Day" THEN BEGIN
+                GbNonWorkingDay := TRUE;
+              END;
+            END;
+          3:
+            BEGIN
+              IF NOT GrSetup2."GE/Wednesday Working Day" THEN BEGIN
+                GbNonWorkingDay := TRUE;
+              END;
+            END;
+          4:
+            BEGIN
+              IF NOT GrSetup2."GE/Thursday Working Day" THEN BEGIN
+                GbNonWorkingDay := TRUE;
+              END;
+            END;
+          5:
+            BEGIN
+              IF NOT GrSetup2."GE/Friday Working Day" THEN BEGIN
+                GbNonWorkingDay := TRUE;
+              END;
+            END;
+          6:
+            BEGIN
+              IF NOT GrSetup2."GE/Saturday Working Day" THEN BEGIN
+                GbNonWorkingDay := TRUE;
+              END;
+            END;
+          7:
+            BEGIN
+              IF NOT GrSetup2."GE/Sunday Working Day" THEN BEGIN
+                GbNonWorkingDay := TRUE;
+              END;
+            END;
+        END;
+      END ELSE BEGIN
+        IF ("Weekday Number" = 6) OR
+           ("Weekday Number" = 7) THEN BEGIN
+          GbNonWorkingDay := TRUE;
+        END;
+      END;
+    END;
+
+    PROCEDURE RefreshTargetHours@1000000000();
+    VAR
+      LrTimeObj@1000000005 : Record 5056300;
+      LrTObjLine@1000000000 : Record 5056301;
+      LrDayObj@1000000002 : Record 5056304;
+      LrTargetObj@1000000003 : Record 5056305;
+      LiWeeks@1000000004 : Integer;
+      LnTarHours@1000000001 : Decimal;
+    BEGIN
+      IF (Rec."Day Object No." <> '') AND (LrDayObj.GET(Rec."Day Object No.") = TRUE) THEN BEGIN
+        IF LrTargetObj.GET(LrDayObj."Target Object No. 1") THEN BEGIN
+          LnTarHours := LrTargetObj."Target Time Hrs.";
+        END;
+      END;
+      Rec."Target Hrs. Day" := LnTarHours;
+
+      LnTarHours := 0;
+
+      LrTObjLine.RESET;
+      LrTObjLine.SETRANGE(LrTObjLine."Time Object No.",Rec."Time Object No.");
+      IF LrTObjLine.FIND('-') THEN BEGIN
+        REPEAT
+          IF LrTObjLine."Line No." <> Rec."Line No." THEN BEGIN
+            IF (LrTObjLine."Day Object No." <> '') AND (LrDayObj.GET(LrTObjLine."Day Object No.") = TRUE) THEN BEGIN
+              IF LrTargetObj.GET(LrDayObj."Target Object No. 1") THEN BEGIN
+                LnTarHours := LnTarHours + LrTObjLine."Target Hrs. Day";
+              END;
+            END;
+            LrTObjLine."Target Hrs. Sum" := LnTarHours;
+            LiWeeks := LrTObjLine.Week;
+            LrTObjLine.MODIFY;
+          END ELSE BEGIN
+            IF (Rec."Day Object No." <> '') AND (LrDayObj.GET(Rec."Day Object No.") = TRUE) THEN BEGIN
+              IF LrTargetObj.GET(LrDayObj."Target Object No. 1") THEN BEGIN
+                LnTarHours := LnTarHours + Rec."Target Hrs. Day";
+              END;
+            END;
+            Rec."Target Hrs. Sum" := LnTarHours;
+            LiWeeks := Rec.Week;
+          END;
+        UNTIL LrTObjLine.NEXT = 0;
+      END;
+
+      IF LiWeeks > 0 THEN BEGIN
+        IF LrTimeObj.GET(Rec."Time Object No.") THEN BEGIN
+          LrTimeObj."Target Time per Week" := LnTarHours / LiWeeks;
+          LrTimeObj.MODIFY;
+        END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

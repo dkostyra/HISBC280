@@ -1,0 +1,52 @@
+OBJECT Table 5056303 Alternative Line/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.12.12;
+    Time=16:01:32;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Alternativenzeile;
+               ENU=Alternative Line];
+    Description=GrAlterLine;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Alternative No.     ;Code10        ;TableRelation=Alternative/T.No.;
+                                                   CaptionML=[DEU=Alternativennr.;
+                                                              ENU=Alternative No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   NotBlank=Yes }
+    { 10  ;   ;Day Object No.      ;Code10        ;TableRelation="Day Object/T".No.;
+                                                   CaptionML=[DEU=Tagesobjektnr.;
+                                                              ENU=Day Object No.] }
+    { 11  ;   ;Day Object Description;Text50      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Day Object/T".Description WHERE (No.=FIELD(Day Object No.)));
+                                                   CaptionML=[DEU=Tagesobjektbeschr.;
+                                                              ENU=Day Object Description];
+                                                   Editable=No }
+    { 12  ;   ;Day Object Description 2;Text10    ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Day Object/T"."Description 2" WHERE (No.=FIELD(Day Object No.)));
+                                                   CaptionML=[DEU=Tagesobjektbeschr.2;
+                                                              ENU=Day Object Description 2];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Alternative No.,Line No.                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,123 @@
+OBJECT Table 6086377 CEM Bank Acc. Statement Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.02.19;
+    Time=01:00:00;
+    Version List=EMW16.00.10.3.50;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Bank Account Type,Bank Account No.,Description;
+    OnRename=BEGIN
+               ERROR(Text000,TABLECAPTION);
+             END;
+
+    CaptionML=[DEU=Bankkontoauszugszeile;
+               ENU=Bank Account Statement Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Bank Account Type   ;Option        ;CaptionML=[DEU=Kontoart;
+                                                              ENU=Bank Account Type];
+                                                   OptionCaptionML=[DEU=Sachkonto,,Kreditor,Bankkonto;
+                                                                    ENU=G/L Account,,Vendor,Bank Account];
+                                                   OptionString=G/L Account,,Vendor,Bank Account }
+    { 2   ;   ;Bank Account No.    ;Code20        ;TableRelation=IF (Bank Account Type=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Bank Account Type=CONST(Bank Account)) "Bank Account"
+                                                                 ELSE IF (Bank Account Type=CONST(Vendor)) Vendor;
+                                                   CaptionML=[DEU=Kontonummer;
+                                                              ENU=Bank Account No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Statement No.       ;Code20        ;TableRelation="Bank Account Statement"."Statement No." WHERE (Bank Account No.=FIELD(Bank Account No.));
+                                                   CaptionML=[DEU=Auszugsnr.;
+                                                              ENU=Statement No.] }
+    { 4   ;   ;Statement Line No.  ;Integer       ;CaptionML=[DEU=Auszug Zeilennr.;
+                                                              ENU=Statement Line No.] }
+    { 6   ;   ;Transaction Date    ;Date          ;CaptionML=[DEU=Transaktionsdatum;
+                                                              ENU=Transaction Date] }
+    { 7   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 8   ;   ;Statement Amount    ;Decimal       ;CaptionML=[DEU=Auszugsbetrag;
+                                                              ENU=Statement Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr=GetCurrencyCode }
+    { 9   ;   ;Difference          ;Decimal       ;CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr=GetCurrencyCode }
+    { 10  ;   ;Applied Amount      ;Decimal       ;OnLookup=BEGIN
+                                                              DisplayApplication;
+                                                            END;
+
+                                                   CaptionML=[DEU=Zugewiesener Betrag;
+                                                              ENU=Applied Amount];
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr=GetCurrencyCode }
+    { 11  ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Bank Transaktionsposten,Differenz;
+                                                                    ENU=Bank Transaction Entry,Difference];
+                                                   OptionString=Bank Transaction Entry,Difference }
+    { 12  ;   ;Applied Entries     ;Integer       ;OnLookup=BEGIN
+                                                              DisplayApplication;
+                                                            END;
+
+                                                   CaptionML=[DEU=Ausgeglichene Posten;
+                                                              ENU=Applied Entries];
+                                                   Editable=No }
+    { 13  ;   ;Value Date          ;Date          ;CaptionML=[DEU=Valuta-Datum;
+                                                              ENU=Value Date] }
+    { 27  ;   ;Bank Transaction Entry No.;Integer ;OnLookup=VAR
+                                                              BankStatTrans@1000 : Record 6086330;
+                                                            BEGIN
+                                                              IF BankStatTrans.GET("Bank Transaction Entry No.") THEN
+                                                                PAGE.RUN(0,BankStatTrans);
+                                                            END;
+
+                                                   CaptionML=[DEU=Bank Transaktion lfd. Nr.;
+                                                              ENU=Bank Transaction Entry No.] }
+  }
+  KEYS
+  {
+    {    ;Bank Account Type,Bank Account No.,Statement No.,Statement Line No.;
+                                                   SumIndexFields=Statement Amount,Difference;
+                                                   MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text000@1000 : TextConst 'DEU=Sie k”nnen %1 nicht umbenennen.;ENU=You cannot rename a %1.';
+
+    LOCAL PROCEDURE DisplayApplication@2();
+    VAR
+      BankTransaction@1000 : Record 6086330;
+    BEGIN
+      BankTransaction.RESET;
+      BankTransaction.SETCURRENTKEY("Bank Account Type","Bank Account No.");
+      BankTransaction.SETRANGE("Bank Account Type","Bank Account Type");
+      BankTransaction.SETRANGE("Bank Account No.","Bank Account No.");
+      BankTransaction.SETRANGE("Statement Status",BankTransaction."Statement Status"::"Bank Transaction Applied");
+      BankTransaction.SETRANGE("Statement No.","Statement No.");
+      BankTransaction.SETRANGE("Statement Line No.","Statement Line No.");
+      BankTransaction.SETRANGE("Bank Statement Transaction",FALSE);
+      PAGE.RUN(0,BankTransaction);
+    END;
+
+    PROCEDURE GetCurrencyCode@1160040000() : Code[10];
+    VAR
+      ContiniaUserCreditCard@1160040000 : Record 6086311;
+    BEGIN
+      ContiniaUserCreditCard.GetAccountCurrencyCode("Bank Account Type","Bank Account No.");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

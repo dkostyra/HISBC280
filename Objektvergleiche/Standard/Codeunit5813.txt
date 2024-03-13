@@ -1,0 +1,702 @@
+OBJECT Codeunit 5813 Undo Purchase Receipt Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.07.19;
+    Time=12:00:00;
+    Version List=NAVW114.03,QME1.06.12,KFW11.00.10,PSA8.00.30;
+  }
+  PROPERTIES
+  {
+    TableNo=121;
+    Permissions=TableData 39=imd,
+                TableData 121=imd,
+                TableData 6507=ri,
+                TableData 6509=rimd;
+    OnRun=VAR
+            SkipTypeCheck@1001 : Boolean;
+            IsHandled@1000 : Boolean;
+          BEGIN
+            IsHandled := FALSE;
+            OnBeforeOnRun(Rec,IsHandled,SkipTypeCheck);
+            IF IsHandled THEN
+              EXIT;
+
+            IF NOT SkipTypeCheck THEN BEGIN
+            // start psa01.mr
+            // SETRANGE(Type,Type::Item);
+            SETRANGE(Type, Type::"G/L Account",Type::Resource);
+            SETFILTER(Quantity,'<>0');
+            // stop psa01.mr
+
+              IF NOT FIND('-') THEN
+                ERROR(Text005);
+            END;
+
+            IF NOT HideDialog THEN
+              IF NOT CONFIRM(Text000) THEN
+                EXIT;
+
+            PurchRcptLine.COPY(Rec);
+            Code;
+            Rec := PurchRcptLine;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text000@1001 : TextConst 'DEU=Mîchten Sie die ausgewÑhlten Lieferzeilen wirklich stornieren?;ENU=Do you really want to undo the selected Receipt lines?';
+      Text001@1012 : TextConst 'DEU=Mengenbuchung wird storniert ...;ENU=Undo quantity posting...';
+      PurchRcptLine@1004 : Record 121;
+      TempWhseJnlLine@1014 : TEMPORARY Record 7311;
+      TempGlobalItemLedgEntry@1017 : TEMPORARY Record 32;
+      TempGlobalItemEntryRelation@1005 : TEMPORARY Record 6507;
+      InvtSetup@1002 : Record 313;
+      UndoPostingMgt@1022 : Codeunit 5817;
+      Text002@1003 : TextConst 'DEU=Es ist nicht genug Platz vorhanden, um Korrekturzeilen einzufÅgen.;ENU=There is not enough space to insert correction lines.';
+      WhseUndoQty@1016 : Codeunit 7320;
+      InvtAdjmt@1006 : Codeunit 5895;
+      UOMMgt@1013 : Codeunit 5402;
+      HideDialog@1007 : Boolean;
+      JobItem@1018 : Boolean;
+      Text003@1009 : TextConst 'DEU=Zeilen werden geprÅft ...;ENU=Checking lines...';
+      NextLineNo@1015 : Integer;
+      Text004@1010 : TextConst 'DEU=Dieser Wareneingang wurde bereits fakturiert. ''Wareneingang stornieren'' kann nur auf gebuchte, aber nicht auf fakturierte WareneingÑnge angewendet werden.;ENU=This receipt has already been invoiced. Undo Receipt can be applied only to posted, but not invoiced receipts.';
+      Text005@1011 : TextConst 'DEU=''Wareneingang stornieren'' kann nur auf Zeilen vom Typ ''Artikel'' angewendet werden. WÑhlen Sie eine Zeile vom Typ ''Artikel'' aus, und wiederholen Sie den Vorgang.;ENU=Undo Receipt can be performed only for lines of type Item. Please select a line of the Item type and repeat the procedure.';
+      AllLinesCorrectedErr@1000 : TextConst 'DEU=Es wurden bereits alle Zeilen korrigiert.;ENU=All lines have been already corrected.';
+      AlreadyReversedErr@1008 : TextConst 'DEU=Dieser Wareneingang wurde bereits storniert.;ENU=This receipt has already been reversed.';
+      _KFWV_@5048751 : Integer;
+      PurchaseLib@5048750 : Codeunit 5048883;
+      DQInspOrderMgmt@5483757 : Codeunit 5483763;
+      _PSA_@1119300000 : Boolean;
+      C_PSA001@5025850 : TextConst 'DEU=Artikelwareneingang auf Projekte kann nur storniert werden, wenn Projekteinkauf mit LagerfÅhrung aktiviert ist.;ENU=Undo of Item Job Receipt can only be posted if Job Purchase with Inventory is activated.';
+      DimMgt@5025851 : Codeunit 408;
+      ResRcptEntryNo@5025853 : Integer;
+
+    [External]
+    PROCEDURE SetHideDialog@6(NewHideDialog@1000 : Boolean);
+    BEGIN
+      HideDialog := NewHideDialog;
+    END;
+
+    LOCAL PROCEDURE Code@4();
+    VAR
+      PostedWhseRcptLine@1001 : Record 7319;
+      PurchLine@1005 : Record 39;
+      Window@1003 : Dialog;
+      ItemRcptEntryNo@1002 : Integer;
+      DocLineNo@1000 : Integer;
+      PostedWhseRcptLineFound@1004 : Boolean;
+      InspectionPlan@5483760 : Record 5483777;
+      InspectionOrderMgt@5483759 : Codeunit 5483763;
+      QSBinPosting@5483757 : Boolean;
+    BEGIN
+      WITH PurchRcptLine DO BEGIN
+        SETRANGE(Correction,FALSE);
+        IF ISEMPTY THEN
+          ERROR(AllLinesCorrectedErr);
+
+        REPEAT
+          IF NOT HideDialog THEN
+            Window.OPEN(Text003);
+          CheckPurchRcptLine(PurchRcptLine);
+        UNTIL NEXT = 0;
+
+        FIND('-');
+        REPEAT
+          TempGlobalItemLedgEntry.RESET;
+          IF NOT TempGlobalItemLedgEntry.ISEMPTY THEN
+            TempGlobalItemLedgEntry.DELETEALL;
+          TempGlobalItemEntryRelation.RESET;
+          IF NOT TempGlobalItemEntryRelation.ISEMPTY THEN
+            TempGlobalItemEntryRelation.DELETEALL;
+
+          IF NOT HideDialog THEN
+            Window.OPEN(Text001);
+
+          // start psa08.mr
+          PostedWhseRcptLineFound := FALSE;
+          IF Type = Type::Item THEN
+          // stop psa08.mr
+          PostedWhseRcptLineFound :=
+            WhseUndoQty.FindPostedWhseRcptLine(
+              PostedWhseRcptLine,
+              DATABASE::"Purch. Rcpt. Line",
+              "Document No.",
+              DATABASE::"Purchase Line",
+              PurchLine."Document Type"::Order,
+              "Order No.",
+              "Order Line No.");
+
+          //start psa04.mr + psa05.mr
+          ResRcptEntryNo := 0;
+          ItemRcptEntryNo := 0;
+          IF Type = Type::Resource THEN
+            ResRcptEntryNo := PostResource(PurchRcptLine,DocLineNo)
+          ELSE
+            IF Type = Type::Item THEN
+          //stop psa04.mr + psa05.mr
+          ItemRcptEntryNo := PostItemJnlLine(PurchRcptLine,DocLineNo);
+
+
+          //start psa010.mr
+          IF Type = Type::"G/L Account" THEN
+            PostGLLine(PurchRcptLine,DocLineNo);
+          //stop psa010.mr
+
+          InsertNewReceiptLine(PurchRcptLine,ItemRcptEntryNo,DocLineNo);
+          OnAfterInsertNewReceiptLine(PurchRcptLine,PostedWhseRcptLine,PostedWhseRcptLineFound,DocLineNo);
+
+          IF PostedWhseRcptLineFound THEN
+            WhseUndoQty.UndoPostedWhseRcptLine(PostedWhseRcptLine);
+
+          UpdateOrderLine(PurchRcptLine);
+          IF PostedWhseRcptLineFound THEN
+            WhseUndoQty.UpdateRcptSourceDocLines(PostedWhseRcptLine);
+
+          IF ("Blanket Order No." <> '') AND ("Blanket Order Line No." <> 0) THEN
+            UpdateBlanketOrder(PurchRcptLine);
+
+          "Quantity Invoiced" := Quantity;
+          "Qty. Invoiced (Base)" := "Quantity (Base)";
+          "Qty. Rcd. Not Invoiced" := 0;
+          Correction := TRUE;
+
+          OnBeforePurchRcptLineModify(PurchRcptLine,TempWhseJnlLine);
+      //-->DQ1.06.05.AW
+          IF InspectionPlan.FINDFIRST THEN BEGIN
+            CLEAR(InspectionOrderMgt);
+            QSBinPosting := InspectionOrderMgt.GetInspectionOrderBinCode(
+              DATABASE::"Purchase Line",
+              1,
+              PurchRcptLine."Order No.",
+              PurchRcptLine."Order Line No.",
+              PurchRcptLine."Bin Code")
+          END;
+      //<--DQ1.06.05.AW
+          MODIFY;
+          OnAfterPurchRcptLineModify(PurchRcptLine,TempWhseJnlLine);
+
+          IF NOT JobItem THEN
+            JobItem := (Type = Type::Item) AND ("Job No." <> '');
+        UNTIL NEXT = 0;
+
+        InvtSetup.GET;
+        IF InvtSetup."Automatic Cost Adjustment" <>
+           InvtSetup."Automatic Cost Adjustment"::Never
+        THEN BEGIN
+          InvtAdjmt.SetProperties(TRUE,InvtSetup."Automatic Cost Posting");
+          InvtAdjmt.SetJobUpdateProperties(NOT JobItem);
+          InvtAdjmt.MakeMultiLevelAdjmt;
+        END;
+
+      //-->DQ1.06.05.AW
+        IF QSBinPosting THEN
+          DQInspOrderMgmt.OpenQSBinPosting;
+      //<--DQ1.06.05.AW
+
+        WhseUndoQty.PostTempWhseJnlLine(TempWhseJnlLine);
+
+      //-->DQ1.06.05.AW
+        IF QSBinPosting THEN
+          DQInspOrderMgmt.CloseQSBinPosting;
+      //<--DQ1.06.05.AW
+      END;
+
+      OnAfterCode(PurchRcptLine);
+    END;
+
+    LOCAL PROCEDURE CheckPurchRcptLine@2(PurchRcptLine@1000 : Record 121);
+    VAR
+      TempItemLedgEntry@1003 : TEMPORARY Record 32;
+      IsHandled@1001 : Boolean;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforeCheckPurchRcptLine(PurchRcptLine,IsHandled);
+      IF IsHandled THEN
+        EXIT;
+
+      WITH PurchRcptLine DO BEGIN
+        TESTFIELD(Type,Type::Item);
+        IF Correction THEN
+          ERROR(AlreadyReversedErr);
+        IF "Qty. Rcd. Not Invoiced" <> Quantity THEN
+          ERROR(Text004);
+        TESTFIELD("Prod. Order No.",'');
+        TESTFIELD("Sales Order No.",'');
+        TESTFIELD("Sales Order Line No.",0);
+
+        // start psa06.mr
+        IF Type = Type::Item THEN BEGIN
+        // stop psa06.mr
+        UndoPostingMgt.TestPurchRcptLine(PurchRcptLine);
+        UndoPostingMgt.CollectItemLedgEntries(TempItemLedgEntry,DATABASE::"Purch. Rcpt. Line",
+          "Document No.","Line No.","Quantity (Base)","Item Rcpt. Entry No.");
+        UndoPostingMgt.CheckItemLedgEntries(TempItemLedgEntry,"Line No.");
+        // start psa01.mr
+        END;
+        // stop psa01.mr
+      END;
+    END;
+
+    LOCAL PROCEDURE PostItemJnlLine@13(PurchRcptLine@1000 : Record 121;VAR DocLineNo@1005 : Integer) : Integer;
+    VAR
+      ItemJnlLine@1002 : Record 83;
+      PurchLine@1004 : Record 39;
+      PurchRcptHeader@1003 : Record 120;
+      PurchRcptLine2@1007 : Record 121;
+      SourceCodeSetup@1001 : Record 242;
+      TempApplyToEntryList@1008 : TEMPORARY Record 32;
+      ItemApplicationEntry@1010 : Record 339;
+      Item@1009 : Record 27;
+      ItemJnlPostLine@1011 : Codeunit 22;
+      LineSpacing@1006 : Integer;
+      ItemLedgEntryNo@1013 : Integer;
+      IsHandled@1012 : Boolean;
+      _QIMLoc_@5483757 : Boolean;
+      inspectionPlanLoc@5483758 : Record 5483777;
+      inspectionOrderMgtLoc@5483759 : Codeunit 5483763;
+      _PSALoc_@5025850 : Boolean;
+      JobPostLineLoc@5025851 : Codeunit 1001;
+    BEGIN
+      IsHandled := FALSE;
+      OnBeforePostItemJnlLine(PurchRcptLine,DocLineNo,ItemLedgEntryNo,IsHandled);
+      IF IsHandled THEN
+        EXIT(ItemLedgEntryNo);
+
+      WITH PurchRcptLine DO BEGIN
+        PurchRcptLine2.SETRANGE("Document No.","Document No.");
+        PurchRcptLine2."Document No." := "Document No.";
+        PurchRcptLine2."Line No." := "Line No.";
+        PurchRcptLine2.FIND('=');
+
+        IF PurchRcptLine2.FIND('>') THEN BEGIN
+          LineSpacing := (PurchRcptLine2."Line No." - "Line No.") DIV 2;
+          IF LineSpacing = 0 THEN
+            ERROR(Text002);
+        END ELSE
+          LineSpacing := 10000;
+        DocLineNo := "Line No." + LineSpacing;
+
+        SourceCodeSetup.GET;
+        PurchRcptHeader.GET("Document No.");
+        ItemJnlLine.INIT;
+        ItemJnlLine."Entry Type" := ItemJnlLine."Entry Type"::Purchase;
+        ItemJnlLine."Item No." := "No.";
+        ItemJnlLine."Posting Date" := PurchRcptHeader."Posting Date";
+        ItemJnlLine."Document No." := "Document No.";
+        ItemJnlLine."Document Line No." := DocLineNo;
+        ItemJnlLine."Document Type" := ItemJnlLine."Document Type"::"Purchase Receipt";
+        ItemJnlLine."Gen. Bus. Posting Group" := "Gen. Bus. Posting Group";
+        ItemJnlLine."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
+        ItemJnlLine."Location Code" := "Location Code";
+        ItemJnlLine."Source Code" := SourceCodeSetup.Purchases;
+        ItemJnlLine."Variant Code" := "Variant Code";
+        ItemJnlLine."Bin Code" := "Bin Code";
+        ItemJnlLine."Unit of Measure Code" := "Unit of Measure Code";
+        ItemJnlLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
+        ItemJnlLine."Document Date" := PurchRcptHeader."Document Date";
+        ItemJnlLine."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
+        ItemJnlLine."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
+        ItemJnlLine."Dimension Set ID" := "Dimension Set ID";
+        // start psa08.mr
+        //standard:
+        //IF ("Job No." = '')  THEN BEGIN
+        IF ("Job No." = '') OR
+           ("Job Purchase w. Inventory")
+        THEN BEGIN
+        // stop psa08.mr
+          ItemJnlLine.Correction := TRUE;
+          ItemJnlLine."Applies-to Entry" := "Item Rcpt. Entry No.";
+        END ELSE BEGIN
+          ItemJnlLine."Job No." := "Job No.";
+          ItemJnlLine."Job Task No." := "Job Task No.";
+          // start psa08.mr
+          ItemJnlLine."Work Package Code" := "Work Package Code";
+          ItemJnlLine."Phase Code" := "Phase Code";
+          ItemJnlLine."Task Code" := "Task Code";
+          ItemJnlLine."Step Code" := "Step Code";
+          ItemJnlLine."Budget Line No." := "Budget Line No.";
+          // stop psa08.mr
+          ItemJnlLine."Job Purchase" := TRUE;
+          ItemJnlLine."Unit Cost" := "Unit Cost (LCY)";
+        END;
+        ItemJnlLine.Quantity := -Quantity;
+        ItemJnlLine."Quantity (Base)" := -"Quantity (Base)";
+
+        // start kfw02.MS
+        PurchaseLib.UndoPurchRcptPurchLine2ItemJnl(
+          PurchRcptLine,
+          ItemJnlLine);
+        // stop kfw02.MS
+
+        OnAfterCopyItemJnlLineFromPurchRcpt(ItemJnlLine,PurchRcptHeader,PurchRcptLine);
+
+        WhseUndoQty.InsertTempWhseJnlLine(ItemJnlLine,
+          DATABASE::"Purchase Line",
+          PurchLine."Document Type"::Order,
+          "Order No.",
+          "Line No.",
+          TempWhseJnlLine."Reference Document"::"Posted Rcpt.",
+          TempWhseJnlLine,
+          NextLineNo);
+      //-->QEF1.00.JK
+        IF inspectionPlanLoc.FINDFIRST THEN BEGIN
+          IF PurchRcptLine."Prod. Order No." = '' THEN BEGIN
+            inspectionOrderMgtLoc.CancelInspOrder(
+              PurchRcptLine."Order No.",PurchRcptLine."Order Line No.",'','',
+              PurchRcptLine."Document No.",PurchRcptLine."Line No.",ItemJnlLine,FALSE);
+          END ELSE BEGIN
+            inspectionOrderMgtLoc.CancelInspOrder(
+              PurchRcptLine."Prod. Order No.",PurchRcptLine."Routing Reference No.",
+              PurchRcptLine."Routing No.",PurchRcptLine."Operation No.",
+              PurchRcptLine."Document No.",PurchRcptLine."Line No.",ItemJnlLine,FALSE);
+          END;
+        END;
+      //<--QEF1.00.JK
+
+        IF "Item Rcpt. Entry No." <> 0 THEN BEGIN
+          // start psa012.mr
+          // standard:
+          //IF "Job No." <> '' THEN
+          //  UndoPostingMgt.TransferSourceValues(ItemJnlLine,"Item Rcpt. Entry No.");
+          // stop psa012.mr
+          UndoPostingMgt.PostItemJnlLine(ItemJnlLine);
+          // start psa012.mr
+          // standard:
+          //IF "Job No." <> '' THEN BEGIN
+          //  Item.GET("No.");
+          //  IF Item.Type = Item.Type::Inventory THEN BEGIN
+          //    UndoPostingMgt.FindItemReceiptApplication(ItemApplicationEntry,"Item Rcpt. Entry No.");
+          //    ItemJnlPostLine.UndoValuePostingWithJob(
+          //      "Item Rcpt. Entry No.",ItemApplicationEntry."Outbound Item Entry No.");
+          //    IsHandled := FALSE;
+          //    OnPostItemJournalInboundItemEntryPostingWithJob(ItemJnlLine,ItemApplicationEntry,IsHandled);
+          //    IF NOT IsHandled THEN BEGIN
+          //    UndoPostingMgt.FindItemShipmentApplication(ItemApplicationEntry,ItemJnlLine."Item Shpt. Entry No.");
+          //    ItemJnlPostLine.UndoValuePostingWithJob(
+          //      ItemApplicationEntry."Inbound Item Entry No.",ItemJnlLine."Item Shpt. Entry No.");
+          //    END;
+          //    CLEAR(UndoPostingMgt);
+          //    UndoPostingMgt.ReapplyJobConsumption("Item Rcpt. Entry No.");
+          //  END;
+          //END;
+          // stop psa012.mr
+          // START PSA09.stw
+          // Case: Only 1 Item Ledger Entry, without Serial No.?
+          IF ("Job No." <> '') AND
+             NOT "Job Purchase w. Inventory"
+          THEN BEGIN
+            JobPostLineLoc.InsertPurchRcptLine(
+              PurchRcptHeader,PurchRcptLine,SourceCodeSetup.Purchases,FALSE);
+          END;
+          // STOP PSA09.stw
+          EXIT(ItemJnlLine."Item Shpt. Entry No.");
+        END;
+
+        UndoPostingMgt.CollectItemLedgEntries(
+          TempApplyToEntryList,DATABASE::"Purch. Rcpt. Line","Document No.","Line No.","Quantity (Base)","Item Rcpt. Entry No.");
+
+        // start psa012.mr
+        // standard:
+        //IF "Job No." <> '' THEN
+        //  IF TempApplyToEntryList.FINDSET THEN
+        //    REPEAT
+        //      UndoPostingMgt.ReapplyJobConsumption(TempApplyToEntryList."Entry No.");
+        //    UNTIL TempApplyToEntryList.NEXT = 0;
+
+        //UndoPostingMgt.PostItemJnlLineAppliedToList(ItemJnlLine,TempApplyToEntryList,
+        //  Quantity,"Quantity (Base)",TempGlobalItemLedgEntry,TempGlobalItemEntryRelation);
+        // stop psa012.mr
+
+        // START PSA09.stw
+        // Case: Multiple Item Ledger Entries, with Serial No.
+        IF ("Job No." <> '') AND
+           NOT "Job Purchase w. Inventory"
+        THEN BEGIN
+          JobPostLineLoc.InsertPurchRcptLine(
+            PurchRcptHeader,PurchRcptLine,SourceCodeSetup.Purchases,FALSE);
+        END;
+        // STOP PSA09.stw
+
+        EXIT(0); // "Item Shpt. Entry No."
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertNewReceiptLine@1(OldPurchRcptLine@1000 : Record 121;ItemRcptEntryNo@1002 : Integer;DocLineNo@1004 : Integer);
+    VAR
+      NewPurchRcptLine@1001 : Record 121;
+    BEGIN
+      WITH OldPurchRcptLine DO BEGIN
+        NewPurchRcptLine.INIT;
+        NewPurchRcptLine.COPY(OldPurchRcptLine);
+        NewPurchRcptLine."Line No." := DocLineNo;
+        NewPurchRcptLine."Appl.-to Item Entry" := "Item Rcpt. Entry No.";
+        NewPurchRcptLine."Item Rcpt. Entry No." := ItemRcptEntryNo;
+        NewPurchRcptLine.Quantity := -Quantity;
+        NewPurchRcptLine."Quantity (Base)" := -"Quantity (Base)";
+        NewPurchRcptLine."Quantity Invoiced" := NewPurchRcptLine.Quantity;
+        NewPurchRcptLine."Qty. Invoiced (Base)" := NewPurchRcptLine."Quantity (Base)";
+        NewPurchRcptLine."Qty. Rcd. Not Invoiced" := 0;
+        NewPurchRcptLine.Correction := TRUE;
+        NewPurchRcptLine."Dimension Set ID" := "Dimension Set ID";
+        OnBeforeNewPurchRcptLineInsert(NewPurchRcptLine,OldPurchRcptLine);
+
+        // start psa05.mr
+        NewPurchRcptLine."Res. Job Led. Entry No." := ResRcptEntryNo;
+        // stop psa05.mr
+        NewPurchRcptLine.INSERT;
+        OnAfterNewPurchRcptLineInsert(NewPurchRcptLine,OldPurchRcptLine);
+
+        InsertItemEntryRelation(TempGlobalItemEntryRelation,NewPurchRcptLine);
+      END;
+    END;
+
+    [External]
+    PROCEDURE UpdateOrderLine@3(PurchRcptLine@1000 : Record 121);
+    VAR
+      PurchLine@1002 : Record 39;
+    BEGIN
+      WITH PurchRcptLine DO BEGIN
+        PurchLine.GET(PurchLine."Document Type"::Order,"Order No.","Order Line No.");
+        UndoPostingMgt.UpdatePurchLine(PurchLine,Quantity,"Quantity (Base)",TempGlobalItemLedgEntry);
+        OnAfterUpdateOrderLine(PurchRcptLine,PurchLine);
+      END;
+    END;
+
+    [External]
+    PROCEDURE UpdateBlanketOrder@5(PurchRcptLine@1000 : Record 121);
+    VAR
+      BlanketOrderPurchaseLine@1001 : Record 39;
+    BEGIN
+      WITH PurchRcptLine DO
+        IF BlanketOrderPurchaseLine.GET(
+             BlanketOrderPurchaseLine."Document Type"::"Blanket Order","Blanket Order No.","Blanket Order Line No.")
+        THEN BEGIN
+          BlanketOrderPurchaseLine.TESTFIELD(Type,Type);
+          BlanketOrderPurchaseLine.TESTFIELD("No.","No.");
+          BlanketOrderPurchaseLine.TESTFIELD("Buy-from Vendor No.","Buy-from Vendor No.");
+
+          IF BlanketOrderPurchaseLine."Qty. per Unit of Measure" = "Qty. per Unit of Measure" THEN
+            BlanketOrderPurchaseLine."Quantity Received" := BlanketOrderPurchaseLine."Quantity Received" - Quantity
+          ELSE
+            BlanketOrderPurchaseLine."Quantity Received" :=
+              BlanketOrderPurchaseLine."Quantity Received" -
+              ROUND(
+                "Qty. per Unit of Measure" / BlanketOrderPurchaseLine."Qty. per Unit of Measure" * Quantity,UOMMgt.QtyRndPrecision);
+
+          BlanketOrderPurchaseLine."Qty. Received (Base)" := BlanketOrderPurchaseLine."Qty. Received (Base)" - "Quantity (Base)";
+          OnBeforeBlanketOrderInitOutstanding(BlanketOrderPurchaseLine,PurchRcptLine);
+          BlanketOrderPurchaseLine.InitOutstanding;
+          BlanketOrderPurchaseLine.MODIFY;
+        END;
+    END;
+
+    LOCAL PROCEDURE InsertItemEntryRelation@10(VAR TempItemEntryRelation@1006 : TEMPORARY Record 6507;NewPurchRcptLine@1002 : Record 121);
+    VAR
+      ItemEntryRelation@1001 : Record 6507;
+    BEGIN
+      IF TempItemEntryRelation.FIND('-') THEN
+        REPEAT
+          ItemEntryRelation := TempItemEntryRelation;
+          ItemEntryRelation.TransferFieldsPurchRcptLine(NewPurchRcptLine);
+          ItemEntryRelation.INSERT;
+        UNTIL TempItemEntryRelation.NEXT = 0;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCode@11(VAR PurchRcptLine@1000 : Record 121);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyItemJnlLineFromPurchRcpt@9(VAR ItemJournalLine@1000 : Record 83;PurchRcptHeader@1001 : Record 120;PurchRcptLine@1002 : Record 121);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertNewReceiptLine@14(VAR PurchRcptLine@1000 : Record 121;PostedWhseReceiptLine@1001 : Record 7319;VAR PostedWhseRcptLineFound@1002 : Boolean;DocLineNo@1003 : Integer);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterNewPurchRcptLineInsert@17(VAR NewPurchRcptLine@1000 : Record 121;OldPurchRcptLine@1001 : Record 121);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterPurchRcptLineModify@7(VAR PurchRcptLine@1000 : Record 121;VAR TempWhseJnlLine@1001 : TEMPORARY Record 7311);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterUpdateOrderLine@1001(VAR PurchRcptLine@1000 : Record 121;VAR PurchLine@1001 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeBlanketOrderInitOutstanding@18(VAR BlanketOrderPurchaseLine@1000 : Record 39;PurchRcptLine@1001 : Record 121);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckPurchRcptLine@8(VAR PurchRcptLine@1000 : Record 121;VAR IsHandled@1001 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeNewPurchRcptLineInsert@16(VAR NewPurchRcptLine@1000 : Record 121;OldPurchRcptLine@1001 : Record 121);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeOnRun@15(VAR PurchRcptLine@1000 : Record 121;VAR IsHandled@1001 : Boolean;VAR SkipTypeCheck@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePostItemJnlLine@20(VAR PurchRcptLine@1001 : Record 121;DocLineNo@1002 : Integer;VAR ItemLedgEntryNo@1003 : Integer;VAR IsHandled@1000 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforePurchRcptLineModify@19(VAR PurchRcptLine@1000 : Record 121;VAR TempWarehouseJournalLine@1001 : TEMPORARY Record 7311);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnPostItemJournalInboundItemEntryPostingWithJob@12(VAR ItemJournalLine@1000 : Record 83;ItemApplicationEntry@1001 : Record 339;VAR IsHandled@1002 : Boolean);
+    BEGIN
+    END;
+
+    PROCEDURE _PSAF_@5025851();
+    BEGIN
+    END;
+
+    PROCEDURE PostResource@5025852(PurchRcptLine@5025850 : Record 121;VAR DocLineNo@5025851 : Integer) : Integer;
+    VAR
+      PurchLine@5025858 : Record 39;
+      PurchRcptHeader@5025857 : Record 120;
+      PurchRcptLine2@5025856 : Record 121;
+      SourceCodeSetup@5025855 : Record 242;
+      JobPostLine@5025854 : Codeunit 1001;
+      LineSpacing@5025853 : Integer;
+      resJobLedgerEntryLoc@5025852 : Integer;
+    BEGIN
+      WITH PurchRcptLine DO BEGIN
+        PurchRcptLine2.SETRANGE("Document No.","Document No.");
+        PurchRcptLine2."Document No." := "Document No.";
+        PurchRcptLine2."Line No." := "Line No.";
+        PurchRcptLine2.FIND('=');
+
+        IF PurchRcptLine2.FIND('>') THEN BEGIN
+          LineSpacing := (PurchRcptLine2."Line No." - "Line No.") DIV 2;
+          IF LineSpacing = 0 THEN
+            ERROR(Text002);
+        END ELSE
+          LineSpacing := 10000;
+        DocLineNo := "Line No." + LineSpacing;
+
+        IF ("Job No." = '')  OR (Type <> Type::Resource) OR (PurchRcptLine."Res. Job Led. Entry No." = 0) THEN
+          EXIT(0);
+
+        SourceCodeSetup.GET;
+        PurchRcptHeader.GET("Document No.");
+
+        // START PSA07.stw
+        // Dimensions are handled in CU 1004 Job Transfer Line
+        // STOP PSA07.stw
+
+        // Posting Job Ledger
+        JobPostLine.InsertPurchRcptLine(
+          PurchRcptHeader,PurchRcptLine,SourceCodeSetup.Purchases,FALSE);
+        JobPostLine.GetResJobLedgEntryNo(resJobLedgerEntryLoc);
+        EXIT(resJobLedgerEntryLoc);
+      END;
+    END;
+
+    LOCAL PROCEDURE PostGLLine@5025853(PurchRcptLine@1000 : Record 121;VAR DocLineNo@1005 : Integer);
+    VAR
+      ItemJnlLine@1002 : Record 83;
+      PurchLine@1004 : Record 39;
+      PurchRcptHeader@1003 : Record 120;
+      PurchRcptLine2@1007 : Record 121;
+      SourceCodeSetup@1001 : Record 242;
+      TempApplyToEntryList@1008 : TEMPORARY Record 32;
+      LineSpacing@1006 : Integer;
+    BEGIN
+      WITH PurchRcptLine DO BEGIN
+        PurchRcptLine2.SETRANGE("Document No.","Document No.");
+        PurchRcptLine2."Document No." := "Document No.";
+        PurchRcptLine2."Line No." := "Line No.";
+        PurchRcptLine2.FIND('=');
+
+        IF PurchRcptLine2.FIND('>') THEN BEGIN
+          LineSpacing := (PurchRcptLine2."Line No." - "Line No.") DIV 2;
+          IF LineSpacing = 0 THEN
+            ERROR(Text002);
+        END ELSE
+          LineSpacing := 10000;
+        DocLineNo := "Line No." + LineSpacing;
+      END;
+      //nothing to post
+      //only DocLineNo is important
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------------------------------------------------------
+      KUMAVISION GmbH Erfurt
+      Module : QualitÑtssicherung (QEF)
+      -----------------------------------------------------------------------------------------------------
+      Update.SS    Date       ToDoNo. Description
+      -----------------------------------------------------------------------------------------------------
+      QEF1.00.JK   2016-08-12         Åbernommen aus QIM. Offset: -5160000
+                                      integrated Quality Inspection Management
+                                      Correction of reversal posting
+      DQ1.06.05.AW 2018-02-09         fix: WE Storno erlauben
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Modul : KUMAVISION Framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      MS  Matthias Schubert
+      DM  David Maravic
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      01  2007-07-22  MS   40-05        Function "UpdateOrderLine": change PuchLine.Quantity to his former value
+      02  2010-03-22  MS   40-13.KuQS08 Transfer added fields from PurchRcptLine to ItemJnlLine
+      003 2018-03-23  dm   340          Multiple lines of code moved to subscriber object (CU 5048880)
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : PSA 7.00
+      ---------------------------------------------------------------
+      Undo Purchase Receipt Line
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      01  30.04.07    mr                Undo for Job Purchase
+      02  09.01.09    mr   3176         Job Purchase with Inventory
+      03  30.06.09    mr                BugFix: No Undo if JobNo <> '' and No Job Purchase with Inventory
+      04  03.09.09    mr   3228         Posting Resource
+      05  17.11.09    mr   3258         EntryNo for Resource-UndoJobLedger
+      06  12.10.10    mr   3311         "Job Purchase w. Inventory" on PurchLine
+      07  16.08.12    stw  49           Dimension Mgt 2013
+      08  24.08.12    mr                Upgradet to NAV7
+      009 2013-02-20  stw  113          Add missing Job Jnl. Posting, when "Job Purchase w. Inventory" is NOT set.
+      010 2013-07-24  mr   213          LineNo for G/L Lines
+      011 2013-08-16  mr                Standard-BugFix: ItemPosting with Dim from wrong PurchaseLine
+      012 2015-07-08  mr                Upgrade to NAV2015 CU8, deactivate Standard JobPosting
+    }
+    END.
+  }
+}
+

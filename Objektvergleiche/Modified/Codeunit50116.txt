@@ -1,0 +1,143 @@
+OBJECT Codeunit 50116 Ext. Job Document Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,5025920,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE SetPurchaserBeforeInsert@50001(VAR Rec@50000 : Record 5025920;RunTrigger@50001 : Boolean);
+    VAR
+      UserSetupLoc@50002 : Record 91;
+    BEGIN
+      IF NOT RunTrigger THEN BEGIN
+        EXIT;
+      END;
+
+      IF NOT UserSetupLoc.GET(USERID) THEN BEGIN
+        EXIT;
+      END;
+
+      IF UserSetupLoc."Salespers./Purch. Code" = '' THEN BEGIN
+        EXIT;
+      END;
+      Rec."Purchaser Code" := UserSetupLoc."Salespers./Purch. Code";
+    END;
+
+    [EventSubscriber(Table,5025920,OnAfterValidateEvent,"Language Code")]
+    LOCAL PROCEDURE GetTranslationAfterValidateLanguageCode@50003(VAR Rec@50000 : Record 5025920;VAR xRec@50001 : Record 5025920;CurrFieldNo@50002 : Integer);
+    BEGIN
+      GetTranslation(Rec);
+    END;
+
+    LOCAL PROCEDURE GetTranslation@50000(VAR JobDocumentHeaderVar@50006 : Record 5025920);
+    VAR
+      ItemTranslationLoc@50001 : Record 30;
+      UoMTranslationLoc@50002 : Record 5402;
+      JobDocumentLineLoc@50003 : Record 5025921;
+      ItemLoc@50004 : Record 27;
+      UoMLoc@50005 : Record 204;
+    BEGIN
+      JobDocumentLineLoc.RESET;
+      JobDocumentLineLoc.SETRANGE("Document Type", JobDocumentHeaderVar."Document Type");
+      JobDocumentLineLoc.SETRANGE("Document No.", JobDocumentHeaderVar."No.");
+      JobDocumentLineLoc.SETFILTER(Type, '%1|%2', JobDocumentLineLoc.Type::Item, JobDocumentLineLoc.Type::Resource);
+      IF NOT JobDocumentLineLoc.FINDSET THEN BEGIN
+        EXIT;
+      END;
+
+      REPEAT
+        IF JobDocumentLineLoc.Type = JobDocumentLineLoc.Type::Item THEN BEGIN
+          IF ItemTranslationLoc.GET(JobDocumentLineLoc."No.", JobDocumentLineLoc."Variant Code", JobDocumentHeaderVar."Language Code") THEN BEGIN
+            JobDocumentLineLoc.Description := ItemTranslationLoc.Description;
+            JobDocumentLineLoc."Description 2" := ItemTranslationLoc."Description 2";
+          END;
+        END;
+        IF UoMTranslationLoc.GET(JobDocumentLineLoc."Unit of Measure Code", JobDocumentHeaderVar."Language Code") THEN BEGIN
+          JobDocumentLineLoc."Unit of Measure" := UoMTranslationLoc.Description;
+        END;
+        IF JobDocumentHeaderVar."Language Code" = '' THEN BEGIN
+          IF JobDocumentLineLoc.Type = JobDocumentLineLoc.Type::Item THEN BEGIN
+            IF ItemLoc.GET(JobDocumentLineLoc."No.") THEN BEGIN
+              JobDocumentLineLoc.Description := ItemLoc.Description;
+              JobDocumentLineLoc."Description 2" := ItemLoc."Description 2";
+            END;
+          END;
+          IF UoMLoc.GET(JobDocumentLineLoc."Unit of Measure Code") THEN BEGIN
+            JobDocumentLineLoc."Unit of Measure" := UoMLoc.Description;
+          END;
+        END;
+        JobDocumentLineLoc.MODIFY;
+      UNTIL JobDocumentLineLoc.NEXT = 0;
+    END;
+
+    [EventSubscriber(Table,5025920,OnBeforePrint)]
+    LOCAL PROCEDURE UpdateUnitCostAndWeightBeforePrint@50002(VAR JobDocumentHeaderVar@50000 : Record 5025920);
+    BEGIN
+      UpdateUnitCostAndWeight(JobDocumentHeaderVar);
+    END;
+
+    [EventSubscriber(Page,5026010,OnBeforeActionEvent,Action5025863)]
+    LOCAL PROCEDURE UpdateUnitCostAndWeightBeforeRelease@50004(VAR Rec@50000 : Record 5025920);
+    BEGIN
+      Rec.TESTFIELD(Status,Rec.Status::Open);
+      UpdateUnitCostAndWeight(Rec);
+    END;
+
+    PROCEDURE UpdateUnitCostAndWeight@60001(VAR JobDocumentHeaderVar@50000 : Record 5025920);
+    VAR
+      JobsSetupLoc@50001 : Record 315;
+      rItem@60000 : Record 27;
+      rJobDocLine@60001 : Record 5025921;
+    BEGIN
+      // HIS069.DAKO++
+      JobsSetupLoc.GET;
+      IF NOT JobsSetupLoc."Upd. Unit Cost for Job Shipmt." THEN
+        EXIT;
+      rJobDocLine.SETRANGE("Document Type",JobDocumentHeaderVar."Document Type");
+      rJobDocLine.SETRANGE("Document No.",JobDocumentHeaderVar."No.");
+      rJobDocLine.SETRANGE(Type,rJobDocLine.Type::Item);
+      IF rJobDocLine.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          IF rItem.GET(rJobDocLine."No.") THEN BEGIN
+            rJobDocLine.VALIDATE("Unit Cost (LCY)",rItem."Unit Cost");
+            rJobDocLine.VALIDATE("Net Weight",rItem."Net Weight");
+            rJobDocLine.VALIDATE("Gross Weight",rItem."Gross Weight");
+            rJobDocLine.MODIFY;
+          END;
+        UNTIL rJobDocLine.NEXT = 0;
+        COMMIT;
+      END;
+      // HIS069.DAKO--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-12  stw     1051         Insert Translation
+                                           Fill Purchaser
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS069  2020-04-07  DAKO    KVS1109      New Function "UpdateUnitCostAndWeight"
+    }
+    END.
+  }
+}
+

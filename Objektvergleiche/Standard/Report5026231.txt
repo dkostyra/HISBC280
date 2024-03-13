@@ -1,0 +1,271 @@
+OBJECT Report 5026231 Job Recognition Worksheet
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.18;
+    Time=12:00:00;
+    Version List=PSA11.00.20;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projekt Deakt. Vorschlag;
+               ENU=Job Deact Worksheet];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 5025851; ;DataItem;Job                 ;
+               DataItemTable=Table167;
+               DataItemTableView=SORTING(No.);
+               OnPreDataItem=VAR
+                               JobEvaluationJnlTemplateLoc@5025851 : Record 5026231;
+                               JobEvaluationJnlNameLoc@5025850 : Record 5026233;
+                             BEGIN
+                               "Job Evaluation Entry".RESET;
+                               IF "Job Evaluation Entry".FINDLAST THEN;
+                               LastEntryNo := "Job Evaluation Entry"."Entry No.";
+                               Window.OPEN(C_PSA_ProgWindowTxt + C_PSA_ProgWindow2Txt);
+
+                               IF PostingDate = 0D THEN
+                                 ERROR(C_PSA_PostingDateMissingErr);
+
+                               IF PostingDocNo = '' THEN BEGIN
+                                 JobEvaluationJnlTemplateLoc.GET(JobEvaluationJnlLine."Journal Template Name");
+                                 JobEvaluationJnlNameLoc.GET(JobEvaluationJnlLine."Journal Template Name",JobEvaluationJnlLine."Journal Batch Name");
+                                 IF NextDocNo = '' THEN BEGIN
+                                   IF JobEvaluationJnlNameLoc."No. Series" <> '' THEN BEGIN
+                                     JobEvaluationJnlLine.SETRANGE("Journal Template Name",JobEvaluationJnlLine."Journal Template Name");
+                                     JobEvaluationJnlLine.SETRANGE("Journal Batch Name",JobEvaluationJnlLine."Journal Batch Name");
+                                     IF NOT JobEvaluationJnlLine.FINDFIRST THEN
+                                       NextDocNo := NoSeriesMgt.GetNextNo(JobEvaluationJnlNameLoc."No. Series",PostingDate,FALSE);
+                                     JobEvaluationJnlLine.INIT;
+                                   END;
+                                   IF NextDocNo = '' THEN
+                                     ERROR(C_PSA_DocNoMissingErr);
+                                 END;
+                               END;
+
+                               NextLineNo := 0;
+                             END;
+
+               ReqFilterFields=No.,Responsibility Center }
+
+    { 5025852;1;DataItem;Job Evaluation Book ;
+               DataItemTable=Table5026237;
+               DataItemTableView=SORTING(Job No.,Evaluation Book Code);
+               OnAfterGetRecord=BEGIN
+                                  IF ("Recognition Method" = "Recognition Method"::"Completed Contract") AND
+                                     NOT Job."Closing Invoice created"
+                                  THEN BEGIN
+                                    CurrReport.SKIP;
+                                  END;
+                                END;
+
+               ReqFilterFields=Evaluation Book Code;
+               DataItemLink=Job No.=FIELD(No.) }
+
+    { 5025850;2;DataItem;Job Evaluation Entry;
+               DataItemTable=Table5026230;
+               DataItemTableView=SORTING(Job No.,Posting Date)
+                                 WHERE(Evaluation Type=CONST(Activation));
+               OnAfterGetRecord=BEGIN
+                                  TempAmtToRecognize := "Post. Evaluation Amount" - "Job Evaluation Entry"."Amt. to Recognize";
+                                  TempAmtToRecognizeAddCurr := "Post. Evaluation Amount (ACY)" - "Add.-Curr. Amount to Recognize";
+                                  IF NOT "Integration GL" THEN BEGIN
+                                    TempAmtToRecognize := "Evaluation Amount" - "Job Evaluation Entry"."Amt. to Recognize";
+                                    TempAmtToRecognizeAddCurr := "Evaluation Amount (ACY)" - "Add.-Curr. Amount to Recognize";
+                                  END;
+
+                                  IF (TempAmtToRecognize <> 0) OR
+                                     (TempAmtToRecognizeAddCurr <> 0)
+                                  THEN BEGIN
+
+                                    Window.UPDATE(1,"Entry No.");
+                                    Window.UPDATE(2,ROUND("Entry No." / LastEntryNo * 10000,1));
+
+                                    InitJobEvalJnlLine;
+
+                                    JobEvaluationJnlLine."Evaluation Amount" := "Post. Evaluation Amount";
+                                    JobEvaluationJnlLine."Evaluation Amount (ACY)" := "Post. Evaluation Amount (ACY)";
+                                    IF NOT "Integration GL" THEN BEGIN
+                                      JobEvaluationJnlLine."Evaluation Amount" := "Evaluation Amount";
+                                      JobEvaluationJnlLine."Evaluation Amount (ACY)" := "Evaluation Amount (ACY)";
+                                    END;
+
+                                    JobEvaluationJnlLine."Share of Earnings" := "Job Evaluation Entry"."Share of Earnings";
+                                    JobEvaluationJnlLine."Share Of Earnings (LCY)" := "Job Evaluation Entry"."Share Of Earnings (ACY)";
+
+                                    JobEvaluationJnlLine.INSERT;
+                                  END;
+                                END;
+
+               ReqFilterFields=Entry Type,Posting Date;
+               DataItemLink=Job No.=FIELD(Job No.),
+                            Evaluation Book Code=FIELD(Evaluation Book Code) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnOpenPage=BEGIN
+                   IF PostingDate = 0D THEN
+                     PostingDate := WORKDATE;
+                   IF PostingDocNo = '' THEN BEGIN
+                     PostingDocNo := C_PSA_DocNoDefTxt;
+                   END;
+                   IF PostingDescription = '' THEN BEGIN
+                     PostingDescription := C_PSA_DescDefTxt;
+                   END;
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 5025851;0;Container ;
+                  ContainerType=ContentArea }
+
+      { 5025850;1;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options];
+                  GroupType=Group }
+
+      { 5025854;2;Field     ;
+                  CaptionML=[DEU=Buchungsdatum;
+                             ENU=Posting Date];
+                  ToolTipML=[DEU=Gibt das Datum an, zu dem die Buchung erfolgen soll.;
+                             ENU=Specifies the date for the posting.];
+                  ApplicationArea=#KVSPSAEval;
+                  SourceExpr=PostingDate;
+                  ShowMandatory=TRUE }
+
+      { 5025853;2;Field     ;
+                  CaptionML=[DEU=Belegnr.;
+                             ENU=Document No.];
+                  ToolTipML=[DEU=Gibt die Nummer des Belegs an, mit der die Buchung erfolgen soll.;
+                             ENU=Specifies the number of the document for the posting.];
+                  ApplicationArea=#KVSPSAEval;
+                  SourceExpr=PostingDocNo }
+
+      { 5025852;2;Field     ;
+                  CaptionML=[DEU=Buchungsbeschreibung;
+                             ENU=Posting Description];
+                  ToolTipML=[DEU=Gibt die Beschreibung an, mit der die Buchung erfolgen soll.;
+                             ENU=Specifies the description for the posting.];
+                  ApplicationArea=#KVSPSAEval;
+                  SourceExpr=PostingDescription }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      C_PSA_ProgWindowTxt@5025855 : TextConst 'DEU=Projektbewertungsposten werden durchgelesen...\\;ENU=Job Evaluation Entries will be read...\\';
+      C_PSA_ProgWindow2Txt@5025854 : TextConst 'DEU=Lfd. Nr.      #1###### @2@@@@@@@@@@@@@;ENU=Entry No.       #1###### @2@@@@@@@@@@@@@';
+      C_PSA_PostingDateMissingErr@5025853 : TextConst 'DEU=Bitte das Buchungsdatum eingeben.;ENU=Please enter the posting date.';
+      C_PSA_DocNoMissingErr@5025852 : TextConst 'DEU=Bitte Belegnummer eingeben.;ENU=Please enter the document no.';
+      C_PSA_DocNoDefTxt@5025851 : TextConst 'DEU=DEAKTIV %1;ENU=DEACTIVE %1';
+      C_PSA_DescDefTxt@5025850 : TextConst 'DEU=Deaktivierung buchen fr %1;ENU=Post Deactivation for %1';
+      JobEvaluationJnlLine@5025867 : Record 5026232;
+      SourceCodeSetup@5025866 : Record 242;
+      NoSeriesMgt@5025865 : Codeunit 396;
+      Window@5025864 : Dialog;
+      LastEntryNo@5025863 : Integer;
+      PostingDate@5025862 : Date;
+      NextDocNo@5025861 : Code[20];
+      NextLineNo@5025860 : Integer;
+      PostingDocNo@5025859 : Code[20];
+      PostingDescription@5025858 : Text[50];
+      TempAmtToRecognize@5025857 : Decimal;
+      TempAmtToRecognizeAddCurr@5025856 : Decimal;
+
+    PROCEDURE SetJobEvaluationJnlLine@5025851(VAR NewJobEvaluationJnlLine@5025850 : Record 5026232);
+    BEGIN
+      JobEvaluationJnlLine := NewJobEvaluationJnlLine;
+    END;
+
+    LOCAL PROCEDURE InitJobEvalJnlLine@5025850();
+    BEGIN
+      WITH JobEvaluationJnlLine DO BEGIN
+        IF NextLineNo = 0 THEN BEGIN
+          LOCKTABLE;
+          SETRANGE("Journal Template Name","Journal Template Name");
+          SETRANGE("Journal Batch Name","Journal Batch Name");
+          IF FINDLAST THEN
+            NextLineNo := "Line No.";
+
+          SourceCodeSetup.GET;
+        END;
+        NextLineNo := NextLineNo + 10000;
+
+        INIT;
+        "Line No." := NextLineNo;
+        "Posting Date" := PostingDate;
+        "Document No." :=
+          COPYSTR(STRSUBSTNO(PostingDocNo,PostingDate),
+            1,MAXSTRLEN("Document No."));
+        "Evaluation Type" := "Evaluation Type"::Deactivation;
+        "Job No." := "Job Evaluation Entry"."Job No.";
+        Type := "Job Evaluation Entry".Type;
+        "No." := "Job Evaluation Entry"."No.";
+        Description :=
+          COPYSTR(STRSUBSTNO(PostingDescription,PostingDate),
+            1,MAXSTRLEN(Description));
+        "Total Cost" := "Job Evaluation Entry"."Total Cost";
+        "Total Price" := "Job Evaluation Entry"."Total Price";
+        "Resource Group No." := "Job Evaluation Entry"."Resource Group No.";
+        "Posting Group" := "Job Evaluation Entry"."Posting Group";
+        "Shortcut Dimension 1 Code" := "Job Evaluation Entry"."Shortcut Dimension 1 Code";
+        "Shortcut Dimension 2 Code" := "Job Evaluation Entry"."Shortcut Dimension 2 Code";
+        "Dimension Set ID" := "Job Evaluation Entry"."Dimension Set ID";
+        "Entry Type" := "Job Evaluation Entry"."Entry Type";
+        "Gen. Bus. Posting Group" := "Job Evaluation Entry"."Gen. Bus. Posting Group";
+        "Gen. Prod. Posting Group" := "Job Evaluation Entry"."Gen. Prod. Posting Group";
+        "Entry No. Job Entry" := "Job Evaluation Entry"."Entry No.";
+        "Evaluation Book Code" := "Job Evaluation Entry"."Evaluation Book Code";
+        "Integration GL" := "Job Evaluation Entry"."Integration GL";
+        "G/L Integration" := "Job Evaluation Entry"."G/L Integration";
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Job Recognition Worksheet
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      rd
+      sk
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00                                created
+      01  2004-01-12  sk                Test of Recognition Method on Evaluation Book
+                                        Recognize Ledger Entries without G/L Integration
+      02  2008-07-25  stw  3128         Extended Job Evaluation
+      03  2008-10-14  rd   3144         removed unused variables.
+      04  2008-10-20  rd   3144         renamed LOcals JobevaluationJnlName -> JobevaluationJnlNameLoc in Job - OnPreDataItem()
+      05  2009-05-06  mr                RequestPage
+      06  2011-11-18  mr   3390         Function JobevaluationJnlLineI set to Local = YES
+                                        Permissions deleted
+      007 2012-07-10  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet
+      008 2014-03-27  stw  357          RequestFilterField "Responsibility Center"
+      009 2016-03-08  stw  1122         IDs
+      010 2018-08-21  stw  2016         Add Tooltips
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

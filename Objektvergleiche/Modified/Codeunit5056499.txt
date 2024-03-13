@@ -1,0 +1,526 @@
+OBJECT Codeunit 5056499 SAP Absence/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=TempVisionAddOn,HIS14.00,KVS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5056260=r;
+    OnRun=BEGIN
+            CallRun;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1000000001 : Codeunit 5056250;
+      GwWindowMain@1000000003 : Dialog;
+      GrCompany@1000000002 : Record 2000000006;
+      GrAbsJournal@1000000000 : Record 50206;
+      GrSetup@1000000008 : Record 5056250;
+      GrSetup2@1000000007 : Record 5056318;
+      GrEmployee@1000000006 : Record 5056260;
+      GrTimeAcc@1000000005 : Record 5056290;
+      GrTAGrLine@1000000019 : Record 5056292;
+      GrTimePlan@1000000004 : Record 5056320;
+      GrTimeEntry@1000000023 : Record 5056324;
+      GrCalendar@1000000021 : Record 5056322;
+      GdDate@1000000012 : Date;
+      GdDateOld@1000000011 : Date;
+      GdFrDate@1000000010 : Date;
+      GdToDate@1000000009 : Date;
+      TgField001@1000000015 : TextConst 'DEU=Personalnummer: ##############1#\;ENU=Employee No.: ##############1#\';
+      TgField002@1000000014 : TextConst 'DEU=Name:           ##############2#\;ENU=Name:           ##############2#\';
+      TgField003@1000000013 : TextConst 'DEU=Datum:          ##############3#\;ENU=Date:          ##############3#\';
+      GcTimeAcc1@1000000018 : Code[10];
+      GcTimeAcc2@1000000017 : Code[10];
+      GcTimeAccAbs@1000000016 : Code[10];
+      GoRegion@1000000020 : ' ,RLP,NRW,N-SAC,B-WšR,BAY,HES,SAAR,HAMB,BREM,S-HOL,BER,BRAND,SACHS,S-ANH,M-POM,THšR,INDIV1,INDIV2,INDIV3,INDIV4,SWISS,AUSTRIA,POL,ENG,FRA,ITA,ESP,TUN,CZ,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50';
+      TgText001@1000000022 : TextConst 'DEU=Gesagt - Getan;ENU=Done';
+
+    PROCEDURE CallRun@94();
+    VAR
+      LdFrDate@1000000000 : Date;
+      LdToDate@1000000001 : Date;
+    BEGIN
+      LdFrDate := GuStdServices.TvGoMonth(TODAY,-6,TRUE,FALSE);  //HIS030.dako-m
+      LdToDate := GuStdServices.TvGoMonth(TODAY,6,FALSE,TRUE);
+
+      AbsJournalH™R(LdFrDate,LdToDate,'','','','','','','','','','','');
+
+      IF GUIALLOWED THEN BEGIN
+        MESSAGE(TgText001);
+      END;
+    END;
+
+    PROCEDURE AbsJournalH™R@38(PdFrDate@1113500000 : Date;PdToDate@1113500001 : Date;PtFilterEmployee@1113500004 : Text[30];PtFilterDepartment@1113500005 : Text[30];PtFilterDivision@1113500006 : Text[30];PtFilterActivity@1113500007 : Text[30];PtFilterComp@1113500008 : Text[30];PtFilterPayGroup@1113500009 : Text[30];PtFilterGroup1@1113500010 : Text[30];PtFilterGroup2@1113500011 : Text[30];PtFilterGroup3@1113500012 : Text[30];PtFilterTimeObj@1113500013 : Text[30];PcFilterTAGroup@1113500014 : Code[10]);
+    VAR
+      LbFlag@1113500015 : Boolean;
+    BEGIN
+      //AbsJournalExt
+
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GdFrDate := PdFrDate;
+      GdToDate := PdToDate;
+
+      IF GUIALLOWED THEN BEGIN
+        GwWindowMain.OPEN(TgField001 + TgField002);
+      END;
+
+      GrAbsJournal.RESET;
+      GrAbsJournal.DELETEALL;
+
+      GdDateOld := 0D;
+      GrEmployee.RESET;
+      GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+      GrEmployee.SETRANGE(GrEmployee."Payroll/Absent Int. Inactive",FALSE);
+      GrEmployee.SETRANGE(GrEmployee."Absent Integration Inactive",FALSE);
+      IF PtFilterEmployee <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."No.",PtFilterEmployee);
+      IF PtFilterDepartment <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Department No.",PtFilterDepartment);
+      IF PtFilterDivision <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Division No.",PtFilterDivision);
+      IF PtFilterActivity <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Activity No.",PtFilterActivity);
+      IF PtFilterComp <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Company No.",PtFilterComp);
+      IF PtFilterPayGroup <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Pay Group No.",PtFilterPayGroup);
+      IF PtFilterGroup1 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 1",PtFilterGroup1);
+      IF PtFilterGroup2 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 2",PtFilterGroup2);
+      IF PtFilterGroup3 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 3",PtFilterGroup3);
+      IF PtFilterTimeObj <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Time Object No.",PtFilterTimeObj);
+      IF GrEmployee.FIND('-') THEN BEGIN
+        REPEAT
+          IF GUIALLOWED THEN BEGIN
+            GwWindowMain.UPDATE(1,GrEmployee."No.");
+            GwWindowMain.UPDATE(2,GrEmployee.Name);
+          END;
+          IF GrSetup2."PE/Autom. Processing Companies" THEN BEGIN
+            IF GrEmployee."Target Company - Payroll" <> '' THEN BEGIN
+              GrAbsJournal.CHANGECOMPANY(GrEmployee."Target Company - Payroll");
+            END ELSE BEGIN
+              GrAbsJournal.CHANGECOMPANY(COMPANYNAME);
+            END;
+          END;
+          GcTimeAcc1 := '';
+          GcTimeAcc2 := '';
+          GcTimeAccAbs := '';
+          GdDate := PdFrDate;
+          REPEAT
+            IF GrTimePlan.GET(GrEmployee."No.",GdDate) THEN BEGIN
+              IF (GrTimePlan."TA No. Absent Day 1" <> '') AND (GrTimePlan."TA No. Absent Day 2" <> '') AND
+                 (GrTimePlan."TA No. Absent Day 1" = GrTimePlan."TA No. Absent Day 2") THEN BEGIN
+                IF (GrTimeAcc.GET(GrTimePlan."TA No. Absent Day 1") = TRUE) AND
+                   (GrTimeAcc."Pay Type/Absent Day" <> '') THEN BEGIN
+                  LbFlag := TRUE;
+                  IF PcFilterTAGroup <> '' THEN BEGIN
+                    LbFlag := FALSE;
+                    GrTAGrLine.RESET;
+                    GrTAGrLine.SETRANGE(GrTAGrLine."Time Account Group No.",PcFilterTAGroup);
+                    IF GrTAGrLine.FIND('-') THEN BEGIN
+                      REPEAT
+                        IF GrTAGrLine."Time Account No." <> '' THEN BEGIN
+                          IF (GrTAGrLine."Time Account No." = GrTimeAcc."No.") THEN BEGIN
+                            LbFlag := TRUE;
+                          END;
+                        END;
+                      UNTIL (LbFlag = TRUE) OR (GrTAGrLine.NEXT = 0);
+                    END;
+                  END;
+                  IF LbFlag THEN BEGIN
+                    IF GdDateOld = 0D THEN BEGIN
+                      GcTimeAcc1 := GrTimePlan."TA No. Absent Day 1";
+                      GcTimeAcc2 := GrTimePlan."TA No. Absent Day 2";
+                      GcTimeAccAbs := GrTimeAcc."Pay Type/Absent Day";
+                      GdDateOld := GdDate;
+                    END ELSE BEGIN
+                      IF GrTimePlan."TA No. Absent Day 1" <> GcTimeAcc1 THEN BEGIN
+                        AbsJournalFill;
+                      END;
+                    END;
+                  END ELSE BEGIN
+                    AbsJournalFill;
+                  END;
+                END ELSE BEGIN
+                  AbsJournalFill;
+                END;
+              END ELSE BEGIN
+                AbsJournalFill;
+                IF GdDate = GrTimePlan."Current Date" THEN BEGIN
+                  IF GrTimePlan."TA No. Absent Day 1" <> '' THEN BEGIN
+                    IF (GrTimeAcc.GET(GrTimePlan."TA No. Absent Day 1") = TRUE) AND
+                       (GrTimeAcc."Pay Type/Absent Day half Day" <> '') THEN BEGIN
+                      LbFlag := TRUE;
+                      IF PcFilterTAGroup <> '' THEN BEGIN
+                        LbFlag := FALSE;
+                        GrTAGrLine.RESET;
+                        GrTAGrLine.SETRANGE(GrTAGrLine."Time Account Group No.",PcFilterTAGroup);
+                        IF GrTAGrLine.FIND('-') THEN BEGIN
+                          REPEAT
+                            IF GrTAGrLine."Time Account No." <> '' THEN BEGIN
+                              IF (GrTAGrLine."Time Account No." = GrTimeAcc."No.") THEN BEGIN
+                                LbFlag := TRUE;
+                              END;
+                            END;
+                          UNTIL (LbFlag = TRUE) OR (GrTAGrLine.NEXT = 0);
+                        END;
+                      END;
+                      IF LbFlag THEN BEGIN
+                        GcTimeAcc1 := GrTimePlan."TA No. Absent Day 1";
+                        GcTimeAcc2 := '';
+                        GcTimeAccAbs := GrTimeAcc."Pay Type/Absent Day half Day";
+                        GdDateOld := GrTimePlan."Current Date";
+                        AbsJournalFillHalb;
+                      END;
+                    END;
+                  END;
+                  IF GrTimePlan."TA No. Absent Day 2" <> '' THEN BEGIN
+                    IF (GrTimeAcc.GET(GrTimePlan."TA No. Absent Day 2") = TRUE) AND
+                       (GrTimeAcc."Pay Type/Absent Day half Day" <> '') THEN BEGIN
+                      LbFlag := TRUE;
+                      IF PcFilterTAGroup <> '' THEN BEGIN
+                        LbFlag := FALSE;
+                        GrTAGrLine.RESET;
+                        GrTAGrLine.SETRANGE(GrTAGrLine."Time Account Group No.",PcFilterTAGroup);
+                        IF GrTAGrLine.FIND('-') THEN BEGIN
+                          REPEAT
+                            IF GrTAGrLine."Time Account No." <> '' THEN BEGIN
+                              IF (GrTAGrLine."Time Account No." = GrTimeAcc."No.") THEN BEGIN
+                                LbFlag := TRUE;
+                              END;
+                            END;
+                          UNTIL (LbFlag = TRUE) OR (GrTAGrLine.NEXT = 0);
+                        END;
+                      END;
+                      IF LbFlag THEN BEGIN
+                        GcTimeAcc1 := '';
+                        GcTimeAcc2 := GrTimePlan."TA No. Absent Day 2";
+                        GcTimeAccAbs := GrTimeAcc."Pay Type/Absent Day half Day";
+                        GdDateOld := GrTimePlan."Current Date";
+                        AbsJournalFillHalb;
+                      END;
+                    END;
+                  END;
+                END;
+              END;
+            END ELSE BEGIN
+              AbsJournalFill;
+            END;
+            GdDate := GdDate + 1;
+          UNTIL GdDate > PdToDate;
+          AbsJournalFill;
+        UNTIL GrEmployee.NEXT = 0;
+      END;
+
+      GrEmployee.RESET;
+      GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+      GrEmployee.SETRANGE(GrEmployee."Payroll/Absent Int. Inactive",FALSE);
+      GrEmployee.SETRANGE(GrEmployee."Absent Integration Inactive",FALSE);
+      IF PtFilterEmployee <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."No.",PtFilterEmployee);
+      IF PtFilterDepartment <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Department No.",PtFilterDepartment);
+      IF PtFilterDivision <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Division No.",PtFilterDivision);
+      IF PtFilterActivity <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Activity No.",PtFilterActivity);
+      IF PtFilterComp <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Company No.",PtFilterComp);
+      IF PtFilterPayGroup <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Pay Group No.",PtFilterPayGroup);
+      IF PtFilterGroup1 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 1",PtFilterGroup1);
+      IF PtFilterGroup2 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 2",PtFilterGroup2);
+      IF PtFilterGroup3 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 3",PtFilterGroup3);
+      IF PtFilterTimeObj <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Time Object No.",PtFilterTimeObj);
+      IF GrEmployee.FIND('-') THEN BEGIN
+        REPEAT
+          IF GUIALLOWED THEN BEGIN
+            GwWindowMain.UPDATE(1,GrEmployee."No.");
+            GwWindowMain.UPDATE(2,GrEmployee.Name);
+          END;
+          GdDate := PdFrDate;
+          GoRegion := GrSetup."GE/State No.";
+          IF GrEmployee."State No." > 0 THEN
+            GoRegion := GrEmployee."State No.";
+          REPEAT
+            GrCalendar.RESET;
+            GrCalendar.SETRANGE(GrCalendar."State No.",GoRegion);
+            GrCalendar.SETRANGE(GrCalendar."Current Date",GdDate);
+            IF GrCalendar.FIND('-') THEN BEGIN
+              IF GrCalendar."TA No. Public Holiday" <> '' THEN BEGIN
+                IF GrTimeAcc.GET(GrCalendar."TA No. Public Holiday") THEN BEGIN
+                  IF GrTimeAcc."Pay Type/Absent Day" <> '' THEN BEGIN
+                    LbFlag := TRUE;
+                    IF GrTimeAcc."ineff. TAGrp/Abs./Empl./D/Hrs." <> '' THEN BEGIN
+                      IF GrTimePlan.GET(GrEmployee."No.",GdDate) THEN BEGIN
+                        IF (GrTimePlan."TA No. Absent Day 1" <> '') AND (GrTimePlan."TA No. Absent Day 2" <> '') AND
+                           (GrTimePlan."TA No. Absent Day 1" = GrTimePlan."TA No. Absent Day 2") THEN BEGIN
+                          GrTAGrLine.RESET;
+                          GrTAGrLine.SETRANGE(GrTAGrLine."Time Account Group No.",GrTimeAcc."ineff. TAGrp/Abs./Empl./D/Hrs.");
+                          IF GrTAGrLine.FIND('-') THEN BEGIN
+                            REPEAT
+                              IF GrTAGrLine."Time Account No." <> '' THEN BEGIN
+                                IF (GrTAGrLine."Time Account No." = GrTimePlan."TA No. Absent Day 1") THEN BEGIN
+                                  LbFlag := FALSE;
+                                END;
+                              END;
+                            UNTIL (LbFlag = FALSE) OR (GrTAGrLine.NEXT = 0);
+                          END;
+                        END;
+                      END;
+                    END;
+                    IF LbFlag THEN BEGIN
+                      GrAbsJournal.INIT;
+                      GrAbsJournal."Line No." := 0;
+                      IF (GrSetup2."PE/Empl-No-Pay instead Empl-No" = TRUE) AND
+                         (GrEmployee."Employee No. - Payroll" <> '') THEN BEGIN
+                        GrAbsJournal."Employee No." := GrEmployee."Employee No. - Payroll";
+                      END ELSE BEGIN
+                        GrAbsJournal."Employee No." := GrEmployee."No.";
+                      END;
+                      GrAbsJournal."From Date" := GdDate;
+                      GrAbsJournal."To Date" := GdDate;
+                      GrAbsJournal."Cause of Absence Code" := GrTimeAcc."Pay Type/Absent Day";
+                      GrAbsJournal."Day Count" := 1;
+                      GrAbsJournal.INSERT(TRUE);
+                    END;
+                  END;
+                END;
+              END;
+            END;
+            GdDate := GdDate + 1;
+          UNTIL GdDate > PdToDate;
+        UNTIL GrEmployee.NEXT = 0;
+      END;
+      IF GUIALLOWED THEN BEGIN
+        GwWindowMain.CLOSE;
+      END;
+    END;
+
+    PROCEDURE AbsJournalFill@37();
+    BEGIN
+      //AbsJournalFill
+
+      IF GdDateOld <> 0D THEN BEGIN
+        GrAbsJournal.INIT;
+        GrAbsJournal."Line No." := 0;
+        IF (GrSetup2."PE/Empl-No-Pay instead Empl-No" = TRUE) AND
+           (GrEmployee."Employee No. - Payroll" <> '') THEN BEGIN
+          GrAbsJournal."Employee No." := GrEmployee."Employee No. - Payroll";
+        END ELSE BEGIN
+          GrAbsJournal."Employee No." := GrEmployee."No.";
+        END;
+        GrAbsJournal."From Date" := GdDateOld;
+        GrAbsJournal."To Date" := GdDate - 1;
+        GrAbsJournal."Cause of Absence Code" := GcTimeAccAbs;
+        GrAbsJournal."Day Count" := ReadTimeEntryRange(GrEmployee."No.",GdDateOld,GdDate-1,GcTimeAcc1);
+        GrAbsJournal.INSERT(TRUE);
+
+        GcTimeAcc1 := '';
+        GcTimeAcc2 := '';
+        GcTimeAccAbs := '';
+        GdDate := GdDate - 1;
+        GdDateOld := 0D;
+      END;
+    END;
+
+    PROCEDURE AbsJournalFillHalb@8();
+    BEGIN
+      //AbsJournalFillHalb
+
+      IF GdDateOld <> 0D THEN BEGIN
+        GrAbsJournal.INIT;
+        GrAbsJournal."Line No." := 0;
+        IF (GrSetup2."PE/Empl-No-Pay instead Empl-No" = TRUE) AND
+           (GrEmployee."Employee No. - Payroll" <> '') THEN BEGIN
+          GrAbsJournal."Employee No." := GrEmployee."Employee No. - Payroll";
+        END ELSE BEGIN
+          GrAbsJournal."Employee No." := GrEmployee."No.";
+        END;
+        GrAbsJournal."From Date" := GdDateOld;
+        GrAbsJournal."To Date" := GdDateOld;
+        GrAbsJournal."Cause of Absence Code" := GcTimeAccAbs;
+        GrAbsJournal."Day Count" := 0.5;
+        GrAbsJournal.INSERT(TRUE);
+
+        GcTimeAcc1 := '';
+        GcTimeAcc2 := '';
+        GcTimeAccAbs := '';
+        GdDateOld := 0D;
+      END;
+    END;
+
+    PROCEDURE ReadTimeEntryRange@22(PcEmplNo@1113500000 : Code[20];PdFrDate@1113500001 : Date;PdToDate@1000000000 : Date;PcTimeAcc@1113500002 : Code[10]) RnVal : Decimal;
+    BEGIN
+      //ReadTimeEntry
+
+      RnVal := 0;
+      GrTimeEntry.RESET;
+      GrTimeEntry.SETRANGE(GrTimeEntry."Employee No.",PcEmplNo);
+      GrTimeEntry.SETRANGE(GrTimeEntry."Current Date",PdFrDate,PdToDate);
+      GrTimeEntry.SETRANGE(GrTimeEntry."Time Account No.",PcTimeAcc);
+      GrTimeEntry.CALCSUMS(GrTimeEntry."Time Account Value");
+
+      RnVal := GrTimeEntry."Time Account Value";
+    END;
+
+    LOCAL PROCEDURE _KVSF_@50000();
+    BEGIN
+    END;
+
+    PROCEDURE CheckEmplNum@50001(VAR GVEmployee@50003 : Record 5056260;VAR GrEmployee2@50004 : Record 5056260;VAR GRSetup@50009 : Record 5056250;VAR GRSetup2@50007 : Record 5056318;VAR GRCompany@50008 : Record 2000000006) : Boolean;
+    VAR
+      LiLimit@50002 : Integer;
+      LiNumTotal@50001 : Integer;
+      LbNot@50000 : Boolean;
+      TgText024@50006 : TextConst 'DEU=FATAL ERROR - Periodenbewertung nicht durchfhrbar - bitte kontaktieren Sie den Hersteller - Fehlercode 12XU Mitarbeiteranzahl %1;ENU=Fatal error - period evaluation could not be executed - contact the software provider - error code 12XU number of employees %1!';
+      TgText025@50005 : TextConst 'DEU=FATAL ERROR - Periodenbewertung nicht durchfhrbar - bitte kontaktieren Sie den Hersteller - Fehlercode ISNOGUD Bis Datum %1;ENU=Fatal error - contact the software provider - error code ISNOGUD to date %1';
+    BEGIN
+      // START KVS001.stw
+      IF GRSetup2."XU/Parameter SYSTEM 12-40" THEN BEGIN
+        LiLimit := 40;
+      END;
+      IF GRSetup2."XU/Parameter SYSTEM 12-50" THEN BEGIN
+        LiLimit := 50;
+      END;
+      IF GRSetup2."XU/Parameter SYSTEM 12-80" THEN BEGIN
+        LiLimit := 80;
+      END;
+      IF GRSetup2."XU/Parameter SYSTEM 12-120" THEN BEGIN
+        LiLimit := 120;
+      END;
+      IF GRSetup2."XU/Parameter SYSTEM 12-150" THEN BEGIN
+        LiLimit := 150;
+      END;
+      IF GRSetup2."XU/Parameter SYSTEM 12-250" THEN BEGIN
+        LiLimit := 250;
+      END;
+      IF GRSetup2."XU/Parameter SYSTEM 12-300" THEN BEGIN
+        LiLimit := 300;
+      END;
+      IF GRSetup2."XU/Parameter SYSTEM 12-500" THEN BEGIN
+        LiLimit := 500;
+      END;
+      IF GRSetup2."XU/Parameter SYSTEM 12-750" THEN BEGIN
+        LiLimit := 750;
+      END;
+      IF GRSetup2."XU/Parameter SYSTEM 12-850" THEN BEGIN
+        LiLimit := 850;
+      END;
+      IF GRSetup2."XU/Parameter SYSTEM 12-1200" THEN BEGIN
+        LiLimit := 1200;
+      END;
+      IF GRSetup2."XU/Parameter SYSTEM 12-1500" THEN BEGIN
+        LiLimit := 1500;
+      END;
+      IF GRSetup2."XU/Parameter SYSTEM 12-2000" THEN BEGIN
+        LiLimit := 2000;
+      END;
+      IF GRSetup2."XU/Parameter SYSTEM 12-3000" THEN BEGIN
+        LiLimit := 3000;
+      END;
+      IF GRSetup2."XU/Parameter SYSTEM 12-5000" THEN BEGIN
+        LiLimit := 5000;
+      END;
+      IF GRSetup2."XU/Parameter SYSTEM variable" > 0 THEN BEGIN
+        LiLimit := GRSetup2."XU/Parameter SYSTEM variable";
+      END;
+
+      GVEmployee.RESET;
+      IF GVEmployee.FIND('-') THEN BEGIN
+        REPEAT
+          GVEmployee.DELETEALL;
+        UNTIL GVEmployee.NEXT = 0;
+      END;
+
+      LiNumTotal := 0;
+      GRCompany.RESET;
+      IF GRCompany.FIND('-') THEN BEGIN
+        REPEAT
+          GrEmployee2.CHANGECOMPANY(GRCompany.Name);
+          GrEmployee2.RESET;
+          GrEmployee2.SETRANGE(GrEmployee2."All Modules Inactive",FALSE);
+          GrEmployee2.SETRANGE(GrEmployee2."Time Processing Inactive",FALSE);
+          IF GrEmployee2.FIND('-') THEN BEGIN
+            REPEAT
+              LbNot := FALSE;
+              IF (GrEmployee2."Employment Date" <> 0D) AND
+                 (GrEmployee2."Employment Date" > GRSetup."GE/End of Current Period") THEN BEGIN
+                LbNot := TRUE;
+              END;
+              IF (GrEmployee2."Leaving Date" <> 0D) AND
+                 (GrEmployee2."Leaving Date" < GRSetup."GE/Begin of Current Period") THEN BEGIN
+                LbNot := TRUE;
+              END;
+              IF NOT LbNot THEN BEGIN
+                IF NOT GVEmployee.GET(GrEmployee2."No.") THEN BEGIN
+                  GVEmployee.INIT;
+                  GVEmployee."No." := GrEmployee2."No.";
+                  GVEmployee.INSERT;
+                  GVEmployee."ID No." := GrEmployee2."ID No.";
+                  GVEmployee.Name := GrEmployee2.Name;
+                  GVEmployee.MODIFY;
+                  LiNumTotal := LiNumTotal + 1;
+                END ELSE BEGIN
+                  GVEmployee.RESET;
+                  GVEmployee.SETRANGE(GVEmployee."No.",GrEmployee2."No.");
+                  GVEmployee.SETRANGE(GVEmployee."ID No.",GrEmployee2."ID No.");
+                  GVEmployee.SETRANGE(GVEmployee.Name,GrEmployee2.Name);
+                  IF NOT GVEmployee.FIND('-') THEN BEGIN
+                    LiNumTotal := LiNumTotal + 1;
+                  END;
+                END;
+              END;
+            UNTIL GrEmployee2.NEXT = 0;
+          END;
+        UNTIL GRCompany.NEXT = 0;
+      END;
+      GrEmployee2.CHANGECOMPANY(COMPANYNAME);
+
+      IF (LiLimit > 0) AND (LiNumTotal > LiLimit) THEN BEGIN
+        ERROR(TgText024,LiNumTotal);
+      END;
+      IF GRSetup2."XU/Parameter SYSTEM 12-Date" <> 0D THEN BEGIN
+        IF GRSetup."GE/Begin of Current Period" > GRSetup2."XU/Parameter SYSTEM 12-Date" THEN BEGIN
+          ERROR(TgText025,GRSetup2."XU/Parameter SYSTEM 12-Date");
+        END;
+      END;
+      EXIT(TRUE);
+      // STOP KVS001.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS030  2019-11-20  DAKO                 Align Filtering Absence Data to SAP Delete - Logic
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-09  stw     1387         Copy Code from Page 5056401 CheckEmplNum (with indirect Read Permissions to Employees)
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,683 @@
+OBJECT Page 5056427 Absent Days Matrix/T JS
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.10.21;
+    Time=12:04:14;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Fehltage-Matrix;
+               ENU=Absent Days Matrix];
+    ApplicationArea=#All;
+    PageType=ListPlus;
+    UsageCategory=ReportsAndAnalysis;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetup.GET('1');
+                 GrSetup2.GET('1');
+
+                 GdDate := TODAY;
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1113500024;  ;ActionContainer;
+                      Name=<Action1900000000>;
+                      ActionContainerType=RelatedInformation }
+      { 1113500023;  ;ActionContainer;
+                      Name=<Action1113500009>;
+                      CaptionML=DEU=<Action1113500009>;
+                      ActionContainerType=ActionItems }
+      { 1113500022;1 ;ActionGroup;
+                      Name=<Action1113500002>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1113500021;2 ;Action    ;
+                      CaptionML=[DEU=-1 Monat;
+                                 ENU=-1 Month];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=PreviousSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GdDate := GdDate - 31;
+                                 MatrixCreate;
+                               END;
+                                }
+      { 1113500020;2 ;Action    ;
+                      CaptionML=[DEU=-1 Woche;
+                                 ENU=-1 Week];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=PreviousSet;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LnTemp@1113500000 : Decimal;
+                               BEGIN
+                                 GdDate := GdDate - 7;
+                                 MatrixCreate;
+                               END;
+                                }
+      { 1113500025;2 ;Action    ;
+                      CaptionML=[DEU=+1 Woche;
+                                 ENU=+1 Week];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GdDate := GdDate + 7;
+                                 MatrixCreate;
+                               END;
+                                }
+      { 1113500016;2 ;Action    ;
+                      CaptionML=[DEU=+1 Monat;
+                                 ENU=+1 Month];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LnTemp@1113500000 : Decimal;
+                               BEGIN
+                                 GdDate := GdDate + 31;
+                                 MatrixCreate;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1113500019;0;Container;
+                ContainerType=ContentArea }
+
+    { 1113500018;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1113500017;2;Field  ;
+                Name=<GdDate>;
+                CaptionML=[DEU=Datum;
+                           ENU=Date];
+                ApplicationArea=#All;
+                SourceExpr=GdDate;
+                OnValidate=BEGIN
+                             MatrixCreate;
+                           END;
+                            }
+
+    { 1113500015;1;Group  ;
+                CaptionML=[DEU=Ansicht;
+                           ENU=View];
+                GroupType=Group }
+
+    { 1113500014;2;Field  ;
+                Name=AddIn;
+                ApplicationArea=#All;
+                ControlAddIn=[Tempras.TV.JS.AbsentDaysMatrix;PublicKeyToken=7e1de4a5a1b13fa5] }
+
+    { 1113500013;1;Group  ;
+                CaptionML=[DEU=Filter;
+                           ENU=Filter] }
+
+    { 1113500012;2;Field  ;
+                Name=GtFilterEmployee;
+                CaptionML=[DEU=Personalfilter;
+                           ENU=Employee Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterEmployee;
+                OnValidate=BEGIN
+                             MatrixCreate;
+                           END;
+
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 GtFilterEmployee := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               IF LcEmplNo <> '' THEN BEGIN
+                                 GtFilterEmployee := LcEmplNo;
+                               END;
+                             END;
+                           END;
+                         END;
+                          }
+
+    { 1113500011;2;Field  ;
+                Name=GtFilterDepartment;
+                CaptionML=[DEU=Kostenstellenfilter;
+                           ENU=Department Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterDepartment;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                OnValidate=BEGIN
+                             MatrixCreate;
+                           END;
+                            }
+
+    { 1113500010;2;Field  ;
+                Name=GtFilterDivision;
+                CaptionML=[DEU=Abteilungsfilter;
+                           ENU=Division Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterDivision;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Division));
+                OnValidate=BEGIN
+                             MatrixCreate;
+                           END;
+                            }
+
+    { 1113500009;2;Field  ;
+                Name=GtFilterActivity;
+                CaptionML=[DEU=TÑtigkeitsfilter;
+                           ENU=Activity Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterActivity;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Activity));
+                OnValidate=BEGIN
+                             MatrixCreate;
+                           END;
+                            }
+
+    { 1113500008;2;Field  ;
+                Name=GtFilterComp;
+                CaptionML=[DEU=Firmenfilter;
+                           ENU=Company Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterComp;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Company));
+                OnValidate=BEGIN
+                             MatrixCreate;
+                           END;
+                            }
+
+    { 1113500007;2;Field  ;
+                Name=GtFilterPayGroup;
+                CaptionML=[DEU=Abrechnungskreisfilter;
+                           ENU=Pay Group Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterPayGroup;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Pay Group));
+                OnValidate=BEGIN
+                             MatrixCreate;
+                           END;
+                            }
+
+    { 1113500006;2;Field  ;
+                Name=GtFilterGroup1;
+                CaptionML=[DEU=Gruppe 1 Filter;
+                           ENU=Group 1 Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterGroup1;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 1));
+                OnValidate=BEGIN
+                             MatrixCreate;
+                           END;
+                            }
+
+    { 1113500005;2;Field  ;
+                Name=GtFilterGroup2;
+                CaptionML=[DEU=Gruppe 2 Filter;
+                           ENU=Group 2 Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterGroup2;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 2));
+                OnValidate=BEGIN
+                             MatrixCreate;
+                           END;
+                            }
+
+    { 1113500004;2;Field  ;
+                Name=GtFilterGroup3;
+                CaptionML=[DEU=Gruppe 3 Filter;
+                           ENU=Group 3 Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterGroup3;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 3));
+                OnValidate=BEGIN
+                             MatrixCreate;
+                           END;
+                            }
+
+    { 1113500003;2;Field  ;
+                Name=GtFilterTimeObj;
+                CaptionML=[DEU=Zeitobjektfilter;
+                           ENU=Time Object Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterTimeObj;
+                TableRelation="Time Object/T".No.;
+                OnValidate=BEGIN
+                             MatrixCreate;
+                           END;
+                            }
+
+    { 1113500001;2;Field  ;
+                Name=GbInclAllModDea;
+                CaptionML=[DEU=Inklusive Alle Mod. inaktiv;
+                           ENU=Inclusive All Mod. Inactive];
+                ApplicationArea=#All;
+                SourceExpr=GbInclAllModDea;
+                OnValidate=BEGIN
+                             MatrixCreate;
+                           END;
+                            }
+
+    { 1113500002;2;Field  ;
+                Name=GbInclEmplPlanDea;
+                CaptionML=[DEU=Inklusive Pers.Plan. inaktiv;
+                           ENU=Inclusive Empl.Plan. Inactive];
+                ApplicationArea=#All;
+                SourceExpr=GbInclEmplPlanDea;
+                OnValidate=BEGIN
+                             MatrixCreate;
+                           END;
+                            }
+
+    { 1000000000;2;Field  ;
+                Name=GtFilterTAGroup;
+                CaptionML=[DEU=Zeitkontengruppe Filter;
+                           ENU=Time Account Group Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterTAGroup;
+                TableRelation="Time Account Group/T".No.;
+                OnValidate=BEGIN
+                             MatrixCreate;
+                           END;
+                            }
+
+    { 1113500000;2;Field  ;
+                Name=Control1113500000;
+                CaptionML=[DEU=Halbtagsdarstellung -/-;
+                           ENU=Layout Half Day -/-];
+                ApplicationArea=#All;
+                Style=Standard;
+                StyleExpr=TRUE }
+
+  }
+  CODE
+  {
+    VAR
+      GfEmployeeList1@1113500028 : Page 5056276;
+      GfEmployeeList2@1113500027 : Page 5056291;
+      GuStdServices@1113500026 : Codeunit 5056250;
+      GrDate@1113500025 : Record 2000000007;
+      GrInteger@1113500024 : Record 2000000026;
+      GrSetup@1113500023 : Record 5056250;
+      GrSetup2@1113500022 : Record 5056318;
+      GrUserLine@1113500021 : Record 5056251;
+      GrEmployee@1113500002 : Record 5056260;
+      GrEmployee1@1113500020 : Record 5056260;
+      GvEmployee@1113500019 : TEMPORARY Record 5056260;
+      GrOrgGrLine@1113500018 : Record 5056279;
+      GrTimePlan@1113500029 : Record 5056320;
+      GrTimeAcc@1113500017 : Record 5056290;
+      GrTAGrLine@1000000008 : Record 5056292;
+      GrCalendar@1113500016 : Record 5056322;
+      GoPermissionType@1000000006 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000005 : Boolean;
+      GtFilterEmployee@1113500014 : Text[30];
+      GtFilterDepartment@1113500013 : Text[30];
+      GtFilterDivision@1113500012 : Text[30];
+      GtFilterActivity@1113500011 : Text[30];
+      GtFilterComp@1113500010 : Text[30];
+      GtFilterPayGroup@1113500009 : Text[30];
+      GtFilterGroup1@1113500008 : Text[30];
+      GtFilterGroup2@1113500007 : Text[30];
+      GtFilterGroup3@1113500006 : Text[30];
+      GtFilterTimeObj@1113500005 : Text[30];
+      GtFilterTAGroup@1000000009 : Text[30];
+      GbInclAllModDea@1113500001 : Boolean;
+      GbInclEmplPlanDea@1113500000 : Boolean;
+      GdDate@1113500003 : Date;
+      TgField001@1113500030 : TextConst 'DEU=Personalnr.;ENU=Employee No.';
+      TgField002@1113500031 : TextConst 'DEU=Name;ENU=Name';
+      "*** AddIn ***"@1000000004 : Integer;
+      lLanguageHelper@1000000000 : DotNet "'Tempras.TV.JS.AbsentDaysMatrix, Version=1.0.0.0, Culture=neutral, PublicKeyToken=7e1de4a5a1b13fa5'.TempVisionAbsentDaysMatrix.LanguageHelper";
+      TgField003@1000000001 : TextConst 'DEU=FEI;ENU=PH';
+      lColumnHelper@1000000002 : DotNet "'Tempras.TV.JS.AbsentDaysMatrix, Version=1.0.0.0, Culture=neutral, PublicKeyToken=7e1de4a5a1b13fa5'.TempVisionAbsentDaysMatrix.ColumnHelper";
+      lRowHelper@1000000003 : DotNet "'Tempras.TV.JS.AbsentDaysMatrix, Version=1.0.0.0, Culture=neutral, PublicKeyToken=7e1de4a5a1b13fa5'.TempVisionAbsentDaysMatrix.RowHelper";
+      TgError999@1000000007 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE EmployeeFilter@1();
+    BEGIN
+      //EmployeeFilter
+
+      GrEmployee.RESET;
+      IF GtFilterEmployee <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."No.",GtFilterEmployee);
+      IF GtFilterDepartment <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Department No.",GtFilterDepartment);
+      IF GtFilterDivision <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Division No.",GtFilterDivision);
+      IF GtFilterActivity <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Activity No.",GtFilterActivity);
+      IF GtFilterComp <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Company No.",GtFilterComp);
+      IF GtFilterPayGroup <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Pay Group No.",GtFilterPayGroup);
+      IF GtFilterGroup1 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 1",GtFilterGroup1);
+      IF GtFilterGroup2 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 2",GtFilterGroup2);
+      IF GtFilterGroup3 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 3",GtFilterGroup3);
+      IF GtFilterTimeObj <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Time Object No.",GtFilterTimeObj);
+
+      GrEmployee.SETFILTER(GrEmployee."Employment Date",'%1|<=%2',0D,GdDate+30);
+      GrEmployee.SETFILTER(GrEmployee."Leaving Date",'%1|>=%2',0D,GdDate);
+
+      IF NOT GbInclAllModDea THEN BEGIN
+        GrEmployee.SETRANGE("All Modules Inactive",FALSE);
+      END;
+      IF NOT GbInclEmplPlanDea THEN BEGIN
+        GrEmployee.SETRANGE("Employee Planning Inactive",FALSE);
+      END;
+    END;
+
+    PROCEDURE MatrixCreate@1113500000();
+    VAR
+      LiWeekday@1113500000 : Integer;
+      LbmWorkdays@1113500001 : ARRAY [7] OF Boolean;
+      LdDate@1000000000 : Date;
+      LtText@1000000001 : Text[30];
+      LiColor@1000000002 : Integer;
+    BEGIN
+      //MatrixCreate
+
+      EmployeeFilter;
+      CurrPage.AddIn.Init();
+
+      LbmWorkdays[1] := TRUE;
+      LbmWorkdays[2] := TRUE;
+      LbmWorkdays[3] := TRUE;
+      LbmWorkdays[4] := TRUE;
+      LbmWorkdays[5] := TRUE;
+      LbmWorkdays[6] := FALSE;
+      LbmWorkdays[7] := FALSE;
+      IF GrSetup2."GE/Control Working Days" THEN BEGIN
+        LbmWorkdays[1] := GrSetup2."GE/Monday Working Day";
+        LbmWorkdays[2] := GrSetup2."GE/Tuesday Working Day";
+        LbmWorkdays[3] := GrSetup2."GE/Wednesday Working Day";
+        LbmWorkdays[4] := GrSetup2."GE/Thursday Working Day";
+        LbmWorkdays[5] := GrSetup2."GE/Friday Working Day";
+        LbmWorkdays[6] := GrSetup2."GE/Saturday Working Day";
+        LbmWorkdays[7] := GrSetup2."GE/Sunday Working Day";
+      END;
+
+      lColumnHelper := lColumnHelper.ColumnHelper();
+      lColumnHelper.Add(TgField001, '');
+      lColumnHelper.Add(TgField002, '');
+
+      LdDate := GdDate;
+      REPEAT
+        LtText := '';
+        LiColor := 0;
+
+        LtText := FORMAT(LdDate);
+        LiWeekday := GuStdServices.TvWeekDay(LdDate);
+        IF NOT LbmWorkdays[LiWeekday] THEN BEGIN
+          LiColor := 8421504;
+        END;
+
+        GrCalendar.RESET;
+        GrCalendar.SETRANGE(GrCalendar."State No.",GrSetup."GE/State No.");
+        GrCalendar.SETRANGE(GrCalendar."Current Date",LdDate);
+        IF GrCalendar.FIND('-') THEN BEGIN
+          REPEAT
+            IF GrCalendar."TA No. Public Holiday" <> '' THEN BEGIN
+              IF GrTimeAcc.GET(GrCalendar."TA No. Public Holiday") THEN BEGIN
+                LtText := TgField003 + ' ' + LtText;
+                LiColor := 255;
+              END;
+            END;
+          UNTIL GrCalendar.NEXT = 0;
+        END;
+
+        IF LiColor > 0 THEN BEGIN
+          lColumnHelper.Add(LtText, GetColor(LiColor));
+        END ELSE BEGIN
+          lColumnHelper.Add(LtText, '');
+        END;
+
+        LdDate := LdDate + 1;
+      UNTIL LdDate > (GdDate + 30);
+
+      CurrPage.AddIn.CreateColumns(lColumnHelper.Get());
+
+      lRowHelper := lRowHelper.RowHelper();
+
+      IF GrEmployee.FIND('-') THEN BEGIN
+        REPEAT
+          IF GuStdServices.TvUserCheck(GrEmployee,FALSE) THEN BEGIN
+            lRowHelper.NewRow();
+            lRowHelper.AddColumn(GrEmployee."No.", '');
+            lRowHelper.AddColumn(GrEmployee.Name, '');
+
+            LdDate := GdDate;
+            REPEAT
+              LtText := '';
+              LiColor := 0;
+
+              IF GrTimePlan.GET(GrEmployee."No.",LdDate) THEN BEGIN
+                IF (GrTimePlan."TA No. Absent Day 1" <> '') AND (GrTimePlan."TA No. Absent Day 2" = '') THEN BEGIN
+                  IF GrTimeAcc.GET(GrTimePlan."TA No. Absent Day 1") THEN BEGIN
+                    IF OutputAbsentDay(GrTimePlan."TA No. Absent Day 1") THEN BEGIN
+                      IF GrTimeAcc."Absent Day anonymous Active" THEN BEGIN
+                        LtText := 'XXX / -';
+                      END ELSE BEGIN
+                        LtText := GrTimeAcc."Description 2" + ' / -';
+                        LiColor := GrTimeAcc."Color Value Employee Planning";
+                      END;
+                    END;
+                  END;
+                END ELSE BEGIN
+                  IF (GrTimePlan."TA No. Absent Day 1" = '') AND (GrTimePlan."TA No. Absent Day 2" <> '') THEN BEGIN
+                    IF GrTimeAcc.GET(GrTimePlan."TA No. Absent Day 2") THEN BEGIN
+                      IF OutputAbsentDay(GrTimePlan."TA No. Absent Day 2") THEN BEGIN
+                        IF GrTimeAcc."Absent Day anonymous Active" THEN BEGIN
+                          LtText := '- / XXX';
+                        END ELSE BEGIN
+                          LtText := '- / ' + GrTimeAcc."Description 2";
+                          LiColor := GrTimeAcc."Color Value Employee Planning";
+                        END;
+                      END;
+                    END;
+                  END ELSE BEGIN
+                    IF (GrTimePlan."TA No. Absent Day 1" <> '') AND (GrTimePlan."TA No. Absent Day 2" <> '') THEN BEGIN
+                      IF (GrTimePlan."TA No. Absent Day 1" = GrTimePlan."TA No. Absent Day 2") THEN BEGIN
+                        IF GrTimeAcc.GET(GrTimePlan."TA No. Absent Day 1") THEN BEGIN
+                          IF OutputAbsentDay(GrTimePlan."TA No. Absent Day 1") THEN BEGIN
+                            IF GrTimeAcc."Absent Day anonymous Active" THEN BEGIN
+                              LtText := 'XXXXXXXXXX';
+                            END ELSE BEGIN
+                              LtText := GrTimeAcc."Description 2";
+                              LiColor := GrTimeAcc."Color Value Employee Planning";
+                            END;
+                          END;
+                        END;
+                      END ELSE BEGIN
+                        IF GrTimeAcc.GET(GrTimePlan."TA No. Absent Day 1") THEN BEGIN
+                          IF OutputAbsentDay(GrTimePlan."TA No. Absent Day 1") THEN BEGIN
+                            IF GrTimeAcc."Absent Day anonymous Active" THEN BEGIN
+                              LtText := LtText + 'XXX / ';
+                            END ELSE BEGIN
+                              LtText := LtText + GrTimeAcc."Description 2" + ' / ';
+                              LiColor := GrTimeAcc."Color Value Employee Planning";
+                            END;
+                          END ELSE BEGIN
+                            LtText := ' / ';
+                          END;
+                        END;
+                        IF GrTimeAcc.GET(GrTimePlan."TA No. Absent Day 2") THEN BEGIN
+                          IF OutputAbsentDay(GrTimePlan."TA No. Absent Day 2") THEN BEGIN
+                            IF GrTimeAcc."Absent Day anonymous Active" THEN BEGIN
+                              LtText := LtText + ' / XXX';
+                            END ELSE BEGIN
+                              LtText := LtText + GrTimeAcc."Description 2";
+                              LiColor := GrTimeAcc."Color Value Employee Planning";
+                            END;
+                          END;
+                        END;
+                      END;
+                    END;
+                  END;
+                END;
+              END;
+
+              IF LiColor > 0 THEN BEGIN
+                lRowHelper.AddColumn(LtText,GetColor(LiColor));
+              END ELSE BEGIN
+                lRowHelper.AddColumn(LtText,'');
+              END;
+
+              LdDate := LdDate + 1;
+            UNTIL LdDate > (GdDate + 30);
+          END;
+        UNTIL GrEmployee.NEXT = 0;
+      END;
+
+      CurrPage.AddIn.CreateRows(lRowHelper.Get());
+      CurrPage.AddIn.CreateTable();
+    END;
+
+    PROCEDURE GetColor@1000000000(PiColor@1000000000 : Integer) : Text[7];
+    BEGIN
+      //GetColor
+
+      CASE PiColor OF
+        // rot
+        255: EXIT('#E47070');
+        // dunkelrot
+        128: EXIT('#DA3838');
+        // blau
+        16711680: EXIT('#70BDE4');
+        // dunkelblau
+        8388608: EXIT('#3838DA');
+        // gr±n
+        65280: EXIT('#70E470');
+        // dunkelgrÅn
+        32768: EXIT('#38DA38');
+        // gelb
+        65535: EXIT('#D8DA38');
+        // tÅrkis
+        8421376: EXIT('#70E3E4');
+        // violett
+        16711935: EXIT('#E470E3');
+        // lila
+        8388736: EXIT('#BD70E4');
+        // grau
+        8421504: EXIT('#AAAAAA');
+        // default
+        0: EXIT('');
+      END;
+    END;
+
+    PROCEDURE OutputAbsentDay@1000000001(PcAbsentDay@1000000000 : Code[10]) : Boolean;
+    BEGIN
+      IF GtFilterTAGroup <> '' THEN BEGIN
+        GrTAGrLine.RESET;
+        GrTAGrLine.SETRANGE(GrTAGrLine."Time Account Group No.",GtFilterTAGroup);
+        IF GrTAGrLine.FIND('-') THEN BEGIN
+          REPEAT
+            IF GrTAGrLine."Time Account No." <> '' THEN BEGIN
+              IF GrTAGrLine."Time Account No." = PcAbsentDay THEN BEGIN
+                EXIT(TRUE);
+              END;
+            END;
+          UNTIL GrTAGrLine.NEXT = 0;
+        END;
+      END ELSE BEGIN
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    EVENT AddIn@-1113500014::ControlAddInReady@5();
+    BEGIN
+      MatrixCreate;
+    END;
+
+    EVENT AddIn@-1113500014::ControlAddInResize@6();
+    BEGIN
+    END;
+
+    EVENT AddIn@-1113500014::CellClicked@7(index@1000000001 : Integer;data@1000000000 : Text);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

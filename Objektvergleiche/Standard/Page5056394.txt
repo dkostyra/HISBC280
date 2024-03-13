@@ -1,0 +1,81 @@
+OBJECT Page 5056394 DimensionCodeList/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.01.14;
+    Time=13:13:53;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Dimensionscode šbersicht;
+               ENU=Dimension Code List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5056270;
+    PageType=List;
+    CardPageID=DimensionCodeCard/TM;
+    OnOpenPage=BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056394');
+
+                 GrSetupTM.GET('1');
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1113500000;2;Field  ;
+                Name=No.;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 1113500088;2;Field  ;
+                Name=Description;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr=Description;
+                ImplicitType=Text250 }
+
+    { 1113500089;2;Field  ;
+                Name=Description2;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description2];
+                SourceExpr=Description2;
+                ImplicitType=Text30 }
+
+    { 1113500002;2;Field  ;
+                Name=DimensionRefEmployeeTableOpt;
+                CaptionML=[DEU=Personal Tabelle Option;
+                           ENU=Dimension Ref Employee Table Opt];
+                SourceExpr=DimensionRefEmployeeTableOpt;
+                ImplicitType=Option }
+
+    { 1113500003;2;Field  ;
+                Name=DimensionRefOrgFormTV;
+                CaptionML=[DEU=Organisationsform TV;
+                           ENU=Dimension Ref Org Form TV];
+                SourceExpr=DimensionRefOrgFormTV;
+                ImplicitType=Option }
+
+  }
+  CODE
+  {
+    VAR
+      GuApplServices@1113500015 : Codeunit 5056255;
+      GrSetupTM@1113500018 : Record 5056275;
+
+    BEGIN
+    END.
+  }
+}
+

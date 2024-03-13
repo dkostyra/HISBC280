@@ -1,0 +1,247 @@
+OBJECT Page 14123606 ES Live Variables
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Live Variablen;
+               ENU=Live Variables];
+    ApplicationArea=#All;
+    SourceTable=Table14123606;
+    PageType=List;
+    UsageCategory=Lists;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1240520070;1 ;ActionGroup;
+                      CaptionML=[DEU=&Variable;
+                                 ENU=V&ariable] }
+      { 1240520071;2 ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Relationen;
+                                 ENU=Relations];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123603;
+                      RunPageLink=Object Type=FIELD(Object Type),
+                                  Object ID=FIELD(Object ID);
+                      Promoted=Yes;
+                      Image=Track;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Type";
+                ImplicitType=Option }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object ID";
+                ImplicitType=Integer }
+
+    { 1240520013;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Caption";
+                ImplicitType=Text249 }
+
+    { 1240520015;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Entry No.";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520017;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Field ID";
+                ImplicitType=Integer }
+
+    { 1240520019;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Field Name";
+                ImplicitType=Text30 }
+
+    { 1240520021;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Reference Type";
+                ImplicitType=Option }
+
+    { 1240520023;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Reference ID";
+                ImplicitType=Integer }
+
+    { 1240520025;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Reference Name";
+                ImplicitType=Text250 }
+
+    { 1240520027;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Source Code";
+                ImplicitType=Text250 }
+
+    { 1240520029;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="File Position";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520031;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Source Code Line No.";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520033;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Table ID";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520035;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Table Caption";
+                Visible=FALSE;
+                ImplicitType=Text249 }
+
+    { 1240520037;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Variable Object Type";
+                ImplicitType=Option }
+
+    { 1240520039;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Variable Object ID";
+                ImplicitType=Integer }
+
+    { 1240520041;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Variable Object Caption";
+                ImplicitType=Text249 }
+
+    { 1240520075;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Variable Quick Security Type";
+                ImplicitType=Option }
+
+    { 1240520043;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Variable ID";
+                ImplicitType=Integer }
+
+    { 1240520045;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Variable Name";
+                ImplicitType=Text250 }
+
+    { 1240520047;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Variable Type";
+                ImplicitType=Text30 }
+
+    { 1240520049;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Variable Array Dimension";
+                ImplicitType=Text30 }
+
+    { 1240520051;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Variable is Temporary";
+                ImplicitType=Boolean }
+
+    { 1240520053;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Variable by Reference";
+                ImplicitType=Boolean }
+
+    { 1240520055;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Variable is a Parameter";
+                ImplicitType=Boolean }
+
+    { 1240520072;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Return Value";
+                ImplicitType=Boolean }
+
+    { 1240520057;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Parser Error";
+                ImplicitType=Boolean }
+
+    { 1240520059;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Limited Access Object";
+                ImplicitType=Boolean }
+
+    { 1240520061;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Free Access Object";
+                ImplicitType=Boolean }
+
+    { 1240520001;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Security Filter Object";
+                ImplicitType=Boolean }
+
+    { 1240520003;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Security Filter Table Object";
+                ImplicitType=Boolean }
+
+    { 1240520063;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Limited License Object";
+                ImplicitType=Boolean }
+
+    { 1240520065;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Limited License Table Object";
+                ImplicitType=Boolean }
+
+    { 1240520005;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Limited User Included Object";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1240520007;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Limited User Incl. Table Obj.";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1906771507;1;Part   ;
+                ApplicationArea=#ALL;
+                SubPageLink=Object Type=FIELD(Object Type),
+                            Object ID=FIELD(Object ID);
+                PagePartID=Page14123584;
+                Visible=TRUE;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

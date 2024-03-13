@@ -1,0 +1,78 @@
+OBJECT Codeunit 50013 DC Find Work Package
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    TableNo=6085593;
+    OnRun=VAR
+            Document@50000 : Record 6085590;
+            Field@50001 : Record 6085580;
+            CaptureMgt@50002 : Codeunit 6085576;
+            Comment@50003 : Record 6085594;
+            Text001@50004 : TextConst 'ENU=ToDo %1 identified.';
+            Value@50005 : Record 6085593;
+            Text002@50006 : TextConst 'DEU=Aufgabennr. zu Kreditor %1 konnte nicht identifiziert werden.;ENU=ToDo for Vendor %1 could not be identified';
+          BEGIN
+            IF Rec."Value (Text)" = '' THEN
+              EXIT;
+
+            Document.GET(Rec."Document No.");
+            IF NOT Field.GET(Document."Template No.",Field.Type::Header,Rec.Code) THEN
+              EXIT;
+
+            IF (NOT CaptureMgt.GetFieldValue(Document,Field,0,Value)) THEN
+              EXIT;
+
+            IF Rec."Value (Text)" <> '' THEN BEGIN
+              Rec."Value (Text)" := GetToDo(Rec."Value (Text)",Document."Source Record Name");
+              Rec."Is Valid" := "Value (Text)" <> '';
+              Rec.MODIFY;
+              IF Rec."Is Valid" THEN
+                Comment.Add(Document,Field,0,Comment.Area::Capture,Comment."Comment Type"::Information,STRSUBSTNO(Text001,Rec."Value (Text)"))
+              ELSE
+                Comment.Add(Document,Field,0,Comment.Area::Capture,Comment."Comment Type"::Information,STRSUBSTNO(Text002,Document."Source Record Name"));
+            END;
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE GetToDo@50001(pValue@50000 : Text[250];pVendName@50001 : Text[250]) pToDO : Text[250];
+    VAR
+      BudgetLine@50002 : Record 5026261;
+      Job@50003 : Record 167;
+      Vendor@50004 : Record 23;
+      lVendName@50005 : Text[250];
+    BEGIN
+      IF Job.GET(pValue) THEN BEGIN
+        pVendName := UPPERCASE(pVendName);
+        pVendName := DELCHR(pVendName,'=',' ');
+        BudgetLine.SETRANGE("Job No.",Job."No.");
+        BudgetLine.SETFILTER("Purchase By Vendor",'<>%1','');
+        IF BudgetLine.FINDSET THEN BEGIN
+          REPEAT
+            IF Vendor.GET(BudgetLine."Purchase By Vendor") THEN BEGIN
+              lVendName := UPPERCASE(Vendor.Name);
+              lVendName := DELCHR(lVendName,'=',' ');
+              IF STRPOS(pVendName,lVendName) <> 0 THEN
+                pToDO := BudgetLine."To-Do No.";
+            END;
+          UNTIL BudgetLine.NEXT = 0;
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      HIS Ticket#200046881
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,161 @@
+OBJECT Page 5056296 PeriodEnd/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.09.19;
+    Time=21:16:34;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Periodenende;
+               ENU=Period End];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5056275;
+    PageType=Card;
+    UsageCategory=Tasks;
+    OnOpenPage=VAR
+                 LiLimit@1113500000 : Integer;
+                 LiNumTotal@1113500001 : Integer;
+                 LbNot@1113500002 : Boolean;
+               BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetupTM.GET('1');
+
+                 GdFrDat := GrSetupTM.BeginOfCurrentPeriod;
+                 GdToDat := GrSetupTM.EndOfCurrentPeriod;
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1113500010;  ;ActionContainer;
+                      Name=<Action1113500010>;
+                      CaptionML=DEU=<Action1113500010>;
+                      ActionContainerType=RelatedInformation }
+      { 35      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 13      ;2   ;Action    ;
+                      Name=<Action13>;
+                      CaptionML=[DEU=Periodenende;
+                                 ENU=&End of Period];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Reject;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PeriodEnd;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1000000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1000000002;2;Field  ;
+                Name=BeginOfCurrentPeriod;
+                CaptionML=[DEU=Beginn aktuelle Periode;
+                           ENU=Begin Of Current Period];
+                ApplicationArea=#All;
+                SourceExpr=BeginOfCurrentPeriod;
+                ImplicitType=Date }
+
+    { 1000000003;2;Field  ;
+                Name=EndOfCurrentPeriod;
+                CaptionML=[DEU=Ende aktuelle Periode;
+                           ENU=End Of Current Period];
+                ApplicationArea=#All;
+                SourceExpr=EndOfCurrentPeriod;
+                ImplicitType=Date }
+
+    { 1000000004;2;Field  ;
+                Name=BeginOfCurrentYear;
+                CaptionML=[DEU=Beginn aktuelles Jahr;
+                           ENU=Begin Of Current Year];
+                ApplicationArea=#All;
+                SourceExpr=BeginOfCurrentYear;
+                ImplicitType=Date }
+
+    { 1000000005;2;Field  ;
+                Name=EndOfCurrentYear;
+                CaptionML=[DEU=Ende aktuelles Jahr;
+                           ENU=End Of Current Year];
+                ApplicationArea=#All;
+                SourceExpr=EndOfCurrentYear;
+                ImplicitType=Date }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1000000000 : Codeunit 5056250;
+      GuApplServices@1113500169 : Codeunit 5056255;
+      GoPermissionType@1000000002 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000001 : Boolean;
+      GwWindowMain@1113500165 : Dialog;
+      GrSetupTM@1113500114 : Record 5056275;
+      GdFrDat@1113500030 : Date;
+      GdToDat@1113500029 : Date;
+      TgText001@1113500210 : TextConst 'DEU=Wollen Sie die Periode vom %1 bis %2 beenden?;ENU=Do you want to finish the period from %1 to %2?';
+      TgText002@1113500205 : TextConst 'DEU=Beendet;ENU=Finished';
+      TgError999@1000000003 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE PeriodEnd@9();
+    VAR
+      LiMonthPeriod@1113500000 : Integer;
+      LiMonthYear@1113500001 : Integer;
+      LbExit@1113500002 : Boolean;
+      LbFlag@1113500004 : Boolean;
+    BEGIN
+      //PeriodEnd
+
+      IF CONFIRM(TgText001,FALSE,GdFrDat,GdToDat) THEN BEGIN
+        LiMonthPeriod := DATE2DMY(GdFrDat,2);
+        LiMonthYear := DATE2DMY(GrSetupTM.EndOfCurrentYear,2);
+        IF LiMonthPeriod = LiMonthYear THEN BEGIN
+          GrSetupTM.BeginOfCurrentYear := GuStdServices.TvGoMonth(GdFrDat,1,TRUE,FALSE);
+          GrSetupTM.EndOfCurrentYear := GuStdServices.TvGoYear(GrSetupTM.BeginOfCurrentYear,1,FALSE,FALSE) - 1;
+          GrSetupTM.MODIFY;
+        END;
+        GrSetupTM.BeginOfCurrentPeriod := GuStdServices.TvGoMonth(GdFrDat,1,FALSE,FALSE);
+        GrSetupTM.EndOfCurrentPeriod := GuStdServices.TvGoMonth(GdFrDat,2,FALSE,FALSE) - 1;
+        GrSetupTM.MODIFY;
+        MESSAGE(TgText002);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

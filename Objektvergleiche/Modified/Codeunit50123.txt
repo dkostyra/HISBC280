@@ -1,0 +1,61 @@
+OBJECT Codeunit 50123 Ext. Work Package
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetProductPostingGrp@50001(VAR WorkPackageVar@50003 : Record 5026269) : Code[20];
+    VAR
+      ItemLoc@50000 : Record 27;
+      ResourceLoc@50001 : Record 156;
+      GLAccountLoc@50002 : Record 15;
+    BEGIN
+      IF (WorkPackageVar."Invoice Type" = WorkPackageVar."Invoice Type"::" ") OR
+         (WorkPackageVar."Invoice No." = '')
+      THEN BEGIN
+        EXIT('');
+      END;
+
+      CASE WorkPackageVar."Invoice Type" OF
+        WorkPackageVar."Invoice Type"::Item:
+          BEGIN
+            ItemLoc.GET(WorkPackageVar."Invoice No.");
+            EXIT(ItemLoc."Gen. Prod. Posting Group");
+          END;
+        WorkPackageVar."Invoice Type"::Resource:
+          BEGIN
+            ResourceLoc.GET(WorkPackageVar."Invoice No.");
+            EXIT(ResourceLoc."Gen. Prod. Posting Group");
+          END;
+        WorkPackageVar."Invoice Type"::"Account (GL)":
+          BEGIN
+            GLAccountLoc.GET(WorkPackageVar."Invoice No.");
+            EXIT(GLAccountLoc."Gen. Prod. Posting Group");
+          END;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-15  stw     54           Get Product Group By Invoicing Type/No.
+    }
+    END.
+  }
+}
+

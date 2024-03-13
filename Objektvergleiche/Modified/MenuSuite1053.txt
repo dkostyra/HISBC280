@@ -1,0 +1,549 @@
+OBJECT MenuSuite 1053 Add-on CRK
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.05.21;
+    Time=12:00:00;
+    Version List=CRK10.13.03.00;
+  }
+  PROPERTIES
+  {
+  }
+  MENUNODES
+  {
+    { Menu           ;[{726AE355-96C7-4902-A037-78B37937DC8C}] ;Name=Reisekosten;
+                                                                CaptionML=[DEU=Reisekosten;
+                                                                           ENU=Travel Expenses];
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                ParentNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                Image=1;
+                                                                IsShortcut=No;
+                                                                Visible=Yes;
+                                                                Enabled=Yes;
+                                                                FirstChild=[{262E881D-96F4-4377-BE94-6710A8191B90}] }
+    { MenuGroup      ;[{262E881D-96F4-4377-BE94-6710A8191B90}] ;Name=Reisekosten Erfassung;
+                                                                CaptionML=[DEU=Reisekosten Erfassung;
+                                                                           ENU=Travel Entry];
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                ParentNodeID=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{1B0477D0-E92E-4D69-AA5D-AADC328A5B66}];
+                                                                FirstChild=[{7508311D-42AD-4768-B6BB-1394FEE79608}];
+                                                                IsDepartmentPage=Yes }
+    { MenuItem       ;[{7508311D-42AD-4768-B6BB-1394FEE79608}] ;Name=RK-öbersicht;
+                                                                CaptionML=[DEU=RK-Erfassung;
+                                                                           ENU=TE-List];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Codeunit;
+                                                                RunObjectID=5050278;
+                                                                ParentNodeID=[{262E881D-96F4-4377-BE94-6710A8191B90}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{A61FAF87-0FF8-46CD-ABAE-F240D2654FE2}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{A61FAF87-0FF8-46CD-ABAE-F240D2654FE2}] ;Name=RK-Gebuchte Abrechnung;
+                                                                CaptionML=[DEU=RK-Gebuchte Abrechnung;
+                                                                           ENU=Posted Accounts];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050266;
+                                                                ParentNodeID=[{262E881D-96F4-4377-BE94-6710A8191B90}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{7508311D-42AD-4768-B6BB-1394FEE79608}];
+                                                                DepartmentCategory=Lists }
+    { MenuGroup      ;[{1B0477D0-E92E-4D69-AA5D-AADC328A5B66}] ;Name=Reisekosten Genehmigung;
+                                                                CaptionML=[DEU=Reisekosten Genehmigung;
+                                                                           ENU=TE-Grant];
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                ParentNodeID=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{673CE9C1-474A-4702-9ECA-98F2C29996F6}];
+                                                                FirstChild=[{7123E889-80DF-48F1-89B3-4EFBB9149EAF}];
+                                                                IsDepartmentPage=Yes }
+    { MenuItem       ;[{7123E889-80DF-48F1-89B3-4EFBB9149EAF}] ;Name=RK-Genehmigung Reise;
+                                                                CaptionML=[DEU=RK-Genehmigung Reise;
+                                                                           ENU=Permission Travel];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050284;
+                                                                ParentNodeID=[{1B0477D0-E92E-4D69-AA5D-AADC328A5B66}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{E6094653-0614-4C36-8013-ADD7982CAC6E}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{E6094653-0614-4C36-8013-ADD7982CAC6E}] ;Name=RK-Sachliche PrÅfung;
+                                                                CaptionML=[DEU=RK-Sachliche PrÅfung;
+                                                                           ENU=Permission Account];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050288;
+                                                                ParentNodeID=[{1B0477D0-E92E-4D69-AA5D-AADC328A5B66}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{7123E889-80DF-48F1-89B3-4EFBB9149EAF}];
+                                                                DepartmentCategory=Tasks }
+    { MenuGroup      ;[{673CE9C1-474A-4702-9ECA-98F2C29996F6}] ;Name=Reisekosten PrÅfung;
+                                                                CaptionML=[DEU=Reisekosten PrÅfung;
+                                                                           ENU=TE-Proof];
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                ParentNodeID=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{827FB105-BC9C-4818-A94A-E38D52852DC9}];
+                                                                FirstChild=[{5E99C356-1BD5-43DC-8682-DAE7EC02727C}];
+                                                                IsDepartmentPage=Yes }
+    { MenuItem       ;[{5E99C356-1BD5-43DC-8682-DAE7EC02727C}] ;Name=RK-Abrechnung öbersicht;
+                                                                CaptionML=[DEU=RK-Fachliche PrÅfung;
+                                                                           ENU=TE-List];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050258;
+                                                                ParentNodeID=[{673CE9C1-474A-4702-9ECA-98F2C29996F6}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{6F139682-9256-420D-8D9D-24D42AA56485}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{6F139682-9256-420D-8D9D-24D42AA56485}] ;Name=RK Gebuchte Abrechnungen;
+                                                                CaptionML=[DEU=RK Gebuchte Abrechnungen;
+                                                                           ENU=TE-Posted Accounts];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050266;
+                                                                ParentNodeID=[{673CE9C1-474A-4702-9ECA-98F2C29996F6}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{AE7B1DD9-B3B2-44B5-9770-B9D9DE3B1537}];
+                                                                DepartmentCategory=Lists }
+    { MenuGroup      ;[{AE7B1DD9-B3B2-44B5-9770-B9D9DE3B1537}] ;Name=Periodische AktivitÑten;
+                                                                CaptionML=[DEU=Periodische AktivitÑten;
+                                                                           ENU=Periodic Activities];
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                ParentNodeID=[{673CE9C1-474A-4702-9ECA-98F2C29996F6}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{5E99C356-1BD5-43DC-8682-DAE7EC02727C}];
+                                                                FirstChild=[{D8D422BC-613E-4702-A40F-EE42875A9F62}];
+                                                                IsDepartmentPage=No }
+    { MenuItem       ;[{D8D422BC-613E-4702-A40F-EE42875A9F62}] ;Name=RK-Genehmigung Reise;
+                                                                CaptionML=[DEU=RK-Genehmigung Reise;
+                                                                           ENU=Grant Travel];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050284;
+                                                                ParentNodeID=[{AE7B1DD9-B3B2-44B5-9770-B9D9DE3B1537}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{7131C21F-9015-4E34-8EB1-61754D402BB8}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{7131C21F-9015-4E34-8EB1-61754D402BB8}] ;Name=RK-Sachliche PrÅfung;
+                                                                CaptionML=[DEU=RK-Sachliche PrÅfung;
+                                                                           ENU=Grant Account];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050288;
+                                                                ParentNodeID=[{AE7B1DD9-B3B2-44B5-9770-B9D9DE3B1537}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{7A075C51-AA54-4EDE-AB85-8B0CBDC374AB}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{7A075C51-AA54-4EDE-AB85-8B0CBDC374AB}] ;Name=RK-Import Schnittstelle;
+                                                                CaptionML=[DEU=RK-Import Schnittstelle;
+                                                                           ENU=TE Import Interface];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050365;
+                                                                ParentNodeID=[{AE7B1DD9-B3B2-44B5-9770-B9D9DE3B1537}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{B2A59FAF-F3C9-49AC-968B-884BDCB55586}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{B2A59FAF-F3C9-49AC-968B-884BDCB55586}] ;Name=RK-Mitarbeiter Abgleich;
+                                                                CaptionML=[DEU=RK-Mitarbeiter Abgleich;
+                                                                           ENU=Employee Adjustment];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Report;
+                                                                RunObjectID=5050256;
+                                                                ParentNodeID=[{AE7B1DD9-B3B2-44B5-9770-B9D9DE3B1537}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{4F8EBC23-0560-4653-B999-261E7DB5DB75}];
+                                                                DepartmentCategory=Reports and Analysis }
+    { MenuItem       ;[{4F8EBC23-0560-4653-B999-261E7DB5DB75}] ;Name=TE-Travel Reminder;
+                                                                CaptionML=[DEU=RK-Erinnerung ungenehmigte Reisen;
+                                                                           ENU=TE-Travel Reminder];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Report;
+                                                                RunObjectID=5050279;
+                                                                ParentNodeID=[{AE7B1DD9-B3B2-44B5-9770-B9D9DE3B1537}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{D8D422BC-613E-4702-A40F-EE42875A9F62}];
+                                                                DepartmentCategory=Reports and Analysis }
+    { MenuGroup      ;[{8D9C9473-EBD5-40B5-AA13-7440E507228C}] ;Name=Historie;
+                                                                CaptionML=[DEU=Historie;
+                                                                           ENU=History];
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                ParentNodeID=[{673CE9C1-474A-4702-9ECA-98F2C29996F6}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{5E99C356-1BD5-43DC-8682-DAE7EC02727C}];
+                                                                FirstChild=[{AE060D9B-D864-46EE-B207-BCC722D67608}];
+                                                                IsDepartmentPage=No }
+    { MenuItem       ;[{AE060D9B-D864-46EE-B207-BCC722D67608}] ;Name=RK-Import Posten;
+                                                                CaptionML=[DEU=RK-Import Posten;
+                                                                           ENU=Import Entries];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050366;
+                                                                ParentNodeID=[{8D9C9473-EBD5-40B5-AA13-7440E507228C}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{00000000-0000-0000-0000-000000000000}];
+                                                                DepartmentCategory=History }
+    { MenuGroup      ;[{827FB105-BC9C-4818-A94A-E38D52852DC9}] ;Name=Reisekosten Verwaltung;
+                                                                CaptionML=[DEU=Reisekosten Verwaltung;
+                                                                           ENU=Travel Administration];
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                ParentNodeID=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{BDD61878-ED40-4D42-BC31-698278D63D5D}];
+                                                                FirstChild=[{506C2F07-B64C-4E70-B653-A7E7BEC9A3B7}];
+                                                                IsDepartmentPage=Yes }
+    { MenuItem       ;[{506C2F07-B64C-4E70-B653-A7E7BEC9A3B7}] ;Name=RK-Belegartenplan;
+                                                                CaptionML=[DEU=RK-Belegartenplan;
+                                                                           ENU=TE Chart];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050254;
+                                                                ParentNodeID=[{827FB105-BC9C-4818-A94A-E38D52852DC9}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{F065268F-2C5C-45A1-B5D9-E88797D5D473}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{F065268F-2C5C-45A1-B5D9-E88797D5D473}] ;Name=RK-Mitarbeiter;
+                                                                CaptionML=[DEU=RK-Mitarbeiter;
+                                                                           ENU=TE-Employee];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050251;
+                                                                ParentNodeID=[{827FB105-BC9C-4818-A94A-E38D52852DC9}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{506C2F07-B64C-4E70-B653-A7E7BEC9A3B7}];
+                                                                DepartmentCategory=Lists }
+    { MenuGroup      ;[{BDD61878-ED40-4D42-BC31-698278D63D5D}] ;Name=Reisekosten Berichte;
+                                                                CaptionML=[DEU=Reisekosten Berichte;
+                                                                           ENU=Travel Reports];
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                ParentNodeID=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{2BCD1735-BDA3-4473-917B-D67276B4F363}];
+                                                                FirstChild=[{F80E6824-C60B-437C-A89D-E721B6D857FE}];
+                                                                IsDepartmentPage=Yes }
+    { MenuItem       ;[{F80E6824-C60B-437C-A89D-E721B6D857FE}] ;Name=RK-Abrechnung;
+                                                                CaptionML=[DEU=RK-Abrechnung;
+                                                                           ENU=TE-Account];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Report;
+                                                                RunObjectID=5050250;
+                                                                ParentNodeID=[{BDD61878-ED40-4D42-BC31-698278D63D5D}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{1644F1E4-DB1B-4B82-A0BF-7C63276B9A1C}];
+                                                                DepartmentCategory=Reports and Analysis }
+    { MenuItem       ;[{1644F1E4-DB1B-4B82-A0BF-7C63276B9A1C}] ;Name=RK-Abrechnung Buchungsbeleg;
+                                                                CaptionML=[DEU=RK-Gebuchte Abrechnung;
+                                                                           ENU=TE-Posting Accounts];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Report;
+                                                                RunObjectID=5050254;
+                                                                ParentNodeID=[{BDD61878-ED40-4D42-BC31-698278D63D5D}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{2C771DEF-E815-4A68-B259-5FBADA8A6A3C}];
+                                                                DepartmentCategory=Reports and Analysis }
+    { MenuItem       ;[{2C771DEF-E815-4A68-B259-5FBADA8A6A3C}] ;Name=RK-Abrechnung Quer;
+                                                                CaptionML=[DEU=RK-Abrechnung Querformat;
+                                                                           ENU=TE-Account Landscape format];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Report;
+                                                                RunObjectID=5050255;
+                                                                ParentNodeID=[{BDD61878-ED40-4D42-BC31-698278D63D5D}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{6594DD65-CED8-48F5-94B4-E7397FD9FD57}];
+                                                                DepartmentCategory=Reports and Analysis }
+    { MenuItem       ;[{6594DD65-CED8-48F5-94B4-E7397FD9FD57}] ;Name=RK-Steuerpflicht Steuerart;
+                                                                CaptionML=[DEU=RK-Steuern nach Steuerart;
+                                                                           ENU=TE-Tax to Tax Type];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Report;
+                                                                RunObjectID=5050259;
+                                                                ParentNodeID=[{BDD61878-ED40-4D42-BC31-698278D63D5D}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{848759DC-B01B-4CE8-AA28-AD8288FFE6F4}];
+                                                                DepartmentCategory=Reports and Analysis }
+    { MenuItem       ;[{848759DC-B01B-4CE8-AA28-AD8288FFE6F4}] ;Name=RK-Fahrtenbuch Mitarbeiter;
+                                                                CaptionML=[DEU=RK-Fahrtenbuch nach Mitarbeiter;
+                                                                           ENU=TE-Drivers Logbook Employee];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Report;
+                                                                RunObjectID=5050263;
+                                                                ParentNodeID=[{BDD61878-ED40-4D42-BC31-698278D63D5D}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{B38D3B2E-BFB1-43DA-9E38-E69B5486563D}];
+                                                                DepartmentCategory=Reports and Analysis }
+    { MenuItem       ;[{B38D3B2E-BFB1-43DA-9E38-E69B5486563D}] ;Name=RK-Fahrtenbuch;
+                                                                CaptionML=[DEU=RK-Fahrtenbuch nach Dienstwagen;
+                                                                           ENU=TE-Drivers Logbook Staff Car];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Report;
+                                                                RunObjectID=5050264;
+                                                                ParentNodeID=[{BDD61878-ED40-4D42-BC31-698278D63D5D}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{AE8F492D-604A-42FE-84D3-D934FF627D56}];
+                                                                DepartmentCategory=Reports and Analysis }
+    { MenuItem       ;[{AE8F492D-604A-42FE-84D3-D934FF627D56}] ;Name=RK-Genehmigungsgruppe;
+                                                                CaptionML=[DEU=RK-Genehmigungsgruppen;
+                                                                           ENU=TE-Authorization Groups];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Report;
+                                                                RunObjectID=5050269;
+                                                                ParentNodeID=[{BDD61878-ED40-4D42-BC31-698278D63D5D}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{69C42C2A-3D95-436A-B9F0-768061556FAF}];
+                                                                DepartmentCategory=Reports and Analysis }
+    { MenuItem       ;[{69C42C2A-3D95-436A-B9F0-768061556FAF}] ;Name=RK-Bescheinigungswerte;
+                                                                CaptionML=[DEU=RK-Bescheinigungswerte;
+                                                                           ENU=TE-Clarification];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Report;
+                                                                RunObjectID=5050270;
+                                                                ParentNodeID=[{BDD61878-ED40-4D42-BC31-698278D63D5D}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{852A02CA-2A8C-49FD-BD5C-A254F71D196A}];
+                                                                DepartmentCategory=Reports and Analysis }
+    { MenuItem       ;[{852A02CA-2A8C-49FD-BD5C-A254F71D196A}] ;Name=TE-Vouchertype/Employee/Month;
+                                                                CaptionML=[DEU=RK-Mitarbeiter, Belegart, Monat;
+                                                                           ENU=TE-Vouchertype/Employee/Month];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Report;
+                                                                RunObjectID=5050275;
+                                                                ParentNodeID=[{BDD61878-ED40-4D42-BC31-698278D63D5D}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{92A3B50D-E6D3-4D3B-8AF6-8DEDA504903A}];
+                                                                DepartmentCategory=Reports and Analysis }
+    { MenuItem       ;[{92A3B50D-E6D3-4D3B-8AF6-8DEDA504903A}] ;Name=RK-Lohntabelle;
+                                                                CaptionML=[DEU=RK-Lohndaten Åbertragen;
+                                                                           ENU=TE-Export Wages Table];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Codeunit;
+                                                                RunObjectID=5050286;
+                                                                ParentNodeID=[{BDD61878-ED40-4D42-BC31-698278D63D5D}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{F80E6824-C60B-437C-A89D-E721B6D857FE}];
+                                                                DepartmentCategory=Reports and Analysis }
+    { MenuGroup      ;[{2BCD1735-BDA3-4473-917B-D67276B4F363}] ;Name=Reisekosten Einrichtung;
+                                                                CaptionML=[DEU=Reisekosten Einrichtung;
+                                                                           ENU=Travel Setup];
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                ParentNodeID=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{262E881D-96F4-4377-BE94-6710A8191B90}];
+                                                                FirstChild=[{B74FB63C-B20E-4156-8C12-6FF88E4E8D93}];
+                                                                IsDepartmentPage=Yes }
+    { MenuItem       ;[{B74FB63C-B20E-4156-8C12-6FF88E4E8D93}] ;Name=RK-Einrichtung;
+                                                                CaptionML=[DEU=RK-Einrichtung;
+                                                                           ENU=TE-Setup];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050256;
+                                                                ParentNodeID=[{2BCD1735-BDA3-4473-917B-D67276B4F363}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{C6F3AC47-AFA1-43EC-9C73-7EADC5B9246D}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{C6F3AC47-AFA1-43EC-9C73-7EADC5B9246D}] ;Name=RK-Spesengruppen;
+                                                                CaptionML=[DEU=RK-Spesengruppen;
+                                                                           ENU=TE-Expenses Groups];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050252;
+                                                                ParentNodeID=[{2BCD1735-BDA3-4473-917B-D67276B4F363}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{6C9962C1-FFF7-4488-A0D9-0F8699842A9F}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{6C9962C1-FFF7-4488-A0D9-0F8699842A9F}] ;Name=RK-Abrechnungsgruppen;
+                                                                CaptionML=[DEU=RK-Abrechnungsgruppen;
+                                                                           ENU=TE-Account Groups];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050275;
+                                                                ParentNodeID=[{2BCD1735-BDA3-4473-917B-D67276B4F363}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{9E55CFBB-FC30-4D68-A436-34474C0AC71F}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{9E55CFBB-FC30-4D68-A436-34474C0AC71F}] ;Name=RK-Genehmigungsgruppen;
+                                                                CaptionML=[DEU=RK-Genehmigungsgruppen;
+                                                                           ENU=TE-Permission Groups];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050285;
+                                                                ParentNodeID=[{2BCD1735-BDA3-4473-917B-D67276B4F363}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{4A5BFC55-36C1-4D16-B62F-102EC091B57B}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{4A5BFC55-36C1-4D16-B62F-102EC091B57B}] ;Name=RK-Mitarbeiter Zugriffsrechte;
+                                                                CaptionML=[DEU=RK-Mitarbeiter Zugriffsrechte;
+                                                                           ENU=TE-Employee Access];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050273;
+                                                                ParentNodeID=[{2BCD1735-BDA3-4473-917B-D67276B4F363}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{EE7AA276-F6F0-4217-8EB9-4AA02669D8A8}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{EE7AA276-F6F0-4217-8EB9-4AA02669D8A8}] ;Name=RK-Dienstwagen zuordnen;
+                                                                CaptionML=[DEU=RK-Dienstwagen;
+                                                                           ENU=TE-Staff Car];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050286;
+                                                                ParentNodeID=[{2BCD1735-BDA3-4473-917B-D67276B4F363}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{620E82CA-B15E-45EF-B5E7-2B0E6AA6C250}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{620E82CA-B15E-45EF-B5E7-2B0E6AA6C250}] ;Name=RK-LÑnder;
+                                                                CaptionML=[DEU=RK-LÑnder;
+                                                                           ENU=TE-Country];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050280;
+                                                                ParentNodeID=[{2BCD1735-BDA3-4473-917B-D67276B4F363}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{41E43201-8DEF-4099-9121-B20E4DE5818A}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{41E43201-8DEF-4099-9121-B20E4DE5818A}] ;Name=RK-Reisearten;
+                                                                CaptionML=[DEU=RK-Reisearten;
+                                                                           ENU=TE-Travel Types];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050296;
+                                                                ParentNodeID=[{2BCD1735-BDA3-4473-917B-D67276B4F363}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{5298A325-4565-45D9-B326-9095BE01C535}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{5298A325-4565-45D9-B326-9095BE01C535}] ;Name=RK-Reisewege;
+                                                                CaptionML=[DEU=RK-Reisewege;
+                                                                           ENU=TE-Distance];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050301;
+                                                                ParentNodeID=[{2BCD1735-BDA3-4473-917B-D67276B4F363}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{A753B12D-E988-4332-9470-0834D1773BE8}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{A753B12D-E988-4332-9470-0834D1773BE8}] ;Name=RK-Reiseziele;
+                                                                CaptionML=[DEU=RK-Reiseziele;
+                                                                           ENU=TE-Destinations];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050300;
+                                                                ParentNodeID=[{2BCD1735-BDA3-4473-917B-D67276B4F363}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{DD832A33-EA9A-43E3-BF90-20EDCCF53DB5}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{DD832A33-EA9A-43E3-BF90-20EDCCF53DB5}] ;Name=TE-Travel-Purposes;
+                                                                CaptionML=[DEU=RK-Reisezwecke;
+                                                                           ENU=TE-Travel-Purposes];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050302;
+                                                                ParentNodeID=[{2BCD1735-BDA3-4473-917B-D67276B4F363}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{A66897B6-8067-4010-B1F4-459663F63C2F}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{A66897B6-8067-4010-B1F4-459663F63C2F}] ;Name=TE-G/L Setup Matrix;
+                                                                CaptionML=[DEU=RK-Sachkonten Matrix;
+                                                                           ENU=TE-G/L Setup Matrix];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050322;
+                                                                ParentNodeID=[{2BCD1735-BDA3-4473-917B-D67276B4F363}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{B75484A5-46FD-49D5-8B0B-1E57798B71FB}];
+                                                                DepartmentCategory=Lists }
+    { MenuItem       ;[{B75484A5-46FD-49D5-8B0B-1E57798B71FB}] ;Name=TE Create Setup Data;
+                                                                CaptionML=[DEU=RK-Einrichtungsdaten erstellen;
+                                                                           ENU=TE-Create Setup Data];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050271;
+                                                                ParentNodeID=[{2BCD1735-BDA3-4473-917B-D67276B4F363}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{F2A6DC90-DFC6-4151-939E-A138CEE1DA32}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{F2A6DC90-DFC6-4151-939E-A138CEE1DA32}] ;Name=RK-AktivitÑtenposten;
+                                                                AccessByPermission=TableData 5050281=R;
+                                                                CaptionML=[DEU=RK-AktivitÑtenposten;
+                                                                           ENU=TE-Activity Entries];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Page;
+                                                                RunObjectID=5050359;
+                                                                ParentNodeID=[{2BCD1735-BDA3-4473-917B-D67276B4F363}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{D0942B6A-1441-4D9E-ADBC-12C20D7CD32E}];
+                                                                DepartmentCategory=Tasks }
+    { MenuItem       ;[{D0942B6A-1441-4D9E-ADBC-12C20D7CD32E}] ;Name=TE-Copy Company Overlapping;
+                                                                CaptionML=[DEU=RK-Kopieren mandantenÅbergreifend;
+                                                                           ENU=TE-Copy Company Overlapping];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Report;
+                                                                RunObjectID=5050262;
+                                                                ParentNodeID=[{2BCD1735-BDA3-4473-917B-D67276B4F363}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{7445E581-DE29-46C9-A849-B777B83D2970}];
+                                                                DepartmentCategory=Reports and Analysis }
+    { MenuItem       ;[{7445E581-DE29-46C9-A849-B777B83D2970}] ;Name=TE-Import Flatrate;
+                                                                CaptionML=[DEU=RK-PauschalsÑtze einlesen;
+                                                                           ENU=TE-Import Flatrate];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Report;
+                                                                RunObjectID=5050268;
+                                                                ParentNodeID=[{2BCD1735-BDA3-4473-917B-D67276B4F363}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{F38DC651-6BC1-4CCF-997E-78D83F56A1B0}];
+                                                                DepartmentCategory=Reports and Analysis }
+    { MenuItem       ;[{F38DC651-6BC1-4CCF-997E-78D83F56A1B0}] ;Name=CRK Import Flatrate Austria;
+                                                                CaptionML=[DEU=RK-PauschalsÑtze einlesen ôsterreich;
+                                                                           ENU=TE-Import Flatrate Austria];
+                                                                ApplicationArea=#All;
+                                                                MemberOfMenu=[{726AE355-96C7-4902-A037-78B37937DC8C}];
+                                                                RunObjectType=Report;
+                                                                RunObjectID=5050271;
+                                                                ParentNodeID=[{2BCD1735-BDA3-4473-917B-D67276B4F363}];
+                                                                Visible=Yes;
+                                                                NextNodeID=[{B74FB63C-B20E-4156-8C12-6FF88E4E8D93}];
+                                                                DepartmentCategory=Reports and Analysis }
+  }
+}

@@ -1,0 +1,57 @@
+OBJECT Table 5026125 UPG Comment Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.06.18;
+    Time=12:00:00;
+    Version List=UPG PSA11.00;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Table Name          ;Option        ;CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name];
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Artikel,Ressource,Projekt,,Ressourcengruppe,Bankkonto,Kampagne,Anlage,Versicherung,Katalogartikel,IC-Partner,,,Hauptprojekt;
+                                                                    ENU=G/L Account,Customer,Vendor,Item,Resource,Job,,Resource Group,Bank Account,Campaign,Fixed Asset,Insurance,Nonstock Item,IC Partner,,,Main Job];
+                                                   OptionString=G/L Account,Customer,Vendor,Item,Resource,Job,,Resource Group,Bank Account,Campaign,Fixed Asset,Insurance,Nonstock Item,IC Partner,,,Main Job }
+    { 2   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 5025886;;Separator           ;Option        ;CaptionML=[DEU=Separator;
+                                                              ENU=Separator];
+                                                   OptionCaptionML=[DEU=" ,Leerzeichen,Enter";
+                                                                    ENU=" ,Space,Carriage Return"];
+                                                   OptionString=[ ,Space,Carriage Return];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Table Name,No.,Line No.                 ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------------------------------------
+      DM   David Maravic
+      ---------------------------------------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------------------------------------
+      001 2018-02-06  dm   1840         Created
+    }
+    END.
+  }
+}
+

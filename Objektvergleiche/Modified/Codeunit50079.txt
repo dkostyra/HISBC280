@@ -1,0 +1,62 @@
+OBJECT Codeunit 50079 Ext. Excel Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.03.23;
+    Time=11:32:41;
+    Version List=KVS14.25;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,370,OnBeforeParseCellValue)]
+    LOCAL PROCEDURE ParseCellValueForX2Excel@50001(VAR ExcelBuffer@50000 : Record 370;VAR Value@50001 : Text;VAR FormatString@50002 : Text;VAR IsHandled@50003 : Boolean);
+    VAR
+      Decimal@50005 : Decimal;
+    BEGIN
+      ExcelBuffer.NumberFormat := COPYSTR(FormatString,1,30);
+
+      IF FormatString = '@' THEN BEGIN
+        ExcelBuffer."Cell Type" := ExcelBuffer."Cell Type"::Text;
+        ExcelBuffer."Cell Value as Text" := COPYSTR(Value,1,250);
+        IsHandled := TRUE;
+        EXIT;
+      END;
+
+      EVALUATE(Decimal,Value);
+
+      IF STRPOS(FormatString,':') <> 0 THEN BEGIN
+        // Excel Time is stored in OADate format
+        ExcelBuffer."Cell Type" := ExcelBuffer."Cell Type"::Time;
+        ExcelBuffer."Cell Value as Text" := FORMAT(DT2TIME(ExcelBuffer.ConvertDateTimeDecimalToDateTime(Decimal)));
+        IsHandled := TRUE;
+        EXIT;
+      END;
+
+      IF ((STRPOS(FormatString,'y') <> 0) OR
+          (STRPOS(FormatString,'m') <> 0) OR
+          (STRPOS(FormatString,'d') <> 0)) AND
+         (STRPOS(FormatString,'Red') = 0)
+      THEN BEGIN
+        ExcelBuffer."Cell Type" := ExcelBuffer."Cell Type"::Date;
+        ExcelBuffer."Cell Value as Text" := FORMAT(DT2DATE(ExcelBuffer.ConvertDateTimeDecimalToDateTime(Decimal)));
+        IsHandled := TRUE;
+        EXIT;
+      END;
+
+      ExcelBuffer."Cell Type" := ExcelBuffer."Cell Type"::Number;
+      ExcelBuffer."Cell Value as Text" := FORMAT(ROUND(Decimal,0.000001),0,1);
+      IsHandled := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

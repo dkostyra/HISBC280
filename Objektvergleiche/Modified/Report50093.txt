@@ -1,0 +1,206 @@
+OBJECT Report 50093 HIS Copy User Metadata
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.11.22;
+    Time=11:59:12;
+    Version List=HIS,KVS14.11;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Benutzer-Metadaten kopieren;
+               ENU=Copy User Metadata];
+    ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   DeleteOldMetaData := FALSE;
+                 END;
+
+    OnPreReport=VAR
+                  UserMetadata@1000000001 : Record 2000000075;
+                  ProfileMetadata@1000000000 : Record 2000000074;
+                BEGIN
+                  IF ToId = '' THEN BEGIN
+                    ERROR(Text001);
+                  END;
+
+                  IF FromUserId = '' THEN BEGIN
+                    ERROR(Text003);
+                  END;
+
+                  CASE ToType OF
+                    ToType::User:
+                      BEGIN
+                        ToUser.SETRANGE("User Name", ToId);
+                        ToUser.FINDFIRST;
+                        IF DeleteOldMetaData THEN BEGIN
+                          UserMetadata.SETRANGE("User SID",ToUser."User Security ID");
+                          UserMetadata.DELETEALL(TRUE);
+                        END;
+                      END;
+                    ToType::Profile:
+                      BEGIN
+                        ToProfile.GET(ToId);
+                        IF DeleteOldMetaData THEN BEGIN
+                          ProfileMetadata.SETRANGE("Profile ID",ToProfile."Profile ID");
+                          ProfileMetadata.DELETEALL(TRUE);
+                        END;
+                      END;
+                  END;
+                END;
+
+    OnPostReport=BEGIN
+                   MESSAGE(Text002);
+                 END;
+
+  }
+  DATASET
+  {
+    { 3832;    ;DataItem;UserMetadata        ;
+               DataItemTable=Table2000000075;
+               DataItemTableView=SORTING(User SID,Page ID,Personalization ID);
+               OnPreDataItem=BEGIN
+                               SETRANGE("User ID", FromUserId);
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  ToUserMetadata@1000000000 : Record 2000000075;
+                                  ToProfileMetadata@1000000001 : Record 2000000074;
+                                BEGIN
+                                  CASE ToType OF
+                                    ToType::User:
+                                      BEGIN
+                                        ToUserMetadata := UserMetadata;
+                                        ToUserMetadata."User SID" := ToUser."User Security ID";
+                                        IF ToUserMetadata.INSERT THEN;
+                                      END;
+                                    ToType::Profile:
+                                      BEGIN
+                                        ToProfileMetadata."Profile ID" := ToProfile."Profile ID";
+                                        ToProfileMetadata."Page ID" := UserMetadata."Page ID";
+                                        ToProfileMetadata."Personalization ID" := UserMetadata."Personalization ID";
+                                        ToProfileMetadata.Date := UserMetadata.Date;
+                                        ToProfileMetadata.Time := UserMetadata.Time;
+                                        ToProfileMetadata."Page Metadata Delta" := UserMetadata."Page Metadata Delta";
+                                        ToProfileMetadata.Description := UserMetadata.Description;
+                                        IF ToProfileMetadata.INSERT THEN;
+                                      END;
+                                  END;
+                                END;
+
+               CalcFields=Page Metadata Delta }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnInit=BEGIN
+               ToType := ToType::User;
+             END;
+
+    }
+    CONTROLS
+    {
+      { 1000000000;;Container;
+                  ContainerType=ContentArea }
+
+      { 1000000001;1;Group  ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options];
+                  GroupType=Group }
+
+      { 1000000002;2;Field  ;
+                  Name=FromUserIdField;
+                  CaptionML=[DEU=Von Benutzer ID;
+                             ENU=From User ID];
+                  SourceExpr=FromUserId;
+                  OnLookup=BEGIN
+                             EXIT(LookupUser(Text));
+                           END;
+                            }
+
+      { 1000000004;2;Field  ;
+                  Name=ToTypeField;
+                  CaptionML=[DEU=Auf Art;
+                             ENU=To Type];
+                  OptionCaptionML=[DEU=Benutzer,Profile;
+                                   ENU=User,Profile];
+                  SourceExpr=ToType }
+
+      { 1000000003;2;Field  ;
+                  Name=ToIdField;
+                  CaptionML=[DEU=Auf ID;
+                             ENU=To ID];
+                  SourceExpr=ToId;
+                  OnLookup=BEGIN
+                             CASE ToType OF
+                               ToType::User:
+                                 EXIT(LookupUser(Text));
+                               ToType::Profile:
+                                 EXIT(LookupProfile(Text));
+                             END;
+                           END;
+                            }
+
+      { 1000000005;2;Field  ;
+                  Name=DeleteOldMetaDataField;
+                  CaptionML=[DEU=Alte Metadaten vorher l”schen;
+                             ENU=Delete old metadata];
+                  SourceExpr=DeleteOldMetaData }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      ToUser@1000000003 : Record 2000000120;
+      ToProfile@1000000007 : Record 2000000072;
+      ToId@1000000001 : Text[1024];
+      Text001@1000000002 : TextConst 'DEU=Auf-ID darf nicht leer sein.;ENU=To ID must not be empty.';
+      Text002@1000000005 : TextConst 'DEU=Benutzermetadaten erfolgreich kopiert.;ENU=Copied User Metadata successfully.';
+      ToType@1000000006 : 'User,Profile';
+      Text003@1000000000 : TextConst 'DEU=Von Benutzer ID darf nicht leer sein.;ENU=From User ID must not be empty.';
+      FromUserId@1000000004 : Text[1024];
+      DeleteOldMetaData@1000000008 : Boolean;
+
+    PROCEDURE LookupUser@1000000013(VAR Text@1000000001 : Text[1024]) : Boolean;
+    VAR
+      UserMgt@1000000003 : Codeunit 418;
+      UserName@1000000000 : Code[50];
+      SID@1000000002 : GUID;
+    BEGIN
+      IF UserMgt.LookupUser(UserName, SID) THEN BEGIN
+        Text := UserName;
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE LookupProfile@1000000001(VAR Text@1000000000 : Text[1024]) : Boolean;
+    VAR
+      Profile@1000000001 : Record 2000000072;
+    BEGIN
+      Profile."Profile ID" := Text;
+      IF PAGE.RUNMODAL(PAGE::"Profile List", Profile) = ACTION::LookupOK THEN BEGIN
+        Text := Profile."Profile ID";
+        EXIT(TRUE);
+      END;
+      EXIT(FALSE);
+    END;
+
+    BEGIN
+    {
+      HIS
+      --------------------------------------------------------------------------------
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

@@ -1,0 +1,247 @@
+OBJECT Codeunit 5048903 Com. Jnl.-Post Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.07.23;
+    Time=15:27:10;
+    Version List=KFW10.00.50,KVS14.35;
+  }
+  PROPERTIES
+  {
+    TableNo=5048885;
+    Permissions=TableData 113=rm,
+                TableData 115=rm,
+                TableData 5048883=imd,
+                TableData 5048887=imd;
+    OnRun=BEGIN
+            RunWithCheck(Rec);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ComJnlLine@1113300000 : Record 5048885;
+      ComEntry@1113300001 : Record 5048883;
+      ComEntry2@1140000 : Record 5048883;
+      SalesInvLine@1113300003 : Record 113;
+      SalesCrMemoLine@1113300004 : Record 115;
+      ComRegister@1113300005 : Record 5048887;
+      ComJnlCheckLine@1113300007 : Codeunit 5048902;
+      NextEntryNo@1113300008 : Integer;
+
+    PROCEDURE GetComReg@2(VAR newComRegisterVar@1113300000 : Record 5048887);
+    BEGIN
+      newComRegisterVar := ComRegister;
+    END;
+
+    PROCEDURE RunWithCheck@3(VAR comJnlLine2Var@1000 : Record 5048885);
+    BEGIN
+      ComJnlLine.COPY(comJnlLine2Var);
+      Code;
+      comJnlLine2Var := ComJnlLine;
+    END;
+
+    LOCAL PROCEDURE Code@1();
+    VAR
+      Job@60000 : Record 167;
+    BEGIN
+      WITH ComJnlLine DO BEGIN
+        IF EmptyLine THEN BEGIN
+          EXIT;
+        END;
+
+        ComJnlCheckLine.RUN(ComJnlLine);
+
+        IF NextEntryNo = 0 THEN BEGIN
+          ComEntry.LOCKTABLE;
+          IF ComEntry.FINDLAST THEN BEGIN
+            NextEntryNo := ComEntry."Entry No.";
+          END;
+          NextEntryNo := NextEntryNo + 1;
+        END;
+
+        IF "Document Date" = 0D THEN BEGIN
+          "Document Date" := "Posting Date";
+        END;
+
+        IF ComRegister."No." = 0 THEN BEGIN
+          ComRegister.LOCKTABLE;
+          IF (NOT ComRegister.FINDLAST) OR (ComRegister."To Entry No." <> 0) THEN BEGIN
+            ComRegister.INIT;
+            ComRegister."No." := ComRegister."No." + 1;
+            ComRegister."From Entry No." := NextEntryNo;
+            ComRegister."To Entry No." := NextEntryNo;
+            ComRegister."Creation Date" := TODAY;
+            ComRegister."Source Code" := "Source Code";
+            ComRegister."Journal Batch Name" := "Journal Batch Name";
+            ComRegister."User ID" := USERID;
+            ComRegister.INSERT;
+          END;
+        END;
+        ComRegister."To Entry No." := NextEntryNo;
+        ComRegister.MODIFY;
+
+        ComEntry.INIT;
+        ComEntry."Salesperson Code" := "Salesperson Code";
+        ComEntry."Posting Date" := "Posting Date";
+        ComEntry."Document Type" := "Document Type";
+        ComEntry."Document No." := "Document No.";
+        ComEntry."Document Line No." := "Document Line No.";
+        ComEntry."Document Date" := "Document Date";
+        ComEntry."Posting Description" := "Posting Description";
+        ComEntry."Currency Factor" := "Currency Factor";
+        ComEntry."Currency Code" := "Currency Code";
+        ComEntry."Commission %" := "Commission %";
+        ComEntry."Commission Base Amount (LCY)" := "Commission Base Amount (LCY)";
+        ComEntry."Commission Amount (LCY)" := "Commission Amount (LCY)";
+        ComEntry.Type := Type;
+        ComEntry."No." := "No.";
+        ComEntry."Customer No." := "Customer No.";
+        ComEntry."Customer Commission Group" := "Customer Commission Group";
+        ComEntry."Product Commission Group" := "Product Commission Group";
+        ComEntry."Shortcut Dimension 1 Code" := "Shortcut Dimension 1 Code";
+        ComEntry."Shortcut Dimension 2 Code" := "Shortcut Dimension 2 Code";
+        ComEntry."Journal Batch Name" := "Journal Batch Name";
+        ComEntry."Reason Code" := "Reason Code";
+        ComEntry."Source Code" := "Source Code";
+        ComEntry."Gen. Bus. Posting Group" := "Gen. Bus. Posting Group";
+        ComEntry."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
+        ComEntry.Correction := Correction;
+        ComEntry."Correction Entry No." := "Correction Entry No.";
+        ComEntry."Commission Base" := "Commission Base";
+        ComEntry."Doc.-Line Amt. Inc. VAT (LCY)" := "Doc.-Line Amt. Inc. VAT (LCY)";
+        ComEntry."Doc.-Line Amt. (LCY)" := "Doc.-Line Amt. (LCY)";
+        ComEntry."Doc.-Line Cost (LCY)" := "Doc.-Line Cost (LCY)";
+        ComEntry."Doc.-Line Adj. Cost (LCY)" := "Doc.-Line Adj. Cost (LCY)";
+        ComEntry."Doc.-Line Profit (LCY)" := "Doc.-Line Profit (LCY)";
+        ComEntry."Doc.-Line Adj. Profit (LCY)" := "Doc.-Line Adj. Profit (LCY)";
+        ComEntry."Calculation For" := "Calculation For";
+        ComEntry.User := USERID;
+        ComEntry."Entry No." := NextEntryNo;
+
+        // HIS.DAKO++
+        HIS_TransferCustomFields(ComJnlLine,ComEntry);
+        // HIS.DAKO--
+        ComEntry.INSERT;
+        NextEntryNo := NextEntryNo + 1;
+
+        IF Correction THEN BEGIN
+          TESTFIELD("Correction Entry No.");
+          ComEntry2.GET("Correction Entry No.");
+          ComEntry2.TESTFIELD(Correction, FALSE);
+          ComEntry2.TESTFIELD("Posting Date", ComEntry."Posting Date");
+          ComEntry2.TESTFIELD("Salesperson Code", ComEntry."Salesperson Code");
+          ComEntry2.TESTFIELD("Commission Base", ComEntry."Commission Base");
+          ComEntry2.TESTFIELD("Commission Amount (LCY)", - ComEntry."Commission Amount (LCY)");
+          ComEntry2.Correction := TRUE;
+          ComEntry2."Correction Entry No." := ComEntry."Entry No.";
+          ComEntry2.MODIFY;
+        END;
+
+        CASE TRUE OF
+          ("Calculation For" = "Calculation For"::Salesperson) AND ("Document Type" = "Document Type"::"Invoice (Sales)"):
+            BEGIN
+              SalesInvLine.GET("Document No.","Document Line No.");
+              IF Correction THEN BEGIN
+                SalesInvLine.TESTFIELD("Commission Posted (SP)", TRUE);
+                SalesInvLine."Commission Posted (SP)" := FALSE
+              END ELSE BEGIN
+                SalesInvLine.TESTFIELD("Commission Posted (SP)", FALSE);
+                SalesInvLine."Commission Posted (SP)" := TRUE;
+              END;
+              SalesInvLine.MODIFY;
+            END;
+          ("Calculation For" = "Calculation For"::Salesperson) AND ("Document Type" = "Document Type"::"Credit Memo (Sales)"):
+            BEGIN
+              SalesCrMemoLine.GET("Document No.","Document Line No.");
+              IF Correction THEN BEGIN
+                SalesCrMemoLine.TESTFIELD("Commission Posted (SP)", TRUE);
+                SalesCrMemoLine."Commission Posted (SP)" := FALSE
+              END ELSE BEGIN
+                SalesCrMemoLine.TESTFIELD("Commission Posted (SP)", FALSE);;
+                SalesCrMemoLine."Commission Posted (SP)" := TRUE;
+              END;
+              SalesCrMemoLine.MODIFY;
+            END;
+          ("Calculation For" = "Calculation For"::"2. Salesperson") AND ("Document Type" = "Document Type"::"Invoice (Sales)"):
+            BEGIN
+              SalesInvLine.GET("Document No.","Document Line No.");
+              IF Correction THEN BEGIN
+                SalesInvLine.TESTFIELD("Commission Posted (SP 2)", TRUE);
+                SalesInvLine."Commission Posted (SP 2)" := FALSE
+              END ELSE BEGIN
+                SalesInvLine.TESTFIELD("Commission Posted (SP 2)", FALSE);
+                SalesInvLine."Commission Posted (SP 2)" := TRUE;
+              END;
+              SalesInvLine.MODIFY;
+            END;
+          ("Calculation For" = "Calculation For"::"2. Salesperson") AND ("Document Type" = "Document Type"::"Credit Memo (Sales)"):
+            BEGIN
+              SalesCrMemoLine.GET("Document No.","Document Line No.");
+              IF Correction THEN BEGIN
+                SalesCrMemoLine.TESTFIELD("Commission Posted (SP 2)", TRUE);
+                SalesCrMemoLine."Commission Posted (SP 2)" := FALSE
+              END ELSE BEGIN
+                SalesCrMemoLine.TESTFIELD("Commission Posted (SP 2)", FALSE);;
+                SalesCrMemoLine."Commission Posted (SP 2)" := TRUE;
+              END;
+              SalesCrMemoLine.MODIFY;
+            END;
+        END;
+
+      END;
+    END;
+
+    LOCAL PROCEDURE _HIS_@50000();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE HIS_TransferCustomFields@50001(pComJnlLine@50000 : Record 5048885;VAR pComEntry@50001 : Record 5048883);
+    VAR
+      Job@50002 : Record 167;
+    BEGIN
+      pComEntry."Job Commission" := pComJnlLine."Job Commission";
+      pComEntry."Job No." := pComJnlLine."Job No.";
+      pComEntry."Job Ledger Entry No." := pComJnlLine."Job Ledger Entry No.";
+      IF Job.GET(pComJnlLine."Job No.") THEN BEGIN
+        pComEntry."Job Postings Allowed Until" := Job."Postings Allowed Until";
+        IF pComJnlLine."Calculation For" = pComJnlLine."Calculation For"::Salesperson THEN BEGIN
+          IF pComJnlLine.Correction THEN
+            Job."Commission Posted (SP)" := FALSE
+          ELSE
+            Job."Commission Posted (SP)" := TRUE;
+          Job.MODIFY;
+        END;
+        IF pComJnlLine."Calculation For" = pComJnlLine."Calculation For"::"2. Salesperson" THEN BEGIN
+          IF pComJnlLine.Correction THEN
+            Job."Commission Posted (SP2)" := FALSE
+          ELSE
+            Job."Commission Posted (SP2)" := TRUE;
+          Job.MODIFY;
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Modul : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      MS  Matthias Schubert
+      DM  David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      00  2007-08-27  MS   43-0004      Created
+      001 2017-09-22  DM   1707         OMA Tool suggestions applied
+
+      HIS.DAKO  New Function HIS_TransferCustomFields
+    }
+    END.
+  }
+}
+

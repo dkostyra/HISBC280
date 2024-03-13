@@ -1,0 +1,166 @@
+OBJECT Page 50119 CreateNewAdvPlanEntry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.10.23;
+    Time=16:40:21;
+    Version List=KVS14.37;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Neue Anzahlungsplanzeile erstellen;
+               ENU=Create new Advance Planning Entry];
+    SourceTable=Table67420;
+    PageType=StandardDialog;
+    SourceTableTemporary=Yes;
+    OnOpenPage=VAR
+                 PurchPayablesSetup@50000 : Record 312;
+                 NewEntryRequiredNotification@50002 : Notification;
+               BEGIN
+                 PurchPayablesSetup.GET;
+
+                 IF ShowNewEntryRequiredMessage THEN BEGIN
+                   NewEntryRequiredNotification.ID := '0904B17B-B837-4F4A-B984-F2EB21B7B802';
+                   NewEntryRequiredNotification.MESSAGE := NewEntryRequiredLbl;
+                   NewEntryRequiredNotification.SEND;
+                 END;
+               END;
+
+    OnQueryClosePage=BEGIN
+                       IF CloseAction IN [ACTION::LookupOK,ACTION::OK,ACTION::Yes] THEN BEGIN
+                         IF OrderNo = '' THEN
+                           ERROR(OrderNoMissingErr);
+                         TESTFIELD("Date of Invoice");
+                         TESTFIELD("Adv. Amount");
+                       END;
+
+                       EXIT(TRUE);
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=OrderGroup;
+                CaptionML=[DEU=Bestellung;
+                           ENU=Order];
+                GroupType=Group }
+
+    { 50002;2  ;Field     ;
+                CaptionML=[DEU=Bestellnr.;
+                           ENU=Order No.];
+                SourceExpr=OrderNo;
+                TableRelation="Purchase Header".No. WHERE (Document Type=CONST(Order),
+                                                           Pay-to Vendor No.=FIELD(Source Account No.));
+                Editable=Not OrderNoIsFixed;
+                OnValidate=BEGIN
+                             IF "Percent of Amount" <> 0 THEN
+                               VALIDATE("Percent of Amount")
+                             ELSE
+                               VALIDATE("Adv. Amount");
+
+                             VALIDATE("Date of Invoice");
+                           END;
+
+                ShowMandatory=Not OrderNoIsFixed;
+                ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                CaptionML=[DEU=Bestellwert;
+                           ENU=Order Amount];
+                BlankZero=Yes;
+                SourceExpr=OrderBaseAmount;
+                Editable=false;
+                ImplicitType=Decimal }
+
+    { 50004;1  ;Group     ;
+                Name=DataForAdvancePlanningEntry;
+                CaptionML=[DEU=Daten fÅr neue Anzahlungsplanzeile;
+                           ENU=Data for new Advance Planning Entry];
+                Editable=OrderNo <> '';
+                GroupType=Group }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Date of Invoice";
+                ShowMandatory=TRUE;
+                ImplicitType=Date }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Percent of Amount";
+                ShowMandatory=TRUE;
+                ImplicitType=Decimal }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Adv. Amount";
+                ShowMandatory=TRUE;
+                ImplicitType=Decimal }
+
+    { 50008;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Description 2";
+                ImplicitType=Text50 }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+  }
+  CODE
+  {
+    VAR
+      OrderNoMissingErr@50000 : TextConst 'DEU=Bitte geben Sie eine Bestellnummer an.;ENU=Please assign an Order No.';
+      NewEntryRequiredLbl@50001 : TextConst 'DEU=Es konnten keine offenen Anzahlungsplanzeilen gefunden werden. Um fortzufahren mÅssen Sie eine neuen Anzahlungsplanzeile mit dieser Seite erstellen.;ENU=No open Advance Planning Entry could been found. To continue you have to create a new advance planning entry using this page.';
+      OrderNo@50002 : Code[20];
+      ShowNewEntryRequiredMessage@50003 : Boolean;
+      OrderNoIsFixed@50006 : Boolean;
+      OrderBaseAmount@50007 : Decimal;
+
+    PROCEDURE SetParameter@50001(NewVendorNo@50000 : Code[20];NewOrderNo@50001 : Code[20];NewInvoiceDate@50002 : Date;NewAmount@50003 : Decimal;NewDescription@50004 : Text[100];NewShowNewEntryRequiredMessage@50005 : Boolean);
+    VAR
+      PurchaseHeader@50006 : Record 38;
+    BEGIN
+      INIT;
+      "Source Type" := "Source Type"::Purchase;
+      "Source Account No." := NewVendorNo;
+
+      IF NewOrderNo <> '' THEN
+        IF PurchaseHeader.GET(PurchaseHeader."Document Type"::Order,NewOrderNo) THEN BEGIN
+          OrderNo := NewOrderNo;
+          OrderNoIsFixed := TRUE;
+        END;
+
+      INSERT(FALSE);
+
+      IF NewInvoiceDate <> 0D THEN
+        VALIDATE("Date of Invoice",NewInvoiceDate);
+
+      IF NewAmount <> 0 THEN
+        "Adv. Amount" := NewAmount;
+
+      IF NewDescription <> '' THEN
+        VALIDATE(Description,NewDescription);
+
+      MODIFY(FALSE);
+
+      ShowNewEntryRequiredMessage := NewShowNewEntryRequiredMessage;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2023-10-06  stw  HOER99-1763  Created
+    }
+    END.
+  }
+}
+

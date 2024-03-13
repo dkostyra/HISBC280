@@ -1,0 +1,236 @@
+OBJECT XMLport 50202 Import General Ledger Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Finanzbuchhaltungsdaten importieren;
+               ENU=Import General Ledger Data];
+    Format/Evaluate=XML Format/Evaluate;
+    UseDefaultNamespace=Yes;
+    OnInitXMLport=BEGIN
+                    //HIS028.dako++
+                    HISMgt.InsertSAPProtocol('GLDATA',1,0,'Incoming Request',0);  //dako++
+                    //HIS028.dako--
+                  END;
+
+    OnPostXMLport=VAR
+                    iCounter@60000 : Integer;
+                    iTransNo@60001 : Integer;
+                  BEGIN
+                    //HIS028.dako++
+                    IF NOT EVALUATE(iTransNo,DELCHR(TransactionNoInput,'<','0')) THEN
+                      iTransNo := -1;
+                    HISMgt.InsertSAPProtocol('GLDATA',1,0,STRSUBSTNO('%1 Records sent',iCounter),iTransNo);  //dako++
+                    //HIS028.dako--
+                  END;
+
+  }
+  ELEMENTS
+  {
+    { [{000817D6-F4FA-4387-B8EF-B5A63CA98A12}];  ;Root                ;Element ;Text     }
+
+    { [{71A0F6C8-93A1-409F-8AC1-EA090A120229}];1 ;SAPGLDataBuffer     ;Element ;Table   ;
+                                                  VariableName=SAPGLDataBuffer;
+                                                  SourceTable=Table50201;
+                                                  Import::OnAfterInitRecord=BEGIN
+                                                                              IF LastLineNo = 0 THEN BEGIN
+                                                                                SAPGLDataBuffer."Line No." := 10000;
+                                                                              END ELSE BEGIN
+                                                                                SAPGLDataBuffer."Line No." := LastLineNo + 10000;
+                                                                              END;
+                                                                              LastLineNo := SAPGLDataBuffer."Line No.";
+                                                                              //HIS028.dako++
+                                                                              iCounter += 1;
+                                                                              //HIS028.dako--
+                                                                              DocDateInput := '';
+                                                                              PostingDateInput := '';
+                                                                              GLAccInput := '';
+                                                                              AccPeriodInput := '';
+                                                                              CostCenterInput := '';
+                                                                              AmtLCYInput := '';
+                                                                              AmtBaseInput := '';
+                                                                            END;
+                                                                             }
+
+    { [{7F857D11-BF75-4FB6-906A-0CD6604A37E2}];2 ;COMP_CODE           ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  FieldValidate=No;
+                                                  SourceField=SAPGLDataBuffer::Accounting Unit }
+
+    { [{54A90C2A-DFE9-4240-B676-DCE52CF13BA9}];2 ;DOCNUM              ;Element ;Text    ;
+                                                  VariableName=TransactionNoInput;
+                                                  DataType=Code;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  IF TransactionNoInput <> '' THEN BEGIN
+                                                                                    SAPGLDataBuffer."Transaction No." := DELCHR(TransactionNoInput,'<','0');
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+    { [{29EE0AA2-3EF8-4A38-9DAB-D8876B5AFD5D}];2 ;DOC_DATE            ;Element ;Text    ;
+                                                  VariableName=DocDateInput;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  IF NOT IsEmptyDate(DocDateInput) THEN BEGIN
+                                                                                    SAPGLDataBuffer."Document Date" := ConvertDate(DocDateInput);
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+    { [{8738CC63-B52F-4FB0-A974-E88D98EE118F}];2 ;PSTING_DATE         ;Element ;Text    ;
+                                                  VariableName=PostingDateInput;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  IF NOT IsEmptyDate(PostingDateInput) THEN BEGIN
+                                                                                    SAPGLDataBuffer."Posting Date" := ConvertDate(PostingDateInput);
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+    { [{84485331-8896-45E3-A4AD-13178EF41C4E}];2 ;GL_ACCOUNT          ;Element ;Text    ;
+                                                  VariableName=GLAccInput;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  IF GLAccInput <> '' THEN BEGIN
+                                                                                    SAPGLDataBuffer."G/L Account" := DELSTR(GLAccInput,1,STRLEN(GLAccInput) - 4);
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+    { [{0A776600-6B47-4C7D-A090-45EF74DE0EB6}];2 ;FISC_YEAR           ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  FieldValidate=No;
+                                                  SourceField=SAPGLDataBuffer::Fiscal Year }
+
+    { [{B810770F-B1E9-444F-9B14-D7B48E122FE2}];2 ;FIS_PERIOD          ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  FieldValidate=No;
+                                                  SourceField=SAPGLDataBuffer::Fiscal Period }
+
+    { [{93F544A7-9FE5-4DAF-9B13-48966E903ADF}];2 ;SLTMNT_PER          ;Element ;Text    ;
+                                                  VariableName=AccPeriodInput;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  SAPGLDataBuffer."Posting Description" := AccPeriodInput;
+
+                                                                                  IF NOT IsEmptyDate(AccPeriodInput) THEN BEGIN
+                                                                                    SAPGLDataBuffer."Accounting Period" := ConvertDate(AccPeriodInput);
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+    { [{820880B9-05A6-408D-8B32-640D1F552DA4}];2 ;COSTCENTER          ;Element ;Text    ;
+                                                  VariableName=CostCenterInput;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  IF CostCenterInput <> '' THEN BEGIN
+                                                                                    SAPGLDataBuffer."Cost Center" := DELCHR(CostCenterInput,'<','0');
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+    { [{DCFF528E-A0B7-466F-B4BD-40D8403503AF}];2 ;CURRENCY            ;Element ;Text    ;
+                                                  VariableName=CurrencyInput;
+                                                  DataType=Code;
+                                                  Import::OnAfterAssignVariable=VAR
+                                                                                  GLSetupLoc@50000 : Record 98;
+                                                                                BEGIN
+                                                                                  GLSetupLoc.GET;
+                                                                                  IF CurrencyInput <> GLSetupLoc."LCY Code" THEN BEGIN
+                                                                                    SAPGLDataBuffer."Currency Code" := CurrencyInput;
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+    { [{18EB477E-401A-44B9-B1E7-7F267833981E}];2 ;AMT_DOCCUR          ;Element ;Text    ;
+                                                  VariableName=AmtLCYInput;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  IF AmtLCYInput <> '' THEN BEGIN
+                                                                                    IF STRPOS(AmtLCYInput,'-') = STRLEN(AmtLCYInput) THEN BEGIN
+                                                                                      AmtLCYInput := DELSTR(AmtLCYInput,STRLEN(AmtLCYInput),1);
+                                                                                      AmtLCYInput := '-'+AmtLCYInput;
+                                                                                    END;
+                                                                                    IF EVALUATE(SAPGLDataBuffer."Amount (LCY)",AmtLCYInput,9) THEN;
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+    { [{D42E159C-0E3F-47C8-B72E-41B858BD8EAA}];2 ;AMT_BASE            ;Element ;Text    ;
+                                                  VariableName=AmtBaseInput;
+                                                  Import::OnAfterAssignVariable=BEGIN
+                                                                                  IF AmtBaseInput <> '' THEN BEGIN
+                                                                                    IF STRPOS(AmtBaseInput,'-') = STRLEN(AmtBaseInput) THEN BEGIN
+                                                                                      AmtBaseInput := DELSTR(AmtBaseInput,STRLEN(AmtBaseInput),1);
+                                                                                      AmtBaseInput := '-'+AmtBaseInput;
+                                                                                    END;
+                                                                                    IF EVALUATE(SAPGLDataBuffer."Amount Base (LCY)",AmtBaseInput,9) THEN;
+                                                                                  END;
+                                                                                END;
+                                                                                 }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      SAPInterfaceSetup@50000 : Record 50200;
+      LastLineNo@50001 : Integer;
+      HISMgt@60000 : Codeunit 50005;
+      iCounter@60001 : Integer;
+
+    LOCAL PROCEDURE ConvertDate@50008(InputDatePar@50000 : Text) : Date;
+    VAR
+      DayLoc@50003 : Integer;
+      MonthLoc@50002 : Integer;
+      YearLoc@50001 : Integer;
+    BEGIN
+      IF STRLEN(InputDatePar) = 6 THEN BEGIN //dateformat YYYYMM
+        InputDatePar := InputDatePar + '01';
+      END;
+      DayLoc := 0;
+      MonthLoc := 0;
+      YearLoc := 0;
+      EVALUATE(DayLoc,COPYSTR(InputDatePar,7,2));
+      EVALUATE(MonthLoc,COPYSTR(InputDatePar,5,2));
+      EVALUATE(YearLoc,COPYSTR(InputDatePar,1,4));
+      EXIT(DMY2DATE(DayLoc,MonthLoc,YearLoc));
+    END;
+
+    LOCAL PROCEDURE IsEmptyDate@50002(DateInput@50000 : Text) : Boolean;
+    BEGIN
+      EXIT(DateInput IN ['','0','00000000']);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-09  stw     0134         Created
+                              0696         Code changed, Format with XML.
+                              0898         Format Amounts
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS028  2019-11-22  DAKO    948          Write Protocol Record
+    }
+    END.
+  }
+}
+

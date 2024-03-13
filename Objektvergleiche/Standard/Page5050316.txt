@@ -1,0 +1,220 @@
+OBJECT Page 5050316 CRK Country Set
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.07.19;
+    Time=12:00:00;
+    Version List=CRK14.13.00.16;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Reisekosten LÑnder;
+               ENU=TravelExpense Country];
+    SourceTable=Table5050261;
+    SourceTableView=SORTING(Code);
+    PageType=List;
+    OnInit=BEGIN
+             CodeEditable := TRUE;
+           END;
+
+    OnNewRecord=BEGIN
+                  CodeEditable := TRUE;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1113400001;1 ;ActionGroup;
+                      CaptionML=[DEU=RK-&Land;
+                                 ENU=TE-&Country];
+                      ToolTipML=[DEU=TE-Country;
+                                 ENU=TE-Country] }
+      { 1113400006;2 ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ToolTipML=[DEU=Comments;
+                                 ENU=Comments];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 5050311;
+                      RunPageLink=Table ID=CONST(5050261),
+                                  Account No.=FIELD(Code),
+                                  Part Account No.=CONST(0),
+                                  Part Account Line No.=CONST(0);
+                      Image=Comment }
+      { 1113400005;2 ;ActionGroup;
+                      CaptionML=[DEU=&Dimensionen;
+                                 ENU=&Dimensions];
+                      ToolTipML=[DEU=Dimensions;
+                                 ENU=Dimensions];
+                      Image=Dimensions }
+      { 1113400003;3 ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Zuordnung fÅr &aktuellen Datensatz;
+                                 ENU=Allocation for &actual Record];
+                      ToolTipML=[DEU=Allocation for actual Record;
+                                 ENU=Allocation for actual Record];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 540;
+                      RunPageLink=No.=FIELD(Code),
+                                  Table ID=CONST(5050261);
+                      Image=Dimensions }
+      { 1113400004;3 ;Action    ;
+                      CaptionML=[DEU=Zuordnung fÅr &markierte DatensÑtze;
+                                 ENU=Allocation for &marked Records];
+                      ToolTipML=[DEU=Allocation for marked Records;
+                                 ENU=Allocation for marked Records];
+                      ApplicationArea=#ALL;
+                      Image=Allocations;
+                      OnAction=VAR
+                                 TECountry@1113400001 : Record 5050261;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(TECountry);
+                                 DefaultDimMultiple.SetMultiRecord(TECountry,1);
+                                 DefaultDimMultiple.RUNMODAL;
+                               END;
+                                }
+      { 15      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction];
+                      ToolTipML=[DEU=Function;
+                                 ENU=Function] }
+      { 16      ;2   ;Action    ;
+                      CaptionML=[DEU=Anzeigen &setzen;
+                                 ENU=Display &set];
+                      ToolTipML=[DEU=Display set;
+                                 ENU=Display set];
+                      ApplicationArea=#ALL;
+                      Image=ShowMatrix;
+                      OnAction=BEGIN
+                                 IF FIND('-') THEN
+                                   REPEAT
+                                     Show := TRUE;
+                                     MODIFY;
+                                   UNTIL NEXT = 0;
+                               END;
+                                }
+      { 17      ;2   ;Action    ;
+                      CaptionML=[DEU=Anzeigen &lîschen;
+                                 ENU=Display &delete];
+                      ToolTipML=[DEU=Display delete;
+                                 ENU=Display delete];
+                      ApplicationArea=#ALL;
+                      Image=Delete;
+                      OnAction=BEGIN
+                                 IF FIND('-') THEN
+                                   REPEAT
+                                     Show := FALSE;
+                                     MODIFY;
+                                   UNTIL NEXT = 0;
+                               END;
+                                }
+      { 18      ;2   ;Action    ;
+                      CaptionML=[DEU=&Auslandkennzeichen setzen;
+                                 ENU=&Set &abroad attribute];
+                      ToolTipML=[DEU=Set abroad attribute;
+                                 ENU=Set abroad attribute];
+                      ApplicationArea=#ALL;
+                      Image=QuestionaireSetup;
+                      OnAction=BEGIN
+                                 IF FIND('+') THEN
+                                   REPEAT
+                                     Abroad := TRUE;
+                                     MODIFY;
+                                   UNTIL NEXT(-1) = 0;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[@@@=The code is a UN-ISO country code with country specific rates;
+                           DEU=Der Code des Landes ist der UN-ISO-Code der LÑnder, die mit PauschbetrÑgen fÅr Verpflegungsmehraufwendungen versehen sind. Bei StÑdten ist der Flughafencode angehÑngt;
+                           ENU=The code is a UN-ISO country code with country specific rates];
+                ApplicationArea=#All;
+                SourceExpr=Code;
+                Editable=CodeEditable;
+                ImplicitType=Code10 }
+
+    { 1113400000;2;Field  ;
+                ToolTipML=[@@@=Country Name;
+                           DEU=Dies ist die LÑnderbezeichnung laut AuslandstagessÑtzen-Tabelle.;
+                           ENU=Country Name];
+                ApplicationArea=#All;
+                SourceExpr=Country;
+                ImplicitType=Text70 }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[@@@=the country name from the country table is set.;
+                           DEU="r wird die LÑnderbezeichnung aus der LÑndertabelle eingestellt. ";
+                           ENU=the country name from the country table is set.];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                ImplicitType=Text70 }
+
+    { 1000000000;2;Field  ;
+                ToolTipML=[@@@=Here is turned off when this country code is valid.;
+                           DEU=Hier wird abgestellt, ab wann dieser LÑndercode gÅltig ist.;
+                           ENU=Here is turned off when this country code is valid.];
+                ApplicationArea=#All;
+                SourceExpr="Valid Until";
+                ImplicitType=Date }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[@@@=Here, a flag is set if the country is a foreign country.;
+                           DEU="Hier wird ein Flag gesetzt, wenn es sich bei dem Land um ein Ausland handelt. ";
+                           ENU=Here, a flag is set if the country is a foreign country.];
+                ApplicationArea=#All;
+                SourceExpr=Abroad;
+                Visible=TRUE;
+                ImplicitType=Boolean }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[@@@=Place a check mark here if the country in the views should appear. Hereby you can make the table clearer, because much of the world for travel expenses not in question.;
+                           DEU="Setzen Sie hier ein HÑkchen, wenn das Land in den Sichten angezeigt werden soll. Hiermit kînnen Sie die Tabelle Åbersichtlicher machen, da ein Gro·teil der LÑnder fÅr Reisekostenabrechnungen nicht in Frage kommen. ";
+                           ENU=Place a check mark here if the country in the views should appear. Hereby you can make the table clearer, because much of the world for travel expenses not in question.];
+                ApplicationArea=#All;
+                SourceExpr=Show;
+                Visible=TRUE;
+                ImplicitType=Boolean }
+
+    { 1113400008;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Country Type";
+                ImplicitType=Option }
+
+    { 1113400002;2;Field  ;
+                ToolTipML=[@@@=This field shows the business posting group code used when booking the item from the booking sheet line. The code is when you insert a g/l account in the Kontonr. transferred automatically from the business posting group of the thing account card box. You can display the business posting groups that are available by the AssistButton right next to the box click (or press F6). The business posting group code will be posted used together with the product posting group field to find the g/l accounts on the sales, purchases, discount amounts, storage consumption and storage regulations;
+                           DEU=In diesem Feld wird der GeschÑftsbuchungsgruppencode angezeigt, der bei der Buchung des Postens aus der Buchungsblattzeile verwendet wird. Der Code wird beim EinfÅgen eines Sachkontos in das Feld Kontonr. automatisch aus dem Feld GeschÑftsbuchungsgruppe der Sachkontokarte Åbernommen. Sie kînnen die verfÅgbaren GeschÑftsbuchungsgruppen einblenden, indem Sie auf den AssistButton rechts neben dem Feld klicken (oder F6 drÅcken). Der GeschÑftsbuchungsgruppencode wird zusammen mit dem Feld Produktbuchungsgruppe zum Auffinden der Sachkonten verwendet auf die VerkÑufe, EinkÑufe, RabattbetrÑge, Lagerverbrauch und Lagerregulierungen gebucht werden;
+                           ENU=This field shows the business posting group code used when booking the item from the booking sheet line. The code is when you insert a g/l account in the Kontonr. transferred automatically from the business posting group of the thing account card box. You can display the business posting groups that are available by the AssistButton right next to the box click (or press F6). The business posting group code will be posted used together with the product posting group field to find the g/l accounts on the sales, purchases, discount amounts, storage consumption and storage regulations];
+                ApplicationArea=#All;
+                SourceExpr="Business Posting Group";
+                ImplicitType=Code20 }
+
+    { 1113400007;2;Field  ;
+                ToolTipML=[@@@=This field displays the VAT Business Posting Group that is used when Posting entries via the Journals;
+                           DEU=Dieses Feld zeigt den MWSt GeschÑftsbuchungsgruppencode, der verwendet wird, wenn Sie den Posten der Buchungsblattzeile buchen.;
+                           ENU=This field displays the VAT Business Posting Group that is used when Posting entries via the Journals];
+                ApplicationArea=#All;
+                SourceExpr="VAT Bus. Posting Group";
+                ImplicitType=Code20 }
+
+  }
+  CODE
+  {
+    VAR
+      CodeEditable@19001698 : Boolean INDATASET;
+      DefaultDimMultiple@1113400000 : Page 542;
+
+    BEGIN
+    END.
+  }
+}
+

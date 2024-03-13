@@ -1,0 +1,142 @@
+OBJECT Codeunit 50120 Ext. PSA Job Budget Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.11.22;
+    Time=14:49:45;
+    Version List=HIS14.01,KVS14.09;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,5026261,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE InsertOwnFieldsBeforeInsert@50001(VAR Rec@50000 : Record 5026261;RunTrigger@50001 : Boolean);
+    VAR
+      JobsSetupLoc@50003 : Record 315;
+      PSAJobPSPLineLoc@50002 : Record 5026264;
+    BEGIN
+      IF NOT PSAJobPSPLineLoc.GET(Rec."Job No.",Rec."Job Budget Name",Rec."Version No.",Rec."PSP Line No.") THEN
+        EXIT;
+      // HIS126.DAKO++
+      Rec.VALIDATE("Customer Reference",PSAJobPSPLineLoc."Customer Reference");
+      // HIS126.DAKO--
+
+      // HIS336.DAKO++
+      JobsSetupLoc.GET;
+      IF JobsSetupLoc."Default Ship-to Job Address" THEN BEGIN
+        Rec.VALIDATE("Ship-to Job Address",TRUE);
+      END;
+      IF JobsSetupLoc."Default Vendor Job Budget" <> '' THEN BEGIN
+        Rec.VALIDATE("Ship-to Vendor No.",JobsSetupLoc."Default Vendor Job Budget");
+      END;
+      // HIS336.DAKO--
+
+      // HIS259.DAKO++
+      Rec."Causer of Demand" := USERID;
+      // HIS259.DAKO--
+    END;
+
+    PROCEDURE CalcStockLiability@50000(VAR PSAJobBudgetLineVar@50002 : Record 5026261) : Decimal;
+    VAR
+      ItemLedgerEntryLoc@50001 : Record 32;
+      ItemStockLiabilityLoc@50000 : Decimal;
+    BEGIN
+      ItemStockLiabilityLoc := 0;
+
+      ItemLedgerEntryLoc.SETCURRENTKEY("Job No.","Work Package Code");
+      ItemLedgerEntryLoc.SETRANGE("Job No.",PSAJobBudgetLineVar."Job No.");
+      ItemLedgerEntryLoc.SETRANGE("Work Package Code",PSAJobBudgetLineVar."No.");
+      ItemLedgerEntryLoc.SETRANGE("Phase Code",PSAJobBudgetLineVar."Phase Code");
+      ItemLedgerEntryLoc.SETRANGE("Task Code",PSAJobBudgetLineVar."Task Code");
+      ItemLedgerEntryLoc.SETRANGE("Step Code",PSAJobBudgetLineVar."Step Code");
+      ItemLedgerEntryLoc.SETRANGE("Budget Line No.",PSAJobBudgetLineVar."Line No.");
+      ItemLedgerEntryLoc.SETRANGE(Open,TRUE);
+      ItemLedgerEntryLoc.SETRANGE("Entry Type",ItemLedgerEntryLoc."Entry Type"::Purchase);
+      ItemLedgerEntryLoc.SETAUTOCALCFIELDS("Cost Amount (Expected)","Cost Amount (Actual)");
+      IF ItemLedgerEntryLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          ItemStockLiabilityLoc :=
+            ItemStockLiabilityLoc +
+            (ItemLedgerEntryLoc."Cost Amount (Expected)" + ItemLedgerEntryLoc."Cost Amount (Actual)") /
+             ItemLedgerEntryLoc.Quantity * ItemLedgerEntryLoc."Remaining Quantity";
+        UNTIL ItemLedgerEntryLoc.NEXT = 0;
+      END;
+      EXIT(ItemStockLiabilityLoc);
+    END;
+
+    PROCEDURE GetGenProdPostingGrp@50002(VAR PSAJobBudgetLineVar@50004 : Record 5026261) : Code[20];
+    VAR
+      GLAccountLoc@50000 : Record 15;
+      ResourceGroupLoc@50001 : Record 152;
+      ResourceLoc@50002 : Record 156;
+      ItemLoc@50003 : Record 27;
+    BEGIN
+      IF PSAJobBudgetLineVar."No." = '' THEN BEGIN
+        EXIT;
+      END;
+      CASE PSAJobBudgetLineVar.Type OF
+        PSAJobBudgetLineVar.Type::"Account (G/L)":
+          BEGIN
+            GLAccountLoc.GET(PSAJobBudgetLineVar."No.");
+            GLAccountLoc.TESTFIELD("Gen. Prod. Posting Group");
+            EXIT(GLAccountLoc."Gen. Prod. Posting Group");
+          END;
+        PSAJobBudgetLineVar.Type::"Group (Resource)":
+          BEGIN
+            ResourceGroupLoc.GET(PSAJobBudgetLineVar."No.");
+            ResourceGroupLoc.TESTFIELD("Gen. Product Posting Group");
+            EXIT(ResourceGroupLoc."Gen. Product Posting Group");
+          END;
+        PSAJobBudgetLineVar.Type::Resource:
+          BEGIN
+            ResourceLoc.GET(PSAJobBudgetLineVar."No.");
+            ResourceLoc.TESTFIELD("Gen. Prod. Posting Group");
+            EXIT(ResourceLoc."Gen. Prod. Posting Group");
+          END;
+        PSAJobBudgetLineVar.Type::Item:
+          BEGIN
+            ItemLoc.GET(PSAJobBudgetLineVar."No.");
+            ItemLoc.TESTFIELD("Gen. Prod. Posting Group");
+            EXIT(ItemLoc."Gen. Prod. Posting Group");
+          END;
+        ELSE BEGIN
+          PSAJobBudgetLineVar.FIELDERROR(Type);
+        END;
+      END;
+    END;
+
+    PROCEDURE SplitLineByAmount@50003(VAR PSAJobBudgetLineVar@50001 : Record 5026261);
+    VAR
+      SplitBudgetLineQuantityLoc@50000 : Report 50510;
+    BEGIN
+      SplitBudgetLineQuantityLoc.SetJobBudgetLine(PSAJobBudgetLineVar);
+      SplitBudgetLineQuantityLoc.RUNMODAL;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-15  stw     50           New Function CalcStockLiability
+                              61           SplitLineByAmount - New Function
+                              96           New Field 50615 Commitment w. OH (LCY)
+                              102          Setup "Posting in Quote per Job"
+                              112          Job Specific Addition Rates
+                              153          Extend Status with Lost
+                                           Skip Added Tables
+                              195          New Field 90000 "Job No. Filter" Code20
+                              957          Indirect Cost % for Calculation
+    }
+    END.
+  }
+}
+

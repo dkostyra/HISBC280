@@ -1,0 +1,247 @@
+OBJECT Page 5050258 CRK Account List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.05.21;
+    Time=12:00:00;
+    Version List=CRK13.13.03.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=RK fachliche PrÅfungen;
+               ENU=TE qualified Approvals];
+    ApplicationArea=#All;
+    SourceTable=Table5050254;
+    SourceTableView=SORTING(Account State,No.);
+    PageType=List;
+    UsageCategory=Lists;
+    CardPageID=CRK Account;
+    OnOpenPage=BEGIN
+                 //Returncode Warranty
+                 //1 no filter
+                 //2 Employee
+                 // 3 Calculate warranty employee
+                 // 4 calculate warranty group
+
+                 FILTERGROUP(2);
+                 CASE TEEmployee.AuthorizationAccAndEntry(Employee2,"Account Group Filter") OF
+                   2: SETRANGE("Employee-No.",Employee2);
+                   3: SETRANGE("Employee Authorization",TRUE);
+                   4: SETRANGE("Account Group Authorization",TRUE);
+                 END;
+                 TESetup.GET;
+                 IF TESetup.Authorization <> TESetup.Authorization::"without limit" THEN BEGIN
+                   TEEmployee.GET(Employee2);
+                   IF TEEmployee."Subunit Filter" <> '' THEN
+                     SETRANGE("Sub Unit",TEEmployee."Subunit Filter");
+                 END;
+                 SETFILTER("Account Group Filter","Account Group Filter");
+                 FILTERGROUP(0);
+
+                 CALCFIELDS("Account Group Authorization");
+                 CALCFIELDS("Employee Authorization");
+
+                 SETFILTER("Account State",'%1|%2',"Account State"::"Finish Entry","Account State"::"Factual Proofed");
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CALCFIELDS("Account Group Authorization");
+                       CALCFIELDS("Employee Authorization");
+                       IF Employee.GET("Employee-No.") THEN;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 17      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Abrec&hnung;
+                                 ENU=Ac&count] }
+      { 1113400005;2 ;Action    ;
+                      CaptionML=[DEU=Alle anzeigen;
+                                 ENU=Show all];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=ClearFilter;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SETFILTER("Account State",'%1..',"Account State"::Entry);
+                               END;
+                                }
+      { 1113400006;2 ;Action    ;
+                      CaptionML=[DEU=Stornierte anzeigen;
+                                 ENU=Show Cancelled];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Reject;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SETFILTER("Account State",'%1',"Account State"::Reversed);
+                               END;
+                                }
+      { 1113400007;2 ;Action    ;
+                      CaptionML=[DEU=Abgeschlossene Anzeigen;
+                                 ENU=Show Finished Entries];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=UseFilters;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SETFILTER("Account State",'%1|%2',"Account State"::"Finish Entry","Account State"::"Factual Proofed");
+                               END;
+                                }
+      { 1113400009;2 ;Action    ;
+                      Name=<Action27>;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Stapelbuchen;
+                                 ENU=&Post Batch];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=PostBatch;
+                      OnAction=VAR
+                                 TEAccount@1113400001 : Record 5050254;
+                               BEGIN
+                                 Rec.GET("No.");
+                                 TESetup.GET;
+                                 CASE TESetup."Posting Allowed" OF
+                                   TESetup."Posting Allowed"::"Entry Terminated":
+                                     TEAccount.SETFILTER(TEAccount."Account State",'%1|%2',
+                                       TEAccount."Account State"::"Finish Entry",TEAccount."Account State"::"Factual Proofed");
+                                   TESetup."Posting Allowed"::Checked:
+                                     TEAccount.SETFILTER(TEAccount."Account State",'%1',TEAccount."Account State"::"Factual Proofed");
+                                   TESetup."Posting Allowed"::Examined:
+                                     TEAccount.SETFILTER(TEAccount."Permission Group Authorization",'%1',TRUE);
+                                 END;
+                                 REPORT.RUNMODAL(5050265,TRUE,TRUE,TEAccount);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 1113400010;2 ;Action    ;
+                      CaptionML=[DEU=Buchblattvorschau;
+                                 ENU=Preview GenJnlLine];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Journal;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(Buchungsvorschau);
+                                 Buchungsvorschau.PreviewPosting(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 18  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Account State";
+                ImplicitType=Option }
+
+    { 2   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 1113400000;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Examination State";
+                ImplicitType=Option }
+
+    { 1113400002;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Date Examined";
+                ImplicitType=Date }
+
+    { 1113400004;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Examined By";
+                Visible=FALSE;
+                ImplicitType=Code50 }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr=Description;
+                ImplicitType=Text80 }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Employee-No.";
+                ImplicitType=Code20 }
+
+    { 1113400001;2;Field  ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ApplicationArea=#ALL;
+                SourceExpr=Employee.Name;
+                Editable=false }
+
+    { 10  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Posting Date";
+                ImplicitType=Date }
+
+    { 23  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Account Group Filter";
+                Visible=false;
+                ImplicitType=Code20 }
+
+    { 8   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Search Name";
+                ImplicitType=Code50 }
+
+    { 1113400003;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="LÑndercode Reisen";
+                ImplicitType=Code10 }
+
+    { 1113400008;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Invoice No.";
+                Visible=false;
+                Editable=false;
+                ImplicitType=Code20 }
+
+    { 1113400013;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1113400015;1;Part   ;
+                ApplicationArea=#All;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page5050353;
+                PartType=Page }
+
+    { 1113400012;1;Part   ;
+                ApplicationArea=#ALL;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1113400011;1;Part   ;
+                ApplicationArea=#ALL;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      TEEmployee@1000 : Record 5050250;
+      Employee2@1113400000 : Code[20];
+      TESetup@1105400000 : Record 5050253;
+      Employee@1113400001 : Record 5050250;
+      Buchungsvorschau@1113400002 : Codeunit 5050250;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,306 @@
+OBJECT Codeunit 50012 KDC Multiline Recognition Lib
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE __SUBSCRIBER__@50000();
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,6085580,OnAfterValidateEvent,Required,Skip)]
+    LOCAL PROCEDURE UpdateReferencingMultilineFieldsTemplateFieldOnAfterValidateRequired@1000000002(VAR Rec@1000000000 : Record 6085580;VAR xRec@1000000001 : Record 6085580;CurrFieldNo@1000000002 : Integer);
+    BEGIN
+      UpdateReferencingMultiLineFields(Rec);
+    END;
+
+    [EventSubscriber(Table,6085580,OnAfterValidateEvent,"Search for Value",Skip)]
+    LOCAL PROCEDURE UpdateReferencingMultilineFieldsTemplateFieldOnAfterValidateSearchForValue@1000000007(VAR Rec@1000000000 : Record 6085580;VAR xRec@1000000001 : Record 6085580;CurrFieldNo@1000000002 : Integer);
+    BEGIN
+      UpdateReferencingMultiLineFields(Rec);
+    END;
+
+    [EventSubscriber(Table,6085580,OnAfterDeleteEvent,"",Skip)]
+    LOCAL PROCEDURE UpdateReferencingMultilineFieldsTemplateFieldOnAfterDelete@1000000003(VAR Rec@1000000000 : Record 6085580;RunTrigger@1000000001 : Boolean);
+    BEGIN
+      UpdateReferencingMultiLineFields(Rec);
+    END;
+
+    [EventSubscriber(Codeunit,6085576,OnAfterUpdateFieldValue,"",Skip)]
+    LOCAL PROCEDURE UpdateMultiLineDataCaptureMgtOnAfterUpdateFieldValue@1000000000(DocumentNo@1000000000 : Code[20];PageNo@1000000001 : Integer;LineNo@1000000002 : Integer;VAR Field@1000000003 : Record 6085580;Word@1000000004 : Text[1024];Manual@1000000005 : Boolean;UpdatedByUser@1000000006 : Boolean);
+    BEGIN
+      UpdateMultilineDataAfterCapture(Field,DocumentNo,LineNo,Manual,UpdatedByUser);
+    END;
+
+    LOCAL PROCEDURE __FUNCTIONS__@50001();
+    BEGIN
+    END;
+
+    PROCEDURE MultilineRecognitionIsActive@1000000010() : Boolean;
+    VAR
+      DocumentCaptureSetupLoc@1000000000 : Record 6085573;
+    BEGIN
+      DocumentCaptureSetupLoc.GET;
+
+      EXIT(DocumentCaptureSetupLoc."Multi-Line Recognition Mode" > DocumentCaptureSetupLoc."Multi-Line Recognition Mode"::" ");
+    END;
+
+    PROCEDURE UpdateFieldsForMultiLineField@1000000005(VAR Rec@1000000000 : Record 6085580);
+    VAR
+      MultilineRecognitionMgtLoc@50000 : Codeunit 50011;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF NOT Rec."Multiline Field" THEN
+        EXIT;
+      IF NOT MultilineRecognitionIsActive THEN
+        EXIT;
+
+      Rec.TESTFIELD(Type, Rec.Type::Line);
+      Rec.VALIDATE("Search for Value",TRUE);
+
+      // Update Own offset
+      IF Rec."Multiline Reference Field" <> '' THEN BEGIN
+        MultilineRecognitionMgtLoc.CheckIfReferenceFieldIsValidAndUpdateIt(Rec,'');
+        MultilineRecognitionMgtLoc.UpdateOffsetByReferenceField(Rec,'');
+      END;
+
+      // Update other referencing fields offsets
+      UpdateReferencingMultiLineFields(Rec);
+
+      //Update template
+      MultilineRecognitionMgtLoc.UpdateTemplateForMultilineRecognition(Rec."Template No.");
+    END;
+
+    LOCAL PROCEDURE UpdateReferencingMultiLineFields@1000000006(VAR Rec@1000000000 : Record 6085580);
+    VAR
+      TemplateFieldLoc@1000000002 : Record 6085580;
+      MultilineRecognitionMgtLoc@50000 : Codeunit 50011;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      IF NOT MultilineRecognitionIsActive THEN
+        EXIT;
+      IF Rec.Type <> Rec.Type::Line THEN
+        EXIT;
+
+      TemplateFieldLoc.SETRANGE("Template No.", Rec."Template No.");
+      TemplateFieldLoc.SETRANGE(Type, Rec.Type::Line);
+      TemplateFieldLoc.SETRANGE("Multiline Field", TRUE);
+      TemplateFieldLoc.SETRANGE("Multiline Reference Field", Rec.Code);
+      IF TemplateFieldLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          MultilineRecognitionMgtLoc.AutoAssignReferenceFieldWithUnkownDocValue(TemplateFieldLoc,'');
+          TemplateFieldLoc.MODIFY(FALSE);
+        UNTIL TemplateFieldLoc.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE UpdateOffsetByReferenceField@1000000001(VAR TemplateFieldVar@1000000000 : Record 6085580);
+    VAR
+      MultilineRecognitionMgtLoc@50000 : Codeunit 50011;
+    BEGIN
+      IF TemplateFieldVar.ISTEMPORARY THEN
+        EXIT;
+      IF (NOT TemplateFieldVar."Multiline Field") OR (TemplateFieldVar."Multiline Reference Field" = '') THEN
+        EXIT;
+
+      MultilineRecognitionMgtLoc.UpdateOffsetByReferenceField(TemplateFieldVar,'');
+    END;
+
+    PROCEDURE ShowVariableHeightWizardIfManuallyAssigned@1000000008(VAR Rec@1000000002 : Record 6085580;VAR xRec@1000000001 : Record 6085580;CurrFieldNo@1000000000 : Integer);
+    VAR
+      DocValueLoc@1000000004 : Record 6085593;
+      C_NoDocValueExistsErrLoc@50000 : TextConst 'DEU=FÅr das Vorlagenfeld %1 wurde noch kein Wert eingelesen. Die Festlegung als mehrzeiliges Feld kann nur erfolgen, wenn bereits auf mindestens einem Beleg ein Wert eingelesen wurde.;ENU="No Value has been captured for the template field %1. The definition of a multiline field can only be done if at least a single value has been captured on a document. "';
+      MultilineRecognitionMgtLoc@1000000003 : Codeunit 50011;
+    BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      IF CurrFieldNo <> Rec.FIELDNO("Multiline Field") THEN
+        EXIT;
+
+      IF NOT Rec."Multiline Field" THEN
+        EXIT;
+
+      DocValueLoc.SETCURRENTKEY("Template No.","Is Value",Type,Code);
+      DocValueLoc.SETRANGE("Template No.",Rec."Template No.");
+      DocValueLoc.SETRANGE("Is Value",TRUE);
+      DocValueLoc.SETRANGE(Type,Rec.Type);
+      DocValueLoc.SETRANGE(Code,Rec.Code);
+      IF NOT DocValueLoc.FINDLAST THEN
+        ERROR(C_NoDocValueExistsErrLoc,Rec."Field Name");
+
+      MultilineRecognitionMgtLoc.ShowMultiLineWizard(Rec, DocValueLoc,TRUE);
+
+      Rec.FIND('=');
+    END;
+
+    PROCEDURE UpdateMultilineDataAfterCapture@1000000004(VAR TemplateFieldVar@1000000001 : Record 6085580;DocumentNoPar@1000000004 : Code[20];LineNoPar@1000000005 : Integer;ManualPar@1000000003 : Boolean;UpdatedByUserPar@1000000000 : Boolean);
+    VAR
+      DocumentValueLoc@1000000002 : Record 6085593;
+      TemplateFieldLoc@50001 : Record 6085580;
+      MultilineRecognitionMgtLoc@50000 : Codeunit 50011;
+    BEGIN
+      IF (ManualPar OR (NOT UpdatedByUserPar)) THEN
+        EXIT;
+      IF NOT MultilineRecognitionIsActive THEN
+        EXIT;
+      IF NOT DocumentValueLoc.GET(DocumentNoPar,TRUE,TemplateFieldVar.Code,LineNoPar) THEN
+        EXIT;
+      IF DocumentValueLoc.Type <> DocumentValueLoc.Type::Line THEN
+        EXIT;
+      IF (NOT DocumentValueLoc."Is Value") AND (NOT TemplateFieldVar."Multiline has separate Caption") THEN
+        EXIT;
+
+      DocumentValueLoc.FIND('=');
+      IF DocumentValueLoc."Value (Text)" = '' THEN
+        EXIT;
+
+      //May this field be a multiline field?
+      IF DocumentValueLoc."Is Value" THEN BEGIN
+        IF MultilineRecognitionMgtLoc.ComfortModeIsActive THEN BEGIN
+          MultilineRecognitionMgtLoc.ComfortMultilineRecognition(DocumentValueLoc, TemplateFieldVar);
+        END;
+      END;
+
+      //Is the field a multiline field? Then update it's reference field & offset
+      IF (TemplateFieldVar."Multiline Field") AND (TemplateFieldVar."Multiline Reference Field" <> '') THEN BEGIN
+        MultilineRecognitionMgtLoc.CheckIfReferenceFieldIsValidAndUpdateIt(TemplateFieldVar,DocumentValueLoc."Document No.");
+        MultilineRecognitionMgtLoc.UpdateOffsetByReferenceField(TemplateFieldVar, DocumentValueLoc."Document No.");
+      END;
+
+      // Is it used as a reference by one? Then update their offsets
+      IF DocumentValueLoc."Is Value" THEN BEGIN
+        TemplateFieldLoc.SETRANGE("Template No.", TemplateFieldVar."Template No.");
+        TemplateFieldLoc.SETRANGE(Type, TemplateFieldVar.Type::Line);
+        TemplateFieldLoc.SETRANGE("Multiline Field", TRUE);
+        TemplateFieldLoc.SETRANGE("Multiline Reference Field", DocumentValueLoc.Code);
+        IF TemplateFieldLoc.FINDSET(TRUE, FALSE) THEN BEGIN
+          REPEAT
+            MultilineRecognitionMgtLoc.UpdateOffsetByReferenceField(TemplateFieldLoc, DocumentValueLoc."Document No.");
+          UNTIL TemplateFieldLoc.NEXT = 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE ImportWizardExamplesForDCSetup@50002(VAR DCSetupVar@50001 : Record 6085573);
+    BEGIN
+      DCSetupVar.GET;
+
+      ImportFileToBlob(DCSetupVar,1);
+      ImportFileToBlob(DCSetupVar,2);
+      ImportFileToBlob(DCSetupVar,3);
+      ImportFileToBlob(DCSetupVar,4);
+
+      DCSetupVar.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE ImportFileToBlob@50003(VAR DCSetupVar@50001 : Record 6085573;StepPar@50000 : Integer);
+    VAR
+      TempBlobLoc@1000000003 : Record 99008535;
+      FileNameLoc@1000000002 : Text;
+      InStreamLoc@1000000001 : InStream;
+      OutStreamLoc@1000000000 : OutStream;
+      C_SelectFileLblLoc@1000000007 : TextConst 'DEU=WÑhlen Sie die Beispieldatei fÅr Schritt %1 aus.;ENU=Select the example file for step %1.';
+      C_ImportCanceledErrLoc@1000000006 : TextConst 'DEU=Der Import wurde abgebrochen.;ENU=The import has been canceled.';
+      C_PDFFilesLblLoc@1000000005 : TextConst 'DEU=PDF-Dateien (*.pdf)|*.pdf;ENU=PDF Files (*.pdf)|*.pdf';
+      C_FileNameLblLoc@1000000004 : TextConst 'DEU=Beispieldatei %1.pdf;ENU=Example %1.pdf';
+    BEGIN
+      FileNameLoc := STRSUBSTNO(C_FileNameLblLoc,StepPar);
+      UPLOADINTOSTREAM(STRSUBSTNO(C_SelectFileLblLoc,StepPar),'',C_PDFFilesLblLoc,FileNameLoc,InStreamLoc);
+      IF FileNameLoc = '' THEN
+        ERROR(C_ImportCanceledErrLoc);
+
+      TempBlobLoc.Blob.CREATEOUTSTREAM(OutStreamLoc);
+      COPYSTREAM(OutStreamLoc,InStreamLoc);
+
+      CASE StepPar OF
+        1:
+          DCSetupVar."Multi-Line Wizard Example 1" := TempBlobLoc.Blob;
+        2:
+          DCSetupVar."Multi-Line Wizard Example 2" := TempBlobLoc.Blob;
+        3:
+          DCSetupVar."Multi-Line Wizard Example 3" := TempBlobLoc.Blob;
+        4:
+          DCSetupVar."Multi-Line Wizard Example 4" := TempBlobLoc.Blob;
+      END;
+    END;
+
+    PROCEDURE ShowWizardExamples@50004(StepPar@50000 : Integer);
+    VAR
+      DCSetupLoc@1000000003 : Record 6085573;
+      TempBlobLoc@1000000002 : Record 99008535;
+      TempFileNameLoc@1000000001 : Text[1024];
+      InStreamLoc@1000000000 : InStream;
+      C_ExamplesNoImportedErrLoc@1000000007 : TextConst 'DEU=Die Beispielbelege wurden nicht in der %1 importiert.;ENU=The example files have not been imported to the %1.';
+      C_MulitlineExampleLblLoc@1000000006 : TextConst 'DEU=Beispielbeleg fÅr mehrzeilige Erkennung;ENU=Example Document for multiline Recognition';
+      C_PDFFilesLblLoc@1000000005 : TextConst 'DEU=PDF-Dateien (*.pdf)|*.pdf;ENU=PDF Files (*.pdf)|*.pdf';
+      C_FileNameLblLoc@1000000004 : TextConst 'DEU=Beispieldatei %1.pdf;ENU=Example %1.pdf';
+    BEGIN
+      DCSetupLoc.GET;
+
+      CASE StepPar OF
+        1:
+          BEGIN
+            DCSetupLoc.CALCFIELDS("Multi-Line Wizard Example 1");
+            TempBlobLoc.Blob := DCSetupLoc."Multi-Line Wizard Example 1";
+          END;
+        2:
+          BEGIN
+            DCSetupLoc.CALCFIELDS("Multi-Line Wizard Example 2");
+            TempBlobLoc.Blob := DCSetupLoc."Multi-Line Wizard Example 2";
+          END;
+        3:
+          BEGIN
+            DCSetupLoc.CALCFIELDS("Multi-Line Wizard Example 3");
+            TempBlobLoc.Blob := DCSetupLoc."Multi-Line Wizard Example 3";
+          END;
+        4:
+          BEGIN
+            DCSetupLoc.CALCFIELDS("Multi-Line Wizard Example 4");
+            TempBlobLoc.Blob := DCSetupLoc."Multi-Line Wizard Example 4";
+          END;
+        ELSE
+          EXIT;
+      END;
+
+      IF NOT TempBlobLoc.Blob.HASVALUE THEN
+        ERROR(C_ExamplesNoImportedErrLoc,DCSetupLoc.TABLECAPTION);
+
+      TempBlobLoc.Blob.CREATEINSTREAM(InStreamLoc);
+      TempFileNameLoc := STRSUBSTNO(C_FileNameLblLoc,StepPar);
+      DOWNLOADFROMSTREAM(InStreamLoc,C_MulitlineExampleLblLoc,'',C_PDFFilesLblLoc,TempFileNameLoc);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw                  MultiLine Recognition:
+                                           Object created
+
+
+      Hint when importing this object into a customer database:
+      This codeunit contains several subscriber to DocumentCapture Event Publishers, based on DC-Version 6.50.01. These Publishers may not exist in older DC Versions.
+      So if you use a DC-Version < 6.50.01, please check if all subscriber of this codeunit are active.
+      You may use the event subsriber list found via Tools\Debugger\"Event Subsribtions" to do so.
+    }
+    END.
+  }
+}
+

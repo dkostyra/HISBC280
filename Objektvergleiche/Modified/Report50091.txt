@@ -1,0 +1,278 @@
+OBJECT Report 50091 Save Job Report To File
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Speichere Projektauswertung als Datei;
+               ENU=Save Job Report To File];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  IF SaveToPath = '' THEN BEGIN
+                    ERROR(C_EnterPathErr);
+                  END;
+                END;
+
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Job                 ;
+               DataItemTable=Table167;
+               OnAfterGetRecord=VAR
+                                  JobLoc@50003 : Record 167;
+                                  JobReportingLoc@50000 : Report 50610;
+                                  ServerfileNameLoc@50001 : Text;
+                                  ClientFileNameLoc@50002 : Text;
+                                  ExtensionLoc@50004 : Text;
+                                BEGIN
+                                  ServerfileNameLoc := FileManagement.ServerTempFileName('.pdf');
+
+                                  JobLoc := Job;
+                                  JobLoc.SETRECFILTER;
+
+                                  JobReportingLoc.SetOptions(
+                                    DateFilter,ReportingTypeChoice,ReportingTypeAmtChoice,ShowError,UpdateJobAccEntries,
+                                    MaxRemBudgetFilter,MinRemBudgetFilter,MinJobResultFullCostFilter,MaxJobResultFullCostFilter,
+                                    UseAlternativeLayout,JobColumnLayoutName,JobAccScheduleName);
+
+                                  JobReportingLoc.SETTABLEVIEW(JobLoc);
+                                  CASE FileType OF
+                                    FileType::PDF:
+                                      BEGIN
+                                        JobReportingLoc.SAVEASPDF(ServerfileNameLoc);
+                                        ExtensionLoc := 'pdf';
+                                      END;
+                                    FileType::Excel:
+                                      BEGIN
+                                        JobReportingLoc.SAVEASEXCEL(ServerfileNameLoc);
+                                        ExtensionLoc := 'xlsx';
+                                      END;
+                                    FileType::Word:
+                                      BEGIN
+                                        JobReportingLoc.SAVEASWORD(ServerfileNameLoc);
+                                        ExtensionLoc := 'docx';
+                                      END;
+                                  END;
+                                  ClientFileNameLoc := FileManagement.CombinePath(SaveToPath,FileManagement.StripNotsupportChrInFileName(STRSUBSTNO('%1 %2.%3',"No.",Description,ExtensionLoc)));
+                                  FileManagement.DownloadToFile(ServerfileNameLoc,ClientFileNameLoc);
+                                  FileManagement.DeleteServerFile(ServerfileNameLoc);
+                                END;
+
+               ReqFilterFields=No.,Status,Job Type }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnOpenPage=BEGIN
+                   ReportingTypeChoice := ReportingTypeChoice::FromSetup;
+                   ReportingTypeAmtChoice := JobReportingSetup."Order Value (LCY) f. Ext.";
+
+                   AltLayoutVisible := JobReportingSetup."Alt. Job Column Layout Name" <> '';
+                   IF NOT AltLayoutVisible THEN BEGIN
+                     UseAlternativeLayout := FALSE;
+                   END;
+
+                   FillJobAccInfo;
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 50000;   ;Container ;
+                  ContainerType=ContentArea }
+
+      { 50001;1  ;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options];
+                  GroupType=Group }
+
+      { 50002;2  ;Field     ;
+                  CaptionML=[DEU=Abspeichern in;
+                             ENU=Save in];
+                  SourceExpr=SaveToPath;
+                  OnValidate=BEGIN
+                               IF SaveToPath <> '' THEN BEGIN
+                                 IF NOT FileManagement.ClientDirectoryExists(SaveToPath) THEN BEGIN
+                                   ERROR(C_ClientPathErr);
+                                 END;
+                               END;
+                             END;
+
+                  OnAssistEdit=BEGIN
+                                 FileManagement.SelectFolderDialog(C_FolderDlg,SaveToPath);
+                               END;
+
+                  ShowMandatory=TRUE }
+
+      { 50018;2  ;Field     ;
+                  CaptionML=[DEU=Dateiformat;
+                             ENU=File Format];
+                  OptionCaptionML=[DEU=PDF,Excel,Word;
+                                   ENU=PDF,Excel,Word];
+                  SourceExpr=FileType }
+
+      { 50017;2  ;Field     ;
+                  CaptionML=[DEU=Manuelle Wahl der Auswertungsart;
+                             ENU=Manual Choice of Reporting Type];
+                  OptionCaptionML=[DEU=Aus Einrichtung,Abgespeckt,Erweitert,Nach Auftragswert;
+                                   ENU=From Setup,Slim,Extended,By Order Value];
+                  SourceExpr=ReportingTypeChoice }
+
+      { 50016;2  ;Field     ;
+                  CaptionML=[DEU=Auftragswert (MW) fÅr umfangreiche Auswertung;
+                             ENU=Order Value (LCY) for Extended Reporting];
+                  ToolTipML=[DEU=Der Wert wird nur berÅcksichtigt, wenn die Auswertungsart "nach Auftragswert" gewÑhlt wird.;
+                             ENU=This Value will only be respected, if the reporting type "By Order Value" is chosen.];
+                  SourceExpr=ReportingTypeAmtChoice;
+                  AutoFormatType=1;
+                  AutoFormatExpr='' }
+
+      { 50015;2  ;Field     ;
+                  CaptionML=[DEU=Projektkontoposten aktualisieren;
+                             ENU=Update Job Account Entries];
+                  SourceExpr=UpdateJobAccEntries }
+
+      { 50014;2  ;Group     ;
+                  CaptionML=[DEU=Projektkontenschema;
+                             ENU=Job Account Schedule];
+                  GroupType=Group }
+
+      { 50013;3  ;Field     ;
+                  CaptionML=[DEU=Datumsfilter;
+                             ENU=Date Filter];
+                  SourceExpr=DateFilter;
+                  OnValidate=VAR
+                               TextManagementLoc@50000 : Codeunit 41;
+                             BEGIN
+                               TextManagementLoc.MakeDateFilter(DateFilter);
+                             END;
+
+                  ShowMandatory=TRUE }
+
+      { 50012;3  ;Field     ;
+                  CaptionML=[DEU=Fehler anzeigen;
+                             ENU=Show Error];
+                  OptionCaptionML=[DEU=Keine,Nulldivision,Periodenfehler,Beide;
+                                   ENU=None,Division by Zero,Period Error,Both];
+                  SourceExpr=ShowError }
+
+      { 50011;3  ;Field     ;
+                  CaptionML=[DEU=Alternatives Projektkontenschema verwenden;
+                             ENU=Use Alternative Job Account Schedule];
+                  SourceExpr=UseAlternativeLayout;
+                  Visible=AltLayoutVisible;
+                  OnValidate=BEGIN
+                               FillJobAccInfo;
+                             END;
+                              }
+
+      { 50010;3  ;Field     ;
+                  CaptionML=[DEU=Kontenschemaname;
+                             ENU=Account Schedule Name];
+                  SourceExpr=JobAccScheduleName;
+                  Visible=AltLayoutVisible;
+                  Editable=FALSE }
+
+      { 50009;3  ;Field     ;
+                  CaptionML=[DEU=Spaltenlayoutname;
+                             ENU=Column Layout Name];
+                  SourceExpr=JobColumnLayoutName;
+                  Visible=AltLayoutVisible;
+                  Editable=FALSE }
+
+      { 50008;2  ;Group     ;
+                  CaptionML=[DEU=Abgespeckte Projektauswertung;
+                             ENU=Slim Job Reporting];
+                  GroupType=Group }
+
+      { 50007;3  ;Field     ;
+                  CaptionML=[DEU=Minimales Restbudget;
+                             ENU=Min. Remaining Budget];
+                  BlankZero=Yes;
+                  SourceExpr=MinRemBudgetFilter }
+
+      { 50006;3  ;Field     ;
+                  CaptionML=[DEU=Maximales Restbudget;
+                             ENU=Max. Remaining Budget];
+                  BlankZero=Yes;
+                  SourceExpr=MaxRemBudgetFilter }
+
+      { 50005;2  ;Group     ;
+                  CaptionML=[DEU=Erweiterte Projektauswertung;
+                             ENU=Extended Job Reporting];
+                  GroupType=Group }
+
+      { 50004;3  ;Field     ;
+                  CaptionML=[DEU=Minimales Projektergebnis zu Vollkosten;
+                             ENU=Min. Job Result to Full Cost];
+                  BlankZero=Yes;
+                  SourceExpr=MinJobResultFullCostFilter }
+
+      { 50003;3  ;Field     ;
+                  CaptionML=[DEU=Maximales Projektergebnis zu Vollkosten;
+                             ENU=Max. Job Result to Full Cost];
+                  BlankZero=Yes;
+                  SourceExpr=MaxJobResultFullCostFilter }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      JobReportingSetup@50064 : Record 50610;
+      FileManagement@50000 : Codeunit 419;
+      SaveToPath@50001 : Text;
+      C_FolderDlg@50002 : TextConst 'DEU=Projektauswertungen speichern in;ENU=Save Job Reports to';
+      C_ClientPathErr@50003 : TextConst 'DEU=Pfad %1 kann nicht gefunden werden.;ENU=Path %1 cannot be found.';
+      FileType@50010 : 'PDF,Excel,Word';
+      DateFilter@50062 : Text;
+      ReportingTypeChoice@50058 : 'FromSetup,Slim,Extended,ByAmount';
+      ReportingTypeAmtChoice@50055 : Decimal;
+      ShowError@50032 : 'None,Division by Zero,Period Error,Both';
+      UpdateJobAccEntries@50015 : Boolean;
+      MaxRemBudgetFilter@50012 : Decimal;
+      MinRemBudgetFilter@50011 : Decimal;
+      MinJobResultFullCostFilter@50009 : Decimal;
+      MaxJobResultFullCostFilter@50008 : Decimal;
+      UseAlternativeLayout@50007 : Boolean;
+      AltLayoutVisible@50006 : Boolean INDATASET;
+      JobColumnLayoutName@50005 : Code[10];
+      JobAccScheduleName@50004 : Code[10];
+      C_EnterPathErr@50013 : TextConst 'DEU=Bitte einen Pfad angeben.;ENU=Please enter path.';
+
+    LOCAL PROCEDURE FillJobAccInfo@50022();
+    BEGIN
+      IF NOT UseAlternativeLayout THEN BEGIN
+        JobColumnLayoutName := JobReportingSetup."Job Column Layout Name";
+        JobAccScheduleName := JobReportingSetup."Job Acc. Schedule Name";
+      END ELSE BEGIN
+        JobColumnLayoutName := JobReportingSetup."Alt. Job Column Layout Name";
+        JobAccScheduleName := JobReportingSetup."Alt. Job Acc. Schedule Name";
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-18  stw     1359         Created. Allows User to save Job Report as File.
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

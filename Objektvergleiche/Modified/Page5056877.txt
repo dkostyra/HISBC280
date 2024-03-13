@@ -1,0 +1,155 @@
+OBJECT Page 5056877 Employee Dimension List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.12.20;
+    Time=23:58:12;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Personal Dimension öbersicht;
+               ENU=Employee Dimension List];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    SourceTable=Table5056463;
+    PageType=List;
+    UsageCategory=Lists;
+    CardPageID=Employee Dimension Card/T;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000026;  ;ActionContainer;
+                      Name=<Action1000000043>;
+                      CaptionML=DEU=<Action1000000043>;
+                      ActionContainerType=NewDocumentItems }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Repeater }
+
+    { 1000000007;2;Field  ;
+                Name=Employee No.;
+                CaptionML=[DEU=Personalnr.;
+                           ENU=Employee No.];
+                ApplicationArea=#All;
+                SourceExpr="Employee No.";
+                ImplicitType=Code20 }
+
+    { 1000000003;2;Field  ;
+                Name=Name;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1000000010;2;Field  ;
+                Name=Dimension Code;
+                CaptionML=[DEU=Dimension Code;
+                           ENU=Dimension Code];
+                ApplicationArea=#All;
+                SourceExpr="Dimension Code";
+                ImplicitType=Code20 }
+
+    { 1000000011;2;Field  ;
+                Name=Dimension Value;
+                CaptionML=[DEU=Dimension Wert;
+                           ENU=Dimension Value];
+                ApplicationArea=#All;
+                SourceExpr="Dimension Value";
+                ImplicitType=Code20 }
+
+    { 1000000000;2;Field  ;
+                Name=Dimension Value Description;
+                CaptionML=[DEU=Dimension Wert Beschreibung;
+                           ENU=Dimension Value Description];
+                ApplicationArea=#All;
+                SourceExpr="Dimension Value Description";
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 1000000017;2;Field  ;
+                Name=From Date;
+                CaptionML=[DEU=Von Datum;
+                           ENU=From Date];
+                ApplicationArea=#All;
+                SourceExpr="From Date";
+                ImplicitType=Date }
+
+    { 1000000018;2;Field  ;
+                Name=To Date;
+                CaptionML=[DEU=Bis Datum;
+                           ENU=To Date];
+                ApplicationArea=#All;
+                SourceExpr="To Date";
+                ImplicitType=Date }
+
+    { 1000000001;2;Field  ;
+                Name=Line No.;
+                CaptionML=[DEU=Zeilennr.;
+                           ENU=Line No.];
+                ApplicationArea=#All;
+                SourceExpr="Line No.";
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1000000013 : Codeunit 5056250;
+      GoPermissionType@1000000015 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000014 : Boolean;
+      TgError999@1000000016 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    BEGIN
+    END.
+  }
+}
+

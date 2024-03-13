@@ -1,0 +1,343 @@
+OBJECT Table 50013 Equipment Check Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.11.23;
+    Time=10:43:41;
+    Version List=HIS14.01,KVS14.38;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               "User ID" := USERID;
+             END;
+
+    CaptionML=[DEU=AusstattungsprÅfunggseintrag;
+               ENU=Equipment Check Entry];
+  }
+  FIELDS
+  {
+    { 1   ;   ;ID                  ;Integer       ;TableRelation=Equipment.ID;
+                                                   CaptionML=[DEU=ID;
+                                                              ENU=ID];
+                                                   Editable=No }
+    { 2   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.];
+                                                   Editable=No }
+    { 3   ;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postenart;
+                                                              ENU=Entry Type];
+                                                   OptionCaptionML=[DEU=" ,öbergabe,PrÅfung,RÅckgabe,Reparatur,Verschrottung";
+                                                                    ENU=" ,Handover,Test,Return,Repair,Scrapped"];
+                                                   OptionString=[ ,handover,test,return,repair,scrapped] }
+    { 4   ;   ;Entry Date          ;Date          ;OnValidate=VAR
+                                                                rEqEntry@50000 : Record 50013;
+                                                                rEq@50001 : Record 50012;
+                                                              BEGIN
+                                                                IF "Entry Type" = "Entry Type"::handover THEN BEGIN
+                                                                  rEqEntry.SETRANGE("Equipment No.","Equipment No.");
+                                                                  rEqEntry.SETRANGE("Entry Type",rEqEntry."Entry Type"::handover);
+                                                                  rEqEntry.SETFILTER("Entry No.",'>%1',"Entry No.");
+                                                                  IF NOT rEqEntry.FINDFIRST THEN BEGIN
+                                                                    rEq.GET("Equipment No.");
+                                                                    rEq."Responsible from" := "Entry Date";
+                                                                    rEq.MODIFY;
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Eintragsdatum;
+                                                              ENU=Entry Date];
+                                                   Editable=No }
+    { 5   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 6   ;   ;Test Type           ;Code10        ;TableRelation="Equipment Test Type".Code WHERE (Blocked=CONST(No));
+                                                   OnValidate=VAR
+                                                                rTestType@50000 : Record 50014;
+                                                                rEq@50001 : Record 50012;
+                                                              BEGIN
+
+                                                                //TESTFIELD("Entry Type","Entry Type"::test);
+
+                                                                IF "Test Type" <> '' THEN BEGIN
+                                                                  rTestType.GET("Test Type");
+                                                                  IF rTestType."Test Mandatory" THEN BEGIN
+                                                                    rEq.GET("Equipment No.");
+                                                                    IF NOT rEq."Test Mandatory" THEN BEGIN
+                                                                      rEq."Test Mandatory" := TRUE;
+                                                                      rEq.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                  Open := TRUE;
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              rTestType@50002 : Record 50014;
+                                                              pTestTypes@50001 : Page 50029;
+                                                              rEq@50000 : Record 50012;
+                                                            BEGIN
+                                                              IF rEq.GET("Equipment No.") THEN
+                                                                rTestType.SETFILTER(Type,'%1|%2',rEq.Type,rEq.Type::" ");
+                                                              pTestTypes.LOOKUPMODE(TRUE);
+                                                              pTestTypes.SETTABLEVIEW(rTestType);
+                                                              IF pTestTypes.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                                                pTestTypes.GETRECORD(rTestType);
+                                                                VALIDATE("Test Type",rTestType.Code);
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=PrÅfungsart;
+                                                              ENU=Test Type] }
+    { 7   ;   ;Test Result         ;Option        ;OnValidate=BEGIN
+                                                                TESTFIELD("Entry Type","Entry Type"::test);
+                                                                //  ,not applicable,blocked,okay,not okay
+                                                                IF "Test Result" <> 0 THEN BEGIN
+                                                                  IF "Test Result" IN ["Test Result"::okay,"Test Result"::"not okay","Test Result"::"not applicable"] THEN BEGIN
+                                                                    IF Date > TODAY THEN BEGIN
+                                                                      IF CONFIRM(txtConfResult) THEN
+                                                                        VALIDATE(Open,FALSE)
+                                                                      ELSE
+                                                                        "Test Result" := 0;
+                                                                    END ELSE BEGIN
+                                                                      Open := FALSE;
+                                                                      VALIDATE(Open);
+                                                                    END;
+                                                                  END;
+                                                                  //IF "Test Result" = "Test Result"::"not applicable" THEN
+                                                                  //  Open := FALSE;
+                                                                END ELSE
+                                                                  Open := TRUE;
+                                                              END;
+
+                                                   CaptionML=[DEU=PrÅfungsergebnis;
+                                                              ENU=Test Result];
+                                                   OptionCaptionML=[DEU=" ,entfÑllt,gesperrt,bestanden,nicht bestanden/erledigt";
+                                                                    ENU=" ,not applicable,blocked,okay,not okay"];
+                                                   OptionString=[ ,not applicable,blocked,okay,not okay] }
+    { 8   ;   ;Handover to Resource No.;Code20    ;TableRelation=Resource.No.;
+                                                   OnValidate=VAR
+                                                                rResource@50000 : Record 156;
+                                                              BEGIN
+                                                                IF rResource.GET("Handover to Resource No.") THEN
+                                                                  "Handover to Resouce Name" := rResource.Name;
+                                                              END;
+
+                                                   CaptionML=[DEU=öbergabe an Ressourcennr.;
+                                                              ENU=Handover to Resource No.] }
+    { 9   ;   ;Handover to Resouce Name;Text100   ;CaptionML=[DEU=öbergabe an Ressourcenname;
+                                                              ENU=Handover to Resource Name];
+                                                   Editable=Yes }
+    { 10  ;   ;Open                ;Boolean       ;OnValidate=BEGIN
+                                                                IF "Entry Type" = "Entry Type"::test THEN
+                                                                  IF Open = FALSE THEN BEGIN
+                                                                    TESTFIELD(Date);
+                                                                    CreateNewTestEntry;
+                                                                  END ELSE
+                                                                    "Test Result" := 0;
+                                                              END;
+
+                                                   CaptionML=[DEU=Ausstehend;
+                                                              ENU=Open];
+                                                   Editable=No }
+    { 11  ;   ;Equipment No.       ;Code20        ;TableRelation=Equipment."Equipment No.";
+                                                   CaptionML=[DEU=Inventarnr.;
+                                                              ENU=Equipment No.] }
+    { 15  ;   ;Test Description    ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Equipment Test Type".Description WHERE (Code=FIELD(Test Type)));
+                                                   CaptionML=[DEU=PrÅfungsbeschreibung;
+                                                              ENU=Test Description];
+                                                   Editable=No }
+    { 16  ;   ;Test Comment        ;Text150       ;CaptionML=[DEU=PrÅfungsbemerkung;
+                                                              ENU=Test Comment] }
+    { 20  ;   ;User ID             ;Code20        ;CaptionML=[DEU=Benutzer ID;
+                                                              ENU=User ID];
+                                                   Editable=No }
+    { 30  ;   ;Responsible         ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Equipment.Responsible WHERE (Equipment No.=FIELD(Equipment No.)));
+                                                   CaptionML=[DEU=Verantwortlich;
+                                                              ENU=Responsible];
+                                                   Editable=No }
+    { 31  ;   ;Responsible Name    ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Equipment."Responsible Name" WHERE (Equipment No.=FIELD(Equipment No.)));
+                                                   CaptionML=[DEU=Verantwortlich Name;
+                                                              ENU=Responsible Name];
+                                                   Editable=No }
+    { 60  ;   ;Internal Test       ;Boolean       ;CaptionML=[DEU=Interne PrÅfung;
+                                                              ENU=Internal Test] }
+    { 61  ;   ;Test Responsibility ;Code20        ;TableRelation=IF (Internal Test=CONST(No)) Vendor.No.
+                                                                 ELSE IF (Internal Test=CONST(Yes)) Resource.No.;
+                                                   CaptionML=[DEU=PrÅfungsverantwortung;
+                                                              ENU=Test Responsibility] }
+    { 62  ;   ;Test Responsible Name;Text100      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource.Name WHERE (No.=FIELD(Test Responsibility)));
+                                                   CaptionML=[DEU=PrÅf. Verantw. Name;
+                                                              ENU=Test Responsible Name];
+                                                   Editable=No }
+    { 70  ;   ;Promised Test Date  ;Date          ;CaptionML=[DEU=Zugesagtes PrÅfungsdatum;
+                                                              ENU=Promised Test Date] }
+    { 102 ;   ;Type                ;Option        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Equipment.Type WHERE (Equipment No.=FIELD(Equipment No.)));
+                                                   CaptionML=[DEU=Typ;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,Inventar,Ressource,Dimension,Dokument,Lizenz,Arbeitssicherheit";
+                                                                    ENU=" ,Equipment,Resource,Dimension,Document,License,Occupational safety"];
+                                                   OptionString=[ ,Equipment,Resource,Dimension,Document,License,Occupational safety];
+                                                   Editable=No }
+    { 103 ;   ;No.                 ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Equipment.No. WHERE (Equipment No.=FIELD(Equipment No.)));
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 104 ;   ;Description         ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Equipment.Description WHERE (Equipment No.=FIELD(Equipment No.)));
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 105 ;   ;Dimension Code      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Equipment."Dimension Code" WHERE (Equipment No.=FIELD(Equipment No.)));
+                                                   CaptionML=[DEU=Dimensionscode;
+                                                              ENU=Dimension Code];
+                                                   Editable=No }
+    { 106 ;   ;Location Code       ;Code10        ;CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 200 ;   ;Manufacturer        ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Equipment.Manufacturer WHERE (Equipment No.=FIELD(Equipment No.)));
+                                                   CaptionML=[DEU=Herstelller;
+                                                              ENU=Manufacturer];
+                                                   Editable=No }
+    { 201 ;   ;Model               ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Equipment.Model WHERE (Equipment No.=FIELD(Equipment No.)));
+                                                   CaptionML=[DEU=Modell;
+                                                              ENU=Model];
+                                                   Editable=No }
+    { 202 ;   ;Serial No. Manufacturer;Text30     ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Equipment."Serial No. Manufacturer" WHERE (Equipment No.=FIELD(Equipment No.)));
+                                                   CaptionML=[DEU=Seriennr. Hersteller;
+                                                              ENU=Serial No. Manufacturer];
+                                                   Editable=No }
+    { 50000;  ;Shortcut Dimension 1 Code;Code20   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource."Global Dimension 1 Code" WHERE (No.=FIELD(Responsible)));
+                                                   CaptionML=[DEU=Kostenstellencode;
+                                                              ENU=Cost Center Code] }
+    { 50035;  ;Resource blocked    ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource.Blocked WHERE (No.=FIELD(Responsible)));
+                                                   CaptionML=[DEU=Ressource gesperrt;
+                                                              ENU=Resource blocked];
+                                                   Editable=No }
+    { 50036;  ;Department Code     ;Code10        ;TableRelation="Work Center".No.;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Abteilung;
+                                                              ENU=Department Code];
+                                                   Editable=No }
+    { 50037;  ;Department Name     ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Work Center".Name WHERE (No.=FIELD(Department Code)));
+                                                   CaptionML=[DEU=Abteilungsname;
+                                                              ENU=Department Name];
+                                                   Editable=No }
+    { 50038;  ;Supervisor No.      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource."Supervisor No." WHERE (No.=FIELD(Responsible)));
+                                                   CaptionML=[DEU=Vorgesetzer Res. Nr.;
+                                                              ENU=Supervisor No.];
+                                                   Editable=No }
+    { 50039;  ;Supervisor Name     ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource.Name WHERE (No.=FIELD(Supervisor No.)));
+                                                   CaptionML=[DEU=Vorgesetzter Res. Name;
+                                                              ENU=Supervisor Name];
+                                                   Editable=No }
+    { 50040;  ;Organizationally respons. Code;Code20;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource."Organizationally respons. Code" WHERE (No.=FIELD(Responsible)));
+                                                   CaptionML=[DEU=Orga Verantwortlich Res. Nr.;
+                                                              ENU=Organizationally respons. No.];
+                                                   Editable=No }
+    { 50041;  ;Organizationally respons. Name;Text100;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource.Name WHERE (No.=FIELD(Organizationally respons. Code)));
+                                                   CaptionML=[DEU=Orga Verantwortlich Name;
+                                                              ENU=Organizationally respons. Name];
+                                                   Editable=No }
+    { 50042;  ;Blocked Since       ;Date          ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource."Blocked Since" WHERE (No.=FIELD(Responsible)));
+                                                   CaptionML=[DEU=gesperrt seit;
+                                                              ENU=Blocked Since];
+                                                   Editable=No }
+    { 50043;  ;Current Location Code;Code20       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Equipment."Location Code" WHERE (Equipment No.=FIELD(Equipment No.)));
+                                                   TableRelation=Location;
+                                                   CaptionML=[DEU=Aktueller Lagerort;
+                                                              ENU=Current Location Code] }
+  }
+  KEYS
+  {
+    {    ;Equipment No.,Entry No.                 ;Clustered=Yes }
+    {    ;Entry Date                               }
+    {    ;Date                                     }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      txtConfResult@50000 : TextConst 'DEU=Das Datum fÅr die PrÅfung liegt in der Zukunft. Mîchten Sie wirklich den Posten schlie·en?;ENU=The Date for the test is in future. Do you really want to close the entry?';
+
+    PROCEDURE CreateNewTestEntry@50000();
+    VAR
+      EmptyDateFormula@50001 : DateFormula;
+      rEQEntry@50002 : Record 50013;
+      EqTestType@50000 : Record 50014;
+      Eq@50003 : Record 50012;
+    BEGIN
+      Eq.GET("Equipment No.");
+      rEQEntry.SETRANGE("Equipment No.","Equipment No.");
+      rEQEntry.SETRANGE("Entry Type",rEQEntry."Entry Type"::test);
+      rEQEntry.SETRANGE("Test Type","Test Type");
+      rEQEntry.SETRANGE(Open,TRUE);
+      rEQEntry.SETFILTER(Date,'>%1',Date);
+      IF NOT rEQEntry.FINDFIRST THEN BEGIN
+        EqTestType.GET(Rec."Test Type");
+        IF (EqTestType.Blocked) THEN BEGIN
+          WHILE EqTestType.Blocked DO
+            BEGIN
+              EqTestType.TESTFIELD("Substitute Test Type");
+              EqTestType.GET(EqTestType."Substitute Test Type");
+            END;
+        END ELSE BEGIN
+          IF ((EqTestType."Expire Date" <> 0D) AND (EqTestType."Substitute Test Type" <> '')) THEN
+            IF CALCDATE(EqTestType."Test Interval",Rec.Date) > EqTestType."Expire Date" THEN BEGIN
+              EqTestType.GET(EqTestType."Substitute Test Type");
+              EqTestType.TESTFIELD(Blocked,FALSE);
+            END;
+        END;
+
+        IF EqTestType."Test Interval" <> EmptyDateFormula THEN BEGIN
+          rEQEntry.INIT;
+          rEQEntry."Equipment No." := Rec."Equipment No.";
+          rEQEntry."Entry Type" := Rec."Entry Type";
+          rEQEntry."Entry Date" := TODAY;
+          //rEQEntry."Test Type" := Rec."Test Type";
+          rEQEntry."Test Type" := EqTestType.Code;
+          IF "Test Result" = "Test Result"::"not okay" THEN
+            rEQEntry.Date := TODAY
+          ELSE
+            rEQEntry.Date := CALCDATE(EqTestType."Test Interval",Rec.Date);
+          rEQEntry.Open := TRUE;
+          rEQEntry."Internal Test" := EqTestType."Internal Test";
+          rEQEntry."Test Responsibility" := EqTestType."Test Responsibility";
+          IF rEQEntry."Test Responsibility" = '' THEN
+            rEQEntry."Test Responsibility" := Eq."Test Responsibility";
+          rEQEntry.INSERT(TRUE);
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      New Fields "Manufacturer","Model",Manufacturer Serial No."
+      OptionCaptionML Test Result modified
+    }
+    END.
+  }
+}
+

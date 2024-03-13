@@ -1,0 +1,729 @@
+OBJECT Page 6085703 CDC Purch. Invoice Match Subp.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW17.00.00.8.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 121=rm,
+                TableData 6085700=rimd;
+    CaptionML=[DEU=Wareneingangszeilen;
+               ENU=Purchase Receipt Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table121;
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 DefaultSorting := GETVIEW;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       DocNoHideValue := NOT IsFirstDocLine;
+                       IF PurchHeader."No." <> "Order No." THEN BEGIN
+                         IF NOT PurchHeader.GET(PurchHeader."Document Type"::Order,"Order No.") THEN
+                           CLEAR(PurchHeader);
+
+                         IF PurchHeader."Currency Code" <> '' THEN
+                           Currency.GET(PurchHeader."Currency Code");
+                         Currency.InitRoundingPrecision;
+                       END;
+
+                       IF NOT PurchLine.GET(PurchHeader."Document Type",PurchHeader."No.","Order Line No.") THEN
+                         CLEAR(PurchLine);
+
+                       PurchDocMgnt.CalcMatchedValues(Currency,Document."No.",PurchDocType::Receipt,"Document No.","Line No.",
+                         PurchLine."Direct Unit Cost",PurchLine."Line Discount %",MatchedQuantity,MatchedUnitCost,
+                         MatchedLineDiscPct,MatchedLineAmount,MatchedDifference);
+
+                       LineAmountOrder := PurchDocMgnt.GetReceiptLineAmount(Rec,MatchedQuantity,PurchHeader."Currency Code");
+
+                       IsStrong := MatchedQuantity <> 0;
+                       StyleCodeCosts := PurchDocMgnt.GetMatchStyle(MatchedQuantity,PurchLine."Direct Unit Cost",MatchedUnitCost);
+                       StyleCodeDiscPct := PurchDocMgnt.GetMatchStyle(MatchedQuantity,PurchLine."Line Discount %",MatchedLineDiscPct);
+                       StyleCodeDifference := PurchDocMgnt.GetMatchStyle(MatchedQuantity,0,MatchedDifference);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1160040006;  ;ActionContainer;
+                      Name=ActionItems;
+                      ActionContainerType=ActionItems }
+      { 1160040005;1 ;ActionGroup;
+                      Name=Line;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 1160040004;2 ;Action    ;
+                      Name=Card;
+                      ShortCutKey=Shift+Ctrl+E;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen Åber den in der Belegzeile oder Buchungsblattzeile befindlichen Datensatz an oder Ñndert diese.;
+                                 ENU=View or change detailed information about the record on the document or journal line.];
+                      RunObject=Page 136;
+                      RunPageLink=No.=FIELD(Document No.);
+                      Image=Edit }
+      { 1160040003;2 ;Action    ;
+                      Name=Toggle Match;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=Zeilen abgleichen;
+                                 ENU=&Toggle Match];
+                      ToolTipML=[DEU=Setzen Sie die abgeglichene Menge gleich der Total abgeglichenen Menge, wenn die abgeglichene Menge 0 ist. Wenn sich die abgeglichene Menge von 0 unterscheidet, wird die abgeglichene Menge auf 0 gesetzt.;
+                                 ENU=Set Matched Quantity equal to Quantity - Total Matched Quantity if Matched Quantity is zero. When Matched Quantity is different from zero, Matched Quantity is set to zero.];
+                      OnAction=BEGIN
+                                 UpdateMatchedQuantity(TRUE);
+                               END;
+                                }
+      { 6085573 ;2   ;Action    ;
+                      Name=ItemTrackingEntries;
+                      ShortCutKey=Shift+Ctrl+I;
+                      CaptionML=[DEU=Artikel&verfolgungsposten;
+                                 ENU=Item &Tracking Entries];
+                      ToolTipML=[DEU=Zeigt Seriennummern oder Chargennummern an, die Artikel zugeordnet sind.;
+                                 ENU=View serial or lot numbers that are assigned to items.];
+                      Image=ItemTrackingLedger;
+                      OnAction=VAR
+                                 MatchTrackingMgt@6085573 : Codeunit 6085830;
+                                 NewMatchedQty@6085574 : Decimal;
+                               BEGIN
+                                 MatchTrackingMgt.ShowItemTrackingForRcptLine(Rec,Document."No.",NewMatchedQty);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1000000000;0;Container;
+                Name=ContentArea;
+                ContainerType=ContentArea }
+
+    { 161024016;1;Field   ;
+                Name=EventNotifier;
+                SourceExpr=EventNotifierSource;
+                ControlAddIn=[Akeyto.DocumentCapture.Dynamics.Nav.EventNotifier;PublicKeyToken=0c53e51c0afe7001];
+                ImplicitType=BigText }
+
+    { 1000000001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1000000043;2;Field  ;
+                Name=Document No.;
+                Lookup=Yes;
+                ToolTipML=[DEU=Gibt die Nummer des Einkaufsbelegs an.;
+                           ENU=Specifies the number of the purchase document.];
+                SourceExpr="Document No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                HideValue=DocNoHideValue;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                OnLookup=BEGIN
+                           ShowDocument;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000003;2;Field  ;
+                Name=Order No.;
+                Lookup=Yes;
+                ToolTipML=[DEU=Gibt die Nummer des Einkaufsauftrags an, aus dem die Rechnung gebucht wurde.;
+                           ENU=Specifies the number of the purchase order that this invoice was posted from.];
+                SourceExpr="Order No.";
+                Editable=FALSE;
+                HideValue=DocNoHideValue;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                OnLookup=VAR
+                           PurchHeader@1160040000 : Record 38;
+                         BEGIN
+                           IF PurchHeader.GET(PurchHeader."Document Type"::Order,"Order No.") THEN;
+                           PurchHeader.SETRANGE("Document Type",PurchHeader."Document Type"::Order);
+                           IF PAGE.RUNMODAL(0,PurchHeader) = ACTION::LookupOK THEN BEGIN
+                             Text := PurchHeader."No.";
+                             EXIT(TRUE);
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 1000000042;2;Field  ;
+                Name=Buy-from Vendor No.;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, der die Produkte liefert.;
+                           ENU=Specifies the number of the vendor who delivers the products.];
+                SourceExpr="Buy-from Vendor No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Code20 }
+
+    { 1000000041;2;Field  ;
+                Name=Type;
+                ToolTipML=[DEU=Gibt die Zeilenart an.;
+                           ENU=Specifies the line type.];
+                SourceExpr=Type;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Option }
+
+    { 1000000040;2;Field  ;
+                Name=No.;
+                ToolTipML=[DEU=Gibt die Nummer eines Sachkontos, eines Artikels, eines Zu-/Abschlags oder einer Anlage an, je nach der Auswahl im Feld "Art".;
+                           ENU=Specifies the number of a general ledger account, item, additional cost, or fixed asset, depending on what you selected in the Type field.];
+                SourceExpr="No.";
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Code20 }
+
+    { 1000000039;2;Field  ;
+                Name=Variant Code;
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                SourceExpr="Variant Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Code10 }
+
+    { 1000000038;2;Field  ;
+                Name=Description;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Postens des zu kaufenden Produkts an. Um eine nicht transaktionale Textzeile hinzuzufÅgen, fÅllen Sie nur das Feld "Beschreibung" aus.;
+                           ENU=Specifies a description of the entry of the product to be purchased. To add a non-transactional text line, fill in the Description field only.];
+                SourceExpr=Description;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Text100 }
+
+    { 1160040002;2;Field  ;
+                Name=Description 2;
+                ToolTipML=[DEU=Gibt die Beschreibung 2 der Zeile an.;
+                           ENU=Specifies a second description of the entry of the product purchased.];
+                SourceExpr="Description 2";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Text50 }
+
+    { 1000000005;2;Field  ;
+                Name=Quantity;
+                ToolTipML=[DEU=Gibt die Anzahl der Einheiten des in der Zeile angegebenen Artikels an.;
+                           ENU=Specifies the number of units of the item specified on the line.];
+                BlankZero=Yes;
+                SourceExpr=Quantity;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Decimal }
+
+    { 50001;2  ;Field     ;
+                Description=HIS;
+                SourceExpr="Vendor Item No.";
+                ImplicitType=Text30 }
+
+    { 1000000036;2;Field  ;
+                Name=Currency Code;
+                Lookup=No;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den WÑhrungscode der BetrÑge in den Einkaufszeilen an.;
+                           ENU=Specifies the code of the currency of the amounts on the purchase lines.];
+                SourceExpr="Currency Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Code10 }
+
+    { 1000000002;2;Field  ;
+                Name=Control1000000002;
+                CaptionML=[DEU=EK-Preis (Bestellung);
+                           ENU=Direct Unit Cost (Order)];
+                ToolTipML=[DEU=Gibt den Einkaufspreis einer Einheit des gewÑhlten Artikels oder der Ressource an.;
+                           ENU=Specifies the cost of one unit of the selected item or resource.];
+                BlankZero=Yes;
+                SourceExpr=PurchLine."Direct Unit Cost";
+                Editable=FALSE;
+                StyleExpr=StyleCodeCosts }
+
+    { 161024014;2;Field   ;
+                Name=Control161024014;
+                CaptionML=[DEU=Zeilenrabatt % (Bestellung);
+                           ENU=Line Discount % (Order)];
+                ToolTipML=[DEU=Gibt den gewÑhrten prozentualen Rabatt fÅr den Artikel in der Zeile an.;
+                           ENU=Specifies the discount percentage that is granted for the item on the line.];
+                BlankZero=Yes;
+                SourceExpr=PurchLine."Line Discount %";
+                Visible=FALSE;
+                Editable=FALSE;
+                StyleExpr=StyleCodeDiscPct }
+
+    { 1000000035;2;Field  ;
+                Name=Shortcut Dimension 1 Code;
+                ToolTipML=[DEU=Gibt den Code fÅr Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Code20 }
+
+    { 1000000034;2;Field  ;
+                Name=Shortcut Dimension 2 Code;
+                ToolTipML=[DEU=Gibt den Code fÅr Shortcutdimension 2 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
+                           ENU=Specifies the code for Shortcut Dimension 2, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Code20 }
+
+    { 1000000033;2;Field  ;
+                Name=Location Code;
+                ToolTipML=[DEU=Gibt einen Code fÅr den Lagerort an, an dem die Artikel nach dem Wareneingang gelagert werden sollen.;
+                           ENU=Specifies a code for the location where you want the items to be placed when they are received.];
+                SourceExpr="Location Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Code10 }
+
+    { 1000000032;2;Field  ;
+                Name=Unit of Measure Code;
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. StÅck oder Stunden). StandardmÑ·ig wird der Wert im Feld "Basiseinheitencode" auf der Artikel- oder Ressourcenkarte eingefÅgt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                SourceExpr="Unit of Measure Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Code10 }
+
+    { 1000000031;2;Field  ;
+                Name=Unit of Measure;
+                ToolTipML=[DEU=Gibt die Ma·einheit an.;
+                           ENU=Specifies the unit of measure.];
+                SourceExpr="Unit of Measure";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Text50 }
+
+    { 1000000030;2;Field  ;
+                Name=Appl.-to Item Entry;
+                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, auf den dieser Beleg oder diese Buch.-Blattzeile angewendet wird.;
+                           ENU=Specifies the number of the item ledger entry that the document or journal line is applied -to.];
+                BlankZero=Yes;
+                SourceExpr="Appl.-to Item Entry";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Integer }
+
+    { 1000000006;2;Field  ;
+                Name=MatchedQuantity;
+                CaptionML=[DEU=Abgeglichene Menge;
+                           ENU=Matched Quantity];
+                ToolTipML=[DEU=Gibt die zugewiesene Menge der Einkaufsrechnung an, die mit der Wareneingangszeile abgeglichen wird.;
+                           ENU=Specifies the quantity matched with the incoming invoice to the purchase receipt line.];
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr=MatchedQuantity;
+                Style=Strong;
+                StyleExpr=TRUE;
+                OnValidate=BEGIN
+                             UpdateMatchedQuantity(FALSE);
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 161024012;2;Field   ;
+                Name=MatchedUnitCost;
+                CaptionML=[DEU=EK-Preis (Rechnung);
+                           ENU=Direct Unit Cost (Invoice)];
+                ToolTipML=[DEU=Gibt den EK-Preis an, der beim Erstellen von Einkaufsrechnungszeilen bei der Registrierung verwendet wird.;
+                           ENU=Specifies the unit cost matched and used when creating purchase invoice lines upon registration.];
+                DecimalPlaces=2:5;
+                BlankZero=Yes;
+                SourceExpr=MatchedUnitCost;
+                StyleExpr=StyleCodeCosts;
+                OnValidate=BEGIN
+                             UpdateMatchedDirectUnitCost(FALSE);
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 161024013;2;Field   ;
+                Name=MatchedLineDiscPct;
+                CaptionML=[DEU=Zeilenrabatt % (Rechnung);
+                           ENU=Line Discount % (Invoice)];
+                ToolTipML=[DEU=Gibt den Zeilenrabatt % an, der beim Erstellen von Einkaufsrechnungszeilen bei der Registrierung verwendet wird.;
+                           ENU=Specifies the line discount percentage matched and used when creating purchase invoice lines upon registration.];
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr=MatchedLineDiscPct;
+                Visible=FALSE;
+                StyleExpr=StyleCodeDiscPct;
+                OnValidate=BEGIN
+                             UpdateMatchedLineDiscPct(FALSE);
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 1160040001;2;Field  ;
+                Name=MatchedLineAmount;
+                CaptionML=[DEU=Zeilenbetrag (Rechnung);
+                           ENU=Line Amount (Invoice)];
+                ToolTipML=[DEU=Gibt den Zeilenbetrag an, der beim Erstellen von Einkaufsrechnungszeilen bei der Registrierung verwendet wird.;
+                           ENU=Specifies the line amount matched and used when creating purchase invoice lines upon registration.];
+                BlankZero=Yes;
+                SourceExpr=MatchedLineAmount;
+                AutoFormatType=1;
+                AutoFormatExpr="Currency Code";
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Decimal }
+
+    { 1160040000;2;Field  ;
+                Name=MatchedDifference;
+                CaptionML=[DEU=Differenz;
+                           ENU=Difference];
+                ToolTipML=[DEU=Gibt die Differenz zwischen dem Zeilenbetrag und dem Betrag in der Wareneingangszeile an.;
+                           ENU=Specifies the difference between the line amount and the amount on the purchase receipt line.];
+                BlankZero=Yes;
+                SourceExpr=MatchedDifference;
+                Editable=FALSE;
+                StyleExpr=StyleCodeDifference;
+                ImplicitType=Decimal }
+
+    { 161024015;2;Field   ;
+                Name=Control161024015;
+                CaptionML=[DEU=Abgeglichene Gesamtmenge;
+                           ENU=Total Matched Quantity];
+                ToolTipML=[DEU=Gibt die Gesamtmenge an, die schon mit allen Dokumenten abgeglichen wurde.;
+                           ENU=Specifies the quantity matched with all documents to the line.];
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr=PurchDocMgnt.CalculateMatchedQty(Document."No.",PurchDocType::Receipt,"Document No.","Line No.",FALSE);
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                OnDrillDown=BEGIN
+                              PurchDocMgnt.ShowMatchedSpec(PurchDocType::Receipt,"Document No.","Line No.");
+                            END;
+                             }
+
+    { 1000000028;2;Field  ;
+                Name=Job No.;
+                ToolTipML=[DEU=Gibt die Nummer des zugehîrigen Projekts an.;
+                           ENU=Specifies the number of the related job.];
+                SourceExpr="Job No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Code20 }
+
+    { 1000000027;2;Field  ;
+                Name=Prod. Order No.;
+                ToolTipML=[DEU=Gibt die Nummer des zugehîrigen Fertigungsauftrags an.;
+                           ENU=Specifies the number of the related production order.];
+                SourceExpr="Prod. Order No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Code20 }
+
+    { 1000000022;2;Field  ;
+                Name=Expected Receipt Date;
+                ToolTipML=[DEU="EnthÑlt das Datum, an dem die Artikel in Ihrem Lager voraussichtlich verfÅgbar sind. Wenn Sie das Feld leer lassen, wird es folgenderma·en berechnet: Geplantes Wareneingangsdatum + Sicherh.-Zuschl. Beschaff.-Zt. + Eingeh. Lagerdurchlaufzeit = Erwartetes Wareneingangsdatum.";
+                           ENU="Specifies the date you expect the items to be available in your warehouse. If you leave the field blank, it will be calculated as follows: Planned Receipt Date + Safety Lead Time + Inbound Warehouse Handling Time = Expected Receipt Date."];
+                SourceExpr="Expected Receipt Date";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Date }
+
+    { 1000000009;2;Field  ;
+                Name=Qty. Rcd. Not Invoiced;
+                ToolTipML=[DEU=Gibt die Menge des empfangenen Artikels an, der als eingegangen, aber noch nicht als fakturiert, gebucht wurde.;
+                           ENU=Specifies the quantity of the received item that has been posted as received but that has not yet been posted as invoiced.];
+                BlankZero=Yes;
+                SourceExpr="Qty. Rcd. Not Invoiced";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Decimal }
+
+    { 1000000004;2;Field  ;
+                Name=Quantity Invoiced;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in der Zeile bereits als fakturiert gebucht wurden.;
+                           ENU=Specifies how many units of the item on the line have been posted as invoiced.];
+                BlankZero=Yes;
+                SourceExpr="Quantity Invoiced";
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Decimal }
+
+    { 6085574;2;Field     ;
+                Name=Line Amount (Order);
+                CaptionML=[DEU=Zeilenbetrag (Bestellung);
+                           ENU=Line Amount (Order)];
+                ToolTipML=[DEU=Zeigt den Zeilenbetrag an, der mit Preisinformationen aus der Bestell-/Reklamationszeile und der abgeglichenen Menge berechnet wurde.;
+                           ENU=Shows line amount calculated with price information from the order /return order line and quantity from match.];
+                BlankNumbers=BlankZero;
+                SourceExpr=LineAmountOrder;
+                Visible=false;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=IsStrong;
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+    VAR
+      TempPurchRcptLine@1000000011 : TEMPORARY Record 121;
+      PurchHeader@1160040002 : Record 38;
+      PurchLine@1160040001 : Record 39;
+      Currency@1160040000 : Record 4;
+      PurchDocMgnt@1000000009 : Codeunit 6085709;
+      Document@1000000000 : Record 6085590;
+      EventNotifierSource@161024015 : BigText;
+      Channel@161024014 : GUID;
+      MatchedQuantity@1000000001 : Decimal;
+      MatchedUnitCost@161024013 : Decimal;
+      MatchedLineDiscPct@161024012 : Decimal;
+      MatchedLineAmount@1160040003 : Decimal;
+      MatchedDifference@6085576 : Decimal;
+      DocNoHideValue@1000000002 : Boolean INDATASET;
+      IsStrong@1160040004 : Boolean INDATASET;
+      StyleCodeCosts@6085573 : Text[30];
+      StyleCodeDiscPct@6085574 : Text[30];
+      StyleCodeDifference@6085575 : Text[30];
+      PurchDocType@6085577 : 'Receipt,Return Shipment,Order,Return Order';
+      UnsupportedFilterMethodErr@1000 : TextConst 'DEU=Die Filtermethode %1 wird nicht unterstÅtzt;ENU=Filter method %1 is not supported';
+      CalculatedFilterEnabled@1001 : Boolean;
+      LineAmountOrder@6085578 : Decimal;
+      DefaultSorting@1002 : Text;
+
+    LOCAL PROCEDURE IsFirstDocLine@2() : Boolean;
+    VAR
+      PurchRcptLine@1000 : Record 121;
+    BEGIN
+      IF CalculatedFilterEnabled THEN
+        EXIT(TRUE);
+      IF GETVIEW <> DefaultSorting THEN
+        EXIT(TRUE);
+
+      TempPurchRcptLine.RESET();
+      TempPurchRcptLine.COPYFILTERS(Rec);
+      TempPurchRcptLine.SETRANGE("Document No.","Document No.");
+      IF NOT TempPurchRcptLine.FINDFIRST THEN BEGIN
+        PurchRcptLine.COPYFILTERS(Rec);
+        PurchRcptLine.SETRANGE("Document No.","Document No.");
+        PurchRcptLine.SETFILTER("Qty. Rcd. Not Invoiced",'<>0');
+        IF PurchRcptLine.FINDFIRST THEN BEGIN
+          TempPurchRcptLine := PurchRcptLine;
+          TempPurchRcptLine.INSERT();
+        END;
+      END;
+      IF "Line No." = TempPurchRcptLine."Line No." THEN
+        EXIT(TRUE);
+    END;
+
+    PROCEDURE UpdatePage@1000000002();
+    BEGIN
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE ShowDocument@1000000000();
+    VAR
+      PurchRcptHeader@1000000000 : Record 120;
+    BEGIN
+      PurchRcptHeader.GET("Document No.");
+      PAGE.RUN(PAGE::"Posted Purchase Receipt",PurchRcptHeader);
+    END;
+
+    PROCEDURE SetDocument@1000000006(VAR NewDocument@1000000000 : Record 6085590);
+    BEGIN
+      Document := NewDocument;
+    END;
+
+    PROCEDURE SetChannel@161024013(NewChannel@161024012 : GUID);
+    BEGIN
+      Channel := NewChannel;
+    END;
+
+    PROCEDURE UpdateMatchedQuantity@6085573(AutoCalcQtyCostsDiscount@6085573 : Boolean);
+    VAR
+      PurchRcptLine@6085574 : Record 121;
+      PurchHeader@6085575 : Record 38;
+      PurchLine@6085576 : Record 39;
+      CDCModuleLicense@6085577 : Codeunit 6086008;
+    BEGIN
+      CDCModuleLicense.IsMatchingActivated(TRUE);
+      CurrPage.SETSELECTIONFILTER(PurchRcptLine);
+      IF PurchRcptLine.FINDSET THEN
+        REPEAT
+          IF NOT PurchHeader.GET(PurchHeader."Document Type"::Order,PurchRcptLine."Order No.") THEN
+            CLEAR(PurchHeader);
+
+          IF PurchHeader."Currency Code" <> '' THEN
+            Currency.GET(PurchHeader."Currency Code");
+          Currency.InitRoundingPrecision;
+
+          IF NOT PurchLine.GET(PurchHeader."Document Type",PurchHeader."No.",PurchRcptLine."Order Line No.") THEN
+            CLEAR(PurchLine);
+
+          IF AutoCalcQtyCostsDiscount THEN
+            PurchDocMgnt.CalcMatchedValues(Currency,Document."No.",PurchDocType::Receipt,
+              PurchRcptLine."Document No.",PurchRcptLine."Line No.",
+              PurchLine."Direct Unit Cost",PurchLine."Line Discount %",MatchedQuantity,MatchedUnitCost,
+              MatchedLineDiscPct,MatchedLineAmount,MatchedDifference);
+
+          PurchDocMgnt.UpdateMatchedQuantity(Document,PurchLine,Currency,PurchDocType::Receipt,
+            PurchRcptLine."Document No.",PurchRcptLine."Line No.",PurchRcptLine.Quantity,
+            PurchRcptLine."Qty. Rcd. Not Invoiced",MatchedQuantity,AutoCalcQtyCostsDiscount);
+
+          LineAmountOrder := PurchDocMgnt.GetReceiptLineAmount(PurchRcptLine,MatchedQuantity,PurchHeader."Currency Code");
+        UNTIL PurchRcptLine.NEXT = 0;
+      UpdateEventNotifier;
+    END;
+
+    PROCEDURE UpdateMatchedDirectUnitCost@6085575(AutoCalcDirectUnitCost@6085573 : Boolean);
+    BEGIN
+      PurchDocMgnt.UpdateMatchedDirectUnitCost(Document,"Currency Code",PurchDocType::Receipt,"Document No.","Line No.",
+        PurchLine."Direct Unit Cost",MatchedUnitCost,AutoCalcDirectUnitCost);
+      UpdateEventNotifier;
+    END;
+
+    PROCEDURE UpdateMatchedLineDiscPct@6085577(AutoCalcLineDiscPct@6085573 : Boolean);
+    BEGIN
+      PurchDocMgnt.UpdateMatchedLineDiscPct(Document,PurchDocType::Receipt,"Document No.","Line No.",
+        PurchLine."Line Discount %",MatchedLineDiscPct,AutoCalcLineDiscPct);
+      UpdateEventNotifier;
+    END;
+
+    PROCEDURE UpdateEventNotifier@6085576();
+    BEGIN
+      CLEAR(EventNotifierSource);
+      EventNotifierSource.ADDTEXT(FORMAT(TIME) + 'RAISEMESSAGE' + FORMAT(Channel));
+      CurrPage.UPDATE;
+    END;
+
+    PROCEDURE SetOrderNo@6085593(OrderNo@1160040000 : Code[250]);
+    VAR
+      OrderNo2@6085578 : Code[250];
+      OrderNoHasIllegalFilterChars@6085577 : Boolean;
+      CaptureMgt@6085576 : Codeunit 6085576;
+      InvalidOrderNoFilter@6085575 : Boolean;
+      CDCPurchDocMgt@6085574 : Codeunit 6085709;
+      DocNoFilter@6085573 : Code[250];
+    BEGIN
+      OrderNo2 := COPYSTR(OrderNo,1,MAXSTRLEN(OrderNo));
+      OrderNoHasIllegalFilterChars := CaptureMgt.HasIllegalFilterCharacters(OrderNo2);
+
+      InvalidOrderNoFilter := CDCPurchDocMgt.CheckOurOrderNoFilter(OrderNo);
+      IF InvalidOrderNoFilter THEN
+        DocNoFilter := OrderNo2
+      ELSE
+        DocNoFilter := CONVERTSTR(OrderNo,',','|');
+
+      IF OrderNo <> '' THEN BEGIN
+        IF NOT OrderNoHasIllegalFilterChars THEN
+          SETFILTER("Order No.",DocNoFilter)
+        ELSE
+          IF STRLEN(DocNoFilter) <= MAXSTRLEN("Document No.") THEN
+            SETRANGE("Order No.",DocNoFilter);
+      END ELSE
+        SETRANGE("Order No.");
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE SetCalculatedFilter@1(EnableFilter@1000 : Boolean;FilterMethod@1001 : Code[20]);
+    BEGIN
+      CalculatedFilterEnabled := EnableFilter;
+      IF NOT EnableFilter THEN BEGIN
+        CLEARMARKS;
+        MARKEDONLY(FALSE);
+        EXIT;
+      END;
+      CASE FilterMethod OF
+        'UNMATCHED':
+          BEGIN
+            IF FINDSET THEN REPEAT
+              IF PurchDocMgnt.CalculateMatchedQty(Document."No.",PurchDocType::Receipt,"Document No.","Line No.",FALSE) = 0 THEN
+                MARK(TRUE);
+            UNTIL NEXT = 0;
+          END;
+        'AMOUNTDIFF':
+          BEGIN
+            IF FINDSET THEN REPEAT
+              IF NOT PurchHeader.GET(PurchHeader."Document Type"::Order,"Order No.") THEN
+                CLEAR(PurchHeader);
+              IF PurchHeader."Currency Code" <> '' THEN
+                Currency.GET(PurchHeader."Currency Code");
+              Currency.InitRoundingPrecision;
+              IF PurchLine.GET(PurchHeader."Document Type",PurchHeader."No.","Order Line No.") THEN BEGIN
+                PurchDocMgnt.CalcMatchedValues(Currency,Document."No.",PurchDocType::Receipt,"Document No.",
+                  "Line No.",PurchLine."Direct Unit Cost",PurchLine."Line Discount %",MatchedQuantity,
+                  MatchedUnitCost,MatchedLineDiscPct,MatchedLineAmount,MatchedDifference);
+                IF MatchedDifference <> 0 THEN
+                  MARK(TRUE);
+              END;
+            UNTIL NEXT = 0;
+          END;
+        ELSE
+          ERROR(UnsupportedFilterMethodErr,FilterMethod);
+      END;
+      MARKEDONLY(TRUE);
+    END;
+
+    LOCAL PROCEDURE ShowTracking@6085574();
+    VAR
+      ItemLedgEntry@1000 : Record 32;
+      TempItemLedgEntry@1002 : TEMPORARY Record 32;
+      TrackingForm@1001 : Page 99000822;
+    BEGIN
+      TESTFIELD(Type,Type::Item);
+      IF "Item Rcpt. Entry No." <> 0 THEN BEGIN
+        ItemLedgEntry.GET("Item Rcpt. Entry No.");
+        TrackingForm.SetItemLedgEntry(ItemLedgEntry);
+      END ELSE
+        TrackingForm.SetMultipleItemLedgEntries(TempItemLedgEntry,
+          DATABASE::"Purch. Rcpt. Line",0,"Document No.",'',0,"Line No.");
+
+      TrackingForm.RUNMODAL;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS142  2020-10-27  DAKO    100061406    New Field "Vendor Item No."
+    }
+    END.
+  }
+}
+

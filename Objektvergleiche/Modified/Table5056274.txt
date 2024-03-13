@@ -1,0 +1,537 @@
+OBJECT Table 5056274 CompGoalPotGroupLine/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.05.19;
+    Time=13:00:39;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnRename=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Kompetenz/Ziel/Potenzial Gruppenzeile;
+               ENU=Competence/Goal/Potential Group Line];
+    Description=GrCGPGroupLine;
+  }
+  FIELDS
+  {
+    { 1   ;   ;CompGoalPotGroupNo  ;Code20        ;TableRelation=CompGoalPotGroup/TM.CompGoalPotGroupNo;
+                                                   CaptionML=[DEU=Kompetenz/Ziel/Potenzial Gruppennr.;
+                                                              ENU=CompGoalPotGroupNo];
+                                                   NotBlank=Yes }
+    { 2   ;   ;LineNo              ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   NotBlank=Yes }
+    { 5000;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,Kompetenz,Ziel,Potenzial";
+                                                                    ENU=" ,Competence,Goal,Potential"];
+                                                   OptionString=[ ,Competence,Goal,Potential] }
+    { 5010;   ;StructureNo1        ;Code20        ;TableRelation=CompGoalPotStructElement/TM.StructureNo WHERE (StructureType=CONST(1. Structure-Element));
+                                                   CaptionML=[DEU=Struktur Nr. 1;
+                                                              ENU=StructureNo1] }
+    { 5020;   ;StructureNo2        ;Code20        ;TableRelation=CompGoalPotStructElement/TM.StructureNo WHERE (StructureType=CONST(2. Structure-Element));
+                                                   CaptionML=[DEU=Struktur Nr. 2;
+                                                              ENU=StructureNo2] }
+    { 5030;   ;StructureNo3        ;Code20        ;TableRelation=CompGoalPotStructElement/TM.StructureNo WHERE (StructureType=CONST(3. Structure-Element));
+                                                   CaptionML=[DEU=Struktur Nr. 3;
+                                                              ENU=StructureNo3] }
+    { 5040;   ;StructureNo4        ;Code20        ;TableRelation=CompGoalPotStructElement/TM.StructureNo WHERE (StructureType=CONST(4. Structure-Element));
+                                                   CaptionML=[DEU=Struktur Nr. 4;
+                                                              ENU=StructureNo4] }
+    { 5050;   ;StructureNo5        ;Code20        ;TableRelation=CompGoalPotStructElement/TM.StructureNo WHERE (StructureType=CONST(5. Structure-Element));
+                                                   CaptionML=[DEU=Struktur Nr. 5;
+                                                              ENU=StructureNo5] }
+    { 5060;   ;StructureNo6        ;Code20        ;TableRelation=CompGoalPotStructElement/TM.StructureNo WHERE (StructureType=CONST(6. Structure-Element));
+                                                   CaptionML=[DEU=Struktur Nr. 6;
+                                                              ENU=StructureNo6] }
+    { 5070;   ;StructureNo7        ;Code20        ;TableRelation=CompGoalPotStructElement/TM.StructureNo WHERE (StructureType=CONST(7. Structure-Element));
+                                                   CaptionML=[DEU=Struktur Nr. 7;
+                                                              ENU=StructureNo7] }
+    { 5080;   ;StructureNo8        ;Code20        ;TableRelation=CompGoalPotStructElement/TM.StructureNo WHERE (StructureType=CONST(8. Structure-Element));
+                                                   CaptionML=[DEU=Struktur Nr. 8;
+                                                              ENU=StructureNo8] }
+    { 5100;   ;Structure1Description;Text250      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description WHERE (StructureNo=FIELD(StructureNo1),
+                                                                                                                     StructureType=CONST(1. Structure-Element),
+                                                                                                                     CompGoalPotType=FIELD(Type)));
+                                                   CaptionML=[DEU=Struktur 1 Beschreibung;
+                                                              ENU=Structure1Description];
+                                                   Editable=No }
+    { 5105;   ;Structure1Description2;Text30      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description2 WHERE (StructureNo=FIELD(StructureNo1),
+                                                                                                                      StructureType=CONST(1. Structure-Element),
+                                                                                                                      CompGoalPotType=FIELD(Type)));
+                                                   CaptionML=[DEU=Struktur 1 Beschreibung 2;
+                                                              ENU=Structure1Description2];
+                                                   Editable=No }
+    { 5110;   ;Structure2Description;Text250      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description WHERE (StructureNo=FIELD(StructureNo2),
+                                                                                                                     StructureType=CONST(2. Structure-Element),
+                                                                                                                     CompGoalPotType=FIELD(Type)));
+                                                   CaptionML=[DEU=Struktur 2 Beschreibung;
+                                                              ENU=Structure2Description];
+                                                   Editable=No }
+    { 5115;   ;Structure2Description2;Text30      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description2 WHERE (StructureNo=FIELD(StructureNo2),
+                                                                                                                      StructureType=CONST(2. Structure-Element),
+                                                                                                                      CompGoalPotType=FIELD(Type)));
+                                                   CaptionML=[DEU=Struktur 2 Beschreibung 2;
+                                                              ENU=Structure2Description2];
+                                                   Editable=No }
+    { 5120;   ;Structure3Description;Text250      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description WHERE (StructureNo=FIELD(StructureNo3),
+                                                                                                                     StructureType=CONST(3. Structure-Element),
+                                                                                                                     CompGoalPotType=FIELD(Type)));
+                                                   CaptionML=[DEU=Struktur 3 Beschreibung;
+                                                              ENU=Structure3Description];
+                                                   Editable=No }
+    { 5125;   ;Structure3Description2;Text30      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description2 WHERE (StructureNo=FIELD(StructureNo3),
+                                                                                                                      StructureType=CONST(3. Structure-Element),
+                                                                                                                      CompGoalPotType=FIELD(Type)));
+                                                   CaptionML=[DEU=Struktur 3 Beschreibung 2;
+                                                              ENU=Structure3Description2];
+                                                   Editable=No }
+    { 5130;   ;Structure4Description;Text250      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description WHERE (StructureNo=FIELD(StructureNo4),
+                                                                                                                     StructureType=CONST(4. Structure-Element),
+                                                                                                                     CompGoalPotType=FIELD(Type)));
+                                                   CaptionML=[DEU=Struktur 4 Beschreibung;
+                                                              ENU=Structure4Description];
+                                                   Editable=No }
+    { 5135;   ;Structure4Description2;Text30      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description2 WHERE (StructureNo=FIELD(StructureNo4),
+                                                                                                                      StructureType=CONST(4. Structure-Element),
+                                                                                                                      CompGoalPotType=FIELD(Type)));
+                                                   CaptionML=[DEU=Struktur 4 Beschreibung 2;
+                                                              ENU=Structure4Description2];
+                                                   Editable=No }
+    { 5140;   ;Structure5Description;Text250      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description WHERE (StructureNo=FIELD(StructureNo5),
+                                                                                                                     StructureType=CONST(5. Structure-Element),
+                                                                                                                     CompGoalPotType=FIELD(Type)));
+                                                   CaptionML=[DEU=Struktur 5 Beschreibung;
+                                                              ENU=Structure5Description];
+                                                   Editable=No }
+    { 5145;   ;Structure5Description2;Text30      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description2 WHERE (StructureNo=FIELD(StructureNo5),
+                                                                                                                      StructureType=CONST(5. Structure-Element),
+                                                                                                                      CompGoalPotType=FIELD(Type)));
+                                                   CaptionML=[DEU=Struktur 5 Beschreibung 2;
+                                                              ENU=Structure5Description2];
+                                                   Editable=No }
+    { 5150;   ;Structure6Description;Text250      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description WHERE (StructureNo=FIELD(StructureNo6),
+                                                                                                                     StructureType=CONST(6. Structure-Element),
+                                                                                                                     CompGoalPotType=FIELD(Type)));
+                                                   CaptionML=[DEU=Struktur 6 Beschreibung;
+                                                              ENU=Structure6Description];
+                                                   Editable=No }
+    { 5155;   ;Structure6Description2;Text30      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description2 WHERE (StructureNo=FIELD(StructureNo6),
+                                                                                                                      StructureType=CONST(6. Structure-Element),
+                                                                                                                      CompGoalPotType=FIELD(Type)));
+                                                   CaptionML=[DEU=Struktur 6 Beschreibung 2;
+                                                              ENU=Structure6Description2];
+                                                   Editable=No }
+    { 5160;   ;Structure7Description;Text250      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description WHERE (StructureNo=FIELD(StructureNo7),
+                                                                                                                     StructureType=CONST(7. Structure-Element),
+                                                                                                                     CompGoalPotType=FIELD(Type)));
+                                                   CaptionML=[DEU=Struktur 7 Beschreibung;
+                                                              ENU=Structure7Description];
+                                                   Editable=No }
+    { 5165;   ;Structure7Description2;Text30      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description2 WHERE (StructureNo=FIELD(StructureNo7),
+                                                                                                                      StructureType=CONST(7. Structure-Element),
+                                                                                                                      CompGoalPotType=FIELD(Type)));
+                                                   CaptionML=[DEU=Struktur 7 Beschreibung 2;
+                                                              ENU=Structure7Description2];
+                                                   Editable=No }
+    { 5170;   ;Structure8Description;Text250      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description WHERE (StructureNo=FIELD(StructureNo8),
+                                                                                                                     StructureType=CONST(8. Structure-Element),
+                                                                                                                     CompGoalPotType=FIELD(Type)));
+                                                   CaptionML=[DEU=Struktur 8 Beschreibung;
+                                                              ENU=Structure8Description];
+                                                   Editable=No }
+    { 5175;   ;Structure8Description2;Text30      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Description2 WHERE (StructureNo=FIELD(StructureNo8),
+                                                                                                                      StructureType=CONST(8. Structure-Element),
+                                                                                                                      CompGoalPotType=FIELD(Type)));
+                                                   CaptionML=[DEU=Struktur 8 Beschreibung 2;
+                                                              ENU=Structure8Description2];
+                                                   Editable=No }
+    { 5800;   ;Structure1AssessmentPercentage;Decimal;
+                                                   OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale1 THEN BEGIN
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Struktur 1 Prozentualer Anteil;
+                                                              ENU=Structure1AssessmentPercentage];
+                                                   BlankZero=Yes }
+    { 5801;   ;Structure2AssessmentPercentage;Decimal;
+                                                   OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale1 THEN BEGIN
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Struktur 2 Prozentualer Anteil;
+                                                              ENU=Structure2AssessmentPercentage];
+                                                   BlankZero=Yes }
+    { 5802;   ;Structure3AssessmentPercentage;Decimal;
+                                                   OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale1 THEN BEGIN
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Struktur 3 Prozentualer Anteil;
+                                                              ENU=Structure3AssessmentPercentage];
+                                                   BlankZero=Yes }
+    { 5803;   ;Structure4AssessmentPercentage;Decimal;
+                                                   OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale1 THEN BEGIN
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Struktur 4 Prozentualer Anteil;
+                                                              ENU=Structure4AssessmentPercentage];
+                                                   BlankZero=Yes }
+    { 5804;   ;Structure5AssessmentPercentage;Decimal;
+                                                   OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale1 THEN BEGIN
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Struktur 5 Prozentualer Anteil;
+                                                              ENU=Structure5AssessmentPercentage];
+                                                   BlankZero=Yes }
+    { 5805;   ;Structure6AssessmentPercentage;Decimal;
+                                                   OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale1 THEN BEGIN
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Struktur 6 Prozentualer Anteil;
+                                                              ENU=Structure6AssessmentPercentage];
+                                                   BlankZero=Yes }
+    { 5806;   ;Structure7AssessmentPercentage;Decimal;
+                                                   OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale1 THEN BEGIN
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Struktur 7 Prozentualer Anteil;
+                                                              ENU=Structure7AssessmentPercentage];
+                                                   BlankZero=Yes }
+    { 5807;   ;Structure8AssessmentPercentage;Decimal;
+                                                   OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale1 THEN BEGIN
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Struktur 8 Prozentualer Anteil;
+                                                              ENU=Structure8AssessmentPercentage];
+                                                   BlankZero=Yes }
+    { 6200;   ;Points              ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(CompGoalPotStructElement/TM.Points WHERE (StructureNo=FIELD(StructureNo1)));
+                                                   CaptionML=[DEU=Punkte;
+                                                              ENU=Points] }
+    { 6500;   ;AssessmentLevelNo   ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(Assessment Level));
+                                                   CaptionML=[DEU=Bewertungsgrad Nr.;
+                                                              ENU=AssessmentLevelNo] }
+    { 6510;   ;AssessmentLevelLineNo;Integer      ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(AssessmentLevelNo));
+                                                   CaptionML=[DEU=Bewertungsgrad Zeile Nr.;
+                                                              ENU=AssessmentLevelLineNo];
+                                                   BlankZero=Yes }
+    { 6520;   ;AssessmentLevelDescr;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(AssessmentLevelNo),
+                                                                                                             Line No.=FIELD(AssessmentLevelLineNo)));
+                                                   CaptionML=[DEU=Bewertungsgrad Beschreibung;
+                                                              ENU=AssessmentLevelDescr];
+                                                   Editable=No }
+    { 6540;   ;AssessmentRequirementType;Option   ;CaptionML=[DEU=Anforderungsprofil Art;
+                                                              ENU=AssessmentRequirementType];
+                                                   OptionCaptionML=[DEU=" ,Must-have,Nice-to-have";
+                                                                    ENU=" ,Must-have,Nice-to-have"];
+                                                   OptionString=[ ,Must-have,Nice-to-have] }
+    { 6600;   ;AssessmentScale1    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale1 THEN BEGIN
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=1 Bewertungsskala;
+                                                              ENU=AssessmentScale1] }
+    { 6610;   ;AssessmentScale2    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale2 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=2 Bewertungsskala;
+                                                              ENU=AssessmentScale2] }
+    { 6620;   ;AssessmentScale3    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale3 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=3 Bewertungsskala;
+                                                              ENU=AssessmentScale3] }
+    { 6630;   ;AssessmentScale4    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale4 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=4 Bewertungsskala;
+                                                              ENU=AssessmentScale4] }
+    { 6640;   ;AssessmentScale5    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale5 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=5 Bewertungsskala;
+                                                              ENU=AssessmentScale5] }
+    { 6650;   ;AssessmentScale6    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale6 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=6 Bewertungsskala;
+                                                              ENU=AssessmentScale6] }
+    { 6660;   ;AssessmentScale7    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale7 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=7 Bewertungsskala;
+                                                              ENU=AssessmentScale7] }
+    { 6670;   ;AssessmentScale8    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale8 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=8 Bewertungsskala;
+                                                              ENU=AssessmentScale8] }
+    { 6680;   ;AssessmentScale9    ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale9 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale10 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=9 Bewertungsskala;
+                                                              ENU=AssessmentScale9] }
+    { 6690;   ;AssessmentScale10   ;Boolean       ;OnValidate=BEGIN
+                                                                IF Rec.AssessmentScale10 THEN BEGIN
+                                                                  Rec.AssessmentScale1 := FALSE;
+                                                                  Rec.AssessmentScale2 := FALSE;
+                                                                  Rec.AssessmentScale3 := FALSE;
+                                                                  Rec.AssessmentScale4 := FALSE;
+                                                                  Rec.AssessmentScale5 := FALSE;
+                                                                  Rec.AssessmentScale6 := FALSE;
+                                                                  Rec.AssessmentScale7 := FALSE;
+                                                                  Rec.AssessmentScale8 := FALSE;
+                                                                  Rec.AssessmentScale9 := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=10 Bewertungsskala;
+                                                              ENU=AssessmentScale10] }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte Žnderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte Žnderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte Žnderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;CompGoalPotGroupNo,LineNo               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GrUserLineTM@1000000000 : Record 5056261;
+
+    BEGIN
+    END.
+  }
+}
+

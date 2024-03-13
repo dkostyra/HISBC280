@@ -1,0 +1,115 @@
+OBJECT Page 50205 Incoming HR Cockpit Data List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Eingehende HR Cockpit DatenÅbersicht;
+               ENU=Incoming HR Cockpit Data List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table50203;
+    PageType=List;
+    CardPageID=Incoming HR Cockpit Data Card;
+    ActionList=ACTIONS
+    {
+      { 50010   ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1000000000;1 ;Action    ;
+                      CaptionML=[DEU=Eingehende HR Error Liste;
+                                 ENU=Incoming HR Data Error List];
+                      RunObject=Page 50204;
+                      RunPageLink=Inc. HR Data Header Entry No.=FIELD(Entry No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Log;
+                      PromotedCategory=Process }
+      { 50008   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50007   ;1   ;Action    ;
+                      Name=Transfer HR Data;
+                      CaptionML=[DEU=HR Daten Åbergeben;
+                                 ENU=Transfer HR Data];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=TransferToLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 IncomingHRCockpitDataLoc@50000 : Codeunit 50200;
+                               BEGIN
+                                 IncomingHRCockpitDataLoc.TransferData("Entry No.");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 50009   ;1   ;Action    ;
+                      Name=Ignore Error Log;
+                      CaptionML=[DEU=Fehlerprotokoll ignorieren;
+                                 ENU=Ignore Error Log];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ClearLog;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SAPIncomingHRCockpitDataLoc@50000 : Codeunit 50200;
+                               BEGIN
+                                 // Start KVS001.LUDU
+                                 SAPIncomingHRCockpitDataLoc.IgnoreErrorLog(Rec);
+                                 // Stop KVS001.LUDU
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Entry No.";
+                ImplicitType=Integer }
+
+    { 50003;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr=Status;
+                ImplicitType=Option }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Qty. Errors";
+                ImplicitType=Integer }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Created on/at";
+                ImplicitType=DateTime }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     131         Created
+                              256         New Action "Ignore Error Log"
+    }
+    END.
+  }
+}
+

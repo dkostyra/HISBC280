@@ -1,0 +1,59 @@
+OBJECT Codeunit 50108 Ext. Assembly Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,901,OnAfterCopyFromItem)]
+    LOCAL PROCEDURE TransferItemNetWeightAfterCopyFromItem@50001(VAR AssemblyLine@50000 : Record 901;Item@50001 : Record 27;AssemblyHeader@50002 : Record 900);
+    BEGIN
+      AssemblyLine."Net Weight" := Item."Net Weight";
+    END;
+
+    [EventSubscriber(Table,901,OnAfterValidateEvent,Quantity)]
+    LOCAL PROCEDURE CalcTotalWeightAfterValidateQuantity@50006(VAR Rec@50000 : Record 901;VAR xRec@50001 : Record 901;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CalcTotalWeight(Rec);
+    END;
+
+    [EventSubscriber(Table,901,OnAfterValidateEvent,"Unit Cost")]
+    LOCAL PROCEDURE CalcTotalWeightAfterValidateUnitCost@50005(VAR Rec@50000 : Record 901;VAR xRec@50001 : Record 901;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CalcTotalWeight(Rec); //????? Nino :D
+    END;
+
+    [EventSubscriber(Table,901,OnAfterValidateEvent,"Net Weight")]
+    LOCAL PROCEDURE CalcTotalWeightAfterValidateNetWeight@50002(VAR Rec@50000 : Record 901;VAR xRec@50001 : Record 901;CurrFieldNo@50002 : Integer);
+    BEGIN
+      CalcTotalWeight(Rec);
+    END;
+
+    LOCAL PROCEDURE CalcTotalWeight@50000(VAR AssemblyLineVar@50000 : Record 901);
+    BEGIN
+      AssemblyLineVar."Total Weight" := AssemblyLineVar."Net Weight" * AssemblyLineVar.Quantity;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-09  stw     920          Extend Assembly Line with Net Weight, Total Weight
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,31 @@
+OBJECT Codeunit 50110 Ext. Nonstock Item
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,5718,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE FillCreationTimeBeforeInsertNonStockItem@50001(VAR Rec@50000 : Record 5718;RunTrigger@50001 : Boolean);
+    BEGIN
+      IF NOT RunTrigger THEN BEGIN
+        EXIT;
+      END;
+      Rec."Creation DateTime" := CURRENTDATETIME;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,257 @@
+OBJECT Page 5026277 Compare PSP / actual
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.18;
+    Time=12:00:00;
+    Version List=PSA11.00.20;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Soll / Ist Vergleich;
+               ENU=Target / Actual Comparison];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5026266;
+    PageType=Document;
+    OnOpenPage=BEGIN
+                 //start psa07.mr
+                 CalcPSPLines;
+                 //stop psa07.mr
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5025870 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5025863 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Projekt PSP;
+                                 ENU=&Job PSP];
+                      Image=JobLines }
+      { 5025865 ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026276;
+                      RunPageLink=Version No.=FIELD(Version No.),
+                                  Job No.=FIELD(Job No.),
+                                  Job Budget Name=FIELD(Job Budget Name);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 5025864 ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026267;
+                      RunPageView=SORTING(Table Name,Table Line,No.,Version No.,Job Budget Name,Budget Line No.,Line No.)
+                                  ORDER(Ascending)
+                                  WHERE(Table Name=CONST(Job PSP-Header));
+                      RunPageLink=No.=FIELD(Job No.),
+                                  Version No.=FIELD(Version No.),
+                                  Job Budget Name=FIELD(Job Budget Name);
+                      Image=ViewComments }
+      { 5025862 ;2   ;Action    ;
+                      CaptionML=[DEU=&Budgetzeilen Soll / Ist Vergleich;
+                                 ENU=&Compare Budget / Actual];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=CalculateRegenerativePlan;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // start psa01.gh
+                                 CompareBudgetLines.SetAllLines("Job No.","Job Budget Name","Version No.");
+                                 CompareBudgetLines.RUN;
+                                 CLEAR(CompareBudgetLines);
+                                 // stop psa01.gh
+                               END;
+                                }
+      { 5025851 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5025850 ;1   ;Action    ;
+                      CaptionML=[DEU=Summen aktualisieren;
+                                 ENU=Update Sums];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CalcPSPLines;
+                               END;
+                                }
+      { 5025871 ;    ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 5025861 ;1   ;Action    ;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 PSPHeaderPrint@5025850 : Record 5026266;
+                               BEGIN
+                                 PSPHeaderPrint.RESET;
+                                 PSPHeaderPrint.SETRANGE("Job No.","Job No.");
+                                 PSPHeaderPrint.SETRANGE("Job Budget Name","Job Budget Name");
+                                 PSPHeaderPrint.SETRANGE("Version No.","Version No.");
+                                 REPORT.RUNMODAL(REPORT::"Job Plan / Actual Comparison",TRUE,FALSE,PSPHeaderPrint);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5025869;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025852;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5025853;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Version No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025854;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025856;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job Budget Name";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025855;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Description (Job)";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 5025857;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Description;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 5025858;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Blocked;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025859;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Active;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025866;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Budgetstatus;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 5025867;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Released by";
+                Editable=FALSE;
+                ImplicitType=Code50 }
+
+    { 5025868;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Released at";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 5025860;1;Part      ;
+                Name=PSPLine;
+                ApplicationArea=#KVSPSABasic;
+                SubPageLink=Job No.=FIELD(Job No.),
+                            Version No.=FIELD(Version No.),
+                            Job Budget Name=FIELD(Job Budget Name);
+                PagePartID=Page5026278 }
+
+  }
+  CODE
+  {
+    VAR
+      CompareBudgetLines@5025851 : Page 5026111;
+      PSPLine@5025850 : Record 5026264;
+
+    LOCAL PROCEDURE CalcPSPLines@5025850();
+    BEGIN
+      PSPLine.SETRANGE("Job No.","Job No.");
+      PSPLine.SETRANGE("Job Budget Name","Job Budget Name");
+      PSPLine.SETRANGE("Version No.","Version No.");
+      IF PSPLine.FINDSET(TRUE,FALSE) THEN
+        REPEAT
+          IF (PSPLine.Type = PSPLine.Type::"End-Total") OR (PSPLine.Type = PSPLine.Type::"Heading-Sum") THEN BEGIN
+            PSPLine.CalcUsageFieldSubtotal;
+            PSPLine.CalcEarnedValueSubTotal;
+            PSPLine.MODIFY;
+          END ELSE BEGIN
+            PSPLine.CalcToDoProgress;
+            //start psa009.tst
+            PSPLine.CalcToDoProgressPSP;
+           //stop psa009.tst
+            PSPLine.CalcStockLiability; //incl. filling field "Stock Liability
+            PSPLine.CALCFIELDS("Usage Quantity (Base)","Usage Total Cost (LCY)","Commitment (LCY)",
+              "Time Commitment","Time Cost Commitment (LCY)");
+            PSPLine."Variance Qty" := PSPLine.Quantity - PSPLine."Usage Quantity (Base)" - PSPLine."Time Commitment";
+            PSPLine."Variance Total Cost" := PSPLine."Total Cost (LCY)" - PSPLine."Usage Total Cost (LCY)"
+              - PSPLine."Commitment (LCY)" -PSPLine."Time Cost Commitment (LCY)" - PSPLine."Stock Liability";
+            IF PSPLine."Total Cost (LCY)" <> 0 THEN BEGIN
+              PSPLine."Posting Progress %" := ROUND(PSPLine."Usage Total Cost (LCY)" * 100 / PSPLine."Total Cost (LCY)",0.01);
+              PSPLine."Posting Progress incl. Commit." :=
+                ROUND((PSPLine."Usage Total Cost (LCY)" + PSPLine."Commitment (LCY)" + PSPLine."Time Cost Commitment (LCY)") * 100
+                / PSPLine."Total Cost (LCY)",0.01);
+            END;
+            PSPLine.CalcEarnedValue;
+            PSPLine.MODIFY;
+          END;
+        UNTIL PSPLine.NEXT = 0;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : Project PSA
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      gh
+      mr   Michael Romano
+      ok
+      rd
+      stw  Stephan Weidmann
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2002-05-30  ok                created
+      01  2003-08-14  gh                "Compare Budget" new OnPush()
+                                        New MenuItem "Compage Budget" in "Line"
+      02  2006-07-19  mr                Form Captions changed
+      03  2008-10-10  rd   3144         removed unused variables.
+      04  2010-03-25  mr                Redesign on Function Positions in Menues and Icons
+      05  2010-07-05  mr   3295         Action Print Promoted in category Report
+      06  2011-11-02  stw               Add Missing Caption, Correkt wrong Key
+      07  2011-12-12  mr                New cufunction calcPSPLines
+      008 2015-05-20  stw  619          Show PSP Planning
+      009 2017-04-10  tst  1392         EVA Module
+      010 2017-09-12  dm   1694         OMA Tool suggestions applied
+      011 2018-08-16  stw  2016         Add tooltips
+    }
+    END.
+  }
+}
+

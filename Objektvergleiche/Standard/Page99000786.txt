@@ -1,0 +1,376 @@
+OBJECT Page 99000786 Production BOM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.08.20;
+    Time=12:00:00;
+    Version List=NAVW114.17,KFW7.1,ZPE11.00.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=FertigungsstÅckliste;
+               ENU=Production BOM];
+    SourceTable=Table99000771;
+    PageType=ListPlus;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,StÅckliste,Status Ñndern;
+                                ENU=New,Process,Report,Prod. BOM,Change Status];
+    OnOpenPage=BEGIN
+
+                 // start zpe-001.mkl
+                 IsComplianceActive := ModuleMgtZPE.IsComplianceActive;
+                 // stop zpe-001.mkl
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       ActiveVersionCode := VersionMgt.GetBOMVersion("No.",WORKDATE,TRUE);
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           // start zpe-001.mkl
+                           IF IsComplianceActive THEN BEGIN
+                             CurrPage.ComplianceStatus.PAGE.SetRecordVariant(Rec);
+                           END;
+                           // stop zpe-001.mkl
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 19      ;1   ;ActionGroup;
+                      CaptionML=[DEU=St&Åckliste;
+                                 ENU=&Prod. BOM];
+                      Image=BOM }
+      { 20      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fÅgen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 99000784;
+                      RunPageLink=Table Name=CONST(Production BOM Header),
+                                  No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Category4 }
+      { 13      ;2   ;Action    ;
+                      CaptionML=[DEU=Versionen;
+                                 ENU=Versions];
+                      ToolTipML=[DEU=Alle alternativen Versionen der FertigungsstÅckliste anzeigen.;
+                                 ENU=View any alternate versions of the production BOM.];
+                      ApplicationArea=#Manufacturing;
+                      RunObject=Page 99000800;
+                      RunPageLink=Production BOM No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=BOMVersions;
+                      PromotedCategory=Process }
+      { 10      ;2   ;Action    ;
+                      CaptionML=[DEU=Versionsmatri&x;
+                                 ENU=Ma&trix per Version];
+                      ToolTipML=[DEU=Eine Liste aller Versionen, Artikel und der benîtigten Menge je Artikel einer FertigungsstÅckliste anzeigen. Mithilfe der Matrix kînnen Sie verschiedene Versionen von FertigungsstÅcklisten bezÅglich der verwendeten Artikel vergleichen.;
+                                 ENU=View a list of all versions and items and the used quantity per item of a production BOM. You can use the matrix to compare different production BOM versions concerning the used items per version.];
+                      ApplicationArea=#Manufacturing;
+                      Promoted=Yes;
+                      Image=ProdBOMMatrixPerVersion;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 BOMMatrixForm@1001 : Page 99000812;
+                               BEGIN
+                                 BOMMatrixForm.Set(Rec);
+
+                                 BOMMatrixForm.RUNMODAL;
+                                 CLEAR(BOMMatrixForm);
+                               END;
+                                }
+      { 21      ;2   ;Action    ;
+                      CaptionML=[DEU=Verwendung;
+                                 ENU=Where-used];
+                      ToolTipML=[DEU=Zeigt eine Liste der StÅcklisten an, in denen der Artikel verwendet wird.;
+                                 ENU=View a list of BOMs in which the item is used.];
+                      ApplicationArea=#Manufacturing;
+                      Promoted=Yes;
+                      Image=Where-Used;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ProdBOMWhereUsed.SetProdBOM(Rec,WORKDATE);
+                                 ProdBOMWhereUsed.RUNMODAL;
+                                 CLEAR(ProdBOMWhereUsed);
+                               END;
+                                }
+      { 1140000 ;2   ;Action    ;
+                      CaptionML=[DEU=énderungsprotokoll;
+                                 ENU=Change Log];
+                      ApplicationArea=#KVSBasic;
+                      Image=ChangeLog;
+                      OnAction=BEGIN
+                                 //Start KFW01.sf
+                                 ChangeLogLib.ShowProdBomHeaderChgLogEntries(Rec);
+                                 //Stop KFW01.sf
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 23      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 22      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&StÅckliste kopieren;
+                                 ENU=Copy &BOM];
+                      ToolTipML=[DEU=Eine vorhandene FertigungsstÅckliste kopieren, um schnell eine Ñhnliche StÅckliste zu erstellen.;
+                                 ENU=Copy an existing production BOM to quickly create a similar BOM.];
+                      ApplicationArea=#Manufacturing;
+                      Promoted=Yes;
+                      Image=CopyBOM;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 TESTFIELD("No.");
+                                 OnCopyBOMOnBeforeLookup(Rec,ProdBOMHeader);
+                                 IF PAGE.RUNMODAL(0,ProdBOMHeader) = ACTION::LookupOK THEN
+                                   ProductionBOMCopy.CopyBOM(ProdBOMHeader."No.",'',Rec,'');
+                               END;
+                                }
+      { 5048755 ;1   ;ActionGroup;
+                      Name=<Action1140003>;
+                      CaptionML=[DEU=Status Ñndern;
+                                 ENU=Change Status] }
+      { 5048754 ;2   ;Action    ;
+                      Name=<Action1140004>;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New];
+                      ApplicationArea=#KVSComm;
+                      Promoted=Yes;
+                      Image=ChangeStatus;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 // start zpe-001.mkl
+                                 ChangeStatus(Status::New);
+                                 // stop zpe-001.mkl
+                               END;
+                                }
+      { 5048753 ;2   ;Action    ;
+                      Name=<Action1140005>;
+                      ShortCutKey=Ctrl+F9;
+                      CaptionML=[DEU=Zertifiziert;
+                                 ENU=Certified];
+                      ApplicationArea=#KVSComm;
+                      Promoted=Yes;
+                      Image=ChangeStatus;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 // start zpe-001.mkl
+                                 ChangeStatus(Status::Certified);
+                                 // stop zpe-001.mkl
+                               END;
+                                }
+      { 5048752 ;2   ;Action    ;
+                      Name=<Action1140006>;
+                      ShortCutKey=Ctrl+F12;
+                      CaptionML=[DEU=In Entwicklung;
+                                 ENU=Under Development];
+                      ApplicationArea=#KVSComm;
+                      Promoted=Yes;
+                      Image=ChangeStatus;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 // start zpe-001.mkl
+                                 ChangeStatus(Status::"Under Development");
+                                 // stop zpe-001.mkl
+                               END;
+                                }
+      { 5048751 ;2   ;Action    ;
+                      Name=<Action1140007>;
+                      CaptionML=[DEU=Abgelaufen;
+                                 ENU=Expired];
+                      ApplicationArea=#KVSComm;
+                      Promoted=Yes;
+                      Image=ChangeStatus;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 // start zpe-001.mkl
+                                 ChangeStatus(Status::Closed);
+                                 // stop zpe-001.mkl
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+
+                ImplicitType=Code20 }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung fÅr die FertigungsstÅckliste an.;
+                           ENU=Specifies a description for the production BOM.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. StÅck oder Stunden). StandardmÑ·ig wird der Wert aus dem Feld "Basiseinheit" der Artikel- oder Ressourcenkarte eingefÅgt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Unit of Measure Code";
+                ImplicitType=Code10 }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status der FertigungsstÅckliste an.;
+                           ENU=Specifies the status of the production BOM.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr=Status;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen alternativen Namen an, den Sie zur Suche nach dem fraglichen Datensatz verwenden kînnen, wenn Sie sich nicht an den Wert im Feld "Name" erinnern kînnen.;
+                           ENU=Specifies an alternate name that you can use to search for the record in question when you cannot remember the value in the Name field.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Search Name";
+                ImplicitType=Code100 }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Versionsnummernserie an, auf die sich die FertigungsstÅcklistenversionen beziehen.;
+                           ENU=Specifies the version number series that the production BOM versions refer to.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Version Nos.";
+                ImplicitType=Code20 }
+
+    { 26  ;2   ;Field     ;
+                CaptionML=[DEU=Aktive Version;
+                           ENU=Active Version];
+                ToolTipML=[DEU=Gibt an, welche Version der FertigungsstÅckliste gÅltig ist.;
+                           ENU=Specifies which version of the production BOM is valid.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr=ActiveVersionCode;
+                Editable=FALSE;
+                OnLookup=VAR
+                           ProdBOMVersion@1002 : Record 99000779;
+                         BEGIN
+                           ProdBOMVersion.SETRANGE("Production BOM No.","No.");
+                           ProdBOMVersion.SETRANGE("Version Code",ActiveVersionCode);
+                           PAGE.RUNMODAL(PAGE::"Production BOM Version",ProdBOMVersion);
+                           ActiveVersionCode := VersionMgt.GetBOMVersion("No.",WORKDATE,TRUE);
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das letzte Datum an, das geÑndert wurde.;
+                           ENU=Specifies the last date that was modified.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Last Date Modified";
+                ImplicitType=Date }
+
+    { 27  ;1   ;Part      ;
+                Name=ProdBOMLine;
+                ApplicationArea=#Manufacturing;
+                SubPageView=SORTING(Production BOM No.,Version Code,Line No.);
+                SubPageLink=Production BOM No.=FIELD(No.),
+                            Version Code=CONST();
+                PagePartID=Page99000788;
+                PartType=Page }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 5048750;1;Part      ;
+                Name=ComplianceStatus;
+                ApplicationArea=#KVSComm;
+                PagePartID=Page5488172;
+                Visible=IsComplianceActive;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ProdBOMHeader@1000 : Record 99000771;
+      ProductionBOMCopy@1002 : Codeunit 99000768;
+      VersionMgt@1003 : Codeunit 99000756;
+      ProdBOMWhereUsed@1001 : Page 99000811;
+      ActiveVersionCode@1004 : Code[20];
+      _KFW_@1140001 : Integer;
+      ChangeLogLib@1140000 : Codeunit 5048751;
+      __ZPEV__@5048752 : Integer;
+      ModuleMgtZPE@5048751 : Codeunit 5487274;
+      IsComplianceActive@5048750 : Boolean;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyBOMOnBeforeLookup@2(VAR ToProductionBOMHeader@1000 : Record 99000771;VAR FromProductionBOMHeader@1001 : Record 99000771);
+    BEGIN
+    END;
+
+    PROCEDURE __ZPEF__@1140000();
+    BEGIN
+    END;
+
+    PROCEDURE ChangeStatus@1140001(statusPar@1140000 : Integer);
+    BEGIN
+      // start zpe-001.mkl
+      IF statusPar = Status THEN BEGIN
+        EXIT;
+      END;
+      CurrPage.UPDATE(FALSE);
+      VALIDATE(Status,statusPar);
+      MODIFY;
+      CurrPage.UPDATE(FALSE);
+      // stop zpe-001.mkl
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Modul : Framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      SF   Stephan Fichtel
+      SJ   Sebastian Jenkner
+      ---------------------------------------------------------------
+      No. Date      DEV  ToDo     Description
+      ---------------------------------------------------------------
+      01  2007-05-08  SF   01-01        call codeunit ChangeLogLib to show changelogentries
+      002 2012-12-06  sj   00-04        added image "ChangeLog" to action "Change Log"
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2017-07-10  MKL 0046  Added factBox "ComplianceStatus"
+                                Added actions to change status
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,49 @@
+OBJECT Table 5048959 UPG GDPR Cue
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.06.21;
+    Time=01:00:00;
+    Version List=ZPEUPG14.00.00;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=PrimÑrschlÅssel;
+                                                              ENU=Primary Key;
+                                                              ITA=Chiave primaria] }
+    { 20  ;   ;Due Date Filter     ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=FÑlligkeitsdatumsfilter;
+                                                              ENU=Due Date Filter;
+                                                              ITA=Filtro data scadenza];
+                                                   Editable=No }
+    { 28  ;   ;User ID Filter      ;Code50        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Benutzer-ID-Filter;
+                                                              ENU=User ID Filter;
+                                                              ITA=Filtro ID utente] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      --------------------------------------------------------------
+      000 2019-05-25  tme 0590  created for Upgrade BC14
+    }
+    END.
+  }
+}
+

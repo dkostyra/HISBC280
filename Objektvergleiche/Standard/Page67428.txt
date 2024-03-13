@@ -1,0 +1,116 @@
+OBJECT Page 67428 Purch. Advance Planning Entr.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.03.18;
+    Time=01:00:00;
+    Version List=AZ11.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Eink.Anzahlungsplanposten;
+               ENU=Purchase Advance Planning Entries];
+    SourceTable=Table67420;
+    DataCaptionFields=Source No.;
+    PageType=List;
+    OnQueryClosePage=BEGIN
+                       IF CloseAction = ACTION::LookupOK THEN
+                           LookupOKOnPush;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 67420;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 67421;1  ;Group     ;
+                GroupType=Repeater }
+
+    { 67422;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Entry No.";
+                ImplicitType=Integer }
+
+    { 67423;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Date of Invoice";
+                ImplicitType=Date }
+
+    { 67424;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 67425;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Adv. Amount";
+                ImplicitType=Decimal }
+
+    { 67426;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Cumulative Advance";
+                ImplicitType=Boolean }
+
+    { 67427;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 67428;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Refer to Purchase";
+                ImplicitType=Boolean }
+
+    { 67429;2  ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Advance Invoice No.";
+                ImplicitType=Code20 }
+
+  }
+  CODE
+  {
+    VAR
+      PurchHeader@67420 : Record 38;
+      PurchInvHeader@67421 : Record 122;
+      TotalUnitPrice@67422 : Decimal;
+
+    PROCEDURE DefPurchHeader@67420(PurchHeaderPar@67420 : Record 38);
+    BEGIN
+      PurchHeader := PurchHeaderPar;
+    END;
+
+    LOCAL PROCEDURE LookupOKOnPush@67421();
+    VAR
+      AdvMgtLoc@67420 : Codeunit 67420;
+      InvCounterLoc@67423 : Integer;
+    BEGIN
+      // start az002.mz
+      CurrPage.SETSELECTIONFILTER(Rec);
+      CLEAR(AdvMgtLoc);
+
+      AdvMgtLoc.CreatePurchInvoicesForAdvPlan(Rec,PurchHeader."No.",InvCounterLoc);
+      // stop az002.mz
+    END;
+
+    BEGIN
+    {
+      --------------------------------------------------------
+      KUMAvision AG: Modul Advance (Anzahlungen)
+      --------------------------------------------------------
+      Nr.   Date       Sign      Description
+      --------------------------------------------------------
+      00    28.04.03   KVS.mr    Created
+      01    30.11.10   mr        Selection for RTC
+                                           new functions
+                                              DefPurchHeader
+                                              LookupOKOnPush
+                                              TransferAdvanceToPurchLine
+      002   2018-03-26 mz        changed LookupOKOnPush
+                                 delete TransferAdvanceToPurchLine
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,1157 @@
+OBJECT Table 50012 Equipment
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.07.23;
+    Time=09:38:50;
+    Version List=HIS14.04,KVS14.35;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Equipment No.,Type,No.,Description;
+    OnInsert=VAR
+               GLSetup@50000 : Record 98;
+             BEGIN
+               IF "Equipment No." = '' THEN BEGIN
+                 GLSetup.GET;
+                 GLSetup.TESTFIELD("Equipment Nos.");
+                 NoSeriesMgt.InitSeries(GLSetup."Equipment Nos.",xRec."No. Series",0D,"Equipment No.","No. Series");
+               END;
+               SetRecordID;
+               "Insert Date" := CURRENTDATETIME;
+               "Insert UserID" := USERID;
+             END;
+
+    OnModify=BEGIN
+               SetRecordID;
+               "Last Modified" := CURRENTDATETIME;
+               "Last Modified UserID" := USERID;
+             END;
+
+    OnDelete=VAR
+               rEqEntry@50000 : Record 50013;
+               rSpare@50001 : Record 50028;
+             BEGIN
+               RecordLinkLib.DeleteRecordLinks(RecID);
+               rEqEntry.SETRANGE("Equipment No.","Equipment No.");
+               rEqEntry.DELETEALL;
+               rSpare.SETRANGE("No.","Equipment No.");
+               rSpare.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Inventar;
+               ENU=Equipment];
+    LookupPageID=Page50030;
+    DrillDownPageID=Page50030;
+  }
+  FIELDS
+  {
+    { 1   ;   ;ID                  ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 2   ;   ;Type                ;Option        ;OnValidate=BEGIN
+                                                                IF Type <> Type::Dimension THEN
+                                                                  "Dimension Code" := '';
+
+                                                                IF Type = Type::Document THEN BEGIN
+                                                                  "Internal Test" := TRUE;
+                                                                  Responsible := GetResourceFromUser;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Typ;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,Inventar,Ressource,Dimension,Dokument,Lizenz,Arbeitssicherheit";
+                                                                    ENU=" ,Equipment,Resource,Dimension,Document,License,Occupational safety"];
+                                                   OptionString=[ ,Equipment,Resource,Dimension,Document,License,Occupational safety] }
+    { 3   ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(Equipment)) "Fixed Asset".No.
+                                                                 ELSE IF (Type=CONST(Resource)) Resource.No.
+                                                                 ELSE IF (Type=CONST(Dimension)) "Dimension Value".Code WHERE (Dimension Code=FIELD(Dimension Code))
+                                                                 ELSE IF (Type=CONST(Occupational safety)) Resource.No.;
+                                                   OnValidate=VAR
+                                                                rFixAsset@50000 : Record 5600;
+                                                                rResource@50001 : Record 156;
+                                                                rDimMap@50002 : Record 50019;
+                                                                rDimVal@50003 : Record 349;
+                                                                rEquip@50004 : Record 50012;
+                                                              BEGIN
+                                                                IF xRec."No." <> '' THEN
+                                                                  IF NOT CONFIRM(txtChangeNo,FALSE,"Equipment No.",xRec."No.") THEN
+                                                                    ERROR(txtBreak);
+                                                                IF "No." <> '' THEN BEGIN
+                                                                  rEquip.SETRANGE(Type,Type);
+                                                                  rEquip.SETRANGE("Dimension Code","Dimension Code");
+                                                                  rEquip.SETRANGE("No.","No.");
+                                                                  rEquip.SETFILTER("Equipment No.",'<>%1',"Equipment No.");
+                                                                  IF rEquip.FINDFIRST THEN
+                                                                    ERROR(txtAlreadyExists,Type,"Dimension Code","No.");
+                                                                END;
+
+                                                                IF Type IN [Type::Equipment,Type::License] THEN BEGIN
+                                                                  IF rFixAsset.GET("No.") THEN BEGIN
+                                                                    IF (Description <> '') AND (rFixAsset.Description <> '') THEN BEGIN
+                                                                      IF CONFIRM(txtOverwriteDescr,FALSE,Description,rFixAsset.Description) THEN
+                                                                        Description := rFixAsset.Description;
+                                                                    END ELSE
+                                                                      IF Description = '' THEN
+                                                                        Description := rFixAsset.Description;
+                                                                    IF "Vendor No." = '' THEN
+                                                                      "Vendor No." := rFixAsset."Vendor No.";
+                                                                    IF "Serial No." = '' THEN
+                                                                      "Serial No." := rFixAsset."Serial No.";
+                                                                  END;
+                                                                END;
+
+                                                                IF Type IN [Type::Resource, Type::"Occupational safety"] THEN BEGIN
+                                                                  IF rResource.GET("No.") THEN BEGIN
+                                                                    //rResource.CALCFIELDS("Agiles Substitute No.");
+                                                                    rResource.TESTFIELD(Blocked,FALSE);
+                                                                    Description := rResource.Name;
+                                                                    Responsible := rResource."Agiles Substitute No.";
+                                                                  END;
+                                                                END;
+
+                                                                IF Type = Type::Dimension THEN BEGIN
+                                                                  rDimVal.GET("Dimension Code","No.");
+                                                                  rDimVal.TESTFIELD(Blocked,FALSE);
+                                                                  IF rDimMap.GET("Dimension Code","No.") THEN BEGIN
+                                                                    IF (Description <> '') AND (rDimMap.Description <> '') THEN BEGIN
+                                                                      IF CONFIRM(txtOverwriteDescr,FALSE,Description,rDimMap.Description) THEN
+                                                                        Description := rDimMap.Description;
+                                                                    END ELSE
+                                                                      IF Description = '' THEN
+                                                                        Description := rDimMap.Description;
+                                                                    IF "Serial No. Manufacturer" = '' THEN
+                                                                      "Serial No. Manufacturer" := rDimMap.Number;
+                                                                    IF rDimMap."Responsible Type" = rDimMap."Responsible Type"::Resource THEN
+                                                                      Responsible := rDimMap."Responsible Code";
+                                                                  END;
+                                                                END;
+                                                                //TestExistingEntries;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 4   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5   ;   ;Dimension Code      ;Code20        ;TableRelation=Dimension.Code;
+                                                   OnValidate=BEGIN
+                                                                //TestExistingEntries;
+                                                              END;
+
+                                                   CaptionML=[DEU=Dimensionscode;
+                                                              ENU=Dimension Code] }
+    { 6   ;   ;Equipment No.       ;Code20        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Inventarnr.;
+                                                              ENU=Equipment No.] }
+    { 10  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor.No.;
+                                                   CaptionML=[DEU=Kreditornr.;
+                                                              ENU=Vendor No.] }
+    { 11  ;   ;Vendor Name         ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor No.)));
+                                                   CaptionML=[DEU=Kreditor Name;
+                                                              ENU=Vendor Name];
+                                                   Editable=No }
+    { 12  ;   ;Manufacturer        ;Text50        ;CaptionML=[DEU=Herstelller;
+                                                              ENU=Manufacturer] }
+    { 13  ;   ;Serial No.          ;Text50        ;CaptionML=[DEU=Referenz;
+                                                              ENU=Serial No.] }
+    { 14  ;   ;Model               ;Text30        ;CaptionML=[DEU=Modell;
+                                                              ENU=Model] }
+    { 15  ;   ;Serial No. Manufacturer;Text30     ;CaptionML=[DEU=Seriennr. Hersteller;
+                                                              ENU=Serial No. Manufacturer] }
+    { 16  ;   ;Tool Type           ;Text30        ;CaptionML=[DEU=Werkzeugtyp;
+                                                              ENU=Tool Type] }
+    { 17  ;   ;Accessories         ;Text250       ;CaptionML=[DEU=Detaillierte Beschreibung;
+                                                              ENU=Detailed Description] }
+    { 18  ;   ;Only internal use   ;Boolean       ;CaptionML=[DEU=Nur fÅr interne Verwendung;
+                                                              ENU=Only internal use] }
+    { 19  ;   ;Purchase Price      ;Decimal       ;CaptionML=[DEU=Anschaffungspreis;
+                                                              ENU=Purchase Price] }
+    { 20  ;   ;Responsible         ;Code20        ;TableRelation=Resource.No.;
+                                                   OnValidate=VAR
+                                                                rResource@50000 : Record 156;
+                                                                DimMap@50001 : Record 50019;
+                                                                Job@50002 : Record 167;
+                                                                JobList@50003 : Page 89;
+                                                              BEGIN
+                                                                IF rResource.GET(Responsible) THEN
+                                                                  "Responsible Name" := rResource.Name;
+                                                                IF (Responsible <> '') AND (Responsible <> xRec.Responsible) THEN BEGIN
+                                                                  "Responsible from" := TODAY;
+                                                                  "Responsible to" := 0D;
+                                                                  Status_old := Status_old::"loaned out";
+                                                                  Status := Status::"loaned out";
+                                                                  "Block Reason" := 0;
+                                                                  "Location Code" := '';
+                                                                  MODIFY;
+                                                                  CreateNewHandOverEntry;
+                                                                  COMMIT;
+                                                                  IF Type = Type::Dimension THEN BEGIN
+                                                                    TESTFIELD("Dimension Code");
+                                                                    TESTFIELD("No.");
+                                                                    IF DimMap.GET("Dimension Code","No.") THEN BEGIN
+                                                                      DimMap."Responsible Type" := DimMap."Responsible Type"::Resource;
+                                                                      DimMap.VALIDATE("Responsible Code",Responsible);
+                                                                      IF rResource."Global Dimension 1 Code" <> DimMap."Job Cost Center" THEN BEGIN
+                                                                        Job.SETRANGE("Global Dimension 1 Code",rResource."Global Dimension 1 Code");
+                                                                        JobList.LOOKUPMODE(TRUE);
+                                                                        JobList.SETTABLEVIEW(Job);
+                                                                        IF JobList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                                                          JobList.GETRECORD(Job);
+                                                                          DimMap.VALIDATE("Job No.",Job."No.");
+                                                                        END;
+                                                                      END;
+                                                                      DimMap.MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Verantwortlich;
+                                                              ENU=Responsible] }
+    { 21  ;   ;Responsible Name    ;Text100       ;CaptionML=[DEU=Verantwortlich Name;
+                                                              ENU=Responsible Name];
+                                                   Editable=Yes }
+    { 22  ;   ;Region              ;Text30        ;TableRelation=Country/Region.Name;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Region;
+                                                              ENU=Region] }
+    { 23  ;   ;Responsible from    ;Date          ;OnValidate=VAR
+                                                                rEqEntry@50000 : Record 50013;
+                                                              BEGIN
+                                                                IF "Responsible from" <> 0D THEN BEGIN
+                                                                  rEqEntry.SETRANGE("Equipment No.","Equipment No.");
+                                                                  rEqEntry.SETRANGE("Entry Type",rEqEntry."Entry Type"::handover);
+                                                                  rEqEntry.SETRANGE("Handover to Resource No.",Responsible);
+                                                                  IF rEqEntry.FINDLAST THEN BEGIN
+                                                                    rEqEntry.Date := "Responsible from";
+                                                                    rEqEntry.MODIFY;
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Verantwortlich von;
+                                                              ENU=Respronsible from] }
+    { 24  ;   ;Responsible to      ;Date          ;CaptionML=[DEU=Verantwortlich bis;
+                                                              ENU=Responsible to] }
+    { 25  ;   ;Repository          ;Text50        ;CaptionML=[DEU=Aufbewahrungsort;
+                                                              ENU=Repository] }
+    { 26  ;   ;Assigned to Vehicle ;Code20        ;TableRelation="Dimension Value".Code WHERE (Dimension Code=CONST(KFZ));
+                                                   CaptionML=[DEU=Aufbewahrungsfahrzeug;
+                                                              ENU=Assigned to Vehicle] }
+    { 27  ;   ;Order No.           ;Code20        ;TableRelation="Purchase Header".No. WHERE (Document Type=CONST(Order));
+                                                   OnValidate=VAR
+                                                                irOrderHeader@50000 : Record 38;
+                                                                irArchorderHeader@50001 : Record 5109;
+                                                              BEGIN
+                                                                IF irOrderHeader.GET(irOrderHeader."Document Type"::Order,"Order No.") THEN BEGIN
+                                                                  "Vendor No." := irOrderHeader."Buy-from Vendor No.";
+                                                                  "Acquisition date" := irOrderHeader."Document Date";
+                                                                END ELSE
+                                                                  IF irArchorderHeader.GET(irArchorderHeader."Document Type"::Order,"Order No.") THEN BEGIN
+                                                                    "Vendor No." := irArchorderHeader."Buy-from Vendor No.";
+                                                                    "Acquisition date" := irArchorderHeader."Document Date";
+                                                                  END;
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Bestellnr.;
+                                                              ENU=Order No.] }
+    { 28  ;   ;Order Line No.      ;Integer       ;TableRelation="Purchase Line"."Line No." WHERE (Document Type=CONST(Order),
+                                                                                                   Document No.=FIELD(Order No.));
+                                                   OnValidate=VAR
+                                                                irOrderLine@50000 : Record 39;
+                                                                irArchOrderLine@50001 : Record 5110;
+                                                              BEGIN
+                                                                IF irOrderLine.GET(irOrderLine."Document Type"::Order,"Order No.","Order Line No.") THEN BEGIN
+                                                                  "Purchase Price" := irOrderLine."Unit Cost (LCY)";
+                                                                  IF Description = '' THEN
+                                                                    Description := irOrderLine.Description;
+                                                                  IF Model = '' THEN
+                                                                    Model := COPYSTR(irOrderLine."Description 2",1,30);
+                                                                END ELSE BEGIN
+                                                                  IF ("Order No." <> '') AND ("Order Line No." <> 0) THEN BEGIN
+                                                                    irArchOrderLine.SETRANGE("Document Type",irArchOrderLine."Document Type"::Order);
+                                                                    irArchOrderLine.SETRANGE("No.","Order No.");
+                                                                    irArchOrderLine.SETRANGE("Line No.","Order Line No.");
+                                                                    IF irArchOrderLine.FINDLAST THEN BEGIN
+                                                                      "Purchase Price" := irArchOrderLine."Unit Cost (LCY)";
+                                                                      IF Description = '' THEN
+                                                                        Description := irArchOrderLine.Description;
+                                                                      IF Model = '' THEN
+                                                                        Model := COPYSTR(irArchOrderLine."Description 2",1,30);
+                                                                    END;
+                                                                  END;
+                                                                END;
+
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Bestellunngszeilennr.;
+                                                              ENU=Order Line No.] }
+    { 30  ;   ;Acquisition date    ;Date          ;CaptionML=[DEU=Anschaffungsdatum;
+                                                              ENU=Acquisition date] }
+    { 31  ;   ;Test Overdue        ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Equipment Check Entry" WHERE (Date=FIELD(FILTER(Date Filter)),
+                                                                                                    Equipment No.=FIELD(Equipment No.),
+                                                                                                    Open=CONST(Yes)));
+                                                   CaptionML=[DEU=PrÅfung ÅberfÑllig;
+                                                              ENU=Test overdue];
+                                                   Editable=No }
+    { 32  ;   ;Latest Test Date    ;Date          ;FieldClass=FlowField;
+                                                   CalcFormula=Max("Equipment Check Entry".Date WHERE (Equipment No.=FIELD(Equipment No.),
+                                                                                                       Entry Type=CONST(test),
+                                                                                                       Open=CONST(No)));
+                                                   CaptionML=[DEU=Letztes PrÅfdatum;
+                                                              ENU=Latest Test Date];
+                                                   Editable=No }
+    { 33  ;   ;Next Test Date      ;Date          ;FieldClass=FlowField;
+                                                   CalcFormula=Min("Equipment Check Entry".Date WHERE (Equipment No.=FIELD(Equipment No.),
+                                                                                                       Entry Type=CONST(test),
+                                                                                                       Open=CONST(Yes)));
+                                                   CaptionML=[DEU=NÑchstes PrÅfdatum;
+                                                              ENU=Next Test Date];
+                                                   Editable=No }
+    { 34  ;   ;Next Test Type      ;Code10        ;FieldClass=FlowField;
+                                                   CalcFormula=Min("Equipment Check Entry"."Test Type" WHERE (Equipment No.=FIELD(Equipment No.),
+                                                                                                              Entry Type=CONST(test),
+                                                                                                              Open=CONST(Yes)));
+                                                   CaptionML=[DEU=NÑchste PrÅfungsart;
+                                                              ENU=Next Test Type];
+                                                   Editable=No }
+    { 35  ;   ;Latest Test Result  ;Option        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Equipment Check Entry"."Test Result" WHERE (Equipment No.=FIELD(Equipment No.),
+                                                                                                                   Entry Type=CONST(test),
+                                                                                                                   Open=CONST(No),
+                                                                                                                   Date=FIELD(Latest Test Date)));
+                                                   CaptionML=[DEU=Letztes PrÅfungsergebnis;
+                                                              ENU=Latest Test Result];
+                                                   OptionCaptionML=[DEU=" ,entfÑllt,gesperrt,bestanden,nicht bestanden";
+                                                                    ENU=" ,not applicable,blocked,okay,not okay"];
+                                                   OptionString=[ ,not applicable,blocked,okay,not okay];
+                                                   Editable=No }
+    { 36  ;   ;Test Mandatory      ;Boolean       ;CaptionML=[DEU=PrÅfpflichtig;
+                                                              ENU=Test Mandatory] }
+    { 37  ;   ;Status_old          ;Option        ;CaptionML=[DEU=Status_alt;
+                                                              ENU=Status_old];
+                                                   OptionCaptionML=[DEU=" ,ausgegeben,in Reparatur,verschrottet,gesperrt,Neu,Verlust";
+                                                                    ENU=" ,loaned out,under repair,scrapped,blocked,new,lost"];
+                                                   OptionString=[ ,loaned out,under repair,scrapped,blocked,new,lost];
+                                                   Editable=No }
+    { 38  ;   ;Posted Purchase Invoice No.;Code20 ;TableRelation="Purch. Inv. Header".No.;
+                                                   OnValidate=VAR
+                                                                irPurchInvHeader@50000 : Record 122;
+                                                              BEGIN
+                                                                IF irPurchInvHeader.GET("Posted Purchase Invoice No.") THEN BEGIN
+                                                                  "Vendor No." := irPurchInvHeader."Buy-from Vendor No.";
+                                                                  "Acquisition date" := irPurchInvHeader."Document Date";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Geb. Einkaufsrechnungsnr.;
+                                                              ENU=Posted Purchase Invoice No.] }
+    { 39  ;   ;Posted Purch. Invoice Line No.;Integer;
+                                                   TableRelation="Purch. Inv. Line"."Line No." WHERE (Document No.=FIELD(Posted Purchase Invoice No.));
+                                                   OnValidate=VAR
+                                                                irPurchInvLine@50000 : Record 123;
+                                                              BEGIN
+                                                                IF irPurchInvLine.GET("Posted Purchase Invoice No.","Posted Purch. Invoice Line No.") THEN BEGIN
+                                                                  "Purchase Price" := irPurchInvLine."Unit Cost (LCY)";
+                                                                  IF Description = '' THEN
+                                                                    Description := irPurchInvLine.Description;
+                                                                  IF Model = '' THEN
+                                                                    Model := COPYSTR(irPurchInvLine."Description 2",1,30);
+                                                                  {
+                                                                  IF "Order No." = '' THEN BEGIN
+                                                                    IF irPurchInvLine."Order No." <> '' THEN BEGIN
+                                                                      "Order No." := irPurchInvLine."Order No.";
+                                                                      "Order Line No." := irPurchInvLine."Order Line No.";
+                                                                    END;
+                                                                  END;
+                                                                  }
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Geb. Einkaufsrechnungszeilennr.;
+                                                              ENU=Posted Purch. Invoice Line No.] }
+    { 40  ;   ;Picture             ;BLOB          ;CaptionML=[DEU=Bild;
+                                                              ENU=Picture];
+                                                   SubType=Bitmap }
+    { 41  ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 42  ;   ;Path to Picture     ;Text250        }
+    { 50  ;   ;Category Code       ;Code20        ;TableRelation="Equipment Category".Code;
+                                                   CaptionML=[DEU=Kategorie Code;
+                                                              ENU=Category Code] }
+    { 51  ;   ;Category Description;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Equipment Category".Description WHERE (Code=FIELD(Category Code)));
+                                                   CaptionML=[DEU=Kategorie Beschreibung;
+                                                              ENU=Caregory Description] }
+    { 60  ;   ;Internal Test       ;Boolean       ;CaptionML=[DEU=Interne PrÅfung;
+                                                              ENU=Internal Test] }
+    { 61  ;   ;Test Responsibility ;Code20        ;TableRelation=IF (Internal Test=CONST(No)) Vendor.No.
+                                                                 ELSE IF (Internal Test=CONST(Yes)) Resource.No.;
+                                                   CaptionML=[DEU=PrÅfungsverantwortung;
+                                                              ENU=Test Responsibility] }
+    { 65  ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 70  ;   ;Cost Center Code    ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource."Global Dimension 1 Code" WHERE (No.=FIELD(Responsible)));
+                                                   CaptionML=[DEU=Kostenstellencode;
+                                                              ENU=Cost Center Code] }
+    { 80  ;   ;Location Code       ;Code10        ;TableRelation=Location.Code;
+                                                   OnValidate=VAR
+                                                                rEqEntry@50000 : Record 50013;
+                                                                rLoc@50001 : Record 14;
+                                                                rResource@50002 : Record 156;
+                                                              BEGIN
+                                                                IF rLoc.GET("Location Code") THEN BEGIN
+                                                                  Responsible := rLoc."Whse. Clerk No.";
+                                                                  rLoc.CALCFIELDS("Whse. Clerk Name");
+                                                                  "Responsible Name" := rLoc."Whse. Clerk Name";
+                                                                  "Responsible from" := TODAY;
+                                                                  "Responsible to" := 0D;
+                                                                  CreateNewHandOverEntry;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code];
+                                                   Editable=No }
+    { 90  ;   ;Main Equipment No.  ;Integer       ;TableRelation=Equipment."Equipment No.";
+                                                   OnValidate=BEGIN
+                                                                IF "Belongs to Equipment No." = "Equipment No." THEN
+                                                                  ERROR(MainEqNoErr,"Belongs to Equipment No.");
+                                                              END;
+
+                                                   CaptionML=[DEU=Hauptinventar Nr.;
+                                                              ENU=Main Equipment No.] }
+    { 91  ;   ;Belongs to Equipment No.;Code20    ;TableRelation=Equipment."Equipment No.";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Gehîrt zu Inventar Nr.;
+                                                              ENU=Belongs to Equipment No.] }
+    { 92  ;   ;Guarantee Range     ;DateFormula   ;OnValidate=BEGIN
+                                                                "Guarantee Ending Date" := CALCDATE("Guarantee Range","Acquisition date");
+                                                              END;
+
+                                                   CaptionML=[DEU=Garantiezeit;
+                                                              ENU=Guarantee Range] }
+    { 93  ;   ;Guarantee Ending Date;Date         ;CaptionML=[DEU=Garantie Enddatum;
+                                                              ENU=Guarantee Ending Date] }
+    { 94  ;   ;Auto Resource Insert;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Ressourcen aktualisieren;
+                                                              ENU=Auto Resource Insert] }
+    { 100 ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series] }
+    { 110 ;   ;Status              ;Option        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=bereit,ausgegeben,in Reparatur,gesperrt;
+                                                                    ENU=ready,loaned out,under repair,blocked];
+                                                   OptionString=ready,loaned out,under repair,blocked }
+    { 111 ;   ;Block Reason        ;Option        ;OnValidate=BEGIN
+                                                                TESTFIELD(Status,Status::blocked);
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Sperrungsgrund;
+                                                              ENU=Block Reason];
+                                                   OptionCaptionML=[DEU=" ,entsorgt,Verlust,zurÅck an EigentÅmer,verkauft,Ersatzteilspender";
+                                                                    ENU=" ,disposed,Loss,back to owner,sold,spare parts dispenser"];
+                                                   OptionString=[ ,disposed,Loss,back to owner,sold,spare parts dispenser] }
+    { 5702;   ;Item Category Code  ;Code20        ;TableRelation="Item Category";
+                                                   OnValidate=BEGIN
+
+                                                                //IF "Item Category Code" <> xRec."Item Category Code" THEN BEGIN
+                                                                //  IF NOT ProductGrp.GET("Item Category Code","Product Group Code") THEN
+                                                                //    VALIDATE("Product Group Code",'')
+                                                                //  ELSE
+                                                                //    VALIDATE("Product Group Code");
+                                                                //END;
+                                                              END;
+
+                                                   CaptionML=[DEU=öbergeordnete Kategoriencode;
+                                                              ENU=Item Category Code] }
+    { 5704;   ;Product Group Code  ;Code20        ;TableRelation=IF (Item Category Code=FILTER(<>'')) "Item Category".Code WHERE (Parent Category=FIELD(Item Category Code))
+                                                                 ELSE IF (Item Category Code=CONST('')) "Item Category".Code WHERE (Parent Category=FILTER(<>''));
+                                                   OnValidate=VAR
+                                                                MyNo2@60000 : Text;
+                                                                ItemCat@50000 : Record 5722;
+                                                              BEGIN
+                                                                IF ItemCat.GET("Product Group Code") THEN
+                                                                  IF ItemCat."Parent Category" <> '' THEN
+                                                                    "Item Category Code" := ItemCat."Parent Category";
+                                                              END;
+
+                                                   CaptionML=[DEU=Artikelkategorie;
+                                                              ENU=Product Group Code] }
+    { 5706;   ;Item Category Description;Text100  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Item Category".Description WHERE (Code=FIELD(Item Category Code)));
+                                                   CaptionML=[DEU=öberg. Kategorie Beschreibung;
+                                                              ENU=Item Category Description];
+                                                   Editable=No }
+    { 5708;   ;Product Group Description;Text100  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Item Category".Description WHERE (Code=FIELD(Product Group Code)));
+                                                   CaptionML=[DEU=Produktgruppe Beschreibung;
+                                                              ENU=Product Group Description];
+                                                   Editable=No }
+    { 50000;  ;Archived ECM        ;Boolean       ;CaptionML=[DEU=Archiviert in ECM;
+                                                              ENU=Archived in ECM] }
+    { 50001;  ;RecID               ;RecordID      ;CaptionML=[DEU=RecID;
+                                                              ENU=RecID];
+                                                   Description=TKFW6.0.3 }
+    { 50002;  ;RecIDtxt            ;Text80        ;CaptionML=[DEU=RecID Text;
+                                                              ENU=RecID Text];
+                                                   Description=TKFW6.0.3 }
+    { 50003;  ;Last Modified       ;DateTime      ;CaptionML=[DEU=Zuletzt geÑndert am;
+                                                              ENU=Last Modified] }
+    { 50004;  ;Last Modified UserID;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Zuletzt geÑndert von;
+                                                              ENU=Last Modified UserID] }
+    { 50005;  ;Insert Date         ;DateTime      ;CaptionML=[DEU=Erstellt am;
+                                                              ENU=Insert Date] }
+    { 50006;  ;Insert UserID       ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Erstellt von;
+                                                              ENU=Insert UserID] }
+    { 50010;  ;Trigger Test Type   ;Code10        ;OnValidate=VAR
+                                                                rTestType@50000 : Record 50014;
+                                                                rEqEntry@50001 : Record 50013;
+                                                              BEGIN
+                                                                IF "Trigger Test Type" <> '' THEN BEGIN
+                                                                  IF "Trigger Date" <> 0D THEN BEGIN
+                                                                    rTestType.GET("Trigger Test Type");
+                                                                    rEqEntry.SETRANGE("Equipment No.","Equipment No.");
+                                                                    rEqEntry.SETRANGE("Test Type",rTestType.Code);
+                                                                    IF rEqEntry.FINDFIRST THEN
+                                                                      EXIT;
+                                                                    rEqEntry.INIT;
+                                                                    rEqEntry."Equipment No." := "Equipment No.";
+                                                                    rEqEntry."Entry Type" := rEqEntry."Entry Type"::test;
+                                                                    rEqEntry."Entry Date" := TODAY;
+                                                                    rEqEntry.Date := "Trigger Date";
+                                                                    rEqEntry."Test Type" := "Trigger Test Type";
+                                                                    rEqEntry.Open := TRUE;
+                                                                    rEqEntry."User ID" := USERID;
+                                                                    rEqEntry.INSERT(TRUE);
+                                                                    IF (rTestType."Test Mandatory") AND ("Test Mandatory" = FALSE) THEN BEGIN
+                                                                      "Test Mandatory" := TRUE;
+                                                                      MODIFY;
+                                                                    END;
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=ENU=Trigger Test Type }
+    { 50011;  ;Trigger Date        ;Date          ;CaptionML=[DEU=Auslîser Datum;
+                                                              ENU=Trigger Date] }
+    { 50020;  ;Birth Date          ;Date          ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T."Date of Birth" WHERE (No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Geburtsdatum;
+                                                              ENU=Birth Date];
+                                                   Editable=No }
+    { 50021;  ;Resource blocked    ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource.Blocked WHERE (No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Ressource gesperrt;
+                                                              ENU=Resource blocked];
+                                                   Editable=No }
+    { 50022;  ;Area                ;Text50        ;FieldClass=Normal;
+                                                   CaptionML=[DEU=Bereich;
+                                                              ENU=Area] }
+    { 50023;  ;Site                ;Text50        ;FieldClass=Normal;
+                                                   CaptionML=[DEU=Standort;
+                                                              ENU=Site] }
+    { 50024;  ;Resource Name       ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource.Name WHERE (No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Ressourcen Name;
+                                                              ENU=Resource Name];
+                                                   Editable=No }
+    { 50030;  ;Agiles Substitute No.;Code50       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource."Agiles Substitute No." WHERE (No.=FIELD(Responsible)));
+                                                   CaptionML=[DEU=Agiles Vertreter Nr.;
+                                                              ENU=Agiles Substitute No.];
+                                                   Editable=No }
+    { 50031;  ;Agiles Substitute Name;Text90      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("aWF - Employee".Name WHERE (Code=FIELD(Agiles Substitute No.)));
+                                                   CaptionML=[DEU=Agiles Vertreter Name;
+                                                              ENU=Agiles Substitute Name];
+                                                   Editable=No }
+    { 50050;  ;Contract No.        ;Text30        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Vertragsnummer;
+                                                              ENU=Contract No.] }
+    { 50051;  ;Contract monthly rate;Decimal      ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Vertrag Monatsrate;
+                                                              ENU=Contract monthly rate] }
+    { 50052;  ;Contract Begin Date ;Date          ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Vertrag Beginn;
+                                                              ENU=Contract Begin Date] }
+    { 50053;  ;Contract Ending Date;Date          ;OnValidate=BEGIN
+                                                                IF ("Contract Ending Date" <> 0D) AND ("Contract Latest Termination" <> EmptyDF) THEN
+                                                                  "Contract Latest Term. Date" := CALCDATE("Contract Latest Termination","Contract Ending Date");
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Vertrag Ende;
+                                                              ENU=Contract Ending Date] }
+    { 50054;  ;Contractual Performance;Decimal    ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Vertrag Leistung pro Jahr;
+                                                              ENU=Contractual Performance p.a.] }
+    { 50055;  ;Contractual Performance UoM;Code20 ;TableRelation="Unit of Measure".Code;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Vertragsleistung Einheit;
+                                                              ENU=Contractual Performance UoM] }
+    { 50056;  ;Contract total running Time;Decimal;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Vertragslaufzeit (Monate);
+                                                              ENU=Contract total running Time (month)] }
+    { 50057;  ;Contract running Time;Decimal      ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Vertrag aktuelle Laufzeit (Monate);
+                                                              ENU=Contract running Time] }
+    { 50058;  ;Contract Latest Termination;DateFormula;
+                                                   OnValidate=BEGIN
+                                                                IF ("Contract Ending Date" <> 0D) AND ("Contract Latest Termination" <> EmptyDF) THEN
+                                                                  "Contract Latest Term. Date" := CALCDATE("Contract Latest Termination","Contract Ending Date");
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Vertrag spÑtestens kÅndigen;
+                                                              ENU=Contract Latest Termination] }
+    { 50059;  ;Contract Gross List Price;Decimal  ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Vertrag Brutto Listenpreis;
+                                                              ENU=Contract Gross List Price] }
+    { 50060;  ;Contract Comment    ;Text250       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Vertrag Bemerkung;
+                                                              ENU=Contract Comment] }
+    { 50061;  ;Contract First Registr. Date;Date  ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Vertrag Erstzulassung Datum;
+                                                              ENU=Contract First Registr. Date] }
+    { 50062;  ;Contract Successor necessary;Boolean;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Vertrag Nachfolger notwendig;
+                                                              ENU=Contract Successor necessary] }
+    { 50063;  ;Order Successor to  ;Date          ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Nachfolger bestellen zum;
+                                                              ENU=Order Successor to] }
+    { 50064;  ;Succsessor ordered  ;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Nachfolge bestellt;
+                                                              ENU=Succsessor ordered] }
+    { 50065;  ;Successor Equipment No.;Code20     ;TableRelation=Equipment."Equipment No.";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Nachfolge Inventarnr.;
+                                                              ENU=Successor Equipment No.] }
+    { 50066;  ;Contract Latest Term. Date;Date    ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Vertrag spÑtestens kÅndigen zum;
+                                                              ENU=Contract Latest Term. Date] }
+  }
+  KEYS
+  {
+    {    ;Equipment No.                           ;Clustered=Yes }
+    {    ;ID                                       }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      txtAlreadyExists@50000 : TextConst 'DEU=%1 %2 %3 existiert bereits!;ENU=%1 %2 %3 already exists!';
+      EntryExistsErr@50001 : TextConst 'DEU=%1 %2 %3 kann nicht geÑndert werden, da bereits Posten vorhanden sind!;ENU=%1 %2 %3 cannot be changed because of existing entries!';
+      txtOverwriteDescr@50002 : TextConst 'DEU=Mîchten Sie Beschreibung %1 mit %2 Åberschreiben?;ENU=Do you want to overwrite Description %1 with %2?';
+      txtChangeNo@50003 : TextConst 'DEU=Ausstattung %1 ist bereits %2 zugewiesen. Mîchten Sie wirklich die Zuweisung Ñndern?;ENU=Equipment %1 is already assigned to %2. Doc you really want to change the assignment?';
+      txtBreak@50004 : TextConst 'DEU=Die Verarbeitung wurde unterbrochen.;ENU=Processing has been interrupted.';
+      RecordLinkLib@50005 : Codeunit 5049001;
+      FixAssetExistsErr@50010 : TextConst 'DEU=Anlage %1 existiert bereits.;ENU=Fixed Asset %1 already exists.';
+      ResourceExistsErr@50009 : TextConst 'DEU=Ressource %1 existiert bereits.;ENU=Resource %1 already exists.';
+      DimensionExistsErr@50008 : TextConst 'DEU=Dimension %1 existiert bereits.;ENU=Dimension %1 already exists.';
+      ConfNoOfNew@50011 : TextConst 'DEU=Mîchten Sie %1 Ausstattungskarten erstellen?;ENU=Do you want to create %1 Equipment Records?';
+      ProductGrp@50013 : Record 5723;
+      MainEqNoErr@50014 : TextConst 'DEU=Es ist nicht mîglich, Inventar %1 als Hauptinventar anzugeben.;ENU=It is not possible to assign Equipment No. %1 as Main Equipment.';
+      fQtyInput@50015 : Page 50068;
+      txtInsertFromPurchorder@50016 : TextConst 'DEU=Bitte geben Sie die Menge der zu erzeugenden Inventarkarten ein;ENU=Please enter the Quantity of new Equipment Cards';
+      NoSeriesMgt@50017 : Codeunit 396;
+      EmptyDF@50006 : DateFormula;
+
+    LOCAL PROCEDURE CreateNewHandOverEntry@50000();
+    VAR
+      rEQEntry@50000 : Record 50013;
+    BEGIN
+      rEQEntry.INIT;
+      rEQEntry."Equipment No." := "Equipment No.";
+      rEQEntry."Entry Type" := rEQEntry."Entry Type"::handover;
+      rEQEntry."Entry Date" := TODAY;
+      rEQEntry.Date := TODAY;
+      rEQEntry."Handover to Resource No." := Responsible;
+      rEQEntry."Handover to Resouce Name" := "Responsible Name";
+      rEQEntry.INSERT(TRUE);
+    END;
+
+    PROCEDURE SetDateFilter@50002();
+    BEGIN
+      SETRANGE("Date Filter",0D,WORKDATE - 1);
+    END;
+
+    LOCAL PROCEDURE TestExistingEntries@50001();
+    VAR
+      rEQEntry@50000 : Record 50013;
+    BEGIN
+      rEQEntry.SETRANGE("Equipment No.","Equipment No.");
+      IF rEQEntry.FINDFIRST THEN
+        ERROR(EntryExistsErr,xRec.Type,xRec."Dimension Code",xRec."No.");
+    END;
+
+    PROCEDURE SetRecordID@5048756();
+    VAR
+      RecRefLoc@5048750 : RecordRef;
+    BEGIN
+      RecRefLoc.GETTABLE(Rec);
+      RecID := RecRefLoc.RECORDID;
+      RecIDtxt := FORMAT(RecRefLoc.RECORDID);
+    END;
+
+    PROCEDURE InsertFromResource@50003(pResource@50000 : Record 156);
+    VAR
+      rEq@50003 : Record 50012;
+      fEq@50001 : Page 50027;
+    BEGIN
+      rEq.SETRANGE(Type,rEq.Type::Resource);
+      rEq.SETRANGE("No.",pResource."No.");
+      IF rEq.FINDFIRST THEN
+        ERROR(ResourceExistsErr,pResource."No.");
+      rEq.RESET;
+      rEq.INIT;
+      rEq.Type := rEq.Type::Resource;
+      rEq."No." := pResource."No.";
+      rEq.Description := pResource.Name;
+      rEq.Status_old := rEq.Status_old::new;
+      rEq.Status := rEq.Status::ready;
+      rEq."Block Reason" := rEq."Block Reason"::" ";
+      rEq.INSERT(TRUE);
+      COMMIT;
+      fEq.SETRECORD(rEq);
+      fEq.RUNMODAL;
+    END;
+
+    PROCEDURE InsertFromDimension@50004(pDimVal@50000 : Record 349);
+    VAR
+      rEq@50004 : Record 50012;
+      fEq@50002 : Page 50027;
+      rDimMap@50001 : Record 50019;
+    BEGIN
+      rEq.SETRANGE(Type,rEq.Type::Dimension);
+      rEq.SETRANGE("Dimension Code",pDimVal."Dimension Code");
+      rEq.SETRANGE("No.",pDimVal.Code);
+      IF rEq.FINDFIRST THEN
+        ERROR(DimensionExistsErr,pDimVal.Code);
+      rEq.RESET;
+      rEq.INIT;
+      rEq.Type := rEq.Type::Dimension;
+      rEq."Dimension Code" := pDimVal."Dimension Code";
+      rEq."No." := pDimVal.Code;
+      rEq.Description := pDimVal.Description;
+      rEq.Status_old := rEq.Status_old::new;
+      rEq.Status := rEq.Status::ready;
+      rEq."Block Reason" := rEq."Block Reason"::" ";
+      rEq.INSERT(TRUE);
+      rDimMap.SETRANGE("Dimension Code",pDimVal."Dimension Code");
+      rDimMap.SETRANGE("Dimension Value Code",pDimVal.Code);
+      rDimMap.SETRANGE("Responsible Type",rDimMap."Responsible Type"::Resource);
+      IF rDimMap.FINDFIRST THEN BEGIN
+        IF rDimMap."Responsible Code" <> '' THEN BEGIN
+          rEq.VALIDATE(Responsible,rDimMap."Responsible Code");
+          rEq.Status_old := rEq.Status_old::"loaned out";
+          rEq.Status := rEq.Status::"loaned out";
+          rEq."Block Reason" := rEq."Block Reason"::" ";
+        END;
+        rEq."Serial No." := rDimMap.Number;
+      END;
+      rEq.MODIFY;
+      COMMIT;
+      fEq.SETRECORD(rEq);
+      fEq.RUNMODAL;
+    END;
+
+    PROCEDURE InsertFromPurchInv@50005(pPurchInvLine@50000 : Record 123);
+    VAR
+      rEq@50002 : Record 50012;
+      fEq@50001 : Page 50027;
+      NoOfRemaining@50003 : Integer;
+      i@50004 : Integer;
+    BEGIN
+      rEq.SETRANGE("Posted Purchase Invoice No.",pPurchInvLine."Document No.");
+      rEq.SETRANGE("Posted Purch. Invoice Line No.",pPurchInvLine."Line No.");
+      IF rEq.FINDLAST THEN
+        NoOfRemaining := ROUND(pPurchInvLine."Quantity (Base)",1) - rEq.COUNT
+      ELSE
+        NoOfRemaining := ROUND(pPurchInvLine."Quantity (Base)",1);
+
+      //IF rEq.FINDFIRST THEN
+      //  ERROR(ErrInvoiceLineExists,pPurchInvLine."Document No.",pPurchInvLine."Line No.");
+
+      //IF pPurchInvLine."Order No." <> '' THEN BEGIN
+      //  rEq.RESET;
+      //  rEq.SETRANGE("Order No.",pPurchInvLine."Order No.");
+      //  rEq.SETRANGE("Order Line No.",pPurchInvLine."Order Line No.");
+      //  IF rEq.FINDFIRST THEN
+      //    ERROR(ErrInvoiceLineExists,pPurchInvLine."Document No.",pPurchInvLine."Line No.");
+      //END;
+      IF NoOfRemaining > 0 THEN BEGIN
+        fQtyInput.SetQuantity(NoOfRemaining,txtInsertFromPurchorder);
+        fQtyInput.LOOKUPMODE(TRUE);
+        IF fQtyInput.RUNMODAL = ACTION::LookupOK THEN BEGIN
+          NoOfRemaining := fQtyInput.GetQuantity;
+        END ELSE
+          ERROR('');
+      END;
+      IF NoOfRemaining > 0 THEN BEGIN
+      //ERROR(ErrOrderLineExists,pPurchOrderLine."Document No.",pPurchOrderLine."Line No.");
+        rEq.LOCKTABLE(TRUE);
+        IF pPurchInvLine.Type IN [pPurchInvLine.Type::"Fixed Asset",pPurchInvLine.Type::Resource] THEN
+          NoOfRemaining := 1;
+        IF NOT CONFIRM(ConfNoOfNew,TRUE,NoOfRemaining) THEN
+          EXIT;
+        FOR i := 1 TO NoOfRemaining DO
+          BEGIN
+            rEq.RESET;
+            CLEAR(rEq);
+            rEq.INIT;
+            CASE pPurchInvLine.Type OF
+              pPurchInvLine.Type::"Fixed Asset":
+                BEGIN
+                  rEq.Type := rEq.Type::Equipment;
+                  rEq.VALIDATE("No.",pPurchInvLine."No.");
+                END;
+              pPurchInvLine.Type::Resource:
+                BEGIN
+                  rEq.Type := rEq.Type::Resource;
+                  rEq.VALIDATE("No.",pPurchInvLine."No.");
+                END;
+              ELSE
+                BEGIN
+                  rEq.Type := rEq.Type::Equipment;
+                END;
+            END;  //CASE
+            rEq.Description := pPurchInvLine.Description;
+            rEq.VALIDATE("Posted Purchase Invoice No.",pPurchInvLine."Document No.");
+            rEq.VALIDATE("Posted Purch. Invoice Line No.",pPurchInvLine."Line No.");
+            rEq.VALIDATE("Order No.",pPurchInvLine."Order No.");
+            rEq.VALIDATE("Order Line No.",pPurchInvLine."Order Line No.");
+            rEq.Status_old := rEq.Status_old::new;
+            rEq.Status := rEq.Status::ready;
+            rEq."Block Reason" := rEq."Block Reason"::" ";
+            rEq.INSERT(TRUE);
+            COMMIT;
+          END;
+      END;
+
+      fEq.SETRECORD(rEq);
+      fEq.RUNMODAL;
+    END;
+
+    PROCEDURE InsertFromFixedAsset@50006(pFixAsset@50000 : Record 5600);
+    VAR
+      rEq@50003 : Record 50012;
+      fEq@50001 : Page 50027;
+      rFAEntry@50002 : Record 5601;
+      rPurchInvLine@50004 : Record 123;
+    BEGIN
+      rEq.SETRANGE(Type,rEq.Type::Equipment);
+      rEq.SETRANGE("No.",pFixAsset."No.");
+      IF rEq.FINDFIRST THEN
+        ERROR(FixAssetExistsErr,pFixAsset."No.");
+      rEq.RESET;
+      rEq.INIT;
+      rEq.Type := rEq.Type::Equipment;
+      rEq."No." := pFixAsset."No.";
+      rEq.Description := pFixAsset.Description;
+      rEq."Vendor No." := pFixAsset."Vendor No.";
+      rEq.Status_old := rEq.Status_old::new;
+      rEq.Status := rEq.Status::ready;
+      rEq."Block Reason" := rEq."Block Reason"::" ";
+      rEq.INSERT(TRUE);
+      COMMIT;
+      rFAEntry.SETRANGE("FA No.",pFixAsset."No.");
+      rFAEntry.SETRANGE("Document Type",rFAEntry."Document Type"::Invoice);
+      IF rFAEntry.FINDFIRST THEN BEGIN
+        rEq.VALIDATE("Posted Purchase Invoice No.",rFAEntry."Document No.");
+        rPurchInvLine.SETRANGE("Document No.",rFAEntry."Document No.");
+        rPurchInvLine.SETRANGE(Type,rPurchInvLine.Type::"Fixed Asset");
+        rPurchInvLine.SETRANGE("No.",pFixAsset."No.");
+        IF rPurchInvLine.FINDFIRST THEN
+          rEq.VALIDATE("Posted Purch. Invoice Line No.",rPurchInvLine."Line No.");
+        rEq.MODIFY;
+      END;
+      fEq.SETRECORD(rEq);
+      fEq.RUNMODAL;
+    END;
+
+    PROCEDURE InsertFromPurchOrder@50007(pPurchOrderLine@50000 : Record 39);
+    VAR
+      rEq@50002 : Record 50012;
+      fEq@50001 : Page 50027;
+      fEqList@50005 : Page 50030;
+      i@50004 : Integer;
+      NoOfRemaining@50003 : Integer;
+      rPurchLineRel@50006 : Record 6085702;
+      txtErrNoPurchLineExists@50007 : TextConst 'DEU=Damit aus einer Einkaufsrechnung Inventar verknÅpft werden kann, muss eine verbundene Bestellzeile existieren (Funktion "Bestellzeilen holen DC");ENU="To create a relation to Equipment from a Purchase Invoice, you need to connect your Invoice Line with a Order Line (Function ""Get order Lines DC""), "';
+    BEGIN
+      IF pPurchOrderLine."Document Type" = pPurchOrderLine."Document Type"::Order THEN BEGIN
+        rEq.SETRANGE("Order No.",pPurchOrderLine."Document No.");
+        rEq.SETRANGE("Order Line No.",pPurchOrderLine."Line No.");
+      END ELSE BEGIN
+        // Check Purch.-Line Relation
+        rPurchLineRel.SETRANGE("Document Type",pPurchOrderLine."Document Type");
+        rPurchLineRel.SETRANGE("Document No.",pPurchOrderLine."Document No.");
+        rPurchLineRel.SETRANGE("Document Line No.",pPurchOrderLine."Line No.");
+        rPurchLineRel.SETRANGE("Related Document Type",rPurchLineRel."Related Document Type"::Order);
+        IF NOT rPurchLineRel.FINDLAST THEN
+          ERROR(txtErrNoPurchLineExists);
+
+        rEq.SETRANGE("Order No.",rPurchLineRel."Related Document No.");
+        rEq.SETRANGE("Order Line No.",rPurchLineRel."Related Line No.");
+      END;
+      IF rEq.FINDLAST THEN
+        NoOfRemaining := ROUND(pPurchOrderLine."Quantity (Base)",1) - rEq.COUNT
+      ELSE
+        NoOfRemaining := ROUND(pPurchOrderLine."Quantity (Base)",1);
+      IF NoOfRemaining > 0 THEN BEGIN
+        fQtyInput.SetQuantity(NoOfRemaining,txtInsertFromPurchorder);
+        fQtyInput.LOOKUPMODE(TRUE);
+        IF fQtyInput.RUNMODAL = ACTION::LookupOK THEN BEGIN
+          NoOfRemaining := fQtyInput.GetQuantity;
+        END ELSE
+          NoOfRemaining := 0;
+      END;
+      IF NoOfRemaining > 0 THEN BEGIN
+      //ERROR(ErrOrderLineExists,pPurchOrderLine."Document No.",pPurchOrderLine."Line No.");
+        rEq.LOCKTABLE(TRUE);
+        IF pPurchOrderLine.Type IN [pPurchOrderLine.Type::"Fixed Asset",pPurchOrderLine.Type::Resource] THEN
+          NoOfRemaining := 1;
+        IF NOT CONFIRM(ConfNoOfNew,TRUE,NoOfRemaining) THEN
+          EXIT;
+        FOR i := 1 TO NoOfRemaining DO
+          BEGIN
+            rEq.RESET;
+            CLEAR(rEq);
+            rEq.INIT;
+            CASE pPurchOrderLine.Type OF
+              pPurchOrderLine.Type::"Fixed Asset":
+                BEGIN
+                  rEq.Type := rEq.Type::Equipment;
+                  rEq.VALIDATE("No.",pPurchOrderLine."No.");
+                END;
+              pPurchOrderLine.Type::Resource:
+                BEGIN
+                  rEq.Type := rEq.Type::Resource;
+                  rEq.VALIDATE("No.",pPurchOrderLine."No.");
+                END;
+              ELSE
+                BEGIN
+                  rEq.Type := rEq.Type::Equipment;
+                END;
+            END;  //CASE
+
+            rEq.Description := pPurchOrderLine.Description;
+            IF pPurchOrderLine."Document Type" = pPurchOrderLine."Document Type"::Invoice THEN BEGIN
+              rEq.VALIDATE("Order No.",rPurchLineRel."Related Document No.");
+              rEq.VALIDATE("Order Line No.",rPurchLineRel."Related Line No.");
+            END ELSE BEGIN
+              rEq.VALIDATE("Order No.",pPurchOrderLine."Document No.");
+              rEq.VALIDATE("Order Line No.",pPurchOrderLine."Line No.");
+            END;
+            rEq.Status_old := rEq.Status_old::new;
+            rEq.Status := rEq.Status::ready;
+            rEq."Block Reason" := rEq."Block Reason"::" ";
+            rEq.INSERT(TRUE);
+            COMMIT;
+          END;
+      END;
+      IF rEq.COUNT > 1 THEN BEGIN
+        fEqList.SETTABLEVIEW(rEq);
+        fEqList.RUNMODAL;
+      END ELSE BEGIN
+        IF rEq.FINDLAST THEN BEGIN
+         fEq.SETRECORD(rEq);
+         fEq.RUNMODAL;
+        END;
+      END;
+    END;
+
+    PROCEDURE InsertFromArchPurchOrder@50009(pArchOrderLine@50000 : Record 5110);
+    VAR
+      rEq@50004 : Record 50012;
+      fEq@50003 : Page 50027;
+      i@50002 : Integer;
+      NoOfRemaining@50001 : Integer;
+      PurchInvLine@50005 : Record 123;
+    BEGIN
+      rEq.SETRANGE("Order No.",pArchOrderLine."Document No.");
+      rEq.SETRANGE("Order Line No.",pArchOrderLine."Line No.");
+      IF rEq.FINDLAST THEN
+        NoOfRemaining := ROUND(pArchOrderLine."Quantity (Base)",1) - rEq.COUNT
+      ELSE
+        NoOfRemaining := ROUND(pArchOrderLine."Quantity (Base)",1);
+
+      IF NoOfRemaining > 0 THEN BEGIN
+        fQtyInput.SetQuantity(NoOfRemaining,txtInsertFromPurchorder);
+        fQtyInput.LOOKUPMODE(TRUE);
+        IF fQtyInput.RUNMODAL = ACTION::LookupOK THEN BEGIN
+          NoOfRemaining := fQtyInput.GetQuantity;
+        END ELSE
+          ERROR('');
+      END;
+
+      IF NoOfRemaining > 0 THEN BEGIN
+      //ERROR(ErrOrderLineExists,pArchOrderLine."Document No.",pArchOrderLine."Line No.");
+        rEq.LOCKTABLE(TRUE);
+        IF pArchOrderLine.Type IN [pArchOrderLine.Type::"Fixed Asset",pArchOrderLine.Type::Resource] THEN
+          NoOfRemaining := 1;
+        IF NOT CONFIRM(ConfNoOfNew,TRUE,NoOfRemaining) THEN
+          EXIT;
+        FOR i := 1 TO NoOfRemaining DO
+          BEGIN
+            rEq.RESET;
+            CLEAR(rEq);
+            rEq.INIT;
+            CASE pArchOrderLine.Type OF
+              pArchOrderLine.Type::"Fixed Asset":
+                BEGIN
+                  rEq.Type := rEq.Type::Equipment;
+                  rEq.VALIDATE("No.",pArchOrderLine."No.");
+                END;
+              pArchOrderLine.Type::Resource:
+                BEGIN
+                  rEq.Type := rEq.Type::Resource;
+                  rEq.VALIDATE("No.",pArchOrderLine."No.");
+                END;
+              ELSE
+                BEGIN
+                  rEq.Type := rEq.Type::Equipment;
+                END;
+            END;  //CASE
+
+            rEq.Description := pArchOrderLine.Description;
+            rEq.VALIDATE("Order No.",pArchOrderLine."Document No.");
+            rEq.VALIDATE("Order Line No.",pArchOrderLine."Line No.");
+            PurchInvLine.RESET;
+            PurchInvLine.SETRANGE("Order No.",pArchOrderLine."Document No.");
+            PurchInvLine.SETRANGE("Order Line No.",pArchOrderLine."Line No.");
+            IF PurchInvLine.FINDFIRST THEN BEGIN
+              rEq.VALIDATE("Posted Purchase Invoice No.",PurchInvLine."Document No.");
+              rEq.VALIDATE("Posted Purch. Invoice Line No.",PurchInvLine."Line No.");
+            END;
+            rEq.INSERT(TRUE);
+            rEq.Status_old := rEq.Status_old::new;
+            rEq.Status := rEq.Status::ready;
+            rEq."Block Reason" := rEq."Block Reason"::" ";
+            COMMIT;
+          END;
+      END;
+
+      fEq.SETRECORD(rEq);
+      fEq.RUNMODAL;
+    END;
+
+    PROCEDURE CopyEquipment@50008(pSourceEqRec@50000 : Record 50012);
+    VAR
+      rDestEqRec@50001 : Record 50012;
+      txtCopyEq@50002 : TextConst 'DEU=Neues Inventar %2 %2 erstellt.;ENU=New Equipment No. %1 %2 created.';
+      rSourceSP@50003 : Record 50028;
+      rDestRP@50004 : Record 50028;
+    BEGIN
+      rDestEqRec.INIT;
+      rDestEqRec.TRANSFERFIELDS(pSourceEqRec,FALSE);
+      rDestEqRec.Status_old := rDestEqRec.Status_old::new;
+      rDestEqRec.Status := rDestEqRec.Status::ready;
+      rDestEqRec."Block Reason" := rDestEqRec."Block Reason"::" ";
+      rDestEqRec."Serial No. Manufacturer" := '';
+      rDestEqRec.Responsible := '';
+      rDestEqRec."Responsible Name" := '';
+      rDestEqRec.INSERT(TRUE);
+      rSourceSP.SETRANGE("No.",pSourceEqRec."Equipment No.");
+      IF rSourceSP.FINDSET(FALSE) THEN REPEAT
+        rDestRP.INIT;
+        rDestRP.TRANSFERFIELDS(rSourceSP,TRUE);
+        rDestRP."No." := rDestEqRec."Equipment No.";
+        rDestRP.INSERT;
+      UNTIL rSourceSP.NEXT = 0;
+      MESSAGE(txtCopyEq,rDestEqRec."Equipment No.",rDestEqRec.Description);
+    END;
+
+    PROCEDURE UpdateReleations@50011(pEqNo@50000 : Code[20]);
+    VAR
+      irEq@50001 : Record 50012;
+      irPurchLine@50002 : Record 39;
+      irPurchInvLine@50003 : Record 123;
+    BEGIN
+      IF pEqNo <> '' THEN
+        irEq.SETRANGE("Equipment No.",pEqNo);
+      IF irEq.FINDSET(TRUE) THEN REPEAT
+        IF (irEq."Order Line No." = 0) AND (irEq."Posted Purch. Invoice Line No." <> 0) THEN BEGIN
+          IF irPurchInvLine.GET(irEq."Posted Purchase Invoice No.",irEq."Posted Purch. Invoice Line No.") THEN BEGIN
+            IF irPurchInvLine."Order No." <> '' THEN BEGIN
+              irEq.VALIDATE("Order No.",irPurchInvLine."Order No.");
+              irEq.VALIDATE("Order Line No.",irPurchInvLine."Order Line No.");
+              irEq.MODIFY;
+            END;
+          END;
+        END;
+        IF (irEq."Order Line No." <> 0) AND (irEq."Posted Purch. Invoice Line No." = 0) THEN BEGIN
+          irPurchInvLine.SETRANGE("Order No.",irEq."Order No.");
+          irPurchInvLine.SETRANGE("Order Line No.",irEq."Order Line No.");
+          IF irPurchInvLine.FINDLAST THEN BEGIN
+            irEq.VALIDATE("Posted Purchase Invoice No.",irPurchInvLine."Document No.");
+            irEq.VALIDATE("Posted Purch. Invoice Line No.",irPurchInvLine."Line No.");
+            irEq.MODIFY;
+          END;
+        END;
+      UNTIL irEq.NEXT = 0;
+    END;
+
+    PROCEDURE AssistEdit@2(OldEq@1000 : Record 50012) : Boolean;
+    VAR
+      rEq@50000 : Record 50012;
+      GLSetup@50001 : Record 98;
+    BEGIN
+      WITH rEq DO BEGIN
+        rEq := Rec;
+        GLSetup.GET;
+        GLSetup.TESTFIELD("Equipment Nos.");
+        IF NoSeriesMgt.SelectSeries(GLSetup."Equipment Nos.",OldEq."No. Series","No. Series") THEN BEGIN
+          GLSetup.GET;
+          GLSetup.TESTFIELD("Equipment Nos.");
+          NoSeriesMgt.SetSeries("Equipment No.");
+          Rec := rEq;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetResourceFromUser@50010() : Code[20];
+    VAR
+      UserSetup@50000 : Record 91;
+    BEGIN
+      UserSetup.GET(USERID);
+      UserSetup.TESTFIELD("Resource No.");
+      EXIT(UserSetup."Resource No.");
+    END;
+
+    BEGIN
+    {
+      New Status "lost"
+    }
+    END.
+  }
+}
+

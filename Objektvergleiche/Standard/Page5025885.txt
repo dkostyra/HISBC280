@@ -1,0 +1,40 @@
+OBJECT Page 5025885 P5025885
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.09.19;
+    Time=12:00:00;
+    Version List=PSA14.00.10,DELETED;
+  }
+  PROPERTIES
+  {
+    ApplicationArea=#KVSPSABasic;
+    SaveValues=Yes;
+    SourceTable=Table210;
+    DelayedInsert=Yes;
+    DataCaptionFields=Journal Batch Name;
+    PageType=Worksheet;
+    UsageCategory=Tasks;
+    AutoSplitKey=Yes;
+    OnOpenPage=VAR
+                 JnlSelected@5025850 : Boolean;
+               BEGIN
+               END;
+
+    OnDeleteRecord=VAR
+                     ReserveJobJnlLine@5025850 : Codeunit 99000844;
+                   BEGIN
+                   END;
+
+  }
+  CONTROLS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

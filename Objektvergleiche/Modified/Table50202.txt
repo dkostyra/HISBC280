@@ -1,0 +1,80 @@
+OBJECT Table 50202 SAP Payroll Data Exp. Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=SAP Lohndaten Export Puffer;
+               ENU=SAP Pmt. Relevant Exp. Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Line No.            ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   Editable=No }
+    { 10  ;   ;Pay Type            ;Code10        ;CaptionML=[DEU=Lohnart;
+                                                              ENU=Pay Type];
+                                                   Editable=No }
+    { 15  ;   ;Employee No.        ;Code20        ;TableRelation=Employee;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Mitarbeiternr.;
+                                                              ENU=Employee No.];
+                                                   Editable=No }
+    { 20  ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date];
+                                                   Editable=No }
+    { 25  ;   ;Value               ;Decimal       ;CaptionML=[DEU=Wert;
+                                                              ENU=Value];
+                                                   Editable=No }
+    { 40  ;   ;Cancelled           ;Boolean       ;CaptionML=[DEU=Storniert;
+                                                              ENU=Cancelled];
+                                                   Editable=No }
+    { 41  ;   ;Cancel Date         ;Date          ;CaptionML=[DEU=Storniert Datum;
+                                                              ENU=Cancel Date];
+                                                   Editable=No }
+    { 42  ;   ;Cancel Time         ;Time          ;CaptionML=[DEU=Storniert Zeit;
+                                                              ENU=Cancel Time];
+                                                   Editable=No }
+    { 43  ;   ;In Period           ;Date          ;CaptionML=[DEU=In Periode;
+                                                              ENU=In Period];
+                                                   Editable=No }
+    { 44  ;   ;Record Origin       ;Option        ;CaptionML=[DEU=Datensatzherkunft;
+                                                              ENU=Record Origin];
+                                                   OptionCaptionML=[DEU=" ,Reisekosten,TempVision";
+                                                                    ENU=" ,Travel Expenses,TempVision"];
+                                                   OptionString=[ ,Travel Expenses,TempVision] }
+    { 45  ;   ;Comment             ;Text50        ;CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment] }
+  }
+  KEYS
+  {
+    {    ;Line No.                                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw     0131         Created
+                              0296         New Fields:
+                                            - "Record Origin"
+                                            - "Comment"
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,845 @@
+OBJECT Table 5026244 ZDE-Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.11.23;
+    Time=01:00:00;
+    Modified=Yes;
+    Version List=PSA14.00,KVS14.00,KVS004;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5200=r;
+    DataCaptionFields=No.,Date;
+    OnInsert=BEGIN
+               TESTFIELD("No.");
+               TESTFIELD(Date);
+
+               IF PostZDEHeader.GET("No.",Date) THEN
+                 ERROR(C_PSA002,"No.",Date);
+
+               CreateDim(
+                 DATABASE::Job,"Job No.",
+                 DATABASE::Resource,"Res.-No.");
+             END;
+
+    OnDelete=VAR
+               ZDELineLoc@5025850 : Record 5026243;
+             BEGIN
+               // START PSA040.stw
+               ZDELineLoc.RESET;
+               ZDELineLoc.SETRANGE("ZDE No.","No.");
+               ZDELineLoc.SETRANGE(Date,Date);
+               IF ZDELineLoc.FINDSET(TRUE) THEN BEGIN
+                 ZDELineLoc.DELETEALL(TRUE);
+               END;
+               // STOP PSA040.stw
+             END;
+
+    OnRename=BEGIN
+               ERROR(C_PSA009,TABLECAPTION);
+             END;
+
+    CaptionML=[DEU=ZDE-Kopf;
+               ENU=ZDE-Header];
+    LookupPageID=Page5026293;
+  }
+  FIELDS
+  {
+    { 2   ;   ;No.                 ;Code20        ;TableRelation=Resource WHERE (Type=FILTER(<>Machine));
+                                                   OnValidate=BEGIN
+                                                                IF "No." = '' THEN
+                                                                  EXIT;
+
+                                                                Res.GET("No.");
+                                                                Res.TESTFIELD(Blocked,FALSE);
+                                                                "Res.-No." := "No.";
+                                                                // START PSA037.stw
+                                                                PSATimeMgt.ValidateResNoWithResAdministration("No.");
+                                                                // STOP PSA037.stw
+
+                                                                IF Res."Default Break Time" <> 0 THEN
+                                                                  "Break Time" := Res."Default Break Time"
+                                                                ELSE
+                                                                  IF "WH-Template".GET(Res."Working Hour Template") THEN
+                                                                    "Break Time" := "WH-Template"."Default Break Time";
+
+                                                                IF Res.Type <> Res.Type::Person THEN
+                                                                  "External Resource" := TRUE;
+
+                                                                // START PSA030.stw
+                                                                UpdateEmployeeNo;
+                                                                // STOP PSA030.stw
+                                                                Description := Res.Name;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date];
+                                                   NotBlank=Yes }
+    { 4   ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   OnValidate=BEGIN
+                                                                IF "Job No." = '' THEN
+                                                                  EXIT;
+
+                                                                Job.GET("Job No.");
+                                                                Job.TESTFIELD(Blocked,Job.Blocked::" ");
+                                                                // START KVS001.stw
+                                                                // IF Job.Status = Job.Status::Completed THEN BEGIN
+                                                                IF Job.Status IN [Job.Status::Completed,Job.Status::Lost] THEN BEGIN
+                                                                // STOP KVS001.stw
+                                                                  ERROR(C_PSA_WrongJobStatusErr,Job."No.",Job.FIELDCAPTION(Status),Job.Status);
+                                                                END;
+
+                                                                CreateDim(
+                                                                  DATABASE::Job,"Job No.",
+                                                                  DATABASE::Resource,"Res.-No.");
+                                                              END;
+
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.] }
+    { 5   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 6   ;   ;Res.-No.            ;Code20        ;TableRelation=Resource;
+                                                   OnValidate=BEGIN
+                                                                Res.GET("Res.-No.");
+
+                                                                // START PSA030.stw
+                                                                UpdateEmployeeNo;
+                                                                // STOP PSA030.stw
+
+                                                                CreateDim(
+                                                                  DATABASE::Job,"Job No.",
+                                                                  DATABASE::Resource,"Res.-No.");
+                                                              END;
+
+                                                   CaptionML=[DEU=Res.-Nr.;
+                                                              ENU=Res.-No.] }
+    { 7   ;   ;External Resource   ;Boolean       ;CaptionML=[DEU=Externe Ressource;
+                                                              ENU=External Resource];
+                                                   Editable=No }
+    { 9   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 10  ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:2 }
+    { 31  ;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(1,"Shortcut Dimension 1 Code");
+                                                                MODIFY;
+                                                              END;
+
+                                                   CaptionML=[DEU=Shortcutdimensionscode 1;
+                                                              ENU=Shortcut Dimension 1 Code];
+                                                   CaptionClass='1,2,1' }
+    { 32  ;   ;Shortcut Dimension 2 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(2,"Shortcut Dimension 2 Code");
+                                                                MODIFY;
+                                                              END;
+
+                                                   CaptionML=[DEU=Shortcutdimensionscode 2;
+                                                              ENU=Shortcut Dimension 2 Code];
+                                                   CaptionClass='1,2,2' }
+    { 33  ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnValidate=BEGIN
+                                                                // START PSA039.stw
+                                                                DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+                                                                // STOP PSA039.stw
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              ShowDimensions;
+                                                            END;
+
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Description=PSA024;
+                                                   Editable=No }
+    { 62  ;No ;Source Code         ;Code10        ;TableRelation="Source Code";
+                                                   CaptionML=[DEU=Herkunftscode;
+                                                              ENU=Source Code];
+                                                   Editable=No }
+    { 74  ;   ;Reason Code         ;Code10        ;TableRelation="Reason Code";
+                                                   CaptionML=[DEU=Ursachencode;
+                                                              ENU=Reason Code] }
+    { 80  ;   ;Reason Absence Code ;Code10        ;TableRelation="Cause of Absence";
+                                                   OnValidate=VAR
+                                                                ZDELineLoc@5025850 : Record 5026243;
+                                                                Loc_UnitofMeasure@5025851 : Record 204;
+                                                              BEGIN
+                                                                TESTFIELD(Status,Status::open);
+
+                                                                //start psa26.mr
+                                                                //IF ("Employee No." = '') THEN
+                                                                //  ERROR(Text019);
+                                                                //stop psa26.mr
+                                                                IF ReasonAbsence.GET("Reason Absence Code") THEN;
+                                                                ZDELineLoc.RESET;
+                                                                ZDELineLoc.SETRANGE("ZDE No.","No.");
+                                                                ZDELineLoc.SETRANGE(Date,Date);
+                                                                // START PSA030.stw
+                                                                IF ZDELineLoc.FINDFIRST THEN BEGIN
+                                                                // STOP PSA031.stw
+                                                                  MESSAGE(C_PSA008,"No.",Date);
+                                                                  "Reason Absence Code" := xRec."Reason Absence Code";
+                                                                END ELSE
+                                                                  IF "Reason Absence Code" <> '' THEN BEGIN
+                                                                    CreateAbsenceLines;
+                                                                    EVALUATE("From Time",'08:00:00');
+                                                                    Res.GET("Res.-No.");
+                                                                    Res.SETFILTER("Date Filter",'%1',Date);
+                                                                    Res.CALCFIELDS(Capacity);
+                                                                    IF Res.Capacity <> 0 THEN BEGIN
+                                                                      IF Loc_UnitofMeasure.GET(Res."Base Unit of Measure") AND (Loc_UnitofMeasure."Time in Minutes" <> 0) THEN
+                                                                        "To Time" := "From Time" + (Res.Capacity * Loc_UnitofMeasure."Time in Minutes" * 60000)
+                                                                      ELSE
+                                                                        "To Time" := "From Time" + (Res.Capacity * 60 * 60000);
+                                                                      "Break Time" := 0;
+                                                                    END ELSE BEGIN
+                                                                      EVALUATE("To Time",'17:00:00');
+                                                                      "Break Time" := 1;
+                                                                    END;
+                                                                    CalculateTimeQty;
+                                                                    ActualAbsenceLine;
+                                                                    MODIFY;
+                                                                  END;
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Grund Abwesenheitscode;
+                                                              ENU=Reason Absence Code] }
+    { 150 ;   ;From Time           ;Time          ;OnValidate=BEGIN
+                                                                TESTFIELD("No.");
+                                                                TESTFIELD(Date);
+                                                                TESTFIELD(Status,Status::open);
+
+                                                                IF "To Time" <> 0T THEN
+                                                                  IF NOT "Night Shift" THEN
+                                                                    IF "From Time" >= "To Time" THEN
+                                                                      ERROR(C_PSA005);
+                                                                IF "Night Shift" THEN
+                                                                  IF "From Time" <= "To Time" THEN
+                                                                    ERROR(C_PSA011);
+                                                                IF "To Time" <> 0T THEN BEGIN
+                                                                  CalculateTimeQty;
+                                                                  IF "Reason Absence Code" <> '' THEN
+                                                                    ActualAbsenceLine;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Von Uhr;
+                                                              ENU=From Time];
+                                                   Editable=No }
+    { 151 ;   ;To Time             ;Time          ;OnValidate=BEGIN
+                                                                TESTFIELD(Status,Status::open);
+
+                                                                IF "From Time" <> 0T THEN
+                                                                  IF NOT "Night Shift" THEN
+                                                                    IF "To Time" <= "From Time" THEN
+                                                                      ERROR(C_PSA004);
+                                                                IF "Night Shift" THEN
+                                                                  IF "To Time" >= "From Time" THEN
+                                                                    ERROR(C_PSA012);
+                                                                IF "From Time" <> 0T THEN BEGIN
+                                                                  CalculateTimeQty;
+                                                                  IF "Reason Absence Code" <> '' THEN
+                                                                    ActualAbsenceLine;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Bis Uhr;
+                                                              ENU=To Time];
+                                                   Editable=No }
+    { 152 ;   ;Break Time          ;Decimal       ;OnValidate=BEGIN
+                                                                TESTFIELD(Status,Status::open);
+
+                                                                IF ("To Time" <> 0T) AND ("From Time" <> 0T) THEN BEGIN
+                                                                  CalculateTimeQty;
+                                                                  IF "Reason Absence Code" <> '' THEN
+                                                                    ActualAbsenceLine;
+                                                                END;
+                                                                IF "Reason Absence Code" <> '' THEN
+                                                                  ERROR(C_PSA010);
+                                                                Pointer := FALSE;
+                                                              END;
+
+                                                   CaptionML=[DEU=Pause in Std.;
+                                                              ENU=Break Time (Hour)];
+                                                   DecimalPlaces=0:2;
+                                                   MinValue=0;
+                                                   BlankNumbers=BlankZero;
+                                                   Editable=No }
+    { 153 ;   ;Qty. Allocated      ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum(ZDE-Line.Quantity WHERE (ZDE No.=FIELD(No.),
+                                                                                            Date=FIELD(Date)));
+                                                   CaptionML=[DEU=Menge verteilt;
+                                                              ENU=Qty. Allocated];
+                                                   Editable=No }
+    { 154 ;   ;Last posted ZDE-Card Date;Date     ;FieldClass=FlowField;
+                                                   CalcFormula=Max("Post. ZDE-Header".Date WHERE (No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Datum letzte Geb. ZDE-Karte;
+                                                              ENU=Last posted ZDE-Card Date];
+                                                   Editable=No }
+    { 155 ;   ;To Allocate         ;Decimal       ;CaptionML=[DEU=Noch zu verteilen;
+                                                              ENU=To Allocate];
+                                                   DecimalPlaces=0:2;
+                                                   Editable=No }
+    { 156 ;   ;Status              ;Option        ;OnValidate=BEGIN
+                                                                IF Status = Status::released THEN BEGIN
+                                                                  IF Quantity = 0 THEN
+                                                                    ERROR(C_PSA015);
+                                                                  CALCFIELDS("Qty. Allocated");
+                                                                  IF ABS(ROUND(Quantity,0.01) - ROUND("Qty. Allocated",0.01)) >= 0.04 THEN
+                                                                    ERROR (C_PSA006);
+                                                                  //start psa26.mr
+                                                                  TestLines;
+                                                                  //stop psa26.mr
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Freigegeben;
+                                                                    ENU=Open,Released];
+                                                   OptionString=open,released }
+    { 200 ;   ;Night Shift         ;Boolean       ;CaptionML=[DEU=Nachtschicht;
+                                                              ENU=Night Shift] }
+    { 201 ;   ;Employee No.        ;Code20        ;TableRelation=Employee;
+                                                   CaptionML=[DEU=Mitarbeiternr.;
+                                                              ENU=Employee No.] }
+    { 250 ;   ;Creation Date       ;Date          ;CaptionML=[DEU=Erstellt am;
+                                                              ENU=Creation Date];
+                                                   Editable=No }
+    { 251 ;   ;Creation UserID     ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Erstellt von;
+                                                              ENU=Creation UserID];
+                                                   Description=KVS: Fix length, TableRelations, Dataclassification;
+                                                   Editable=No }
+    { 252 ;   ;Last UserID Modified;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Korrigiert von;
+                                                              ENU=Last UserID Modified];
+                                                   Description=KVS: Fix length, TableRelations, Dataclassification;
+                                                   Editable=No }
+    { 253 ;   ;Last Date Modified  ;Date          ;CaptionML=[DEU=Korrigiert am;
+                                                              ENU=Last Date Modified];
+                                                   Editable=No }
+    { 260 ;   ;Lines Exists        ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist(ZDE-Line WHERE (ZDE No.=FIELD(No.),
+                                                                                     Date=FIELD(Date)));
+                                                   CaptionML=[DEU=Zeilen existieren;
+                                                              ENU=Lines Exists];
+                                                   Description=PSA032.stw;
+                                                   Editable=No }
+    { 280 ;   ;WEB                 ;Boolean       ;CaptionML=[DEU=Aus WEB Zeiterfassung;
+                                                              ENU=Created in WEB];
+                                                   Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(ZDE-Header."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.,Date                                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      JobSetup@5025851 : Record 315;
+      Res@5025871 : Record 156;
+      Job@5025872 : Record 167;
+      ReasonAbsence@5025874 : Record 5206;
+      PostZDEHeader@5025875 : Record 5026247;
+      "WH-Template"@5025877 : Record 5026276;
+      DimMgt@5025878 : Codeunit 408;
+      PSATimeMgt@5025857 : Codeunit 5025870;
+      TimeQty@5025880 : Decimal;
+      C_PSA001@5025858 : TextConst 'DEU=Sie haben unter UmstÑnden eine Dimension geÑndert. Mîchten Sie die Zeilen aktualisieren?;ENU=You may have changed a dimension. Do you want to update the lines?';
+      C_PSA002@5025859 : TextConst 'DEU=ZDE-Karte fÅr Ressource %1 und Datum %2 existiert bereits.;ENU=ZDE-Card for Resource %1 and Date %2 already exists.';
+      C_PSA004@5025861 : TextConst 'DEU=Die Bis-Zeit mu· grî·er als die Von-Zeit sein.;ENU=To-Time must be greater than From-Time.';
+      C_PSA005@5025862 : TextConst 'DEU=Die Von-Zeit mu· kleiner als die Bis-Zeit sein.;ENU=From-Time must be smaller than To-Time.';
+      C_PSA006@5025863 : TextConst 'DEU=Die Menge ist nicht vollstÑndig verteilt.;ENU=Qty. is not allocated completely.';
+      C_PSA_WrongJobStatusErr@5025864 : TextConst 'DEU="Das Projekt %1 ist im %2 = %3 und damit nicht mehr bebuchbar.";ENU="Job %1 is in %2 = %3 and no more postable."';
+      C_PSA008@5025865 : TextConst 'DEU=Wenn Sie einen Abwesenheitscode eintragen, mÅssen alle vorhanden ZDE-Zeilen fÅr %1 am %2 gelîscht werden.;ENU=If you enter an absence code, you have to delete all ZDE-Lines for %1 on %2 .';
+      C_PSA009@5025866 : TextConst 'DEU=Sie kînnen einen %1 nicht umbenennen.;ENU=Rename of a  %1 is not possible.';
+      Pointer@5025881 : Boolean;
+      C_PSA010@5025867 : TextConst 'DEU=Sie kînnen die Uhrzeiten nicht Ñndern wenn eine Abwesenheit eingetragen ist.;ENU=You cannot change the times, if you have entered an absence reason code.';
+      C_PSA011@5025868 : TextConst 'DEU=Die Von-Zeit mu· grî·er als die Bis-Zeit sein.;ENU=From-Time has to be greater than To-Time.';
+      C_PSA012@5025869 : TextConst 'DEU=Die Bis-Zeit mu· kleiner als die Von-Zeit sein.;ENU=To-Time has to be smaller than From-Time.';
+      HasGotJobSetup@5025850 : Boolean;
+      C_PSA014@5025852 : TextConst 'DEU=Zeilen %1 und %2 Åberlappen sich zeitlich. Das ist nicht zulÑssig.;ENU=Lines %1 and %2  are overlapping. This is not allowed.';
+      C_PSA015@5025853 : TextConst 'DEU=Keine zu verbuchende Zeit in der ZDE-Karte vorhanden. Grund ist meist das Fehlen der Start und/oder Endzeit im ZDE-Kopf.;ENU=No time to post in ZDE-Card available. A missing start and/or ending time in the ZDE-Card Header is mostly the cause.';
+      C_PSA016@5025854 : TextConst 'DEU=Menge darf nicht null sein (Zeile %1 %2 %3).;ENU=Quantity must not be 0 (Line %1 %2 %3).';
+      C_PSA017@5025855 : TextConst 'DEU=Keine Zeilen vorhanden.;ENU=No lines available.';
+      C_PSA018@5025879 : TextConst 'DEU=ZDE-Karte ist bereits freigegeben.;ENU=ZDE_Card is already released.';
+      C_PSA_BreakGreaterQtyErr@5025856 : TextConst 'DEU=Pausenzeit darf nicht grî·er als Gesamtzeit sein.;ENU=Break time must not be more than the complete time.';
+
+    PROCEDURE Post@5025862();
+    VAR
+      ZDECardPostLoc@5025850 : Codeunit 5026223;
+    BEGIN
+      // START PSA030.stw
+      ZDECardPostLoc.RUN(Rec);
+      // STOP PSA020.stw
+    END;
+
+    PROCEDURE PostBatch@5025865();
+    VAR
+      ZDEHeaderLoc@5025851 : Record 5026244;
+      ZDEPostingBatchLoc@5025850 : Report 5026246;
+    BEGIN
+      // START PSA030.stw
+      ZDEHeaderLoc.SETRANGE("No.","No.");
+      ZDEPostingBatchLoc.SETTABLEVIEW(ZDEHeaderLoc);
+      ZDEPostingBatchLoc.RUN;
+      // STOP PSA030.stw
+    END;
+
+    PROCEDURE Release@5025863();
+    BEGIN
+      // START PSA030.stw
+      IF Status = Status::released THEN BEGIN
+        MESSAGE(C_PSA018);
+      END ELSE BEGIN
+        // START PSA038.stw
+        // With Publisher OnBeforeRelease,OnAfterRelease!
+        CODEUNIT.RUN(CODEUNIT::"Release ZDE Card",Rec);
+        // VALIDATE(Status,Status::released);
+        // MODIFY(FALSE);
+        // STOP PSA038.stw
+      END;
+      // STOP PSA030.stw
+    END;
+
+    PROCEDURE ReleaseBatch@5025851();
+    VAR
+      ZDEHeaderLoc@5025850 : Record 5026244;
+    BEGIN
+      // START PSA033.stw
+      ZDEHeaderLoc.RESET;
+      ZDEHeaderLoc.SETRANGE("No.","No.");
+      REPORT.RUNMODAL(REPORT::"Release ZDE-Cards",TRUE,FALSE,ZDEHeaderLoc);
+      // STOP PSA033.stw
+    END;
+
+    PROCEDURE ReOpen@5025864();
+    BEGIN
+      // START PSA030.stw
+      VALIDATE(Status,Status::open);
+      MODIFY(FALSE);
+      // STOP PSA030.stw
+    END;
+
+    PROCEDURE SetCardFilter@5025866();
+    BEGIN
+      // START PSA037.stw
+      // Call In OnOpenTrigger of ZDE-Pages
+      FILTERGROUP(2);
+      SETFILTER("No.",PSATimeMgt.GetResAdmFilter(TRUE));
+      FILTERGROUP(0);
+      // STOP PSA037.stw
+    END;
+
+    LOCAL PROCEDURE CreateAbsenceLines@5025852();
+    VAR
+      Line@5025850 : Record 5026243;
+    BEGIN
+      Line.INIT;
+      Line."ZDE No." := "No.";
+      Line.Date := Date;
+      Line."Line No." := 10000;
+      Line.Quantity := Quantity;
+      Line.VALIDATE("Shortcut Dimension 1 Code","Shortcut Dimension 1 Code");
+      Line.VALIDATE("Shortcut Dimension 2 Code","Shortcut Dimension 2 Code");
+      Line.VALIDATE("Reason Absence Code","Reason Absence Code");
+      Line.INSERT(TRUE); //For Dimensions
+    END;
+
+    LOCAL PROCEDURE ActualAbsenceLine@5025854();
+    VAR
+      Line@5025850 : Record 5026243;
+    BEGIN
+      Line.RESET;
+      Line.SETRANGE("ZDE No.","No.");
+      Line.SETRANGE(Date,Date);
+      IF Line.FINDFIRST THEN BEGIN
+        Line.Quantity := Quantity;
+        Line."Start Time" := "From Time";
+        Line."End Time" := "To Time";
+        Line."Break Time" := "Break Time";
+        Line."Break Minutes" := "Break Time" * 60;
+        Line.MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalculateTimeQty@5025855();
+    BEGIN
+      TimeQty := ("To Time"-"From Time") / 3600000;
+
+      IF TimeQty < 0 THEN
+        TimeQty := 24 + TimeQty;
+      //start psa034.mr
+      IF "Break Time" >= TimeQty THEN BEGIN
+        ERROR(C_PSA_BreakGreaterQtyErr);
+      END;
+      //stop psa034.mr
+      TimeQty := TimeQty - "Break Time";
+
+      Quantity := ROUND(TimeQty,0.01);
+    END;
+
+    LOCAL PROCEDURE TestLines@5025856();
+    VAR
+      ZDELineLoc@5025851 : Record 5026243;
+      CheckZDELineLoc@5025850 : Record 5026243;
+    BEGIN
+      // START PSA040.stw
+      ZDELineLoc.RESET;
+      ZDELineLoc.SETRANGE("ZDE No.","No.");
+      ZDELineLoc.SETRANGE(Date,Date);
+      IF NOT ZDELineLoc.FINDSET THEN BEGIN
+        ERROR(C_PSA017);
+      END;
+
+      REPEAT
+        // START KVS001.stw
+        // IF ZDELineLoc.Quantity = 0 THEN
+        //  ERROR(C_PSA016,ZDELineLoc."Job No.",ZDELineLoc."Work Package Code",ZDELineLoc.Description);
+        // STOP KVS001.stw
+
+        //start psa26.mr
+        IF ZDELineLoc."Reason Absence Code" = '' THEN BEGIN
+          ZDELineLoc.TESTFIELD("Job No.");
+          Job.GET(ZDELineLoc."Job No.");
+          Job.TestBlockedTimes;
+          IF Job."Posting Level for Time Posting" > 0 THEN
+            ZDELineLoc.TESTFIELD("Work Package Code");
+        END;
+
+        IF ZDELineLoc."Job No." = '' THEN
+          ZDELineLoc.TESTFIELD("Reason Absence Code");
+
+        //stop psa26.mr
+
+        // Check, if Lines are Overlapping. Not Allowed in TV
+        // START PSA029.stw
+        IF IsTVTimeNecessary THEN BEGIN
+        // STOP PSA029.stw
+          IF ZDELineLoc."Job No." <> '' THEN BEGIN
+            ZDELineLoc.TESTFIELD("Start Time");
+            ZDELineLoc.TESTFIELD("End Time");
+            ZDELineLoc.TESTFIELD(Quantity);
+          END;
+          CheckZDELineLoc.RESET;
+          CheckZDELineLoc.SETRANGE("ZDE No.",ZDELineLoc."ZDE No.");
+          CheckZDELineLoc.SETRANGE(Date,ZDELineLoc.Date);
+          CheckZDELineLoc.SETFILTER("Line No.",'>%1',ZDELineLoc."Line No.");
+          IF CheckZDELineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+            REPEAT
+              IF CheckZDELineLoc."Start Time" <> 0T THEN BEGIN
+                IF (CheckZDELineLoc."Start Time" >= ZDELineLoc."Start Time") AND
+                    (CheckZDELineLoc."Start Time" < ZDELineLoc."End Time")
+                THEN BEGIN
+                  ERROR(C_PSA014,CheckZDELineLoc."Line No.",ZDELineLoc."Line No.");
+                END;
+              END;
+              IF CheckZDELineLoc."End Time" <> 0T THEN BEGIN
+                IF (CheckZDELineLoc."End Time" <= ZDELineLoc."End Time") AND
+                    (CheckZDELineLoc."End Time" > ZDELineLoc."Start Time")
+                THEN BEGIN
+                  ERROR(C_PSA014,CheckZDELineLoc."Line No.",ZDELineLoc."Line No.");
+                END;
+              END;
+              IF (CheckZDELineLoc."End Time" <> 0T) AND
+                  (CheckZDELineLoc."Start Time" <> 0T)
+              THEN BEGIN
+                IF (CheckZDELineLoc."End Time" > ZDELineLoc."End Time") AND
+                    (CheckZDELineLoc."Start Time" < ZDELineLoc."Start Time")
+                THEN BEGIN
+                  ERROR(C_PSA014,CheckZDELineLoc."Line No.",ZDELineLoc."Line No.");
+                END;
+              END;
+            UNTIL CheckZDELineLoc.NEXT = 0;
+          END;
+        END;
+
+        IF ZDELineLoc."Job No." <> '' THEN BEGIN
+          PSATimeMgt.TestJobTeamFilter("Res.-No.",ZDELineLoc."Job No.");
+          PSATimeMgt.TestJobPostingLevelZDELine(ZDELineLoc);
+        END;
+      UNTIL ZDELineLoc.NEXT = 0;
+      // STOP PSA040.stw
+    END;
+
+    LOCAL PROCEDURE CreateDim@5025857(Type1@5025850 : Integer;No1@5025851 : Code[20];Type2@5025852 : Integer;No2@5025853 : Code[20]);
+    VAR
+      SourceCodeSetup@5025854 : Record 242;
+      TableID@5025855 : ARRAY [10] OF Integer;
+      No@5025856 : ARRAY [10] OF Code[20];
+      OldDimSetIDLoc@5025857 : Integer;
+    BEGIN
+      SourceCodeSetup.GET;
+      TableID[1] := Type1;
+      No[1] := No1;
+      TableID[2] := Type2;
+      No[2] := No2;
+      // START PSA042.stw
+      OnAfterCreateDimTableIDs(Rec,CurrFieldNo,TableID,No);
+      // STOP PSA042.stw
+      "Shortcut Dimension 1 Code" := '';
+      "Shortcut Dimension 2 Code" := '';
+      OldDimSetIDLoc := "Dimension Set ID";
+      "Dimension Set ID" :=
+        DimMgt.GetDefaultDimID(TableID,No,SourceCodeSetup.Sales,"Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,0);
+
+      IF (OldDimSetIDLoc <> "Dimension Set ID") AND
+         ZDELinesExist
+      THEN BEGIN
+        MODIFY(FALSE);
+        UpdateAllLineDim("Dimension Set ID",OldDimSetIDLoc);
+      END;
+
+      // START PSA042.stw
+      OnAfterCreatedDimensionSet(Rec,CurrFieldNo);
+      // STOP PSA042.stw
+    END;
+
+    LOCAL PROCEDURE ValidateShortcutDimCode@5025858(FieldNumberPar@5025850 : Integer;VAR ShortcutDimCodeVar@5025851 : Code[20]);
+    VAR
+      OldDimSetIDLoc@5025852 : Integer;
+    BEGIN
+      OldDimSetIDLoc := "Dimension Set ID";
+      DimMgt.ValidateShortcutDimValues(FieldNumberPar,ShortcutDimCodeVar,"Dimension Set ID");
+      IF ("No." <> '') AND
+         (Date <> 0D)
+      THEN BEGIN
+        MODIFY(FALSE);
+      END;
+
+      IF OldDimSetIDLoc <> "Dimension Set ID" THEN BEGIN
+        MODIFY(FALSE);
+        IF ZDELinesExist THEN BEGIN
+          UpdateAllLineDim("Dimension Set ID",OldDimSetIDLoc);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetJobSetup@5025850();
+    BEGIN
+      IF HasGotJobSetup THEN BEGIN
+        EXIT;
+      END;
+
+      JobSetup.GET;
+      HasGotJobSetup := TRUE;
+    END;
+
+    PROCEDURE ShowDimensions@5025859();
+    VAR
+      OldDimSetIDLoc@5025850 : Integer;
+    BEGIN
+      OldDimSetIDLoc := "Dimension Set ID";
+      "Dimension Set ID" :=
+        DimMgt.EditDimensionSet2(
+          "Dimension Set ID",STRSUBSTNO('%1 %2 %3',TABLECAPTION,"No.",Date),
+          "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+      IF OldDimSetIDLoc <> "Dimension Set ID" THEN BEGIN
+        TESTFIELD(Status,Status::open);
+        MODIFY(FALSE);
+        IF ZDELinesExist THEN BEGIN
+          UpdateAllLineDim("Dimension Set ID",OldDimSetIDLoc);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ZDELinesExist@5025860() : Boolean;
+    VAR
+      ZDELineLoc@5025850 : Record 5026243;
+    BEGIN
+      // Local
+      ZDELineLoc.RESET;
+      ZDELineLoc.SETRANGE("ZDE No.","No.");
+      ZDELineLoc.SETRANGE(Date,Date);
+      EXIT(ZDELineLoc.FINDFIRST);
+    END;
+
+    LOCAL PROCEDURE UpdateAllLineDim@5025861(NewParentDimSetIDPar@5025850 : Integer;OldParentDimSetIDPar@5025851 : Integer);
+    VAR
+      ZDELineLoc@5025852 : Record 5026243;
+      NewDimSetIDLoc@5025853 : Integer;
+    BEGIN
+      // Update all lines with changed dimensions.
+      // local Funtion
+      IF NewParentDimSetIDPar = OldParentDimSetIDPar THEN BEGIN
+        EXIT;
+      END;
+
+      IF NOT CONFIRM(C_PSA001) THEN BEGIN
+        EXIT;
+      END;
+
+      ZDELineLoc.RESET;
+      ZDELineLoc.SETRANGE("ZDE No.","No.");
+      ZDELineLoc.SETRANGE(Date,Date);
+      ZDELineLoc.LOCKTABLE;
+      IF NOT ZDELineLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+        EXIT;
+      END;
+
+      REPEAT
+        NewDimSetIDLoc := DimMgt.GetDeltaDimSetID(ZDELineLoc."Dimension Set ID",NewParentDimSetIDPar,OldParentDimSetIDPar);
+        IF ZDELineLoc."Dimension Set ID" <> NewDimSetIDLoc THEN BEGIN
+          ZDELineLoc."Dimension Set ID" := NewDimSetIDLoc;
+          DimMgt.UpdateGlobalDimFromDimSetID(
+            ZDELineLoc."Dimension Set ID",ZDELineLoc."Shortcut Dimension 1 Code",ZDELineLoc."Shortcut Dimension 2 Code");
+          ZDELineLoc.MODIFY(FALSE);
+        END;
+      UNTIL ZDELineLoc.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE UpdateEmployeeNo@5025867();
+    VAR
+      EmployeeLoc@5025850 : Record 5200;
+    BEGIN
+      // START PSA030.stw
+      "Employee No." := '';
+      EmployeeLoc.RESET;
+      EmployeeLoc.SETCURRENTKEY("Resource No.");
+      EmployeeLoc.SETRANGE("Resource No.","No.");
+      IF EmployeeLoc.FINDFIRST THEN BEGIN
+        "Employee No." := EmployeeLoc."No.";
+      END;
+      // STOP PSA030.stw
+    END;
+
+    LOCAL PROCEDURE IsTVTimeNecessary@5025853() : Boolean;
+    BEGIN
+      // START PSA065.stw
+      GetJobSetup;
+      IF "Res.-No." <> '' THEN BEGIN
+        Res.GET("Res.-No.");
+      END ELSE BEGIN
+        CLEAR(Res);
+      END;
+      EXIT(
+        (Res.Type = Res.Type::Person) AND
+        (JobSetup."TempVision Integration" = JobSetup."TempVision Integration"::"Start to End Time"));
+      // STOP PSA065.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreateDimTableIDs@5025880(VAR ZDEHeaderVar@1000 : Record 5026244;FieldNoPar@1001 : Integer;VAR TableIDVar@1003 : ARRAY [10] OF Integer;VAR NoVar@1002 : ARRAY [10] OF Code[20]);
+    BEGIN
+      // PSA042.stw: New Event
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCreatedDimensionSet@5025879(VAR ZDEHeaderVar@5025850 : Record 5026244;CurrfieldNoPar@5025851 : Integer);
+    BEGIN
+      // PSA042.stw: New Event
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      DM   David Maravic (Ever Near)
+      gh
+      mr   Michael Romano
+      rd
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2002-08-21  mr                created
+      01  2003-08-12  gh                Field "Description": German Caption modified
+      02  2005-08-10  mr                ChangeStatus:
+                                        - test only if Status=released
+                                        - Test BreakTime
+                                        ActualLines: BreakTime in Minutes
+      03  2005-08-18  mr                Avoid creating of Dimensions if ZDE-Header is not inserted.
+      04  2006-05-15  mr                Enlarge Res.-No. to 20
+      05  2006-06-07  mr   1025         WEBZDE new fields
+                                        - 250 Creation Date
+                                        - 251 Creation UserID
+                                        - 252 Last UserID Modified
+                                        - 253 Last Date Modified
+                                        New field Employees."Default Break Time"
+      06  2006-07-10  mr   1039         field Type deleted
+      07  2006-07-11  mr   1041         Changing Setup Parameter from EmployeeSetup into WTTSetup
+                                        New Fields "External Resource", "WEB"
+                                        New Function PostJobTimeJnl.TestJobTimeRestriction
+      08  2006-07-26  mr                BugFix: Test for Other Resources in UserSetup changed
+      09  2007-01-02  mr                BugFix: TabRelation in No. changed Resource WHERE (Type=FILTER(<>Machine))
+      10  2007-10-19  mr                BugFix: MinValue = 0 in BreakTime Fields
+      11  2007-10-19  mr                Field "Source Code" deactivated
+      12  2008-01-15  mr   3076         Test on JobTeam
+      13  2008-03-19  mr   3107         Absence by Resource Capacity
+      14  2008-03-25  mr   3109         Field renumbering
+      15  2008-10-07  rd 3144       removed unused variables.
+      16  2008-10-15  rd 3144       Notblank property set to Yes for Primary key fields
+      17  2009-04-22  stw  3185         TVIntegration: Check Overlapping ZDE Lines
+      18  2011-06-30  mr                Test on ZDE-Lines enlarged
+                                         Error Messages changed from Employee to Resource
+      19  2011-08-16  mr   3373         isempty test on deleted
+      20  2011-10-28  mr   3352         Test on JobToDoProgress if PSPLine."Time Posting w. Progress" is set
+      21  2012-02-13  stw  10           Testing on Qty with Flexibility of 0.04
+      22  2012-03-15  mr   28           Test Job Time-Blocking
+      23  2012-03-16  mr                ErrorMessage PSA023 corrected
+      24  2012-07-10  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet
+      25  2012-10-30  mr                No more default Break-Time from WTT-Setup
+      26  2014-02-25  mr   86           Test ZDELine in every case by Status=released
+                                        Absence Registration even for Non-Employees
+      27  2014-02-27  stw  397          Delete Job To-Do No.
+      28  2014-06-10  stw  469          Central JobTimeMgt.
+      029 2015-03-03  stw  685          Extended TV Integration
+      030 2015-07-13  stw  QA           IDs Corrected (PSA Range), deleted Unused Variables
+      031 2015-10-21  dde  906          use Table "Work-Hour Template" instead of "PSA Work-Hour Template" (old Table5026276; new Table5954)
+      032 2015-11-13  stw  879          Combined ZDE Card-Page (New Field 260)
+      033 2015-11-17  stw  QA           New Function ReleaseBatch
+      034 2016-05-12  mr   1189         BreakTime  must not be greater then complete time
+      035 2016-05-18  mr   1209         Use "PSA Work-Hour Template" instead of "Work-Hour Template"
+      036 2017-09-06  dm   1694         OMA Tool suggestions applied
+      037 2017-09-19  stw  1688         Allow Time Entries for assigned Ressource
+      038 2017-10-02  stw  1717         Use Release CU  (for Events)
+      039 2017-10-17  stw  QA           OnValidate Of DimensionSetID
+      040 2018-04-05  stw  QA           Prevent "Dirty" Reads
+      041 2018-04-20  stw  2016         Change TExt Constant (Clear Space on End)
+      042 2018-09-25  stw  2079         New Publishers in CreateDim
+      043 2019-06-14  dm   2238         Increased field length for fields:
+                                        - Description: Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-10-26  stw     1593         Fixes for BC14 (UserID Length)
+                              153          Extend Status with Lost
+                              195          New Field 90000 "Job No. Filter" Code20
+                              1389         Allow 0-Lines
+      002 2023-07-13  kwe     HOER46-87    Changed property of following fields "From Time"(150),
+                                           "To Time"(151),"Break Time"(152) from Editable yes => no
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,36 @@
+OBJECT Codeunit 50066 Ext. Calculate Prod. Order
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,99000773,OnTransferBOMProcessItemOnBeforeGetPlanningParameters)]
+    LOCAL PROCEDURE ValidateWeightOnTransferBOMProcessItemOnBeforeGetPlanningParameters@50001(VAR ProdOrderComponent@50000 : Record 5407;ProductionBOMLine@50001 : Record 99000772);
+    BEGIN
+      ProdOrderComponent.VALIDATE(Weight,ProductionBOMLine."Net Weight");
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS090  2020-06-16  DAKO    KVS1218      Validate Net Weight
+    }
+    END.
+  }
+}
+

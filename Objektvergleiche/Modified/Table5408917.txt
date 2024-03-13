@@ -1,0 +1,65 @@
+OBJECT Table 5408917 Archive History
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.07.17;
+    Time=12:00:00;
+    Version List=ECM2.1.00;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 10  ;   ;Table ID            ;Integer       ;CaptionML=[DEU=Tabellen ID;
+                                                              ENU=Table ID] }
+    { 20  ;   ;Record Position     ;Text250       ;CaptionML=[DEU=Datensatzposition;
+                                                              ENU=Record Position] }
+    { 30  ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Lineno.] }
+    { 40  ;   ;UID                 ;Text250       ;CaptionML=[DEU=UID;
+                                                              ENU=UID] }
+    { 50  ;   ;Batch Code          ;Code10        ;CaptionML=[DEU=Stapelcode;
+                                                              ENU=Batch Code] }
+    { 60  ;   ;Archiving Date      ;Date          ;CaptionML=[DEU=Archivierungsdatum;
+                                                              ENU=Archive Date] }
+    { 70  ;   ;Archiving Time      ;Time          ;CaptionML=[DEU=Archivierungszeit;
+                                                              ENU=Archive Time] }
+    { 80  ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Index,Bericht,Scan,Datei,Bilddatei,Korbdokument,Dokument drucken,speichere eingehende,ErgÑnze eingehende,Dokument anzeigen,Dokument editieren,Eingangsbelege;
+                                                                    ENU=Index,Report,Scan,File,Image,Tray,Print Document,Store Incoming,Update Incoming,Show Document,Edit Document,Incoming Documents];
+                                                   OptionString=Index,Report,Scan,File,Image,Tray,Print Document,Store Incoming,Update Incoming,Show Document,Edit Document,Incoming Documents }
+    { 90  ;   ;User ID             ;Code50        ;CaptionML=[DEU=Bneutzerkennung;
+                                                              ENU=User ID] }
+    { 100 ;   ;Success             ;Boolean       ;CaptionML=[DEU=Erfolg;
+                                                              ENU=Success] }
+    { 110 ;   ;Deleted             ;Boolean       ;CaptionML=[DEU=Gelîscht;
+                                                              ENU=Deleted] }
+    { 120 ;   ;CSF                 ;Boolean       ;CaptionML=[DEU=CSF;
+                                                              ENU=CSF] }
+    { 130 ;   ;Checksum            ;Integer       ;CaptionML=[DEU=PrÅfsumme;
+                                                              ENU=Checksum] }
+    { 140 ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 150 ;   ;Hash                ;Text50        ;CaptionML=[DEU=Hash;
+                                                              ENU=Hash] }
+    { 160 ;   ;Fieldmapping No.    ;Integer       ;CaptionML=[DEU=Fieldmapping Nr.;
+                                                              ENU=Fieldmapping No.] }
+    { 170 ;   ;Job Entry No.       ;Integer       ;TableRelation="Archiving Job"."Entry No." }
+  }
+  KEYS
+  {
+    {    ;Table ID,Record Position,Entry No.      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

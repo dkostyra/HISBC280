@@ -1,0 +1,934 @@
+OBJECT Page 5056380 Presence Time List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.10.21;
+    Time=14:17:32;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Anwesenheit-öbersicht;
+               ENU=Presence Times List];
+    ApplicationArea=#All;
+    SourceTable=Table5056327;
+    DataCaptionExpr='';
+    PageType=ListPlus;
+    UsageCategory=ReportsAndAnalysis;
+    SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetup.GET('1');
+                 GdDate := TODAY;
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLine.RESET;
+                   GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                   IF GrUserLine.FIND('-') THEN BEGIN
+                     GbPreTableAccessAll := GrUserLine."Pre-Board Access all Empl.";
+                   END;
+                 END;
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1113500004;  ;ActionContainer;
+                      Name=<Action1900000001>;
+                      CaptionML=DEU=<Action1900000001>;
+                      ActionContainerType=ActionItems }
+      { 1113500003;1 ;ActionGroup;
+                      Name=<Action1113500002>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1113500001;2 ;Action    ;
+                      Name=<Action125>;
+                      CaptionML=[DEU=Vorheriges Datum;
+                                 ENU=Previous Date];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=PreviousSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GdDate := GdDate - 1;
+                                 VarRecCreate;
+                               END;
+                                }
+      { 1113500002;2 ;Action    ;
+                      Name=<Action124>;
+                      CaptionML=[DEU=NÑchstes Datum;
+                                 ENU=Next Date];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GdDate := GdDate + 1;
+                                 VarRecCreate;
+                               END;
+                                }
+      { 1113500006;2 ;Action    ;
+                      Name=<Action33>;
+                      CaptionML=[DEU=Terminalbuchungen;
+                                 ENU=Terminal Clockings];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      Image=Bins;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF GbEmplInfo THEN BEGIN
+                                   ERROR(TgError001);
+                                 END;
+                                 IF CONFIRM(TgText002,FALSE) THEN BEGIN
+                                   GuTermServices.CallRun;
+                                   MESSAGE(TgText003);
+                                 END;
+                               END;
+                                }
+      { 1113500000;2 ;Action    ;
+                      Name=<Action23>;
+                      CaptionML=[DEU=B&erechnen;
+                                 ENU=Calculate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 VarRecCreate;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000003;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 15  ;2   ;Field     ;
+                CaptionML=[DEU=Datum;
+                           ENU=Date];
+                ApplicationArea=#All;
+                SourceExpr=GdDate;
+                ImplicitType=Date }
+
+    { 70  ;2   ;Field     ;
+                CaptionML=[DEU=Auswahl Anzeige;
+                           ENU=Display Selection];
+                OptionCaptionML=[DEU=Alle Mitarbeiter,Alle Anwesenden,Alle Anwesenden zzgl. Nicht erschienen,Alle Fehlenden,Fehlend mit Fehlgrund zzgl. Nicht erschienen,Fehlend mit Fehlgrund,Zu spÑt gekommen,Nicht erschienen,In Pause,Auf Dienstgang;
+                                 ENU=All Employees,All Attendees,All Attendees plus Not present,All Absentees,Absentees with cause of absence plus Not present,Absentees with cause of absence,Being late,Not present,In break,On errand];
+                ApplicationArea=#All;
+                SourceExpr=GoSelectOutput;
+                ImplicitType=Option }
+
+    { 53  ;2   ;Field     ;
+                CaptionML=[DEU=Sortiert nach Pers-Nr.;
+                           ENU=Sorting Empl-No.];
+                ApplicationArea=#All;
+                SourceExpr=GbSortEmpl;
+                ImplicitType=Boolean }
+
+    { 73  ;2   ;Field     ;
+                CaptionML=[DEU=Tagesobjektfilter;
+                           ENU=Day Object Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterDayObj;
+                TableRelation="Day Object/T".No.;
+                ImplicitType=Text30 }
+
+    { 1000000000;2;Field  ;
+                Name=<GiEmplTotal>;
+                CaptionML=[DEU=Personal Gesamt;
+                           ENU=Employee Total];
+                ApplicationArea=#All;
+                SourceExpr=GiEmplTotal;
+                Editable=false;
+                ImplicitType=Integer }
+
+    { 1000000001;2;Field  ;
+                Name=<GiEmplPresent>;
+                CaptionML=[DEU=Personal Anwesend;
+                           ENU=Employee Present];
+                ApplicationArea=#All;
+                SourceExpr=GiEmplPresent;
+                Editable=false;
+                ImplicitType=Integer }
+
+    { 2   ;1   ;Group     ;
+                Name=TableVarSatz;
+                Enabled=FALSE;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Pers-Nr.;
+                           ENU=Employee No.];
+                ApplicationArea=#All;
+                SourceExpr="Code 2";
+                ImplicitType=Code20 }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ApplicationArea=#All;
+                SourceExpr="Longtext 1";
+                ImplicitType=Text80 }
+
+    { 23  ;2   ;Field     ;
+                CaptionML=[DEU=->;
+                           ENU=->];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 4";
+                ImplicitType=Boolean }
+
+    { 21  ;2   ;Field     ;
+                CaptionML=[DEU=K.Vortag;
+                           ENU=C. Day Before];
+                ApplicationArea=#All;
+                SourceExpr="Clocking 5";
+                ImplicitType=Time }
+
+    { 19  ;2   ;Field     ;
+                CaptionML=[DEU=G.Vortag;
+                           ENU=G.Day Before];
+                ApplicationArea=#All;
+                SourceExpr="Clocking 6";
+                ImplicitType=Time }
+
+    { 9   ;2   ;Field     ;
+                CaptionML=[DEU=Kommen;
+                           ENU=Coming];
+                ApplicationArea=#All;
+                SourceExpr="Clocking 1";
+                ImplicitType=Time }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Gehen;
+                           ENU=Leaving];
+                ApplicationArea=#All;
+                SourceExpr="Clocking 2";
+                ImplicitType=Time }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Dienstgang;
+                           ENU=Errand];
+                ApplicationArea=#All;
+                SourceExpr="Clocking 3";
+                ImplicitType=Time }
+
+    { 67  ;2   ;Field     ;
+                CaptionML=[DEU=in Pause;
+                           ENU=in Break];
+                ApplicationArea=#All;
+                SourceExpr="Clocking 4";
+                ImplicitType=Time }
+
+    { 48  ;2   ;Field     ;
+                CaptionML=[DEU=Fehlgrund;
+                           ENU=Ca.of Abs.];
+                ApplicationArea=#All;
+                SourceExpr="Shorttext 1";
+                ImplicitType=Text30 }
+
+    { 57  ;2   ;Field     ;
+                CaptionML=[DEU=Vormittags;
+                           ENU=a.m.];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 2";
+                ImplicitType=Boolean }
+
+    { 59  ;2   ;Field     ;
+                CaptionML=[DEU=Nachmittags;
+                           ENU=p.m.];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 3";
+                ImplicitType=Boolean }
+
+    { 61  ;2   ;Field     ;
+                CaptionML=[DEU=bis Datum;
+                           ENU=To Date];
+                ApplicationArea=#All;
+                SourceExpr="Date 1";
+                ImplicitType=Date }
+
+    { 1113500015;2;Field  ;
+                CaptionML=[DEU=Sollzeit;
+                           ENU=Target Time];
+                ApplicationArea=#All;
+                SourceExpr="Shorttext 2";
+                ImplicitType=Text30 }
+
+    { 50  ;2   ;Field     ;
+                Name=KostBuchung;
+                CaptionML=[DEU=Kost-Buchung;
+                           ENU=Department Clocking Original];
+                ApplicationArea=#All;
+                SourceExpr="Clocking 7";
+                ImplicitType=Time }
+
+    { 44  ;2   ;Field     ;
+                Name=KostEingabe;
+                CaptionML=[DEU=Kostenstelle;
+                           ENU=Department];
+                ApplicationArea=#All;
+                SourceExpr="Code 3";
+                ImplicitType=Code50 }
+
+    { 34  ;2   ;Field     ;
+                Name=AuftragBuchung;
+                CaptionML=[DEU=Auft-Buchung;
+                           ENU=Order Clocking];
+                ApplicationArea=#All;
+                SourceExpr="Clocking 8";
+                ImplicitType=Time }
+
+    { 40  ;2   ;Field     ;
+                Name=AuftragEingabe;
+                CaptionML=[DEU=Auftrag;
+                           ENU=Order];
+                ApplicationArea=#All;
+                SourceExpr="Code 4";
+                ImplicitType=Code20 }
+
+    { 42  ;2   ;Field     ;
+                Name=ArbeitsgangEingabe;
+                CaptionML=[DEU=Arbeitsgang;
+                           ENU=Task];
+                ApplicationArea=#All;
+                SourceExpr="Code 5";
+                ImplicitType=Code20 }
+
+    { 46  ;2   ;Field     ;
+                CaptionML=[DEU=Boolean 1;
+                           ENU=Boolean 1];
+                ApplicationArea=#All;
+                SourceExpr="Boolean 1";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 1900000002;1;Group  ;
+                CaptionML=[DEU=Filter;
+                           ENU=Filter] }
+
+    { 66  ;2   ;Field     ;
+                Name=GtFilterEmployee;
+                CaptionML=[DEU=Personalfilter;
+                           ENU=Employee Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterEmployee;
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 GtFilterEmployee := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               IF LcEmplNo <> '' THEN BEGIN
+                                 GtFilterEmployee := LcEmplNo;
+                               END;
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Text30 }
+
+    { 1113500014;2;Field  ;
+                Name=GtFilterDepartment;
+                CaptionML=[DEU=Kostenstellenfilter;
+                           ENU=Department Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterDepartment;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                ImplicitType=Code30 }
+
+    { 1113500013;2;Field  ;
+                Name=GtFilterDivision;
+                CaptionML=[DEU=Abteilungsfilter;
+                           ENU=Division Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterDivision;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Division));
+                ImplicitType=Text30 }
+
+    { 1113500012;2;Field  ;
+                Name=GtFilterActivity;
+                CaptionML=[DEU=TÑtigkeitsfilter;
+                           ENU=Activity Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterActivity;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Activity));
+                ImplicitType=Text30 }
+
+    { 1113500011;2;Field  ;
+                Name=GtFilterComp;
+                CaptionML=[DEU=Firmenfilter;
+                           ENU=Company Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterComp;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Company));
+                ImplicitType=Text30 }
+
+    { 1113500010;2;Field  ;
+                Name=GtFilterPayGroup;
+                CaptionML=[DEU=Abrechnungskreisfilter;
+                           ENU=Pay Group Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterPayGroup;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Pay Group));
+                ImplicitType=Text30 }
+
+    { 1113500009;2;Field  ;
+                Name=GtFilterGroup1;
+                CaptionML=[DEU=Gruppe 1 Filter;
+                           ENU=Group 1 Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterGroup1;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 1));
+                ImplicitType=Text30 }
+
+    { 1113500008;2;Field  ;
+                Name=GtFilterGroup2;
+                CaptionML=[DEU=Gruppe 2 Filter;
+                           ENU=Group 2 Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterGroup2;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 2));
+                ImplicitType=Text30 }
+
+    { 1113500007;2;Field  ;
+                Name=GtFilterGroup3;
+                CaptionML=[DEU=Gruppe 3 Filter;
+                           ENU=Group 3 Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterGroup3;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 3));
+                ImplicitType=Text30 }
+
+    { 1113500005;2;Field  ;
+                Name=GtFilterTimeObj;
+                CaptionML=[DEU=Zeitobjektfilter;
+                           ENU=Time Object Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterTimeObj;
+                TableRelation="Time Object/T".No.;
+                ImplicitType=Text30 }
+
+  }
+  CODE
+  {
+    VAR
+      GfEmployeeList1@1113500000 : Page 5056276;
+      GfEmployeeList2@1113500001 : Page 5056291;
+      GuStdServices@1113500002 : Codeunit 5056250;
+      GuTermServices@1113500003 : Codeunit 5056253;
+      GrInteger@1113500004 : Record 2000000026;
+      GrProject@1113500006 : Record 167;
+      GrSetup@1113500007 : Record 5056250;
+      GrUserLine@1113500008 : Record 5056251;
+      GrEmployee@1113500009 : Record 5056260;
+      GrEmployee1@1113500010 : Record 5056260;
+      GvEmployee@1113500011 : TEMPORARY Record 5056260;
+      GrDayObj@1113500012 : Record 5056304;
+      GrTargetObj@1113500013 : Record 5056305;
+      GrTimePlan@1113500014 : Record 5056320;
+      GrATAppl@1113500015 : Record 5056321;
+      GrATAppl1@1113500016 : Record 5056321;
+      GrTimeClock@1113500017 : Record 5056323;
+      GwWindowVarRec@1113500018 : Dialog;
+      GiCurrentSteps@1113500019 : Integer;
+      GbPreTableAccessAll@1113500020 : Boolean;
+      GtFilterDayObj@1113500021 : Text[30];
+      GtFilterEmployee@1113500022 : Text[30];
+      GtFilterDepartment@1113500023 : Code[30];
+      GtFilterDivision@1113500024 : Text[30];
+      GtFilterActivity@1113500025 : Text[30];
+      GtFilterComp@1113500026 : Text[30];
+      GtFilterPayGroup@1113500027 : Text[30];
+      GtFilterGroup1@1113500028 : Text[30];
+      GtFilterGroup2@1113500029 : Text[30];
+      GtFilterGroup3@1113500030 : Text[30];
+      GtFilterTimeObj@1113500031 : Text[30];
+      TgField001@1113500032 : TextConst 'DEU=Personalnummer ##############1#\;ENU=Employee No. ##############1#\';
+      TgField002@1113500033 : TextConst 'DEU=Name           ##############2#\;ENU=Name           ##############2#\';
+      GoPermissionType@1000000003 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000002 : Boolean;
+      GdDate@1113500034 : Date;
+      GoSelectOutput@1113500035 : 'Alle Mitarbeiter,Alle Anwesenden,Alle Anwesenden zzgl. Nicht Erschienen,Alle Fehlenden,Fehlend mit Fehlgrund zzgl. Nicht erschienen,Fehlend mit Fehlgrund,Zu spÑt gekommen,Nicht erschienen,In Pause,Auf Dienstgang';
+      TgText001@1113500036 : TextConst 'DEU=Markierte Namen sind anwesend;ENU=The persons marked are present.';
+      GzClock1@1113500037 : Time;
+      GzClock2@1113500038 : Time;
+      GzClock3@1113500039 : Time;
+      GzClock4@1113500040 : Time;
+      GzClock5@1113500041 : Time;
+      GzClock6@1113500042 : Time;
+      GzClock7@1113500043 : Time;
+      GzClock8@1113500044 : Time;
+      GzCome@1113500045 : Time;
+      GtLongtxt2@1113500046 : Text[50];
+      GtShorttxt1@1113500047 : Text[10];
+      GdDate1@1113500048 : Date;
+      GtTarTime@1113500060 : Text[30];
+      GbErrand@1113500049 : Boolean;
+      GbBreak@1113500050 : Boolean;
+      GiRecCount@1113500051 : Integer;
+      GbEmplInfo@1113500052 : Boolean;
+      TgText002@1113500053 : TextConst 'DEU=Wollen Sie die öbernahme der Terminalbuchungen starten?;ENU=Do you want to start the terminal clocking transfer?';
+      TgText003@1113500054 : TextConst 'DEU=<TerminalÅbernahme> beendet;ENU=<Terminal Transfer> completed';
+      TgError001@1113500055 : TextConst 'DEU=Funktion nicht freigegeben;ENU=Function is blocked';
+      GcDepartment@1113500056 : Code[10];
+      GcOrd@1113500057 : Code[20];
+      GcTask@1113500058 : Code[20];
+      GbSortEmpl@1113500059 : Boolean;
+      TgError999@1000000000 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+      GiEmplTotal@1000000001 : Integer;
+      GiEmplPresent@1000000004 : Integer;
+
+    PROCEDURE Def@2(PbEmplInfo@1113500000 : Boolean);
+    BEGIN
+      GbEmplInfo := PbEmplInfo;
+    END;
+
+    PROCEDURE VarRecCreate@3();
+    VAR
+      LbLoop@1113500000 : Boolean;
+      LbFlag@1113500001 : Boolean;
+      LbInsert@1113500002 : Boolean;
+      LbPresent@1113500003 : Boolean;
+      LbBreak@1140000 : Boolean;
+      LbErrand@1140001 : Boolean;
+      LbAbsCause@1113500004 : Boolean;
+      LbMorning@1113500005 : Boolean;
+      LbAfternoon@1113500006 : Boolean;
+      LbComeTooLate@1113500007 : Boolean;
+      LbNotArrived@1113500008 : Boolean;
+    BEGIN
+      GwWindowVarRec.OPEN(TgField001 + TgField002);
+
+      IF GbEmplInfo THEN BEGIN
+        GrUserLine.RESET;
+        GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+        IF NOT GrUserLine.FIND('-') THEN BEGIN
+          ERROR(TgError001);
+        END;
+      END;
+
+      CLEAR(GiEmplTotal);
+      CLEAR(GiEmplPresent);
+
+      Rec.RESET;
+      IF Rec.FIND('-') THEN BEGIN
+        Rec.DELETEALL;
+      END;
+
+      GiRecCount := 100000;
+      Rec.INIT;
+      Rec."Code 1" := FORMAT(GiRecCount);
+      Rec.INSERT;
+      Rec."Code 2" := 'INFO';
+      Rec."Longtext 1" := TgText001;
+      Rec.MODIFY;
+
+      GrEmployee.RESET;
+      IF GbSortEmpl THEN BEGIN
+        GrEmployee.SETCURRENTKEY(GrEmployee."No.");
+      END ELSE BEGIN
+        GrEmployee.SETCURRENTKEY(GrEmployee.Name);
+      END;
+      IF GtFilterEmployee <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."No.",GtFilterEmployee);
+      IF GtFilterDepartment <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Department No.",GtFilterDepartment);
+      IF GtFilterDivision <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Division No.",GtFilterDivision);
+      IF GtFilterActivity <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Activity No.",GtFilterActivity);
+      IF GtFilterComp <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Company No.",GtFilterComp);
+      IF GtFilterPayGroup <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Pay Group No.",GtFilterPayGroup);
+      IF GtFilterGroup1 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 1",GtFilterGroup1);
+      IF GtFilterGroup2 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 2",GtFilterGroup2);
+      IF GtFilterGroup3 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 3",GtFilterGroup3);
+      IF GtFilterTimeObj <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Time Object No.",GtFilterTimeObj);
+
+      IF GrEmployee.FIND('-') THEN BEGIN
+        REPEAT
+          LbLoop := FALSE;
+          IF GrSetup."GE/Present with TP/Inactive" THEN BEGIN
+            IF NOT GbPreTableAccessAll THEN BEGIN
+              IF (UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE) THEN BEGIN
+                LbLoop := TRUE;
+              END;
+            END;
+            IF (GrEmployee."All Modules Inactive" = TRUE) OR
+               ((GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdDate)) OR
+               ((GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdDate)) THEN BEGIN
+              LbLoop := TRUE;
+            END;
+          END ELSE BEGIN
+            IF NOT GbPreTableAccessAll THEN BEGIN
+              IF (UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE) THEN BEGIN
+                LbLoop := TRUE;
+              END;
+            END;
+            IF (GrEmployee."All Modules Inactive" = TRUE) OR  (GrEmployee."Time Processing Inactive" = TRUE) OR
+               ((GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdDate)) OR
+               ((GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdDate)) THEN BEGIN
+              LbLoop := TRUE;
+            END;
+          END;
+          IF NOT LbLoop THEN BEGIN
+            IF GtFilterDayObj <> '' THEN BEGIN
+              LbLoop := TRUE;
+              GrDayObj.RESET;
+              GrDayObj.SETFILTER(GrDayObj."No.",GtFilterDayObj);
+              IF GrDayObj.FIND('-') THEN BEGIN
+                REPEAT
+                  IF GrTimePlan.GET(GrEmployee."No.",GdDate) THEN BEGIN
+                    IF GrTimePlan."Day Object No. - Processed" <> '' THEN BEGIN
+                      IF GrTimePlan."Day Object No. - Processed" = GrDayObj."No." THEN BEGIN
+                        LbLoop := FALSE;
+                      END;
+                    END ELSE BEGIN
+                      IF GrTimePlan."Day Object No. - Planned" = GrDayObj."No." THEN BEGIN
+                        LbLoop := FALSE;
+                      END;
+                    END;
+                  END;
+                UNTIL GrDayObj.NEXT = 0;
+              END;
+            END;
+          END;
+          IF NOT LbLoop THEN BEGIN
+            GwWindowVarRec.UPDATE(1,GrEmployee."No.");
+            GwWindowVarRec.UPDATE(2,GrEmployee.Name);
+            GzClock1 := 0T;
+            GzClock2 := 0T;
+            GzClock3 := 0T;
+            GzClock4 := 0T;
+            GzClock5 := 0T;
+            GzClock6 := 0T;
+            GzClock7 := 0T;
+            GzClock8 := 0T;
+            GzCome := 0T;
+            GtLongtxt2 := '';
+            GtShorttxt1 := '';
+            GdDate1 := 0D;
+            GbErrand := FALSE;
+            GbBreak := FALSE;
+            GtTarTime := '';
+            GcDepartment := '';
+            GcOrd := '';
+            GcTask := '';
+            LbPresent := FALSE;
+            LbBreak := FALSE;
+            LbErrand := FALSE;
+            LbAbsCause := FALSE;
+            LbMorning := FALSE;
+            LbAfternoon := FALSE;
+            LbComeTooLate := FALSE;
+            LbNotArrived := FALSE;
+            GrTimeClock.RESET;
+            GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+            GrTimeClock.SETRANGE(GrTimeClock."Current Date",GdDate);
+            IF GrTimeClock.FIND('-') THEN BEGIN
+              IF (GrTimeClock."Coming Clocking Original" <> 0T) AND
+                (GrTimeClock."Coming Source" <> GrTimeClock."Coming Source"::"Deleted Clocking") THEN BEGIN
+                GzCome := GuStdServices.TvTimeWoSeconds(GrTimeClock."Coming Clocking Original");
+              END;
+              REPEAT
+                IF (GrTimeClock."Coming Clocking Original" <> 0T) AND
+                   (GrTimeClock."Coming Source" <> GrTimeClock."Coming Source"::"Deleted Clocking") THEN BEGIN
+                  GzClock1 := GrTimeClock."Coming Clocking Original";
+                END;
+                IF (GrTimeClock."Leaving Clocking Original" <> 0T) AND
+                   (GrTimeClock."Leaving Source" <> GrTimeClock."Leaving Source"::"Deleted Clocking") THEN BEGIN
+                  GzClock2 := GrTimeClock."Leaving Clocking Original";
+                END;
+                IF (GrTimeClock."Errand Clocking Original" <> 0T) AND
+                   (GrTimeClock."Errand Source" <> GrTimeClock."Errand Source"::"Deleted Clocking") THEN BEGIN
+                  GzClock3 := GrTimeClock."Errand Clocking Original";
+                  IF NOT GbErrand THEN BEGIN
+                    GbErrand := TRUE;
+                  END ELSE BEGIN
+                    GbErrand := FALSE;
+                  END;
+                END;
+                IF (GrTimeClock."Break Clocking Original" <> 0T) AND
+                   (GrTimeClock."Break Source" <> GrTimeClock."Break Source"::"Deleted Clocking") THEN BEGIN
+                  GzClock4 := GrTimeClock."Break Clocking Original";
+                  IF NOT GbBreak THEN BEGIN
+                    GbBreak := TRUE;
+                  END ELSE BEGIN
+                    GbBreak := FALSE;
+                  END;
+                END;
+                IF (GrTimeClock."Department Clocking Original" <> 0T) AND
+                   (GrTimeClock."Department Source" <> GrTimeClock."Department Source"::"Deleted Clocking") THEN BEGIN
+                  GzClock7 := GrTimeClock."Department Clocking Original";
+                  GcDepartment := GrTimeClock."Department Entry";
+                END;
+                IF (GrTimeClock."Order Begin Clock. Orig." <> 0T) AND
+                   (GrTimeClock."Order Begin Source" <> GrTimeClock."Order Begin Source"::"Deleted Clocking") THEN BEGIN
+                  GzClock8 := GrTimeClock."Order Begin Clock. Orig.";
+                  GcOrd := GrTimeClock."Order Begin Entry";
+                  GcTask := GrTimeClock."Task Begin Entry";
+                  IF GcOrd <> '' THEN BEGIN
+                    IF GrProject.GET(GcOrd) THEN BEGIN
+                      GtLongtxt2 := PADSTR(GrProject.Description,50);
+                    END;
+                  END;
+                END;
+              UNTIL GrTimeClock.NEXT = 0;
+              IF NOT GbErrand THEN BEGIN
+                GzClock3 := 0T;
+              END;
+              IF NOT GbBreak THEN BEGIN
+                GzClock4 := 0T;
+              END;
+            END;
+            IF GuStdServices.StatusEmployeePresent(GrEmployee,GdDate,FALSE) = 1 THEN BEGIN
+              LbPresent := TRUE;
+            END;
+            IF GuStdServices.StatusEmployeePresent(GrEmployee,GdDate,FALSE) = 3 THEN BEGIN
+              LbBreak := TRUE;
+            END;
+            IF GuStdServices.StatusEmployeePresent(GrEmployee,GdDate,FALSE) = 4 THEN BEGIN
+              LbErrand := TRUE;
+            END;
+            GrTimeClock.RESET;
+            GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+            GrTimeClock.SETRANGE(GrTimeClock."Current Date",(GdDate - 1));
+            IF GrTimeClock.FIND('-') THEN BEGIN
+              REPEAT
+                IF (GrTimeClock."Coming Clocking Original" <> 0T) AND
+                   (GrTimeClock."Coming Source" <> GrTimeClock."Coming Source"::"Deleted Clocking") THEN BEGIN
+                  GzClock5 := GrTimeClock."Coming Clocking Original";
+                END;
+                IF (GrTimeClock."Leaving Clocking Original" <> 0T) AND
+                   (GrTimeClock."Leaving Source" <> GrTimeClock."Leaving Source"::"Deleted Clocking") THEN BEGIN
+                  GzClock6 := GrTimeClock."Leaving Clocking Original";
+                END;
+              UNTIL GrTimeClock.NEXT = 0;
+            END;
+            GrTimePlan.RESET;
+            IF GrTimePlan.GET(GrEmployee."No.",GdDate) THEN BEGIN
+              IF GrTimePlan."TA No. Absent Day 1" <> '' THEN BEGIN
+                GrTimePlan.CALCFIELDS(GrTimePlan."TA Descr. Absent Day 1");
+                GtShorttxt1 := GrTimePlan."TA Descr. Absent Day 1";
+                LbMorning := TRUE;
+                LbAbsCause := TRUE;
+              END;
+              IF GrTimePlan."TA No. Absent Day 2" <> '' THEN BEGIN
+                GrTimePlan.CALCFIELDS(GrTimePlan."TA Descr. Absent Day 2");
+                GtShorttxt1 := GrTimePlan."TA Descr. Absent Day 2";
+                LbAfternoon := TRUE;
+                LbAbsCause := TRUE;
+              END;
+              IF GrTimePlan."Day Object No. - Planned" <> '' THEN BEGIN
+                IF GrDayObj.GET(GrTimePlan."Day Object No. - Planned") THEN BEGIN
+                  IF (GrDayObj."Target Object No. 1" <> '') AND GrTargetObj.GET(GrDayObj."Target Object No. 1") THEN BEGIN
+                    IF (GzClock1 = 0T) AND (GzClock2 = 0T) AND (GzClock3 = 0T) AND (GzClock4 = 0T) THEN BEGIN
+                      IF (GrTargetObj."Target Begin Clocking" <> 0T) AND
+                         (GrTargetObj."Target Begin Clocking" < TIME) THEN BEGIN
+                        LbNotArrived := TRUE;
+                      END ELSE BEGIN
+                        IF (GrTargetObj."Core Time Begin Clocking 1" <> 0T) AND
+                           (GrTargetObj."Core Time Begin Clocking 1" < TIME) THEN BEGIN
+                          LbNotArrived := TRUE;
+                        END;
+                      END;
+                    END ELSE BEGIN
+                      IF (GrTargetObj."Target Begin Clocking" <> 0T) AND
+                         (GrTargetObj."Target Begin Clocking" < GzCome) THEN BEGIN
+                        LbComeTooLate := TRUE;
+                      END ELSE BEGIN
+                        IF (GrTargetObj."Core Time Begin Clocking 1" <> 0T) AND
+                           (GrTargetObj."Core Time Begin Clocking 1" < GzCome) THEN BEGIN
+                          LbComeTooLate := TRUE;
+                        END;
+                      END;
+                    END;
+                  END;
+                END;
+              END;
+              IF (LbMorning = TRUE) OR (LbAfternoon = TRUE) THEN BEGIN
+                GuStdServices.CalculateAbsTimeRange(GrEmployee,GdDate,GdDate1);
+              END;
+              GtTarTime := GrTimePlan."Target Time";
+            END;
+            LbInsert := FALSE;
+            IF GoSelectOutput = GoSelectOutput::"Alle Mitarbeiter" THEN BEGIN
+              LbInsert := TRUE;
+            END;
+            IF GoSelectOutput = GoSelectOutput::"Alle Anwesenden" THEN BEGIN
+              IF LbPresent THEN BEGIN
+                LbInsert := TRUE;
+              END;
+            END;
+            IF GoSelectOutput = GoSelectOutput::"Alle Fehlenden" THEN BEGIN
+              IF NOT LbPresent THEN BEGIN
+                LbInsert := TRUE;
+              END;
+            END;
+            IF GoSelectOutput = GoSelectOutput::"Fehlend mit Fehlgrund zzgl. Nicht erschienen" THEN BEGIN
+              IF NOT LbPresent THEN BEGIN
+                IF (LbAbsCause = TRUE) OR (LbNotArrived = TRUE) THEN BEGIN
+                  LbInsert := TRUE;
+                END;
+              END;
+            END;
+            IF GoSelectOutput = GoSelectOutput::"Fehlend mit Fehlgrund" THEN BEGIN
+              IF NOT LbPresent THEN BEGIN
+                IF LbAbsCause THEN BEGIN
+                  LbInsert := TRUE;
+                END;
+              END;
+            END;
+            IF GoSelectOutput = GoSelectOutput::"Zu spÑt gekommen" THEN BEGIN
+              IF NOT LbAbsCause THEN BEGIN
+                IF LbComeTooLate THEN BEGIN
+                  LbInsert := TRUE;
+                END;
+              END;
+            END;
+            IF GoSelectOutput = GoSelectOutput::"Nicht erschienen" THEN BEGIN
+              IF NOT LbPresent THEN BEGIN
+                IF NOT LbAbsCause THEN BEGIN
+                  IF LbNotArrived THEN BEGIN
+                    LbInsert := TRUE;
+                  END;
+                END;
+              END;
+            END;
+            IF GoSelectOutput = GoSelectOutput::"Alle Anwesenden zzgl. Nicht Erschienen" THEN BEGIN
+              IF LbPresent THEN BEGIN
+                LbInsert := TRUE;
+              END;
+              IF NOT LbAbsCause THEN BEGIN
+                IF LbNotArrived THEN BEGIN
+                  LbInsert := TRUE;
+                END;
+              END;
+            END;
+            IF GoSelectOutput = GoSelectOutput::"In Pause" THEN BEGIN
+              IF LbBreak THEN BEGIN
+                LbInsert := TRUE;
+              END;
+            END;
+            IF GoSelectOutput = GoSelectOutput::"Auf Dienstgang" THEN BEGIN
+              IF LbErrand THEN BEGIN
+                LbInsert := TRUE;
+              END;
+            END;
+            IF LbInsert THEN BEGIN
+              IF LbPresent THEN BEGIN
+                GiEmplPresent := GiEmplPresent + 1;
+              END;
+              GiEmplTotal := GiEmplTotal + 1;
+
+              GiRecCount := GiRecCount + 1;
+              Rec.INIT;
+              Rec."Code 1" := FORMAT(GiRecCount);
+              Rec.INSERT;
+              Rec."Code 2" := GrEmployee."No.";
+              Rec."Code 3" := GcDepartment;
+              Rec."Code 4" := GcOrd;
+              Rec."Code 5" := GcTask;
+              Rec."Longtext 1" := GrEmployee.Name;
+              Rec."Clocking 1" := GzClock1;
+              Rec."Clocking 2" := GzClock2;
+              Rec."Clocking 3" := GzClock3;
+              Rec."Clocking 4" := GzClock4;
+              Rec."Clocking 5" := GzClock5;
+              Rec."Clocking 6" := GzClock6;
+              Rec."Clocking 7" := GzClock7;
+              Rec."Clocking 8" := GzClock8;
+              Rec."Longtext 2" := GtLongtxt2;
+              Rec."Shorttext 1" := GtShorttxt1;
+              Rec."Shorttext 2" := GtTarTime;
+              Rec."Boolean 1" := LbPresent;
+              Rec."Boolean 2" := LbMorning;
+              Rec."Boolean 3" := LbAfternoon;
+              Rec."Boolean 4" := LbPresent;
+              Rec."Date 1" := GdDate1;
+              Rec.MODIFY;
+            END;
+          END;
+        UNTIL GrEmployee.NEXT = 0;
+      END;
+      IF Rec.FIND('-') THEN;
+      GwWindowVarRec.CLOSE();
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

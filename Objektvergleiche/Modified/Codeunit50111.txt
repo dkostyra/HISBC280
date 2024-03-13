@@ -1,0 +1,31 @@
+OBJECT Codeunit 50111 Ext. Advance Planning Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,67420,OnAfterValidateEvent,"Milestone Passed")]
+    LOCAL PROCEDURE FillMileStoneInfoFieldsAfterValidateMilestonePassed@50001(VAR Rec@50000 : Record 67420;VAR xRec@50001 : Record 67420;CurrFieldNo@50002 : Integer);
+    BEGIN
+      // HIS126.DAKO++
+      Rec."Milestone Date" := TODAY;
+      Rec."Milestone UserID" := USERID;
+      // HIS126.DAKO--
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

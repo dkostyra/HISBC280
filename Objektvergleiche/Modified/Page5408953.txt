@@ -1,0 +1,625 @@
+OBJECT Page 5408953 ECMBridge Hitlist List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.05.19;
+    Time=12:00:00;
+    Version List=ECM2.1.07;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5408932;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Filter,Dokument,Export;
+                                ENU=New,Process,Report,Filter,Document,Export];
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+                 Initializing := TRUE;
+                 ECMBridge.SendCompany;
+                 CLEAR(DocumentFilter);
+                 LoadDocuments;
+                 Initializing := FALSE;
+                 ShowIndex;
+               END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           IF NOT Initializing THEN
+                             ShowIndex;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000024;  ;ActionContainer;
+                      CaptionML=[DEU=ECMBridge;
+                                 ENU=ECMBridge];
+                      ActionContainerType=ActionItems }
+      { 1000000023;1 ;Action    ;
+                      CaptionML=[DEU=Liste aktualisieren;
+                                 ENU=Refresh List];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Reuse;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+                                 LoadDocuments;
+                               END;
+                                }
+      { 1000000022;1 ;ActionGroup;
+                      CaptionML=[DEU=&Dokumentfilter;
+                                 ENU=&Document filter];
+                      Image=Filter }
+      { 1000000021;2 ;Action    ;
+                      CaptionML=[DEU=Filter setzen;
+                                 ENU=Set Document Filter];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Filter;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 IF FieldMapNo = 0 THEN
+                                   FieldMapNo := ECMBridge.GetDefaultFieldmapNo(2, TableNames);
+                                 DocumentFilter := ECMBridge.GetDynamicFilter(DocumentFilter, FieldMapNo);
+                                 LoadDocuments;
+                               END;
+                                }
+      { 1000000020;2 ;Action    ;
+                      CaptionML=[DEU=Filter zurÅcksetzen;
+                                 ENU=Reset Document Filter];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Delete;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 DocumentFilter := '';
+                                 LoadDocuments;
+                               END;
+                                }
+      { 1000000019;1 ;ActionGroup;
+                      CaptionML=DEU=Do&kument;
+                      Image=Document }
+      { 1000000025;2 ;Action    ;
+                      CaptionML=[DEU=Dateien anzeigen;
+                                 ENU=Show files];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ShowSelected;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+                                 ShowDocument;
+                               END;
+                                }
+      { 1000000018;2 ;Action    ;
+                      CaptionML=[DEU=Dokument bearbeiten;
+                                 ENU=Edit Document];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=EditAttachment;
+                      PromotedCategory=Category5;
+                      OnAction=VAR
+                                 EditDocumentLoc@1000000001 : Page 5408954;
+                                 text001@1000000002 : TextConst 'DEU=Bitte wÑhlen Sie genau ein Dokument aus der Trefferliste zur Bearbeitung aus;ENU=Please select exactly one document to edit';
+                               BEGIN
+                                 IF Uid = '' THEN BEGIN
+                                   MESSAGE(text001);
+                                 END ELSE BEGIN
+                                   CLEAR(EditDocumentLoc);
+                                   EditDocumentLoc.InitializeEdit(Uid);
+                                   EditDocumentLoc.RUNMODAL;
+                                 END;
+                               END;
+                                }
+      { 1000000017;2 ;Action    ;
+                      CaptionML=[DEU=Datei ablegen;
+                                 ENU=Archive Files];
+                      Promoted=Yes;
+                      Visible=false;
+                      PromotedIsBig=Yes;
+                      Image=Archive;
+                      PromotedCategory=Category5;
+                      OnAction=VAR
+                                 ArchivingByButtonLoc@1000000000 : Page 5408931;
+                                 RecRefLoc@1000000001 : RecordRef;
+                               BEGIN
+                                 // RecRefLoc.OPEN(ECMBridge.GetTableID(TableNames));
+                                 // RecRefLoc.SETPOSITION(RecPosition);
+                                 // CLEAR(ArchivingByButtonLoc);
+                                 // ArchivingByButtonLoc.InitECMBridge(RecRefLoc.NAME,RecRefLoc.GETPOSITION(FALSE),'',Categories,0);
+                                 // ArchivingByButtonLoc.RUNMODAL;
+                               END;
+                                }
+      { 1000000016;2 ;Action    ;
+                      CaptionML=[DEU=Dokumente lîschen;
+                                 ENU=Remove Documents];
+                      Image=DeleteExpiredComponents;
+                      OnAction=BEGIN
+                                 IF NOT CONFIRM(Text0001,TRUE) THEN
+                                   EXIT;
+                                 //CurrPage.ECMBridgeAddin.DeleteSelectedDocuments;
+                               END;
+                                }
+      { 1000000015;1 ;ActionGroup;
+                      CaptionML=[DEU=&Export;
+                                 ENU=&Export];
+                      Image=ExportFile }
+      { 1000000014;2 ;Action    ;
+                      CaptionML=[DEU=Dateien speichern;
+                                 ENU=&Export];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Save;
+                      PromotedCategory=Category6;
+                      OnAction=VAR
+                                 EMailLoc@1000000000 : Codeunit 5408909;
+                                 FilesLoc@1000000001 : DotNet "'mscorlib'.System.Array" RUNONCLIENT;
+                                 i@1000000002 : Integer;
+                                 AttachFilenamesLoc@1000000003 : ARRAY [100] OF Text;
+                               BEGIN
+                                 SaveDocument();
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1000000000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000001;1;Group  ;
+                Name=<Control1000000000>;
+                CaptionML=[DEU=Dokumente;
+                           ENU=Documents];
+                IndentationColumnName=Indent;
+                IndentationControls=Value1;
+                ShowAsTree=Yes;
+                GroupType=Repeater;
+                FreezeColumnID=Value1 }
+
+    { 1000000027;2;Field  ;
+                SourceExpr=Indent;
+                Visible=false;
+                ImplicitType=Integer }
+
+    { 1000000002;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                Visible=false;
+                ImplicitType=Integer }
+
+    { 1000000003;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Uid;
+                Visible=False;
+                ImplicitType=Text250 }
+
+    { 1000000026;2;Field  ;
+                SourceExpr=FileCount;
+                ImplicitType=Text10 }
+
+    { 1000000004;2;Field  ;
+                AssistEdit=Yes;
+                ApplicationArea=#All;
+                SourceExpr=Value1;
+                CaptionClass=CaptionArray[1];
+                Visible=Visible1;
+                Editable=FALSE;
+                OnAssistEdit=BEGIN
+                               ShowDocument;
+                             END;
+
+                ImplicitType=Text250 }
+
+    { 1000000005;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Value2;
+                CaptionClass=CaptionArray[2];
+                Visible=Visible2;
+                Enabled=FALSE;
+                Editable=FALSE;
+                ImplicitType=Text250 }
+
+    { 1000000006;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Value3;
+                CaptionClass=CaptionArray[3];
+                Visible=Visible3;
+                Enabled=FALSE;
+                Editable=FALSE;
+                ImplicitType=Text250 }
+
+    { 1000000007;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Value4;
+                CaptionClass=CaptionArray[4];
+                Visible=Visible4;
+                Enabled=FALSE;
+                Editable=FALSE;
+                ImplicitType=Text250 }
+
+    { 1000000008;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Value5;
+                CaptionClass=CaptionArray[5];
+                Visible=Visible6;
+                Enabled=FALSE;
+                Editable=FALSE;
+                ImplicitType=Text250 }
+
+    { 1000000009;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Value6;
+                CaptionClass=CaptionArray[6];
+                Visible=Visible6;
+                Enabled=FALSE;
+                Editable=FALSE;
+                ImplicitType=Text250 }
+
+    { 1000000010;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Value7;
+                CaptionClass=CaptionArray[7];
+                Visible=Visible7;
+                Enabled=FALSE;
+                Editable=FALSE;
+                ImplicitType=Text250 }
+
+    { 1000000011;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Value8;
+                CaptionClass=CaptionArray[8];
+                Visible=Visible8;
+                Enabled=FALSE;
+                Editable=FALSE;
+                ImplicitType=Text250 }
+
+    { 1000000012;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Value9;
+                CaptionClass=CaptionArray[9];
+                Visible=Visible9;
+                Enabled=FALSE;
+                Editable=FALSE;
+                ImplicitType=Text250 }
+
+    { 1000000013;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Value10;
+                CaptionClass=CaptionArray[10];
+                Visible=Visible10;
+                Enabled=FALSE;
+                Editable=FALSE;
+                ImplicitType=Text250 }
+
+    { 1000000028;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1000000029;1;Part   ;
+                Name=Fieldlist;
+                PagePartID=Page5408956;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      TableNames@1000000004 : Text[250];
+      RecPosition@1000000003 : Text[1024];
+      Category@1000000002 : Text[1024];
+      FieldMapNo@1000000001 : Integer;
+      ContextId@1000000000 : Text;
+      ECMBridge@1000000005 : Codeunit 5408908;
+      DocumentFilter@1000000006 : Text;
+      CaptionArray@1000000018 : ARRAY [10] OF Text[50];
+      DataTypeArray@1000000017 : ARRAY [10] OF Text;
+      Initializing@1000000020 : Boolean;
+      Visible1@1000000016 : Boolean;
+      Visible2@1000000015 : Boolean;
+      Visible3@1000000014 : Boolean;
+      Visible4@1000000013 : Boolean;
+      Visible5@1000000012 : Boolean;
+      Visible6@1000000011 : Boolean;
+      Visible7@1000000010 : Boolean;
+      Visible8@1000000009 : Boolean;
+      Visible9@1000000008 : Boolean;
+      Visible10@1000000007 : Boolean;
+      Text0001@1000000019 : TextConst 'DEU=Wollen Sie die markierten Dokumente wirklich lîschen?;ENU=Please confirm all marked documents to be deleted';
+
+    PROCEDURE Initialize@1000000000(TableNamePar@1000000005 : Text[250];RecPositionPar@1000000004 : Text[1024];CategoryPar@1000000003 : Text[1024];FieldMapNoPar@1000000002 : Integer;ContextIdPar@1000000001 : Text);
+    BEGIN
+      TableNames := TableNamePar;
+      RecPosition := RecPositionPar;
+      Category := CategoryPar;
+      FieldMapNo := FieldMapNoPar;
+      ContextId := ContextIdPar;
+    END;
+
+    LOCAL PROCEDURE LoadDocuments@1000000001() DocumentCount : Integer;
+    VAR
+      RecRefLoc@1000000011 : RecordRef;
+      ReturnValueLoc@1000000010 : Text;
+      ParamBuilderLoc@1000000009 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder";
+      EcmQueryLoc@1000000008 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Query";
+      ColumnTitleArrayLoc@1000000006 : ARRAY [10] OF Text[100];
+      ColIdxLoc@1000000005 : Integer;
+      FieldCountLoc@1000000003 : Integer;
+      FieldListLoc@1000000002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.ArrayList";
+      FieldLoc@1000000001 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.NavParameter.Configuration.Field";
+      RowIdLoc@1000000000 : Integer;
+      RowCountLoc@1000000004 : Integer;
+      FileNoLoc@1000000007 : Integer;
+      UidCurrent@1000000012 : Text[100];
+    BEGIN
+      DELETEALL;
+      DocumentCount := 0;
+      RecRefLoc.OPEN(ECMBridge.GetTableID(TableNames));
+      RecRefLoc.SETPOSITION(RecPosition);
+      IF RecRefLoc.GET(RecRefLoc.RECORDID) THEN BEGIN
+        IF FieldMapNo = 0 THEN
+          ReturnValueLoc := ECMBridge.PerformDefaultMappingAktenplan(2,RecRefLoc.NAME,RecRefLoc.GETPOSITION(FALSE),Category)
+        ELSE
+          ReturnValueLoc := ECMBridge.PerformMappingAktenplan(2,RecRefLoc.NAME,RecRefLoc.GETPOSITION(FALSE),FieldMapNo,Category);
+        IF DocumentFilter <> '' THEN BEGIN
+          ParamBuilderLoc := ParamBuilderLoc.ParameterBuilder;
+          ReturnValueLoc := ParamBuilderLoc.Merge(ReturnValueLoc,DocumentFilter,FALSE);
+        END;
+
+        EcmQueryLoc := EcmQueryLoc.Query(ECMBridge.GetClientSession);
+        EcmQueryLoc.SetFieldValues(ReturnValueLoc);
+        DocumentCount := EcmQueryLoc.Search();
+        IF DocumentCount > 0 THEN BEGIN
+          EcmQueryLoc.CreateHitlistDataTable();
+          RowCountLoc := EcmQueryLoc.GetHitListRowCount();
+          "No." := 1;
+          REPEAT
+            IF EVALUATE(Indent,EcmQueryLoc.GetHitListValue("No."-1,0)) THEN;
+            IF Indent = 0 THEN BEGIN
+              FileNoLoc := 0;
+              Uid := EcmQueryLoc.GetHitListValue("No."-1, 1);
+              UidCurrent := Uid;
+            END ELSE BEGIN
+              Uid := '#' + FORMAT(FileNoLoc) + ',' + UidCurrent;
+              FileNoLoc += 1;
+            END;
+            IF Indent > 0 THEN
+               FileCount := ''
+            ELSE
+              FileCount := EcmQueryLoc.GetHitListValue("No."-1,2);
+            CaptionArray[1] := EcmQueryLoc.GetHitListCaption(3);
+            IF CaptionArray[1] <> '' THEN BEGIN
+                Value1 := EcmQueryLoc.GetHitListValue("No."-1,3);
+                Visible1 := TRUE;
+            END;
+            CaptionArray[2] := EcmQueryLoc.GetHitListCaption(4);
+            IF CaptionArray[2] <> '' THEN BEGIN
+                Value2 := EcmQueryLoc.GetHitListValue("No."-1,4);
+                Visible2 := TRUE;
+            END;
+            CaptionArray[3] := EcmQueryLoc.GetHitListCaption(5);
+            IF CaptionArray[3] <> '' THEN BEGIN
+                Value3 := EcmQueryLoc.GetHitListValue("No."-1,5);
+                Visible3 := TRUE;
+            END;
+            CaptionArray[4] := EcmQueryLoc.GetHitListCaption(6);
+            IF CaptionArray[4] <> '' THEN BEGIN
+                Value4 := EcmQueryLoc.GetHitListValue("No."-1,6);
+                Visible4 := TRUE;
+            END;
+            CaptionArray[5] := EcmQueryLoc.GetHitListCaption(7);
+            IF CaptionArray[5] <> '' THEN BEGIN
+                Value5 := EcmQueryLoc.GetHitListValue("No."-1,7);
+                Visible5 := TRUE;
+            END;
+            CaptionArray[6] := EcmQueryLoc.GetHitListCaption(8);
+            IF CaptionArray[6] <> '' THEN BEGIN
+                Value6 := EcmQueryLoc.GetHitListValue("No."-1,8);
+                Visible6 := TRUE;
+            END;
+            CaptionArray[7] := EcmQueryLoc.GetHitListCaption(9);
+            IF CaptionArray[7] <> '' THEN BEGIN
+                Value7 := EcmQueryLoc.GetHitListValue("No."-1,9);
+                Visible7 := TRUE;
+            END;
+            CaptionArray[8] := EcmQueryLoc.GetHitListCaption(10);
+            IF CaptionArray[8] <> '' THEN BEGIN
+                Value8 := EcmQueryLoc.GetHitListValue("No."-1,10);
+                Visible8 := TRUE;
+            END;
+            CaptionArray[9] := EcmQueryLoc.GetHitListCaption(11);
+            IF CaptionArray[9] <> '' THEN BEGIN
+                Value9 := EcmQueryLoc.GetHitListValue("No."-1,11);
+                Visible9 := TRUE;
+            END;
+            CaptionArray[10] := EcmQueryLoc.GetHitListCaption(12);
+            IF CaptionArray[10] <> '' THEN BEGIN
+                Value10 := EcmQueryLoc.GetHitListValue("No."-1,12);
+                Visible10 := TRUE;
+            END;
+            INSERT;
+            "No." += 1;
+          UNTIL "No." > RowCountLoc;
+        END;
+        COMMIT;
+
+       END;
+    END;
+
+    LOCAL PROCEDURE ShowDocument@1000000006();
+    VAR
+      EcmQueryLoc@1000000000 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Query";
+      FileNameLoc@1000000001 : Text[250];
+      ServerFileNameLoc@1000000009 : Text[250];
+      FileManagement@1000000002 : Codeunit 419;
+      TempDirLoc@1000000003 : Text;
+      ShowAllFilesLoc@1000000004 : Boolean;
+      FirstFileNoLoc@1000000012 : Integer;
+      LastFileNoLoc@1000000005 : Integer;
+      i@1000000006 : Integer;
+      NoFiles@1000000007 : TextConst 'DEU=Das Dokument enthÑlt keine anzuzeigende Datei;ENU=The selected document has no file to display';
+      MoreFiles@1000000008 : TextConst 'DEU=Das Dokument enthÑlt mehrere Dokumente\Alle anzeigen?;ENU=The document contains more than one file\Shoiw all of them?';
+      UidLoc@1000000011 : Text;
+      FileNoLoc@1000000010 : Integer;
+    BEGIN
+      EcmQueryLoc := EcmQueryLoc.Query(ECMBridge.GetClientSession());
+      IF STRPOS(Uid,'#') = 1 THEN BEGIN
+        UidLoc := SELECTSTR(2,Uid);
+        EVALUATE(FileNoLoc,CONVERTSTR(SELECTSTR(1,Uid),'#','0'));
+        FirstFileNoLoc := FileNoLoc;
+        LastFileNoLoc := FileNoLoc;
+      END ELSE BEGIN
+        UidLoc := Uid;
+        FileNoLoc := -1;
+        FirstFileNoLoc := 0;
+      END;
+
+      EcmQueryLoc.LoadDocument(UidLoc);
+      IF EcmQueryLoc.FileCount = 0 THEN BEGIN
+        MESSAGE (NoFiles);
+        EXIT;
+      END;
+      IF (FileNoLoc < 0) AND (EcmQueryLoc.FileCount > 1) THEN BEGIN
+        ShowAllFilesLoc := DIALOG.CONFIRM(MoreFiles, FALSE);
+        IF ShowAllFilesLoc THEN
+          LastFileNoLoc := EcmQueryLoc.FileCount - 1
+        ELSE
+          LastFileNoLoc := 0;
+      END;
+      FOR i := FirstFileNoLoc TO LastFileNoLoc DO BEGIN
+        ServerFileNameLoc := FileManagement.ServerTempFileName(FileManagement.GetExtension(EcmQueryLoc.FileName(i)));
+        EcmQueryLoc.SaveFile(i, ServerFileNameLoc);
+        FileNameLoc := FileManagement.DownloadTempFile(ServerFileNameLoc);
+        HYPERLINK(FileNameLoc);
+      END;
+    END;
+
+    LOCAL PROCEDURE SaveDocument@1000000011();
+    VAR
+      EcmQueryLoc@1000000000 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Query";
+      FileNameLoc@1000000001 : Text[250];
+      ServerFileNameLoc@1000000010 : Text[250];
+      TempFileNameLoc@1000000005 : Text[250];
+      FileManagement@1000000002 : Codeunit 419;
+      TempDirLoc@1000000003 : Text;
+      ShowAllFilesLoc@1000000004 : Boolean;
+      i@1000000006 : Integer;
+      NoFiles@1000000007 : TextConst 'DEU=Das Dokument enthÑlt keine anzuzeigende Datei;ENU=The selected document has no file to display';
+      MoreFiles@1000000008 : TextConst 'DEU=Das Dokument enthÑlt mehrere Dokumente\Alle anzeigen?;ENU=The document contains more than one file\Shoiw all of them?';
+      SelectFolder@1000000009 : TextConst 'DEU=Bitte wÑhlen Sie das Verzeichnis aus;ENU=Please select the destination folder';
+      FirstFileNoLoc@1000000014 : Integer;
+      LastFileNoLoc@1000000013 : Integer;
+      UidLoc@1000000012 : Text;
+      FileNoLoc@1000000011 : Integer;
+    BEGIN
+      EcmQueryLoc := EcmQueryLoc.Query(ECMBridge.GetClientSession());
+      IF STRPOS(Uid,'#') = 1 THEN BEGIN
+        UidLoc := SELECTSTR(2,Uid);
+        EVALUATE(FileNoLoc,CONVERTSTR(SELECTSTR(1,Uid),'#','0'));
+        FirstFileNoLoc := FileNoLoc;
+        LastFileNoLoc := FileNoLoc;
+      END ELSE BEGIN
+        UidLoc := Uid;
+        FileNoLoc := -1;
+        FirstFileNoLoc := 0;
+        LastFileNoLoc := -1;
+      END;
+      EcmQueryLoc.LoadDocument(UidLoc);
+      IF LastFileNoLoc < 0 THEN
+        LastFileNoLoc := EcmQueryLoc.FileCount - 1;
+      IF EcmQueryLoc.FileCount = 0 THEN BEGIN
+        MESSAGE (NoFiles);
+        EXIT;
+      END;
+
+      FOR i := FirstFileNoLoc TO LastFileNoLoc DO BEGIN
+        //IF (FileManagement.IsWebClient) AND (FirstFileNoLoc <> LastFileNoLoc) THEN BEGIN
+        IF FirstFileNoLoc <> LastFileNoLoc THEN BEGIN
+          IF i = FirstFileNoLoc THEN BEGIN
+            TempDirLoc := FileManagement.ServerCreateTempSubDirectory();
+            ServerFileNameLoc := FileManagement.CreateZipArchiveObject();
+          END;
+          TempFileNameLoc := FileManagement.CombinePath(TempDirLoc, EcmQueryLoc.FileName(i));
+          EcmQueryLoc.SaveFile(i, TempFileNameLoc);
+          FileManagement.AddFileToZipArchive(TempFileNameLoc,EcmQueryLoc.FileName(i));
+          FileManagement.DeleteServerFile(TempFileNameLoc);
+          IF i = LastFileNoLoc THEN BEGIN
+            FileManagement.ServerRemoveDirectory(TempDirLoc, FALSE);
+            FileManagement.CloseZipArchive();
+            FileManagement.DownloadHandler(ServerFileNameLoc,'','','',EcmQueryLoc.FileName(i)+'.zip');
+            FileManagement.DeleteServerFile(ServerFileNameLoc);
+          END;
+        END ELSE BEGIN
+            TempDirLoc := FileManagement.ServerCreateTempSubDirectory();
+            ServerFileNameLoc := FileManagement.CombinePath(TempDirLoc, EcmQueryLoc.FileName(i));
+            EcmQueryLoc.SaveFile(i, ServerFileNameLoc);
+            FileManagement.DownloadHandler(ServerFileNameLoc,'','','',EcmQueryLoc.FileName(i));
+            FileManagement.DeleteServerFile(ServerFileNameLoc);
+            FileManagement.ServerRemoveDirectory(TempDirLoc, FALSE);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ShowIndex@1000000003();
+    VAR
+      EcmQueryLoc@1000000000 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Query";
+      UidLoc@1000000001 : Text;
+      ParamLoc@1000000002 : Text;
+      i@1000000003 : Integer;
+      BuilderLoc@1000000004 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder";
+      FieldArrayLoc@1000000006 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";
+      FieldDescLoc@1000000005 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.FieldDescription";
+      ValueArrayLoc@1000000007 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";
+      ConfigLoc@1000000008 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Configuration";
+      ValueLoc@1000000009 : Text;
+    BEGIN
+      CurrPage.Fieldlist.PAGE.Reset;
+      EcmQueryLoc := EcmQueryLoc.Query(ECMBridge.GetClientSession());
+      IF STRPOS(Uid,'#') = 1 THEN BEGIN
+        UidLoc := SELECTSTR(2,Uid);
+      END ELSE BEGIN
+        UidLoc := Uid;
+      END;
+
+      IF UidLoc = '' THEN
+        EXIT;
+
+      ConfigLoc := ConfigLoc.Configuration(ECMBridge.GetClientSession());
+      FieldArrayLoc := ConfigLoc.Fields('');
+
+      EcmQueryLoc.LoadDocument(UidLoc);
+      ParamLoc := EcmQueryLoc.GetIndexValues();
+      BuilderLoc := BuilderLoc.ParameterBuilder();
+      BuilderLoc.ParseParameterString(ParamLoc);
+
+      FOR i := 0 TO FieldArrayLoc.Length - 1 DO BEGIN
+        FieldDescLoc := FieldArrayLoc.GetValue(i);
+        ValueLoc := FORMAT(BuilderLoc.GetFieldByName(FieldDescLoc.Name));
+        IF ValueLoc <> '' THEN BEGIN
+          CurrPage.Fieldlist.PAGE.AddField(FieldDescLoc.DisplayName,ValueLoc);
+        END;
+      END;
+
+      CurrPage.Fieldlist.PAGE.Refresh;
+      EXIT;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : ECMBridge
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      kha Klaus Haslach
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2019-01-15  kha               created
+    }
+    END.
+  }
+}
+

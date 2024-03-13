@@ -1,0 +1,286 @@
+OBJECT Page 5025893 Time Sheet List PSA
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.02.19;
+    Time=12:00:00;
+    Version List=PSA13.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ArbeitszeittabellenÅbersicht;
+               ENU=Time Sheet List];
+    ApplicationArea=#KVSPSABasic;
+    InsertAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table950;
+    SourceTableView=SORTING(Resource No.,Starting Date);
+    PageType=List;
+    UsageCategory=Tasks;
+    OnOpenPage=BEGIN
+                 // start psa004.mr
+                 IF UserSetup.GET(USERID) THEN BEGIN
+                   IF UserSetup."Resource No." = '' THEN
+                     ERROR(C_PSA002,USERID);
+                   CurrPage.EDITABLE := UserSetup."Time Sheet Admin.";
+                 END ELSE
+                   ERROR(C_PSA001,USERID,UserSetup.TABLECAPTION);
+                 // stop psa004.mr
+
+                 TimeSheetMgt.FilterTimeSheets(Rec,FIELDNO("Owner User ID"));
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5025860 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5025862 ;1   ;Action    ;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Arbeitszeittabelle b&earbeiten;
+                                 ENU=&Edit Time Sheet];
+                      ToolTipML=[DEU=ôffnet den Arbeitszeitnachweis im Bearbeitungsmodus.;
+                                 ENU=Open the time sheet in edit mode.];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OpenJournal;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 EditTimeSheet;
+                               END;
+                                }
+      { 5025857 ;1   ;Action    ;
+                      CaptionML=[DEU=Neue Arbeitszeittabellen erstellen;
+                                 ENU=Create new Time Sheets];
+                      ToolTipML=[DEU=Erstellt neue Arbeitszeittabellen im Anschluss an die letzte Arbeitszeittabelle.;
+                                 ENU=Creates new time sheets in subsequent to the last time sheet.];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=New;
+                      PromotedCategory=New;
+                      OnAction=VAR
+                                 TSHeaderLoc@5025850 : Record 950;
+                                 UserSetupLoc@5025853 : Record 91;
+                                 ResourceLoc@5025855 : Record 156;
+                                 NewStartDateLoc@5025851 : Date;
+                                 c_001Loc@5025854 : TextConst 'DEU=Ihrem User ist keine Ressource zugeordnet.;ENU=There is no resource asigned to your user.';
+                                 c_002Loc@5025856 : TextConst 'DEU=Ihre Ressource %1 wurde noch nicht fÅr die Arbeitszeittabellenverwendung freigeschalten.;ENU=Your Resource %1 is not setup for using Time Sheets.';
+                               BEGIN
+                                 // START PSA003.mr + PSA005.stw + psa006.mr
+                                 CLEAR(CreateTS);
+                                 TSHeaderLoc.SETRANGE("Resource No.","Resource No.");
+                                 IF TSHeaderLoc.FINDLAST THEN BEGIN
+                                   NewStartDateLoc := CALCDATE('<+1W>',TSHeaderLoc."Starting Date");
+                                   CreateTS.InitParameters(NewStartDateLoc,5,"Resource No.",FALSE,TRUE);
+                                   CreateTS.USEREQUESTPAGE(FALSE);
+                                   CreateTS.RUNMODAL;
+                                 END ELSE BEGIN
+                                   UserSetupLoc.GET(USERID);
+                                   IF UserSetupLoc."Time Sheet Admin." THEN BEGIN
+                                     CreateTS.USEREQUESTPAGE(TRUE);
+                                     CreateTS.RUNMODAL;
+                                   END ELSE BEGIN
+                                     IF UserSetupLoc."Resource No." = '' THEN
+                                       ERROR(c_001Loc);
+                                     ResourceLoc.GET(UserSetupLoc."Resource No.");
+                                     IF NOT ResourceLoc."Use Time Sheet" THEN
+                                       ERROR(c_002Loc,ResourceLoc."No.");
+                                     TSHeaderLoc.SETRANGE("Resource No.",UserSetupLoc."Resource No.");
+                                     IF TSHeaderLoc.FINDLAST THEN
+                                       NewStartDateLoc := CALCDATE('<+1W>',TSHeaderLoc."Starting Date")
+                                     ELSE
+                                       // start psa007.mr
+                                       //NewStartDateLoc := CALCDATE('<WD1>', TODAY);
+                                       NewStartDateLoc := CALCDATE('<WD1-1W>',TODAY);
+                                       // stop psa007.mr
+                                     CreateTS.InitParameters(NewStartDateLoc,5,UserSetupLoc."Resource No.",FALSE,TRUE);
+                                     CreateTS.USEREQUESTPAGE(FALSE);
+                                     CreateTS.RUNMODAL;
+                                   END;
+                                 END;
+                                 // STOP PSA003.mr + PSA005.stw + psa006.mr
+                               END;
+                                }
+      { 5025866 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5025864 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Arbei&tszeittabelle;
+                                 ENU=&Time Sheet];
+                      ActionContainerType=RelatedInformation;
+                      Image=Timesheet }
+      { 5025865 ;2   ;Action    ;
+                      Name=Comments;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigen Sie Bemerkungen an, oder fÅgen Sie sie dem Datensatz hinzu.;
+                                 ENU=View or add comments for the record.];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 955;
+                      RunPageLink=No.=FIELD(No.),
+                                  Time Sheet Line No.=CONST(0);
+                      Image=ViewComments }
+      { 5025856 ;2   ;Action    ;
+                      Name=Posting Log;
+                      CaptionML=[DEU=Buchung-Log;
+                                 ENU=Posting Log];
+                      ToolTipML=[DEU=ôffnet das Buchungsprotokoll.Darin sind eventuelle Fehlermeldungen zu finden warum eine Zeile nicht gebucht werden konnte.;
+                                 ENU=Opens the posting log file. Posting error messages are reported why a line can't be posted.];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5025938;
+                      RunPageLink=Time Sheet No.=FIELD(No.);
+                      Image=Log }
+      { 5025854 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Ressourcen;
+                                 ENU=&Resourcen];
+                      Image=Resource }
+      { 5025853 ;2   ;Action    ;
+                      CaptionML=[DEU=Ressourcenkarte;
+                                 ENU=Resource Card];
+                      ToolTipML=[DEU=ôffnet die Ressourcenkarte dieser Ressource.;
+                                 ENU=Opens the resource card of the current resource.];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 76;
+                      RunPageLink=No.=FIELD(Resource No.);
+                      Image=EditLines }
+      { 5025855 ;2   ;Action    ;
+                      CaptionML=[DEU=Zeit&posten;
+                                 ENU=&Time Ledger Entries];
+                      ToolTipML=[DEU=ôffnet die Zeitposten dieser Ressource zu dieser Woche.;
+                                 ENU=Opens the time ledger entries of the current resource of the current week.];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=JobLedger;
+                      OnAction=VAR
+                                 JobTimeLedgerLoc@5025851 : Record 5025854;
+                               BEGIN
+                                 JobTimeLedgerLoc.SETCURRENTKEY("Resource No.","Posting Date");
+                                 JobTimeLedgerLoc.SETRANGE("Resource No.","Resource No.");
+                                 JobTimeLedgerLoc.SETFILTER("Posting Date",'%1..%2',"Starting Date","Ending Date");
+                                 // START PSA005.stw
+                                 PAGE.RUN(0,JobTimeLedgerLoc);
+                                 // START PSA005.stw
+                               END;
+                                }
+      { 5025851 ;2   ;Action    ;
+                      CaptionML=[DEU=Budgetaufgaben (offene);
+                                 ENU=Budget To-Do (open)];
+                      ToolTipML=[DEU=ôffnet die noch offenen Budgetaufgaben fÅr diese Ressource.;
+                                 ENU=Opens the open budget to-dos of the current resource.];
+                      ApplicationArea=#KVSPSABasic;
+                      RunObject=Page 5026287;
+                      RunPageView=SORTING(Type,No.,Active,Requisition,Starting Date);
+                      RunPageLink=Type=CONST(Resource),
+                                  No.=FIELD(Resource No.),
+                                  Active=CONST(Yes),
+                                  Status=FILTER(Not Started|In Progress);
+                      Promoted=Yes;
+                      Image=ReservationLedger;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 5025869;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025858;1;Group     ;
+                GroupType=Repeater }
+
+    { 5025868;2;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 5025859;2;Field     ;
+                ToolTipML=[DEU=Zeigt das Startdatum der Arbeitswoche an.;
+                           ENU=Shows the Starting Date of the working week.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Starting Date";
+                ImplicitType=Date }
+
+    { 5025861;2;Field     ;
+                ToolTipML=[DEU=Zeigt das Enddatum der Arbeitswoche an.;
+                           ENU=Shows the Ending Date of the working week.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Ending Date";
+                ImplicitType=Date }
+
+    { 5025863;2;Field     ;
+                ToolTipML=[DEU=Zeigt die Ressourcennummer an fÅr welche dieses Blatt errichtet wurde.;
+                           ENU=Shows the resource number belonging to that table.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Resource No.";
+                ImplicitType=Code20 }
+
+    { 5025867;2;Field     ;
+                ToolTipML=[DEU=Zeigt an ob es zum Arbeitszeittabelle eine Kopfbemerkung gibt;
+                           ENU=Specifies if here are some header comments existing.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Comment;
+                ImplicitType=Boolean }
+
+    { 5025850;2;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Gesamtstatus der Arbeitszeittabelle an.;
+                           ENU=Specifies the status of the time sheet.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Status;
+                ImplicitType=Option }
+
+    { 5025852;2;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt die erfasste Wochenarbeitszeit an.;
+                           ENU=Specifies the total working hours of that week.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Quantity;
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+    VAR
+      UserSetup@5025854 : Record 91;
+      TimeSheetMgt@5025853 : Codeunit 950;
+      CreateTS@5025850 : Report 950;
+      C_PSA001@5025851 : TextConst 'DEU=FÅr den Benutzer %1 wurde keine %2 eingerichtet.;ENU=User %1 is not defined in %2.';
+      C_PSA002@5025852 : TextConst 'DEU=In der Benutzereinrichtung %1 wurde keine Ressource definiert.;ENU=No Resource No. defined in the user setup for the user %1.';
+
+    LOCAL PROCEDURE EditTimeSheet@5025850();
+    VAR
+      TimeSheetLine@5025850 : Record 951;
+    BEGIN
+      TimeSheetMgt.SetTimeSheetNo("No.",TimeSheetLine);
+      PAGE.RUN(PAGE::"Time Sheet PSA",TimeSheetLine);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dde  Daniel Detzel
+      stw  Stephan Weidmann
+      mr   Michael Romano
+      dm   David Maravic (Ever Near)
+
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      01  2013-04-04  dde  128          created, Basic P951
+      02  2014-08-01  stw  533          Show Status, Quantity
+      03  2014-12-22  mr   645          new function CreateTimeSheets
+      004 2015-01-27  mr   688          Error if there is no UserSetup
+      005 2015-02-25  stw  645/QS       Bugfix
+      006 2015-04-30  mr                005: Parameter for non TimeSheetAdmins if there are no TimeSheets available
+      007 2015-05-19  mr   772          AutoCreateDate to actual Week
+      008 2017-09-11  dm   1694         OMA Tool suggestions applied
+      009 2018-07-12  mr   2016         ToolTips
+    }
+    END.
+  }
+}
+

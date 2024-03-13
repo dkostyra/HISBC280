@@ -1,0 +1,91 @@
+OBJECT Table 5056415 CockpitToDo/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.07.19;
+    Time=12:39:59;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnDelete=BEGIN
+               GrCockRemEmpl.RESET;
+               GrCockRemEmpl.SETRANGE(GrCockRemEmpl.CockpitToDoNo,Rec."No.");
+               IF GrCockRemEmpl.FIND('-') THEN
+                 ERROR(TgError001,GrCockRemEmpl.TABLECAPTION,GrCockRemEmpl."Employee No.");
+
+               GrCockRemProp.RESET;
+               GrCockRemProp.SETRANGE(GrCockRemProp.CockpitToDoNo,Rec."No.");
+               IF GrCockRemProp.FIND('-') THEN
+                 ERROR(TgError001,GrCockRemProp.TABLECAPTION,GrCockRemProp."Employee No.");
+
+               GrCockRemEmplProp.RESET;
+               GrCockRemEmplProp.SETRANGE(GrCockRemEmplProp.CockpitToDoNo,Rec."No.");
+               IF GrCockRemEmplProp.FIND('-') THEN
+                 ERROR(TgError001,GrCockRemEmplProp.TABLECAPTION,GrCockRemEmplProp."Employee No.");
+             END;
+
+    OnRename=BEGIN
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Cockpit To-Do;
+               ENU=Cockpit To-Do];
+    Description=GrCockToDo;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   NotBlank=Yes }
+    { 5020;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5030;   ;Description2        ;Text30        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description2] }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte 始derung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte 始derung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte 始derung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GrUserLineTM@1000000005 : Record 5056261;
+      GrCockRemEmpl@1000000002 : Record 5056413;
+      GrCockRemProp@1000000001 : Record 5056414;
+      GrCockRemEmplProp@1000000000 : Record 5056416;
+      TgError001@1000000004 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit dem Zugriffsschl《sel %2 zugeordnet und daher nicht l敗chbar ";ENU=This record is still allocated to table %1 with key %2 and thus cannot be deleted.';
+
+    BEGIN
+    END.
+  }
+}
+

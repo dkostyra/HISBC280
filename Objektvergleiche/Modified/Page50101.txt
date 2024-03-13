@@ -1,0 +1,274 @@
+OBJECT Page 50101 HR Job Time Activities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktivit„ten;
+               ENU=Aktivit„ten];
+    SourceTable=Table5025874;
+    PageType=CardPart;
+    OnOpenPage=VAR
+                 ResCapacityEntryLoc@5025850 : Record 160;
+                 JobTimeLedgerEntryLoc@5025851 : Record 5025854;
+               BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+
+                 SETFILTER("Date Filter this Week",'%1..%2', CALCDATE('<-WD1>'),TODAY);
+                 SETFILTER("Date Filter last Week",'%1..%2', CALCDATE('<-WD1-1W>'),CALCDATE('<-WD7>'));
+                 IF UserSetup.GET(USERID) THEN;
+                 SETFILTER("Resource Filter",'%1',UserSetup."Resource No.");
+
+                 PercThisWeek := 0;
+                 PercLastWeek := 0;
+
+                 UserHasReadPermission := ResCapacityEntryLoc.READPERMISSION AND JobTimeLedgerEntryLoc.READPERMISSION;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       // START PSA005.stw
+                       IF UserHasReadPermission THEN BEGIN
+                         CALCFIELDS("Res. Capacity t. Week","Res. Capacity l. Week");
+
+                         IF "Res. Capacity t. Week" > 0 THEN BEGIN
+                           PercThisWeek := "Time Qty. this Week" / "Res. Capacity t. Week";
+                         END;
+
+                         IF "Res. Capacity l. Week" > 0 THEN BEGIN
+                           PercLastWeek :=  "Time Qty. last Week" / "Res. Capacity l. Week" ;
+                         END;
+                       END;
+                       // STOP PSA005.stw
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5025857; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5025859;1;Group     ;
+                Name=TimePosting;
+                CaptionML=[DEU=Zeiten buchen;
+                           ENU=Post times];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5025856 ;    ;Action    ;
+                                  CaptionML=[DEU=ZDE Karte;
+                                             ENU=ZDE Card];
+                                  RunObject=Page 5026223;
+                                  Image=TileYellow }
+                  { 5025862 ;    ;Action    ;
+                                  CaptionML=[DEU=ZDE Zeiterfassung;
+                                             ENU=ZDE Time Recording];
+                                  RunObject=Page 5026211;
+                                  Image=TilePeople }
+                }
+                 }
+
+    { 50000;1  ;Group     ;
+                Name=Travel;
+                CaptionML=[DEU=Reisekostenerfassung;
+                           ENU=TE Account Entry];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 50003   ;    ;Action    ;
+                                  Name=<Action5025852>;
+                                  AccessByPermission=TableData 5050254=R;
+                                  CaptionML=[DEU=Reisekosten erfassen;
+                                             ENU=Travel Recording];
+                                  RunObject=Page 5050291;
+                                  Image=TileCurrency }
+                }
+                 }
+
+    { 50004;1  ;Group     ;
+                Name=Vacation;
+                CaptionML=[DEU=Urlaub;
+                           ENU=Vacation];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 50005   ;0   ;Action    ;
+                                  Name=Page Soft-Terminal/T;
+                                  CaptionML=[DEU=Soft-Terminal Full-Client;
+                                             ENU=Soft-Terminal Full-Client];
+                                  RunObject=Page 5056709;
+                                  Image=TileCamera }
+                }
+                 }
+
+    { 50001;1  ;Group     ;
+                Name=Reports;
+                CaptionML=[DEU=Berichte;
+                           ENU=Reports];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5025851 ;    ;Action    ;
+                                  Name=JobTimeControll;
+                                  CaptionML=[DEU=Projektzeitenkontrolle;
+                                             ENU=Job-Time Controll];
+                                  Image=TileReport;
+                                  OnAction=VAR
+                                             userSetupLoc@5025851 : Record 91;
+                                             resourceLoc@5025852 : Record 156;
+                                             jobTimeControllLoc@5025850 : Report 5025870;
+                                             startDateLoc@5025853 : Date;
+                                             endDateLoc@5025854 : Date;
+                                           BEGIN
+                                             IF userSetupLoc.GET(USERID) THEN BEGIN
+                                               IF SelectMonth(startDateLoc, endDateLoc) THEN BEGIN
+                                                 resourceLoc.SETFILTER("No.", userSetupLoc."Resource No.");
+                                                 resourceLoc.SETRANGE("Date Filter", startDateLoc, endDateLoc);
+                                                 // start psa006.mr
+                                                 //jobTimeControllLoc.USEREQUESTPAGE(FALSE);
+                                                 // stop psa006.mr
+                                                 jobTimeControllLoc.SETTABLEVIEW(resourceLoc);
+                                                 jobTimeControllLoc.RUNMODAL;
+                                               END;
+                                             END;
+                                           END;
+                                            }
+                  { 5025852 ;    ;Action    ;
+                                  Name=ActivityConfirmation;
+                                  CaptionML=[DEU=Leistungsnachweis;
+                                             ENU=Activity Confirmation];
+                                  Image=TileReport;
+                                  OnAction=VAR
+                                             jobLoc@5025853 : Record 167;
+                                             userSetupLoc@5025851 : Record 91;
+                                             activityConfirmationLoc@5025850 : Report 5025871;
+                                             jobTimeProjectsLoc@5025852 : Page 5026248;
+                                             startDateLoc@5025854 : Date;
+                                             endDateLoc@5025855 : Date;
+                                           BEGIN
+                                             IF userSetupLoc.GET(USERID) THEN BEGIN
+                                               jobTimeProjectsLoc.LOOKUPMODE(TRUE);
+                                               IF jobTimeProjectsLoc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                                 jobTimeProjectsLoc.GETRECORD(jobLoc);
+                                                 jobLoc.SETFILTER("No.", jobLoc."No.");
+                                                 IF SelectMonth(startDateLoc, endDateLoc) THEN BEGIN
+                                                   jobLoc.SETRANGE("Posting Date Filter", startDateLoc, endDateLoc);
+                                                   jobLoc.SETFILTER("Resource Filter", userSetupLoc."Resource No.");
+                                                   activityConfirmationLoc.SETTABLEVIEW(jobLoc);
+                                                   // start psa006.mr
+                                                   //activityConfirmationLoc.USEREQUESTPAGE(FALSE);
+                                                   // stop psa006.mr
+                                                   activityConfirmationLoc.RUNMODAL;
+                                                 END;
+                                               END;
+                                             END;
+                                           END;
+                                            }
+                }
+                 }
+
+    { 5025850;1;Group     ;
+                CaptionML=[DEU=Gebuchte Zeiten;
+                           ENU=Posted Times];
+                GroupType=CueGroup }
+
+    { 5025860;2;Field     ;
+                DecimalPlaces=0:2;
+                SourceExpr="Time Qty. last Week";
+                OnDrillDown=BEGIN
+                              // START PSA007.stw
+                              DrillDownFields(FIELDNO("Time Qty. last Week"));
+                              // STOP PSA007.stw
+                            END;
+
+                ImplicitType=Decimal }
+
+    { 5025854;2;Field     ;
+                CaptionML=[DEU=Letzte Woche;
+                           ENU=Last Week];
+                SourceExpr=PercLastWeek;
+                AutoFormatType=10;
+                AutoFormatExpr='<Precision,0:0><Standard Format,9>%';
+                Visible=UserHasReadPermission;
+                ImplicitType=Decimal }
+
+    { 5025861;2;Field     ;
+                DecimalPlaces=0:2;
+                SourceExpr="Time Qty. this Week";
+                OnDrillDown=BEGIN
+                              DrillDownFields(FIELDNO("Time Qty. this Week"));
+                            END;
+
+                ImplicitType=Decimal }
+
+    { 5025853;2;Field     ;
+                CaptionML=[DEU=Diese Woche bis Heute;
+                           ENU=This Week till Today];
+                SourceExpr=PercThisWeek;
+                AutoFormatType=10;
+                AutoFormatExpr='<Precision,0:0><Standard Format,9>%';
+                Visible=UserHasReadPermission;
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+    VAR
+      UserSetup@5025850 : Record 91;
+      PercThisWeek@5025851 : Decimal;
+      PercLastWeek@5025852 : Decimal;
+      C_PSA001@5025853 : TextConst 'DEU=Bitte einen Monat ausw„hlen.;ENU=Please choose a month.';
+      UserHasReadPermission@5025854 : Boolean INDATASET;
+
+    LOCAL PROCEDURE SelectMonth@5025850(VAR startDateVar@5025850 : Date;VAR endDateVar@5025851 : Date) : Boolean;
+    VAR
+      dateLoc@5025853 : Record 2000000007;
+      selectedLoc@5025858 : Integer;
+      iLoc@5025854 : Integer;
+      numberOfMonthsLoc@5025857 : Integer;
+      monthStrLoc@5025855 : Text;
+    BEGIN
+      numberOfMonthsLoc := 6;
+
+      dateLoc.GET(dateLoc."Period Type"::Month,CALCDATE('<-CM>',TODAY));
+      dateLoc.SETRANGE("Period Type",dateLoc."Period Type"::Month);
+      FOR iLoc := 1 TO numberOfMonthsLoc DO BEGIN
+        monthStrLoc := monthStrLoc + dateLoc."Period Name" + ' ' + FORMAT(DATE2DMY(dateLoc."Period Start", 3));
+        IF iLoc <> numberOfMonthsLoc THEN BEGIN
+          monthStrLoc := monthStrLoc + ',';
+        END;
+        dateLoc.NEXT(-1);
+      END;
+
+      selectedLoc := STRMENU(monthStrLoc,1,C_PSA001);
+      IF selectedLoc = 0 THEN BEGIN
+        EXIT(FALSE);
+      END;
+      dateLoc.NEXT(numberOfMonthsLoc - selectedLoc + 1);
+
+      startDateVar := dateLoc."Period Start";
+      endDateVar := DMY2DATE(DATE2DMY(dateLoc."Period End", 1), DATE2DMY(dateLoc."Period End", 2), DATE2DMY(dateLoc."Period End", 3));
+
+      EXIT(TRUE);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     81           Created
+    }
+    END.
+  }
+}
+

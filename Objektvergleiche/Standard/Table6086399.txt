@@ -1,0 +1,80 @@
+OBJECT Table 6086399 CEM Assisted Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.06.21;
+    Time=01:00:00;
+    Version List=EMW111.00.00.8.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=UnterstÅtztes Setup;
+               ENU=Assisted Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Page ID             ;Integer       ;CaptionML=[DEU=Seiten-ID;
+                                                              ENU=Page ID] }
+    { 2   ;   ;Name                ;Text250       ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 3   ;   ;Order               ;Integer       ;CaptionML=[DEU=Reihenfolge;
+                                                              ENU=Order] }
+    { 4   ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Nicht abgeschlossen,Abgeschlossen;
+                                                                    ENU=Not Completed,Completed];
+                                                   OptionString=Not Completed,Completed }
+  }
+  KEYS
+  {
+    {    ;Page ID                                 ;Clustered=Yes }
+    {    ;Order                                    }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      RunSetupAgainQst@1000 : TextConst 'DEU=Sie haben das fÅr %1 unterstÅtzte Setup bereits ausgefÅhrt.\\Mîchten Sie sie erneut ausfÅhren?;ENU=You have already completed the %1 assisted setup guide.\\Do you want to run it again?';
+
+    [Integration]
+    PROCEDURE OnRegisterAssistedSetup@2(VAR AssistedSetupTemp@1000 : TEMPORARY Record 6086399);
+    BEGIN
+    END;
+
+    PROCEDURE RunAssistedSetup@4();
+    VAR
+      AssistedSetup@1000 : Record 1803;
+    BEGIN
+      IF Status = Status::Completed THEN
+        IF NOT CONFIRM(RunSetupAgainQst,FALSE,Name) THEN
+          EXIT;
+
+      COMMIT;
+      PAGE.RUNMODAL("Page ID");
+      OnUpdateAssistedSetupStatus(Rec);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUpdateAssistedSetupStatus@1(VAR AssistedSetup@1000 : Record 6086399);
+    BEGIN
+    END;
+
+    PROCEDURE AddAssistedSetup@3(PageID@1001 : Integer;PageName@1002 : Text[250];OrderNo@1003 : Integer;SetupStatus@1004 : Integer);
+    VAR
+      AssisteSetup@1000 : Record 6086399;
+    BEGIN
+      AssisteSetup."Page ID" := PageID;
+      AssisteSetup.Name := PageName;
+      AssisteSetup.Order := OrderNo;
+      AssisteSetup.Status := SetupStatus;
+      IF NOT AssisteSetup.INSERT THEN
+        AssisteSetup.MODIFY;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

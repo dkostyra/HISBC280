@@ -1,0 +1,140 @@
+OBJECT Table 5050288 CRK Rate Stage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.05.21;
+    Time=12:00:00;
+    Version List=CRK13.13.03.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF KeyAlreadyExists() THEN
+                 ERROR(RecordAlreadyExistsErr);
+             END;
+
+    CaptionML=[DEU=RK-Stufe;
+               ENU=TE-Rate Detail];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 100 ;   ;TE Voucher Type     ;Code20        ;TableRelation="CRK Voucher Type";
+                                                   CaptionML=[DEU=RK-Belegart;
+                                                              ENU=TE Voucher Type];
+                                                   NotBlank=Yes }
+    { 110 ;   ;Expenses Group      ;Code20        ;TableRelation="CRK Expenses Group";
+                                                   CaptionML=[DEU=Spesengruppe;
+                                                              ENU=Expenses Group] }
+    { 120 ;   ;TE Country          ;Code10        ;TableRelation="CRK Country";
+                                                   CaptionML=[DEU=RK-Land;
+                                                              ENU=TE Country] }
+    { 130 ;   ;Valid From          ;Date          ;CaptionML=[DEU=gÅltig ab;
+                                                              ENU=Valid From] }
+    { 140 ;   ;Duration (Hours)    ;Integer       ;CaptionML=[DEU=Stunden;
+                                                              ENU=Duration (Hours)] }
+    { 150 ;   ;Distance            ;Decimal       ;CaptionML=[DEU=Entfernung;
+                                                              ENU=Distance] }
+    { 160 ;   ;Voucher Type Driving;Code20        ;TableRelation="CRK Voucher Type";
+                                                   CaptionML=[DEU=Belegart Fahrtkosten;
+                                                              ENU=Voucher Type Driving] }
+    { 170 ;   ;Regular Worktime    ;Option        ;CaptionML=[DEU=RegulÑre Arbeitszeit;
+                                                              ENU=Regular Worktime];
+                                                   OptionCaptionML=[DEU=Undefiniert,Innerhalb Arbeitszeit,Au·erhalb Arbeitszeit,Arbeitsfreier Tag,Au·erhalb Arbeitszeit+Arbeitsfrei;
+                                                                    ENU=Undefined,Regular,Before/After,Free Day,Before/After+Free Day];
+                                                   OptionString=Undefined,Regular,Before/After,Free Day,Before/After+Free Day }
+    { 180 ;   ;Day Of Journey      ;Option        ;CaptionML=[DEU=Tag der Reise;
+                                                              ENU=Day Of Journey];
+                                                   OptionCaptionML=[DEU=Undefiniert,Erster Tag,Letzter Tag,Mitteltag;
+                                                                    ENU=Undefined,First Day,Last Day,Middle Day];
+                                                   OptionString=Undefined,First Day,Last Day,Middle Day }
+    { 200 ;   ;Time of Departure   ;Time          ;CaptionML=[DEU=Abfahrtzeit;
+                                                              ENU=Time of Departure] }
+    { 210 ;   ;Step                ;Integer       ;CaptionML=[DEU=Stufe;
+                                                              ENU=Step] }
+    { 220 ;   ;Travel Days         ;Option        ;CaptionML=[DEU=Reisetage;
+                                                              ENU=Travel Days];
+                                                   OptionCaptionML=[DEU=Undefiniert,Eintagesreise,Mehrtagesreise;
+                                                                    ENU=Undefined,Single Day,Several Days];
+                                                   OptionString=Undefined,Single Day,Several Days }
+    { 230 ;   ;Maximum Days        ;Integer       ;CaptionML=[DEU=Maximale Reisetage;
+                                                              ENU=Maximum Days] }
+    { 300 ;   ;Taxfree Amount      ;Decimal       ;CaptionML=[DEU=Steuerfreier Betrag;
+                                                              ENU=Taxfree Amount] }
+    { 310 ;   ;Surcharge           ;Decimal       ;CaptionML=[DEU=Zuschlag/Abschlag;
+                                                              ENU=Surcharge] }
+    { 320 ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 330 ;   ;Currency Surcharge  ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=WÑhrung Zuschlag;
+                                                              ENU=Currency Surcharge] }
+    { 340 ;   ;Alternate Amount    ;Decimal       ;CaptionML=[DEU=Alternativer Betrag;
+                                                              ENU=Alternate Amount] }
+    { 350 ;   ;Currency Alternate Amount;Code10   ;TableRelation=Currency;
+                                                   CaptionML=[DEU=WÑhrung Alternativbetrag;
+                                                              ENU=Currency Alternate Amount] }
+    { 360 ;   ;Kilometer Private Car Total;Decimal;CaptionML=[DEU=Kilometer Privatwagen Total;
+                                                              ENU=Kilometer Private Car Total] }
+    { 370 ;   ;Kilometer Staff Car Total;Decimal  ;CaptionML=[DEU=Kilometer Dienstwagen gesamt;
+                                                              ENU=Kilometer Staff Car Total] }
+    { 380 ;   ;Difference          ;Boolean       ;CaptionML=[DEU=Abweichung;
+                                                              ENU=Difference] }
+    { 610 ;   ;Job Item            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Projekt Artikel;
+                                                              ENU=Job Item] }
+    { 620 ;   ;Job Item Variant Code;Code10       ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Job Item));
+                                                   CaptionML=[DEU=Projektartikel Varianten Code;
+                                                              ENU=Job Item Variant Code] }
+    { 630 ;   ;Check Accomodation  ;Boolean       ;CaptionML=[DEU=öbernachtung prÅfen;
+                                                              ENU=Check Accomodation] }
+    { 700 ;   ;AdditionalVoucherTypeNotActive;Boolean;
+                                                   CaptionML=[DEU=Folgebelegart nicht aktiv;
+                                                              ENU=Additional Voucher Type not active] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;TE Voucher Type,Expenses Group,TE Country,Valid From,Duration (Hours),Distance,Voucher Type Driving,Regular Worktime,Day Of Journey,Time of Departure,Kilometer Private Car Total,Kilometer Staff Car Total,Step,Travel Days,Difference,Maximum Days }
+    {    ;Step                                     }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      RecordAlreadyExistsErr@1113400000 : TextConst 'DEU=Ein Datensatz mit diesen Eigenschaften ist bereits vorhanden;ENU=A record with these properties exists already';
+
+    LOCAL PROCEDURE KeyAlreadyExists@1113400000() rKeyExsists : Boolean;
+    VAR
+      lRateStage@1113400000 : Record 5050288;
+    BEGIN
+      lRateStage.SETCURRENTKEY("TE Voucher Type","Expenses Group","TE Country","Valid From","Duration (Hours)",Distance,"Voucher Type Driving",
+                               "Regular Worktime","Day Of Journey","Time of Departure","Kilometer Private Car Total","Kilometer Staff Car Total",
+                               Step,"Travel Days",Difference,"Maximum Days");
+      lRateStage.SETRANGE("TE Voucher Type",Rec."TE Voucher Type");
+      lRateStage.SETRANGE("Expenses Group",Rec."Expenses Group");
+      lRateStage.SETRANGE("TE Country",Rec."TE Country");
+      lRateStage.SETRANGE("Valid From",Rec."Valid From");
+      lRateStage.SETRANGE("Duration (Hours)",Rec."Duration (Hours)");
+      lRateStage.SETRANGE(Distance,Rec.Distance);
+      lRateStage.SETRANGE("Voucher Type Driving",Rec."Voucher Type Driving");
+      lRateStage.SETRANGE("Regular Worktime",Rec."Regular Worktime");
+      lRateStage.SETRANGE("Day Of Journey",Rec."Day Of Journey");
+      lRateStage.SETRANGE("Time of Departure",Rec."Time of Departure");
+      lRateStage.SETRANGE("Kilometer Private Car Total",Rec."Kilometer Private Car Total");
+      lRateStage.SETRANGE("Kilometer Staff Car Total",Rec."Kilometer Staff Car Total");
+      lRateStage.SETRANGE(Step,Rec.Step);
+      lRateStage.SETRANGE("Travel Days",Rec."Travel Days");
+      lRateStage.SETRANGE(Difference,Rec.Difference);
+      lRateStage.SETRANGE("Maximum Days",Rec."Maximum Days");
+      rKeyExsists := NOT lRateStage.ISEMPTY();
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

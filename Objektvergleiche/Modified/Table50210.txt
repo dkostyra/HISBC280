@@ -1,0 +1,276 @@
+OBJECT Table 50210 Sanction Data Protocol
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.02.23;
+    Time=13:38:09;
+    Version List=KVS14.16;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               NoSeriesMgtLoc@50000 : Codeunit 396;
+               SAPInterfaceSetupLoc@50001 : Record 50200;
+             BEGIN
+               SAPInterfaceSetupLoc.GET;
+               SAPInterfaceSetupLoc.TESTFIELD("Sanction check active");
+               "Date/Time" := CURRENTDATETIME;
+
+               IF GUIALLOWED AND
+                  ("Transaction No." = '' )
+               THEN BEGIN
+                 Type := Type::Manual;
+                 "Transaction No." := NoSeriesMgtLoc.GetNextNo(SAPInterfaceSetupLoc."Transation Nos.",TODAY,TRUE);
+                 "No." := "Transaction No.";
+               END;
+             END;
+
+    OnModify=BEGIN
+               IF GUIALLOWED AND
+                 (Type <> Type::Manual) AND
+                 (("Out. Address" <> xRec."Out. Address") OR
+                  ("Out. City" <> xRec."Out. City") OR
+                  ("Out. Country Code" <> xRec."Out. Country Code") OR
+                  ("Out. Name" <> xRec."Out. Name"))
+               THEN BEGIN
+                 ERROR(C_CannotChangeManualErr,Type::Manual);
+               END;
+             END;
+
+    CaptionML=[DEU=Sanktionsdaten Protokoll;
+               ENU=Sanction Data Protocol];
+    LookupPageID=Page50210;
+    DrillDownPageID=Page50210;
+  }
+  FIELDS
+  {
+    { 2   ;   ;Transaction No.     ;Code20        ;CaptionML=[DEU=Vorgangsnr.;
+                                                              ENU=Transaction No.];
+                                                   Editable=No }
+    { 10  ;   ;Date/Time           ;DateTime      ;CaptionML=[DEU=Datum/Uhrzeit;
+                                                              ENU=Date/Time] }
+    { 11  ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=,Debitor,Kreditor,Kontakt,Lieferadresse,Manuell;
+                                                                    ENU=,Customer,Vendor,Contact,Shipment Address,Manual];
+                                                   OptionString=,Customer,Vendor,Contact,Shipment Address,Manual }
+    { 12  ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Type=CONST(Vendor)) Vendor
+                                                                 ELSE IF (Type=CONST(Contact)) Contact;
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 13  ;   ;Out. Action         ;Option        ;CaptionML=[DEU=Ausg. Aktion;
+                                                              ENU=Out. Action];
+                                                   OptionCaptionML=[DEU=HinzufÅgen,Lîschen,éndern;
+                                                                    ENU=New,Delete,Update];
+                                                   OptionString=New,Delete,Update }
+    { 14  ;   ;Out. Name           ;Text100       ;CaptionML=[DEU=Ausg. Name;
+                                                              ENU=Out. Name] }
+    { 15  ;   ;Out. City           ;Text50        ;CaptionML=[DEU=Ausg. Ort;
+                                                              ENU=Out. City] }
+    { 16  ;   ;Out. Country Code   ;Code10        ;CaptionML=[DEU=Ausg. LÑnder/Regionscode;
+                                                              ENU=Out. Country Code] }
+    { 17  ;   ;Out. Address        ;Text100       ;CaptionML=[DEU=Ausg. Adresse;
+                                                              ENU=Out. Address] }
+    { 18  ;   ;Inc. Response       ;Option        ;CaptionML=[DEU=Eing. Antwort;
+                                                              ENU=Inc. Response];
+                                                   OptionCaptionML=[DEU=" ,Sperren,Nicht sperren";
+                                                                    ENU=" ,Block,Don't Block"];
+                                                   OptionString=[ ,Block,Don't Block] }
+    { 19  ;   ;Duration            ;Duration      ;CaptionML=[DEU=Dauer;
+                                                              ENU=Duration] }
+    { 20  ;   ;Sanction Check Response;BLOB       ;OnLookup=BEGIN
+                                                              DownloadResponse;
+                                                            END;
+
+                                                   CaptionML=[DEU=Antwort SanktionsprÅfung;
+                                                              ENU=Sanction Check Response] }
+    { 21  ;   ;Release Reason      ;Text100       ;TableRelation="Release Reason".Description;
+                                                   OnValidate=VAR
+                                                                UserSetupLoc@50000 : Record 91;
+                                                                ZerberusSanctionCheckMgtLoc@50002 : Codeunit 50210;
+                                                              BEGIN
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Freigabegrund;
+                                                              ENU=Release Reason] }
+    { 22  ;   ;Position of the audit log ID;Text10;CaptionML=[DEU=Position der ID des Audit-Logs;
+                                                              ENU=Position of the audit log ID];
+                                                   Description=AUDITPOS }
+    { 23  ;   ;Date of the check in Zerberus;Date ;CaptionML=[DEU=Datum der PrÅfung in Zerberus;
+                                                              ENU=Date of the check in Zerberus];
+                                                   Description=AEDAT }
+    { 24  ;   ;Time of testing in Zerberus;Time   ;CaptionML=[DEU=Uhrzeit der PrÅfung in Zerberus;
+                                                              ENU=Time of testing in Zerberus];
+                                                   Description=AEZET }
+    { 25  ;   ;SAP User ID         ;Code12        ;CaptionML=[DEU=SAP User ID;
+                                                              ENU=SAP User ID];
+                                                   Description=AENAM }
+    { 26  ;   ;Status Address Check Zerberus;Option;
+                                                   OnValidate=BEGIN
+                                                                CASE "Status Address Check Zerberus" OF
+                                                                  "Status Address Check Zerberus"::OKAY:
+                                                                    BEGIN
+                                                                      "Inc. Response" := "Inc. Response"::"Don't Block";
+                                                                    END;
+                                                                  "Status Address Check Zerberus"::SUSPECT:
+                                                                    BEGIN
+                                                                      "Inc. Response" := "Inc. Response"::Block;
+                                                                    END
+                                                                  ELSE BEGIN
+                                                                      "Inc. Response" := "Inc. Response"::" ";
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Status der AdressprÅfung in Zerberus;
+                                                              ENU=Status Address Check Zerberus];
+                                                   OptionCaptionML=[DEU=" ,OKAY,SUSPECT";
+                                                                    ENU=" ,OKAY,SUSPECT"];
+                                                   OptionString=[ ,OKAY,SUSPECT];
+                                                   Description=CHECKSTATUS }
+    { 27  ;   ;Version No. of Sanc. List;Text16   ;CaptionML=[DEU=Versionsnummer der Sanktionsliste;
+                                                              ENU=Version No. of Sanction List];
+                                                   Description=DPLVERSION }
+    { 28  ;   ;ID of the audit log ;Text10        ;CaptionML=[DEU=ID des Audit-Logs;
+                                                              ENU=ID of the audit log];
+                                                   Description=E_AUDITID }
+    { 29  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Abgeschlossen;
+                                                                    ENU=Open,Complete];
+                                                   OptionString=Open,Complete }
+    { 30  ;   ;Entry No. of suspect enties;Text6  ;CaptionML=[DEU=Lfd. Nr. verdÑchtigen ListeneintrÑge;
+                                                              ENU=Entry No. of suspect enties];
+                                                   Description=HITID }
+    { 31  ;   ;Type of suspected case;Option      ;CaptionML=[DEU=Art des Verdachtfalls;
+                                                              ENU=Type of suspected case];
+                                                   OptionCaptionML=[DEU=" ,BLE,EMBARGO";
+                                                                    ENU=" ,BLE,EMBARGO"];
+                                                   OptionString=[ ,BLE,EMBARGO];
+                                                   Description=HITTYPE }
+    { 32  ;   ;ID of list entry    ;Text30        ;CaptionML=[DEU=ID des Listeneintrags;
+                                                              ENU=ID of list entry];
+                                                   Description=DPLPOS }
+    { 33  ;   ;Percentage value of matching;Decimal;
+                                                   CaptionML=[DEU=Prozentwert der öbereinstimmung;
+                                                              ENU=Percentage value of matching];
+                                                   DecimalPlaces=1:5;
+                                                   Description=PERC }
+    { 34  ;   ;Rank of List Entries by pct.;Integer;
+                                                   CaptionML=[DEU=Ranking der ermittelten ListeneintrÑge nach Prozentwerten;
+                                                              ENU=Rank of List Entries by percentage];
+                                                   Description=RANKING }
+    { 35  ;   ;Release given       ;Boolean       ;OnValidate=VAR
+                                                                UserSetupLoc@50000 : Record 91;
+                                                                ZerberusSanctionCheckMgtLoc@50001 : Codeunit 50210;
+                                                              BEGIN
+                                                                TESTFIELD("Release Reason");
+                                                                IF NOT "Release given" AND xRec."Release given" THEN BEGIN
+                                                                  ERROR(C_CannotChangeReleaseCodeErr,FIELDCAPTION("Release given"));
+                                                                END;
+                                                                IF CONFIRM(C_ReleaseCurrRecConf,FALSE) THEN BEGIN
+                                                                  UserSetupLoc.GET(USERID);
+                                                                  UserSetupLoc.TESTFIELD("Compliance Officer",TRUE);
+                                                                  ZerberusSanctionCheckMgtLoc.ReleaseRecordFromLog(Rec);
+                                                                  "Release given by" := USERID;
+                                                                  "Release given on/at" := CURRENTDATETIME;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Freigabe erteilt;
+                                                              ENU=Release given] }
+    { 36  ;   ;Release given by    ;Code50        ;TableRelation=User."User Name";
+                                                   CaptionML=[DEU=Freigabe erteilt von;
+                                                              ENU=Release given by] }
+    { 37  ;   ;Release given on/at ;DateTime      ;CaptionML=[DEU=Freigabe erteilt am/um;
+                                                              ENU=Release given on/at] }
+    { 40  ;   ;Legal Basis         ;Text50        ;CaptionML=[DEU=Rechtliche Grundlage;
+                                                              ENU=Legal Basis];
+                                                   Description=DPLVERORDNUNG }
+    { 41  ;   ;Link to orig. Entry ;Text100       ;CaptionML=[DEU=Link zur orig. Sanktionsliste;
+                                                              ENU=Link to orig. Entry];
+                                                   Description=DPLPDF }
+    { 42  ;   ;Date of Deletion    ;Date          ;CaptionML=[DEU=Lîschdatum;
+                                                              ENU=Date of Deletion];
+                                                   Description=DPLDELDATUM }
+    { 43  ;   ;Entry Symbol        ;Text20        ;CaptionML=[DEU=KÅrzel des Eintrags;
+                                                              ENU=Entry Symbol];
+                                                   Description=DPLART }
+    { 44  ;   ;Entry Type          ;Text30        ;CaptionML=[DEU=Art des Eintrags;
+                                                              ENU=Entry Type];
+                                                   Description=DPLTYPE }
+    { 45  ;   ;Alias Entry No.     ;Text30        ;CaptionML=[DEU=Lfd. Nr. der Aliase;
+                                                              ENU=Alias Entry No.];
+                                                   Description=DPLUPOS }
+    { 46  ;   ;Name                ;Text100       ;CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   Description=NAME }
+    { 47  ;   ;Gender              ;Text20        ;CaptionML=[DEU=Geschlecht;
+                                                              ENU=Gender];
+                                                   Description=GENDER }
+    { 48  ;   ;Title               ;Text30        ;CaptionML=[DEU=Titel;
+                                                              ENU=Title];
+                                                   Description=TITLE }
+    { 49  ;   ;Function            ;Text50        ;CaptionML=[DEU=Funktion;
+                                                              ENU=Function];
+                                                   Description=FUNCTION }
+    { 50  ;   ;Country             ;Text50        ;CaptionML=[DEU=Land;
+                                                              ENU=Country];
+                                                   Description=LAND }
+    { 51  ;   ;Street              ;Text50        ;CaptionML=[DEU=Strasse;
+                                                              ENU=Street];
+                                                   Description=STRASSE }
+    { 52  ;   ;City                ;Text50        ;CaptionML=[DEU=Ort;
+                                                              ENU=City];
+                                                   Description=ORT }
+  }
+  KEYS
+  {
+    {    ;Transaction No.,Type,No.                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      C_CannotChangeManualErr@60000 : TextConst 'DEU=Sie dÅrfen nur DatensÑtze mit der Art %1 Ñndern, solange diese noch nicht geprÅft wurden.;ENU=You can only manually change data records with type %1 as long as they have not yet been checked.';
+      C_ReleaseCurrRecConf@50001 : TextConst 'DEU=Mîchten Sie den aktuellen Datensatz freigeben?;ENU=Do you want to release the current record?';
+      C_CannotChangeReleaseCodeErr@50000 : TextConst 'DEU=Sie dÅfen %1 nicht Ñndern, wenn der Datensatz bereits freigegeben wurde.;ENU=You cannot change %1 if it has already been released.';
+
+    LOCAL PROCEDURE DownloadResponse@50000();
+    VAR
+      FileMgtLoc@50001 : Codeunit 419;
+      SanctionDataProtocolLoc@50003 : Record 50210;
+      TempBlobLoc@50000 : TEMPORARY Record 99008535;
+      FileNameLoc@50002 : Text;
+    BEGIN
+      SanctionDataProtocolLoc.SETRANGE("Transaction No.",Rec."Transaction No.");
+      IF SanctionDataProtocolLoc.FINDLAST THEN BEGIN
+        CALCFIELDS("Sanction Check Response");
+        TempBlobLoc.INIT;
+        TempBlobLoc.Blob := SanctionDataProtocolLoc."Sanction Check Response";
+        FileNameLoc := FileMgtLoc.ServerTempFileName('xml');
+        FileMgtLoc.BLOBExportToServerFile(TempBlobLoc,FileNameLoc);
+        FileMgtLoc.MoveAndRenameClientFile(FileMgtLoc.DownloadTempFile(FileNameLoc),
+                                           FileMgtLoc.SaveFileDialog(FIELDCAPTION("Sanction Check Response"),'*.xml',''),
+                                           '.xml');
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw     209          Created
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,548 @@
+OBJECT Page 50020 Excel Mapping Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.10.21;
+    Time=12:15:43;
+    Modified=Yes;
+    Version List=HIS105,KVS035;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table50017;
+    PageType=Card;
+    OnModifyRecord=BEGIN
+                     IF (Status = Status::Released) AND (xRec.Status = xRec.Status::Released) THEN
+                       ERROR(Errtext001);
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 60009   ;    ;ActionContainer;
+                      Name=Action;
+                      ActionContainerType=NewDocumentItems }
+      { 60010   ;1   ;Action    ;
+                      Name=Export;
+                      CaptionML=[DEU=Export;
+                                 ENU=Export];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Excel;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 rp50053@60000 : Report 50053;
+                               BEGIN
+                                 CALCFIELDS("Parameter Field Name");
+                                 rp50053.SetMainTable("Main Table No.","Main Field No.",Rec."Nr.",FALSE,Rec."Parameter Field Value",Rec."Parameter Field Name");
+                                 rp50053.RUNMODAL;
+                               END;
+                                }
+      { 60026   ;1   ;Action    ;
+                      Name=Release;
+                      CaptionML=[DEU=Freigabe;
+                                 ENU=Release];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ReleaseDoc;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 Status := Status::Released;
+                                 MODIFY;
+                               END;
+                                }
+      { 60027   ;1   ;Action    ;
+                      Name=Reopen;
+                      CaptionML=[DEU=Status zurÅcksetzen;
+                                 ENU=Reopen];
+                      Promoted=Yes;
+                      Image=ReOpen;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 Status := Status::Open;
+                                 MODIFY;
+                               END;
+                                }
+      { 60013   ;1   ;Action    ;
+                      Name=Import;
+                      CaptionML=[DEU=Import;
+                                 ENU=Import];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 rp50053@60000 : Report 50053;
+                               BEGIN
+                                 CALCFIELDS("Parameter Field Name");
+                                 rp50053.SetMainTable("Main Table No.","Main Field No.",Rec."Nr.",TRUE,Rec."Parameter Field Value",Rec."Parameter Field Name");
+                                 rp50053.RUNMODAL;
+                               END;
+                                }
+      { 60020   ;1   ;ActionGroup;
+                      Name=Edit;
+                      CaptionML=[DEU=Bearbeiten;
+                                 ENU=Edit];
+                      Image=ExecuteBatch }
+      { 60019   ;2   ;Action    ;
+                      Name=Insert Fields;
+                      CaptionML=[DEU=Alle Felder einfÅgen;
+                                 ENU=Insert all Fields];
+                      Image=Insert;
+                      OnAction=VAR
+                                 irObject@60000 : Record 2000000001;
+                                 irFields@60001 : Record 2000000041;
+                                 ExMap@60002 : Record 50018;
+                                 ExMap2@60004 : Record 50018;
+                                 pos@60003 : Integer;
+                               BEGIN
+                                 IF "Main Table No." <> 0 THEN BEGIN
+                                   ExMap.SETRANGE("Report No.",Rec."Nr.");
+                                   IF ExMap.FINDLAST THEN
+                                     pos := ExMap.Position
+                                   ELSE
+                                     pos := 0;
+                                   irObject.SETRANGE(Type,irObject.Type::Table);
+                                   irObject.SETRANGE(ID,"Main Table No.");
+                                   IF irObject.FINDFIRST THEN BEGIN
+                                     irFields.SETRANGE(TableNo,irObject.ID);
+                                     irFields.SETRANGE(Class,irFields.Class::Normal);
+                                     IF irFields.FINDSET THEN REPEAT
+                                       ExMap2.RESET;
+                                       ExMap2.SETRANGE("Report No.",Rec."Nr.");
+                                       ExMap2.SETRANGE("Source Table No.",irObject.ID);
+                                       ExMap2.SETRANGE("Source Field No.",irFields."No.");
+                                       IF NOT ExMap2.FINDFIRST THEN BEGIN
+                                         pos += 1;
+                                         ExMap.INIT;
+                                         ExMap."Report No." := "Nr.";
+                                         ExMap.Position := pos;
+                                         IF "Import Only" THEN
+                                           ExMap."Field Type" := ExMap."Field Type"::Input;
+                                         ExMap.VALIDATE("Source Table No.",irObject.ID);
+                                         ExMap.VALIDATE("Source Field No.",irFields."No.");
+                                         ExMap.INSERT;
+                                       END;
+                                     UNTIL irFields.NEXT = 0;
+
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 50001   ;2   ;Action    ;
+                      Name=Export Mapping;
+                      CaptionML=DEU=Mapping Exportieren;
+                      OnAction=VAR
+                                 xmlMapImEx@60000 : XMLport 50007;
+                                 irExMapHeader@60001 : Record 50017;
+                               BEGIN
+                                 irExMapHeader.SETRANGE("Nr.","Nr.");
+                                 xmlMapImEx.SETTABLEVIEW(irExMapHeader);
+                                 xmlMapImEx.RUN;
+                               END;
+                                }
+      { 50000   ;2   ;Action    ;
+                      Name=Import Mapping;
+                      CaptionML=DEU=Mapping Importieren;
+                      OnAction=VAR
+                                 xmlMapImEx@60001 : XMLport 50007;
+                                 irExMapHeader@60000 : Record 50017;
+                               BEGIN
+                                 xmlMapImEx.RUN;
+                               END;
+                                }
+      { 60036   ;2   ;Action    ;
+                      Name=Copy Mapping;
+                      CaptionML=DEU=Mapping kopieren;
+                      OnAction=BEGIN
+                                 CopyMapping;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 60000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 60001;1  ;Group     ;
+                Name=Main Table;
+                CaptionML=DEU=Haupttabelle;
+                GroupType=Group }
+
+    { 60002;2  ;Field     ;
+                SourceExpr="Nr.";
+                ImplicitType=Integer }
+
+    { 60003;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Import Only";
+                ImplicitType=Boolean }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Run Insert Trigger";
+                ImplicitType=Boolean }
+
+    { 60004;2  ;Field     ;
+                SourceExpr="Main Table No.";
+                OnValidate=VAR
+                             rObject@60000 : Record 2000000001;
+                             rField@60001 : Record 2000000041;
+                             RecRef@60002 : RecordRef;
+                             FieldRef@60003 : FieldRef;
+                             KeyRef@60004 : KeyRef;
+                             KeyIndex@60005 : Integer;
+                             j@60006 : Integer;
+                             ExMap@60007 : Record 50018;
+                             ExHeader@60008 : Record 50017;
+                             ViewFormula@60009 : Text[250];
+                           BEGIN
+                             IF "Main Table No." = 0 THEN
+                               EXIT;
+
+                             RecRef.OPEN("Main Table No.");
+                             CLEAR(KeyRef);
+
+                             KeyIndex := 1;
+
+                             RecRef.CURRENTKEYINDEX(KeyIndex);
+                             KeyRef := RecRef.KEYINDEX(KeyIndex);
+                             IF RecRef.FINDLAST THEN;
+                             "Main Field No." := 0;
+                             "Main Field 2 No."  := 0;
+                             "Main Field 3 No." := 0;
+                             FOR j := 1 TO KeyRef.FIELDCOUNT DO BEGIN
+                               CLEAR(FieldRef);
+                               FieldRef := KeyRef.FIELDINDEX(j);
+                               IF j = 1 THEN BEGIN
+                                 "Main Field No." := FieldRef.NUMBER;
+                                 ViewFormula := STRSUBSTNO('WHERE(%1=CONST(',FieldRef.NAME) + '%1)';
+                               END;
+                               IF j = 2 THEN BEGIN
+                                 "Main Field 2 No." := FieldRef.NUMBER;
+                                 ViewFormula := ViewFormula + STRSUBSTNO(',%1=CONST(',FieldRef.NAME) + '%2)';
+                               END;
+                               IF j = 3 THEN BEGIN
+                                 "Main Field 3 No." := FieldRef.NUMBER;
+                                 ViewFormula := ViewFormula + STRSUBSTNO(',%1=CONST(',FieldRef.NAME) + '%3)';
+                               END;
+                               IF j = 4 THEN BEGIN
+                                 "Main Field 4 No." := FieldRef.NUMBER;
+                                 ViewFormula := ViewFormula + STRSUBSTNO(',%1=CONST(',FieldRef.NAME) + '%4)';
+                               END;
+                             END;
+                             ViewFormula := ViewFormula + ')';
+                             FOR j := 1 TO KeyRef.FIELDCOUNT DO BEGIN
+                               CLEAR(FieldRef);
+                               FieldRef := KeyRef.FIELDINDEX(j);
+
+                               IF j = 1 THEN BEGIN
+                                 ExMap.INIT;
+                                 ExMap."Report No." := Rec."Nr.";
+                                 ExMap.Position := j;
+                                 ExMap.VALIDATE("Source Table No.",Rec."Main Table No.");
+                                 ExMap."View Formula" := ViewFormula;
+                                 ExMap.VALIDATE("Source Field No.",FieldRef.NUMBER);
+                                 ExMap.INSERT(TRUE);
+                               END;
+                               IF j = 2 THEN BEGIN
+                                 ExMap.INIT;
+                                 ExMap."Report No." := Rec."Nr.";
+                                 ExMap.Position := j;
+                                 ExMap.VALIDATE("Source Table No.",Rec."Main Table No.");
+                                 ExMap."View Formula" := ViewFormula;
+                                 ExMap.VALIDATE("Source Field No.",FieldRef.NUMBER);
+                                 ExMap.INSERT(TRUE);
+                               END;
+                               IF j = 3 THEN BEGIN
+                                 ExMap.INIT;
+                                 ExMap."Report No." := Rec."Nr.";
+                                 ExMap.Position := j;
+                                 ExMap.VALIDATE("Source Table No.",Rec."Main Table No.");
+                                 ExMap."View Formula" := ViewFormula;
+                                 ExMap.VALIDATE("Source Field No.",FieldRef.NUMBER);
+                                 ExMap.INSERT(TRUE);
+                               END;
+                               IF j = 4 THEN BEGIN
+                                 ExMap.INIT;
+                                 ExMap."Report No." := Rec."Nr.";
+                                 ExMap.Position := j;
+                                 ExMap.VALIDATE("Source Table No.",Rec."Main Table No.");
+                                 ExMap."View Formula" := ViewFormula;
+                                 ExMap.VALIDATE("Source Field No.",FieldRef.NUMBER);
+                                 ExMap.INSERT(TRUE);
+                               END;
+                             END;
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 60005;2  ;Field     ;
+                SourceExpr="Main Table Description";
+                ImplicitType=Text100 }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Key Index";
+                ImplicitType=Integer }
+
+    { 50003;2  ;Field     ;
+                SourceExpr=Key;
+                ImplicitType=Text250 }
+
+    { 60021;2  ;Field     ;
+                Lookup=Yes;
+                SourceExpr="Parameter Field No.";
+                LookupPageID=Fields Lookup;
+                DrillDownPageID=Fields Lookup;
+                OnValidate=BEGIN
+                             ValidateViewFormula;
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 60022;2  ;Field     ;
+                SourceExpr="Parameter Field Name";
+                ImplicitType=Text100 }
+
+    { 60023;2  ;Field     ;
+                ToolTipML=[DEU=%1 fÅr Kopfansichtsfilter;
+                           ENU=%1 for Header View Filter];
+                SourceExpr="Parameter Field Value";
+                OnValidate=BEGIN
+                             ValidateViewFormula;
+                           END;
+
+                OnLookup=VAR
+                           RecRef@60000 : RecordRef;
+                           VarRecRef@60001 : Variant;
+                           FldRef@60003 : FieldRef;
+                         BEGIN
+                           RecRef.OPEN("Main Table No.");
+                           VarRecRef := RecRef;
+
+                           IF PAGE.RUNMODAL(0,VarRecRef) = ACTION::LookupOK THEN BEGIN
+                             GLOBALLANGUAGE(1033);
+                             RecRef := VarRecRef;
+                             FldRef := RecRef.FIELD("Parameter Field No.");
+                             "Parameter Field Value" := FldRef.VALUE;
+                             GLOBALLANGUAGE(1031);
+                           END;
+                         END;
+
+                ImplicitType=Text100 }
+
+    { 60011;2  ;Field     ;
+                SourceExpr="View Formula";
+                ImplicitType=Text250 }
+
+    { 60012;2  ;Field     ;
+                ToolTipML=[DEU=%6 fÅr Kopfansichtsfilter, %6 fÅr Zeilenansichtsfilter;
+                           ENU="%6 for Header View Filter, %6 for Line View Filter "];
+                SourceExpr="Date Filter";
+                ImplicitType=Text30 }
+
+    { 60034;2  ;Field     ;
+                ToolTipML=[DEU=%7 fÅr Kopfansichtsfilter, %7 fÅr Zeilenansichtsfilter;
+                           ENU=%7 for Header View Filter, %7 for Line View Filter];
+                SourceExpr="Period Filter";
+                ImplicitType=Option }
+
+    { 60029;2  ;Field     ;
+                SourceExpr="New Tab per Record";
+                ImplicitType=Boolean }
+
+    { 60032;2  ;Field     ;
+                SourceExpr="New Tab Main Field Ref.";
+                ImplicitType=Integer }
+
+    { 60033;2  ;Field     ;
+                SourceExpr="Detail Table No.";
+                ImplicitType=Integer }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Pre-Processing Codeunit";
+                ImplicitType=Integer }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Post-Processing Codeunit";
+                ImplicitType=Integer }
+
+    { 60028;2  ;Field     ;
+                SourceExpr=Status;
+                ImplicitType=Option }
+
+    { 60035;2  ;Field     ;
+                SourceExpr="Page ID";
+                ImplicitType=Integer }
+
+    { 60018;1  ;Group     ;
+                Name=Main Fields;
+                CaptionML=DEU=Haupttabelle Bezugsfelder;
+                GroupType=Group }
+
+    { 60006;2  ;Field     ;
+                Lookup=Yes;
+                ToolTipML=[DEU=%1 fÅr Zeilenansichtsfilter;
+                           ENU=%1 for Line View Filter];
+                SourceExpr="Main Field No.";
+                LookupPageID=Fields Lookup;
+                DrillDownPageID=Fields Lookup;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 60014;2  ;Field     ;
+                Lookup=Yes;
+                ToolTipML=[DEU=%2 fÅr Zeilenansichtsfilter;
+                           ENU=%2 for Line View Filter];
+                SourceExpr="Main Field 2 No.";
+                LookupPageID=Fields Lookup;
+                DrillDownPageID=Fields Lookup;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 60016;2  ;Field     ;
+                Lookup=Yes;
+                ToolTipML=[DEU=%3 fÅr Zeilenansichtsfilter;
+                           ENU=%3 for Line View Filter];
+                SourceExpr="Main Field 3 No.";
+                LookupPageID=Fields Lookup;
+                DrillDownPageID=Fields Lookup;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 60030;2  ;Field     ;
+                ToolTipML=[DEU=%4 fÅr Zeilenansichtsfilter;
+                           ENU=%4 for Line View Filter];
+                SourceExpr="Main Field 4 No.";
+                LookupPageID=Fields Lookup;
+                DrillDownPageID=Fields Lookup;
+                ImplicitType=Integer }
+
+    { 60024;2  ;Field     ;
+                Lookup=Yes;
+                SourceExpr="Date Filter Field No.";
+                LookupPageID=Fields Lookup;
+                DrillDownPageID=Fields Lookup;
+                OnValidate=BEGIN
+                             ValidateViewFormula;
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 60007;2  ;Field     ;
+                SourceExpr="Main Field Name";
+                ImplicitType=Text100 }
+
+    { 60015;2  ;Field     ;
+                SourceExpr="Main Field 2 Name";
+                ImplicitType=Text100 }
+
+    { 60017;2  ;Field     ;
+                SourceExpr="Main Field 3 Name";
+                ImplicitType=Text100 }
+
+    { 60031;2  ;Field     ;
+                SourceExpr="Main Field 4 Name";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 60025;2  ;Field     ;
+                SourceExpr="Date Filter Field Name";
+                ImplicitType=Text100 }
+
+    { 60008;1  ;Part      ;
+                Name=Field Mapping;
+                CaptionML=DEU=Felder;
+                SubPageLink=Report No.=FIELD(Nr.);
+                PagePartID=Page50021;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      Errtext001@60000 : TextConst 'DEU=Freigegebene Belege kînnen nicht geÑndert werden.;ENU=It is not possible to edit released documents';
+
+    LOCAL PROCEDURE ValidateViewFormula@60000();
+    BEGIN
+
+      IF "Main Table No." <> 0 THEN BEGIN
+        IF "View Formula" <> '' THEN BEGIN
+          IF NOT CONFIRM('Update View Formula ?',TRUE) THEN
+            EXIT;
+        END;
+        "View Formula" := '';
+
+        IF "Parameter Field No." <> 0 THEN BEGIN
+          CALCFIELDS("Parameter Field Name");
+          "View Formula" := STRSUBSTNO('WHERE(%1=CONST(',"Parameter Field Name") + '%1)';
+        END;
+        IF "Date Filter Field No." <> 0 THEN BEGIN
+          CALCFIELDS("Date Filter Field Name");
+          IF "View Formula" = '' THEN
+            "View Formula" := STRSUBSTNO('WHERE(%1=FILTER(',"Date Filter Field Name") + '%6)'
+          ELSE
+            "View Formula" := "View Formula" + STRSUBSTNO(',%1=FILTER(',"Date Filter Field Name") + '%6)';
+        END;
+        IF "View Formula" <> '' THEN
+          "View Formula" := "View Formula" + ')';
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyMapping@60001();
+    VAR
+      SourceHeader@60000 : Record 50017;
+      SourceLine@60001 : Record 50018;
+      DestinationHeader@60002 : Record 50017;
+      DestinationLine@60003 : Record 50018;
+      fMappingList@60004 : Page 50022;
+    BEGIN
+      TESTFIELD("Nr.");
+      TESTFIELD(Description,'');
+      fMappingList.LOOKUPMODE(TRUE);
+      IF fMappingList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        fMappingList.GETRECORD(SourceHeader);
+        IF NOT CONFIRM('Mapping %1 kopieren?',TRUE,SourceHeader."Nr.") THEN
+          EXIT;
+        DestinationHeader := Rec;
+        DestinationHeader.TRANSFERFIELDS(SourceHeader,FALSE);
+        DestinationHeader."Nr." := Rec."Nr.";
+        DestinationHeader.MODIFY;
+        SourceLine.SETRANGE("Report No.",SourceHeader."Nr.");
+        IF SourceLine.FINDSET THEN REPEAT
+          DestinationLine.INIT;
+          DestinationLine.TRANSFERFIELDS(SourceLine);
+          DestinationLine."Report No." := DestinationHeader."Nr.";
+          DestinationLine.Position := SourceLine.Position;
+          DestinationLine.INSERT;
+        UNTIL SourceLine.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS105  2020-07-01  DAKO                 New Object.
+    }
+    END.
+  }
+}
+

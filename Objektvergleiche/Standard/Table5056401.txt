@@ -1,0 +1,235 @@
+OBJECT Table 5056401 JobDescription/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.02.14;
+    Time=23:42:15;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageJobDescriptions = GrUserLineTM.PageJobDescriptions::read) OR
+                      (GrUserLineTM.PageJobDescriptions = GrUserLineTM.PageJobDescriptions::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnModify=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageJobDescriptions = GrUserLineTM.PageJobDescriptions::read) OR
+                      (GrUserLineTM.PageJobDescriptions = GrUserLineTM.PageJobDescriptions::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    OnDelete=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageJobDescriptions = GrUserLineTM.PageJobDescriptions::read) OR
+                      (GrUserLineTM.PageJobDescriptions = GrUserLineTM.PageJobDescriptions::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               GrEmplAppl.RESET;
+               GrEmplAppl.SETRANGE(GrEmplAppl.SpeculativeJobDescrNo,Rec."No.");
+               GrEmplAppl.SETRANGE(GrEmplAppl.SpeculativeJobDescrLineNo,Rec."Line No.");
+               IF GrEmplAppl.FIND('-') THEN
+                 ERROR(TgError002,GrEmplAppl.TABLECAPTION,GrEmplAppl."Employee No.",GrEmplAppl."Line No.");
+             END;
+
+    OnRename=BEGIN
+               IF UPPERCASE(USERID) <> '' THEN BEGIN
+                 GrUserLineTM.RESET;
+                 GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                 IF GrUserLineTM.FIND('-') THEN BEGIN
+                   IF (GrUserLineTM.PageJobDescriptions = GrUserLineTM.PageJobDescriptions::read) OR
+                      (GrUserLineTM.PageJobDescriptions = GrUserLineTM.PageJobDescriptions::blocked) THEN BEGIN
+                     ERROR(TgError999);
+                   END;
+                 END;
+               END;
+
+               Rec.RecordDateModify := TODAY;
+               Rec.RecordTimeModify := TIME;
+               Rec.RecordUserNoModify := UPPERCASE(USERID);
+             END;
+
+    CaptionML=[DEU=Stellenbeschreibung;
+               ENU=Job Description];
+    Description=GrJobDescr;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;TableRelation=Property/TM.No.;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Line No.            ;Integer       ;TableRelation=Property/TM."Line No.";
+                                                   CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   NotBlank=Yes;
+                                                   BlankZero=Yes }
+    { 5020;   ;Description         ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(No.),
+                                                                                                             Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 5021;   ;Description2        ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription2 WHERE (No.=FIELD(No.),
+                                                                                                              Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description2];
+                                                   Editable=No }
+    { 5077;   ;NumOfResourcesAssignedActive;Integer;
+                                                   CaptionML=[DEU=Anzahl der aktiven zugeordneten Ressourcen;
+                                                              ENU=NumOfResourcesAssignedActive];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 5078;   ;NumOfResourcesBalance;Integer      ;CaptionML=[DEU=Saldo der erforderlichen Ressourcen;
+                                                              ENU=NumOfResourcesBalance];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 5079;   ;NumOfResourcesAssignedTotal;Integer;CaptionML=[DEU=Anzahl der insgesamten zugeordneten Ressourcen;
+                                                              ENU=NumOfResourcesAssignedTotal];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 5080;   ;NumOfResourcesRequired;Integer     ;CaptionML=[DEU=Anzahl der erforderlichen Ressourcen;
+                                                              ENU=NumOfResourcesRequired];
+                                                   BlankZero=Yes }
+    { 6050;   ;JobGroup            ;Boolean       ;CaptionML=[DEU=Stellengruppe;
+                                                              ENU=JobGroup] }
+    { 6060;   ;RefJobGroupNo       ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(Job),
+                                                                                        JobDescrJobGroup=CONST(Yes));
+                                                   CaptionML=[DEU=Referenz Stellengruppe Nr.;
+                                                              ENU=RefJobGroupNo] }
+    { 6061;   ;RefJobGroupLineNo   ;Integer       ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(RefJobGroupNo));
+                                                   CaptionML=[DEU=Referenz Stellengruppe Zeile Nr.;
+                                                              ENU=RefJobGroupLineNo];
+                                                   BlankZero=Yes }
+    { 6063;   ;RefJobGroupDescr    ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(RefJobGroupNo),
+                                                                                                             Line No.=FIELD(RefJobGroupLineNo)));
+                                                   CaptionML=[DEU=Referenz Stellengruppe Beschreibung;
+                                                              ENU=RefJobGroupDescr];
+                                                   Editable=No }
+    { 6100;   ;DimensionCode       ;Code20        ;TableRelation=DimensionCode/TM.No.;
+                                                   CaptionML=[DEU=Dimension Code;
+                                                              ENU=DimensionCode] }
+    { 6101;   ;DimensionValue      ;Code20        ;TableRelation=DimensionValue/TM.DimensionValue WHERE (DimensionCode=FIELD(DimensionCode),
+                                                                                                         DimensionValue=FIELD(DimensionValue));
+                                                   CaptionML=[DEU=Dimension Wert;
+                                                              ENU=DimensionValue] }
+    { 6103;   ;DimensionValueDescription;Text250  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(DimensionValue/TM.DimensionDescription WHERE (DimensionCode=FIELD(DimensionCode),
+                                                                                                                    DimensionValue=FIELD(DimensionValue)));
+                                                   CaptionML=[DEU=Dimension Wert Beschreibung;
+                                                              ENU=DimensionValueDescription];
+                                                   Editable=No }
+    { 6104;   ;DimensionFromDate   ;Date          ;CaptionML=[DEU=Dimension Von Datum;
+                                                              ENU=DimensionFromDate] }
+    { 6105;   ;DimensionToDate     ;Date          ;CaptionML=[DEU=Dimension Bis Datum;
+                                                              ENU=DimensionToDate] }
+    { 6150;   ;PositionNo          ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(Position));
+                                                   CaptionML=[DEU=Position Nr.;
+                                                              ENU=PositionNo] }
+    { 6151;   ;PositionLineNo      ;Integer       ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(PositionNo));
+                                                   CaptionML=[DEU=Position Zeile Nr.;
+                                                              ENU=PositionLineNo];
+                                                   BlankZero=Yes }
+    { 6153;   ;PositionDescr       ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(PositionNo),
+                                                                                                             Line No.=FIELD(PositionLineNo)));
+                                                   CaptionML=[DEU=Position Beschreibung;
+                                                              ENU=PositionDescr];
+                                                   Editable=No }
+    { 6160;   ;FunctionNo          ;Code20        ;TableRelation=Property/TM.No. WHERE (PropertyType=CONST(Function));
+                                                   CaptionML=[DEU=Funktion Nr.;
+                                                              ENU=FunctionNo] }
+    { 6161;   ;FunctionLineNo      ;Integer       ;TableRelation=Property/TM."Line No." WHERE (No.=FIELD(FunctionNo));
+                                                   CaptionML=[DEU=Funktion Zeile Nr.;
+                                                              ENU=FunctionLineNo];
+                                                   BlankZero=Yes }
+    { 6163;   ;FunctionDescr       ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Property/TM.PropertyDescription WHERE (No.=FIELD(FunctionNo),
+                                                                                                             Line No.=FIELD(FunctionLineNo)));
+                                                   CaptionML=[DEU=Funktion Beschreibung;
+                                                              ENU=FunctionDescr];
+                                                   Editable=No }
+    { 7000;   ;ExceedingMustHave   ;Integer       ;CaptionML=[DEU=öberschreitung Must-Have;
+                                                              ENU=ExceedingMustHave] }
+    { 7010;   ;ExceedingNiceToHave ;Integer       ;CaptionML=[DEU=öberschreitung Nice-To-Have;
+                                                              ENU=ExceedingNiceToHave] }
+    { 7020;   ;FulfillingMustHave  ;Integer       ;CaptionML=[DEU=ErfÅllung Must-Have;
+                                                              ENU=FulfillingMustHave] }
+    { 7030;   ;FulfillingNiceToHave;Integer       ;CaptionML=[DEU=ErfÅllung Nice-To-Have;
+                                                              ENU=FulfillingNiceToHave] }
+    { 7040;   ;GoingBelowMustHave  ;Integer       ;CaptionML=[DEU=Unterschreitung Must-Have;
+                                                              ENU=GoingBelowMustHave] }
+    { 7050;   ;GoingBelowNiceToHave;Integer       ;CaptionML=[DEU=Unterschreitung Nice-To-Have;
+                                                              ENU=GoingBelowNiceToHave] }
+    { 9990;   ;RecordDateModify    ;Date          ;CaptionML=[DEU=Datensatz Datum letzte énderung;
+                                                              ENU=RecordDateModify];
+                                                   Editable=No }
+    { 9991;   ;RecordTimeModify    ;Time          ;CaptionML=[DEU=Datensatz Uhrzeit letzte énderung;
+                                                              ENU=RecordTimeModify];
+                                                   Editable=No }
+    { 9992;   ;RecordUserNoModify  ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Datensatz Benutzernr. letzte énderung;
+                                                              ENU=RecordUserNoModify];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.,Line No.                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      TgError001@1113500000 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit dem ZugriffsschlÅssel %2 zugeordnet und daher nicht lîschbar ";ENU=This record is still allocated to table %1 with key %2 and thus cannot be deleted.';
+      GrEmployee@1113500001 : Record 5056260;
+      GrUserLineTM@1113500009 : Record 5056261;
+      GrCGPAssTemp@1113500003 : Record 5056403;
+      GrCGPGroupLine@1113500010 : Record 5056274;
+      GrProperty@1113500004 : Record 5056400;
+      GrJobDescr@1113500002 : Record 5056401;
+      GrEmplControl@1113500005 : Record 5056317;
+      GrEmplControlAdditive@1113500007 : Record 5056276;
+      GrEmplComplaint@1113500006 : Record 5056280;
+      TgError002@1113500008 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit den ZugriffsschlÅsseln %2 und %3 zugeordnet und daher nicht lîschbar ";ENU=This record is still allocated to table %1 with the keys %2 and %3 and thus cannot be deleted.';
+      GrEmplAppl@1113500011 : Record 5056404;
+      TgError999@1000000000 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    BEGIN
+    END.
+  }
+}
+

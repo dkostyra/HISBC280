@@ -1,0 +1,60 @@
+OBJECT Page 5056769 EmployeeGroupApplLineList/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.02.14;
+    Time=20:26:54;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Personal Gruppe Bewerbung Zeile šbersicht;
+               ENU=Employee Group Application Line List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5056277;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056794');
+
+                 GrSetupTM.GET('1');
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1113500000;;Container;
+                ContainerType=ContentArea }
+
+    { 1113500076;1;Group  ;
+                GroupType=Repeater }
+
+    { 1000000002;2;Field  ;
+                Name=EmployeeNo;
+                CaptionML=[DEU=Personal Nr.;
+                           ENU=Employee No];
+                SourceExpr=EmployeeNo;
+                ImplicitType=Code20 }
+
+    { 1000000003;2;Field  ;
+                Name=EmployeeName;
+                CaptionML=[DEU=Personal Name;
+                           ENU=Employee Name];
+                SourceExpr=EmployeeName;
+                ImplicitType=Text50 }
+
+  }
+  CODE
+  {
+    VAR
+      GuApplServices@1113500001 : Codeunit 5056255;
+      GrSetupTM@1113500003 : Record 5056275;
+      TgError001@1113500005 : TextConst 'DEU=Kein Datensatz im Zugriff;ENU=Invalid Record';
+
+    BEGIN
+    END.
+  }
+}
+

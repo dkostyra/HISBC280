@@ -1,0 +1,187 @@
+OBJECT Codeunit 5050263 CRK Posted Account Hooks
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.05.21;
+    Time=12:00:00;
+    Version List=CRK7.13.03.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 25=r;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ReTransJobLedgEntriesQst@1113400001 : TextConst 'DEU=Wollen Sie die Projektposten neu Åbernehmen?;ENU=Should the jobb entries calculated new?';
+      ProcessCanceledTxt@1113400000 : TextConst 'DEU=Prozess abgebrochen;ENU=Process terminated';
+
+    LOCAL PROCEDURE "-- Posted Account"@1113400007();
+    BEGIN
+    END;
+
+    PROCEDURE CalcBalanced@1113400000(pPostedAccount@1113400000 : Record 5050264) rIsBalanced : Boolean;
+    VAR
+      lVendorLedgEntry@1113400001 : Record 25;
+    BEGIN
+      IF lVendorLedgEntry.SETCURRENTKEY("Document No.") THEN;
+      lVendorLedgEntry.SETRANGE("Document No.",pPostedAccount."No.");
+      lVendorLedgEntry.SETRANGE(Open,FALSE);
+      rIsBalanced := NOT lVendorLedgEntry.ISEMPTY;
+    END;
+
+    PROCEDURE BalancedDrilldown@1113400001(pPostedAccount@1113400000 : Record 5050264);
+    VAR
+      lVendorLedgEntry@1113400001 : Record 25;
+    BEGIN
+      IF lVendorLedgEntry.SETCURRENTKEY("Document No.") THEN;
+      lVendorLedgEntry.SETRANGE("Document No.",pPostedAccount."No.");
+      PAGE.RUN(0,lVendorLedgEntry);
+    END;
+
+    PROCEDURE ReTransferJobLedgerEntries@1113400003(pPostedAccount@1113400000 : Record 5050264);
+    VAR
+      lTESetup@1113400001 : Record 5050253;
+      lPostPartLine@1113400017 : Record 5050266;
+      lTElineTemp@1113400016 : TEMPORARY Record 5050256;
+      lTEAccountTemp@1113400015 : TEMPORARY Record 5050254;
+      lRkPostBufferTemp@1113400012 : TEMPORARY Record 5050259;
+      lTempDimBuf@1113400011 : TEMPORARY Record 360;
+      lDimBufMgt@1113400010 : Codeunit 411;
+      lDimMGT@1113400009 : Codeunit 408;
+      lSetId@1113400013 : Integer;
+      lCU5050256@1113400018 : Codeunit 5050256;
+      lAccountsource@1113400014 : 'Account,CR-Memo';
+    BEGIN
+      IF CONFIRM(ReTransJobLedgEntriesQst,FALSE) THEN BEGIN
+        lTESetup.GET();
+        lPostPartLine.SETRANGE("Account No.",pPostedAccount."No.");
+        IF lPostPartLine.FINDSET THEN
+          REPEAT
+            lTElineTemp.TRANSFERFIELDS(lPostPartLine);
+            lTEAccountTemp.TRANSFERFIELDS(pPostedAccount);
+            IF lTElineTemp."Job No./Customer" <> '' THEN
+              UpdTEPostingBuffer(lRkPostBufferTemp,5050266,lPostPartLine."Account No.",lPostPartLine."Part Account No.",lPostPartLine."Line No.");
+            lTempDimBuf.DELETEALL;
+            lDimBufMgt.GetDimensions(lRkPostBufferTemp."Dimension No.",lTempDimBuf);
+            lSetId := lDimMGT.CreateDimSetIDFromDimBuf(lTempDimBuf);
+            lAccountsource := lAccountsource::Account;
+            lCU5050256.JobPostStandard(lTElineTemp,lTEAccountTemp,lAccountsource,lSetId);
+          UNTIL lPostPartLine.NEXT = 0;
+      END ELSE
+        ERROR(ProcessCanceledTxt);
+    END;
+
+    LOCAL PROCEDURE "-- Posted Part Account"@1113400005();
+    BEGIN
+    END;
+
+    PROCEDURE GetPaymentInAdvance@1113400016(pPostedPartAccount@1113400000 : Record 5050265) rPaymentInAdvance : Decimal;
+    VAR
+      lTEPostedPartAccountLine@1113400001 : Record 5050266;
+      lTEVouchType@1113400002 : Record 5050251;
+    BEGIN
+      rPaymentInAdvance := 0;
+      lTEPostedPartAccountLine.SETRANGE("Account No.",pPostedPartAccount."Account No.");
+      lTEPostedPartAccountLine.SETRANGE("Part Account No.",pPostedPartAccount."Part Account No.");
+      IF lTEPostedPartAccountLine.FINDSET THEN
+        REPEAT
+          IF lTEVouchType.GET(lTEPostedPartAccountLine."Voucher Type") THEN
+            IF lTEVouchType.Category = lTEVouchType.Category::"Payment in Advance" THEN
+              rPaymentInAdvance += (lTEPostedPartAccountLine."Total Amount (LCY)" * -1);
+        UNTIL lTEPostedPartAccountLine.NEXT = 0;
+    END;
+
+    PROCEDURE HasTravelSplitting@1113400025(pPostedPartAccount@1113400000 : Record 5050265) : Boolean;
+    VAR
+      lTESplitting@1113400001 : Record 5050275;
+    BEGIN
+      lTESplitting.SETRANGE("Table No.",5050275);
+      lTESplitting.SETRANGE("Account No.",pPostedPartAccount."Account No.");
+      lTESplitting.SETRANGE("Part Account No.",pPostedPartAccount."Part Account No.");
+      lTESplitting.SETRANGE("Line No.",0);
+      lTESplitting.SETRANGE("Table-Type",lTESplitting."Table-Type"::"Part-Travel");
+      EXIT(NOT lTESplitting.ISEMPTY);
+    END;
+
+    PROCEDURE EntertainmentDocExists@1113400026(pPostedPartAccount@1113400001 : Record 5050265) rExists : Boolean;
+    VAR
+      lPostedPartAccountLine@1113400000 : Record 5050266;
+    BEGIN
+      rExists := FALSE;
+      lPostedPartAccountLine.SETRANGE("Account No.",pPostedPartAccount."Account No.");
+      lPostedPartAccountLine.SETRANGE("Part Account No.",pPostedPartAccount."Part Account No.");
+      IF lPostedPartAccountLine.FINDSET THEN
+        REPEAT
+          lPostedPartAccountLine.CALCFIELDS(HasEntertainmentEntry);
+          IF lPostedPartAccountLine.HasEntertainmentEntry THEN
+            rExists := TRUE;
+        UNTIL (lPostedPartAccountLine.NEXT = 0) OR rExists;
+    END;
+
+    PROCEDURE ShowCommentsPostedPartAccount@1113400006(pPostedPartAccount@1113400001 : Record 5050265);
+    VAR
+      lTEComment@1113400000 : Record 5050270;
+    BEGIN
+      lTEComment.SETRANGE("Table ID",DATABASE::"CRK Posted Part Account");
+      lTEComment.SETRANGE("Account No.",pPostedPartAccount."Account No.");
+      lTEComment.SETRANGE("Part Account No.",pPostedPartAccount."Part Account No.");
+      lTEComment.SETRANGE("Part Account Line No.",0);
+      PAGE.RUNMODAL(PAGE::"CRK Comment Sheet",lTEComment);
+    END;
+
+    LOCAL PROCEDURE "-- Ledger Entries"@1113400008();
+    BEGIN
+    END;
+
+    PROCEDURE ShowDetailedEntries@1113400009(pLedgerEntry@1113400000 : Record 5050257);
+    VAR
+      lDetailedLedgerEntry@1113400001 : Record 5050287;
+    BEGIN
+      lDetailedLedgerEntry.SETCURRENTKEY("TE Ledger Entry No.");
+      lDetailedLedgerEntry.SETRANGE("TE Ledger Entry No.",pLedgerEntry."Entry No.");
+      PAGE.RUN(0,lDetailedLedgerEntry);
+    END;
+
+    LOCAL PROCEDURE "-- local Functions"@1113400002();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE UpdTEPostingBuffer@1113400004(VAR TEPostBuf@1113400000 : Record 5050259;Table@1113400002 : Integer;AccountNo@1113400003 : Code[20];PartAccountNo@1113400004 : Integer;LineNo@1113400005 : Integer);
+    VAR
+      lTempDimBuf@1000 : TEMPORARY Record 360;
+      lTEDim@1113400001 : Record 5050271;
+      lDimEntryNo1@1001 : Integer;
+      lDimBufMgt@1113400006 : Codeunit 411;
+    BEGIN
+      lTEDim.RESET;
+      lTEDim.SETRANGE("Table ID",Table);
+      lTEDim.SETRANGE("Account No.",AccountNo);
+      lTEDim.SETRANGE("Part Account No.",PartAccountNo);
+      lTEDim.SETRANGE("Line No.",LineNo);
+      lTempDimBuf.RESET;
+      lTempDimBuf.DELETEALL;
+      IF lTEDim.FINDSET THEN
+        REPEAT
+          lTempDimBuf."Table ID" := 81;
+          lTempDimBuf."Dimension Code" := lTEDim."Dimension Code";
+          lTempDimBuf."Dimension Value Code" := lTEDim."Dimension Value Code";
+          IF lTempDimBuf.INSERT THEN;
+        UNTIL lTEDim.NEXT = 0;
+      lDimEntryNo1 := lDimBufMgt.FindDimensions(lTempDimBuf);
+      IF lDimEntryNo1 = 0 THEN
+        lDimEntryNo1 := lDimBufMgt.InsertDimensions(lTempDimBuf);
+      TEPostBuf."Dimension No." := lDimEntryNo1;
+    END;
+
+    BEGIN
+    {
+      Wird von "CrK Posted Account" und "CRK Posted Part Account" verwendet
+    }
+    END.
+  }
+}
+

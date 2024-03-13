@@ -1,0 +1,1374 @@
+OBJECT Page 5408954 ECMBridge Indexing
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.05.19;
+    Time=12:00:00;
+    Version List=ECM2.1.07;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ECMBridge Verschlagwortung;
+               ENU=ECMBridge Indexing];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    PageType=Card;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Projekt,DMS;
+                                ENU=New,Process,Job,DMS];
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+                 Archived := FALSE;
+                 ArchiveAction();
+               END;
+
+    OnQueryClosePage=BEGIN
+                       IF (NOT Archived) AND (CloseAction = ACTION::OK) THEN BEGIN
+                         EXIT (CONFIRM(QuitWithoutArchingTxt));
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000066;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1000000067;1 ;Action    ;
+                      Name=Save;
+                      CaptionML=[DEU=Archivieren;
+                                 ENU=Archive];
+                      Promoted=Yes;
+                      InFooterBar=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Archive;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 IF IsInEditMode THEN
+                                   UpdateDocument()
+                                 ELSE
+                                   SaveDocument();
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+      { 1000000068;1 ;Action    ;
+                      Name=AddFile;
+                      CaptionML=[DEU=Datei anh„ngen;
+                                 ENU=Archive];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=GetSourceDoc;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 FMLoc@1000000000 : Codeunit 419;
+                                 FilenameLoc@1000000001 : Text;
+                                 i@1000000002 : Integer;
+                                 StillSearching@1000000003 : Boolean;
+                               BEGIN
+                                 FilenameLoc := FMLoc.UploadFile(SelectFileTxt,'');
+                                 IF FilenameLoc = '' THEN
+                                   EXIT;
+                                 i := 1;
+                                 StillSearching := TRUE;
+                                 WHILE (i <= 100) AND (StillSearching)  DO BEGIN
+                                   IF FilesArray[i] = '' THEN BEGIN
+                                     FilesArray[i] := FilenameLoc;
+                                     StillSearching := FALSE;
+                                     CurrPage.Filelist.PAGE.AddFile(FMLoc.GetFileName(FilenameLoc));
+                                     FileIsUrlArray[i] := FALSE;
+                                   END;
+                                   i += 1;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1000000000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000062;1;Group  ;
+                Name=Category;
+                CaptionML=[DEU=Hierarchie;
+                           ENU=Hierarchy];
+                GroupType=Group }
+
+    { 1000000064;2;Field  ;
+                Name=Bereich;
+                Lookup=Yes;
+                SourceExpr=ECMArea;
+                OnLookup=VAR
+                           SchemaLoc@1000000000 : Record 5408907;
+                           SchemaListLoc@1000000001 : Page 5408908;
+                           SchemaPartLoc@1000000002 : Text[100];
+                         BEGIN
+                           SchemaLoc.RESET;
+                           SchemaLoc.SETFILTER("Schema Type",'ECMBridge');
+                           CLEAR(SchemaListLoc);
+                           SchemaListLoc.SETRECORD(SchemaLoc);
+                           SchemaListLoc.SETTABLEVIEW(SchemaLoc);
+                           SchemaListLoc.LOOKUPMODE(TRUE);
+                           IF SchemaListLoc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             SchemaListLoc.GETRECORD(SchemaLoc);
+                             SchemaPartLoc := CONVERTSTR(SchemaLoc.Name,'/',',') + ',,,';
+                             ECMArea := SELECTSTR(1,SchemaPartLoc);
+                             ECMRecord := SELECTSTR(2,SchemaPartLoc);
+                             ECMDocType := SELECTSTR(3,SchemaPartLoc);
+                             InitializeFields();
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                         END;
+                          }
+
+    { 1000000063;2;Field  ;
+                Name=Record;
+                CaptionML=[DEU=Akte;
+                           ENU=Record];
+                SourceExpr=ECMRecord;
+                OnLookup=VAR
+                           SchemaLoc@1000000002 : Record 5408907;
+                           SchemaListLoc@1000000001 : Page 5408908;
+                           SchemaPartLoc@1000000000 : Text[100];
+                         BEGIN
+                           SchemaLoc.RESET;
+                           SchemaLoc.SETFILTER(Name, ECMArea + '/*');
+                           SchemaLoc.SETFILTER("Schema Type",'ECMBridge');
+                           CLEAR(SchemaListLoc);
+                           SchemaListLoc.SETRECORD(SchemaLoc);
+                           SchemaListLoc.SETTABLEVIEW(SchemaLoc);
+                           SchemaListLoc.LOOKUPMODE(TRUE);
+                           IF SchemaListLoc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             SchemaListLoc.GETRECORD(SchemaLoc);
+                             SchemaPartLoc := CONVERTSTR(SchemaLoc.Name,'/',',') + ',,,';
+                             ECMRecord := SELECTSTR(2,SchemaPartLoc);
+                             ECMDocType := SELECTSTR(3,SchemaPartLoc);
+                             InitializeFields();
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                         END;
+                          }
+
+    { 1000000065;2;Field  ;
+                Name=Dokumentenart;
+                SourceExpr=ECMDocType;
+                OnLookup=VAR
+                           SchemaLoc@1000000002 : Record 5408907;
+                           SchemaListLoc@1000000001 : Page 5408908;
+                           SchemaPartLoc@1000000000 : Text[100];
+                         BEGIN
+                           SchemaLoc.RESET;
+                           SchemaLoc.SETFILTER(Name, ECMArea + '/' + ECMRecord +'/*');
+                           SchemaLoc.SETFILTER("Schema Type",'ECMBridge');CLEAR(SchemaListLoc);
+                           SchemaListLoc.SETRECORD(SchemaLoc);
+                           SchemaListLoc.SETTABLEVIEW(SchemaLoc);
+                           SchemaListLoc.LOOKUPMODE(TRUE);
+                           IF SchemaListLoc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             SchemaListLoc.GETRECORD(SchemaLoc);
+                             SchemaPartLoc := CONVERTSTR(SchemaLoc.Name,'/',',') + ',,,';
+                             ECMDocType := SELECTSTR(3,SchemaPartLoc);
+                             InitializeFields();
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                         END;
+                          }
+
+    { 1000000053;1;Group  ;
+                Name=Indizes;
+                CaptionML=[DEU=Indexfelder;
+                           ENU=Index fields];
+                GroupType=Group }
+
+    { 1000000002;2;Field  ;
+                Name=Field1;
+                CaptionML=[DEU=Feld1;
+                           ENU=Field1];
+                SourceExpr=TextField[1];
+                CaptionClass=CaptionArray[1];
+                Visible=Visible1;
+                Enabled=Enabled1 }
+
+    { 1000000003;2;Field  ;
+                Name=Field2;
+                CaptionML=[DEU=Feld2;
+                           ENU=Field2];
+                SourceExpr=TextField[2];
+                CaptionClass=CaptionArray[2];
+                Visible=Visible2;
+                Enabled=Enabled2 }
+
+    { 1000000004;2;Field  ;
+                Name=Field3;
+                CaptionML=[DEU=Feld3;
+                           ENU=Field3];
+                SourceExpr=TextField[3];
+                CaptionClass=CaptionArray[3];
+                Visible=Visible3;
+                Enabled=Enabled3 }
+
+    { 1000000005;2;Field  ;
+                Name=Field4;
+                CaptionML=[DEU=Feld4;
+                           ENU=Field4];
+                SourceExpr=TextField[4];
+                CaptionClass=CaptionArray[4];
+                Visible=Visible4;
+                Enabled=Enabled4 }
+
+    { 1000000009;2;Field  ;
+                Name=Field5;
+                CaptionML=[DEU=Feld5;
+                           ENU=Field5];
+                SourceExpr=TextField[5];
+                CaptionClass=CaptionArray[5];
+                Visible=Visible5;
+                Enabled=Enabled5 }
+
+    { 1000000008;2;Field  ;
+                Name=Field6;
+                CaptionML=[DEU=Feld6;
+                           ENU=Field6];
+                SourceExpr=TextField[6];
+                CaptionClass=CaptionArray[6];
+                Visible=Visible6;
+                Enabled=Enabled6 }
+
+    { 1000000007;2;Field  ;
+                Name=Field7;
+                CaptionML=[DEU=Feld7;
+                           ENU=Field7];
+                SourceExpr=TextField[7];
+                CaptionClass=CaptionArray[7];
+                Visible=Visible7;
+                Enabled=Enabled7 }
+
+    { 1000000006;2;Field  ;
+                Name=Field8;
+                CaptionML=[DEU=Feld8;
+                           ENU=Field8];
+                SourceExpr=TextField[8];
+                CaptionClass=CaptionArray[8];
+                Visible=Visible8;
+                Enabled=Enabled8 }
+
+    { 1000000011;2;Field  ;
+                Name=Field9;
+                CaptionML=[DEU=Feld9;
+                           ENU=Field9];
+                SourceExpr=TextField[9];
+                CaptionClass=CaptionArray[9];
+                Visible=Visible9;
+                Enabled=Enabled9 }
+
+    { 1000000010;2;Field  ;
+                Name=Field10;
+                CaptionML=[DEU=Feld10;
+                           ENU=Field10];
+                SourceExpr=TextField[10];
+                CaptionClass=CaptionArray[10];
+                Visible=Visible10;
+                Enabled=Enabled10 }
+
+    { 1000000020;2;Field  ;
+                Name=Field11;
+                CaptionML=[DEU=Feld11;
+                           ENU=Field11];
+                SourceExpr=TextField[11];
+                CaptionClass=CaptionArray[11];
+                Visible=Visible11;
+                Enabled=Enabled11 }
+
+    { 1000000019;2;Field  ;
+                Name=Field12;
+                CaptionML=[DEU=Feld12;
+                           ENU=Field12];
+                SourceExpr=TextField[12];
+                CaptionClass=CaptionArray[12];
+                Visible=Visible12;
+                Enabled=Enabled12 }
+
+    { 1000000018;2;Field  ;
+                Name=Field13;
+                CaptionML=[DEU=Feld13;
+                           ENU=Field13];
+                SourceExpr=TextField[13];
+                CaptionClass=CaptionArray[13];
+                Visible=Visible13;
+                Enabled=Enabled13 }
+
+    { 1000000017;2;Field  ;
+                Name=Field14;
+                CaptionML=[DEU=Feld14;
+                           ENU=Field14];
+                SourceExpr=TextField[14];
+                CaptionClass=CaptionArray[14];
+                Visible=Visible14;
+                Enabled=Enabled14 }
+
+    { 1000000016;2;Field  ;
+                Name=Field15;
+                CaptionML=[DEU=Feld15;
+                           ENU=Field15];
+                SourceExpr=TextField[15];
+                CaptionClass=CaptionArray[15];
+                Visible=Visible15;
+                Enabled=Enabled15 }
+
+    { 1000000015;2;Field  ;
+                Name=Field16;
+                CaptionML=[DEU=Feld16;
+                           ENU=Field16];
+                SourceExpr=TextField[16];
+                CaptionClass=CaptionArray[16];
+                Visible=Visible16;
+                Enabled=Enabled16 }
+
+    { 1000000014;2;Field  ;
+                Name=Field17;
+                CaptionML=[DEU=Feld17;
+                           ENU=Field17];
+                SourceExpr=TextField[17];
+                CaptionClass=CaptionArray[17];
+                Visible=Visible17;
+                Enabled=Enabled17 }
+
+    { 1000000013;2;Field  ;
+                Name=Field18;
+                CaptionML=[DEU=Feld18;
+                           ENU=Field18];
+                SourceExpr=TextField[18];
+                CaptionClass=CaptionArray[18];
+                Visible=Visible18;
+                Enabled=Enabled18 }
+
+    { 1000000012;2;Field  ;
+                Name=Field19;
+                CaptionML=[DEU=Feld19;
+                           ENU=Field19];
+                SourceExpr=TextField[19];
+                CaptionClass=CaptionArray[19];
+                Visible=Visible19;
+                Enabled=Enabled19 }
+
+    { 1000000001;2;Field  ;
+                Name=Field20;
+                CaptionML=[DEU=Feld20;
+                           ENU=Field20];
+                SourceExpr=TextField[20];
+                CaptionClass=CaptionArray[20];
+                Visible=Visible20;
+                Enabled=Enabled20 }
+
+    { 1000000030;2;Field  ;
+                Name=Date1;
+                CaptionML=[DEU=Feld1;
+                           ENU=Date1];
+                SourceExpr=DateField[1];
+                CaptionClass=CaptionArray[21];
+                Visible=Visible21;
+                Enabled=Enabled21 }
+
+    { 1000000029;2;Field  ;
+                Name=Date2;
+                CaptionML=[DEU=Feld2;
+                           ENU=Date2];
+                SourceExpr=DateField[2];
+                CaptionClass=CaptionArray[22];
+                Visible=Visible22;
+                Enabled=Enabled22 }
+
+    { 1000000028;2;Field  ;
+                Name=Date3;
+                CaptionML=[DEU=Feld3;
+                           ENU=Date3];
+                SourceExpr=DateField[3];
+                CaptionClass=CaptionArray[23];
+                Visible=Visible23;
+                Enabled=Enabled23 }
+
+    { 1000000027;2;Field  ;
+                Name=Date4;
+                CaptionML=[DEU=Feld4;
+                           ENU=Date4];
+                SourceExpr=DateField[4];
+                CaptionClass=CaptionArray[24];
+                Visible=Visible24;
+                Enabled=Enabled24 }
+
+    { 1000000026;2;Field  ;
+                Name=Date5;
+                CaptionML=[DEU=Feld5;
+                           ENU=Date5];
+                SourceExpr=DateField[5];
+                CaptionClass=CaptionArray[25];
+                Visible=Visible25;
+                Enabled=Enabled25 }
+
+    { 1000000025;2;Field  ;
+                Name=Date6;
+                CaptionML=[DEU=Feld6;
+                           ENU=Date6];
+                SourceExpr=DateField[6];
+                CaptionClass=CaptionArray[26];
+                Visible=Visible26;
+                Enabled=Enabled26 }
+
+    { 1000000024;2;Field  ;
+                Name=Date7;
+                CaptionML=[DEU=Feld7;
+                           ENU=Date7];
+                SourceExpr=DateField[7];
+                CaptionClass=CaptionArray[27];
+                Visible=Visible27;
+                Enabled=Enabled27 }
+
+    { 1000000023;2;Field  ;
+                Name=Date8;
+                CaptionML=[DEU=Feld8;
+                           ENU=Date8];
+                SourceExpr=DateField[8];
+                CaptionClass=CaptionArray[28];
+                Visible=Visible28;
+                Enabled=Enabled28 }
+
+    { 1000000022;2;Field  ;
+                Name=Date9;
+                CaptionML=[DEU=Feld9;
+                           ENU=Date9];
+                SourceExpr=DateField[9];
+                CaptionClass=CaptionArray[29];
+                Visible=Visible29;
+                Enabled=Enabled29 }
+
+    { 1000000021;2;Field  ;
+                Name=Date10;
+                CaptionML=[DEU=Feld10;
+                           ENU=Date10];
+                SourceExpr=DateField[10];
+                CaptionClass=CaptionArray[30];
+                Visible=Visible30;
+                Enabled=Enabled30 }
+
+    { 1000000040;2;Field  ;
+                Name=Int1;
+                CaptionML=[DEU=Feld1;
+                           ENU=Int1];
+                SourceExpr=IntField[1];
+                CaptionClass=CaptionArray[31];
+                Visible=Visible31;
+                Enabled=Enabled31 }
+
+    { 1000000039;2;Field  ;
+                Name=Int2;
+                CaptionML=[DEU=Feld2;
+                           ENU=Int2];
+                SourceExpr=IntField[2];
+                CaptionClass=CaptionArray[32];
+                Visible=Visible32;
+                Enabled=Enabled32 }
+
+    { 1000000038;2;Field  ;
+                Name=Int3;
+                CaptionML=[DEU=Feld3;
+                           ENU=Int3];
+                SourceExpr=IntField[3];
+                CaptionClass=CaptionArray[33];
+                Visible=Visible33;
+                Enabled=Enabled33 }
+
+    { 1000000037;2;Field  ;
+                Name=Int4;
+                CaptionML=[DEU=Feld4;
+                           ENU=Int4];
+                SourceExpr=IntField[4];
+                CaptionClass=CaptionArray[34];
+                Visible=Visible34;
+                Enabled=Enabled34 }
+
+    { 1000000036;2;Field  ;
+                Name=Int5;
+                CaptionML=[DEU=Feld5;
+                           ENU=Int5];
+                SourceExpr=IntField[5];
+                CaptionClass=CaptionArray[35];
+                Visible=Visible35;
+                Enabled=Enabled35 }
+
+    { 1000000035;2;Field  ;
+                Name=Int6;
+                CaptionML=[DEU=Feld6;
+                           ENU=Int6];
+                SourceExpr=IntField[6];
+                CaptionClass=CaptionArray[36];
+                Visible=Visible36;
+                Enabled=Enabled36 }
+
+    { 1000000034;2;Field  ;
+                Name=Int7;
+                CaptionML=[DEU=Feld7;
+                           ENU=Int7];
+                SourceExpr=IntField[7];
+                CaptionClass=CaptionArray[37];
+                Visible=Visible37;
+                Enabled=Enabled37 }
+
+    { 1000000033;2;Field  ;
+                Name=Int8;
+                CaptionML=[DEU=Feld8;
+                           ENU=Int8];
+                SourceExpr=IntField[8];
+                CaptionClass=CaptionArray[38];
+                Visible=Visible38;
+                Enabled=Enabled38 }
+
+    { 1000000032;2;Field  ;
+                Name=Int9;
+                CaptionML=[DEU=Feld9;
+                           ENU=Int9];
+                SourceExpr=IntField[9];
+                CaptionClass=CaptionArray[39];
+                Visible=Visible39;
+                Enabled=Enabled39 }
+
+    { 1000000031;2;Field  ;
+                Name=Int10;
+                CaptionML=[DEU=Feld10;
+                           ENU=Int10];
+                SourceExpr=IntField[10];
+                CaptionClass=CaptionArray[40];
+                Visible=Visible40;
+                Enabled=Enabled40 }
+
+    { 1000000050;2;Field  ;
+                Name=Bool1;
+                CaptionML=[DEU=Feld1;
+                           ENU=Bool1];
+                SourceExpr=BoolField[1];
+                CaptionClass=CaptionArray[41];
+                Visible=Visible41;
+                Enabled=Enabled41 }
+
+    { 1000000049;2;Field  ;
+                Name=Bool2;
+                CaptionML=[DEU=Feld2;
+                           ENU=Bool2];
+                SourceExpr=BoolField[2];
+                CaptionClass=CaptionArray[42];
+                Visible=Visible42;
+                Enabled=Enabled42 }
+
+    { 1000000048;2;Field  ;
+                Name=Bool3;
+                CaptionML=[DEU=Feld3;
+                           ENU=Bool3];
+                SourceExpr=BoolField[3];
+                CaptionClass=CaptionArray[43];
+                Visible=Visible43;
+                Enabled=Enabled43 }
+
+    { 1000000047;2;Field  ;
+                Name=Bool4;
+                CaptionML=[DEU=Feld4;
+                           ENU=Bool4];
+                SourceExpr=BoolField[4];
+                CaptionClass=CaptionArray[44];
+                Visible=Visible44;
+                Enabled=Enabled44 }
+
+    { 1000000046;2;Field  ;
+                Name=Bool5;
+                CaptionML=[DEU=Feld5;
+                           ENU=Bool5];
+                SourceExpr=BoolField[5];
+                CaptionClass=CaptionArray[45];
+                Visible=Visible45;
+                Enabled=Enabled45 }
+
+    { 1000000045;2;Field  ;
+                Name=Bool6;
+                CaptionML=[DEU=Feld6;
+                           ENU=Bool6];
+                SourceExpr=BoolField[6];
+                CaptionClass=CaptionArray[46];
+                Visible=Visible46;
+                Enabled=Enabled46 }
+
+    { 1000000044;2;Field  ;
+                Name=Bool7;
+                CaptionML=[DEU=Feld7;
+                           ENU=Bool7];
+                SourceExpr=BoolField[7];
+                CaptionClass=CaptionArray[47];
+                Visible=Visible47;
+                Enabled=Enabled47 }
+
+    { 1000000043;2;Field  ;
+                Name=Bool8;
+                CaptionML=[DEU=Feld8;
+                           ENU=Bool8];
+                SourceExpr=BoolField[8];
+                CaptionClass=CaptionArray[48];
+                Visible=Visible48;
+                Enabled=Enabled48 }
+
+    { 1000000042;2;Field  ;
+                Name=Bool9;
+                CaptionML=[DEU=Feld9;
+                           ENU=Bool9];
+                SourceExpr=BoolField[9];
+                CaptionClass=CaptionArray[49];
+                Visible=Visible49;
+                Enabled=Enabled49 }
+
+    { 1000000041;2;Field  ;
+                Name=Bool10;
+                CaptionML=[DEU=Feld10;
+                           ENU=Bool10];
+                SourceExpr=BoolField[10];
+                CaptionClass=CaptionArray[50];
+                Visible=Visible50;
+                Enabled=Enabled50 }
+
+    { 1000000061;2;Field  ;
+                Name=Double1;
+                CaptionML=[DEU=Feld1;
+                           ENU=Double1];
+                SourceExpr=DoubleField[1];
+                CaptionClass=CaptionArray[51];
+                Visible=Visible51;
+                Enabled=Enabled51 }
+
+    { 1000000060;2;Field  ;
+                Name=Double2;
+                CaptionML=[DEU=Feld2;
+                           ENU=Double2];
+                SourceExpr=DoubleField[2];
+                CaptionClass=CaptionArray[52];
+                Visible=Visible52;
+                Enabled=Enabled52 }
+
+    { 1000000059;2;Field  ;
+                Name=Double3;
+                CaptionML=[DEU=Feld3;
+                           ENU=Double3];
+                SourceExpr=DoubleField[3];
+                CaptionClass=CaptionArray[53];
+                Visible=Visible53;
+                Enabled=Enabled53 }
+
+    { 1000000058;2;Field  ;
+                Name=Double4;
+                CaptionML=[DEU=Feld4;
+                           ENU=Double4];
+                SourceExpr=DoubleField[4];
+                CaptionClass=CaptionArray[54];
+                Visible=Visible54;
+                Enabled=Enabled54 }
+
+    { 1000000057;2;Field  ;
+                Name=Double5;
+                CaptionML=[DEU=Feld5;
+                           ENU=Double5];
+                SourceExpr=DoubleField[5];
+                CaptionClass=CaptionArray[55];
+                Visible=Visible55;
+                Enabled=Enabled55 }
+
+    { 1000000056;2;Field  ;
+                Name=Double6;
+                CaptionML=[DEU=Feld6;
+                           ENU=Double6];
+                SourceExpr=DoubleField[6];
+                CaptionClass=CaptionArray[56];
+                Visible=Visible56;
+                Enabled=Enabled56 }
+
+    { 1000000055;2;Field  ;
+                Name=Double7;
+                CaptionML=[DEU=Feld7;
+                           ENU=Double7];
+                SourceExpr=DoubleField[7];
+                CaptionClass=CaptionArray[57];
+                Visible=Visible57;
+                Enabled=Enabled57 }
+
+    { 1000000054;2;Field  ;
+                Name=Double8;
+                CaptionML=[DEU=Feld8;
+                           ENU=Double8];
+                SourceExpr=DoubleField[8];
+                CaptionClass=CaptionArray[58];
+                Visible=Visible58;
+                Enabled=Enabled58 }
+
+    { 1000000052;2;Field  ;
+                Name=Double9;
+                CaptionML=[DEU=Feld9;
+                           ENU=Double9];
+                SourceExpr=DoubleField[9];
+                CaptionClass=CaptionArray[59];
+                Visible=Visible59;
+                Enabled=Enabled59 }
+
+    { 1000000051;2;Field  ;
+                Name=Double10;
+                CaptionML=[DEU=Feld10;
+                           ENU=Double10];
+                SourceExpr=DoubleField[10];
+                CaptionClass=CaptionArray[60];
+                Visible=Visible60;
+                Enabled=Enabled60 }
+
+    { 1000000069;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1000000070;1;Part   ;
+                Name=Filelist;
+                PagePartID=Page5408955;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      TextField@1000000000 : ARRAY [20] OF Text[250];
+      DateField@1000000001 : ARRAY [10] OF Date;
+      IntField@1000000005 : ARRAY [10] OF Integer;
+      BoolField@1000000006 : ARRAY [10] OF Boolean;
+      DoubleField@1000000015 : ARRAY [10] OF Decimal;
+      CaptionArray@1000000002 : ARRAY [60] OF Text[50];
+      DataTypeArray@1000000057 : ARRAY [60] OF Text[20];
+      IdArray@1000000004 : ARRAY [60] OF Text[50];
+      FilesArray@1000000146 : ARRAY [100] OF Text;
+      FileIsUrlArray@1000000148 : ARRAY [100] OF Boolean;
+      CurrIndex@1000000009 : Integer;
+      TableID@1000000019 : Integer;
+      RecPosition@1000000018 : Text[1024];
+      BigData@1000000017 : Variant;
+      Categories@1000000016 : Text[1024];
+      ReturnValue@1000000014 : Text;
+      ECMBridge@1000000013 : Codeunit 5408908;
+      FieldMapNo@1000000012 : Integer;
+      ParameterBuilder@1000000008 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder";
+      EcmBridgeQuery@1000000150 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Query";
+      FieldIsVisible@1000000003 : ARRAY [60] OF Boolean;
+      FieldIsEnabled@1000000007 : ARRAY [60] OF Boolean;
+      EcmBridgeConfig@1000000139 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Configuration";
+      FieldArray@1000000140 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";
+      ECMArea@1000000141 : Text[100];
+      ECMRecord@1000000142 : Text[100];
+      ECMDocType@1000000143 : Text[100];
+      Archived@1000000147 : Boolean;
+      IsInEditMode@1000000149 : Boolean;
+      Visible1@1000000011 : Boolean;
+      Visible2@1000000010 : Boolean;
+      Visible3@1000000021 : Boolean;
+      Visible4@1000000020 : Boolean;
+      Visible5@1000000025 : Boolean;
+      Visible6@1000000024 : Boolean;
+      Visible7@1000000023 : Boolean;
+      Visible8@1000000022 : Boolean;
+      Visible9@1000000027 : Boolean;
+      Visible10@1000000026 : Boolean;
+      Visible11@1000000037 : Boolean;
+      Visible12@1000000036 : Boolean;
+      Visible13@1000000035 : Boolean;
+      Visible14@1000000034 : Boolean;
+      Visible15@1000000033 : Boolean;
+      Visible16@1000000032 : Boolean;
+      Visible17@1000000031 : Boolean;
+      Visible18@1000000030 : Boolean;
+      Visible19@1000000029 : Boolean;
+      Visible20@1000000028 : Boolean;
+      Visible21@1000000047 : Boolean;
+      Visible22@1000000046 : Boolean;
+      Visible23@1000000045 : Boolean;
+      Visible24@1000000044 : Boolean;
+      Visible25@1000000043 : Boolean;
+      Visible26@1000000042 : Boolean;
+      Visible27@1000000041 : Boolean;
+      Visible28@1000000040 : Boolean;
+      Visible29@1000000039 : Boolean;
+      Visible30@1000000038 : Boolean;
+      Visible31@1000000058 : Boolean;
+      Visible32@1000000056 : Boolean;
+      Visible33@1000000055 : Boolean;
+      Visible34@1000000054 : Boolean;
+      Visible35@1000000053 : Boolean;
+      Visible36@1000000052 : Boolean;
+      Visible37@1000000051 : Boolean;
+      Visible38@1000000050 : Boolean;
+      Visible39@1000000049 : Boolean;
+      Visible40@1000000048 : Boolean;
+      Visible41@1000000068 : Boolean;
+      Visible42@1000000067 : Boolean;
+      Visible43@1000000066 : Boolean;
+      Visible44@1000000065 : Boolean;
+      Visible45@1000000064 : Boolean;
+      Visible46@1000000063 : Boolean;
+      Visible47@1000000062 : Boolean;
+      Visible48@1000000061 : Boolean;
+      Visible49@1000000060 : Boolean;
+      Visible50@1000000059 : Boolean;
+      Visible51@1000000078 : Boolean;
+      Visible52@1000000077 : Boolean;
+      Visible53@1000000076 : Boolean;
+      Visible54@1000000075 : Boolean;
+      Visible55@1000000074 : Boolean;
+      Visible56@1000000073 : Boolean;
+      Visible57@1000000072 : Boolean;
+      Visible58@1000000071 : Boolean;
+      Visible59@1000000070 : Boolean;
+      Visible60@1000000069 : Boolean;
+      Enabled1@1000000079 : Boolean;
+      Enabled2@1000000080 : Boolean;
+      Enabled3@1000000082 : Boolean;
+      Enabled4@1000000081 : Boolean;
+      Enabled5@1000000088 : Boolean;
+      Enabled6@1000000087 : Boolean;
+      Enabled7@1000000086 : Boolean;
+      Enabled8@1000000085 : Boolean;
+      Enabled9@1000000084 : Boolean;
+      Enabled10@1000000083 : Boolean;
+      Enabled11@1000000098 : Boolean;
+      Enabled12@1000000097 : Boolean;
+      Enabled13@1000000096 : Boolean;
+      Enabled14@1000000095 : Boolean;
+      Enabled15@1000000094 : Boolean;
+      Enabled16@1000000093 : Boolean;
+      Enabled17@1000000092 : Boolean;
+      Enabled18@1000000091 : Boolean;
+      Enabled19@1000000090 : Boolean;
+      Enabled20@1000000089 : Boolean;
+      Enabled21@1000000108 : Boolean;
+      Enabled22@1000000107 : Boolean;
+      Enabled23@1000000106 : Boolean;
+      Enabled24@1000000105 : Boolean;
+      Enabled25@1000000104 : Boolean;
+      Enabled26@1000000103 : Boolean;
+      Enabled27@1000000102 : Boolean;
+      Enabled28@1000000101 : Boolean;
+      Enabled29@1000000100 : Boolean;
+      Enabled30@1000000099 : Boolean;
+      Enabled31@1000000118 : Boolean;
+      Enabled32@1000000117 : Boolean;
+      Enabled33@1000000116 : Boolean;
+      Enabled34@1000000115 : Boolean;
+      Enabled35@1000000114 : Boolean;
+      Enabled36@1000000113 : Boolean;
+      Enabled37@1000000112 : Boolean;
+      Enabled38@1000000111 : Boolean;
+      Enabled39@1000000110 : Boolean;
+      Enabled40@1000000109 : Boolean;
+      Enabled41@1000000128 : Boolean;
+      Enabled42@1000000127 : Boolean;
+      Enabled43@1000000126 : Boolean;
+      Enabled44@1000000125 : Boolean;
+      Enabled45@1000000124 : Boolean;
+      Enabled46@1000000123 : Boolean;
+      Enabled47@1000000122 : Boolean;
+      Enabled48@1000000121 : Boolean;
+      Enabled49@1000000120 : Boolean;
+      Enabled50@1000000119 : Boolean;
+      Enabled51@1000000138 : Boolean;
+      Enabled52@1000000137 : Boolean;
+      Enabled53@1000000136 : Boolean;
+      Enabled54@1000000135 : Boolean;
+      Enabled55@1000000134 : Boolean;
+      Enabled56@1000000133 : Boolean;
+      Enabled57@1000000132 : Boolean;
+      Enabled58@1000000131 : Boolean;
+      Enabled59@1000000130 : Boolean;
+      Enabled60@1000000129 : Boolean;
+      QuitWithoutArchingTxt@1000000144 : TextConst 'ENU=Das Dokument wurde nicht archiviert\Wollen Sie trotzdem beenden?';
+      SelectFileTxt@1000000145 : TextConst 'DEU=Bitte w„hlen Sie eine Datei aus;ENU=Please select a file';
+
+    PROCEDURE SetVisible@1000000034(Index@1000000000 : Integer);
+    BEGIN
+      // FieldIsVisible[Index] := TRUE;
+    END;
+
+    PROCEDURE Initialize@1000000009(TableNamePar@1000000001 : Text[250];RecPositionPar@1000000000 : Text[1024];DataPar@1000000005 : Text;CategoryPar@1000000002 : Text[1024];FieldMapNoPar@1000000003 : Integer);
+    BEGIN
+      IsInEditMode := FALSE;
+      TableID := ECMBridge.GetTableID(TableNamePar);
+      RecPosition := RecPositionPar;
+      BigData := DataPar;
+      Categories := CategoryPar;
+      FieldMapNo := FieldMapNoPar;
+      ECMBridge.InitECMBridge();
+    END;
+
+    PROCEDURE ArchiveAction@1000000008();
+    VAR
+      RecRefLoc@1000000000 : RecordRef;
+      Category1Loc@1000000002 : Text;
+      Category2Loc@1000000001 : Text;
+    BEGIN
+      Category1Loc := CONVERTSTR(Categories,',','\');
+      Category2Loc := CONVERTSTR(Category1Loc,'/',',') + ',,,';
+      ECMArea := CONVERTSTR(SELECTSTR(1,Category2Loc),'\',',');
+      ECMRecord := CONVERTSTR(SELECTSTR(2,Category2Loc),'\',',');
+      ECMDocType := CONVERTSTR(SELECTSTR(3,Category2Loc),'\',',');
+      IF NOT IsInEditMode THEN BEGIN
+        RecRefLoc.OPEN(TableID);
+        RecRefLoc.SETPOSITION(RecPosition);
+        IF RecRefLoc.GET(RecRefLoc.RECORDID) THEN BEGIN
+          IF FieldMapNo = 0 THEN
+            ReturnValue := ECMBridge.PerformDefaultMappingAktenplan(0,RecRefLoc.NAME,RecRefLoc.GETPOSITION(FALSE),Categories)
+          ELSE
+            ReturnValue := ECMBridge.PerformMappingAktenplan(0,RecRefLoc.NAME,RecRefLoc.GETPOSITION(FALSE),FieldMapNo,Categories);
+          //  IF EcmBridgeAddinInitialized THEN BEGIN
+          //    CurrPage.NavBridgeAddin.DisassembleEMail := EcmBridgeSetup.DisassembleEMail;
+          //    CurrPage.NavBridgeAddin.SetFieldValues(ReturnValue);
+          //    CurrPage.NavBridgeAddin.AddFiles(BigData);
+          //  END;
+          ParameterBuilder := ParameterBuilder.ParameterBuilder;
+          ParameterBuilder.ParseParameterString(ReturnValue);
+          InitializeFields();
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE InitializeFields@1000000010();
+    VAR
+      FieldsLoc@1000000000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.List`1";
+      FieldLoc@1000000001 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.NavParameter.Configuration.Field";
+      IndexText@1000000002 : Integer;
+      IndexDate@1000000003 : Integer;
+      IndexInt@1000000004 : Integer;
+      IndexBool@1000000005 : Integer;
+      IndexDouble@1000000006 : Integer;
+      i@1000000007 : Integer;
+      FieldDescLoc@1000000008 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.FieldDescription";
+      CategoryLoc@1000000009 : Text;
+    BEGIN
+      FOR i := 1 TO 60 DO BEGIN
+        FieldIsEnabled[i] := FALSE;
+        FieldIsVisible[i] := FALSE;
+        CaptionArray[i] := '';
+        IdArray[i] := '';
+        DataTypeArray[i] := '';
+      END;
+
+      FieldsLoc := ParameterBuilder.Fields();
+      EcmBridgeConfig := EcmBridgeConfig.Configuration(ECMBridge.GetClientSession());
+      IF IsInEditMode THEN BEGIN
+        CategoryLoc := ECMArea;
+        IF ECMRecord <> '' THEN BEGIN
+          CategoryLoc += '/' + ECMRecord;
+          IF ECMDocType <> '' THEN BEGIN
+            CategoryLoc += '/' + ECMDocType;
+          END;
+        END;
+        FieldArray := EcmBridgeConfig.Fields(CategoryLoc);
+        FOR i := 0 TO (FieldArray.Length - 1) DO BEGIN
+          FieldDescLoc := FieldDescLoc.FieldDescription;
+          FieldDescLoc := FieldArray.GetValue(i);
+          IF ParameterBuilder.GetFieldByName(FieldDescLoc.Name) = '' THEN BEGIN
+            ParameterBuilder.AddField(FieldDescLoc.Name, '',TRUE,TRUE,100000+i,FALSE,FieldDescLoc.DataType);
+          END;
+        END;
+      END ELSE
+        FieldArray := EcmBridgeConfig.Fields('');
+
+      FieldsLoc := ParameterBuilder.Fields();
+      FOREACH FieldLoc IN FieldsLoc DO BEGIN
+        IF FieldLoc.Visible THEN BEGIN
+          CASE UPPERCASE(FieldLoc.DataType) OF
+            'STRING': BEGIN
+              IF IndexText < 20 THEN BEGIN
+                IndexText += 1;
+                FieldIsVisible[IndexText] := TRUE;
+                FieldIsEnabled[IndexText] := FieldLoc.Enabled;
+                TextField[IndexText] := FieldLoc.Value;
+                CaptionArray[IndexText] := GetFieldInfo(IndexText,FieldLoc.Name);
+              END;
+            END;
+            'DATETIME': BEGIN
+              IF IndexDate < 10 THEN BEGIN
+                IndexDate += 1;
+                FieldIsVisible[IndexDate+20] := TRUE;
+                FieldIsEnabled[IndexDate+20] := FieldLoc.Enabled;
+                EVALUATE(DateField[IndexDate],FieldLoc.Value);
+                CaptionArray[IndexDate+20] := GetFieldInfo(IndexDate+20,FieldLoc.Name);
+              END;
+            END;
+            'INT64': BEGIN
+              IF IndexInt < 10 THEN BEGIN
+                IndexInt += 1;
+                FieldIsVisible[IndexInt+30] := TRUE;
+                FieldIsEnabled[IndexInt+30] := FieldLoc.Enabled;
+                EVALUATE(IntField[IndexInt],FieldLoc.Value);
+                CaptionArray[IndexInt+30] := GetFieldInfo(IndexInt+30,FieldLoc.Name);
+              END;
+            END;
+            'BOOL': BEGIN
+              IF IndexBool  < 10 THEN BEGIN
+                IndexBool += 1;
+                FieldIsVisible[IndexBool+40] := TRUE;
+                FieldIsEnabled[IndexBool+40] := FieldLoc.Enabled;
+                EVALUATE(BoolField[IndexBool],FieldLoc.Value);
+                CaptionArray[IndexBool+40] := GetFieldInfo(IndexBool+40,FieldLoc.Name);
+              END;
+            END;
+            'DOUBLE': BEGIN
+              IF IndexDouble < 10 THEN BEGIN
+                IndexDouble += 1;
+                FieldIsVisible[IndexDouble+50] := TRUE;
+                FieldIsEnabled[IndexDouble+50] := FieldLoc.Enabled;
+                EVALUATE(DoubleField[IndexDouble],FieldLoc.Value);
+                CaptionArray[IndexDouble+50] := GetFieldInfo(IndexDouble+50,FieldLoc.Name);
+              END;
+            END;
+          END;
+        END;
+      END;
+      InitializeFieldProperties();
+    END;
+
+    LOCAL PROCEDURE InitializeFieldProperties@1000000005();
+    BEGIN
+      Visible1 := FieldIsVisible[1];
+      Visible2 := FieldIsVisible[2];
+      Visible3 := FieldIsVisible[3];
+      Visible4 := FieldIsVisible[4];
+      Visible5 := FieldIsVisible[5];
+      Visible6 := FieldIsVisible[6];
+      Visible7 := FieldIsVisible[7];
+      Visible8 := FieldIsVisible[8];
+      Visible9 := FieldIsVisible[9];
+      Visible10 := FieldIsVisible[10];
+      Visible11 := FieldIsVisible[11];
+      Visible12 := FieldIsVisible[12];
+      Visible13 := FieldIsVisible[13];
+      Visible14 := FieldIsVisible[14];
+      Visible15 := FieldIsVisible[15];
+      Visible16 := FieldIsVisible[16];
+      Visible17 := FieldIsVisible[17];
+      Visible18 := FieldIsVisible[18];
+      Visible19 := FieldIsVisible[19];
+      Visible20 := FieldIsVisible[20];
+      Visible21 := FieldIsVisible[21];
+      Visible22 := FieldIsVisible[22];
+      Visible23 := FieldIsVisible[23];
+      Visible24 := FieldIsVisible[24];
+      Visible25 := FieldIsVisible[25];
+      Visible26 := FieldIsVisible[26];
+      Visible27 := FieldIsVisible[27];
+      Visible28 := FieldIsVisible[28];
+      Visible29 := FieldIsVisible[29];
+      Visible30 := FieldIsVisible[30];
+      Visible31 := FieldIsVisible[31];
+      Visible32 := FieldIsVisible[32];
+      Visible33 := FieldIsVisible[33];
+      Visible34 := FieldIsVisible[34];
+      Visible35 := FieldIsVisible[35];
+      Visible36 := FieldIsVisible[36];
+      Visible37 := FieldIsVisible[37];
+      Visible38 := FieldIsVisible[38];
+      Visible39 := FieldIsVisible[39];
+      Visible40 := FieldIsVisible[40];
+      Visible41 := FieldIsVisible[41];
+      Visible42 := FieldIsVisible[42];
+      Visible43 := FieldIsVisible[43];
+      Visible44 := FieldIsVisible[44];
+      Visible45 := FieldIsVisible[45];
+      Visible46 := FieldIsVisible[46];
+      Visible47 := FieldIsVisible[47];
+      Visible48 := FieldIsVisible[48];
+      Visible49 := FieldIsVisible[49];
+      Visible50 := FieldIsVisible[50];
+      Visible51 := FieldIsVisible[51];
+      Visible52 := FieldIsVisible[52];
+      Visible53 := FieldIsVisible[53];
+      Visible54 := FieldIsVisible[54];
+      Visible55 := FieldIsVisible[55];
+      Visible56 := FieldIsVisible[56];
+      Visible57 := FieldIsVisible[57];
+      Visible58 := FieldIsVisible[58];
+      Visible59 := FieldIsVisible[59];
+      Visible60 := FieldIsVisible[60];
+
+      Enabled1 := FieldIsEnabled[1];
+      Enabled2 := FieldIsEnabled[2];
+      Enabled3 := FieldIsEnabled[3];
+      Enabled4 := FieldIsEnabled[4];
+      Enabled5 := FieldIsEnabled[5];
+      Enabled6 := FieldIsEnabled[6];
+      Enabled7 := FieldIsEnabled[7];
+      Enabled8 := FieldIsEnabled[8];
+      Enabled9 := FieldIsEnabled[9];
+      Enabled10 := FieldIsEnabled[10];
+      Enabled11 := FieldIsEnabled[11];
+      Enabled12 := FieldIsEnabled[12];
+      Enabled13 := FieldIsEnabled[13];
+      Enabled14 := FieldIsEnabled[14];
+      Enabled15 := FieldIsEnabled[15];
+      Enabled16 := FieldIsEnabled[16];
+      Enabled17 := FieldIsEnabled[17];
+      Enabled18 := FieldIsEnabled[18];
+      Enabled19 := FieldIsEnabled[19];
+      Enabled20 := FieldIsEnabled[20];
+      Enabled21 := FieldIsEnabled[21];
+      Enabled22 := FieldIsEnabled[22];
+      Enabled23 := FieldIsEnabled[23];
+      Enabled24 := FieldIsEnabled[24];
+      Enabled25 := FieldIsEnabled[25];
+      Enabled26 := FieldIsEnabled[26];
+      Enabled27 := FieldIsEnabled[27];
+      Enabled28 := FieldIsEnabled[28];
+      Enabled29 := FieldIsEnabled[29];
+      Enabled30 := FieldIsEnabled[30];
+      Enabled31 := FieldIsEnabled[31];
+      Enabled32 := FieldIsEnabled[32];
+      Enabled33 := FieldIsEnabled[33];
+      Enabled34 := FieldIsEnabled[34];
+      Enabled35 := FieldIsEnabled[35];
+      Enabled36 := FieldIsEnabled[36];
+      Enabled37 := FieldIsEnabled[37];
+      Enabled38 := FieldIsEnabled[38];
+      Enabled39 := FieldIsEnabled[39];
+      Enabled40 := FieldIsEnabled[40];
+      Enabled41 := FieldIsEnabled[41];
+      Enabled42 := FieldIsEnabled[42];
+      Enabled43 := FieldIsEnabled[43];
+      Enabled44 := FieldIsEnabled[44];
+      Enabled45 := FieldIsEnabled[45];
+      Enabled46 := FieldIsEnabled[46];
+      Enabled47 := FieldIsEnabled[47];
+      Enabled48 := FieldIsEnabled[48];
+      Enabled49 := FieldIsEnabled[49];
+      Enabled50 := FieldIsEnabled[50];
+      Enabled51 := FieldIsEnabled[51];
+      Enabled52 := FieldIsEnabled[52];
+      Enabled53 := FieldIsEnabled[53];
+      Enabled54 := FieldIsEnabled[54];
+      Enabled55 := FieldIsEnabled[55];
+      Enabled56 := FieldIsEnabled[56];
+      Enabled57 := FieldIsEnabled[57];
+      Enabled58 := FieldIsEnabled[58];
+      Enabled59 := FieldIsEnabled[59];
+      Enabled60 := FieldIsEnabled[60];
+    END;
+
+    LOCAL PROCEDURE GetFieldInfo@1000000003(IndexPar@1000000003 : Integer;FieldNamePar@1000000000 : Text[100]) Caption : Text[100];
+    VAR
+      DisplayNameLoc@1000000004 : Text[250];
+      FieldDescLoc@1000000002 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.FieldDescription";
+      iLoc@1000000001 : Integer;
+    BEGIN
+      Caption := FieldNamePar;
+      FOR iLoc := 0 TO (FieldArray.Length - 1) DO BEGIN
+        FieldDescLoc := FieldDescLoc.FieldDescription;
+        FieldDescLoc := FieldArray.GetValue(iLoc);
+        IF FieldDescLoc.Name = FieldNamePar THEN BEGIN
+          Caption := FieldDescLoc.DisplayName;
+          IdArray[IndexPar] := FieldNamePar;
+          DataTypeArray[IndexPar] := FieldDescLoc.DataType;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE SaveDocument@1000000023();
+    VAR
+      i@1000000001 : Integer;
+      BuilderLoc@1000000000 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder";
+      ArchivingLoc@1000000002 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.IndexArchiving";
+      CategoryLoc@1000000003 : Text;
+      IdLoc@1000000004 : Text;
+      ValueLoc@1000000005 : Variant;
+    BEGIN
+      ArchivingLoc := ArchivingLoc.IndexArchiving(ECMBridge.GetClientSession());
+      BuilderLoc := BuilderLoc.ParameterBuilder();
+      CategoryLoc := ECMArea;
+      IF ECMRecord <> '' THEN BEGIN
+        CategoryLoc += '/' + ECMRecord;
+        IF ECMDocType <> '' THEN BEGIN
+          CategoryLoc += '/' + ECMDocType;
+        END;
+      END;
+      BuilderLoc.Category := CategoryLoc;
+      FOR i := 1 TO 60 DO BEGIN
+        IF IdArray[i] <> '' THEN BEGIN
+          IF i <= 20 THEN
+            ValueLoc := TextField[i];
+          IF (i > 20) AND (i <= 30) THEN
+            ValueLoc := FORMAT(DateField[i-20]);
+          IF (i > 30) AND (i <= 40) THEN
+            ValueLoc := IntField[i-30];
+          IF (i > 40) AND (i <= 50) THEN
+            ValueLoc := BoolField[i-40];
+          IF i > 50 THEN
+            ValueLoc := DoubleField[i-50];
+          IF (i <= 20) AND (STRPOS(ValueLoc,';') > 0) AND IsMultiValue(CategoryLoc,IdArray[i]) THEN BEGIN
+            REPEAT
+              BuilderLoc.AddField(IdArray[i],COPYSTR(ValueLoc,1,STRPOS(ValueLoc,';')-1),TRUE,TRUE,i,FALSE,DataTypeArray[i]);
+              ValueLoc := COPYSTR(ValueLoc, STRPOS(ValueLoc,';')+1);
+            UNTIL (STRPOS(ValueLoc,';') = 0);
+            BuilderLoc.AddField(IdArray[i],ValueLoc,TRUE,TRUE,i,FALSE,DataTypeArray[i]);
+          END ELSE
+            BuilderLoc.AddField(IdArray[i],ValueLoc,TRUE,TRUE,i,FALSE,DataTypeArray[i]);
+        END;
+      END;
+      ArchivingLoc.SetFieldValues(BuilderLoc.GetParameterString());
+
+      FOR i := 1 TO 100 DO BEGIN
+        IF FilesArray[i] <> '' THEN BEGIN
+          IF FileIsUrlArray[i] THEN
+            ArchivingLoc.AddFileFromUrl(FilesArray[i])
+          ELSE
+            ArchivingLoc.AddFile(FilesArray[i]);
+        END;
+      END;
+      FOR i := 1 TO 100 DO BEGIN
+        IF CurrPage.Filelist.PAGE.GetFileUrl(i) <> '' THEN
+          ArchivingLoc.AddFileFromUrl(CurrPage.Filelist.PAGE.GetFileUrl(i));
+      END;
+
+      IdLoc := ArchivingLoc.SaveAndGetId();
+      Archived := TRUE;
+    END;
+
+    PROCEDURE AddUrl@1000000000(Url@1000000000 : Text);
+    VAR
+      i@1000000001 : Integer;
+      StillSearching@1000000002 : Boolean;
+    BEGIN
+      i := 1;
+      StillSearching := TRUE;
+      WHILE (i <= 100) AND (StillSearching)  DO BEGIN
+        IF FilesArray[i] = '' THEN BEGIN
+          FilesArray[i] := Url;
+          StillSearching := FALSE;
+          CurrPage.Filelist.PAGE.AddFile(GetFileName(Url));
+          FileIsUrlArray[i] := TRUE;
+        END;
+        i += 1;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetFileName@1000000001(Url@1000000000 : Text) : Text;
+    VAR
+      PosLoc@1000000001 : Integer;
+    BEGIN
+      PosLoc := STRPOS(Url,';');
+      EXIT(COPYSTR(Url,1,PosLoc-1));
+    END;
+
+    PROCEDURE InitializeEdit@1000000002(Uid@1000000000 : Text[250]);
+    VAR
+      ParamLoc@1000000001 : Text;
+      DocCountLoc@1000000002 : Integer;
+      i@1000000003 : Integer;
+    BEGIN
+      IF COPYSTR(Uid,1,1) = '0' THEN
+        Uid := COPYSTR(Uid,2);
+      IsInEditMode := TRUE;
+      ECMBridge.InitECMBridge;
+      ParameterBuilder := ParameterBuilder.ParameterBuilder;
+      ParameterBuilder.AddField('$Id',Uid,TRUE,TRUE,1,TRUE,'STRING');
+      ParamLoc := ParameterBuilder.GetParameterString();
+      EcmBridgeQuery := EcmBridgeQuery.Query(ECMBridge.GetClientSession);
+      EcmBridgeQuery.SetFieldValues(ParamLoc);
+      DocCountLoc := EcmBridgeQuery.Search();
+      IF DocCountLoc < 1 THEN
+        EXIT;
+
+      ParamLoc := EcmBridgeQuery.GetIndexValues();
+      ParameterBuilder.ParseParameterString(ParamLoc);
+      Categories := EcmBridgeQuery.GetCategory;
+
+      InitializeFields();
+      FOR i := 0 TO EcmBridgeQuery.FileCount-1 DO BEGIN
+        FilesArray[i+1] := EcmBridgeQuery.FileName(i);
+        CurrPage.Filelist.PAGE.AddFile(EcmBridgeQuery.FileName(i));
+        FileIsUrlArray[i+1] := FALSE;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateDocument@1000000004();
+    VAR
+      i@1000000001 : Integer;
+      BuilderLoc@1000000000 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder";
+      ArchivingLoc@1000000002 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.IndexArchiving";
+      CategoryLoc@1000000003 : Text;
+      IdLoc@1000000004 : Text;
+      ValueLoc@1000000005 : Variant;
+    BEGIN
+      BuilderLoc := BuilderLoc.ParameterBuilder();
+      CategoryLoc := ECMArea;
+      IF ECMRecord <> '' THEN BEGIN
+        CategoryLoc += '/' + ECMRecord;
+        IF ECMDocType <> '' THEN BEGIN
+          CategoryLoc += '/' + ECMDocType;
+        END;
+      END;
+      BuilderLoc.Category := CategoryLoc;
+      FOR i := 1 TO 60 DO BEGIN
+        IF IdArray[i] <> '' THEN BEGIN
+          IF i <= 20 THEN
+            ValueLoc := TextField[i];
+          IF (i > 20) AND (i <= 30) THEN
+            ValueLoc := FORMAT(DateField[i-20]);
+          IF (i > 30) AND (i <= 40) THEN
+            ValueLoc := IntField[i-30];
+          IF (i > 40) AND (i <= 50) THEN
+            ValueLoc := BoolField[i-40];
+          IF i > 50 THEN
+            ValueLoc := DoubleField[i-50];
+          IF (i <= 20) AND (STRPOS(ValueLoc,';') > 0) AND IsMultiValue(CategoryLoc,IdArray[i]) THEN BEGIN
+            REPEAT
+              BuilderLoc.AddField(IdArray[i],COPYSTR(ValueLoc,1,STRPOS(ValueLoc,';')-1),TRUE,TRUE,i,FALSE,DataTypeArray[i]);
+              ValueLoc := COPYSTR(ValueLoc, STRPOS(ValueLoc,';')+1);
+            UNTIL (STRPOS(ValueLoc,';') = 0);
+            BuilderLoc.AddField(IdArray[i],ValueLoc,TRUE,TRUE,i,FALSE,DataTypeArray[i]);
+          END ELSE
+            BuilderLoc.AddField(IdArray[i],ValueLoc,TRUE,TRUE,i,FALSE,DataTypeArray[i]);
+        END;
+      END;
+      EcmBridgeQuery.Category := CategoryLoc;
+      EcmBridgeQuery.SetIndexValues(BuilderLoc.GetParameterString());
+
+      FOR i := 1 TO 100 DO BEGIN
+        IF CurrPage.Filelist.PAGE.GetFileUrl(i) <> '' THEN
+          EcmBridgeQuery.AddFileFromUrl(CurrPage.Filelist.PAGE.GetFileUrl(i));
+      END;
+
+      IdLoc := EcmBridgeQuery.UpdateAndGetId;
+      Archived := TRUE;
+    END;
+
+    LOCAL PROCEDURE IsMultiValue@1000000007(CategoryPar@1000000000 : Text[1024];NamePar@1000000001 : Text[250]) RetVal : Boolean;
+    VAR
+      FieldArrayLoc@1000000002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";
+      i@1000000004 : Integer;
+      FieldDescLoc@1000000003 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.FieldDescription";
+    BEGIN
+      EcmBridgeConfig := EcmBridgeConfig.Configuration(ECMBridge.GetClientSession());
+      FieldArrayLoc := EcmBridgeConfig.Fields(CategoryPar);
+      FOR i := 0 TO (FieldArray.Length - 1) DO BEGIN
+        FieldDescLoc := FieldArray.GetValue(i);
+        IF FieldDescLoc.Name = NamePar THEN BEGIN
+          RetVal := FieldDescLoc.MultiValue;
+          EXIT (RetVal);
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      --------------------------------------------------------------
+      KUMAVISION AG
+      Module : ECMBridge
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      kha Klaus Haslach
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2019-02-04  kha               Created
+    }
+    END.
+  }
+}
+

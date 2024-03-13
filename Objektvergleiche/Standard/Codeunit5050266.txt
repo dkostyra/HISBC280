@@ -1,0 +1,835 @@
+OBJECT Codeunit 5050266 CRK Setup Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.09.21;
+    Time=12:00:00;
+    Version List=CRK14.13.03.03;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            ProcessSetup;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      HideDialog@1113400013 : Boolean;
+      Text50001@1113400195 : TextConst 'DEU=EUR;ENU=EUR';
+      Text50002@1113400194 : TextConst 'DEU=Mandanten-WÑhrungscode Finanzbuchhaltung Einrichtung ist EUR;ENU=Company currency is EUR';
+      Text50003@1113400193 : TextConst 'DEU=" Einrichtung muss in EUR erfolgen";ENU=Setup has to be in EUR';
+      Text50004@1113400192 : TextConst 'DEU="Mandanten-WÑhrungscode Finanzbuchhaltung Einrichtung ist ";ENU="Company-Currency is "';
+      Text50005@1113400191 : TextConst 'DEU=" Einrichtung in EUR nicht mîglich";ENU=Setup in EUR is impossible';
+      SetupCreatedMsg@1113400190 : TextConst 'DEU=Die Reisekosteneinrichtungsdaten wurden erstellt.;ENU=Setup finished.';
+      CountryCodeTxt@1113400189 : TextConst 'DEU=DE;ENU=DE';
+      AccountNosTxt@1113400188 : TextConst 'DEU=RK-ABR;ENU=RK-ABR';
+      VoucherNosTxt@1113400186 : TextConst 'DEU=RK-BEL;ENU=RK-BEL';
+      SourceCodeTxt@1113400185 : TextConst 'DEU=RKABR;ENU=RKABR';
+      SourceCodeDescriptionTxt@1113400184 : TextConst 'DEU=Reisekostenabrechnung;ENU=Travel Expenses Account';
+      Demo001NameTxt@1113400183 : TextConst 'DEU=Peter MÅller;ENU=Peter MÅller';
+      Demo001SearchNameTxt@1113400182 : TextConst 'DEU=MÅller Peter;ENU=MÅller Peter';
+      Demo001AddressTxt@1113400181 : TextConst 'DEU=Hauptstr. 221;ENU=Hauptstr. 221';
+      Demo001CityTxt@1113400180 : TextConst 'DEU=Eschborn;ENU=Eschborn';
+      Demo001SalutationTxt@1113400179 : TextConst 'DEU=Herr;ENU=Mr.';
+      Demo001LetterSalutationTxt@1113400178 : TextConst 'DEU=Sehr geehrter Herr MÅller;ENU=Sehr geehrter Herr MÅller';
+      DimProdTxt@1113400177 : TextConst 'DEU=PROD;ENU=PROD';
+      ExpensesGroupANGTxt@1113400176 : TextConst 'DEU=ANG;ENU=ANG';
+      PostGroupINLANDTxt@1113400175 : TextConst 'DEU=INLAND;ENU=INLAND';
+      PostGroupNationalTxt@1113400174 : TextConst 'DEU=National;ENU=National';
+      Demo002NameTxt@1113400173 : TextConst 'DEU=Susanne Maier;ENU=Susanne Maier';
+      Demo002SearchNametxt@1113400172 : TextConst 'DEU=Maier Susanne;ENU=Maier Susanne';
+      Demo002AddressTxt@1113400171 : TextConst 'DEU=Gartenstr. 34;ENU=Gartenstr. 34';
+      Demo002CityTxt@1113400170 : TextConst 'DEU=Frankfurt;ENU=Frankfurt';
+      Demo002SalutationTxt@1113400169 : TextConst 'DEU=Frau;ENU=Mrs.';
+      Demo002LetterSalutationTxt@1113400168 : TextConst 'DEU=Sehr geehrte Frau Meier;ENU=Sehr geehrte Frau Meier';
+      Text50030@1113400166 : TextConst 'DEU=Stefan Fischer;ENU=Stefan Fischer';
+      Text50031@1113400165 : TextConst 'DEU=FISCHER Stefan;ENU=FISCHER Stefan';
+      Text50032@1113400164 : TextConst 'DEU=Marktplatz 66;ENU=Marktplatz 66';
+      Text50033@1113400163 : TextConst 'DEU=Bad Soden;ENU=Bad Soden';
+      Text50034@1113400162 : TextConst 'DEU=Sehr geehrter Herr Fischer;ENU=Sehr geehrter Herr Fischer';
+      Text50035@1113400161 : TextConst 'DEU=PROD;ENU=PROD';
+      ExpensesGroupGEWTxt@1113400160 : TextConst 'DEU=GEW;ENU=GEW';
+      Text50037@1113400159 : TextConst 'DEU=Fischer Stefan;ENU=Fischer Stefan';
+      ExpensesGroupANGDescrTxt@1113400158 : TextConst 'DEU=Angestellter;ENU=Angestellter';
+      ExpensesGroupGEWDescrTxt@1113400157 : TextConst 'DEU=Gewerblicher;ENU=Gewerblicher';
+      EmployeeNosTxt@1113400156 : TextConst 'DEU=RK-MIT;ENU=RK-Mit';
+      EmployeeTxt@1113400155 : TextConst 'DEU=RK-Mitarbeiter;ENU=TE-Employee';
+      PostedAccountNosTxt@1113400000 : TextConst 'DEU=RK-ABR+;ENU=RK-ABR+';
+      PostedAccountTxt@1113400001 : TextConst 'DEU=Geb. RK-Abrechnungen;ENU=Posted TE-Accounts';
+      ExpenseVoucherNosTxt@1113400002 : TextConst 'DEU=RK-EXPVOU;ENU=RK-EXPVOU';
+      ExpenseVoucherTxt@1113400003 : TextConst 'DEU=RK-Belege;ENU=TE-Expense Voucher Nos.';
+      Text50042@1113400154 : TextConst 'DEU=RK-Belegarten;ENU=TE-Vouch types';
+      Text50043@1113400153 : TextConst 'DEU=RK-Abrechnungen;ENU=TE Account';
+      Text50044@1113400152 : TextConst 'DEU=RKM00000;ENU=RKM00000';
+      Text50045@1113400151 : TextConst 'DEU=RKA00000;ENU=RKA00000';
+      Text50046@1113400150 : TextConst 'DEU=Vorschuss Verrechnung (Minusbetrag);ENU=Mangement Payment in advance';
+      Text50047@1113400149 : TextConst 'DEU=Vorschuss Verrechnung;ENU=Payment in advance';
+      Text50048@1113400148 : TextConst 'DEU=Fahrtkosten;ENU=Transportation Expenses';
+      Text50049@1113400147 : TextConst 'DEU=PKW-Kilometer;ENU=Car Distance (km)';
+      Text50050@1113400146 : TextConst 'DEU=PKW-KILOMETER;ENU=Car-Distance';
+      Text50051@1113400145 : TextConst 'DEU=Motorisierte Fahrzeuge (au·er PKW);ENU=Motor-Bike Distance';
+      Text50052@1113400144 : TextConst 'DEU=MOTORISIERTE FAHRZEUGE (AU·ER PKW);ENU=Motor-Bike Distance';
+      Text50053@1113400143 : TextConst 'DEU=Moped-Kilometer;ENU=Moped Distance';
+      Text50054@1113400142 : TextConst 'DEU=MOPED-KILOMETER;ENU=Moped-Distance';
+      Text50055@1113400141 : TextConst 'DEU=Fahrrad-Kilometer;ENU=Bicycle Distance';
+      Text50056@1113400140 : TextConst 'DEU=FAHRRAD-KILOMETER;ENU=Bixycle Distance';
+      Text50057@1113400139 : TextConst 'DEU=Dienstwagen-Kilometer;ENU=Staff car distance';
+      Text50058@1113400138 : TextConst 'DEU=DIENSTWAGEN-KILOMETER;ENU=Staff Car Distance';
+      Text50059@1113400137 : TextConst 'DEU="Zuschlag Mitfahrer PKW ";ENU=Amount Passenger Car';
+      Text50060@1113400136 : TextConst 'DEU=ZUSCHLAG MITFAHRER PKW;ENU=Amount Passenger Car';
+      Text50061@1113400135 : TextConst 'DEU=Mietwagen 0%;ENU=Amount Passenger Motor-Bike';
+      Text50062@1113400134 : TextConst 'DEU=Mietwagen 0%;ENU=Amount Passenger Motor-Bike';
+      Text50063@1113400133 : TextConst 'DEU=Taxi 7%;ENU=Taxi 7%';
+      Text50064@1113400132 : TextConst 'DEU=TAXI 7%;ENU=TAXI 7%';
+      Text50065@1113400131 : TextConst 'DEU=Taxi 19%;ENU=Taxi 19%';
+      Text50066@1113400130 : TextConst 'DEU=TAXI 19%;ENU=TAXI 19%';
+      Text50067@1113400129 : TextConst 'DEU=Flugkosten Steuerfrei;ENU=Airfair Taxfree';
+      Text50068@1113400128 : TextConst 'DEU=FLUGKOSTEN STEUERFREI;ENU=Airfair Taxfree';
+      Text50069@1113400127 : TextConst 'DEU=Flugkosten 19 %;ENU=Airfair 16 %';
+      Text50070@1113400126 : TextConst 'DEU=FLUGKOSTEN 19%;ENU=Airfair 16%';
+      Text50071@1113400125 : TextConst 'DEU=Bahnkosten 0%;ENU=Railfair 7%';
+      Text50072@1113400124 : TextConst 'DEU=BAHNKOSTEN 0%;ENU=Railfair 7%';
+      Text50073@1113400123 : TextConst 'DEU=ôffentlicher Nahverkehr 7%;ENU=Railfair 16%';
+      Text50074@1113400122 : TextConst 'DEU=ôFFENTLICHER NAHVERKEHR 7%;ENU=Public Transport 7%';
+      Text50075@1113400121 : TextConst 'DEU=Mietwagen 19%;ENU=Rental Car 16%';
+      Text50076@1113400120 : TextConst 'DEU=MIETWAGEN 19%;ENU=Rental Car 16%';
+      Text50077@1113400119 : TextConst 'DEU=Verpflegung;ENU=Catering';
+      Text50078@1113400118 : TextConst 'DEU=VERPFLEGUNG;ENU=Catering';
+      Text50079@1113400117 : TextConst 'DEU=Verpflegungspauschale;ENU=Catering Amount';
+      Text50080@1113400116 : TextConst 'DEU=VERPFLEGUNGSPAUSCHALE;ENU=Catering Amount';
+      Text50081@1113400115 : TextConst 'DEU=KÅrzung FrÅhstÅck bei HotelÅbernachtung;ENU=Reduction Breakfast Hotel';
+      Text50082@1113400114 : TextConst 'DEU=KöRZUNG FRöHSTöCK HOTELöBERNACHTUNG;ENU=Reduction Breakfast Hotel';
+      Text50083@1113400113 : TextConst 'DEU=öbernachtung;ENU=Lodging';
+      Text50084@1113400112 : TextConst 'DEU=öBERNACHTUNG;ENU=Lodging';
+      Text50085@1113400111 : TextConst 'DEU=öbernachtungspauschale;ENU=Amount Lodging';
+      Text50086@1113400110 : TextConst 'DEU=öBERNACHTUNGSPAUSCHALE;ENU=Amount Lodging';
+      Text50087@1113400109 : TextConst 'DEU=HotelÅbernachtung m.FrÅhstÅck;ENU=Overnite stay with breakfast';
+      Text50088@1113400108 : TextConst 'DEU=HOTELöBERNACHTUNG MIT FRöHSTöCK;ENU=OVERNIGHT STAY WITH BREAKFAST';
+      Text50089@1113400107 : TextConst 'DEU=HotelÅbernachtung ohne FrÅhstÅck;ENU=Lodging without breakfast';
+      Text50090@1113400106 : TextConst 'DEU=HOTELöBERNACHTUNG OHNE FRöHSTöCK;ENU=OVERNITE STAY WITHOUT BREAKFAST';
+      Text50091@1113400105 : TextConst 'DEU=Bewirtung;ENU=Entertainment';
+      Text50092@1113400104 : TextConst 'DEU=BEWIRTUNG;ENU=Entertainment';
+      Text50093@1113400103 : TextConst 'DEU=Bewirtung mit Betriebsausgabenabzug 70 %;ENU=Entertainment with expenses deduction 70 %';
+      Text50094@1113400102 : TextConst 'DEU=BEWIRTUNG 70%;ENU=ENTERTAINMENT 70%';
+      Text50095@1113400101 : TextConst 'DEU=Bewirtung Schulung;ENU=Entertainment training';
+      Text50096@1113400100 : TextConst 'DEU=BEWIRTUNG SCHULUNG;ENU=Entertainment training';
+      Text50097@1113400099 : TextConst 'DEU=Bewirtung Mitarbeiter;ENU=Entertainment employee';
+      Text50098@1113400098 : TextConst 'DEU=BEWIRTUNG MITARBEITER;ENU=Entertainment employee';
+      Text50099@1113400097 : TextConst 'DEU=Sachbezug FrÅhstÅck (Abzug);ENU=Payment in kind breakfast (distraction)';
+      Text50100@1113400096 : TextConst 'DEU=SACHBEZUG FRöHSTöCK (ABZUG);ENU=Payment in kind breakfast (distraction)';
+      Text50101@1113400095 : TextConst 'DEU=Sachbezug Mittagessen (Abzug);ENU=Payment in kind dinner (distraction)';
+      Text50102@1113400094 : TextConst 'DEU=SACHBEZUG MITTAGESSEN (ABZUG);ENU=Payment in kind dinner (distraction)';
+      Text50103@1113400093 : TextConst 'DEU=Sachbezug Abendessen (Abzug);ENU=Payment in kind supper (distraction)';
+      Text50104@1113400092 : TextConst 'DEU=SACHBEZUG ABENDESSEN (ABZUG);ENU=Payment in kind supper (distraction)';
+      Text50105@1113400091 : TextConst 'DEU=Kosten GeschÑftsfahrzeuge;ENU=Costs Staff Cars';
+      Text50106@1113400090 : TextConst 'DEU=KOSTEN GESCHéFTSFAHRZEUGE;ENU=Costs Staff Cars';
+      Text50107@1113400089 : TextConst 'DEU=Benzin;ENU=Gas';
+      Text50108@1113400088 : TextConst 'DEU=BENZIN;ENU=GAS';
+      Text50109@1113400087 : TextConst 'DEU=Reparatur;ENU=Repair';
+      Text50110@1113400086 : TextConst 'DEU=REPARATUR;ENU=REPAIR';
+      Text50111@1113400085 : TextConst 'DEU=Reinigung;ENU=Cleaning';
+      Text50112@1113400084 : TextConst 'DEU=REINIGUNG;ENU=Cleaning';
+      Text50113@1113400083 : TextConst 'DEU=Sonstige Kfz-Kosten;ENU=Diverse costs cars';
+      Text50114@1113400082 : TextConst 'DEU=SONSTIGE KFZ-KOSTEN;ENU=Diverse costs cars';
+      Text50115@1113400081 : TextConst 'DEU=ReprÑsentation;ENU=Representation';
+      Text50116@1113400080 : TextConst 'DEU=REPRéSENTATION;ENU=Representation';
+      Text50117@1113400079 : TextConst 'DEU=Kundengeschenke bis 35 EUR;ENU="Minor Gifts "';
+      Text50118@1113400078 : TextConst 'DEU=KUNDENGESCHENKE BIS 35 EUR;ENU=Minor Gifts';
+      Text50119@1113400077 : TextConst 'DEU=Kundengeschenke Åber 35 EUR;ENU=Major gifts';
+      Text50120@1113400076 : TextConst 'DEU=KUNDENGESCHENKE öBER 35 EUR;ENU=Major Gifts';
+      Text50121@1113400075 : TextConst 'DEU=Personal- und BÅrokosten;ENU=Office expenses';
+      Text50122@1113400074 : TextConst 'DEU=PERSONAL- UND BöROKOSTEN;ENU=Office expenses';
+      Text50123@1113400073 : TextConst 'DEU=Geringwertige WirtschaftsgÅter;ENU=low value fixet assets';
+      Text50124@1113400072 : TextConst 'DEU=GERINGWERTIGE WIRTSCHAFTSGöTER;ENU=low value fixed assets';
+      Text50125@1113400071 : TextConst 'DEU=BÅrobedarf;ENU=Office supplies';
+      Text50126@1113400070 : TextConst 'DEU=BöROBEDARF;ENU=Office supplies';
+      Text50127@1113400069 : TextConst 'DEU=Zeitschriften und BÅcher;ENU=Books and periodicals';
+      Text50128@1113400068 : TextConst 'DEU=ZEITSCHRIFTEN UND BöCHER;ENU=Books and periodicals';
+      Text50129@1113400067 : TextConst 'DEU=StadtplÑne;ENU=Maps';
+      Text50130@1113400066 : TextConst 'DEU=STADTPLéNE;ENU=Maps';
+      Text50131@1113400065 : TextConst 'DEU=Messekataloge;ENU=Catalogues';
+      Text50132@1113400064 : TextConst 'DEU=MESSEKATALOGE;ENU=Catalogues';
+      Text50133@1113400063 : TextConst 'DEU=Telefon;ENU=Telephone';
+      Text50134@1113400062 : TextConst 'DEU=TELEFON;ENU=telephone';
+      Text50135@1113400061 : TextConst 'DEU=Porto, Fracht;ENU=Postage and freight';
+      Text50136@1113400060 : TextConst 'DEU=PORTO, FRACHT;ENU=Postage And Freight';
+      Text50137@1113400059 : TextConst 'DEU=Weiterbildung;ENU=Education';
+      Text50138@1113400058 : TextConst 'DEU=WEITERBILDUNG;ENU=Education';
+      Text50139@1113400057 : TextConst 'DEU=Sonstige Personalkosten;ENU=Personnel Costs';
+      Text50140@1113400056 : TextConst 'DEU=SONSTIGE PERSONALKOSTEN;ENU=Personnal costs';
+      RoleEntryIdTxt@1113400055 : TextConst 'DEU=RK-ERFASSE;ENU=RK-ERFASSE';
+      RoleEntryDescriptionTxt@1113400054 : TextConst 'DEU=RK Abrechnungen erfassen;ENU=TE-Account entry';
+      RoleSetupIdTxt@1113400053 : TextConst 'DEU=RK-EINRICH;ENU=RK-EINRICH';
+      RoleSetupDescriptionTxt@1113400052 : TextConst 'DEU=RK Stammdaten Einrichten;ENU=TE Setup';
+      Text50154@1113400051 : TextConst 'DEU=Bahnkosten 19%;ENU=Payable costs journey with private car';
+      Text50155@1113400050 : TextConst 'DEU=Bahnkosten 19%;ENU=COMPENSATION PRIVATE CAR';
+      Text50156@1113400049 : TextConst 'DEU=TatsÑchliche FrÅhstÅckkosten HotelÅbernachtung;ENU=Breakfastcosts Overnite Stay';
+      Text50157@1113400048 : TextConst 'DEU=FRöHSTöCKSKOSTEN;ENU=BREAKFAST COSTS';
+      Text50158@1113400047 : TextConst 'DEU=HotelÅbernachtung m.FrÅhstÅck Ausland;ENU=Overnite stay with breakfast abroad';
+      Text50159@1113400046 : TextConst 'DEU=HOTELöBERNACHTUNG M. FRöHSTöCK AUSL.;ENU=OVERNITE STAY WITH BREAKFAST ABROAD';
+      Text50160@1113400045 : TextConst 'DEU=HotelÅbernachtung ohne FrÅhstÅck Ausl.;ENU=Lodging without breakfast abroad';
+      Text50161@1113400044 : TextConst 'DEU=HOTELöBERNACHTUNG O. FRöHSTöCK AUSL.;ENU=OVERNITE STAY W/O BREAKFAST ABROAD';
+      Text50162@1113400043 : TextConst 'DEU=Bewirtung ohne Betriebsausgabenabzug 30 %;ENU=Entertainment expenses deduction 30 %';
+      Text50163@1113400042 : TextConst 'DEU=BEWIRTUNG 30%;ENU=ENTERTAINMENT 30%';
+      Text50164@1113400041 : TextConst 'DEU=Fahrtkosten Wohnung Arbeit < 20 KM;ENU=Fahrtkosten Wohnung Arbeit < 20 KM';
+      Text50165@1113400040 : TextConst 'DEU=Fahrtkosten Wohnung < 20 KM;ENU=Fahrtkosten Wohnung < 20 KM';
+      Text50166@1113400039 : TextConst 'DEU=Fahrkosten Wohnung Arbeit > 20 KM;ENU=Fahrkosten Wohnung Arbeit > 20 KM';
+      Text50167@1113400038 : TextConst 'DEU=Fahrtkosten Wohnung > 20 KM;ENU=Fahrtkosten Wohnung > 20 KM';
+      RoutingNosTxt@1113400037 : TextConst 'DEU=RK-RW;ENU=RK-RW';
+      Text50169@1113400036 : TextConst 'DEU=RK-Reisewege;ENU=RK-Reisewege';
+      PurposeNosTxt@1113400035 : TextConst 'DEU=RK-RZ;ENU=RK-RZ';
+      Text50171@1113400034 : TextConst 'DEU=RK-Reisezwecke;ENU=RK-Reisezwecke';
+      DestinationNosTxt@1113400033 : TextConst 'DEU=RK-RO;ENU=RK-RO';
+      Text50173@1113400032 : TextConst 'DEU=RK-Reiseorte;ENU=RK-Reiseorte';
+      Text50174@1113400031 : TextConst 'DEU=öbernachtungspauschale nach 3 Monaten;ENU=öbernachtungspauschale nach 3 Monaten';
+      Text50175@1113400030 : TextConst 'DEU=öBERNACHTUNGSPAUSCHALE 3 MONATE;ENU=öBERNACHTUNGSPAUSCHALE 3 MONATE';
+      Text50176@1113400029 : TextConst 'DEU=Verpflegungspauschale nach 3 Monaten;ENU=Verpflegungspauschale nach 3 Monaten';
+      Text50177@1113400028 : TextConst 'DEU=VERPFLEGUNGSPAUSCHALE 3 MONATE;ENU=VERPFLEGUNGSPAUSCHALE 3 MONATE';
+      Text50178@1113400027 : TextConst 'DEU=Taxi 0%;ENU=Taxi 0%';
+      Text50179@1113400026 : TextConst 'DEU=TAXI 0%;ENU=TAXI 0%';
+      Text50180@1113400025 : TextConst 'DEU="ParkgebÅhren ";ENU=Parking Fee';
+      Text50181@1113400024 : TextConst 'DEU=PARKGEBöHREN;ENU=PARKING FEE';
+      Text50188@1113400023 : TextConst 'DEU=Visa Card Demo CRK;ENU=Visa Card Demo CRK';
+      Text50189@1113400022 : TextConst 'DEU=VISA CARD DEMO CRK;ENU=VISA CARD DEMO CRK';
+      SetupType@1113400199 : 'Demodaten,Benutzerdefiniert';
+      InitSetupOpt@1113400198 : ',Wenn Tabelle leer,HinzufÅgen,éndern und HinzufÅgen';
+      AccessRightsOpt@1113400197 : ',Wenn Tabelle leer,HinzufÅgen,éndern und HinzufÅgen';
+      StandardtextsOpt@1113400196 : ',Wenn Tabelle leer,HinzufÅgen,éndern und HinzufÅgen';
+      ChartOfAccountCronus@1113400021 : Boolean;
+      CopySetupDataToEmployeeQst@1113400006 : TextConst 'DEU=Wollen Sie die Einrichtungsdaten (Belegarten, Starttag, Periode) in alle aktiven Mitarbeiter kopieren?;ENU=Would you like to copy setup-data (Voucher-Types, Starting Day, Period) to all active employess?';
+      CopyProgressTxt@1113400004 : TextConst 'DEU=Kopiere Einrichtungsdaten ...\Mitarbeiter #1###############\Fortschritt @2@@@@@@@@@@@@@@;ENU=Kopiere Setupdata ...\Employee #1###############\Progress @2@@@@@@@@@@@@@@';
+      CopyDataResultMsg@1113400005 : TextConst 'DEU=%1 Mitarbeiter aktualisiert;ENU=%1 Employees updated';
+      CopySetupdataToEmployeeTxt@1113400007 : TextConst 'DEU=Einrichtungsdaten in Mitarbeiter kopieren;ENU=Copy setup-data to employees';
+
+    PROCEDURE SetOptions@1113400003(pHideDialog@1113400005 : Boolean;pSetupType@1113400004 : 'Demodaten,Benutzerdefiniert';pSourceCodeSetupOpt@1113400003 : ',Wenn Tabelle leer,HinzufÅgen,éndern und HinzufÅgen';pAcessrightsOpt@1113400002 : ',Wenn Tabelle leer,HinzufÅgen,éndern und HinzufÅgen';pStandardtextsOpt@1113400001 : ',Wenn Tabelle leer,HinzufÅgen,éndern und HinzufÅgen';pChartOfAccountCronus@1113400000 : Boolean);
+    BEGIN
+      HideDialog := pHideDialog;
+      SetupType := pSetupType;
+      InitSetupOpt := pSourceCodeSetupOpt;
+      AccessRightsOpt := pAcessrightsOpt;
+      StandardtextsOpt := pStandardtextsOpt;
+      ChartOfAccountCronus := pChartOfAccountCronus;
+    END;
+
+    PROCEDURE GetHighestCRKObjectVersion@1113400002() rHighestVersion : Text;
+    BEGIN
+      rHighestVersion := 'CRK14.13.03.03'
+    END;
+
+    PROCEDURE CopySetupDataToEmployee@1113400005(pHideDialog@1113400002 : Boolean;pCopyVoucherTypes@1113400003 : Boolean;pCopyStartDateAndPeriod@1113400008 : Boolean);
+    VAR
+      lSetup@1113400001 : Record 5050253;
+      lTEEmployee@1113400000 : Record 5050250;
+      lActivityEntry@1113400011 : Record 5050281;
+      lWindow@1113400004 : Dialog;
+      lNoOfRecs@1113400005 : Integer;
+      lRecNo@1113400006 : Integer;
+      lRecsChanged@1113400007 : Integer;
+      lEmployeeChanged@1113400009 : Boolean;
+    BEGIN
+      IF NOT GUIALLOWED THEN
+        pHideDialog := TRUE;
+      IF NOT pHideDialog THEN BEGIN
+        IF NOT CONFIRM(CopySetupDataToEmployeeQst) THEN
+          EXIT;
+        lWindow.OPEN(CopyProgressTxt);
+      END;
+
+      lActivityEntry."Entry No." := lActivityEntry.NewActivityEntry(lActivityEntry."Source Type"::Codeunit,5050266,CopySetupdataToEmployeeTxt);
+
+      lSetup.GET;
+      lTEEmployee.SETRANGE(Blocked,FALSE);
+      lNoOfRecs := lTEEmployee.COUNT;
+      lRecNo := 0;
+      lRecsChanged := 0;
+      IF lTEEmployee.FINDSET(TRUE) THEN
+        REPEAT
+          lEmployeeChanged := FALSE;
+          lRecNo += 1;
+          IF NOT HideDialog THEN BEGIN
+            lWindow.UPDATE(1,lTEEmployee."No.");
+            lWindow.UPDATE(2,ROUND(lRecNo/lNoOfRecs*10000,1));
+          END;
+          IF pCopyVoucherTypes THEN BEGIN
+            lTEEmployee."Vouch Type Boarding" := lSetup."Voucher Type Boarding";
+            lTEEmployee."Vouch Type Lodging" := lSetup."Voucher Type Lodging";
+            lTEEmployee."Vouch Type Travelling Expenses" := lSetup."Voucher Type Driving Expenses";
+            lTEEmployee."Vouch Type Boarding Dep." := lSetup."Voucher Type Boarding Dep.";
+            lTEEmployee."Vouch Type Lodging Dep." := lSetup."Voucher Type Lodging Dep.";
+            lTEEmployee."Vouch Type Trav. Dep." := lSetup."Voucher Type Traveling Dep.";
+            lEmployeeChanged := TRUE;
+          END;
+          IF pCopyStartDateAndPeriod THEN BEGIN
+            lTEEmployee."Starting Day" := lSetup."Starting Day";
+            lTEEmployee.Period := lSetup.Period;
+            lEmployeeChanged := TRUE;
+          END;
+          IF lEmployeeChanged THEN BEGIN
+            lTEEmployee.MODIFY;
+            lRecsChanged += 1;
+          END;
+        UNTIL lTEEmployee.NEXT = 0;
+      IF NOT pHideDialog THEN BEGIN
+        lWindow.CLOSE;
+        MESSAGE(CopyDataResultMsg,lRecsChanged);
+      END;
+      lActivityEntry.UpdateActivityEntry(lActivityEntry."Entry No.",STRSUBSTNO(CopyDataResultMsg,lRecsChanged),lRecNo);
+    END;
+
+    PROCEDURE RunInternalUpdateIfRequired@1113400007();
+    VAR
+      lSetup@1113400000 : Record 5050253;
+    BEGIN
+      lSetup.GET();
+      IF lSetup.ActualApplicationVersion <> GetHighestCRKObjectVersion() THEN
+        OnRunInternalUpgrade();
+    END;
+
+    LOCAL PROCEDURE "-- local Functions"@1113400001();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ProcessSetup@1113400000();
+    BEGIN
+      IF SetupType = SetupType::Demodaten THEN BEGIN
+        InitSetupOpt := InitSetupOpt::"éndern und HinzufÅgen";
+        CreateDemoData();
+        StandardtextsOpt := StandardtextsOpt::"éndern und HinzufÅgen";
+        AccessRightsOpt := AccessRightsOpt::"éndern und HinzufÅgen";
+      END;
+      InitializeSetup();
+      OnInitAccessRights();  //BerechtigungssÑtze anlegen
+      InitNoSeriesAndVoucherTypes();
+
+      IF NOT HideDialog THEN
+        MESSAGE(SetupCreatedMsg);
+    END;
+
+    LOCAL PROCEDURE InitializeSetup@8();
+    VAR
+      lSetup@1113400000 : Record 5050253;
+      lSourceCode@1113400001 : Record 230;
+    BEGIN
+      IF lSetup.GET() THEN BEGIN
+        lSetup."Entry in EUR" := TRUE;
+        lSetup.MODIFY();
+        IF InitSetupOpt <> InitSetupOpt::"éndern und HinzufÅgen" THEN
+          EXIT;
+      END;
+
+      lSetup."Register Connection YN" := TRUE;
+      lSetup."Country Code" := CountryCodeTxt;
+      lSetup."Account-Numbers" := AccountNosTxt;
+      lSetup."Routing Numbers" := RoutingNosTxt;
+      lSetup."Purpose Numbers" := PurposeNosTxt;
+      lSetup."Destination Numbers" := DestinationNosTxt;
+      //lSetup."No. Series Posted Accounts" := PostedAccountNosTxt;
+      //lSetup."TE-Voucher Type Numbers" := VoucherNosTxt;
+      //lSetup."TE-Voucher Numbers" := ExpenseVoucherNosTxt;
+      //lSetup."Employee-Numbers" := EmployeeNosTxt;
+      lSetup."Post Type" := lSetup."Post Type"::Vendor;
+      lSetup."Voucher Type Boarding" := '301';
+      lSetup."Voucher Type Lodging" := '201';
+      lSetup."Voucher Type Driving Expenses" := '101';
+      lSetup."Voucher Type Boarding Dep." := '302';
+      lSetup."Voucher Type Lodging Dep." := '202';
+      lSetup."Voucher Type Traveling Dep." := '101';
+      lSetup."Voucher Type PIK Breakfast" := '421';
+      lSetup."Voucher Type PIK Lunch" := '422';
+      lSetup."Voucher Type PIK Dinner" := '423';
+      lSetup."Voucher Type Hotel w. Breakf." := '311';
+      lSetup."Voucher Type Hotel w/o Breakf." := '313';
+      lSetup."Voucher Type Htl. w. Brkf. abr" := '312';
+      lSetup."VoucherType Htl. w/o Brkf. ab." := '314';
+      lSetup."Voucher Type Advance Payment" := '001';
+      lSetup."Voucher Type Breakfast Amount" := '207';
+      lSetup."Posting Allowed" := lSetup."Posting Allowed"::"Entry Terminated";
+      lSetup."Tax Balancing" := lSetup."Tax Balancing"::Travel;
+      lSetup."Boarding Fix Rate YN" := FALSE;
+      lSetup."Unallowed Combinations" := lSetup."Unallowed Combinations"::None;
+      lSetup."Country Code Ship" := 'LU';
+      lSetup."Country Code Aeroplane" := 'AT';
+      lSetup."Travel Type" := 'REISE';
+      lSetup."E-Mail Authorization" := TRUE;
+      EVALUATE(lSetup."Delegation Calculation",'<-3M>');
+      lSetup."Delegation Break Days" := 28;
+      lSetup."Source Code" := SourceCodeTxt;
+      lSetup."Entry in EUR" := TRUE;
+      lSetup."Duration Calculation" := lSetup."Duration Calculation"::Addition;
+      lSetup."Curr. Vouch-No." := TRUE;
+      lSetup."Automatic Lines" := TRUE;
+      lSetup."Wizard Meals Tickmark" := TRUE;
+      lSetup."Job Post Type" := lSetup."Job Post Type"::"G/L Account";
+      lSetup."Report ID TE-Employee Transfer" := REPORT::"CRK Start Transfer Employee";
+      lSetup."Report ID TE-Account" := REPORT::"CRK Account";
+      lSetup."Report ID TE-Posted Accounts" := REPORT::"CRK Posted Account";
+      lSetup."Page Entry Account Card" := PAGE::"CRK Entry Account Card";
+      lSetup."Page Entry Account Lines" := PAGE::"CRK List";
+      lSetup."Page Entry Part Account Card" := PAGE::"CRK Entry Part Account Card";
+      lSetup.Authorization := lSetup.Authorization::"without limit";
+      lSetup."Breakfast Substraction Default" := lSetup."Breakfast Substraction Default" :: Flat;
+      lSetup."Default Additional Meals" := lSetup."Default Additional Meals" :: Percentage;
+      lSetup."Wizard Unvisible" := FALSE;
+      lSetup."Staff Car Unvisible" := TRUE;
+      lSetup."Splitting Unvisible" := TRUE;
+      lSetup."Dimensions Unvisible" := TRUE;
+      lSetup."Comments Unvisible" := TRUE;
+      lSetup."Voucher Lines Unvisible" := TRUE;
+      lSetup."Scan Document Unvisible" := FALSE;
+      lSetup."Detailfield Travel Instrument" := lSetup."Detailfield Travel Instrument"::Invisible;
+      lSetup."Payroll Version" := lSetup."Payroll Version"::Others;
+      IF NOT lSetup.INSERT() THEN
+        lSetup.MODIFY();
+
+      IF (InitSetupOpt > InitSetupOpt::"Wenn Tabelle leer") OR ((InitSetupOpt = InitSetupOpt::"Wenn Tabelle leer") AND (lSourceCode.COUNT = 0)) THEN BEGIN
+        InsertSource(SourceCodeTxt,SourceCodeDescriptionTxt);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateDemoData@12();
+    VAR
+      lTETraveltype@1113400000 : Record 5050263;
+      lTEEmployee@1113400001 : Record 5050250;
+      lVendor@1113400002 : Record 23;
+      lExpensesGroup@1113400003 : Record 5050258;
+      lJob@1113400004 : Record 167;
+    BEGIN
+      //CRK-Employee Peter MÅller Demo
+      lTEEmployee."No." := '001';
+      lTEEmployee.Name := Demo001NameTxt;
+      lTEEmployee."Search Name" := Demo001SearchNameTxt;
+      lTEEmployee.Adress := Demo001AddressTxt;
+      lTEEmployee.City := Demo001CityTxt;
+      lTEEmployee."Post Code" := '65760';
+      lTEEmployee."Phone No." := '06173-93750';
+      lTEEmployee."Address Form" := Demo001SalutationTxt;
+      lTEEmployee."Address Form Letter" := Demo001LetterSalutationTxt;
+      lTEEmployee."Shortcut Dimension 1 Code" := DimProdTxt;
+      lTEEmployee."Employment Date" := 010898D;
+      lTEEmployee."Last Date Modified" := TODAY;
+      lTEEmployee."Modified By" := USERID;
+      lTEEmployee."Country Code" := CountryCodeTxt;
+      lTEEmployee."Vendor No." := '';
+      lTEEmployee."Expenses Group" := ExpensesGroupANGTxt;
+      lTEEmployee."Vouch Type Boarding" := '301';
+      lTEEmployee."Vouch Type Lodging" := '201';
+      lTEEmployee."Vouch Type Boarding Dep." := '302';
+      lTEEmployee."Vouch Type Lodging Dep." := '202';
+      lTEEmployee."Vouch Type Trav. Dep." := '110';
+      lTEEmployee."Vouch Type Travelling Expenses" := '101';
+      lTEEmployee."Vendor No." := '001';
+      lTEEmployee."Credit Card 1 Description" := 'VISA 1234';
+      lTEEmployee."Credit Card 1 Account Type" := lTEEmployee."Credit Card 1 Account Type"::Vendor;
+      lTEEmployee."Credit Card 1 Offset Account" := '004';
+      IF NOT lTEEmployee.INSERT THEN
+        lTEEmployee.MODIFY;
+
+      //Vendor Peter MÅller Demo
+      lVendor.INIT();
+      IF lVendor.GET('001') THEN;
+      lVendor."No." := '001';
+      lVendor.Name := Demo001NameTxt;
+      lVendor."Search Name" := Demo001SearchNameTxt;
+      lVendor."Vendor Posting Group" := PostGroupINLANDTxt;
+      lVendor."Gen. Bus. Posting Group" := PostGroupNationalTxt;
+      lVendor."VAT Bus. Posting Group" := PostGroupNationalTxt;
+      IF NOT lVendor.INSERT THEN
+        lVendor.MODIFY;
+
+      //CRK-Employee Susanne Maier Demo
+      lTEEmployee."No." := '002';
+      lTEEmployee.Name := Demo002NameTxt;
+      lTEEmployee."Search Name" := Demo002SearchNametxt;
+      lTEEmployee.Adress := Demo002AddressTxt;
+      lTEEmployee.City := Demo002CityTxt;
+      lTEEmployee."Post Code" := '60158';
+      lTEEmployee."Phone No." := '069-99999';
+      lTEEmployee."Address Form" := Demo002SalutationTxt;
+      lTEEmployee."Address Form Letter" := Demo002LetterSalutationTxt;
+      lTEEmployee."Shortcut Dimension 1 Code" := DimProdTxt;
+      lTEEmployee."Shortcut Dimension 2 Code" := '';
+      IF lJob.FINDFIRST THEN
+        lTEEmployee."Job No." := lJob."No.";
+      lTEEmployee."Ressource No." := '';
+      lTEEmployee."Employment Date" := 150799D;
+      lTEEmployee."Last Date Modified" := TODAY;
+      lTEEmployee."Modified By" := USERID;
+      lTEEmployee."Country Code" := CountryCodeTxt;
+      lTEEmployee."Vendor No." := '';
+      lTEEmployee."Expenses Group" := ExpensesGroupANGTxt;
+      lTEEmployee."Vouch Type Boarding" := '301';
+      lTEEmployee."Vouch Type Lodging" := '201';
+      lTEEmployee."Vouch Type Travelling Expenses" := '101';
+      lTEEmployee."Vouch Type Boarding Dep." := '302';
+      lTEEmployee."Vouch Type Lodging Dep." := '202';
+      lTEEmployee."Vouch Type Trav. Dep." := '110';
+      lTEEmployee."Vendor No." := '002';
+      lTEEmployee."Credit Card 1 Description" := 'VISA 1234';
+      lTEEmployee."Credit Card 1 Account Type" := lTEEmployee."Credit Card 1 Account Type"::Vendor;
+      lTEEmployee."Credit Card 1 Offset Account" := '004';
+      IF NOT lTEEmployee.INSERT THEN
+        lTEEmployee.MODIFY;
+
+      //Vendor Susanne Maier Demo
+      lVendor.INIT();
+      IF lVendor.GET('002') THEN;
+      lVendor."No." := '002';
+      lVendor.Name := Demo002NameTxt;
+      lVendor."Search Name" := Demo002SearchNametxt;
+      lVendor."Vendor Posting Group" := PostGroupINLANDTxt;
+      lVendor."Gen. Bus. Posting Group" := PostGroupNationalTxt;
+      lVendor."VAT Bus. Posting Group" := PostGroupNationalTxt;
+      IF NOT lVendor.INSERT THEN
+        lVendor.MODIFY;
+
+      //CRK-Employee Stefan Fischer Demo
+      lTEEmployee."No." := '003';
+      lTEEmployee.Name := Text50030;
+      lTEEmployee."Search Name" := Text50031;
+      lTEEmployee.Adress := Text50032;
+      lTEEmployee.City := Text50033;
+      lTEEmployee."Post Code" := '65788';
+      lTEEmployee."Phone No." := '06184-98765';
+      lTEEmployee."Address Form" := Demo001SalutationTxt;
+      lTEEmployee."Address Form Letter" := Text50034;
+      lTEEmployee."Shortcut Dimension 1 Code" := Text50035;
+      lTEEmployee."Employment Date" := 010194D;
+      lTEEmployee."Last Date Modified" := TODAY;
+      lTEEmployee."Modified By" := USERID;
+      lTEEmployee."Country Code" := CountryCodeTxt;
+      lTEEmployee."Vendor No." := '';
+      lTEEmployee."Expenses Group" :=  ExpensesGroupGEWTxt;
+      lTEEmployee."Vouch Type Boarding" := '301';
+      lTEEmployee."Vouch Type Lodging" := '201';
+      lTEEmployee."Vouch Type Travelling Expenses" := '101';
+      lTEEmployee."Vouch Type Boarding Dep." := '302';
+      lTEEmployee."Vouch Type Lodging Dep." := '202';
+      lTEEmployee."Vouch Type Trav. Dep." := '110';
+      lTEEmployee."Vendor No." := '003';
+      lTEEmployee."Credit Card 1 Description" := 'VISA 1234';
+      lTEEmployee."Credit Card 1 Account Type" := lTEEmployee."Credit Card 1 Account Type"::Vendor;
+      lTEEmployee."Credit Card 1 Offset Account" := '004';
+      IF NOT lTEEmployee.INSERT THEN
+        lTEEmployee.MODIFY;
+
+      //Vendor Stefan Fischer Demo
+      lVendor.INIT();
+      IF lVendor.GET('003') THEN;
+      lVendor."No." := '003';
+      lVendor.Name := Text50030;
+      lVendor."Search Name" := Text50037;
+      lVendor."Vendor Posting Group" := PostGroupINLANDTxt;
+      lVendor."Gen. Bus. Posting Group" := PostGroupNationalTxt;
+      lVendor."VAT Bus. Posting Group" := PostGroupNationalTxt;
+      IF NOT lVendor.INSERT THEN
+        lVendor.MODIFY;
+
+      //Vendor Visa Card Demo
+      lVendor.INIT();
+      IF lVendor.GET('004') THEN;
+      lVendor."No." := '004';
+      lVendor.Name := Text50188;
+      lVendor."Search Name" := Text50189;
+      lVendor."Vendor Posting Group" := PostGroupINLANDTxt;
+      lVendor."Gen. Bus. Posting Group" := PostGroupNationalTxt;
+      lVendor."VAT Bus. Posting Group" := PostGroupNationalTxt;
+      IF NOT lVendor.INSERT THEN
+        lVendor.MODIFY;
+
+      //Expenses Group Demo
+      lExpensesGroup.Code := ExpensesGroupANGTxt;
+      lExpensesGroup.Description := ExpensesGroupANGDescrTxt;
+      IF NOT lExpensesGroup.INSERT THEN
+        lExpensesGroup.MODIFY;
+
+      lExpensesGroup.Code := ExpensesGroupGEWTxt;
+      lExpensesGroup.Description := ExpensesGroupGEWDescrTxt;
+      IF NOT lExpensesGroup.INSERT THEN
+        lExpensesGroup.MODIFY;
+
+      //Travel Type Demo
+      lTETraveltype."Travel Type No." := 'REISE';
+      lTETraveltype.INIT;
+      lTETraveltype.Description := 'Dienstreisen';
+      lTETraveltype."Payment in Kind Mode" := lTETraveltype."Payment in Kind Mode"::"Substraction in Percentage Dayrate";
+      lTETraveltype."Payment In Kind Breakfast %" := 20;
+      lTETraveltype."Payment In Kind Lunch %" := 40;
+      lTETraveltype."Payment In Kind Dinner %" := 40;
+      lTETraveltype."Limiting Payment In Kind" := lTETraveltype."Limiting Payment In Kind"::"Limit Daily Flat Rate";
+      IF NOT lTETraveltype.INSERT THEN
+        lTETraveltype.MODIFY;
+    END;
+
+    LOCAL PROCEDURE InitNoSeriesAndVoucherTypes@3();
+    VAR
+      Object@1001 : Record 2000000058;
+      OK@1002 : Boolean;
+      lTETraveltype@1113400002 : Record 5050263;
+      lTEVouchtype@1113400000 : Record 5050251;
+      lNoSerie@1113400001 : Record 308;
+      lNoSerieLine@1113400003 : Record 309;
+    BEGIN
+      //No. Series
+      IF (StandardtextsOpt > StandardtextsOpt::"Wenn Tabelle leer") OR ((StandardtextsOpt = StandardtextsOpt::"Wenn Tabelle leer") AND (lNoSerie.COUNT = 0)) THEN BEGIN
+        //AddNoSerie(EmployeeNosTxt,EmployeeTxt, TRUE, TRUE);
+        //AddNoSerie(VoucherNosTxt,Text50042, TRUE, TRUE);
+        AddNoSerie(AccountNosTxt,Text50043, TRUE, TRUE);
+        AddNoSerie(PostedAccountNosTxt,PostedAccountTxt, TRUE, TRUE);
+        AddNoSerie(RoutingNosTxt,Text50169, TRUE, TRUE);
+        AddNoSerie(PurposeNosTxt,Text50171, TRUE, TRUE);
+        AddNoSerie(DestinationNosTxt,Text50173, TRUE, TRUE);
+        //AddNoSerie(ExpenseVoucherNosTxt,ExpenseVoucherTxt, TRUE, TRUE);
+      END;
+
+      //No. Serie Lines
+      IF (StandardtextsOpt > StandardtextsOpt::"Wenn Tabelle leer") OR ((StandardtextsOpt = StandardtextsOpt::"Wenn Tabelle leer") AND (lNoSerieLine.COUNT = 0)) THEN BEGIN
+        //AddNoSerieLine(EmployeeNosTxt,10000, 010100D, Text50044,1, TRUE);
+        //AddNoSerieLine(VoucherNosTxt,10000, 010100D, '0000', 1, TRUE);
+        AddNoSerieLine(AccountNosTxt,10000, 010100D, Text50045, 1, TRUE);
+        AddNoSerieLine(PostedAccountNosTxt,10000, 010100D, 'RKAR0000', 1, TRUE);
+        AddNoSerieLine(RoutingNosTxt,10000, 010100D, 'RKW0000',1, TRUE);
+        AddNoSerieLine(PurposeNosTxt,10000, 010100D, 'RKZ0000', 1, TRUE);
+        AddNoSerieLine(DestinationNosTxt,10000, 010100D, 'RKO0000', 1, TRUE);
+        //AddNoSerieLine(ExpenseVoucherNosTxt,10000, 010100D, 'RKEXPV00000', 1, TRUE);
+      END;
+
+      //TE-Vouchtypes
+      //Code,Description,Search Name,Payment, Type, Category, Tax, Account,Legal Vouchtype
+      IF (StandardtextsOpt > StandardtextsOpt::"Wenn Tabelle leer") OR ((StandardtextsOpt = StandardtextsOpt::"Wenn Tabelle leer") AND (lTEVouchtype.COUNT = 0)) THEN BEGIN
+        VouchTypeInsert('001',Text50046,Text50047,0,0,6,FALSE,'4660',0);
+        VouchTypeInsert('100',Text50048,Text50048,0,1,0,FALSE,'',0);
+        VouchTypeInsert('101',Text50049,Text50050,0,0,1,TRUE,'4660',3);
+        VouchTypeInsert('102',Text50051,Text50052,0,0,1,TRUE,'4660',4);
+        //VouchTypeInsert('103',Text50053,Text50054,0,0,1,TRUE,'4660',5);
+        //VouchTypeInsert('104',Text50055,Text50056,0,0,1,TRUE,'4660',12);
+        VouchTypeInsert('105',Text50057,Text50058,0,0,1,TRUE,'4660',13);
+        //VouchTypeInsert('106',Text50164,Text50165,0,0,1,TRUE,'4660',14);
+        //VouchTypeInsert('107',Text50166,Text50167,0,0,1,TRUE,'4660',15);
+        //VouchTypeInsert('108',Text50059,Text50060,0,0,1,TRUE,'4660',10);
+        //VouchTypeInsert('109',Text50061,Text50062,0,0,1,TRUE,'4660',11);
+        VouchTypeInsert('110',Text50178,Text50179,0,0,1,FALSE,'4660',0);
+        VouchTypeInsert('111',Text50063,Text50064,0,0,1,FALSE,'4660',0);
+        VouchTypeInsert('112',Text50065,Text50066,0,0,1,FALSE,'4660',0);
+        VouchTypeInsert('113',Text50067,Text50068,0,0,1,FALSE,'4660',0);
+        VouchTypeInsert('114',Text50069,Text50070,0,0,1,FALSE,'4660',0);
+        VouchTypeInsert('115',Text50071,Text50072,0,0,1,FALSE,'4660',0);
+        VouchTypeInsert('116',Text50073,Text50074,0,0,1,FALSE,'4660',0);
+        VouchTypeInsert('117',Text50154,Text50155,0,0,1,FALSE,'4660',0);
+        VouchTypeInsert('118',Text50180,Text50181,0,0,1,FALSE,'4660',0);
+        VouchTypeInsert('120',Text50061,Text50061,0,0,1,FALSE,'4660',0);
+        VouchTypeInsert('121',Text50075,Text50076,0,0,1,FALSE,'4660',0);
+        VouchTypeInsert('200',Text50077,Text50078,0,1,0,FALSE,'',0);
+        VouchTypeInsert('201',Text50079,Text50080,0,0,2,TRUE,'4660',1);
+        VouchTypeInsert('202',Text50176,Text50177,0,0,2,TRUE,'4660',1);
+        //VouchTypeInsert('206',Text50081,Text50082,0,0,2,TRUE,'4660',9);
+        VouchTypeInsert('207',Text50156,Text50157,0,0,3,FALSE,'4660',0);
+        VouchTypeInsert('300',Text50083,Text50084,0,1,0,FALSE,'',0);
+        VouchTypeInsert('301',Text50085,Text50086,0,0,3,TRUE,'4660',2);
+        VouchTypeInsert('302',Text50174,Text50175,0,0,3,TRUE,'4660',16);
+        VouchTypeInsert('311',Text50087,Text50088,0,0,3,FALSE,'4660',0);
+        VouchTypeInsert('312',Text50158,Text50159,0,0,3,FALSE,'4660',0);
+        VouchTypeInsert('313',Text50089,Text50090,0,0,3,FALSE,'4660',0);
+        VouchTypeInsert('314',Text50160,Text50161,0,0,3,FALSE,'4660',0);
+        VouchTypeInsert('400',Text50091,Text50092,0,1,0,FALSE,'',0);
+        VouchTypeInsert('401',Text50093,Text50094,0,0,4,FALSE,'4650',0);
+        VouchTypeInsert('402',Text50162,Text50163,0,0,4,FALSE,'4655',0);
+        VouchTypeInsert('406',Text50095,Text50096,0,0,4,FALSE,'4650',0);
+        VouchTypeInsert('411',Text50097,Text50098,0,0,4,FALSE,'4650',0);
+        VouchTypeInsert('421',Text50099,Text50100,0,0,2,TRUE,'4660',6);
+        VouchTypeInsert('422',Text50101,Text50102,0,0,2,TRUE,'4660',7);
+        VouchTypeInsert('423',Text50103,Text50104,0,0,2,TRUE,'4660',8);
+        VouchTypeInsert('500',Text50105,Text50106,0,1,0,FALSE,'',0);
+        VouchTypeInsert('501',Text50107,Text50108,0,0,5,FALSE,'4500',0);
+        VouchTypeInsert('502',Text50109,Text50110,0,0,5,FALSE,'4500',0);
+        VouchTypeInsert('503',Text50111,Text50112,0,0,5,FALSE,'4500',0);
+        VouchTypeInsert('511',Text50113,Text50114,0,0,5,FALSE,'4500',0);
+        IF SetupType = SetupType::Demodaten THEN BEGIN
+          VouchTypeInsert('551','F-AA-1001','F-AA-1001',0,0,7,FALSE,'4500',0);
+          VouchTypeInsert('552','F-BB-2002','F-BB-2002',0,0,7,FALSE,'4500',0);
+        END;
+        VouchTypeInsert('600',Text50115,Text50116,0,1,0,FALSE,'',0);
+        VouchTypeInsert('601',Text50117,Text50118,0,0,5,FALSE,'4630',0);
+        VouchTypeInsert('602',Text50119,Text50120,0,0,5,FALSE,'4635',0);
+        VouchTypeInsert('700',Text50121,Text50122,0,1,0,FALSE,'',0);
+        VouchTypeInsert('701',Text50123,Text50124,0,0,5,FALSE,'0480',0);
+        VouchTypeInsert('702',Text50125,Text50126,0,0,5,FALSE,'4930',0);
+        VouchTypeInsert('703',Text50127,Text50128,0,0,5,FALSE,'4930',0);
+        VouchTypeInsert('704',Text50129,Text50130,0,0,5,FALSE,'4930',0);
+        VouchTypeInsert('705',Text50131,Text50132,0,0,5,FALSE,'4930',0);
+        VouchTypeInsert('706',Text50133,Text50134,0,0,5,FALSE,'4920',0);
+        VouchTypeInsert('707',Text50135,Text50136,0,0,5,FALSE,'4910',0);
+        VouchTypeInsert('708',Text50137,Text50138,0,0,5,FALSE,'5002',0);
+        VouchTypeInsert('721',Text50139,Text50140,0,0,5,FALSE,'5002',0);
+      END;
+
+      lTETraveltype."Travel Type No." := 'REISE';
+      lTETraveltype.INIT;
+      lTETraveltype.Description := 'Dienstreisen';
+      lTETraveltype."Payment in Kind Mode" := lTETraveltype."Payment in Kind Mode"::"Substraction in Percentage Dayrate";
+      lTETraveltype."Payment In Kind Breakfast %" := 20;
+      lTETraveltype."Payment In Kind Lunch %" := 40;
+      lTETraveltype."Payment In Kind Dinner %" := 40;
+      lTETraveltype."Limiting Payment In Kind" := lTETraveltype."Limiting Payment In Kind"::"Limit Daily Flat Rate";
+      IF NOT lTETraveltype.INSERT THEN
+        lTETraveltype.MODIFY;
+    END;
+
+    LOCAL PROCEDURE AddNoSerie@31(Code@1000 : Code[10];Description@1001 : Text[50];DefaultNo@1002 : Boolean;"Manual No."@1003 : Boolean);
+    VAR
+      lNoSerie@1113400000 : Record 308;
+    BEGIN
+      IF StandardtextsOpt = StandardtextsOpt::HinzufÅgen THEN BEGIN
+        IF lNoSerie.GET(Code) THEN
+          EXIT;
+      END;
+      lNoSerie.Code := Code;
+      lNoSerie.Description := Description;
+      lNoSerie."Default Nos." := DefaultNo;
+      lNoSerie."Manual Nos." := "Manual No.";
+      IF (NOT lNoSerie.INSERT) AND (StandardtextsOpt = StandardtextsOpt::"éndern und HinzufÅgen") THEN
+        lNoSerie.MODIFY;
+    END;
+
+    LOCAL PROCEDURE AddNoSerieLine@29(SerieCode@1000 : Code[10];"Line No."@1001 : Integer;"Starting Date"@1002 : Date;"Starting No."@1003 : Code[20];"Increase by No."@1004 : Integer;Pending@1005 : Boolean);
+    VAR
+      lNoSerieLine@1113400000 : Record 309;
+    BEGIN
+      IF StandardtextsOpt = StandardtextsOpt::HinzufÅgen THEN BEGIN
+        IF lNoSerieLine.GET(SerieCode) THEN
+          EXIT;
+      END;
+      lNoSerieLine."Series Code" := SerieCode;
+      lNoSerieLine."Line No." := "Line No.";
+      lNoSerieLine."Starting Date" := "Starting Date";
+      lNoSerieLine."Starting No." := "Starting No.";
+      lNoSerieLine."Increment-by No." := "Increase by No.";
+      lNoSerieLine.Open := Pending;
+      //IF (NOT lNoSerieLine.INSERT) AND (StandardtextsOpt = StandardtextsOpt::"éndern und HinzufÅgen") THEN
+      //  lNoSerieLine.MODIFY;
+      IF lNoSerieLine.INSERT THEN;
+    END;
+
+    LOCAL PROCEDURE InsertSource@7(Code@1000 : Code[10];Description@1001 : Text[50]);
+    VAR
+      lSourceCode@1113400000 : Record 230;
+    BEGIN
+      IF InitSetupOpt = InitSetupOpt::HinzufÅgen THEN BEGIN
+        IF lSourceCode.GET(Code) THEN
+          EXIT;
+      END;
+      lSourceCode.Code := Code;
+      lSourceCode.Description := Description;
+      IF NOT lSourceCode.INSERT THEN
+        lSourceCode.MODIFY;
+    END;
+
+    LOCAL PROCEDURE VouchTypeInsert@10("No."@1000 : Code[10];Description@1001 : Text[50];"Search Word"@1002 : Text[50];Payed@1003 : 'Private,Employer';Type@1004 : ' ,Title';Category@1005 : ' ,Transport,Catering,Lodging,Entertainment,Miscellanious';Tax@1006 : Boolean;GLAccountNo@1007 : Code[10];LegalAmount@1008 : Option);
+    VAR
+      lTEVouchtype@1113400000 : Record 5050251;
+    BEGIN
+      lTEVouchtype.INIT();
+
+      IF StandardtextsOpt = StandardtextsOpt::HinzufÅgen THEN BEGIN
+        IF lTEVouchtype.GET("No.") THEN
+          EXIT;
+      END ELSE
+        IF lTEVouchtype.GET("No.") THEN;
+
+      CASE "No." OF
+        '101'..'109' :
+          BEGIN
+            lTEVouchtype."Liable To Tax" := TRUE;
+            lTEVouchtype."Fixed Amount" := TRUE;
+            lTEVouchtype."Changeoption Amount" := lTEVouchtype."Changeoption Amount"::"No Change";
+            IF "No." = '101' THEN BEGIN
+              lTEVouchtype."Additional VT. Calculation" := lTEVouchtype."Additional VT. Calculation"::Normal;
+            END;
+            lTEVouchtype."Vouchertype Distance" := TRUE;
+          END;
+        '001':
+          BEGIN
+           lTEVouchtype."Date Check" := FALSE;
+           lTEVouchtype."Entry Negative" := TRUE;
+          END;
+        '201','202','206','301','302','421'..'425' :
+          BEGIN
+            lTEVouchtype."Liable To Tax" := TRUE;
+            lTEVouchtype."Fixed Amount" := TRUE;
+            lTEVouchtype."Changeoption Amount" := lTEVouchtype."Changeoption Amount"::"No Change";
+            IF "No." < '400' THEN
+              lTEVouchtype."Maximal Quantity" := 1;
+            IF "No." = '201' THEN BEGIN
+              lTEVouchtype."100% Rule" := TRUE;
+              lTEVouchtype."Hour Calculation":= lTEVouchtype."Hour Calculation"::"Hours Until";
+              lTEVouchtype.Certifiable := TRUE;
+            END;
+            IF "No." = '202' THEN
+              lTEVouchtype."Without Tax Exemption" := TRUE;
+            IF "No." = '206' THEN
+              lTEVouchtype."Maximal Quantity" := 0;
+            IF ("No." = '421') OR ("No." = '422') OR ("No." = '423') THEN BEGIN
+              lTEVouchtype."M Certificate" := TRUE;
+              lTEVouchtype.Certifiable := TRUE;
+            END;
+          END;
+        '311','312':
+          BEGIN
+            lTEVouchtype."Additional Voucher Type" := '421';
+            lTEVouchtype."Liable To Tax" := FALSE;
+            lTEVouchtype."Fixed Amount" := FALSE;
+            lTEVouchtype.Accomodation := TRUE;
+            lTEVouchtype."Changeoption Amount" := lTEVouchtype."Changeoption Amount"::Change;
+          END;
+        '401' :
+          BEGIN
+            lTEVouchtype."Additional Voucher Type" := '402';
+            lTEVouchtype."Additional VT. Calculation" := lTEVouchtype."Additional VT. Calculation"::Splitting;
+            lTEVouchtype.Split := TRUE;
+            lTEVouchtype.Key := 70;
+          END;
+        '551'..'552' :
+          BEGIN
+            lTEVouchtype."Charge Tachometer" := FALSE;
+            lTEVouchtype."Voucher Type Driving Staff Car" := '105';
+          END;
+      END;
+      lTEVouchtype."No." := "No.";
+      lTEVouchtype.Description := Description;
+      lTEVouchtype."Search Word" := "Search Word";
+      lTEVouchtype."Payed By" := Payed;
+      lTEVouchtype.Category := Category;
+      lTEVouchtype.Type := Type;
+      lTEVouchtype."Liable To Tax" := Tax;
+      lTEVouchtype."Legal Voucher Type" := LegalAmount;
+      IF ChartOfAccountCronus THEN
+        IF (lTEVouchtype."G/L Account" = '') AND (lTEVouchtype."Business Posting Group" = '') AND
+           (lTEVouchtype."VAT Business Posting Group" = '') AND (lTEVouchtype."Product Posting Group" = '') AND
+           (lTEVouchtype."VAT Product Posting Group" = '') AND
+           (lTEVouchtype.Type = lTEVouchtype.Type::" ") THEN BEGIN
+          lTEVouchtype.VALIDATE("G/L Account",GLAccountNo);
+        END;
+      IF NOT lTEVouchtype.INSERT THEN
+        lTEVouchtype.MODIFY;
+    END;
+
+    LOCAL PROCEDURE "-- Publisher"@1113400004();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInitAccessRights@1113400006();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnRunInternalUpgrade@1113400008();
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

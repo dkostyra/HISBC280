@@ -1,0 +1,685 @@
+OBJECT Page 5050253 CRK Voucher Type Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.09.21;
+    Time=12:00:00;
+    Version List=CRK10.13.03.03,PSA13.00.10;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=RK-Belegartenkarte;
+               ENU=TE-Vouchtype Card];
+    SourceTable=Table5050251;
+    PageType=Card;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Belegart;
+                                ENU=New,Process,Report,Voucher Type];
+    OnInit=BEGIN
+             KeyEditable := TRUE;
+             AdditionalPayTypeReverseEditab := TRUE;
+             "Additional Pay TypeEditable" := TRUE;
+             "Maximum AmountEditable" := TRUE;
+             "Amount To ChargeEditable" := TRUE;
+             "Taxfree Amount2Editable" := TRUE;
+             "Taxfree Amount1Editable" := TRUE;
+             "Proposed Pay AmountEditable" := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 TEEmployee.SETRANGE("User ID",USERID);
+                 IF TEEmployee.FIND('-') THEN BEGIN
+                   FILTERGROUP(2);
+                   SETFILTER(Priority,'<=%1',TEEmployee."Voucher Type Priority");
+                 END;
+
+                 {
+                 TESetup.GET;
+                 CASE TESetup."Job Integration"  OF
+                   TESetup."Job Integration"::Job:
+                     JobText := Text001;
+                   TESetup."Job Integration"::Customer:
+                     JobText := Text002;
+                   TESetup."Job Integration"::"2":
+                     JobText := Text003;
+                 END;
+                 }
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CheckRates;
+                       CALCFIELDS("Payroll Version");
+                       CopyEnabled := ("Last Date Modified" = 0D) AND (Description = '');
+                     END;
+
+    OnNewRecord=BEGIN
+                  CopyEnabled := TRUE;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 35      ;1   ;ActionGroup;
+                      CaptionML=[DEU=B&elegart;
+                                 ENU=Vouch-&Type] }
+      { 37      ;2   ;Action    ;
+                      CaptionML=[DEU=&S„tze;
+                                 ENU=&Rates];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=JobLines;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 TERate@1000 : Record 5050252;
+                               BEGIN
+                                 TERate."AttachAbroad/Display"("No.");
+                                 TERate.SETFILTER(TERate."Voucher Type","No.");
+                                 PAGE.RUN(5050262,TERate);
+                               END;
+                                }
+      { 52      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=E&ntries];
+                      ApplicationArea=#All;
+                      RunObject=Page 5050265;
+                      RunPageLink=TE-Voucher Type=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Entries;
+                      PromotedCategory=Category4 }
+      { 1113400003;2 ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ApplicationArea=#All;
+                      RunObject=Page 5050311;
+                      RunPageLink=Table ID=CONST(5050251),
+                                  Account No.=FIELD(No.),
+                                  Part Account No.=CONST(0),
+                                  Part Account Line No.=CONST(0);
+                      Promoted=Yes;
+                      Image=Comment;
+                      PromotedCategory=Category4 }
+      { 1113400002;2 ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=&Dimensionen;
+                                 ENU=&Dimensions];
+                      ApplicationArea=#All;
+                      RunObject=Page 540;
+                      RunPageLink=No.=FIELD(No.),
+                                  Table ID=CONST(5050251);
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category4 }
+      { 1113400021;2 ;Action    ;
+                      CaptionML=[DEU=&Kopieren;
+                                 ENU=&Copy];
+                      ToolTipML=[DEU=kopiert eine bestehende Belegart in die gerade neu angelegte Belegart;
+                                 ENU=copies an existing voucher-type to just created new voucher-type];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=CopyEnabled;
+                      Image=Copy;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 Rec.CopyFromVoucherType();
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 3   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+
+                ImplicitType=Code20 }
+
+    { 55  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 54  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Legal Voucher Type";
+                Importance=Promoted;
+                ImplicitType=Option }
+
+    { 10  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Category;
+                Importance=Promoted;
+                ImplicitType=Option }
+
+    { 68  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Reason Code";
+                ImplicitType=Code10 }
+
+    { 1113400006;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Vouchertype Distance";
+                ImplicitType=Boolean }
+
+    { 1113400008;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Blocked;
+                Importance=Promoted;
+                ImplicitType=Boolean }
+
+    { 1113400012;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="With Duration";
+                ImplicitType=Boolean }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Search Word";
+                ImplicitType=Code50 }
+
+    { 57  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Lines Existing";
+                ImplicitType=Boolean }
+
+    { 18  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Total Amount (ACY)";
+                ImplicitType=Decimal }
+
+    { 20  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Total Payment (ACY)";
+                ImplicitType=Decimal }
+
+    { 22  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Total Charged (ACY)";
+                ImplicitType=Decimal }
+
+    { 50  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Total Quantity";
+                ImplicitType=Decimal }
+
+    { 1113400022;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Date Check";
+                ImplicitType=Boolean }
+
+    { 1113400001;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Accomodation;
+                ImplicitType=Boolean }
+
+    { 1113400017;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Entertainment Rcpt necessary";
+                Importance=Promoted;
+                ImplicitType=Boolean }
+
+    { 1113400019;2;Field  ;
+                ToolTipML=[DEU=Ist dieser Haken gesetzt, muss zu jedem Eintrag mit dieser Belegart ein Beleg als Dokument hochgeladen werden.;
+                           ENU=If this field is checked, upload of a voucher as document for every eintry with this voucher-type is mandatory.];
+                ApplicationArea=#All;
+                SourceExpr="Document upload mandatory";
+                ImplicitType=Boolean }
+
+    { 16  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Modified By";
+                ImplicitType=Code50 }
+
+    { 14  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Last Date Modified";
+                ImplicitType=Date }
+
+    { 1901084101;1;Group  ;
+                CaptionML=[DEU=Einrichtung;
+                           ENU=Setup] }
+
+    { 24  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="G/L Account";
+                Importance=Promoted;
+                ImplicitType=Code20 }
+
+    { 79  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="G/L Account Source";
+                ImplicitType=Option }
+
+    { 2   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Post Type";
+                ImplicitType=Option }
+
+    { 40  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Business Posting Group";
+                ImplicitType=Code20 }
+
+    { 44  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Product Posting Group";
+                ImplicitType=Code20 }
+
+    { 42  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="VAT Business Posting Group";
+                ImplicitType=Code20 }
+
+    { 46  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="VAT Product Posting Group";
+                ImplicitType=Code20 }
+
+    { 1113400007;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Posting Groups from Country";
+                ImplicitType=Boolean }
+
+    { 1113400000;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Payed By";
+                ImplicitType=Option }
+
+    { 1113400010;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Payed By Not Changeable";
+                ImplicitType=Boolean }
+
+    { 59  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 1 Code";
+                ImplicitType=Code20 }
+
+    { 61  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 2 Code";
+                ImplicitType=Code20 }
+
+    { 1113400011;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Percentage Dimension 1";
+                ImplicitType=Decimal }
+
+    { 1113400013;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Percentage Dimension 2";
+                ImplicitType=Decimal }
+
+    { 63  ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr="Job No./Customer";
+                ImplicitType=Code20 }
+
+    { 1113400005;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Job Integration";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 1113400063;2;Field  ;
+                ApplicationArea=#All;
+                Description=PSA Enabled, Visible FALSE;
+                SourceExpr="Task Code";
+                Visible=FALSE;
+                Enabled=FALSE;
+                ImplicitType=Code10 }
+
+    { 1113400065;2;Field  ;
+                ApplicationArea=#All;
+                Description=PSA Enabled, Visible FALSE;
+                SourceExpr="Phase Code";
+                Visible=FALSE;
+                Enabled=FALSE;
+                ImplicitType=Code30 }
+
+    { 5025850;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Work Package Code";
+                ImplicitType=Code20 }
+
+    { 1113400014;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Dimensions from Staff-Car";
+                ImplicitType=Boolean }
+
+    { 1113400016;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Entry Negative";
+                ImplicitType=Boolean }
+
+    { 1113400018;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Ignore Description";
+                ImplicitType=Boolean }
+
+    { 1113400089;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Priority;
+                Importance=Promoted;
+                ImplicitType=Integer }
+
+    { 1113400004;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="M Certificate";
+                Importance=Promoted;
+                ImplicitType=Boolean }
+
+    { 1901079801;1;Group  ;
+                CaptionML=[DEU=Steuer;
+                           ENU=Tax] }
+
+    { 1113400070;2;Field  ;
+                Name=Taxfree Amount1;
+                ApplicationArea=#All;
+                SourceExpr="Taxfree Amount";
+                Editable="Taxfree Amount1Editable";
+                ImplicitType=Decimal }
+
+    { 1113400066;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Pay Type Tax Regular";
+                Importance=Promoted;
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113400058;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Pay Type Tax Regular Reverse";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113400084;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="100% Rule";
+                OnValidate=BEGIN
+                             CheckRates();
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1113400082;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Pay Type Tax Flat";
+                Visible=FALSE;
+                Editable="Additional Pay TypeEditable";
+                ImplicitType=Code20 }
+
+    { 1113400060;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Pay Type Tax Flat Reverse";
+                Visible=FALSE;
+                Editable=AdditionalPayTypeReverseEditab;
+                ImplicitType=Code20 }
+
+    { 1113400072;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Tax Not Clearable";
+                ImplicitType=Boolean }
+
+    { 1113400068;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Liable To Tax";
+                Importance=Promoted;
+                ImplicitType=Boolean }
+
+    { 1113400074;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Without Tax Exemption";
+                ImplicitType=Boolean }
+
+    { 1113400078;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Pay Type Certificate";
+                Importance=Promoted;
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113400009;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Pay Type Certificate Reverse";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113400080;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Certifiable;
+                Importance=Promoted;
+                ImplicitType=Boolean }
+
+    { 1113400076;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Pay Type Payment";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113400056;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Pay Type Payment Reverse";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113400091;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Tax-Calculation";
+                ImplicitType=Option }
+
+    { 1113400093;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Tax Percentage";
+                ImplicitType=Decimal }
+
+    { 1113400095;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Amount as Tax";
+                ImplicitType=Boolean }
+
+    { 1903201901;1;Group  ;
+                CaptionML=[DEU=Betr„ge;
+                           ENU=Amounts] }
+
+    { 1113400050;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Changeoption Amount";
+                ImplicitType=Option }
+
+    { 1113400044;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Proposed Pay Amount";
+                Editable="Proposed Pay AmountEditable";
+                ImplicitType=Decimal }
+
+    { 1113400040;2;Field  ;
+                Name=Taxfree Amount2;
+                ApplicationArea=#All;
+                SourceExpr="Taxfree Amount";
+                Editable="Taxfree Amount2Editable";
+                ImplicitType=Decimal }
+
+    { 1113400036;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Amount To Charge";
+                Editable="Amount To ChargeEditable";
+                ImplicitType=Decimal }
+
+    { 1113400030;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Charge Quotient Job";
+                ImplicitType=Decimal }
+
+    { 1113400026;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Chargable To Job";
+                Importance=Promoted;
+                ImplicitType=Boolean }
+
+    { 5025852;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job Cost Method";
+                ImplicitType=Option }
+
+    { 5025853;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Find Job Res. Price";
+                ImplicitType=Boolean }
+
+    { 5025851;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Not Chargeable In Job";
+                ImplicitType=Boolean }
+
+    { 1113400024;2;Field  ;
+                ApplicationArea=#All;
+                Description=PSA Editable, Visible false;
+                SourceExpr="Job Item Price Calculation";
+                Visible=FALSE;
+                Enabled=FALSE;
+                ImplicitType=Option }
+
+    { 1113400054;2;Field  ;
+                ApplicationArea=#All;
+                Description=PSA Editable, Visible false;
+                SourceExpr="Job Item";
+                Visible=FALSE;
+                Enabled=FALSE;
+                ImplicitType=Code20 }
+
+    { 1113400025;2;Field  ;
+                ApplicationArea=#All;
+                Description=PSA Editable, Visible false;
+                SourceExpr="Job Item Variant Code";
+                Visible=FALSE;
+                Enabled=FALSE;
+                ImplicitType=Code10 }
+
+    { 1113400015;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Job Resource";
+                ImplicitType=Code20 }
+
+    { 1113400048;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Additional Voucher Type";
+                Importance=Promoted;
+                ImplicitType=Code20 }
+
+    { 1113400046;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Additional VT. Calculation";
+                OnValidate=BEGIN
+                             CheckRates();
+                           END;
+
+                ImplicitType=Option }
+
+    { 1113400042;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Maximal Quantity";
+                ImplicitType=Decimal }
+
+    { 1113400034;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Maximum Amount";
+                Editable="Maximum AmountEditable";
+                ImplicitType=Decimal }
+
+    { 1113400038;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Split;
+                OnValidate=BEGIN
+                             CheckRates();
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1113400032;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr=Key;
+                Editable=KeyEditable;
+                ImplicitType=Decimal }
+
+    { 1113400028;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Hour Calculation";
+                ImplicitType=Option }
+
+    { 1113400020;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="Rounding Factor Hours";
+                ImplicitType=Option }
+
+  }
+  CODE
+  {
+    VAR
+      TESetup@1113400000 : Record 5050253;
+      JobText@1113400001 : Text[80];
+      Text001@1113400004 : TextConst 'DEU=Projekt  .  .  .  .   .  .  .;ENU=Project  .  .  .  .   .  .  .';
+      Text002@1113400003 : TextConst 'DEU=Debitor .  .  .  .  .  .  .  .;ENU=Customer .  .  .  .  .  .  .';
+      Text003@1113400002 : TextConst 'DEU=Arbeitsauftrag  .  .  .  .;ENU=Work Order  .  .  .  .  .';
+      TEEmployee@1113400005 : Record 5050250;
+      "Proposed Pay AmountEditable"@19048372 : Boolean INDATASET;
+      "Taxfree Amount1Editable"@19048629 : Boolean INDATASET;
+      "Taxfree Amount2Editable"@19030645 : Boolean INDATASET;
+      "Amount To ChargeEditable"@19062528 : Boolean INDATASET;
+      "Maximum AmountEditable"@19032172 : Boolean INDATASET;
+      "Additional Pay TypeEditable"@19031558 : Boolean INDATASET;
+      AdditionalPayTypeReverseEditab@19015385 : Boolean INDATASET;
+      KeyEditable@19006472 : Boolean INDATASET;
+      CopyEnabled@1113400006 : Boolean INDATASET;
+
+    LOCAL PROCEDURE CheckRates@1();
+    BEGIN
+      CALCFIELDS("Lines Existing");
+      "Proposed Pay AmountEditable" := NOT "Lines Existing";
+      "Taxfree Amount1Editable" := NOT "Lines Existing";
+      "Taxfree Amount2Editable" := NOT "Lines Existing";
+      "Amount To ChargeEditable" := NOT "Lines Existing";
+      "Maximum AmountEditable" := NOT "Lines Existing";
+      "Additional Pay TypeEditable" := "100% Rule";
+      AdditionalPayTypeReverseEditab := "100% Rule";
+      KeyEditable := Split;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      CRK Voucher Type Card
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2019-05-31  stw  2237         Show Work Package Code, Job Cost MEthod, find Job Res. Price, Not Chargeable in Project;
+                                        Hide some Standardfields (Visible, Enabled FALSE)
+    }
+    END.
+  }
+}
+

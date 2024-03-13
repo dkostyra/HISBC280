@@ -1,0 +1,1214 @@
+OBJECT Codeunit 5050267 CRK Hotel and Meals Hooks
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=CRK7.13.04.05,KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DocScanHook@1113400052 : Codeunit 5050269;
+      ProcessCancelledErr@1113400014 : TextConst 'DEU=Vorgang beendet;ENU=Process terminated';
+      MoreThanOneHotelCostQst@1113400013 : TextConst 'DEU=Sie haben mehr als einmal Hotelkosten eingegeben. Nur der erste Betrag wird Åbernommen, die restlichen Zeilen werden Åberschrieben.;ENU=You have inserted more than one amount. The rest will be overwritten.';
+      "Vouch No."@1113400022 : Text[20];
+      QtyGreater1Txt@1113400057 : TextConst 'DEU=Sie haben in Belegart %1 vom %2 die Menge %3 eingegeben.\;ENU=You entered in voucher type %1 valid in %2 the quantity %3.\';
+      ResetQtyTo1Txt@1113400055 : TextConst 'DEU=Bei BestÑtigung wird die Menge auf 1 zurÅck gesetzt;ENU=In case of confirmation the quantity will be reduced to 1';
+
+    PROCEDURE Berechnung@1117600000(pFromDate@1113400003 : Date;pUntilDate@1113400004 : Date;pAccountNo@1113400005 : Code[20];pPartAccountNo@1113400006 : Integer;pWizard@1113400000 : Boolean;VAR pAbzug@1113400002 : ' ,Sachbezug,Pauschale Versteuerung,Komplettabzug';VAR pNo1@1113400009 : Integer);
+    VAR
+      lTESetup@1113400011 : Record 5050253;
+      lTEDay@1113400010 : Record 5050278;
+      lTEAccount@1113400013 : Record 5050254;
+      lTETravel@1113400001 : Record 5050255;
+      lTEVouchtype@1113400015 : Record 5050251;
+      lStartDay@1113400016 : Date;
+      lDefaultBreakfast@1113400008 : ' ,Sachbezug,Pauschale Versteuerung,Komplettabzug';
+      lDefaultBreakfastAB@1113400007 : ' ,Sachbezug,Pauschale Versteuerung,Komplettabzug';
+      i@1113400012 : Integer;
+    BEGIN
+      lTESetup.GET;
+      lTESetup.TESTFIELD("Voucher Type PIK Breakfast");
+      lTESetup.TESTFIELD("Voucher Type PIK Lunch");
+      lTESetup.TESTFIELD("Voucher Type PIK Dinner");
+      lTESetup.TESTFIELD("Voucher Type Hotel w/o Breakf.");
+      lTESetup.TESTFIELD("Voucher Type Hotel w. Breakf.");
+      lTESetup.TESTFIELD("Voucher Type Htl. w. Brkf. abr");
+      lTESetup.TESTFIELD("VoucherType Htl. w/o Brkf. ab.");
+      lTESetup.TESTFIELD("Voucher Type Breakfast Amount");
+
+      FrÅhstÅcksabzugberechnen(lDefaultBreakfast,lDefaultBreakfastAB);
+      IF (pUntilDate <> 0D) AND (pFromDate <> 0D) THEN
+        pNo1 :=  pUntilDate - pFromDate + 1
+      ELSE
+        pNo1 := 0;
+      pAbzug := pAbzug::Sachbezug;
+
+      IF pAccountNo <> '' THEN BEGIN
+        lTEDay.SETRANGE("Account No",pAccountNo);
+        lTEDay.SETRANGE("Part Account No",pPartAccountNo);
+      END;
+      IF lTEDay.ISEMPTY() THEN
+        EXIT;
+
+      IF pNo1 <> 0 THEN BEGIN
+        lStartDay := CALCDATE('<-1D>',pFromDate);
+
+        FOR i := 1 TO pNo1 DO BEGIN
+          lTEDay.GET(i,pAccountNo,pPartAccountNo);
+          IF lTEAccount.GET(lTEDay."Account No") THEN
+            lTEAccount.CheckChangeAuthorization();
+          lTETravel.GET(lTEDay."Account No",lTEDay."Part Account No");
+          lStartDay := CALCDATE('<+1D>',lStartDay);
+          lTEDay.Day := lStartDay;
+          lTEVouchtype.GET(lTESetup."Voucher Type Hotel w. Breakf.");
+          IF lTEVouchtype."Payed By" <> lTEVouchtype."Payed By"::" " THEN
+            IF lTEVouchtype."Payed By" = lTEVouchtype."Payed By"::Private THEN
+              lTEDay."Paid By" := lTEDay."Paid By"::Privat
+            ELSE
+              lTEDay."Paid By" := lTEDay."Paid By"::Arbeitgeber;
+          lTEDay."Type Breakfast" := lTEDay."Type Breakfast"::" ";
+          lTEDay."Type Lunch" := lTEDay."Type Lunch"::" ";
+          lTEDay."Type Dinner" := lTEDay."Type Dinner"::" ";
+          lTEDay.Breakfast := FALSE;
+          lTEDay.Lunch := FALSE;
+          lTEDay.Dinner := FALSE;
+          lTEDay."Full Accomodation" := FALSE;
+          lTEDay."Flat Rate Accomodation" := FALSE;
+          lTEDay."Daily Kilometer Flat" := FALSE;
+          lTEDay."Cost Hotel" := 0;
+          lTEDay."Cost Breakfast" := 0;
+          lTEDay.OtherCosts1 := 0;
+          lTEDay.OtherCosts2 := 0;
+          lTEDay.OtherCosts3 := 0;
+          SetFlagsAndValuesFromPartAccountLine(lTEDay,lTETravel,pAbzug);
+          SetKilometersAndFullAccomodationFromPartAccountLine(lTEDay,lTETravel);
+          CalculateBetragMW(lTEDay);
+          lTEDay.MODIFY;
+          OnAfterModifyDayTableAtBuildUp(lTEDay);
+        END;
+      END ELSE
+        lTEDay.Day := 0D;
+    END;
+
+    PROCEDURE Abspeichern@1113400002(pAccountNo@1113400005 : Code[20];pPartAccountNo@1113400004 : Integer;pNo1@1113400006 : Integer);
+    VAR
+      lTEDay@1113400008 : Record 5050278;
+      lTELine@1113400009 : Record 5050256;
+      lTESetup@1113400011 : Record 5050253;
+      lTETravel@1113400003 : Record 5050255;
+      lAccountType@1113400002 : 'NotTaxable,Taxable,PartlyTaxable,Undefined';
+      i@1113400007 : Integer;
+      lLastLine@1113400010 : Integer;
+    BEGIN
+      IF pNo1 <> 0 THEN BEGIN
+        IF NOT lTETravel.GET(pAccountNo,pPartAccountNo) THEN
+          EXIT;
+
+        FOR i := 1 TO pNo1 DO BEGIN
+          lTEDay.GET(i,pAccountNo,pPartAccountNo);
+          lTELine.SETFILTER("Voucher Type",GetFilterString(lTETravel));
+          lTELine.SETRANGE("Account No.",lTEDay."Account No");
+          lTELine.SETRANGE("Part Account No.",lTEDay."Part Account No");
+          lTELine.SETRANGE(Date,lTEDay.Day);
+          IF lTELine.FIND('-') THEN
+            REPEAT
+              IF lTELine."Voucher Type" <> '' THEN
+               lTELine.DELETE(TRUE);
+            UNTIL lTELine.NEXT = 0;
+        END;
+      END;
+
+      lTELine.RESET;
+      lTELine.SETRANGE("Account No.",pAccountNo);
+      lTELine.SETRANGE("Part Account No.",pPartAccountNo);
+      lLastLine := 10000;
+      IF lTELine.FINDLAST() THEN
+        lLastLine := lTELine."Line No." + 20000;
+
+      FOR i := 1 TO pNo1 DO BEGIN
+        lTEDay.GET(i,pAccountNo,pPartAccountNo);
+        IF lTEDay."Cost Hotel" <> 0 THEN
+          HandleCostHotel(lTELine,lTEDay,lTETravel);
+
+        IF lTEDay."Cost Breakfast" <> 0 THEN
+          HandleCostBreakfast(lTELine,lTEDay,lTETravel);
+
+        lTESetup.GET();
+        IF lTEDay.OtherCosts1 <> 0 THEN
+          HandleOtherCosts(lTELine,lTEDay,lTETravel,lTESetup.VoucherTypeOtherCosts1,lTEDay.OtherCosts1);
+
+        IF lTEDay.OtherCosts2 <> 0 THEN
+          HandleOtherCosts(lTELine,lTEDay,lTETravel,lTESetup.VoucherTypeOtherCosts2,lTEDay.OtherCosts2);
+
+        IF lTEDay.OtherCosts3 <> 0 THEN
+          HandleOtherCosts(lTELine,lTEDay,lTETravel,lTESetup.VoucherTypeOtherCosts3,lTEDay.OtherCosts3);
+
+        IF ((lTEDay."Type Breakfast" <> lTEDay."Type Breakfast":: " ") OR lTEDay.Breakfast) AND NOT (lTEDay."Full Accomodation") THEN
+          HandleTypeBreakfast(lTELine,lTEDay,lTETravel);
+
+        IF ((lTEDay."Type Dinner" <> lTEDay."Type Dinner"::" ") OR (lTEDay.Dinner)) AND NOT (lTEDay."Full Accomodation") THEN
+          HandleTypeDinner(lTELine,lTEDay,lTETravel);
+
+        IF ((lTEDay."Type Lunch" <> lTEDay."Type Lunch"::" ") OR (lTEDay.Lunch)) AND NOT (lTEDay."Full Accomodation") THEN
+          HandleTypeLunch(lTELine,lTEDay,lTETravel);
+
+        IF lTEDay."Flat Rate Accomodation" THEN
+          IF lTETravel."Voucher Type Boarding" <> '' THEN
+            HandleFlatRate(lTELine,lTEDay,lTETravel);
+
+        IF lTEDay."Daily Kilometer Flat" THEN
+          IF lTETravel."Voucher Type Driving" <> '' THEN
+            HandleDailyKMFlat(lTELine,lTEDay,lTETravel);
+
+        OnAfterModifyPartAccountLineAtSave(lTEDay);
+      END;
+
+      lAccountType := lAccountType::Undefined;
+      IF lTETravel.GET(pAccountNo,pPartAccountNo) THEN
+        lTETravel.Automatism(lTETravel,lTETravel,1);
+      lTEDay.RESET;
+      lTEDay.SETRANGE("Account No",pAccountNo);
+      lTEDay.SETRANGE("Part Account No",pPartAccountNo);
+      FOR i := 1 TO pNo1 DO BEGIN
+        IF lTEDay.FINDFIRST THEN BEGIN
+          REPEAT
+            IF (lAccountType = lAccountType::NotTaxable) AND lTEDay."Three Month Travel" THEN
+              lAccountType := lAccountType::PartlyTaxable;
+            IF (lAccountType = lAccountType::Taxable) AND NOT lTEDay."Three Month Travel" THEN
+              lAccountType := lAccountType::PartlyTaxable;
+
+            IF lTEDay."Three Month Travel" AND (lAccountType = lAccountType::Undefined) THEN
+              lAccountType := lAccountType::Taxable;
+            IF NOT lTEDay."Three Month Travel" AND (lAccountType = lAccountType::Undefined) THEN
+              lAccountType := lAccountType::NotTaxable;
+          UNTIL lTEDay.NEXT = 0;
+          lTETravel."Account Type" := lAccountType;
+          IF lTETravel."Account Type" = lTETravel."Account Type"::" " THEN
+            lTETravel.VALIDATE("Account Type");
+          lTETravel.MODIFY;
+        END;
+      END;
+
+      lTELine.Checkboarding(TRUE,pAccountNo,pPartAccountNo);
+      lTELine.RecalculateCountrycode(pAccountNo,pPartAccountNo,'',lTETravel);
+
+      //Set Duration for "Full Accomodation" in Lines...
+      lTELine.RESET;
+      lTELine.SETRANGE("Account No.",pAccountNo);
+      lTELine.SETRANGE("Part Account No.",pPartAccountNo);
+      lTELine.SETRANGE("Voucher Type",lTETravel."Voucher Type Lodging");
+      lTEDay.RESET;
+      lTEDay.SETRANGE("Account No",pAccountNo);
+      lTEDay.SETRANGE("Part Account No",pPartAccountNo);
+      FOR i := 1 TO pNo1 DO
+        IF lTEDay.FINDFIRST THEN
+          REPEAT
+            lTELine.SETRANGE(Date,lTEDay.Day);
+            IF lTELine.FINDSET() THEN
+              REPEAT
+                IF lTEDay."Full Accomodation" THEN BEGIN
+                  lTELine."Time From" := 0T;
+                  lTELine."Time Until" := 0T;
+                  lTELine.Duration := -1;
+                  lTELine.VALIDATE(Amount);
+                  lTELine.MODIFY;
+                END;
+              UNTIL lTELine.NEXT = 0;
+        UNTIL lTEDay.NEXT = 0;
+    END;
+
+    PROCEDURE CalcVATAmounts@1113400022(pTEDay@1113400005 : Record 5050278;VAR pTempTELine@1113400000 : TEMPORARY Record 5050256);
+    VAR
+      lTETravel@1113400003 : Record 5050255;
+      lTESetup@1113400001 : Record 5050253;
+      lCountry@1113400002 : Record 5050261;
+      lSplitting@1113400004 : Record 5050275;
+      lVoucherType@1113400006 : Record 5050251;
+      i@1113400007 : Integer;
+    BEGIN
+      IF NOT lTETravel.GET(pTEDay."Account No",pTEDay."Part Account No") THEN
+        EXIT;
+
+      lTESetup.GET();
+
+      pTempTELine.RESET();
+      pTempTELine.DELETEALL();
+
+      FOR i := 1 TO 5 DO BEGIN
+        pTempTELine."Account No." := pTEDay."Account No";
+        pTempTELine."Part Account No." := pTEDay."Part Account No";
+        pTempTELine."Line No." := i;
+        pTempTELine.INIT();
+        IF lCountry.GET(lTETravel."Country Code") THEN;
+        lSplitting.RESET();
+        lSplitting.SETCURRENTKEY("Table No.","Account No.","Part Account No.","Line No.","Date From","Time From");
+        lSplitting.SETRANGE("Table No.",5050275);
+        lSplitting.SETRANGE("Account No.",pTEDay."Account No");
+        lSplitting.SETRANGE("Part Account No.",pTEDay."Part Account No");
+        lSplitting.SETRANGE("Line No.",0);
+        lSplitting.SETFILTER("Date From",'<=%1',CALCDATE('<-1D>',pTEDay.Day));
+        lSplitting.SETFILTER("Date Until",'>=%1',CALCDATE('<-1D>',pTEDay.Day));
+        IF lSplitting.FIND('+') THEN
+          IF lCountry.GET(lSplitting."Country Code") THEN;
+        CASE i OF
+          1:  //Hotel-öbernachtungskosten...
+            BEGIN
+              IF NOT lCountry.Abroad THEN BEGIN
+                IF NOT pTEDay.Breakfast THEN
+                  pTempTELine."Voucher Type" := lTESetup."Voucher Type Hotel w/o Breakf."
+                ELSE
+                  pTempTELine."Voucher Type" := lTESetup."Voucher Type Hotel w. Breakf.";
+              END ELSE
+                IF NOT pTEDay.Breakfast THEN
+                  pTempTELine."Voucher Type" := lTESetup."VoucherType Htl. w/o Brkf. ab."
+                ELSE
+                  pTempTELine."Voucher Type" := lTESetup."Voucher Type Htl. w. Brkf. abr";
+              pTempTELine.Amount := pTEDay."Cost Hotel";
+            END;
+          2:  //FrÅhstÅckskosten...
+            BEGIN
+              pTempTELine."Voucher Type" := lTESetup."Voucher Type Breakfast Amount";
+              pTempTELine.Amount := pTEDay."Cost Breakfast";
+            END;
+          3:  //Sonstige Kosten 1...
+            BEGIN
+              pTempTELine."Voucher Type" := lTESetup.VoucherTypeOtherCosts1;
+              pTempTELine.Amount := pTEDay.OtherCosts1;
+            END;
+          4:  //Sonstige Kosten 2...
+            BEGIN
+              pTempTELine."Voucher Type" := lTESetup.VoucherTypeOtherCosts2;
+              pTempTELine.Amount := pTEDay.OtherCosts2;
+            END;
+          5:  //Sonstige Kosten 3...
+            BEGIN
+              pTempTELine."Voucher Type" := lTESetup.VoucherTypeOtherCosts3;
+              pTempTELine.Amount := pTEDay.OtherCosts3;
+            END;
+        END;
+
+        IF pTempTELine.Amount <> 0 THEN BEGIN
+          pTempTELine.Date := pTEDay.Day;
+          lVoucherType.GET(pTempTELine."Voucher Type");
+          pTempTELine."Post Type" := lVoucherType."Post Type";
+          pTempTELine."VAT Business Posting Group" := lVoucherType."VAT Business Posting Group";
+          pTempTELine."VAT Product Posting Group" := lVoucherType."VAT Product Posting Group";
+          pTempTELine."VAT Bus. Posting Group Sales" := lVoucherType."VAT Bus. Posting Group Sales";
+          pTempTELine."VAT Prod.Posting Group Sales" := lVoucherType."VAT Prod.Posting Group Sales";
+          pTempTELine."GL-Account Sales" := lVoucherType."GL-Account Sales";
+          pTempTELine.VALIDATE("VAT Product Posting Group");
+          pTempTELine."Source Of Amount" := pTempTELine."Source Of Amount"::Manual;
+          pTempTELine.VALIDATE(Amount);
+          pTempTELine.INSERT();
+        END;
+      END;
+    END;
+
+    PROCEDURE OnAssistCurrency@1113400019(VAR pDayTable@1113400001 : Record 5050278);
+    VAR
+      lChangeExchangeRate@1113400000 : Page 511;
+    BEGIN
+      lChangeExchangeRate.SetParameter(pDayTable.Currency,pDayTable."Currency Rate",pDayTable.Day);
+      IF lChangeExchangeRate.RUNMODAL = ACTION::OK THEN
+        pDayTable."Currency Rate" := lChangeExchangeRate.GetParameter();
+      pDayTable.VALIDATE(Currency);
+    END;
+
+    PROCEDURE SetDeductionTypeBreakfast@1113400013(pAccountNo@1113400001 : Code[20];pPartAccountNo@1113400000 : Integer);
+    VAR
+      lTESetup@1113400003 : Record 5050253;
+      lDayTable@1113400002 : Record 5050278;
+    BEGIN
+      lTESetup.GET;
+      lDayTable.SETRANGE("Account No",pAccountNo);
+      lDayTable.SETRANGE("Part Account No",pPartAccountNo);
+      IF lDayTable.FINDFIRST THEN
+        REPEAT
+          IF lDayTable.Number <> 1 THEN BEGIN
+            lDayTable.Breakfast := TRUE;
+            lDayTable."Type Breakfast" := lTESetup."Breakfast Substraction Default";
+            lDayTable.MODIFY;
+           END;
+        UNTIL lDayTable.NEXT = 0;
+    END;
+
+    PROCEDURE SetDeductionTypeLunch@1113400016(pAccountNo@1113400001 : Code[20];pPartAccountNo@1113400000 : Integer;pAbzug@1113400003 : ' ,Sachbezug,Pauschale Versteuerung,Komplettabzug');
+    VAR
+      lDayTable@1113400002 : Record 5050278;
+    BEGIN
+      lDayTable.SETRANGE("Account No",pAccountNo);
+      lDayTable.SETRANGE("Part Account No",pPartAccountNo);
+      IF lDayTable.FINDFIRST THEN
+        REPEAT
+          lDayTable.Lunch := TRUE;
+          lDayTable."Type Lunch" := pAbzug;
+          lDayTable.MODIFY;
+        UNTIL lDayTable.NEXT = 0;
+    END;
+
+    PROCEDURE SetDeductionTypeDinner@1113400017(pAccountNo@1113400001 : Code[20];pPartAccountNo@1113400000 : Integer;pAbzug@1113400003 : ' ,Sachbezug,Pauschale Versteuerung,Komplettabzug');
+    VAR
+      lDayTable@1113400002 : Record 5050278;
+    BEGIN
+      lDayTable.SETRANGE("Account No",pAccountNo);
+      lDayTable.SETRANGE("Part Account No",pPartAccountNo);
+      IF lDayTable.FINDFIRST THEN
+        REPEAT
+          lDayTable.Dinner := TRUE;
+          lDayTable."Type Dinner" := pAbzug;
+          lDayTable.MODIFY;
+        UNTIL lDayTable.NEXT = 0;
+    END;
+
+    PROCEDURE SetFlatRateAccomodation@1113400014(pAccountNo@1113400001 : Code[20];pPartAccountNo@1113400000 : Integer);
+    VAR
+      lDayTable@1113400002 : Record 5050278;
+    BEGIN
+      lDayTable.SETRANGE("Account No",pAccountNo);
+      lDayTable.SETRANGE("Part Account No",pPartAccountNo);
+      IF lDayTable.FINDFIRST THEN
+        REPEAT
+          IF lDayTable.Number <> 1 THEN BEGIN
+            lDayTable.VALIDATE("Flat Rate Accomodation",TRUE);
+            lDayTable.MODIFY;
+          END;
+        UNTIL lDayTable.NEXT = 0;
+    END;
+
+    PROCEDURE CopyHotelCosts@1113400015(pAccountNo@1113400001 : Code[20];pPartAccountNo@1113400000 : Integer);
+    VAR
+      lDayTable@1113400002 : Record 5050278;
+      lCopyFromDayTable@1113400003 : Record 5050278;
+    BEGIN
+      IF NOT lCopyFromDayTable.GET(2,pAccountNo,pPartAccountNo) THEN
+        EXIT;
+
+      lDayTable.SETRANGE("Account No",pAccountNo);
+      lDayTable.SETRANGE("Part Account No",pPartAccountNo);
+      IF lDayTable.FINDFIRST THEN
+        REPEAT
+          IF lDayTable.Number <> 1 THEN BEGIN
+            lDayTable.VALIDATE("Cost Hotel",lCopyFromDayTable."Cost Hotel");
+            lDayTable.VALIDATE("Cost Breakfast",lCopyFromDayTable."Cost Breakfast");
+            lDayTable."Type Breakfast" := lCopyFromDayTable."Type Breakfast";
+            lDayTable."Hotel Description" := lCopyFromDayTable."Hotel Description";
+            lDayTable.Currency := lCopyFromDayTable.Currency;
+            lDayTable."Currency Rate" := lCopyFromDayTable."Currency Rate";
+            lDayTable.OtherCosts1 := lCopyFromDayTable.OtherCosts1;
+            lDayTable.OtherCosts2 := lCopyFromDayTable.OtherCosts2;
+            lDayTable.VALIDATE(OtherCosts3,lCopyFromDayTable.OtherCosts3);  //damit der Betrag neu berechnet wird
+            lDayTable.MODIFY;
+          END;
+        UNTIL lDayTable.NEXT = 0;
+    END;
+
+    PROCEDURE ScatterCosts@1113400011(pAccountNo@1113400000 : Code[20];pPartAccountNo@1113400001 : Integer;pNo1@1113400013 : Integer);
+    VAR
+      lDayTable@1113400012 : Record 5050278;
+      lCurrcode@1113400010 : Code[20];
+      lDescription@1113400003 : Text[50];
+      lCurrfactor@1113400011 : Decimal;
+      lDivAmountArray@1113400009 : ARRAY [10] OF Decimal;
+      lDivAmountRestArray@1113400008 : ARRAY [10] OF Decimal;
+      lDivAmountSingleArray@1113400007 : ARRAY [10] OF Decimal;
+      lTypeBreakfast@1113400002 : '0,1,2,3';
+      lBreakfast@1113400016 : Boolean;
+      lPaidBy@1113400015 : 'Privat,Arbeitgeber,Kreditkarte 1,Kreditkarte 2';
+      lCostsToSpread@1113400017 : Boolean;
+      lNo1Copy@1113400004 : Integer;
+      i@1113400005 : Integer;
+    BEGIN
+      CLEAR(lDivAmountArray);
+      lDayTable.SETRANGE("Account No",pAccountNo);
+      lDayTable.SETRANGE("Part Account No",pPartAccountNo);
+      IF lDayTable.FINDSET THEN
+        REPEAT
+          lCostsToSpread := (lDayTable."Cost Hotel" <> 0) OR (lDayTable."Cost Breakfast" <> 0) OR (lDayTable.OtherCosts1 <> 0) OR (lDayTable.OtherCosts2 <> 0) OR (lDayTable.OtherCosts3 <> 0);
+          IF lCostsToSpread THEN BEGIN
+            IF lDivAmountArray[1] = 0 THEN BEGIN
+              lDivAmountArray[1] := lDayTable."Cost Hotel";
+              lDivAmountArray[2] := lDayTable."Cost Breakfast";
+              lDivAmountArray[3] := lDayTable.OtherCosts1;
+              lDivAmountArray[4] := lDayTable.OtherCosts2;
+              lDivAmountArray[5] := lDayTable.OtherCosts3;
+              lCurrcode := lDayTable.Currency;
+              lCurrfactor := lDayTable."Currency Rate";
+              lDescription := lDayTable."Hotel Description";
+              lTypeBreakfast := lDayTable."Type Breakfast";
+              lBreakfast := lDayTable.Breakfast;
+              lPaidBy := lDayTable."Paid By";
+            END ELSE
+              IF NOT CONFIRM(MoreThanOneHotelCostQst) THEN
+                ERROR (ProcessCancelledErr);
+          END;
+        UNTIL lDayTable.NEXT = 0;
+
+      IF pNo1 = 1 THEN
+        lNo1Copy := 2
+      ELSE
+        lNo1Copy := pNo1;
+
+      FOR i := 1 TO ARRAYLEN(lDivAmountArray) DO BEGIN
+        lDivAmountSingleArray[i] := lDivAmountArray[i] / (lNo1Copy - 1);
+        lDivAmountSingleArray[i] := ROUND(lDivAmountSingleArray[i],0.01);
+        lDivAmountRestArray[i] := lDivAmountArray[i] - (lDivAmountSingleArray[i] * (lNo1Copy - 1));
+      END;
+
+      IF lDayTable.FINDSET THEN
+        REPEAT
+          lDayTable.Currency := lCurrcode;
+          lDayTable."Currency Rate" := lCurrfactor;
+          lDayTable."Hotel Description" := lDescription;
+          lDayTable."Type Breakfast" := lTypeBreakfast;
+          lDayTable."Paid By" := lPaidBy;
+          IF lDayTable.Number = 2 THEN BEGIN
+            lDayTable.VALIDATE("Cost Hotel",lDivAmountSingleArray[1] + lDivAmountRestArray[1]);
+            lDayTable.VALIDATE("Cost Breakfast",lDivAmountSingleArray[2] + lDivAmountRestArray[2]);
+            lDayTable.VALIDATE(OtherCosts1,lDivAmountSingleArray[3] + lDivAmountRestArray[3]);
+            lDayTable.VALIDATE(OtherCosts2,lDivAmountSingleArray[4] + lDivAmountRestArray[4]);
+            lDayTable.VALIDATE(OtherCosts3,lDivAmountSingleArray[5] + lDivAmountRestArray[5]);
+          END ELSE
+            IF lDayTable.Number > 2 THEN BEGIN
+              lDayTable.VALIDATE("Cost Hotel",lDivAmountSingleArray[1]);
+              lDayTable.VALIDATE("Cost Breakfast",lDivAmountSingleArray[2]);
+              lDayTable.VALIDATE(OtherCosts1,lDivAmountSingleArray[3]);
+              lDayTable.VALIDATE(OtherCosts2,lDivAmountSingleArray[4]);
+              lDayTable.VALIDATE(OtherCosts3,lDivAmountSingleArray[5]);
+            END;
+          IF lDivAmountSingleArray[2] <> 0 THEN
+            lDayTable.Breakfast := TRUE;
+          lDayTable.Breakfast := lBreakfast;
+          IF lDayTable.Number = 1 THEN
+            lDayTable.Breakfast := FALSE;
+          lDayTable.MODIFY;
+        UNTIL lDayTable.NEXT = 0;
+    END;
+
+    PROCEDURE SetFieldsEmpty@1113400012(pAccountNo@1113400001 : Code[20];pPartAccountNo@1113400000 : Integer);
+    VAR
+      lDayTable@1113400002 : Record 5050278;
+    BEGIN
+      lDayTable.SETRANGE("Account No",pAccountNo);
+      lDayTable.SETRANGE("Part Account No",pPartAccountNo);
+      IF lDayTable.FINDFIRST THEN
+        REPEAT
+          lDayTable."Cost Hotel" := 0;
+          lDayTable."Cost Breakfast" := 0;
+          lDayTable.OtherCosts1 := 0;
+          lDayTable.OtherCosts2 := 0;
+          lDayTable.OtherCosts3 := 0;
+          lDayTable."Amount (LCY)" := 0;
+          lDayTable."Type Breakfast" := lDayTable."Type Breakfast"::" ";
+          lDayTable.Breakfast := FALSE;
+          lDayTable."Type Dinner" := lDayTable."Type Dinner"::" ";
+          lDayTable.Dinner := FALSE;
+          lDayTable."Type Lunch" := lDayTable."Type Lunch"::" ";
+          lDayTable.Lunch := FALSE;
+          lDayTable."Flat Rate Accomodation" := FALSE;
+          lDayTable."Hotel Description" := '';
+          lDayTable.Currency := '';
+          lDayTable."Currency Rate" := 1;
+          lDayTable.MODIFY;
+        UNTIL lDayTable.NEXT = 0;
+    END;
+
+    PROCEDURE CalculateBetragMW@1113400021(VAR pDayTable@1113400000 : Record 5050278);
+    BEGIN
+      IF pDayTable."Currency Rate" = 0 THEN
+        pDayTable."Currency Rate" := 1;
+      pDayTable."Amount (LCY)" := (pDayTable."Cost Hotel" + pDayTable."Cost Breakfast" + pDayTable.OtherCosts1 + pDayTable.OtherCosts2 + pDayTable.OtherCosts3) / pDayTable."Currency Rate";
+    END;
+
+    LOCAL PROCEDURE "-- local Functions"@1113400000();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE FrÅhstÅcksabzugberechnen@1113400001(VAR pDefaultBreakfast@1113400003 : ' ,Sachbezug,Pauschale Versteuerung,Komplettabzug';VAR pDefaultBreakfastAB@1113400002 : ' ,Sachbezug,Pauschale Versteuerung,Komplettabzug');
+    VAR
+      lTESetup@1113400004 : Record 5050253;
+      lTEVouchtype1@1113400000 : Record 5050251;
+      lTEVouchtype2@1113400001 : Record 5050251;
+    BEGIN
+      lTESetup.GET;
+      IF lTEVouchtype1.GET(lTESetup."Voucher Type Hotel w. Breakf.") THEN BEGIN
+         IF lTEVouchtype2.GET(lTEVouchtype1."Additional Voucher Type") THEN BEGIN
+            IF lTEVouchtype2."Legal Voucher Type" = lTEVouchtype2."Legal Voucher Type"::"Breakfast Deduction" THEN
+              pDefaultBreakfast := pDefaultBreakfast::"Pauschale Versteuerung"
+            ELSE
+              pDefaultBreakfast := pDefaultBreakfast::Sachbezug;
+         END;
+      END;
+      IF lTEVouchtype1.GET(lTESetup."Voucher Type Htl. w. Brkf. abr") THEN BEGIN
+         IF lTEVouchtype2.GET(lTEVouchtype1."Additional Voucher Type") THEN BEGIN
+            IF lTEVouchtype2."Legal Voucher Type" = lTEVouchtype2."Legal Voucher Type"::"Breakfast Deduction" THEN
+              pDefaultBreakfastAB := pDefaultBreakfastAB::"Pauschale Versteuerung"
+            ELSE
+              pDefaultBreakfastAB := pDefaultBreakfastAB::Sachbezug;
+         END;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetFlagsAndValuesFromPartAccountLine@1113400003(VAR pTEDay@1113400002 : Record 5050278;VAR pTETravel@1113400000 : Record 5050255;VAR pAbzug@1113400001 : ' ,Sachbezug,Pauschale Versteuerung,Komplettabzug');
+    VAR
+      lTESetup@1113400008 : Record 5050253;
+      lTELine@1113400004 : Record 5050256;
+      lTEVouchtype@1113400003 : Record 5050251;
+      lTECountry@1113400007 : Record 5050261;
+      lDimensionManagement@1113400005 : Codeunit 408;
+      lErrortext@1113400006 : Text[80];
+    BEGIN
+      lTESetup.GET;
+
+      lTELine.SETFILTER("Voucher Type",GetFilterString(pTETravel));
+      lTELine.SETRANGE("Account No.",pTEDay."Account No");
+      lTELine.SETRANGE("Part Account No.",pTEDay."Part Account No");
+      lTELine.SETRANGE(Date,pTEDay.Day);
+      IF lTELine.FINDSET(TRUE,FALSE) THEN
+        REPEAT
+          IF lTEVouchtype.GET(lTELine."Voucher Type") THEN;
+          IF NOT lTEVouchtype."Vouchertype Distance"  THEN BEGIN
+            IF lTELine.Quantity <> 1 THEN
+              IF NOT CONFIRM(STRSUBSTNO(QtyGreater1Txt,lTELine."Voucher Type",lTELine.Date,lTELine.Quantity) + ResetQtyTo1Txt) THEN
+                ERROR(ProcessCancelledErr);
+          END;
+          lTELine.CheckMaximumAmount(lTELine.Date,lTELine."Expenses Group",lTELine."Country Code",lTELine."Voucher Type",lErrortext);
+          IF lErrortext <> '' THEN
+            ERROR(lErrortext);
+          IF lTELine."External Document-No." <> '' THEN
+            pTEDay."External Document-No." := lTELine."External Document-No.";
+          IF lTELine."Voucher Type" <> '' THEN BEGIN
+            IF lTECountry.GET(lTELine."Country Code") THEN;
+            IF lTELine."Voucher Type" = lTESetup."Voucher Type PIK Lunch" THEN BEGIN
+              IF lTELine."Percentage Substraction" <> 0 THEN BEGIN
+                pTEDay."Type Lunch" := pTEDay."Type Lunch"::"Flat Rate";
+                pTEDay.Lunch := TRUE;
+                pAbzug := pAbzug::"Pauschale Versteuerung";
+              END ELSE BEGIN
+                pTEDay."Type Lunch" := pTEDay."Type Lunch"::PIK;
+                pTEDay.Lunch := TRUE;
+              END;
+              pTEDay."Line No. Lunch" := lTELine."Line No.";
+            END;
+            IF lTELine."Voucher Type" = lTESetup."Voucher Type PIK Dinner" THEN BEGIN
+              IF lTELine."Percentage Substraction" <> 0 THEN BEGIN
+                pTEDay."Type Dinner" := pTEDay."Type Dinner"::"Flat Rate";
+                pTEDay.Dinner := TRUE;
+                pAbzug := pAbzug::"Pauschale Versteuerung";
+              END ELSE BEGIN
+                pTEDay."Type Dinner" := pTEDay."Type Dinner"::PIK;
+                pTEDay.Dinner := TRUE;
+              END;
+              pTEDay."Line No. Dinner" := lTELine."Line No.";
+            END;
+            IF (lTELine."Voucher Type" = lTESetup."Voucher Type Hotel w/o Breakf.") OR
+               (lTELine."Voucher Type" = lTESetup."Voucher Type Hotel w. Breakf.") OR
+               (lTELine."Voucher Type" = lTESetup."Voucher Type Htl. w. Brkf. abr") OR
+               (lTELine."Voucher Type" = lTESetup."VoucherType Htl. w/o Brkf. ab.")
+            THEN BEGIN
+              pTEDay."Cost Hotel" := lTELine.Amount * lTELine.Quantity;
+              pTEDay."Line No. Hotel" := lTELine."Line No.";
+              pTEDay.Currency := lTELine."Currency Code";
+              pTEDay."Currency Rate" := lTELine."Currency Factor";
+              pTEDay."Paid By" := lTELine."Paid By";
+              pTEDay."Hotel Description" := lTELine.Description;
+              DocScanHook.CopyDocumentFromTELineToTEDay(lTELine,pTEDay);
+            END;
+            IF (lTELine."Voucher Type" = lTESetup."Voucher Type Breakfast Amount") THEN BEGIN
+              pTEDay."Cost Breakfast" := lTELine.Amount * lTELine.Quantity;
+              lTEVouchtype.GET(lTELine."Voucher Type");
+              IF lTEVouchtype."Amount as Tax" THEN
+                pTEDay."Cost Breakfast" := lTELine."Total Liable Tax (LCY)";
+              pTEDay."Line No. Hotel 2" := lTELine."Line No.";
+              pTEDay."Paid By" := lTELine."Paid By";
+            END;
+            IF (lTELine."Voucher Type" = lTESetup.VoucherTypeOtherCosts1) THEN BEGIN
+              pTEDay.OtherCosts1 := lTELine.Amount * lTELine.Quantity;
+              lTEVouchtype.GET(lTELine."Voucher Type");
+              IF lTEVouchtype."Amount as Tax" THEN
+                pTEDay.OtherCosts1 := lTELine."Total Liable Tax (LCY)";
+              pTEDay."Line No. Hotel 2" := lTELine."Line No.";
+              pTEDay."Paid By" := lTELine."Paid By";
+            END;
+            IF (lTELine."Voucher Type" = lTESetup.VoucherTypeOtherCosts2) THEN BEGIN
+              pTEDay.OtherCosts2 := lTELine.Amount * lTELine.Quantity;
+              lTEVouchtype.GET(lTELine."Voucher Type");
+              IF lTEVouchtype."Amount as Tax" THEN
+                pTEDay.OtherCosts2 := lTELine."Total Liable Tax (LCY)";
+              pTEDay."Line No. Hotel 2" := lTELine."Line No.";
+              pTEDay."Paid By" := lTELine."Paid By";
+            END;
+            IF (lTELine."Voucher Type" = lTESetup.VoucherTypeOtherCosts3) THEN BEGIN
+              pTEDay.OtherCosts3 := lTELine.Amount * lTELine.Quantity;
+              lTEVouchtype.GET(lTELine."Voucher Type");
+              IF lTEVouchtype."Amount as Tax" THEN
+                pTEDay.OtherCosts3 := lTELine."Total Liable Tax (LCY)";
+              pTEDay."Line No. Hotel 2" := lTELine."Line No.";
+              pTEDay."Paid By" := lTELine."Paid By";
+            END;
+            IF (lTELine."Voucher Type" = pTETravel."Voucher Type Boarding") THEN
+              pTEDay."Flat Rate Accomodation" := TRUE;
+            IF (lTELine."Voucher Type" = pTETravel."Voucher Type Lodging") AND (lTELine."Time From" = 0T) THEN
+              pTEDay."Full Accomodation" := TRUE;
+            IF lTELine."Voucher Type" = lTESetup."Voucher Type PIK Breakfast" THEN BEGIN
+                IF (lTELine."Percentage Substraction" <> 0) AND  (lTELine."Percentage Substraction" <> 100) THEN BEGIN
+                  pTEDay."Type Breakfast" := pTEDay."Type Breakfast"::"Flat Rate";
+                  pAbzug := pAbzug::"Pauschale Versteuerung";
+                  pTEDay.Breakfast := TRUE;
+                END ELSE BEGIN
+                  pTEDay."Type Breakfast" := pTEDay."Type Breakfast"::PIK;
+                  pTEDay.Breakfast := TRUE;
+                  IF lTELine."Percentage Substraction" = 100 THEN
+                    pTEDay."Type Breakfast" := pTEDay."Type Breakfast"::Complete;
+              END;
+              pTEDay."Line No. Breakfast Deduction" := lTELine."Line No.";
+            END;
+          END;
+          IF lTELine."Voucher Type" <> pTETravel."Voucher Type Lodging" THEN
+            lTELine.DELETE;
+          IF lTELine."Voucher Type" = pTETravel."Voucher Type Lodging" THEN
+            IF lTELine.Source = lTELine.Source::Manual THEN BEGIN
+              pTETravel.SetShowCheckMessage(pTETravel);
+              pTETravel.MODIFY;
+            END;
+          pTEDay."Dimension Set ID" := lTELine."Dimension Set ID";
+          lDimensionManagement.UpdateGlobalDimFromDimSetID(pTEDay."Dimension Set ID",pTEDay."Shortcut Dimension 1 Code",pTEDay."Shortcut Dimension 2 Code");
+        UNTIL lTELine.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE SetKilometersAndFullAccomodationFromPartAccountLine@1113400020(VAR pTEDay@1113400001 : Record 5050278;pTETravel@1113400000 : Record 5050255);
+    VAR
+      lTELine@1113400002 : Record 5050256;
+    BEGIN
+      IF pTETravel."Kilometers Balanced" = pTETravel."Kilometers Balanced"::Daily THEN BEGIN
+        lTELine.SETFILTER("Voucher Type",'%1|%2',pTETravel."Voucher Type Driving",pTETravel."Voucher Type Lodging");
+        lTELine.SETRANGE("Account No.",pTEDay."Account No");
+        lTELine.SETRANGE("Part Account No.",pTEDay."Part Account No");
+        lTELine.SETRANGE(Date,pTEDay.Day);
+        IF lTELine.FIND('-') THEN
+          REPEAT
+            IF (lTELine."Voucher Type" = pTETravel."Voucher Type Driving") THEN BEGIN
+              pTEDay."Daily Kilometer Flat" := TRUE;
+              pTEDay."Daily Kilometer" := lTELine.Quantity;
+              lTELine.DELETE(TRUE);
+            END;
+            IF (lTELine."Voucher Type" = pTETravel."Voucher Type Lodging") AND (lTELine."Time From" = 0T) THEN
+              pTEDay."Full Accomodation" := TRUE;
+          UNTIL lTELine.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetFilterString@1113400031(pTETravel@1113400002 : Record 5050255) rFilter : Text;
+    VAR
+      lTESetup@1113400003 : Record 5050253;
+      lString1@1113400001 : Text;
+      lString2@1113400000 : Text;
+      lString3@1113400004 : Text;
+    BEGIN
+      lTESetup.GET;
+      lString1 := STRSUBSTNO('%1|%2|%3|%4|%5|%6|%7|', lTESetup."Voucher Type PIK Breakfast",
+                           lTESetup."Voucher Type PIK Lunch",lTESetup."Voucher Type PIK Dinner",
+                           lTESetup."Voucher Type Hotel w/o Breakf.",lTESetup."Voucher Type Hotel w. Breakf.",
+                           lTESetup."Voucher Type Htl. w. Brkf. abr",lTESetup."VoucherType Htl. w/o Brkf. ab.");
+
+
+      IF (pTETravel."Voucher Type Lodging" <> '') AND  (pTETravel."Voucher Type Boarding" <> '') THEN
+        lString2 := STRSUBSTNO('%1|%2|%3',pTETravel."Voucher Type Boarding",lTESetup."Voucher Type Breakfast Amount",
+                               pTETravel."Voucher Type Lodging")
+      ELSE
+        IF pTETravel."Voucher Type Boarding" <> '' THEN
+          lString2 := STRSUBSTNO('%1|%2',pTETravel."Voucher Type Boarding",lTESetup."Voucher Type Breakfast Amount")
+        ELSE
+          IF (pTETravel."Voucher Type Lodging" <> '')  THEN
+            lString2 := STRSUBSTNO('%1|%2',lTESetup."Voucher Type Breakfast Amount",pTETravel."Voucher Type Lodging")
+          ELSE
+            lString2 := STRSUBSTNO('%1',lTESetup."Voucher Type Breakfast Amount");
+
+      lString3 := '';
+      IF lTESetup.VoucherTypeOtherCosts1 <> '' THEN
+        lString3 += STRSUBSTNO('|%1',lTESetup.VoucherTypeOtherCosts1);
+      IF lTESetup.VoucherTypeOtherCosts2 <> '' THEN
+        lString3 += STRSUBSTNO('|%1',lTESetup.VoucherTypeOtherCosts2);
+      IF lTESetup.VoucherTypeOtherCosts3 <> '' THEN
+        lString3 += STRSUBSTNO('|%1',lTESetup.VoucherTypeOtherCosts3);
+
+      rFilter := lString1 + lString2;
+      IF lString3 <> '' THEN
+        rFilter += lString3;
+    END;
+
+    LOCAL PROCEDURE HandleCostHotel@1113400009(VAR pPartAccLine@1113400001 : Record 5050256;pDayTable@1113400000 : Record 5050278;pTETravel@1113400005 : Record 5050255);
+    VAR
+      lTESetup@1113400006 : Record 5050253;
+      lPartAccLine@1113400004 : Record 5050256;
+      lSplitting@1113400003 : Record 5050275;
+      lCountry@1113400002 : Record 5050261;
+    BEGIN
+      lTESetup.GET;
+
+      pPartAccLine."Account No." := pDayTable."Account No";
+      pPartAccLine."Part Account No." := pDayTable."Part Account No";
+      pPartAccLine."Line No." := 0;
+      pPartAccLine.INIT;
+      IF lCountry.GET(pTETravel."Country Code") THEN;
+      lSplitting.RESET;
+      lSplitting.SETCURRENTKEY("Table No.","Account No.","Part Account No.","Line No.","Date From","Time From");
+      lSplitting.SETRANGE("Table No.",5050275);
+      lSplitting.SETRANGE("Account No.",pDayTable."Account No");
+      lSplitting.SETRANGE("Part Account No.",pDayTable."Part Account No");
+      lSplitting.SETRANGE("Line No.",0);
+      lSplitting.SETFILTER("Date From",'<=%1',CALCDATE('<-1D>',pDayTable.Day));
+      lSplitting.SETFILTER("Date Until",'>=%1',CALCDATE('<-1D>',pDayTable.Day));
+      IF lSplitting.FIND('+') THEN BEGIN
+        IF lCountry.GET(lSplitting."Country Code") THEN;
+      END;
+      IF lCountry.Abroad = FALSE THEN BEGIN
+        IF  NOT pDayTable.Breakfast THEN
+            pPartAccLine."Voucher Type" := lTESetup."Voucher Type Hotel w/o Breakf."
+        ELSE
+            pPartAccLine."Voucher Type" := lTESetup."Voucher Type Hotel w. Breakf.";
+      END ELSE BEGIN
+          IF NOT pDayTable.Breakfast THEN
+            pPartAccLine."Voucher Type" := lTESetup."VoucherType Htl. w/o Brkf. ab."
+          ELSE
+            pPartAccLine."Voucher Type" := lTESetup."Voucher Type Htl. w. Brkf. abr";
+      END;
+
+      pPartAccLine.Date := pDayTable.Day;
+      IF pDayTable."Hotel Description" <> '' THEN
+        pPartAccLine.Description :=  pDayTable."Hotel Description";
+      lPartAccLine.RESET;
+      lPartAccLine.SETCURRENTKEY("Account No.","Part Account No.","Voucher No.");
+
+      lPartAccLine.SETRANGE("Account No.",pPartAccLine."Account No.");
+      lPartAccLine.SETRANGE("Part Account No.",pPartAccLine."Part Account No.");
+      IF lPartAccLine.FIND('+') THEN
+        pPartAccLine."Voucher No." := INCSTR(lPartAccLine."Voucher No.")
+      ELSE
+        pPartAccLine."Voucher No." := '1';
+      pPartAccLine.INSERT(TRUE);
+      pPartAccLine."Country Code" := lCountry.Code;
+      pPartAccLine.Wizard := TRUE;
+      pPartAccLine.VALIDATE("Voucher Type");
+      pPartAccLine.Quantity := 1;
+      pPartAccLine."Paid By" := pDayTable."Paid By";
+      pPartAccLine."Offset-Account" := '';
+      pPartAccLine.VALIDATE("Paid By");
+      pPartAccLine."Currency Code" := pDayTable.Currency;
+      pPartAccLine."Currency Factor" := pDayTable."Currency Rate";
+      pPartAccLine.VALIDATE("Currency Code");
+      pPartAccLine.VALIDATE(Quantity);
+      pPartAccLine.Amount := pDayTable."Cost Hotel";
+      pPartAccLine."Source Of Amount" := pPartAccLine."Source Of Amount"::Manual;
+      pPartAccLine.VALIDATE(Amount);
+      DocScanHook.CopyDocumentFromTEDayToTELine(pDayTable,pPartAccLine);
+      // START KVS001.stw
+      IF pDayTable."Shortcut Dimension 1 Code" <> '' THEN
+      // STOP KVS001.stw
+        pPartAccLine.VALIDATE("Shortcut Dimension 1 Code",pDayTable."Shortcut Dimension 1 Code");
+      // START KVS001.stw
+      IF pDayTable."Shortcut Dimension 2 Code" <> '' THEN
+      // STOP KVS001.stw
+        pPartAccLine.VALIDATE("Shortcut Dimension 2 Code",pDayTable."Shortcut Dimension 2 Code");
+      pPartAccLine."External Document-No." := pDayTable."External Document-No.";
+
+      pPartAccLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE HandleCostBreakfast@1113400010(VAR pPartAccLine@1113400000 : Record 5050256;pDayTable@1113400004 : Record 5050278;pTETravel@1113400005 : Record 5050255);
+    VAR
+      lTESetup@1113400006 : Record 5050253;
+      lPartAccLine@1113400001 : Record 5050256;
+      lSplitting@1113400002 : Record 5050275;
+      lCountry@1113400003 : Record 5050261;
+    BEGIN
+      lTESetup.GET;
+      pPartAccLine.RESET;
+      pPartAccLine."Account No." := pDayTable."Account No";
+      pPartAccLine."Part Account No." := pDayTable."Part Account No";
+      pPartAccLine."Line No." := 0;
+      "Vouch No." := INCSTR(pPartAccLine."Voucher No.");
+      pPartAccLine.INIT;
+      pPartAccLine."Voucher No." := "Vouch No.";
+      pPartAccLine.Date := pDayTable.Day;
+      pPartAccLine."Voucher Type" := lTESetup."Voucher Type Breakfast Amount";
+      pPartAccLine.VALIDATE("Voucher Type");
+      // START KVS001.stw
+      pPartAccLine.GetActivityData(pPartAccLine."Job No./Customer",pPartAccLine."Work Package Code",pPartAccLine."Phase Code",pPartAccLine."Task Code",pPartAccLine."Step Code",pPartAccLine."Invoicing Type",pPartAccLine."Work Type Code");
+      // STOP KVS001.stw
+      lPartAccLine.RESET;
+      lPartAccLine.SETRANGE("Account No.",pPartAccLine."Account No.");
+      lPartAccLine.SETRANGE("Part Account No.",pPartAccLine."Part Account No.");
+      lPartAccLine.SETRANGE(Date,pDayTable.Day);
+      lPartAccLine.SETRANGE("Voucher Type",lTESetup."Voucher Type Breakfast Amount");
+      IF lPartAccLine.FINDFIRST THEN
+        pPartAccLine := lPartAccLine
+      ELSE
+        pPartAccLine.INSERT(TRUE);
+      pPartAccLine.Date := pDayTable.Day;
+      pPartAccLine.Quantity := 1;
+      pPartAccLine."Paid By" := pDayTable."Paid By";
+      pPartAccLine."Offset-Account" := '';
+      pPartAccLine.VALIDATE("Paid By");
+
+      lSplitting.RESET;
+      lSplitting.SETCURRENTKEY("Table No.","Account No.","Part Account No.","Line No.","Date From","Time From");
+      lSplitting.SETRANGE("Table No.",5050275);
+      lSplitting.SETRANGE("Account No.",pDayTable."Account No");
+      lSplitting.SETRANGE("Part Account No.",pDayTable."Part Account No");
+      lSplitting.SETRANGE("Line No.",0);
+      lSplitting.SETFILTER("Date From",'<=%1',CALCDATE('<-1D>',pDayTable.Day));
+      lSplitting.SETFILTER("Date Until",'>=%1',CALCDATE('<-1D>',pDayTable.Day));
+      IF lSplitting.FINDLAST THEN BEGIN
+        IF lCountry.GET(lSplitting."Country Code") THEN;
+      END ELSE
+        IF lCountry.GET(pTETravel."Country Code") THEN;
+
+      pPartAccLine."Currency Code" := pDayTable.Currency;
+      pPartAccLine."Currency Factor" := pDayTable."Currency Rate";
+      pPartAccLine.VALIDATE("Currency Code");
+
+      pPartAccLine.VALIDATE(Quantity);
+      DocScanHook.CopyDocumentFromTEDayToTELine(pDayTable,pPartAccLine);
+      // START KVS001.stw
+      IF pDayTable."Shortcut Dimension 1 Code" <> '' THEN
+      // STOP KVS001.stw
+        pPartAccLine.VALIDATE("Shortcut Dimension 1 Code",pDayTable."Shortcut Dimension 1 Code");
+      // START KVS001.stw
+      IF pDayTable."Shortcut Dimension 2 Code" <> '' THEN
+      // STOP KVS001.stw
+        pPartAccLine.VALIDATE("Shortcut Dimension 2 Code",pDayTable."Shortcut Dimension 2 Code");
+
+      pPartAccLine.Amount := pDayTable."Cost Breakfast";
+      pPartAccLine."Source Of Amount" := pPartAccLine."Source Of Amount"::Manual;
+      pPartAccLine.VALIDATE(Amount);
+      pPartAccLine."External Document-No." := pDayTable."External Document-No.";
+      pPartAccLine.MODIFY(TRUE);
+
+      // START KVS001.stw
+      OnAfterHandleCostBreakfast(pPartAccLine,pDayTable);
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE HandleOtherCosts@1113400018(VAR pPartAccLine@1113400000 : Record 5050256;pDayTable@1113400004 : Record 5050278;pTETravel@1113400005 : Record 5050255;pSetupVoucherType@1113400006 : Code[20];pAmountOtherCosts@1113400007 : Decimal);
+    VAR
+      lPartAccLine@1113400001 : Record 5050256;
+      lSplitting@1113400002 : Record 5050275;
+      lCountry@1113400003 : Record 5050261;
+    BEGIN
+      pPartAccLine.RESET;
+      pPartAccLine."Account No." := pDayTable."Account No";
+      pPartAccLine."Part Account No." := pDayTable."Part Account No";
+      pPartAccLine."Line No." := 0;
+      "Vouch No." := INCSTR(pPartAccLine."Voucher No.");
+      pPartAccLine.INIT;
+      pPartAccLine."Voucher No." := "Vouch No.";
+      pPartAccLine.Date := pDayTable.Day;
+      pPartAccLine."Voucher Type" := pSetupVoucherType;
+      pPartAccLine.VALIDATE("Voucher Type");
+
+      lPartAccLine.RESET;
+      lPartAccLine.SETRANGE("Account No.",pPartAccLine."Account No.");
+      lPartAccLine.SETRANGE("Part Account No.",pPartAccLine."Part Account No.");
+      lPartAccLine.SETRANGE(Date,pDayTable.Day);
+      lPartAccLine.SETRANGE("Voucher Type",pSetupVoucherType);
+      IF lPartAccLine.FINDFIRST THEN
+        pPartAccLine := lPartAccLine
+      ELSE
+        pPartAccLine.INSERT(TRUE);
+      pPartAccLine.Date := pDayTable.Day;
+      pPartAccLine.Quantity := 1;
+      pPartAccLine."Paid By" := pDayTable."Paid By";
+      pPartAccLine."Offset-Account" := '';
+      pPartAccLine.VALIDATE("Paid By");
+
+      lSplitting.RESET;
+      lSplitting.SETCURRENTKEY("Table No.","Account No.","Part Account No.","Line No.","Date From","Time From");
+      lSplitting.SETRANGE("Table No.",5050275);
+      lSplitting.SETRANGE("Account No.",pDayTable."Account No");
+      lSplitting.SETRANGE("Part Account No.",pDayTable."Part Account No");
+      lSplitting.SETRANGE("Line No.",0);
+      lSplitting.SETFILTER("Date From",'<=%1',CALCDATE('<-1D>',pDayTable.Day));
+      lSplitting.SETFILTER("Date Until",'>=%1',CALCDATE('<-1D>',pDayTable.Day));
+      IF lSplitting.FINDLAST THEN BEGIN
+        IF lCountry.GET(lSplitting."Country Code") THEN;
+      END ELSE
+        IF lCountry.GET(pTETravel."Country Code") THEN;
+
+      pPartAccLine."Currency Code" := pDayTable.Currency;
+      pPartAccLine."Currency Factor" := pDayTable."Currency Rate";
+      pPartAccLine.VALIDATE("Currency Code");
+
+      pPartAccLine.VALIDATE(Quantity);
+      DocScanHook.CopyDocumentFromTEDayToTELine(pDayTable,pPartAccLine);
+      // START KVS001.stw
+      IF pDayTable."Shortcut Dimension 1 Code" <> '' THEN
+      // STOP KVS001.stw
+        pPartAccLine.VALIDATE("Shortcut Dimension 1 Code",pDayTable."Shortcut Dimension 1 Code");
+      // START KVS001.stw
+      IF pDayTable."Shortcut Dimension 2 Code" <> '' THEN
+      // STOP KVS001.stw
+        pPartAccLine.VALIDATE("Shortcut Dimension 2 Code",pDayTable."Shortcut Dimension 2 Code");
+
+      pPartAccLine.Amount := pAmountOtherCosts;
+      pPartAccLine."Source Of Amount" := pPartAccLine."Source Of Amount"::Manual;
+      pPartAccLine.VALIDATE(Amount);
+      pPartAccLine."External Document-No." := pDayTable."External Document-No.";
+      pPartAccLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE HandleTypeBreakfast@1113400004(VAR pPartAccLine@1113400000 : Record 5050256;pDayTable@1113400004 : Record 5050278;pTETravel@1113400005 : Record 5050255);
+    VAR
+      lTESetup@1113400006 : Record 5050253;
+      lPartAccLine@1113400001 : Record 5050256;
+      lSplitting@1113400002 : Record 5050275;
+      lCountry@1113400003 : Record 5050261;
+    BEGIN
+      lTESetup.GET;
+      pPartAccLine."Account No." := pDayTable."Account No";
+      pPartAccLine."Part Account No." := pDayTable."Part Account No";
+      pPartAccLine."Line No." := 0;
+      "Vouch No." := INCSTR(pPartAccLine."Voucher No.");
+      pPartAccLine.INIT;
+      lSplitting.RESET;
+      lSplitting.SETCURRENTKEY("Table No.","Account No.","Part Account No.","Line No.","Date From","Time From");
+      lSplitting.SETRANGE("Table No.",5050275);
+      lSplitting.SETRANGE("Account No.",pDayTable."Account No");
+      lSplitting.SETRANGE("Part Account No.",pDayTable."Part Account No");
+      lSplitting.SETRANGE("Line No.",0);
+      lSplitting.SETFILTER("Date From",'<=%1',CALCDATE('<-1D>',pDayTable.Day));
+      lSplitting.SETFILTER("Date Until",'>=%1',CALCDATE('<-1D>',pDayTable.Day));
+      IF lSplitting.FINDLAST THEN BEGIN
+        IF lCountry.GET(lSplitting."Country Code") THEN;
+      END ELSE
+        IF lCountry.GET(pTETravel."Country Code") THEN;
+
+      lPartAccLine.RESET;
+      lPartAccLine.SETRANGE("Account No.",pPartAccLine."Account No.");
+      lPartAccLine.SETRANGE("Part Account No.",pPartAccLine."Part Account No.");
+      lPartAccLine.SETRANGE("Voucher Type",lTESetup."Voucher Type PIK Breakfast");
+      lPartAccLine.SETRANGE(Date,pDayTable.Day);
+      IF NOT lPartAccLine.FINDFIRST THEN
+          pPartAccLine.INSERT(TRUE)
+      ELSE
+        pPartAccLine := lPartAccLine;
+
+      pPartAccLine."Voucher No." := "Vouch No.";
+      pPartAccLine.Date := pDayTable.Day;
+      pPartAccLine."Voucher Type" := lTESetup."Voucher Type PIK Breakfast";
+      //TODO wird der Block benîtigt???
+      IF pDayTable."Type Breakfast" = pDayTable."Type Breakfast"::"Flat Rate" THEN
+        pPartAccLine."Percentage Substraction" := 20;
+      IF pDayTable."Type Breakfast" = pDayTable."Type Breakfast"::Complete THEN
+        pPartAccLine."Percentage Substraction" := 100;
+
+      pPartAccLine.Wizard := TRUE;
+      pPartAccLine.VALIDATE("Voucher Type");
+      pPartAccLine.Date := pDayTable.Day;
+
+      IF pDayTable."Type Breakfast" = pDayTable."Type Breakfast"::"Flat Rate" THEN
+        pPartAccLine."Percentage Substraction" := 20;
+      IF pDayTable."Type Breakfast" = pDayTable."Type Breakfast"::Complete THEN
+        pPartAccLine."Percentage Substraction" := 100;
+      pPartAccLine."Voucher No." := '0';
+      pPartAccLine."External Document-No." := pDayTable."External Document-No.";
+      pPartAccLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE HandleTypeDinner@1113400005(VAR pPartAccLine@1113400000 : Record 5050256;pDayTable@1113400004 : Record 5050278;pTETravel@1113400001 : Record 5050255);
+    VAR
+      lTESetup@1113400005 : Record 5050253;
+      lSplitting@1113400002 : Record 5050275;
+      lCountry@1113400003 : Record 5050261;
+      lTEVouchType@1113400006 : Record 5050251;
+    BEGIN
+      lTESetup.GET;
+      pPartAccLine."Account No." := pDayTable."Account No";
+      pPartAccLine."Part Account No." := pDayTable."Part Account No";
+      pPartAccLine."Line No." := 0;
+      "Vouch No." := INCSTR(pPartAccLine."Voucher No.");
+      pPartAccLine.INIT;
+      lSplitting.RESET;
+      lSplitting.SETCURRENTKEY("Table No.","Account No.","Part Account No.","Line No.","Date From","Time From");
+      lSplitting.SETRANGE("Table No.",5050275);
+      lSplitting.SETRANGE("Account No.",pDayTable."Account No");
+      lSplitting.SETRANGE("Part Account No.",pDayTable."Part Account No");
+      lSplitting.SETRANGE("Line No.",0);
+      lSplitting.SETFILTER("Date From",'<=%1',CALCDATE('<-1D>',pDayTable.Day));
+      lSplitting.SETFILTER("Date Until",'>=%1',CALCDATE('<-1D>',pDayTable.Day));
+
+      IF lSplitting.FINDLAST THEN BEGIN
+        IF lCountry.GET(lSplitting."Country Code") THEN;
+      END ELSE
+        IF lCountry.GET(pTETravel."Country Code") THEN;
+      pPartAccLine."Voucher No." := "Vouch No.";
+      pPartAccLine."Voucher Type" := lTESetup."Voucher Type PIK Dinner";
+      pPartAccLine.INSERT(TRUE);
+      pPartAccLine.Date := pDayTable.Day;
+      lTEVouchType.GET(pPartAccLine."Voucher Type");
+      pPartAccLine."Liable To Tax" := lTEVouchType."Liable To Tax";
+      // START KVS001.stw
+      IF pDayTable."Shortcut Dimension 1 Code" <> '' THEN
+      // STOP KVS001.stw
+        pPartAccLine.VALIDATE("Shortcut Dimension 1 Code",pDayTable."Shortcut Dimension 1 Code");
+      // START KVS001.stw
+      IF pDayTable."Shortcut Dimension 2 Code" <> '' THEN
+      // STOP KVS001.stw
+        pPartAccLine.VALIDATE("Shortcut Dimension 2 Code",pDayTable."Shortcut Dimension 2 Code");
+
+      pPartAccLine.Wizard := TRUE;
+      pPartAccLine.VALIDATE("Voucher Type");
+      pPartAccLine."Voucher No." := '0';
+      pPartAccLine."External Document-No." := pDayTable."External Document-No.";
+      pPartAccLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE HandleTypeLunch@1113400006(VAR pPartAccLine@1113400000 : Record 5050256;pDayTable@1113400004 : Record 5050278;pTETravel@1113400001 : Record 5050255);
+    VAR
+      lTESetup@1113400005 : Record 5050253;
+      lSplitting@1113400002 : Record 5050275;
+      lCountry@1113400003 : Record 5050261;
+      lTEVouchType@1113400006 : Record 5050251;
+    BEGIN
+      lTESetup.GET;
+      pPartAccLine."Account No." := pDayTable."Account No";
+      pPartAccLine."Part Account No." := pDayTable."Part Account No";
+      pPartAccLine."Line No." := 0;
+      "Vouch No." := INCSTR(pPartAccLine."Voucher No.");
+      pPartAccLine.INIT;
+      pPartAccLine."Voucher Type" := lTESetup."Voucher Type PIK Lunch";
+      pPartAccLine."Voucher No." := "Vouch No.";
+      pPartAccLine.INSERT(TRUE);
+      pPartAccLine.Date := pDayTable.Day;
+      lSplitting.RESET;
+      lSplitting.SETCURRENTKEY("Table No.","Account No.","Part Account No.","Line No.","Date From","Time From");
+      lSplitting.SETRANGE("Table No.",5050275);
+      lSplitting.SETRANGE("Account No.",pDayTable."Account No");
+      lSplitting.SETRANGE("Part Account No.",pDayTable."Part Account No");
+      lSplitting.SETRANGE("Line No.",0);
+      lSplitting.SETFILTER("Date From",'<=%1',CALCDATE('<-1D>',pDayTable.Day));
+      lSplitting.SETFILTER("Date Until",'>=%1',CALCDATE('<-1D>',pDayTable.Day));
+
+      IF lSplitting.FINDLAST THEN BEGIN
+        IF lCountry.GET(lSplitting."Country Code") THEN;
+      END ELSE
+        IF lCountry.GET(pTETravel."Country Code") THEN;
+
+      lTEVouchType.GET(pPartAccLine."Voucher Type");
+      pPartAccLine."Liable To Tax" := lTEVouchType."Liable To Tax";
+      // START KVS001.stw
+      IF pDayTable."Shortcut Dimension 1 Code" <> '' THEN
+      // STOP KVS001.stw
+        pPartAccLine.VALIDATE("Shortcut Dimension 1 Code",pDayTable."Shortcut Dimension 1 Code");
+      // START KVS001.stw
+      IF pDayTable."Shortcut Dimension 2 Code" <> '' THEN
+      // STOP KVS001.stw
+        pPartAccLine.VALIDATE("Shortcut Dimension 2 Code",pDayTable."Shortcut Dimension 2 Code");
+      pPartAccLine.Wizard := TRUE;
+      pPartAccLine.VALIDATE("Voucher Type");
+      pPartAccLine."Voucher No." := '0';
+      pPartAccLine."External Document-No." := pDayTable."External Document-No.";
+      pPartAccLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE HandleFlatRate@1113400008(VAR pPartAccLine@1113400000 : Record 5050256;pDayTable@1113400001 : Record 5050278;pTETravel@1113400002 : Record 5050255);
+    VAR
+      lTEVouchType@1113400003 : Record 5050251;
+    BEGIN
+      pPartAccLine."Account No." := pDayTable."Account No";
+      pPartAccLine."Part Account No." := pDayTable."Part Account No";
+      pPartAccLine."Line No." := 0;
+      "Vouch No." := INCSTR(pPartAccLine."Voucher No.");
+      pPartAccLine.INIT;
+      pPartAccLine."Voucher Type" := pTETravel."Voucher Type Boarding";
+      pPartAccLine."Voucher No." := "Vouch No.";
+      pPartAccLine.INSERT(TRUE);
+      pPartAccLine.Date := pDayTable.Day;
+      lTEVouchType.GET(pPartAccLine."Voucher Type");
+      pPartAccLine."Liable To Tax" := lTEVouchType."Liable To Tax";
+      // START KVS001.stw
+      IF pDayTable."Shortcut Dimension 1 Code" <> '' THEN
+      // STOP KVS001.stw
+        pPartAccLine.VALIDATE("Shortcut Dimension 1 Code",pDayTable."Shortcut Dimension 1 Code");
+      // START KVS001.stw
+      IF pDayTable."Shortcut Dimension 2 Code" <> '' THEN
+      // STOP KVS001.stw
+        pPartAccLine.VALIDATE("Shortcut Dimension 2 Code",pDayTable."Shortcut Dimension 2 Code");
+
+      pPartAccLine.Wizard := TRUE;
+      pPartAccLine.VALIDATE("Voucher Type");
+      pPartAccLine."External Document-No." := pDayTable."External Document-No.";
+
+      pPartAccLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE HandleDailyKMFlat@1113400007(VAR pPartAccLine@1113400000 : Record 5050256;pDayTable@1113400001 : Record 5050278;pTETravel@1113400002 : Record 5050255);
+    BEGIN
+      pPartAccLine."Account No." := pDayTable."Account No";
+      pPartAccLine."Part Account No." := pDayTable."Part Account No";
+      pPartAccLine."Line No." := 0;
+      "Vouch No." := INCSTR(pPartAccLine."Voucher No.");
+      pPartAccLine.INIT;
+      pPartAccLine."Voucher Type" := pTETravel."Voucher Type Driving";
+      pPartAccLine."Voucher No." := "Vouch No.";
+      pPartAccLine.INSERT(TRUE);
+      pPartAccLine.Date := pDayTable.Day;
+      pPartAccLine.Quantity := pTETravel.Kilometers;
+      pPartAccLine.Wizard := TRUE;
+      pPartAccLine.VALIDATE("Voucher Type");
+      // START KVS001.stw
+      IF pDayTable."Shortcut Dimension 1 Code" <> '' THEN
+      // STOP KVS001.stw
+        pPartAccLine.VALIDATE("Shortcut Dimension 1 Code",pDayTable."Shortcut Dimension 1 Code");
+      // START KVS001.stw
+      IF pDayTable."Shortcut Dimension 2 Code" <> '' THEN
+      // STOP KVS001.stw
+        pPartAccLine.VALIDATE("Shortcut Dimension 2 Code",pDayTable."Shortcut Dimension 2 Code");
+      pPartAccLine."External Document-No." := pDayTable."External Document-No.";
+
+      pPartAccLine.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE "-- Publisher"@1113400023();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterModifyDayTableAtBuildUp@1113400024(CRKDayTable@1113400000 : Record 5050278);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterModifyPartAccountLineAtSave@1113400025(CRKDayTable@1113400000 : Record 5050278);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE _KVSF_@50000();
+    BEGIN
+    END;
+
+    [Integration]
+    PROCEDURE OnAfterHandleCostBreakfast@50001(VAR PartAccLine@50001 : Record 5050256;DayTable@50000 : Record 5050278);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-09-27  stw     1593         Handle CRK Merge Errors
+    }
+    END.
+  }
+}
+

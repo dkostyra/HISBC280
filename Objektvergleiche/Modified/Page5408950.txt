@@ -1,0 +1,222 @@
+OBJECT Page 5408950 ECMBridge Delete Documents
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.07.18;
+    Time=12:00:00;
+    Version List=ECM2.1.05;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ECMBridge Dokumente lîschen;
+               ENU=ECMBridge delete document];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5408911;
+    PageType=Card;
+    ShowFilter=No;
+    OnInit=BEGIN
+             DateFieldEnabled := TRUE;
+           END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000009;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1000000010;1 ;Action    ;
+                      CaptionML=[DEU=Dokumente lîschen;
+                                 ENU=delete documents];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=DeleteExpiredComponents;
+                      PromotedCategory=New;
+                      OnAction=VAR
+                                 BuilderLoc@1000000000 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder" RUNONCLIENT;
+                                 QueryLoc@1000000001 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Query" RUNONCLIENT;
+                                 DocCountLoc@1000000002 : Decimal;
+                                 FactorLoc@1000000012 : Decimal;
+                                 EcmBridge@1000000003 : Codeunit 5408907;
+                                 ConfirmDelete@1000000004 : TextConst 'DEU=Wollen Sie die Dokumente fÅr die Kategorie %1 wirklich lîschen?;ENU=Please confirm deletion of documents in category %1';
+                                 ConfirmCount@1000000005 : TextConst 'DEU=Sollen die %1 Dokumente im DMS wirklich gelîscht werden;ENU=Please confirm deletion of %1 documents in DMS';
+                                 WindowLoc@1000000006 : Dialog;
+                                 Progress@1000000007 : TextConst 'DEU=#1###### documents will be deleted\\@2@@@@@@@@@@;ENU=#1###### Dokumente werden gelîscht\\@2@@@@@@@@@@';
+                                 DeletedLoc@1000000008 : Decimal;
+                                 DateFilter@1000000009 : Text[20];
+                                 ErrorDelete@1000000010 : TextConst 'DEU=Beim Lîschen des Dokuments mit der Id %1 ist ein fehler aufgetreten.\Der Lîschlauf wird abgebrochen.;ENU=Error while deleting document with id %1.\Delete job aborted.';
+                                 PleaseWait@1000000011 : TextConst 'DEU=Die Dokumente werden abgerufen - bitte warten;ENU=documents will be aquired - please wait';
+                               BEGIN
+                                 BuilderLoc := BuilderLoc.ParameterBuilder;
+                                 BuilderLoc.Category := Category;
+                                 IF DateValue <> 0D THEN BEGIN
+                                   DateFilter := FORMAT(DateValue + 1);
+                                   IF UseSystemDate THEN BEGIN
+                                     BuilderLoc.AddField('$CreateDate','..' + DateFilter,TRUE,TRUE,2,TRUE,'DateTime');
+                                   END ELSE BEGIN
+                                     BuilderLoc.AddField(DateField,'..' + DateFilter,TRUE,TRUE,1,TRUE,'DateTime');
+                                   END;
+                                 END;
+                                 IF FilterValue <> '' THEN BEGIN
+                                   BuilderLoc.AddField(FilterField,FilterValue,TRUE,TRUE,2,TRUE,'String');
+                                 END;
+
+                                 //Abfrage ob lîschen ok
+                                 IF NOT CONFIRM(ConfirmDelete,FALSE,Category) THEN
+                                   EXIT;
+
+                                 // bitte warten - das dauert jetzt...
+                                 WindowLoc.OPEN(PleaseWait);
+                                 QueryLoc := QueryLoc.Query(EcmBridge.InitECMBridge());
+                                 QueryLoc.SetFieldValues(BuilderLoc.GetParameterString());
+                                 DocCountLoc := QueryLoc.Search();
+                                 WindowLoc.CLOSE;
+
+                                 IF NOT CONFIRM(ConfirmCount,FALSE,DocCountLoc) THEN
+                                   EXIT;
+
+                                 // lîschen
+                                 IF DocCountLoc > 0 THEN BEGIN
+                                   WindowLoc.OPEN(Progress);
+                                   FactorLoc := 9999 / DocCountLoc;
+                                   WindowLoc.UPDATE(1, DocCountLoc);
+                                   REPEAT
+                                     IF QueryLoc.Delete() = FALSE THEN BEGIN
+                                       WindowLoc.CLOSE;
+                                       ERROR(ErrorDelete,QueryLoc.GetValue('$id'));
+                                     END;
+                                     DeletedLoc += 1;
+                                     WindowLoc.UPDATE(1, (DeletedLoc * FactorLoc) DIV 1);
+                                   UNTIL QueryLoc.Next() = FALSE;
+                                   WindowLoc.CLOSE;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1000000000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000001;1;Group  ;
+                Name=Dokumentauswahl;
+                GroupType=Group }
+
+    { 1000000002;2;Field  ;
+                CaptionML=[DEU=Kategorie;
+                           ENU=Category];
+                SourceExpr=Category;
+                TableRelation="ECMBridge Schema".Name WHERE (Schema Type=CONST(ECMBridge));
+                ImplicitType=Text250 }
+
+    { 1000000008;1;Group  ;
+                Name=Datumsbegrenzung;
+                GroupType=Group }
+
+    { 1000000011;2;Field  ;
+                Name=UseSystemDate;
+                CaptionML=[DEU=Archivierungsdatum benutzen;
+                           ENU=use archive date];
+                SourceExpr=UseSystemDate;
+                OnValidate=BEGIN
+                             DateFieldEnabled := NOT UseSystemDate;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000003;2;Field  ;
+                Name=RefDateField;
+                CaptionML=[DEU=Referenzdatumsfeld;
+                           ENU=reference date field];
+                SourceExpr=DateField;
+                Enabled=DateFieldEnabled;
+                OnLookup=VAR
+                           SchemaFieldLoc@1000000000 : Record 5408908;
+                           SchemaFieldListLoc@1000000001 : Page 5408909;
+                         BEGIN
+                           SchemaFieldLoc.RESET;
+                           SchemaFieldLoc.SETRANGE("Schema Name",Category);
+                           SchemaFieldLoc.SETRANGE("Schema Type",SchemaFieldLoc."Schema Type"::ECMBridge);
+                           SchemaFieldLoc.SETRANGE(Type, 'DateTime');
+                           CLEAR(SchemaFieldListLoc);
+                           SchemaFieldListLoc.SETTABLEVIEW(SchemaFieldLoc);
+                           SchemaFieldListLoc.LOOKUPMODE(TRUE);
+
+                           IF (SchemaFieldListLoc.RUNMODAL = ACTION::LookupOK) THEN BEGIN
+                             SchemaFieldListLoc.GETRECORD(SchemaFieldLoc);
+                             DateField := SchemaFieldLoc.Name;
+                           END;
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 1000000004;2;Field  ;
+                CaptionML=[DEU=Referenzdatum;
+                           ENU=reference date];
+                SourceExpr=DateValue;
+                ImplicitType=Date }
+
+    { 1000000005;1;Group  ;
+                Name=Filter;
+                CaptionML=ENU=Filter;
+                GroupType=Group }
+
+    { 1000000006;2;Field  ;
+                Name=FilterFieldName;
+                CaptionML=[DEU=Filterfeld;
+                           ENU=filter field];
+                SourceExpr=FilterField;
+                OnLookup=VAR
+                           SchemaFieldLoc@1000000001 : Record 5408908;
+                           SchemaFieldListLoc@1000000000 : Page 5408909;
+                         BEGIN
+                           SchemaFieldLoc.RESET;
+                           SchemaFieldLoc.SETRANGE("Schema Name",Category);
+                           SchemaFieldLoc.SETRANGE("Schema Type",SchemaFieldLoc."Schema Type"::ECMBridge);
+                           SchemaFieldLoc.SETRANGE(Type, 'String');
+                           CLEAR(SchemaFieldListLoc);
+                           SchemaFieldListLoc.SETTABLEVIEW(SchemaFieldLoc);
+                           SchemaFieldListLoc.LOOKUPMODE(TRUE);
+
+                           IF (SchemaFieldListLoc.RUNMODAL = ACTION::LookupOK) THEN BEGIN
+                             SchemaFieldListLoc.GETRECORD(SchemaFieldLoc);
+                             FilterField := SchemaFieldLoc.Name;
+                           END;
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 1000000007;2;Field  ;
+                SourceExpr=FilterValue;
+                ImplicitType=Text }
+
+  }
+  CODE
+  {
+    VAR
+      Category@1000000000 : Text[250];
+      UseSystemDate@1000000005 : Boolean;
+      DateField@1000000001 : Text[250];
+      DateValue@1000000002 : Date;
+      FilterField@1000000003 : Text[250];
+      FilterValue@1000000004 : Text;
+      DateFieldEnabled@1000000006 : Boolean;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : ECMBridge
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      kha Klaus Haslach
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2018-07-04  kha               Page created
+    }
+    END.
+  }
+}
+

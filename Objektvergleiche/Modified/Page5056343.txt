@@ -1,0 +1,242 @@
+OBJECT Page 5056343 Break Object List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.12.20;
+    Time=23:48:46;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=PausenobjektÅbersicht;
+               ENU=Break Object List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    SourceTable=Table5056306;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 FILTERGROUP(4);
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLine.RESET;
+                   GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                   IF GrUserLine.FIND('-') THEN BEGIN
+                     IF GrUserLine."Filter Break Objects" <> '' THEN BEGIN
+                       Rec.SETFILTER(Rec."No.",GrUserLine."Filter Break Objects");
+                     END;
+                   END;
+                 END;
+                 FILTERGROUP(0);
+
+                 Rec.SETRANGE(Rec.Hide,FALSE);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000006;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1000000003;1 ;ActionGroup;
+                      Name=<Action9>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1000000004;2 ;Action    ;
+                      Name=<Action1113500106>;
+                      CaptionML=[DEU=Mit Ausgeblendeten;
+                                 ENU=With Hided];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AddContacts;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.SETFILTER(Rec.Hide,'%1|%2',TRUE,FALSE);
+                               END;
+                                }
+      { 1000000001;2 ;Action    ;
+                      Name=<Action1113500108>;
+                      CaptionML=[DEU=Ohne Ausgeblendete;
+                                 ENU=Without Hided];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CancelledEntries;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.SETRANGE(Rec.Hide,FALSE);
+                               END;
+                                }
+      { 1000000002;2 ;Action    ;
+                      Name=<Action1113500107>;
+                      CaptionML=[DEU=Ausgeblendete reaktivieren;
+                                 ENU=Hided reactivate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=DefaultFault;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GrBreakObj.RESET;
+                                 GrBreakObj.MODIFYALL(GrBreakObj.Hide,FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                ImplicitType=Code10 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description 2];
+                ApplicationArea=#All;
+                SourceExpr="Description 2";
+                ImplicitType=Text10 }
+
+    { 1000000000;2;Field  ;
+                CaptionML=[DEU=Ausblenden;
+                           ENU=Hide];
+                ApplicationArea=#All;
+                SourceExpr=Hide;
+                ImplicitType=Boolean }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Pause Beginn Buchung;
+                           ENU=Break Begin Clocking];
+                ApplicationArea=#All;
+                SourceExpr="Break Begin Clocking";
+                ImplicitType=Time }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Pause Beginn Bezug;
+                           ENU=Break Begin Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                SourceExpr="Break Begin Reference";
+                ImplicitType=Code1 }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Pause Ende Buchung;
+                           ENU=Break End Clocking];
+                ApplicationArea=#All;
+                SourceExpr="Break End Clocking";
+                ImplicitType=Time }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Pause Ende Bezug;
+                           ENU=Break End Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                ApplicationArea=#All;
+                SourceExpr="Break End Reference";
+                ImplicitType=Code1 }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Pause Stunden;
+                           ENU=Break Hours];
+                ApplicationArea=#All;
+                SourceExpr="Break Hours";
+                ImplicitType=Decimal }
+
+    { 41  ;2   ;Field     ;
+                CaptionML=[DEU=Pause Minuten;
+                           ENU=Break Minutes];
+                ApplicationArea=#All;
+                SourceExpr="Break Minutes";
+                ImplicitType=Integer }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Anwesend von (Minuten) 1;
+                           ENU=Present from (Minutes) 1];
+                ApplicationArea=#All;
+                SourceExpr="Present from (Minutes) 1";
+                ImplicitType=Integer }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Anwesend bis (Minuten) 1;
+                           ENU=Present to (Minutes) 1];
+                ApplicationArea=#All;
+                SourceExpr="Present to (Minutes) 1";
+                ImplicitType=Integer }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Pause Soll Wert (Minuten) 1;
+                           ENU=Break Target Value (Minutes)1];
+                ApplicationArea=#All;
+                SourceExpr="Break Target Value (Minutes)1";
+                ImplicitType=Integer }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=Anwesend von (Minuten) 2;
+                           ENU=Present from (Minutes) 2];
+                ApplicationArea=#All;
+                SourceExpr="Present from (Minutes) 2";
+                ImplicitType=Integer }
+
+    { 26  ;2   ;Field     ;
+                CaptionML=[DEU=Anwesend bis (Minuten) 2;
+                           ENU=Present to (Minutes) 2];
+                ApplicationArea=#All;
+                SourceExpr="Present to (Minutes) 2";
+                ImplicitType=Integer }
+
+    { 28  ;2   ;Field     ;
+                CaptionML=[DEU=Pause Soll Wert (Minuten) 2;
+                           ENU=Break Target Value (Minutes)2];
+                ApplicationArea=#All;
+                SourceExpr="Break Target Value (Minutes)2";
+                ImplicitType=Integer }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=Anwesend von (Minuten) 3;
+                           ENU=Present from (Minutes) 3];
+                ApplicationArea=#All;
+                SourceExpr="Present from (Minutes) 3";
+                ImplicitType=Integer }
+
+    { 32  ;2   ;Field     ;
+                CaptionML=[DEU=Anwesend bis (Minuten) 3;
+                           ENU=Present to (Minutes) 3];
+                ApplicationArea=#All;
+                SourceExpr="Present to (Minutes) 3";
+                ImplicitType=Integer }
+
+    { 34  ;2   ;Field     ;
+                CaptionML=[DEU=Pause Soll Wert (Minuten) 3;
+                           ENU=Break Target Value (Minutes)3];
+                ApplicationArea=#All;
+                SourceExpr="Break Target Value (Minutes)3";
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500001 : Codeunit 5056250;
+      GrUserLine@1113500000 : Record 5056251;
+      GrBreakObj@1000000000 : Record 5056306;
+
+    BEGIN
+    END.
+  }
+}
+

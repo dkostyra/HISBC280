@@ -1,0 +1,108 @@
+OBJECT Page 14123514 ES Rest Point Windows AccCtrls
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Wiederherstellungspunkt Benutzer Zugriffssteuerungen;
+               ENU=Restore Point User Access Controls];
+    ApplicationArea=#All;
+    SourceTable=Table14123514;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1240520024;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zugriffssteuerung;
+                                 ENU=&Access Ctrl.];
+                      Image=EntriesList }
+      { 1240520026;2 ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Zugriffsrechtsatzverwendung;
+                                 ENU=Permission Set Where-Used];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Where-Used;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 RoleWhereUsed;
+                               END;
+                                }
+      { 1240520027;2 ;Action    ;
+                      CaptionML=[DEU=Mandant Verwendung;
+                                 ENU=Company Where-Used];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=Where-Used;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CompanyWhereUsed;
+                               END;
+                                }
+      { 1240520025;2 ;Action    ;
+                      CaptionML=[DEU=Bemerkungen;
+                                 ENU=Comments];
+                      ApplicationArea=#ALL;
+                      Promoted=No;
+                      Image=ViewComments;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Comment(2,'');
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520019;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Version Code";
+                ImplicitType=Code20 }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Login SID";
+                ImplicitType=GUID }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Role ID";
+                ImplicitType=Code20 }
+
+    { 1240520013;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Company Name";
+                ImplicitType=Text30 }
+
+    { 1240520015;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Login ID";
+                Visible=FALSE;
+                ImplicitType=Text131 }
+
+    { 1240520017;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Role Name";
+                ImplicitType=Text30 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

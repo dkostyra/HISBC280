@@ -1,0 +1,88 @@
+OBJECT Page 50207 Payroll Data Buffer List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lohndatenpuffer Liste;
+               ENU=Payroll Data Buffer List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table50202;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Line No.";
+                ImplicitType=Integer }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Pay Type";
+                ImplicitType=Code10 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Employee No.";
+                ImplicitType=Code20 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr=Date;
+                ImplicitType=Date }
+
+    { 50006;2  ;Field     ;
+                SourceExpr=Value;
+                ImplicitType=Decimal }
+
+    { 50007;2  ;Field     ;
+                SourceExpr=Cancelled;
+                ImplicitType=Boolean }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Cancel Date";
+                ImplicitType=Date }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Cancel Time";
+                ImplicitType=Time }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="In Period";
+                ImplicitType=Date }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Record Origin";
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 50012;2  ;Field     ;
+                SourceExpr=Comment;
+                ImplicitType=Text50 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     296          Created
+    }
+    END.
+  }
+}
+

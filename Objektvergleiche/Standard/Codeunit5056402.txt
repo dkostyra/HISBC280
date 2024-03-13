@@ -1,0 +1,817 @@
+OBJECT Codeunit 5056402 LicenceServices/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.02.18;
+    Time=12:29:13;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    TableNo=472;
+    OnRun=BEGIN
+            CallRun;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500000 : Codeunit 5056250;
+      GuExpServices@1000000004 : Codeunit 5056251;
+      GrCompany@1113500002 : Record 2000000006;
+      GrSetup@1113500003 : Record 5056250;
+      GrSetup2@1113500017 : Record 5056318;
+      GrEmployee@1113500004 : Record 5056260;
+      GrTerminal@1113500008 : Record 5056316;
+      GrEmplField@1000000006 : Record 5056316;
+      GrEmplFieldLine@1000000007 : Record 5056262;
+      GrSetupTM@1000000000 : Record 5056275;
+      GrEmplControlAdditive@1000000005 : Record 5056276;
+      GrEmplControlAdditive1@1000000001 : Record 5056276;
+      GwWindowClock@1113500010 : Dialog;
+      TgText001@1000 : TextConst 'DEU=Wollen Sie die öbernahme der Terminalbuchungen starten?;ENU=Do you want to start the terminal clocking transfer?';
+      TgText002@1001 : TextConst 'DEU=TerminalÅbernahme beendet;ENU=Terminal transfer completed';
+      TgText010@1000000003 : TextConst 'DEU=Bitte fÅhren Sie bis spÑtestens %1 eine FÅhrerschein Kontroll-Buchung am dafÅr vorgesehenen Terminal durch - vielen Dank!;ENU=Please make a driving-licence-clocking at the dedicated terminal until %1 - thank you!';
+      TgField001@1113500011 : TextConst 'DEU=Datei:       ##############1#\;ENU=File:       ##############1#\';
+      TgField002@1113500012 : TextConst 'DEU=Datensatz:   ##############2#\;ENU=Record:   ##############2#\';
+      TgField003@1113500051 : TextConst 'DEU=Personalnummer: ##############1#\;ENU=Employee No.: ##############1#\';
+      TgField004@1113500052 : TextConst 'DEU=Name:           ##############2#\;ENU=Name:           ##############2#\';
+      TgField005@1113500053 : TextConst 'DEU=Datum:          ##############3#\;ENU=Date:          ##############3#\';
+      TgError001@1113500015 : TextConst 'DEU="In der Einrichtungstabelle muss ein Pfad fÅr nicht zugewiesene Buchungsdaten angelegt sein ";ENU=You have to specify a path for not allocated clocking data in the setup table.';
+      TgError002@1113500042 : TextConst 'DEU=Keine variablen Feldpositionen in der Einrichtungstabelle angelegt;ENU=There exist no variable field positions in the setup table';
+      TgError003@1113500043 : TextConst 'DEU=Nicht verarbeitbare Zwischendatei - Abbruch Einlesen der Terminalbuchungen;ENU=Temporary File not processable - Cancel';
+      TgError004@1113500044 : TextConst 'DEU="In der Einrichtungstabelle muss ein Pfad fÅr fehlerhafte BDE-Daten angelegt sein ";ENU=You have to input a path for not determined clocking FDC-Data in the setup table';
+      TgError005@1113500045 : TextConst 'DEU=Die LÑnge des Datensatzes muss in der Einrichtung definiert werden;ENU=The length of the Record has to be defined in the Setup';
+      GtDeviating@1000000002 : Text[10];
+
+    PROCEDURE CallRun@56();
+    VAR
+      LiI@1113500000 : Integer;
+      LiNum@1113500001 : Integer;
+      LiSeconds@1113500002 : Integer;
+    BEGIN
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetupTM.GET('1');
+
+      IF (GrSetupTM.SpecSkillLicencePropertyNo <> '') AND (GrSetupTM.SpecSkillLicencePropertyLineNo <> 0) AND
+         (GrSetupTM.SpecSkillLicenceType1 <> 0) AND (GrSetupTM.SpecSkillLicenceFromDate <> 0D) AND
+         (GrSetupTM.SpecSkillLicenceCheckIntMonth <> 0) AND (GrSetupTM.SpecSkillLicenceRemInfoDaysBef <> 0) THEN BEGIN
+        ClockBatchDatafox(GrSetup."CC/Path/File Licence.Dat",FALSE);
+        FillDeviation;
+
+        SendBatchDatafox(GrSetup."CC/Path/Filesend Licence.Dat");
+        FindReminderInfo;
+        FindEscalationInfo;
+      END;
+    END;
+
+    PROCEDURE ClockBatchDatafox@51(PtFilename@1113500000 : Text[250];PbAlter@1113500032 : Boolean);
+    VAR
+      LxAllDat@1113500001 : File;
+      LxEmplDat@1113500002 : File;
+      LxFDCAbsDat@1113500033 : File;
+      LiI@1113500025 : Integer;
+      LiDatLen@1113500003 : Integer;
+      LiDatPos@1113500004 : Integer;
+      LiYear@1113500005 : Integer;
+      LiMonth@1113500006 : Integer;
+      LiDay@1113500007 : Integer;
+      LiHours@1113500008 : Integer;
+      LiMinutes@1113500009 : Integer;
+      LtRec@1113500010 : Text[250];
+      LtRec1@1113500034 : Text[250];
+      LcField@1113500030 : Code[10];
+      LcRecType@1113500011 : Code[2];
+      LcRecTypeAdd@1000000004 : Code[2];
+      LcIdent@1113500012 : Code[20];
+      LiIdent@1113500013 : Integer;
+      LiKey@1113500014 : Integer;
+      LiKeyAdd@1000000005 : Integer;
+      LiKeyIf@1000000006 : Integer;
+      LdDate@1113500015 : Date;
+      LzClock@1113500016 : Time;
+      LcRef@1113500017 : Code[1];
+      LoSource@1113500018 : 'Terminalbuchung,eingefÅgte Buchung,gelîschte Buchung,automatische Buchung';
+      LcTermNo@1113500019 : Code[10];
+      LcInput@1113500020 : Code[10];
+      LcInputAdd@1000000007 : Code[10];
+      LcOrder@1113500023 : Code[20];
+      LcTask@1113500024 : Code[20];
+      LcDimension1@1113500035 : Code[20];
+      LcDimension2@1113500036 : Code[20];
+      LcDimension3@1113500037 : Code[20];
+      LcDimension4@1113500038 : Code[20];
+      LcConvert@1113500026 : Code[20];
+      LtByte@1113500027 : Text[1];
+      LcGID@1113500021 : Code[2];
+      LcDID@1113500022 : Code[2];
+      LtAccessInput@1113500039 : Text[1];
+      LbFlag@1113500040 : Boolean;
+      LbExit@1113500028 : Boolean;
+      LbLoop@1113500031 : Boolean;
+      LbWrite@1113500041 : Boolean;
+      LbByte@1113500029 : Boolean;
+      LnVal@1113500042 : Decimal;
+      LbFinished@1113500043 : Boolean;
+      LcTimeAcc@1113500044 : Code[10];
+      LiLineNo@1113500045 : Integer;
+      LiKeyLength@1113500046 : Integer;
+      LiLength@1113500047 : Integer;
+      LiPosition@1113500048 : Integer;
+      LbNumeric@1113500049 : Boolean;
+      LcmAddOn@1113500050 : ARRAY [3] OF Code[20];
+      LnmAddOn@1113500051 : ARRAY [2] OF Decimal;
+      LiComeNum@1000000001 : Integer;
+      LiLeaveNum@1000000002 : Integer;
+      LzComeClock@1113500052 : Time;
+      LcComeRef@1113500053 : Code[1];
+      LzLeaveClock@1113500054 : Time;
+      LcLeaveRef@1113500055 : Code[1];
+      LiCollC@1113500056 : Integer;
+      LcCollC@1113500057 : Code[20];
+      LcOrderC@1113500058 : Code[20];
+      LcTaskC@1113500059 : Code[20];
+      LcDimension1C@1113500060 : Code[20];
+      LcDimension2C@1113500061 : Code[20];
+      LcDimension3C@1113500062 : Code[20];
+      LcDimension4C@1113500063 : Code[20];
+      LbEmplFlag@1000000000 : Boolean;
+      LcKeyRef@1000000003 : Code[10];
+      LdFromDate@1000000008 : Date;
+      LdCheckDate@1000000009 : Date;
+      LiLineNumber@1000000010 : Integer;
+    BEGIN
+      //ClockBatchDatafox
+
+      IF GrSetup."CC/Path/File Licence.Dat" = '' THEN BEGIN
+        EXIT;
+      END;
+
+      IF NOT FILE.EXISTS(PtFilename) THEN BEGIN
+        EXIT;
+      END;
+
+      GrSetup.CHANGECOMPANY(COMPANYNAME);
+      GrSetup2.CHANGECOMPANY(COMPANYNAME);
+      GrSetupTM.CHANGECOMPANY(COMPANYNAME);
+      GrSetup.GET('1');
+      GrSetup2.GET('1');
+      GrSetupTM.GET('1');
+      IF NOT GrSetup."CC/TermServices Appl.Server" THEN BEGIN
+        GwWindowClock.OPEN(TgField001 + TgField002);
+      END;
+
+      LxAllDat.TEXTMODE(TRUE);
+      IF NOT LxAllDat.OPEN(PtFilename) THEN BEGIN
+        IF NOT GrSetup."CC/TermServices Appl.Server" THEN BEGIN
+          GwWindowClock.CLOSE();
+        END;
+        EXIT;
+      END;
+
+      LiDatLen := LxAllDat.LEN;
+      LiDatPos := LxAllDat.POS;
+      IF LiDatPos < LiDatLen THEN BEGIN
+        REPEAT
+          LxAllDat.READ(LtRec);
+          IF LtRec <> '' THEN BEGIN
+            LtRec := 'X' + LtRec;
+            IF STRLEN(LtRec) >= 31 THEN BEGIN
+              IF NOT GrSetup."CC/TermServices Appl.Server" THEN BEGIN
+                GwWindowClock.UPDATE(1,PtFilename);
+                GwWindowClock.UPDATE(2,PADSTR(LtRec,17));
+              END;
+              LcIdent := '';
+              LbLoop := FALSE;
+              LtByte := COPYSTR(LtRec,8,1);
+              IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                 (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                LbLoop := TRUE;
+              END;
+              LtByte := COPYSTR(LtRec,9,1);
+              IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                 (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                LbLoop := TRUE;
+              END;
+              LtByte := COPYSTR(LtRec,10,1);
+              IF (LtByte <> '0') AND (LtByte <> '1') THEN BEGIN
+                LbLoop := TRUE;
+              END;
+              LtByte := COPYSTR(LtRec,11,1);
+              IF COPYSTR(LtRec,10,1) = '0' THEN BEGIN
+                IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                   (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                  LbLoop := TRUE;
+                END;
+              END;
+              IF COPYSTR(LtRec,10,1) = '1' THEN BEGIN
+                IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') THEN BEGIN
+                  LbLoop := TRUE;
+                END;
+              END;
+              LtByte := COPYSTR(LtRec,12,1);
+              IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') THEN BEGIN
+                LbLoop := TRUE;
+              END;
+              LtByte := COPYSTR(LtRec,13,1);
+              IF COPYSTR(LtRec,12,1) = '0' THEN BEGIN
+                IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                   (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                  LbLoop := TRUE;
+                END;
+              END;
+              IF COPYSTR(LtRec,12,1) = '1' THEN BEGIN
+                IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                   (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                  LbLoop := TRUE;
+                END;
+              END;
+              IF COPYSTR(LtRec,12,1) = '2' THEN BEGIN
+                IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                   (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                  LbLoop := TRUE;
+                END;
+              END;
+              IF COPYSTR(LtRec,12,1) = '3' THEN BEGIN
+                IF (LtByte <> '0') AND (LtByte <> '1') THEN BEGIN
+                  LbLoop := TRUE;
+                END;
+              END;
+              LtByte := COPYSTR(LtRec,14,1);
+              IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') THEN BEGIN
+                LbLoop := TRUE;
+              END;
+              LtByte := COPYSTR(LtRec,15,1);
+              IF COPYSTR(LtRec,14,1) = '0' THEN BEGIN
+                IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                   (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                  LbLoop := TRUE;
+                END;
+              END;
+              IF COPYSTR(LtRec,14,1) = '1' THEN BEGIN
+                IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                   (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                  LbLoop := TRUE;
+                END;
+              END;
+              IF COPYSTR(LtRec,14,1) = '2' THEN BEGIN
+                IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') THEN BEGIN
+                  LbLoop := TRUE;
+                END;
+              END;
+              LtByte := COPYSTR(LtRec,16,1);
+              IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                 (LtByte <> '5') THEN BEGIN
+                LbLoop := TRUE;
+              END;
+              LtByte := COPYSTR(LtRec,17,1);
+              IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                 (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                LbLoop := TRUE;
+              END;
+              LbNumeric := TRUE;
+              FOR LiI := 28 TO 31 DO BEGIN
+                LtByte := COPYSTR(LtRec,LiI,1);
+                IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                   (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                  LbNumeric := FALSE;
+                END;
+              END;
+              LcField := COPYSTR(LtRec,28,4);
+              IF LcField = '' THEN BEGIN
+                LbLoop := TRUE;
+              END;
+              IF NOT LbLoop THEN BEGIN
+                IF LbNumeric THEN BEGIN
+                  EVALUATE(LiIdent,COPYSTR(LtRec,28,4));
+                  LcIdent := FORMAT(LiIdent);
+                END ELSE BEGIN
+                  LcField := LcField;
+                END;
+                LcField := COPYSTR(LtRec,8,2);
+                IF LcField <> '' THEN BEGIN
+                  EVALUATE(LiYear,COPYSTR(LtRec,8,2));
+                  LiYear := LiYear + 2000;
+                END ELSE BEGIN
+                  LcIdent := '';
+                END;
+                LcField := COPYSTR(LtRec,10,2);
+                IF LcField <> '' THEN BEGIN
+                  EVALUATE(LiMonth,COPYSTR(LtRec,10,2));
+                END ELSE BEGIN
+                  LcIdent := '';
+                END;
+                LcField := COPYSTR(LtRec,12,2);
+                IF LcField <> '' THEN BEGIN
+                  EVALUATE(LiDay,COPYSTR(LtRec,12,2));
+                END ELSE BEGIN
+                  LcIdent := '';
+                END;
+                LcField := COPYSTR(LtRec,14,2);
+                IF LcField <> '' THEN BEGIN
+                  EVALUATE(LiHours,COPYSTR(LtRec,14,2));
+                END ELSE BEGIN
+                  LcIdent := '';
+                END;
+                LcField := COPYSTR(LtRec,16,2);
+                IF LcField <> '' THEN BEGIN
+                  EVALUATE(LiMinutes,COPYSTR(LtRec,16,2));
+                END ELSE BEGIN
+                  LcIdent := '';
+                END;
+              END;
+              IF LcIdent <> '' THEN BEGIN
+                LdDate := DMY2DATE(LiDay,LiMonth,LiYear);
+                LzClock := 000000T + 3600000 * LiHours + 60000 * LiMinutes;
+                LcRef := '';
+                LoSource := LoSource::Terminalbuchung;
+                LcGID := COPYSTR(LtRec,2,1);
+                LcDID := COPYSTR(LtRec,3,1);
+                LtAccessInput := COPYSTR(LtRec,18,1);
+                LcTermNo := '';
+                LcInput := '';
+                LcOrder := '';
+                LcTask := '';
+                LcDimension1 := '';
+                LcDimension2 := '';
+                LcDimension3 := '';
+                LcDimension4 := '';
+                LcmAddOn[1] := '';
+                LcmAddOn[2] := '';
+                LcmAddOn[3] := '';
+                LnmAddOn[1] := 0;
+                LnmAddOn[2] := 0;
+                GrTerminal.RESET;
+                GrTerminal.SETRANGE(GrTerminal."Org-Form Type",8);
+                GrTerminal.SETRANGE(GrTerminal."Group Address (A..Z)",LcGID);
+                GrTerminal.SETRANGE(GrTerminal."Device Address (A..Z)",LcDID);
+                IF GrTerminal.FIND('-') THEN BEGIN
+                  LcTermNo := GrTerminal."Org-Form Code";
+                END;
+                IF GrSetup."CC/Allocate Company" THEN BEGIN
+                  LbExit := FALSE;
+                  GrCompany.RESET;
+                  IF GrCompany.FIND('-') THEN BEGIN
+                    REPEAT
+                      GrEmployee.CHANGECOMPANY(GrCompany.Name);
+                      GrEmployee.RESET;
+                      GrEmployee.SETRANGE(GrEmployee."ID No.",LcIdent);
+                      IF GrEmployee.FIND('-') THEN BEGIN
+                        LbExit := TRUE;
+                        GrSetup.CHANGECOMPANY(GrCompany.Name);
+                        GrSetup2.CHANGECOMPANY(GrCompany.Name);
+                        GrSetup.GET('1');
+                        GrSetup2.GET('1');
+                        GrEmplControlAdditive.CHANGECOMPANY(GrCompany.Name);
+                        GrTerminal.CHANGECOMPANY(GrCompany.Name);
+                      END;
+                    UNTIL (LbExit = TRUE) OR (GrCompany.NEXT = 0);
+                  END;
+                  IF NOT LbExit THEN BEGIN
+                    GrSetup.CHANGECOMPANY(COMPANYNAME);
+                    GrSetup2.CHANGECOMPANY(COMPANYNAME);
+                    GrEmplControlAdditive.CHANGECOMPANY(COMPANYNAME);
+                    GrTerminal.CHANGECOMPANY(COMPANYNAME);
+                  END;
+                END;
+                LbFlag := FALSE;
+                GrEmplControlAdditive.RESET;
+                GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,
+                  GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+                GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceChipNo,LcIdent);
+                IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+                  REPEAT
+                    IF NOT GrEmplControlAdditive.SpecSkillLicenceConfirmed THEN BEGIN
+                      IF GrEmplControlAdditive.DimensionFromDate <> 0D THEN BEGIN
+                        LdFromDate := GrEmplControlAdditive.DimensionFromDate - GrSetupTM.SpecSkillLicenceRemInfoDaysBef;
+                        IF LdFromDate <= LdDate THEN BEGIN
+                          GrEmplControlAdditive.SpecSkillLicenceConfirmed := TRUE;
+                          GrEmplControlAdditive.SpecSkillLicenceDateConfirmed := LdDate;
+                          GrEmplControlAdditive.SpecSkillLicenceTimeConfirmed := LzClock;
+                          GrEmplControlAdditive.SpecSkillLicenceTermConfirmed := LcTermNo;
+                          GrEmplControlAdditive.SpecSkillLicenceTolerance := '';
+                          GrEmplControlAdditive.SpecSkillLicenceExceeding := '';
+                          GrEmplControlAdditive.SpecSkillLicenceDeviating := FALSE;
+                          GrEmplControlAdditive.MODIFY(TRUE);
+                          IF NOT LbFlag THEN BEGIN
+                            LbFlag := TRUE;
+                            LdCheckDate := GrEmplControlAdditive.DimensionFromDate;
+                            REPEAT
+                              LdCheckDate := GuStdServices.TvGoMonth(LdCheckDate,GrSetupTM.SpecSkillLicenceCheckIntMonth,FALSE,FALSE);
+                            UNTIL LdCheckDate > LdDate;
+                            GrEmplControlAdditive1.RESET;
+                            GrEmplControlAdditive1.SETRANGE(GrEmplControlAdditive1."Employee No.",GrEmplControlAdditive."Employee No.");
+                            GrEmplControlAdditive1.SETRANGE(GrEmplControlAdditive1.DimensionFromDate,LdCheckDate);
+                            GrEmplControlAdditive1.SETRANGE(GrEmplControlAdditive1.PropertyType,
+                              GrEmplControlAdditive1.PropertyType::"Special Skill/Project");
+                            GrEmplControlAdditive1.SETRANGE(GrEmplControlAdditive1.PropertyNo,GrSetupTM.SpecSkillLicencePropertyNo);
+                            GrEmplControlAdditive1.SETRANGE(
+                              GrEmplControlAdditive1.PropertyLineNo,GrSetupTM.SpecSkillLicencePropertyLineNo);
+                            GrEmplControlAdditive1.SETRANGE(
+                              GrEmplControlAdditive1.SpecSkillLicenceConfirmed,FALSE);
+                            IF NOT GrEmplControlAdditive1.FIND('-') THEN BEGIN
+                              LiLineNumber := 1;
+                              GrEmplControlAdditive1.RESET;
+                              GrEmplControlAdditive1.SETRANGE(GrEmplControlAdditive1."Employee No.",GrEmplControlAdditive."Employee No.");
+                              IF GrEmplControlAdditive1.FIND('+') THEN BEGIN
+                                LiLineNumber := GrEmplControlAdditive1."Line No." + 1;
+                              END;
+                              GrEmplControlAdditive1.RESET;
+                              GrEmplControlAdditive1.INIT;
+                              GrEmplControlAdditive1."Employee No." := GrEmplControlAdditive."Employee No.";
+                              GrEmplControlAdditive1."Line No." := LiLineNumber;
+                              GrEmplControlAdditive1.INSERT;
+                              GrEmplControlAdditive1.DimensionFromDate := LdCheckDate;
+                              GrEmplControlAdditive1.ProcessingType := GrEmplControlAdditive1.ProcessingType::"Employee Property";
+                              GrEmplControlAdditive1.PropertyType := GrEmplControlAdditive1.PropertyType::"Special Skill/Project";
+                              GrEmplControlAdditive1.PropertyNo := GrSetupTM.SpecSkillLicencePropertyNo;
+                              GrEmplControlAdditive1.PropertyLineNo := GrSetupTM.SpecSkillLicencePropertyLineNo;
+                              GrEmplControlAdditive1.SpecSkillLicenceChipNo := GrEmplControlAdditive.SpecSkillLicenceChipNo;
+                              GrEmplControlAdditive1.SpecSkillLicenceType1 := GrEmplControlAdditive.SpecSkillLicenceType1;
+                              GrEmplControlAdditive1.SpecSkillLicenceClass1 := GrEmplControlAdditive.SpecSkillLicenceClass1;
+                              GrEmplControlAdditive1.SpecSkillLicenceType2 := GrEmplControlAdditive.SpecSkillLicenceType2;
+                              GrEmplControlAdditive1.SpecSkillLicenceClass2 := GrEmplControlAdditive.SpecSkillLicenceClass2;
+                              GrEmplControlAdditive1.SpecSkillLicenceType3 := GrEmplControlAdditive.SpecSkillLicenceType3;
+                              GrEmplControlAdditive1.SpecSkillLicenceClass3 := GrEmplControlAdditive.SpecSkillLicenceClass3;
+                              GrEmplControlAdditive1.SpecSkillLicenceType4 := GrEmplControlAdditive.SpecSkillLicenceType4;
+                              GrEmplControlAdditive1.SpecSkillLicenceClass4 := GrEmplControlAdditive.SpecSkillLicenceClass4;
+                              GrEmplControlAdditive1.SpecSkillLicenceNo := GrEmplControlAdditive.SpecSkillLicenceNo;
+                              GrEmplControlAdditive1.SpecSkillLicenceNationIssue := GrEmplControlAdditive.SpecSkillLicenceNationIssue;
+                              GrEmplControlAdditive1.SpecSkillLicenceOfficeIssue := GrEmplControlAdditive.SpecSkillLicenceOfficeIssue;
+                              GrEmplControlAdditive1.SpecSkillLicenceDateIssue := GrEmplControlAdditive.SpecSkillLicenceDateIssue;
+                              GrEmplControlAdditive1.SpecSkillLicenceDateBegin := GrEmplControlAdditive.SpecSkillLicenceDateBegin;
+                              GrEmplControlAdditive1.SpecSkillLicenceDateEnd := GrEmplControlAdditive.SpecSkillLicenceDateEnd;
+                              GrEmplControlAdditive1.SpecSkillLicenceCheckIntMonth := GrEmplControlAdditive.SpecSkillLicenceCheckIntMonth;
+                              GrEmplControlAdditive1.SpecSkillLicenceReminderInfo1 := GrEmplControlAdditive.SpecSkillLicenceReminderInfo1;
+                              GrEmplControlAdditive1.SpecSkillLicenceReminderInfo2 := GrEmplControlAdditive.SpecSkillLicenceReminderInfo2;
+                              GrEmplControlAdditive1.SpecSkillLicenceReminderInfo3 := GrEmplControlAdditive.SpecSkillLicenceReminderInfo3;
+                              GrEmplControlAdditive1.SpecSkillLicenceReminderInfo4 := GrEmplControlAdditive.SpecSkillLicenceReminderInfo4;
+                              GrEmplControlAdditive1.SpecSkillLicenceRemInfoDaysBef :=
+                                GrEmplControlAdditive.SpecSkillLicenceRemInfoDaysBef;
+                              GrEmplControlAdditive1.MODIFY(TRUE);
+                            END;
+                          END;
+                        END;
+                      END;
+                    END;
+                  UNTIL GrEmplControlAdditive.NEXT = 0;
+                END;
+              END;
+            END;
+          END;
+          LiDatPos := LxAllDat.POS;
+          LiDatLen := LxAllDat.LEN;
+        UNTIL LiDatPos >= LiDatLen;
+      END;
+      LxAllDat.CLOSE;
+      FILE.ERASE(PtFilename);
+
+      IF NOT GrSetup."CC/TermServices Appl.Server" THEN BEGIN
+        GwWindowClock.CLOSE();
+      END;
+    END;
+
+    PROCEDURE SendBatchDatafox@1000000000(PtFilename@1113500000 : Text[250]);
+    VAR
+      LxFilesendDat@1113500001 : File;
+      LtRec@1113500010 : Text[250];
+      LtField@1113500003 : Text[50];
+      LcIdent@1113500009 : Code[20];
+      LdFromDate@1000000000 : Date;
+      LbWrite@1000000001 : Boolean;
+    BEGIN
+      //SendBatchDatafox
+
+      IF GrSetup."CC/Path/Filesend Licence.Dat" = '' THEN BEGIN
+        EXIT;
+      END;
+
+      IF NOT GrSetup."CC/TermServices Appl.Server" THEN BEGIN
+        GwWindowClock.OPEN(TgField001 + TgField002);
+      END;
+
+      IF FILE.EXISTS(PtFilename) THEN BEGIN
+        IF NOT FILE.ERASE(PtFilename) THEN BEGIN
+          IF NOT GrSetup."CC/TermServices Appl.Server" THEN BEGIN
+            GwWindowClock.CLOSE();
+          END;
+          EXIT;
+        END;
+      END;
+      IF FILE.EXISTS(PtFilename + 'TEMP') THEN BEGIN
+        IF NOT FILE.ERASE(PtFilename + 'TEMP') THEN BEGIN
+          IF NOT GrSetup."CC/TermServices Appl.Server" THEN BEGIN
+            GwWindowClock.CLOSE();
+          END;
+          EXIT;
+        END;
+      END;
+      LxFilesendDat.TEXTMODE(TRUE);
+      IF NOT LxFilesendDat.CREATE(PtFilename + 'TEMP') THEN BEGIN
+        IF NOT GrSetup."CC/TermServices Appl.Server" THEN BEGIN
+          GwWindowClock.CLOSE();
+        END;
+        EXIT;
+      END;
+
+      GrEmployee.RESET;
+      GrEmployee.SETRANGE(GrEmployee."Licence-Check",TRUE);
+      IF GrEmployee.FIND('-') THEN BEGIN
+        REPEAT
+          IF NOT GrSetup."CC/TermServices Appl.Server" THEN BEGIN
+            GwWindowClock.UPDATE(1,PtFilename);
+            GwWindowClock.UPDATE(2,GrEmployee."No.");
+          END;
+
+          GrEmplControlAdditive.RESET;
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",GrEmployee."No.");
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,
+            GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyNo,GrSetupTM.SpecSkillLicencePropertyNo);
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyLineNo,GrSetupTM.SpecSkillLicencePropertyLineNo);
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceConfirmed,FALSE);
+          IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+            REPEAT
+              IF GrEmplControlAdditive.DimensionFromDate <> 0D THEN BEGIN
+                IF GrEmplControlAdditive.SpecSkillLicenceDeviating THEN BEGIN
+                  IF GrEmployee."ID No." <> '' THEN BEGIN
+                    LbWrite := FALSE;
+                    IF (GrEmplControlAdditive.SpecSkillLicenceReminderInfo1 = GrEmplControlAdditive.SpecSkillLicenceReminderInfo1::"Hardware-Terminal") THEN BEGIN
+                      GrEmplControlAdditive.SpecSkillLicenceRemInfo1Date := TODAY;
+                      GrEmplControlAdditive.MODIFY(TRUE);
+                      LbWrite := TRUE;
+                    END;
+                    IF (GrEmplControlAdditive.SpecSkillLicenceReminderInfo2 = GrEmplControlAdditive.SpecSkillLicenceReminderInfo2::"Hardware-Terminal") THEN BEGIN
+                      GrEmplControlAdditive.SpecSkillLicenceRemInfo2Date := TODAY;
+                      GrEmplControlAdditive.MODIFY(TRUE);
+                      LbWrite := TRUE;
+                    END;
+                    IF (GrEmplControlAdditive.SpecSkillLicenceReminderInfo3 = GrEmplControlAdditive.SpecSkillLicenceReminderInfo3::"Hardware-Terminal") THEN BEGIN
+                      GrEmplControlAdditive.SpecSkillLicenceRemInfo3Date := TODAY;
+                      GrEmplControlAdditive.MODIFY(TRUE);
+                      LbWrite := TRUE;
+                    END;
+                    IF (GrEmplControlAdditive.SpecSkillLicenceReminderInfo4 = GrEmplControlAdditive.SpecSkillLicenceReminderInfo4::"Hardware-Terminal") THEN BEGIN
+                      GrEmplControlAdditive.SpecSkillLicenceRemInfo4Date := TODAY;
+                      GrEmplControlAdditive.MODIFY(TRUE);
+                      LbWrite := TRUE;
+                    END;
+
+                    IF LbWrite THEN BEGIN
+                      LcIdent := GrEmployee."ID No.";
+                      LtRec := '';
+                      LtRec := LtRec + LcIdent;
+                      LtRec := LtRec + ';';
+                      LtRec := LtRec + GuStdServices.TvConvertSpecialChars(GrEmployee.Name);
+                      LxFilesendDat.WRITE(LtRec);
+                    END;
+                  END;
+                END;
+              END;
+            UNTIL GrEmplControlAdditive.NEXT = 0;
+          END;
+        UNTIL GrEmployee.NEXT = 0;
+      END;
+
+      LxFilesendDat.CLOSE;
+
+      IF FILE.EXISTS(PtFilename) THEN BEGIN
+        IF NOT FILE.ERASE(PtFilename) THEN BEGIN
+          IF NOT GrSetup."CC/TermServices Appl.Server" THEN BEGIN
+            GwWindowClock.CLOSE();
+          END;
+          EXIT;
+        END;
+      END;
+      FILE.RENAME(PtFilename + 'TEMP',PtFilename);
+
+      IF NOT GrSetup."CC/TermServices Appl.Server" THEN BEGIN
+        GwWindowClock.CLOSE();
+      END;
+    END;
+
+    PROCEDURE FillDeviation@1000000015();
+    VAR
+      LdFromDate@1000000000 : Date;
+    BEGIN
+      //FillDeviation
+
+      GtDeviating := '||||||||||';
+      GrEmployee.RESET;
+      GrEmployee.SETRANGE(GrEmployee."Licence-Check",TRUE);
+      IF GrEmployee.FIND('-') THEN BEGIN
+        REPEAT
+          GrEmplControlAdditive.RESET;
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",GrEmployee."No.");
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,
+            GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyNo,GrSetupTM.SpecSkillLicencePropertyNo);
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyLineNo,GrSetupTM.SpecSkillLicencePropertyLineNo);
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceConfirmed,FALSE);
+          IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+            REPEAT
+              IF GrEmplControlAdditive.DimensionFromDate <> 0D THEN BEGIN
+                GrEmplControlAdditive.SpecSkillLicenceTolerance := '';
+                GrEmplControlAdditive.SpecSkillLicenceExceeding := '';
+                GrEmplControlAdditive.SpecSkillLicenceDeviating := FALSE;
+                LdFromDate := GrEmplControlAdditive.DimensionFromDate - GrSetupTM.SpecSkillLicenceRemInfoDaysBef;
+                IF (LdFromDate <= TODAY) AND (TODAY <= GrEmplControlAdditive.DimensionFromDate) THEN BEGIN
+                  GrEmplControlAdditive.SpecSkillLicenceTolerance := GtDeviating;
+                  GrEmplControlAdditive.SpecSkillLicenceDeviating := TRUE;
+                END;
+                IF TODAY > GrEmplControlAdditive.DimensionFromDate THEN BEGIN
+                  GrEmplControlAdditive.SpecSkillLicenceExceeding := GtDeviating;
+                  GrEmplControlAdditive.SpecSkillLicenceDeviating := TRUE;
+                END;
+                GrEmplControlAdditive.MODIFY(TRUE);
+              END;
+            UNTIL GrEmplControlAdditive.NEXT = 0;
+          END;
+        UNTIL GrEmployee.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE FindReminderInfo@1000000001();
+    BEGIN
+      //FindReminderInfo
+
+      GrEmployee.RESET;
+      GrEmployee.SETRANGE(GrEmployee."Licence-Check",TRUE);
+      IF GrEmployee.FIND('-') THEN BEGIN
+        REPEAT
+          GrEmplControlAdditive.RESET;
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",GrEmployee."No.");
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,
+            GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyNo,GrSetupTM.SpecSkillLicencePropertyNo);
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyLineNo,GrSetupTM.SpecSkillLicencePropertyLineNo);
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceConfirmed,FALSE);
+          IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+            REPEAT
+              IF GrEmplControlAdditive.DimensionFromDate <> 0D THEN BEGIN
+                IF GrEmplControlAdditive.SpecSkillLicenceDeviating THEN BEGIN
+                  IF (GrEmplControlAdditive.SpecSkillLicenceReminderInfo1 = GrEmplControlAdditive.SpecSkillLicenceReminderInfo1::"E-Mail") AND
+                     (GrEmplControlAdditive.SpecSkillLicenceRemInfo1Date = 0D) THEN BEGIN
+                    MakeReminderInfo(GrEmployee."No.",GrEmplControlAdditive.SpecSkillLicenceReminderInfo1);
+                    GrEmplControlAdditive.SpecSkillLicenceRemInfo1Date := TODAY;
+                    GrEmplControlAdditive.MODIFY(TRUE);
+                  END;
+                  IF (GrEmplControlAdditive.SpecSkillLicenceReminderInfo2 = GrEmplControlAdditive.SpecSkillLicenceReminderInfo2::"E-Mail") AND
+                     (GrEmplControlAdditive.SpecSkillLicenceRemInfo2Date = 0D) THEN BEGIN
+                    MakeReminderInfo(GrEmployee."No.",GrEmplControlAdditive.SpecSkillLicenceReminderInfo2);
+                    GrEmplControlAdditive.SpecSkillLicenceRemInfo2Date := TODAY;
+                    GrEmplControlAdditive.MODIFY(TRUE);
+                  END;
+                  IF (GrEmplControlAdditive.SpecSkillLicenceReminderInfo3 = GrEmplControlAdditive.SpecSkillLicenceReminderInfo3::"E-Mail") AND
+                     (GrEmplControlAdditive.SpecSkillLicenceRemInfo3Date = 0D) THEN BEGIN
+                    MakeReminderInfo(GrEmployee."No.",GrEmplControlAdditive.SpecSkillLicenceReminderInfo3);
+                    GrEmplControlAdditive.SpecSkillLicenceRemInfo3Date := TODAY;
+                    GrEmplControlAdditive.MODIFY(TRUE);
+                  END;
+                  IF (GrEmplControlAdditive.SpecSkillLicenceReminderInfo4 = GrEmplControlAdditive.SpecSkillLicenceReminderInfo4::"E-Mail") AND
+                     (GrEmplControlAdditive.SpecSkillLicenceRemInfo4Date = 0D) THEN BEGIN
+                    MakeReminderInfo(GrEmployee."No.",GrEmplControlAdditive.SpecSkillLicenceReminderInfo4);
+                    GrEmplControlAdditive.SpecSkillLicenceRemInfo4Date := TODAY;
+                    GrEmplControlAdditive.MODIFY(TRUE);
+                  END;
+
+                  IF (GrEmplControlAdditive.SpecSkillLicenceReminderInfo1 = GrEmplControlAdditive.SpecSkillLicenceReminderInfo1::"Soft-Terminal") THEN BEGIN
+                    MakeReminderInfo(GrEmployee."No.",GrEmplControlAdditive.SpecSkillLicenceReminderInfo1);
+                    GrEmplControlAdditive.SpecSkillLicenceRemInfo1Date := TODAY;
+                    GrEmplControlAdditive.MODIFY(TRUE);
+                  END;
+                  IF (GrEmplControlAdditive.SpecSkillLicenceReminderInfo2 = GrEmplControlAdditive.SpecSkillLicenceReminderInfo2::"Soft-Terminal") THEN BEGIN
+                    MakeReminderInfo(GrEmployee."No.",GrEmplControlAdditive.SpecSkillLicenceReminderInfo2);
+                    GrEmplControlAdditive.SpecSkillLicenceRemInfo2Date := TODAY;
+                    GrEmplControlAdditive.MODIFY(TRUE);
+                  END;
+                  IF (GrEmplControlAdditive.SpecSkillLicenceReminderInfo3 = GrEmplControlAdditive.SpecSkillLicenceReminderInfo3::"Soft-Terminal") THEN BEGIN
+                    MakeReminderInfo(GrEmployee."No.",GrEmplControlAdditive.SpecSkillLicenceReminderInfo3);
+                    GrEmplControlAdditive.SpecSkillLicenceRemInfo3Date := TODAY;
+                    GrEmplControlAdditive.MODIFY(TRUE);
+                  END;
+                  IF (GrEmplControlAdditive.SpecSkillLicenceReminderInfo4 = GrEmplControlAdditive.SpecSkillLicenceReminderInfo4::"Soft-Terminal") THEN BEGIN
+                    MakeReminderInfo(GrEmployee."No.",GrEmplControlAdditive.SpecSkillLicenceReminderInfo4);
+                    GrEmplControlAdditive.SpecSkillLicenceRemInfo4Date := TODAY;
+                    GrEmplControlAdditive.MODIFY(TRUE);
+                  END;
+
+                  {XXX
+                  IF (GrEmplControlAdditive.SpecSkillLicenceReminderInfo1 = GrEmplControlAdditive.SpecSkillLicenceReminderInfo1::"Smart-Terminal") THEN BEGIN
+                    MakeReminderInfo(GrEmployee."No.",GrEmplControlAdditive.SpecSkillLicenceReminderInfo1);
+                    GrEmplControlAdditive.SpecSkillLicenceRemInfo1Date := TODAY;
+                    GrEmplControlAdditive.MODIFY(TRUE);
+                  END;
+                  IF (GrEmplControlAdditive.SpecSkillLicenceReminderInfo2 = GrEmplControlAdditive.SpecSkillLicenceReminderInfo2::"Smart-Terminal") THEN BEGIN
+                    MakeReminderInfo(GrEmployee."No.",GrEmplControlAdditive.SpecSkillLicenceReminderInfo2);
+                    GrEmplControlAdditive.SpecSkillLicenceRemInfo2Date := TODAY;
+                    GrEmplControlAdditive.MODIFY(TRUE);
+                  END;
+                  IF (GrEmplControlAdditive.SpecSkillLicenceReminderInfo3 = GrEmplControlAdditive.SpecSkillLicenceReminderInfo3::"Smart-Terminal") THEN BEGIN
+                    MakeReminderInfo(GrEmployee."No.",GrEmplControlAdditive.SpecSkillLicenceReminderInfo3);
+                    GrEmplControlAdditive.SpecSkillLicenceRemInfo3Date := TODAY;
+                    GrEmplControlAdditive.MODIFY(TRUE);
+                  END;
+                  IF (GrEmplControlAdditive.SpecSkillLicenceReminderInfo4 = GrEmplControlAdditive.SpecSkillLicenceReminderInfo4::"Smart-Terminal") THEN BEGIN
+                    MakeReminderInfo(GrEmployee."No.",GrEmplControlAdditive.SpecSkillLicenceReminderInfo4);
+                    GrEmplControlAdditive.SpecSkillLicenceRemInfo4Date := TODAY;
+                    GrEmplControlAdditive.MODIFY(TRUE);
+                  END;
+                  XXX}
+                END;
+              END;
+            UNTIL GrEmplControlAdditive.NEXT = 0;
+          END;
+        UNTIL GrEmployee.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE MakeReminderInfo@1000000004(PcEmplNo@1000000000 : Code[20];PoReminderInfo@1000000001 : ' ,E-Mail,Hardware-Terminal,Soft-Terminal,Smart-Terminal');
+    BEGIN
+      //MakeReminderInfo
+
+      IF PoReminderInfo = PoReminderInfo::"E-Mail" THEN BEGIN
+        GuExpServices.CreateEMailLicenceCheck(PcEmplNo,GrEmplControlAdditive.DimensionFromDate,'');
+      END;
+
+      IF PoReminderInfo = PoReminderInfo::"Soft-Terminal" THEN BEGIN
+        GrEmplField.RESET;
+        GrEmplField.SETRANGE(GrEmplField."Org-Form Type",GrEmplField."Org-Form Type"::"Employee Field");
+        GrEmplField.SETRANGE(GrEmplField."Org-Form Code",'MESSAGE');
+        IF GrEmplField.FIND('-') THEN BEGIN
+          GrEmplFieldLine.RESET;
+          GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Employee No.",PcEmplNo);
+          GrEmplFieldLine.SETRANGE(GrEmplFieldLine."Empl. Field No.",'MESSAGE');
+          IF NOT GrEmplFieldLine.FIND('-') THEN BEGIN
+            GrEmplFieldLine.INIT;
+            GrEmplFieldLine."Employee No." := PcEmplNo;
+            GrEmplFieldLine."Empl. Field No." := 'MESSAGE';
+            GrEmplFieldLine."Line No." := 10000;
+            GrEmplFieldLine.INSERT;
+          END;
+          GrEmplFieldLine."Soft-Terminal Message" := STRSUBSTNO(TgText010,GrEmplControlAdditive.DimensionFromDate);
+          GrEmplFieldLine.MODIFY;
+        END;
+      END;
+
+      IF PoReminderInfo = PoReminderInfo::"Smart-Terminal" THEN BEGIN
+        //not yet implemented
+      END;
+    END;
+
+    PROCEDURE FindEscalationInfo@1000000008();
+    VAR
+      LdFromDate@1000000000 : Date;
+    BEGIN
+      //FindEscalationInfo
+
+      GrEmployee.RESET;
+      GrEmployee.SETRANGE(GrEmployee."Licence-Check",TRUE);
+      IF GrEmployee.FIND('-') THEN BEGIN
+        REPEAT
+          GrEmplControlAdditive.RESET;
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive."Employee No.",GrEmployee."No.");
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyType,
+            GrEmplControlAdditive.PropertyType::"Special Skill/Project");
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyNo,GrSetupTM.SpecSkillLicencePropertyNo);
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.PropertyLineNo,GrSetupTM.SpecSkillLicencePropertyLineNo);
+          GrEmplControlAdditive.SETRANGE(GrEmplControlAdditive.SpecSkillLicenceConfirmed,FALSE);
+          IF GrEmplControlAdditive.FIND('-') THEN BEGIN
+            REPEAT
+              IF GrEmplControlAdditive.DimensionFromDate <> 0D THEN BEGIN
+                IF GrEmplControlAdditive.SpecSkillLicenceDeviating THEN BEGIN
+                  LdFromDate := GrEmplControlAdditive.DimensionFromDate + GrEmplControlAdditive.SpecSkillLicenceEscNumDays;
+                  IF TODAY >= LdFromDate THEN BEGIN
+                    IF (GrEmplControlAdditive.SpecSkillLicenceEscEMail1 <> '') AND (GrEmplControlAdditive.SpecSkillLicenceEscEMail1Date = 0D) THEN BEGIN
+                      MakeEscalationInfo(GrEmployee."No.",GrEmplControlAdditive.SpecSkillLicenceEscEMail1);
+                      GrEmplControlAdditive.SpecSkillLicenceEscEMail1Date := TODAY;
+                      GrEmplControlAdditive.MODIFY(TRUE);
+                    END;
+                    IF (GrEmplControlAdditive.SpecSkillLicenceEscEMail2 <> '') AND (GrEmplControlAdditive.SpecSkillLicenceEscEMail2Date = 0D) THEN BEGIN
+                      MakeEscalationInfo(GrEmployee."No.",GrEmplControlAdditive.SpecSkillLicenceEscEMail2);
+                      GrEmplControlAdditive.SpecSkillLicenceEscEMail2Date := TODAY;
+                      GrEmplControlAdditive.MODIFY(TRUE);
+                    END;
+                  END;
+                END;
+              END;
+            UNTIL GrEmplControlAdditive.NEXT = 0;
+          END;
+        UNTIL GrEmployee.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE MakeEscalationInfo@1000000009(PcEmplNo@1000000000 : Code[20];PtRecipient@1000000001 : Text[80]);
+    BEGIN
+      //MakeEscalationInfo
+
+      GuExpServices.CreateEMailEscalation(PcEmplNo,PtRecipient,GrEmplControlAdditive.DimensionFromDate,'');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

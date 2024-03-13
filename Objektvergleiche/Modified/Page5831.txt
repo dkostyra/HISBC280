@@ -1,0 +1,189 @@
+OBJECT Page 5831 Inventory Posting Setup Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.05.23;
+    Time=13:30:51;
+    Version List=NAVW114.06,KVS14.32;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lagerbuchungseinrichtungs-Karte;
+               ENU=Inventory Posting Setup Card];
+    SourceTable=Table5813;
+    PageType=Card;
+    OnInit=BEGIN
+             // START KVS001.stw
+             PostInvAdjmtAccountsVisible := TRUE;
+             // STOP KVS001.stw
+           END;
+
+    OnOpenPage=VAR
+                 InventorySetupLoc@50000 : Record 313;
+               BEGIN
+                 // START KVS001.stw
+                 InventorySetupLoc.GET;
+                 PostInvAdjmtAccountsVisible := InventorySetupLoc."Post Inv. Adjmt. with Changes";
+                 // STOP KVS001.stw
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 6       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 9       ;1   ;Action    ;
+                      Name=SuggestAccounts;
+                      CaptionML=[DEU=Konten vorschlagen;
+                                 ENU=Suggest Accounts];
+                      ToolTipML=[DEU=Sachkonten fÅr die ausgewÑhlte Einrichtung vorschlagen.;
+                                 ENU=Suggest G/L Accounts for selected setup.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 SuggestSetupAccounts;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerort der Lagerbuchung an.;
+                           ENU=Specifies the location of the inventory posting.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Location Code";
+                ImplicitType=Code10 }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Lagerbuchungsgruppe in der Kombination von Lagerort und Lagerbuchungsgruppe an, die Sie einrichten.;
+                           ENU=Specifies the code for the inventory posting group, in the combination of location and inventory posting group, that you are setting up.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Invt. Posting Group Code";
+                ShowMandatory=TRUE;
+                ImplicitType=Code20 }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung fÅr eine Kombination aus Lagerbuchungsgruppen und Lagerorten an.;
+                           ENU=Specifies a description of a combination of inventory posting groups and locations.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das Transaktionen mit den Soll-Kosten fÅr Artikel in dieser Kombination gebucht werden sollen.;
+                           ENU=Specifies the number of the G/L account to which to post transactions with the expected cost for items in this combination.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Inventory Account";
+                ImplicitType=Code20 }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das Transaktionen mit den Soll-Kosten fÅr Artikel in dieser Kombination gebucht werden sollen.;
+                           ENU=Specifies the number of the general ledger account to which to post transactions with the expected cost for items in this combination.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Inventory Account (Interim)";
+                Importance=Additional;
+                ImplicitType=Code20 }
+
+    { 10  ;2   ;Group     ;
+                Name=Manufacturing;
+                CaptionML=[DEU=Produktion;
+                           ENU=Manufacturing];
+                GroupType=Group }
+
+    { 11  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das Transaktionen fÅr Artikel in Unf. Arbeiten - Lager in dieser Kombination gebucht werden sollen.;
+                           ENU=Specifies the general ledger account number to which to post transactions for items in WIP inventory in this combination.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="WIP Account";
+                Importance=Additional;
+                ImplicitType=Code20 }
+
+    { 12  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das Materialabweichungstransaktionen fÅr Artikel in dieser Kombination gebucht werden sollen.;
+                           ENU=Specifies the number of the general ledger account to which to post material variance transactions for items in this combination.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Material Variance Account";
+                Importance=Additional;
+                ImplicitType=Code20 }
+
+    { 13  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das KapazitÑtsabweichungstransaktionen fÅr Artikel in dieser Kombination gebucht werden sollen.;
+                           ENU=Specifies the number of the general ledger account to which to post capacity variance transactions for items in this combination.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Capacity Variance Account";
+                Importance=Additional;
+                ImplicitType=Code20 }
+
+    { 14  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das Transaktionen fÅr Produktionsgemeinkostenabweichungen fÅr Artikel in dieser Kombination gebucht werden sollen.;
+                           ENU=Specifies the general ledger account number to which to post manufacturing overhead variance transactions for items in this combination.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Mfg. Overhead Variance Account";
+                Importance=Additional;
+                ImplicitType=Code20 }
+
+    { 15  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das Transaktionen fÅr Abweichung KapazitÑtsgemeinkosten fÅr Artikel in dieser Kombination gebucht werden sollen.;
+                           ENU=Specifies the general ledger account number to which to post capacity overhead variance transactions for items in this combination.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Cap. Overhead Variance Account";
+                Importance=Additional;
+                ImplicitType=Code20 }
+
+    { 16  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das Transaktionen fÅr Fremdarbeitskostenabweichungen fÅr Artikel in dieser Kombination gebucht werden sollen.;
+                           ENU=Specifies the general ledger account number to which to post subcontracted variance transactions for items in this combination.];
+                ApplicationArea=#Manufacturing;
+                SourceExpr="Subcontracted Variance Account";
+                Importance=Additional;
+                ImplicitType=Code20 }
+
+    { 50003;3  ;Field     ;
+                SourceExpr="Consumption Account No.";
+                Visible=PostInvAdjmtAccountsVisible;
+                ImplicitType=Code20 }
+
+    { 50002;3  ;Field     ;
+                SourceExpr="AccNo Change f. Semifin. Goods";
+                Visible=PostInvAdjmtAccountsVisible;
+                ImplicitType=Code20 }
+
+    { 50001;3  ;Field     ;
+                SourceExpr="AccNo Change f. Finished Goods";
+                Visible=PostInvAdjmtAccountsVisible;
+                ImplicitType=Code20 }
+
+    { 50000;3  ;Field     ;
+                SourceExpr="Mfg. Overhead Account No.";
+                Visible=PostInvAdjmtAccountsVisible;
+                ImplicitType=Code20 }
+
+    { 17  ;2   ;Group     ;
+                Name=Usage;
+                CaptionML=[DEU=Verbrauch;
+                           ENU=Usage];
+                GroupType=Group }
+
+  }
+  CODE
+  {
+    VAR
+      _KVS_@50000 : Boolean;
+      PostInvAdjmtAccountsVisible@50001 : Boolean INDATASET;
+
+    BEGIN
+    END.
+  }
+}
+

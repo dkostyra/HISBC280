@@ -1,0 +1,53 @@
+OBJECT Page 5056503 Copy to/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.12.13;
+    Time=14:59:28;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kopieren nach;
+               ENU=Copy to];
+    PageType=Card;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 3   ;2   ;Field     ;
+                Name=GIDCOPY;
+                CaptionML=[DEU="Kopieren nach ";
+                           ENU=Copy to];
+                SourceExpr=GcCode;
+                OnValidate=BEGIN
+                             CopyBack;
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      GcCode@1113500000 : Code[50];
+      GcCodeBack@1113500001 : Code[50];
+
+    PROCEDURE CopyBack@1() RcCodeBack : Code[50];
+    BEGIN
+      IF GcCode <> '' THEN BEGIN
+        RcCodeBack := GcCode;
+        EXIT(RcCodeBack);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

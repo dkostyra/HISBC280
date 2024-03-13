@@ -1,0 +1,970 @@
+OBJECT Codeunit 6085705 CDC Purch. - Validation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.08.21;
+    Time=01:00:00;
+    Version List=DCW13.70.00.8.00;
+  }
+  PROPERTIES
+  {
+    TableNo=6085590;
+    OnRun=VAR
+            DCSetup@1160040002 : Record 6085573;
+            PurchSetup@1160040010 : Record 312;
+            DocumentLine@1000000000 : TEMPORARY Record 6085596;
+            Template@1000000010 : Record 6085579;
+            Field@1000000004 : Record 6085580;
+            DocumentComment@1000000008 : Record 6085594;
+            DocPage@1160040006 : Record 6085591;
+            Vendor@161024012 : Record 23;
+            PurchHeader@161024014 : Record 38;
+            VendLedgEntry@161024015 : Record 25;
+            PaymentTerms@161024020 : Record 3;
+            GLSetup@161024022 : Record 98;
+            DocVal@1160040003 : Record 6085593;
+            Currency@1160040008 : Record 4;
+            DCDocument@6085573 : Record 6085590;
+            CaptureMgt@1000000009 : Codeunit 6085576;
+            DCAppMgt@1160040007 : Codeunit 6085722;
+            IsValid@1160040001 : Boolean;
+            IsInvoice@1160040004 : Boolean;
+            UsePayTo@1160040000 : Boolean;
+            VendDocNo@161024016 : Code[250];
+            DocCurrCode@161024023 : Code[20];
+            CurrCode@1160040009 : Code[10];
+            PayToVendNo@1160040012 : Code[20];
+            DocDate@161024019 : Date;
+            DocDueDate@161024017 : Date;
+            CalcDueDate@161024018 : Date;
+            AmountExclVAT@1000000002 : Decimal;
+            VATAmount@1000000005 : Decimal;
+            AmountInclVAT@1000000006 : Decimal;
+            SubtractedAmountExclVAT@161024013 : Decimal;
+            SubtractedAmountInclVAT@6085577 : Decimal;
+            TotalLineAmount@1000000003 : Decimal;
+            MaxVATDiffAllowed@1160040011 : Decimal;
+            Text@1160040005 : Text[250];
+            VendDocNoCaption@1160040013 : Text[80];
+            CommentText@1160040014 : Text[250];
+            FldName@6085574 : Text[80];
+            CurrencyExchangeRate@6085575 : Record 330;
+            ContiniaVersionMgt@6085576 : Codeunit 6192775;
+            OurOrderNo@6085578 : Code[20];
+            XmlTemplate@6085579 : Record 6085579;
+            XmlField@6085580 : Record 6085580;
+            CaptureEngine@6085581 : Codeunit 6085575;
+            DocCategory@6085582 : Record 6085575;
+            XmlVATRegNo@6085583 : Text[20];
+            XmlGLN@6085584 : Code[13];
+            RecRef@6085585 : RecordRef;
+            FieldRef@6085586 : FieldRef;
+            Fields@6085587 : Record 2000000041;
+            VendorGLN@6085588 : Code[13];
+            VendorGLNCaption@6085589 : Text[50];
+            CompanyInfo@1000 : Record 79;
+            CompanyGLN@1001 : Code[13];
+            AllObj@6085590 : Record 2000000038;
+            LinesHandled@1002 : Boolean;
+            DocNoSeriesCode@1003 : Code[20];
+            DocNoSeriesMgt@1004 : Codeunit 6085808;
+            NoSeries@1005 : Record 308;
+            MainNoSeriesCode@1006 : Code[20];
+            NoSeriesRelationship@1007 : Record 310;
+            ErrorWasAdded@6085591 : Boolean;
+            DocDateHandled@1008 : Boolean;
+            NegativeCheckHandled@1009 : Boolean;
+          BEGIN
+            CODEUNIT.RUN(CODEUNIT::"CDC Doc. - Field Validation",Rec);
+
+            Template.GET("Template No.");
+
+            IsValid := OK;
+
+            Vendor.GET(GetSourceID);
+            IF Vendor.Blocked = Vendor.Blocked::All THEN BEGIN
+              DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,
+                STRSUBSTNO(Text007,Vendor.FIELDCAPTION(Blocked),Vendor.Blocked,Vendor.TABLECAPTION,Vendor."No."));
+              IsValid := FALSE;
+            END;
+
+            CheckMissingAllowanceCharges(Rec);
+
+            AmountExclVAT := PurchDocMgt.GetAllAmountsExclVAT(Rec);
+            VATAmount := PurchDocMgt.GetVATAmount(Rec);
+            SubtractedAmountInclVAT := PurchDocMgt.GetSubtractedAmountInclVAT(Rec);
+            SubtractedAmountExclVAT := PurchDocMgt.GetSubtractedAmountExclVAT(Rec);
+            AmountInclVAT := PurchDocMgt.GetAmountInclVAT(Rec);
+            IsInvoice := PurchDocMgt.GetIsInvoice(Rec);
+
+            // *********************************************************************************************************************************
+            // CHECK EXTERNAL DOCUMENT NO.
+            // *********************************************************************************************************************************
+            VendDocNo := COPYSTR(PurchDocMgt.GetDocumentNo(Rec),1,MAXSTRLEN(VendDocNo));
+            IF VendDocNo <> '' THEN BEGIN
+              IF Vendor."Pay-to Vendor No." = '' THEN BEGIN
+                PayToVendNo := Vendor."No.";
+                UsePayTo := FALSE;
+              END ELSE
+                BEGIN
+                  PayToVendNo := Vendor."Pay-to Vendor No.";
+                  UsePayTo := TRUE;
+                END;
+
+              VendLedgEntry.SETCURRENTKEY("External Document No.");
+              IF IsInvoice THEN BEGIN
+                VendLedgEntry.SETRANGE("Document Type",VendLedgEntry."Document Type"::Invoice);
+                VendDocNoCaption := PurchHeader.FIELDCAPTION("Vendor Invoice No.");
+              END ELSE
+                BEGIN
+                  VendLedgEntry.SETRANGE("Document Type",VendLedgEntry."Document Type"::"Credit Memo");
+                  VendDocNoCaption := PurchHeader.FIELDCAPTION("Vendor Cr. Memo No.");
+                END;
+
+              VendLedgEntry.SETRANGE("External Document No.",COPYSTR(VendDocNo,1,MAXSTRLEN(VendLedgEntry."External Document No.")));
+              VendLedgEntry.SETRANGE("Vendor No.",PayToVendNo);
+
+              IF VendLedgEntry.FINDFIRST THEN BEGIN
+                IF UsePayTo THEN
+                  DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,
+                    STRSUBSTNO(DocNoExistToOnEntryForPayMsg,VendDocNoCaption,VendDocNo,VendLedgEntry.TABLECAPTION,
+                    VendLedgEntry.FIELDCAPTION("Entry No."),VendLedgEntry."Entry No.",Vendor.FIELDCAPTION("Pay-to Vendor No."),
+                    Vendor."Pay-to Vendor No."))
+                ELSE
+                  DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,
+                    STRSUBSTNO(DocNoExistOnEntryMsg,VendDocNoCaption,VendDocNo,VendLedgEntry.TABLECAPTION,
+                    VendLedgEntry.FIELDCAPTION("Entry No."),VendLedgEntry."Entry No."));
+                IsValid := FALSE;
+              END ELSE
+                BEGIN
+                  // Key only exists in NAV 7.00.00 and forward
+                  IF PurchHeader.SETCURRENTKEY("Document Type","Pay-to Vendor No.") THEN;
+
+                  IF IsInvoice THEN BEGIN
+                    PurchHeader.SETRANGE("Document Type",PurchHeader."Document Type"::Invoice);
+                    PurchHeader.SETRANGE("Vendor Invoice No.",COPYSTR(VendDocNo,1,MAXSTRLEN(PurchHeader."Vendor Invoice No.")));
+                  END ELSE
+                    BEGIN
+                      PurchHeader.SETRANGE("Document Type",PurchHeader."Document Type"::"Credit Memo");
+                      PurchHeader.SETRANGE("Vendor Cr. Memo No.",COPYSTR(VendDocNo,1,MAXSTRLEN(PurchHeader."Vendor Cr. Memo No.")));
+                    END;
+
+                  PurchHeader.SETRANGE("Pay-to Vendor No.",PayToVendNo);
+
+                  IF PurchHeader.FINDFIRST THEN BEGIN
+                    IF UsePayTo THEN BEGIN
+                      IF PurchHeader."Document Type" = PurchHeader."Document Type"::Invoice THEN
+                        CommentText := InvDocNoExistForPayToMsg
+                      ELSE
+                        CommentText := CrMemoDocNoExistForPayToMsg;
+
+                      DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,
+                        STRSUBSTNO(CommentText,VendDocNoCaption,VendDocNo,PurchHeader."No.",
+                        Vendor.FIELDCAPTION("Pay-to Vendor No."),Vendor."Pay-to Vendor No."))
+                    END ELSE
+                      BEGIN
+                        IF PurchHeader."Document Type" = PurchHeader."Document Type"::Invoice THEN
+                          CommentText := InvDocNoExistMsg
+                        ELSE
+                          CommentText := CrMemoDocNoExistMsg;
+
+                        DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,
+                          STRSUBSTNO(CommentText,VendDocNoCaption,VendDocNo,PurchHeader."No."));
+                      END;
+                    IsValid := FALSE;
+                  END;
+                END;
+            END;
+
+            // *********************************************************************************************************************************
+            // WARN IF DIFFERENT DATE FORMATS ARE USED ON FIELDS
+            // *********************************************************************************************************************************
+            Field.SETRANGE("Template No.","Template No.");
+            Field.SETRANGE("Data Type",Field."Data Type"::Date);
+            IF Field.FINDFIRST THEN BEGIN
+              Field.SETFILTER("Date Format",'<>%1',Field."Date Format");
+              IF NOT Field.ISEMPTY THEN
+                DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Warning,Text016);
+            END;
+            Field.RESET;
+
+            OnBeforeGetDocumentDate(Rec,DocDate,DocDateHandled);
+            IF NOT DocDateHandled THEN
+              DocDate := PurchDocMgt.GetDocumentDate(Rec);
+
+            DocDueDate := PurchDocMgt.GetDueDate(Rec);
+
+            IF IsInvoice THEN BEGIN
+              IF DocDate <> 0D THEN
+                IF PaymentTerms.GET(Vendor."Payment Terms Code") AND (FORMAT(PaymentTerms."Due Date Calculation") <> '') THEN
+                  CalcDueDate := CALCDATE(PaymentTerms."Due Date Calculation",DocDate);
+
+              IF Field.GET("Template No.",Field.Type::Header,'DUEDATE') THEN BEGIN
+            // *****************************************************************************************************************************
+            // WARN IF DUE DATE = DOCUMENT DATE
+            // *****************************************************************************************************************************
+                IF Field."Search for Value" THEN
+                  IF (DocDueDate = DocDate) AND (DocDueDate <> CalcDueDate) AND (DocDate <> 0D) THEN
+                    DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Warning,
+                      STRSUBSTNO(Text008,PurchDocMgt.GetDueDateDesc(Rec),PurchDocMgt.GetDocDateDesc(Rec)));
+
+            // *****************************************************************************************************************************
+            // WARN IF DUE DATE <> CALCULATE DUE DATE (BASED ON THE DOCUMENT DATE AND VENDOR PAYMENT TERMS)
+            // *****************************************************************************************************************************
+                IF (DocDate <> 0D) AND (DocDueDate <> 0D) AND (CalcDueDate <> 0D) AND (DocDueDate <> CalcDueDate) THEN BEGIN
+                  MessageCenterSetupMgt.CalcDueDateDiffPaymenTerms(Rec,Field,0,Vendor."Payment Terms Code",ErrorWasAdded);
+                  IF ErrorWasAdded THEN
+                    IsValid := FALSE;
+                END;
+              END;
+            END ELSE
+              BEGIN
+              // *********************************************************************************************************************************
+              // WARN IF THIS IS A CREDIT MEMO AND DUE DATE IS IN THE FUTURE
+              // *********************************************************************************************************************************
+                IF DocDueDate > TODAY THEN
+                  DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Warning,
+                    STRSUBSTNO(Text017,PurchDocMgt.GetDueDateDesc(Rec)));
+              END;
+
+            IF Field.GET("Template No.",Field.Type::Header,'CURRCODE') THEN
+              FldName := Field."Field Name"
+            ELSE
+              FldName := PurchHeader.FIELDCAPTION("Currency Code");
+
+            DocCurrCode := PurchDocMgt.GetCurrencyCode(Rec);
+            DCSetup.GET;
+            GLSetup.GET;
+
+            // *********************************************************************************************************************************
+            // CHECK CURRENCY CODE
+            // *********************************************************************************************************************************
+            IF (DocCurrCode = '') AND DCSetup."Fill-out LCY" THEN
+              DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,
+                STRSUBSTNO(MissingCurrencyCodeMsg,FldName,DCSetup.FIELDCAPTION("Fill-out LCY"),DCSetup.TABLECAPTION));
+
+            // *********************************************************************************************************************************
+            // WARN IF CURRENCY CODE <> VENDOR CARD CURRENCY CODE
+            // *********************************************************************************************************************************
+            IF (NOT ((Vendor."Currency Code" IN ['',GLSetup."LCY Code"]) AND (DocCurrCode IN ['',GLSetup."LCY Code"])) AND
+              (Vendor."Currency Code" <> DocCurrCode))
+            THEN
+              MessageCenterSetupMgt.CurrencyCodeDiff(Rec,Field,0,DocCurrCode,Vendor."Currency Code",ErrorWasAdded);
+
+            // *********************************************************************************************************************************
+            // WARN IF NO VALID CURRENCY EXCHANGE RATE EXIST
+            // *********************************************************************************************************************************
+            IF (NOT (DocCurrCode IN ['',GLSetup."LCY Code"])) AND (DocDate <> 0D) THEN BEGIN
+              CurrencyExchangeRate.RESET;
+              CurrencyExchangeRate.SETRANGE("Currency Code",DocCurrCode);
+              CurrencyExchangeRate.SETRANGE("Starting Date",0D,DocDate);
+              IF NOT CurrencyExchangeRate.FINDLAST THEN BEGIN
+                IF ContiniaVersionMgt.NavVersion > 130000 THEN
+                  DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Warning,
+                    STRSUBSTNO(NoCurrExchangeRateExist,UPPERCASE(FORMAT(DocumentComment."Comment Type"::Warning)),DocCurrCode,DocDate))
+                ELSE
+                  BEGIN
+                    DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,
+                      STRSUBSTNO(NoCurrExchangeRateExist,UPPERCASE(FORMAT(DocumentComment."Comment Type"::Error)),DocCurrCode,DocDate));
+                    IsValid := FALSE;
+                  END;
+              END;
+            END;
+
+            // *********************************************************************************************************************************
+            // ERROR IF PRICES INCL. VAT ON ORDER DIFFERS FROM TEMPLATE
+            // *********************************************************************************************************************************
+            OurOrderNo := COPYSTR(PurchDocMgt.GetOurDocumentNo(Rec),1,MAXSTRLEN(PurchHeader."No."));
+            IF OurOrderNo <> '' THEN BEGIN
+              IF IsInvoice THEN BEGIN
+                IF PurchHeader.GET(PurchHeader."Document Type"::Order,OurOrderNo) THEN;
+              END ELSE
+                IF PurchHeader.GET(PurchHeader."Document Type"::"Return Order",OurOrderNo) THEN;
+              IF (PurchHeader."Prices Including VAT" <> Template."Prices Including VAT") AND (PurchHeader."No." <> '') THEN
+                DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,
+                  STRSUBSTNO(PricesInclVATErr,FORMAT(PurchHeader."Document Type"),PurchHeader."No.",
+                  FORMAT(PurchHeader."Prices Including VAT"),Template."No.",Template."Prices Including VAT"));
+            END;
+
+            // *********************************************************************************************************************************
+            // WARN IF TOTAL AMOUNTS ARE NEGATIVE WHEN THIS IS AN INVOICE (LIKELY THAT THE DOCUMENT TYPE SHOULD BE A CREDIT MEMO)
+            // *********************************************************************************************************************************
+            IF IsInvoice THEN
+              IF AmountExclVAT < 0 THEN BEGIN
+                OnBeforeTotalAmountNegCheck(Rec,IsValid,NegativeCheckHandled);
+                IF NOT NegativeCheckHandled THEN BEGIN
+                  DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,
+                    STRSUBSTNO(FieldIsNegativeMsg,DCDocument.FIELDCAPTION("Amount Excl. VAT")));
+                  IsValid := FALSE;
+                END;
+              END;
+
+            // *********************************************************************************************************************************
+            // CHECK VAT AMOUNT
+            // *********************************************************************************************************************************
+            PurchSetup.GET;
+
+            IF (DocCurrCode = '') OR ((DocCurrCode <> '') AND (DocCurrCode = GLSetup."LCY Code") AND NOT DCSetup."Fill-out LCY") THEN BEGIN
+              Currency.InitRoundingPrecision;
+              CurrCode := GLSetup."LCY Code";
+
+              IF PurchSetup."Invoice Rounding" THEN
+                GLSetup.TESTFIELD("Inv. Rounding Precision (LCY)");
+            END ELSE
+              BEGIN
+                Currency.GET(DocCurrCode);
+                CurrCode := DocCurrCode;
+
+                IF PurchSetup."Invoice Rounding" THEN
+                  Currency.TESTFIELD("Invoice Rounding Precision");
+              END;
+
+            IF PurchSetup."Invoice Rounding" THEN
+              MaxVATDiffAllowed := Currency."Invoice Rounding Precision"
+            ELSE
+              MaxVATDiffAllowed := 0;
+
+            IF Template."Purch. Validate VAT Calc." THEN BEGIN
+              IF ABS((AmountExclVAT + VATAmount) - AmountInclVAT) > MaxVATDiffAllowed THEN BEGIN
+                DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,Text001);
+                IsValid := FALSE;
+              END;
+            END;
+
+            IF PurchSetup."Invoice Rounding" THEN
+              IF ROUND(AmountInclVAT,Currency."Invoice Rounding Precision",Currency.InvoiceRoundingDirection) <> AmountInclVAT THEN BEGIN
+                Field.GET("Template No.",Field.Type::Header,'AMOUNTINCLVAT');
+                MessageCenterSetupMgt.InvRoundMisMatch(Rec,Field,0,
+                  Field."Field Name",FORMAT(AmountInclVAT),
+                  FORMAT(ROUND(AmountInclVAT,Currency."Invoice Rounding Precision",Currency.InvoiceRoundingDirection)),
+                  Currency.FIELDCAPTION("Invoice Rounding Precision"),Currency.FIELDCAPTION("Invoice Rounding Type"),
+                  CurrCode,ErrorWasAdded);
+              END;
+
+            // *********************************************************************************************************************************
+            // WARN XML FIELDS (VAT REGISTRATION NO. AND GLN)
+            // *********************************************************************************************************************************
+            DocCategory.GET("Document Category Code");
+            IF ("File Type" = "File Type"::XML) AND (DocCategory."Source Table No." = DATABASE::Vendor) AND
+              ContiniaLicenseMgt.HasLicenseAccessToDCXml
+            THEN BEGIN
+              IF XmlTemplate.GET("XML Ident. Template No.") THEN BEGIN
+                IF XmlField.GET(XmlTemplate."No.",XmlField.Type::Header,'VATREGNO') THEN BEGIN
+                  XmlVATRegNo := CaptureEngine.CaptureField(Rec,0,XmlField,FALSE);
+
+                  IF (Vendor."VAT Registration No." <> '') AND (XmlVATRegNo <> '') AND
+                    (RemoveChars(XmlVATRegNo) <> RemoveChars(Vendor."VAT Registration No."))
+                  THEN
+                    DocumentComment.Add(Rec,XmlField,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Warning,
+                      STRSUBSTNO('%1 %2',WarningTxtMsg,STRSUBSTNO(DiffInfoMsg,Vendor.TABLECAPTION,Vendor.FIELDCAPTION("VAT Registration No."),
+                      Vendor."VAT Registration No.",XmlVATRegNo)));
+                END;
+
+                IF XmlField.GET(XmlTemplate."No.",XmlField.Type::Header,'GLN') THEN BEGIN
+                  XmlGLN := COPYSTR(CaptureEngine.CaptureField(Rec,0,XmlField,FALSE),1,13);
+
+                  Fields.SETRANGE(TableNo,DATABASE::Vendor);
+                  Fields.SETRANGE("No.",90);
+                  IF Fields.ISEMPTY THEN BEGIN
+                    IF AllObj.GET(AllObj."Object Type"::Table,6086201) THEN BEGIN
+                      RecRef.OPEN(6086201);
+                      FieldRef := RecRef.FIELD(1);
+                      FieldRef.SETRANGE(Vendor."No.");
+                      IF RecRef.FINDFIRST THEN BEGIN
+                        FieldRef := RecRef.FIELD(2);
+                        VendorGLN := FieldRef.VALUE;
+                        VendorGLNCaption := FieldRef.CAPTION;
+                      END;
+                    END;
+                  END ELSE
+                    BEGIN
+                      RecRef.OPEN(DATABASE::Vendor);
+                      FieldRef := RecRef.FIELD(1);
+                      FieldRef.SETRANGE(Vendor."No.");
+                      IF RecRef.FINDFIRST THEN BEGIN
+                        FieldRef := RecRef.FIELD(90);
+                        VendorGLN := FieldRef.VALUE;
+                        VendorGLNCaption := FieldRef.CAPTION;
+                      END;
+                    END;
+
+                  IF (XmlGLN <> '') AND (VendorGLN <> '') AND (XmlGLN <> VendorGLN) THEN
+                    DocumentComment.Add(Rec,XmlField,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Warning,
+                      STRSUBSTNO('%1 %2',WarningTxtMsg,STRSUBSTNO(DiffInfoMsg,Vendor.TABLECAPTION,VendorGLNCaption,
+                      VendorGLN,XmlGLN)));
+                END;
+                CLEAR(RecRef);
+                CLEAR(FieldRef);
+              END;
+            END;
+
+            // *********************************************************************************************************************************
+            // NOTIFY IF XML FIELDS (VAT REGISTRATION NO. AND GLN) DO NOT MATCH WITH THE CURRENT COMPANY INFORMATION
+            // *********************************************************************************************************************************
+            IF ("File Type" = "File Type"::XML) AND ContiniaLicenseMgt.HasLicenseAccessToDCXml THEN BEGIN
+              IF XmlTemplate.GET("XML Ident. Template No.") THEN BEGIN
+                CompanyInfo.GET;
+                IF XmlField.GET(XmlTemplate."No.",XmlField.Type::Header,'COMPANYVATREGNO') THEN BEGIN
+                  XmlVATRegNo := CaptureEngine.CaptureField(Rec,0,XmlField,FALSE);
+
+                  IF (CompanyInfo."VAT Registration No." <> '') AND (XmlVATRegNo <> '') AND
+                    (RemoveChars(XmlVATRegNo) <> RemoveChars(CompanyInfo."VAT Registration No."))
+                  THEN
+                    DocumentComment.Add(Rec,XmlField,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Information,
+                      STRSUBSTNO(DiffInfoMsg,CurrentCompanyTxt,CompanyInfo.FIELDCAPTION("VAT Registration No."),
+                      CompanyInfo."VAT Registration No.",XmlVATRegNo));
+                END;
+
+                IF XmlField.GET(XmlTemplate."No.",XmlField.Type::Header,'COMPANYGLN') THEN BEGIN
+                  XmlGLN := COPYSTR(CaptureEngine.CaptureField(Rec,0,XmlField,FALSE),1,13);
+
+                  Fields.SETRANGE(TableNo,DATABASE::"Company Information");
+                  Fields.SETRANGE("No.",90);
+                  IF NOT Fields.ISEMPTY THEN BEGIN
+                    RecRef.OPEN(DATABASE::"Company Information");
+                    RecRef.FINDFIRST;
+                    FieldRef := RecRef.FIELD(90);
+                    CompanyGLN := FieldRef.VALUE;
+
+                    IF (XmlGLN <> '') AND (CompanyGLN <> '') AND (XmlGLN <> CompanyGLN) THEN
+                      DocumentComment.Add(Rec,XmlField,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Information,
+                        STRSUBSTNO(DiffInfoMsg,CurrentCompanyTxt,FieldRef.CAPTION,CompanyGLN,XmlGLN));
+                  END;
+                END;
+
+                CLEAR(RecRef);
+                CLEAR(FieldRef);
+              END;
+            END;
+
+            // *********************************************************************************************************************************
+            // CHECK NOSERIES
+            // *********************************************************************************************************************************
+            IF Field.GET("Template No.",Field.Type::Header,'NOSERIES') THEN BEGIN
+              DocNoSeriesCode := PurchDocMgt.GetDocumentNoSeriesCode(Rec);
+              IF DocNoSeriesCode <> '' THEN BEGIN
+                // Check NoSeries exist
+                IF NOT NoSeries.GET(DocNoSeriesCode) THEN
+                  DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Warning,
+                    STRSUBSTNO(NoSeriesNotFoundMsg,NoSeries.TABLECAPTION,DocNoSeriesCode))
+                ELSE
+                  BEGIN
+                    // Check MainNoSeries can be found
+                    MainNoSeriesCode := DocNoSeriesMgt.GetMainNoseriesCode(Rec);
+                    IF MainNoSeriesCode <> '' THEN // Check that NoSeries is linked to main NoSeries
+                      IF NoSeries.Code <> MainNoSeriesCode THEN
+                        IF NOT NoSeriesRelationship.GET(MainNoSeriesCode,NoSeries.Code) THEN
+                          DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Warning,
+                            STRSUBSTNO(NoSerNotLinkToMainNoSerMsg,NoSeries.TABLECAPTION,NoSeries.Code,MainNoSeriesCode));
+                  END;
+              END;
+            END;
+
+            // *********************************************************************************************************************************
+            // BUILD LINES TABLE AND CHECK THE LINES
+            // *********************************************************************************************************************************
+            OnBeforeBuildTempLinesTable(Rec,DocumentLine,IsValid,LinesHandled);
+            IF NOT LinesHandled THEN
+              BuildTempLinesTable(DocumentLine);
+
+            IF DocumentLine.ISEMPTY THEN BEGIN
+              IF Template."Recognize Lines" = Template."Recognize Lines"::Yes THEN
+                DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Warning,Text018);
+            END ELSE
+              BEGIN
+                DocumentLine.SETRANGE(OK,FALSE);
+                IF NOT DocumentLine.ISEMPTY THEN BEGIN
+                  DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,Text002);
+                  IsValid := FALSE;
+                END;
+
+                IF Template."Validate Line Totals" THEN BEGIN
+                  // Sum all the lines and compare it to the headerfield, Amount Excl. VAT
+                  DocumentLine.SETRANGE(OK);
+                  IF DocumentLine.FINDSET(FALSE,FALSE) THEN
+                    REPEAT
+                      TotalLineAmount := TotalLineAmount + PurchDocMgt.GetLineAmount(Rec,DocumentLine."Line No.");
+                    UNTIL DocumentLine.NEXT = 0;
+                  IF Template."Prices Including VAT" THEN BEGIN
+                    IF TotalLineAmount <> SubtractedAmountInclVAT THEN BEGIN
+                      DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,
+                        STRSUBSTNO(Text003,DCAppMgt.FormatAmount(TotalLineAmount,DocCurrCode),
+                        DCAppMgt.FormatAmount(SubtractedAmountInclVAT,DocCurrCode)));
+                      IsValid := FALSE;
+                    END;
+                  END ELSE
+                    BEGIN
+                      IF TotalLineAmount <> SubtractedAmountExclVAT THEN BEGIN
+                        DocumentComment.Add(Rec,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,
+                          STRSUBSTNO(Text003,DCAppMgt.FormatAmount(TotalLineAmount,DocCurrCode),
+                          DCAppMgt.FormatAmount(SubtractedAmountExclVAT,DocCurrCode)));
+                        IsValid := FALSE;
+                      END;
+                    END;
+                END;
+
+                // *****************************************************************************************************************************
+                // VALIDATE MATCH
+                // *****************************************************************************************************************************
+                OnBeforeMatchValidation(Rec,DocumentLine,IsValid);
+
+                IF "Match Status" <> "Match Status"::"Manually Matched" THEN BEGIN
+                  IF IsInvoice THEN BEGIN
+                    IF Template."Purch. Inv. Reg. Step 1" = Template."Purch. Inv. Reg. Step 1"::"Match Order & Create Invoice" THEN
+                      IsValid := IsValid AND ValidateLineMatch(Rec,DocumentLine);
+                  END ELSE
+                    BEGIN
+                      IF Template."Purch. Cr.Memo Reg. Step 1" =
+                        Template."Purch. Cr.Memo Reg. Step 1"::"Match Return Order & Create Credit Memo"
+                      THEN
+                        IsValid := IsValid AND ValidateLineMatch(Rec,DocumentLine);
+                    END;
+                END;
+              END;
+
+            IsValid := IsValid AND ValidateMatch(Rec,Template);
+            IsValid := IsValid AND ValidateLines(Template,Rec,DocumentLine);
+            IsValid := IsValid AND ValidateAmtAccounts(Rec,Template);
+            IsValid := IsValid AND ValidateLineMatchTracking(Rec);
+            IsValid := IsValid AND NOT DocumentHasErrorComments(Rec);
+
+            IF IsValid <> OK THEN BEGIN
+              OK := IsValid;
+              MODIFY;
+            END;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001@1000000000 : TextConst 'DEU=BetrÑge stimmen nicht Åberein.;ENU=Amounts do not match.';
+      Text002@1000000001 : TextConst 'DEU=Eine oder mehrere Zeilen sind fehlerhaft.;ENU=One or more lines have errors.';
+      Text003@1000000002 : TextConst 'DEU=Die Summe aller Zeilen (%1) entspricht nicht dem Gesamtbetrag (%2).;ENU=The sum of all lines (%1) does not reconcile to the total amount (%2).';
+      Text004@6085580 : TextConst 'DEU=%1 (%2) in Zeile %3 muss Åbersetzt werden.;ENU=%1 (%2) on line %3 must be translated.';
+      Text005@1000000004 : TextConst 'DEU=Keine Zeilen gefunden.;ENU=No lines recognized.';
+      Text006@1000000005 : TextConst 'DEU=Eine oder mehrere Zeilen sind nicht abgeglichen.;ENU=One or more lines are unmatched.';
+      PurchDocMgt@1000000006 : Codeunit 6085709;
+      Text007@161024012 : TextConst 'DEU=%1 darf nicht %2 sein auf %3 %4;ENU=%1 cannot be ''%2'' on %3 %4';
+      Text008@161024013 : TextConst 'DEU="ACHTUNG: %1 = %2";ENU="WARNING: %1 = %2"';
+      Text009@161024015 : TextConst 'DEU=ACHTUNG: Zahlungsbedingung (%1) nicht korrekt.;ENU=WARNING: Payment Terms (%1) not correct.';
+      DocNoExistOnEntryMsg@6085573 : TextConst 'DEU="%1 %2 existiert bereits (auf %3, %4 = %5).";ENU="%1 %2 already exists (on %3, %4 = %5)."';
+      DocNoExistToOnEntryForPayMsg@6085574 : TextConst 'DEU="%1 %2 existiert bereits (auf %3, %4 = %5 fÅr %6 = %7).";ENU="%1 %2 already exists (on %3, %4 = %5 for %6 = %7)."';
+      InvDocNoExistMsg@6085575 : TextConst 'DEU=%1 %2 existiert bereits (auf ungebuchter Rechnung %3).;ENU=%1 %2 already exists (on unposted invoice %3).';
+      CrMemoDocNoExistMsg@6085576 : TextConst 'DEU=%1 %2 existiert bereits (auf ungebuchter Gutschrift %3).;ENU=%1 %2 already exists (on unposted credit memo %3).';
+      InvDocNoExistForPayToMsg@6085577 : TextConst 'DEU="%1 %2 existiert bereits (auf ungebuchter Rechnung %3 fÅr %4 = %5).";ENU="%1 %2 already exists (on unposted invoice %3 for %4 = %5)."';
+      CrMemoDocNoExistForPayToMsg@6085578 : TextConst 'DEU="%1 %2 existiert bereits (auf ungebuchter Gutschrift %3 fÅr %4 = %5).";ENU="%1 %2 already exists (on unposted credit memo %3 for %4 = %5)."';
+      SumMatchedLinesMsg@161024017 : TextConst 'DEU=Die Summe aller abgeglichenen Zeilen (%1) entspricht nicht dem Gesamtbetrag (%2).;ENU=The sum of all matched lines (%1) does not reconcile to the total amount (%2).';
+      WarningTxtMsg@1160040004 : TextConst 'DEU=ACHTUNG:;ENU=WARNING:';
+      Text013@161024018 : TextConst 'DEU=Es wurden keine Zeilen abgeglichen und kein Betrag wurde zur öbertragung konfiguriert.;ENU=No lines have been matched and no amounts has been configured to be transfered.';
+      Text014@161024019 : TextConst 'DEU=%1 muss in der Vorlage spezifiziert sein.;ENU=%1 must be specified on the template.';
+      Text015@161024020 : TextConst 'DEU=Es wurde kein Konto fÅr %1 eingerichtet.;ENU=No Account has been configured for %1.';
+      Text016@161024021 : TextConst 'DEU=ACHTUNG: Es wurden verschiedene Datumsformate auf den Feldern verwendet.;ENU=WARNING: Different date formats used on fields.';
+      Text017@161024022 : TextConst 'DEU=ACHTUNG: %1 hîher als in der heutigen Gutschrift.;ENU=WARNING: %1 greater than today on credit note.';
+      Text018@1160040000 : TextConst 'DEU=ACHTUNG: Keine Zeilen gefunden.;ENU=WARNING: No lines recognized.';
+      MissingCurrencyCodeMsg@1160040002 : TextConst 'DEU=Sie mÅssen %1 angeben, wenn %2 in %3 aktiviert ist.;ENU=You must specify %1 when %2 is activated in %3.';
+      FieldIsNegativeMsg@1160040001 : TextConst 'DEU=%1 ist bei der Rechnung negativ.;ENU=%1 is negative on invoice.';
+      InvRoundMsg@1160040003 : TextConst 'DEU=ACHTUNG %1 (%2) stimmt nicht mit dem gerundeten Betrag (%3) Åberein, die mit %4 und %5 fÅr %6 konfiguriert wurde.;ENU=WARNING: %1 (%2) does not match the rounded amount (%3) calculated using %4 and %5 configured for %6.';
+      FoundAccountToLongMsg@6085579 : TextConst 'DEU=Das Konto (%1) aus %2 fÅr %3 ist %4 Zeichen lang, aber das Konto darf nicht mehr als %5 Zeichen sein.;ENU=The Account (%1) found from %2 for %3 is %4 characters long but the account must not be more than %5 characters.';
+      Text019@1000 : TextConst 'DEU=Sie mÅssen %1 angeben.;ENU=You must specify %1.';
+      Text020@1001 : TextConst 'DEU=Sie mÅssen %1 fÅr %2 angeben.;ENU=You must specify %1 for %2.';
+      NoCurrExchangeRateExist@6085581 : TextConst 'DEU=%1: Es existiert kein gÅltiger Wechselkurs fÅr die WÑhrung ''%2'' am %3.;ENU=%1: No valid exchange rate exists for currency ''%2'' on the %3.';
+      PricesInclVATErr@6085582 : TextConst 'DEU=Preise Inklusive Mehrwertsteuer auf %1 %2 ist %3. Der Wert muss mit der Einstellung in Vorlage %4 (%5) Åbereinstimmen.;ENU=Prices Including VAT on %1 %2 is %3. The value must equal the setting on template %4, which is %5.';
+      MissingDiscChrgMsg@6086200 : TextConst 'DEU=WARNUNG: Das XML-Dokument enthÑlt %1 Elemente, die nicht als Felder fÅr diese Vorlage erstellt wurden. Bitte benutzen Sie Vorlagenfeld hinzufÅgen, um sie hinzuzufÅgen.;ENU=WARNING: The XML Document contains %1 elements that are not created as Fields for this Template. Please use Add Template Field to add them.';
+      DiscountsTxt@6085585 : TextConst 'DEU=Rabatte;ENU=discounts';
+      ChargesTxt@6085584 : TextConst 'DEU=ZuschlÑge;ENU=charges';
+      DiscAndChargesTxt@6085583 : TextConst 'DEU=Rabatte und ZuschlÑge;ENU=discounts and charges';
+      DiffInfoMsg@6085586 : TextConst 'DEU=%1 %2 (%3) entspricht nicht der gefundenen %2 im XML-Dokument (%4).;ENU=The %1 %2 (%3) is not the same as the %2 found in the XML Document (%4).';
+      CurrentCompanyTxt@1002 : TextConst 'DEU=Aktueller Mandant;ENU=Current Company';
+      ContiniaLicenseMgt@1003 : Codeunit 6192771;
+      NoSerNotLinkToMainNoSerMsg@1006 : TextConst 'DEU=%1 %2 ist nicht verknÅpfte Nummernserie zu %1 (%3) eingerichtet.;ENU=%1 %2 is not set up as a related number series to %1 (%3).';
+      NoSeriesNotFoundMsg@1005 : TextConst 'DEU=%1 %2 existiert nicht.;ENU=%1 %2 does not exist.';
+      MessageCenterSetupMgt@6085588 : Codeunit 6086029;
+
+    PROCEDURE ValidateLineMatch@1000000000(VAR Document@1000000004 : Record 6085590;VAR DocumentLine@1000000002 : TEMPORARY Record 6085596) : Boolean;
+    VAR
+      PurchDocMatch@1000000000 : Record 6085700;
+      CaptureMgnt@1000000001 : Codeunit 6085576;
+      Field@1000000005 : Record 6085580;
+      DocumentComment@1000000009 : Record 6085594;
+      Quantity@1000000003 : Decimal;
+      UnitCost@1000000006 : Decimal;
+      LineAmount@1000000007 : Decimal;
+      MatchRequired@1000000008 : Boolean;
+      ErrorWasAdded@6085573 : Boolean;
+    BEGIN
+      IF DocumentLine.FINDSET THEN
+        REPEAT
+          Quantity := PurchDocMgt.GetLineQuantity(Document,DocumentLine."Line No.");
+          UnitCost := PurchDocMgt.GetLineUnitCost(Document,DocumentLine."Line No.");
+          LineAmount := PurchDocMgt.GetLineAmount(Document,DocumentLine."Line No.");
+
+          MatchRequired := (Quantity <> 0) OR (UnitCost <> 0) OR (LineAmount <> 0);
+
+          IF MatchRequired THEN BEGIN
+            PurchDocMatch.SETRANGE("Document No.",DocumentLine."Document No.");
+            PurchDocMatch.SETRANGE("Document Line No.",DocumentLine."Line No.");
+            IF PurchDocMatch.ISEMPTY THEN BEGIN
+              MessageCenterSetupMgt.UnMatchedLines(Document,Field,0,ErrorWasAdded);
+              EXIT(FALSE);
+            END;
+          END;
+        UNTIL DocumentLine.NEXT = 0;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE ValidateMatch@161024019(VAR Document@1000000004 : Record 6085590;Template@161024014 : Record 6085579) : Boolean;
+    VAR
+      CaptureMgnt@1000000001 : Codeunit 6085576;
+      DCAppMgt@1160040000 : Codeunit 6085722;
+      Field@1000000005 : Record 6085580;
+      DocumentComment@1000000009 : Record 6085594;
+      AmountToMatch@161024015 : Decimal;
+      MatchedAmount@161024017 : Decimal;
+      IsInvalid@161024012 : Boolean;
+      DocCurrCode@1160040001 : Code[20];
+      ErrorWasAdded@6085573 : Boolean;
+    BEGIN
+      IF PurchDocMgt.IsDocMatched(Document) THEN BEGIN
+        MatchedAmount := PurchDocMgt.GetDocMatchedAmount(Document);
+        AmountToMatch := PurchDocMgt.GetAmountToMatch(Document);
+        DocCurrCode := PurchDocMgt.GetCurrencyCode(Document);
+
+        IF NOT PurchDocMgt.MatchWithinTolerance(Template,PurchDocMgt.GetPurchPostingDate(Document,Template),DocCurrCode,0,AmountToMatch,
+          MatchedAmount)
+        THEN BEGIN
+          IF Document."Match Status" <> Document."Match Status"::"Manually Matched" THEN BEGIN
+            DocumentComment.Add(Document,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,
+              STRSUBSTNO(SumMatchedLinesMsg,DCAppMgt.FormatAmount(MatchedAmount,DocCurrCode),
+              DCAppMgt.FormatAmount(AmountToMatch,DocCurrCode)));
+            IsInvalid := TRUE;
+          END ELSE
+            BEGIN
+              MessageCenterSetupMgt.ManualMatchMisMatch(Document,Field,0,DCAppMgt.FormatAmount(MatchedAmount,DocCurrCode),
+                DCAppMgt.FormatAmount(AmountToMatch,DocCurrCode),ErrorWasAdded);
+              IF ErrorWasAdded THEN
+                IsInvalid := TRUE;
+            END;
+        END ELSE
+          IF AmountToMatch <> MatchedAmount THEN BEGIN
+            IF Template."Variance Posting Account" = '' THEN BEGIN
+              DocumentComment.Add(Document,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,
+                STRSUBSTNO(Text014,Template.FIELDCAPTION("Variance Posting Account")));
+              IsInvalid := TRUE;
+            END;
+          END;
+      END;
+
+      EXIT(NOT IsInvalid);
+    END;
+
+    PROCEDURE ValidateLines@6085573(Template@1160040005 : Record 6085579;VAR Document@1000000004 : Record 6085590;VAR DocumentLine@1160040000 : TEMPORARY Record 6085596) : Boolean;
+    VAR
+      Field@1000000005 : Record 6085580;
+      DocumentComment@1000000009 : Record 6085594;
+      LineTransl@1160040003 : Record 6085584;
+      CaptureMgnt@1160040002 : Codeunit 6085576;
+      No@1160040001 : Code[250];
+      Quantity@1000000003 : Decimal;
+      UnitCost@1000000006 : Decimal;
+      LineAmount@1000000007 : Decimal;
+      MatchRequired@1000000008 : Boolean;
+      IsValid@1160040007 : Boolean;
+    BEGIN
+      IF PurchDocMgt.IsDocMatched(Document) THEN
+        EXIT(TRUE);
+
+      IsValid := TRUE;
+
+      IF DocumentLine.FINDSET THEN BEGIN
+        Field.GET(Template."No.",Field.Type::Line,'NO');
+        REPEAT
+          No := COPYSTR(PurchDocMgt.GetLineAccountNo(Document,DocumentLine."Line No."),1,MAXSTRLEN(No));
+          Quantity := PurchDocMgt.GetLineQuantity(Document,DocumentLine."Line No.");
+          UnitCost := PurchDocMgt.GetLineUnitCost(Document,DocumentLine."Line No.");
+          LineAmount := PurchDocMgt.GetLineAmount(Document,DocumentLine."Line No.");
+
+          MatchRequired := (Quantity <> 0) OR (UnitCost <> 0) OR (LineAmount <> 0);
+
+          IF MatchRequired THEN
+            IF NOT PurchDocMgt.GetLineTranslation2(Document,DocumentLine."Line No.",LineTransl) THEN BEGIN
+              DocumentComment.Add(Document,Field,DocumentLine."Line No.",DocumentComment.Area::Validation,
+                DocumentComment."Comment Type"::Error,STRSUBSTNO(Text004,Field."Field Name",No,DocumentLine."Line No."));
+              IsValid := FALSE;
+            END;
+        UNTIL DocumentLine.NEXT = 0;
+      END;
+      EXIT(IsValid);
+    END;
+
+    PROCEDURE ValidateAmtAccounts@161024021(VAR Document@1000000004 : Record 6085590;Template@161024014 : Record 6085579) : Boolean;
+    VAR
+      PurchDocMatch@1000000000 : Record 6085700;
+      DataTransl@161024019 : Record 6085584;
+      Field@1000000005 : Record 6085580;
+      TemplField@161024013 : Record 6085580;
+      DocumentComment@1000000009 : Record 6085594;
+      Value@161024020 : Record 6085593;
+      CaptureMgnt@161024021 : Codeunit 6085576;
+      Amount@161024016 : Decimal;
+      MatchedAmount@161024017 : Decimal;
+      IsInvalid@161024012 : Boolean;
+      AccountNo@161024018 : Code[20];
+      TempAccountNo@6085573 : Code[1024];
+      LinesCaptured@161024015 : Boolean;
+    BEGIN
+      Value.SETCURRENTKEY("Document No.","Is Value",Type,"Line No.");
+      Value.SETRANGE("Document No.",Document."No.");
+      Value.SETRANGE("Is Value",TRUE);
+      Value.SETRANGE(Type,Value.Type::Line);
+      LinesCaptured := NOT Value.ISEMPTY;
+
+      PurchDocMatch.SETRANGE("Document No.",Document."No.");
+
+      Field.SETRANGE("Template No.",Document."Template No.");
+      Field.SETRANGE(Type,Field.Type::Header);
+      Field.SETRANGE("Data Type",Field."Data Type"::Number);
+      IF (PurchDocMatch.ISEMPTY) AND (NOT LinesCaptured) THEN
+        Field.SETFILTER("Transfer Amount to Document",'<>%1',Field."Transfer Amount to Document"::" ")
+      ELSE
+        Field.SETRANGE("Transfer Amount to Document",Field."Transfer Amount to Document"::Always);
+      Field.SETRANGE("Subtract from Amount Field",'');
+
+      IF NOT Template."Allow Register without Amounts" THEN BEGIN
+        IF (NOT Field.FINDFIRST) AND (PurchDocMatch.ISEMPTY) AND (NOT LinesCaptured) THEN BEGIN
+          DocumentComment.Add(Document,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,Text013);
+          IsInvalid := TRUE;
+        END;
+      END;
+
+      REPEAT
+        Amount := CaptureMgnt.GetDecimal(Document,Field.Type,Field.Code,0);
+        IF Amount <> 0 THEN BEGIN
+          AccountNo := '';
+
+          IF Field."G/L Account Field Code" <> '' THEN
+            IF (TemplField.GET(Field."Template No.",Field.Type,Field."G/L Account Field Code")) THEN BEGIN
+              TempAccountNo := CaptureMgnt.GetValueAsText(Document."No.",0,TemplField);
+              IF STRLEN(TempAccountNo) <= MAXSTRLEN(AccountNo) THEN
+                AccountNo := TempAccountNo
+              ELSE
+                DocumentComment.Add(Document,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,
+                  STRSUBSTNO(FoundAccountToLongMsg,TempAccountNo,TemplField."Field Name",Field."Field Name",STRLEN(TempAccountNo),
+                    MAXSTRLEN(AccountNo)));
+            END;
+
+          IF AccountNo = '' THEN
+            IF DataTransl.GET(Document."Template No.",Field.Type,Field.Code) THEN
+              AccountNo := DataTransl."Translate to No.";
+
+          IF (AccountNo = '') AND (NOT Template."Allow Register without Amounts") THEN BEGIN
+            IF (Field."G/L Account Field Code" <> '') AND
+              (DataTransl."Translate to Type" = DataTransl."Translate to Type"::" ")
+            THEN BEGIN
+              IF TemplField.Code = 'GLACCOUNTNO' THEN
+                DocumentComment.Add(Document,TemplField,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,
+                  STRSUBSTNO(Text019,TemplField."Field Name"))
+              ELSE
+                DocumentComment.Add(Document,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,
+                  STRSUBSTNO(Text019,TemplField."Field Name"));
+            END ELSE
+              BEGIN
+                IF DataTransl."Translate to Type" <> DataTransl."Translate to Type"::" " THEN
+                  DocumentComment.Add(Document,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,
+                    STRSUBSTNO(Text020,DataTransl.FIELDCAPTION("Translate to No."),Field."Field Name"))
+                ELSE
+                  DocumentComment.Add(Document,Field,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Error,
+                    STRSUBSTNO(Text020,DataTransl.FIELDCAPTION("Translate to Type"),Field."Field Name"));
+              END;
+            IsInvalid := TRUE;
+          END;
+        END;
+      UNTIL Field.NEXT = 0;
+
+      EXIT(NOT IsInvalid);
+    END;
+
+    PROCEDURE ValidateLineMatchTracking@6085574(VAR Document@1000000004 : Record 6085590) : Boolean;
+    VAR
+      PurchDocMatch@1000000000 : Record 6085700;
+      CaptureMgnt@1000000001 : Codeunit 6085576;
+      Field@1000000005 : Record 6085580;
+      DocumentComment@1000000009 : Record 6085594;
+      MatchedQuantity@1000000003 : Decimal;
+      MatchTrackingMgt@6085573 : Codeunit 6085830;
+      ErrorWasAdded@6085574 : Boolean;
+      IsInvalid@6085575 : Boolean;
+    BEGIN
+      IF NOT MatchTrackingMgt.MatchLOTSN THEN
+        EXIT(TRUE);
+      IF NOT PurchDocMgt.IsDocMatched(Document) THEN
+        EXIT(TRUE);
+
+      PurchDocMatch.SETCURRENTKEY("Purch. Doc. Type","Purch. Doc. No.","Purch. Line No.");
+      PurchDocMatch.SETRANGE("Document No.",Document."No.");
+      IF PurchDocMatch.FINDSET THEN
+        REPEAT
+          IF MatchTrackingMgt.TrackingRequired(PurchDocMatch) THEN BEGIN // Require tracking
+            IF MatchTrackingMgt.GetMatchTrackedQty(PurchDocMatch,FALSE) <> PurchDocMatch.Quantity THEN BEGIN
+              MessageCenterSetupMgt.MatchItemTrackDiff(Document,Field,PurchDocMatch."Document Line No.",
+                MatchTrackingMgt.GetMatchedQtyItemTrackDiffErr(PurchDocMatch),ErrorWasAdded);
+              IF ErrorWasAdded THEN
+                IsInvalid := TRUE;
+            END;
+          END;
+        UNTIL PurchDocMatch.NEXT = 0;
+      EXIT(NOT IsInvalid);
+    END;
+
+    LOCAL PROCEDURE CheckMissingAllowanceCharges@1(Document@1001 : Record 6085590);
+    VAR
+      DocumentComment@1000 : Record 6085594;
+      TempSubStr@1004 : Text[1024];
+      FoundDiscounts@1002 : Boolean;
+      FoundCharges@1003 : Boolean;
+      TempField@1005 : Record 6085580;
+    BEGIN
+      IF Document."File Type" <> Document."File Type"::XML THEN
+        EXIT;
+
+      FoundDiscounts := FoundMissingNodes(Document,TRUE);
+      FoundCharges := FoundMissingNodes(Document,FALSE);
+
+      CASE TRUE OF
+        FoundDiscounts AND FoundCharges: TempSubStr := DiscAndChargesTxt;
+        FoundDiscounts: TempSubStr := DiscountsTxt;
+        FoundCharges: TempSubStr := ChargesTxt;
+      END;
+      IF TempSubStr <> '' THEN
+        DocumentComment.Add(Document,TempField,0,DocumentComment.Area::Validation,DocumentComment."Comment Type"::Warning,
+          STRSUBSTNO(MissingDiscChrgMsg,TempSubStr));
+    END;
+
+    LOCAL PROCEDURE FoundMissingNodes@14(Document@1001 : Record 6085590;Discounts@1000 : Boolean) : Boolean;
+    VAR
+      XmlBuffer@1021 : TEMPORARY Record 6086200;
+      MasterTemplate@1020 : Record 6085579;
+      Field@1019 : Record 6085580;
+      MainDiscountField@1018 : Record 6085580;
+      MainChargeField@1017 : Record 6085580;
+      CaptureMgt@1016 : Codeunit 6085576;
+      LogExprMgt@1015 : Codeunit 6086212;
+      XmlDoc@1014 : Codeunit 6192820;
+      NodeList@1013 : Codeunit 6192822;
+      XmlLibrary@6086200 : Codeunit 6085573;
+      MainFieldCode@1012 : Code[20];
+      XmlPath@1011 : Text[1024];
+      LogicalExpression@1010 : Text[1024];
+      KeyWord@1009 : Text[1024];
+      MainXmlPath@1008 : Text[1024];
+      NoOfParts@1007 : Integer;
+      LogicalExprParts@1006 : ARRAY [100] OF Text[1024];
+      i@1005 : Integer;
+      HasSumOperator@1004 : Boolean;
+      NoOfMatchedFields@1003 : Integer;
+    BEGIN
+      MasterTemplate.GET(Document."XML Master Template No.");
+      IF Discounts THEN
+        MainFieldCode := 'DISCOUNTS'
+      ELSE
+        MainFieldCode := 'CHARGES';
+
+      IF MainDiscountField.GET(MasterTemplate."No.",MainDiscountField.Type::Header,MainFieldCode) THEN
+        XmlPath := MainDiscountField."XML Path"
+      ELSE
+        BEGIN
+          IF Discounts THEN
+            XmlPath := '/AllowanceCharge[ChargeIndicator=''false'']'
+          ELSE
+            XmlPath := '/AllowanceCharge[ChargeIndicator=''true'']';
+
+          MainDiscountField."Template No." := MasterTemplate."No.";
+          MainDiscountField."XML Path" := XmlPath;
+          MainDiscountField.Type := MainDiscountField.Type::Header;
+        END;
+
+      IF STRPOS(XmlPath,'[') > 0 THEN BEGIN
+        MainXmlPath := COPYSTR(XmlPath,1,STRPOS(XmlPath,'[')-1);
+        LogicalExpression := COPYSTR(XmlPath,STRPOS(XmlPath,'[')+1,STRPOS(XmlPath,']')-STRLEN(MainXmlPath)-2);
+
+        LogExprMgt.PrepareLogicalExpression(LogicalExpression);
+        NoOfParts := LogExprMgt.CreateLogicalExprParts(LogicalExpression,LogicalExprParts,'');
+
+        FOR i := 1 TO NoOfParts DO BEGIN
+          IF STRPOS(LogicalExprParts[i],'ChargeIndicator') > 0  THEN
+            KeyWord := LogicalExprParts[i];
+
+        END;
+      END ELSE
+        BEGIN
+          // Assuming that the last XML Element is the Amount field, the keyword
+          KeyWord := XmlLibrary.GetXmlPathToLastElement(XmlPath);
+          MainXmlPath := XmlPath;
+        END;
+
+      IF CaptureMgt.GetDiscountChargeNodeList(Document,MainDiscountField,MainDiscountField."XML Path",XmlDoc,NodeList) THEN BEGIN
+        NoOfMatchedFields := 0;
+        HasSumOperator := FALSE;
+
+        Field.SETRANGE("Template No.",Document."Template No.");
+        Field.SETRANGE(Type,Field.Type::Header);
+        Field.SETFILTER("XML Path",'%1',STRSUBSTNO('*%1*',MainXmlPath));
+        IF Field.FINDSET THEN
+          REPEAT
+            IF STRPOS(Field."XML Path",KeyWord) > 0 THEN BEGIN
+              NoOfMatchedFields += 1;
+              IF STRPOS(Field."XML Path",'SUM') > 0 THEN
+                HasSumOperator := TRUE;
+            END;
+          UNTIL Field.NEXT = 0;
+
+        IF (NodeList.Count > NoOfMatchedFields) AND NOT HasSumOperator THEN
+          EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE RemoveChars@6085577(Str@6085573 : Text[20]) : Text[20];
+    BEGIN
+      EXIT(DELCHR(Str,'=',DELCHR(Str,'=','1234567890')));
+    END;
+
+    LOCAL PROCEDURE DocumentHasErrorComments@4(Document@1000 : Record 6085590) : Boolean;
+    VAR
+      DocumentComment@1001 : Record 6085594;
+    BEGIN
+      DocumentComment.SETRANGE("Document No.",Document."No.");
+      DocumentComment.SETRANGE("Comment Type",DocumentComment."Comment Type"::Error);
+      EXIT(NOT DocumentComment.ISEMPTY);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeBuildTempLinesTable@2(Document@1000 : Record 6085590;VAR DocumentLines@1002 : TEMPORARY Record 6085596;VAR IsValid@1001 : Boolean;VAR LinesHandled@1003 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeMatchValidation@3(Document@1000 : Record 6085590;VAR DocumentLine@1001 : TEMPORARY Record 6085596;VAR IsValid@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeGetDocumentDate@6086290(VAR Document@1000 : Record 6085590;VAR DueDate@1001 : Date;VAR Handled@1002 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTotalAmountNegCheck@6085575(Document@6085573 : Record 6085590;VAR IsValid@6085574 : Boolean;VAR Handled@6085575 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      This codeunit validates the full purchase document
+    }
+    END.
+  }
+}
+

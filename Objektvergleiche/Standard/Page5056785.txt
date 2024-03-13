@@ -1,0 +1,493 @@
+OBJECT Page 5056785 AssessmentScaleCard/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.08.16;
+    Time=12:57:59;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bewertung Skala Karte;
+               ENU=Assessment Scale Card];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5056261;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056724');
+
+                 GrSetupTM.GET('1');
+
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   FILTERGROUP(4);
+                   Rec.RESET;
+                   Rec.SETRANGE(Rec."User No.",UPPERCASE(USERID));
+                   IF Rec.FIND('-') THEN;
+                   FILTERGROUP(0);
+                 END;
+
+                 GbEmplCompGoalPotProp := FALSE;
+                 GbEmplCompGoalPot := FALSE;
+                 GbEmplProp := FALSE;
+                 GbJobCompGoalPotProp := FALSE;
+                 GbJobCompGoalPot := FALSE;
+                 GbJobProp := FALSE;
+                 CASE GoScaleDef OF
+                   GoScaleDef::"Employee Competence/Goal/Potential/Property":
+                     BEGIN
+                       GbEmplCompGoalPotProp := TRUE;
+                     END;
+                   GoScaleDef::"Employee Competence/Goal/Potential":
+                     BEGIN
+                       GbEmplCompGoalPot := TRUE;
+                     END;
+                   GoScaleDef::"Employee Property":
+                     BEGIN
+                       GbEmplProp := TRUE;
+                     END;
+                   GoScaleDef::"Job Description Competence/Goal/Potential/Property":
+                     BEGIN
+                       GbJobCompGoalPotProp := TRUE;
+                     END;
+                   GoScaleDef::"Job Description Competence/Goal/Potential":
+                     BEGIN
+                       GbJobCompGoalPot := TRUE;
+                     END;
+                   GoScaleDef::"Job Description Property":
+                     BEGIN
+                       GbJobProp := TRUE;
+                     END;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1113500000;;Container;
+                ContainerType=ContentArea }
+
+    { 1000000011;1;Group  ;
+                CaptionML=[DEU=Personal Kompetenz/Ziel/Potenzial/Eigenschaft;
+                           ENU=Employee Competence/Goal/Potential/Property];
+                Visible=GbEmplCompGoalPotProp;
+                GroupType=Group }
+
+    { 1000000000;2;Field  ;
+                Name=CompGoalPotAll1;
+                CaptionML=[DEU=KZP. Alle;
+                           ENU=CGP All];
+                SourceExpr=CompGoalPotAll;
+                ImplicitType=Boolean }
+
+    { 1000000001;2;Field  ;
+                Name=CompGoalPotCurrentPeriod1;
+                CaptionML=[DEU=KZP. Aktuelle Periode;
+                           ENU=CGP Current Period];
+                SourceExpr=CompGoalPotCurrentPeriod;
+                ImplicitType=Boolean }
+
+    { 1000000002;2;Field  ;
+                Name=CompGoalPotEvaluationTarget1;
+                CaptionML=[DEU=KZP. Sollvorgabe;
+                           ENU=CGP Evaluation Target];
+                SourceExpr=CompGoalPotEvaluationTarget;
+                ImplicitType=Boolean }
+
+    { 1000000003;2;Field  ;
+                Name=CompGoalPotTargetScaleMax1;
+                CaptionML=[DEU=KZP. Skala Maximal;
+                           ENU=CGP Scale Max];
+                SourceExpr=CompGoalPotTargetScaleMax;
+                ImplicitType=Boolean }
+
+    { 1000000004;2;Field  ;
+                Name=CompGoalPotTargetScaleNum1;
+                CaptionML=[DEU=KZP. Skala Nummer;
+                           ENU=CGP Scale Num];
+                SourceExpr=CompGoalPotTargetScaleNum;
+                ImplicitType=Integer }
+
+    { 1000000005;2;Field  ;
+                Name=CompGoalPotPerformAssessment1;
+                CaptionML=[DEU=KZP. Leistungsbewertung;
+                           ENU=CGP Perform Assessment];
+                SourceExpr=CompGoalPotPerformAssessment;
+                ImplicitType=Boolean }
+
+    { 1000000008;2;Field  ;
+                Name=CompGoalPotAssessScaleMax1;
+                CaptionML=[DEU=KZP. Skala Maximal;
+                           ENU=CGP Scale Max];
+                SourceExpr=CompGoalPotAssessScaleMax;
+                ImplicitType=Boolean }
+
+    { 1000000009;2;Field  ;
+                Name=CompGoalPotAssessScaleNum1;
+                CaptionML=[DEU=KZP. Skala Nummer;
+                           ENU=CGP Scale Num];
+                SourceExpr=CompGoalPotAssessScaleNum;
+                ImplicitType=Integer }
+
+    { 1000000025;2;Field  ;
+                Name=PropertyAll1;
+                CaptionML=[DEU=Eig. Alle;
+                           ENU=Prop All];
+                SourceExpr=PropertyAll;
+                ImplicitType=Boolean }
+
+    { 1000000024;2;Field  ;
+                Name=PropertyCurrentPeriod1;
+                CaptionML=[DEU=Eig. Aktuelle Periode;
+                           ENU=Prop Current Period];
+                SourceExpr=PropertyCurrentPeriod;
+                ImplicitType=Boolean }
+
+    { 1000000023;2;Field  ;
+                Name=PropertyEvaluationTarget1;
+                CaptionML=[DEU=Eig. Sollvorgabe;
+                           ENU=Prop Evaluation Target];
+                SourceExpr=PropertyEvaluationTarget;
+                ImplicitType=Boolean }
+
+    { 1000000022;2;Field  ;
+                Name=PropertyTargetScaleMax1;
+                CaptionML=[DEU=Eig. Skala Maximal;
+                           ENU=Prop Scale Max];
+                SourceExpr=PropertyTargetScaleMax;
+                ImplicitType=Boolean }
+
+    { 1000000021;2;Field  ;
+                Name=PropertyTargetScaleNum1;
+                CaptionML=[DEU=Eig. Skala Nummer;
+                           ENU=Prop Scale Num];
+                SourceExpr=PropertyTargetScaleNum;
+                ImplicitType=Integer }
+
+    { 1000000020;2;Field  ;
+                Name=PropertyPerformAssessment1;
+                CaptionML=[DEU=Eig. Leistungsbewertung;
+                           ENU=Prop Perform Assessment];
+                SourceExpr=PropertyPerformAssessment;
+                ImplicitType=Boolean }
+
+    { 1000000019;2;Field  ;
+                Name=PropertyAssessScaleMax1;
+                CaptionML=[DEU=Eig. Skala Maximal;
+                           ENU=Prop Scale Max];
+                SourceExpr=PropertyAssessScaleMax;
+                ImplicitType=Boolean }
+
+    { 1000000018;2;Field  ;
+                Name=PropertyAssessScaleNum1;
+                CaptionML=[DEU=Eig. Skala Nummer;
+                           ENU=Prop Scale Num];
+                SourceExpr=PropertyAssessScaleNum;
+                ImplicitType=Integer }
+
+    { 1000000034;1;Group  ;
+                CaptionML=[DEU=Personal Kompetenz/Ziel/Potenzial;
+                           ENU=Employee Competence/Goal/Potential];
+                Visible=GbEmplCompGoalPot;
+                GroupType=Group }
+
+    { 1000000033;2;Field  ;
+                Name=CompGoalPotAll2;
+                CaptionML=[DEU=KZP. Alle;
+                           ENU=CGP All];
+                SourceExpr=CompGoalPotAll;
+                ImplicitType=Boolean }
+
+    { 1000000032;2;Field  ;
+                Name=CompGoalPotCurrentPeriod2;
+                CaptionML=[DEU=KZP. Aktuelle Periode;
+                           ENU=CGP Current Period];
+                SourceExpr=CompGoalPotCurrentPeriod;
+                ImplicitType=Boolean }
+
+    { 1000000031;2;Field  ;
+                Name=CompGoalPotEvaluationTarget2;
+                CaptionML=[DEU=KZP. Sollvorgabe;
+                           ENU=CGP Evaluation Target];
+                SourceExpr=CompGoalPotEvaluationTarget;
+                ImplicitType=Boolean }
+
+    { 1000000030;2;Field  ;
+                Name=CompGoalPotTargetScaleMax2;
+                CaptionML=[DEU=KZP. Skala Maximal;
+                           ENU=CGP Scale Max];
+                SourceExpr=CompGoalPotTargetScaleMax;
+                ImplicitType=Boolean }
+
+    { 1000000029;2;Field  ;
+                Name=CompGoalPotTargetScaleNum2;
+                CaptionML=[DEU=KZP. Skala Nummer;
+                           ENU=CGP Scale Num];
+                SourceExpr=CompGoalPotTargetScaleNum;
+                ImplicitType=Integer }
+
+    { 1000000028;2;Field  ;
+                Name=CompGoalPotPerformAssessment2;
+                CaptionML=[DEU=KZP. Leistungsbewertung;
+                           ENU=CGP Perform Assessment];
+                SourceExpr=CompGoalPotPerformAssessment;
+                ImplicitType=Boolean }
+
+    { 1000000027;2;Field  ;
+                Name=CompGoalPotAssessScaleMax2;
+                CaptionML=[DEU=KZP. Skala Maximal;
+                           ENU=CGP Scale Max];
+                SourceExpr=CompGoalPotAssessScaleMax;
+                ImplicitType=Boolean }
+
+    { 1000000026;2;Field  ;
+                Name=CompGoalPotAssessScaleNum2;
+                CaptionML=[DEU=KZP. Skala Nummer;
+                           ENU=CGP Scale Num];
+                SourceExpr=CompGoalPotAssessScaleNum;
+                ImplicitType=Integer }
+
+    { 1000000013;1;Group  ;
+                CaptionML=[DEU=Personal Eigenschaft;
+                           ENU=Employee Property];
+                Visible=GbEmplProp;
+                GroupType=Group }
+
+    { 1000000006;2;Field  ;
+                Name=PropertyAll2;
+                CaptionML=[DEU=Eig. Alle;
+                           ENU=Prop All];
+                SourceExpr=PropertyAll;
+                ImplicitType=Boolean }
+
+    { 1000000007;2;Field  ;
+                Name=PropertyCurrentPeriod2;
+                CaptionML=[DEU=Eig. Aktuelle Periode;
+                           ENU=Prop Current Period];
+                SourceExpr=PropertyCurrentPeriod;
+                ImplicitType=Boolean }
+
+    { 1000000010;2;Field  ;
+                Name=PropertyEvaluationTarget2;
+                CaptionML=[DEU=Eig. Sollvorgabe;
+                           ENU=Prop Evaluation Target];
+                SourceExpr=PropertyEvaluationTarget;
+                ImplicitType=Boolean }
+
+    { 1000000012;2;Field  ;
+                Name=PropertyTargetScaleMax2;
+                CaptionML=[DEU=Eig. Skala Maximal;
+                           ENU=Prop Scale Max];
+                SourceExpr=PropertyTargetScaleMax;
+                ImplicitType=Boolean }
+
+    { 1000000014;2;Field  ;
+                Name=PropertyTargetScaleNum2;
+                CaptionML=[DEU=Eig. Skala Nummer;
+                           ENU=Prop Scale Num];
+                SourceExpr=PropertyTargetScaleNum;
+                ImplicitType=Integer }
+
+    { 1000000015;2;Field  ;
+                Name=PropertyPerformAssessment2;
+                CaptionML=[DEU=Eig. Leistungsbewertung;
+                           ENU=Prop Perform Assessment];
+                SourceExpr=PropertyPerformAssessment;
+                ImplicitType=Boolean }
+
+    { 1000000016;2;Field  ;
+                Name=PropertyAssessScaleMax2;
+                CaptionML=[DEU=Eig. Skala Maximal;
+                           ENU=Prop Scale Max];
+                SourceExpr=PropertyAssessScaleMax;
+                ImplicitType=Boolean }
+
+    { 1000000017;2;Field  ;
+                Name=PropertyAssessScaleNum2;
+                CaptionML=[DEU=Eig. Skala Nummer;
+                           ENU=Prop Scale Num];
+                SourceExpr=PropertyAssessScaleNum;
+                ImplicitType=Integer }
+
+    { 1000000069;1;Group  ;
+                CaptionML=[DEU=Stellenbeschreibung Kompetenz/Ziel/Potenzial/Eigenschaft;
+                           ENU=Job Description Competence/Goal/Potential/Property];
+                Visible=GbJobCompGoalPotProp;
+                GroupType=Group }
+
+    { 1000000068;2;Field  ;
+                Name=CompGoalPotAll3;
+                CaptionML=[DEU=KZP. Alle;
+                           ENU=CGP All];
+                SourceExpr=CompGoalPotAll;
+                ImplicitType=Boolean }
+
+    { 1000000067;2;Field  ;
+                Name=CompGoalPotCurrentPeriod3;
+                CaptionML=[DEU=KZP. Aktuelle Periode;
+                           ENU=CGP Current Period];
+                SourceExpr=CompGoalPotCurrentPeriod;
+                ImplicitType=Boolean }
+
+    { 1000000065;2;Field  ;
+                Name=CompGoalPotTargetScaleMax3;
+                CaptionML=[DEU=KZP. Skala Maximal;
+                           ENU=CGP Scale Max];
+                SourceExpr=CompGoalPotTargetScaleMax;
+                ImplicitType=Boolean }
+
+    { 1000000064;2;Field  ;
+                Name=CompGoalPotTargetScaleNum3;
+                CaptionML=[DEU=KZP. Skala Nummer;
+                           ENU=CGP Scale Num];
+                SourceExpr=CompGoalPotTargetScaleNum;
+                ImplicitType=Integer }
+
+    { 1000000060;2;Field  ;
+                Name=PropertyAll3;
+                CaptionML=[DEU=Eig. Alle;
+                           ENU=Prop All];
+                SourceExpr=PropertyAll;
+                ImplicitType=Boolean }
+
+    { 1000000059;2;Field  ;
+                Name=PropertyCurrentPeriod3;
+                CaptionML=[DEU=Eig. Aktuelle Periode;
+                           ENU=Prop Current Period];
+                SourceExpr=PropertyCurrentPeriod;
+                ImplicitType=Boolean }
+
+    { 1000000058;2;Field  ;
+                Name=PropertyEvaluationTarget3;
+                CaptionML=[DEU=Eig. Sollvorgabe;
+                           ENU=Prop Evaluation Target];
+                SourceExpr=PropertyEvaluationTarget;
+                ImplicitType=Boolean }
+
+    { 1000000057;2;Field  ;
+                Name=PropertyTargetScaleMax3;
+                CaptionML=[DEU=Eig. Skala Maximal;
+                           ENU=Prop Scale Max];
+                SourceExpr=PropertyTargetScaleMax;
+                ImplicitType=Boolean }
+
+    { 1000000056;2;Field  ;
+                Name=PropertyTargetScaleNum3;
+                CaptionML=[DEU=Eig. Skala Nummer;
+                           ENU=Prop Scale Num];
+                SourceExpr=PropertyTargetScaleNum;
+                ImplicitType=Integer }
+
+    { 1000000052;1;Group  ;
+                CaptionML=[DEU=Stellenbeschreibung Kompetenz/Ziel/Potenzial;
+                           ENU=Job Description Competence/Goal/Potential];
+                Visible=GbJobCompGoalPot;
+                GroupType=Group }
+
+    { 1000000051;2;Field  ;
+                Name=CompGoalPotAll4;
+                CaptionML=[DEU=KZP. Alle;
+                           ENU=CGP All];
+                SourceExpr=CompGoalPotAll;
+                ImplicitType=Boolean }
+
+    { 1000000050;2;Field  ;
+                Name=CompGoalPotCurrentPeriod4;
+                CaptionML=[DEU=KZP. Aktuelle Periode;
+                           ENU=CGP Current Period];
+                SourceExpr=CompGoalPotCurrentPeriod;
+                ImplicitType=Boolean }
+
+    { 1000000048;2;Field  ;
+                Name=CompGoalPotTargetScaleMax4;
+                CaptionML=[DEU=KZP. Skala Maximal;
+                           ENU=CGP Scale Max];
+                SourceExpr=CompGoalPotTargetScaleMax;
+                ImplicitType=Boolean }
+
+    { 1000000047;2;Field  ;
+                Name=CompGoalPotTargetScaleNum4;
+                CaptionML=[DEU=KZP. Skala Nummer;
+                           ENU=CGP Scale Num];
+                SourceExpr=CompGoalPotTargetScaleNum;
+                ImplicitType=Integer }
+
+    { 1000000043;1;Group  ;
+                CaptionML=[DEU=Stellenbeschreibung Eigenschaft;
+                           ENU=Job Description Property];
+                Visible=GbJobProp;
+                GroupType=Group }
+
+    { 1000000042;2;Field  ;
+                Name=PropertyAll4;
+                CaptionML=[DEU=Eig. Alle;
+                           ENU=Prop All];
+                SourceExpr=PropertyAll;
+                ImplicitType=Boolean }
+
+    { 1000000041;2;Field  ;
+                Name=PropertyCurrentPeriod4;
+                CaptionML=[DEU=Eig. Aktuelle Periode;
+                           ENU=Prop Current Period];
+                SourceExpr=PropertyCurrentPeriod;
+                ImplicitType=Boolean }
+
+    { 1000000039;2;Field  ;
+                Name=PropertyTargetScaleMax4;
+                CaptionML=[DEU=Eig. Skala Maximal;
+                           ENU=Prop Scale Max];
+                SourceExpr=PropertyTargetScaleMax;
+                ImplicitType=Boolean }
+
+    { 1000000038;2;Field  ;
+                Name=PropertyTargetScaleNum4;
+                CaptionML=[DEU=Eig. Skala Nummer;
+                           ENU=Prop Scale Num];
+                SourceExpr=PropertyTargetScaleNum;
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+    VAR
+      GuApplServices@1113500001 : Codeunit 5056255;
+      GrSetupTM@1113500003 : Record 5056275;
+      TgError001@1113500005 : TextConst 'DEU=Kein Datensatz im Zugriff;ENU=Invalid Record';
+      GoScaleDef@1000000002 : ' ,Employee Competence/Goal/Potential/Property,Employee Competence/Goal/Potential,Employee Property,Job Description Competence/Goal/Potential/Property,Job Description Competence/Goal/Potential,Job Description Property';
+      GbEmplCompGoalPotProp@1000000000 : Boolean INDATASET;
+      GbEmplCompGoalPot@1000000001 : Boolean INDATASET;
+      GbEmplProp@1000000003 : Boolean INDATASET;
+      GbJobCompGoalPotProp@1000000006 : Boolean INDATASET;
+      GbJobCompGoalPot@1000000005 : Boolean INDATASET;
+      GbJobProp@1000000004 : Boolean INDATASET;
+
+    PROCEDURE Def@1000000000(PoScaleDef@1000000000 : 'All,Competence/Goal/Potential,Property');
+    BEGIN
+      GoScaleDef := PoScaleDef;
+    END;
+
+    PROCEDURE Back@1000000001(VAR BbCompGoalPotAll@1000000002 : Boolean;VAR BbCompGoalPotCurrentPeriod@1000000003 : Boolean;VAR BbCompGoalPotEvaluationTarget@1000000004 : Boolean;VAR BbCompGoalPotTargetScaleMax@1000000013 : Boolean;VAR BiCompGoalPotTargetScaleNum@1000000011 : Integer;VAR BbCompGoalPotPerformAssessment@1000000005 : Boolean;VAR BbCompGoalPotAssessScaleMax@1000000009 : Boolean;VAR BiCompGoalPotAssessScaleNum@1000000008 : Integer;VAR BbPropertyAll@1000000006 : Boolean;VAR BbPropertyCurrentPeriod@1000000007 : Boolean;VAR BbPropertyEvaluationTarget@1000000001 : Boolean;VAR BbPropertyTargetScaleMax@1000000015 : Boolean;VAR BiPropertyTargetScaleNum@1000000014 : Integer;VAR BbPropertyPerformAssessment@1000000000 : Boolean;VAR BbPropertyAssessScaleMax@1000000012 : Boolean;VAR BiPropertyAssessScaleNum@1000000010 : Integer);
+    BEGIN
+      BbCompGoalPotAll := Rec.CompGoalPotAll;
+      BbCompGoalPotCurrentPeriod := Rec.CompGoalPotCurrentPeriod;
+      BbCompGoalPotEvaluationTarget := Rec.CompGoalPotEvaluationTarget;
+      BbCompGoalPotTargetScaleMax := Rec.CompGoalPotTargetScaleMax;
+      BiCompGoalPotTargetScaleNum := Rec.CompGoalPotTargetScaleNum;
+      BbCompGoalPotPerformAssessment := Rec.CompGoalPotPerformAssessment;
+      BbCompGoalPotAssessScaleMax := Rec.CompGoalPotAssessScaleMax;
+      BiCompGoalPotAssessScaleNum := Rec.CompGoalPotAssessScaleNum;
+      BbPropertyAll := Rec.PropertyAll;
+      BbPropertyCurrentPeriod := Rec.PropertyCurrentPeriod;
+      BbPropertyEvaluationTarget := Rec.PropertyEvaluationTarget;
+      BbPropertyTargetScaleMax := Rec.PropertyTargetScaleMax;
+      BiPropertyTargetScaleNum := Rec.PropertyTargetScaleNum;
+      BbPropertyPerformAssessment := Rec.PropertyPerformAssessment;
+      BbPropertyAssessScaleMax := Rec.PropertyAssessScaleMax;
+      BiPropertyAssessScaleNum := Rec.PropertyAssessScaleNum;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

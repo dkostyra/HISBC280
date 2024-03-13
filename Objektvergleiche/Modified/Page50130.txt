@@ -1,0 +1,249 @@
+OBJECT Page 50130 RecLinkTKFW
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.07.23;
+    Time=11:23:12;
+    Modified=Yes;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    SourceTable=Table5049002;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 60000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 60001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 60002;2  ;Field     ;
+                SourceExpr="Link ID";
+                ImplicitType=Integer }
+
+    { 60055;2  ;Field     ;
+                Name=FormattedLinkID;
+                SourceExpr=FORMAT("Link ID",0,1) }
+
+    { 60054;2  ;Field     ;
+                SourceExpr="Record ID";
+                ImplicitType=RecordID }
+
+    { 60053;2  ;Field     ;
+                Name=FormattedREcordID;
+                SourceExpr=FORMAT("Record ID",0,1) }
+
+    { 60013;2  ;Field     ;
+                SourceExpr="Source ID";
+                ImplicitType=RecordID }
+
+    { 60003;2  ;Field     ;
+                Name=FormattedSourceID;
+                SourceExpr=FORMAT("Source ID") }
+
+    { 60004;2  ;Field     ;
+                SourceExpr=URL1;
+                ImplicitType=Text250 }
+
+    { 60005;2  ;Field     ;
+                SourceExpr=URL2;
+                ImplicitType=Text250 }
+
+    { 60006;2  ;Field     ;
+                SourceExpr=URL3;
+                ImplicitType=Text250 }
+
+    { 60007;2  ;Field     ;
+                SourceExpr=URL4;
+                ImplicitType=Text250 }
+
+    { 60008;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text250 }
+
+    { 60009;2  ;Field     ;
+                SourceExpr=Created;
+                ImplicitType=DateTime }
+
+    { 60010;2  ;Field     ;
+                SourceExpr="User ID";
+                ImplicitType=Text132 }
+
+    { 60011;2  ;Field     ;
+                SourceExpr="Starting Date";
+                ImplicitType=Date }
+
+    { 60012;2  ;Field     ;
+                SourceExpr="Ending Date";
+                ImplicitType=Date }
+
+    { 60014;2  ;Field     ;
+                SourceExpr="Sales Quote";
+                ImplicitType=Option }
+
+    { 60015;2  ;Field     ;
+                SourceExpr="Sales Order";
+                ImplicitType=Option }
+
+    { 60016;2  ;Field     ;
+                SourceExpr="Sales Invoice";
+                ImplicitType=Option }
+
+    { 60017;2  ;Field     ;
+                SourceExpr="Sales Cr. Memo";
+                ImplicitType=Option }
+
+    { 60018;2  ;Field     ;
+                SourceExpr="Sales Blanket Order";
+                ImplicitType=Option }
+
+    { 60019;2  ;Field     ;
+                SourceExpr="Sales Return Order";
+                ImplicitType=Option }
+
+    { 60020;2  ;Field     ;
+                SourceExpr="Archived Sales Quote";
+                ImplicitType=Option }
+
+    { 60021;2  ;Field     ;
+                SourceExpr="Archived Sales Order";
+                ImplicitType=Option }
+
+    { 60022;2  ;Field     ;
+                SourceExpr="Archived Sales Invoice";
+                ImplicitType=Option }
+
+    { 60023;2  ;Field     ;
+                SourceExpr="Archived Sales Cr. Memo";
+                ImplicitType=Option }
+
+    { 60024;2  ;Field     ;
+                SourceExpr="Archived Sales Blanket Order";
+                ImplicitType=Option }
+
+    { 60025;2  ;Field     ;
+                SourceExpr="Archived Sales Return Order";
+                ImplicitType=Option }
+
+    { 60026;2  ;Field     ;
+                SourceExpr="Posted Sales Invoice";
+                ImplicitType=Option }
+
+    { 60027;2  ;Field     ;
+                SourceExpr="Posted Sales Shipment";
+                ImplicitType=Option }
+
+    { 60028;2  ;Field     ;
+                SourceExpr="Posted Sales Cr. Memo";
+                ImplicitType=Option }
+
+    { 60029;2  ;Field     ;
+                SourceExpr="Posted Sales Ret. Receipt";
+                ImplicitType=Option }
+
+    { 60030;2  ;Field     ;
+                SourceExpr="Purchase Quote";
+                ImplicitType=Option }
+
+    { 60031;2  ;Field     ;
+                SourceExpr="Purchase Order";
+                ImplicitType=Option }
+
+    { 60032;2  ;Field     ;
+                SourceExpr="Purchase Invoice";
+                ImplicitType=Option }
+
+    { 60033;2  ;Field     ;
+                SourceExpr="Purchase Cr. Memo";
+                ImplicitType=Option }
+
+    { 60034;2  ;Field     ;
+                SourceExpr="Purchase Blanket Order";
+                ImplicitType=Option }
+
+    { 60035;2  ;Field     ;
+                SourceExpr="Purchase Return Order";
+                ImplicitType=Option }
+
+    { 60036;2  ;Field     ;
+                SourceExpr="Archived Purchase Quote";
+                ImplicitType=Option }
+
+    { 60037;2  ;Field     ;
+                SourceExpr="Archived Purchase Order";
+                ImplicitType=Option }
+
+    { 60038;2  ;Field     ;
+                SourceExpr="Archived Purchase Invoice";
+                ImplicitType=Option }
+
+    { 60039;2  ;Field     ;
+                SourceExpr="Archived Purchase Credit Memo";
+                ImplicitType=Option }
+
+    { 60040;2  ;Field     ;
+                SourceExpr="Archived Purchase Blkt. Order";
+                ImplicitType=Option }
+
+    { 60041;2  ;Field     ;
+                SourceExpr="Archived Purchase Return Order";
+                ImplicitType=Option }
+
+    { 60042;2  ;Field     ;
+                SourceExpr="Posted Purchase Invoice";
+                ImplicitType=Option }
+
+    { 60043;2  ;Field     ;
+                SourceExpr="Posted Purchase Receipt";
+                ImplicitType=Option }
+
+    { 60044;2  ;Field     ;
+                SourceExpr="Posted Purchase Cr. Memo";
+                ImplicitType=Option }
+
+    { 60045;2  ;Field     ;
+                SourceExpr="Posted Purchase Ret. Shipm.";
+                ImplicitType=Option }
+
+    { 60046;2  ;Field     ;
+                SourceExpr="Service Quote";
+                ImplicitType=Option }
+
+    { 60047;2  ;Field     ;
+                SourceExpr="Service Order";
+                ImplicitType=Option }
+
+    { 60048;2  ;Field     ;
+                SourceExpr="Service Invoice";
+                ImplicitType=Option }
+
+    { 60049;2  ;Field     ;
+                SourceExpr="Service Cr. Memo";
+                ImplicitType=Option }
+
+    { 60050;2  ;Field     ;
+                SourceExpr="Posted Service Invoice";
+                ImplicitType=Option }
+
+    { 60051;2  ;Field     ;
+                SourceExpr="Posted Service Shipment";
+                ImplicitType=Option }
+
+    { 60052;2  ;Field     ;
+                SourceExpr="Posted Service Cr. Memo";
+                ImplicitType=Option }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

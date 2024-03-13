@@ -1,0 +1,125 @@
+OBJECT Report 50108 Copy Jobs
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.07.23;
+    Time=14:20:12;
+    Version List=KVS14.34;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projekte kopieren;
+               ENU=Copy Jobs];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  //IF SourceJobNo = '' THEN BEGIN
+                  //  ERROR(C_SourceJobNoErr);
+                  //END;
+                END;
+
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Job                 ;
+               DataItemTable=Table167;
+               DataItemTableView=SORTING(No.);
+               OnPreDataItem=BEGIN
+                               IF NOT CONFIRM(txtConfCopy,FALSE,Job.COUNT) THEN
+                                 CurrReport.BREAK;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  CopyJob(Job."No.");
+                                END;
+
+               ReqFilterFields=No.,Bill-to Customer No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 50000;   ;Container ;
+                  ContainerType=ContentArea }
+
+      { 50001;1  ;Group     ;
+                  Name=Options;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options];
+                  GroupType=Group }
+
+      { 50002;2  ;Field     ;
+                  CaptionML=[DEU=Neues Startdatum;
+                             ENU=New Starting Date];
+                  SourceExpr=NewStartingDate }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      SourceJobNo@50000 : Code[20];
+      C_SourceJobNoErr@50001 : TextConst 'DEU=Es muss das Ausgangsprojekt angegeben sein von dem kopiert werden soll.;ENU=The source project must be specified from which the copy is to be made.';
+      SourceJob@50002 : Record 167;
+      NewStartingDate@50003 : Date;
+      txtConfCopy@50004 : TextConst 'DEU=Sie sind im Begriff, %1 Projekte zu kopieren. M”chten Sie fortfahren?;ENU=Do you really want to copy %1 Jobs?';
+
+    LOCAL PROCEDURE CopyJob@50004(JobNo@50000 : Code[20]);
+    VAR
+      NewJob@50001 : Record 167;
+    BEGIN
+
+      NewJob.INIT;
+      NewJob.INSERT(TRUE);
+      NewJob.VALIDATE("Sell-to Customer No.",Job."Sell-to Customer No.");
+      NewJob.VALIDATE(Status,Job.Status);
+      NewJob.VALIDATE("Person Responsible",Job."Person Responsible");
+      NewJob.VALIDATE("Person Responsible Substitute",Job."Person Responsible Substitute");
+      NewJob.VALIDATE("Salesperson Code",Job."Salesperson Code");
+      NewJob.VALIDATE("Responsibility Center",Job."Responsibility Center");
+      NewJob.VALIDATE(Description,Job.Description);
+      NewJob."Description 2" := Job."Description 2";
+      NewJob."Individual Field Caption 1" := Job."Individual Field Caption 1";
+      NewJob."Individual Field Caption 2" := Job."Individual Field Caption 2";
+      NewJob."Individual Field Caption 3" := Job."Individual Field Caption 3";
+      NewJob."Individual Field Caption 4" := Job."Individual Field Caption 4";
+      NewJob."Individual Field Caption 5" := Job."Individual Field Caption 5";
+      NewJob."Individual Field Caption 6" := Job."Individual Field Caption 6";
+      NewJob."Individual Field Value 1" := Job."Individual Field Value 1";
+      NewJob."Individual Field Value 2" := Job."Individual Field Value 2";
+      NewJob."Individual Field Value 3" := Job."Individual Field Value 3";
+      NewJob."Individual Field Value 4" := Job."Individual Field Value 4";
+      NewJob."Individual Field Value 5" := Job."Individual Field Value 5";
+      NewJob."Individual Field Value 6" := Job."Individual Field Value 6";
+      NewJob.VALIDATE("Job Type",Job."Job Type");
+      NewJob.VALIDATE("Business Area",Job."Business Area");
+      NewJob.VALIDATE("Adv./Paym. Planing Level",Job."Adv./Paym. Planing Level");
+      NewJob.VALIDATE("Posting Level for Job Doc.",Job."Posting Level for Job Doc.");
+      NewJob.VALIDATE("Starting Date",NewStartingDate);
+      NewJob.VALIDATE("VT Job No.",Job."No.");
+      NewJob.VALIDATE("Payment Terms Code",Job."Payment Terms Code");
+      NewJob.MODIFY(TRUE);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-19  stw     528          Created
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

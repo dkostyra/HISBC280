@@ -1,0 +1,1098 @@
+OBJECT Codeunit 50210 Zerberus Sanction Check Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    TableNo=472;
+    OnRun=VAR
+            Param@50002 : Text;
+          BEGIN
+            IF NOT CheckSetupForWebservice THEN BEGIN
+              ERROR(C_InterfaceSetupError);
+            END;
+            IF STRPOS("Parameter String",';') > 0 THEN BEGIN
+              Param := COPYSTR("Parameter String",1,STRPOS("Parameter String",';')-1);
+              CASE Param OF
+                'OpenEntries':
+                  BEGIN
+                    CheckOpenEntriesWithJobQueue;
+                  END;
+                'FullCheck':
+                  BEGIN
+                    FullCheck;
+                  END;
+                ELSE BEGIN
+                  CheckOpenEntriesWithJobQueue;
+                END;
+              END;
+            END;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      SOAPWebServiceMgt@50001 : Codeunit 1290;
+      SAPInterfaceSetup@50002 : Record 50200;
+      XMLInStream@50003 : InStream;
+      TempBlob@50004 : TEMPORARY Record 99008535;
+      StartDateTime@50005 : DateTime;
+      CurrTransactionNo@50006 : Code[20];
+      HasSetup@50007 : Boolean;
+      TempXMLBuffer@50008 : TEMPORARY Record 1235;
+      HideXMLBufferError@60000 : Boolean;
+      TransactionBlockArr@60001 : ARRAY [2] OF Code[20];
+      C_InterfaceSetupError@60002 : TextConst 'DEU=Die Einrichtung der SAP Schnittstelle ist nicht korrekt.;ENU=The SAP interface setup is not correct.';
+
+    LOCAL PROCEDURE _General_@50033();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CheckSetup@50027();
+    BEGIN
+      IF NOT HasSetup THEN BEGIN
+        SAPInterfaceSetup.GET;
+        HasSetup := TRUE;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckSetupForWebservice@50065() : Boolean;
+    BEGIN
+      CheckSetup;
+      IF NOT SAPInterfaceSetup."Sanction check active" THEN BEGIN
+        EXIT(FALSE);
+      END;
+      SAPInterfaceSetup.TESTFIELD("S. Check Endpoint Address");
+      SAPInterfaceSetup.TESTFIELD("Sanction Check Password");
+      SAPInterfaceSetup.TESTFIELD("Sanction Check Username");
+      SAPInterfaceSetup.TESTFIELD("Transation Nos.");
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE GetNextTransactionNo@50002() : Code[20];
+    VAR
+      NoSeriesMgtLoc@50001 : Codeunit 396;
+    BEGIN
+      EXIT(NoSeriesMgtLoc.GetNextNo(SAPInterfaceSetup."Transation Nos.",TODAY,TRUE));
+    END;
+
+    LOCAL PROCEDURE __FillLogAndRunCheck__@50034();
+    BEGIN
+    END;
+
+    PROCEDURE CheckCustomerOnAfterFinishModify@50000(VAR CustVar@50000 : Record 18);
+    BEGIN
+      IF NOT CheckSetupForWebservice THEN BEGIN
+        EXIT;
+      END;
+      IF CustVar.Maintenance = CustVar.Maintenance::"In Progress" THEN BEGIN
+        IF (CustVar."Blocked By" = CustVar."Blocked By"::"Checking Mandatory Fields") AND
+           (CustVar.Blocked <> CustVar.Blocked::" ")
+        THEN BEGIN
+          CustVar."Blocked By" := CustVar."Blocked By"::"Mandat. Fields & Sanction Check";
+          CustVar."Sanction Check Status" := CustVar."Sanction Check Status"::Pending;
+          CustVar.Blocked := CustVar.Blocked::All;
+        END;
+        EXIT;
+      END;
+      IF CustVar."Sanction Check Status" = CustVar."Sanction Check Status"::Pending THEN BEGIN
+        // Fill Protocoll
+        CurrTransactionNo := GetNextTransactionNo;
+        IF FillProtocolFromCust(CustVar,FALSE) THEN BEGIN
+          COMMIT;
+          CustVar."Blocked By" := CustVar."Blocked By"::" ";
+          CustVar."Sanction Check Status" := CustVar."Sanction Check Status"::Pending;
+          CustVar.Blocked := CustVar.Blocked::" ";
+          CustVar.MODIFY(FALSE);
+        END;
+      END;
+    END;
+
+    PROCEDURE CheckVendorOnAfterFinishModify@50007(VAR VendVar@50000 : Record 23);
+    BEGIN
+      IF NOT CheckSetupForWebservice THEN BEGIN
+        EXIT;
+      END;
+      IF VendVar.Maintenance = VendVar.Maintenance::"In Progress" THEN BEGIN
+        IF (VendVar."Blocked By" = VendVar."Blocked By"::"Checking Mandatory Fields")AND
+           (VendVar.Blocked <> VendVar.Blocked::" ")
+        THEN BEGIN
+          VendVar."Blocked By" := VendVar."Blocked By"::"Mandat. Fields & Sanction Check";
+          VendVar."Sanction Check Status" := VendVar."Sanction Check Status"::Pending;
+          VendVar.Blocked := VendVar.Blocked::All;
+        END;
+        EXIT;
+      END;
+      IF VendVar."Sanction Check Status" = VendVar."Sanction Check Status"::Pending THEN BEGIN
+        // Fill Protocoll
+        CurrTransactionNo := GetNextTransactionNo;
+        IF FillProtocolFromVend(VendVar,FALSE) THEN BEGIN
+          COMMIT;
+          VendVar."Blocked By" := VendVar."Blocked By"::" ";
+          VendVar."Sanction Check Status" := VendVar."Sanction Check Status"::Pending;
+          VendVar.Blocked := VendVar.Blocked::" ";
+          VendVar.MODIFY(FALSE);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE FullCheck@50013();
+    VAR
+      TempCustomerLoc@50000 : TEMPORARY Record 18;
+      TempVendorLoc@50001 : TEMPORARY Record 23;
+      SanctionDataProtocolLoc@50002 : Record 50210;
+      LastTransactionNoLoc@60000 : Code[20];
+    BEGIN
+      IF NOT CheckSetupForWebservice THEN BEGIN
+        EXIT;
+      END;
+      CLEAR(TransactionBlockArr);
+      // Check Vendor
+      // Fill Protocoll
+      CurrTransactionNo := GetNextTransactionNo;
+      TransactionBlockArr[1] := CurrTransactionNo;
+      IF FillProtocolFromVend(TempVendorLoc,TRUE) THEN BEGIN
+        COMMIT;
+      END;
+      // Check Customer
+      // Fill Protocoll
+      CurrTransactionNo := GetNextTransactionNo;
+      IF FillProtocolFromCust(TempCustomerLoc,TRUE) THEN BEGIN
+        COMMIT;
+      END;
+      TransactionBlockArr[2] := CurrTransactionNo;
+
+      SanctionDataProtocolLoc.SETRANGE("Transaction No.",TransactionBlockArr[1],TransactionBlockArr[2]);
+      IF SanctionDataProtocolLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          IF LastTransactionNoLoc <> SanctionDataProtocolLoc."Transaction No." THEN BEGIN
+            SanctionDataProtocolLoc.SETRANGE("Transaction No.",SanctionDataProtocolLoc."Transaction No.");
+            CurrTransactionNo := SanctionDataProtocolLoc."Transaction No.";
+            RunCheck(SanctionDataProtocolLoc);
+            HandleResponse(CurrTransactionNo);
+            SanctionDataProtocolLoc.SETRANGE("Transaction No.");
+          END;
+          LastTransactionNoLoc := SanctionDataProtocolLoc."Transaction No.";
+        UNTIL SanctionDataProtocolLoc.NEXT = 0;
+        SendMailToSCheckOfficer(LastTransactionNoLoc);
+      END;
+    END;
+
+    LOCAL PROCEDURE FillProtocolFromCust@50005(CustomerPar@50000 : Record 18;FullCheckPar@50002 : Boolean) NewRecordsInserted : Boolean;
+    VAR
+      SanctionDataProtocolLoc@50001 : Record 50210;
+      BlockCounterLoc@60000 : Integer;
+    BEGIN
+      NewRecordsInserted := FALSE;
+      CustomerPar.SETFILTER(Name,'<>%1','');
+      IF CustomerPar."No." = '' THEN BEGIN
+        CustomerPar.FINDSET(FALSE,FALSE);
+      END ELSE BEGIN
+        CustomerPar.SETRANGE("No.",CustomerPar."No.");
+      END;
+      REPEAT
+        IF BlockCounterLoc = 200 THEN BEGIN
+          CurrTransactionNo := GetNextTransactionNo;
+          BlockCounterLoc := 0;
+        END;
+        //HIS043.dako++
+        IF NOT SkipCustomerFullCheck(CustomerPar) THEN BEGIN
+        //HIS043.dako--
+          SanctionDataProtocolLoc.INIT;
+          SanctionDataProtocolLoc."Transaction No." := CurrTransactionNo;
+          SanctionDataProtocolLoc.Type := SanctionDataProtocolLoc.Type::Customer;
+          SanctionDataProtocolLoc."No." := CustomerPar."No.";
+          SanctionDataProtocolLoc."Out. Action" := SanctionDataProtocolLoc."Out. Action"::Update;
+          SanctionDataProtocolLoc."Out. Address" := CustomerPar.Address;
+          SanctionDataProtocolLoc."Out. City" := CustomerPar.City;
+          SanctionDataProtocolLoc."Out. Country Code" := CustomerPar."Country/Region Code";
+          SanctionDataProtocolLoc."Out. Name" := CustomerPar.Name;
+          SanctionDataProtocolLoc.Status := SanctionDataProtocolLoc.Status::Open;
+          SanctionDataProtocolLoc.INSERT(TRUE);
+          NewRecordsInserted := TRUE;
+          // set sanction status
+          CustomerPar."Sanction Check Status" := CustomerPar."Sanction Check Status"::Pending;
+          CustomerPar.MODIFY(FALSE);;
+          BlockCounterLoc += 1;
+        END;     //HIS043.dako++
+
+      UNTIL CustomerPar.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE FillProtocolFromVend@50010(VendorPar@50000 : Record 23;FullCheckPar@50002 : Boolean) NewRecordsInserted : Boolean;
+    VAR
+      SanctionDataProtocolLoc@50001 : Record 50210;
+      BlockCounterLoc@60000 : Integer;
+    BEGIN
+      NewRecordsInserted := FALSE;
+      VendorPar.SETFILTER(Name,'<>%1','');
+      IF VendorPar."No." = '' THEN BEGIN
+        VendorPar.FINDSET(FALSE,FALSE);
+      END ELSE BEGIN
+        VendorPar.SETRANGE("No.",VendorPar."No.");
+      END;
+      REPEAT
+        IF BlockCounterLoc = 200 THEN BEGIN
+          CurrTransactionNo := GetNextTransactionNo;
+          BlockCounterLoc := 0;
+        END;
+        //HIS043.dako++
+        IF NOT SkipVendorFullCheck(VendorPar) THEN BEGIN
+        //HIS043.dako--
+          SanctionDataProtocolLoc.INIT;
+          SanctionDataProtocolLoc."Transaction No." := CurrTransactionNo;
+          SanctionDataProtocolLoc.Type := SanctionDataProtocolLoc.Type::Vendor;
+          SanctionDataProtocolLoc."No." := VendorPar."No.";
+          SanctionDataProtocolLoc."Out. Action" := SanctionDataProtocolLoc."Out. Action"::Update;
+          SanctionDataProtocolLoc."Out. Address" := VendorPar.Address;
+          SanctionDataProtocolLoc."Out. City" := VendorPar.City;
+          SanctionDataProtocolLoc."Out. Country Code" := VendorPar."Country/Region Code";
+          SanctionDataProtocolLoc."Out. Name" := VendorPar.Name;
+          SanctionDataProtocolLoc.Status := SanctionDataProtocolLoc.Status::Open;
+          SanctionDataProtocolLoc.INSERT(TRUE);
+          NewRecordsInserted := TRUE;
+
+          // set sanction status
+          VendorPar."Sanction Check Status" := VendorPar."Sanction Check Status"::Pending;
+          VendorPar.MODIFY(FALSE);
+          BlockCounterLoc += 1;
+        END;     //HIS043.dako++
+      UNTIL VendorPar.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE __HandleWebservice__@50035();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE RunCheck@50003(VAR SanctionDataVar@50000 : Record 50210);
+    VAR
+      ResponseInStreamLoc@50003 : InStream;
+      ResponseOutStreamLoc@60000 : OutStream;
+    BEGIN
+      // Get Data for Request
+      CreateRequest(SanctionDataVar);
+
+      // Build Request
+      StartDateTime := CREATEDATETIME(TODAY,TIME);
+      CLEAR(SOAPWebServiceMgt);
+      // HIS.dako ++
+      //SOAPWebServiceMgt.SetGlobals(XMLInStream,SAPInterfaceSetup."S. Check Endpoint Address",SAPInterfaceSetup."Sanction Check Username",SAPInterfaceSetup."Sanction Check Password");
+      SOAPWebServiceMgt.SetGlobals(XMLInStream,SAPInterfaceSetup."S. Check Endpoint Address"+SAPInterfaceSetup."S. Check Endpoint Address 2",SAPInterfaceSetup."Sanction Check Username",SAPInterfaceSetup."Sanction Check Password");
+      // HIS.dako--
+      SOAPWebServiceMgt.SetTraceMode(FALSE);
+      IF STRPOS(SAPInterfaceSetup."S. Check Endpoint Address",'http://') = 1 THEN BEGIN
+        SOAPWebServiceMgt.DisableHttpsCheck; // Uncomment for https TODO
+      END;
+      SOAPWebServiceMgt.SetZerberusTransaction(TRUE);
+      SOAPWebServiceMgt.SetSoapAction('http://sap.com/xi/WebService/soap1.1');
+      SOAPWebServiceMgt.SetTimeout(600000);
+      SOAPWebServiceMgt.SetContentType('application/xml');
+
+      // Send and get response
+
+      IF SOAPWebServiceMgt.SendRequestToWebService THEN BEGIN // Send Request
+        SOAPWebServiceMgt.GetResponseContent(ResponseInStreamLoc); // Get Response as InStream
+        // Save Response in Temp XML Buffer
+        TempXMLBuffer.DELETEALL(FALSE);
+        TempXMLBuffer.Load(ResponseInStreamLoc);
+
+        IF SAPInterfaceSetup."Save Response in Database" THEN BEGIN
+          SanctionDataVar."Sanction Check Response".CREATEOUTSTREAM(ResponseOutStreamLoc);// := TempBlob.Blob;
+          COPYSTREAM(ResponseOutStreamLoc,ResponseInStreamLoc);
+          SanctionDataVar.MODIFY(FALSE);
+        END;
+      END ELSE BEGIN
+        // Run Error Massage
+        SOAPWebServiceMgt.ProcessFaultResponse('');
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateRequest@50001(VAR SanctionDataVar@50001 : Record 50210);
+    VAR
+      FileMgtLoc@50003 : Codeunit 419;
+      XMLFileNameLoc@50004 : Text;
+      XMLOutStreamLoc@50011 : OutStream;
+      FolderLoc@50000 : Text;
+    BEGIN
+      CLEAR(XMLInStream);
+      CLEAR(XMLOutStreamLoc);
+      TempBlob.DELETEALL(FALSE);
+      TempBlob.INIT;
+      // Create XML with DotNet
+      BuildRequestBody(TempBlob,SanctionDataVar);
+      TempBlob.Blob.CREATEINSTREAM(XMLInStream);
+
+      // Save File from XML DotNet - only for tests TODO
+      {
+      IF (STRPOS(USERID,'KVD') = 1) OR (STRPOS(USERID,'HIADK') <> 0) THEN BEGIN
+        IF CONFIRM('Save xml Request?',TRUE) THEN BEGIN
+          XMLFileNameLoc := FileMgtLoc.ServerTempFileName('xml');
+          FileMgtLoc.BLOBExportToServerFile(TempBlob,XMLFileNameLoc);
+          FileMgtLoc.SelectFolderDialog('Save Request XML',FolderLoc);
+          XMLFileNameLoc := FileMgtLoc.MoveAndRenameClientFile(FileMgtLoc.DownloadTempFile(XMLFileNameLoc),'Request.xml',FolderLoc);
+        END;
+      END;
+      }
+    END;
+
+    LOCAL PROCEDURE BuildRequestBody@50032(VAR TempBlobVar@50004 : Record 99008535;VAR SanctionDataProtocolVar@50010 : Record 50210);
+    VAR
+      XMLMgtLoc@50003 : Codeunit 6224;
+      XMLOutStreamLoc@50000 : OutStream;
+      XMLDocLoc@50002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      CurrNodeLoc@50009 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      CurrNodeLoc1@50008 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      CurrNodeLoc2@50006 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      NewChildLoc@50007 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+    BEGIN
+      // https://blogs.msdn.microsoft.com/nav/2010/03/24/how-to-createread-xml-file-from-microsoft-dynamics-nav-without-using-xmlports/
+      // Create XML with DotNet
+      XMLDocLoc := XMLDocLoc.XmlDocument;
+
+      // Inclusion 1
+      XMLMgtLoc.AddRootElementWithPrefix(XMLDocLoc,'_-DIG_-CS_RFC_XADR_CHECK','','urn:sap-com:document:sap:rfc:functions',CurrNodeLoc);
+
+      // Inclusion 2
+      XMLMgtLoc.AddElement(CurrNodeLoc,'IT_XADR','','',NewChildLoc);
+      CurrNodeLoc1 := CurrNodeLoc;
+      // Inclusion 3
+      CurrNodeLoc := NewChildLoc;
+      IF SanctionDataProtocolVar.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          XMLMgtLoc.AddElement(CurrNodeLoc,'item','','',NewChildLoc);
+          // Inclusion 4
+          CurrNodeLoc2 := NewChildLoc;
+          // Inclusion 5
+          XMLMgtLoc.AddElement(CurrNodeLoc2,'ADDRNUMBER',SanctionDataProtocolVar."No.",'',NewChildLoc);
+          XMLMgtLoc.AddElement(CurrNodeLoc2,'NAME',SanctionDataProtocolVar."Out. Name",'',NewChildLoc);
+          XMLMgtLoc.AddElement(CurrNodeLoc2,'ORT',SanctionDataProtocolVar."Out. City",'',NewChildLoc);
+          XMLMgtLoc.AddElement(CurrNodeLoc2,'LAND',SanctionDataProtocolVar."Out. Country Code",'',NewChildLoc);
+          XMLMgtLoc.AddElement(CurrNodeLoc2,'STRASSE',SanctionDataProtocolVar."Out. Address",'',NewChildLoc);
+        UNTIL SanctionDataProtocolVar.NEXT = 0;
+        XMLMgtLoc.AddElement(CurrNodeLoc1,'I_ACID','RFCFUBA','',NewChildLoc); // RFCFUBA
+        XMLMgtLoc.AddElement(CurrNodeLoc1,'I_CHECKTYPE','INIT','',NewChildLoc); // INIT
+        CASE SanctionDataProtocolVar.Type OF
+          SanctionDataProtocolVar.Type::Customer:
+            BEGIN
+              XMLMgtLoc.AddElement(CurrNodeLoc1,'I_XADRGR','RFCCUST','',NewChildLoc);
+            END;
+          SanctionDataProtocolVar.Type::Vendor:
+            BEGIN
+              XMLMgtLoc.AddElement(CurrNodeLoc1,'I_XADRGR','RFCVEND','',NewChildLoc);
+            END;
+          SanctionDataProtocolVar.Type::Contact:
+            BEGIN
+              XMLMgtLoc.AddElement(CurrNodeLoc1,'I_XADRGR','RFCCONT','',NewChildLoc);
+            END;
+          SanctionDataProtocolVar.Type::"Shipment Address",
+          SanctionDataProtocolVar.Type::Manual:
+            BEGIN
+              XMLMgtLoc.AddElement(CurrNodeLoc1,'I_XADRGR','RFCSHIP','',NewChildLoc);
+            END;
+          ELSE BEGIN
+          END;
+        END;
+        TempBlobVar.Blob.CREATEOUTSTREAM(XMLOutStreamLoc);
+        XMLDocLoc.Save(XMLOutStreamLoc);
+      END;
+    END;
+
+    PROCEDURE TextToBase64@63004(TextPar@63000 : Text;VAR Base64TextVar@63001 : Text);
+    VAR
+      BigTextLoc@50003 : BigText;
+      MemoryStreamLoc@50000 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.MemoryStream";
+      ConvertLoc@50001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert";
+      BytesLoc@50002 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";
+    BEGIN
+      BigTextLoc.ADDTEXT(TextPar);
+      MemoryStreamLoc := MemoryStreamLoc.MemoryStream;
+      BigTextLoc.WRITE(MemoryStreamLoc);
+      MemoryStreamLoc.SetLength(BigTextLoc.LENGTH);
+      BytesLoc := MemoryStreamLoc.ToArray;
+      Base64TextVar := ConvertLoc.ToBase64String(BytesLoc);
+    END;
+
+    PROCEDURE RunSingleCheckFromLog@60000(TransactionNoPar@60000 : Code[20]);
+    VAR
+      SanctionDataProtocolLoc@60001 : Record 50210;
+    BEGIN
+      IF NOT HasSetup THEN BEGIN
+        IF NOT CheckSetupForWebservice THEN BEGIN
+          ERROR(C_InterfaceSetupError);
+        END;
+        SanctionDataProtocolLoc.SETRANGE("Transaction No.",TransactionNoPar);
+        CurrTransactionNo := TransactionNoPar;
+        RunCheck(SanctionDataProtocolLoc);
+        HandleResponse(CurrTransactionNo);
+        SendMailToSCheckOfficer(TransactionNoPar);
+      END;
+    END;
+
+    LOCAL PROCEDURE __HandleResponseFromWebservice__@50036();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE HandleResponse@50022(TransactionNoPar@50001 : Code[20]);
+    VAR
+      SanctionDataProtocolLoc@50002 : Record 50210;
+      TempItemXMLBufferLoc@60004 : TEMPORARY Record 1235;
+      TempItemXMLBufferLoc2@60003 : TEMPORARY Record 1235;
+      TempAuditItemElementXMLBufferLoc@50004 : TEMPORARY Record 1235;
+      IDOfAuditLogLoc@60000 : Text[20];
+      AddressGroupLoc@60001 : Text;
+      TempHitItemElementXMLBufferLoc@60002 : TEMPORARY Record 1235;
+      PercOfMatchStr@60005 : Text;
+      MyNonTempXMLBuffer@60006 : Record 1235;
+    BEGIN
+      // Write Response in Database
+      // Process Data from XML Buffer
+      IDOfAuditLogLoc := GetValueFromBuffer(TempXMLBuffer,'E_AUDITID');
+
+      TempXMLBuffer.RESET;
+      TempXMLBuffer.FindNodesByXPath(TempItemXMLBufferLoc,'/ET_AUDIT/item');
+      REPEAT
+        // Handle General Data
+        HideXMLBufferError := FALSE;
+        TempItemXMLBufferLoc.FindChildElements(TempAuditItemElementXMLBufferLoc);
+        AddressGroupLoc := GetValueFromBuffer(TempXMLBuffer,'OID');
+        AddressGroupLoc := DELSTR(AddressGroupLoc,1,STRPOS(AddressGroupLoc,'/'));
+        CASE AddressGroupLoc OF
+          'RFCCUST':
+            BEGIN
+              SanctionDataProtocolLoc.SETRANGE(Type,SanctionDataProtocolLoc.Type::Customer);
+            END;
+          'RFCVEND':
+            BEGIN
+              SanctionDataProtocolLoc.SETRANGE(Type,SanctionDataProtocolLoc.Type::Vendor);
+            END;
+          'RFCCONT':
+            BEGIN
+              SanctionDataProtocolLoc.SETRANGE(Type,SanctionDataProtocolLoc.Type::Contact);
+            END;
+          'RFCSHIP':
+            BEGIN
+              SanctionDataProtocolLoc.SETRANGE(Type,SanctionDataProtocolLoc.Type::"Shipment Address",SanctionDataProtocolLoc.Type::Manual);
+            END;
+          ELSE BEGIN
+          END;
+        END;
+        SanctionDataProtocolLoc.SETRANGE("Transaction No.",TransactionNoPar);
+        SanctionDataProtocolLoc.SETRANGE("No.",GetValueFromBuffer(TempAuditItemElementXMLBufferLoc,'ADDRNUMBER'));
+        SanctionDataProtocolLoc.FINDFIRST;
+
+        SanctionDataProtocolLoc."Position of the audit log ID" := GetValueFromBuffer(TempAuditItemElementXMLBufferLoc,'AUDITPOS');
+        SanctionDataProtocolLoc."Date of the check in Zerberus" := ConvertDate(GetValueFromBuffer(TempAuditItemElementXMLBufferLoc,'AEDAT'));
+        EVALUATE(SanctionDataProtocolLoc."Time of testing in Zerberus",GetValueFromBuffer(TempAuditItemElementXMLBufferLoc,'AEZET'));
+        SanctionDataProtocolLoc."SAP User ID" := GetValueFromBuffer(TempAuditItemElementXMLBufferLoc,'AENAM');
+        SanctionDataProtocolLoc."Version No. of Sanc. List" := GetValueFromBuffer(TempAuditItemElementXMLBufferLoc,'DPLVERSION');
+        SanctionDataProtocolLoc."ID of the audit log" := IDOfAuditLogLoc;
+        CASE GetValueFromBuffer(TempAuditItemElementXMLBufferLoc,'CHECKSTATUS') OF
+          'OKAY':
+            BEGIN
+              SanctionDataProtocolLoc.VALIDATE("Status Address Check Zerberus",SanctionDataProtocolLoc."Status Address Check Zerberus"::OKAY);
+              ProcessPositiveResponse(SanctionDataProtocolLoc."Transaction No.",SanctionDataProtocolLoc.Type,SanctionDataProtocolLoc."No.");
+            END;
+          'SUSPECT':
+            BEGIN
+              SanctionDataProtocolLoc.VALIDATE("Status Address Check Zerberus",SanctionDataProtocolLoc."Status Address Check Zerberus"::SUSPECT);
+              // ProcessNegativeResponse(SanctionDataProtocolLoc."Transaction No.",SanctionDataProtocolLoc.Type,SanctionDataProtocolLoc."No.")
+              ProcessNegativeResponse(SanctionDataProtocolLoc);
+            END;
+          ELSE BEGIN
+          END;
+        END;
+
+        // Handle Hits
+        HideXMLBufferError := TRUE;
+        TempItemXMLBufferLoc2.COPY(TempItemXMLBufferLoc,TRUE);
+        TempXMLBuffer.RESET;
+        TempXMLBuffer.FindNodesByXPath(TempItemXMLBufferLoc,'/ET_HIT/item');
+        TempItemXMLBufferLoc.FindChildElements(TempHitItemElementXMLBufferLoc);
+        IF NOT TempHitItemElementXMLBufferLoc.ISEMPTY AND FindHitByAuditPos(SanctionDataProtocolLoc."Position of the audit log ID",TempHitItemElementXMLBufferLoc) THEN BEGIN
+          SanctionDataProtocolLoc."Entry No. of suspect enties" := GetValueFromBuffer(TempHitItemElementXMLBufferLoc,'HITID');
+          SanctionDataProtocolLoc."ID of list entry" := GetValueFromBuffer(TempHitItemElementXMLBufferLoc,'DPLPOS');
+          PercOfMatchStr := CONVERTSTR(GetValueFromBuffer(TempHitItemElementXMLBufferLoc,'PERC'),'.',',');
+          EVALUATE(SanctionDataProtocolLoc."Percentage value of matching",PercOfMatchStr);
+          SanctionDataProtocolLoc."Percentage value of matching" := SanctionDataProtocolLoc."Percentage value of matching" * 100;
+          EVALUATE(SanctionDataProtocolLoc."Rank of List Entries by pct.",GetValueFromBuffer(TempHitItemElementXMLBufferLoc,'RANKING'));
+        END;
+
+        TempItemXMLBufferLoc.COPY(TempItemXMLBufferLoc2,TRUE);
+
+        SanctionDataProtocolLoc.Status := SanctionDataProtocolLoc.Status::Complete;
+        SanctionDataProtocolLoc.Duration := CREATEDATETIME(TODAY,TIME) - StartDateTime;
+        SanctionDataProtocolLoc.MODIFY(FALSE);
+      UNTIL TempItemXMLBufferLoc.NEXT = 0;
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE FindHitByAuditPos@60001(AuditPosPar@60000 : Text;VAR XMLBufferVar@60001 : Record 1235) : Boolean;
+    BEGIN
+      IF AuditPosPar = '' THEN BEGIN
+        EXIT(FALSE);
+      END;
+      XMLBufferVar.SETFILTER(Path,'*' + '/ET_HIT/item/' + '*');
+      XMLBufferVar.SETRANGE("Parent Entry No.");
+      XMLBufferVar.SETRANGE(Value,AuditPosPar);
+      IF XMLBufferVar.FINDSET(FALSE,FALSE) THEN BEGIN
+        XMLBufferVar.SETRANGE(Value);
+        XMLBufferVar.SETRANGE("Parent Entry No.",XMLBufferVar."Parent Entry No.");
+        IF XMLBufferVar.FINDSET(FALSE,FALSE) THEN BEGIN
+          EXIT(TRUE);
+        END;
+      END;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE GetValueFromBuffer@52005(VAR XMLBufferVar@52000 : Record 1235;NamePar@52001 : Text) : Text;
+    VAR
+      XMLTagNotFoundErrLoc@60000 : TextConst 'ENU=The XML-Tag %1 could not be found in supplied XML';
+    BEGIN
+      XMLBufferVar.SETRANGE(Name,NamePar);
+      IF NOT XMLBufferVar.FINDFIRST THEN BEGIN
+        IF NOT HideXMLBufferError THEN BEGIN
+          ERROR(XMLTagNotFoundErrLoc,NamePar);
+        END ELSE BEGIN
+          EXIT('');
+        END;
+      END;
+      EXIT(XMLBufferVar.Value);
+    END;
+
+    LOCAL PROCEDURE ConvertDate@50037(InputDatePar@50000 : Text) : Date;
+    VAR
+      DayLoc@50003 : Integer;
+      MonthLoc@50002 : Integer;
+      YearLoc@50001 : Integer;
+    BEGIN
+      DayLoc := 0;
+      MonthLoc := 0;
+      YearLoc := 0;
+      EVALUATE(DayLoc,COPYSTR(InputDatePar,9,2));
+      EVALUATE(MonthLoc,COPYSTR(InputDatePar,6,2));
+      EVALUATE(YearLoc,COPYSTR(InputDatePar,1,4));
+      EXIT(DMY2DATE(DayLoc,MonthLoc,YearLoc));
+    END;
+
+    PROCEDURE ReleaseRecordFromLog@50004(VAR SanctionDataProtocolVar@50000 : Record 50210);
+    BEGIN
+      // Called on Table 50210 "Release Reason Code - OnValidate()"
+      SanctionDataProtocolVar.TESTFIELD("Release given",TRUE);
+      ProcessPositiveResponse(SanctionDataProtocolVar."Transaction No.",SanctionDataProtocolVar.Type,SanctionDataProtocolVar."No.");
+    END;
+
+    PROCEDURE ProcessNegativeResponse@50014(VAR DataProtocolVar@60001 : Record 50210);
+    VAR
+      SanctionDataProtocolLoc@50001 : Record 50210;
+      RecRefLoc@50002 : RecordRef;
+      FieldRefLoc@50003 : FieldRef;
+      BlockedByValueLoc@60000 : Integer;
+    BEGIN
+      // Field No.  Name                    DataType    Value
+      // 5048782    Blocked By              Option      (0),Checking Mandatory Fields (1),User (2),Sanction Check (3),
+      //                                                Mandat. Fields & Sanction Check (4),Sanction Check (Document) (5)
+      // 91001    Skip Sanction Check     Boolean
+      // 91000    Sanction Check Status   Option      Pending,Failed,Passed,Not Required,Skipped
+      // IF NOT SanctionDataProtocolLoc.GET(TransationNoPar,TypePar,NoPar) THEN BEGIN
+      IF NOT SanctionDataProtocolLoc.GET(DataProtocolVar."Transaction No.",DataProtocolVar.Type,DataProtocolVar."No.") THEN BEGIN
+        EXIT;
+      END;
+      CASE SanctionDataProtocolLoc.Type OF
+        SanctionDataProtocolLoc.Type::Customer:
+          BEGIN
+            RecRefLoc.OPEN(DATABASE::Customer);
+          END;
+        SanctionDataProtocolLoc.Type::Vendor:
+          BEGIN
+            RecRefLoc.OPEN(DATABASE::Vendor);
+          END;
+        SanctionDataProtocolLoc.Type::Contact:
+          BEGIN
+            RecRefLoc.OPEN(DATABASE::Contact);
+          END;
+        ELSE BEGIN
+          EXIT;
+        END;
+      END;
+
+      FieldRefLoc := RecRefLoc.FIELD(1);
+      FieldRefLoc.SETRANGE(SanctionDataProtocolLoc."No.");
+      //RecRefLoc.FINDFIRST;
+      // HIS123.DAKO++
+      IF NOT RecRefLoc.FINDFIRST THEN
+        EXIT;
+      // HIS123.DAKO--
+      FieldRefLoc := RecRefLoc.FIELD(91000); // Sanction Check Status
+
+      IF SkipSanctionCheckForSuspectRecord(DataProtocolVar) THEN BEGIN
+        FieldRefLoc.VALUE := 4; // Skipped
+        FieldRefLoc := RecRefLoc.FIELD(5048782); // Blocked by
+
+        BlockedByValueLoc := FieldRefLoc.VALUE;
+        CASE BlockedByValueLoc OF
+          3:
+            BEGIN
+              FieldRefLoc.VALUE := 0;
+              FieldRefLoc := RecRefLoc.FIELD(39); // Blocked Option of ",Payment,All"
+              FieldRefLoc.VALUE := 0;
+            END;
+          4:
+            BEGIN
+              FieldRefLoc.VALUE := 1;
+            END;
+          ELSE BEGIN
+          END;
+        END;
+        RecRefLoc.MODIFY(FALSE);
+        EXIT;
+      END;
+      FieldRefLoc.VALUE := 1; // Failed
+      FieldRefLoc := RecRefLoc.FIELD(5048782); // Blocked by
+      BlockedByValueLoc := FieldRefLoc.VALUE;
+      CASE BlockedByValueLoc OF
+        0:
+          BEGIN
+            FieldRefLoc.VALUE := 3;
+          END;
+        1:
+          BEGIN
+            FieldRefLoc.VALUE := 4;
+          END;
+        ELSE BEGIN
+        END;
+      END;
+      FieldRefLoc := RecRefLoc.FIELD(39); // Blocked
+      CASE SanctionDataProtocolLoc.Type OF
+        SanctionDataProtocolLoc.Type::Customer:
+          BEGIN
+            FieldRefLoc.VALUE := 3; //  ,Ship,Invoice,All
+          END;
+        SanctionDataProtocolLoc.Type::Vendor:
+          BEGIN
+            FieldRefLoc.VALUE := 2; //  ,Payment,All
+          END;
+        ELSE BEGIN
+        END;
+      END;
+      RecRefLoc.MODIFY(FALSE);
+    END;
+
+    LOCAL PROCEDURE ProcessPositiveResponse@50015(TransationNoPar@50005 : Code[20];TypePar@50004 : Integer;NoPar@50000 : Code[20]);
+    VAR
+      SanctionDataProtocolLoc@50006 : Record 50210;
+      RecRefLoc@50003 : RecordRef;
+      FieldRefLoc@50002 : FieldRef;
+      FieldRefValueLoc@50001 : Integer;
+    BEGIN
+      // Field No.  Name                    DataType    Value
+      // 5048782    Blocked By              Option      (0),Checking Mandatory Fields (1),User (2),Sanction Check (3),
+      //                                                Mandat. Fields & Sanction Check (4),Sanction Check (Document) (5)
+      // 91001    Skip Sanction Check     Boolean
+      // 91000    Sanction Check Status   Option      Pending,Failed,Passed,Not Required,Skipped
+
+      IF NOT SanctionDataProtocolLoc.GET(TransationNoPar,TypePar,NoPar) THEN BEGIN
+        EXIT;
+      END;
+
+      CASE SanctionDataProtocolLoc.Type OF
+        SanctionDataProtocolLoc.Type::Customer:
+          BEGIN
+            RecRefLoc.OPEN(DATABASE::Customer);
+          END;
+        SanctionDataProtocolLoc.Type::Vendor:
+          BEGIN
+            RecRefLoc.OPEN(DATABASE::Vendor);
+          END;
+        SanctionDataProtocolLoc.Type::Contact:
+          BEGIN
+            RecRefLoc.OPEN(DATABASE::Contact);
+          END;
+        ELSE BEGIN
+          EXIT;
+        END;
+      END;
+
+      FieldRefLoc := RecRefLoc.FIELD(1);
+      FieldRefLoc.SETRANGE(SanctionDataProtocolLoc."No.");
+      //RecRefLoc.FINDFIRST;
+      // HIS123.DAKO++
+      IF NOT RecRefLoc.FINDFIRST THEN
+        EXIT;
+      // HIS123.DAKO--
+
+      FieldRefLoc := RecRefLoc.FIELD(5048782); // Blocked by
+      FieldRefValueLoc := FieldRefLoc.VALUE;
+      CASE FieldRefValueLoc OF
+        3:
+          BEGIN
+            FieldRefLoc.VALUE := 0;
+            FieldRefLoc := RecRefLoc.FIELD(39); // Blocked Option of ",Payment,All"
+            FieldRefLoc.VALUE := 0;
+          END;
+        4:
+          BEGIN
+            FieldRefLoc.VALUE := 1;
+          END;
+        ELSE BEGIN
+        END;
+      END;
+
+      FieldRefLoc := RecRefLoc.FIELD(91000); // Sanction Check Status
+      FieldRefValueLoc := FieldRefLoc.VALUE;
+      CASE FieldRefValueLoc OF
+        1: // Failed
+          BEGIN
+            FieldRefLoc.VALUE := 4; // Skipped
+          END;
+        ELSE BEGIN
+          FieldRefLoc.VALUE := 2; // Passed
+        END;
+      END;
+
+      RecRefLoc.MODIFY(FALSE);
+    END;
+
+    PROCEDURE SendMailToSCheckOfficer@50006(TransactionNoPar@50000 : Code[20]);
+    VAR
+      TempEmailItemLoc@50001 : TEMPORARY Record 9500;
+      CompInfoLoc@50002 : Record 79;
+      SanctionDataProtocolLoc@50005 : Record 50210;
+      FileMgtLoc@50003 : Codeunit 419;
+      MailMgtLoc@50006 : Codeunit 9520;
+      TransferExtendedTextLoc@50007 : Codeunit 378;
+      FileNameLoc@50004 : Text;
+      BodyTextLoc@50008 : Text;
+      C_AttachmentName@50009 : TextConst 'DEU=öbersicht SanktionsprÅfung der %1 %2;ENU=Overview of Sanction Check of %1 %2';
+    BEGIN
+      CheckSetup;
+      CompInfoLoc.GET;
+      IF TransactionBlockArr[1] <> '' THEN BEGIN
+        SanctionDataProtocolLoc.SETRANGE("Transaction No.",TransactionBlockArr[1],TransactionBlockArr[2]);
+      END ELSE BEGIN
+        SanctionDataProtocolLoc.SETRANGE("Transaction No.",TransactionNoPar);
+      END;
+      SanctionDataProtocolLoc.SETRANGE("Status Address Check Zerberus",SanctionDataProtocolLoc."Status Address Check Zerberus"::SUSPECT);
+      IF SanctionDataProtocolLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        TempEmailItemLoc.Initialize;
+        TempEmailItemLoc."From Name" := COMPANYNAME;
+        TempEmailItemLoc."From Address" := CompInfoLoc."E-Mail";
+        TempEmailItemLoc."Send to" := SAPInterfaceSetup."S. Check E-Mail Recipient";
+        TempEmailItemLoc.Subject := SAPInterfaceSetup."E-Mail Subject";
+        IF TransferExtendedTextLoc.StandardTxtCheckifAnyText(SAPInterfaceSetup."E-Mail Body Text Code",CompInfoLoc."Country/Region Code",TODAY) THEN BEGIN
+          TransferExtendedTextLoc.GetExtText(BodyTextLoc);
+          TempEmailItemLoc.SetBodyText(BodyTextLoc);
+        END;
+        FileNameLoc := COPYSTR(FileMgtLoc.ServerTempFileName('pdf'),1,250);
+        REPORT.SAVEASPDF(REPORT::"Zerberus Sanction Check Log",FileNameLoc,SanctionDataProtocolLoc);
+        TempEmailItemLoc."Attachment File Path" := FileNameLoc;
+        TempEmailItemLoc."Attachment Name" :=
+          STRSUBSTNO(C_AttachmentName,SanctionDataProtocolLoc.FIELDCAPTION("Transaction No."),
+            SanctionDataProtocolLoc.GETFILTER("Transaction No.") + '.pdf');
+        TempEmailItemLoc.INSERT(FALSE);
+        MailMgtLoc.SendMailOrDownload(TempEmailItemLoc,TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE _HandleSanctionStatusOnChangeMetadataFields_@50031();
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,18,OnAfterInsertEvent)]
+    LOCAL PROCEDURE CheckBlockedOnAfterInsertCustomer@50008(VAR Rec@50000 : Record 18;RunTrigger@50001 : Boolean);
+    VAR
+      SalesSetupLoc@50002 : Record 311;
+    BEGIN
+      IF NOT RunTrigger OR Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+      CheckSetup;
+      IF SAPInterfaceSetup."Sanction check active" THEN BEGIN
+        SalesSetupLoc.GET;
+        IF SalesSetupLoc."Check Mandatory Fields Cust." THEN BEGIN
+          Rec."Blocked By" := Rec."Blocked By"::"Mandat. Fields & Sanction Check";
+          Rec.Blocked := Rec.Blocked::All;
+        END ELSE BEGIN
+          Rec."Blocked By" := Rec."Blocked By"::"Sanction Check";
+          Rec.Blocked := Rec.Blocked::All;
+        END;
+        Rec."Sanction Check Status" := Rec."Sanction Check Status"::Pending;
+      END ELSE BEGIN
+        Rec."Skip Sanction Check" := TRUE;
+      END;
+    END;
+
+    [EventSubscriber(Table,23,OnAfterInsertEvent)]
+    LOCAL PROCEDURE CheckBlockedOnAfterInsertVendor@50009(VAR Rec@50000 : Record 23;RunTrigger@50001 : Boolean);
+    VAR
+      PurchSetupLoc@50002 : Record 312;
+    BEGIN
+      IF NOT RunTrigger OR Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+      CheckSetup;
+      IF SAPInterfaceSetup."Sanction check active" THEN BEGIN
+        PurchSetupLoc.GET;
+        IF PurchSetupLoc."Check Mandatory Fields Vendor" THEN BEGIN
+          Rec."Blocked By" := Rec."Blocked By"::"Mandat. Fields & Sanction Check";
+          Rec.Blocked := Rec.Blocked::All;
+        END ELSE BEGIN
+          Rec."Blocked By" := Rec."Blocked By"::"Sanction Check";
+          Rec.Blocked := Rec.Blocked::All;
+        END;
+        Rec."Sanction Check Status" := Rec."Sanction Check Status"::Pending;
+      END ELSE BEGIN
+        Rec."Skip Sanction Check" := TRUE;
+      END;
+    END;
+
+    [EventSubscriber(Table,18,OnBeforeModifyEvent)]
+    LOCAL PROCEDURE SetSanctionCheckStatusOnModifyCust@50018(VAR Rec@60000 : Record 18;VAR xRec@60001 : Record 18;RunTrigger@60002 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY OR NOT RunTrigger THEN BEGIN
+        EXIT;
+      END;
+      IF (Rec.Name <> xRec.Name) OR
+         (Rec.Address <> xRec.Address) OR
+         (Rec.City <> xRec.City) OR
+         (Rec."Country/Region Code" <> xRec."Country/Region Code") OR
+         (Rec."Post Code" <> xRec."Post Code")
+      THEN BEGIN
+        SetSanctionCheckStatusPendingOnCust(Rec,FALSE);
+      END;
+    END;
+
+    PROCEDURE SetSanctionCheckStatusPendingOnCust@50019(VAR CustVar@50000 : Record 18;EditRecordPar@60000 : Boolean);
+    BEGIN
+      // Called in CU 5048783 Mandatory Fields Lib
+      CheckSetup;
+      IF SAPInterfaceSetup."Sanction check active" THEN BEGIN
+        IF EditRecordPar THEN BEGIN
+          CustVar.Blocked := CustVar.Blocked::All;
+        END ELSE BEGIN
+          CustVar."Sanction Check Status" := CustVar."Sanction Check Status"::Pending;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,23,OnBeforeModifyEvent)]
+    LOCAL PROCEDURE SetSanctionCheckStatusOnModifyVend@50029(VAR Rec@60000 : Record 23;VAR xRec@60001 : Record 23;RunTrigger@60002 : Boolean);
+    BEGIN
+      IF Rec.ISTEMPORARY OR NOT RunTrigger THEN BEGIN
+        EXIT;
+      END;
+      IF (Rec.Name <> xRec.Name) OR
+         (Rec.Address <> xRec.Address) OR
+         (Rec.City <> xRec.City) OR
+         (Rec."Country/Region Code" <> xRec."Country/Region Code") OR
+         (Rec."Post Code" <> xRec."Post Code")
+      THEN BEGIN
+        SetSanctionCheckStatusPendingOnVend(Rec,FALSE);
+      END;
+    END;
+
+    PROCEDURE SetSanctionCheckStatusPendingOnVend@50024(VAR VendVar@50000 : Record 23;EditRecordPar@60000 : Boolean);
+    BEGIN
+      // Called in CU 5048783 Mandatory Fields Lib
+      IF NOT HasSetup THEN BEGIN
+        CheckSetup;
+      END;
+      IF SAPInterfaceSetup."Sanction check active" THEN BEGIN
+        IF EditRecordPar THEN BEGIN
+          VendVar.Blocked := VendVar.Blocked::All;
+        END ELSE BEGIN
+          VendVar."Sanction Check Status" := VendVar."Sanction Check Status"::Pending;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE _JobQueue_@50045();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CheckOpenEntriesWithJobQueue@50046();
+    VAR
+      SanctionDataProtocolLoc@50000 : Record 50210;
+      LastTransactionNoLoc@50001 : Code[20];
+    BEGIN
+      IF NOT CheckSetupForWebservice THEN BEGIN
+        EXIT;
+      END;
+      SLEEP(10000);
+      CLEAR(TransactionBlockArr);
+      SanctionDataProtocolLoc.SETRANGE(Status,SanctionDataProtocolLoc.Status::Open);
+      IF SanctionDataProtocolLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        TransactionBlockArr[1] := SanctionDataProtocolLoc."Transaction No.";
+        REPEAT
+          IF LastTransactionNoLoc <> SanctionDataProtocolLoc."Transaction No." THEN BEGIN
+            // Run Webservice
+            SanctionDataProtocolLoc.SETRANGE("Transaction No.",SanctionDataProtocolLoc."Transaction No.");
+            CurrTransactionNo := SanctionDataProtocolLoc."Transaction No.";
+            RunCheck(SanctionDataProtocolLoc);
+            HandleResponse(CurrTransactionNo);
+            SanctionDataProtocolLoc.SETRANGE("Transaction No.");
+          END;
+          LastTransactionNoLoc := SanctionDataProtocolLoc."Transaction No.";
+        UNTIL SanctionDataProtocolLoc.NEXT = 0;
+        TransactionBlockArr[2] := SanctionDataProtocolLoc."Transaction No.";
+        IF TransactionBlockArr[1] = TransactionBlockArr[2] THEN BEGIN
+          CLEAR(TransactionBlockArr);
+        END;
+        SendMailToSCheckOfficer(LastTransactionNoLoc);
+      END;
+    END;
+
+    LOCAL PROCEDURE SkipSanctionCheckForSuspectRecord@50011(VAR DataProtocolVar@50000 : Record 50210) : Boolean;
+    VAR
+      SanctionDataProtocolLoc@50002 : Record 50210;
+    BEGIN
+      // Mail vom 20.05.19
+      // Keine Sperrung wenn¥
+      // -Der zu prÅfende Datensatz unverÑndert ist (entweder es werden alle Adressfelder auf öbereinstimmung geprÅft oder -von mir aus auch- ob das letzte énderungsdatum auf der Karte DEB oder KRED Ñlter ist als mein PrÅfdatum)
+      // -Es zu einem Treffer beim jÅngsten PrÅfsatz mit derselben KRED/DEB-NR gekommen ist (gab es keinen Treffer, dann ist es entweder ein neuer DS oder er war bei der letzten PrÅfung unverdÑchtig)
+      // -Dieser Freigegeben wurde
+      // -Die Version der Sanktionsliste dieselbe ist.
+
+      // Check if...
+      // ...address has changed
+      IF NOT CheckAddessSetHasChanged(DataProtocolVar) THEN BEGIN
+        // ...and record has hits in sanction list and version of sanction list is equal to the current record
+        SanctionDataProtocolLoc.SETRANGE(Type,DataProtocolVar.Type);
+        SanctionDataProtocolLoc.SETRANGE("No.",DataProtocolVar."No.");
+        SanctionDataProtocolLoc.SETRANGE("Version No. of Sanc. List",DataProtocolVar."Version No. of Sanc. List");
+        SanctionDataProtocolLoc.SETRANGE("Status Address Check Zerberus",SanctionDataProtocolLoc."Status Address Check Zerberus"::SUSPECT);
+        // ...and record released manually
+        SanctionDataProtocolLoc.SETRANGE("Release given",TRUE);
+        IF SanctionDataProtocolLoc.FINDFIRST THEN BEGIN
+          EXIT(TRUE);
+        END;
+      END;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE CheckAddessSetHasChanged@50012(SanctionDataProtocolPar@50006 : Record 50210) : Boolean;
+    VAR
+      FieldNoToCheckLoc@50000 : ARRAY [50] OF Integer;
+      ILoc@50001 : Integer;
+      MaxArrayNoFieldNoToCheckLoc@50002 : Integer;
+      RecRefLoc@50003 : RecordRef;
+      FieldRefLoc@50004 : FieldRef;
+      AddressHasChangedLoc@50005 : Boolean;
+      FieldRefValueLoc@60000 : Text;
+    BEGIN
+      AddressHasChangedLoc := FALSE;
+
+      CASE SanctionDataProtocolPar.Type OF
+        SanctionDataProtocolPar.Type::Customer:
+          BEGIN
+            RecRefLoc.OPEN(DATABASE::Customer);
+          END;
+        SanctionDataProtocolPar.Type::Vendor:
+          BEGIN
+            RecRefLoc.OPEN(DATABASE::Vendor);
+          END;
+        SanctionDataProtocolPar.Type::Contact:
+          BEGIN
+            RecRefLoc.OPEN(DATABASE::Contact);
+          END;
+        ELSE BEGIN
+          EXIT(FALSE);
+        END;
+      END;
+      FieldRefLoc := RecRefLoc.FIELD(1);
+      FieldRefLoc.SETRANGE(SanctionDataProtocolPar."No.");
+      RecRefLoc.FINDFIRST;
+
+      FieldNoToCheckLoc[1] := 2; // Name
+      FieldNoToCheckLoc[2] := 5; // Address
+      FieldNoToCheckLoc[3] := 7; // City
+      FieldNoToCheckLoc[4] := 35; // Country/Region Code
+      MaxArrayNoFieldNoToCheckLoc := 4;
+      FOR ILoc := 1 TO MaxArrayNoFieldNoToCheckLoc DO BEGIN
+        FieldRefLoc := RecRefLoc.FIELD(FieldNoToCheckLoc[ILoc]);
+        FieldRefValueLoc := FieldRefLoc.VALUE;
+        IF (FieldRefValueLoc <> '') AND NOT AddressHasChangedLoc THEN BEGIN
+          CASE FieldNoToCheckLoc[ILoc] OF
+            2:
+              BEGIN
+                IF FORMAT(FieldRefLoc.VALUE) <> SanctionDataProtocolPar."Out. Name" THEN BEGIN
+                  AddressHasChangedLoc := TRUE;
+                END;
+              END;
+            5:
+              BEGIN
+                IF FORMAT(FieldRefLoc.VALUE) <> SanctionDataProtocolPar."Out. Address" THEN BEGIN
+                  AddressHasChangedLoc := TRUE;
+                END;
+              END;
+            7:
+              BEGIN
+                IF FORMAT(FieldRefLoc.VALUE) <> SanctionDataProtocolPar."Out. City" THEN BEGIN
+                  AddressHasChangedLoc := TRUE;
+                END;
+              END;
+            35:
+              BEGIN
+                IF FORMAT(FieldRefLoc.VALUE) <> SanctionDataProtocolPar."Out. Country Code" THEN BEGIN
+                  AddressHasChangedLoc := TRUE;
+                END;
+              END;
+          END;
+        END;
+      END;
+      EXIT(AddressHasChangedLoc);
+    END;
+
+    LOCAL PROCEDURE SkipCustomerFullCheck@60004(pCust@60000 : Record 18) : Boolean;
+    BEGIN
+      //HIS043.dako++
+      IF (pCust.Blocked = pCust.Blocked::All) AND
+         (pCust."Sanction Check Status" = pCust."Sanction Check Status"::Failed) AND
+         (pCust."Blocked By" = pCust."Blocked By"::"Sanction Check")
+      THEN
+        EXIT(TRUE);
+      EXIT(FALSE);
+      //HIS043.dako--
+    END;
+
+    LOCAL PROCEDURE SkipVendorFullCheck@60005(pVend@60000 : Record 23) : Boolean;
+    BEGIN
+      //HIS043.dako++
+      IF (pVend.Blocked = pVend.Blocked::All) AND
+         (pVend."Sanction Check Status" = pVend."Sanction Check Status"::Failed) AND
+         (pVend."Blocked By" = pVend."Blocked By"::"Sanction Check")
+      THEN
+        EXIT(TRUE);
+      EXIT(FALSE);
+      //HIS043.dako--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     209          Created
+                              1344         Added Code in RunCheck
+                                           Set Zerberus transaction flag to SOAP Codeunit
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS022  2019-11-11  DAKO    Zerberus     Save Import to database
+      002 HIS043  2020-01-13  DAKO    Zerberus     FullCheck - skip already blocked Records
+      003 HIS123  2020-09-10  DAKO    Zerberus     Exit when no Master Data was found.
+      004 HIS     2022-10-17  DAKO    Zerberus     Zerberus Endpoint Address 2 added
+    }
+    END.
+  }
+}
+

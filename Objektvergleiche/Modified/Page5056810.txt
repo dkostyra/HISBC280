@@ -1,0 +1,197 @@
+OBJECT Page 5056810 Time Object List Select/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.03.21;
+    Time=11:38:42;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=ZeitobjektÅbersicht;
+               ENU=Time Object List];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    SourceTable=Table5056300;
+    PageType=List;
+    UsageCategory=Lists;
+    CardPageID=Time Object Card/T;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 FILTERGROUP(4);
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLine.RESET;
+                   GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                   IF GrUserLine.FIND('-') THEN BEGIN
+                     IF GrUserLine."Filter Time Objects" <> '' THEN BEGIN
+                       Rec.SETFILTER(Rec."No.",GrUserLine."Filter Time Objects");
+                     END;
+                   END;
+                 END;
+                 FILTERGROUP(0);
+
+                 Rec.SETRANGE(Rec.Hide,FALSE);
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000005;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1000000004;1 ;ActionGroup;
+                      Name=<Action9>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1000000003;2 ;Action    ;
+                      Name=<Action1113500106>;
+                      CaptionML=[DEU=Mit Ausgeblendeten;
+                                 ENU=With Hided];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=AddContacts;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.SETFILTER(Rec.Hide,'%1|%2',TRUE,FALSE);
+                               END;
+                                }
+      { 1000000002;2 ;Action    ;
+                      Name=<Action1113500108>;
+                      CaptionML=[DEU=Ohne Ausgeblendete;
+                                 ENU=Without Hided];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=CancelledEntries;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.SETRANGE(Rec.Hide,FALSE);
+                               END;
+                                }
+      { 1000000001;2 ;Action    ;
+                      Name=<Action1113500107>;
+                      CaptionML=[DEU=Ausgeblendete reaktivieren;
+                                 ENU=Hided reactivate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=DefaultFault;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GrTimeObj.RESET;
+                                 GrTimeObj.MODIFYALL(GrTimeObj.Hide,FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                ImplicitType=Code10 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description 2];
+                ApplicationArea=#All;
+                SourceExpr="Description 2";
+                ImplicitType=Text10 }
+
+    { 1000000000;2;Field  ;
+                CaptionML=[DEU=Ausblenden;
+                           ENU=Hide];
+                ApplicationArea=#All;
+                SourceExpr=Hide;
+                ImplicitType=Boolean }
+
+    { 15  ;2   ;Field     ;
+                CaptionML=[DEU=Haupt-Zeitobjekt;
+                           ENU=Main-Time Object];
+                ApplicationArea=#All;
+                SourceExpr="Main-Time Object";
+                ImplicitType=Code10 }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=Ausgabe Export Anwesend;
+                           ENU=Output Export Presence];
+                ApplicationArea=#All;
+                SourceExpr="Output Export Presence";
+                ImplicitType=Boolean }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Tageszyklus;
+                           ENU=Day Cycle];
+                ApplicationArea=#All;
+                SourceExpr="Day Cycle";
+                ImplicitType=Integer }
+
+    { 19  ;2   ;Field     ;
+                CaptionML=[DEU=Sollzeit pro Woche;
+                           ENU=Target Time per Week];
+                ApplicationArea=#All;
+                SourceExpr="Target Time per Week";
+                ImplicitType=Decimal }
+
+    { 1000000006;2;Field  ;
+                CaptionML=[DEU=Tastenbezugsnr.;
+                           ENU=Key Reference No.];
+                ApplicationArea=#All;
+                SourceExpr="Key Reference No.";
+                ImplicitType=Code10 }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500001 : Codeunit 5056250;
+      GrUserLine@1113500000 : Record 5056251;
+      GrTimeObj@1000000000 : Record 5056300;
+      GoPermissionType@1000000002 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000001 : Boolean;
+      TgError999@1000000003 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,124 @@
+OBJECT XMLport 50201 Export Payroll Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Export lohnrerevanter Daten;
+               ENU=Export Payroll Data];
+    Direction=Export;
+    UseDefaultNamespace=Yes;
+    OnInitXMLport=BEGIN
+                    //HIS028.dako++
+                    HISMgt.InsertSAPProtocol('PAYDATA',1,0,'Incoming Request',0);
+                    iTransNo := HISMgt.GetNextSAPTransNo('PAYDATA');
+                    //HIS028.dako--
+                  END;
+
+    OnPostXMLport=BEGIN
+                    //HIS028.dako++
+                    HISMgt.InsertSAPProtocol('PAYDATA',1,0,STRSUBSTNO('%1 Records sent',iCounter),iTransNo);  //dako++
+                    //HIS028.dako--
+                  END;
+
+    FieldDelimiter=<None>;
+    FieldSeparator=[;];
+    RecordSeparator=<CR/LF>;
+    UseRequestPage=No;
+  }
+  ELEMENTS
+  {
+    { [{CE497C9F-4C82-4F6B-88F2-4A00AF1F4BFF}];  ;Root                ;Element ;Text     }
+
+    { [{B57787EE-FDBD-4DB6-9158-2FEAA4206815}];1 ;PayrollDataBuff     ;Element ;Table   ;
+                                                  VariableName=PayrollDataBuff;
+                                                  SourceTable=Table50202;
+                                                  SourceTableView=SORTING(Field1)
+                                                                  WHERE(Field25=FILTER(<>0));
+                                                  Export::OnAfterGetRecord=BEGIN
+                                                                             //HIS028.dako++
+                                                                             iCounter += 1;
+                                                                             //HIS028.dako--
+                                                                           END;
+                                                                            }
+
+    { [{6749A17F-23AF-4412-A768-4DE49188FA6F}];2 ;PayType             ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=PayrollDataBuff::Pay Type }
+
+    { [{62764A38-721C-44E8-AFB6-CF2FBAC1C8E7}];2 ;EmplNo              ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=PayrollDataBuff::Employee No. }
+
+    { [{4E82505D-28C5-4257-9213-23ED2A7893CC}];2 ;Date                ;Element ;Text    ;
+                                                  VariableName=DateOut;
+                                                  DataType=Date;
+                                                  Export::OnBeforePassVariable=BEGIN
+                                                                                 DateOut := FORMAT(PayrollDataBuff.Date,8,'<Year4><Month,2><Day,2>');
+                                                                               END;
+                                                                                }
+
+    { [{8B16FAF7-2A3E-44D9-AEE9-633F3DB3D587}];2 ;Value               ;Element ;Text    ;
+                                                  VariableName=ValueExport;
+                                                  Export::OnBeforePassVariable=BEGIN
+                                                                                 ValueExport := FORMAT(PayrollDataBuff.Value,0,'<Integer><Decimals><Sign,1>');
+                                                                                 ValueExport := DELCHR(ValueExport,'=',' ');
+                                                                               END;
+                                                                                }
+
+    { [{CB384A43-8109-4A12-81CE-BD992A4F229F}];2 ;Cancelled           ;Element ;Text    ;
+                                                  VariableName=CancelledOut;
+                                                  DataType=Boolean;
+                                                  Export::OnBeforePassVariable=BEGIN
+                                                                                 IF PayrollDataBuff.Cancelled THEN BEGIN
+                                                                                   CancelledOut := 'X';
+                                                                                 END ELSE BEGIN
+                                                                                   CancelledOut := '';
+                                                                                 END;
+                                                                               END;
+                                                                                }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      iTransNo@60000 : Integer;
+      HISMgt@60001 : Codeunit 50005;
+      iCounter@60002 : Integer;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-09  stw     132          Created
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS028  2019-11-22  DAKO    948          Write Protocol Record
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,61 @@
+OBJECT Codeunit 50019 Guarantee - Reopen
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    TableNo=6085590;
+    Permissions=TableData 6085700=rimd;
+    OnRun=VAR
+            PurchHeader@1000000001 : Record 38;
+            PurchRcptHeader@1000000002 : Record 120;
+            PurchRcptLine@1160040000 : Record 121;
+            PostedWhseRcptHeaderLoc@50000 : Record 7318;
+            WhseRcptHeaderLoc@50001 : Record 7316;
+            PurchDocMatch@1160040002 : Record 6085700;
+            PurchDocMgt@6085573 : Codeunit 6085709;
+          BEGIN
+            CASE Status OF
+              Status::Open:
+                ERROR(Text004,Rec.TABLECAPTION);
+
+              Status::Rejected:
+                IF NOT CONFIRM(STRSUBSTNO(Text003),TRUE) THEN
+                  ERROR('');
+            END;
+
+            DeleteComments(-1);
+
+            "Match Status" := "Match Status"::Unmatched;
+            VALIDATE(Status,Status::Open);
+            VALIDATE(OK,FALSE);
+            MODIFY(TRUE);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001@1000000000 : TextConst 'DEU=Dieser Beleg ist bereits mit %1 %2 verknÅpft.\\Mîchten Sie %1 %2 lîschen, so dass dieser Beleg wieder geîffnet werden kann?;ENU=This document is already linked to %1 %2.\\Do you want to delete %1 %2 so this document can be reopened?';
+      Text002@1000000001 : TextConst 'DEU=Der Beleg wurde bereits gebucht und kann nicht erneut geîffent werden.;ENU=This document has already been posted and cannot be reopened.';
+      Text003@1000000002 : TextConst 'DEU=Mîchten Sie den Beleg erneut îffnen?;ENU=Do you want to reopen the document?';
+      Text004@1000000003 : TextConst 'DEU=%1 ist bereits geîffnet.;ENU=%1 is already open.';
+      Text005@161024012 : TextConst 'DEU=Der Beleg ist bereits mit %1 %2 verknÅpft.\\Mîchten Sie den Beleg trotzdem îffnen?;ENU=This document is already linked to %1 %2.\\Do you want to reopen the document anyway?';
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2022-02-01  TEN   1622        Guarantee Statements: Object created
+    }
+    END.
+  }
+}
+

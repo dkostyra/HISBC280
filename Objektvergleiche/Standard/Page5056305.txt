@@ -1,0 +1,1115 @@
+OBJECT Page 5056305 Terminal Services/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.08.17;
+    Time=15:22:26;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Terminal Dienste;
+               ENU=Terminal Services];
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserAccessCheck('F5056305');
+
+                 GrSetup.GET('1');
+                 GrSetup2.GET('1');
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000001;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1113500000;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 2       ;2   ;Action    ;
+                      Name=<Action2>;
+                      ShortCutKey=Ctrl+S;
+                      CaptionML=[DEU=&Start;
+                                 ENU=Start];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CASE GoFunction OF
+                                   GoFunction::Terminalbuchungen:
+                                     BEGIN
+                                       IF CONFIRM(TgText001,FALSE) THEN BEGIN
+                                         GuTermServices.CallRun;
+                                         MESSAGE(TgText002);
+                                       END;
+                                     END;
+                                   GoFunction::"Personaldaten senden":
+                                     BEGIN
+                                       IF CONFIRM(TgText003,FALSE) THEN BEGIN
+                                         GuTermServices.TerminalServicesFilesend;
+                                       END;
+                                     END;
+                                   GoFunction::"Analyse Fehlbuchungen":
+                                     BEGIN
+                                       AnalAbsClock;
+                                     END;
+                                   GoFunction::"Lîschen Fehlbuchungen":
+                                     BEGIN
+                                       IF CONFIRM(TgText006,FALSE) THEN BEGIN
+                                         IF FILE.EXISTS(GrSetup."CC/Path/File Empl.Dat") THEN BEGIN
+                                           FILE.ERASE(GrSetup."CC/Path/File Empl.Dat");
+                                         END;
+                                       END;
+                                     END;
+                                   GoFunction::"Analyse BDE-Fehlbuchungen":
+                                     BEGIN
+                                       AnalFDCAbsClock;
+                                     END;
+                                   GoFunction::"Lîschen BDE-Fehlbuchungen":
+                                     BEGIN
+                                       IF CONFIRM(TgText006,FALSE) THEN BEGIN
+                                         IF FILE.EXISTS(GrSetup."CC/Path/Datafile FDC-Scrap.Dat") THEN BEGIN
+                                           FILE.ERASE(GrSetup."CC/Path/Datafile FDC-Scrap.Dat");
+                                         END;
+                                       END;
+                                     END;
+                                   GoFunction::"Analyse Terminal-StammsÑtze (Dat1 Read / Dat2 Write)":
+                                     BEGIN
+                                       AnalTerminalFileRec;
+                                     END;
+                                   GoFunction::"Analyse GARBAGE":
+                                     BEGIN
+                                       AnalGARBAGE;
+                                     END;
+                                   GoFunction::"Lîschen GARBAGE":
+                                     BEGIN
+                                       IF CONFIRM(TgText006,FALSE) THEN BEGIN
+                                         IF FILE.EXISTS(GrSetup."CC/Path/File External.Dat1"+TgText008) THEN BEGIN
+                                           FILE.ERASE(GrSetup."CC/Path/File External.Dat1"+TgText008);
+                                         END;
+                                       END;
+                                     END;
+                                   GoFunction::"Terminalbuchungen sortieren und rekonstruieren":
+                                     BEGIN
+                                       IF (GrSetup."CC/Path/File Mirror.Dat" <> '') THEN BEGIN
+                                         IF (GdFrDat <> 0D) AND (GdToDat <> 0D) THEN BEGIN
+                                           IF CONFIRM(TgText014,FALSE,GdFrDat,GdToDat) THEN BEGIN
+                                             ReconstructClock(GrSetup."CC/Path/File Mirror.Dat");
+                                           END;
+                                         END ELSE BEGIN
+                                           MESSAGE(TgText012);
+                                         END;
+                                       END ELSE BEGIN
+                                         MESSAGE(TgText011);
+                                       END;
+                                     END;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000002;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Funktion;
+                           ENU=Functions];
+                OptionCaptionML=[DEU=" ,Terminalbuchungen,Personaldaten senden,Analyse Fehlbuchungen,Lîschen Fehlbuchungen,Analyse BDE-Fehlbuchungen,Lîschen BDE-Fehlbuchungen,Analyse Terminal-StammsÑtze (Dat1 Read / Dat2 Write),Analyse GARBAGE,Lîschen GARBAGE,Terminalbuchungen sortieren und rekonstruieren";
+                                 ENU=" ,Terminal Clockings,Employee-Data Transfer,Analysis Incorrect Clockings,Deleting Incorrect Clockings,Analysis BDE Incorrect Clockings,Deleting BDE Incorrect Clockings,Analysis Terminal File-Data (Dat1 Read / Dat2 Write),Analysis GARBAGE,Deleting GARBAGE,Sort And Reconstruct Terminal Clockings"];
+                SourceExpr=GoFunction }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Personalfilter;
+                           ENU=Employee Filter];
+                SourceExpr=GtFilterEmployee }
+
+    { 4   ;2   ;Group     ;
+                CaptionML=[DEU=Rekonstruktion von Terminalbuchungen;
+                           ENU=Rebuild Terminal Clockings] }
+
+    { 6   ;3   ;Field     ;
+                CaptionML=[DEU=Beginn Datum;
+                           ENU=Begin Date];
+                SourceExpr=GdFrDat }
+
+    { 8   ;3   ;Field     ;
+                CaptionML=[DEU=Ende Datum;
+                           ENU=End Date];
+                SourceExpr=GdToDat }
+
+  }
+  CODE
+  {
+    VAR
+      GfDiagAnal@1113500000 : Page 5056251;
+      GuStdServices@1113500002 : Codeunit 5056250;
+      GuTermServices@1113500003 : Codeunit 5056253;
+      GwWindowClock@1113500004 : Dialog;
+      GrSetup@1113500005 : Record 5056250;
+      GrSetup2@1113500006 : Record 5056318;
+      GrEmployee@1113500007 : Record 5056260;
+      GrVarRecForm@1113500008 : Record 5056327;
+      GrTerminal@1113500009 : Record 5056316;
+      GrTimeClock@1113500010 : Record 5056323;
+      GoFunction@1113500011 : ' ,Terminalbuchungen,Personaldaten senden,Analyse Fehlbuchungen,Lîschen Fehlbuchungen,Analyse BDE-Fehlbuchungen,Lîschen BDE-Fehlbuchungen,Analyse Terminal-StammsÑtze (Dat1 Read / Dat2 Write),Analyse GARBAGE,Lîschen GARBAGE,Terminalbuchungen sortieren und rekonstruieren';
+      TgText001@1113500012 : TextConst 'DEU=Wollen Sie die öbernahme der Terminalbuchungen starten?;ENU=Do you want to start the terminal clocking transfer?';
+      TgText002@1001 : TextConst 'DEU=<TerminalÅbernahme> beendet;ENU=<Terminal Transfer> completed';
+      TgText003@1113500013 : TextConst 'DEU=Mîchten Sie die Personaldaten an die Terminals senden?;ENU=Do you want to start the employee data transfer to the terminals?';
+      GiRecCount@1113500014 : Integer;
+      GcUserID@1113500015 : Code[50];
+      TgText004@1113500016 : TextConst 'DEU=Keine Fehlbuchungen vorhanden;ENU=No incorrect clockings found.';
+      TgText005@1113500017 : TextConst 'DEU=Keine DatensÑtze innerhalb der Funktion <Analyse Fehlbuchungen> gefunden;ENU=No records found in function <Analysis of Incorrect Clockings>';
+      TgText006@1113500018 : TextConst 'DEU=Wollen Sie die Fehlbuchungen lîschen?;ENU=Do you want to delete the incorrect clocking?';
+      TgText007@1113500019 : TextConst 'DEU=Keine Terminal-StammsÑtze vorhanden;ENU=No incorrect Terminal-Records found';
+      TgText008@1113500020 : TextConst 'DEU=_GARBAGE;ENU=_GARBAGE';
+      TgText009@1113500025 : TextConst 'DEU=_TEMP;ENU=_TEMP';
+      TgText010@1113500026 : TextConst 'DEU=_SORT;ENU=_SORT';
+      TgText011@1113500027 : TextConst 'DEU=Es wurde kein Pfad fÅr die mirror.dat definiert!;ENU=A path for the mirror.dat has not been defined!';
+      TgText012@1113500028 : TextConst 'DEU=Bitte alle Datums-Felder vollstÑndig ausfÅllen!;ENU=Please complete all Date-Fields';
+      TgText013@1113500029 : TextConst 'DEU=Datei %1 existiert nicht!;ENU=File %1 does not exist!';
+      TgText014@1113500030 : TextConst 'DEU=Sollen die Buchungen vom %1 bis zum %2 rekonstruiert werden?;ENU=Do you want to rebuild the clockings from %1 to %2?';
+      TgText015@1113500031 : TextConst 'DEU=Auf die Datei %1 konnte nicht zugegriffen werden!;ENU=File %1 cannot be opened!';
+      TgText016@1113500032 : TextConst 'DEU=Datei %1 existiert bereits!;ENU=File %1 already exists!';
+      TgText017@1113500033 : TextConst 'DEU=Sollen die TabelleneintrÑge des zu rekonstruierenden Zeitraums gelîscht werden? Manuelle énderungen, sowie Soft-Terminal und Auftragsbuchungen gehen verloren!;ENU=Do you want to delete the table-entries from the rebuilt period? Manual modified Clockings, Soft-Terminal Clockings and Order Clockings will be lost!';
+      TgText018@1113500034 : TextConst 'DEU=Die Anzahl der Buchungen ist kleiner als die Anzahl der TabelleneintrÑge in diesem Zeitraum. Sollen die Buchungen trotzdem aus der Tabelle gelîscht werden?;ENU=The number of the clockings is smaller than the number of the table-entries. Do you want to delete the clockings from the table?';
+      TgField001@1113500021 : TextConst 'DEU=Datei       ##############1#\;ENU=File       ##############1#\';
+      TgField002@1113500022 : TextConst 'DEU=Datensatz   ##############2#\;ENU=Record   ##############2#\';
+      GdFrDat@1113500037 : Date;
+      GdToDat@1113500038 : Date;
+      GcEmplNo@1113500039 : Code[10];
+      GtFilterEmployee@1113500001 : Text[30];
+
+    PROCEDURE AnalAbsClock@1();
+    VAR
+      LxEmplDat@1113500003 : File;
+      LiDatLen@1113500002 : Integer;
+      LiDatPos@1113500001 : Integer;
+      LtRec@1113500000 : Text[250];
+      LbFlag@1113500004 : Boolean;
+    BEGIN
+      GiRecCount := 0;
+      GcUserID := UPPERCASE(USERID);
+      IF GcUserID = '' THEN
+        GcUserID := '4711';
+      GrVarRecForm.RESET;
+      IF GrVarRecForm.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRecForm.DELETEALL;
+        UNTIL GrVarRecForm.NEXT = 0;
+      END;
+
+      LbFlag := FALSE;
+      IF FILE.EXISTS(GrSetup."CC/Path/File Empl.Dat") THEN BEGIN
+        GwWindowClock.OPEN(TgField001 + TgField002);
+        LxEmplDat.TEXTMODE(TRUE);
+        IF NOT LxEmplDat.OPEN(GrSetup."CC/Path/File Empl.Dat") THEN BEGIN
+          GwWindowClock.CLOSE();
+          EXIT;
+        END;
+        LiDatLen := LxEmplDat.LEN;
+        LiDatPos := LxEmplDat.POS;
+        IF LiDatPos < LiDatLen THEN BEGIN
+          REPEAT
+            LxEmplDat.READ(LtRec);
+            IF LtRec <> '' THEN BEGIN
+              GwWindowClock.UPDATE(1,GrSetup."CC/Path/File Empl.Dat");
+              GwWindowClock.UPDATE(2,PADSTR(LtRec,15));
+              GrVarRecForm.INIT;
+              GiRecCount := GiRecCount + 1;
+              GrVarRecForm."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecCount)
+      ;
+              GrVarRecForm.INSERT;
+              GrVarRecForm."Code 3" := GcUserID;
+              GrVarRecForm."Code 4" := FORMAT(GiRecCount);
+              GrVarRecForm."Longtext 1" := PADSTR(LtRec,80);
+              GrVarRecForm.MODIFY;
+            END;
+            LiDatPos := LxEmplDat.POS;
+            LiDatLen := LxEmplDat.LEN;
+          UNTIL LiDatPos >= LiDatLen;
+          LxEmplDat.CLOSE;
+        END;
+        GwWindowClock.CLOSE();
+        LbFlag := TRUE;
+      END;
+
+      IF FILE.EXISTS(GrSetup2."CC/Path/Alt.File Empl.Dat") THEN BEGIN
+        GwWindowClock.OPEN(TgField001 + TgField002);
+        LxEmplDat.TEXTMODE(TRUE);
+        IF NOT LxEmplDat.OPEN(GrSetup2."CC/Path/Alt.File Empl.Dat") THEN BEGIN
+          GwWindowClock.CLOSE();
+          EXIT;
+        END;
+        LiDatLen := LxEmplDat.LEN;
+        LiDatPos := LxEmplDat.POS;
+        IF LiDatPos < LiDatLen THEN BEGIN
+          REPEAT
+            LxEmplDat.READ(LtRec);
+            IF LtRec <> '' THEN BEGIN
+              GwWindowClock.UPDATE(1,GrSetup2."CC/Path/Alt.File Empl.Dat");
+              GwWindowClock.UPDATE(2,PADSTR(LtRec,15));
+              GrVarRecForm.INIT;
+              GiRecCount := GiRecCount + 1;
+              GrVarRecForm."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecCount)
+      ;
+              GrVarRecForm.INSERT;
+              GrVarRecForm."Code 3" := GcUserID;
+              GrVarRecForm."Code 4" := FORMAT(GiRecCount);
+              GrVarRecForm."Longtext 1" := PADSTR(LtRec,80);
+              GrVarRecForm.MODIFY;
+            END;
+            LiDatPos := LxEmplDat.POS;
+            LiDatLen := LxEmplDat.LEN;
+          UNTIL LiDatPos >= LiDatLen;
+          LxEmplDat.CLOSE;
+        END;
+        GwWindowClock.CLOSE();
+        LbFlag := TRUE;
+      END;
+
+      IF LbFlag THEN BEGIN
+        IF GrVarRecForm.FIND('-') THEN BEGIN
+          CLEAR(GfDiagAnal);
+          GfDiagAnal.Def(50563051);
+          GfDiagAnal.RUN;
+        END ELSE BEGIN
+          MESSAGE(TgText005);
+        END;
+      END ELSE BEGIN
+        MESSAGE(TgText004);
+      END;
+    END;
+
+    PROCEDURE AnalFDCAbsClock@2();
+    VAR
+      LxFDCAbsDat@1113500003 : File;
+      LiDatLen@1113500002 : Integer;
+      LiDatPos@1113500001 : Integer;
+      LtRec@1113500000 : Text[250];
+    BEGIN
+      GiRecCount := 0;
+      GcUserID := UPPERCASE(USERID);
+      IF GcUserID = '' THEN
+        GcUserID := '4711';
+      GrVarRecForm.RESET;
+      IF GrVarRecForm.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRecForm.DELETEALL;
+        UNTIL GrVarRecForm.NEXT = 0;
+      END;
+
+      IF FILE.EXISTS(GrSetup."CC/Path/Datafile FDC-Scrap.Dat") THEN BEGIN
+        GwWindowClock.OPEN(TgField001 + TgField002);
+        LxFDCAbsDat.TEXTMODE(TRUE);
+        IF NOT LxFDCAbsDat.OPEN(GrSetup."CC/Path/Datafile FDC-Scrap.Dat") THEN BEGIN
+          GwWindowClock.CLOSE();
+          EXIT;
+        END;
+        LiDatLen := LxFDCAbsDat.LEN;
+        LiDatPos := LxFDCAbsDat.POS;
+        IF LiDatPos < LiDatLen THEN BEGIN
+          REPEAT
+            LxFDCAbsDat.READ(LtRec);
+            IF LtRec <> '' THEN BEGIN
+              GwWindowClock.UPDATE(1,GrSetup."CC/Path/Datafile FDC-Scrap.Dat");
+              GwWindowClock.UPDATE(2,PADSTR(LtRec,15));
+              GrVarRecForm.INIT;
+              GiRecCount := GiRecCount + 1;
+              GrVarRecForm."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecCount)
+      ;
+              GrVarRecForm.INSERT;
+              GrVarRecForm."Code 3" := GcUserID;
+              GrVarRecForm."Code 4" := FORMAT(GiRecCount);
+              GrVarRecForm."Longtext 2" := PADSTR(LtRec,80);
+              GrVarRecForm.MODIFY;
+            END;
+            LiDatPos := LxFDCAbsDat.POS;
+            LiDatLen := LxFDCAbsDat.LEN;
+          UNTIL LiDatPos >= LiDatLen;
+          LxFDCAbsDat.CLOSE;
+        END;
+        GwWindowClock.CLOSE();
+      END ELSE BEGIN
+        MESSAGE(TgText004);
+        EXIT;
+      END;
+
+      IF GrVarRecForm.FIND('-') THEN BEGIN
+        CLEAR(GfDiagAnal);
+        GfDiagAnal.Def(50563052);
+        GfDiagAnal.RUN;
+      END ELSE BEGIN
+        MESSAGE(TgText005);
+      END;
+    END;
+
+    PROCEDURE AnalTerminalFileRec@3();
+    VAR
+      LxTermFileDat@1113500000 : File;
+      LxTermMissDat@1113500001 : File;
+      LiDatLen@1113500002 : Integer;
+      LiDatPos@1113500003 : Integer;
+      LtRec@1113500004 : Text[250];
+      LtMissRec@1113500005 : Text[250];
+      LbLoop@1113500006 : Boolean;
+      LbFlag@1113500007 : Boolean;
+      LcIdent@1113500008 : Code[20];
+      LtMissIdent@1113500009 : Code[20];
+      LiIdent@1113500010 : Integer;
+      LcGID@1113500011 : Code[1];
+      LcDID@1113500012 : Code[1];
+      LcAddress@1113500013 : Code[2];
+      LtTermDescr@1113500014 : Text[50];
+      LtByte@1113500015 : Text[1];
+      LiI@1113500016 : Integer;
+      LbMissDat@1113500017 : Boolean;
+    BEGIN
+      GiRecCount := 0;
+      GcUserID := UPPERCASE(USERID);
+      IF GcUserID = '' THEN
+        GcUserID := '4711';
+      GrVarRecForm.RESET;
+      IF GrVarRecForm.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRecForm.DELETEALL;
+        UNTIL GrVarRecForm.NEXT = 0;
+      END;
+
+      IF FILE.EXISTS(GrSetup."CC/Path/File Filesend.Dat1") THEN BEGIN
+        GwWindowClock.OPEN(TgField001 + TgField002);
+        LxTermFileDat.TEXTMODE(TRUE);
+        IF NOT LxTermFileDat.OPEN(GrSetup."CC/Path/File Filesend.Dat1") THEN BEGIN
+          GwWindowClock.CLOSE();
+          EXIT;
+        END;
+        LbMissDat := FALSE;
+        IF FILE.EXISTS(GrSetup."CC/Path/File Filesend.Dat2") THEN BEGIN
+          FILE.ERASE(GrSetup."CC/Path/File Filesend.Dat2");
+        END;
+        LxTermMissDat.TEXTMODE(TRUE);
+        IF LxTermMissDat.CREATE(GrSetup."CC/Path/File Filesend.Dat2") THEN BEGIN
+          LbMissDat := TRUE;
+        END;
+        LiDatLen := LxTermFileDat.LEN;
+        LiDatPos := LxTermFileDat.POS;
+        IF LiDatPos < LiDatLen THEN BEGIN
+          REPEAT
+            LxTermFileDat.READ(LtRec);
+            IF LtRec <> '' THEN BEGIN
+              GwWindowClock.UPDATE(1,GrSetup."CC/Path/File Filesend.Dat1");
+              GwWindowClock.UPDATE(2,PADSTR(LtRec,15));
+              LbLoop := FALSE;
+              FOR LiI := 6 TO 12 DO BEGIN
+                LtByte := COPYSTR(LtRec,LiI,1);
+                IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                   (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                  LbLoop := TRUE;
+                END;
+              END;
+              IF NOT LbLoop THEN BEGIN
+                LcIdent := COPYSTR(LtRec,6,7);
+                IF LcIdent <> '' THEN BEGIN
+                  LtMissIdent := LcIdent;
+                  EVALUATE(LiIdent,COPYSTR(LtRec,6,7));
+                  LcIdent := FORMAT(LiIdent);
+                  GrEmployee.RESET;
+                  GrEmployee.SETRANGE(GrEmployee."ID No.",LcIdent);
+                  IF NOT GrEmployee.FIND('-') THEN BEGIN
+                    LcGID := COPYSTR(LtRec,1,1);
+                    LcDID := COPYSTR(LtRec,2,1);
+                    LcAddress := LcGID + LcDID;
+                    LtTermDescr := '';
+                    GrTerminal.RESET;
+                    GrTerminal.SETRANGE(GrTerminal."Org-Form Type",8);
+                    GrTerminal.SETRANGE(GrTerminal."Group Address (A..Z)",LcGID);
+                    GrTerminal.SETRANGE(GrTerminal."Device Address (A..Z)",LcDID);
+                    IF GrTerminal.FIND('-') THEN BEGIN
+                      LtTermDescr := GrTerminal.Description;
+                    END;
+                    LbFlag := FALSE;
+                    GrVarRecForm.RESET;
+                    IF GrVarRecForm.FIND('-') THEN BEGIN
+                      REPEAT
+                        IF (GrVarRecForm."Integer 1" = LiIdent) AND (GrVarRecForm."Shorttext 1" = LcAddress) THEN BEGIN
+                          LbFlag := TRUE;
+                        END;
+                      UNTIL GrVarRecForm.NEXT = 0;
+                    END;
+                    IF NOT LbFlag THEN BEGIN
+                      GrVarRecForm.INIT;
+                      GiRecCount := GiRecCount + 1;
+                      GrVarRecForm."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(
+      GiRecCount);
+                      GrVarRecForm.INSERT;
+                      GrVarRecForm."Code 3" := GcUserID;
+                      GrVarRecForm."Code 4" := FORMAT(GiRecCount);
+                      GrVarRecForm."Integer 1" := LiIdent;
+                      GrVarRecForm."Shorttext 3" := LcAddress;
+                      GrVarRecForm."Longtext 3" := LtTermDescr;
+                      GrVarRecForm.MODIFY;
+                      IF LbMissDat THEN BEGIN
+                        LtMissRec := PADSTR(LtRec,3) + 'Y1' + LtMissIdent;
+                        LxTermMissDat.WRITE(LtMissRec);
+                      END;
+                    END;
+                  END;
+                END;
+              END;
+            END;
+            LiDatPos := LxTermFileDat.POS;
+            LiDatLen := LxTermFileDat.LEN;
+          UNTIL LiDatPos >= LiDatLen;
+        END;
+        LxTermFileDat.CLOSE;
+        IF LbMissDat THEN BEGIN
+          LxTermMissDat.CLOSE;
+        END;
+        GwWindowClock.CLOSE();
+      END ELSE BEGIN
+        MESSAGE(TgText007);
+        EXIT;
+      END;
+
+      IF GrVarRecForm.FIND('-') THEN BEGIN
+        CLEAR(GfDiagAnal);
+        GfDiagAnal.Def(50563053);
+        GfDiagAnal.RUN;
+      END ELSE BEGIN
+        MESSAGE(TgText005);
+      END;
+    END;
+
+    PROCEDURE AnalGARBAGE@4();
+    VAR
+      LxGarbageDat@1113500003 : File;
+      LiDatLen@1113500002 : Integer;
+      LiDatPos@1113500001 : Integer;
+      LtRec@1113500000 : Text[250];
+    BEGIN
+      GiRecCount := 0;
+      GcUserID := UPPERCASE(USERID);
+      IF GcUserID = '' THEN
+        GcUserID := '4711';
+      GrVarRecForm.RESET;
+      IF GrVarRecForm.FIND('-') THEN BEGIN
+        REPEAT
+          GrVarRecForm.DELETEALL;
+        UNTIL GrVarRecForm.NEXT = 0;
+      END;
+
+      IF FILE.EXISTS(GrSetup."CC/Path/File External.Dat1" + TgText008) THEN BEGIN
+        GwWindowClock.OPEN(TgField001 + TgField002);
+        LxGarbageDat.TEXTMODE(TRUE);
+        IF NOT LxGarbageDat.OPEN(GrSetup."CC/Path/File External.Dat1" + TgText008) THEN BEGIN
+          GwWindowClock.CLOSE();
+          EXIT;
+        END;
+        LiDatLen := LxGarbageDat.LEN;
+        LiDatPos := LxGarbageDat.POS;
+        IF LiDatPos < LiDatLen THEN BEGIN
+          REPEAT
+            LxGarbageDat.READ(LtRec);
+            IF LtRec <> '' THEN BEGIN
+              GwWindowClock.UPDATE(1,GrSetup."CC/Path/File External.Dat1" + TgText008);
+              GwWindowClock.UPDATE(2,PADSTR(LtRec,15));
+              GrVarRecForm.INIT;
+              GiRecCount := GiRecCount + 1;
+              GrVarRecForm."Code 1" := PADSTR((GcUserID+'..................................................'),50)+FORMAT(GiRecCount)
+      ;
+              GrVarRecForm.INSERT;
+              GrVarRecForm."Code 3" := GcUserID;
+              GrVarRecForm."Code 4" := FORMAT(GiRecCount);
+              GrVarRecForm."Longtext 1" := PADSTR(LtRec,80);
+              GrVarRecForm.MODIFY;
+            END;
+            LiDatPos := LxGarbageDat.POS;
+            LiDatLen := LxGarbageDat.LEN;
+          UNTIL LiDatPos >= LiDatLen;
+          LxGarbageDat.CLOSE;
+        END;
+        GwWindowClock.CLOSE();
+      END ELSE BEGIN
+        MESSAGE(TgText004);
+        EXIT;
+      END;
+
+      IF GrVarRecForm.FIND('-') THEN BEGIN
+        CLEAR(GfDiagAnal);
+        GfDiagAnal.Def(50563051);
+        GfDiagAnal.RUN;
+      END ELSE BEGIN
+        MESSAGE(TgText005);
+      END;
+    END;
+
+    PROCEDURE ReconstructClock@6(PtFilename@1113500000 : Text[80]);
+    VAR
+      LxSortDat@1113500001 : File;
+      LtFilename@1113500002 : Text[250];
+      LtRec@1113500003 : Text[250];
+      LtByte@1113500004 : Text[1];
+      LcField@1113500005 : Code[10];
+      LbLoop@1113500006 : Boolean;
+      LtmRec@1113500007 : ARRAY [5000] OF Text[250];
+      LdDate@1113500008 : Date;
+      LzClock@1113500009 : Time;
+      LdmDate@1113500010 : ARRAY [5000] OF Date;
+      LzmClock@1113500011 : ARRAY [5000] OF Time;
+      LiDatLen@1113500014 : Integer;
+      LiDatPos@1113500015 : Integer;
+      LiI@1113500016 : Integer;
+      LiRec@1113500017 : Integer;
+      LiYear@1113500018 : Integer;
+      LiMonth@1113500019 : Integer;
+      LiDay@1113500020 : Integer;
+      LiHours@1113500023 : Integer;
+      LiMinutes@1113500024 : Integer;
+      LcIdent@1113500012 : Code[20];
+      LiIdent@1113500013 : Integer;
+      LbFlag@1113500021 : Boolean;
+      LiKey@1113500022 : Integer;
+      LcRecType@1113500025 : Code[2];
+      LbCheck@1113500026 : Boolean;
+    BEGIN
+      LtFilename := PtFilename + TgText009;
+
+      IF FILE.EXISTS(PtFilename) THEN BEGIN
+        IF FILE.COPY(PtFilename,LtFilename) THEN BEGIN
+          GwWindowClock.OPEN(TgField001 + TgField002);
+
+          LxSortDat.TEXTMODE(TRUE);
+          IF NOT LxSortDat.OPEN(LtFilename) THEN BEGIN
+            GwWindowClock.CLOSE();
+            EXIT;
+          END;
+
+          LiDatLen := LxSortDat.LEN;
+          LiDatPos := LxSortDat.POS;
+          LbFlag := FALSE;
+          LiRec := 0;
+
+          IF LiDatPos < LiDatLen THEN BEGIN
+            REPEAT
+              LxSortDat.READ(LtRec);
+              IF LtRec <> '' THEN BEGIN
+                IF STRLEN(LtRec) >= 30 THEN BEGIN
+                  GwWindowClock.UPDATE(1,LtFilename);
+                  GwWindowClock.UPDATE(2,PADSTR(LtRec,17));
+                  LbLoop := FALSE;
+                  LtByte := COPYSTR(LtRec,7,1);
+                  IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                     (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                    LbLoop := TRUE;
+                  END;
+                  LtByte := COPYSTR(LtRec,8,1);
+                  IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                     (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                    LbLoop := TRUE;
+                  END;
+                  LtByte := COPYSTR(LtRec,9,1);
+                  IF (LtByte <> '0') AND (LtByte <> '1') THEN BEGIN
+                    LbLoop := TRUE;
+                  END;
+                  LtByte := COPYSTR(LtRec,10,1);
+                  IF COPYSTR(LtRec,9,1) = '0' THEN BEGIN
+                    IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                       (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                      LbLoop := TRUE;
+                    END;
+                  END;
+                  IF COPYSTR(LtRec,9,1) = '1' THEN BEGIN
+                    IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') THEN BEGIN
+                      LbLoop := TRUE;
+                    END;
+                  END;
+                  LtByte := COPYSTR(LtRec,11,1);
+                  IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') THEN BEGIN
+                    LbLoop := TRUE;
+                  END;
+                  LtByte := COPYSTR(LtRec,12,1);
+                  IF COPYSTR(LtRec,11,1) = '0' THEN BEGIN
+                    IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                       (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                      LbLoop := TRUE;
+                    END;
+                  END;
+                  IF COPYSTR(LtRec,11,1) = '1' THEN BEGIN
+                    IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                       (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                      LbLoop := TRUE;
+                    END;
+                  END;
+                  IF COPYSTR(LtRec,11,1) = '2' THEN BEGIN
+                    IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                       (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                      LbLoop := TRUE;
+                    END;
+                  END;
+                  IF COPYSTR(LtRec,11,1) = '3' THEN BEGIN
+                    IF (LtByte <> '0') AND (LtByte <> '1') THEN BEGIN
+                      LbLoop := TRUE;
+                    END;
+                  END;
+                  LtByte := COPYSTR(LtRec,13,1);
+                  IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') THEN BEGIN
+                    LbLoop := TRUE;
+                  END;
+                  LtByte := COPYSTR(LtRec,14,1);
+                  IF COPYSTR(LtRec,13,1) = '0' THEN BEGIN
+                    IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                       (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                      LbLoop := TRUE;
+                    END;
+                  END;
+                  IF COPYSTR(LtRec,13,1) = '1' THEN BEGIN
+                    IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                       (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                      LbLoop := TRUE;
+                    END;
+                  END;
+                  IF COPYSTR(LtRec,13,1) = '2' THEN BEGIN
+                    IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') THEN BEGIN
+                      LbLoop := TRUE;
+                    END;
+                  END;
+                  LtByte := COPYSTR(LtRec,15,1);
+                  IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                     (LtByte <> '5') THEN BEGIN
+                    LbLoop := TRUE;
+                  END;
+                  LtByte := COPYSTR(LtRec,16,1);
+                  IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                     (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                    LbLoop := TRUE;
+                  END;
+                  FOR LiI := 27 TO 30 DO BEGIN
+                    LtByte := COPYSTR(LtRec,LiI,1);
+                    IF (LtByte <> '0') AND (LtByte <> '1') AND (LtByte <> '2') AND (LtByte <> '3') AND (LtByte <> '4') AND
+                       (LtByte <> '5') AND (LtByte <> '6') AND (LtByte <> '7') AND (LtByte <> '8') AND (LtByte <> '9') THEN BEGIN
+                      LbLoop := TRUE;
+                    END;
+                  END;
+                  IF NOT LbLoop THEN BEGIN
+                    LcField := COPYSTR(LtRec,27,4);
+                    IF LcField <> '' THEN BEGIN
+                      EVALUATE(LiIdent,COPYSTR(LtRec,27,4));
+                      LcIdent := FORMAT(LiIdent);
+                    END ELSE BEGIN
+                      LbLoop := TRUE;
+                    END;
+                    LcField := COPYSTR(LtRec,7,2);
+                    IF LcField <> '' THEN BEGIN
+                      EVALUATE(LiYear,COPYSTR(LtRec,7,2));
+                      LiYear := LiYear + 2000;
+                    END ELSE BEGIN
+                      LbLoop := TRUE;
+                    END;
+                    LcField := COPYSTR(LtRec,9,2);
+                    IF LcField <> '' THEN BEGIN
+                      EVALUATE(LiMonth,COPYSTR(LtRec,9,2));
+                    END ELSE BEGIN
+                      LbLoop := TRUE;
+                    END;
+                    LcField := COPYSTR(LtRec,11,2);
+                    IF LcField <> '' THEN BEGIN
+                      EVALUATE(LiDay,COPYSTR(LtRec,11,2));
+                    END ELSE BEGIN
+                      LbLoop := TRUE;
+                    END;
+                    LcField := COPYSTR(LtRec,13,2);
+                    IF LcField <> '' THEN BEGIN
+                      EVALUATE(LiHours,COPYSTR(LtRec,13,2));
+                    END ELSE BEGIN
+                      LbLoop := TRUE;
+                    END;
+                    LcField := COPYSTR(LtRec,15,2);
+                    IF LcField <> '' THEN BEGIN
+                      EVALUATE(LiMinutes,COPYSTR(LtRec,15,2));
+                    END ELSE BEGIN
+                      LbLoop := TRUE;
+                    END;
+                  END;
+                  IF NOT LbLoop THEN BEGIN
+                    LdDate := DMY2DATE(LiDay,LiMonth,LiYear);
+                    LzClock := 000000T + 3600000 * LiHours + 60000 * LiMinutes;
+                    LcRecType := COPYSTR(LtRec,4,2);
+                    LiKey := 0;
+                    CASE LcRecType OF
+                      'B1':
+                        BEGIN
+                          LiKey := 1;
+                        END;
+                      'B2':
+                        BEGIN
+                          LiKey := 2;
+                        END;
+                      'B3':
+                        BEGIN
+                          LiKey := 3;
+                        END;
+                      'B4','P0':
+                        BEGIN
+                          LiKey := 4;
+                        END;
+                      'B5','F0':
+                        BEGIN
+                          LiKey := 5;
+                        END;
+                      'A0':
+                        BEGIN
+                          LiKey := 6;
+                        END;
+                      'A1':
+                        BEGIN
+                          LiKey := 7;
+                        END;
+                      'A2':
+                        BEGIN
+                          LiKey := 8;
+                        END;
+                    END;
+                    IF GtFilterEmployee <> '' THEN BEGIN
+                      GrEmployee.RESET;
+                      GrEmployee.SETRANGE(GrEmployee."ID No.",LcIdent);
+                      GrEmployee.SETFILTER(GrEmployee."No.",GtFilterEmployee);
+                      IF NOT GrEmployee.FIND('-') THEN BEGIN
+                        LbLoop := TRUE;
+                      END;
+                    END;
+
+                    LbCheck := FALSE;
+                    IF (LdDate = GdFrDat) THEN BEGIN
+                      GrEmployee.RESET;
+                      GrEmployee.SETRANGE(GrEmployee."ID No.",LcIdent);
+                      IF GrEmployee.FIND('-') THEN BEGIN
+                        IF GrEmployee."Key Reference No." <> '' THEN BEGIN
+                          IF GuTermServices.KeyRefCheck(GrEmployee."Key Reference No.",LiKey,LdDate,LzClock,'') = 'V' THEN BEGIN
+                            LbCheck := TRUE;
+                          END;
+                        END ELSE BEGIN
+                          IF GrSetup."TP/Def. Key Reference No." <> '' THEN BEGIN
+                            IF GuTermServices.KeyRefCheck(GrSetup."TP/Def. Key Reference No.",LiKey,LdDate,LzClock,'') =
+                              'V' THEN BEGIN
+                              LbCheck := TRUE;
+                            END;
+                          END;
+                        END;
+                      END;
+                    END;
+                    IF (LdDate = GdToDat) THEN BEGIN
+                      GrEmployee.RESET;
+                      GrEmployee.SETRANGE(GrEmployee."ID No.",LcIdent);
+                      IF GrEmployee.FIND('-') THEN BEGIN
+                        IF GrEmployee."Key Reference No." <> '' THEN BEGIN
+                          IF GuTermServices.KeyRefCheck(GrEmployee."Key Reference No.",LiKey,LdDate,LzClock,'') = 'F' THEN BEGIN
+                            LbCheck := TRUE;
+                          END;
+                        END ELSE BEGIN
+                          IF GrSetup."TP/Def. Key Reference No." <> '' THEN BEGIN
+                            IF GuTermServices.KeyRefCheck(GrSetup."TP/Def. Key Reference No.",LiKey,LdDate,LzClock,'') =
+                              'F' THEN BEGIN
+                              LbCheck := TRUE;
+                            END;
+                          END;
+                        END;
+                      END;
+                    END;
+
+                    IF (LdDate <> 0D) AND (LzClock <> 0T) THEN BEGIN
+                      IF (LdDate >= GdFrDat) AND (LdDate <= GdToDat) THEN BEGIN
+                        IF NOT LbLoop AND NOT LbCheck THEN BEGIN
+                          LiRec := LiRec + 1;
+                          LdmDate[LiRec] := LdDate;
+                          LzmClock[LiRec] := LzClock;
+                          LtmRec[LiRec] := LtRec;
+                        END;
+                      END;
+                    END;
+                  END;
+                END;
+              END;
+              LiDatPos := LxSortDat.POS;
+              LiDatLen := LxSortDat.LEN;
+            UNTIL (LiDatPos >= LiDatLen) OR (LiRec >= 5000);
+
+            LxSortDat.CLOSE;
+            GwWindowClock.CLOSE();
+            FILE.ERASE(LtFilename);
+
+            IF (LiRec >= 1) AND (LiRec <= 5000) THEN BEGIN
+              REPEAT
+                LbLoop := FALSE;
+                FOR LiI := 1 TO (LiRec-1) DO BEGIN
+                  IF (LdmDate[LiI] > LdmDate[LiI+1]) THEN BEGIN
+                    LdDate := LdmDate[LiI+1];
+                    LzClock := LzmClock[LiI+1];
+                    LtRec := LtmRec[LiI+1];
+                    LdmDate[LiI+1] := LdmDate[LiI];
+                    LzmClock[LiI+1] := LzmClock[LiI];
+                    LtmRec[LiI+1] := LtmRec[LiI];
+                    LdmDate[LiI] := LdDate;
+                    LzmClock[LiI] := LzClock;
+                    LtmRec[LiI] := LtRec;
+                    LbLoop := TRUE;
+                  END;
+                END;
+              UNTIL NOT LbLoop;
+
+              REPEAT
+                LbLoop := FALSE;
+                FOR LiI := 1 TO (LiRec-1) DO BEGIN
+                  IF (LzmClock[LiI] > LzmClock[LiI+1]) AND
+                    (LdmDate[LiI] = LdmDate[LiI+1]) THEN BEGIN
+                    LdDate := LdmDate[LiI+1];
+                    LzClock := LzmClock[LiI+1];
+                    LtRec := LtmRec[LiI+1];
+                    LdmDate[LiI+1] := LdmDate[LiI];
+                    LzmClock[LiI+1] := LzmClock[LiI];
+                    LtmRec[LiI+1] := LtmRec[LiI];
+                    LdmDate[LiI] := LdDate;
+                    LzmClock[LiI] := LzClock;
+                    LtmRec[LiI] := LtRec;
+                    LbLoop := TRUE;
+                  END;
+                END;
+              UNTIL NOT LbLoop;
+
+              LtFilename := PtFilename + TgText010;
+
+              IF NOT FILE.EXISTS(LtFilename) THEN BEGIN
+                LxSortDat.TEXTMODE(TRUE);
+                IF LxSortDat.CREATE(LtFilename) THEN BEGIN
+                  GwWindowClock.OPEN(TgField001 + TgField002);
+                  FOR LiI := 1 TO LiRec DO BEGIN
+                    GwWindowClock.UPDATE(1,LtFilename);
+                    GwWindowClock.UPDATE(2,PADSTR(LtmRec[LiI],17));
+                    LxSortDat.WRITE(LtmRec[LiI]);
+                  END;
+                  LxSortDat.CLOSE;
+                  GwWindowClock.CLOSE();
+                END;
+
+                GrTimeClock.RESET;
+                GrTimeClock.SETRANGE(GrTimeClock."Current Date",GdFrDat,GdToDat);
+                IF GtFilterEmployee <> '' THEN BEGIN
+                  GrTimeClock.SETFILTER(GrTimeClock."Employee No.",GtFilterEmployee);
+                END;
+                IF GrTimeClock.FIND('-') THEN BEGIN
+                  LbLoop := FALSE;
+                  IF NOT CONFIRM(TgText017,FALSE) THEN BEGIN
+                    LbLoop := TRUE;
+                  END;
+                  IF (LiRec < GrTimeClock.COUNT) AND NOT LbLoop THEN BEGIN
+                    IF NOT CONFIRM(TgText018,FALSE) THEN BEGIN
+                      LbLoop := TRUE;
+                    END;
+                  END;
+                  IF NOT LbLoop THEN BEGIN
+                    REPEAT
+                      IF (GrTimeClock."Current Date" = GdFrDat) THEN BEGIN
+                        IF (GrTimeClock."Coming Clocking Original" <> 0T) AND (GrTimeClock."Coming Ref. Original" <> 'V') THEN BEGIN
+                          GrTimeClock."Coming Clocking Original" := 0T;
+                          GrTimeClock."Coming Ref. Original" := '';
+                          GrTimeClock."Coming Clocking Actual" := 0T;
+                          GrTimeClock."Coming Ref. Actual" := '';
+                          GrTimeClock."Coming Source" := 0;
+                          GrTimeClock."Coming Terminal No." := '';
+                          GrTimeClock."Coming Clocking Manual" := 0T;
+                          GrTimeClock."Coming Ref. Manual" := '';
+                        END;
+                        IF (GrTimeClock."Leaving Clocking Original" <> 0T) AND
+                           (GrTimeClock."Leaving Ref. Original" <> 'V') THEN BEGIN
+                          GrTimeClock."Leaving Clocking Original" := 0T;
+                          GrTimeClock."Leaving Ref. Original" := '';
+                          GrTimeClock."Leaving Clocking Actual" := 0T;
+                          GrTimeClock."Leaving Ref. Actual" := '';
+                          GrTimeClock."Leaving Source" := 0;
+                          GrTimeClock."Leaving Terminal No." := '';
+                          GrTimeClock."Leaving Clocking Manual" := 0T;
+                          GrTimeClock."Leaving Ref. Manual" := '';
+                        END;
+                        IF (GrTimeClock."Errand Clocking Original" <> 0T) AND
+                           (GrTimeClock."Errand Ref. Original" <> 'V') THEN BEGIN
+                          GrTimeClock."Errand Clocking Original" := 0T;
+                          GrTimeClock."Errand Ref. Original" := '';
+                          GrTimeClock."Errand Clocking Actual" := 0T;
+                          GrTimeClock."Errand Ref. Actual" := '';
+                          GrTimeClock."Errand Source" := 0;
+                          GrTimeClock."Errand Terminal No." := '';
+                          GrTimeClock."Errand Clocking Manual" := 0T;
+                          GrTimeClock."Errand Ref. Manual" := '';
+                        END;
+                        IF (GrTimeClock."Department Clocking Original" <> 0T) AND
+                           (GrTimeClock."Department Ref. Original" <> 'V') THEN BEGIN
+                          GrTimeClock."Department Clocking Original" := 0T;
+                          GrTimeClock."Department Ref. Original" := '';
+                          GrTimeClock."Department Clocking Actual" := 0T;
+                          GrTimeClock."Department Ref. Actual" := '';
+                          GrTimeClock."Department Source" := 0;
+                          GrTimeClock."Department Terminal No." := '';
+                          GrTimeClock."Department Entry" := '';
+                          GrTimeClock."Department Clocking Manual" := 0T;
+                          GrTimeClock."Department Ref. Manual" := '';
+                          GrTimeClock."Department Entry Manual" := '';
+                        END;
+                        IF (GrTimeClock."Break Clocking Original" <> 0T) AND (GrTimeClock."Break Ref. Original" <> 'V') THEN BEGIN
+                          GrTimeClock."Break Clocking Original" := 0T;
+                          GrTimeClock."Break Ref. Original" := '';
+                          GrTimeClock."Break Clocking Actual" := 0T;
+                          GrTimeClock."Break Ref. Actual" := '';
+                          GrTimeClock."Break Entry" := '';
+                          GrTimeClock."Break Source" := 0;
+                          GrTimeClock."Break Terminal No." := '';
+                          GrTimeClock."Break Clocking Manual" := 0T;
+                          GrTimeClock."Break Ref. Manual" := '';
+                        END;
+                        IF (GrTimeClock."Access Clocking Original" <> 0T) AND (GrTimeClock."Access Ref. Original" <> 'V') THEN BEGIN
+                          GrTimeClock."Access Clocking Original" := 0T;
+                          GrTimeClock."Access Ref. Original" := '';
+                          GrTimeClock."Access Clocking Actual" := 0T;
+                          GrTimeClock."Access Ref. Actual" := '';
+                          GrTimeClock."Access Source" := 0;
+                          GrTimeClock."Access Terminal No." := '';
+                          GrTimeClock."Access Entry" := '';
+                        END;
+                        IF (GrTimeClock."Query Clocking Original" <> 0T) AND
+                           (GrTimeClock."Query Ref. Original" <> 'V') THEN BEGIN
+                          GrTimeClock."Query Clocking Original" := 0T;
+                          GrTimeClock."Query Ref. Original" := '';
+                          GrTimeClock."Query Clocking Actual" := 0T;
+                          GrTimeClock."Query Ref. Actual" := '';
+                          GrTimeClock."Query Source" := 0;
+                          GrTimeClock."Query Terminal No." := '';
+                        END;
+                        IF (GrTimeClock."Info Clocking Original" <> 0T) AND (GrTimeClock."Info Ref. Original" <> 'V') THEN BEGIN
+                          GrTimeClock."Info Clocking Original" := 0T;
+                          GrTimeClock."Info Ref. Original" := '';
+                          GrTimeClock."Info Clocking Actual" := 0T;
+                          GrTimeClock."Info Ref. Actual" := '';
+                          GrTimeClock."Info Source" := 0;
+                          GrTimeClock."Info Terminal No." := '';
+                          GrTimeClock."Info Entry" := '';
+                        END;
+                        GrTimeClock.MODIFY;
+                      END;
+
+                      IF (GrTimeClock."Current Date" = GdToDat) THEN BEGIN
+                        IF (GrTimeClock."Coming Clocking Original" <> 0T) AND (GrTimeClock."Coming Ref. Original" <> 'F') THEN BEGIN
+                          GrTimeClock."Coming Clocking Original" := 0T;
+                          GrTimeClock."Coming Ref. Original" := '';
+                          GrTimeClock."Coming Clocking Actual" := 0T;
+                          GrTimeClock."Coming Ref. Actual" := '';
+                          GrTimeClock."Coming Source" := 0;
+                          GrTimeClock."Coming Terminal No." := '';
+                          GrTimeClock."Coming Clocking Manual" := 0T;
+                          GrTimeClock."Coming Ref. Manual" := '';
+                        END;
+                        IF (GrTimeClock."Leaving Clocking Original" <> 0T) AND
+                           (GrTimeClock."Leaving Ref. Original" <> 'F') THEN BEGIN
+                          GrTimeClock."Leaving Clocking Original" := 0T;
+                          GrTimeClock."Leaving Ref. Original" := '';
+                          GrTimeClock."Leaving Clocking Actual" := 0T;
+                          GrTimeClock."Leaving Ref. Actual" := '';
+                          GrTimeClock."Leaving Source" := 0;
+                          GrTimeClock."Leaving Terminal No." := '';
+                          GrTimeClock."Leaving Clocking Manual" := 0T;
+                          GrTimeClock."Leaving Ref. Manual" := '';
+                        END;
+                        IF (GrTimeClock."Errand Clocking Original" <> 0T) AND
+                           (GrTimeClock."Errand Ref. Original" <> 'F') THEN BEGIN
+                          GrTimeClock."Errand Clocking Original" := 0T;
+                          GrTimeClock."Errand Ref. Original" := '';
+                          GrTimeClock."Errand Clocking Actual" := 0T;
+                          GrTimeClock."Errand Ref. Actual" := '';
+                          GrTimeClock."Errand Source" := 0;
+                          GrTimeClock."Errand Terminal No." := '';
+                          GrTimeClock."Errand Clocking Manual" := 0T;
+                          GrTimeClock."Errand Ref. Manual" := '';
+                        END;
+                        IF (GrTimeClock."Department Clocking Original" <> 0T) AND
+                           (GrTimeClock."Department Ref. Original" <> 'F') THEN BEGIN
+                          GrTimeClock."Department Clocking Original" := 0T;
+                          GrTimeClock."Department Ref. Original" := '';
+                          GrTimeClock."Department Clocking Actual" := 0T;
+                          GrTimeClock."Department Ref. Actual" := '';
+                          GrTimeClock."Department Source" := 0;
+                          GrTimeClock."Department Terminal No." := '';
+                          GrTimeClock."Department Entry" := '';
+                          GrTimeClock."Department Clocking Manual" := 0T;
+                          GrTimeClock."Department Ref. Manual" := '';
+                          GrTimeClock."Department Entry Manual" := '';
+                        END;
+                        IF (GrTimeClock."Break Clocking Original" <> 0T) AND (GrTimeClock."Break Ref. Original" <> 'F') THEN BEGIN
+                          GrTimeClock."Break Clocking Original" := 0T;
+                          GrTimeClock."Break Ref. Original" := '';
+                          GrTimeClock."Break Clocking Actual" := 0T;
+                          GrTimeClock."Break Ref. Actual" := '';
+                          GrTimeClock."Break Entry" := '';
+                          GrTimeClock."Break Source" := 0;
+                          GrTimeClock."Break Terminal No." := '';
+                          GrTimeClock."Break Clocking Manual" := 0T;
+                          GrTimeClock."Break Ref. Manual" := '';
+                        END;
+                        IF (GrTimeClock."Access Clocking Original" <> 0T) AND (GrTimeClock."Access Ref. Original" <> 'F') THEN BEGIN
+                          GrTimeClock."Access Clocking Original" := 0T;
+                          GrTimeClock."Access Ref. Original" := '';
+                          GrTimeClock."Access Clocking Actual" := 0T;
+                          GrTimeClock."Access Ref. Actual" := '';
+                          GrTimeClock."Access Source" := 0;
+                          GrTimeClock."Access Terminal No." := '';
+                          GrTimeClock."Access Entry" := '';
+                        END;
+                        IF (GrTimeClock."Query Clocking Original" <> 0T) AND
+                           (GrTimeClock."Query Ref. Original" <> 'F') THEN BEGIN
+                          GrTimeClock."Query Clocking Original" := 0T;
+                          GrTimeClock."Query Ref. Original" := '';
+                          GrTimeClock."Query Clocking Actual" := 0T;
+                          GrTimeClock."Query Ref. Actual" := '';
+                          GrTimeClock."Query Source" := 0;
+                          GrTimeClock."Query Terminal No." := '';
+                        END;
+                        IF (GrTimeClock."Info Clocking Original" <> 0T) AND (GrTimeClock."Info Ref. Original" <> 'F') THEN BEGIN
+                          GrTimeClock."Info Clocking Original" := 0T;
+                          GrTimeClock."Info Ref. Original" := '';
+                          GrTimeClock."Info Clocking Actual" := 0T;
+                          GrTimeClock."Info Ref. Actual" := '';
+                          GrTimeClock."Info Source" := 0;
+                          GrTimeClock."Info Terminal No." := '';
+                          GrTimeClock."Info Entry" := '';
+                        END;
+                        GrTimeClock.MODIFY;
+                      END;
+                      IF (GrTimeClock."Current Date" > GdFrDat) AND (GrTimeClock."Current Date" < GdToDat) THEN BEGIN
+                        GrTimeClock.DELETE;
+                      END;
+                    UNTIL GrTimeClock.NEXT = 0;
+                  END;
+                END;
+              END ELSE BEGIN
+                MESSAGE(TgText016,LtFilename);
+              END;
+            END;
+          END ELSE BEGIN
+            LxSortDat.CLOSE;
+            GwWindowClock.CLOSE();
+            FILE.ERASE(LtFilename);
+          END;
+        END ELSE BEGIN
+          MESSAGE(TgText015,PtFilename);
+        END;
+      END ELSE BEGIN
+        MESSAGE(TgText013,GrSetup."CC/Path/File Mirror.Dat");
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

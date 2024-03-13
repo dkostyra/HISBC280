@@ -1,0 +1,110 @@
+OBJECT Table 5048971 UPG Incoming ZUGFeRD Doc Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.06.21;
+    Time=01:00:00;
+    Version List=ZPEUPG14.00.00;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Incoming Document Entry No.;Integer;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Eingehende Documente Lfd. Nr.;
+                                                              ENU=Incoming Document Entry No.] }
+    { 2   ;   ;Line No.            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   Editable=No }
+    { 10  ;   ;Type                ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,Sachkonto,Artikel,,WG/Anlage,Zu-/Abschlag (Artikel)";
+                                                                    ENU=" ,G/L Account,Item,,Fixed Asset,Charge (Item)"];
+                                                   OptionString=[ ,G/L Account,Item,,Fixed Asset,Charge (Item)] }
+    { 11  ;   ;No.                 ;Code20        ;OnValidate=VAR
+                                                                GLAccountLoc@1000000001 : Record 15;
+                                                                ItemLoc@1000000000 : Record 27;
+                                                              BEGIN
+                                                              END;
+
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 12  ;   ;Description         ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 13  ;   ;Unit of Measure code;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einheit;
+                                                              ENU=Unit of Measure] }
+    { 14  ;   ;Quantity            ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:5 }
+    { 16  ;   ;Net Unit Cost       ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Rabattierter Preis;
+                                                              ENU=Discounted Price];
+                                                   AutoFormatType=2 }
+    { 17  ;   ;Gross Unit Cost     ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Preis;
+                                                              ENU=Price] }
+    { 18  ;   ;Line Total Amount   ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilenbetrag;
+                                                              ENU=Line Total Amount] }
+    { 20  ;   ;Line Type           ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilenart;
+                                                              ENU=Line Type];
+                                                   OptionCaptionML=[DEU=" ,TradeArtikelZeile,LogistikDienstleistungsgebÅhr";
+                                                                    ENU=" ,TradeLineItem,LogisticsServiceCharge"];
+                                                   OptionString=[ ,TradeLineItem,LogisticsServiceCharge] }
+    { 100 ;   ;ZUGFeRD Seller Item No.;Text30     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ZUGFeRD VerkÑufer Artikelnr.;
+                                                              ENU=ZUGFeRD Seller Item No.] }
+    { 101 ;   ;ZUGFeRD Buyer Item No.;Text30      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ZUGFeRD KÑufer Artikelnr.;
+                                                              ENU=ZUGFeRD Buyer Item No.] }
+    { 102 ;   ;ZUGFeRD Unit of Measure;Text10     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ZUGFeRD Einheit;
+                                                              ENU=ZUGFeRD Unit of Measure] }
+    { 103 ;   ;ZUGFeRD Net Unit Price;Decimal     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ZUGFeRD Netto Preis;
+                                                              ENU=ZUGFeRD Net Unit Price] }
+    { 104 ;   ;ZUGFeRD Quantity    ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ZUGFeRD Menge;
+                                                              ENU=ZUGFeRD Quantity] }
+    { 105 ;   ;ZUGFeRD Description ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ZUGFeRD Beschreibung;
+                                                              ENU=ZUGFeRD Description] }
+    { 106 ;   ;ZUGFeRD Gross Unit Price;Decimal   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ZUGFeRD Brutto Preis;
+                                                              ENU=ZUGFeRD Gross Unit Price] }
+    { 107 ;   ;ZUGFeRD Line Total Amount;Decimal  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ZUGFeRD Zeilenbetrag;
+                                                              ENU=ZUGFeRD Line Total Amount] }
+  }
+  KEYS
+  {
+    {    ;Incoming Document Entry No.,Line No.    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      --------------------------------------------------------------
+      000 2019-05-25  tme 0590  created for Upgrade BC14
+    }
+    END.
+  }
+}
+

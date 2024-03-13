@@ -1,0 +1,54 @@
+OBJECT Codeunit 50201 SAP Single Instance Mgt
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      HideIBANCheckDialog@50000 : Boolean;
+      HideHRInsertConfirm@50001 : Boolean;
+
+    PROCEDURE SetHideDialogForIBANCheck@50000(HideDialogPar@50000 : Boolean);
+    BEGIN
+      HideIBANCheckDialog := HideDialogPar;
+    END;
+
+    PROCEDURE GetHideDialogForIBANCheck@50001() : Boolean;
+    BEGIN
+      EXIT(HideIBANCheckDialog);
+    END;
+
+    PROCEDURE SetHideHRCockpitInsertConfirm@50002(HideConfirmDialogPar@50000 : Boolean);
+    BEGIN
+      HideHRInsertConfirm := HideConfirmDialogPar;
+    END;
+
+    PROCEDURE GetHideHRCockpitInsertConfirm@50003() : Boolean;
+    BEGIN
+      EXIT(HideHRInsertConfirm);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     131          Created
+    }
+    END.
+  }
+}
+

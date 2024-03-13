@@ -1,0 +1,271 @@
+OBJECT Report 50015 SessionCounter
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+    OnPreReport=VAR
+                  lSessionLog@1000000000 : Record 50003;
+                BEGIN
+                  //lSessionLog.DELETEALL;
+                END;
+
+    UseRequestPage=No;
+  }
+  DATASET
+  {
+    { 1000000001;;DataItem;Company           ;
+               DataItemTable=Table2000000006;
+               OnPreDataItem=BEGIN
+                               RunDateTime := CURRENTDATETIME;
+                               IF GUIALLOWED THEN
+                                 f.OPEN('###################################1 ####2');
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  irCompInf@1000000000 : Record 79;
+                                BEGIN
+                                  //irCompInf.CHANGECOMPANY(Company.Name);
+                                  //irCompInf.GET();
+                                  //irCompInf."Internal Company Code" := '';
+                                  //IF irCompInf."Internal Company Code" = '' THEN
+                                  //  SetInternalCompanyCode(irCompInf);
+                                  //CurrentCompanyCode := irCompInf."Internal Company Code";
+                                  CurrentCompanyCode := GetInternalCompanyCode;
+                                  IF GUIALLOWED THEN
+                                    f.UPDATE(1,Company.Name);
+
+                                  GlobalCountFull := 0;
+                                  GlobalCountLim := 0;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                //ExportXMLData;
+
+                                IF GUIALLOWED THEN
+                                  f.CLOSE;
+                              END;
+                               }
+
+    { 1000000002;1;DataItem;User Personalization;
+               DataItemTable=Table2000000073;
+               DataItemLink=Company=FIELD(Name) }
+
+    { 1000000003;2;DataItem;Active Session   ;
+               DataItemTable=Table2000000110;
+               DataItemTableView=SORTING(User SID,Client Type)
+                                 ORDER(Ascending)
+                                 WHERE(Database Name=CONST(NAVProd));
+               OnAfterGetRecord=VAR
+                                  lUser@1000000000 : Record 2000000120;
+                                BEGIN
+                                  IF "Active Session"."Client Type" = "Active Session"."Client Type"::"Windows Client" THEN BEGIN
+                                    lUser.GET("Active Session"."User SID");
+                                    IF lUser."License Type" = lUser."License Type"::"Full User" THEN
+                                        GlobalCountFull +=1
+                                      ELSE
+                                        GlobalCountLim +=1;
+                                  END;
+
+                                END;
+
+               DataItemLink=User SID=FIELD(User SID) }
+
+    { 1000000000;1;DataItem;Integer          ;
+               DataItemTable=Table2000000026;
+               MaxIteration=1;
+               OnPostDataItem=BEGIN
+                                CreateLogEntry(Company.Name,GlobalCountFull,GlobalCountLim);
+                              END;
+                               }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      RunDateTime@1000000000 : DateTime;
+      f@1000000001 : Dialog;
+      GlobalCountFull@1000000002 : Integer;
+      GlobalCountLim@1000000003 : Integer;
+      CurrentCompanyCode@1000000004 : Code[10];
+
+    LOCAL PROCEDURE CountSessions@1000000000(pCompany@1000000000 : Text[10];VAR lCountFull@1000000002 : Integer;VAR lCountLim@1000000003 : Integer) lCount : Integer;
+    VAR
+      lActiveSession@1000000001 : Record 2000000110;
+      lUser@1000000004 : Record 2000000120;
+    BEGIN
+      {
+      lCountFull := 0;
+      lCountLim := 0;
+
+      lActiveSession.SETFILTER("Login Datetime",'>=%1',CREATEDATETIME(TODAY,0T));
+      lActiveSession.SETFILTER("User ID",STRSUBSTNO('*\%1*',pCompany));
+
+      IF lActiveSession.FINDSET THEN REPEAT
+        lCount += 1;
+        lUser.GET(lActiveSession."User SID");
+        IF lActiveSession."Client Type" = lActiveSession."Client Type"::"Windows Client" THEN
+          IF lUser."License Type" = lUser."License Type"::"Full User" THEN
+            lCountFull +=1
+          ELSE
+            lCountLim +=1;
+      UNTIL lActiveSession.NEXT = 0;
+      IF GUIALLOWED THEN
+        f.UPDATE(2,lCountFull);
+      }
+    END;
+
+    LOCAL PROCEDURE CreateLogEntry@1000000001(pCompany@1000000000 : Text[50];pCountFull@1000000001 : Integer;pCountLim@1000000003 : Integer);
+    VAR
+      lSessionLog@1000000002 : Record 50003;
+      NewIdentation@1000000004 : Integer;
+    BEGIN
+      IF (pCountFull = 0) AND (pCountLim = 0) THEN
+        EXIT;
+
+      lSessionLog.SETRANGE(Company,pCompany);
+      lSessionLog.SETRANGE(Identation,0);
+      IF NOT lSessionLog.FINDFIRST THEN BEGIN
+        lSessionLog.RESET;
+        CLEAR(lSessionLog);
+        lSessionLog.INIT;
+        lSessionLog.Company := pCompany;
+        lSessionLog."Company Code" := '';
+        lSessionLog."Company Code" := CurrentCompanyCode;
+        lSessionLog.Identation := 0;
+        lSessionLog.INSERT;
+      END;
+
+      lSessionLog.RESET;
+      CLEAR(lSessionLog);
+      lSessionLog.INIT;
+      lSessionLog.Company := pCompany;
+      lSessionLog."Date and Time" := RunDateTime;
+      lSessionLog."No. Full User" := pCountFull;
+      lSessionLog."No. Limited User" := pCountLim;
+      lSessionLog.Date := TODAY;
+      lSessionLog.Time := TIME;
+      lSessionLog.Identation := 1;
+      lSessionLog."Company Code" := CurrentCompanyCode;
+      lSessionLog.INSERT;
+      //GlobalCountFull += pCountFull;
+      //GlobalCountLim += pCountLim;
+    END;
+
+    LOCAL PROCEDURE ExportXMLData@1000000002();
+    VAR
+      XmlFile@1000000000 : File;
+      OStream@1000000001 : OutStream;
+      lFilename@1000000002 : Text[100];
+    BEGIN
+      lFilename := FORMAT(CURRENTDATETIME);
+      lFilename := DELCHR(lFilename,'=',':-./');
+      XmlFile.CREATE(STRSUBSTNO('C:\TEMP\SessionLogExport%1.csv',lFilename));
+      XmlFile.CREATEOUTSTREAM(OStream);
+      XMLPORT.EXPORT(50003, OStream);
+      XmlFile.CLOSE;
+    END;
+
+    LOCAL PROCEDURE SetInternalCompanyCode@1000000003(VAR pCompanyInf@1000000000 : Record 79);
+    BEGIN
+      {
+      CASE Company.Name OF
+        'Enex Bavaria': pCompanyInf."Internal Company Code" := 'EXB';
+        'Enex Power': pCompanyInf."Internal Company Code" := 'EXP';
+        'FINDUM GmbH':pCompanyInf."Internal Company Code" := 'FIN';
+        'FINDUM KG': pCompanyInf."Internal Company Code" := 'FIN';
+        'Geothermie Nord': pCompanyInf."Internal Company Code" := 'GEO';
+        'Hans H”rmann': pCompanyInf."Internal Company Code" := 'HH';
+        'HH Holding': pCompanyInf."Internal Company Code" := 'HHK';
+        'HH Holding Verwaltung': pCompanyInf."Internal Company Code" := 'HHK';
+        'H”rmann Automotive GmbH': pCompanyInf."Internal Company Code" := 'HA';
+        'H”rmann Beteiligungsholding':pCompanyInf."Internal Company Code" := 'HHK';
+        'H”rmann Energie und Umwelt': pCompanyInf."Internal Company Code" := 'HEU';
+        'H”rmann GmbH Beteiligung':pCompanyInf."Internal Company Code" := 'HHK';
+        'H”rmann GmbH Sirene': pCompanyInf."Internal Company Code" := 'HS';
+        //'H”rmann GmbH. TV': pCompanyInf."Internal Company Code" := 'HTV';
+        'H”rmann Holding GmbH':pCompanyInf."Internal Company Code" := 'HHK';
+        'H”rmann Industries GmbH':pCompanyInf."Internal Company Code" := 'HI';
+        'H”rmann Industrieservice':pCompanyInf."Internal Company Code" := 'HIN';
+        'H”rmann International Trading':pCompanyInf."Internal Company Code" := 'HIT';
+        'H”rmann Kommunikation Netze':pCompanyInf."Internal Company Code" := 'HKN';
+        'H”rmann Logistik':pCompanyInf."Internal Company Code" := 'HLOG';
+        'H”rmann Services GmbH':pCompanyInf."Internal Company Code" := 'HS';
+        'H”rmann Verwaltungs GmbH':pCompanyInf."Internal Company Code" := 'HVW';
+        'H”rmann Warnsysteme':pCompanyInf."Internal Company Code" := 'HWS';
+        'H”rmann-Stiftung':pCompanyInf."Internal Company Code" := 'HST';
+        'HVE':pCompanyInf."Internal Company Code" := 'HVE';
+      ELSE
+        pCompanyInf."Internal Company Code" := 'HX';
+      END; // CASE
+      pCompanyInf.MODIFY;
+      }
+    END;
+
+    LOCAL PROCEDURE GetInternalCompanyCode@1000000004() : Code[10];
+    BEGIN
+      CASE Company.Name OF
+        'Enex Bavaria': EXIT('EXB');
+        'Enex Power': EXIT('EXP');
+        'FINDUM GmbH':EXIT('FIN');
+        'FINDUM KG': EXIT('FIN');
+        'Geothermie Nord': EXIT('GEO');
+        'Hans H”rmann': EXIT('HH');
+        'HH Holding': EXIT('HHK');
+        'HH Holding Verwaltung': EXIT('HHK');
+        'H”rmann Automotive GmbH': EXIT('HA');
+        'H”rmann Beteiligungsholding':EXIT('HHK');
+        'H”rmann Energie und Umwelt': EXIT('HEU');
+        'H”rmann GmbH Beteiligung':EXIT('HHK');
+        'H”rmann GmbH Sirene': EXIT('HS');
+        //'H”rmann GmbH. TV': EXIT('HTV');
+        'H”rmann Holding GmbH':EXIT('HHK');
+        'H”rmann Industries GmbH':EXIT('HI');
+        'H”rmann Industrieservice':EXIT('HIN');
+        'H”rmann International Trading':EXIT('HIT');
+        'H”rmann Kommunikation Netze':EXIT('HKN');
+        'H”rmann Logistik':EXIT('HLOG');
+        'H”rmann Services GmbH':EXIT('HS');
+        'H”rmann Verwaltungs GmbH':EXIT('HVW');
+        'H”rmann Warnsysteme':EXIT('HWS');
+        'H”rmann-Stiftung':EXIT('HST');
+        'HVE':EXIT('HVE');
+      ELSE
+        EXIT('HX');
+      END; // CASE
+      //pCompanyInf.MODIFY;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 KVS014  2019-09-27  dko/stw 802          created
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

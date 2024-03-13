@@ -1,0 +1,41 @@
+OBJECT Report 5025866 R5025866
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.11.18;
+    Time=12:00:00;
+    Version List=DELETE PSA11.00.20;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Deleted - Unused Report
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

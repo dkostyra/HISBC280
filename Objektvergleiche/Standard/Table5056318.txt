@@ -1,0 +1,1454 @@
+OBJECT Table 5056318 TempVision Setup Vol.2/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.05.18;
+    Time=08:35:47;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    OnModify=BEGIN
+               IF (Rec."GE/Vacation/Weeks" > 0) AND (Rec."GE/Vacation/Weeks" <> xRec."GE/Vacation/Weeks") THEN BEGIN
+                 GrEmployee.RESET;
+                 IF GrEmployee.FIND('-') THEN BEGIN
+                   REPEAT
+                     IF GrTimeObj.GET(GrEmployee."Time Object No.") THEN BEGIN
+                       GrEmployee."Standard Vac. Entitlement Hrs." := Rec."GE/Vacation/Weeks" * GrTimeObj."Target Time per Week";
+                       FillRemVacEmpl;
+                     END;
+                   UNTIL GrEmployee.NEXT = 0;
+                 END;
+               END;
+             END;
+
+    OnDelete=BEGIN
+               IF "GE/No." = '1' THEN BEGIN
+                 ERROR(TgError001);
+               END;
+             END;
+
+    CaptionML=[DEU=TempVision Einrichtung Vol.2;
+               ENU=TempVision Setup Vol.2];
+    Description=GrSetup2;
+  }
+  FIELDS
+  {
+    { 1   ;   ;GE/No.              ;Code10        ;CaptionML=[DEU=AL/Nr.;
+                                                              ENU=GE/No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;GE/Description      ;Text50        ;CaptionML=[DEU=AL/Beschreibung;
+                                                              ENU=GE/Description] }
+    { 3   ;   ;GE/AT-Workflow E-Mail Active;Boolean;
+                                                   CaptionML=[DEU=AL/FZ-Workflow E-Mail aktiv;
+                                                              ENU=GE/AT-Workflow E-Mail Active] }
+    { 4   ;   ;GE/AT-Workflow E-Mail Address;Text80;
+                                                   CaptionML=[DEU=AL/FZ-Workflow E-Mail-Adresse;
+                                                              ENU=GE/AT-Workflow E-Mail Address] }
+    { 5   ;   ;GE/Check Relax Time in Hours;Decimal;
+                                                   CaptionML=[DEU=AL/PrÅfung Ruhezeit in Stunden;
+                                                              ENU=GE/Check Relax Time in Hours] }
+    { 6   ;   ;GE/Filter Planning Lines;Option    ;CaptionML=[DEU=AL/Filter Planungszeilen;
+                                                              ENU=GE/Filter Planning Lines];
+                                                   OptionCaptionML=[DEU=Beginn aktuelles Jahr,Beginn aktuelle Periode;
+                                                                    ENU=Begin of Current Year,Begin of Current Period];
+                                                   OptionString=Begin of Current Year,Begin of Current Period }
+    { 7   ;   ;GE/TC/Auto. Preproc. Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/ZK/Auto. Vorverarb. deaktiv;
+                                                              ENU=GE/TC/Auto. Preproc. Inactive] }
+    { 8   ;   ;GE/Control Working Days;Boolean    ;CaptionML=[DEU=AL/Steuerung Werktage;
+                                                              ENU=GE/Control Working Days] }
+    { 9   ;   ;GE/Modify Plan-Lines Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/Bearb. Plan-Zeilen deakiv;
+                                                              ENU=GE/Modify Plan-Lines Inactive] }
+    { 10  ;   ;GE/Job Queue Delay Sec.;Integer    ;CaptionML=[DEU=AL/Job Queue Verzîgerung Sek.;
+                                                              ENU=GE/Job Queue Delay Sec.] }
+    { 11  ;   ;GE/AT-Workflow Edit ;Option        ;CaptionML=[DEU=AL/FZ-Workflow Edit;
+                                                              ENU=GE/AT-Workflow Edit];
+                                                   OptionCaptionML=[DEU=" ,Vertreter,Vorgesetzter,Vertreter/Vorgesetzter";
+                                                                    ENU=" ,Stand-In,Superior,Stand-In/Superior"];
+                                                   OptionString=[ ,Stand-In,Superior,Stand-In/Superior] }
+    { 12  ;   ;GE/Minimized Employee List;Boolean ;CaptionML=[DEU=AL/PersonalÅbersicht reduziert;
+                                                              ENU=GE/Minimized Employee List] }
+    { 13  ;   ;GE/Monday Working Day;Boolean      ;InitValue=Yes;
+                                                   CaptionML=[DEU=AL/Montag Werktag;
+                                                              ENU=GE/Monday Working Day] }
+    { 14  ;   ;GE/Tuesday Working Day;Boolean     ;InitValue=Yes;
+                                                   CaptionML=[DEU=AL/Dienstag Werktag;
+                                                              ENU=GE/Tuesday Working Day] }
+    { 15  ;   ;GE/Wednesday Working Day;Boolean   ;InitValue=Yes;
+                                                   CaptionML=[DEU=AL/Mittwoch Werktag;
+                                                              ENU=GE/Wednesday Working Day] }
+    { 16  ;   ;GE/Thursday Working Day;Boolean    ;InitValue=Yes;
+                                                   CaptionML=[DEU=AL/Donnerstag Werktag;
+                                                              ENU=GE/Thursday Working Day] }
+    { 17  ;   ;GE/Friday Working Day;Boolean      ;InitValue=Yes;
+                                                   CaptionML=[DEU=AL/Freitag Werktag;
+                                                              ENU=GE/Friday Working Day] }
+    { 18  ;   ;GE/Saturday Working Day;Boolean    ;CaptionML=[DEU=AL/Samstag Werktag;
+                                                              ENU=GE/Saturday Working Day] }
+    { 19  ;   ;GE/Sunday Working Day;Boolean      ;CaptionML=[DEU=AL/Sonntag Werktag;
+                                                              ENU=GE/Sunday Working Day] }
+    { 20  ;   ;GE/From Age 1       ;Decimal       ;CaptionML=[DEU=AL/Von Alter 1;
+                                                              ENU=GE/From Age 1] }
+    { 21  ;   ;GE/From Age 2       ;Decimal       ;CaptionML=[DEU=AL/Von Alter 2;
+                                                              ENU=GE/From Age 2] }
+    { 22  ;   ;GE/From Age 3       ;Decimal       ;CaptionML=[DEU=AL/Von Alter 3;
+                                                              ENU=GE/From Age 3] }
+    { 23  ;   ;GE/From Age 4       ;Decimal       ;CaptionML=[DEU=AL/Von Alter 4;
+                                                              ENU=GE/From Age 4] }
+    { 24  ;   ;GE/From Age 5       ;Decimal       ;CaptionML=[DEU=AL/Von Alter 5;
+                                                              ENU=GE/From Age 5] }
+    { 25  ;   ;GE/EP/Auto. Preproc. Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PP/Auto. Vorverarb. deaktiv;
+                                                              ENU=GE/EP/Auto. Preproc. Inactive] }
+    { 26  ;   ;GE/Vaca.Car.Fwd.Pr.Y. Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/Jahresurlaub öbertrag deaktiv;
+                                                              ENU=GE/Vaca.Car.Fwd.Pr.Y. Inactive] }
+    { 27  ;   ;GE/Vacation Year Control;Option    ;CaptionML=[DEU=AL/Steuerung Urlaubsjahr;
+                                                              ENU=GE/Vacation Year Control];
+                                                   OptionCaptionML=[DEU=" ,Alternative Einrichtung,Alternative Personal periodisch,Alternative Personal tÑglich";
+                                                                    ENU=" ,Alternative Setup,Alternative Employee periodic,Alternative Employee daily"];
+                                                   OptionString=[ ,Alternative Setup,Alternative Employee periodic,Alternative Employee daily] }
+    { 28  ;   ;GE/Begin altern. Vac. Year;Date    ;CaptionML=[DEU=AL/Beginn alter. Urlaubsjahr;
+                                                              ENU=GE/Begin altern. Vac. Year] }
+    { 29  ;   ;GE/End altern. Vac. Year;Date      ;CaptionML=[DEU=AL/Ende alter. Urlaubsjahr;
+                                                              ENU=GE/End altern. Vac. Year] }
+    { 30  ;   ;GE/Until Age 1      ;Decimal       ;CaptionML=[DEU=AL/Bis Alter 1;
+                                                              ENU=GE/Until Age 1] }
+    { 31  ;   ;GE/Standard Vacation 1;Decimal     ;CaptionML=[DEU=AL/Tarifurlaub 1;
+                                                              ENU=GE/Standard Vacation 1] }
+    { 32  ;   ;GE/Until Age 2      ;Decimal       ;CaptionML=[DEU=AL/Bis Alter 2;
+                                                              ENU=GE/Until Age 2] }
+    { 33  ;   ;GE/Standard Vacation 2;Decimal     ;CaptionML=[DEU=AL/Tarifurlaub 2;
+                                                              ENU=GE/Standard Vacation 2] }
+    { 34  ;   ;GE/Until Age 3      ;Decimal       ;CaptionML=[DEU=AL/Bis Alter 3;
+                                                              ENU=GE/Until Age 3] }
+    { 35  ;   ;GE/Standard Vacation 3;Decimal     ;CaptionML=[DEU=AL/Tarifurlaub 3;
+                                                              ENU=GE/Standard Vacation 3] }
+    { 36  ;   ;GE/Until Age 4      ;Decimal       ;CaptionML=[DEU=AL/Bis Alter 4;
+                                                              ENU=GE/Until Age 4] }
+    { 37  ;   ;GE/Standard Vacation 4;Decimal     ;CaptionML=[DEU=AL/Tarifurlaub 4;
+                                                              ENU=GE/Standard Vacation 4] }
+    { 38  ;   ;GE/Until Age 5      ;Decimal       ;CaptionML=[DEU=AL/Bis Alter 5;
+                                                              ENU=GE/Until Age 5] }
+    { 39  ;   ;GE/Standard Vacation 5;Decimal     ;CaptionML=[DEU=AL/Tarifurlaub 5;
+                                                              ENU=GE/Standard Vacation 5] }
+    { 40  ;   ;GE/Cause of Abs. Hist. Inact.;Boolean;
+                                                   CaptionML=[DEU=AL/Fehlgrundhistorie deaktiv;
+                                                              ENU=GE/Cause of Abs. Hist. Inact.] }
+    { 41  ;   ;GE/Abs.Hist. Filter TA;Text80      ;CaptionML=[DEU=AL/Fehl.Hist. Filter Zeitkonto;
+                                                              ENU=GE/Abs.Hist. Filter TA] }
+    { 42  ;   ;GE/Auto.Dest.Journal - FDC;Option  ;CaptionML=[DEU=AL/Auto Zielbuch.-blatt BDE;
+                                                              ENU=GE/Auto.Dest.Journal - FDC];
+                                                   OptionCaptionML=[DEU=" ,Istmeldungs-Buch.-blatt,Projekt-Buch.-blatt";
+                                                                    ENU=" ,Output Journal,Job Journal"];
+                                                   OptionString=[ ,Output Journal,Job Journal] }
+    { 43  ;   ;GE/TV-Access only for TV-User;Boolean;
+                                                   CaptionML=[DEU=AL/TV-Zugriff nur als TV-User;
+                                                              ENU=GE/TV-Access only for TV-User] }
+    { 44  ;   ;GE/TA activate total Value;Boolean ;CaptionML=[DEU=AL/ZK-Gesamtwert aktivieren;
+                                                              ENU=GE/TA activate total Value] }
+    { 45  ;   ;GE/TA Pay Types editable;Boolean   ;CaptionML=[DEU=AL/ZK-Lohnarten editierbar;
+                                                              ENU=GE/TA Pay Types editable] }
+    { 46  ;   ;GE/Working Days / Week;Integer     ;CaptionML=[DEU=AL/Tagewoche;
+                                                              ENU=GE/Working Days / Week] }
+    { 47  ;   ;GE/EP/Marked no Target Time;Boolean;CaptionML=[DEU=AL/PP/Markierung kein Soll;
+                                                              ENU=GE/EP/Marked no Target Time] }
+    { 48  ;   ;GE/EP/Auto. 42-Days Check;Boolean  ;CaptionML=[DEU=AL/PP/Auto. 42-Tage Check;
+                                                              ENU=GE/EP/Auto. 42-Days Check] }
+    { 49  ;   ;GE/Employee Info Time Card;Option  ;CaptionML=[DEU=AL/Personal Info Stempelkarte;
+                                                              ENU=GE/Employee Info Time Card];
+                                                   OptionCaptionML=[DEU=" ,Stempelkarte Standard,Stempelkarte Hochformat,Stempelkarte WochenÅbersicht,Stempelkarte Wochensummen,Stempelkarte Individual,Stempelkarte Querformat";
+                                                                    ENU=" ,Time Card - Standard,Time Card - Portrait Format,Time Card - Weekly List,Time Card - Weekly Sums,Time Card - Individual,Time Card - Landscape Format"];
+                                                   OptionString=[ ,Time Card - Standard,Time Card - Portrait Format,Time Card - Weekly List,Time Card - Weekly Sums,Time Card - Individual,Time Card - Landscape Format] }
+    { 50  ;   ;TP/Rounding Clockings;Integer      ;CaptionML=[DEU=ZV/Karenzierung Buchungen;
+                                                              ENU=TP/Rounding Clockings] }
+    { 51  ;   ;TP/Dept.Entry/Order incl.Bre.;Boolean;
+                                                   CaptionML=[DEU=ZV/Eingabe Kost/Auft mit Pause;
+                                                              ENU=TP/Dept.Entry/Order incl.Bre.] }
+    { 52  ;   ;TP/Break Target equal Present;Boolean;
+                                                   CaptionML=[DEU=ZV/Pausen Soll gleich Anw;
+                                                              ENU=TP/Break Target equal Present] }
+    { 53  ;   ;TP/First Field in the Form;Option  ;CaptionML=[DEU=ZV/Erstes Feld in der Form;
+                                                              ENU=TP/First Field in the Form];
+                                                   OptionCaptionML=[DEU=Personalnummer,Identnummer,ohne Vorgabe;
+                                                                    ENU=Employee-No.,ID No.,No Default];
+                                                   OptionString=Employee-No.,ID No.,No Default }
+    { 54  ;   ;TP/Test Begin Clocking;Time        ;CaptionML=[DEU=ZV/Test Beginn Buchung;
+                                                              ENU=TP/Test Begin Clocking] }
+    { 55  ;   ;TP/Test Begin Reference;Code1      ;CaptionML=[DEU=ZV/Test Beginn Bezug;
+                                                              ENU=TP/Test Begin Reference];
+                                                   CharAllowed=VVFFvvff }
+    { 56  ;   ;TP/Test End Clocking;Time          ;CaptionML=[DEU=ZV/Test Ende Buchung;
+                                                              ENU=TP/Test End Clocking] }
+    { 57  ;   ;TP/Test End Reference;Code1        ;CaptionML=[DEU=ZV/Test Ende Bezug;
+                                                              ENU=TP/Test End Reference];
+                                                   CharAllowed=VVFFvvff }
+    { 58  ;   ;TP/Correction Target Inactive;Boolean;
+                                                   CaptionML=[DEU=ZV/Korrektur Soll deaktiv;
+                                                              ENU=TP/Correction Target Inactive] }
+    { 59  ;   ;TP/Correction Source Inactive;Boolean;
+                                                   CaptionML=[DEU=ZV/Korrektur Herkunft deaktiv;
+                                                              ENU=TP/Correction Source Inactive] }
+    { 60  ;   ;TP/Correction Ref Inactive;Boolean ;CaptionML=[DEU=ZV/Korrektur Bezug deaktiv;
+                                                              ENU=TP/Correction Ref Inactive] }
+    { 61  ;   ;TP/Correction Errand Inactive;Boolean;
+                                                   CaptionML=[DEU=ZV/Korrektur Dienst deaktiv;
+                                                              ENU=TP/Correction Errand Inactive] }
+    { 62  ;   ;TP/Correction Dept Inactive;Boolean;CaptionML=[DEU=ZV/Korrektur Kost deaktiv;
+                                                              ENU=TP/Correction Dept Inactive] }
+    { 63  ;   ;TP/Correction Break Inactive;Boolean;
+                                                   CaptionML=[DEU=ZV/Korrektur Pause deaktiv;
+                                                              ENU=TP/Correction Break Inactive] }
+    { 64  ;   ;TP/Correction Account Inactive;Boolean;
+                                                   CaptionML=[DEU=ZV/Korrektur Konten deaktiv;
+                                                              ENU=TP/Correction Account Inactive] }
+    { 65  ;   ;TP/Correction Info Inactive;Boolean;CaptionML=[DEU=ZV/Korrektur Info deaktiv;
+                                                              ENU=TP/Correction Info Inactive] }
+    { 66  ;   ;TP/Correction Actual Inactive;Boolean;
+                                                   CaptionML=[DEU=ZV/Korrektur Ist-Buch deaktiv;
+                                                              ENU=TP/Correction Actual Inactive] }
+    { 67  ;   ;TP/Correction Info-B Inactive;Boolean;
+                                                   CaptionML=[DEU=ZV/Korrektur Info-Buch deaktiv;
+                                                              ENU=TP/Correction Info-B Inactive] }
+    { 68  ;   ;TP/Correction FDC Inactive;Boolean ;CaptionML=[DEU=ZV/Korrektur BDE deaktiv;
+                                                              ENU=TP/Correction FDC Inactive] }
+    { 69  ;   ;TP/Correction Term Inactive;Boolean;CaptionML=[DEU=ZV/Korrektur Term deaktiv;
+                                                              ENU=TP/Correction Term Inactive] }
+    { 70  ;   ;TP/Correction Round Inactive;Boolean;
+                                                   CaptionML=[DEU=ZV/Korrektur Karenz deaktiv;
+                                                              ENU=TP/Correction Round Inactive] }
+    { 71  ;   ;TP/Correction Orig Inactive;Boolean;CaptionML=[DEU=ZV/Korrektur Orig-Buch deaktiv;
+                                                              ENU=TP/Correction Orig Inactive] }
+    { 72  ;   ;TP/Correction Error Inactive;Boolean;
+                                                   CaptionML=[DEU=ZV/Korrektur Fehler deaktiv;
+                                                              ENU=TP/Correction Error Inactive] }
+    { 73  ;   ;TP/Correction Dept ft Inactive;Boolean;
+                                                   CaptionML=[DEU=ZV/Korrektur Kost vb deaktiv;
+                                                              ENU=TP/Correction Dept ft Inactive] }
+    { 74  ;   ;TP/Correction DeptFDC Inactive;Boolean;
+                                                   CaptionML=[DEU=ZV/Korrektur Kost/BDE deaktiv;
+                                                              ENU=TP/Correction DeptFDC Inactive] }
+    { 75  ;   ;TP/Correction Plan Inactive;Boolean;CaptionML=[DEU=ZV/Korrektur Planung deaktiv;
+                                                              ENU=TP/Correction Plan Inactive] }
+    { 76  ;   ;TP/Correction Manual Inactive;Boolean;
+                                                   CaptionML=[DEU=ZV/Korrektur Man-Buch deaktiv;
+                                                              ENU=TP/Correction Manual Inactive] }
+    { 77  ;   ;TP/Correction AddInfo Inactive;Boolean;
+                                                   CaptionML=[DEU=ZV/Korrektur ZusatzInf deaktiv;
+                                                              ENU=TP/Correction AddInfo Inactive] }
+    { 79  ;   ;TP/Flex/long.act.Time w/o Info;Boolean;
+                                                   CaptionML=[DEU=ZV/Flex/lÑngste Istzeit o.Info;
+                                                              ENU=TP/Flex/long.act.Time w/o Info] }
+    { 80  ;   ;TP/Flex/Targ. long. act. Time;Boolean;
+                                                   CaptionML=[DEU=ZV/Flex/Soll lÑngste Istzeit;
+                                                              ENU=TP/Flex/Targ. long. act. Time] }
+    { 81  ;   ;TP/Prio.Dayobj. instead Alter.;Boolean;
+                                                   CaptionML=[DEU=ZV/Prio.Tagesobj. statt Alter.;
+                                                              ENU=TP/Prio.Dayobj. instead Alter.] }
+    { 82  ;   ;TP/Rel. Pos. Target 1.Clocking;Boolean;
+                                                   CaptionML=[DEU=ZV/Rel. Pos. Soll 1.Buchung;
+                                                              ENU=TP/Rel. Pos. Target 1.Clocking] }
+    { 83  ;   ;TP/Half Absent Day dynamic;Boolean ;CaptionML=[DEU=ZV/halber Fehltag dynamisch;
+                                                              ENU=TP/Half Absent Day dynamic] }
+    { 84  ;   ;TP/Dyn. Break to Present Range;Boolean;
+                                                   CaptionML=[DEU=ZV/dyn.Pause auf Anw.Strecke;
+                                                              ENU=TP/Dyn. Break to Present Range] }
+    { 85  ;   ;TP/Auto. Calc. Carried forward;Boolean;
+                                                   CaptionML=[DEU=ZV/Auto. Vortragsberechnung;
+                                                              ENU=TP/Auto. Calc. Carried forward] }
+    { 86  ;   ;TP/Auto. Preproc. Sum-Values;Boolean;
+                                                   CaptionML=[DEU=ZV/Auto. Vorverarb. Aufgel. W.;
+                                                              ENU=TP/Auto. Preproc. Sum-Values] }
+    { 87  ;   ;TP/Processing Plan B Inactive;Boolean;
+                                                   CaptionML=[DEU=ZV/Verarbeitung Plan B deaktiv;
+                                                              ENU=TP/Processing Plan B Inactive] }
+    { 88  ;   ;TP/Correction Abs.Day Inactive;Boolean;
+                                                   CaptionML=[DEU=ZV/Korrektur Fehltage deaktiv;
+                                                              ENU=TP/Correction Abs.Day Inactive] }
+    { 89  ;   ;TP/Swap ProgAnw ProgInfo;Boolean   ;CaptionML=[DEU=ZV/Tausch ProgAnw ProgInfo;
+                                                              ENU=TP/Swap ProgAnw ProgInfo] }
+    { 90  ;   ;TP/Preproc. only Unfinished;Boolean;CaptionML=[DEU=ZV/Vorverarb. nur Unbearbeitet;
+                                                              ENU=TP/Preproc. only Unfinished] }
+    { 92  ;   ;TP/Add-In Size (Factor);Decimal    ;CaptionML=[DEU=ZV/Add-In Grî·e (Faktor);
+                                                              ENU=TP/Add-In Size (Factor)] }
+    { 93  ;   ;CC/PostingBatch by Time-Sort.;Boolean;
+                                                   CaptionML=[DEU=KB/BuchungBatch nach Zeitsort.;
+                                                              ENU=CC/PostingBatch by Time-Sort.] }
+    { 94  ;   ;CC/first Errand -> Coming;Time     ;CaptionML=[DEU=KB/erster Dienstgang -> Kommen;
+                                                              ENU=CC/first Errand -> Coming] }
+    { 95  ;   ;CC/Soft-Term. with Search Item;Boolean;
+                                                   CaptionML=[DEU=KB/Soft-Term. mit Suchbegriff;
+                                                              ENU=CC/Soft-Term. with Search Item] }
+    { 96  ;   ;CC/Auto.Term-Delete Date/Leave;Boolean;
+                                                   CaptionML=[DEU=KB/Auto.Term-Lîschen Ein./Aus.;
+                                                              ENU=CC/Auto.Term-Delete Date/Leave] }
+    { 97  ;   ;CC/Order rounded Coming;Boolean    ;CaptionML=[DEU=KB/Auftrag karenziert Kommen;
+                                                              ENU=CC/Order rounded Coming] }
+    { 98  ;   ;CC/Access Clocking not rounded;Boolean;
+                                                   CaptionML=[DEU=KB/Zugangsbuch. nicht karenz.;
+                                                              ENU=CC/Access Clocking not rounded] }
+    { 99  ;   ;CC/Delete identical Breaks;Boolean ;CaptionML=[DEU=KB/identische Pausen lîschen;
+                                                              ENU=CC/Delete identical Breaks] }
+    { 100 ;   ;CC/Breaks not allocated;Boolean    ;CaptionML=[DEU=KB/nicht zugewiesene Pausen;
+                                                              ENU=CC/Breaks not allocated] }
+    { 101 ;   ;CC/Filesend by Company;Boolean     ;CaptionML=[DEU=KB/Filesend nach Mandant;
+                                                              ENU=CC/Filesend by Company] }
+    { 102 ;   ;CC/Position ID No.  ;Integer       ;CaptionML=[DEU=KB/Position Identnr.;
+                                                              ENU=CC/Position ID No.] }
+    { 103 ;   ;CC/Length ID No.    ;Integer       ;CaptionML=[DEU=KB/LÑnge Identnr.;
+                                                              ENU=CC/Length ID No.] }
+    { 104 ;   ;CC/Position Rec. Type;Integer      ;CaptionML=[DEU=KB/Position Satzart;
+                                                              ENU=CC/Position Rec. Type] }
+    { 105 ;   ;CC/Position Date (YY);Integer      ;CaptionML=[DEU=KB/Position Datum (JJ);
+                                                              ENU=CC/Position Date (YY)] }
+    { 106 ;   ;CC/Position Date (MM);Integer      ;CaptionML=[DEU=KB/Position Datum (MM);
+                                                              ENU=CC/Position Date (MM)] }
+    { 107 ;   ;CC/Position Date (DD);Integer      ;CaptionML=[DEU=KB/Position Datum (TT);
+                                                              ENU=CC/Position Date (DD)] }
+    { 108 ;   ;CC/Position Time (HH);Integer      ;CaptionML=[DEU=KB/Position Zeit (SS);
+                                                              ENU=CC/Position Time (HH)] }
+    { 109 ;   ;CC/Position Time (MM);Integer      ;CaptionML=[DEU=KB/Position Zeit (MM);
+                                                              ENU=CC/Position Time (MM)] }
+    { 110 ;   ;CC/Number of Terminal Calls;Integer;CaptionML=[DEU=KB/Anzahl Terminal-Aufrufe;
+                                                              ENU=CC/Number of Terminal Calls] }
+    { 111 ;   ;CC/Delay Terminal Calls Sec.;Integer;
+                                                   CaptionML=[DEU=KB/Verzîgerung Term-Aufr. Sek.;
+                                                              ENU=CC/Delay Terminal Calls Sec.] }
+    { 112 ;   ;CC/Soft-Term. Time-Out E-Info;Boolean;
+                                                   CaptionML=[DEU=KB/Soft-Term. Time-Out P-Info;
+                                                              ENU=CC/Soft-Term. Time-Out E-Info] }
+    { 113 ;   ;CC/Soft-Term. Clocking-Check;Boolean;
+                                                   CaptionML=[DEU=KB/Soft-Term. PlausibilitÑt;
+                                                              ENU=CC/Soft-Term. Clocking-Check] }
+    { 114 ;   ;CC/Soft-Term. Direct-Save;Boolean  ;CaptionML=[DEU=KB/Soft-Term. Direkt-Buchung;
+                                                              ENU=CC/Soft-Term. Direct-Save] }
+    { 115 ;   ;CC/Order creates Coming;Boolean    ;CaptionML=[DEU=KB/Auftrag erzeugt Kommen;
+                                                              ENU=CC/Order creates Coming] }
+    { 116 ;   ;CC/ID No. alphanumeric;Boolean     ;CaptionML=[DEU=KB/Identnr. alphanumerisch;
+                                                              ENU=CC/ID No. alphanumeric] }
+    { 117 ;   ;CC/Position Terminal No.;Integer   ;CaptionML=[DEU=KB/Position Terminalnr.;
+                                                              ENU=CC/Position Terminal No.] }
+    { 118 ;   ;CC/Length Terminal No.;Integer     ;CaptionML=[DEU=KB/LÑnge Terminalnr.;
+                                                              ENU=CC/Length Terminal No.] }
+    { 119 ;   ;CC/Position Access Error-Code;Integer;
+                                                   CaptionML=[DEU=KB/Position Zugang Error-Code;
+                                                              ENU=CC/Position Access Error-Code] }
+    { 120 ;   ;CC/Scheduler from Time;Time        ;CaptionML=[DEU=KB/Scheduler von Uhrzeit;
+                                                              ENU=CC/Scheduler from Time] }
+    { 121 ;   ;CC/Scheduler to Time;Time          ;CaptionML=[DEU=KB/Scheduler bis Uhrzeit;
+                                                              ENU=CC/Scheduler to Time] }
+    { 122 ;   ;CC/Length Rec. Type ;Integer       ;CaptionML=[DEU=KB/LÑnge Satzart;
+                                                              ENU=CC/Length Rec. Type] }
+    { 123 ;   ;CC/Rec. Type Coming ;Code10        ;CaptionML=[DEU=KB/Satzart Kommen;
+                                                              ENU=CC/Rec. Type Coming] }
+    { 124 ;   ;CC/Rec. Type Leaving;Code10        ;CaptionML=[DEU=KB/Satzart Gehen;
+                                                              ENU=CC/Rec. Type Leaving] }
+    { 125 ;   ;CC/Rec. Type Errand ;Code10        ;CaptionML=[DEU=KB/Satzart Dienstgang;
+                                                              ENU=CC/Rec. Type Errand] }
+    { 126 ;   ;CC/Rec. Type Break  ;Code10        ;CaptionML=[DEU=KB/Satzart Pause;
+                                                              ENU=CC/Rec. Type Break] }
+    { 127 ;   ;CC/Rec. Type Access ;Code10        ;CaptionML=[DEU=KB/Satzart Zugang;
+                                                              ENU=CC/Rec. Type Access] }
+    { 128 ;   ;CC/Length Record    ;Integer       ;CaptionML=[DEU=KB/LÑnge Datensatz;
+                                                              ENU=CC/Length Record] }
+    { 129 ;   ;CC/Soft-Term. with Empl-No.;Boolean;CaptionML=[DEU=KB/Soft-Term. mit Pers-Nr.;
+                                                              ENU=CC/Soft-Term. with Empl-No.] }
+    { 130 ;   ;DS/Posting Day Objects;Option      ;CaptionML=[DEU=EP/Buchung Tagesobjekte;
+                                                              ENU=DS/Posting Day Objects];
+                                                   OptionCaptionML=[DEU=Alle Organisationsformen,Nur referenzierte Organisationsformen;
+                                                                    ENU="All Organization Forms,Only Organization Forms with Reference "];
+                                                   OptionString=[All Organization Forms,Only Organization Forms with Reference ] }
+    { 131 ;   ;CC/Soft Term. Password+User ID;Boolean;
+                                                   CaptionML=[DEU=KB/Soft-Term. Passwort+UserID;
+                                                              ENU=CC/Soft Term. Password+User ID] }
+    { 132 ;   ;CC/Rec. Type Department;Code10     ;CaptionML=[DEU=KB/Satzart Kostenstelle;
+                                                              ENU=CC/Rec. Type Department] }
+    { 133 ;   ;CC/Position Department;Integer     ;CaptionML=[DEU=KB/Position Kostenstelle;
+                                                              ENU=CC/Position Department] }
+    { 134 ;   ;CC/Length Department;Integer       ;CaptionML=[DEU=KB/LÑnge Kostenstelle;
+                                                              ENU=CC/Length Department] }
+    { 135 ;   ;CC/Rec. Type Info   ;Code10        ;CaptionML=[DEU=KB/Satzart Info;
+                                                              ENU=CC/Rec. Type Info] }
+    { 136 ;   ;CC/Position Info    ;Integer       ;CaptionML=[DEU=KB/Position Info;
+                                                              ENU=CC/Position Info] }
+    { 137 ;   ;CC/Length Info      ;Integer       ;CaptionML=[DEU=KB/LÑnge Info;
+                                                              ENU=CC/Length Info] }
+    { 138 ;   ;CC/FDC-Status in Progress;Boolean  ;CaptionML=[DEU=KB/BDE-Status in Bearbeitung;
+                                                              ENU=CC/FDC-Status in Progress] }
+    { 139 ;   ;CC/Soft-Term. w. Message Dev.;Boolean;
+                                                   CaptionML=[DEU=KB/Soft-Term. mit Message Abw.;
+                                                              ENU=CC/Soft-Term. w. Message Dev.] }
+    { 140 ;   ;CC/Call TimeclockingInsert;Option  ;CaptionML=[DEU=KB/Aufruf TimeClockInsert;
+                                                              ENU=CC/Call TimeclockingInsert];
+                                                   OptionCaptionML=[DEU=" ,Personalnummer nur bei leerer ID,Personalnummer statt ID";
+                                                                    ENU=" ,Employee-No. only upon empty ID,Employee-No. instead of ID"];
+                                                   OptionString=[ ,Employee-No. only upon empty ID,Employee-No. instead of ID] }
+    { 141 ;   ;CC/Clockings sequential;Boolean    ;CaptionML=[DEU=KB/Buchungen sequentiell;
+                                                              ENU=CC/Clockings sequential] }
+    { 142 ;   ;CC/Clockings sequential/Break;Boolean;
+                                                   CaptionML=[DEU=KB/Buchungen sequentiell/Pause;
+                                                              ENU=CC/Clockings sequential/Break] }
+    { 143 ;   ;CC/FDC-Valid-Check  ;Boolean       ;CaptionML=[DEU=KB/BDE-PlausibilitÑt;
+                                                              ENU=CC/FDC-Valid-Check] }
+    { 144 ;   ;CC/Project-Valid-Check;Boolean     ;CaptionML=[DEU=KB/Projekt-PlausibilitÑt;
+                                                              ENU=CC/Project-Valid-Check] }
+    { 145 ;   ;CC/Parallel-Beg creates Coming;Boolean;
+                                                   CaptionML=[DEU=KB/Parallel-Beg erzeugt Kommen;
+                                                              ENU=CC/Parallel-Beg creates Coming] }
+    { 146 ;   ;CC/Parallel-End creates Leav.;Boolean;
+                                                   CaptionML=[DEU=KB/Parallel-End erzeugt Gehen;
+                                                              ENU=CC/Parallel-End creates Leav.] }
+    { 147 ;   ;CC/Coming creates Department;Boolean;
+                                                   CaptionML=[DEU=KB/Kommen erzeugt Kostenstelle;
+                                                              ENU=CC/Coming creates Department] }
+    { 148 ;   ;CC/ST FDC Message 0-Qty.;Option    ;CaptionML=[DEU=KB/ST BDE Meldung 0-Menge;
+                                                              ENU=CC/ST FDC Message 0-Qty.];
+                                                   OptionCaptionML=[DEU=" ,Warnung,Ablehnung";
+                                                                    ENU=" ,Warning,Rejection"];
+                                                   OptionString=[ ,Warning,Rejection] }
+    { 150 ;   ;CC/Soft Term. Coming Color;Option  ;CaptionML=[DEU=KB/Soft-Term. Kommen Farbe;
+                                                              ENU=CC/Soft Term. Coming Color];
+                                                   OptionCaptionML=[DEU=" ,grÅn,rot,gelb,blau";
+                                                                    ENU=" ,green,red,yellow,blue"];
+                                                   OptionString=[ ,green,red,yellow,blue] }
+    { 151 ;   ;CC/Soft Term. Leaving Color;Option ;CaptionML=[DEU=KB/Soft-Term. Gehen Farbe;
+                                                              ENU=CC/Soft Term. Leaving Color];
+                                                   OptionCaptionML=[DEU=" ,grÅn,rot,gelb,blau";
+                                                                    ENU=" ,green,red,yellow,blue"];
+                                                   OptionString=[ ,green,red,yellow,blue] }
+    { 152 ;   ;CC/Soft Term. Errand Color;Option  ;CaptionML=[DEU=KB/Soft-Term. Die-gang Farbe;
+                                                              ENU=CC/Soft Term. Errand Color];
+                                                   OptionCaptionML=[DEU=" ,grÅn,rot,gelb,blau";
+                                                                    ENU=" ,green,red,yellow,blue"];
+                                                   OptionString=[ ,green,red,yellow,blue] }
+    { 153 ;   ;CC/Soft Term. Break Color;Option   ;CaptionML=[DEU=KB/Soft-Term. Pause Farbe;
+                                                              ENU=CC/Soft Term. Break Color];
+                                                   OptionCaptionML=[DEU=" ,grÅn,rot,gelb,blau";
+                                                                    ENU=" ,green,red,yellow,blue"];
+                                                   OptionString=[ ,green,red,yellow,blue] }
+    { 154 ;   ;CC/Soft Term. Dept. Color;Option   ;CaptionML=[DEU=KB/Soft-Term. Kost. Farbe;
+                                                              ENU=CC/Soft Term. Dept. Color];
+                                                   OptionCaptionML=[DEU=" ,grÅn,rot,gelb,blau";
+                                                                    ENU=" ,green,red,yellow,blue"];
+                                                   OptionString=[ ,green,red,yellow,blue] }
+    { 155 ;   ;CC/Soft Term. Project Color;Option ;CaptionML=[DEU=KB/Soft-Term. Projekt Farbe;
+                                                              ENU=CC/Soft Term. Project Color];
+                                                   OptionCaptionML=[DEU=" ,grÅn,rot,gelb,blau";
+                                                                    ENU=" ,green,red,yellow,blue"];
+                                                   OptionString=[ ,green,red,yellow,blue] }
+    { 156 ;   ;CC/Soft Term. P-Info Color;Option  ;CaptionML=[DEU=KB/Soft-Term. P-Info Farbe;
+                                                              ENU=CC/Soft Term. P-Info Color];
+                                                   OptionCaptionML=[DEU=" ,grÅn,rot,gelb,blau";
+                                                                    ENU=" ,green,red,yellow,blue"];
+                                                   OptionString=[ ,green,red,yellow,blue] }
+    { 157 ;   ;CC/Soft Term. Pass. Chg. Color;Option;
+                                                   CaptionML=[DEU=KB/Soft-Term. Pass-én. Farbe;
+                                                              ENU=CC/Soft Term. Pass. Chg. Color];
+                                                   OptionCaptionML=[DEU=" ,grÅn,rot,gelb,blau";
+                                                                    ENU=" ,green,red,yellow,blue"];
+                                                   OptionString=[ ,green,red,yellow,blue] }
+    { 158 ;   ;CC/Soft Term. Mk.Vac.Ap.Color;Option;
+                                                   CaptionML=[DEU=KB/Soft-Term. Url-S. Farbe;
+                                                              ENU=CC/Soft Term. Mk.Vac.Ap.Color];
+                                                   OptionCaptionML=[DEU=" ,grÅn,rot,gelb,blau";
+                                                                    ENU=" ,green,red,yellow,blue"];
+                                                   OptionString=[ ,green,red,yellow,blue] }
+    { 159 ;   ;CC/Soft Term. Vac-A. Color;Option  ;CaptionML=[DEU=KB/Soft-Term. Url-G. Farbe;
+                                                              ENU=CC/Soft Term. Vac-A. Color];
+                                                   OptionCaptionML=[DEU=" ,grÅn,rot,gelb,blau";
+                                                                    ENU=" ,green,red,yellow,blue"];
+                                                   OptionString=[ ,green,red,yellow,blue] }
+    { 160 ;   ;CC/Rounding Coming  ;Integer       ;CaptionML=[DEU=KB/Karenzierung Kommen;
+                                                              ENU=CC/Rounding Coming] }
+    { 161 ;   ;CC/Rounding Leaving ;Integer       ;CaptionML=[DEU=KB/Karenzierung Gehen;
+                                                              ENU=CC/Rounding Leaving] }
+    { 162 ;   ;CC/Rounding Errand  ;Integer       ;CaptionML=[DEU=KB/Karenzierung Dienstgang;
+                                                              ENU=CC/Rounding Errand] }
+    { 163 ;   ;CC/Rounding Break   ;Integer       ;CaptionML=[DEU=KB/Karenzierung Pause;
+                                                              ENU=CC/Rounding Break] }
+    { 164 ;   ;CC/Rounding Department;Integer     ;CaptionML=[DEU=KB/Karenzierung Kostenstelle;
+                                                              ENU=CC/Rounding Department] }
+    { 165 ;   ;CC/Rounding Access  ;Integer       ;CaptionML=[DEU=KB/Karenzierung Zugang;
+                                                              ENU=CC/Rounding Access] }
+    { 166 ;   ;CC/Rounding Info    ;Integer       ;CaptionML=[DEU=KB/Karenzierung Info;
+                                                              ENU=CC/Rounding Info] }
+    { 167 ;   ;CC/Rounding Order   ;Integer       ;CaptionML=[DEU=KB/Karenzierung Auftrag;
+                                                              ENU=CC/Rounding Order] }
+    { 168 ;   ;CC/Filesend incl. Carried Fwd.;Boolean;
+                                                   CaptionML=[DEU=KB/Filesend inklusive Vortrag;
+                                                              ENU=CC/Filesend incl. Carried Fwd.] }
+    { 169 ;   ;CC/Filesend without Del-Record;Boolean;
+                                                   CaptionML=[DEU=KB/Filesend ohne Lîsch-SÑtze;
+                                                              ENU=CC/Filesend without Del-Record] }
+    { 170 ;   ;CC/Opt. Alter. Filesend-I-Face;Option;
+                                                   CaptionML=[DEU=KB/Opt. Alter. Filesend-Schst.;
+                                                              ENU=CC/Opt. Alter. Filesend-I-Face];
+                                                   OptionCaptionML=[DEU=" ,TempVision,KABA-Benzing,Hengstler,Adicom,SAP,TempVision variabel,PCS,Acticon,Rexroth,Viisage,Timelink XML,Navision,KK1,MS-Project,Vectron,Datafox,Tourenplanung,Datafox (erweitert)";
+                                                                    ENU=" ,TempVision,KABA-Benzing,Hengstler,Adicom,SAP,TempVision variable,PCS,Acticon,Rexroth,Viisage,Timelink XML,Navision,KK1,MS-Project,Vectron,Datafox,Tour Planning,Datafox (advanced)"];
+                                                   OptionString=[ ,TempVision,KABA-Benzing,Hengstler,Adicom,SAP,TempVision variable,PCS,Acticon,Rexroth,Viisage,Timelink XML,Navision,KK1,MS-Project,Vectron,Datafox,Tour Planning,Datafox (advanced)] }
+    { 171 ;   ;CC/Alternative Terminal-I-Face;Option;
+                                                   CaptionML=[DEU=KB/Alternative Terminal-SchSt.;
+                                                              ENU=CC/Alternative Terminal-I-Face];
+                                                   OptionCaptionML=[DEU=" ,TempVision,KABA-Benzing,Hengstler,Adicom,SAP,TempVision variabel,PCS,Acticon,Rexroth,Viisage,Timelink XML,Navision,KK1,MS-Project,Vectron,Datafox,Tourenplanung,BDE-Buchungsart,Vectron 2,Kakom";
+                                                                    ENU=" ,TempVision,KABA-Benzing,Hengstler,Adicom,SAP,TempVision variable,PCS,Acticon,Rexroth,Viisage,Timelink XML,Navision,KK1,MS-Project,Vectron,Datafox,Tour Planning,FDC-Clocking Type,Vectron 2,Kakom"];
+                                                   OptionString=[ ,TempVision,KABA-Benzing,Hengstler,Adicom,SAP,TempVision variable,PCS,Acticon,Rexroth,Viisage,Timelink XML,Navision,KK1,MS-Project,Vectron,Datafox,Tour Planning,FDC-Clocking Type,Vectron 2,Kakom] }
+    { 172 ;   ;CC/Path/Alt.File Extern.Dat;Text80 ;CaptionML=[DEU=KB/Pfad/Alt.Datei Extern.Dat;
+                                                              ENU=CC/Path/Alt.File Extern.Dat] }
+    { 175 ;   ;CC/Path/Alt.File Filesend.Dat;Text80;
+                                                   CaptionML=[DEU=KB/Pfad/Alt.Datei Filesend.Dat;
+                                                              ENU=CC/Path/Alt.File Filesend.Dat] }
+    { 176 ;   ;CC/Path/Alt.File Empl.Dat;Text80   ;CaptionML=[DEU=KB/Pfad/Alt.Datei Pers.Dat;
+                                                              ENU=CC/Path/Alt.File Empl.Dat] }
+    { 177 ;   ;CC/Path/Alt.File Copy.Dat;Text80   ;CaptionML=[DEU=KB/Pfad/Alt.Datei Copy.Dat;
+                                                              ENU=CC/Path/Alt.File Copy.Dat] }
+    { 178 ;   ;TP/Preprocessing Log-File;Text80   ;CaptionML=[DEU=ZV/Vorverarbeitung Protokoll;
+                                                              ENU=TP/Preprocessing Log-File] }
+    { 179 ;   ;CC/ST TC Make Corr. Pos1-21;Integer;CaptionML=[DEU=KB/ST ZKorr. Korrektur beantragen Pos1-21;
+                                                              ENU=CC/ST TC Make Corr. Pos1-21] }
+    { 180 ;   ;CC/ST TP Approve Corr. Pos1-21;Integer;
+                                                   CaptionML=[DEU=KB/ST ZV Korrektur genehmigen Pos1-21;
+                                                              ENU=CC/ST TP Approve Corr. Pos1-21] }
+    { 181 ;   ;CC/ST Absence Pos1-21;Integer      ;CaptionML=[DEU=KB/ST Abwesend Pos1-21;
+                                                              ENU=CC/ST Absence Pos1-21] }
+    { 182 ;   ;CC/ST FDC-Order Pos1-21;Integer    ;CaptionML=[DEU=KB/ST BDE-Auftrag Pos1-21;
+                                                              ENU=CC/ST FDC-Order Pos1-21] }
+    { 183 ;   ;CC/ST FDC-Order Begin Pos1-21;Integer;
+                                                   CaptionML=[DEU=KB/ST BDE-Auftragsbeg. Pos1-21;
+                                                              ENU=CC/ST FDC-Order Begin Pos1-21] }
+    { 184 ;   ;CC/ST FDC-Order End Pos1-21;Integer;CaptionML=[DEU=KB/ST BDE-Auftragsende Pos1-21;
+                                                              ENU=CC/ST FDC-Order End Pos1-21] }
+    { 185 ;   ;CC/ST FDC-Task List Pos1-21;Integer;CaptionML=[DEU=KB/ST BDE-Arb-Vorrat Pos1-21;
+                                                              ENU=CC/ST FDC-Task List Pos1-21] }
+    { 186 ;   ;CC/ST FDC-Quantity Pos1-21;Integer ;CaptionML=[DEU=KB/ST BDE-Menge Pos1-21;
+                                                              ENU=CC/ST FDC-Quantity Pos1-21] }
+    { 187 ;   ;CC/ST FDC-Finished Pos1-21;Integer ;CaptionML=[DEU=KB/ST BDE-Beendet Pos1-21;
+                                                              ENU=CC/ST FDC-Finished Pos1-21] }
+    { 188 ;   ;CC/ST FDC Item/Line-No;Option      ;CaptionML=[DEU=KB/ST BDE Artikel/Zeilennummer;
+                                                              ENU=CC/ST FDC Item/Line-No];
+                                                   OptionCaptionML=[DEU=" ,Artikel,Zeilennummer";
+                                                                    ENU=" ,Item,Line-No."];
+                                                   OptionString=[ ,Item,Line-No.] }
+    { 189 ;   ;CC/ST FDC Work Center;Option       ;CaptionML=[DEU=KB/ST BDE Arbeitsplatz;
+                                                              ENU=CC/ST FDC Work Center];
+                                                   OptionCaptionML=[DEU=" ,Arbeitsplatzgruppe,Arbeitsplatz";
+                                                                    ENU=" ,Work Center,Machine Center"];
+                                                   OptionString=[ ,Work Center,Machine Center] }
+    { 190 ;   ;CC/ST FDC Task Sequence;Option     ;CaptionML=[DEU=KB/ST BDE Arb-Gang Reihenfolge;
+                                                              ENU=CC/ST FDC Task Sequence];
+                                                   OptionCaptionML=[DEU=" ,Filter Beendet";
+                                                                    ENU=" ,Filter Finished"];
+                                                   OptionString=[ ,Filter Finished] }
+    { 191 ;   ;CC/ST FDC Task Sequence Msg;Option ;CaptionML=[DEU=KB/ST BDE Arbg.Reihenfolge Msg;
+                                                              ENU=CC/ST FDC Task Sequence Msg];
+                                                   OptionCaptionML=[DEU=" ,Warnung,Ablehnung";
+                                                                    ENU=" ,Warning,Rejection"];
+                                                   OptionString=[ ,Warning,Rejection] }
+    { 192 ;   ;CC/ST FDC Run/Setup Time;Option    ;CaptionML=[DEU=KB/ST BDE Produktiv/RÅstzeit;
+                                                              ENU=CC/ST FDC Run/Setup Time];
+                                                   OptionCaptionML=[DEU=" ,Produktiv/RÅstzeit";
+                                                                    ENU=" ,Run/Setup Time"];
+                                                   OptionString=[ ,Run/Setup Time] }
+    { 193 ;   ;CC/ST FDC Barcode Inactive;Boolean ;CaptionML=[DEU=KB/ST BDE Barcode deaktiv;
+                                                              ENU=CC/ST FDC Barcode Inactive] }
+    { 194 ;   ;CC/ST FDC Number-Block active;Option;
+                                                   CaptionML=[DEU=KB/ST BDE Nummernblock aktiv;
+                                                              ENU=CC/ST FDC Number-Block active];
+                                                   OptionCaptionML=[DEU=" ,Zeitwirtschaft,BDE,Zeitwirtschaft/BDE";
+                                                                    ENU=" ,Time Management,FDC,Time Management/FDC"];
+                                                   OptionString=[ ,Time Management,FDC,Time Management/FDC] }
+    { 195 ;   ;CC/ST FDC Msg.Rem. Qty.Under.;Option;
+                                                   CaptionML=[DEU=KB/ST BDE Msg.Restmenge Unter.;
+                                                              ENU=CC/ST FDC Msg.Rem. Qty.Under.];
+                                                   OptionCaptionML=[DEU=" ,Warnung,Ablehnung";
+                                                                    ENU=" ,Warning,Rejection"];
+                                                   OptionString=[ ,Warning,Rejection] }
+    { 196 ;   ;CC/ST FDC-Collect Beg. Pos1-21;Integer;
+                                                   CaptionML=[DEU=KB/ST BDE-Sammel-Beg. Pos1-21;
+                                                              ENU=CC/ST FDC-Collect Beg. Pos1-21] }
+    { 197 ;   ;CC/ST FDC-Collect End Pos1-21;Integer;
+                                                   CaptionML=[DEU=KB/ST BDE-Sammel-Ende Pos1-21;
+                                                              ENU=CC/ST FDC-Collect End Pos1-21] }
+    { 198 ;   ;CC/ST FDC Method Rem. Qty.;Option  ;CaptionML=[DEU=KB/ST BDE Methode Restmenge;
+                                                              ENU=CC/ST FDC Method Rem. Qty.];
+                                                   OptionCaptionML=[DEU=" ,FA-Arbeitsgang,FA-Zeile";
+                                                                    ENU=" ,Prod. Routing Line,Prod. Order Line"];
+                                                   OptionString=[ ,Prod. Routing Line,Prod. Order Line] }
+    { 199 ;   ;CC/ST TP Transfer Date;Option      ;CaptionML=[DEU=KB/ST ZV öbergabedatum;
+                                                              ENU=CC/ST TP Transfer Date];
+                                                   OptionCaptionML=[DEU=Aktueller Tag,Vortag,Periodenbeginn;
+                                                                    ENU=Today,Day before,Begin of Period];
+                                                   OptionString=Today,Day before,Begin of Period }
+    { 200 ;   ;PE/Check Deviations ;Option        ;CaptionML=[DEU=PE/PrÅfung Abweichungen;
+                                                              ENU=PE/Check Deviations];
+                                                   OptionCaptionML=[DEU=" ,PrÅfung mit Hinweis,PrÅfung mit Ablehnung";
+                                                                    ENU=" ,Check with Message,Check with Rejection"];
+                                                   OptionString=[ ,Check with Message,Check with Rejection] }
+    { 201 ;   ;PE/Sum Filter already  integr.;Boolean;
+                                                   CaptionML=[DEU=PE/Zus. Filter bereits integr.;
+                                                              ENU=PE/Sum Filter already  integr.] }
+    { 202 ;   ;PE/Vac-Rem. EoYear Next Year;Boolean;
+                                                   CaptionML=[DEU=PE/Resturl J-Ende Folgejahr;
+                                                              ENU=PE/Vac-Rem. EoYear Next Year] }
+    { 203 ;   ;PE/Cancel TV Absent Days Int.;Boolean;
+                                                   CaptionML=[DEU=PE/Storno TV Fehltage Int.;
+                                                              ENU=PE/Cancel TV Absent Days Int.] }
+    { 204 ;   ;PE/Cancel daily Payroll Int.;Boolean;
+                                                   CaptionML=[DEU=PE/Storno tÑgl.Lohnintegration;
+                                                              ENU=PE/Cancel daily Payroll Int.] }
+    { 205 ;   ;PE/FDC-To-Date End of Period;Boolean;
+                                                   CaptionML=[DEU=PE/BDE-Bis-Datum Periodenende;
+                                                              ENU=PE/FDC-To-Date End of Period] }
+    { 206 ;   ;CC/Employee-Info to Table;Boolean  ;CaptionML=[DEU=KB/Personalinfo in Tabelle;
+                                                              ENU=CC/Employee-Info to Table] }
+    { 207 ;   ;PE/Cancel period.Payroll Int.;Boolean;
+                                                   CaptionML=[DEU=PE/Storno per.Lohnintegration;
+                                                              ENU=PE/Cancel period.Payroll Int.] }
+    { 208 ;   ;PE/Cancel LES Absent Days Int.;Boolean;
+                                                   CaptionML=[DEU=PE/Storno LES Fehltage Int.;
+                                                              ENU=PE/Cancel LES Absent Days Int.] }
+    { 209 ;   ;PE/auto.Preproc. when Carried;Boolean;
+                                                   CaptionML=[DEU=PE/auto.Vorverarb. bei Vortrag;
+                                                              ENU=PE/auto.Preproc. when Carried] }
+    { 210 ;   ;TP/Corr Filter unfinished;Boolean  ;CaptionML=[DEU=ZV/Korr Filter unbearbeitet;
+                                                              ENU=TP/Corr Filter unfinished] }
+    { 211 ;   ;TP/Corr Filter deviating;Boolean   ;CaptionML=[DEU=ZV/Korr Filter abweichend;
+                                                              ENU=TP/Corr Filter deviating] }
+    { 212 ;   ;TP/Corr Filter OK   ;Boolean       ;CaptionML=[DEU=ZV/Korr Filter in Ordnung;
+                                                              ENU=TP/Corr Filter OK] }
+    { 213 ;   ;TP/Corr Filter processed;Boolean   ;CaptionML=[DEU=ZV/Korr Filter bearbeitet;
+                                                              ENU=TP/Corr Filter processed] }
+    { 214 ;   ;TP/Corr Filter manual;Boolean      ;CaptionML=[DEU=ZV/Korr Filter manuell;
+                                                              ENU=TP/Corr Filter manual] }
+    { 215 ;   ;TP/Corr Filter unpair ComLeav;Boolean;
+                                                   CaptionML=[DEU=ZV/Korr Filter unpaar.KomGeh;
+                                                              ENU=TP/Corr Filter unpair ComLeav] }
+    { 216 ;   ;TP/Corr Filter unpair Errand;Boolean;
+                                                   CaptionML=[DEU=ZV/Korr Filter unpaar.Dienst;
+                                                              ENU=TP/Corr Filter unpair Errand] }
+    { 217 ;   ;TP/Corr Filter unpair Break;Boolean;CaptionML=[DEU=ZV/Korr Filter unpaar.Pause;
+                                                              ENU=TP/Corr Filter unpair Break] }
+    { 218 ;   ;TP/Corr Filter unpair Info;Boolean ;CaptionML=[DEU=ZV/Korr Filter unpaar.Info;
+                                                              ENU=TP/Corr Filter unpair Info] }
+    { 219 ;   ;TP/Corr Filter illog. ComLeav;Boolean;
+                                                   CaptionML=[DEU=ZV/Korr Filter unlog.KomGeh;
+                                                              ENU=TP/Corr Filter illog. ComLeav] }
+    { 220 ;   ;TP/Corr Filter TA Exceeded;Boolean ;CaptionML=[DEU=ZV/Korr Filter öberschr.ZK;
+                                                              ENU=TP/Corr Filter TA Exceeded] }
+    { 221 ;   ;TP/Corr Filter Pres on AbsDay;Boolean;
+                                                   CaptionML=[DEU=ZV/Korr Filter GleichFehlAnw;
+                                                              ENU=TP/Corr Filter Pres on AbsDay] }
+    { 222 ;   ;TP/Corr Filter Dept invalid;Boolean;CaptionML=[DEU=ZV/Korr Filter Kost ungÅltig;
+                                                              ENU=TP/Corr Filter Dept invalid] }
+    { 223 ;   ;TP/Corr Filter FDC invalid;Boolean ;CaptionML=[DEU=ZV/Korr Filter BDE ungÅltig;
+                                                              ENU=TP/Corr Filter FDC invalid] }
+    { 224 ;   ;TP/Corr Filter FDC illogical;Boolean;
+                                                   CaptionML=[DEU=ZV/Korr Filter BDE unlogisch;
+                                                              ENU=TP/Corr Filter FDC illogical] }
+    { 225 ;   ;TP/Corr Filter CASE-Procedure;Boolean;
+                                                   CaptionML=[DEU=ZV/Korr Filter CASE-Prozedur;
+                                                              ENU=TP/Corr Filter CASE-Procedure] }
+    { 230 ;   ;TP/Def. Order No. Dummy;Code20     ;CaptionML=[DEU=ZV/Def. Auftragsnr. Dummy;
+                                                              ENU=TP/Def. Order No. Dummy] }
+    { 231 ;   ;TP/Def. Task No. Dummy;Code20      ;CaptionML=[DEU=ZV/Def. Arb-Gangnr. Dummy;
+                                                              ENU=TP/Def. Task No. Dummy] }
+    { 232 ;   ;TP/Def. Dimension 1 Dummy;Code20   ;CaptionML=[DEU=ZV/Def. Dimension 1 Dummy;
+                                                              ENU=TP/Def. Dimension 1 Dummy] }
+    { 233 ;   ;TP/Def. Dimension 2 Dummy;Code20   ;CaptionML=[DEU=ZV/Def. Dimension 2 Dummy;
+                                                              ENU=TP/Def. Dimension 2 Dummy] }
+    { 234 ;   ;TP/Def. Dimension 3 Dummy;Code20   ;CaptionML=[DEU=ZV/Def. Dimension 3 Dummy;
+                                                              ENU=TP/Def. Dimension 3 Dummy] }
+    { 235 ;   ;TP/Def. Dimension 4 Dummy;Code20   ;CaptionML=[DEU=ZV/Def. Dimension 4 Dummy;
+                                                              ENU=TP/Def. Dimension 4 Dummy] }
+    { 236 ;   ;TP/no FDC-Split from Time-Plan;Boolean;
+                                                   CaptionML=[DEU=ZV/kein BDE-Split aus Zeitplan;
+                                                              ENU=TP/no FDC-Split from Time-Plan] }
+    { 237 ;   ;TP/auto. FDC-Status Finished;Boolean;
+                                                   CaptionML=[DEU=ZV/auto. BDE-Status Beendet;
+                                                              ENU=TP/auto. FDC-Status Finished] }
+    { 238 ;   ;TP/Output FDC-Clocking invalid;Boolean;
+                                                   CaptionML=[DEU=ZV/Anzeige BDE-Buch. ungÅltig;
+                                                              ENU=TP/Output FDC-Clocking invalid] }
+    { 239 ;   ;CC/Auto. Delete alter. ID-No.;Boolean;
+                                                   CaptionML=[DEU=KB/Auto. Lîschen alter. ID-Nr.;
+                                                              ENU=CC/Auto. Delete alter. ID-No.] }
+    { 240 ;   ;CC/ST FDC Msg.Rem. Qty.Over.;Option;CaptionML=[DEU=KB/ST BDE Msg.Restmenge öber.;
+                                                              ENU=CC/ST FDC Msg.Rem. Qty.Over.];
+                                                   OptionCaptionML=[DEU=" ,Warnung,Ablehnung";
+                                                                    ENU=" ,Warning,Rejection"];
+                                                   OptionString=[ ,Warning,Rejection] }
+    { 241 ;   ;TP/CASE-Procedures History;Boolean ;CaptionML=[DEU=ZV/CASE-Prozeduren Historie;
+                                                              ENU=TP/CASE-Procedures History] }
+    { 242 ;   ;PE/Sum Payroll no Filter Init;Boolean;
+                                                   CaptionML=[DEU=PE/Zusammenst.kein Filter Init;
+                                                              ENU=PE/Sum Payroll no Filter Init] }
+    { 245 ;   ;PE/Month auto.Vacation-Delete;Integer;
+                                                   CaptionML=[DEU=PE/Monat fÅr auto. Urlaub-Lîschen;
+                                                              ENU=PE/Month auto.Vacation-Delete] }
+    { 246 ;   ;PE/TA auto.Vacation-Delete;Code10  ;TableRelation="Time Account/T".No.;
+                                                   CaptionML=[DEU=PE/ZK fÅr auto. Urlaub-Lîschen;
+                                                              ENU=PE/TA auto.Vacation-Delete] }
+    { 248 ;   ;PE/Int. in Corr. Journal;Boolean   ;CaptionML=[DEU=PE/Int. in Korr-BuchBlatt;
+                                                              ENU=PE/Int. in Corr. Journal] }
+    { 249 ;   ;PE/Int. in Corr. Abs. Journal;Boolean;
+                                                   CaptionML=[DEU=PE/Int. in Korr-AbwBuchBlatt;
+                                                              ENU=PE/Int. in Corr. Abs. Journal] }
+    { 250 ;   ;PE/Autom. Processing Companies;Boolean;
+                                                   CaptionML=[DEU=PE/Auto.Verarbeitung Mandanten;
+                                                              ENU=PE/Autom. Processing Companies] }
+    { 252 ;   ;PE/Enter Period Date;Boolean       ;CaptionML=[DEU=PE/FÅllen Periodendatum;
+                                                              ENU=PE/Enter Period Date] }
+    { 253 ;   ;PE/Enter Period Date + 1;Boolean   ;CaptionML=[DEU=PE/FÅllen Periodendatum + 1;
+                                                              ENU=PE/Enter Period Date + 1] }
+    { 254 ;   ;PE/External File Org-Value;Text20  ;CaptionML=[DEU=PE/Externe Datei Org-Wert;
+                                                              ENU=PE/External File Org-Value] }
+    { 255 ;   ;PE/Cancel FDC Integration;Boolean  ;CaptionML=[DEU=PE/Storno BDE Integration;
+                                                              ENU=PE/Cancel FDC Integration] }
+    { 256 ;   ;PE/Empl-No-Pay instead Empl-No;Boolean;
+                                                   CaptionML=[DEU=PE/Pers-Nr-Lohn statt Pers-Nr;
+                                                              ENU=PE/Empl-No-Pay instead Empl-No] }
+    { 257 ;   ;GE/Inactive Insert EMPL/TA;Boolean ;CaptionML=[DEU=AL/Deaktiv Insert PERS/ZK;
+                                                              ENU=GE/Inactive Insert EMPL/TA] }
+    { 258 ;   ;PE/Vac-Entitlem. init. Leaving;Boolean;
+                                                   CaptionML=[DEU=PE/Url-Anspruch init. Austritt;
+                                                              ENU=PE/Vac-Entitlem. init. Leaving] }
+    { 259 ;   ;GE/KUMA Absences-Export;Boolean    ;CaptionML=[DEU=AL/KUMA Fehlzeiten-Export;
+                                                              ENU=GE/KUMA Absences-Export] }
+    { 260 ;   ;GE/NAPA Absences-Export;Boolean    ;CaptionML=[DEU=AL/NAPA Fehlzeiten-Export;
+                                                              ENU=GE/NAPA Absences-Export] }
+    { 261 ;   ;GE/SITE Absences-Export;Boolean    ;CaptionML=[DEU=AL/SITE Fehlzeiten-Export;
+                                                              ENU=GE/SITE Absences-Export] }
+    { 262 ;   ;GE/Vacation Aliquotation;Boolean   ;CaptionML=[DEU=AL/Urlaub Aliquotierung;
+                                                              ENU=GE/Vacation Aliquotation] }
+    { 263 ;   ;GE/AT-Workflow to Sup. at Canc;Boolean;
+                                                   CaptionML=[DEU=AL/FZ-Workflow an Vg. bei Abbr;
+                                                              ENU=GE/AT-Workflow to Sup. at Canc] }
+    { 264 ;   ;GE/FDC-Module active;Option        ;CaptionML=[DEU=AL/BDE-Modul aktiv;
+                                                              ENU=GE/FDC-Module active];
+                                                   OptionCaptionML=[DEU=Produktion,Projekt;
+                                                                    ENU=Manufacturing,Project];
+                                                   OptionString=Manufacturing,Project }
+    { 265 ;   ;GE/EM/Auto. Preproc./Car.Forw.;Boolean;
+                                                   CaptionML=[DEU=AL/PP/Auto. Vorverarb./Vortrag;
+                                                              ENU=GE/EM/Auto. Preproc./Car.Forw.] }
+    { 266 ;   ;GE/Filter Subform AT-Workflow;Option;
+                                                   CaptionML=[DEU=AL/Filter Subform FZ-Workflow;
+                                                              ENU=GE/Filter Subform AT-Workflow];
+                                                   OptionCaptionML=[DEU=Abteilung,Benutzerberechtigung;
+                                                                    ENU=Division,User-Administration];
+                                                   OptionString=Division,User-Administration }
+    { 267 ;   ;GE/AT-Workflow Parallel Si/Su;Boolean;
+                                                   CaptionML=[DEU=AL/FZ-Workflow Parallel Vt/Vg;
+                                                              ENU=GE/AT-Workflow Parallel Si/Su] }
+    { 268 ;   ;GE/Condition from DateOfBirth;Date ;CaptionML=[DEU=AL/Bedingung von Geburtsdatum;
+                                                              ENU=GE/Condition from DateOfBirth] }
+    { 269 ;   ;GE/Condition to DateOfBirth;Date   ;CaptionML=[DEU=AL/Bedingung bis Geburtsdatum;
+                                                              ENU=GE/Condition to DateOfBirth] }
+    { 270 ;   ;GE/Youth Labor Protection Law;Boolean;
+                                                   CaptionML=[DEU=AL/Jugendarbeitsschutzgesetz;
+                                                              ENU=GE/Youth Labor Protection Law] }
+    { 271 ;   ;GE/ST Password-Encryption;Boolean  ;CaptionML=[DEU=AL/ST PasswortverschlÅsselung;
+                                                              ENU=GE/ST Password-Encryption] }
+    { 272 ;   ;GE/Preprocessing Record Locked;Boolean;
+                                                   CaptionML=[DEU=AL/Vorverarbeitung Satz Sperre;
+                                                              ENU=GE/Preprocessing Record Locked] }
+    { 273 ;   ;GE/Customer Parameter alter;Code10 ;CaptionML=[DEU=AL/Kundenparameter alternativ;
+                                                              ENU=GE/Customer Parameter alter] }
+    { 277 ;   ;GE/Employee Sync. Filter;Text80    ;CaptionML=[DEU=AL/Personal Sync. Filter;
+                                                              ENU=GE/Employee Sync. Filter] }
+    { 278 ;   ;GE/Path Server/DLL Import/Inst;Text120;
+                                                   CaptionML=[DEU=AL/Pfad Server/DLL Import/Inst;
+                                                              ENU=GE/Path Server/DLL Import/Inst] }
+    { 279 ;   ;GE/Server Time Delay (sec.);Integer;CaptionML=[DEU=AL/Verzîgerung Srv.Zeit Sek.;
+                                                              ENU=GE/Server Time Delay (sec.)] }
+    { 280 ;   ;GE/Copy Company Employees;Option   ;CaptionML=[DEU=AL/Personal Mandanten kopieren;
+                                                              ENU=GE/Copy Company Employees];
+                                                   OptionCaptionML=[DEU=" ,Mit gleicher Personalnummer,Auf Basis von Personalfeldzeilen";
+                                                                    ENU=" ,Equal Employee No.,Based on Employee Field Lines"];
+                                                   OptionString=[ ,Equal Employee No.,Based on Employee Field Lines] }
+    { 281 ;   ;GE/From Belonging to Comp. 1;Decimal;
+                                                   CaptionML=[DEU=AL/Von Betriebszugehîrigkeit 1;
+                                                              ENU=GE/From Belonging to Comp. 1] }
+    { 282 ;   ;GE/Until Belonging to Comp. 1;Decimal;
+                                                   CaptionML=[DEU=AL/Bis Betriebszugehîrigkeit 1;
+                                                              ENU=GE/Until Belonging to Comp. 1] }
+    { 283 ;   ;GE/Agreed Vacation Comp. 1;Decimal ;CaptionML=[DEU=AL/Tarifurlaub Betrieb. 1;
+                                                              ENU=GE/Agreed Vacation Comp. 1] }
+    { 284 ;   ;GE/From Belonging to Comp. 2;Decimal;
+                                                   CaptionML=[DEU=AL/Von Betriebszugehîrigkeit 2;
+                                                              ENU=GE/From Belonging to Comp. 2] }
+    { 285 ;   ;GE/Until Belonging to Comp. 2;Decimal;
+                                                   CaptionML=[DEU=AL/Bis Betriebszugehîrigkeit 2;
+                                                              ENU=GE/Until Belonging to Comp. 2] }
+    { 286 ;   ;GE/Agreed Vacation Comp. 2;Decimal ;CaptionML=[DEU=AL/Tarifurlaub Betrieb. 2;
+                                                              ENU=GE/Agreed Vacation Comp. 2] }
+    { 287 ;   ;GE/From Belonging to Comp. 3;Decimal;
+                                                   CaptionML=[DEU=AL/Von Betriebszugehîrigkeit 3;
+                                                              ENU=GE/From Belonging to Comp. 3] }
+    { 288 ;   ;GE/Until Belonging to Comp. 3;Decimal;
+                                                   CaptionML=[DEU=AL/Bis Betriebszugehîrigkeit 3;
+                                                              ENU=GE/Until Belonging to Comp. 3] }
+    { 289 ;   ;GE/Agreed Vacation Comp. 3;Decimal ;CaptionML=[DEU=AL/Tarifurlaub Betrieb. 3;
+                                                              ENU=GE/Agreed Vacation Comp. 3] }
+    { 290 ;   ;GE/From Belonging to Comp. 4;Decimal;
+                                                   CaptionML=[DEU=AL/Von Betriebszugehîrigkeit 4;
+                                                              ENU=GE/From Belonging to Comp. 4] }
+    { 291 ;   ;GE/Until Belonging to Comp. 4;Decimal;
+                                                   CaptionML=[DEU=AL/Bis Betriebszugehîrigkeit 4;
+                                                              ENU=GE/Until Belonging to Comp. 4] }
+    { 292 ;   ;GE/Agreed Vacation Comp. 4;Decimal ;CaptionML=[DEU=AL/Tarifurlaub Betrieb. 4;
+                                                              ENU=GE/Agreed Vacation Comp. 4] }
+    { 293 ;   ;GE/From Belonging to Comp. 5;Decimal;
+                                                   CaptionML=[DEU=AL/Von Betriebszugehîrigkeit 5;
+                                                              ENU=GE/From Belonging to Comp. 5] }
+    { 294 ;   ;GE/Until Belonging to Comp. 5;Decimal;
+                                                   CaptionML=[DEU=AL/Bis Betriebszugehîrigkeit 5;
+                                                              ENU=GE/Until Belonging to Comp. 5] }
+    { 295 ;   ;GE/Agreed Vacation Comp. 5;Decimal ;CaptionML=[DEU=AL/Tarifurlaub Betrieb. 5;
+                                                              ENU=GE/Agreed Vacation Comp. 5] }
+    { 296 ;   ;GE/From Belonging to Comp. 6;Decimal;
+                                                   CaptionML=[DEU=AL/Von Betriebszugehîrigkeit 6;
+                                                              ENU=GE/From Belonging to Comp. 6] }
+    { 297 ;   ;GE/Until Belonging to Comp. 6;Decimal;
+                                                   CaptionML=[DEU=AL/Bis Betriebszugehîrigkeit 6;
+                                                              ENU=GE/Until Belonging to Comp. 6] }
+    { 298 ;   ;GE/Agreed Vacation Comp. 6;Decimal ;CaptionML=[DEU=AL/Tarifurlaub Betrieb. 6;
+                                                              ENU=GE/Agreed Vacation Comp. 6] }
+    { 299 ;   ;GE/Vacation/Weeks   ;Decimal       ;CaptionML=[DEU=AL/Urlaub/Wochen;
+                                                              ENU=GE/Vacation/Weeks] }
+    { 300 ;   ;XU/Parameter SYSTEM 12-50;Boolean  ;CaptionML=[DEU=XU/Parameter SYSTEM 12-50;
+                                                              ENU=XU/Parameter SYSTEM 12-50] }
+    { 301 ;   ;XU/Parameter SYSTEM 12-120;Boolean ;CaptionML=[DEU=XU/Parameter SYSTEM 12-120;
+                                                              ENU=XU/Parameter SYSTEM 12-120] }
+    { 302 ;   ;XU/Parameter SYSTEM 12-250;Boolean ;CaptionML=[DEU=XU/Parameter SYSTEM 12-250;
+                                                              ENU=XU/Parameter SYSTEM 12-250] }
+    { 303 ;   ;XU/Parameter SYSTEM 12-500;Boolean ;CaptionML=[DEU=XU/Parameter SYSTEM 12-500;
+                                                              ENU=XU/Parameter SYSTEM 12-500] }
+    { 304 ;   ;XU/Parameter SYSTEM 12-750;Boolean ;CaptionML=[DEU=XU/Parameter SYSTEM 12-750;
+                                                              ENU=XU/Parameter SYSTEM 12-750] }
+    { 305 ;   ;XU/Parameter SYSTEM 12-1500;Boolean;CaptionML=[DEU=XU/Parameter SYSTEM 12-1500;
+                                                              ENU=XU/Parameter SYSTEM 12-1500] }
+    { 306 ;   ;XU/Parameter SYSTEM 12-5000;Boolean;CaptionML=[DEU=XU/Parameter SYSTEM 12-5000;
+                                                              ENU=XU/Parameter SYSTEM 12-5000] }
+    { 309 ;   ;XU/Parameter SYSTEM 12-LIC;Integer ;CaptionML=[DEU=XU/Parameter SYSTEM 12-LIC;
+                                                              ENU=XU/Parameter SYSTEM 12-LIC] }
+    { 310 ;   ;XU/Parameter SYSTEM 12-Date;Date   ;CaptionML=[DEU=XU/Parameter SYSTEM 12-Date;
+                                                              ENU=XU/Parameter SYSTEM 12-Date] }
+    { 311 ;   ;GE/BLOB DLL-Installation;BLOB      ;CaptionML=[DEU=AL/BLOB DLL-Installation;
+                                                              ENU=GE/BLOB DLL-Installation] }
+    { 315 ;   ;TP/Default Text Dim.1;Text10       ;CaptionML=[DEU=ZV/Default Text Dim.1;
+                                                              ENU=TP/Default Text Dim.1] }
+    { 316 ;   ;TP/Default Text Dim.2;Text10       ;CaptionML=[DEU=ZV/Default Text Dim.2;
+                                                              ENU=TP/Default Text Dim.2] }
+    { 317 ;   ;TP/Default Text Dim.3;Text10       ;CaptionML=[DEU=ZV/Default Text Dim.3;
+                                                              ENU=TP/Default Text Dim.3] }
+    { 318 ;   ;TP/Default Text Dim.4;Text10       ;CaptionML=[DEU=ZV/Default Text Dim.4;
+                                                              ENU=TP/Default Text Dim.4] }
+    { 320 ;   ;TP/Default Text Com. Orig;Text10   ;CaptionML=[DEU=ZV/Default Text Kom Orig;
+                                                              ENU=TP/Default Text Com. Orig] }
+    { 321 ;   ;TP/Default Text Com. Act.;Text10   ;CaptionML=[DEU=ZV/Default Text Kom Ist;
+                                                              ENU=TP/Default Text Com. Act.] }
+    { 322 ;   ;TP/Default Text Com. Targ.;Text10  ;CaptionML=[DEU=ZV/Default Text Kom Soll;
+                                                              ENU=TP/Default Text Com. Targ.] }
+    { 323 ;   ;TP/Default Text Leav. Orig;Text10  ;CaptionML=[DEU=ZV/Default Text Geh Orig;
+                                                              ENU=TP/Default Text Leav. Orig] }
+    { 324 ;   ;TP/Default Text Leav. Act.;Text10  ;CaptionML=[DEU=ZV/Default Text Geh Ist;
+                                                              ENU=TP/Default Text Leav. Act.] }
+    { 325 ;   ;TP/Default Text Leav. Targ.;Text10 ;CaptionML=[DEU=ZV/Default Text Geh Soll;
+                                                              ENU=TP/Default Text Leav. Targ.] }
+    { 326 ;   ;TP/Default Text Err. Orig;Text10   ;CaptionML=[DEU=ZV/Default Text Die Orig;
+                                                              ENU=TP/Default Text Err. Orig] }
+    { 327 ;   ;TP/Default Text Bre. Orig;Text10   ;CaptionML=[DEU=ZV/Default Text Pau Orig;
+                                                              ENU=TP/Default Text Bre. Orig] }
+    { 328 ;   ;TP/Default Text Dep. Orig;Text10   ;CaptionML=[DEU=ZV/Default Text Kst Orig;
+                                                              ENU=TP/Default Text Dep. Orig] }
+    { 329 ;   ;TP/Default Text Dep. Entry;Text10  ;CaptionML=[DEU=ZV/Default Text Kst Eing;
+                                                              ENU=TP/Default Text Dep. Entry] }
+    { 330 ;   ;TP/Default Text Acc. Orig;Text10   ;CaptionML=[DEU=ZV/Default Text Zug Orig;
+                                                              ENU=TP/Default Text Acc. Orig] }
+    { 331 ;   ;TP/Default Text Inf. Orig;Text10   ;CaptionML=[DEU=ZV/Default Text Inf Orig;
+                                                              ENU=TP/Default Text Inf. Orig] }
+    { 332 ;   ;TP/Default Text Ord. Orig;Text10   ;CaptionML=[DEU=ZV/Default Text Auf Orig;
+                                                              ENU=TP/Default Text Ord. Orig] }
+    { 333 ;   ;TP/Default Text Order;Text10       ;CaptionML=[DEU=ZV/Default Text Auftrag;
+                                                              ENU=TP/Default Text Order] }
+    { 334 ;   ;TP/Default Text Task;Text10        ;CaptionML=[DEU=ZV/Default Text Arb.gang;
+                                                              ENU=TP/Default Text Task] }
+    { 335 ;   ;TP/Default Text Bre. Act.;Text10   ;CaptionML=[DEU=ZV/Default Text Pau Ist;
+                                                              ENU=TP/Default Text Bre. Act.] }
+    { 336 ;   ;TP/Default Text Inf. Entry;Text10  ;CaptionML=[DEU=ZV/Default Text Inf Eing;
+                                                              ENU=TP/Default Text Inf. Entry] }
+    { 340 ;   ;GE/EmplInfo ComeOrig Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo KomOrig deaktiv;
+                                                              ENU=GE/EmplInfo ComeOrig Inactive] }
+    { 341 ;   ;GE/EmplInfo ComeAct Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo KomIst deaktiv;
+                                                              ENU=GE/EmplInfo ComeAct Inactive] }
+    { 342 ;   ;GE/EmplInfo ComeRef Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo KomHerk deaktiv;
+                                                              ENU=GE/EmplInfo ComeRef Inactive] }
+    { 343 ;   ;GE/EmplInfo LeaveOrig Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo GehOrig deaktiv;
+                                                              ENU=GE/EmplInfo LeaveOrig Inactive] }
+    { 344 ;   ;GE/EmplInfo LeaveAct Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo GehIst deaktiv;
+                                                              ENU=GE/EmplInfo LeaveAct Inactive] }
+    { 345 ;   ;GE/EmplInfo LeaveRef Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo GehHerk deaktiv;
+                                                              ENU=GE/EmplInfo LeaveRef Inactive] }
+    { 346 ;   ;GE/EmplInfo ErrOrig Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo DieOrig deaktiv;
+                                                              ENU=GE/EmplInfo ErrOrig Inactive] }
+    { 347 ;   ;GE/EmplInfo ErrRef Inactive;Boolean;CaptionML=[DEU=AL/PersInfo DieHerk deaktiv;
+                                                              ENU=GE/EmplInfo ErrRef Inactive] }
+    { 348 ;   ;GE/EmplInfo DeptOrig Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo KostOrig deaktiv;
+                                                              ENU=GE/EmplInfo DeptOrig Inactive] }
+    { 349 ;   ;GE/EmplInfo DeptRef Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo KostHerk deaktiv;
+                                                              ENU=GE/EmplInfo DeptRef Inactive] }
+    { 350 ;   ;GE/EmplInfo DeptEntry Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo KostEing deaktiv;
+                                                              ENU=GE/EmplInfo DeptEntry Inactive] }
+    { 351 ;   ;GE/EmplInfo BreOrig Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo PauOrig deaktiv;
+                                                              ENU=GE/EmplInfo BreOrig Inactive] }
+    { 352 ;   ;GE/EmplInfo BreRef Inactive;Boolean;CaptionML=[DEU=AL/PersInfo PauHerk deaktiv;
+                                                              ENU=GE/EmplInfo BreRef Inactive] }
+    { 353 ;   ;GE/EmplInfo AccOrig Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo ZugOrig deaktiv;
+                                                              ENU=GE/EmplInfo AccOrig Inactive] }
+    { 354 ;   ;GE/EmplInfo AccRef Inactive;Boolean;CaptionML=[DEU=AL/PersInfo ZugHerk deaktiv;
+                                                              ENU=GE/EmplInfo AccRef Inactive] }
+    { 355 ;   ;GE/EmplInfo OBegOrig Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo ABegOrig deaktiv;
+                                                              ENU=GE/EmplInfo OBegOrig Inactive] }
+    { 356 ;   ;GE/EmplInfo Parallel Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo Parallel deaktiv;
+                                                              ENU=GE/EmplInfo Parallel Inactive] }
+    { 357 ;   ;GE/EmplInfo OBegEnt Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo ABegEing deaktiv;
+                                                              ENU=GE/EmplInfo OBegEnt Inactive] }
+    { 358 ;   ;GE/EmplInfo TaBegEnt Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo AgBegEing deaktiv;
+                                                              ENU=GE/EmplInfo TaBegEnt Inactive] }
+    { 359 ;   ;GE/EmplInfo D1BegEnt Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo D1BegEing deaktiv;
+                                                              ENU=GE/EmplInfo D1BegEnt Inactive] }
+    { 360 ;   ;GE/EmplInfo D2BegEnt Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo D2BegEing deaktiv;
+                                                              ENU=GE/EmplInfo D2BegEnt Inactive] }
+    { 361 ;   ;GE/EmplInfo D3BegEnt Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo D3BegEing deaktiv;
+                                                              ENU=GE/EmplInfo D3BegEnt Inactive] }
+    { 362 ;   ;GE/EmplInfo D4BegEnt Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo D4BegEing deaktiv;
+                                                              ENU=GE/EmplInfo D4BegEnt Inactive] }
+    { 363 ;   ;GE/EmplInfo InfoOrig Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo InfoOrig deaktiv;
+                                                              ENU=GE/EmplInfo InfoOrig Inactive] }
+    { 364 ;   ;GE/EmplInfo InfoRef Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo InfoHerk deaktiv;
+                                                              ENU=GE/EmplInfo InfoRef Inactive] }
+    { 365 ;   ;GE/EmplInfo InfoInp Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo InfoEing deaktiv;
+                                                              ENU=GE/EmplInfo InfoInp Inactive] }
+    { 366 ;   ;GE/EmplInfo Quantity Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo Menge deaktiv;
+                                                              ENU=GE/EmplInfo Quantity Inactive] }
+    { 367 ;   ;GE/EmplInfo Time Acc. Inactive;Boolean;
+                                                   CaptionML=[DEU=AL/PersInfo Zeitkonten deaktiv;
+                                                              ENU=GE/EmplInfo Time Acc. Inactive] }
+    { 368 ;   ;GE/EmplInfo Serial Inactive;Boolean;CaptionML=[DEU=AL/PersInfo Seriell deaktiv;
+                                                              ENU=GE/EmplInfo Serial Inactive] }
+    { 369 ;   ;GE/EmplInfo Scrap Inactive;Boolean ;CaptionML=[DEU=AL/PersInfo Ausschuss deaktiv;
+                                                              ENU=GE/EmplInfo Scrap Inactive] }
+    { 370 ;   ;PE/Reject Order-Matchcode;Code20   ;CaptionML=[DEU=PE/Auftrag-Matchcode ablehnen;
+                                                              ENU=PE/Reject Order-Matchcode] }
+    { 380 ;   ;PE/Reject unprod. Order No.;Boolean;CaptionML=[DEU=PE/Auftragnr.unprod.ablehnen;
+                                                              ENU=PE/Reject unprod. Order No.] }
+    { 382 ;   ;PE/Reject unprod. Task No.;Boolean ;CaptionML=[DEU=PE/Arb-Gangnr.unprod.ablehnen;
+                                                              ENU=PE/Reject unprod. Task No.] }
+    { 384 ;   ;PE/Reject unprod. Dimension1;Boolean;
+                                                   CaptionML=[DEU=PE/Dimension1 unprod.ablehnen;
+                                                              ENU=PE/Reject unprod. Dimension1] }
+    { 386 ;   ;PE/Reject unprod. Dimension2;Boolean;
+                                                   CaptionML=[DEU=PE/Dimension2 unprod.ablehnen;
+                                                              ENU=PE/Reject unprod. Dimension2] }
+    { 388 ;   ;PE/Reject unprod. Dimension3;Boolean;
+                                                   CaptionML=[DEU=PE/Dimension3 unprod.ablehnen;
+                                                              ENU=PE/Reject unprod. Dimension3] }
+    { 390 ;   ;PE/Dimension4 unprod.reject;Boolean;CaptionML=[DEU=PE/Dimension4 unprod.ablehnen;
+                                                              ENU=PE/Dimension4 unprod.reject] }
+    { 391 ;   ;XU/Parameter SYSTEM 12-40;Boolean  ;CaptionML=[DEU=XU/Parameter SYSTEM 12-40;
+                                                              ENU=XU/Parameter SYSTEM 12-40] }
+    { 392 ;   ;XU/Parameter SYSTEM 12-80;Boolean  ;CaptionML=[DEU=XU/Parameter SYSTEM 12-80;
+                                                              ENU=XU/Parameter SYSTEM 12-80] }
+    { 393 ;   ;XU/Parameter SYSTEM 12-150;Boolean ;CaptionML=[DEU=XU/Parameter SYSTEM 12-150;
+                                                              ENU=XU/Parameter SYSTEM 12-150] }
+    { 394 ;   ;XU/Parameter SYSTEM 12-300;Boolean ;CaptionML=[DEU=XU/Parameter SYSTEM 12-300;
+                                                              ENU=XU/Parameter SYSTEM 12-300] }
+    { 395 ;   ;XU/Parameter SYSTEM 12-850;Boolean ;CaptionML=[DEU=XU/Parameter SYSTEM 12-850;
+                                                              ENU=XU/Parameter SYSTEM 12-850] }
+    { 396 ;   ;XU/Parameter SYSTEM 12-3000;Boolean;CaptionML=[DEU=XU/Parameter SYSTEM 12-3000;
+                                                              ENU=XU/Parameter SYSTEM 12-3000] }
+    { 397 ;   ;XU/Parameter SYSTEM 12-1200;Boolean;CaptionML=[DEU=XU/Parameter SYSTEM 12-1200;
+                                                              ENU=XU/Parameter SYSTEM 12-1200] }
+    { 398 ;   ;XU/Parameter SYSTEM variable;Integer;
+                                                   CaptionML=[DEU=XU/Parameter SYSTEM variabel;
+                                                              ENU=XU/Parameter SYSTEM variable] }
+    { 399 ;   ;XU/Parameter SYSTEM DS;Code10      ;CaptionML=[DEU=XU/Parameter SYSTEM DS;
+                                                              ENU=XU/Parameter SYSTEM DS] }
+    { 400 ;   ;IE/Def. Terminal No.;Code10        ;CaptionML=[DEU=IE/Def. Terminalnr.;
+                                                              ENU=IE/Def. Terminal No.] }
+    { 401 ;   ;IE/Def. Ext. Company Clocking;Code10;
+                                                   CaptionML=[DEU=IE/Def. Mandantenfremdbuchung;
+                                                              ENU=IE/Def. Ext. Company Clocking] }
+    { 402 ;   ;IE/Def. Task Type TP;Code20        ;CaptionML=[DEU=IE/Def. TÑtigkeitsart ZV;
+                                                              ENU=IE/Def. Task Type TP] }
+    { 412 ;   ;IE/Import Time Objects;Boolean     ;CaptionML=[DEU=IE/Import Zeitobjekte;
+                                                              ENU=IE/Import Time Objects] }
+    { 413 ;   ;IE/Import No. of Days Clocked;Integer;
+                                                   CaptionML=[DEU=IE/Import Anz. Tage Buchungen;
+                                                              ENU=IE/Import No. of Days Clocked] }
+    { 414 ;   ;IE/Import Balances from Date;Date  ;CaptionML=[DEU=IE/Import Zeitsalden ab Datum;
+                                                              ENU=IE/Import Balances from Date] }
+    { 415 ;   ;XU/Parameter SYSTEM 12-2000;Boolean;CaptionML=[DEU=XU/Parameter SYSTEM 12-2000;
+                                                              ENU=XU/Parameter SYSTEM 12-2000] }
+    { 420 ;   ;GE/TA-Sums 1.Hierarchy;Option      ;CaptionML=[DEU=AL/ZK-Summen 1.Hierarchie;
+                                                              ENU=GE/TA-Sums 1.Hierarchy];
+                                                   OptionCaptionML=[DEU=" ,Kostenstelle,Abteilung,TÑtigkeit,Firma,Abrechnungskreis,Gruppe 1,Gruppe 2,Gruppe 3,Zeitobjekt";
+                                                                    ENU=" ,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object"];
+                                                   OptionString=[ ,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object] }
+    { 421 ;   ;GE/TA-Sums 2.Hierarchy;Option      ;CaptionML=[DEU=AL/ZK-Summen 2.Hierarchie;
+                                                              ENU=GE/TA-Sums 2.Hierarchy];
+                                                   OptionCaptionML=[DEU=" ,Kostenstelle,Abteilung,TÑtigkeit,Firma,Abrechnungskreis,Gruppe 1,Gruppe 2,Gruppe 3,Zeitobjekt";
+                                                                    ENU=" ,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object"];
+                                                   OptionString=[ ,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object] }
+    { 422 ;   ;GE/TA-Sums 3.Hierarchy;Option      ;CaptionML=[DEU=AL/ZK-Summen 3.Hierarchie;
+                                                              ENU=GE/TA-Sums 3.Hierarchy];
+                                                   OptionCaptionML=[DEU=" ,Kostenstelle,Abteilung,TÑtigkeit,Firma,Abrechnungskreis,Gruppe 1,Gruppe 2,Gruppe 3,Zeitobjekt";
+                                                                    ENU=" ,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object"];
+                                                   OptionString=[ ,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object] }
+    { 431 ;   ;DS/Duty Scheduling Design;Option   ;CaptionML=[DEU=EP/Einsatzplanung Design;
+                                                              ENU=DS/Duty Scheduling Control];
+                                                   OptionCaptionML=[DEU=Standard,Grafisch,Raster;
+                                                                    ENU=Standard,Graphical,Grid];
+                                                   OptionString=Standard,Graphical,Grid }
+    { 438 ;   ;DS/Def. Entry Day Objects;Option   ;CaptionML=[DEU=EP/Def. Eingabe Tagesobjekte;
+                                                              ENU=DS/Def. Entry Day Objects];
+                                                   OptionCaptionML=[DEU=Nummer,Beschreibung 2,Symbol;
+                                                                    ENU=Number,Description 2,Symbol];
+                                                   OptionString=Number,Description 2,Symbol }
+    { 439 ;   ;DS/Def. Entry Absent Days;Option   ;CaptionML=[DEU=EP/Def. Eingabe Fehltage;
+                                                              ENU=DS/Def. Entry Absent Days];
+                                                   OptionCaptionML=[DEU=Nummer,Beschreibung 2,Symbol,Zeichen;
+                                                                    ENU=Number,Description 2,Character];
+                                                   OptionString=Number,Description 2,Symbol,Character }
+    { 440 ;   ;DS/Def. Output Time Range;Option   ;CaptionML=[DEU=EP/Def. Ausgabe Zeitstrahl;
+                                                              ENU=DS/Def. Output Time Range];
+                                                   OptionCaptionML=[DEU=Datum,Uhrzeit;
+                                                                    ENU=Date,Time];
+                                                   OptionString=Date,Time }
+    { 441 ;   ;DS/Def. Output Day Objects;Option  ;CaptionML=[DEU=EP/Def. Ausgabe Tagesobjekte;
+                                                              ENU=DS/Def. Output Day Objects];
+                                                   OptionCaptionML=[DEU=Beschreibung,Beschreibung / Nummer,Beschreibung 2,Beschreibung 2 / Nummer,Symbol,Symbol / Nummer,Nummer,Uhrzeit;
+                                                                    ENU=Description,Description / Number,Description 2,Description 2 / Number,Symbol,Symbol / Number,Number,Time];
+                                                   OptionString=Description,Description / Number,Description 2,Description 2 / Number,Symbol,Symbol / Number,Number,Time }
+    { 442 ;   ;DS/Def. Output Defaults;Option     ;CaptionML=[DEU=EP/Def. Ausgabe Vorgaben;
+                                                              ENU=DS/Def. Output Defaults];
+                                                   OptionCaptionML=[DEU=Ist,Ist / Sollvorgabe,Ist / Sollvorgabe / Differenz;
+                                                                    ENU=Actual,Actual / Default,Actual / Default / Difference];
+                                                   OptionString=Actual,Actual / Default,Actual / Default / Difference }
+    { 443 ;   ;DS/Def. Org-Value from;Code20      ;TableRelation=IF (DS/Def. Org-Form=CONST(Department)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department))
+                                                                 ELSE IF (DS/Def. Org-Form=CONST(Division)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Division))
+                                                                 ELSE IF (DS/Def. Org-Form=CONST(Activity)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Activity))
+                                                                 ELSE IF (DS/Def. Org-Form=CONST(Company)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Company))
+                                                                 ELSE IF (DS/Def. Org-Form=CONST(Pay Group)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Pay Group))
+                                                                 ELSE IF (DS/Def. Org-Form=CONST(Group 1)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 1))
+                                                                 ELSE IF (DS/Def. Org-Form=CONST(Group 2)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 2))
+                                                                 ELSE IF (DS/Def. Org-Form=CONST(Group 3)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 3))
+                                                                 ELSE IF (DS/Def. Org-Form=CONST(Time Object)) "Time Object/T".No.;
+                                                   CaptionML=[DEU=EP/Def. Org-Wert von;
+                                                              ENU=DS/Def. Org-Value from] }
+    { 444 ;   ;DS/Def. Org-Form    ;Option        ;CaptionML=[DEU=EP/Def. Org-Form;
+                                                              ENU=DS/Def. Organization Form];
+                                                   OptionCaptionML=[DEU=" ,Kostenstelle,Abteilung,TÑtigkeit,Firma,Abrechnungskreis,Gruppe 1,Gruppe 2,Gruppe 3,Zeitobjekt";
+                                                                    ENU=" ,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object"];
+                                                   OptionString=[ ,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object] }
+    { 445 ;   ;DS/Def. Output Font Bold;Boolean   ;CaptionML=[DEU=EP/Def. Ausgabe Fett;
+                                                              ENU=DS/Def. Output Font Bold] }
+    { 446 ;   ;DS/Def. Output Absent Days;Option  ;CaptionML=[DEU=EP/Def. Ausgabe Fehltage;
+                                                              ENU=DS/Def. Output Absent Days];
+                                                   OptionCaptionML=[DEU=Beschreibung,Beschreibung / Nummer,Beschreibung 2,Beschreibung 2 / Nummer,Symbol Ganztag,Symbol Ganztag / Nummer,Symbol Halbtage,Zeichen Ganztag,Zeichen Ganztag / Nummer,Zeichen Halbtage,Nummer Ganztag,Nummer Halbtage;
+                                                                    ENU=Description,Description / Number,Description 2,Description 2 / Number,Symbol Fullday,Symbol Fullday / Number,Symbol Halfday,Character Fullday,Character Fullday / Number,Character Halfday,Number Fullday,Number Halfday];
+                                                   OptionString=Description,Description / Number,Description 2,Description 2 / Number,Symbol Fullday,Symbol Fullday / Number,Symbol Halfday,Character Fullday,Character Fullday / Number,Character Halfday,Number Fullday,Number Halfday }
+    { 447 ;   ;DS/Def. Output Capacities;Option   ;CaptionML=[DEU=EP/Def. Ausgabe KapazitÑten;
+                                                              ENU=DS/Def. Output Capacities];
+                                                   OptionCaptionML=[DEU=Tage,Stunden;
+                                                                    ENU=Days,Hours];
+                                                   OptionString=Days,Hours }
+    { 448 ;   ;DS/Def. Org-Value until;Code20     ;TableRelation=IF (DS/Def. Org-Form=CONST(Department)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department))
+                                                                 ELSE IF (DS/Def. Org-Form=CONST(Division)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Division))
+                                                                 ELSE IF (DS/Def. Org-Form=CONST(Activity)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Activity))
+                                                                 ELSE IF (DS/Def. Org-Form=CONST(Company)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Company))
+                                                                 ELSE IF (DS/Def. Org-Form=CONST(Pay Group)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Pay Group))
+                                                                 ELSE IF (DS/Def. Org-Form=CONST(Group 1)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 1))
+                                                                 ELSE IF (DS/Def. Org-Form=CONST(Group 2)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 2))
+                                                                 ELSE IF (DS/Def. Org-Form=CONST(Group 3)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 3))
+                                                                 ELSE IF (DS/Def. Org-Form=CONST(Time Object)) "Time Object/T".No.;
+                                                   CaptionML=[DEU=EP/Def. Org-Wert bis;
+                                                              ENU=DS/Def. Org-Value until] }
+    { 449 ;   ;DS/Def. Output TA-Group No.;Code10 ;TableRelation="Time Account Group/T".No.;
+                                                   CaptionML=[DEU=EP/Def. Ausgabe ZK-Gruppennr.;
+                                                              ENU=DS/Def. Output TA-Group No.] }
+    { 450 ;   ;DS/Empl. Time Object Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Pers. Zeitobjekt deaktiv;
+                                                              ENU=DS/Empl. Time Object Inactive] }
+    { 451 ;   ;DS/Empl. Default Inactive;Boolean  ;CaptionML=[DEU=EP/Pers. Vorgabe deaktiv;
+                                                              ENU=DS/Empl. Default Inactive] }
+    { 452 ;   ;DS/Empl. Planned Inactive;Boolean  ;CaptionML=[DEU=EP/Pers. Geplant deaktiv;
+                                                              ENU=DS/Empl. Planned Inactive] }
+    { 453 ;   ;DS/Empl. Processed Inactive;Boolean;CaptionML=[DEU=EP/Pers. Verarbeitet deaktiv;
+                                                              ENU=DS/Empl. Processed Inactive] }
+    { 454 ;   ;DS/Empl. Coming/Leav. Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Pers. Kommen/Gehen deaktiv;
+                                                              ENU=DS/Empl. Coming/Leav. Inactive] }
+    { 455 ;   ;DS/Empl. Time Grid Inactive;Boolean;CaptionML=[DEU=EP/Pers. Zeitraster deaktiv;
+                                                              ENU=DS/Empl. Time Grid Inactive] }
+    { 456 ;   ;DS/Empl. Break Inactive;Boolean    ;CaptionML=[DEU=EP/Pers. Pause deaktiv;
+                                                              ENU=DS/Empl. Break Inactive] }
+    { 457 ;   ;DS/Empl. Miss. Day 1 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Pers. Fehltag 1 deaktiv;
+                                                              ENU=DS/Empl. Miss. Day 1 Inactive] }
+    { 458 ;   ;DS/Empl. Miss. Day 2 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Pers. Fehltag 2 deaktiv;
+                                                              ENU=DS/Empl. Miss. Day 2 Inactive] }
+    { 459 ;   ;DS/Empl. Net Time Inactive;Boolean ;CaptionML=[DEU=EP/Pers. Nettozeit deaktiv;
+                                                              ENU=DS/Empl. Net Time Inactive] }
+    { 460 ;   ;DS/Empl. Overtime Inactive;Boolean ;CaptionML=[DEU=EP/Pers. Mehrarbeit deaktiv;
+                                                              ENU=DS/Empl. Overtime Inactive] }
+    { 461 ;   ;DS/Empl. Miss. Time Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Pers. Fehlzeit deaktiv;
+                                                              ENU=DS/Empl. Miss. Time Inactive] }
+    { 462 ;   ;DS/Empl. Department Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Pers. Kostenstelle deaktiv;
+                                                              ENU=DS/Empl. Department Inactive] }
+    { 463 ;   ;DS/Empl. Order Inactive;Boolean    ;CaptionML=[DEU=EP/Pers. Auftrag deaktiv;
+                                                              ENU=DS/Empl. Order Inactive] }
+    { 464 ;   ;DS/Empl. Task Inactive;Boolean     ;CaptionML=[DEU=EP/Pers. Arbeitsgang deaktiv;
+                                                              ENU=DS/Empl. Task Inactive] }
+    { 465 ;   ;DS/Empl. Dimension 1 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Pers. Dimension 1 deaktiv;
+                                                              ENU=DS/Empl. Dimension 1 Inactive] }
+    { 466 ;   ;DS/Empl. Dimension 2 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Pers. Dimension 2 deaktiv;
+                                                              ENU=DS/Empl. Dimension 2 Inactive] }
+    { 467 ;   ;DS/Empl. Dimension 3 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Pers. Dimension 3 deaktiv;
+                                                              ENU=DS/Empl. Dimension 3 Inactive] }
+    { 468 ;   ;DS/Empl. Dimension 4 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Pers. Dimension 4 deaktiv;
+                                                              ENU=DS/Empl. Dimension 4 Inactive] }
+    { 469 ;   ;DS/Num. Total Inactive;Boolean     ;CaptionML=[DEU=EP/Anz. Gesamt deaktiv;
+                                                              ENU=DS/Num. Total Inactive] }
+    { 470 ;   ;DS/Num. Planned Inactive;Boolean   ;CaptionML=[DEU=EP/Anz. Geplant deaktiv;
+                                                              ENU=DS/Num. Planned Inactive] }
+    { 471 ;   ;DS/Num. Absent Inactive;Boolean    ;CaptionML=[DEU=EP/Anz. Fehlend deaktiv;
+                                                              ENU=DS/Num. Absent Inactive] }
+    { 472 ;   ;DS/Num. Available Inactive;Boolean ;CaptionML=[DEU=EP/Anz. VerfÅgbar deaktiv;
+                                                              ENU=DS/Num. Available Inactive] }
+    { 480 ;   ;DS/Num. Qual.Level 1 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Qual.Level 1 deaktiv;
+                                                              ENU=DS/Num. Qual.Level 1 Inactive] }
+    { 481 ;   ;DS/Num. Qual.Level 2 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Qual.Level 2 deaktiv;
+                                                              ENU=DS/Num. Qual.Level 2 Inactive] }
+    { 482 ;   ;DS/Num. Qual.Level 3 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Qual.Level 3 deaktiv;
+                                                              ENU=DS/Num. Qual.Level 3 Inactive] }
+    { 483 ;   ;DS/Num. Qual.Level 4 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Qual.Level 4 deaktiv;
+                                                              ENU=DS/Num. Qual.Level 4 Inactive] }
+    { 484 ;   ;DS/Num. Qual.Level 5 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Qual.Level 5 deaktiv;
+                                                              ENU=DS/Num. Qual.Level 5 Inactive] }
+    { 485 ;   ;DS/Num. Qual.Level 6 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Qual.Level 6 deaktiv;
+                                                              ENU=DS/Num. Qual.Level 6 Inactive] }
+    { 486 ;   ;DS/Num. Qual.Level 7 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Qual.Level 7 deaktiv;
+                                                              ENU=DS/Num. Qual.Level 7 Inactive] }
+    { 487 ;   ;DS/Num. Qual.Level 8 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Qual.Level 8 deaktiv;
+                                                              ENU=DS/Num. Qual.Level 8 Inactive] }
+    { 488 ;   ;DS/Num. Qual.Level 9 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Qual.Level 9 deaktiv;
+                                                              ENU=DS/Num. Qual.Level 9 Inactive] }
+    { 489 ;   ;DS/Num. Qual.Level 10 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Qual.Level 10 deaktiv;
+                                                              ENU=DS/Num. Qual.Level 10 Inactive] }
+    { 490 ;   ;DS/Num. Day Object Inactive;Boolean;CaptionML=[DEU=EP/Anz. Tagesobjekt deaktiv;
+                                                              ENU=DS/Num. Day Object Inactive] }
+    { 491 ;   ;DS/Num. Early Shift Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. FrÅhschicht deaktiv;
+                                                              ENU=DS/Num. Early Shift Inactive] }
+    { 492 ;   ;DS/Num. Late Shift Inactive;Boolean;CaptionML=[DEU=EP/Anz. SpÑtschicht deaktiv;
+                                                              ENU=DS/Num. Late Shift Inactive] }
+    { 493 ;   ;DS/Num. Night Shift Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Nachtschicht deaktiv;
+                                                              ENU=DS/Num. Night Shift Inactive] }
+    { 494 ;   ;DS/Num. Normal Shift Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Normalschicht deaktiv;
+                                                              ENU=DS/Num. Normal Shift Inactive] }
+    { 495 ;   ;DS/Num. Special Shift Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Sonderschicht deaktiv;
+                                                              ENU=DS/Num. Special Shift Inactive] }
+    { 496 ;   ;DS/Num. Department Inactive;Boolean;CaptionML=[DEU=EP/Anz. Kostenstelle deaktiv;
+                                                              ENU=DS/Num. Department Inactive] }
+    { 497 ;   ;DS/Num. Order Inactive;Boolean     ;CaptionML=[DEU=EP/Anz. Auftrag deaktiv;
+                                                              ENU=DS/Num. Order Inactive] }
+    { 498 ;   ;DS/Num. Task Inactive;Boolean      ;CaptionML=[DEU=EP/Anz. Arbeitsgang deaktiv;
+                                                              ENU=DS/Num. Task Inactive] }
+    { 499 ;   ;DS/Num. Dimension 1 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Dimension 1 deaktiv;
+                                                              ENU=DS/Num. Dimension 1 Inactive] }
+    { 500 ;   ;DS/Num. Dimension 2 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Dimension 2 deaktiv;
+                                                              ENU=DS/Num. Dimension 2 Inactive] }
+    { 501 ;   ;DS/Num. Dimension 3 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Dimension 3 deaktiv;
+                                                              ENU=DS/Num. Dimension 3 Inactive] }
+    { 502 ;   ;DS/Num. Dimension 4 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Dimension 4 deaktiv;
+                                                              ENU=DS/Num. Dimension 4 Inactive] }
+    { 503 ;   ;DS/Employee Fields Inactive;Boolean;CaptionML=[DEU=EP/Personal Felder deaktiv;
+                                                              ENU=DS/Employee Fields Inactive] }
+    { 504 ;   ;DS/Empl. TA Target inactive;Boolean;CaptionML=[DEU=EP/Pers. ZK Soll deaktiv;
+                                                              ENU=DS/Empl. TA Target inactive] }
+    { 505 ;   ;DS/Empl. TA Present inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Pers. ZK Anwesend deaktiv;
+                                                              ENU=DS/Empl. TA Present inactive] }
+    { 506 ;   ;DS/Empl. TA Balance inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Pers. ZK Saldo deaktiv;
+                                                              ENU=DS/Empl. TA Balance inactive] }
+    { 507 ;   ;DS/Empl. TA Indiv inactive;Boolean ;CaptionML=[DEU=EP/Pers. ZK Indiv deaktiv;
+                                                              ENU=DS/Empl. TA Indiv inactive] }
+    { 510 ;   ;DS/Num. Qual.Level 11 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Qual.Level 11 deaktiv;
+                                                              ENU=DS/Num. Qual.Level 11 Inactive] }
+    { 511 ;   ;DS/Num. Qual.Level 12 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Qual.Level 12 deaktiv;
+                                                              ENU=DS/Num. Qual.Level 12 Inactive] }
+    { 512 ;   ;DS/Num. Qual.Level 13 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Qual.Level 13 deaktiv;
+                                                              ENU=DS/Num. Qual.Level 13 Inactive] }
+    { 513 ;   ;DS/Num. Qual.Level 14 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Qual.Level 14 deaktiv;
+                                                              ENU=DS/Num. Qual.Level 14 Inactive] }
+    { 514 ;   ;DS/Num. Qual.Level 15 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Qual.Level 15 deaktiv;
+                                                              ENU=DS/Num. Qual.Level 15 Inactive] }
+    { 515 ;   ;DS/Num. Qual.Level 16 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Qual.Level 16 deaktiv;
+                                                              ENU=DS/Num. Qual.Level 16 Inactive] }
+    { 516 ;   ;DS/Num. Qual.Level 17 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Qual.Level 17 deaktiv;
+                                                              ENU=DS/Num. Qual.Level 17 Inactive] }
+    { 517 ;   ;DS/Num. Qual.Level 18 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Qual.Level 18 deaktiv;
+                                                              ENU=DS/Num. Qual.Level 18 Inactive] }
+    { 518 ;   ;DS/Num. Qual.Level 19 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Qual.Level 19 deaktiv;
+                                                              ENU=DS/Num. Qual.Level 19 Inactive] }
+    { 519 ;   ;DS/Num. Qual.Level 20 Inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Anz. Qual.Level 20 deaktiv;
+                                                              ENU=DS/Num. Qual.Level 20 Inactive] }
+    { 520 ;   ;DS/Empl. Plan B Inactive;Boolean   ;CaptionML=[DEU=EP/Pers. Plan B deaktiv;
+                                                              ENU=DS/Empl. Plan B Inactive] }
+    { 530 ;   ;DS/Def. Output only Attendees;Boolean;
+                                                   CaptionML=[DEU=EP/Def. Ausgabe nur Anwesende;
+                                                              ENU=DS/Def. Output only Attendees] }
+    { 531 ;   ;DS/Def. Output only own Empl.;Boolean;
+                                                   CaptionML=[DEU=EP/Def. Ausgabe nur Stamm-MA;
+                                                              ENU=DS/Def. Output only own Empl.] }
+    { 532 ;   ;DS/Def. Output  only Time Acc.;Boolean;
+                                                   CaptionML=[DEU=EP/Def. Ausgabe nur Zeitkonten;
+                                                              ENU=DS/Def. Output  only Time Acc.] }
+    { 533 ;   ;DS/Def. Output  Abs.D.Worktime;Boolean;
+                                                   CaptionML=[DEU=EP/Def. Ausgabe Fehl. Arb.Zeit;
+                                                              ENU=DS/Def. Output  Abs.D.Worktime] }
+    { 550 ;   ;DS/Output Activity/Percent;Boolean ;CaptionML=[DEU=EP/Ausgabe TÑtigkeit/Prozent;
+                                                              ENU=DS/Output Activity/Percent] }
+    { 551 ;   ;DS/Entry Absent Days half Days;Boolean;
+                                                   CaptionML=[DEU=EP/Eingabe Fehltag halbe Tage;
+                                                              ENU=DS/Entry Absent Days half Days] }
+    { 552 ;   ;DS/Alternatives not save;Boolean   ;CaptionML=[DEU=EP/Alternativen nicht speich.;
+                                                              ENU=DS/Alternatives not save] }
+    { 553 ;   ;DS/Entry TObject inactive;Boolean  ;CaptionML=[DEU=EP/Eingabe TObjekt inaktiv;
+                                                              ENU=DS/Entry TObject inactive] }
+    { 554 ;   ;DS/Entry Absent Day inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Eingabe Fehltag inaktiv;
+                                                              ENU=DS/Entry Absent Day inactive] }
+    { 555 ;   ;DS/Entry Overtime inactive;Boolean ;CaptionML=[DEU=EP/Eingabe Mehrarbeit inaktiv;
+                                                              ENU=DS/Entry Overtime inactive] }
+    { 556 ;   ;DS/Entry Absent Time inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Eingabe Fehlzeit inaktiv;
+                                                              ENU=DS/Entry Absent Time inactive] }
+    { 557 ;   ;DS/Entry Department inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Eingabe Kostenst. inaktiv;
+                                                              ENU=DS/Entry Department inactive] }
+    { 558 ;   ;DS/Entry FDC inactive;Boolean      ;CaptionML=[DEU=EP/Eingabe BDE inaktiv;
+                                                              ENU=DS/Entry FDC inactive] }
+    { 559 ;   ;DS/Entry Time Clock. inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Eingabe Zeitbuchung inaktiv;
+                                                              ENU=DS/Entry Time Clock. inactive] }
+    { 560 ;   ;DS/Prev. Periods save inactive;Boolean;
+                                                   CaptionML=[DEU=EP/Vormonate speichern inaktiv;
+                                                              ENU=DS/Prev. Periods save inactive] }
+    { 561 ;   ;DS/Balance calc. when quit;Boolean ;CaptionML=[DEU=EP/Saldlo kalk. bei Verlassen;
+                                                              ENU=DS/Balance calc. when quit] }
+    { 562 ;   ;DS/Default-Daydate Today;Boolean   ;CaptionML=[DEU=EP/Sortierung Ausgabe;
+                                                              ENU=DS/Default-Daydate Today] }
+    { 563 ;   ;DS/Sorting Output   ;Option        ;CaptionML=[DEU=EP/Sortierung Ausgabe;
+                                                              ENU=DS/Sorting Output];
+                                                   OptionCaptionML=[DEU=" ,Planungsprogramme,Schichttyp,Personalnummer,Name";
+                                                                    ENU=" ,Planning-Programs,Shift-Classification,Employee-No.,Name"];
+                                                   OptionString=[ ,Planning-Programs,Shift-Classification,Employee-No.,Name] }
+    { 685 ;   ;MI/Employment Date  ;Integer       ;CaptionML=[DEU=MI/Eintrittsdatum;
+                                                              ENU=MI/Employment Date] }
+    { 690 ;   ;MI/Leaving Date     ;Integer       ;CaptionML=[DEU=MI/Austrittsdatum;
+                                                              ENU=MI/Leaving Date] }
+    { 700 ;   ;MI/Medical Checkup  ;Integer       ;CaptionML=[DEU=MI/Medizinische Untersuchung;
+                                                              ENU=MI/Medical Checkup] }
+    { 705 ;   ;MI/Fixed-term Contract until;Integer;
+                                                   CaptionML=[DEU=MI/Befristeter Vertrag bis;
+                                                              ENU=MI/Fixed-term Contract until] }
+    { 710 ;   ;MI/End Time of Probation;Integer   ;CaptionML=[DEU=MI/Ende Probezeit;
+                                                              ENU=MI/End Time of Probation] }
+    { 715 ;   ;MI/End Work Permit  ;Integer       ;CaptionML=[DEU=MI/Ende Arbeitserlaubnis;
+                                                              ENU=MI/End Work Permit] }
+    { 750 ;   ;MI/Jubilee Number of Years 1;Integer;
+                                                   CaptionML=[DEU=MI/JubilÑum Jahresanzahl 1;
+                                                              ENU=MI/Jubilee Number of Years 1] }
+    { 751 ;   ;MI/Jubilee Number of Years 2;Integer;
+                                                   CaptionML=[DEU=MI/JubilÑum Jahresanzahl 2;
+                                                              ENU=MI/Jubilee Number of Years 2] }
+    { 752 ;   ;MI/Jubilee Number of Years 3;Integer;
+                                                   CaptionML=[DEU=MI/JubilÑum Jahresanzahl 3;
+                                                              ENU=MI/Jubilee Number of Years 3] }
+    { 753 ;   ;MI/Jubilee Number of Years 4;Integer;
+                                                   CaptionML=[DEU=MI/JubilÑum Jahresanzahl 4;
+                                                              ENU=MI/Jubilee Number of Years 4] }
+    { 754 ;   ;MI/Jubilee Number of Years 5;Integer;
+                                                   CaptionML=[DEU=MI/JubilÑum Jahresanzahl 5;
+                                                              ENU=MI/Jubilee Number of Years 5] }
+    { 755 ;   ;MI/Jubilee Time Range Days;Integer ;CaptionML=[DEU=MI/JubilÑum Zeitfenster Tage;
+                                                              ENU=MI/Jubilee Time Range Days] }
+    { 790 ;   ;MI/Other Birthdays inactive;Boolean;CaptionML=[DEU=MI/Andere Geburtstage deaktiv;
+                                                              ENU=MI/Other Birthdays inactive] }
+    { 800 ;   ;CC/FDC-Collect End Allocation;Boolean;
+                                                   CaptionML=[DEU=KB/BDE-Sammel Ende Vorbelegung;
+                                                              ENU=CC/FDC-Collect End Allocation] }
+    { 801 ;   ;CC/FDC-Qty Alloc. last Order;Boolean;
+                                                   CaptionML=[DEU=KB/BDE-Menge Vorschl. letzter Auftrag;
+                                                              ENU=CC/FDC-Qty Alloc. last Order] }
+    { 810 ;   ;GE/EP/Auto. Preproc. Future;Boolean;CaptionML=[DEU=AL/PP/Auto. Vorverarb. Zukunft;
+                                                              ENU=GE/EP/Auto. Preproc. Inactive] }
+    { 811 ;   ;GE/ST SaveClocking w.TermServ;Boolean;
+                                                   CaptionML=[DEU=AL/ST BuchungSpeichern mit TermServ;
+                                                              ENU=GE/ST SaveClocking w. TermServ] }
+    { 812 ;   ;GE/Admin. E-Mail Address;Text80    ;CaptionML=[DEU=AL/Admin. E-Mail-Adresse;
+                                                              ENU=GE/Admin. E-Mail Address] }
+    { 813 ;   ;GE/Path/File Empl. Import;Text120  ;CaptionML=[DEU=AL/Pfad/Datei Pers. Import;
+                                                              ENU=GE/Path/File Empl. Import] }
+    { 815 ;   ;CC/ST Alloc. Line No.;Boolean      ;CaptionML=[DEU=KB/ST Vorschl. Zeilennr.;
+                                                              ENU=CC/ST Alloc. Line No.] }
+    { 816 ;   ;CC/ST FDC PAR Selection;Boolean    ;CaptionML=[DEU=KB/ST BDE PAR mit Auswahl;
+                                                              ENU=CC/ST FDC PAR Selection] }
+    { 817 ;   ;CC/ST FDC Collect WorkCenter;Boolean;
+                                                   CaptionML=[DEU=KB/ST BDE Sam. Arbeitsplatz;
+                                                              ENU=CC/ST FDC Collect WorkCenter] }
+    { 820 ;   ;CC/ST TC Coming inactive;Boolean   ;CaptionML=[DEU=KB/ST ZK Kommen inaktiv;
+                                                              ENU=CC/ST TC Coming inactive] }
+    { 821 ;   ;CC/ST TC Leaving inactive;Boolean  ;CaptionML=[DEU=KB/ST ZK Gehen inaktiv;
+                                                              ENU=CC/ST TC Leaving inactive] }
+    { 822 ;   ;CC/ST TC Break inactive;Boolean    ;CaptionML=[DEU=KB/ST ZK Pause inaktiv;
+                                                              ENU=CC/ST TC Break inactive] }
+    { 823 ;   ;CC/ST TC Errand inactive;Boolean   ;CaptionML=[DEU=KB/ST ZK Dienstgang inaktiv;
+                                                              ENU=CC/ST TC Errand inactive] }
+    { 824 ;   ;CC/ST TC Info inactive;Boolean     ;CaptionML=[DEU=KB/ST ZK Info inaktiv;
+                                                              ENU=CC/ST TC Info inactive] }
+    { 825 ;   ;CC/ST TC FDC inactive;Boolean      ;CaptionML=[DEU=KB/ST ZK BDE inaktiv;
+                                                              ENU=CC/ST TC FDC inactive] }
+    { 826 ;   ;CC/ST LimitedUser w.Message;Boolean;CaptionML=[DEU=KB/ST LimitedUser mit Hinweis;
+                                                              ENU=CC/ST LimitedUser w.Message] }
+    { 827 ;   ;CC/ST TC compact Mail;Boolean      ;CaptionML=[DEU=KB/ST ZK Mail zusammenfassen;
+                                                              ENU=CC/ST TC compact Mail] }
+    { 828 ;   ;CC/ST TC Dept. inactive;Boolean    ;CaptionML=[DEU=KB/ST ZK Kost. inaktiv;
+                                                              ENU=CC/ST TC Dept. inactive] }
+    { 830 ;   ;CC/ST PerformAssess inactive;Boolean;
+                                                   CaptionML=[DEU=KB/ST Leistungsbewertung inaktiv;
+                                                              ENU=CC/ST PerformAssess inactive] }
+    { 835 ;   ;GE/AT-Workflow wo. Matrix;Boolean  ;CaptionML=[DEU=AL/FZ-Workflow ohne Matrix;
+                                                              ENU=GE/AT-Workflow wo. Matrix] }
+    { 840 ;   ;TP/Previous Year blocked;Boolean   ;CaptionML=[DEU=ZV/Vorjahr gesperrt;
+                                                              ENU=TP/Previous Year blocked] }
+    { 850 ;   ;CC/Soft-Term. Pass.Empl-No.;Boolean;CaptionML=[DEU=KB/Soft-Term. Pass.PersNr.;
+                                                              ENU=CC/Soft-Term. Pass.Empl-No.] }
+    { 851 ;   ;CC/Soft-Term. Pass.ID-No.;Boolean  ;CaptionML=[DEU=KB/Soft-Term. Pass.IDNr.;
+                                                              ENU=CC/Soft-Term. Pass.ID-No.] }
+  }
+  KEYS
+  {
+    {    ;GE/No.                                  ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      TgError001@1113500000 : TextConst 'DEU=Lîschen von Satz 1 nicht gestattet;ENU=Deleting of record 1 is not allowed.';
+      GuStdServices@1113500004 : Codeunit 5056250;
+      GrEmployee@1113500002 : Record 5056260;
+      GrTimeObj@1113500001 : Record 5056300;
+
+    PROCEDURE FillRemVacEmpl@68();
+    VAR
+      LdBegActYear@1113500000 : Date;
+      LdEndActYear@1113500001 : Date;
+    BEGIN
+      //FillRemVacEmpl
+
+      GuStdServices.ReadYear(GrEmployee,LdBegActYear,LdEndActYear);
+      GrEmployee.SETRANGE(GrEmployee."Vacation Taken - Filter",LdBegActYear,TODAY);
+      GrEmployee.SETRANGE(GrEmployee."Vacation Planned - Filter",LdBegActYear,LdEndActYear);
+      GrEmployee.CALCFIELDS(GrEmployee."Standard Vac. Hours taken");
+      GrEmployee.CALCFIELDS(GrEmployee."Adaptation Vacation Hours");
+      GrEmployee."Rem. Vac. Hours taken" := GrEmployee."Standard Vac. Entitlement Hrs." +
+        GrEmployee."Handic. Vac.1 Entitlement Hrs." +
+        GrEmployee."Special Vac.2 Entitlement (H)" +
+        GrEmployee."Adaptation Vacation Hours" +
+        GrEmployee."Std. Vac.Car.Fwd.Prev.Y.(H)" +
+        GrEmployee."Handic. Vac.1 Hours Car. Fwd." +
+        GrEmployee."Spec. Vac.2 Hours Car. Fwd." -
+        GrEmployee."Standard Vac. Hours taken";
+      GrEmployee.CALCFIELDS(GrEmployee."Standard Vac. Hours plan.");
+      GrEmployee."Rem. Vac. Hrs. Planned" := GrEmployee."Standard Vac. Entitlement Hrs." +
+        GrEmployee."Handic. Vac.1 Entitlement Hrs." +
+        GrEmployee."Special Vac.2 Entitlement (H)" +
+        GrEmployee."Adaptation Vacation Hours" +
+        GrEmployee."Std. Vac.Car.Fwd.Prev.Y.(H)" +
+        GrEmployee."Handic. Vac.1 Hours Car. Fwd." +
+        GrEmployee."Spec. Vac.2 Hours Car. Fwd." -
+        GrEmployee."Standard Vac. Hours plan.";
+      GrEmployee.MODIFY;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

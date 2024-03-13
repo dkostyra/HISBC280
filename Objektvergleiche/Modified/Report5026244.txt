@@ -1,0 +1,472 @@
+OBJECT Report 5026244 Create ZDE-Cards
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA14.00.10,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ZDE-Karten erstellen;
+               ENU=Create ZDE-Cards];
+    ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   // START PSA017.stw
+                   SetDefaultValues;
+                   // STOP PSA017.stw
+                   Counter := 0;
+
+                   // START PSA014.stw
+                   JobSetup.GET;
+                   UserSetup.GET(USERID);
+                   IF JobSetup."Budgetfilter in JobTimeJournal" THEN BEGIN
+                     UserSetup.TESTFIELD("Resource No.");
+                   END;
+                   // STOP PSA014.stw
+                 END;
+
+    OnPostReport=BEGIN
+                   // Start psa07.rd
+                   MESSAGE(C_PSA006,Counter);
+                   // stop psa07.rd
+                 END;
+
+  }
+  DATASET
+  {
+    { 5025850; ;DataItem;Resource            ;
+               DataItemTable=Table156;
+               DataItemTableView=SORTING(No.);
+               OnPreDataItem=BEGIN
+                               IF (WPCode <> '') AND
+                                  (JobNo = '')
+                               THEN
+                                 ERROR(C_PSA005);
+                               // START KVS001.stw
+                               IF NOT ResSpecDefaultTimes THEN BEGIN
+                               // STOP KVS001.stw
+                                 IF (FromTime = 0T) OR
+                                    (ToTime = 0T)
+                                 THEN
+                                   ERROR(C_PSA008);
+                               // START KVS001.stw
+                               END;
+                               // STOP KVS001.stw
+                               IF (ZDEStartDate = 0D) OR
+                                  (ZDEEndDate = 0D)
+                               THEN
+                                 ERROR(C_PSA003);
+
+                               IF GETFILTER("No.") = '' THEN
+                                 ERROR(C_PSA004);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  // START PSA016.stw
+                                  PSATimeManagement.ValidateResNoWithResAdministration("No.");
+                                  // STOP PSA016.stw
+                                  // Stop psa013.mr + PSA014.stw
+                                  ResCapacityEntry.RESET;
+                                  ResCapacityEntry.SETCURRENTKEY("Resource Group No.","Resource No.",Date);
+                                  ResCapacityEntry.SETRANGE("Resource Group No.","Resource Group No.");
+                                  ResCapacityEntry.SETRANGE("Resource No.","No.");
+                                  ResCapacityEntry.SETFILTER(Date,'%1..%2',ZDEStartDate,ZDEEndDate);
+                                  // START PSA009.stw
+                                  // IF ResCapacityEntry.FINDFIRST THEN BEGIN
+                                  IF ResCapacityEntry.FINDSET(FALSE,FALSE) THEN BEGIN
+                                  // STOP PSA009.stw
+                                    REPEAT
+                                      Creation;
+                                    UNTIL ResCapacityEntry.NEXT = 0;
+                                  END ELSE
+                                    MESSAGE(C_PSA007,Resource."No.");
+                                END;
+
+               OnPostDataItem=BEGIN
+                                // Start psa010.dde
+                                IF NotInsertedToDoCounter <> 0 THEN BEGIN
+                                  IF COUNT = 1 THEN BEGIN
+                                    MESSAGE(C_PSA002,JobNo,Job.FIELDCAPTION("Posting Level for Time Posting"),Resource."No.");
+                                  END ELSE BEGIN
+                                    MESSAGE(C_PSA001,JobNo,Job.FIELDCAPTION("Posting Level for Time Posting"),NotInsertedToDoCounter);
+                                  END;
+                                END;
+                                // Stop psa010.dde
+                              END;
+
+               ReqFilterFields=No.;
+               CalcFields=Capacity }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 5025851;0;Container ;
+                  ContainerType=ContentArea }
+
+      { 5025852;1;Group     ;
+                  CaptionML=[DEU=ZDE-Karten vorbelegen fÅr;
+                             ENU=Define ZDE-Cards for] }
+
+      { 5025853;2;Field     ;
+                  CaptionML=[DEU=Startdatum;
+                             ENU=Start Date];
+                  ToolTipML=[DEU=Geben Sie den Starttag an, an dem die erste ZDEKarte angelegt werden soll.;
+                             ENU=Enter the first date, when a zde card should be created.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=ZDEStartDate }
+
+      { 5025854;2;Field     ;
+                  CaptionML=[DEU=Enddatum;
+                             ENU=End Date];
+                  ToolTipML=[DEU=Geben Sie den Endtag an, bis zu dem ZDEKarten angelegt werden sollen.;
+                             ENU=Enter the last date, when zde cards should be created.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=ZDEEndDate }
+
+      { 5025855;2;Field     ;
+                  CaptionML=[DEU=Von Uhr;
+                             ENU=From Time];
+                  ToolTipML=[DEU=Geben Sie die Startuhrzeit an, die in allen angelegten ZDEKîpfen verwendet wird.;
+                             ENU=Enter the starting time, which is used for all created cards.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=FromTime }
+
+      { 5025856;2;Field     ;
+                  CaptionML=[DEU=Bis Uhr;
+                             ENU=To Time];
+                  ToolTipML=[DEU=Geben Sie die Enduhrzeit an, die in allen angelegten ZDEKîpfen verwendet wird.;
+                             ENU=Enter the ending time, which is used for all created cards.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=ToTime }
+
+      { 5025857;2;Field     ;
+                  CaptionML=[DEU=Pause;
+                             ENU=Break Time];
+                  ToolTipML=[DEU=Geben Sie die Pause an, die in allen angelegten ZDEKîpfen verwendet wird.;
+                             ENU=Enter the break, which is used for all created cards.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=BreakTime;
+                  MinValue=0;
+                  MaxValue=12 }
+
+      { 5025858;2;Field     ;
+                  CaptionML=[DEU=Projektnr.;
+                             ENU=Job No.];
+                  ToolTipML=[DEU=Geben Sie das Projekt an, das in allen angelegten ZDEKîpfen verwendet wird.;
+                             ENU=Enter the job, which is used for all created cards.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=JobNo;
+                  OnValidate=BEGIN
+                               WPLookUp;
+                             END;
+
+                  OnLookup=BEGIN
+                             // START PSA019.stw
+                             IF PAGE.RUNMODAL(0,Job) = ACTION::LookupOK THEN BEGIN
+                             // STOP PSA019.stw
+                               JobNo := Job."No.";
+                               WPLookUp;
+                             END;
+                           END;
+                            }
+
+      { 5025850;2;Field     ;
+                  CaptionML=[DEU=Arbeitspaket d. Projektes;
+                             ENU=WP of the Job];
+                  ToolTipML=[DEU=Geben Sie das Arbeitspaket, das in allen angelegten ZDEKîpfen verwendet wird.;
+                             ENU=Enter the work package, which is used for all created cards.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=WPCode;
+                  Editable=FALSE;
+                  OnLookup=BEGIN
+                             IF JobNo = '' THEN
+                               ERROR(C_PSA005);
+
+                             // START PSA014.stw
+                             WPLookUp;
+                             // STOP PSA014.stw
+                           END;
+                            }
+
+      { 5025859;2;Field     ;
+                  CaptionML=[DEU=Abwesenheitscode;
+                             ENU=Reason Absence Code];
+                  ToolTipML=[DEU=Geben Sie den Grund der Abwesenheit an, der in allen angelegten ZDEKîpfen verwendet wird.;
+                             ENU=Enter the reason of absence, which is used for all created cards.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=Absencecode;
+                  TableRelation="Cause of Absence" }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      ZDEHeader@5025856 : Record 5026244;
+      ZDELine@5025864 : Record 5026243;
+      Job@5025865 : Record 167;
+      ResCapacityEntry@5025850 : Record 160;
+      UserSetup@5025868 : Record 91;
+      JobSetup@5025884 : Record 315;
+      GetActivity@5025857 : Codeunit 5026220;
+      PSATimeManagement@5025885 : Codeunit 5025870;
+      Absencecode@5025866 : Code[20];
+      JobNo@5025867 : Code[20];
+      WPCode@5025852 : Code[20];
+      PhaseCode@5025853 : Code[20];
+      TaskCode@5025854 : Code[20];
+      StepCode@5025855 : Code[20];
+      PSPLineDesc@5025859 : Text[50];
+      Counter@5025869 : Integer;
+      BudgetLineNo@5025858 : Integer;
+      InvType@5025881 : Integer;
+      BreakTime@5025870 : Decimal;
+      ZDEStartDate@5025872 : Date;
+      ZDEEndDate@5025873 : Date;
+      C_PSA001@5025863 : TextConst 'DEU=In Projekt %1 ist das Feld %2 auf "Budget" gesetzt. FÅr %3 Ressourcen wurde keine Aufgabennr. eingetragen, da diese Ressourcen mehrmals in der ausgewÑhlte PSP Zeile vorhanden sind.;ENU=In Job %1 Field %2 ist set to "Budget". For %3 resources no To-Do no. has been entered, since this resources occure multiple times in the same psp line.';
+      C_PSA002@5025861 : TextConst 'DEU=In Projekt %1 ist das Feld %2 auf "Budget" gesetzt. FÅr Ressource %3 wurde keine Aufgabennr. eingetragen, da diese Ressource mehrmals in der ausgewÑhlte PSP Zeile vorhanden ist.;ENU=In Job %1 Field %2 ist set to "Budget". For resource %3 no To-Do no. has been entered, since this resource occures multiple times in the same psp line.';
+      C_PSA003@5025876 : TextConst 'DEU=Sie mÅssen das Datum vollstÑndig angeben.;ENU=Please enter Date completely.';
+      C_PSA004@5025877 : TextConst 'DEU=Sie mÅssen eine Ressouce angeben.;ENU=Please enter Resource.';
+      C_PSA005@5025875 : TextConst 'DEU=Sie mÅssen eine Projektnr. angeben.;ENU=Please enter job no..';
+      C_PSA006@5025878 : TextConst 'DEU=Es wurden %1 ZDE-Karten erstellt.;ENU=%1 ZDE-Cards has been created.';
+      FromTime@5025879 : Time;
+      ToTime@5025880 : Time;
+      C_PSA007@5025851 : TextConst 'DEU=Keine RessourcenkapazitÑt fÅr Ressource %1 vorhanden. ZDE-Karten kînnen nicht erstellt werden.;ENU=No resource capacity available for resource %1. Can''t create ZDE-Cards.';
+      LastCheckedResNo@5025860 : Code[20];
+      WorkTypeCode@5025882 : Code[10];
+      ToDoNo@5025883 : Code[10];
+      NotInsertedToDoCounter@5025862 : Integer;
+      C_PSA008@5025874 : TextConst 'DEU=Sie mÅssen die Uhrzeiten vollstÑndig angeben.;ENU=Please enter Times completely.';
+      _KVS_@50000 : Boolean;
+      ResSpecDefaultTimes@50001 : Boolean;
+
+    LOCAL PROCEDURE SetDefaultValues@5025852();
+    VAR
+      TimeCheckSetupLoc@50000 : Record 50615;
+      StartTimeLoc@50001 : Time;
+      EndTimeLoc@50002 : Time;
+      BreakLoc@50003 : Decimal;
+    BEGIN
+      // START KVS001.stw
+      IF TimeCheckSetupLoc.GET THEN;
+      CASE TimeCheckSetupLoc."Default Time Source" OF
+        TimeCheckSetupLoc."Default Time Source"::None:
+          BEGIN
+      // STOP KVS001.stw
+          // START PSA017.stw
+          EVALUATE(FromTime,'08:00:00');
+          EVALUATE(ToTime,'17:00:00');
+          BreakTime := 1;
+          // STOP PSA017.stw
+      // START KVS001.stw
+          END;
+        TimeCheckSetupLoc."Default Time Source"::Setup:
+          BEGIN
+            IF TimeCheckSetupLoc."Default Start Time ZDE" <> 0T THEN BEGIN
+              FromTime := TimeCheckSetupLoc."Default Start Time ZDE";
+            END ELSE BEGIN
+              FromTime := 080000T;
+            END;
+            IF TimeCheckSetupLoc."Default End Time ZDE" <> 0T THEN BEGIN
+              ToTime := TimeCheckSetupLoc."Default End Time ZDE";
+            END ELSE BEGIN
+              ToTime := 170000T;
+            END;
+            IF TimeCheckSetupLoc."Default Break in hrs." <> 0 THEN BEGIN
+              BreakTime := TimeCheckSetupLoc."Default Break in hrs.";
+            END ELSE BEGIN
+              BreakTime := 1;
+            END;
+          END;
+        ELSE BEGIN
+          ResSpecDefaultTimes := TRUE;
+          EVALUATE(FromTime,'08:00:00');
+          EVALUATE(ToTime,'17:00:00');
+          BreakTime := 1;
+        END;
+      END;
+      // STOP KVS001.stw
+    END;
+
+    LOCAL PROCEDURE Creation@5025850();
+    VAR
+      JobLoc@5025850 : Record 167;
+      ResourceLoc@5025852 : Record 156;
+      PSAJobBudgetLineLoc@5025851 : Record 5026261;
+    BEGIN
+      ZDEHeader.INIT;
+      ZDEHeader."No." := Resource."No.";
+      ZDEHeader.Date := ResCapacityEntry.Date;
+      ZDEHeader.VALIDATE("No.");
+      // START KVS001.stw
+      IF NOT ResSpecDefaultTimes THEN BEGIN
+      // STOP KVS001.stw
+        ZDEHeader."From Time" := FromTime;
+        ZDEHeader.VALIDATE("To Time",ToTime);
+        ZDEHeader.VALIDATE("Break Time",BreakTime);
+      // START KVS001.stw
+      END;
+      // STOP KVS001.stw
+      ZDEHeader."Reason Absence Code" := Absencecode;
+      ZDEHeader.Date := ResCapacityEntry.Date;
+      IF ZDEHeader.INSERT(TRUE) THEN BEGIN
+        // START KVS001.stw
+        IF ResSpecDefaultTimes THEN BEGIN
+          IF ZDEHeader."From Time" = 0T THEN BEGIN
+            ZDEHeader."From Time" := FromTime;
+          END;
+          IF ZDEHeader."To Time" = 0T THEN BEGIN
+            ZDEHeader.VALIDATE("To Time",ToTime);
+          END;
+          IF ZDEHeader."Break Time" = 0 THEN BEGIN
+            ZDEHeader.VALIDATE("Break Time",BreakTime);
+          END;
+        END;
+        // STOP KVS001.stw
+        Counter += 1;
+        ZDELine.INIT;
+        ZDELine.VALIDATE("ZDE No.",ZDEHeader."No.");
+        ZDELine.Date := ZDEHeader.Date;
+        ZDELine."Line No." := 10000;
+        ZDELine.VALIDATE("Job No.",JobNo);
+      // start psa08.mr
+        ZDELine."Work Package Code" := WPCode;
+        ZDELine."Phase Code" := PhaseCode;
+        ZDELine."Task Code" := TaskCode;
+        ZDELine."Step Code" := StepCode;
+        ZDELine."Budget Line No." := BudgetLineNo;
+        ZDELine.Description := PSPLineDesc;
+      // stop psa08.mr
+        // START PSA014.stw
+        ZDELine."Invoicing Type" := InvType;
+        ZDELine."Work Type Code" := WorkTypeCode;
+        ZDELine."To-Do No." := ToDoNo;
+        // STOP PSA014.stw
+        ZDELine.Quantity := ZDEHeader.Quantity;
+        ZDELine."Break Time" := BreakTime;
+        // Start psa010.dde
+        IF JobLoc.GET(JobNo) THEN BEGIN
+          IF JobLoc."Posting Level for Time Posting" = JobLoc."Posting Level for Time Posting"::Budget THEN BEGIN
+            JobLoc.CALCFIELDS("Active Job Budget Name","Active Version No.");
+            ResourceLoc.GET(ZDEHeader."No.");
+            PSAJobBudgetLineLoc.RESET;
+            PSAJobBudgetLineLoc.SETCURRENTKEY("Job No.","Job Budget Name","Version No.",Type,"No.","Work Package Code","Phase Code","Task Code","Step Code");
+            PSAJobBudgetLineLoc.SETRANGE("Job No.",JobNo);
+            PSAJobBudgetLineLoc.SETRANGE("Job Budget Name",JobLoc."Active Job Budget Name");
+            PSAJobBudgetLineLoc.SETRANGE("Version No.",JobLoc."Active Version No.");
+            PSAJobBudgetLineLoc.SETRANGE("Work Package Code",WPCode);
+            PSAJobBudgetLineLoc.SETRANGE("Phase Code",PhaseCode);
+            PSAJobBudgetLineLoc.SETRANGE("Task Code",TaskCode);
+            PSAJobBudgetLineLoc.SETRANGE("Step Code",StepCode);
+            PSAJobBudgetLineLoc.SETRANGE(Active,TRUE);
+            PSAJobBudgetLineLoc.SETFILTER(Status,'%1..%2',PSAJobBudgetLineLoc.Status::"Not Started",PSAJobBudgetLineLoc.Status::"In Progress");
+            PSAJobBudgetLineLoc.SETFILTER(Type,'%1|%2',PSAJobBudgetLineLoc.Type::Resource,PSAJobBudgetLineLoc.Type::"Group (Resource)");
+            PSAJobBudgetLineLoc.SETFILTER("No.",'%1|%2',ZDEHeader."No.",ResourceLoc."Resource Group No.");
+            IF PSAJobBudgetLineLoc.COUNT = 1 THEN BEGIN
+              PSAJobBudgetLineLoc.FINDLAST;
+              ZDELine."Budget Line No." := PSAJobBudgetLineLoc."Line No.";
+              ZDELine."To-Do No." := PSAJobBudgetLineLoc."To-Do No.";
+            END;
+            IF PSAJobBudgetLineLoc.COUNT > 1 THEN BEGIN
+              IF LastCheckedResNo <> ZDEHeader."No." THEN BEGIN
+                NotInsertedToDoCounter := NotInsertedToDoCounter + 1;
+              END;
+            END;
+          END;
+        END;
+        LastCheckedResNo := ZDEHeader."No.";
+        // Stop psa010.dde
+        IF Absencecode <> '' THEN
+          ZDELine.VALIDATE("Reason Absence Code",Absencecode);
+        ZDELine.VALIDATE("Shortcut Dimension 1 Code",ZDEHeader."Shortcut Dimension 1 Code");
+        ZDELine.INSERT(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE WPLookUp@5025851();
+    VAR
+      ZdeLineLoc@5025850 : Record 5026243;
+    BEGIN
+      ZdeLineLoc.INIT;
+      ZdeLineLoc."Job No." := JobNo;
+      // START PSA014.stw
+      ZdeLineLoc."Res.-No." := UserSetup."Resource No.";
+      GetActivity.GetActForZDELine(ZdeLineLoc);
+      // STOP PSA014.stw
+      WPCode := ZdeLineLoc."Work Package Code";
+      PhaseCode := ZdeLineLoc."Phase Code";
+      TaskCode := ZdeLineLoc."Task Code";
+      StepCode := ZdeLineLoc."Step Code";
+      BudgetLineNo := ZdeLineLoc."Budget Line No.";
+      PSPLineDesc := ZdeLineLoc.Description;
+      // START PSA014.stw
+      InvType := ZdeLineLoc."Invoicing Type";
+      WorkTypeCode := ZdeLineLoc."Work Type Code";
+      ToDoNo := ZdeLineLoc."To-Do No.";
+      // STOP PSA014.stw
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : PSA 700
+      ---------------------------------------------------------------
+      Report to Create Multiple ZDE Cards
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dde  Daniel Detzel
+      dm   David Maravic (Ever Near)
+      mr   Michael Romano
+      rd
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2002-08-22  mr                create
+      01  2003-08-08  mr                BreakTime: change from Integer into Decimal
+      02  2005-06-14  mr                Absence Code
+                                        Error Checking changed: Possible to create without JobNo.
+      03  2005-06-24  mr                Absence Code: if used then copy Description
+      04  2006-07-10  mr   1039         Field Type in ZDE-Header and ZDE-Lines deleted
+      05  2006-07-25  mr   1050         Work Paket -> Work Package
+      06  2008-10-14  rd   3144         removed unused variables.
+      07  2009-09-10  rd   3233         Removed Consider WeekEnd Option and "Create ZDE-Card" by using Resource Capacity
+      08  2009-11-17  mr   3259         RequestForm: WP Lookup into PSP
+      009 2012-07-10  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet
+      010 2013-08-23  dde  244          Fill "To-Do No." & "Budget Line No."
+      011 2015-07-13  stw  QA           IDs Corrected (PSA Range), Delete Unused Function, Localize Functions
+      012 2015-10-20  stw  101          Combine Codeunits Get Activity
+      013 2015-12-02  mr   955          Test on Resource allowed
+      014 2016-08-01  stw  1269         Fill Invoicing Type, No more Special Mode for ZDE Creation-Report (Delete GetActForZDECreateReport)
+      015 2017-09-07  dm   1694         OMA Tool suggestions applied
+      016 2017-09-19  stw  1688         Allow Assigned Ressources
+      017 2018-03-27  stw  QA           New Function "SetDefaultValues"
+      018 2018-08-17  stw  2016         Tooltips on Req Page
+      019 2019-07-10  stw  2266         Restore Standard Job List
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 KVS001  2018-03-27  stw     73           Get Defaults From Setup
+      002 KVS002  2018-04-25  stw     85           New Option for Defaults
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

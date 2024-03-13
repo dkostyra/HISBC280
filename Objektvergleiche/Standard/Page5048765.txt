@@ -1,0 +1,137 @@
+OBJECT Page 5048765 Document Text Translation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.05.17;
+    Time=12:00:00;
+    Version List=KFW10.00.20;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=BelegtextÅbersetzungen;
+               ENU=Document Text Translation];
+    SourceTable=Table5048765;
+    PageType=List;
+    CardPageID=Document Text Translation Card;
+  }
+  CONTROLS
+  {
+    { 5048750;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5048751;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5048752;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Language Code";
+                ImplicitType=Code10 }
+
+    { 5048753;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Default Language";
+                ImplicitType=Boolean }
+
+    { 5048761;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Left 1";
+                ImplicitType=Text50 }
+
+    { 5048762;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Left 2";
+                ImplicitType=Text50 }
+
+    { 5048763;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Left 3";
+                ImplicitType=Text50 }
+
+    { 5048764;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Left 4";
+                ImplicitType=Text50 }
+
+    { 5048765;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Center-Left 1";
+                ImplicitType=Text50 }
+
+    { 5048766;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Center-Left 2";
+                ImplicitType=Text50 }
+
+    { 5048767;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Center-Left 3";
+                ImplicitType=Text50 }
+
+    { 5048768;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Center-Left 4";
+                ImplicitType=Text50 }
+
+    { 5048769;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Center-Right 1";
+                ImplicitType=Text50 }
+
+    { 5048770;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Center-Right 2";
+                ImplicitType=Text50 }
+
+    { 5048771;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Center-Right 3";
+                ImplicitType=Text50 }
+
+    { 5048772;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Center-Right 4";
+                ImplicitType=Text50 }
+
+    { 5048773;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Right 1";
+                ImplicitType=Text50 }
+
+    { 5048774;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Right 2";
+                ImplicitType=Text50 }
+
+    { 5048775;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Right 3";
+                ImplicitType=Text50 }
+
+    { 5048776;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Footer Text Right 4";
+                ImplicitType=Text50 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      MR   Michael Romano
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      00  2015-01-22  mr   674          created
+    }
+    END.
+  }
+}
+

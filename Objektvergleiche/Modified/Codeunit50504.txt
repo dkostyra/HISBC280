@@ -1,0 +1,44 @@
+OBJECT Codeunit 50504 Job Posting on Quote Mgt
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      JobsSetup@50000 : Record 315;
+
+    [EventSubscriber(Table,167,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE FillPostingInQuoteFromSetupBeforeInsertJob@50001(VAR Rec@50000 : Record 167;RunTrigger@50001 : Boolean);
+    BEGIN
+      // Init Value From Setup
+      IF Rec.ISTEMPORARY THEN BEGIN
+        EXIT;
+      END;
+
+      JobsSetup.GET;
+      Rec."Job Posting in Quote" := JobsSetup."Job Posting in Quote";
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     102          Created
+    }
+    END.
+  }
+}
+

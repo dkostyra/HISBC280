@@ -1,0 +1,378 @@
+OBJECT Page 5056405 TP.Planning/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.03.09;
+    Time=22:04:41;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ZV.Planung;
+               ENU=TP Planning];
+    DataCaptionExpr=GtTitle;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLine.RESET;
+                   GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                   IF GrUserLine.FIND('-') THEN BEGIN
+                     GbDEATimeAccTM := GrUserLine."EP/Abs.Day Insert Time Manager";
+                   END;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag 1 / 1. TageshÑlfte;
+                           ENU=Missing Day 1 / 1st Half of Day];
+                SourceExpr=GcAbsDay1;
+                TableRelation="Time Account/T".No. WHERE (Class (General)=CONST(Absent Day));
+                OnValidate=BEGIN
+                             IF GbDEATimeAccTM THEN BEGIN
+                               IF GrTimeAcc.GET(GcAbsDay1) THEN BEGIN
+                                 IF NOT GrTimeAcc."Time Manager: insert allowed" THEN BEGIN
+                                   GcAbsDay1 := '';
+                                   ERROR(TgError001);
+                                 END;
+                               END;
+                             END;
+                             IF GcAbsDay1 <> '' THEN BEGIN
+                               GcAbsDay2 := GcAbsDay1;
+                             END;
+                           END;
+                            }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag 1 / 2. TageshÑlfte;
+                           ENU=Missing Day 1 / 2nd Half of Day];
+                SourceExpr=GcAbsDay2;
+                TableRelation="Time Account/T".No. WHERE (Class (General)=CONST(Absent Day));
+                OnValidate=BEGIN
+                             IF GbDEATimeAccTM THEN BEGIN
+                               IF GrTimeAcc.GET(GcAbsDay2) THEN BEGIN
+                                 IF NOT GrTimeAcc."Time Manager: insert allowed" THEN BEGIN
+                                   GcAbsDay2 := '';
+                                   ERROR(TgError001);
+                                 END;
+                               END;
+                             END;
+                           END;
+                            }
+
+    { 35  ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag 2 / 1. TageshÑlfte;
+                           ENU=Missing Day 2 / 1st Half of Day];
+                SourceExpr=GcAbsDay3;
+                TableRelation="Time Account/T".No. WHERE (Class (General)=CONST(Absent Day));
+                OnValidate=BEGIN
+                             IF GbDEATimeAccTM THEN BEGIN
+                               IF GrTimeAcc.GET(GcAbsDay3) THEN BEGIN
+                                 IF NOT GrTimeAcc."Time Manager: insert allowed" THEN BEGIN
+                                   GcAbsDay3 := '';
+                                   ERROR(TgError001);
+                                 END;
+                               END;
+                             END;
+                           END;
+                            }
+
+    { 36  ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag 2 / 2. TageshÑlfte;
+                           ENU=Missing Day 2 / 2nd Half of Day];
+                SourceExpr=GcAbsDay4;
+                TableRelation="Time Account/T".No. WHERE (Class (General)=CONST(Absent Day));
+                OnValidate=BEGIN
+                             IF GbDEATimeAccTM THEN BEGIN
+                               IF GrTimeAcc.GET(GcAbsDay4) THEN BEGIN
+                                 IF NOT GrTimeAcc."Time Manager: insert allowed" THEN BEGIN
+                                   GcAbsDay4 := '';
+                                   ERROR(TgError001);
+                                 END;
+                               END;
+                             END;
+                           END;
+                            }
+
+    { 23  ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag Sondertag;
+                           ENU=Missing Day - Special Day];
+                SourceExpr=GcSpecDay;
+                TableRelation="Time Account/T".No. WHERE (Class (General)=CONST(Special Day)) }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=Feiertag;
+                           ENU=Public Holiday];
+                SourceExpr=GcCalHoli;
+                TableRelation="Time Account/T".No. WHERE (Class (General)=CONST(Public Holiday)) }
+
+    { 21  ;2   ;Field     ;
+                CaptionML=[DEU=Feiertag individual;
+                           ENU=Individual Holiday];
+                SourceExpr=GcCalHoliIndiv;
+                TableRelation="Time Account/T".No. WHERE (Class (General)=CONST(Public Holiday)) }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Sondertag 1;
+                           ENU=Special Day 1];
+                SourceExpr=GcCalSpec1;
+                TableRelation="Time Account/T".No. WHERE (Class (General)=CONST(Special Day)) }
+
+    { 37  ;2   ;Field     ;
+                CaptionML=[DEU=CASE-Gruppe deaktivieren;
+                           ENU=CASE-Group inactivate];
+                SourceExpr=GcOrgGroup;
+                TableRelation="Organization Group/T".No.;
+                OnValidate=BEGIN
+                             GcOrgGroupOnAfterValidate;
+                           END;
+                            }
+
+    { 19  ;2   ;Field     ;
+                CaptionML=[DEU=CASE deaktivieren;
+                           ENU=Disable CASE];
+                SourceExpr=GcmCASEDea[1];
+                TableRelation=CASE/T.No. }
+
+    { 48  ;2   ;Field     ;
+                CaptionML=[DEU=CASE deaktivieren;
+                           ENU=Disable CASE];
+                SourceExpr=GcmCASEDea[2];
+                TableRelation=CASE/T.No. }
+
+    { 50  ;2   ;Field     ;
+                CaptionML=[DEU=CASE deaktivieren;
+                           ENU=Disable CASE];
+                SourceExpr=GcmCASEDea[3];
+                TableRelation=CASE/T.No. }
+
+    { 52  ;2   ;Field     ;
+                CaptionML=[DEU=CASE deaktivieren;
+                           ENU=Disable CASE];
+                SourceExpr=GcmCASEDea[4];
+                TableRelation=CASE/T.No. }
+
+    { 29  ;2   ;Field     ;
+                CaptionML=[DEU=CASE Plan-Prozeduren aktivieren;
+                           ENU=Enable CASE plan procedures];
+                SourceExpr=GbCASEPlanProcActiv }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Tagesobjekt geplant;
+                           ENU=Day Object planned];
+                SourceExpr=GcDObjPlanned;
+                TableRelation="Day Object/T".No. }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Alternative;
+                           ENU=Alternative];
+                SourceExpr=GcAlternative;
+                TableRelation=Alternative/T.No. }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Tagesobjekt verarbeitet;
+                           ENU=Day Object processed];
+                SourceExpr=GcDObjProcessed;
+                TableRelation="Day Object/T".No. }
+
+    { 33  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitraster Sollobjekt;
+                           ENU=Time Grid Target Object];
+                SourceExpr=GcGridTar;
+                TableRelation="Time Grid/T".No. WHERE (Object Class=CONST(Target Time Object 5000-5999)) }
+
+    { 34  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitraster Sonderobjekt;
+                           ENU=Time Grid Special Object];
+                SourceExpr=GcGridSpec;
+                TableRelation="Time Grid/T".No. WHERE (Object Class=CONST(Special Object 6000-6999)) }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Zeitraster Zuschlagsobjekt;
+                           ENU=Time Grid Supplement Object];
+                SourceExpr=GcGridSupple;
+                TableRelation="Time Grid/T".No. WHERE (Object Class=CONST(Supplement Object 4000-4999)) }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=Flexzeit aktivieren;
+                           ENU=Activate flex Time];
+                SourceExpr=GbFlexTime }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Automatik deaktivieren;
+                           ENU=Disable autom. function];
+                SourceExpr=GbAutoDea }
+
+    { 32  ;2   ;Field     ;
+                CaptionML=[DEU=1. Kommen-Soll Position;
+                           ENU=1. Coming Target Position];
+                SourceExpr=GimRelCome[1] }
+
+    { 40  ;2   ;Field     ;
+                CaptionML=[DEU=2. Kommen-Soll Position;
+                           ENU=2. Coming Target Position];
+                SourceExpr=GimRelCome[2] }
+
+    { 53  ;2   ;Field     ;
+                CaptionML=[DEU=1. Gehen-Soll Position;
+                           ENU=1. Leaving Target Position];
+                SourceExpr=GimRelLeave[1] }
+
+    { 55  ;2   ;Field     ;
+                CaptionML=[DEU=2. Gehen-Soll Position;
+                           ENU=2. Leaving Target Position];
+                SourceExpr=GimRelLeave[2] }
+
+  }
+  CODE
+  {
+    VAR
+      GrUserLine@1113500000 : Record 5056251;
+      GrTimeAcc@1113500001 : Record 5056290;
+      GrOrgGrLine@1113500002 : Record 5056279;
+      GtTitle@1113500003 : Text[80];
+      GcDObjPlanned@1113500004 : Code[10];
+      GcAlternative@1113500005 : Code[10];
+      GcDObjProcessed@1113500006 : Code[10];
+      GcAbsDay1@1113500007 : Code[10];
+      GcAbsDay2@1113500008 : Code[10];
+      GcAbsDay3@1113500009 : Code[10];
+      GcAbsDay4@1113500010 : Code[10];
+      GcSpecDay@1113500011 : Code[10];
+      GcGridTar@1113500012 : Code[10];
+      GcGridSpec@1113500013 : Code[10];
+      GcGridSupple@1113500014 : Code[10];
+      GcCalHoli@1113500015 : Code[10];
+      GcCalHoliIndiv@1113500016 : Code[10];
+      GcCalSpec1@1113500017 : Code[10];
+      GbFlexTime@1113500018 : Boolean;
+      GbAutoDea@1113500019 : Boolean;
+      GcmCASEDea@1113500020 : ARRAY [4] OF Code[10];
+      GimRelCome@1113500021 : ARRAY [2] OF Integer;
+      GimRelLeave@1113500022 : ARRAY [2] OF Integer;
+      TgError001@1113500023 : TextConst 'DEU=Dieses Zeitkonto ist fÅr diesen Benutzer gesperrt!;ENU=The time account is blocked for this user!';
+      GbDEATimeAccTM@1113500024 : Boolean;
+      GbCASEPlanProcActiv@1113500025 : Boolean;
+      GcOrgGroup@1113500026 : Code[10];
+
+    PROCEDURE Title@3(PtTitle@1113500000 : Text[80]);
+    VAR
+      LiI@1113500001 : Integer;
+      LiJ@1113500002 : Integer;
+    BEGIN
+      GtTitle := PtTitle;
+    END;
+
+    PROCEDURE Def@1(PcDObjPlanned@1113500000 : Code[10];PcAlternative@1113500001 : Code[10];PcDObjProcessed@1113500002 : Code[10];PcAbsDay1@1113500003 : Code[10];PcAbsDay2@1113500004 : Code[10];PcAbsDay3@1113500005 : Code[10];PcAbsDay4@1113500006 : Code[10];PcSpecDay@1113500007 : Code[10];PcGridTar@1113500008 : Code[10];PcGridSpec@1113500009 : Code[10];PcGridSupple@1113500010 : Code[10];PcCalHoli@1113500011 : Code[10];PcCalHoliIndiv@1113500012 : Code[10];PcCalSpec1@1113500013 : Code[10];PbFlexTime@1113500014 : Boolean;PbAutoDea@1113500015 : Boolean;PcmCASEDea@1113500016 : ARRAY [4] OF Code[10];PimRelCome@1113500017 : ARRAY [2] OF Integer;PimRelLeave@1113500018 : ARRAY [2] OF Integer);
+    VAR
+      LiI@1113500019 : Integer;
+    BEGIN
+      GcDObjPlanned := PcDObjPlanned;
+      GcAlternative := PcAlternative;
+      GcDObjProcessed := PcDObjProcessed;
+      GcAbsDay1 := PcAbsDay1;
+      GcAbsDay2 := PcAbsDay2;
+      GcAbsDay3 := PcAbsDay3;
+      GcAbsDay4 := PcAbsDay4;
+      GcSpecDay := PcSpecDay;
+      GcGridTar := PcGridTar;
+      GcGridSpec := PcGridSpec;
+      GcGridSupple := PcGridSupple;
+      GcCalHoli := PcCalHoli;
+      GcCalHoliIndiv := PcCalHoliIndiv;
+      GcCalSpec1 := PcCalSpec1;
+      GbFlexTime := PbFlexTime;
+      GbAutoDea := PbAutoDea;
+      FOR LiI := 1 TO 4 DO BEGIN
+        GcmCASEDea[LiI] := PcmCASEDea[LiI];
+      END;
+      FOR LiI := 1 TO 2 DO BEGIN
+        GimRelCome[LiI] := PimRelCome[LiI];
+        GimRelLeave[LiI] := PimRelLeave[LiI];
+      END;
+    END;
+
+    PROCEDURE Back@2(VAR BcDObjPlanned@1113500000 : Code[10];VAR BcAlternative@1113500001 : Code[10];VAR BcDObjProcessed@1113500002 : Code[10];VAR BcAbsDay1@1113500003 : Code[10];VAR BcAbsDay2@1113500004 : Code[10];VAR BcAbsDay3@1113500005 : Code[10];VAR BcAbsDay4@1113500006 : Code[10];VAR BcSpecDay@1113500007 : Code[10];VAR BcGridTarg@1113500008 : Code[10];VAR BcGridSpec@1113500009 : Code[10];VAR BcGridSupple@1113500010 : Code[10];VAR BcCalHoli@1113500011 : Code[10];VAR BcCalHoliIndiv@1113500012 : Code[10];VAR BcCalSpec1@1113500013 : Code[10];VAR BbFlexTime@1113500014 : Boolean;VAR BbAutoDea@1113500015 : Boolean;VAR BcmCASEDea@1113500016 : ARRAY [4] OF Code[10];VAR BimRelCome@1113500017 : ARRAY [2] OF Integer;VAR BimRelLeave@1113500018 : ARRAY [2] OF Integer);
+    VAR
+      LiI@1113500019 : Integer;
+    BEGIN
+      BcDObjPlanned := GcDObjPlanned;
+      BcAlternative := GcAlternative;
+      BcDObjProcessed := GcDObjProcessed;
+      BcAbsDay1 := GcAbsDay1;
+      BcAbsDay2 := GcAbsDay2;
+      BcAbsDay3 := GcAbsDay3;
+      BcAbsDay4 := GcAbsDay4;
+      BcSpecDay := GcSpecDay;
+      BcGridTarg := GcGridTar;
+      BcGridSpec := GcGridSpec;
+      BcGridSupple := GcGridSupple;
+      BcCalHoli := GcCalHoli;
+      BcCalHoliIndiv := GcCalHoliIndiv;
+      BcCalSpec1 := GcCalSpec1;
+      BbFlexTime := GbFlexTime;
+      BbAutoDea := GbAutoDea;
+      FOR LiI := 1 TO 4 DO BEGIN
+        BcmCASEDea[LiI] := GcmCASEDea[LiI];
+      END;
+      FOR LiI := 1 TO 2 DO BEGIN
+        BimRelCome[LiI] := GimRelCome[LiI];
+        BimRelLeave[LiI] := GimRelLeave[LiI];
+      END;
+    END;
+
+    PROCEDURE Back1@4(VAR BbCASEPlanProcActiv@1113500000 : Boolean);
+    VAR
+      LiI@1113500001 : Integer;
+    BEGIN
+      BbCASEPlanProcActiv := GbCASEPlanProcActiv;
+    END;
+
+    LOCAL PROCEDURE GcOrgGroupOnAfterValidate@1113500027();
+    VAR
+      LiI@1113500001 : Integer;
+    BEGIN
+      IF GcOrgGroup <> '' THEN BEGIN
+        LiI := 0;
+        GrOrgGrLine.RESET;
+        GrOrgGrLine.SETRANGE(GrOrgGrLine."Organization Group No.",GcOrgGroup);
+        IF GrOrgGrLine.FIND('-') THEN BEGIN
+          REPEAT
+            LiI := LiI + 1;
+            CASE LiI OF
+              1:
+                BEGIN
+                  GcmCASEDea[1] := GrOrgGrLine."Organization Value";
+                END;
+              2:
+                BEGIN
+                  GcmCASEDea[2] := GrOrgGrLine."Organization Value";
+                END;
+              3:
+                BEGIN
+                  GcmCASEDea[3] := GrOrgGrLine."Organization Value";
+                END;
+              4:
+                BEGIN
+                  GcmCASEDea[4] := GrOrgGrLine."Organization Value";
+                END;
+            END;
+          UNTIL GrOrgGrLine.NEXT = 0;
+        END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

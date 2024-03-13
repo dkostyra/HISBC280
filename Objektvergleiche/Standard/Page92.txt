@@ -1,0 +1,564 @@
+OBJECT Page 92 Job Ledger Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.06.21;
+    Time=12:00:00;
+    Version List=NAVW114.25,PSA14.00.10;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 169=m;
+    Editable=No;
+    CaptionML=[DEU=Projektposten;
+               ENU=Job Ledger Entries];
+    ApplicationArea=#Jobs;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table169;
+    SourceTableView=SORTING(Job No.,Posting Date)
+                    ORDER(Descending);
+    DataCaptionFields=Job No.;
+    PageType=List;
+    UsageCategory=History;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Posten;
+                                ENU=New,Process,Report,Entry];
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 71      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ent&ry];
+                      Image=Entry }
+      { 72      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen kînnen, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 xRec.ShowDimensions;
+                               END;
+                                }
+      { 11      ;2   ;Action    ;
+                      Name=SetDimensionFilter;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Dimensionsfilter festlegen;
+                                 ENU=Set Dimension Filter];
+                      ToolTipML=[DEU=Grenzen Sie die Posten anhand des angegebenen Dimensionsfilters ein. Hinweis: Wenn Sie eine gro·e Zahl von Dimensionskombinationen verwenden, funktioniert diese Funktion mîglicherweise nicht und kann zu einer Meldung fÅhren, dass der SQL Server nur bis zu 2100 Parameter unterstÅtzt.;
+                                 ENU=Limit the entries according to the dimension filters that you specify. NOTE: If you use a high number of dimension combinations, this function may not work and can result in a message that the SQL server only supports a maximum of 2100 parameters.];
+                      ApplicationArea=#Dimensions;
+                      Promoted=Yes;
+                      Image=Filter;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 SETFILTER("Dimension Set ID",DimensionSetIDFilter.LookupFilter);
+                               END;
+                                }
+      { 7       ;2   ;Action    ;
+                      Name=<Action28>;
+                      CaptionML=[DEU=VerknÅpfte Projektplanzeilen anzeigen;
+                                 ENU=Show Linked Job Planning Lines];
+                      ToolTipML=[DEU=Zeigt die Planungszeilen, die den Projekt Buch.-BlÑtterposten zugeordnet sind, die im Projektposten gebucht wurden. Dies erfordert, dass das KontrollkÑstchen "Verbrauchslink anwenden" fÅr das Projekt ausgewÑhlt ist oder die Standardeinstellung fÅr alle Projekte in Ihrem Unternehmen ist.;
+                                 ENU=View the planning lines that are associated with job journal entries that have been posted to the job ledger. This requires that the Apply Usage Link check box has been selected for the job, or is the default setting for all jobs in your organization.];
+                      ApplicationArea=#Jobs;
+                      Promoted=Yes;
+                      Image=JobLines;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 JobUsageLink@1000 : Record 1020;
+                                 JobPlanningLine@1001 : Record 1003;
+                               BEGIN
+                                 JobUsageLink.SETRANGE("Entry No.","Entry No.");
+
+                                 IF JobUsageLink.FINDSET THEN
+                                   REPEAT
+                                     JobPlanningLine.GET(JobUsageLink."Job No.",JobUsageLink."Job Task No.",JobUsageLink."Line No.");
+                                     JobPlanningLine.MARK := TRUE;
+                                   UNTIL JobUsageLink.NEXT = 0;
+
+                                 JobPlanningLine.MARKEDONLY(TRUE);
+                                 PAGE.RUN(PAGE::"Job Planning Lines",JobPlanningLine);
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 37      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 38      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=In Planungszeilen Åbertragen;
+                                 ENU=Transfer To Planning Lines];
+                      ToolTipML=[DEU=Erstellt Planungszeilen aus gebuchten Projektposten. Dies ist nÅtzlich, wenn Sie vergessen haben, die Planungszeilen anzugeben, die beim Buchen der Projekt Buch.-Blattzeilen erstellt werden sollten.;
+                                 ENU=Create planning lines from posted job ledger entries. This is useful if you forgot to specify the planning lines that should be created when you posted the job journal lines.];
+                      ApplicationArea=#Jobs;
+                      Promoted=Yes;
+                      Image=TransferToLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 JobLedgEntry@1001 : Record 169;
+                                 JobTransferToPlanningLine@1000 : Report 1091;
+                               BEGIN
+                                 JobLedgEntry.COPY(Rec);
+                                 CurrPage.SETSELECTIONFILTER(JobLedgEntry);
+                                 CLEAR(JobTransferToPlanningLine);
+                                 JobTransferToPlanningLine.GetJobLedgEntry(JobLedgEntry);
+                                 JobTransferToPlanningLine.RUNMODAL;
+                                 CLEAR(JobTransferToPlanningLine);
+                               END;
+                                }
+      { 22      ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigieren;
+                                 ENU=&Navigate];
+                      ToolTipML=[DEU=Alle Posten und Belege suchen, die fÅr die Belegnummer und das Buchungsdatum im ausgewÑhlten Posten oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                      ApplicationArea=#Jobs;
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 Navigate.SetDoc("Posting Date","Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
+                           ENU=Specifies the posting date for the entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Posting Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postenart an. Es gibt zwei Postenarten:;
+                           ENU=Specifies the type of the entry. There are two types of entries:];
+                ApplicationArea=#Jobs;
+                SourceExpr="Entry Type";
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer des Projektpostens an.;
+                           ENU=Specifies the document number on the job ledger entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Document No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Projekts an.;
+                           ENU=Specifies the number of the job.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Job No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 82  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der zugehîrigen Projektaufgabe an.;
+                           ENU=Specifies the number of the related job task.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Job Task No.";
+                ImplicitType=Code20 }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Kontos an, auf das der Projektposten gebucht wird.;
+                           ENU=Specifies the type of account to which the job ledger entry is posted.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
+                           ENU=Specifies the number of the involved entry or record, according to the specified number series.];
+                ApplicationArea=#Jobs;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung des Projektpostens an.;
+                           ENU=Specifies the description of the job ledger entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Description;
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 35  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Handelstyp des Kreditors oder Debitors an, um Transaktionen fÅr diesen GeschÑftspartner mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknÅpfen.;
+                           ENU=Specifies the vendor's or customer's trade type to link transactions made for this business partner with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Gen. Bus. Posting Group";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 51  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Produkttyp des Artikels an, um Transaktionen fÅr diesen Artikel mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknÅpfen.;
+                           ENU=Specifies the item's product type to link transactions made for this item with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Gen. Prod. Posting Group";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 27  ;2   ;Field     ;
+                CaptionML=[DEU=Buchungsgruppe;
+                           ENU=Posting Group];
+                ToolTipML=[DEU=Gibt die Buchungsgruppe an, die beim Buchen des Postens verwendet wurde. Der Wert hÑngt von der Kontoart ab. FÅr inventarisierbare Artikel enthÑlt das Feld die Lagerbuchungsgruppe. FÅr andere Kontoarten ist das Feld leer.;
+                           ENU=Specifies the posting group that was used when the entry was posted. The value depends on the account type. For inventoriable items, the field contains the Inventory Posting Group. For other account types the field is blank.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Job Posting Group";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 67  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Planning;
+                SourceExpr="Variant Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den entsprechenden Lagerortcode an, wenn ein Artikel gebucht wird.;
+                           ENU=Specifies the relevant location code if an item is posted.];
+                ApplicationArea=#Location;
+                SourceExpr="Location Code";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 53  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, zu welchem Arbeitstyp die Ressource gehîrt. Die Preise werden auf Grundlage dieses Postens aktualisiert.;
+                           ENU=Specifies which work type the resource applies to. Prices are updated based on this entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Work Type Code";
+                ImplicitType=Code10 }
+
+    { 86  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie eine Einheit des Artikels oder der Ressource gemessen wird (z. B. StÅck oder Stunden). StandardmÑ·ig wird der Wert aus dem Feld "Basiseinheit" der Artikel- oder Ressourcenkarte eingefÅgt.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Unit of Measure Code";
+                ImplicitType=Code10 }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge an, die auf den Posten gebucht wurde.;
+                           ENU=Specifies the quantity that was posted on the entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Quantity;
+                ImplicitType=Decimal }
+
+    { 55  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kosten fÅr eine Einheit des ausgewÑhlten Artikels oder der Ressource in der LandeswÑhrung an.;
+                           ENU=Specifies the cost, in the local currency, of one unit of the selected item or resource.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Direct Unit Cost (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 57  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den die Kosten einer Einheit des Artikels oder der Ressourcen in der Zeile an.;
+                           ENU=Specifies the cost of one unit of the item or resource on the line.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Unit Cost";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 88  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kosten einer Einheit des Artikels oder der Ressource in der Zeile in der MandantenwÑhrung an.;
+                           ENU=Specifies the cost, in LCY, of one unit of the item or resource on the line.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Unit Cost (LCY)";
+                ImplicitType=Decimal }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandsbetrag fÅr den gebuchten Posten in der fÅr das Projekt festgelegten WÑhrung an.;
+                           ENU=Specifies the total cost for the posted entry, in the currency specified for the job.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Total Cost";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 43  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandsbetrag des gebuchten Postens in der LandeswÑhrung an. Wenn Sie den Projektpostenpreis fÅr Artikelpostenpreisregulierungen aktualisieren, werden die Artikelpreisregulierungen in dieses Feld Åbernommen.;
+                           ENU=Specifies the total cost of the posted entry in local currency. If you update the job ledger costs for item ledger cost adjustments, this field will be adjusted to include the item cost adjustments.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Total Cost (LCY)";
+                ImplicitType=Decimal }
+
+    { 59  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels oder der Ressource an. Sie kînnen einen Preis manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" auf der entsprechenden Karte eintragen lassen.;
+                           ENU=Specifies the price of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Unit Price";
+                ImplicitType=Decimal }
+
+    { 74  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels oder der Ressource in der MandantenwÑhrung an. Sie kînnen einen Preis manuell eingeben oder ihn entsprechend dem Feld "VK-Preis/DB - Berechnung" auf der entsprechenden Karte eingeben lassen.;
+                           ENU=Specifies the price, in LCY, of one unit of the item or resource. You can enter a price manually or have it entered according to the Price/Profit Calculation field on the related card.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Unit Price (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert der Produkte des Postens an.;
+                           ENU=Specifies the value of products on the entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Line Amount";
+                ImplicitType=Decimal }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zeilenrabattbetrag fÅr den gebuchten Posten in der fÅr das Projekt festgelegten WÑhrung an.;
+                           ENU=Specifies the line discount amount for the posted entry, in the currency specified for the job.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Line Discount Amount";
+                ImplicitType=Decimal }
+
+    { 69  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Prozentsatz fÅr den Zeilenrabatt des gebuchten Postens an.;
+                           ENU=Specifies the line discount percent of the posted entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Line Discount %";
+                ImplicitType=Decimal }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Verkaufsbetrag fÅr den gebuchten Posten in der fÅr das Projekt festgelegten WÑhrung an.;
+                           ENU=Specifies the total price for the posted entry, in the currency specified for the job.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Total Price";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 76  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Verkaufsbetrag des gebuchten Postens in der LandeswÑhrung an.;
+                           ENU=Specifies the total price (in local currency) of the posted entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Total Price (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 39  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert der Produkte des Postens in MandantenwÑhrung an.;
+                           ENU=Specifies the value in the local currency of products on the entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Line Amount (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag an, der in der Finanzbuchhaltung gebucht wird.;
+                           ENU=Specifies the amount that will be posted to the general ledger.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Amt. to Post to G/L";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den in der Finanzbuchhaltung gebuchten Betrag an.;
+                           ENU=Specifies the amount that has been posted to the general ledger.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Amt. Posted to G/L";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 1008;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandspreis fÅr den gebuchten Posten zum Zeitpunkt der Buchung in der fÅr das Projekt festgelegten WÑhrung an. Darin sind keine Artikelpreisregulierungen enthalten.;
+                           ENU=Specifies the unit cost for the posted entry at the time of posting, in the currency specified for the job. No item cost adjustments are included.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Original Unit Cost";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 1004;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandspreis des gebuchten Postens in der LandeswÑhrung zu dem Zeitpunkt an, zu dem der Posten gebucht wurde. Darin sind keine Artikelpreisregulierungen enthalten.;
+                           ENU=Specifies the unit cost of the posted entry in local currency at the time the entry was posted. It does not include any item cost adjustments.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Original Unit Cost (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 1010;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandsbetrag fÅr den gebuchten Posten zum Zeitpunkt der Buchung in der fÅr das Projekt festgelegten WÑhrung an. Darin sind keine Artikelpreisregulierungen enthalten.;
+                           ENU=Specifies the total cost for the posted entry at the time of posting, in the currency specified for the job. No item cost adjustments are included.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Original Total Cost";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 1006;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandsbetrag des gebuchten Postens in der LandeswÑhrung zu dem Zeitpunkt an, zu dem der Posten gebucht wurde. Darin sind keine Artikelpreisregulierungen enthalten.;
+                           ENU=Specifies the total cost of the posted entry in local currency at the time the entry was posted. It does not include any item cost adjustments.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Original Total Cost (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 1012;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandsbetrag des gebuchten Postens zum Zeitpunkt der Buchung in der BerichtswÑhrung an. Darin sind keine Artikelpreisregulierungen enthalten.;
+                           ENU=Specifies the total cost of the posted entry in the additional reporting currency at the time of posting. No item cost adjustments are included.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Original Total Cost (ACY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 61  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Buchung des Postens vorgenommen hat (z. B. zur Verwendung im énderungsprotokoll).;
+                           ENU=Specifies the ID of the user who posted the entry, to be used, for example, in the change log.];
+                ApplicationArea=#Jobs;
+                SourceExpr="User ID";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code50 }
+
+    { 63  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
+                           ENU=Specifies the source code that specifies where the entry was created.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Source Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 65  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusÑtzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Reason Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 45  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Seriennummer an, wenn der Projektposten einen Artikelverbrauch angibt, der mit Seriennummernverfolgung gebucht wurde.;
+                           ENU=Specifies the serial number if the job ledger entry Specifies an item usage that was posted with serial number tracking.];
+                ApplicationArea=#ItemTracking;
+                SourceExpr="Serial No.";
+                Visible=FALSE;
+                ImplicitType=Code50 }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Chargennummer an, wenn der Projektposten einen Artikelverbrauch angibt, der mit Chargennummernverfolgung gebucht wurde.;
+                           ENU=Specifies the lot number if the job ledger entry Specifies an item usage that was posted with lot number tracking.];
+                ApplicationArea=#ItemTracking;
+                SourceExpr="Lot No.";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code50 }
+
+    { 84  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postenart an, mit der der Projektposten verknÅpft ist,;
+                           ENU=Specifies the entry type that the job ledger entry is linked to.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Ledger Entry Type";
+                ImplicitType=Option }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postennummer (Ressource, Artikel oder Sachkonto) an, mit der der Projektposten verknÅpft ist.;
+                           ENU=Specifies the entry number (Resource, Item or G/L) to which the job ledger entry is linked.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Ledger Entry No.";
+                ImplicitType=Integer }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Postens an, die ihm bei seiner Erstellung aus der angegebenen Nummernserie zugewiesen wurde.;
+                           ENU=Specifies the number of the entry, as assigned from the specified number series when the entry was created.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Entry No.";
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 1000;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob ein Projektposten geÑndert oder reguliert wurde. Der Wert in diesem Feld wird durch die Stapelverarbeitung "Lagerreg. fakt. Einst. Preise" festgelegt. Das KontrollkÑstchen "Reguliert" ist aktiviert (sofern zutreffend).;
+                           ENU=Specifies whether a job ledger entry has been modified or adjusted. The value in this field is inserted by the Adjust Cost - Item Entries batch job. The Adjusted check box is selected if applicable.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Adjusted;
+                ImplicitType=Boolean }
+
+    { 1002;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zeitstempel einer Projektpostenregulierung oder -Ñnderung an.;
+                           ENU=Specifies the time stamp of a job ledger entry adjustment or modification.];
+                ApplicationArea=#Jobs;
+                SourceExpr="DateTime Adjusted";
+                ImplicitType=DateTime }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt eine Referenz zu einer Kombination von Dimensionswerten an. Die Ist-Werte werden in der Tabelle "Dimensionssatzposten" gespeichert.;
+                           ENU=Specifies a reference to a combination of dimension values. The actual values are stored in the Dimension Set Entry table.];
+                ApplicationArea=#Dimensions;
+                SourceExpr="Dimension Set ID";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                ApplicationArea=#RecordLinks;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#Notes;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Navigate@1000 : Page 344;
+      DimensionSetIDFilter@1001 : Page 481;
+
+    LOCAL PROCEDURE _PSAF_@5025850();
+    BEGIN
+    END;
+
+    [External]
+    PROCEDURE GetResult@5025851(VAR JobLedEntryVar@5025850 : Record 169);
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(JobLedEntryVar);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Job Ledger Entries
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2019-07-12  stw  2266         Permission added
+                                        (there has been a bug/design decision (??) once, that Pages without permissions are not editable,
+                                         if based on indirect permissions)
+                                        So I hope this will be fixed someday in the future
+                                        InsertAllowed/Deleteallowed could be deleted, the onnew / ondelete page has an error
+    }
+    END.
+  }
+}
+

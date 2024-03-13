@@ -1,0 +1,69 @@
+OBJECT Table 5048972 UPG Service Mgt. Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.01.19;
+    Time=01:00:00;
+    Version List=ZPEUPG13.00.20;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               TESTFIELD("Primary Key",'');
+             END;
+
+    CaptionML=[DEU=Service Einrichtung;
+               ENU=Service Mgt. Setup];
+    DrillDownPageID=Page5919;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=PrimÑrschlÅssel;
+                                                              ENU=Primary Key] }
+    { 5048750;;Sanction Check      ;Boolean       ;CaptionML=[DEU=SanktionsprÅfung;
+                                                              ENU=Sanction Check] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION Framework (KFW)
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      DDE Daniel Detzel
+      WME Walter Melchior
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2016-02-03  wme  943          New field:
+                                        - 5048750 "Sanction Check"
+      002 2016-03-30  dde  1154         New field:
+                                         - 5048882 "Get Invoice No. print. Prof."
+      003 2016-05-11  wme  1175         If "Sanction Check" is activated in service setup, it must be
+                                        activated in sales setup as well.
+      004 2016-08-01  dde  1233         Mandatory field check transferred from TRD to KFW
+      005 2016-10-05  cbl  1311         new field: Send Mails via SMTP
+      006 2017-11-29  dm   50200        Extraction of KFW from TRD
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2018-05-15  tme 369   Field "Document Process ID"  enlarged to Code 20
+    }
+    END.
+  }
+}
+

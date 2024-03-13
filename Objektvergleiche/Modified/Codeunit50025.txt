@@ -1,0 +1,455 @@
+OBJECT Codeunit 50025 Order Confirm. - Validation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.03.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    TableNo=6085590;
+    OnRun=VAR
+            PurchaseHeaderLoc@50003 : Record 38;
+            DocumentCommentLoc@50004 : Record 6085594;
+            TemplateFieldLoc@50005 : Record 6085580;
+            OrderConfirmMgtLoc@50002 : Codeunit 50024;
+            OrderNoFilterLoc@50001 : Text;
+            IsValidLoc@50000 : Boolean;
+            NoOrderFoundErrLoc@50006 : TextConst 'DEU=Die AB wurde mit den Bestellnummern %1 verknÅpft. FÅr diese kînnen jedoch keine Bestellungen gefunden werden.;ENU=The Order Confirmation is linked to the order nos. %1, but no purchase orders could be found for these nos.';
+          BEGIN
+            CheckTemplate(Rec);
+
+            CODEUNIT.RUN(CODEUNIT::"CDC Purch. - Validation",Rec);
+
+            IsValidLoc := Rec.OK;
+            OrderNoFilterLoc := OrderConfirmMgtLoc.GetOrderNoFilter(Rec,IsValidLoc,TRUE);
+
+            // *********************************************************************************************************************************
+            // Check Orders exist
+            // *********************************************************************************************************************************
+            IF OrderNoFilterLoc <> '' THEN BEGIN
+              PurchaseHeaderLoc.SETRANGE("Document Type",PurchaseHeaderLoc."Document Type"::Order);
+              PurchaseHeaderLoc.SETFILTER("No.",OrderNoFilterLoc);
+              IF PurchaseHeaderLoc.ISEMPTY THEN BEGIN
+                IsValidLoc := FALSE;
+                DocumentCommentLoc.Add(Rec,TemplateFieldLoc,0,DocumentCommentLoc.Area::Validation,DocumentCommentLoc."Comment Type"::Error,STRSUBSTNO(NoOrderFoundErrLoc,OrderNoFilterLoc));
+              END;
+            END;
+
+            // *********************************************************************************************************************************
+            // Check Matches & Compare with Order
+            // *********************************************************************************************************************************
+            CheckMatching(Rec,OrderNoFilterLoc,IsValidLoc);
+            CheckComparisionFieldsHeader(Rec,OrderNoFilterLoc,IsValidLoc);
+
+            IF IsValidLoc <> Rec.OK THEN BEGIN
+              Rec.OK := IsValidLoc;
+              Rec.MODIFY(FALSE);
+            END;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Template@50000 : Record 6085579;
+
+    LOCAL PROCEDURE CheckTemplate@50001(VAR DocumentVar@50000 : Record 6085590);
+    BEGIN
+      IF NOT Template.GET(DocumentVar."Template No.") THEN
+        EXIT;
+
+      Template.TESTFIELD("Purch. Inv. Reg. Step 1",Template."Purch. Inv. Reg. Step 1"::"Match & Update Order");
+      Template.TESTFIELD("Purch. Match Invoice",Template."Purch. Match Invoice"::"Order Only");
+    END;
+
+    LOCAL PROCEDURE CheckMatching@50002(VAR DocumentVar@50000 : Record 6085590;OrderNoFilterPar@50003 : Text;VAR IsValidVar@50002 : Boolean) : Boolean;
+    VAR
+      TempDocumentLineLoc@50001 : TEMPORARY Record 6085596;
+      FieldCaptionsLoc@50004 : ARRAY [20] OF Text[250];
+    BEGIN
+      DocumentVar.BuildTempLinesTable(TempDocumentLineLoc);
+      GetLineCaptions(DocumentVar,FieldCaptionsLoc);
+
+      CheckForUnmatchedDCLines(DocumentVar,TempDocumentLineLoc,FieldCaptionsLoc,IsValidVar);
+      CheckForUnmatchedOrderLines(DocumentVar,TempDocumentLineLoc,OrderNoFilterPar,IsValidVar);
+      CheckComparisionFieldsLine(DocumentVar,TempDocumentLineLoc,OrderNoFilterPar,IsValidVar);
+    END;
+
+    LOCAL PROCEDURE CheckForUnmatchedDCLines@50006(VAR DocumentVar@50001 : Record 6085590;VAR TempDocumentLineVar@50004 : TEMPORARY Record 6085596;FieldCaptionsPar@50007 : ARRAY [20] OF Text[250];VAR IsValidVar@50002 : Boolean);
+    VAR
+      PurchDocMatchLoc@50000 : Record 6085700;
+      DocumentCommentLoc@50003 : Record 6085594;
+      TemplateFieldLoc@50005 : Record 6085580;
+      UnmatchedDCLineErrLoc@50006 : TextConst 'DEU=Der eingelesenen Belegzeile %1 (%2: %3, %4: %5, %6: %7) konnte keiner Bestellposition zugeordnet werden.;ENU=The captured document line %1 (%2: %3, %4: %5, %6: %7) could not be matched to any order position.';
+    BEGIN
+      IF NOT TempDocumentLineVar.FINDSET(FALSE,FALSE) THEN
+        EXIT;
+
+      PurchDocMatchLoc.SETRANGE("Document No.",DocumentVar."No.");
+
+      REPEAT
+        PurchDocMatchLoc.SETRANGE("Document Line No.",TempDocumentLineVar."Line No.");
+        IF PurchDocMatchLoc.ISEMPTY THEN BEGIN
+          DocumentCommentLoc.Add(DocumentVar,TemplateFieldLoc,TempDocumentLineVar."Line No.",DocumentCommentLoc.Area::Validation,DocumentCommentLoc."Comment Type"::Error,
+            STRSUBSTNO(UnmatchedDCLineErrLoc,TempDocumentLineVar."Line No.",FieldCaptionsPar[1],TempDocumentLineVar."Field Value 1",FieldCaptionsPar[2],TempDocumentLineVar."Field Value 2",FieldCaptionsPar[3],TempDocumentLineVar."Field Value 3"));
+          IsValidVar := FALSE;
+        END;
+      UNTIL TempDocumentLineVar.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CheckForUnmatchedOrderLines@50007(VAR DocumentVar@50003 : Record 6085590;VAR TempDocumentLineVar@50002 : TEMPORARY Record 6085596;OrderNoFilterPar@50001 : Text;VAR IsValidVar@50005 : Boolean);
+    VAR
+      PurchaseLineLoc@50006 : Record 39;
+      PurchDocMatchLoc@50000 : Record 6085700;
+      DocumentCommentLoc@50008 : Record 6085594;
+      TemplateFieldLoc@50009 : Record 6085580;
+      PurchDocMgtLoc@50004 : Codeunit 6085709;
+      CommentTypeLoc@50007 : Integer;
+      UnmatchedOrderLineErrLoc@50010 : TextConst 'DEU=Der Bestellzeile %5 Pos. %1 %2 %3 %4 konnte keine AB-Zeile zugeordnet werden.;ENU=The order position %5 Pos. %1 %2 %3 %4 could not be matched to an OC line.';
+    BEGIN
+      IF OrderNoFilterPar = '' THEN
+        EXIT;
+
+      CASE Template."Hint for unmatched order lines" OF
+        Template."Hint for unmatched order lines"::"No Hint":
+          EXIT;
+        Template."Hint for unmatched order lines"::Warning:
+          CommentTypeLoc := DocumentCommentLoc."Comment Type"::Warning;
+        Template."Hint for unmatched order lines"::Error:
+          CommentTypeLoc := DocumentCommentLoc."Comment Type"::Error;
+      END;
+
+      PurchaseLineLoc.SETRANGE("Document Type",PurchaseLineLoc."Document Type"::Order);
+      PurchaseLineLoc.SETFILTER("Document No.",OrderNoFilterPar);
+      PurchaseLineLoc.SETFILTER(Quantity,'<>%1',0);
+      IF NOT PurchaseLineLoc.FINDSET(FALSE,FALSE) THEN
+        EXIT;
+
+      PurchDocMatchLoc.SETRANGE("Purch. Doc. Type",PurchDocMatchLoc."Purch. Doc. Type"::Order);
+
+      REPEAT
+        PurchDocMatchLoc.SETRANGE("Purch. Doc. No.",PurchaseLineLoc."Document No.");
+        PurchDocMatchLoc.SETRANGE("Purch. Line No.",PurchaseLineLoc."Line No.");
+        IF PurchDocMatchLoc.ISEMPTY THEN BEGIN
+          DocumentCommentLoc.Add(DocumentVar,TemplateFieldLoc,TempDocumentLineVar."Line No.",DocumentCommentLoc.Area::Validation,CommentTypeLoc,
+            STRSUBSTNO(UnmatchedOrderLineErrLoc,PurchaseLineLoc."Position No.",PurchaseLineLoc.Type,PurchaseLineLoc."No.",PurchaseLineLoc.Description,PurchaseLineLoc."Document No."));
+          IF CommentTypeLoc = DocumentCommentLoc."Comment Type"::Error THEN BEGIN
+            IsValidVar := FALSE;
+          END;
+        END;
+      UNTIL PurchaseLineLoc.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CheckComparisionFieldsLine@50008(VAR DocumentVar@50003 : Record 6085590;VAR TempDocumentLineVar@50002 : TEMPORARY Record 6085596;OrderNoFilterPar@50006 : Text;VAR IsValidVar@50001 : Boolean);
+    VAR
+      PurchDocMatchLoc@50000 : Record 6085700;
+      DocumentCommentLoc@50004 : Record 6085594;
+      TemplateFieldLoc@50005 : Record 6085580;
+    BEGIN
+      PurchDocMatchLoc.SETRANGE("Document No.",DocumentVar."No.");
+      IF NOT PurchDocMatchLoc.FINDSET(FALSE,FALSE) THEN
+        EXIT;
+
+      TemplateFieldLoc.SETRANGE("Template No.",DocumentVar."Template No.");
+      TemplateFieldLoc.SETRANGE(Type,TemplateFieldLoc.Type::Line);
+      TemplateFieldLoc.FILTERGROUP(-1);
+      TemplateFieldLoc.SETFILTER("Compare with Line Field No.",'<>%1',0);
+      TemplateFieldLoc.SETFILTER("Compare with Header Field No.",'<>%1',0);
+      TemplateFieldLoc.FILTERGROUP(0);
+
+      REPEAT
+        IF NOT TemplateFieldLoc.FINDSET(FALSE,FALSE) THEN
+          EXIT;
+
+        REPEAT
+          CheckFieldValueMatchesWithinTolerance(DocumentVar,TemplateFieldLoc,PurchDocMatchLoc."Document Line No.",PurchDocMatchLoc."Purch. Line No.",TemplateFieldLoc."Compare with Line Field No." <> 0,PurchDocMatchLoc."Purch. Doc. No.",IsValidVar);
+        UNTIL TemplateFieldLoc.NEXT = 0;
+      UNTIL PurchDocMatchLoc.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CheckComparisionFieldsHeader@50004(VAR DocumentVar@50001 : Record 6085590;OrderNoFilterPar@50003 : Text;VAR IsValidVar@50000 : Boolean);
+    VAR
+      TemplateFieldLoc@50002 : Record 6085580;
+      PurchHeaderLoc@50004 : Record 38;
+    BEGIN
+      TemplateFieldLoc.SETRANGE("Template No.",DocumentVar."Template No.");
+      TemplateFieldLoc.SETRANGE(Type,TemplateFieldLoc.Type::Header);
+      TemplateFieldLoc.SETFILTER("Compare with Header Field No.",'<>%1',0);
+
+      PurchHeaderLoc.SETRANGE("Document Type",PurchHeaderLoc."Document Type"::Order);
+      PurchHeaderLoc.SETFILTER("No.",OrderNoFilterPar);
+      IF NOT PurchHeaderLoc.FINDSET(FALSE,FALSE) THEN
+        EXIT;
+
+      REPEAT
+        IF NOT TemplateFieldLoc.FINDSET(FALSE,FALSE) THEN
+          EXIT;
+
+        REPEAT
+          CheckFieldValueMatchesWithinTolerance(DocumentVar,TemplateFieldLoc,0,0,FALSE,PurchHeaderLoc."No.",IsValidVar);
+        UNTIL TemplateFieldLoc.NEXT = 0;
+      UNTIL PurchHeaderLoc.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CheckFieldValueMatchesWithinTolerance@50011(VAR DocumentVar@50001 : Record 6085590;TemplateFieldPar@50002 : Record 6085580;DCLineNoPar@50003 : Integer;PurchLineNoPar@50011 : Integer;CompareWithLineFieldPar@50004 : Boolean;OrderNoPar@50007 : Code[20];VAR IsValidVar@50000 : Boolean);
+    VAR
+      DocValueLoc@50006 : Record 6085593;
+      CompareDocValueLoc@50017 : Record 6085593;
+      PurchaseHeaderLoc@50008 : Record 38;
+      PurchaseLineLoc@50012 : Record 39;
+      DocumentCommentLoc@50015 : Record 6085594;
+      CaptureMgtLoc@50005 : Codeunit 6085576;
+      RecRefLoc@50009 : RecordRef;
+      FieldRefLoc@50010 : FieldRef;
+      ValuesMatchLoc@50019 : 'Direct Match,In Tolerance,Out of Tolerance';
+      NoMatchForHeaderErrLoc@50013 : TextConst 'DEU=Abweichung fÅr Beleg: Der eingelesene Wert fÅr %1 (%2) liegt au·erhalb der Toleranz des erw. Wertes (%3).;ENU=Deviation for Document: The captured Value for %1 (%2) lies outside the allowed tolerance of the exp. value (%3).';
+      NoMatchForLineErrLoc@50014 : TextConst 'DEU=Abweichung fÅr Zeile %4: Der eingelesene Wert fÅr %1 (%2) liegt au·erhalb der Toleranz des erw. Wertes (%3).;ENU=Deviation for Line %4: The captured Value for %1 (%2) lies outside the allowed tolerance of the exp. value (%3).';
+      ExpValueLoc@50016 : Text;
+      ActualValueLoc@50018 : Text;
+      MatchInToleranceForHeaderErrLoc@50021 : TextConst 'DEU=Abweichung fÅr Beleg: Der eingelesene Wert fÅr %1 (%2) liegt innerhalb der Toleranz des erw. Wertes (%3).;ENU=Deviation for Document: The captured Value for %1 (%2) lies inside the allowed tolerance of the exp. value (%3).';
+      MatchInToleranceForLineErrLoc@50020 : TextConst 'DEU=Abweichung fÅr Zeile %4: Der eingelesene Wert fÅr %1 (%2) liegt innerhalb der Toleranz des erw. Wertes (%3).;ENU=Deviation for Line %4: The captured Value for %1 (%2) lies inside the allowed tolerance of the exp. value (%3).';
+    BEGIN
+      // Get DC Value by captured Values
+      IF OrderNoPar = '' THEN
+        EXIT;
+      IF NOT CaptureMgtLoc.GetFieldValue(DocumentVar,TemplateFieldPar,DCLineNoPar,DocValueLoc) THEN
+        EXIT;
+
+      // Get Purchase Header/Line Value
+      IF NOT CompareWithLineFieldPar THEN BEGIN // Get Value from header
+        IF NOT PurchaseHeaderLoc.GET(PurchaseHeaderLoc."Document Type"::Order,OrderNoPar) THEN
+          EXIT;
+        RecRefLoc.GETTABLE(PurchaseHeaderLoc);
+        FieldRefLoc := RecRefLoc.FIELD(TemplateFieldPar."Compare with Header Field No.");
+      END ELSE BEGIN // Get Value from Line
+        IF NOT PurchaseLineLoc.GET(PurchaseHeaderLoc."Document Type"::Order,OrderNoPar,PurchLineNoPar) THEN
+          EXIT;
+        RecRefLoc.GETTABLE(PurchaseLineLoc);
+        FieldRefLoc := RecRefLoc.FIELD(TemplateFieldPar."Compare with Line Field No.");
+      END;
+
+      // Check Values are comparable
+      IF NOT CheckFieldValuesAreComparable(DocumentVar,TemplateFieldPar,RecRefLoc.NUMBER,FieldRefLoc,CompareDocValueLoc,IsValidVar) THEN
+        EXIT;
+
+      // Compare within tolerance
+      ValuesMatchLoc := ValuesMatchLoc::"Direct Match";
+
+      CASE TemplateFieldPar."Data Type" OF
+        TemplateFieldPar."Data Type"::Boolean:
+          BEGIN
+            IF DocValueLoc."Value (Boolean)" <> CompareDocValueLoc."Value (Boolean)" THEN BEGIN
+              ValuesMatchLoc := ValuesMatchLoc::"Out of Tolerance";
+            END;
+            ExpValueLoc := FORMAT(CompareDocValueLoc."Value (Boolean)");
+            ActualValueLoc := FORMAT(DocValueLoc."Value (Boolean)");
+          END;
+        TemplateFieldPar."Data Type"::Date:
+          BEGIN
+            ValuesMatchLoc := DoDateFieldsMatchWithinTolerance(TemplateFieldPar,CompareDocValueLoc."Value (Date)",DocValueLoc."Value (Date)");
+            ExpValueLoc := FORMAT(CompareDocValueLoc."Value (Date)");
+            ActualValueLoc := FORMAT(DocValueLoc."Value (Date)");
+          END;
+        TemplateFieldPar."Data Type"::Number:
+          BEGIN
+            ValuesMatchLoc := DoNumberFieldsMatchWithinTolerance(TemplateFieldPar,CompareDocValueLoc."Value (Decimal)",DocValueLoc."Value (Decimal)");
+            ExpValueLoc := FORMAT(CompareDocValueLoc."Value (Decimal)");
+            ActualValueLoc := FORMAT(DocValueLoc."Value (Decimal)");
+          END;
+        TemplateFieldPar."Data Type"::Lookup,
+        TemplateFieldPar."Data Type"::Text:
+          BEGIN
+            IF DELCHR(DocValueLoc."Value (Text)") <> DELCHR(CompareDocValueLoc."Value (Text)") THEN BEGIN
+              ValuesMatchLoc := ValuesMatchLoc::"Out of Tolerance";
+            END;
+            ExpValueLoc := CompareDocValueLoc."Value (Text)";
+            ActualValueLoc := DocValueLoc."Value (Text)";
+          END;
+      END;
+
+      // Comment if not matching
+      CASE ValuesMatchLoc OF
+        ValuesMatchLoc::"Out of Tolerance":
+          BEGIN
+            IsValidVar := FALSE;
+
+            IF DCLineNoPar = 0 THEN BEGIN
+              DocumentCommentLoc.Add(DocumentVar,TemplateFieldPar,0,DocumentCommentLoc.Area::Validation,DocumentCommentLoc."Comment Type"::Error,
+                STRSUBSTNO(NoMatchForHeaderErrLoc,TemplateFieldPar."Field Name",ActualValueLoc,ExpValueLoc));
+            END ELSE BEGIN
+              DocumentCommentLoc.Add(DocumentVar,TemplateFieldPar,0,DocumentCommentLoc.Area::Validation,DocumentCommentLoc."Comment Type"::Error,
+                STRSUBSTNO(NoMatchForLineErrLoc,TemplateFieldPar."Field Name",ActualValueLoc,ExpValueLoc,DCLineNoPar));
+            END;
+          END;
+        ValuesMatchLoc::"In Tolerance":
+          BEGIN
+            IF DCLineNoPar = 0 THEN BEGIN
+              DocumentCommentLoc.Add(DocumentVar,TemplateFieldPar,0,DocumentCommentLoc.Area::Validation,DocumentCommentLoc."Comment Type"::Information,
+                STRSUBSTNO(MatchInToleranceForHeaderErrLoc,TemplateFieldPar."Field Name",ActualValueLoc,ExpValueLoc));
+            END ELSE BEGIN
+              DocumentCommentLoc.Add(DocumentVar,TemplateFieldPar,0,DocumentCommentLoc.Area::Validation,DocumentCommentLoc."Comment Type"::Information,
+                STRSUBSTNO(MatchInToleranceForLineErrLoc,TemplateFieldPar."Field Name",ActualValueLoc,ExpValueLoc,DCLineNoPar));
+            END;
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckFieldValuesAreComparable@50016(VAR DocumentVar@50002 : Record 6085590;TemplateFieldPar@50001 : Record 6085580;TableNoPar@50006 : Integer;VAR FieldRefVar@50007 : FieldRef;VAR CompareDocValueVar@50004 : Record 6085593;VAR IsValidVar@50000 : Boolean) : Boolean;
+    VAR
+      DocumentCommentLoc@50009 : Record 6085594;
+      TableFieldLoc@50005 : Record 2000000041;
+      DummyDateTimeLoc@50008 : DateTime;
+      IsComparableLoc@50003 : Boolean;
+      IncompatibleDataTypesErrLoc@50010 : TextConst 'DEU=Das Vorlagenfeld %1 kann nicht mit dem Feld %2 der Bestellung verglichen werden, da sie unterschiedliche Datentypen darstellen.;ENU=The Template Field %1 cannot be compared with the Order Field %2 as they are representing different data types.';
+    BEGIN
+      // Check values are comparable based by data type
+      TableFieldLoc.GET(TableNoPar,FieldRefVar.NUMBER);
+      CASE TemplateFieldPar."Data Type" OF
+        TemplateFieldPar."Data Type"::Boolean:
+          BEGIN
+            IF TableFieldLoc.Type IN [TableFieldLoc.Type::Boolean] THEN BEGIN
+              CompareDocValueVar."Value (Boolean)" := FieldRefVar.VALUE;
+              IsComparableLoc := TRUE;
+            END;
+          END;
+        TemplateFieldPar."Data Type"::Date:
+          BEGIN
+            IsComparableLoc := TableFieldLoc.Type IN [TableFieldLoc.Type::Date,TableFieldLoc.Type::DateTime];
+            CASE TableFieldLoc.Type OF
+              TableFieldLoc.Type::Date:
+                BEGIN
+                  CompareDocValueVar."Value (Date)" := FieldRefVar.VALUE;
+                  IsComparableLoc := TRUE;
+                END;
+              TableFieldLoc.Type::DateTime:
+                BEGIN
+                  DummyDateTimeLoc := FieldRefVar.VALUE;
+                  CompareDocValueVar."Value (Date)" := DT2DATE(DummyDateTimeLoc);
+                  IsComparableLoc := TRUE;
+                END;
+            END;
+          END;
+        TemplateFieldPar."Data Type"::Number:
+          BEGIN
+            IF TableFieldLoc.Type IN [TableFieldLoc.Type::Integer,TableFieldLoc.Type::Decimal] THEN BEGIN
+              CompareDocValueVar."Value (Decimal)" := FieldRefVar.VALUE;
+              IsComparableLoc := TRUE;
+            END;
+          END;
+        TemplateFieldPar."Data Type"::Lookup,
+        TemplateFieldPar."Data Type"::Text:
+          BEGIN
+            CASE TableFieldLoc.Type OF
+              TableFieldLoc.Type::Text,
+              TableFieldLoc.Type::Code:
+                BEGIN
+                  CompareDocValueVar."Value (Text)" := FieldRefVar.VALUE;
+                  IsComparableLoc := TRUE;
+                END;
+              TableFieldLoc.Type::Option:
+                BEGIN
+                  CompareDocValueVar."Value (Text)" := FORMAT(FieldRefVar.VALUE);
+                  IsComparableLoc := TRUE;
+                END;
+            END;
+          END;
+      END;
+
+      IF IsComparableLoc THEN
+        EXIT(TRUE);
+
+      DocumentCommentLoc.Add(DocumentVar,TemplateFieldPar,0,DocumentCommentLoc.Area::Validation,DocumentCommentLoc."Comment Type"::Error,
+        STRSUBSTNO(IncompatibleDataTypesErrLoc,TemplateFieldPar."Field Name",FieldRefVar.CAPTION));
+      IsValidVar := FALSE;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE DoNumberFieldsMatchWithinTolerance@50018(TemplateFieldPar@50000 : Record 6085580;BaseValuePar@50001 : Decimal;NewValuePar@50002 : Decimal) : Integer;
+    VAR
+      ToleranceAmountLoc@50003 : Decimal;
+      ValuesMatchLoc@50004 : 'Direct Match,In Tolerance,Out of Tolerance';
+    BEGIN
+      IF BaseValuePar = NewValuePar THEN
+        EXIT(ValuesMatchLoc::"Direct Match");
+      IF (TemplateFieldPar."Tolerance allowed - Absolute" = 0) AND (TemplateFieldPar."Tolerance allowed - Percentage" = 0) THEN
+        EXIT(ValuesMatchLoc::"Out of Tolerance");
+
+      ToleranceAmountLoc := ABS(TemplateFieldPar."Tolerance allowed - Absolute");
+      IF ABS(TemplateFieldPar."Tolerance allowed - Percentage" * BaseValuePar / 100) > ToleranceAmountLoc THEN BEGIN
+        ToleranceAmountLoc := ABS(TemplateFieldPar."Tolerance allowed - Percentage" * BaseValuePar / 100);
+      END;
+
+      IF ABS(BaseValuePar - NewValuePar) <= ToleranceAmountLoc THEN
+        EXIT(ValuesMatchLoc::"In Tolerance");
+      EXIT(ValuesMatchLoc::"Out of Tolerance");
+    END;
+
+    LOCAL PROCEDURE DoDateFieldsMatchWithinTolerance@50019(TemplateFieldPar@50000 : Record 6085580;BaseValuePar@50001 : Date;NewValuePar@50002 : Date) : Integer;
+    VAR
+      CalendarManagementLoc@50003 : Codeunit 7600;
+      ToleranceDateLoc@50004 : Date;
+      CalendarSourceType@50005 : 'Company,Customer,Vendor,Location,Shipping Agent';
+      ValuesMatchLoc@50006 : 'Direct Match,In Tolerance,Out of Tolerance';
+    BEGIN
+      IF (BaseValuePar = NewValuePar) THEN
+        EXIT(ValuesMatchLoc::"Direct Match");
+      IF NewValuePar = 0D THEN
+        EXIT(ValuesMatchLoc::"Out of Tolerance");
+      IF BaseValuePar = 0D THEN
+        EXIT(ValuesMatchLoc::"Direct Match");
+
+      IF NewValuePar > BaseValuePar THEN BEGIN
+        IF FORMAT(TemplateFieldPar."Tolerance allowed - Date forw.") = '' THEN
+          EXIT(ValuesMatchLoc::"Out of Tolerance");
+        ToleranceDateLoc := CalendarManagementLoc.CalcDateBOC(FORMAT(TemplateFieldPar."Tolerance allowed - Date forw."),BaseValuePar,CalendarSourceType::Company,'','',CalendarSourceType::Company,'','',FALSE);
+        IF NewValuePar <= ToleranceDateLoc THEN
+          EXIT(ValuesMatchLoc::"In Tolerance");
+      END ELSE BEGIN
+        IF FORMAT(TemplateFieldPar."Tolerance allowed - Date back.") = '' THEN
+          EXIT(ValuesMatchLoc::"Out of Tolerance");
+        ToleranceDateLoc := CalendarManagementLoc.CalcDateBOC2(FORMAT(TemplateFieldPar."Tolerance allowed - Date back."),BaseValuePar,CalendarSourceType::Company,'','',CalendarSourceType::Company,'','',FALSE);
+        IF NewValuePar >= ToleranceDateLoc THEN
+          EXIT(ValuesMatchLoc::"In Tolerance");
+      END;
+
+      EXIT(ValuesMatchLoc::"Out of Tolerance");
+    END;
+
+    PROCEDURE GetLineCaptions@1000000002(VAR DocumentVar@50000 : Record 6085590;VAR FieldCaptionsVar@50001 : ARRAY [20] OF Text[250]);
+    VAR
+      Field@1000000003 : Record 6085580;
+      Template@1000000001 : Record 6085579;
+      I@1000000002 : Integer;
+    BEGIN
+      // Code based on Function "GetCaptions" of Page "Document Lines ListPart 2"
+      CLEAR(FieldCaptionsVar);
+
+      Field.SETCURRENTKEY("Template No.",Type,"Sort Order");
+      Field.SETRANGE("Template No.",DocumentVar."Template No.");
+      Field.SETRANGE(Type,Field.Type::Line);
+      IF Field.FINDSET THEN
+        REPEAT
+          I := I + 1;
+          FieldCaptionsVar[I] := Field."Field Name";
+        UNTIL (Field.NEXT = 0) OR (I = 20);
+
+      FOR I := 1 TO 20 DO
+        IF FieldCaptionsVar[I] = '' THEN
+          FieldCaptionsVar[I] := '-';
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2022-02-15  PSC   HOER46-5    Object created
+    }
+    END.
+  }
+}
+

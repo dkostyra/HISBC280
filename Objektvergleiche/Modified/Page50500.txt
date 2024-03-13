@@ -1,0 +1,94 @@
+OBJECT Page 50500 Addition Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zuschlagseinrichtung;
+               ENU=Addition Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table50500;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 50009   ;    ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 50010   ;1   ;Action    ;
+                      CaptionML=[DEU=Aktualisierung Zuschl„ge;
+                                 ENU=Update Additions];
+                      RunObject=Report 50500;
+                      Promoted=Yes;
+                      Image=ExecuteBatch;
+                      PromotedCategory=Process }
+      { 50011   ;1   ;Action     }
+    }
+  }
+  CONTROLS
+  {
+    { 50008;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50007;1  ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Sales Overhead Addition";
+                ImplicitType=Code10 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Administr. Overhead Addition";
+                ImplicitType=Code10 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Risk Overhead Addition";
+                ImplicitType=Code10 }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Interest Overhead Addition";
+                ImplicitType=Code10 }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Ovrhd Level 1 Not in Unit Cost";
+                ImplicitType=Boolean }
+
+    { 50006;   ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 50001;1  ;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 50000;1  ;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     54           created
+    }
+    END.
+  }
+}
+

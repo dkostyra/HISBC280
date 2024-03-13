@@ -1,0 +1,64 @@
+OBJECT Table 50615 Time Check Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ZeitprÅfung Einrichtung;
+               ENU=Time Check Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=PrimÑrschlÅssel;
+                                                              ENU=Primary Key];
+                                                   NotBlank=No }
+    { 10  ;   ;Time Check Activated;Boolean       ;CaptionML=[DEU=ZeitprÅfung aktiviert;
+                                                              ENU=Time Check Activated] }
+    { 20  ;   ;Default Start Time ZDE;Time        ;CaptionML=[DEU=Vorgabe Startzeit ZDE;
+                                                              ENU=Default Start Time ZDE] }
+    { 21  ;   ;Default End Time ZDE;Time          ;CaptionML=[DEU=Vorgabe Endzeit ZDE;
+                                                              ENU=Default End Time ZDE] }
+    { 22  ;   ;Default Break in hrs.;Decimal      ;CaptionML=[DEU=Vorgabe Pause in Std.;
+                                                              ENU=Default Break in hrs.];
+                                                   DecimalPlaces=0:2 }
+    { 23  ;   ;Default Time Source ;Option        ;CaptionML=[DEU=Standardzeitquelle;
+                                                              ENU=Default Time Source];
+                                                   OptionCaptionML=[DEU=Keine,Einrichtung,Arbeitszeitvorlage,TempVision;
+                                                                    ENU=None,Setup,Work Template,TempVision];
+                                                   OptionString=None,Setup,Work Template,TempVision }
+    { 24  ;   ;Warning On Days Without Cap.;Boolean;
+                                                   CaptionML=[DEU=Warnhinweis an Tagen ohne KapazitÑt;
+                                                              ENU=Warning On Days Without Capacity] }
+    { 25  ;   ;Auto Release on Posting;Boolean    ;CaptionML=[DEU=Automatische Freigabe beim Buchen;
+                                                              ENU=Auto Release on Posting] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw     73           Created
+                              85           New Field "Default Time Source"
+                              138          New Field "Warning On Days Without Cap."
+                              1573         New Field "Auto Release on Posting"
+    }
+    END.
+  }
+}
+

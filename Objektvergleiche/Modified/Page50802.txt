@@ -1,0 +1,145 @@
+OBJECT Page 50802 Outline Agreement Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.07.23;
+    Time=15:33:30;
+    Version List=KVS14.34;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rahmenvertragskarte;
+               ENU=Outline Agreement Card];
+    SourceTable=Table50801;
+    OnOpenPage=BEGIN
+                 SetWorkPackageFilter;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN BEGIN
+                                 CurrPage.UPDATE;
+                               END;
+                             END;
+
+                ImplicitType=Code20 }
+
+    { 50020;2  ;Field     ;
+                SourceExpr="Agreement Partner Type";
+                ImplicitType=Option }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Customer No.";
+                ImplicitType=Code20 }
+
+    { 50004;2  ;Field     ;
+                CaptionML=[DEU=Partner Name;
+                           ENU=Partner Name];
+                SourceExpr="Customer Name";
+                Importance=Additional;
+                ImplicitType=Text50 }
+
+    { 50016;1  ;Group     ;
+                CaptionML=[DEU=Externe Belegnummern;
+                           ENU=External Document Nos.];
+                GroupType=Group }
+
+    { 50017;2  ;Field     ;
+                SourceExpr="AZ No.";
+                ImplicitType=Code35 }
+
+    { 50018;2  ;Field     ;
+                SourceExpr="BM No.";
+                ImplicitType=Code35 }
+
+    { 50008;1  ;Group     ;
+                CaptionML=[DEU=Vertragsdetails;
+                           ENU=Contract Details];
+                GroupType=Group }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Budget Volume";
+                ImplicitType=Decimal }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Currency Code";
+                Importance=Additional;
+                ImplicitType=Code10 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Max. Bonus %";
+                ImplicitType=Decimal }
+
+    { 50021;2  ;Field     ;
+                SourceExpr="Ending Date";
+                ImplicitType=Date }
+
+    { 50012;1  ;Group     ;
+                CaptionML=[DEU=Verbrauch;
+                           ENU=Usage];
+                GroupType=Group }
+
+    { 50009;2  ;Field     ;
+                ToolTipML=[DEU=In Projekten auf Ebene der PSP Zeile eingeplante rahmenvertragsrelevante Leistungen;
+                           ENU=Actually in Jobs (Level PSPLine) planned outline agreement performance];
+                SourceExpr="Total Stock (LCY)";
+                ImplicitType=Decimal }
+
+    { 50019;2  ;Field     ;
+                CaptionML=[DEU=Offener Bestand (MW);
+                           ENU=Open Stock (LCY)];
+                ToolTipML=[DEU=Gesamtbestand abzgl. Fakturierter Leistungen;
+                           ENU=Total Stock Minus Invoiced Value];
+                SourceExpr="Total Stock (LCY)" - "Invoiced (LCY)" }
+
+    { 50010;2  ;Field     ;
+                ToolTipML=DEU=Bereits auf Projekte getÑtigte RÅckstellungsbuchungen fÅr Bonuszahlungen, die bzgl. dieses Rahmenvertrags zu erwarten sind;
+                SourceExpr="Accruals (LCY)";
+                ImplicitType=Decimal }
+
+    { 50011;2  ;Field     ;
+                ToolTipML=DEU=Bereits fakturierte Rahmenvertragsrelevante Projektleistungen;
+                SourceExpr="Invoiced (LCY)";
+                ImplicitType=Decimal }
+
+    { 50015;0  ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 50014;1  ;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 50013;1  ;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     39           created
+    }
+    END.
+  }
+}
+

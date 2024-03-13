@@ -1,0 +1,1143 @@
+OBJECT Page 50000 Travel Expenses fix rate
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.04.23;
+    Time=11:59:54;
+    Version List=KVS14.28;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Reisepauschalen Freileitung;
+               ENU=Travel Expenses fix rate Freileitung];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5050278;
+    SourceTableView=SORTING(Number,Account No,Part Account No);
+    PageType=ListPlus;
+    OnOpenPage=BEGIN
+                 //NoAlt := 0;
+                 //Berechnung(FALSE);
+
+                 //IF Rec.FINDFIRST THEN
+                 //  Berechnung(FALSE);
+
+                 //ChangeLog ID CRK6.12.140.17 -- START
+                 TESetup.GET;
+                 CLEAR(WithBreakTableLine);
+                 CLEAR(LunchTableLine);
+                 CLEAR(DinnerTableLine);
+                 CLEAR(BreakfastAmountTableLine);
+                 TESetup.TESTFIELD("Voucher Type PIK Breakfast");
+                 TESetup.TESTFIELD("Voucher Type PIK Lunch");
+                 TESetup.TESTFIELD("Voucher Type PIK Dinner");
+                 TESetup.TESTFIELD("Voucher Type Hotel w/o Breakf.");
+                 TESetup.TESTFIELD("Voucher Type Hotel w. Breakf.");
+                 TESetup.TESTFIELD("Voucher Type Htl. w. Brkf. abr");
+                 TESetup.TESTFIELD("VoucherType Htl. w/o Brkf. ab.");
+                 TESetup.TESTFIELD("Voucher Type Breakfast Amount");
+                 //Standard sollte Wizard Meals Tickmark sein => Mahlzeiten Eingabe mit HÑkchen
+                 //Im Spaltenlayout sieht man alle felder
+                 IF TESetup."Wizard Meals Tickmark"  THEN BEGIN
+                   MealTickmark := TRUE;
+                 END ELSE BEGIN
+                   MealTickmark := FALSE;
+                 END;
+                 //ChangeLog ID CRK6.12.140.17 -- STOP
+               END;
+
+    OnClosePage=BEGIN
+                  //Abspeichern;
+                END;
+
+    OnAfterGetRecord=BEGIN
+                       //c/szi/01.10.2018 Start
+                       SetfieldstoEditable();
+                       //c/szi/01.10.2018 Stop
+
+                       ShowShortcutDimCode(Shortcutdimcode);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1113400007;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1113400011;2 ;Action    ;
+                      CaptionML=[DEU=&Pauschale öbernachtung belegen;
+                                 ENU=&Flat rate Accommodation Allocate];
+                      Promoted=Yes;
+                      Image=AddToHome;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 TESetup.GET;
+                                 IF FINDFIRST THEN
+                                   REPEAT
+                                     IF Number <> 1 THEN BEGIN
+                                       VALIDATE("Flat Rate Accomodation",TRUE);
+                                       MODIFY;
+                                     END;
+                                   UNTIL NEXT=0;
+                               END;
+                                }
+      { 1113400006;2 ;Action    ;
+                      CaptionML=[DEU=Form &leeren;
+                                 ENU=Form &empty];
+                      Promoted=Yes;
+                      Image=Cancel;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF FINDFIRST THEN
+                                   REPEAT
+                                     "Cost Hotel" := 0;
+                                     "Cost Breakfast" := 0;
+                                     "Type Breakfast" := "Type Breakfast"::" ";
+                                     Breakfast := FALSE;
+                                     "Type Dinner" := "Type Dinner"::" ";
+                                     Dinner := FALSE;
+                                     "Type Lunch" := "Type Lunch"::" ";
+                                     Lunch := FALSE;
+                                     "Flat Rate Accomodation" := FALSE;
+                                     "Hotel Description" := '';
+                                     Currency := '';
+                                     "Currency Rate" := 1;
+                                     MODIFY;
+                                   UNTIL NEXT = 0;
+                               END;
+                                }
+      { 1113400028;2 ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Visible=true;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 //This functionality was copied from page #5050290. Unsupported part was commented. Please check it.
+                                 {CurrPage.subformcontroltetravel.FORM.}
+                                 ShowDimensions;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Tag;
+                           ENU=Day];
+                SourceExpr=Day;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 19  ;2   ;Field     ;
+                CaptionML=DEU=Private öbernachtung;
+                SourceExpr="Flat Rate Accomodation";
+                Editable=FlatRateEditable;
+                OnValidate=BEGIN
+                             IF Number = 1 THEN
+                               IF FlatRate THEN
+                                 ERROR(Text001);
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 50000;2  ;Field     ;
+                SourceExpr="Lodging fix rate";
+                ImplicitType=Decimal }
+
+    { 50001;2  ;Field     ;
+                SourceExpr="Lodging fix rate taxable";
+                ImplicitType=Decimal }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Lodging fix rate taxed";
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+    VAR
+      TEDay@1113400008 : Record 5050278;
+      TELine@1113400000 : Record 5050256;
+      TELine3@1113400032 : Record 5050256;
+      TETravelType@1113400003 : Record 5050263;
+      TETravel@1113400004 : Record 5050255;
+      TESetup@1113400005 : Record 5050253;
+      TECountry@1113400002 : Record 5050261;
+      TEVouchtype@1113400038 : Record 5050251;
+      TEPartTravel@1000 : Record 5050275;
+      CurrExchRate@1113400042 : Record 330;
+      TEAccount@1113400055 : Record 5050254;
+      No1@1113400010 : Integer;
+      NoAlt@1113400044 : Integer;
+      No1Copy@1113400056 : Integer;
+      FromDate@1113400011 : Date;
+      UntilDate@1113400012 : Date;
+      RNo@1113400013 : Integer;
+      RANo@1113400014 : Code[20];
+      ABrNo@1113400015 : Code[20];
+      TextTable@1140000 : ARRAY [150] OF Text[50];
+      TextInput@1140001 : Text[50];
+      BreakfastTable@1113400016 : ARRAY [150] OF ' ,Sachbezug,Pauschalabzug,Komplettabzug';
+      DinnerTable@1113400017 : ARRAY [150] OF ' ,Sachbezug,Pauschalabzug';
+      LunchTable@1113400018 : ARRAY [150] OF ' ,Sachbezug,Pauschalabzug';
+      FlatTable@1001 : ARRAY [150] OF Boolean;
+      FlatRate@1002 : Boolean;
+      DayTable@1113400019 : ARRAY [150] OF Date;
+      DinnerTableLine@1113400021 : ARRAY [150] OF Integer;
+      LunchTableLine@1113400022 : ARRAY [150] OF Integer;
+      LastLine@1113400023 : Integer;
+      "No."@1113400024 : Integer;
+      Boarding@1113400025 : Decimal;
+      BreakfastAmount@1000000000 : Decimal;
+      WithBreakfast@1113400026 : ' ,Sachbezug,Pauschalabzug,Komplettabzug';
+      BoardingTable@1113400027 : ARRAY [150] OF Decimal;
+      BreakfastAmountTable@1000000001 : ARRAY [150] OF Decimal;
+      WithBreakfastTable@1113400028 : ARRAY [150] OF ' ,Sachbezug,Pauschalabzug,Komplettabzug';
+      BoardingTableLine@1113400029 : ARRAY [150] OF Integer;
+      BreakfastAmountTableLine@1113400045 : ARRAY [150] OF Integer;
+      WithBreakTableLine@1113400030 : ARRAY [150] OF Integer;
+      CurrencyCode@1113400034 : Code[10];
+      CurrencyFactor@1113400039 : Decimal;
+      CurrencyFactorTable@1113400041 : ARRAY [150] OF Decimal;
+      PayedBy@1113400035 : 'Privat,Arbeitgeber,Kreditkarte 1,Kreditkarte 2';
+      CurrencyCodeTable@1113400036 : ARRAY [150] OF Code[10];
+      "Vouch No."@1113400043 : Text[20];
+      PayedByTable@1113400037 : ARRAY [150] OF 'Privat,Arbeitgeber,Kreditkarte 1,Kreditkarte 2';
+      Text001@1003 : TextConst 'DEU=Bitte geben Sie die Hotelkosten am zweiten Reisetag ein, damit die FrÅhstÅckzuordnung korrekt ist.;ENU=Please insert costs for lodging starting with the second day. Otherwise you cannot allocate the breakfast costs.';
+      Text002@1004 : TextConst 'DEU=Sie haben in Belegart %1 vom %2 die Menge %3 eingegeben.\;ENU=You entered in voucher type %1 valid in %2 the quantity %3.\';
+      Text003@1005 : TextConst 'DEU=Sie dÅrfen nicht gleichzeitig Hotelkosten und öbernachtungspauschale beantragen.;ENU=It is not allowed to insert a flat rate for lodging and also costs for accomodation.';
+      Text004@1113400047 : TextConst 'DEU=Bei BestÑtigung wird die Menge auf 1 zurÅck gesetzt;ENU=In case of confirmation the quantity will be reduced to 1';
+      Text005@1113400048 : TextConst 'DEU=Vorgang beendet;ENU=Process terminated';
+      Errortext@1113400049 : Text[80];
+      Text006@1113400001 : TextConst 'DEU=Sie haben mehr als einmal Hotelkosten eingegeben. Nur der erste Betrag wird Åbernommen, die restlichen Zeilen werden Åberschrieben.;ENU=You have inserted more than one amount. The rest will be overwritten.';
+      Flatrate2@1113400033 : Boolean;
+      FlatRate2Table@1113400031 : ARRAY [150] OF Boolean;
+      DailyKM@1113400050 : Boolean;
+      DailyKMTable@1113400046 : ARRAY [150] OF Boolean;
+      Abzug@1113400020 : ' ,Sachbezug,Pauschale Versteuerung,Komplettabzug';
+      DefaultBreakfast@1113400051 : ' ,Sachbezug,Pauschale Versteuerung,Komplettabzug';
+      DefaultBreakfastAB@1113400052 : ' ,Sachbezug,Pauschale Versteuerung,Komplettabzug';
+      SDay@1113400007 : Date;
+      DinnerVisible@19030822 : Boolean INDATASET;
+      LunchVisible@19016841 : Boolean INDATASET;
+      "Type BreakfastVisible"@19029165 : Boolean INDATASET;
+      "Type DinnerVisible"@19003525 : Boolean INDATASET;
+      "Type LunchVisible"@19012170 : Boolean INDATASET;
+      ChangeExchangeRate@1113400006 : Page 511;
+      MealTickmark@1113400053 : Boolean;
+      Text007@1113400009 : TextConst 'DEU=Pauschale FrÅhstÅck;ENU=Percentage Breakfast';
+      Text008@1113400040 : TextConst 'DEU=Komplettabzug FrÅhstÅckskosten;ENU=Breakfast complete';
+      Text009@1113400054 : TextConst 'DEU=Bei öbernachtungspauschale ist FrÅhstÅck nicht mîglich;ENU=Boarding Flatrate combined with breakfast is impossible';
+      i@1113400057 : Integer;
+      Shortcutdimcode@1113400058 : ARRAY [8] OF Code[20];
+      "----------------"@1113400059 : Integer;
+      CostBreakfastEditable@1113400060 : Boolean;
+      TypeBreakfastEditable@1113400061 : Boolean;
+      BreakfastEditable@1113400062 : Boolean;
+      FlatRateEditable@1113400063 : Boolean;
+      CostHotelEditable@1113400064 : Boolean;
+      HotelDescriptionEditable@1113400065 : Boolean;
+
+    PROCEDURE Parameter@1(Date1@1113400000 : Date;Date2@1113400001 : Date;AccountNo@1113400002 : Code[20];TravelNo@1113400003 : Integer;TravelType@1113400004 : Code[20]);
+    BEGIN
+
+      FromDate := Date1;
+      UntilDate := Date2;
+      ABrNo := AccountNo;
+      RNo := TravelNo;
+      RANo := TravelType;
+    END;
+
+    PROCEDURE Berechnung@1117600000(Wizard@1113400000 : Boolean);
+    BEGIN
+      FrÅhstÅcksabzugberechnen;
+      IF (UntilDate <> 0D) AND (FromDate <> 0D) THEN
+        No1 :=  UntilDate - FromDate + 1
+      ELSE
+        No1 := 0;
+      Abzug := Abzug::Sachbezug;
+      //IF NOT Wizard THEN BEGIN
+      IF ABrNo <> '' THEN BEGIN
+
+        TEDay.RESET;
+        TEDay.SETRANGE("Account No",ABrNo);
+        TEDay.SETRANGE("Part Account No",RNo);
+        Rec.SETRANGE("Account No",ABrNo);
+        Rec.SETRANGE("Part Account No",RNo);
+      END;
+
+      //END;
+      TESetup.GET;
+      CLEAR(WithBreakTableLine);
+      CLEAR(LunchTableLine);
+      CLEAR(DinnerTableLine);
+      CLEAR(BreakfastAmountTableLine);
+      TESetup.TESTFIELD("Voucher Type PIK Breakfast");
+      TESetup.TESTFIELD("Voucher Type PIK Lunch");
+      TESetup.TESTFIELD("Voucher Type PIK Dinner");
+      TESetup.TESTFIELD("Voucher Type Hotel w/o Breakf.");
+      TESetup.TESTFIELD("Voucher Type Hotel w. Breakf.");
+      TESetup.TESTFIELD("Voucher Type Htl. w. Brkf. abr");
+      TESetup.TESTFIELD("VoucherType Htl. w/o Brkf. ab.");
+      TESetup.TESTFIELD("Voucher Type Breakfast Amount");
+      //IF TESetup."Wizard Meals Tickmark"  THEN BEGIN
+        DinnerVisible := TRUE;
+        LunchVisible := TRUE;
+        DinnerVisible := TRUE;
+      IF TEDay.FINDFIRST THEN BEGIN
+      IF No1 <> 0 THEN BEGIN
+        SDay := CALCDATE('<-1D>',FromDate);
+
+
+        FOR i := 1 TO No1 DO BEGIN
+          TEDay.GET(i,TEDay."Account No",TEDay."Part Account No");
+          //ChangeLogID CRK6.12.140.3
+          IF TEAccount.GET(TEDay."Account No") THEN
+            TEAccount.CheckChangeAuthorization;
+          //ChangeLogID CRK6.12.140.3
+          TETravel.GET(TEDay."Account No",TEDay."Part Account No");
+          IF TETravel."Travel-Type" <> '' THEN BEGIN
+            TETravelType.GET(TETravel."Travel-Type");
+            IF TETravelType."Complete Meals" =
+              TETravelType."Complete Meals"::"Vollverpflegung ohne Mahlzeitenabzug" THEN BEGIN
+            END;
+
+          END;
+          SDay := CALCDATE('<+1D>',SDay);
+          TEDay.Day := SDay;
+          TELine.RESET;
+
+          TELine.SETRANGE("Account No.",TEDay."Account No");
+          TELine.SETRANGE("Part Account No.",TEDay."Part Account No");
+          TELine.SETRANGE(Date,TEDay.Day);
+          TEVouchtype.GET(TESetup."Voucher Type Hotel w. Breakf.");
+          IF TEVouchtype."Payed By" <> TEVouchtype."Payed By"::" " THEN
+            IF TEVouchtype."Payed By" = TEVouchtype."Payed By"::Private THEN
+             TEDay."Paid By" := TEDay."Paid By"::Privat
+            ELSE
+              TEDay."Paid By" := PayedByTable::Arbeitgeber;
+          TEDay."Type Breakfast":= "Type Breakfast"::" ";
+          TEDay."Type Lunch" :=  "Type Lunch"::" ";
+          TEDay."Type Dinner" :=  "Type Dinner"::" ";
+          TEDay.Breakfast := FALSE;
+          TEDay.Lunch := FALSE;
+          TEDay.Dinner := FALSE;
+          TEDay."Full Accomodation" := FALSE;
+          TEDay."Flat Rate Accomodation" := FALSE;
+          TEDay."Daily Kilometer Flat" := FALSE;
+          //CRK8.13.00.03 Beginn
+          TEDay."Cost Hotel" := 0;
+          TEDay."Cost Breakfast" := 0;
+
+          //CRK8.13.00.03 Ende
+
+          IF TELine.FIND ('-') THEN
+            REPEAT
+              IF TEVouchtype.GET(TELine."Voucher Type") THEN;
+              IF NOT TEVouchtype."Vouchertype Distance"  THEN BEGIN
+                 IF TELine.Quantity <> 1 THEN
+
+                  IF NOT CONFIRM
+                  (STRSUBSTNO (Text002,
+                  TELine."Voucher Type",TELine.Date,TELine.Quantity) +
+                  Text004) THEN
+                    ERROR(Text005);
+                END;
+              TELine.CheckMaximumAmount(TELine.Date,TELine."Expenses Group",TELine."Country Code",TELine."Voucher Type",Errortext);
+              IF Errortext <> '' THEN
+                ERROR(Errortext);
+              IF TELine."Voucher Type" <> '' THEN BEGIN
+                IF TECountry.GET(TELine."Country Code") THEN;
+                IF TELine."Voucher Type" = TESetup."Voucher Type PIK Lunch" THEN BEGIN
+                  IF TELine."Percentage Substraction" <> 0 THEN BEGIN
+                    TEDay."Type Lunch" := "Type Lunch"::"Flat Rate";
+                    TEDay.Lunch := TRUE;
+                    Abzug := Abzug::"Pauschale Versteuerung";
+                  END ELSE BEGIN
+                    TEDay."Type Lunch" := "Type Lunch"::PIK;
+                    TEDay.Lunch := TRUE;
+                  END;
+                  TEDay."Line No. Lunch" := TELine."Line No.";
+                END;
+                IF TELine."Voucher Type" = TESetup."Voucher Type PIK Dinner" THEN BEGIN
+                  IF TELine."Percentage Substraction" <> 0 THEN BEGIN
+                    TEDay."Type Dinner" := "Type Dinner"::"Flat Rate";
+                    TEDay.Dinner := TRUE;
+                    Abzug := Abzug::"Pauschale Versteuerung";
+                  END ELSE BEGIN
+                    TEDay."Type Dinner" := "Type Dinner"::PIK;
+                    TEDay.Dinner := TRUE;
+                  END;
+                  TEDay."Line No. Dinner" := TELine."Line No.";
+                END;
+                IF (TELine."Voucher Type" = TESetup."Voucher Type Hotel w/o Breakf.") THEN BEGIN
+
+                  TEDay."Cost Hotel" := TELine.Amount * TELine.Quantity;
+                  TEDay."Line No. Hotel"  := TELine."Line No.";
+                  TEDay.Currency := TELine."Currency Code";
+                  TEDay."Currency Rate" := TELine."Currency Factor";
+                  TEDay."Paid By" := TELine."Paid By";
+                  TEDay."Hotel Description" := TELine.Description;
+                END;
+                IF (TELine."Voucher Type" = TESetup."Voucher Type Hotel w. Breakf.") THEN BEGIN
+                  TEDay."Cost Hotel" := TELine.Amount * TELine.Quantity;
+                  TEDay."Line No. Hotel" := TELine."Line No.";
+                  TEDay.Currency := TELine."Currency Code";
+                  TEDay."Currency Rate" := TELine."Currency Factor";
+                  TEDay."Paid By" := TELine."Paid By";
+                  TEDay."Hotel Description" := TELine.Description;
+                END;
+                IF (TELine."Voucher Type" = TESetup."Voucher Type Htl. w. Brkf. abr") THEN BEGIN
+                  TEDay."Cost Hotel" := TELine.Amount * TELine.Quantity;
+                  TEDay."Line No. Hotel" := TELine."Line No.";
+                  TEDay.Currency := TELine."Currency Code";
+                  TEDay."Currency Rate" := TELine."Currency Factor";
+                  TEDay."Paid By" := TELine."Paid By";
+                  TEDay."Hotel Description" := TELine.Description;
+                END;
+                IF (TELine."Voucher Type" = TESetup."VoucherType Htl. w/o Brkf. ab.") THEN BEGIN
+                  TEDay."Cost Hotel" := TELine.Amount * TELine.Quantity;
+                  TEDay."Line No. Hotel" := TELine."Line No.";
+                  TEDay.Currency := TELine."Currency Code";
+                  TEDay."Currency Rate" := TELine."Currency Factor";
+                  TEDay."Paid By" := TELine."Paid By";
+                  TEDay."Hotel Description" := TELine.Description;
+                END;
+                IF (TELine."Voucher Type" = TESetup."Voucher Type Breakfast Amount") THEN BEGIN
+                  TEDay."Cost Breakfast" := TELine.Amount * TELine.Quantity;
+                  TEVouchtype.GET(TELine."Voucher Type");
+                  IF TEVouchtype."Amount as Tax" THEN
+                    TEDay."Cost Breakfast" := TELine."Total Liable Tax (LCY)";
+                  TEDay."Line No. Hotel 2" := TELine."Line No.";
+                  TEDay."Paid By" := TELine."Paid By";
+                END;
+                IF (TELine."Voucher Type" = TETravel."Voucher Type Boarding") THEN BEGIN
+                  TEDay."Flat Rate Accomodation" := TRUE;
+                END;
+                IF (TELine."Voucher Type" = TETravel."Voucher Type Lodging") AND (TELine."Time From" = 0T) THEN BEGIN
+                  TEDay."Full Accomodation" := TRUE;
+                END;
+                IF TELine."Voucher Type" = TESetup."Voucher Type PIK Breakfast" THEN BEGIN
+                   IF (TELine."Percentage Substraction" <> 0) AND  (TELine."Percentage Substraction" <> 100) THEN BEGIN
+                      TEDay."Type Breakfast" := "Type Breakfast"::"Flat Rate";
+                      Abzug := Abzug::"Pauschale Versteuerung";
+                      TEDay.Breakfast := TRUE;
+                   END ELSE BEGIN
+                      TEDay."Type Breakfast" := "Type Breakfast"::PIK;
+                      TEDay.Breakfast := TRUE;
+                      IF TELine."Percentage Substraction" = 100 THEN
+                         TEDay."Type Breakfast" := "Type Breakfast"::Complete;
+
+                  END;
+                  TEDay."Line No. Breakfast Deduction" := TELine."Line No.";
+                END;
+                // Start KVS001.LUDU
+                IF i <> 1 THEN BEGIN
+                  TEDay.VALIDATE("Flat Rate Accomodation",TRUE);
+                END;
+
+                //Start KVSxxx.YZH
+                IF (TELine.Date = TETravel."Arrival Date")
+                  OR (TELine.Date = TETravel."Departure Date")
+                THEN BEGIN
+                //Stop KVSxxx.YZH
+                  IF TELine."Voucher Type" = TESetup."Voucher Type Lodging fix rate" THEN BEGIN// Verpfl. Pauschale Freileitung
+                    TEDay."Lodging fix rate" := TELine."Amount (LCY)";
+                  END;
+                  IF TELine."Voucher Type" = TESetup."Voucher Type Lodging taxable" THEN BEGIN// Verpfl. Pauschale steuerpfl. Freileitung
+                    TEDay."Lodging fix rate taxable" := TELine."Amount (LCY)";
+                  END;
+                //Start KVSxxx.YZH
+                END ELSE BEGIN
+                  IF TELine."Voucher Type" = TESetup."Vouch. Type Lodging fix rate 2" THEN BEGIN// Verpfl. Pauschale Freileitung
+                    TEDay."Lodging fix rate" := TELine."Amount (LCY)";
+                  END;
+                  IF TELine."Voucher Type" = TESetup."Voucher Type Lodging taxable 2" THEN BEGIN// Verpfl. Pauschale steuerpfl. Freileitung
+                    TEDay."Lodging fix rate taxable" := TELine."Amount (LCY)";
+                  END;
+                END;
+                //Stop KVSxxx.YZH
+                CalcLodgFixRateTaxedFromDayTable(TEDay,TELine);
+                // Stop KVS001.LUDU
+
+              END;
+              IF TELine."Voucher Type" <> TETravel."Voucher Type Lodging" THEN
+                TELine.DELETE;
+              IF TELine."Voucher Type" = TETravel."Voucher Type Lodging" THEN
+                IF TELine.Source = TELine.Source::Manual THEN BEGIN
+                  TETravel.SetShowCheckMessage(TETravel);
+                  TETravel.MODIFY;
+                END;
+            UNTIL TELine.NEXT = 0;
+
+      //    TELine.RESET;
+      //    TELine.SETFILTER("Voucher Type",'%1|%2',
+      //             TETravel."Voucher Type Driving",TETravel."Voucher Type Lodging");
+      //    TELine.SETRANGE("Account No.",TEDay."Account No");
+      //    TELine.SETRANGE("Part Account No.","Part Account No");
+      //    TELine.SETRANGE(TELine.Date,TEDay.Day);
+      //    IF TETravel."Kilometers Balanced" = TETravel."Kilometers Balanced"::Daily THEN BEGIN
+      //      IF TELine.FIND('-') THEN
+      //        REPEAT
+      //          IF TETravel."Kilometers Balanced" = TETravel."Kilometers Balanced"::Daily THEN BEGIN
+      //            IF (TELine."Voucher Type" = TETravel."Voucher Type Driving") THEN BEGIN
+      //              TEDay."Daily Kilometer Flat" := TRUE;
+      //              TEDay."Daily Kilometer" := TELine.Quantity;
+      //              TELine.DELETE(TRUE);
+      //            END;
+      //          END;
+      //
+      //            IF (TELine."Voucher Type" = TETravel."Voucher Type Lodging") AND (TELine."Time From" = 0T) THEN BEGIN
+      //              TEDay."Full Accomodation" := TRUE;
+      //
+      //            END;
+      //
+      //
+      //        UNTIL TELine.NEXT = 0;
+      //    END;
+      //    IF TEDay."Currency Rate" = 0 THEN
+      //      TEDay."Currency Rate" := 1;
+      //    TEDay."Amount (LCY)" := (TEDay."Cost Hotel" + TEDay."Cost Breakfast") / TEDay."Currency Rate";
+          TEDay.MODIFY;
+         END;
+      END ELSE
+       TEDay.Day := 0D;
+      END;
+      IF Wizard AND (No1 <> NoAlt) THEN
+        CurrPage.UPDATE;
+      NoAlt := No1;
+    END;
+
+    PROCEDURE Abspeichern@1113400000();
+    VAR
+      TELine2@1113400000 : Record 5050256;
+      TELine4@1113400001 : Record 5050256;
+      AccountType@1113400002 : 'NotTaxable,Taxable,PartlyTaxable,Undefined';
+    BEGIN
+      //WITH TEDay DO BEGIN
+      IF No1 <> 0 THEN BEGIN
+        //Day := CALCDATE('<-1D>',FromDate);
+        IF NOT TETravel.GET(TEDay."Account No",TEDay."Part Account No") THEN
+          EXIT;
+        FOR i := 1 TO No1 DO BEGIN
+          TEDay.GET(i,TEDay."Account No",TEDay."Part Account No");
+          IF TETravel."Travel-Type" <> '' THEN BEGIN
+            TETravelType.GET(TETravel."Travel-Type");
+          END;
+          IF (TETravel."Voucher Type Lodging" <> '') AND  (TETravel."Voucher Type Boarding" <> '') THEN
+            TELine.SETFILTER("Voucher Type",STRSUBSTNO('%1|%2|%3|%4|%5|', TESetup."Voucher Type PIK Breakfast",
+                            TESetup."Voucher Type PIK Lunch",TESetup."Voucher Type PIK Dinner",
+                            TESetup."Voucher Type Hotel w/o Breakf.",TESetup."Voucher Type Hotel w. Breakf.") +
+                            STRSUBSTNO('%1|%2|%3|%4|%5',
+                            TESetup."Voucher Type Htl. w. Brkf. abr",TESetup."VoucherType Htl. w/o Brkf. ab.",
+                            TETravel."Voucher Type Boarding",TESetup."Voucher Type Breakfast Amount",
+                            TETravel."Voucher Type Lodging"))
+          ELSE
+            IF TETravel."Voucher Type Boarding" <> '' THEN
+              TELine.SETFILTER("Voucher Type",STRSUBSTNO('%1|%2|%3|%4|%5|', TESetup."Voucher Type PIK Breakfast",
+                            TESetup."Voucher Type PIK Lunch",TESetup."Voucher Type PIK Dinner",
+                            TESetup."Voucher Type Hotel w/o Breakf.",TESetup."Voucher Type Hotel w. Breakf.") +
+                            STRSUBSTNO('%1|%2|%3|%4',
+                            TESetup."Voucher Type Htl. w. Brkf. abr",TESetup."VoucherType Htl. w/o Brkf. ab.",
+                            TETravel."Voucher Type Boarding",TESetup."Voucher Type Breakfast Amount"))
+            ELSE
+              IF (TETravel."Voucher Type Lodging" <> '')  THEN
+                TELine.SETFILTER("Voucher Type",STRSUBSTNO('%1|%2|%3|%4|%5|', TESetup."Voucher Type PIK Breakfast",
+                            TESetup."Voucher Type PIK Lunch",TESetup."Voucher Type PIK Dinner",
+                            TESetup."Voucher Type Hotel w/o Breakf.",TESetup."Voucher Type Hotel w. Breakf.") +
+                            STRSUBSTNO('%1|%2|%3|%4',
+                            TESetup."Voucher Type Htl. w. Brkf. abr",TESetup."VoucherType Htl. w/o Brkf. ab.",
+                            TESetup."Voucher Type Breakfast Amount",TETravel."Voucher Type Lodging"))
+
+              ELSE
+                TELine.SETFILTER("Voucher Type",STRSUBSTNO('%1|%2|%3|%4|%5|', TESetup."Voucher Type PIK Breakfast",
+                            TESetup."Voucher Type PIK Lunch",TESetup."Voucher Type PIK Dinner",
+                            TESetup."Voucher Type Hotel w/o Breakf.",TESetup."Voucher Type Hotel w. Breakf.") +
+                            STRSUBSTNO('%1|%2|%3',
+                            TESetup."Voucher Type Htl. w. Brkf. abr",TESetup."VoucherType Htl. w/o Brkf. ab.",
+                            TESetup."Voucher Type Breakfast Amount"));
+
+
+
+          TELine.SETRANGE("Account No.",TEDay."Account No");
+          TELine.SETRANGE("Part Account No.",TEDay."Part Account No");
+          TELine.SETRANGE(Date,TEDay.Day);
+          IF TELine.FIND('-') THEN
+            REPEAT
+              IF TELine."Voucher Type" <> '' THEN
+               TELine.DELETE(TRUE);
+            UNTIL TELine.NEXT = 0;
+        END;
+      END;
+      TELine3.RESET;
+      TELine3.SETRANGE("Account No.",TEDay."Account No");
+      TELine3.SETRANGE("Part Account No.",TEDay."Part Account No");
+      IF TELine3.FIND('+') THEN
+        LastLine := TELine3."Line No." + 20000
+      ELSE
+        LastLine := 10000;
+
+      FOR i := 1 TO No1 DO BEGIN
+        TEDay.GET(i,TEDay."Account No",TEDay."Part Account No");
+        IF (TEDay."Cost Hotel" <> 0) THEN BEGIN
+          TELine."Account No." := TEDay."Account No";
+          TELine."Part Account No." := TEDay."Part Account No";
+          TELine."Line No." := 0;
+          TELine.INIT;
+          IF TECountry.GET(TETravel."Country Code") THEN;
+          TEPartTravel.RESET;
+          TEPartTravel.SETCURRENTKEY
+             ("Table No.","Account No.","Part Account No.","Line No.","Date From","Time From");
+          TEPartTravel.SETRANGE("Table No.",5050275);
+          TEPartTravel.SETRANGE("Account No.",TEDay."Account No");
+          TEPartTravel.SETRANGE("Part Account No.",TEDay."Part Account No");
+          TEPartTravel.SETRANGE("Line No.",0);
+          TEPartTravel.SETFILTER("Date From",'<=%1',CALCDATE('<-1D>',TEDay.Day));
+          TEPartTravel.SETFILTER("Date Until",'>=%1',CALCDATE('<-1D>',TEDay.Day));
+          IF TEPartTravel.FIND('+') THEN BEGIN
+            IF TECountry.GET(TEPartTravel."Country Code") THEN;
+          END;
+          IF TECountry.Abroad = FALSE THEN BEGIN
+            IF  NOT TEDay.Breakfast THEN
+               TELine."Voucher Type" := TESetup."Voucher Type Hotel w/o Breakf."
+            ELSE
+               TELine."Voucher Type" := TESetup."Voucher Type Hotel w. Breakf.";
+          END ELSE BEGIN
+             IF NOT TEDay.Breakfast THEN
+               TELine."Voucher Type" := TESetup."VoucherType Htl. w/o Brkf. ab."
+             ELSE
+               TELine."Voucher Type" := TESetup."Voucher Type Htl. w. Brkf. abr";
+
+
+          END;
+
+          TELine.Date := TEDay.Day;
+          IF TEDay."Hotel Description" <> '' THEN
+            TELine.Description :=  TEDay."Hotel Description";
+          TELine3.RESET;
+          TELine3.SETCURRENTKEY("Account No.","Part Account No.","Voucher No.");
+
+          TELine3.SETRANGE("Account No.",TELine."Account No.");
+          TELine3.SETRANGE("Part Account No.",TELine."Part Account No.");
+          IF TELine3.FIND('+') THEN
+            TELine."Voucher No." := INCSTR(TELine3."Voucher No.")
+          ELSE
+            TELine."Voucher No." := '1';
+          TELine.INSERT(TRUE);
+          TELine."Country Code" := TECountry.Code;
+          TELine.Wizard := TRUE;
+          TELine.VALIDATE("Voucher Type");
+          TELine.Quantity := 1;
+          TELine."Paid By" := TEDay."Paid By";
+          TELine."Offset-Account" := '';
+          TELine.VALIDATE("Paid By");
+          TELine."Currency Code" := TEDay.Currency;
+          TELine."Currency Factor" := TEDay."Currency Rate";
+          TELine.VALIDATE("Currency Code");
+          TELine.VALIDATE(Quantity);
+          TELine.Amount := TEDay."Cost Hotel";
+          TELine."Source Of Amount" := TELine."Source Of Amount"::Manual;
+          TELine.VALIDATE(Amount);
+          TELine.VALIDATE(TELine."Shortcut Dimension 1 Code",TEDay."Shortcut Dimension 1 Code");
+          TELine.VALIDATE(TELine."Shortcut Dimension 2 Code",TEDay."Shortcut Dimension 2 Code");
+          TELine.MODIFY(TRUE);
+
+        END;
+        IF (TEDay."Cost Breakfast" <> 0) THEN BEGIN
+          TELine.RESET;
+          TELine."Account No." := TEDay."Account No";
+          TELine."Part Account No." := TEDay."Part Account No";
+          TELine."Line No." := 0;
+          "Vouch No." := INCSTR(TELine."Voucher No.");
+          TELine.INIT;
+          TELine."Voucher No." := "Vouch No.";
+          TELine.Date := TEDay.Day;
+          TELine."Voucher Type" := TESetup."Voucher Type Breakfast Amount";
+          TELine.VALIDATE("Voucher Type");
+          TELine2.RESET;
+          TELine2.SETRANGE("Account No.",TELine."Account No.");
+          TELine2.SETRANGE("Part Account No.",TELine."Part Account No.");
+          TELine2.SETRANGE(Date,TEDay.Day);
+          TELine2.SETRANGE("Voucher Type",TESetup."Voucher Type Breakfast Amount");
+          IF TELine2.FINDFIRST THEN BEGIN
+            TELine := TELine2;
+
+          END ELSE BEGIN
+            TELine.INSERT(TRUE);
+
+          END;
+          TELine.Date := TEDay.Day;
+          TELine.Quantity := 1;
+          TELine."Paid By" := TEDay."Paid By";
+
+          TELine."Offset-Account" := '';
+
+          TELine.VALIDATE("Paid By");
+          TEPartTravel.RESET;
+          TEPartTravel.SETCURRENTKEY
+             ("Table No.","Account No.","Part Account No.","Line No.","Date From","Time From");
+          TEPartTravel.SETRANGE("Table No.",5050275);
+          TEPartTravel.SETRANGE("Account No.","Account No");
+          TEPartTravel.SETRANGE("Part Account No.","Part Account No");
+          TEPartTravel.SETRANGE("Line No.",0);
+          TEPartTravel.SETFILTER("Date From",'<=%1',CALCDATE('<-1D>',TEDay.Day));
+          TEPartTravel.SETFILTER("Date Until",'>=%1',CALCDATE('<-1D>',TEDay.Day));
+
+          IF TEPartTravel.FIND('+') THEN BEGIN
+            IF TECountry.GET(TEPartTravel."Country Code") THEN;
+          END ELSE
+            IF TECountry.GET(TETravel."Country Code") THEN;
+
+
+          TELine."Currency Code" := TEDay.Currency;
+          TELine."Currency Factor" := TEDay."Currency Rate";
+          TELine.VALIDATE("Currency Code");
+
+          TELine.VALIDATE(Quantity);
+          TELine.VALIDATE("Shortcut Dimension 1 Code",TEDay."Shortcut Dimension 1 Code");
+          TELine.VALIDATE("Shortcut Dimension 2 Code",TEDay."Shortcut Dimension 2 Code");
+
+          TELine.Amount := TEDay."Cost Breakfast";
+          TELine."Source Of Amount" := TELine."Source Of Amount"::Manual;
+          TELine.VALIDATE(Amount);
+          TELine.MODIFY(TRUE);
+        END;
+
+        IF ((TEDay."Type Breakfast" <> "Type Breakfast":: " ") OR TEDay.Breakfast) AND
+          NOT (TEDay."Full Accomodation") THEN BEGIN
+          TELine."Account No." := "Account No";
+          TELine."Part Account No." := "Part Account No";
+          TELine."Line No." := 0;
+          "Vouch No." := INCSTR(TELine."Voucher No.");
+          TELine.INIT;
+          TEPartTravel.RESET;
+          TEPartTravel.SETCURRENTKEY
+             ("Table No.","Account No.","Part Account No.","Line No.","Date From","Time From");
+          TEPartTravel.SETRANGE("Table No.",5050275);
+          TEPartTravel.SETRANGE("Account No.","Account No");
+          TEPartTravel.SETRANGE("Part Account No.","Part Account No");
+          TEPartTravel.SETRANGE("Line No.",0);
+          TEPartTravel.SETFILTER("Date From",'<=%1',CALCDATE('<-1D>',TEDay.Day));
+          TEPartTravel.SETFILTER("Date Until",'>=%1',CALCDATE('<-1D>',TEDay.Day));
+          IF TEPartTravel.FIND('+') THEN BEGIN
+            IF TECountry.GET(TEPartTravel."Country Code") THEN;
+
+          END ELSE
+            IF TECountry.GET(TETravel."Country Code") THEN;
+
+          //IF (TECountry.Abroad AND (TEDay."Type Breakfast" <> DefaultBreakfastAB)) OR
+             //(NOT TECountry.Abroad AND (TEDay."Type Breakfast" <> DefaultBreakfast)) OR (TEDay."Cost Hotel" <> 0)  THEN BEGIN
+            TELine3.RESET;
+
+            TELine3.SETRANGE("Account No.",TELine."Account No.");
+            TELine3.SETRANGE("Part Account No.",TELine."Part Account No.");
+            TELine3.SETRANGE("Voucher Type",TESetup."Voucher Type PIK Breakfast");
+            TELine3.SETRANGE(Date,TEDay.Day);
+            IF NOT TELine3.FIND('-') THEN
+               TELine.INSERT(TRUE)
+            ELSE
+              TELine := TELine3;
+
+            TELine."Voucher No." := "Vouch No.";
+            TELine.Date := TEDay.Day;
+            TELine."Voucher Type" := TESetup."Voucher Type PIK Breakfast";
+            IF TEDay."Type Breakfast" = "Type Breakfast"::"Flat Rate" THEN BEGIN
+              //TELine.Description := Text007;
+              TELine."Percentage Substraction" := 20;
+              //TELine.VALIDATE("Liable To Tax",FALSE);
+
+            END;
+            IF TEDay."Type Breakfast" = "Type Breakfast"::Complete THEN BEGIN
+              //TELine.Description := Text008;
+              TELine."Percentage Substraction" := 100;
+             // TELine.VALIDATE("Liable To Tax",FALSE);
+            END;
+
+            TELine.Wizard := TRUE;
+            TELine.VALIDATE("Voucher Type");
+            TELine.Date := TEDay.Day;
+            TEVouchtype.GET(TELine."Voucher Type");
+           // TELine."Liable To Tax" := TEVouchtype."Liable To Tax";
+
+
+            IF TEDay."Type Breakfast" = "Type Breakfast"::"Flat Rate" THEN BEGIN
+              //TELine.Description := Text007;
+              TELine."Percentage Substraction" := 20;
+           //   TELine.VALIDATE("Liable To Tax",FALSE);
+
+            END;
+            IF TEDay."Type Breakfast" = "Type Breakfast"::Complete THEN BEGIN
+              //TELine.Description := Text008;
+              TELine."Percentage Substraction" := 100;
+
+            END;
+            TELine."Voucher No." := '0';
+            TELine.MODIFY(TRUE);
+          END;
+
+        IF ((TEDay."Type Dinner" <> "Type Dinner"::" ") OR (TEDay.Dinner)) AND NOT (TEDay."Full Accomodation") THEN BEGIN
+          TELine."Account No." := "Account No";
+          TELine."Part Account No." := "Part Account No";
+          TELine."Line No." := 0;
+          "Vouch No." := INCSTR(TELine."Voucher No.");
+          TELine.INIT;
+          TEPartTravel.RESET;
+          TEPartTravel.SETCURRENTKEY
+             ("Table No.","Account No.","Part Account No.","Line No.","Date From","Time From");
+          TEPartTravel.SETRANGE("Table No.",5050275);
+          TEPartTravel.SETRANGE("Account No.","Account No");
+          TEPartTravel.SETRANGE("Part Account No.","Part Account No");
+          TEPartTravel.SETRANGE("Line No.",0);
+          TEPartTravel.SETFILTER("Date From",'<=%1',CALCDATE('<-1D>',TEDay.Day));
+          TEPartTravel.SETFILTER("Date Until",'>=%1',CALCDATE('<-1D>',TEDay.Day));
+
+          IF TEPartTravel.FIND('+') THEN BEGIN
+            IF TECountry.GET(TEPartTravel."Country Code") THEN;
+          END ELSE
+            IF TECountry.GET(TETravel."Country Code") THEN;
+          TELine."Voucher No." := "Vouch No.";
+          TELine."Voucher Type" := TESetup."Voucher Type PIK Dinner";
+          IF TEDay."Type Dinner" = "Type Dinner"::"Flat Rate" THEN BEGIN
+            //TELine."Percentage Substraction" := 40;
+            //TELine.Description := 'Pauschale Abend';
+          END;
+          TELine.INSERT(TRUE);
+          TELine.Date := TEDay.Day;
+          TEVouchtype.GET(TELine."Voucher Type");
+          TELine."Liable To Tax" := TEVouchtype."Liable To Tax";
+          TELine.VALIDATE("Shortcut Dimension 1 Code",TEDay."Shortcut Dimension 1 Code");
+          TELine.VALIDATE("Shortcut Dimension 2 Code",TEDay."Shortcut Dimension 2 Code");
+
+          TELine.Wizard := TRUE;
+          TELine.VALIDATE("Voucher Type");
+
+
+          IF TEDay."Type Dinner" = "Type Dinner"::"Flat Rate" THEN BEGIN
+            //TELine."Percentage Substraction" := 40;
+            //TELine.Description := 'Pauschale Abend';
+          END;
+          TELine."Voucher No." := '0';
+          TELine.MODIFY(TRUE);
+
+
+        END;
+        IF ((TEDay."Type Lunch" <> "Type Lunch"::" ") OR (TEDay.Lunch)) AND NOT (TEDay."Full Accomodation") THEN BEGIN
+          TELine."Account No." := "Account No";
+          TELine."Part Account No." := "Part Account No";
+          TELine."Line No." := 0;
+          "Vouch No." := INCSTR(TELine."Voucher No.");
+          TELine.INIT;
+          TELine."Voucher Type" := TESetup."Voucher Type PIK Lunch";
+          TELine."Voucher No." := "Vouch No.";
+          TELine.INSERT(TRUE);
+          TELine.Date := TEDay.Day;
+          TEPartTravel.RESET;
+          TEPartTravel.SETCURRENTKEY
+             ("Table No.","Account No.","Part Account No.","Line No.","Date From","Time From");
+          TEPartTravel.SETRANGE("Table No.",5050275);
+          TEPartTravel.SETRANGE("Account No.","Account No");
+          TEPartTravel.SETRANGE("Part Account No.","Part Account No");
+          TEPartTravel.SETRANGE("Line No.",0);
+          TEPartTravel.SETFILTER("Date From",'<=%1',CALCDATE('<-1D>',TEDay.Day));
+          TEPartTravel.SETFILTER("Date Until",'>=%1',CALCDATE('<-1D>',TEDay.Day));
+
+          IF TEPartTravel.FIND('+') THEN BEGIN
+            IF TECountry.GET(TEPartTravel."Country Code") THEN;
+          END ELSE
+            IF TECountry.GET(TETravel."Country Code") THEN;
+
+          IF TEDay."Type Lunch" = "Type Lunch"::"Flat Rate" THEN BEGIN
+            //TELine."Percentage Substraction" := 40;
+            //TELine.Description := 'Pauschale Mittag';
+          END;
+          TEVouchtype.GET(TELine."Voucher Type");
+          TELine."Liable To Tax" := TEVouchtype."Liable To Tax";
+          TELine.VALIDATE("Shortcut Dimension 1 Code",TEDay."Shortcut Dimension 1 Code");
+          TELine.VALIDATE("Shortcut Dimension 2 Code",TEDay."Shortcut Dimension 2 Code");
+
+          TELine.Wizard := TRUE;
+          TELine.VALIDATE("Voucher Type");
+
+          IF TEDay."Type Lunch" = "Type Lunch"::"Flat Rate" THEN BEGIN
+            //TELine."Percentage Substraction" := 40;
+            //TELine.Description := 'Pauschale Mittag';
+          END;
+          TELine."Voucher No." := '0';
+          TELine.MODIFY(TRUE);
+        END;
+        IF (TEDay."Flat Rate Accomodation" = TRUE)  THEN BEGIN
+          IF TETravel."Voucher Type Boarding" <> '' THEN BEGIN
+            TELine."Account No." := "Account No";
+            TELine."Part Account No." := "Part Account No";
+            TELine."Line No." := 0;
+            "Vouch No." := INCSTR(TELine."Voucher No.");
+            TELine.INIT;
+            TELine."Voucher Type" := TETravel."Voucher Type Boarding";
+            TELine."Voucher No." := "Vouch No.";
+            TELine.INSERT(TRUE);
+            TELine.Date := TEDay.Day;
+            TEVouchtype.GET(TELine."Voucher Type");
+            TELine."Liable To Tax" := TEVouchtype."Liable To Tax";
+            TELine.VALIDATE("Shortcut Dimension 1 Code",TEDay."Shortcut Dimension 1 Code");
+            TELine.VALIDATE("Shortcut Dimension 2 Code",TEDay."Shortcut Dimension 2 Code");
+
+            TELine.Wizard := TRUE;
+            TELine.VALIDATE("Voucher Type");
+
+            TELine.MODIFY(TRUE);
+          END;
+        END;
+
+        IF (TEDay."Daily Kilometer Flat" = TRUE)  THEN BEGIN
+          IF TETravel."Voucher Type Driving" <> '' THEN BEGIN
+            TELine."Account No." := "Account No";
+            TELine."Part Account No." := "Part Account No";
+            TELine."Line No." := 0;
+            "Vouch No." := INCSTR(TELine."Voucher No.");
+            TELine.INIT;
+            TELine."Voucher Type" := TETravel."Voucher Type Driving";
+            TELine."Voucher No." := "Vouch No.";
+            TELine.INSERT(TRUE);
+            TELine.Date := TEDay.Day;
+            TELine.Quantity := TETravel.Kilometers;
+            TELine.Wizard := TRUE;
+            TELine.VALIDATE("Voucher Type");
+            TELine.VALIDATE("Shortcut Dimension 1 Code",TEDay."Shortcut Dimension 1 Code");
+            TELine.VALIDATE("Shortcut Dimension 2 Code",TEDay."Shortcut Dimension 2 Code");
+
+            TELine.MODIFY(TRUE);
+          END;
+        END;
+        // Start KVS001.LUDU
+        IF (TEDay."Lodging fix rate taxed" <> 0) THEN BEGIN
+          TELine.RESET;
+          TELine."Account No." := TEDay."Account No";
+          TELine."Part Account No." := TEDay."Part Account No";
+          TELine."Line No." := 0;
+          "Vouch No." := INCSTR(TELine."Voucher No.");
+          TELine.INIT;
+          TELine."Voucher No." := "Vouch No.";
+          TELine.Date := TEDay.Day;
+          //Start KVSxxx.YZH
+          IF (TELine.Date = TETravel."Arrival Date")
+            OR (TELine.Date = TETravel."Departure Date")
+          THEN BEGIN
+          //Stop KVSxxx.YZH
+            TELine."Voucher Type" := TESetup."Voucher Type Lodging taxed";
+          //Start KVSxxx.YZH
+          END ELSE BEGIN
+            TELine."Voucher Type" := TESetup."Voucher Type Lodging taxed 2";
+          END;
+          //Stop KVSxxx.YZH
+          TELine.VALIDATE("Voucher Type");
+          TELine2.RESET;
+          TELine2.SETRANGE("Account No.",TELine."Account No.");
+          TELine2.SETRANGE("Part Account No.",TELine."Part Account No.");
+          TELine2.SETRANGE(Date,TEDay.Day);
+          //Start KVSxxx.YZH
+          IF (TELine.Date = TETravel."Arrival Date")
+            OR (TELine.Date = TETravel."Departure Date")
+          THEN BEGIN
+          //Stop KVSxxx.YZH
+            TELine2.SETRANGE("Voucher Type",TESetup."Voucher Type Lodging taxed");
+          //Start KVSxxx.YZH
+          END ELSE BEGIN
+            TELine2.SETRANGE("Voucher Type",TESetup."Voucher Type Lodging taxed 2");
+          END;
+          //Stop KVSxxx.YZH
+
+          IF TELine2.FINDFIRST THEN BEGIN
+            TELine := TELine2;
+          END ELSE BEGIN
+            TELine.INSERT(TRUE);
+          END;
+          TELine.Date := TEDay.Day;
+          TELine.Quantity := 1;
+          TELine."Paid By" := TEDay."Paid By";
+          TELine."Offset-Account" := '';
+          TELine.VALIDATE("Paid By");
+          TEPartTravel.RESET;
+          TEPartTravel.SETCURRENTKEY
+             ("Table No.","Account No.","Part Account No.","Line No.","Date From","Time From");
+          TEPartTravel.SETRANGE("Table No.",5050275);
+          TEPartTravel.SETRANGE("Account No.","Account No");
+          TEPartTravel.SETRANGE("Part Account No.","Part Account No");
+          TEPartTravel.SETRANGE("Line No.",0);
+          TEPartTravel.SETFILTER("Date From",'<=%1',CALCDATE('<-1D>',TEDay.Day));
+          TEPartTravel.SETFILTER("Date Until",'>=%1',CALCDATE('<-1D>',TEDay.Day));
+          IF TEPartTravel.FIND('+') THEN BEGIN
+            IF TECountry.GET(TEPartTravel."Country Code") THEN;
+          END ELSE
+            IF TECountry.GET(TETravel."Country Code") THEN;
+          TELine."Currency Code" := TEDay.Currency;
+          TELine."Currency Factor" := TEDay."Currency Rate";
+          TELine.VALIDATE("Currency Code");
+          TELine.VALIDATE(Quantity);
+          TELine.VALIDATE("Shortcut Dimension 1 Code",TEDay."Shortcut Dimension 1 Code");
+          TELine.VALIDATE("Shortcut Dimension 2 Code",TEDay."Shortcut Dimension 2 Code");
+          TELine.Amount := TEDay."Lodging fix rate taxed";
+          TELine."Source Of Amount" := TELine."Source Of Amount"::Manual;
+          TELine.VALIDATE(Amount);
+          TELine.MODIFY(TRUE);
+        END;
+        // Stop KVS001.LUDU
+      END;
+      //CRK712143_25 Start
+      AccountType := AccountType::Undefined;
+      IF TETravel.GET("Account No","Part Account No") THEN
+        TETravel.Automatism(TETravel,TETravel,1);
+      FOR "No." := 1 TO No1 DO BEGIN
+         IF TEDay.FINDFIRST THEN BEGIN
+           REPEAT
+              IF (AccountType = AccountType::NotTaxable) AND  TEDay."Three Month Travel" THEN
+                AccountType := AccountType::PartlyTaxable;
+              IF (AccountType = AccountType::Taxable) AND  NOT TEDay."Three Month Travel" THEN
+                AccountType := AccountType::PartlyTaxable;
+
+              IF TEDay."Three Month Travel" AND (AccountType = AccountType::Undefined) THEN
+                AccountType := AccountType::Taxable;
+              IF NOT TEDay."Three Month Travel" AND (AccountType = AccountType::Undefined) THEN
+                AccountType := AccountType::NotTaxable;
+
+
+          UNTIL TEDay.NEXT = 0;
+          TETravel."Account Type" := AccountType;
+          IF TETravel."Account Type" = TETravel."Account Type"::" " THEN
+            TETravel.VALIDATE("Account Type");
+          TETravel.MODIFY;
+        END;
+      END;
+
+      TELine.Checkboarding(TRUE,"Account No","Part Account No");
+
+      TELine.RecalculateCountrycode("Account No","Part Account No",TETravel."Country Code",TETravel);
+      TELine3.RESET;
+      TELine3.SETFILTER("Account No.","Account No");
+      TELine3.SETRANGE("Part Account No.","Part Account No");
+      TELine3.SETRANGE("Voucher Type",TETravel."Voucher Type Lodging");
+
+      FOR "No." := 1 TO No1 DO BEGIN
+         IF TEDay.FINDFIRST THEN BEGIN
+           REPEAT
+              TELine3.SETRANGE(TELine3.Date,TEDay.Day);
+              IF TELine3.FIND('-') THEN
+                REPEAT
+                  IF TEDay."Full Accomodation" THEN BEGIN
+                    TELine3."Time From" := 0T;
+                    TELine3."Time Until" := 0T;
+                    TELine3.Duration := -1;
+                    TELine3.VALIDATE(Amount);
+                    TELine3.MODIFY;
+                  END;
+                UNTIL TELine3.NEXT = 0;
+          UNTIL TEDay.NEXT = 0;
+        END;
+      END;
+      //CRK712143_25 End
+    END;
+
+    PROCEDURE FrÅhstÅcksabzugberechnen@1113400001();
+    VAR
+      TEVouchtype1@1113400000 : Record 5050251;
+      TEVouchtype2@1113400001 : Record 5050251;
+    BEGIN
+      TESetup.GET;
+      IF TEVouchtype1.GET(TESetup."Voucher Type Hotel w. Breakf.") THEN BEGIN
+         IF TEVouchtype2.GET(TEVouchtype1."Additional Voucher Type") THEN BEGIN
+            IF  TEVouchtype2."Legal Voucher Type" = TEVouchtype2."Legal Voucher Type"::"Breakfast Deduction" THEN
+              DefaultBreakfast := DefaultBreakfast::"Pauschale Versteuerung"
+            ELSE
+              DefaultBreakfast := DefaultBreakfast::Sachbezug;
+
+         END;
+      END;
+      IF TEVouchtype1.GET(TESetup."Voucher Type Htl. w. Brkf. abr") THEN BEGIN
+         IF TEVouchtype2.GET(TEVouchtype1."Additional Voucher Type") THEN BEGIN
+            IF  TEVouchtype2."Legal Voucher Type" = TEVouchtype2."Legal Voucher Type"::"Breakfast Deduction" THEN
+              DefaultBreakfastAB := DefaultBreakfastAB::"Pauschale Versteuerung"
+            ELSE
+              DefaultBreakfastAB := DefaultBreakfastAB::Sachbezug;
+         END;
+      END;
+    END;
+
+    PROCEDURE SetfieldstoEditable@1113400002();
+    BEGIN
+      IF Number = 1 THEN BEGIN
+        CostBreakfastEditable := TRUE;
+        TypeBreakfastEditable := TRUE;
+        FlatRateEditable := FALSE;
+        BreakfastEditable := TRUE;
+        CostHotelEditable := FALSE;
+        HotelDescriptionEditable := FALSE;
+      END ELSE BEGIN
+        FlatRateEditable := TRUE;
+        CostHotelEditable := TRUE;
+        CostBreakfastEditable := TRUE;
+        TypeBreakfastEditable := TRUE;
+        BreakfastEditable := TRUE;
+        HotelDescriptionEditable := TRUE;
+      END;
+    END;
+
+    LOCAL PROCEDURE _KVSF_@50003();
+    BEGIN
+    END;
+
+    PROCEDURE CalcLodgFixRateTaxedFromDayTable@50002(CRKDayPar@50001 : Record 5050278;CRKLinePar@50002 : Record 5050256);
+    VAR
+      CRKRateLoc@50000 : Record 5050252;
+      TaxfreeAmtLoc@50003 : Decimal;
+      _KVSVL_@50004 : Boolean;
+      CRKPartAccountLoc@50005 : Record 5050255;
+    BEGIN
+      CRKRateLoc.SETRANGE("Voucher Type",TESetup."Voucher Type Boarding");
+      CRKRateLoc.SETRANGE(Display,TRUE);
+      CRKRateLoc.SETRANGE(Country,CRKLinePar."Country Code");
+      // CRKRateLoc.SETRANGE("Expenses Group",CRKLinePar."Expenses Group");
+      CRKRateLoc.SETFILTER("Valid From",'<%1',CRKLinePar.Date);
+      IF CRKRateLoc.FINDFIRST THEN BEGIN
+        IF NOT CRKDayPar."Flat Rate Accomodation" THEN BEGIN
+          TaxfreeAmtLoc := 0;
+        END ELSE BEGIN
+          TaxfreeAmtLoc := CRKRateLoc."Taxfree Amount";
+        END;
+        //Start KVSxxx.YZH
+        CRKPartAccountLoc.GET(CRKLinePar."Account No.", CRKLinePar."Part Account No.");
+        IF (CRKDayPar.Day = CRKPartAccountLoc."Departure Date")
+          OR (CRKDayPar.Day = CRKPartAccountLoc."Arrival Date")
+        THEN BEGIN
+        //Stop KVSxxx.YZH
+          TEDay."Lodging fix rate taxed" := TESetup."Daily Total" - (TEDay."Lodging fix rate" + TEDay."Lodging fix rate taxable" + TaxfreeAmtLoc);
+        //Start KVSxxx.YZH
+        END ELSE BEGIN
+          TEDay."Lodging fix rate taxed" := TESetup."Daily Total 2" - (TEDay."Lodging fix rate" + TEDay."Lodging fix rate taxable" + TaxfreeAmtLoc);
+        END;
+        //Stop KVSxxx.YZH
+
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-30  stw     217          Copied from Page 5050298
+                              0217         Logic added to optimize fix rate
+      001 2023-04-17  YZH     HOER46-21    use differen rate for "Arrival Date", "Departure Date" and "during the travel"
+    }
+    END.
+  }
+}
+

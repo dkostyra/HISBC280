@@ -1,0 +1,4846 @@
+OBJECT Page 11102064 OM - Edit Table Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.01.21;
+    Time=12:00:00;
+    Version List=OMA15.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Edit Table Data Setup;
+               ENU=Edit Table Data Setup;
+               ESP=Edit Table Data Setup;
+               FRA=Edit Table Data Setup;
+               NLD=Tabeldata wijzigen Setup;
+               DEA=Edit Table Data Setup];
+    ApplicationArea=#All;
+    SourceTable=Table11102035;
+    DataCaptionExpr='OM - Setup';
+    DelayedInsert=Yes;
+    PageType=List;
+    OnInit=BEGIN
+             Ctr1Visible := TRUE;
+             Ctr2Visible := TRUE;
+             Ctr3Visible := TRUE;
+             Ctr4Visible := TRUE;
+             Ctr5Visible := TRUE;
+             Ctr6Visible := TRUE;
+             Ctr7Visible := TRUE;
+             Ctr8Visible := TRUE;
+             Ctr9Visible := TRUE;
+             Ctr10Visible := TRUE;
+             Ctr11Visible := TRUE;
+             Ctr12Visible := TRUE;
+             Ctr13Visible := TRUE;
+             Ctr14Visible := TRUE;
+             Ctr31Visible := TRUE;
+             Ctr33Visible := TRUE;
+             Ctr35Visible := TRUE;
+             Ctr37Visible := TRUE;
+             Ctr39Visible := TRUE;
+             Ctr42Visible := TRUE;
+             Ctr43Visible := TRUE;
+             Ctr44Visible := TRUE;
+             Ctr45Visible := TRUE;
+             Ctr46Visible := TRUE;
+             Ctr47Visible := TRUE;
+             Ctr48Visible := TRUE;
+             Ctr50Visible := TRUE;
+             Ctr51Visible := TRUE;
+             Ctr52Visible := TRUE;
+             Ctr53Visible := TRUE;
+             Ctr54Visible := TRUE;
+             Ctr55Visible := TRUE;
+             Ctr56Visible := TRUE;
+             Ctr57Visible := TRUE;
+             Ctr58Visible := TRUE;
+             Ctr59Visible := TRUE;
+             Ctr60Visible := TRUE;
+             Ctr61Visible := TRUE;
+             Ctr62Visible := TRUE;
+             Ctr64Visible := TRUE;
+             Ctr65Visible := TRUE;
+             Ctr67Visible := TRUE;
+             Ctr68Visible := TRUE;
+             Ctr69Visible := TRUE;
+             Ctr70Visible := TRUE;
+             Ctr71Visible := TRUE;
+             Ctr72Visible := TRUE;
+             Ctr73Visible := TRUE;
+             Ctr74Visible := TRUE;
+             Ctr75Visible := TRUE;
+             Ctr76Visible := TRUE;
+             Ctr77Visible := TRUE;
+             Ctr78Visible := TRUE;
+             Ctr79Visible := TRUE;
+             Ctr80Visible := TRUE;
+             Ctr81Visible := TRUE;
+             Ctr82Visible := TRUE;
+             Ctr83Visible := TRUE;
+             Ctr84Visible := TRUE;
+             Ctr85Visible := TRUE;
+             Ctr86Visible := TRUE;
+             Ctr88Visible := TRUE;
+             Ctr89Visible := TRUE;
+             Ctr90Visible := TRUE;
+             Ctr91Visible := TRUE;
+             Ctr92Visible := TRUE;
+             Ctr93Visible := TRUE;
+             Ctr94Visible := TRUE;
+             Ctr95Visible := TRUE;
+             Ctr96Visible := TRUE;
+             Ctr97Visible := TRUE;
+             Ctr98Visible := TRUE;
+             Ctr99Visible := TRUE;
+             Ctr100Visible := TRUE;
+             Ctr101Visible := TRUE;
+             Ctr102Visible := TRUE;
+             Ctr103Visible := TRUE;
+             Ctr104Visible := TRUE;
+             Ctr105Visible := TRUE;
+             Ctr106Visible := TRUE;
+             Ctr107Visible := TRUE;
+             Ctr108Visible := TRUE;
+             Ctr109Visible := TRUE;
+             Ctr110Visible := TRUE;
+             Ctr111Visible := TRUE;
+             Ctr112Visible := TRUE;
+             Ctr113Visible := TRUE;
+             Ctr114Visible := TRUE;
+             Ctr115Visible := TRUE;
+             Ctr116Visible := TRUE;
+             Ctr117Visible := TRUE;
+             Ctr118Visible := TRUE;
+             Ctr119Visible := TRUE;
+             Ctr120Visible := TRUE;
+             Ctr121Visible := TRUE;
+             Ctr122Visible := TRUE;
+             Ctr123Visible := TRUE;
+             Ctr124Visible := TRUE;
+             Ctr125Visible := TRUE;
+             Ctr126Visible := TRUE;
+             Ctr127Visible := TRUE;
+             Ctr128Visible := TRUE;
+             Ctr129Visible := TRUE;
+             Ctr130Visible := TRUE;
+             Ctr131Visible := TRUE;
+             Ctr132Visible := TRUE;
+             Ctr133Visible := TRUE;
+             Ctr134Visible := TRUE;
+             Ctr135Visible := TRUE;
+             Ctr136Visible := TRUE;
+             Ctr137Visible := TRUE;
+             Ctr138Visible := TRUE;
+             Ctr139Visible := TRUE;
+             Ctr140Visible := TRUE;
+             Ctr141Visible := TRUE;
+             Ctr150Visible := TRUE;
+             Ctr151Visible := TRUE;
+             Ctr152Visible := TRUE;
+             Ctr153Visible := TRUE;
+             Ctr154Visible := TRUE;
+             Ctr155Visible := TRUE;
+             Ctr156Visible := TRUE;
+             Ctr157Visible := TRUE;
+             Ctr158Visible := TRUE;
+             Ctr159Visible := TRUE;
+             Ctr160Visible := TRUE;
+             Ctr161Visible := TRUE;
+             Ctr162Visible := TRUE;
+             Ctr163Visible := TRUE;
+             Ctr164Visible := TRUE;
+             Ctr165Visible := TRUE;
+             Ctr166Visible := TRUE;
+             Ctr167Visible := TRUE;
+             Ctr168Visible := TRUE;
+             Ctr170Visible := TRUE;
+             Ctr171Visible := TRUE;
+             Ctr172Visible := TRUE;
+             Ctr173Visible := TRUE;
+             Ctr174Visible := TRUE;
+             Ctr175Visible := TRUE;
+             Ctr176Visible := TRUE;
+             Ctr177Visible := TRUE;
+             Ctr178Visible := TRUE;
+             Ctr179Visible := TRUE;
+             Ctr180Visible := TRUE;
+             Ctr181Visible := TRUE;
+             Ctr182Visible := TRUE;
+             Ctr183Visible := TRUE;
+             Ctr184Visible := TRUE;
+             Ctr185Visible := TRUE;
+             Ctr200Visible := TRUE;
+             Ctr201Visible := TRUE;
+             Ctr202Visible := TRUE;
+             Ctr203Visible := TRUE;
+             Ctr204Visible := TRUE;
+             Ctr205Visible := TRUE;
+             Ctr206Visible := TRUE;
+             Ctr207Visible := TRUE;
+             Ctr250Visible := TRUE;
+             Ctr251Visible := TRUE;
+             Ctr252Visible := TRUE;
+             Ctr253Visible := TRUE;
+             Ctr254Visible := TRUE;
+             Ctr255Visible := TRUE;
+             Ctr256Visible := TRUE;
+             Ctr257Visible := TRUE;
+             Ctr258Visible := TRUE;
+             Ctr259Visible := TRUE;
+             Ctr260Visible := TRUE;
+             Ctr261Visible := TRUE;
+             Ctr262Visible := TRUE;
+             Ctr263Visible := TRUE;
+             gValidate := TRUE;
+           END;
+
+    OnOpenPage=VAR
+                 TableFilterMgt@1000 : Codeunit 11102100;
+                 RecRef@1001 : RecordRef;
+               BEGIN
+                 gCompanyName := COMPANYNAME;
+
+                 IF FORMAT(TmpAction.Filter) <> '' THEN BEGIN
+                   RecRef.OPEN(11102035);
+                   TableFilterMgt.FilterRecRef(RecRef, FORMAT(TmpAction.Filter), 0);
+                   SETVIEW(RecRef.GETVIEW);
+                 END;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       FillVariables;
+                     END;
+
+    OnNewRecord=BEGIN
+                  FillVariables;
+                END;
+
+    OnInsertRecord=BEGIN
+                     IF gValidate THEN
+                       EXIT(TRUE)
+                     ELSE BEGIN
+                       INSERT;
+                       EXIT(FALSE);
+                     END;
+                   END;
+
+    OnModifyRecord=BEGIN
+                     IF gValidate THEN
+                       EXIT(TRUE)
+                     ELSE BEGIN
+                       MODIFY;
+                       EXIT(FALSE);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF gValidate THEN
+                       EXIT(TRUE)
+                     ELSE BEGIN
+                       DELETE;
+                       EXIT(FALSE);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 2       ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unctions;
+                                 ENU=F&unctions;
+                                 ESP=F&unctions;
+                                 FRA=F&unctions;
+                                 NLD=F&uncties;
+                                 DEA=F&unctions] }
+      { 3       ;2   ;Action    ;
+                      CaptionML=[DEU=Show Table Data;
+                                 ENU=Show Table Data;
+                                 ESP=Show Table Data;
+                                 FRA=Show Table Data;
+                                 NLD=Tabelinhoud tonen;
+                                 DEA=Show Table Data];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                               BEGIN
+                                 TableMgt.RunTable(11102035);
+                               END;
+                                }
+      { 4       ;2   ;Separator  }
+      { 5       ;2   ;ActionGroup;
+                      CaptionML=[DEU=Export;
+                                 ENU=Export;
+                                 ESP=Export;
+                                 FRA=Export;
+                                 NLD=Exporteren;
+                                 DEA=Export];
+                      Image=Export }
+      { 6       ;3   ;Action    ;
+                      CaptionML=[DEU=Export as &CSV;
+                                 ENU=Export as &CSV;
+                                 ESP=Export as &CSV;
+                                 FRA=Export as &CSV;
+                                 NLD=Exporteren in &CSV formaat;
+                                 DEA=Export as &CSV];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.ExportAsCsv;
+                               END;
+                                }
+      { 7       ;3   ;Action    ;
+                      CaptionML=[DEU=Export as &TAB Delimited;
+                                 ENU=Export as &TAB Delimited;
+                                 ESP=Export as &TAB Delimited;
+                                 FRA=Export as &TAB Delimited;
+                                 NLD=Tab gescheiden exporteren;
+                                 DEA=Export as &TAB Delimited];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.ExportAsTab;
+                               END;
+                                }
+      { 8       ;3   ;Action    ;
+                      CaptionML=[DEU=Export as &FAB;
+                                 ENU=Export as &FAB;
+                                 ESP=Export as &FAB;
+                                 FRA=Export as &FAB;
+                                 NLD=Exporteren in &FAB formaat;
+                                 DEA=Export as &FAB];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.ExportAsFab;
+                               END;
+                                }
+      { 9       ;3   ;Action    ;
+                      CaptionML=[DEU=Export as &XML;
+                                 ENU=Export as &XML;
+                                 ESP=Export as &XML;
+                                 FRA=Export as &XML;
+                                 NLD=Exporteren in &XML formaat;
+                                 DEA=Export as &XML];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.ExportAsXml;
+                               END;
+                                }
+      { 18      ;3   ;Action    ;
+                      CaptionML=[DEU=Export as &JSON;
+                                 ENU=Export as &JSON;
+                                 ESP=Export as &JSON;
+                                 FRA=Export as &JSON;
+                                 NLD=Exporteren in &JSON formaat;
+                                 DEA=Export as &JSON];
+                      ApplicationArea=#All;
+                      Image=Export;
+                      OnAction=VAR
+                                 TableMgt@1000 : Codeunit 11102053;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 TableMgt.SetRecRef(RecRef);
+                                 SetColumns(TableMgt);
+                                 TableMgt.ExportAsJson;
+                               END;
+                                }
+      { 10      ;2   ;Separator  }
+      { 11      ;2   ;Action    ;
+                      CaptionML=[DEU=Hide all Columns;
+                                 ENU=Hide all Columns;
+                                 ESP=Hide all Columns;
+                                 FRA=Hide all Columns;
+                                 NLD=Alle kolommen &verbergen;
+                                 DEA=Hide all Columns];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Column;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowColumns(FALSE);
+                                 CurrPage.ACTIVATE(TRUE);
+                               END;
+                                }
+      { 12      ;2   ;Action    ;
+                      CaptionML=[DEU=Show all Columns;
+                                 ENU=Show all Columns;
+                                 ESP=Show all Columns;
+                                 FRA=Show all Columns;
+                                 NLD=Alle kolommen &tonen;
+                                 DEA=Show all Columns];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AllLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowColumns(TRUE);
+                                 CurrPage.ACTIVATE(TRUE);
+                               END;
+                                }
+      { 13      ;2   ;Action    ;
+                      CaptionML=[DEU=Select &Columns;
+                                 ENU=Select &Columns;
+                                 ESP=Select &Columns;
+                                 FRA=Select &Columns;
+                                 NLD=Kolommen selecteren;
+                                 DEA=Select &Columns];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SetupColumns;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SelectColumns;
+                                 CurrPage.ACTIVATE(TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 14  ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 15  ;1   ;Group      }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Company Name;
+                           ENU=Company Name;
+                           ESP=Company Name;
+                           FRA=Company Name;
+                           NLD=Bedrijfsnaam;
+                           DEA=Company Name];
+                ApplicationArea=#All;
+                SourceExpr=gCompanyName;
+                OnValidate=BEGIN
+                             CHANGECOMPANY(gCompanyName);
+                             CurrPage.UPDATE(FALSE);
+                           END;
+
+                OnLookup=VAR
+                           TableMgt@1000 : Codeunit 11102053;
+                         BEGIN
+                           EXIT(TableMgt.LookupCompanyName(Text, 11102035));
+                         END;
+
+                ImplicitType=Text }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=Validate;
+                           ENU=Validate;
+                           ESP=Validate;
+                           FRA=Validate;
+                           NLD=Validatie;
+                           DEA=Validate];
+                ApplicationArea=#All;
+                SourceExpr=gValidate;
+                ImplicitType=Boolean }
+
+    { 19  ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 21  ;2   ;Field     ;
+                CaptionML=[DEU=Primary Key;
+                           ENU=Primary Key;
+                           ESP=Primary Key;
+                           FRA=Primary Key;
+                           NLD=Primary Key;
+                           DEA=Primary Key];
+                ApplicationArea=#All;
+                SourceExpr=Fld1;
+                Visible=Ctr1Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Primary Key", Fld1);
+                               FillVariables;
+                             END ELSE
+                               IF DELETE THEN BEGIN
+                                 "Primary Key" := Fld1;
+                                 INSERT;
+                               END ELSE
+                                 "Primary Key" := Fld1;
+                           END;
+
+                ImplicitType=Code50 }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Initialized;
+                           ENU=Initialized;
+                           ESP=Initialized;
+                           FRA=Initialized;
+                           NLD=Initialized;
+                           DEA=Initialized];
+                ApplicationArea=#All;
+                SourceExpr=Fld2;
+                Visible=Ctr2Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE(Initialized, Fld2);
+                               FillVariables;
+                             END ELSE
+                               Initialized := Fld2;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 23  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 3;
+                           ENU=Deleted Field 3;
+                           ESP=Deleted Field 3;
+                           FRA=Deleted Field 3;
+                           NLD=Deleted Field 3;
+                           DEA=Deleted Field 3];
+                ApplicationArea=#All;
+                SourceExpr=Fld3;
+                Visible=Ctr3Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 3", Fld3);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 3" := Fld3;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 4;
+                           ENU=Deleted Field 4;
+                           ESP=Deleted Field 4;
+                           FRA=Deleted Field 4;
+                           NLD=Deleted Field 4;
+                           DEA=Deleted Field 4];
+                ApplicationArea=#All;
+                SourceExpr=Fld4;
+                Visible=Ctr4Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 4", Fld4);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 4" := Fld4;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 25  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 5;
+                           ENU=Deleted Field 5;
+                           ESP=Deleted Field 5;
+                           FRA=Deleted Field 5;
+                           NLD=Deleted Field 5;
+                           DEA=Deleted Field 5];
+                ApplicationArea=#All;
+                SourceExpr=Fld5;
+                Visible=Ctr5Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 5", Fld5);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 5" := Fld5;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 26  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 6;
+                           ENU=Deleted Field 6;
+                           ESP=Deleted Field 6;
+                           FRA=Deleted Field 6;
+                           NLD=Deleted Field 6;
+                           DEA=Deleted Field 6];
+                ApplicationArea=#All;
+                SourceExpr=Fld6;
+                Visible=Ctr6Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 6", Fld6);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 6" := Fld6;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 27  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 7;
+                           ENU=Deleted Field 7;
+                           ESP=Deleted Field 7;
+                           FRA=Deleted Field 7;
+                           NLD=Deleted Field 7;
+                           DEA=Deleted Field 7];
+                ApplicationArea=#All;
+                SourceExpr=Fld7;
+                Visible=Ctr7Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 7", Fld7);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 7" := Fld7;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 28  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 8;
+                           ENU=Deleted Field 8;
+                           ESP=Deleted Field 8;
+                           FRA=Deleted Field 8;
+                           NLD=Deleted Field 8;
+                           DEA=Deleted Field 8];
+                ApplicationArea=#All;
+                SourceExpr=Fld8;
+                Visible=Ctr8Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 8", Fld8);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 8" := Fld8;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 29  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 9;
+                           ENU=Deleted Field 9;
+                           ESP=Deleted Field 9;
+                           FRA=Deleted Field 9;
+                           NLD=Deleted Field 9;
+                           DEA=Deleted Field 9];
+                ApplicationArea=#All;
+                SourceExpr=Fld9;
+                Visible=Ctr9Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 9", Fld9);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 9" := Fld9;
+                           END;
+
+                ImplicitType=Text100 }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 10;
+                           ENU=Deleted Field 10;
+                           ESP=Deleted Field 10;
+                           FRA=Deleted Field 10;
+                           NLD=Deleted Field 10;
+                           DEA=Deleted Field 10];
+                ApplicationArea=#All;
+                SourceExpr=Fld10;
+                Visible=Ctr10Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 10", Fld10);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 10" := Fld10;
+                           END;
+
+                ImplicitType=Text100 }
+
+    { 31  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 11;
+                           ENU=Deleted Field 11;
+                           ESP=Deleted Field 11;
+                           FRA=Deleted Field 11;
+                           NLD=Deleted Field 11;
+                           DEA=Deleted Field 11];
+                ApplicationArea=#All;
+                SourceExpr=Fld11;
+                Visible=Ctr11Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 11", Fld11);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 11" := Fld11;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 32  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 12;
+                           ENU=Deleted Field 12;
+                           ESP=Deleted Field 12;
+                           FRA=Deleted Field 12;
+                           NLD=Deleted Field 12;
+                           DEA=Deleted Field 12];
+                ApplicationArea=#All;
+                SourceExpr=Fld12;
+                Visible=Ctr12Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 12", Fld12);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 12" := Fld12;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 33  ;2   ;Field     ;
+                CaptionML=[DEU=Trace Modifications;
+                           ENU=Trace Modifications;
+                           ESP=Trace Modifications;
+                           FRA=Trace Modifications;
+                           NLD=Trace Modifications;
+                           DEA=Trace Modifications];
+                ApplicationArea=#All;
+                SourceExpr=Fld13;
+                Visible=Ctr13Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Trace Modifications", Fld13);
+                               FillVariables;
+                             END ELSE
+                               "Trace Modifications" := Fld13;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 34  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 14;
+                           ENU=Deleted Field 14;
+                           ESP=Deleted Field 14;
+                           FRA=Deleted Field 14;
+                           NLD=Deleted Field 14;
+                           DEA=Deleted Field 14];
+                ApplicationArea=#All;
+                SourceExpr=Fld14;
+                Visible=Ctr14Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 14", Fld14);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 14" := Fld14;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 35  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 31;
+                           ENU=Deleted Field 31;
+                           ESP=Deleted Field 31;
+                           FRA=Deleted Field 31;
+                           NLD=Deleted Field 31;
+                           DEA=Deleted Field 31];
+                ApplicationArea=#All;
+                SourceExpr=Fld31;
+                Visible=Ctr31Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 31", Fld31);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 31" := Fld31;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 36  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 33;
+                           ENU=Deleted Field 33;
+                           ESP=Deleted Field 33;
+                           FRA=Deleted Field 33;
+                           NLD=Deleted Field 33;
+                           DEA=Deleted Field 33];
+                ApplicationArea=#All;
+                SourceExpr=Fld33;
+                Visible=Ctr33Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 33", Fld33);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 33" := Fld33;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 37  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 35;
+                           ENU=Deleted Field 35;
+                           ESP=Deleted Field 35;
+                           FRA=Deleted Field 35;
+                           NLD=Deleted Field 35;
+                           DEA=Deleted Field 35];
+                ApplicationArea=#All;
+                SourceExpr=Fld35;
+                Visible=Ctr35Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 35", Fld35);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 35" := Fld35;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 38  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 37;
+                           ENU=Deleted Field 37;
+                           ESP=Deleted Field 37;
+                           FRA=Deleted Field 37;
+                           NLD=Deleted Field 37;
+                           DEA=Deleted Field 37];
+                ApplicationArea=#All;
+                SourceExpr=Fld37;
+                Visible=Ctr37Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 37", Fld37);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 37" := Fld37;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 39  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 39;
+                           ENU=Deleted Field 39;
+                           ESP=Deleted Field 39;
+                           FRA=Deleted Field 39;
+                           NLD=Deleted Field 39;
+                           DEA=Deleted Field 39];
+                ApplicationArea=#All;
+                SourceExpr=Fld39;
+                Visible=Ctr39Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 39", Fld39);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 39" := Fld39;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 40  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 42;
+                           ENU=Deleted Field 42;
+                           ESP=Deleted Field 42;
+                           FRA=Deleted Field 42;
+                           NLD=Deleted Field 42;
+                           DEA=Deleted Field 42];
+                ApplicationArea=#All;
+                SourceExpr=Fld42;
+                Visible=Ctr42Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 42", Fld42);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 42" := Fld42;
+                           END;
+
+                ImplicitType=Text30 }
+
+    { 41  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 43;
+                           ENU=Deleted Field 43;
+                           ESP=Deleted Field 43;
+                           FRA=Deleted Field 43;
+                           NLD=Deleted Field 43;
+                           DEA=Deleted Field 43];
+                ApplicationArea=#All;
+                SourceExpr=Fld43;
+                Visible=Ctr43Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 43", Fld43);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 43" := Fld43;
+                           END;
+
+                ImplicitType=Text30 }
+
+    { 42  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 44;
+                           ENU=Deleted Field 44;
+                           ESP=Deleted Field 44;
+                           FRA=Deleted Field 44;
+                           NLD=Deleted Field 44;
+                           DEA=Deleted Field 44];
+                ApplicationArea=#All;
+                SourceExpr=Fld44;
+                Visible=Ctr44Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 44", Fld44);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 44" := Fld44;
+                           END;
+
+                ImplicitType=Text200 }
+
+    { 43  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 45;
+                           ENU=Deleted Field 45;
+                           ESP=Deleted Field 45;
+                           FRA=Deleted Field 45;
+                           NLD=Deleted Field 45;
+                           DEA=Deleted Field 45];
+                ApplicationArea=#All;
+                SourceExpr=Fld45;
+                Visible=Ctr45Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 45", Fld45);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 45" := Fld45;
+                           END;
+
+                ImplicitType=Text200 }
+
+    { 44  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 46;
+                           ENU=Deleted Field 46;
+                           ESP=Deleted Field 46;
+                           FRA=Deleted Field 46;
+                           NLD=Deleted Field 46;
+                           DEA=Deleted Field 46];
+                ApplicationArea=#All;
+                SourceExpr=Fld46;
+                Visible=Ctr46Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 46", Fld46);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 46" := Fld46;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 45  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 47;
+                           ENU=Deleted Field 47;
+                           ESP=Deleted Field 47;
+                           FRA=Deleted Field 47;
+                           NLD=Deleted Field 47;
+                           DEA=Deleted Field 47];
+                ApplicationArea=#All;
+                SourceExpr=Fld47;
+                Visible=Ctr47Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 47", Fld47);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 47" := Fld47;
+                           END;
+
+                ImplicitType=Option }
+
+    { 46  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 48;
+                           ENU=Deleted Field 48;
+                           ESP=Deleted Field 48;
+                           FRA=Deleted Field 48;
+                           NLD=Deleted Field 48;
+                           DEA=Deleted Field 48];
+                ApplicationArea=#All;
+                SourceExpr=Fld48;
+                Visible=Ctr48Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 48", Fld48);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 48" := Fld48;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 47  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 50;
+                           ENU=Deleted Field 50;
+                           ESP=Deleted Field 50;
+                           FRA=Deleted Field 50;
+                           NLD=Deleted Field 50;
+                           DEA=Deleted Field 50];
+                ApplicationArea=#All;
+                SourceExpr=Fld50;
+                Visible=Ctr50Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 50", Fld50);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 50" := Fld50;
+                           END;
+
+                ImplicitType=Option }
+
+    { 48  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 51;
+                           ENU=Deleted Field 51;
+                           ESP=Deleted Field 51;
+                           FRA=Deleted Field 51;
+                           NLD=Deleted Field 51;
+                           DEA=Deleted Field 51];
+                ApplicationArea=#All;
+                SourceExpr=Fld51;
+                Visible=Ctr51Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 51", Fld51);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 51" := Fld51;
+                           END;
+
+                ImplicitType=Text200 }
+
+    { 49  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 52;
+                           ENU=Deleted Field 52;
+                           ESP=Deleted Field 52;
+                           FRA=Deleted Field 52;
+                           NLD=Deleted Field 52;
+                           DEA=Deleted Field 52];
+                ApplicationArea=#All;
+                SourceExpr=Fld52;
+                Visible=Ctr52Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 52", Fld52);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 52" := Fld52;
+                           END;
+
+                ImplicitType=Text200 }
+
+    { 50  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 53;
+                           ENU=Deleted Field 53;
+                           ESP=Deleted Field 53;
+                           FRA=Deleted Field 53;
+                           NLD=Deleted Field 53;
+                           DEA=Deleted Field 53];
+                ApplicationArea=#All;
+                SourceExpr=Fld53;
+                Visible=Ctr53Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 53", Fld53);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 53" := Fld53;
+                           END;
+
+                ImplicitType=Option }
+
+    { 51  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 54;
+                           ENU=Deleted Field 54;
+                           ESP=Deleted Field 54;
+                           FRA=Deleted Field 54;
+                           NLD=Deleted Field 54;
+                           DEA=Deleted Field 54];
+                ApplicationArea=#All;
+                SourceExpr=Fld54;
+                Visible=Ctr54Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 54", Fld54);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 54" := Fld54;
+                           END;
+
+                ImplicitType=Option }
+
+    { 52  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 55;
+                           ENU=Deleted Field 55;
+                           ESP=Deleted Field 55;
+                           FRA=Deleted Field 55;
+                           NLD=Deleted Field 55;
+                           DEA=Deleted Field 55];
+                ApplicationArea=#All;
+                SourceExpr=Fld55;
+                Visible=Ctr55Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 55", Fld55);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 55" := Fld55;
+                           END;
+
+                ImplicitType=Option }
+
+    { 53  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 56;
+                           ENU=Deleted Field 56;
+                           ESP=Deleted Field 56;
+                           FRA=Deleted Field 56;
+                           NLD=Deleted Field 56;
+                           DEA=Deleted Field 56];
+                ApplicationArea=#All;
+                SourceExpr=Fld56;
+                Visible=Ctr56Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 56", Fld56);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 56" := Fld56;
+                           END;
+
+                ImplicitType=Option }
+
+    { 54  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 57;
+                           ENU=Deleted Field 57;
+                           ESP=Deleted Field 57;
+                           FRA=Deleted Field 57;
+                           NLD=Deleted Field 57;
+                           DEA=Deleted Field 57];
+                ApplicationArea=#All;
+                SourceExpr=Fld57;
+                Visible=Ctr57Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 57", Fld57);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 57" := Fld57;
+                           END;
+
+                ImplicitType=Option }
+
+    { 55  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 58;
+                           ENU=Deleted Field 58;
+                           ESP=Deleted Field 58;
+                           FRA=Deleted Field 58;
+                           NLD=Deleted Field 58;
+                           DEA=Deleted Field 58];
+                ApplicationArea=#All;
+                SourceExpr=Fld58;
+                Visible=Ctr58Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 58", Fld58);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 58" := Fld58;
+                           END;
+
+                ImplicitType=Option }
+
+    { 56  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 59;
+                           ENU=Deleted Field 59;
+                           ESP=Deleted Field 59;
+                           FRA=Deleted Field 59;
+                           NLD=Deleted Field 59;
+                           DEA=Deleted Field 59];
+                ApplicationArea=#All;
+                SourceExpr=Fld59;
+                Visible=Ctr59Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 59", Fld59);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 59" := Fld59;
+                           END;
+
+                ImplicitType=Option }
+
+    { 57  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 60;
+                           ENU=Deleted Field 60;
+                           ESP=Deleted Field 60;
+                           FRA=Deleted Field 60;
+                           NLD=Deleted Field 60;
+                           DEA=Deleted Field 60];
+                ApplicationArea=#All;
+                SourceExpr=Fld60;
+                Visible=Ctr60Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 60", Fld60);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 60" := Fld60;
+                           END;
+
+                ImplicitType=Text30 }
+
+    { 58  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 61;
+                           ENU=Deleted Field 61;
+                           ESP=Deleted Field 61;
+                           FRA=Deleted Field 61;
+                           NLD=Deleted Field 61;
+                           DEA=Deleted Field 61];
+                ApplicationArea=#All;
+                SourceExpr=Fld61;
+                Visible=Ctr61Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 61", Fld61);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 61" := Fld61;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 59  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 62;
+                           ENU=Deleted Field 62;
+                           ESP=Deleted Field 62;
+                           FRA=Deleted Field 62;
+                           NLD=Deleted Field 62;
+                           DEA=Deleted Field 62];
+                ApplicationArea=#All;
+                SourceExpr=Fld62;
+                Visible=Ctr62Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 62", Fld62);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 62" := Fld62;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 60  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 64;
+                           ENU=Deleted Field 64;
+                           ESP=Deleted Field 64;
+                           FRA=Deleted Field 64;
+                           NLD=Deleted Field 64;
+                           DEA=Deleted Field 64];
+                ApplicationArea=#All;
+                SourceExpr=Fld64;
+                Visible=Ctr64Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 64", Fld64);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 64" := Fld64;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 61  ;2   ;Field     ;
+                CaptionML=[DEU=Setup Version No.;
+                           ENU=Setup Version No.;
+                           ESP=Setup Version No.;
+                           FRA=Setup Version No.;
+                           NLD=Setup Version No.;
+                           DEA=Setup Version No.];
+                ApplicationArea=#All;
+                SourceExpr=Fld65;
+                Visible=Ctr65Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Setup Version No.", Fld65);
+                               FillVariables;
+                             END ELSE
+                               "Setup Version No." := Fld65;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 62  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 67;
+                           ENU=Deleted Field 67;
+                           ESP=Deleted Field 67;
+                           FRA=Deleted Field 67;
+                           NLD=Deleted Field 67;
+                           DEA=Deleted Field 67];
+                ApplicationArea=#All;
+                SourceExpr=Fld67;
+                Visible=Ctr67Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 67", Fld67);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 67" := Fld67;
+                           END;
+
+                ImplicitType=Option }
+
+    { 63  ;2   ;Field     ;
+                CaptionML=[DEU=Lock Object at Saving;
+                           ENU=Lock Object at Saving;
+                           ESP=Lock Object at Saving;
+                           FRA=Lock Object at Saving;
+                           NLD=Lock Object at Saving;
+                           DEA=Lock Object at Saving];
+                ApplicationArea=#All;
+                SourceExpr=Fld68;
+                Visible=Ctr68Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Lock Object at Saving", Fld68);
+                               FillVariables;
+                             END ELSE
+                               "Lock Object at Saving" := Fld68;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 64  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 69;
+                           ENU=Deleted Field 69;
+                           ESP=Deleted Field 69;
+                           FRA=Deleted Field 69;
+                           NLD=Deleted Field 69;
+                           DEA=Deleted Field 69];
+                ApplicationArea=#All;
+                SourceExpr=Fld69;
+                Visible=Ctr69Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 69", Fld69);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 69" := Fld69;
+                           END;
+
+                ImplicitType=Option }
+
+    { 65  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 70;
+                           ENU=Deleted Field 70;
+                           ESP=Deleted Field 70;
+                           FRA=Deleted Field 70;
+                           NLD=Deleted Field 70;
+                           DEA=Deleted Field 70];
+                ApplicationArea=#All;
+                SourceExpr=Fld70;
+                Visible=Ctr70Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 70", Fld70);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 70" := Fld70;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 66  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 71;
+                           ENU=Deleted Field 71;
+                           ESP=Deleted Field 71;
+                           FRA=Deleted Field 71;
+                           NLD=Deleted Field 71;
+                           DEA=Deleted Field 71];
+                ApplicationArea=#All;
+                SourceExpr=Fld71;
+                Visible=Ctr71Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 71", Fld71);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 71" := Fld71;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 67  ;2   ;Field     ;
+                CaptionML=[DEU=Database Locked;
+                           ENU=Database Locked;
+                           ESP=Database Locked;
+                           FRA=Database Locked;
+                           NLD=Database Locked;
+                           DEA=Database Locked];
+                ApplicationArea=#All;
+                SourceExpr=Fld72;
+                Visible=Ctr72Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Database Locked", Fld72);
+                               FillVariables;
+                             END ELSE
+                               "Database Locked" := Fld72;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 68  ;2   ;Field     ;
+                CaptionML=[DEU=SQL Check Object Lock Type;
+                           ENU=SQL Check Object Lock Type;
+                           ESP=SQL Check Object Lock Type;
+                           FRA=SQL Check Object Lock Type;
+                           NLD=SQL Check Object Lock Type;
+                           DEA=SQL Check Object Lock Type];
+                ApplicationArea=#All;
+                SourceExpr=Fld73;
+                Visible=Ctr73Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("SQL Check Object Lock Type", Fld73);
+                               FillVariables;
+                             END ELSE
+                               "SQL Check Object Lock Type" := Fld73;
+                           END;
+
+                ImplicitType=Option }
+
+    { 69  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 74;
+                           ENU=Deleted Field 74;
+                           ESP=Deleted Field 74;
+                           FRA=Deleted Field 74;
+                           NLD=Deleted Field 74;
+                           DEA=Deleted Field 74];
+                ApplicationArea=#All;
+                SourceExpr=Fld74;
+                Visible=Ctr74Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 74", Fld74);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 74" := Fld74;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 70  ;2   ;Field     ;
+                CaptionML=[DEU=Skip SQL Trigger;
+                           ENU=Skip SQL Trigger;
+                           ESP=Skip SQL Trigger;
+                           FRA=Skip SQL Trigger;
+                           NLD=Skip SQL Trigger;
+                           DEA=Skip SQL Trigger];
+                ApplicationArea=#All;
+                SourceExpr=Fld75;
+                Visible=Ctr75Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Skip SQL Trigger", Fld75);
+                               FillVariables;
+                             END ELSE
+                               "Skip SQL Trigger" := Fld75;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 71  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 76;
+                           ENU=Deleted Field 76;
+                           ESP=Deleted Field 76;
+                           FRA=Deleted Field 76;
+                           NLD=Deleted Field 76;
+                           DEA=Deleted Field 76];
+                ApplicationArea=#All;
+                SourceExpr=Fld76;
+                Visible=Ctr76Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 76", Fld76);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 76" := Fld76;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 72  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 77;
+                           ENU=Deleted Field 77;
+                           ESP=Deleted Field 77;
+                           FRA=Deleted Field 77;
+                           NLD=Deleted Field 77;
+                           DEA=Deleted Field 77];
+                ApplicationArea=#All;
+                SourceExpr=Fld77;
+                Visible=Ctr77Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 77", Fld77);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 77" := Fld77;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 73  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 78;
+                           ENU=Deleted Field 78;
+                           ESP=Deleted Field 78;
+                           FRA=Deleted Field 78;
+                           NLD=Deleted Field 78;
+                           DEA=Deleted Field 78];
+                ApplicationArea=#All;
+                SourceExpr=Fld78;
+                Visible=Ctr78Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 78", Fld78);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 78" := Fld78;
+                           END;
+
+                ImplicitType=Option }
+
+    { 74  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 79;
+                           ENU=Deleted Field 79;
+                           ESP=Deleted Field 79;
+                           FRA=Deleted Field 79;
+                           NLD=Deleted Field 79;
+                           DEA=Deleted Field 79];
+                ApplicationArea=#All;
+                SourceExpr=Fld79;
+                Visible=Ctr79Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 79", Fld79);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 79" := Fld79;
+                           END;
+
+                ImplicitType=Option }
+
+    { 75  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 80;
+                           ENU=Deleted Field 80;
+                           ESP=Deleted Field 80;
+                           FRA=Deleted Field 80;
+                           NLD=Deleted Field 80;
+                           DEA=Deleted Field 80];
+                ApplicationArea=#All;
+                SourceExpr=Fld80;
+                Visible=Ctr80Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 80", Fld80);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 80" := Fld80;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 76  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 81;
+                           ENU=Deleted Field 81;
+                           ESP=Deleted Field 81;
+                           FRA=Deleted Field 81;
+                           NLD=Deleted Field 81;
+                           DEA=Deleted Field 81];
+                ApplicationArea=#All;
+                SourceExpr=Fld81;
+                Visible=Ctr81Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 81", Fld81);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 81" := Fld81;
+                           END;
+
+                ImplicitType=Text100 }
+
+    { 77  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 82;
+                           ENU=Deleted Field 82;
+                           ESP=Deleted Field 82;
+                           FRA=Deleted Field 82;
+                           NLD=Deleted Field 82;
+                           DEA=Deleted Field 82];
+                ApplicationArea=#All;
+                SourceExpr=Fld82;
+                Visible=Ctr82Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 82", Fld82);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 82" := Fld82;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 78  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 83;
+                           ENU=Deleted Field 83;
+                           ESP=Deleted Field 83;
+                           FRA=Deleted Field 83;
+                           NLD=Deleted Field 83;
+                           DEA=Deleted Field 83];
+                ApplicationArea=#All;
+                SourceExpr=Fld83;
+                Visible=Ctr83Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 83", Fld83);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 83" := Fld83;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 79  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 84;
+                           ENU=Deleted Field 84;
+                           ESP=Deleted Field 84;
+                           FRA=Deleted Field 84;
+                           NLD=Deleted Field 84;
+                           DEA=Deleted Field 84];
+                ApplicationArea=#All;
+                SourceExpr=Fld84;
+                Visible=Ctr84Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 84", Fld84);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 84" := Fld84;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 80  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 85;
+                           ENU=Deleted Field 85;
+                           ESP=Deleted Field 85;
+                           FRA=Deleted Field 85;
+                           NLD=Deleted Field 85;
+                           DEA=Deleted Field 85];
+                ApplicationArea=#All;
+                SourceExpr=Fld85;
+                Visible=Ctr85Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 85", Fld85);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 85" := Fld85;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 81  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 86;
+                           ENU=Deleted Field 86;
+                           ESP=Deleted Field 86;
+                           FRA=Deleted Field 86;
+                           NLD=Deleted Field 86;
+                           DEA=Deleted Field 86];
+                ApplicationArea=#All;
+                SourceExpr=Fld86;
+                Visible=Ctr86Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 86", Fld86);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 86" := Fld86;
+                           END;
+
+                ImplicitType=Text200 }
+
+    { 82  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 88;
+                           ENU=Deleted Field 88;
+                           ESP=Deleted Field 88;
+                           FRA=Deleted Field 88;
+                           NLD=Deleted Field 88;
+                           DEA=Deleted Field 88];
+                ApplicationArea=#All;
+                SourceExpr=Fld88;
+                Visible=Ctr88Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 88", Fld88);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 88" := Fld88;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 83  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 89;
+                           ENU=Deleted Field 89;
+                           ESP=Deleted Field 89;
+                           FRA=Deleted Field 89;
+                           NLD=Deleted Field 89;
+                           DEA=Deleted Field 89];
+                ApplicationArea=#All;
+                SourceExpr=Fld89;
+                Visible=Ctr89Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 89", Fld89);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 89" := Fld89;
+                           END;
+
+                ImplicitType=Text100 }
+
+    { 84  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 90;
+                           ENU=Deleted Field 90;
+                           ESP=Deleted Field 90;
+                           FRA=Deleted Field 90;
+                           NLD=Deleted Field 90;
+                           DEA=Deleted Field 90];
+                ApplicationArea=#All;
+                SourceExpr=Fld90;
+                Visible=Ctr90Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 90", Fld90);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 90" := Fld90;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 85  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 91;
+                           ENU=Deleted Field 91;
+                           ESP=Deleted Field 91;
+                           FRA=Deleted Field 91;
+                           NLD=Deleted Field 91;
+                           DEA=Deleted Field 91];
+                ApplicationArea=#All;
+                SourceExpr=Fld91;
+                Visible=Ctr91Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 91", Fld91);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 91" := Fld91;
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 86  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 92;
+                           ENU=Deleted Field 92;
+                           ESP=Deleted Field 92;
+                           FRA=Deleted Field 92;
+                           NLD=Deleted Field 92;
+                           DEA=Deleted Field 92];
+                ApplicationArea=#All;
+                SourceExpr=Fld92;
+                Visible=Ctr92Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 92", Fld92);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 92" := Fld92;
+                           END;
+
+                ImplicitType=Option }
+
+    { 87  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 93;
+                           ENU=Deleted Field 93;
+                           ESP=Deleted Field 93;
+                           FRA=Deleted Field 93;
+                           NLD=Deleted Field 93;
+                           DEA=Deleted Field 93];
+                ApplicationArea=#All;
+                SourceExpr=Fld93;
+                Visible=Ctr93Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 93", Fld93);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 93" := Fld93;
+                           END;
+
+                ImplicitType=Text30 }
+
+    { 88  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 94;
+                           ENU=Deleted Field 94;
+                           ESP=Deleted Field 94;
+                           FRA=Deleted Field 94;
+                           NLD=Deleted Field 94;
+                           DEA=Deleted Field 94];
+                ApplicationArea=#All;
+                SourceExpr=Fld94;
+                Visible=Ctr94Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 94", Fld94);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 94" := Fld94;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 89  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 95;
+                           ENU=Deleted Field 95;
+                           ESP=Deleted Field 95;
+                           FRA=Deleted Field 95;
+                           NLD=Deleted Field 95;
+                           DEA=Deleted Field 95];
+                ApplicationArea=#All;
+                SourceExpr=Fld95;
+                Visible=Ctr95Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 95", Fld95);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 95" := Fld95;
+                           END;
+
+                ImplicitType=Text30 }
+
+    { 90  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 96;
+                           ENU=Deleted Field 96;
+                           ESP=Deleted Field 96;
+                           FRA=Deleted Field 96;
+                           NLD=Deleted Field 96;
+                           DEA=Deleted Field 96];
+                ApplicationArea=#All;
+                SourceExpr=Fld96;
+                Visible=Ctr96Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 96", Fld96);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 96" := Fld96;
+                           END;
+
+                ImplicitType=Text30 }
+
+    { 91  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 97;
+                           ENU=Deleted Field 97;
+                           ESP=Deleted Field 97;
+                           FRA=Deleted Field 97;
+                           NLD=Deleted Field 97;
+                           DEA=Deleted Field 97];
+                ApplicationArea=#All;
+                SourceExpr=Fld97;
+                Visible=Ctr97Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 97", Fld97);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 97" := Fld97;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 92  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 98;
+                           ENU=Deleted Field 98;
+                           ESP=Deleted Field 98;
+                           FRA=Deleted Field 98;
+                           NLD=Deleted Field 98;
+                           DEA=Deleted Field 98];
+                ApplicationArea=#All;
+                SourceExpr=Fld98;
+                Visible=Ctr98Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 98", Fld98);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 98" := Fld98;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 93  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 99;
+                           ENU=Deleted Field 99;
+                           ESP=Deleted Field 99;
+                           FRA=Deleted Field 99;
+                           NLD=Deleted Field 99;
+                           DEA=Deleted Field 99];
+                ApplicationArea=#All;
+                SourceExpr=Fld99;
+                Visible=Ctr99Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 99", Fld99);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 99" := Fld99;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 94  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 100;
+                           ENU=Deleted Field 100;
+                           ESP=Deleted Field 100;
+                           FRA=Deleted Field 100;
+                           NLD=Deleted Field 100;
+                           DEA=Deleted Field 100];
+                ApplicationArea=#All;
+                SourceExpr=Fld100;
+                Visible=Ctr100Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 100", Fld100);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 100" := Fld100;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 95  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 101;
+                           ENU=Deleted Field 101;
+                           ESP=Deleted Field 101;
+                           FRA=Deleted Field 101;
+                           NLD=Deleted Field 101;
+                           DEA=Deleted Field 101];
+                ApplicationArea=#All;
+                SourceExpr=Fld101;
+                Visible=Ctr101Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 101", Fld101);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 101" := Fld101;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 96  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 102;
+                           ENU=Deleted Field 102;
+                           ESP=Deleted Field 102;
+                           FRA=Deleted Field 102;
+                           NLD=Deleted Field 102;
+                           DEA=Deleted Field 102];
+                ApplicationArea=#All;
+                SourceExpr=Fld102;
+                Visible=Ctr102Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 102", Fld102);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 102" := Fld102;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 97  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 103;
+                           ENU=Deleted Field 103;
+                           ESP=Deleted Field 103;
+                           FRA=Deleted Field 103;
+                           NLD=Deleted Field 103;
+                           DEA=Deleted Field 103];
+                ApplicationArea=#All;
+                SourceExpr=Fld103;
+                Visible=Ctr103Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 103", Fld103);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 103" := Fld103;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 98  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 104;
+                           ENU=Deleted Field 104;
+                           ESP=Deleted Field 104;
+                           FRA=Deleted Field 104;
+                           NLD=Deleted Field 104;
+                           DEA=Deleted Field 104];
+                ApplicationArea=#All;
+                SourceExpr=Fld104;
+                Visible=Ctr104Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 104", Fld104);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 104" := Fld104;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 99  ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 105;
+                           ENU=Deleted Field 105;
+                           ESP=Deleted Field 105;
+                           FRA=Deleted Field 105;
+                           NLD=Deleted Field 105;
+                           DEA=Deleted Field 105];
+                ApplicationArea=#All;
+                SourceExpr=Fld105;
+                Visible=Ctr105Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 105", Fld105);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 105" := Fld105;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 100 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 106;
+                           ENU=Deleted Field 106;
+                           ESP=Deleted Field 106;
+                           FRA=Deleted Field 106;
+                           NLD=Deleted Field 106;
+                           DEA=Deleted Field 106];
+                ApplicationArea=#All;
+                SourceExpr=Fld106;
+                Visible=Ctr106Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 106", Fld106);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 106" := Fld106;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 101 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 107;
+                           ENU=Deleted Field 107;
+                           ESP=Deleted Field 107;
+                           FRA=Deleted Field 107;
+                           NLD=Deleted Field 107;
+                           DEA=Deleted Field 107];
+                ApplicationArea=#All;
+                SourceExpr=Fld107;
+                Visible=Ctr107Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 107", Fld107);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 107" := Fld107;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 102 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 108;
+                           ENU=Deleted Field 108;
+                           ESP=Deleted Field 108;
+                           FRA=Deleted Field 108;
+                           NLD=Deleted Field 108;
+                           DEA=Deleted Field 108];
+                ApplicationArea=#All;
+                SourceExpr=Fld108;
+                Visible=Ctr108Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 108", Fld108);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 108" := Fld108;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 103 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 109;
+                           ENU=Deleted Field 109;
+                           ESP=Deleted Field 109;
+                           FRA=Deleted Field 109;
+                           NLD=Deleted Field 109;
+                           DEA=Deleted Field 109];
+                ApplicationArea=#All;
+                SourceExpr=Fld109;
+                Visible=Ctr109Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 109", Fld109);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 109" := Fld109;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 104 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 110;
+                           ENU=Deleted Field 110;
+                           ESP=Deleted Field 110;
+                           FRA=Deleted Field 110;
+                           NLD=Deleted Field 110;
+                           DEA=Deleted Field 110];
+                ApplicationArea=#All;
+                SourceExpr=Fld110;
+                Visible=Ctr110Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 110", Fld110);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 110" := Fld110;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 105 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 111;
+                           ENU=Deleted Field 111;
+                           ESP=Deleted Field 111;
+                           FRA=Deleted Field 111;
+                           NLD=Deleted Field 111;
+                           DEA=Deleted Field 111];
+                ApplicationArea=#All;
+                SourceExpr=Fld111;
+                Visible=Ctr111Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 111", Fld111);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 111" := Fld111;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 106 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 112;
+                           ENU=Deleted Field 112;
+                           ESP=Deleted Field 112;
+                           FRA=Deleted Field 112;
+                           NLD=Deleted Field 112;
+                           DEA=Deleted Field 112];
+                ApplicationArea=#All;
+                SourceExpr=Fld112;
+                Visible=Ctr112Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 112", Fld112);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 112" := Fld112;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 107 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 113;
+                           ENU=Deleted Field 113;
+                           ESP=Deleted Field 113;
+                           FRA=Deleted Field 113;
+                           NLD=Deleted Field 113;
+                           DEA=Deleted Field 113];
+                ApplicationArea=#All;
+                SourceExpr=Fld113;
+                Visible=Ctr113Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 113", Fld113);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 113" := Fld113;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 108 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 114;
+                           ENU=Deleted Field 114;
+                           ESP=Deleted Field 114;
+                           FRA=Deleted Field 114;
+                           NLD=Deleted Field 114;
+                           DEA=Deleted Field 114];
+                ApplicationArea=#All;
+                SourceExpr=Fld114;
+                Visible=Ctr114Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 114", Fld114);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 114" := Fld114;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 109 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 115;
+                           ENU=Deleted Field 115;
+                           ESP=Deleted Field 115;
+                           FRA=Deleted Field 115;
+                           NLD=Deleted Field 115;
+                           DEA=Deleted Field 115];
+                ApplicationArea=#All;
+                SourceExpr=Fld115;
+                Visible=Ctr115Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 115", Fld115);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 115" := Fld115;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 110 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 116;
+                           ENU=Deleted Field 116;
+                           ESP=Deleted Field 116;
+                           FRA=Deleted Field 116;
+                           NLD=Deleted Field 116;
+                           DEA=Deleted Field 116];
+                ApplicationArea=#All;
+                SourceExpr=Fld116;
+                Visible=Ctr116Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 116", Fld116);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 116" := Fld116;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 111 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 117;
+                           ENU=Deleted Field 117;
+                           ESP=Deleted Field 117;
+                           FRA=Deleted Field 117;
+                           NLD=Deleted Field 117;
+                           DEA=Deleted Field 117];
+                ApplicationArea=#All;
+                SourceExpr=Fld117;
+                Visible=Ctr117Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 117", Fld117);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 117" := Fld117;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 112 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 118;
+                           ENU=Deleted Field 118;
+                           ESP=Deleted Field 118;
+                           FRA=Deleted Field 118;
+                           NLD=Deleted Field 118;
+                           DEA=Deleted Field 118];
+                ApplicationArea=#All;
+                SourceExpr=Fld118;
+                Visible=Ctr118Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 118", Fld118);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 118" := Fld118;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 113 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 119;
+                           ENU=Deleted Field 119;
+                           ESP=Deleted Field 119;
+                           FRA=Deleted Field 119;
+                           NLD=Deleted Field 119;
+                           DEA=Deleted Field 119];
+                ApplicationArea=#All;
+                SourceExpr=Fld119;
+                Visible=Ctr119Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 119", Fld119);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 119" := Fld119;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 114 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 120;
+                           ENU=Deleted Field 120;
+                           ESP=Deleted Field 120;
+                           FRA=Deleted Field 120;
+                           NLD=Deleted Field 120;
+                           DEA=Deleted Field 120];
+                ApplicationArea=#All;
+                SourceExpr=Fld120;
+                Visible=Ctr120Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 120", Fld120);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 120" := Fld120;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 115 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 121;
+                           ENU=Deleted Field 121;
+                           ESP=Deleted Field 121;
+                           FRA=Deleted Field 121;
+                           NLD=Deleted Field 121;
+                           DEA=Deleted Field 121];
+                ApplicationArea=#All;
+                SourceExpr=Fld121;
+                Visible=Ctr121Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 121", Fld121);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 121" := Fld121;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 116 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 122;
+                           ENU=Deleted Field 122;
+                           ESP=Deleted Field 122;
+                           FRA=Deleted Field 122;
+                           NLD=Deleted Field 122;
+                           DEA=Deleted Field 122];
+                ApplicationArea=#All;
+                SourceExpr=Fld122;
+                Visible=Ctr122Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 122", Fld122);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 122" := Fld122;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 117 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 123;
+                           ENU=Deleted Field 123;
+                           ESP=Deleted Field 123;
+                           FRA=Deleted Field 123;
+                           NLD=Deleted Field 123;
+                           DEA=Deleted Field 123];
+                ApplicationArea=#All;
+                SourceExpr=Fld123;
+                Visible=Ctr123Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 123", Fld123);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 123" := Fld123;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 118 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 124;
+                           ENU=Deleted Field 124;
+                           ESP=Deleted Field 124;
+                           FRA=Deleted Field 124;
+                           NLD=Deleted Field 124;
+                           DEA=Deleted Field 124];
+                ApplicationArea=#All;
+                SourceExpr=Fld124;
+                Visible=Ctr124Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 124", Fld124);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 124" := Fld124;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 119 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 125;
+                           ENU=Deleted Field 125;
+                           ESP=Deleted Field 125;
+                           FRA=Deleted Field 125;
+                           NLD=Deleted Field 125;
+                           DEA=Deleted Field 125];
+                ApplicationArea=#All;
+                SourceExpr=Fld125;
+                Visible=Ctr125Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 125", Fld125);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 125" := Fld125;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 120 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 126;
+                           ENU=Deleted Field 126;
+                           ESP=Deleted Field 126;
+                           FRA=Deleted Field 126;
+                           NLD=Deleted Field 126;
+                           DEA=Deleted Field 126];
+                ApplicationArea=#All;
+                SourceExpr=Fld126;
+                Visible=Ctr126Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 126", Fld126);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 126" := Fld126;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 121 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 127;
+                           ENU=Deleted Field 127;
+                           ESP=Deleted Field 127;
+                           FRA=Deleted Field 127;
+                           NLD=Deleted Field 127;
+                           DEA=Deleted Field 127];
+                ApplicationArea=#All;
+                SourceExpr=Fld127;
+                Visible=Ctr127Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 127", Fld127);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 127" := Fld127;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 122 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 128;
+                           ENU=Deleted Field 128;
+                           ESP=Deleted Field 128;
+                           FRA=Deleted Field 128;
+                           NLD=Deleted Field 128;
+                           DEA=Deleted Field 128];
+                ApplicationArea=#All;
+                SourceExpr=Fld128;
+                Visible=Ctr128Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 128", Fld128);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 128" := Fld128;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 123 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 129;
+                           ENU=Deleted Field 129;
+                           ESP=Deleted Field 129;
+                           FRA=Deleted Field 129;
+                           NLD=Deleted Field 129;
+                           DEA=Deleted Field 129];
+                ApplicationArea=#All;
+                SourceExpr=Fld129;
+                Visible=Ctr129Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 129", Fld129);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 129" := Fld129;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 124 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 130;
+                           ENU=Deleted Field 130;
+                           ESP=Deleted Field 130;
+                           FRA=Deleted Field 130;
+                           NLD=Deleted Field 130;
+                           DEA=Deleted Field 130];
+                ApplicationArea=#All;
+                SourceExpr=Fld130;
+                Visible=Ctr130Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 130", Fld130);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 130" := Fld130;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 125 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 131;
+                           ENU=Deleted Field 131;
+                           ESP=Deleted Field 131;
+                           FRA=Deleted Field 131;
+                           NLD=Deleted Field 131;
+                           DEA=Deleted Field 131];
+                ApplicationArea=#All;
+                SourceExpr=Fld131;
+                Visible=Ctr131Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 131", Fld131);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 131" := Fld131;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 126 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 132;
+                           ENU=Deleted Field 132;
+                           ESP=Deleted Field 132;
+                           FRA=Deleted Field 132;
+                           NLD=Deleted Field 132;
+                           DEA=Deleted Field 132];
+                ApplicationArea=#All;
+                SourceExpr=Fld132;
+                Visible=Ctr132Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 132", Fld132);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 132" := Fld132;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 127 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 133;
+                           ENU=Deleted Field 133;
+                           ESP=Deleted Field 133;
+                           FRA=Deleted Field 133;
+                           NLD=Deleted Field 133;
+                           DEA=Deleted Field 133];
+                ApplicationArea=#All;
+                SourceExpr=Fld133;
+                Visible=Ctr133Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 133", Fld133);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 133" := Fld133;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 128 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 134;
+                           ENU=Deleted Field 134;
+                           ESP=Deleted Field 134;
+                           FRA=Deleted Field 134;
+                           NLD=Deleted Field 134;
+                           DEA=Deleted Field 134];
+                ApplicationArea=#All;
+                SourceExpr=Fld134;
+                Visible=Ctr134Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 134", Fld134);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 134" := Fld134;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 129 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 135;
+                           ENU=Deleted Field 135;
+                           ESP=Deleted Field 135;
+                           FRA=Deleted Field 135;
+                           NLD=Deleted Field 135;
+                           DEA=Deleted Field 135];
+                ApplicationArea=#All;
+                SourceExpr=Fld135;
+                Visible=Ctr135Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 135", Fld135);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 135" := Fld135;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 130 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 136;
+                           ENU=Deleted Field 136;
+                           ESP=Deleted Field 136;
+                           FRA=Deleted Field 136;
+                           NLD=Deleted Field 136;
+                           DEA=Deleted Field 136];
+                ApplicationArea=#All;
+                SourceExpr=Fld136;
+                Visible=Ctr136Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 136", Fld136);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 136" := Fld136;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 131 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 137;
+                           ENU=Deleted Field 137;
+                           ESP=Deleted Field 137;
+                           FRA=Deleted Field 137;
+                           NLD=Deleted Field 137;
+                           DEA=Deleted Field 137];
+                ApplicationArea=#All;
+                SourceExpr=Fld137;
+                Visible=Ctr137Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 137", Fld137);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 137" := Fld137;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 132 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 138;
+                           ENU=Deleted Field 138;
+                           ESP=Deleted Field 138;
+                           FRA=Deleted Field 138;
+                           NLD=Deleted Field 138;
+                           DEA=Deleted Field 138];
+                ApplicationArea=#All;
+                SourceExpr=Fld138;
+                Visible=Ctr138Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 138", Fld138);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 138" := Fld138;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 133 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 139;
+                           ENU=Deleted Field 139;
+                           ESP=Deleted Field 139;
+                           FRA=Deleted Field 139;
+                           NLD=Deleted Field 139;
+                           DEA=Deleted Field 139];
+                ApplicationArea=#All;
+                SourceExpr=Fld139;
+                Visible=Ctr139Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 139", Fld139);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 139" := Fld139;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 134 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 140;
+                           ENU=Deleted Field 140;
+                           ESP=Deleted Field 140;
+                           FRA=Deleted Field 140;
+                           NLD=Deleted Field 140;
+                           DEA=Deleted Field 140];
+                ApplicationArea=#All;
+                SourceExpr=Fld140;
+                Visible=Ctr140Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 140", Fld140);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 140" := Fld140;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 135 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 141;
+                           ENU=Deleted Field 141;
+                           ESP=Deleted Field 141;
+                           FRA=Deleted Field 141;
+                           NLD=Deleted Field 141;
+                           DEA=Deleted Field 141];
+                ApplicationArea=#All;
+                SourceExpr=Fld141;
+                Visible=Ctr141Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 141", Fld141);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 141" := Fld141;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 136 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 150;
+                           ENU=Deleted Field 150;
+                           ESP=Deleted Field 150;
+                           FRA=Deleted Field 150;
+                           NLD=Deleted Field 150;
+                           DEA=Deleted Field 150];
+                ApplicationArea=#All;
+                SourceExpr=Fld150;
+                Visible=Ctr150Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 150", Fld150);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 150" := Fld150;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 137 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 151;
+                           ENU=Deleted Field 151;
+                           ESP=Deleted Field 151;
+                           FRA=Deleted Field 151;
+                           NLD=Deleted Field 151;
+                           DEA=Deleted Field 151];
+                ApplicationArea=#All;
+                SourceExpr=Fld151;
+                Visible=Ctr151Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 151", Fld151);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 151" := Fld151;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 138 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 152;
+                           ENU=Deleted Field 152;
+                           ESP=Deleted Field 152;
+                           FRA=Deleted Field 152;
+                           NLD=Deleted Field 152;
+                           DEA=Deleted Field 152];
+                ApplicationArea=#All;
+                SourceExpr=Fld152;
+                Visible=Ctr152Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 152", Fld152);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 152" := Fld152;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 139 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 153;
+                           ENU=Deleted Field 153;
+                           ESP=Deleted Field 153;
+                           FRA=Deleted Field 153;
+                           NLD=Deleted Field 153;
+                           DEA=Deleted Field 153];
+                ApplicationArea=#All;
+                SourceExpr=Fld153;
+                Visible=Ctr153Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 153", Fld153);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 153" := Fld153;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 140 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 154;
+                           ENU=Deleted Field 154;
+                           ESP=Deleted Field 154;
+                           FRA=Deleted Field 154;
+                           NLD=Deleted Field 154;
+                           DEA=Deleted Field 154];
+                ApplicationArea=#All;
+                SourceExpr=Fld154;
+                Visible=Ctr154Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 154", Fld154);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 154" := Fld154;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 141 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 155;
+                           ENU=Deleted Field 155;
+                           ESP=Deleted Field 155;
+                           FRA=Deleted Field 155;
+                           NLD=Deleted Field 155;
+                           DEA=Deleted Field 155];
+                ApplicationArea=#All;
+                SourceExpr=Fld155;
+                Visible=Ctr155Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 155", Fld155);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 155" := Fld155;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 142 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 156;
+                           ENU=Deleted Field 156;
+                           ESP=Deleted Field 156;
+                           FRA=Deleted Field 156;
+                           NLD=Deleted Field 156;
+                           DEA=Deleted Field 156];
+                ApplicationArea=#All;
+                SourceExpr=Fld156;
+                Visible=Ctr156Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 156", Fld156);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 156" := Fld156;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 143 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 157;
+                           ENU=Deleted Field 157;
+                           ESP=Deleted Field 157;
+                           FRA=Deleted Field 157;
+                           NLD=Deleted Field 157;
+                           DEA=Deleted Field 157];
+                ApplicationArea=#All;
+                SourceExpr=Fld157;
+                Visible=Ctr157Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 157", Fld157);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 157" := Fld157;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 144 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 158;
+                           ENU=Deleted Field 158;
+                           ESP=Deleted Field 158;
+                           FRA=Deleted Field 158;
+                           NLD=Deleted Field 158;
+                           DEA=Deleted Field 158];
+                ApplicationArea=#All;
+                SourceExpr=Fld158;
+                Visible=Ctr158Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 158", Fld158);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 158" := Fld158;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 145 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 159;
+                           ENU=Deleted Field 159;
+                           ESP=Deleted Field 159;
+                           FRA=Deleted Field 159;
+                           NLD=Deleted Field 159;
+                           DEA=Deleted Field 159];
+                ApplicationArea=#All;
+                SourceExpr=Fld159;
+                Visible=Ctr159Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 159", Fld159);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 159" := Fld159;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 146 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 160;
+                           ENU=Deleted Field 160;
+                           ESP=Deleted Field 160;
+                           FRA=Deleted Field 160;
+                           NLD=Deleted Field 160;
+                           DEA=Deleted Field 160];
+                ApplicationArea=#All;
+                SourceExpr=Fld160;
+                Visible=Ctr160Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 160", Fld160);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 160" := Fld160;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 147 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 161;
+                           ENU=Deleted Field 161;
+                           ESP=Deleted Field 161;
+                           FRA=Deleted Field 161;
+                           NLD=Deleted Field 161;
+                           DEA=Deleted Field 161];
+                ApplicationArea=#All;
+                SourceExpr=Fld161;
+                Visible=Ctr161Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 161", Fld161);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 161" := Fld161;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 148 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 162;
+                           ENU=Deleted Field 162;
+                           ESP=Deleted Field 162;
+                           FRA=Deleted Field 162;
+                           NLD=Deleted Field 162;
+                           DEA=Deleted Field 162];
+                ApplicationArea=#All;
+                SourceExpr=Fld162;
+                Visible=Ctr162Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 162", Fld162);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 162" := Fld162;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 149 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 163;
+                           ENU=Deleted Field 163;
+                           ESP=Deleted Field 163;
+                           FRA=Deleted Field 163;
+                           NLD=Deleted Field 163;
+                           DEA=Deleted Field 163];
+                ApplicationArea=#All;
+                SourceExpr=Fld163;
+                Visible=Ctr163Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 163", Fld163);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 163" := Fld163;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 150 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 164;
+                           ENU=Deleted Field 164;
+                           ESP=Deleted Field 164;
+                           FRA=Deleted Field 164;
+                           NLD=Deleted Field 164;
+                           DEA=Deleted Field 164];
+                ApplicationArea=#All;
+                SourceExpr=Fld164;
+                Visible=Ctr164Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 164", Fld164);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 164" := Fld164;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 151 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 165;
+                           ENU=Deleted Field 165;
+                           ESP=Deleted Field 165;
+                           FRA=Deleted Field 165;
+                           NLD=Deleted Field 165;
+                           DEA=Deleted Field 165];
+                ApplicationArea=#All;
+                SourceExpr=Fld165;
+                Visible=Ctr165Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 165", Fld165);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 165" := Fld165;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 152 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 166;
+                           ENU=Deleted Field 166;
+                           ESP=Deleted Field 166;
+                           FRA=Deleted Field 166;
+                           NLD=Deleted Field 166;
+                           DEA=Deleted Field 166];
+                ApplicationArea=#All;
+                SourceExpr=Fld166;
+                Visible=Ctr166Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 166", Fld166);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 166" := Fld166;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 153 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 167;
+                           ENU=Deleted Field 167;
+                           ESP=Deleted Field 167;
+                           FRA=Deleted Field 167;
+                           NLD=Deleted Field 167;
+                           DEA=Deleted Field 167];
+                ApplicationArea=#All;
+                SourceExpr=Fld167;
+                Visible=Ctr167Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 167", Fld167);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 167" := Fld167;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 154 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 168;
+                           ENU=Deleted Field 168;
+                           ESP=Deleted Field 168;
+                           FRA=Deleted Field 168;
+                           NLD=Deleted Field 168;
+                           DEA=Deleted Field 168];
+                ApplicationArea=#All;
+                SourceExpr=Fld168;
+                Visible=Ctr168Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 168", Fld168);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 168" := Fld168;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 155 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 170;
+                           ENU=Deleted Field 170;
+                           ESP=Deleted Field 170;
+                           FRA=Deleted Field 170;
+                           NLD=Deleted Field 170;
+                           DEA=Deleted Field 170];
+                ApplicationArea=#All;
+                SourceExpr=Fld170;
+                Visible=Ctr170Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 170", Fld170);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 170" := Fld170;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 156 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 171;
+                           ENU=Deleted Field 171;
+                           ESP=Deleted Field 171;
+                           FRA=Deleted Field 171;
+                           NLD=Deleted Field 171;
+                           DEA=Deleted Field 171];
+                ApplicationArea=#All;
+                SourceExpr=Fld171;
+                Visible=Ctr171Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 171", Fld171);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 171" := Fld171;
+                           END;
+
+                ImplicitType=Code100 }
+
+    { 157 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 172;
+                           ENU=Deleted Field 172;
+                           ESP=Deleted Field 172;
+                           FRA=Deleted Field 172;
+                           NLD=Deleted Field 172;
+                           DEA=Deleted Field 172];
+                ApplicationArea=#All;
+                SourceExpr=Fld172;
+                Visible=Ctr172Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 172", Fld172);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 172" := Fld172;
+                           END;
+
+                ImplicitType=Option }
+
+    { 158 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 173;
+                           ENU=Deleted Field 173;
+                           ESP=Deleted Field 173;
+                           FRA=Deleted Field 173;
+                           NLD=Deleted Field 173;
+                           DEA=Deleted Field 173];
+                ApplicationArea=#All;
+                SourceExpr=Fld173;
+                Visible=Ctr173Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 173", Fld173);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 173" := Fld173;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 159 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 174;
+                           ENU=Deleted Field 174;
+                           ESP=Deleted Field 174;
+                           FRA=Deleted Field 174;
+                           NLD=Deleted Field 174;
+                           DEA=Deleted Field 174];
+                ApplicationArea=#All;
+                SourceExpr=Fld174;
+                Visible=Ctr174Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 174", Fld174);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 174" := Fld174;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 160 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 175;
+                           ENU=Deleted Field 175;
+                           ESP=Deleted Field 175;
+                           FRA=Deleted Field 175;
+                           NLD=Deleted Field 175;
+                           DEA=Deleted Field 175];
+                ApplicationArea=#All;
+                SourceExpr=Fld175;
+                Visible=Ctr175Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 175", Fld175);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 175" := Fld175;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 161 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 176;
+                           ENU=Deleted Field 176;
+                           ESP=Deleted Field 176;
+                           FRA=Deleted Field 176;
+                           NLD=Deleted Field 176;
+                           DEA=Deleted Field 176];
+                ApplicationArea=#All;
+                SourceExpr=Fld176;
+                Visible=Ctr176Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 176", Fld176);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 176" := Fld176;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 162 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 177;
+                           ENU=Deleted Field 177;
+                           ESP=Deleted Field 177;
+                           FRA=Deleted Field 177;
+                           NLD=Deleted Field 177;
+                           DEA=Deleted Field 177];
+                ApplicationArea=#All;
+                SourceExpr=Fld177;
+                Visible=Ctr177Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 177", Fld177);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 177" := Fld177;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 163 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 178;
+                           ENU=Deleted Field 178;
+                           ESP=Deleted Field 178;
+                           FRA=Deleted Field 178;
+                           NLD=Deleted Field 178;
+                           DEA=Deleted Field 178];
+                ApplicationArea=#All;
+                SourceExpr=Fld178;
+                Visible=Ctr178Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 178", Fld178);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 178" := Fld178;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 164 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 179;
+                           ENU=Deleted Field 179;
+                           ESP=Deleted Field 179;
+                           FRA=Deleted Field 179;
+                           NLD=Deleted Field 179;
+                           DEA=Deleted Field 179];
+                ApplicationArea=#All;
+                SourceExpr=Fld179;
+                Visible=Ctr179Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 179", Fld179);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 179" := Fld179;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 165 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 180;
+                           ENU=Deleted Field 180;
+                           ESP=Deleted Field 180;
+                           FRA=Deleted Field 180;
+                           NLD=Deleted Field 180;
+                           DEA=Deleted Field 180];
+                ApplicationArea=#All;
+                SourceExpr=Fld180;
+                Visible=Ctr180Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 180", Fld180);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 180" := Fld180;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 166 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 181;
+                           ENU=Deleted Field 181;
+                           ESP=Deleted Field 181;
+                           FRA=Deleted Field 181;
+                           NLD=Deleted Field 181;
+                           DEA=Deleted Field 181];
+                ApplicationArea=#All;
+                SourceExpr=Fld181;
+                Visible=Ctr181Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 181", Fld181);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 181" := Fld181;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 167 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 182;
+                           ENU=Deleted Field 182;
+                           ESP=Deleted Field 182;
+                           FRA=Deleted Field 182;
+                           NLD=Deleted Field 182;
+                           DEA=Deleted Field 182];
+                ApplicationArea=#All;
+                SourceExpr=Fld182;
+                Visible=Ctr182Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 182", Fld182);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 182" := Fld182;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 168 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 183;
+                           ENU=Deleted Field 183;
+                           ESP=Deleted Field 183;
+                           FRA=Deleted Field 183;
+                           NLD=Deleted Field 183;
+                           DEA=Deleted Field 183];
+                ApplicationArea=#All;
+                SourceExpr=Fld183;
+                Visible=Ctr183Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 183", Fld183);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 183" := Fld183;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 169 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 184;
+                           ENU=Deleted Field 184;
+                           ESP=Deleted Field 184;
+                           FRA=Deleted Field 184;
+                           NLD=Deleted Field 184;
+                           DEA=Deleted Field 184];
+                ApplicationArea=#All;
+                SourceExpr=Fld184;
+                Visible=Ctr184Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 184", Fld184);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 184" := Fld184;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 170 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 185;
+                           ENU=Deleted Field 185;
+                           ESP=Deleted Field 185;
+                           FRA=Deleted Field 185;
+                           NLD=Deleted Field 185;
+                           DEA=Deleted Field 185];
+                ApplicationArea=#All;
+                SourceExpr=Fld185;
+                Visible=Ctr185Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 185", Fld185);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 185" := Fld185;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 171 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 200;
+                           ENU=Deleted Field 200;
+                           ESP=Deleted Field 200;
+                           FRA=Deleted Field 200;
+                           NLD=Deleted Field 200;
+                           DEA=Deleted Field 200];
+                ApplicationArea=#All;
+                SourceExpr=Fld200;
+                Visible=Ctr200Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 200", Fld200);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 200" := Fld200;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 172 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 201;
+                           ENU=Deleted Field 201;
+                           ESP=Deleted Field 201;
+                           FRA=Deleted Field 201;
+                           NLD=Deleted Field 201;
+                           DEA=Deleted Field 201];
+                ApplicationArea=#All;
+                SourceExpr=Fld201;
+                Visible=Ctr201Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 201", Fld201);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 201" := Fld201;
+                           END;
+
+                ImplicitType=Option }
+
+    { 173 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 202;
+                           ENU=Deleted Field 202;
+                           ESP=Deleted Field 202;
+                           FRA=Deleted Field 202;
+                           NLD=Deleted Field 202;
+                           DEA=Deleted Field 202];
+                ApplicationArea=#All;
+                SourceExpr=Fld202;
+                Visible=Ctr202Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 202", Fld202);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 202" := Fld202;
+                           END;
+
+                ImplicitType=Text200 }
+
+    { 174 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 203;
+                           ENU=Deleted Field 203;
+                           ESP=Deleted Field 203;
+                           FRA=Deleted Field 203;
+                           NLD=Deleted Field 203;
+                           DEA=Deleted Field 203];
+                ApplicationArea=#All;
+                SourceExpr=Fld203;
+                Visible=Ctr203Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 203", Fld203);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 203" := Fld203;
+                           END;
+
+                ImplicitType=Text200 }
+
+    { 175 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 204;
+                           ENU=Deleted Field 204;
+                           ESP=Deleted Field 204;
+                           FRA=Deleted Field 204;
+                           NLD=Deleted Field 204;
+                           DEA=Deleted Field 204];
+                ApplicationArea=#All;
+                SourceExpr=Fld204;
+                Visible=Ctr204Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 204", Fld204);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 204" := Fld204;
+                           END;
+
+                ImplicitType=Text200 }
+
+    { 176 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 205;
+                           ENU=Deleted Field 205;
+                           ESP=Deleted Field 205;
+                           FRA=Deleted Field 205;
+                           NLD=Deleted Field 205;
+                           DEA=Deleted Field 205];
+                ApplicationArea=#All;
+                SourceExpr=Fld205;
+                Visible=Ctr205Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 205", Fld205);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 205" := Fld205;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 177 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 206;
+                           ENU=Deleted Field 206;
+                           ESP=Deleted Field 206;
+                           FRA=Deleted Field 206;
+                           NLD=Deleted Field 206;
+                           DEA=Deleted Field 206];
+                ApplicationArea=#All;
+                SourceExpr=Fld206;
+                Visible=Ctr206Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 206", Fld206);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 206" := Fld206;
+                           END;
+
+                ImplicitType=Code50 }
+
+    { 178 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 207;
+                           ENU=Deleted Field 207;
+                           ESP=Deleted Field 207;
+                           FRA=Deleted Field 207;
+                           NLD=Deleted Field 207;
+                           DEA=Deleted Field 207];
+                ApplicationArea=#All;
+                SourceExpr=Fld207;
+                Visible=Ctr207Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 207", Fld207);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 207" := Fld207;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 179 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 250;
+                           ENU=Deleted Field 250;
+                           ESP=Deleted Field 250;
+                           FRA=Deleted Field 250;
+                           NLD=Deleted Field 250;
+                           DEA=Deleted Field 250];
+                ApplicationArea=#All;
+                SourceExpr=Fld250;
+                Visible=Ctr250Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 250", Fld250);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 250" := Fld250;
+                           END;
+
+                ImplicitType=Text30 }
+
+    { 180 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 251;
+                           ENU=Deleted Field 251;
+                           ESP=Deleted Field 251;
+                           FRA=Deleted Field 251;
+                           NLD=Deleted Field 251;
+                           DEA=Deleted Field 251];
+                ApplicationArea=#All;
+                SourceExpr=Fld251;
+                Visible=Ctr251Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 251", Fld251);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 251" := Fld251;
+                           END;
+
+                ImplicitType=Option }
+
+    { 181 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 252;
+                           ENU=Deleted Field 252;
+                           ESP=Deleted Field 252;
+                           FRA=Deleted Field 252;
+                           NLD=Deleted Field 252;
+                           DEA=Deleted Field 252];
+                ApplicationArea=#All;
+                SourceExpr=Fld252;
+                Visible=Ctr252Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 252", Fld252);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 252" := Fld252;
+                           END;
+
+                ImplicitType=Text100 }
+
+    { 182 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 253;
+                           ENU=Deleted Field 253;
+                           ESP=Deleted Field 253;
+                           FRA=Deleted Field 253;
+                           NLD=Deleted Field 253;
+                           DEA=Deleted Field 253];
+                ApplicationArea=#All;
+                SourceExpr=Fld253;
+                Visible=Ctr253Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 253", Fld253);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 253" := Fld253;
+                           END;
+
+                ImplicitType=Text100 }
+
+    { 183 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 254;
+                           ENU=Deleted Field 254;
+                           ESP=Deleted Field 254;
+                           FRA=Deleted Field 254;
+                           NLD=Deleted Field 254;
+                           DEA=Deleted Field 254];
+                ApplicationArea=#All;
+                SourceExpr=Fld254;
+                Visible=Ctr254Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 254", Fld254);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 254" := Fld254;
+                           END;
+
+                ImplicitType=Text100 }
+
+    { 184 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 255;
+                           ENU=Deleted Field 255;
+                           ESP=Deleted Field 255;
+                           FRA=Deleted Field 255;
+                           NLD=Deleted Field 255;
+                           DEA=Deleted Field 255];
+                ApplicationArea=#All;
+                SourceExpr=Fld255;
+                Visible=Ctr255Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 255", Fld255);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 255" := Fld255;
+                           END;
+
+                ImplicitType=Text100 }
+
+    { 185 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 256;
+                           ENU=Deleted Field 256;
+                           ESP=Deleted Field 256;
+                           FRA=Deleted Field 256;
+                           NLD=Deleted Field 256;
+                           DEA=Deleted Field 256];
+                ApplicationArea=#All;
+                SourceExpr=Fld256;
+                Visible=Ctr256Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 256", Fld256);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 256" := Fld256;
+                           END;
+
+                ImplicitType=Text100 }
+
+    { 186 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 257;
+                           ENU=Deleted Field 257;
+                           ESP=Deleted Field 257;
+                           FRA=Deleted Field 257;
+                           NLD=Deleted Field 257;
+                           DEA=Deleted Field 257];
+                ApplicationArea=#All;
+                SourceExpr=Fld257;
+                Visible=Ctr257Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 257", Fld257);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 257" := Fld257;
+                           END;
+
+                ImplicitType=Text100 }
+
+    { 187 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 258;
+                           ENU=Deleted Field 258;
+                           ESP=Deleted Field 258;
+                           FRA=Deleted Field 258;
+                           NLD=Deleted Field 258;
+                           DEA=Deleted Field 258];
+                ApplicationArea=#All;
+                SourceExpr=Fld258;
+                Visible=Ctr258Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 258", Fld258);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 258" := Fld258;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 188 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 259;
+                           ENU=Deleted Field 259;
+                           ESP=Deleted Field 259;
+                           FRA=Deleted Field 259;
+                           NLD=Deleted Field 259;
+                           DEA=Deleted Field 259];
+                ApplicationArea=#All;
+                SourceExpr=Fld259;
+                Visible=Ctr259Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 259", Fld259);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 259" := Fld259;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 189 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 260;
+                           ENU=Deleted Field 260;
+                           ESP=Deleted Field 260;
+                           FRA=Deleted Field 260;
+                           NLD=Deleted Field 260;
+                           DEA=Deleted Field 260];
+                ApplicationArea=#All;
+                SourceExpr=Fld260;
+                Visible=Ctr260Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 260", Fld260);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 260" := Fld260;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 190 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 261;
+                           ENU=Deleted Field 261;
+                           ESP=Deleted Field 261;
+                           FRA=Deleted Field 261;
+                           NLD=Deleted Field 261;
+                           DEA=Deleted Field 261];
+                ApplicationArea=#All;
+                SourceExpr=Fld261;
+                Visible=Ctr261Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 261", Fld261);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 261" := Fld261;
+                           END;
+
+                ImplicitType=Text100 }
+
+    { 191 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 262;
+                           ENU=Deleted Field 262;
+                           ESP=Deleted Field 262;
+                           FRA=Deleted Field 262;
+                           NLD=Deleted Field 262;
+                           DEA=Deleted Field 262];
+                ApplicationArea=#All;
+                SourceExpr=Fld262;
+                Visible=Ctr262Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 262", Fld262);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 262" := Fld262;
+                           END;
+
+                ImplicitType=Text100 }
+
+    { 192 ;2   ;Field     ;
+                CaptionML=[DEU=Deleted Field 263;
+                           ENU=Deleted Field 263;
+                           ESP=Deleted Field 263;
+                           FRA=Deleted Field 263;
+                           NLD=Deleted Field 263;
+                           DEA=Deleted Field 263];
+                ApplicationArea=#All;
+                SourceExpr=Fld263;
+                Visible=Ctr263Visible;
+                OnValidate=BEGIN
+                             IF gValidate THEN BEGIN
+                               VALIDATE("Deleted Field 263", Fld263);
+                               FillVariables;
+                             END ELSE
+                               "Deleted Field 263" := Fld263;
+                           END;
+
+                ImplicitType=Text200 }
+
+  }
+  CODE
+  {
+    VAR
+      TmpAction@1000 : TEMPORARY Record 11102048;
+      gCompanyName@1001 : Text;
+      gValidate@1002 : Boolean;
+      Fld1@1003 : Code[50];
+      Fld2@1004 : Boolean;
+      Fld3@1005 : Integer;
+      Fld4@1006 : Boolean;
+      Fld5@1007 : Integer;
+      Fld6@1008 : Boolean;
+      Fld7@1009 : Boolean;
+      Fld8@1010 : Boolean;
+      Fld9@1011 : Text[100];
+      Fld10@1012 : Text[100];
+      Fld11@1013 : Code[20];
+      Fld12@1014 : Code[20];
+      Fld13@1015 : Boolean;
+      Fld14@1016 : Integer;
+      Fld31@1017 : Code[20];
+      Fld33@1018 : Code[20];
+      Fld35@1019 : Code[20];
+      Fld37@1020 : Code[20];
+      Fld39@1021 : Code[20];
+      Fld42@1022 : Text[30];
+      Fld43@1023 : Text[30];
+      Fld44@1024 : Text[200];
+      Fld45@1025 : Text[200];
+      Fld46@1026 : Boolean;
+      Fld47@1027 : '0';
+      Fld48@1028 : Code[20];
+      Fld50@1029 : '0';
+      Fld51@1030 : Text[200];
+      Fld52@1031 : Text[200];
+      Fld53@1032 : '0';
+      Fld54@1033 : '0';
+      Fld55@1034 : '0';
+      Fld56@1035 : '0';
+      Fld57@1036 : '0';
+      Fld58@1037 : '0';
+      Fld59@1038 : '0';
+      Fld60@1039 : Text[30];
+      Fld61@1040 : Boolean;
+      Fld62@1041 : Boolean;
+      Fld64@1042 : Integer;
+      Fld65@1043 : Integer;
+      Fld67@1044 : '0';
+      Fld68@1045 : Boolean;
+      Fld69@1046 : '0';
+      Fld70@1047 : Boolean;
+      Fld71@1048 : Boolean;
+      Fld72@1049 : Boolean;
+      Fld73@1050 : '0';
+      Fld74@1051 : Integer;
+      Fld75@1052 : Boolean;
+      Fld76@1053 : Boolean;
+      Fld77@1054 : Integer;
+      Fld78@1055 : '0';
+      Fld79@1056 : '0';
+      Fld80@1057 : Code[20];
+      Fld81@1058 : Text[100];
+      Fld82@1059 : Boolean;
+      Fld83@1060 : Boolean;
+      Fld84@1061 : Boolean;
+      Fld85@1062 : Boolean;
+      Fld86@1063 : Text[200];
+      Fld88@1064 : Code[20];
+      Fld89@1065 : Text[100];
+      Fld90@1066 : Code[20];
+      Fld91@1067 : Code[20];
+      Fld92@1068 : '0';
+      Fld93@1069 : Text[30];
+      Fld94@1070 : Boolean;
+      Fld95@1071 : Text[30];
+      Fld96@1072 : Text[30];
+      Fld97@1073 : Boolean;
+      Fld98@1074 : Boolean;
+      Fld99@1075 : Integer;
+      Fld100@1076 : Boolean;
+      Fld101@1077 : Boolean;
+      Fld102@1078 : Boolean;
+      Fld103@1079 : Boolean;
+      Fld104@1080 : Boolean;
+      Fld105@1081 : Boolean;
+      Fld106@1082 : Boolean;
+      Fld107@1083 : Boolean;
+      Fld108@1084 : Boolean;
+      Fld109@1085 : Boolean;
+      Fld110@1086 : Boolean;
+      Fld111@1087 : Boolean;
+      Fld112@1088 : Boolean;
+      Fld113@1089 : Boolean;
+      Fld114@1090 : Boolean;
+      Fld115@1091 : Boolean;
+      Fld116@1092 : Boolean;
+      Fld117@1093 : Boolean;
+      Fld118@1094 : Boolean;
+      Fld119@1095 : Boolean;
+      Fld120@1096 : Boolean;
+      Fld121@1097 : Boolean;
+      Fld122@1098 : Boolean;
+      Fld123@1099 : Boolean;
+      Fld124@1100 : Boolean;
+      Fld125@1101 : Boolean;
+      Fld126@1102 : Boolean;
+      Fld127@1103 : Boolean;
+      Fld128@1104 : Boolean;
+      Fld129@1105 : Boolean;
+      Fld130@1106 : Boolean;
+      Fld131@1107 : Boolean;
+      Fld132@1108 : Boolean;
+      Fld133@1109 : Boolean;
+      Fld134@1110 : Boolean;
+      Fld135@1111 : Boolean;
+      Fld136@1112 : Boolean;
+      Fld137@1113 : Boolean;
+      Fld138@1114 : Boolean;
+      Fld139@1115 : Boolean;
+      Fld140@1116 : Boolean;
+      Fld141@1117 : Boolean;
+      Fld150@1118 : Boolean;
+      Fld151@1119 : Boolean;
+      Fld152@1120 : Boolean;
+      Fld153@1121 : Boolean;
+      Fld154@1122 : Boolean;
+      Fld155@1123 : Boolean;
+      Fld156@1124 : Boolean;
+      Fld157@1125 : Boolean;
+      Fld158@1126 : Boolean;
+      Fld159@1127 : Boolean;
+      Fld160@1128 : Boolean;
+      Fld161@1129 : Boolean;
+      Fld162@1130 : Boolean;
+      Fld163@1131 : Boolean;
+      Fld164@1132 : Boolean;
+      Fld165@1133 : Boolean;
+      Fld166@1134 : Boolean;
+      Fld167@1135 : Boolean;
+      Fld168@1136 : Boolean;
+      Fld170@1137 : Boolean;
+      Fld171@1138 : Code[100];
+      Fld172@1139 : '0';
+      Fld173@1140 : Boolean;
+      Fld174@1141 : Boolean;
+      Fld175@1142 : Boolean;
+      Fld176@1143 : Boolean;
+      Fld177@1144 : Boolean;
+      Fld178@1145 : Boolean;
+      Fld179@1146 : Boolean;
+      Fld180@1147 : Boolean;
+      Fld181@1148 : Boolean;
+      Fld182@1149 : Boolean;
+      Fld183@1150 : Boolean;
+      Fld184@1151 : Boolean;
+      Fld185@1152 : Boolean;
+      Fld200@1153 : Integer;
+      Fld201@1154 : '0';
+      Fld202@1155 : Text[200];
+      Fld203@1156 : Text[200];
+      Fld204@1157 : Text[200];
+      Fld205@1158 : Boolean;
+      Fld206@1159 : Code[50];
+      Fld207@1160 : Boolean;
+      Fld250@1161 : Text[30];
+      Fld251@1162 : '0';
+      Fld252@1163 : Text[100];
+      Fld253@1164 : Text[100];
+      Fld254@1165 : Text[100];
+      Fld255@1166 : Text[100];
+      Fld256@1167 : Text[100];
+      Fld257@1168 : Text[100];
+      Fld258@1169 : Integer;
+      Fld259@1170 : Integer;
+      Fld260@1171 : Boolean;
+      Fld261@1172 : Text[100];
+      Fld262@1173 : Text[100];
+      Fld263@1174 : Text[200];
+      Ctr1Visible@1175 : Boolean INDATASET;
+      Ctr2Visible@1176 : Boolean INDATASET;
+      Ctr3Visible@1177 : Boolean INDATASET;
+      Ctr4Visible@1178 : Boolean INDATASET;
+      Ctr5Visible@1179 : Boolean INDATASET;
+      Ctr6Visible@1180 : Boolean INDATASET;
+      Ctr7Visible@1181 : Boolean INDATASET;
+      Ctr8Visible@1182 : Boolean INDATASET;
+      Ctr9Visible@1183 : Boolean INDATASET;
+      Ctr10Visible@1184 : Boolean INDATASET;
+      Ctr11Visible@1185 : Boolean INDATASET;
+      Ctr12Visible@1186 : Boolean INDATASET;
+      Ctr13Visible@1187 : Boolean INDATASET;
+      Ctr14Visible@1188 : Boolean INDATASET;
+      Ctr31Visible@1189 : Boolean INDATASET;
+      Ctr33Visible@1190 : Boolean INDATASET;
+      Ctr35Visible@1191 : Boolean INDATASET;
+      Ctr37Visible@1192 : Boolean INDATASET;
+      Ctr39Visible@1193 : Boolean INDATASET;
+      Ctr42Visible@1194 : Boolean INDATASET;
+      Ctr43Visible@1195 : Boolean INDATASET;
+      Ctr44Visible@1196 : Boolean INDATASET;
+      Ctr45Visible@1197 : Boolean INDATASET;
+      Ctr46Visible@1198 : Boolean INDATASET;
+      Ctr47Visible@1199 : Boolean INDATASET;
+      Ctr48Visible@1200 : Boolean INDATASET;
+      Ctr50Visible@1201 : Boolean INDATASET;
+      Ctr51Visible@1202 : Boolean INDATASET;
+      Ctr52Visible@1203 : Boolean INDATASET;
+      Ctr53Visible@1204 : Boolean INDATASET;
+      Ctr54Visible@1205 : Boolean INDATASET;
+      Ctr55Visible@1206 : Boolean INDATASET;
+      Ctr56Visible@1207 : Boolean INDATASET;
+      Ctr57Visible@1208 : Boolean INDATASET;
+      Ctr58Visible@1209 : Boolean INDATASET;
+      Ctr59Visible@1210 : Boolean INDATASET;
+      Ctr60Visible@1211 : Boolean INDATASET;
+      Ctr61Visible@1212 : Boolean INDATASET;
+      Ctr62Visible@1213 : Boolean INDATASET;
+      Ctr64Visible@1214 : Boolean INDATASET;
+      Ctr65Visible@1215 : Boolean INDATASET;
+      Ctr67Visible@1216 : Boolean INDATASET;
+      Ctr68Visible@1217 : Boolean INDATASET;
+      Ctr69Visible@1218 : Boolean INDATASET;
+      Ctr70Visible@1219 : Boolean INDATASET;
+      Ctr71Visible@1220 : Boolean INDATASET;
+      Ctr72Visible@1221 : Boolean INDATASET;
+      Ctr73Visible@1222 : Boolean INDATASET;
+      Ctr74Visible@1223 : Boolean INDATASET;
+      Ctr75Visible@1224 : Boolean INDATASET;
+      Ctr76Visible@1225 : Boolean INDATASET;
+      Ctr77Visible@1226 : Boolean INDATASET;
+      Ctr78Visible@1227 : Boolean INDATASET;
+      Ctr79Visible@1228 : Boolean INDATASET;
+      Ctr80Visible@1229 : Boolean INDATASET;
+      Ctr81Visible@1230 : Boolean INDATASET;
+      Ctr82Visible@1231 : Boolean INDATASET;
+      Ctr83Visible@1232 : Boolean INDATASET;
+      Ctr84Visible@1233 : Boolean INDATASET;
+      Ctr85Visible@1234 : Boolean INDATASET;
+      Ctr86Visible@1235 : Boolean INDATASET;
+      Ctr88Visible@1236 : Boolean INDATASET;
+      Ctr89Visible@1237 : Boolean INDATASET;
+      Ctr90Visible@1238 : Boolean INDATASET;
+      Ctr91Visible@1239 : Boolean INDATASET;
+      Ctr92Visible@1240 : Boolean INDATASET;
+      Ctr93Visible@1241 : Boolean INDATASET;
+      Ctr94Visible@1242 : Boolean INDATASET;
+      Ctr95Visible@1243 : Boolean INDATASET;
+      Ctr96Visible@1244 : Boolean INDATASET;
+      Ctr97Visible@1245 : Boolean INDATASET;
+      Ctr98Visible@1246 : Boolean INDATASET;
+      Ctr99Visible@1247 : Boolean INDATASET;
+      Ctr100Visible@1248 : Boolean INDATASET;
+      Ctr101Visible@1249 : Boolean INDATASET;
+      Ctr102Visible@1250 : Boolean INDATASET;
+      Ctr103Visible@1251 : Boolean INDATASET;
+      Ctr104Visible@1252 : Boolean INDATASET;
+      Ctr105Visible@1253 : Boolean INDATASET;
+      Ctr106Visible@1254 : Boolean INDATASET;
+      Ctr107Visible@1255 : Boolean INDATASET;
+      Ctr108Visible@1256 : Boolean INDATASET;
+      Ctr109Visible@1257 : Boolean INDATASET;
+      Ctr110Visible@1258 : Boolean INDATASET;
+      Ctr111Visible@1259 : Boolean INDATASET;
+      Ctr112Visible@1260 : Boolean INDATASET;
+      Ctr113Visible@1261 : Boolean INDATASET;
+      Ctr114Visible@1262 : Boolean INDATASET;
+      Ctr115Visible@1263 : Boolean INDATASET;
+      Ctr116Visible@1264 : Boolean INDATASET;
+      Ctr117Visible@1265 : Boolean INDATASET;
+      Ctr118Visible@1266 : Boolean INDATASET;
+      Ctr119Visible@1267 : Boolean INDATASET;
+      Ctr120Visible@1268 : Boolean INDATASET;
+      Ctr121Visible@1269 : Boolean INDATASET;
+      Ctr122Visible@1270 : Boolean INDATASET;
+      Ctr123Visible@1271 : Boolean INDATASET;
+      Ctr124Visible@1272 : Boolean INDATASET;
+      Ctr125Visible@1273 : Boolean INDATASET;
+      Ctr126Visible@1274 : Boolean INDATASET;
+      Ctr127Visible@1275 : Boolean INDATASET;
+      Ctr128Visible@1276 : Boolean INDATASET;
+      Ctr129Visible@1277 : Boolean INDATASET;
+      Ctr130Visible@1278 : Boolean INDATASET;
+      Ctr131Visible@1279 : Boolean INDATASET;
+      Ctr132Visible@1280 : Boolean INDATASET;
+      Ctr133Visible@1281 : Boolean INDATASET;
+      Ctr134Visible@1282 : Boolean INDATASET;
+      Ctr135Visible@1283 : Boolean INDATASET;
+      Ctr136Visible@1284 : Boolean INDATASET;
+      Ctr137Visible@1285 : Boolean INDATASET;
+      Ctr138Visible@1286 : Boolean INDATASET;
+      Ctr139Visible@1287 : Boolean INDATASET;
+      Ctr140Visible@1288 : Boolean INDATASET;
+      Ctr141Visible@1289 : Boolean INDATASET;
+      Ctr150Visible@1290 : Boolean INDATASET;
+      Ctr151Visible@1291 : Boolean INDATASET;
+      Ctr152Visible@1292 : Boolean INDATASET;
+      Ctr153Visible@1293 : Boolean INDATASET;
+      Ctr154Visible@1294 : Boolean INDATASET;
+      Ctr155Visible@1295 : Boolean INDATASET;
+      Ctr156Visible@1296 : Boolean INDATASET;
+      Ctr157Visible@1297 : Boolean INDATASET;
+      Ctr158Visible@1298 : Boolean INDATASET;
+      Ctr159Visible@1299 : Boolean INDATASET;
+      Ctr160Visible@1300 : Boolean INDATASET;
+      Ctr161Visible@1301 : Boolean INDATASET;
+      Ctr162Visible@1302 : Boolean INDATASET;
+      Ctr163Visible@1303 : Boolean INDATASET;
+      Ctr164Visible@1304 : Boolean INDATASET;
+      Ctr165Visible@1305 : Boolean INDATASET;
+      Ctr166Visible@1306 : Boolean INDATASET;
+      Ctr167Visible@1307 : Boolean INDATASET;
+      Ctr168Visible@1308 : Boolean INDATASET;
+      Ctr170Visible@1309 : Boolean INDATASET;
+      Ctr171Visible@1310 : Boolean INDATASET;
+      Ctr172Visible@1311 : Boolean INDATASET;
+      Ctr173Visible@1312 : Boolean INDATASET;
+      Ctr174Visible@1313 : Boolean INDATASET;
+      Ctr175Visible@1314 : Boolean INDATASET;
+      Ctr176Visible@1315 : Boolean INDATASET;
+      Ctr177Visible@1316 : Boolean INDATASET;
+      Ctr178Visible@1317 : Boolean INDATASET;
+      Ctr179Visible@1318 : Boolean INDATASET;
+      Ctr180Visible@1319 : Boolean INDATASET;
+      Ctr181Visible@1320 : Boolean INDATASET;
+      Ctr182Visible@1321 : Boolean INDATASET;
+      Ctr183Visible@1322 : Boolean INDATASET;
+      Ctr184Visible@1323 : Boolean INDATASET;
+      Ctr185Visible@1324 : Boolean INDATASET;
+      Ctr200Visible@1325 : Boolean INDATASET;
+      Ctr201Visible@1326 : Boolean INDATASET;
+      Ctr202Visible@1327 : Boolean INDATASET;
+      Ctr203Visible@1328 : Boolean INDATASET;
+      Ctr204Visible@1329 : Boolean INDATASET;
+      Ctr205Visible@1330 : Boolean INDATASET;
+      Ctr206Visible@1331 : Boolean INDATASET;
+      Ctr207Visible@1332 : Boolean INDATASET;
+      Ctr250Visible@1333 : Boolean INDATASET;
+      Ctr251Visible@1334 : Boolean INDATASET;
+      Ctr252Visible@1335 : Boolean INDATASET;
+      Ctr253Visible@1336 : Boolean INDATASET;
+      Ctr254Visible@1337 : Boolean INDATASET;
+      Ctr255Visible@1338 : Boolean INDATASET;
+      Ctr256Visible@1339 : Boolean INDATASET;
+      Ctr257Visible@1340 : Boolean INDATASET;
+      Ctr258Visible@1341 : Boolean INDATASET;
+      Ctr259Visible@1342 : Boolean INDATASET;
+      Ctr260Visible@1343 : Boolean INDATASET;
+      Ctr261Visible@1344 : Boolean INDATASET;
+      Ctr262Visible@1345 : Boolean INDATASET;
+      Ctr263Visible@1346 : Boolean INDATASET;
+
+    LOCAL PROCEDURE FillVariables@1();
+    BEGIN
+      Fld1 := "Primary Key";
+      Fld2 := Initialized;
+      Fld3 := "Deleted Field 3";
+      Fld4 := "Deleted Field 4";
+      Fld5 := "Deleted Field 5";
+      Fld6 := "Deleted Field 6";
+      Fld7 := "Deleted Field 7";
+      Fld8 := "Deleted Field 8";
+      Fld9 := "Deleted Field 9";
+      Fld10 := "Deleted Field 10";
+      Fld11 := "Deleted Field 11";
+      Fld12 := "Deleted Field 12";
+      Fld13 := "Trace Modifications";
+      Fld14 := "Deleted Field 14";
+      Fld31 := "Deleted Field 31";
+      Fld33 := "Deleted Field 33";
+      Fld35 := "Deleted Field 35";
+      Fld37 := "Deleted Field 37";
+      Fld39 := "Deleted Field 39";
+      Fld42 := "Deleted Field 42";
+      Fld43 := "Deleted Field 43";
+      Fld44 := "Deleted Field 44";
+      Fld45 := "Deleted Field 45";
+      Fld46 := "Deleted Field 46";
+      Fld47 := "Deleted Field 47";
+      Fld48 := "Deleted Field 48";
+      Fld50 := "Deleted Field 50";
+      Fld51 := "Deleted Field 51";
+      Fld52 := "Deleted Field 52";
+      Fld53 := "Deleted Field 53";
+      Fld54 := "Deleted Field 54";
+      Fld55 := "Deleted Field 55";
+      Fld56 := "Deleted Field 56";
+      Fld57 := "Deleted Field 57";
+      Fld58 := "Deleted Field 58";
+      Fld59 := "Deleted Field 59";
+      Fld60 := "Deleted Field 60";
+      Fld61 := "Deleted Field 61";
+      Fld62 := "Deleted Field 62";
+      Fld64 := "Deleted Field 64";
+      Fld65 := "Setup Version No.";
+      Fld67 := "Deleted Field 67";
+      Fld68 := "Lock Object at Saving";
+      Fld69 := "Deleted Field 69";
+      Fld70 := "Deleted Field 70";
+      Fld71 := "Deleted Field 71";
+      Fld72 := "Database Locked";
+      Fld73 := "SQL Check Object Lock Type";
+      Fld74 := "Deleted Field 74";
+      Fld75 := "Skip SQL Trigger";
+      Fld76 := "Deleted Field 76";
+      Fld77 := "Deleted Field 77";
+      Fld78 := "Deleted Field 78";
+      Fld79 := "Deleted Field 79";
+      Fld80 := "Deleted Field 80";
+      Fld81 := "Deleted Field 81";
+      Fld82 := "Deleted Field 82";
+      Fld83 := "Deleted Field 83";
+      Fld84 := "Deleted Field 84";
+      Fld85 := "Deleted Field 85";
+      Fld86 := "Deleted Field 86";
+      Fld88 := "Deleted Field 88";
+      Fld89 := "Deleted Field 89";
+      Fld90 := "Deleted Field 90";
+      Fld91 := "Deleted Field 91";
+      Fld92 := "Deleted Field 92";
+      Fld93 := "Deleted Field 93";
+      Fld94 := "Deleted Field 94";
+      Fld95 := "Deleted Field 95";
+      Fld96 := "Deleted Field 96";
+      Fld97 := "Deleted Field 97";
+      Fld98 := "Deleted Field 98";
+      Fld99 := "Deleted Field 99";
+      Fld100 := "Deleted Field 100";
+      Fld101 := "Deleted Field 101";
+      Fld102 := "Deleted Field 102";
+      Fld103 := "Deleted Field 103";
+      Fld104 := "Deleted Field 104";
+      Fld105 := "Deleted Field 105";
+      Fld106 := "Deleted Field 106";
+      Fld107 := "Deleted Field 107";
+      Fld108 := "Deleted Field 108";
+      Fld109 := "Deleted Field 109";
+      Fld110 := "Deleted Field 110";
+      Fld111 := "Deleted Field 111";
+      Fld112 := "Deleted Field 112";
+      Fld113 := "Deleted Field 113";
+      Fld114 := "Deleted Field 114";
+      Fld115 := "Deleted Field 115";
+      Fld116 := "Deleted Field 116";
+      Fld117 := "Deleted Field 117";
+      Fld118 := "Deleted Field 118";
+      Fld119 := "Deleted Field 119";
+      Fld120 := "Deleted Field 120";
+      Fld121 := "Deleted Field 121";
+      Fld122 := "Deleted Field 122";
+      Fld123 := "Deleted Field 123";
+      Fld124 := "Deleted Field 124";
+      Fld125 := "Deleted Field 125";
+      Fld126 := "Deleted Field 126";
+      Fld127 := "Deleted Field 127";
+      Fld128 := "Deleted Field 128";
+      Fld129 := "Deleted Field 129";
+      Fld130 := "Deleted Field 130";
+      Fld131 := "Deleted Field 131";
+      Fld132 := "Deleted Field 132";
+      Fld133 := "Deleted Field 133";
+      Fld134 := "Deleted Field 134";
+      Fld135 := "Deleted Field 135";
+      Fld136 := "Deleted Field 136";
+      Fld137 := "Deleted Field 137";
+      Fld138 := "Deleted Field 138";
+      Fld139 := "Deleted Field 139";
+      Fld140 := "Deleted Field 140";
+      Fld141 := "Deleted Field 141";
+      Fld150 := "Deleted Field 150";
+      Fld151 := "Deleted Field 151";
+      Fld152 := "Deleted Field 152";
+      Fld153 := "Deleted Field 153";
+      Fld154 := "Deleted Field 154";
+      Fld155 := "Deleted Field 155";
+      Fld156 := "Deleted Field 156";
+      Fld157 := "Deleted Field 157";
+      Fld158 := "Deleted Field 158";
+      Fld159 := "Deleted Field 159";
+      Fld160 := "Deleted Field 160";
+      Fld161 := "Deleted Field 161";
+      Fld162 := "Deleted Field 162";
+      Fld163 := "Deleted Field 163";
+      Fld164 := "Deleted Field 164";
+      Fld165 := "Deleted Field 165";
+      Fld166 := "Deleted Field 166";
+      Fld167 := "Deleted Field 167";
+      Fld168 := "Deleted Field 168";
+      Fld170 := "Deleted Field 170";
+      Fld171 := "Deleted Field 171";
+      Fld172 := "Deleted Field 172";
+      Fld173 := "Deleted Field 173";
+      Fld174 := "Deleted Field 174";
+      Fld175 := "Deleted Field 175";
+      Fld176 := "Deleted Field 176";
+      Fld177 := "Deleted Field 177";
+      Fld178 := "Deleted Field 178";
+      Fld179 := "Deleted Field 179";
+      Fld180 := "Deleted Field 180";
+      Fld181 := "Deleted Field 181";
+      Fld182 := "Deleted Field 182";
+      Fld183 := "Deleted Field 183";
+      Fld184 := "Deleted Field 184";
+      Fld185 := "Deleted Field 185";
+      Fld200 := "Deleted Field 200";
+      Fld201 := "Deleted Field 201";
+      Fld202 := "Deleted Field 202";
+      Fld203 := "Deleted Field 203";
+      Fld204 := "Deleted Field 204";
+      Fld205 := "Deleted Field 205";
+      Fld206 := "Deleted Field 206";
+      Fld207 := "Deleted Field 207";
+      Fld250 := "Deleted Field 250";
+      Fld251 := "Deleted Field 251";
+      Fld252 := "Deleted Field 252";
+      Fld253 := "Deleted Field 253";
+      Fld254 := "Deleted Field 254";
+      Fld255 := "Deleted Field 255";
+      Fld256 := "Deleted Field 256";
+      Fld257 := "Deleted Field 257";
+      Fld258 := "Deleted Field 258";
+      Fld259 := "Deleted Field 259";
+      Fld260 := "Deleted Field 260";
+      Fld261 := "Deleted Field 261";
+      Fld262 := "Deleted Field 262";
+      Fld263 := "Deleted Field 263";
+    END;
+
+    LOCAL PROCEDURE ShowColumns@2(AllVisible@1000 : Boolean);
+    VAR
+      Fld@1001 : Record 2000000041;
+    BEGIN
+      Fld.SETRANGE(TableNo, 11102035);
+      Fld.SETFILTER(Class, '<>%1', Fld.Class::FlowFilter);
+      IF Fld.FINDSET THEN
+        REPEAT
+          ShowColumn(Fld."No.", AllVisible);
+        UNTIL Fld.NEXT = 0;
+
+      Ctr1Visible := TRUE;
+    END;
+
+    LOCAL PROCEDURE ShowColumn@3(ColumnNo@1000 : Integer;Visible@1001 : Boolean);
+    BEGIN
+      CASE ColumnNo OF
+        1: Ctr1Visible := Visible;
+        2: Ctr2Visible := Visible;
+        3: Ctr3Visible := Visible;
+        4: Ctr4Visible := Visible;
+        5: Ctr5Visible := Visible;
+        6: Ctr6Visible := Visible;
+        7: Ctr7Visible := Visible;
+        8: Ctr8Visible := Visible;
+        9: Ctr9Visible := Visible;
+        10: Ctr10Visible := Visible;
+        11: Ctr11Visible := Visible;
+        12: Ctr12Visible := Visible;
+        13: Ctr13Visible := Visible;
+        14: Ctr14Visible := Visible;
+        31: Ctr31Visible := Visible;
+        33: Ctr33Visible := Visible;
+        35: Ctr35Visible := Visible;
+        37: Ctr37Visible := Visible;
+        39: Ctr39Visible := Visible;
+        42: Ctr42Visible := Visible;
+        43: Ctr43Visible := Visible;
+        44: Ctr44Visible := Visible;
+        45: Ctr45Visible := Visible;
+        46: Ctr46Visible := Visible;
+        47: Ctr47Visible := Visible;
+        48: Ctr48Visible := Visible;
+        50: Ctr50Visible := Visible;
+        51: Ctr51Visible := Visible;
+        52: Ctr52Visible := Visible;
+        53: Ctr53Visible := Visible;
+        54: Ctr54Visible := Visible;
+        55: Ctr55Visible := Visible;
+        56: Ctr56Visible := Visible;
+        57: Ctr57Visible := Visible;
+        58: Ctr58Visible := Visible;
+        59: Ctr59Visible := Visible;
+        60: Ctr60Visible := Visible;
+        61: Ctr61Visible := Visible;
+        62: Ctr62Visible := Visible;
+        64: Ctr64Visible := Visible;
+        65: Ctr65Visible := Visible;
+        67: Ctr67Visible := Visible;
+        68: Ctr68Visible := Visible;
+        69: Ctr69Visible := Visible;
+        70: Ctr70Visible := Visible;
+        71: Ctr71Visible := Visible;
+        72: Ctr72Visible := Visible;
+        73: Ctr73Visible := Visible;
+        74: Ctr74Visible := Visible;
+        75: Ctr75Visible := Visible;
+        76: Ctr76Visible := Visible;
+        77: Ctr77Visible := Visible;
+        78: Ctr78Visible := Visible;
+        79: Ctr79Visible := Visible;
+        80: Ctr80Visible := Visible;
+        81: Ctr81Visible := Visible;
+        82: Ctr82Visible := Visible;
+        83: Ctr83Visible := Visible;
+        84: Ctr84Visible := Visible;
+        85: Ctr85Visible := Visible;
+        86: Ctr86Visible := Visible;
+        88: Ctr88Visible := Visible;
+        89: Ctr89Visible := Visible;
+        90: Ctr90Visible := Visible;
+        91: Ctr91Visible := Visible;
+        92: Ctr92Visible := Visible;
+        93: Ctr93Visible := Visible;
+        94: Ctr94Visible := Visible;
+        95: Ctr95Visible := Visible;
+        96: Ctr96Visible := Visible;
+        97: Ctr97Visible := Visible;
+        98: Ctr98Visible := Visible;
+        99: Ctr99Visible := Visible;
+        100: Ctr100Visible := Visible;
+        101: Ctr101Visible := Visible;
+        102: Ctr102Visible := Visible;
+        103: Ctr103Visible := Visible;
+        104: Ctr104Visible := Visible;
+        105: Ctr105Visible := Visible;
+        106: Ctr106Visible := Visible;
+        107: Ctr107Visible := Visible;
+        108: Ctr108Visible := Visible;
+        109: Ctr109Visible := Visible;
+        110: Ctr110Visible := Visible;
+        111: Ctr111Visible := Visible;
+        112: Ctr112Visible := Visible;
+        113: Ctr113Visible := Visible;
+        114: Ctr114Visible := Visible;
+        115: Ctr115Visible := Visible;
+        116: Ctr116Visible := Visible;
+        117: Ctr117Visible := Visible;
+        118: Ctr118Visible := Visible;
+        119: Ctr119Visible := Visible;
+        120: Ctr120Visible := Visible;
+        121: Ctr121Visible := Visible;
+        122: Ctr122Visible := Visible;
+        123: Ctr123Visible := Visible;
+        124: Ctr124Visible := Visible;
+        125: Ctr125Visible := Visible;
+        126: Ctr126Visible := Visible;
+        127: Ctr127Visible := Visible;
+        128: Ctr128Visible := Visible;
+        129: Ctr129Visible := Visible;
+        130: Ctr130Visible := Visible;
+        131: Ctr131Visible := Visible;
+        132: Ctr132Visible := Visible;
+        133: Ctr133Visible := Visible;
+        134: Ctr134Visible := Visible;
+        135: Ctr135Visible := Visible;
+        136: Ctr136Visible := Visible;
+        137: Ctr137Visible := Visible;
+        138: Ctr138Visible := Visible;
+        139: Ctr139Visible := Visible;
+        140: Ctr140Visible := Visible;
+        141: Ctr141Visible := Visible;
+        150: Ctr150Visible := Visible;
+        151: Ctr151Visible := Visible;
+        152: Ctr152Visible := Visible;
+        153: Ctr153Visible := Visible;
+        154: Ctr154Visible := Visible;
+        155: Ctr155Visible := Visible;
+        156: Ctr156Visible := Visible;
+        157: Ctr157Visible := Visible;
+        158: Ctr158Visible := Visible;
+        159: Ctr159Visible := Visible;
+        160: Ctr160Visible := Visible;
+        161: Ctr161Visible := Visible;
+        162: Ctr162Visible := Visible;
+        163: Ctr163Visible := Visible;
+        164: Ctr164Visible := Visible;
+        165: Ctr165Visible := Visible;
+        166: Ctr166Visible := Visible;
+        167: Ctr167Visible := Visible;
+        168: Ctr168Visible := Visible;
+        170: Ctr170Visible := Visible;
+        171: Ctr171Visible := Visible;
+        172: Ctr172Visible := Visible;
+        173: Ctr173Visible := Visible;
+        174: Ctr174Visible := Visible;
+        175: Ctr175Visible := Visible;
+        176: Ctr176Visible := Visible;
+        177: Ctr177Visible := Visible;
+        178: Ctr178Visible := Visible;
+        179: Ctr179Visible := Visible;
+        180: Ctr180Visible := Visible;
+        181: Ctr181Visible := Visible;
+        182: Ctr182Visible := Visible;
+        183: Ctr183Visible := Visible;
+        184: Ctr184Visible := Visible;
+        185: Ctr185Visible := Visible;
+        200: Ctr200Visible := Visible;
+        201: Ctr201Visible := Visible;
+        202: Ctr202Visible := Visible;
+        203: Ctr203Visible := Visible;
+        204: Ctr204Visible := Visible;
+        205: Ctr205Visible := Visible;
+        206: Ctr206Visible := Visible;
+        207: Ctr207Visible := Visible;
+        250: Ctr250Visible := Visible;
+        251: Ctr251Visible := Visible;
+        252: Ctr252Visible := Visible;
+        253: Ctr253Visible := Visible;
+        254: Ctr254Visible := Visible;
+        255: Ctr255Visible := Visible;
+        256: Ctr256Visible := Visible;
+        257: Ctr257Visible := Visible;
+        258: Ctr258Visible := Visible;
+        259: Ctr259Visible := Visible;
+        260: Ctr260Visible := Visible;
+        261: Ctr261Visible := Visible;
+        262: Ctr262Visible := Visible;
+        263: Ctr263Visible := Visible;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetColumns@4(VAR TableMgt@1000 : Codeunit 11102053);
+    BEGIN
+      TableMgt.AddFieldToBuffer(1, Ctr1Visible);
+      TableMgt.AddFieldToBuffer(2, Ctr2Visible);
+      TableMgt.AddFieldToBuffer(3, Ctr3Visible);
+      TableMgt.AddFieldToBuffer(4, Ctr4Visible);
+      TableMgt.AddFieldToBuffer(5, Ctr5Visible);
+      TableMgt.AddFieldToBuffer(6, Ctr6Visible);
+      TableMgt.AddFieldToBuffer(7, Ctr7Visible);
+      TableMgt.AddFieldToBuffer(8, Ctr8Visible);
+      TableMgt.AddFieldToBuffer(9, Ctr9Visible);
+      TableMgt.AddFieldToBuffer(10, Ctr10Visible);
+      TableMgt.AddFieldToBuffer(11, Ctr11Visible);
+      TableMgt.AddFieldToBuffer(12, Ctr12Visible);
+      TableMgt.AddFieldToBuffer(13, Ctr13Visible);
+      TableMgt.AddFieldToBuffer(14, Ctr14Visible);
+      TableMgt.AddFieldToBuffer(31, Ctr31Visible);
+      TableMgt.AddFieldToBuffer(33, Ctr33Visible);
+      TableMgt.AddFieldToBuffer(35, Ctr35Visible);
+      TableMgt.AddFieldToBuffer(37, Ctr37Visible);
+      TableMgt.AddFieldToBuffer(39, Ctr39Visible);
+      TableMgt.AddFieldToBuffer(42, Ctr42Visible);
+      TableMgt.AddFieldToBuffer(43, Ctr43Visible);
+      TableMgt.AddFieldToBuffer(44, Ctr44Visible);
+      TableMgt.AddFieldToBuffer(45, Ctr45Visible);
+      TableMgt.AddFieldToBuffer(46, Ctr46Visible);
+      TableMgt.AddFieldToBuffer(47, Ctr47Visible);
+      TableMgt.AddFieldToBuffer(48, Ctr48Visible);
+      TableMgt.AddFieldToBuffer(50, Ctr50Visible);
+      TableMgt.AddFieldToBuffer(51, Ctr51Visible);
+      TableMgt.AddFieldToBuffer(52, Ctr52Visible);
+      TableMgt.AddFieldToBuffer(53, Ctr53Visible);
+      TableMgt.AddFieldToBuffer(54, Ctr54Visible);
+      TableMgt.AddFieldToBuffer(55, Ctr55Visible);
+      TableMgt.AddFieldToBuffer(56, Ctr56Visible);
+      TableMgt.AddFieldToBuffer(57, Ctr57Visible);
+      TableMgt.AddFieldToBuffer(58, Ctr58Visible);
+      TableMgt.AddFieldToBuffer(59, Ctr59Visible);
+      TableMgt.AddFieldToBuffer(60, Ctr60Visible);
+      TableMgt.AddFieldToBuffer(61, Ctr61Visible);
+      TableMgt.AddFieldToBuffer(62, Ctr62Visible);
+      TableMgt.AddFieldToBuffer(64, Ctr64Visible);
+      TableMgt.AddFieldToBuffer(65, Ctr65Visible);
+      TableMgt.AddFieldToBuffer(67, Ctr67Visible);
+      TableMgt.AddFieldToBuffer(68, Ctr68Visible);
+      TableMgt.AddFieldToBuffer(69, Ctr69Visible);
+      TableMgt.AddFieldToBuffer(70, Ctr70Visible);
+      TableMgt.AddFieldToBuffer(71, Ctr71Visible);
+      TableMgt.AddFieldToBuffer(72, Ctr72Visible);
+      TableMgt.AddFieldToBuffer(73, Ctr73Visible);
+      TableMgt.AddFieldToBuffer(74, Ctr74Visible);
+      TableMgt.AddFieldToBuffer(75, Ctr75Visible);
+      TableMgt.AddFieldToBuffer(76, Ctr76Visible);
+      TableMgt.AddFieldToBuffer(77, Ctr77Visible);
+      TableMgt.AddFieldToBuffer(78, Ctr78Visible);
+      TableMgt.AddFieldToBuffer(79, Ctr79Visible);
+      TableMgt.AddFieldToBuffer(80, Ctr80Visible);
+      TableMgt.AddFieldToBuffer(81, Ctr81Visible);
+      TableMgt.AddFieldToBuffer(82, Ctr82Visible);
+      TableMgt.AddFieldToBuffer(83, Ctr83Visible);
+      TableMgt.AddFieldToBuffer(84, Ctr84Visible);
+      TableMgt.AddFieldToBuffer(85, Ctr85Visible);
+      TableMgt.AddFieldToBuffer(86, Ctr86Visible);
+      TableMgt.AddFieldToBuffer(88, Ctr88Visible);
+      TableMgt.AddFieldToBuffer(89, Ctr89Visible);
+      TableMgt.AddFieldToBuffer(90, Ctr90Visible);
+      TableMgt.AddFieldToBuffer(91, Ctr91Visible);
+      TableMgt.AddFieldToBuffer(92, Ctr92Visible);
+      TableMgt.AddFieldToBuffer(93, Ctr93Visible);
+      TableMgt.AddFieldToBuffer(94, Ctr94Visible);
+      TableMgt.AddFieldToBuffer(95, Ctr95Visible);
+      TableMgt.AddFieldToBuffer(96, Ctr96Visible);
+      TableMgt.AddFieldToBuffer(97, Ctr97Visible);
+      TableMgt.AddFieldToBuffer(98, Ctr98Visible);
+      TableMgt.AddFieldToBuffer(99, Ctr99Visible);
+      TableMgt.AddFieldToBuffer(100, Ctr100Visible);
+      TableMgt.AddFieldToBuffer(101, Ctr101Visible);
+      TableMgt.AddFieldToBuffer(102, Ctr102Visible);
+      TableMgt.AddFieldToBuffer(103, Ctr103Visible);
+      TableMgt.AddFieldToBuffer(104, Ctr104Visible);
+      TableMgt.AddFieldToBuffer(105, Ctr105Visible);
+      TableMgt.AddFieldToBuffer(106, Ctr106Visible);
+      TableMgt.AddFieldToBuffer(107, Ctr107Visible);
+      TableMgt.AddFieldToBuffer(108, Ctr108Visible);
+      TableMgt.AddFieldToBuffer(109, Ctr109Visible);
+      TableMgt.AddFieldToBuffer(110, Ctr110Visible);
+      TableMgt.AddFieldToBuffer(111, Ctr111Visible);
+      TableMgt.AddFieldToBuffer(112, Ctr112Visible);
+      TableMgt.AddFieldToBuffer(113, Ctr113Visible);
+      TableMgt.AddFieldToBuffer(114, Ctr114Visible);
+      TableMgt.AddFieldToBuffer(115, Ctr115Visible);
+      TableMgt.AddFieldToBuffer(116, Ctr116Visible);
+      TableMgt.AddFieldToBuffer(117, Ctr117Visible);
+      TableMgt.AddFieldToBuffer(118, Ctr118Visible);
+      TableMgt.AddFieldToBuffer(119, Ctr119Visible);
+      TableMgt.AddFieldToBuffer(120, Ctr120Visible);
+      TableMgt.AddFieldToBuffer(121, Ctr121Visible);
+      TableMgt.AddFieldToBuffer(122, Ctr122Visible);
+      TableMgt.AddFieldToBuffer(123, Ctr123Visible);
+      TableMgt.AddFieldToBuffer(124, Ctr124Visible);
+      TableMgt.AddFieldToBuffer(125, Ctr125Visible);
+      TableMgt.AddFieldToBuffer(126, Ctr126Visible);
+      TableMgt.AddFieldToBuffer(127, Ctr127Visible);
+      TableMgt.AddFieldToBuffer(128, Ctr128Visible);
+      TableMgt.AddFieldToBuffer(129, Ctr129Visible);
+      TableMgt.AddFieldToBuffer(130, Ctr130Visible);
+      TableMgt.AddFieldToBuffer(131, Ctr131Visible);
+      TableMgt.AddFieldToBuffer(132, Ctr132Visible);
+      TableMgt.AddFieldToBuffer(133, Ctr133Visible);
+      TableMgt.AddFieldToBuffer(134, Ctr134Visible);
+      TableMgt.AddFieldToBuffer(135, Ctr135Visible);
+      TableMgt.AddFieldToBuffer(136, Ctr136Visible);
+      TableMgt.AddFieldToBuffer(137, Ctr137Visible);
+      TableMgt.AddFieldToBuffer(138, Ctr138Visible);
+      TableMgt.AddFieldToBuffer(139, Ctr139Visible);
+      TableMgt.AddFieldToBuffer(140, Ctr140Visible);
+      TableMgt.AddFieldToBuffer(141, Ctr141Visible);
+      TableMgt.AddFieldToBuffer(150, Ctr150Visible);
+      TableMgt.AddFieldToBuffer(151, Ctr151Visible);
+      TableMgt.AddFieldToBuffer(152, Ctr152Visible);
+      TableMgt.AddFieldToBuffer(153, Ctr153Visible);
+      TableMgt.AddFieldToBuffer(154, Ctr154Visible);
+      TableMgt.AddFieldToBuffer(155, Ctr155Visible);
+      TableMgt.AddFieldToBuffer(156, Ctr156Visible);
+      TableMgt.AddFieldToBuffer(157, Ctr157Visible);
+      TableMgt.AddFieldToBuffer(158, Ctr158Visible);
+      TableMgt.AddFieldToBuffer(159, Ctr159Visible);
+      TableMgt.AddFieldToBuffer(160, Ctr160Visible);
+      TableMgt.AddFieldToBuffer(161, Ctr161Visible);
+      TableMgt.AddFieldToBuffer(162, Ctr162Visible);
+      TableMgt.AddFieldToBuffer(163, Ctr163Visible);
+      TableMgt.AddFieldToBuffer(164, Ctr164Visible);
+      TableMgt.AddFieldToBuffer(165, Ctr165Visible);
+      TableMgt.AddFieldToBuffer(166, Ctr166Visible);
+      TableMgt.AddFieldToBuffer(167, Ctr167Visible);
+      TableMgt.AddFieldToBuffer(168, Ctr168Visible);
+      TableMgt.AddFieldToBuffer(170, Ctr170Visible);
+      TableMgt.AddFieldToBuffer(171, Ctr171Visible);
+      TableMgt.AddFieldToBuffer(172, Ctr172Visible);
+      TableMgt.AddFieldToBuffer(173, Ctr173Visible);
+      TableMgt.AddFieldToBuffer(174, Ctr174Visible);
+      TableMgt.AddFieldToBuffer(175, Ctr175Visible);
+      TableMgt.AddFieldToBuffer(176, Ctr176Visible);
+      TableMgt.AddFieldToBuffer(177, Ctr177Visible);
+      TableMgt.AddFieldToBuffer(178, Ctr178Visible);
+      TableMgt.AddFieldToBuffer(179, Ctr179Visible);
+      TableMgt.AddFieldToBuffer(180, Ctr180Visible);
+      TableMgt.AddFieldToBuffer(181, Ctr181Visible);
+      TableMgt.AddFieldToBuffer(182, Ctr182Visible);
+      TableMgt.AddFieldToBuffer(183, Ctr183Visible);
+      TableMgt.AddFieldToBuffer(184, Ctr184Visible);
+      TableMgt.AddFieldToBuffer(185, Ctr185Visible);
+      TableMgt.AddFieldToBuffer(200, Ctr200Visible);
+      TableMgt.AddFieldToBuffer(201, Ctr201Visible);
+      TableMgt.AddFieldToBuffer(202, Ctr202Visible);
+      TableMgt.AddFieldToBuffer(203, Ctr203Visible);
+      TableMgt.AddFieldToBuffer(204, Ctr204Visible);
+      TableMgt.AddFieldToBuffer(205, Ctr205Visible);
+      TableMgt.AddFieldToBuffer(206, Ctr206Visible);
+      TableMgt.AddFieldToBuffer(207, Ctr207Visible);
+      TableMgt.AddFieldToBuffer(250, Ctr250Visible);
+      TableMgt.AddFieldToBuffer(251, Ctr251Visible);
+      TableMgt.AddFieldToBuffer(252, Ctr252Visible);
+      TableMgt.AddFieldToBuffer(253, Ctr253Visible);
+      TableMgt.AddFieldToBuffer(254, Ctr254Visible);
+      TableMgt.AddFieldToBuffer(255, Ctr255Visible);
+      TableMgt.AddFieldToBuffer(256, Ctr256Visible);
+      TableMgt.AddFieldToBuffer(257, Ctr257Visible);
+      TableMgt.AddFieldToBuffer(258, Ctr258Visible);
+      TableMgt.AddFieldToBuffer(259, Ctr259Visible);
+      TableMgt.AddFieldToBuffer(260, Ctr260Visible);
+      TableMgt.AddFieldToBuffer(261, Ctr261Visible);
+      TableMgt.AddFieldToBuffer(262, Ctr262Visible);
+      TableMgt.AddFieldToBuffer(263, Ctr263Visible);
+    END;
+
+    LOCAL PROCEDURE SelectColumns@5();
+    VAR
+      Fld@1000 : Record 2000000041;
+      TmpSelectedField@1001 : TEMPORARY Record 2000000041;
+      TableMgt@1002 : Codeunit 11102053;
+      RecRef@1003 : RecordRef;
+    BEGIN
+      RecRef.GETTABLE(Rec);
+      TableMgt.SetRecRef(RecRef);
+      SetColumns(TableMgt);
+      TableMgt.SelectFields(TmpSelectedField, TRUE);
+
+      Fld.SETRANGE(TableNo, 11102035);
+      Fld.SETRANGE(Class, Fld.Class::Normal);
+      Fld.SETFILTER(Type, '<>%1', Fld.Type::BLOB);
+      IF Fld.FINDSET THEN
+        REPEAT
+          ShowColumn(Fld."No.", TmpSelectedField.GET(0, Fld."No."));
+        UNTIL Fld.NEXT = 0;
+    END;
+
+    PROCEDURE SetAction@6(VAR Actions@1000 : Record 11102048);
+    BEGIN
+      TmpAction := Actions;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

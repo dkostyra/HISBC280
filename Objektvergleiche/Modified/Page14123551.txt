@@ -1,0 +1,85 @@
+OBJECT Page 14123551 ES Live Sessions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Live Sitzungen;
+               ENU=Live Sessions];
+    ApplicationArea=#All;
+    SourceTable=Table2000000110;
+    PageType=List;
+    UsageCategory=Lists;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="User SID";
+                ImplicitType=GUID }
+
+    { 2   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Server Instance ID";
+                ImplicitType=Integer }
+
+    { 3   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Session ID";
+                ImplicitType=Integer }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Server Instance Name";
+                ImplicitType=Text250 }
+
+    { 5   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Server Computer Name";
+                ImplicitType=Text250 }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="User ID";
+                ImplicitType=Text132 }
+
+    { 7   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Client Type";
+                ImplicitType=Option }
+
+    { 8   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Client Computer Name";
+                ImplicitType=Text250 }
+
+    { 9   ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Login Datetime";
+                ImplicitType=DateTime }
+
+    { 10  ;2   ;Field     ;
+                ApplicationArea=#ALL;
+                SourceExpr="Database Name";
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

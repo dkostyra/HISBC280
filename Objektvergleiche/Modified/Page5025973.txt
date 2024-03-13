@@ -1,0 +1,193 @@
+OBJECT Page 5025973 PSP-Line FactBox 2
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA10.00.40,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=PSP-Zeile;
+               ENU=PSP-Line];
+    SourceTable=Table5026264;
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1119300029;1;Group  ;
+                CaptionML=[DEU=PSP Zeile;
+                           ENU=PSP Line] }
+
+    { 1119300028;2;Field  ;
+                CaptionML=[DEU=Einstandsbetrag;
+                           ENU=Total Cost];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Total Cost (LCY)";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 50013;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50012;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50011;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Administration Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50010;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50009;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50008;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50007;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Total Cost with Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50006;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50005;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50004;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Administr. Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50003;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50001;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50000;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Total Cost w. Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 1119300031;2;Field  ;
+                CaptionML=[DEU=Verkaufsbetrag;
+                           ENU=Total Price];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Total Price (LCY)";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 1119300033;2;Field  ;
+                CaptionML=[DEU=Zeilenrabatt;
+                           ENU=Line Discount];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Line Discount Amount (LCY)";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 1119300037;2;Field  ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Profit;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 1119300036;2;Field  ;
+                CaptionML=[DEU=DB %;
+                           ENU=Profit %];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=FORMAT("Profit %") + ' %';
+                Editable=FALSE }
+
+    { 5025850;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Sales Advance Pay. (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025852;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Sales Advance Pay. (LCY) RP";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025854;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Sales Advance Pay. (LCY) CL";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025851;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Purchase Advance Pay. (LCY)";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025853;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Purchase Advance Pay. (LCY) RP";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025855;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Purchase Advance Pay. (LCY) CL";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------
+      KUMAvision PSA 6.03
+      ---------------------------------------
+      Nr. Update Date     SS     Description
+      ---------------------------------------
+      00         02.07.10 mr     3295 Created
+      01         23.12.11 mr     unnecessary code + functions + varialbles deleted
+      002        2017-09-11  dm   1694 OMA Tool suggestions applied
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-26  stw     54           Add New Fields for Additions
+    }
+    END.
+  }
+}
+

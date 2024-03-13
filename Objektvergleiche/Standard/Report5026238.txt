@@ -1,0 +1,1155 @@
+OBJECT Report 5026238 Create SalesDoc from PSP
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.08.20;
+    Time=12:00:00;
+    Version List=PSA14.00.30;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verkaufsbeleg aus PSP erstellen;
+               ENU=Create SalesDoc from PSP];
+    ProcessingOnly=Yes;
+    OnPostReport=VAR
+                   Subtotals@5025850 : Codeunit 5048873;
+                 BEGIN
+                   Subtotals.EvaluateSalesLine(SalesHeader,FALSE);
+
+                   IF CONFIRM(C_PSA003,TRUE,FORMAT(SalesHeader."Document Type"),SalesHeader."No.") THEN BEGIN
+                     COMMIT;
+                     SalesHeader.SETRANGE("No.",SalesHeader."No.");
+                     IF SalesHeader."Document Type" = SalesHeader."Document Type"::Quote THEN BEGIN
+                       QuoteForm.SETTABLEVIEW(SalesHeader);
+                       QuoteForm.RUNMODAL;
+                     END ELSE BEGIN
+                       OrderForm.SETTABLEVIEW(SalesHeader);
+                       OrderForm.RUNMODAL;
+                     END;
+                   END;
+                 END;
+
+  }
+  DATASET
+  {
+    { 5025850; ;DataItem;PSA Job PSP-Header  ;
+               DataItemTable=Table5026266;
+               DataItemTableView=SORTING(Job No.,Job Budget Name,Version No.);
+               OnPreDataItem=BEGIN
+                               IF SalesTextPrintControl.GET(DocType) THEN
+                                 PrintControlFound := TRUE;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  Job.GET("Job No.");
+                                  IF Job.Status = Job.Status::Completed THEN
+                                    ERROR(C_PSA006);
+
+                                  // START PSA067.stw
+                                  // IF DocType = 0 THEN BEGIN
+                                  IF DocType = DocType::Quote THEN BEGIN
+                                  // STOP PSA067.stw
+                                    IF Job.Status = Job.Status::Planning THEN
+                                      IF CONFIRM(C_PSA009) THEN BEGIN
+                                        Job.Status := Job.Status::Quote;
+                                        // START PSA060.stw
+                                        // start psa072.dm
+                                        //Job.UpdateJobInJobTeam(Job.FIELDNO(Status));
+                                        JobResSubs.UpdateJobInJobTeam(Job.FIELDNO(Status),Job);
+                                        // stop psa072.dm
+                                        // STOP PSA060.stw
+                                        Job.MODIFY;
+                                      END;
+                                  END;
+                                  // START PSA067.stw
+                                  // IF DocType = 1 THEN BEGIN
+                                  IF DocType = DocType::Order THEN BEGIN
+                                  // STOP PSA067.stw
+                                    IF Job.Status <> Job.Status::Open THEN
+                                      ERROR(C_PSA004);
+                                    IF Job."Sell-to Customer No." = '' THEN
+                                      ERROR(C_PSA001,"Job No.",Job.FIELDCAPTION("Bill-to Customer No."));
+                                    IF Job."Bill-to Customer No." = '' THEN
+                                      ERROR(C_PSA001,"Job No.",Job.FIELDCAPTION("Bill-to Customer No."));
+                                  END ELSE BEGIN
+
+                                    IF (Job."Sell-to Customer No." = '') AND (Job."Sell-to Contact No." = '') THEN
+                                      ERROR(C_PSA005,"Job No.",Job.FIELDCAPTION("Sell-to Customer No."),Job.FIELDCAPTION("Sell-to Contact No."));
+                                    IF (Job."Sell-to Customer No." = '') AND (Job."Sell-to Customer Template Code" = '') THEN
+                                      ERROR(C_PSA007);
+
+                                    IF (Job."Bill-to Customer No." = '') AND (Job."Bill-to Contact No." = '') THEN
+                                      ERROR(C_PSA005,"Job No.",Job.FIELDCAPTION("Bill-to Customer No."),Job.FIELDCAPTION("Bill-to Contact No."));
+                                    IF (Job."Bill-to Customer No." = '') AND (Job."Bill-to Customer Template Code" = '') THEN
+                                      ERROR(C_PSA007);
+                                  END;
+
+                                  IF ActualQuoteNo <> '' THEN BEGIN
+                                    SalesHeader.GET(0,ActualQuoteNo);
+                                    IF ArchiveSalesQuote THEN BEGIN
+                                      ArchiveReason := ArchiveReason::"Manual archiv.";
+                                      ArchiveManagement.StoreSalesDocument(SalesHeader,FALSE);
+                                    END;
+                                    IF SalesHeader.Status = SalesHeader.Status::Released THEN
+                                      ReleaseSalesDoc.Reopen(SalesHeader);
+                                    SalesLine.SETRANGE("Document Type",0);
+                                    SalesLine.SETRANGE("Document No.",ActualQuoteNo);
+                                    // START PSA064.stw
+                                    IF SalesLine.FINDSET(TRUE,FALSE) THEN
+                                    // STOP PSA064.stw
+                                      REPEAT
+                                        SalesLine.DELETE(TRUE);
+                                      UNTIL SalesLine.NEXT = 0;
+                                  END ELSE BEGIN
+
+                                    // START PSA067.stw
+                                    CreateSalesHeader("PSA Job PSP-Header");
+                                    // STOP PSA067.stw
+                                  END;
+
+                                  // Start PSA073.psc
+                                  NextLineNo := 10000;
+                                  CreateSalesLineForHOAIFee;
+                                  // Stop PSA073.psc
+                                END;
+                                 }
+
+    { 5025851;1;DataItem;PSA Job PSP Line    ;
+               DataItemTable=Table5026264;
+               DataItemTableView=SORTING(Job No.,Job Budget Name,Version No.,Line No.)
+                                 WHERE(Type=FILTER(<>Heading-Sum),
+                                       Work Status=FILTER(' '..on hold));
+               OnPreDataItem=BEGIN
+                               // Start PSA073.psc
+                               // NextLineNo := 10000; //Code Line moved to PSA Job PSP-Header - OnAfterGetRecord
+
+                               IF IncludeHOAIPositions = IncludeHOAIPositions::"Only HOAI" THEN
+                                 CurrReport.BREAK;
+                               // Stop PSA073.psc
+
+                               // START PSA067.stw
+                               CASE DocType OF
+                                 DocType::Quote:
+                                   SETRANGE(Status,Status::Quote);
+                                 DocType::Order:
+                                   SETRANGE(Status,Status::Order);
+                               END;
+                               // IF DocType = 0 THEN
+                               //  SETRANGE(Status,Status::Quote)
+                               // ELSE
+                               //  SETRANGE(Status,Status::Order);
+                               // STOP PSA067.stw
+
+                               SETRANGE("Transfer in Sales Doc","Transfer in Sales Doc"::"PSP-Line","Transfer in Sales Doc"::"Budget-Lines");
+
+                               InsertDoubleSalesOrder := FALSE;
+
+                               // START psa061.mr + PSA067.stw
+                               // IF DocType = 1 THEN
+                               IF DocType = DocType::Order THEN BEGIN
+                                 FillTempPSPLines;
+                               END;
+                               // STOP psa061.mr + PSA067:stw
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  // start psa061.mr
+                                  {**
+                                  IF (DocType = 1) AND NOT InsertDoubleSalesOrder AND NOT
+                                     ("Transfer in Sales Doc" = "Transfer in Sales Doc"::"To-Do")
+                                  THEN BEGIN
+                                    CALCFIELDS("Sales Order Amount");
+                                    IF "Sales Order Amount" > 0 THEN
+                                      IF CONFIRM(Text009,TRUE) THEN
+                                        ERROR(Text010)
+                                      ELSE
+                                        InsertDoubleSalesOrder := TRUE;
+                                  END;
+                                  * * }
+
+                                  // START PSA067.stw
+                                  // IF (DocType = 1) AND
+                                  IF (DocType = DocType::Order) AND
+                                  // STOP PSA067.stw
+                                     (Type IN [Type::"Work Package",Type::"Begin-Total",Type::"End-Total"])
+                                  THEN BEGIN
+                                    //diese Arten sind im FillTempPSPLines geprÅft worden
+                                    IF NOT TempPSPLine.GET("Job No.","Job Budget Name","Version No.","Line No.") THEN
+                                      CurrReport.SKIP;
+                                  END;
+                                  //Header + Blank werden immer Åbertragen
+                                  //Header-Sum werden gar nicht Åbertragen
+                                  // stop psa061.mr
+
+                                  // START PSA067.stw
+                                  CreateSalesLineFromPSPLine("PSA Job PSP Line");
+                                  // STOP PSA067.stw
+
+                                  CopyPSPText;
+                                END;
+
+               DataItemLink=Job No.=FIELD(Job No.),
+                            Job Budget Name=FIELD(Job Budget Name),
+                            Version No.=FIELD(Version No.) }
+
+    { 5025852;2;DataItem;PSA Job Budget Line ;
+               DataItemTable=Table5026261;
+               DataItemTableView=SORTING(Job No.,Job Budget Name,Version No.,PSP Line No.,Line No.);
+               OnPreDataItem=BEGIN
+                               IF "PSA Job PSP Line"."Transfer in Sales Doc" <> "PSA Job PSP Line"."Transfer in Sales Doc"::"Budget-Lines" THEN
+                                 CurrReport.BREAK;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF "No." = '' THEN
+                                    CurrReport.SKIP;
+
+                                  // START PSA067.stw
+                                  CreateSalesLineFromBudgetLine("PSA Job Budget Line");
+                                  // STOP PSA067.stw
+                                END;
+
+               OnPostDataItem=BEGIN
+                                IF "PSA Job PSP Line"."Transfer in Sales Doc" <> "PSA Job PSP Line"."Transfer in Sales Doc"::"Budget-Lines" THEN
+                                  CurrReport.BREAK;
+
+                                // Start PSA076.dm
+                                IF "PSA Job PSP Line".Type IN ["PSA Job PSP Line".Type::"Begin-Total","PSA Job PSP Line".Type::"End-Total"] THEN
+                                  CurrReport.BREAK;
+                                // Stop PSA076.dm
+
+                                // START PSA067.stw
+                                CreateSalesLineEndTotal;
+                                // STOP PSA067.stw
+                              END;
+
+               CalcFields=Invoicing Quantity (Base),Total Price (LCY);
+               DataItemLink=Job No.=FIELD(Job No.),
+                            Job Budget Name=FIELD(Job Budget Name),
+                            Version No.=FIELD(Version No.),
+                            PSP Line No.=FIELD(Line No.) }
+
+    { 5025853;3;DataItem;PSP Job Text Line   ;
+               DataItemTable=Table5026260;
+               DataItemTableView=SORTING(Table Name,Job No.,Job Budget Name,Version No.,Table Line,Budget Line No.,Position,Line No.)
+                                 WHERE(Table Name=CONST(PSA Job Budgetline));
+               OnPreDataItem=VAR
+                               SalesLineTextLoc@5025850 : Record 5048850;
+                               i@5025851 : Integer;
+                             BEGIN
+                               // START psa55.stw
+                               IF "PSA Job Budget Line"."Transfer Budget Txt into Sales" THEN BEGIN
+                                 // Wenn texte aus dem Budget Åbernommen werden sollen, dann mÅssen evtl. vorhandene Texte gelîscht werden.
+                                 // Falls aber aus der Budgetzeile nur Vortexte kommen, dann kann ein Nachtext ja erhalten bleiben.
+                                 FOR i := 0 TO 1 DO BEGIN
+                                   SETRANGE(Position,i);
+                                   IF NOT ISEMPTY THEN BEGIN
+                                     SalesLineTextLoc.RESET;
+                                     SalesLineTextLoc.SETRANGE("Document Type",SalesLine."Document Type");
+                                     SalesLineTextLoc.SETRANGE("Document No.",SalesLine."Document No.");
+                                     SalesLineTextLoc.SETRANGE("Document Line No.",SalesLine."Line No.");
+                                     SalesLineTextLoc.SETRANGE(Position,i);
+                                     IF NOT SalesLineTextLoc.ISEMPTY THEN BEGIN
+                                       SalesLineTextLoc.DELETEALL(TRUE);
+                                     END;
+                                   END;
+                                 END;
+                                 SETRANGE(Position);
+                               END;
+                               // STOP psa55.stw
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF NOT "PSA Job Budget Line"."Transfer Budget Txt into Sales" THEN
+                                    CurrReport.SKIP;
+
+                                  SalesLineText.INIT;
+                                  SalesLineText."Document Type" := SalesLine."Document Type";
+                                  SalesLineText."Document No." := SalesLine."Document No.";
+                                  SalesLineText."Document Line No." := SalesLine."Line No.";
+                                  SalesLineText.Position := Position;
+                                  SalesLineText."Line No." := "Line No.";
+                                  SalesLineText.Text := Text;
+                                  SalesLineText."Quote Print" := "Sales Quote print";
+                                  SalesLineText."Order Print" := "Sales Order print";
+                                  SalesLineText."Posted Invoice Print" := "Sales Invoice print";
+                                  SalesLineText."Posted Credit Memo Print" := "Sales Credit Memo print";
+                                  SalesLineText."Blanket Order Print" := "Sales Blanket order print";
+                                  SalesLineText."Return Order Print" := "Sales Return order print";
+                                  SalesLineText."Posted Shipment Print" := "Sales Shipment print";
+                                  SalesLineText."Posted Return Receipt" := "Posted Sales Receipt print";
+                                  // START PSA066.stw
+                                  SalesLineText."Formatted Text" := "Formatted Text";
+                                  // STOP PSA066.stw
+                                  SalesLineText.Separator := Separator;
+                                  SalesLineText.INSERT;
+                                END;
+
+               CalcFields=Formatted Text;
+               DataItemLink=Job No.=FIELD(Job No.),
+                            Job Budget Name=FIELD(Job Budget Name),
+                            Version No.=FIELD(Version No.),
+                            Table Line=FIELD(PSP Line No.),
+                            Budget Line No.=FIELD(Line No.) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnInit=BEGIN
+               ArchQuoteEditable := TRUE;
+               QuoteSelectEditable := TRUE;
+             END;
+
+      OnOpenPage=VAR
+                   HOAILicenseMgtLoc@5025850 : Codeunit 5026338;
+                   JobServiceScopeLoc@5026320 : Record 5026332;
+                 BEGIN
+                   // Start PSA073.psc
+                   ShowHOAI := HOAILicenseMgtLoc.CheckHOAIIsActive(FALSE);
+                   IF ShowHOAI THEN BEGIN
+                     JobServiceScopeLoc.SETRANGE("Job No.",JobNo);
+                     ShowHOAI := NOT JobServiceScopeLoc.ISEMPTY;
+                   END;
+                   IF ShowHOAI AND (DocType = DocType::Quote) THEN
+                     IncludeHOAIPositions := IncludeHOAIPositions::"Only HOAI"
+                   ELSE
+                     IncludeHOAIPositions := IncludeHOAIPositions::"Only PSP-Positions";
+                   // Stop PSA073.psc
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 5025850;0;Container ;
+                  ContainerType=ContentArea }
+
+      { 5025851;1;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 5025852;2;Field     ;
+                  CaptionML=[DEU=Belegart;
+                             ENU=Document Type];
+                  ToolTipML=[DEU=Gibt an, ob ein Angebot oder Auftrag erstellt werden soll.;
+                             ENU=Specifies if a quote or an order shall be created.];
+                  OptionCaptionML=[DEU=Angebot,Auftrag;
+                                   ENU=Quote,Order];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=DocType;
+                  OnValidate=BEGIN
+                               DocTypeOnAfterValidate;
+                             END;
+                              }
+
+      { 5025853;2;Field     ;
+                  Name=QuoteSelect;
+                  Lookup=Yes;
+                  CaptionML=[DEU=Angebot aktualisieren;
+                             ENU=Update Quote];
+                  ToolTipML=[DEU=Wenn ein Angebot erzeugt wird, kann ein vorhandenes Angebot ausgewÑhlt werden. Alle Angebotszeilen werden gelîscht und neu erzeugt.;
+                             ENU=If a quote shall be created, you can choose a quote to update. All lines will be deleted and created fresh.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=ActualQuoteNo;
+                  Editable=QuoteSelectEditable;
+                  OnValidate=BEGIN
+                               ActualQuoteNoOnAfterValidate;
+                             END;
+
+                  OnLookup=VAR
+                             SalesQuote@5025850 : Record 36;
+                             SalesList@5025851 : Page 45;
+                           BEGIN
+                             SalesQuote.FILTERGROUP(2);
+                             SalesQuote.SETRANGE("Document Type",SalesQuote."Document Type"::Quote);
+                             SalesQuote.SETRANGE("Job No.",JobNo);
+                             IF SalesQuote.GET(0,ActualQuoteNo) THEN;
+                             SalesList.SETTABLEVIEW(SalesQuote);
+                             SalesList.SETRECORD(SalesQuote);
+                             SalesList.LOOKUPMODE(TRUE);
+                             IF SalesList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               SalesList.GETRECORD(SalesQuote);
+                               ActualQuoteNo := SalesQuote."No.";
+                               ArchiveSalesQuote := TRUE;
+                             END;
+                             SalesQuote.FILTERGROUP(0);
+                           END;
+                            }
+
+      { 5025854;2;Field     ;
+                  Name=ArchQuote;
+                  CaptionML=[DEU=Angebot zuvor archivieren;
+                             ENU=Archive quote first];
+                  ToolTipML=[DEU=Gibt an, ob ein Angebot vor der Aktualsierung archiviert werden soll.;
+                             ENU=Specifies if a quote shall be archived before the update.];
+                  ApplicationArea=#KVSPSABasic;
+                  SourceExpr=ArchiveSalesQuote;
+                  Editable=ArchQuoteEditable }
+
+      { 5026320;2;Field     ;
+                  CaptionML=[DEU=Position fÅr HOAI-Honorare erstellen;
+                             ENU=Create Position for HOAI-Fees];
+                  ToolTipML=[DEU=Gibt an, ob die Position fÅr HOAI Honorare oder PSP oder beides erstellt werden soll.;
+                             ENU=Specifies, if the lines for HOAI or PSP or both should be created.];
+                  OptionCaptionML=[DEU=Nur HOAI,Nur PSP-Positionen,Beide;
+                                   ENU=Only HOAI,Only PSP-Positions,Both];
+                  ApplicationArea=#KVSPSAHOAI;
+                  SourceExpr=IncludeHOAIPositions;
+                  Visible=ShowHOAI;
+                  Enabled=ShowHOAI;
+                  Editable=QuoteSelectEditable }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      CurrExchRate@5025855 : Record 330;
+      Job@5025856 : Record 167;
+      C_PSA001@5025857 : TextConst 'DEU=Projekt %1 hat keinen %2.;ENU=Job %1 has no %2.';
+      SalesHeader@5025858 : Record 36;
+      SalesLine@5025859 : Record 37;
+      SalesLineText@5025860 : Record 5048850;
+      SalesTextPrintControl@5025861 : Record 5048853;
+      WorkPackage@5025862 : Record 5026269;
+      Resource@5025863 : Record 156;
+      TempPSPLine@5025853 : TEMPORARY Record 5026264;
+      QuoteForm@5025864 : Page 41;
+      OrderForm@5025865 : Page 42;
+      ReleaseSalesDoc@5025866 : Codeunit 414;
+      ArchiveManagement@5025867 : Codeunit 5063;
+      DimMgt@5025850 : Codeunit 408;
+      JobResSubs@5025885 : Codeunit 5025972;
+      ActualQuoteNo@5025868 : Code[20];
+      JobNo@5025869 : Code[20];
+      DocType@5025870 : 'Quote,Order';
+      ArchiveReason@5025871 : ' ,Post,Print,Manual archiv.,Manual delete,Delete finished Document,Create continued Document';
+      PrintControlFound@5025872 : Boolean;
+      InsertDoubleSalesOrder@5025873 : Boolean;
+      ArchiveSalesQuote@5025874 : Boolean;
+      NextLineNo@5025875 : Integer;
+      C_PSA002@5025876 : TextConst 'DEU=%1 %2 hat kein %3.;ENU=%1 %2 has no %3.';
+      C_PSA003@5025877 : TextConst 'DEU=%1 %2 wurde erstellt, wollen Sie den Beleg bearbeiten?;ENU=%1 %2 created,\do you want to modify the Document ?';
+      StartLine@5025878 : Integer;
+      C_PSA004@5025879 : TextConst 'DEU=Sie kînnen keinen Auftrag fÅr das Projekt erstellen, solange der Projektstatus nicht Auftrag ist.;ENU=It''s not possible to create an order if job status is not order.';
+      C_PSA005@5025880 : TextConst 'DEU=Projekt %1 hat weder einen %2 noch einen %3.;ENU=Job %1 has no %2 and no %3.';
+      C_PSA006@5025881 : TextConst 'DEU=Das Projekt ist bereits abgeschlossen. Es kînnen keine Verkaufsbelege mehr erstellt werden.;ENU=Job is completed. No sales document possible.';
+      C_PSA007@5025882 : TextConst 'DEU=Sie mÅssen eine Debitorenvorlage im Projekt hinterlegen, wenn ein Angebot an einen Interessenten erstellt werden soll.;ENU=Please give customer template, if you want to create a quote for a contact.';
+      QuoteSelectEditable@5025883 : Boolean INDATASET;
+      ArchQuoteEditable@5025884 : Boolean INDATASET;
+      C_PSA009@5025851 : TextConst 'DEU=Das Projekt ist noch nicht im Status Angebot. Soll es auf Angebot geÑndert werden?;ENU=The job is not in status quote. Do you want to change the status into quote?';
+      C_PSA010@5025852 : TextConst 'DEU=Produktbuchungsgruppe darf nicht leer sein in Ressource / -gruppe %1.;ENU=Gen. Prod. Posting Group must not be empty in Resource / -group %1.';
+      C_PSA011@5025854 : TextConst 'DEU=Es wurde keine geeignete Abrechnungsressource fÅr die Produktbuchungsgruppe %1 gefunden.;ENU=There is no suitable invoicing resource existing for Gen. Produkt Posting Group %1.';
+      IncludeHOAIPositions@5026321 : 'Only HOAI,Only PSP-Positions,Both';
+      ShowHOAI@5026322 : Boolean INDATASET;
+
+    LOCAL PROCEDURE CopyPSPText@5025852();
+    VAR
+      SalesLineTextLoc@5025852 : Record 5048850;
+      PSPLineText@5025853 : Record 5026260;
+      NextLineNoLoc@5025851 : Integer;
+      i@5025850 : Integer;
+    BEGIN
+      IF "PSA Job PSP Line".Type <> "PSA Job PSP Line".Type::"Work Package" THEN
+        EXIT;
+
+      PSPLineText.RESET;
+      PSPLineText.SETRANGE("Table Name",PSPLineText."Table Name"::"PSA Job PSP Line");
+      PSPLineText.SETRANGE("Table Line","PSA Job PSP Line"."Line No.");
+      PSPLineText.SETRANGE("Job No.","PSA Job PSP Line"."Job No.");
+      PSPLineText.SETRANGE("Version No.","PSA Job PSP Line"."Version No.");
+      PSPLineText.SETRANGE("Job Budget Name","PSA Job PSP Line"."Job Budget Name");
+      // START PSA056.stw
+      // Change to Loop
+      // IF NOT PSPLineText.FIND('-') THEN
+      //   EXIT;
+
+      // START PSA066.stw
+      PSPLineText.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP PSA066.stw
+      FOR i := 0 TO 1 DO BEGIN
+        PSPLineText.SETRANGE(Position,i);
+        IF PSPLineText.FINDSET(FALSE,FALSE) THEN BEGIN
+          SalesLineTextLoc.RESET;
+          SalesLineTextLoc.SETRANGE("Document Type",SalesLine."Document Type");
+          SalesLineTextLoc.SETRANGE("Document No.",SalesLine."Document No.");
+          SalesLineTextLoc.SETRANGE("Document Line No.",SalesLine."Line No.");
+          // START PSA056.stw
+          // SalesLineTextLoc.SETRANGE(Position,SalesLineTextLoc.Position::"Beginning Text");
+          SalesLineTextLoc.SETRANGE(Position,i);
+          // START PSA064.stw
+          // IF SalesLineTextLoc.FINDLAST THEN
+          IF SalesLineTextLoc.FINDLAST THEN BEGIN
+          // STOP PSA064.stw
+            NextLineNoLoc := SalesLineTextLoc."Line No." + 1;
+          END ELSE BEGIN
+            NextLineNoLoc := 10000;
+          END;
+
+          REPEAT
+            SalesLineTextLoc.INIT;
+            SalesLineTextLoc."Document Type" := SalesLine."Document Type";
+            SalesLineTextLoc."Document No." := SalesLine."Document No.";
+            SalesLineTextLoc."Document Line No." := SalesLine."Line No.";
+            SalesLineTextLoc.Position := i;
+            SalesLineTextLoc."Line No." := NextLineNoLoc;
+            SalesLineTextLoc.Text := PSPLineText.Text;
+            SalesLineTextLoc."Quote Print" := PSPLineText."Sales Quote print";
+            SalesLineTextLoc."Order Print" := PSPLineText."Sales Order print";
+            SalesLineTextLoc."Posted Invoice Print" := PSPLineText."Sales Invoice print";
+            SalesLineTextLoc."Posted Credit Memo Print" := PSPLineText."Sales Credit Memo print";
+            SalesLineTextLoc."Blanket Order Print" := PSPLineText."Sales Blanket order print";
+            SalesLineTextLoc."Return Order Print" := PSPLineText."Sales Return order print";
+            SalesLineTextLoc."Posted Shipment Print" := PSPLineText."Sales Shipment print";
+            SalesLineTextLoc."Posted Return Receipt" := PSPLineText."Posted Sales Receipt print";
+            // START PSA066.stw
+            SalesLineTextLoc."Formatted Text" := PSPLineText."Formatted Text";
+            // START PSA054.stw
+            SalesLineTextLoc.Separator := PSPLineText.Separator;
+            // STOP PSA054.stw
+            SalesLineTextLoc.INSERT;
+            NextLineNoLoc := NextLineNoLoc + 10000;
+          UNTIL PSPLineText.NEXT = 0;
+        END;
+      // START PSA064.stw
+      END;
+      // STOP PSA064.stw
+      // STOP PSA056.stw
+    END;
+
+    PROCEDURE DefJobNo@5025853(TransJobNo@5025850 : Code[20]);
+    BEGIN
+      JobNo := TransJobNo;
+    END;
+
+    LOCAL PROCEDURE DocTypeOnAfterValidate@5025854();
+    BEGIN
+      // START PSA067.stw
+      // IF DocType = 0 THEN BEGIN
+      IF DocType = DocType::Quote THEN BEGIN
+      // STOP PSA067.stw
+        QuoteSelectEditable := TRUE;
+        ArchQuoteEditable := TRUE;
+        // Start PSA073.psc
+        IncludeHOAIPositions := IncludeHOAIPositions::"Only HOAI";
+        // Stop PSA073.psc
+      END ELSE BEGIN
+        QuoteSelectEditable := FALSE;
+        ArchQuoteEditable := FALSE;
+        ActualQuoteNo := '';
+        ArchiveSalesQuote := FALSE;
+        // Start PSA073.psc
+        IncludeHOAIPositions := IncludeHOAIPositions::"Only PSP-Positions";
+        // Stop PSA073.psc
+      END;
+    END;
+
+    LOCAL PROCEDURE ActualQuoteNoOnAfterValidate@5025855();
+    BEGIN
+      IF ActualQuoteNo <> '' THEN BEGIN
+        ArchQuoteEditable := TRUE;
+        ArchiveSalesQuote := TRUE;
+      END ELSE BEGIN
+        ArchQuoteEditable := FALSE;
+        ArchiveSalesQuote := FALSE;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetSuitableInvRes@5025850(PBGPar@5025850 : Code[20];ResNoPar@5025851 : Code[20]) InvResCode : Code[20];
+    VAR
+      ResLoc@5025852 : Record 156;
+    BEGIN
+      IF PBGPar = '' THEN
+        ERROR(C_PSA010,ResNoPar);
+
+      ResLoc.SETRANGE("Gen. Prod. Posting Group",PBGPar);
+      ResLoc.SETRANGE("Billing Resource",TRUE);
+      ResLoc.SETRANGE("Useable in Sales",TRUE);
+      ResLoc.SETRANGE(Blocked,FALSE);
+      IF NOT ResLoc.FINDFIRST THEN
+        ERROR(C_PSA011,PBGPar);
+
+      InvResCode := ResLoc."No.";
+    END;
+
+    LOCAL PROCEDURE FillTempPSPLines@5025851();
+    VAR
+      TestPSPLinesLoc@5025850 : Record 5026264;
+      TestBeginTotalLinesLoc@5025853 : Record 5026264;
+      TestBudetLinesLoc@5025852 : Record 5026261;
+      TestSalesLineLoc@5025851 : Record 37;
+      EndBudTest@5025854 : Boolean;
+    BEGIN
+      // start psa061.mr
+      TempPSPLine.DELETEALL;
+      CLEAR(TempPSPLine);
+      CLEAR(TestPSPLinesLoc);
+
+      TestSalesLineLoc.SETCURRENTKEY("Document Type","Job No.","Work Package Code","Phase Code","Task Code","Step Code","Budget Line No.");
+      TestSalesLineLoc.SETRANGE("Document Type",TestSalesLineLoc."Document Type"::Order);
+      TestSalesLineLoc.SETRANGE("Job No.","PSA Job PSP-Header"."Job No.");
+
+      TestBudetLinesLoc.SETRANGE("Job No.","PSA Job PSP-Header"."Job No.");
+      TestBudetLinesLoc.SETRANGE("Job Budget Name","PSA Job PSP-Header"."Job Budget Name");
+      TestBudetLinesLoc.SETRANGE("Version No.","PSA Job PSP-Header"."Version No.");
+
+      TestBeginTotalLinesLoc.SETRANGE("Job No.","PSA Job PSP-Header"."Job No.");
+      TestBeginTotalLinesLoc.SETRANGE("Job Budget Name","PSA Job PSP-Header"."Job Budget Name");
+      TestBeginTotalLinesLoc.SETRANGE("Version No.","PSA Job PSP-Header"."Version No.");
+
+      TestPSPLinesLoc.SETRANGE("Job No.","PSA Job PSP-Header"."Job No.");
+      TestPSPLinesLoc.SETRANGE("Job Budget Name","PSA Job PSP-Header"."Job Budget Name");
+      TestPSPLinesLoc.SETRANGE("Version No.","PSA Job PSP-Header"."Version No.");
+      TestPSPLinesLoc.SETRANGE(Status,TestPSPLinesLoc.Status::Order);
+      TestPSPLinesLoc.SETFILTER("Work Status",'%1..%2',0,TestPSPLinesLoc."Work Status"::"on hold");
+      TestPSPLinesLoc.SETRANGE(Type,TestPSPLinesLoc.Type::"Work Package");
+      IF TestPSPLinesLoc.FINDSET THEN
+        REPEAT
+          CASE TestPSPLinesLoc."Transfer in Sales Doc" OF
+            TestPSPLinesLoc."Transfer in Sales Doc"::"PSP-Line":
+              BEGIN
+                TestSalesLineLoc.SETRANGE("Work Package Code",TestPSPLinesLoc."No.");
+                TestSalesLineLoc.SETRANGE("Phase Code",TestPSPLinesLoc."Phase Code");
+                TestSalesLineLoc.SETRANGE("Task Code",TestPSPLinesLoc."Task Code");
+                TestSalesLineLoc.SETRANGE("Step Code",TestPSPLinesLoc."Step Code");
+                TestSalesLineLoc.SETRANGE("Budget Line No.",0);
+                IF NOT TestSalesLineLoc.FINDFIRST THEN BEGIN
+                  TempPSPLine.INIT;
+                  TempPSPLine := TestPSPLinesLoc;
+                  TempPSPLine.INSERT;
+                END;
+              END;
+            TestPSPLinesLoc."Transfer in Sales Doc"::"Budget-Lines":
+              BEGIN
+                EndBudTest := FALSE;
+                TestBudetLinesLoc.SETRANGE("PSP Line No.",TestPSPLinesLoc."Line No.");
+                IF TestBudetLinesLoc.FINDSET THEN
+                  REPEAT
+                    TestSalesLineLoc.SETRANGE("Work Package Code",TestPSPLinesLoc."No.");
+                    TestSalesLineLoc.SETRANGE("Phase Code",TestPSPLinesLoc."Phase Code");
+                    TestSalesLineLoc.SETRANGE("Task Code",TestPSPLinesLoc."Task Code");
+                    TestSalesLineLoc.SETRANGE("Step Code",TestPSPLinesLoc."Step Code");
+                    TestSalesLineLoc.SETRANGE("Budget Line No.",TestBudetLinesLoc."Line No.");
+                    IF NOT TestSalesLineLoc.FINDFIRST THEN BEGIN
+                      TempPSPLine.INIT;
+                      TempPSPLine := TestPSPLinesLoc;
+                      IF TempPSPLine.INSERT THEN;
+                      EndBudTest := TRUE;
+                    END;
+                  UNTIL (TestBudetLinesLoc.NEXT = 0) OR EndBudTest;
+              END;
+          END;
+        UNTIL TestPSPLinesLoc.NEXT = 0;
+
+      TestPSPLinesLoc.SETRANGE(Status);
+      TestPSPLinesLoc.SETRANGE("Work Status");
+      TestPSPLinesLoc.SETRANGE(Type,TestPSPLinesLoc.Type::"End-Total");
+      TestPSPLinesLoc.SETFILTER(Totaling,'<>%1','');
+      IF TestPSPLinesLoc.FINDSET THEN
+        REPEAT
+          TempPSPLine.SETFILTER("Line No.",TestPSPLinesLoc.Totaling);
+          IF TempPSPLine.FINDFIRST THEN BEGIN  //es PSP-Zeilen innerhalb des Blockes werden Åbertragen, somit von+Bis-Summe Åbertragen
+            TempPSPLine.INIT;
+            TempPSPLine := TestPSPLinesLoc;  //bis-Summenzeile
+            IF TempPSPLine.INSERT THEN;
+
+            TestBeginTotalLinesLoc.SETFILTER("Line No.",TestPSPLinesLoc.Totaling);
+            IF TestBeginTotalLinesLoc.FINDFIRST AND (TestBeginTotalLinesLoc.Type = TestBeginTotalLinesLoc.Type::"Begin-Total") THEN BEGIN
+              TempPSPLine.INIT;
+              TempPSPLine := TestBeginTotalLinesLoc;  //von-Summenzeile
+              IF TempPSPLine.INSERT THEN;
+            END;
+          END;
+        UNTIL TestPSPLinesLoc.NEXT = 0;
+      // stop psa061.mr
+    END;
+
+    LOCAL PROCEDURE CreateSalesHeader@5025856(VAR PSAJobPSPHeaderVar@5025850 : Record 5026266);
+    BEGIN
+      // START PSA067.stw
+      SalesHeader.INIT;
+      SalesHeader."Document Type" := DocType;
+      SalesHeader."No." := '';
+      SalesHeader.CallInitInsert;
+      SalesHeader.INSERT(TRUE);
+
+      SalesHeader."Your Reference" := Job."Ext. Job No.";
+
+      IF (SalesHeader."Document Type" = SalesHeader."Document Type"::Order) AND
+         (SalesHeader."Posting Date" = 0D)
+      THEN BEGIN
+        SalesHeader."Posting Date" := TODAY;  // to avoid problems by calculating the jobPrices in the lines
+      END;
+
+      IF SalesHeader."Document Type" <> SalesHeader."Document Type"::Quote THEN BEGIN
+        Job.TESTFIELD("Sell-to Customer No.");
+      END;
+
+      //start psa070.mr
+      // IF Job."Sell-to Customer No." <> '' THEN BEGIN
+      //  SalesHeader.VALIDATE("Sell-to Customer No.",Job."Sell-to Customer No.");
+      // END ELSE BEGIN
+      //  IF Job."Sell-to Contact No." <> '' THEN BEGIN
+      //    IF SalesHeader."Document Type" IN
+      //       [SalesHeader."Document Type"::Quote]
+      //    THEN BEGIN
+      //      SalesHeader.VALIDATE("Sell-to Contact No.",Job."Sell-to Contact No.");
+      //      SalesHeader.VALIDATE("Sell-to Customer Template Code",Job."Sell-to Customer Template Code");
+      //    END;
+      //  END;
+      // END;
+      //
+      // IF SalesHeader."Sell-to Contact" <> Job."Sell-to Contact" THEN BEGIN
+      //  SalesHeader.VALIDATE("Sell-to Contact",Job."Sell-to Contact");
+      // END;
+      //
+      // IF (Job."Bill-to Customer No." <> '') AND
+      //   (SalesHeader."Bill-to Customer No." <> Job."Bill-to Customer No.")
+      // THEN BEGIN
+      //  SalesHeader.SetHideValidationDialog(TRUE);
+      //  SalesHeader.VALIDATE("Bill-to Customer No.",Job."Bill-to Customer No.");
+      //  SalesHeader.SetHideValidationDialog(FALSE);
+      // END ELSE BEGIN
+      //  IF (Job."Bill-to Contact No." <> '') AND
+      //     (SalesHeader."Bill-to Contact No." <> Job."Bill-to Contact No.")
+      //  THEN BEGIN
+      //    SalesHeader.VALIDATE("Bill-to Contact No.",Job."Bill-to Contact No.");
+      //    IF (SalesHeader."Document Type" = SalesHeader."Document Type"::Quote) AND
+      //       (SalesHeader."Bill-to Customer No." = '')
+      //    THEN BEGIN
+      //      SalesHeader.VALIDATE("Bill-to Customer Template Code",Job."Bill-to Customer Template Code");
+      //    END;
+      //  END;
+      // END;
+      // IF SalesHeader."Bill-to Contact" <> Job."Bill-to Contact" THEN BEGIN
+      //  SalesHeader.VALIDATE("Bill-to Contact",Job."Bill-to Contact");
+      // END;
+      //
+      // IF Job."Ship-to Code" <> '' THEN
+      //  SalesHeader.VALIDATE("Ship-to Code",Job."Ship-to Code");
+      // SalesHeader."Ship-to Name" := Job."Ship-to Name";
+      // SalesHeader."Ship-to Name 2" := Job."Ship-to Name 2";
+      // SalesHeader."Ship-to Name 3" := Job."Ship-to Name 3";
+      // SalesHeader."Ship-to Address" := Job."Ship-to Address";
+      // SalesHeader."Ship-to Address 2" := Job."Ship-to Address 2";
+      // SalesHeader."Ship-to City" := Job."Ship-to City";
+      // SalesHeader."Ship-to Contact" := Job."Ship-to Contact";
+      // SalesHeader."Ship-to Post Code" := Job."Ship-to Post Code";
+      // SalesHeader."Ship-to County" := Job."Ship-to County";
+      // SalesHeader."Ship-to Country/Region Code" := Job."Ship-to Country/Region Code";
+
+      // IF (Job."Invoice Currency Code" <> '') AND
+      //   (Job."Invoice Currency Code" <> SalesHeader."Currency Code")
+      // THEN BEGIN
+      //  SalesHeader.VALIDATE("Currency Code",Job."Invoice Currency Code");
+      // END;
+      // IF (Job."Invoice Currency Code" <> '') AND
+      //   (PSAJobPSPHeaderVar."Invoice Currency Factor" <> SalesHeader."Currency Factor")
+      // THEN BEGIN
+      //  SalesHeader.VALIDATE("Currency Factor",PSAJobPSPHeaderVar."Invoice Currency Factor");
+      // END;
+      SalesHeader.VALIDATE("Job No.",Job."No.");  // incl. Currency Code + Customer + Invoicing fields
+      //stop psa070.mr
+
+      SalesHeader."Language Code" := Job."Language Code";
+      SalesHeader.MODIFY(FALSE);
+      // STOP PSA067.stw
+    END;
+
+    LOCAL PROCEDURE CreateSalesLineFromPSPLine@5025857(VAR PSAJobPSPLineVar@5025850 : Record 5026264);
+    BEGIN
+      // START PSA067.stw
+      WITH PSAJobPSPLineVar DO BEGIN
+        SalesLine.INIT;
+        SalesLine."Document Type" := DocType;
+        SalesLine."Document No." := SalesHeader."No.";
+        SalesLine."Line No." := NextLineNo;
+        NextLineNo := NextLineNo + 10000;
+        SalesLine."Sell-to Customer No." := Job."Sell-to Customer No.";
+        SalesLine."Bill-to Customer No." := Job."Bill-to Customer No.";
+        SalesLine."Currency Code" := SalesHeader."Currency Code";
+        SalesLine.INSERT;
+        CASE Type OF
+          0 : SalesLine.VALIDATE(Type,0);
+          Type::"Work Package":
+            BEGIN
+              IF "Transfer in Sales Doc" = "Transfer in Sales Doc"::"PSP-Line" THEN BEGIN
+                WorkPackage.GET("No.");
+                IF WorkPackage."Invoice Type" = 0 THEN
+                  ERROR(C_PSA002,WorkPackage.TABLECAPTION,WorkPackage.Code,WorkPackage.FIELDCAPTION("Invoice Type"));
+                IF WorkPackage."Invoice No." = '' THEN
+                  ERROR(C_PSA002,WorkPackage.TABLECAPTION,WorkPackage.Code,WorkPackage.FIELDCAPTION("Invoice No."));
+                SalesLine.VALIDATE(Type,WorkPackage."Invoice Type");
+                SalesLine.VALIDATE("No.",WorkPackage."Invoice No.");
+                IF ("Location Code" <> '') AND ("Location Code" <> SalesLine."Location Code") THEN
+                  SalesLine.VALIDATE("Location Code","Location Code");
+                SalesLine.VALIDATE(Quantity,"Invoicing Quantity");
+                SalesLine.VALIDATE("Unit of Measure Code","Invoicing Unit of Measure Code");
+                IF SalesLine."Unit of Measure Code" = "Unit of Measure Code" THEN
+                  SalesLine.VALIDATE("Unit Cost (LCY)","Unit Cost (LCY)");
+                IF SalesHeader."Currency Code" = Job."Invoice Currency Code" THEN
+                  SalesLine.VALIDATE("Unit Price","Unit Price (ICY)")
+                ELSE
+                  IF SalesHeader."Currency Code" = '' THEN
+                    SalesLine.VALIDATE("Unit Price","Unit Price (LCY)")
+                  ELSE BEGIN
+                    SalesHeader.TESTFIELD("Currency Factor");
+                    SalesLine.VALIDATE("Unit Price",
+                      CurrExchRate.ExchangeAmtLCYToFCY(
+                        TODAY,SalesHeader."Currency Code",
+                        "Unit Price (LCY)",SalesHeader."Currency Factor"));
+                  END;
+                IF SalesLine."Line Discount %" <> "Line Discount %" THEN
+                  SalesLine.VALIDATE("Line Discount %","Line Discount %");
+                IF "Ending Date" <> 0D THEN
+                  SalesLine.VALIDATE("Planned Delivery Date","Ending Date");
+                SalesLine."Job No." := "Job No.";
+                SalesLine."Phase Code" := "Phase Code";
+                SalesLine."Task Code" := "Task Code";
+                SalesLine."Step Code" := "Step Code";
+                SalesLine."Work Package Code" := "No.";
+                SalesLine."Work Type Code" := "Work Type Code";
+                SalesLine."Source IC Partner Job No." := Job."Source IC Partner Job No.";
+                SalesLine."Source IC Partner Work Package" := "Source IC Partner Work Package";
+                SalesLine."Source IC Partner Phase Code" := "Source IC Partner Phase Code";
+                SalesLine."Source IC Partner Task Code" := "Source IC Partner Task Code";
+                SalesLine."Source IC Partner Step Code" := "Source IC Partner Step Code";
+                SalesLine."Source IC Partner Bud.Line No." := 0;
+                SalesLine."Price Origin" := SalesLine."Price Origin"::Manual;  // to prevent changing SalesPrice by SalesPrice-functions
+                SalesLine."Line Discount Origin" := SalesLine."Line Discount Origin"::Manual;
+
+                SalesLine.CreateDim(
+                  DimMgt.TypeToTableID3(SalesLine.Type),SalesLine."No.",
+                  DATABASE::Job,SalesLine."Job No.",
+                  DATABASE::"Responsibility Center",SalesLine."Responsibility Center",
+                  DATABASE::"Advance Planning Entry",FORMAT(SalesLine."Entry No. Planning Entry"));
+              END ELSE BEGIN
+                IF "Use as bundle" THEN
+                  SalesLine.VALIDATE(Type,SalesLine.Type::Bundle)
+                ELSE
+                  SalesLine.VALIDATE(Type,SalesLine.Type::Subtotal);
+              END;
+            END;
+          Type::Heading:
+            SalesLine.VALIDATE(Type,SalesLine.Type::Heading);
+          Type::"Begin-Total":
+            BEGIN
+              IF "Use as bundle" THEN
+                SalesLine.VALIDATE(Type,SalesLine.Type::Bundle)
+              ELSE
+                SalesLine.VALIDATE(Type,SalesLine.Type::Subtotal);
+              StartLine := SalesLine."Line No.";
+            END;
+          Type::"End-Total":
+            BEGIN
+              SalesLine.VALIDATE(Type,SalesLine.Type::"End-Subtotal/Bundle");
+              SalesLine.Totaling := FORMAT(StartLine) + '..' + FORMAT(SalesLine."Line No.");
+            END;
+        END;
+
+        IF "Differing Sales Description" <> '' THEN BEGIN
+          SalesLine.Description := "Differing Sales Description";
+          SalesLine."Description 2" := "Differing Sales Description 2";
+        END ELSE BEGIN
+          SalesLine.Description := Description;
+          SalesLine."Description 2" := "Description 2";
+        END;
+        SalesLine."Position No." := "Position No.";
+
+        // START PSA071.stw
+        OnAfterCopyPSPLineToSalesLine(SalesLine,PSAJobPSPLineVar);
+        // STOP PSA071.stw
+
+        SalesLine.MODIFY;
+      END;
+      // STOP PSA067.stw
+    END;
+
+    LOCAL PROCEDURE CreateSalesLineFromBudgetLine@5025863(VAR PSAJobBudgetLineVar@5025850 : Record 5026261);
+    VAR
+      SalesLineLoc@5025852 : Record 37;
+      ResGrpLoc@5025851 : Record 152;
+    BEGIN
+      // START PSA067.stw
+      WITH PSAJobBudgetLineVar DO BEGIN
+        IF DocType = DocType::Order THEN BEGIN
+          SalesLineLoc.SETCURRENTKEY("Document Type","Job No.","Work Package Code",
+            "Phase Code","Task Code","Step Code","Budget Line No.");
+          SalesLineLoc.SETRANGE("Document Type",SalesLineLoc."Document Type"::Order);
+          SalesLineLoc.SETRANGE("Job No.","Job No.");
+          SalesLineLoc.SETRANGE("Work Package Code","Work Package Code");
+          SalesLineLoc.SETRANGE("Phase Code","Phase Code");
+          SalesLineLoc.SETRANGE("Task Code","Task Code");
+          SalesLineLoc.SETRANGE("Step Code","Step Code");
+          SalesLineLoc.SETRANGE("Budget Line No.","Line No.");
+          IF NOT SalesLineLoc.ISEMPTY THEN BEGIN
+            EXIT;
+          END;
+        END;
+
+        SalesLine.INIT;
+        SalesLine."Document Type" := DocType;
+        SalesLine."Document No." := SalesHeader."No.";
+        SalesLine."Line No." := NextLineNo;
+        NextLineNo := NextLineNo + 10000;
+        SalesLine."Sell-to Customer No." := Job."Sell-to Customer No.";
+        SalesLine."Bill-to Customer No." := Job."Bill-to Customer No.";
+        SalesLine."Currency Code" := SalesHeader."Currency Code";
+        SalesLine.INSERT;
+
+        CASE Type OF
+          Type::Item:
+            BEGIN
+              SalesLine.VALIDATE(Type,SalesLine.Type::Item);
+              SalesLine.VALIDATE("No.","No.");
+            END;
+          Type::Resource:
+            BEGIN
+              SalesLine.VALIDATE(Type,SalesLine.Type::Resource);
+              Resource.GET("No.");
+              IF Resource."Useable in Sales" THEN BEGIN
+                SalesLine.VALIDATE("No.","No.");
+              END ELSE BEGIN
+                //start psa068.mr
+                //WorkPackage.GET("No.");
+                WorkPackage.GET("Work Package Code");
+                //stop psa068.mr
+                IF (WorkPackage."Invoice No." = '') OR
+                   (WorkPackage."Invoice Type" <> WorkPackage."Invoice Type"::Resource)
+                THEN BEGIN
+                  SalesLine.VALIDATE("No.",GetSuitableInvRes(Resource."Gen. Prod. Posting Group",Resource."No."));
+                END ELSE BEGIN
+                  SalesLine.VALIDATE("No.",WorkPackage."Invoice No.");
+                END;
+              END;
+            END;
+          Type::"Account (G/L)":
+            BEGIN
+              SalesLine.VALIDATE(Type,SalesLine.Type::"G/L Account");
+              SalesLine.VALIDATE("No.","No.");
+            END;
+          Type::"Group (Resource)":
+            BEGIN
+              //start psa068.mr
+              //WorkPackage.GET("No.");
+              WorkPackage.GET("Work Package Code");
+              //stop psa068.mr
+              IF (WorkPackage."Invoice No." = '') OR
+                 (WorkPackage."Invoice Type" <> WorkPackage."Invoice Type"::Resource)
+              THEN BEGIN
+                SalesLine.VALIDATE(Type,SalesLine.Type::Resource);
+                ResGrpLoc.GET("No.");
+                SalesLine.VALIDATE("No.",GetSuitableInvRes(ResGrpLoc."Gen. Product Posting Group",ResGrpLoc."No."));
+              END ELSE BEGIN
+                SalesLine.VALIDATE(Type,WorkPackage."Invoice Type");
+                SalesLine.VALIDATE("No.",WorkPackage."Invoice No.");
+              END;
+            END;
+        END;
+
+        SalesLine."Variant Code" := "Variant Code";
+        IF ("Location Code" <> '') AND
+           ("Location Code" <> SalesLine."Location Code")
+        THEN BEGIN
+          SalesLine.VALIDATE("Location Code","Location Code");
+        END;
+
+        CALCFIELDS("Invoicing Quantity");
+        SalesLine.VALIDATE(Quantity,"Invoicing Quantity");
+        SalesLine.VALIDATE("Unit of Measure Code","Invoicing Unit of Measure Code");
+        SalesLine.VALIDATE("Unit Cost (LCY)","Invoicing Unit Cost (LCY)");
+
+        IF "PSA Job PSP Line"."Invoicing Type" = "PSA Job PSP Line"."Invoicing Type"::"without Calc." THEN BEGIN
+          SalesLine.VALIDATE("Unit Price",0);
+        END ELSE BEGIN
+          IF SalesHeader."Currency Code" = Job."Invoice Currency Code" THEN BEGIN
+            SalesLine.VALIDATE("Unit Price","Unit Price (ICY)");
+          END ELSE BEGIN
+            IF SalesHeader."Currency Code" = '' THEN BEGIN
+              SalesLine.VALIDATE("Unit Price","Unit Price (LCY)");
+            END ELSE BEGIN
+              SalesHeader.TESTFIELD("Currency Factor");
+              SalesLine.VALIDATE("Unit Price",
+                CurrExchRate.ExchangeAmtLCYToFCY(
+                TODAY,SalesHeader."Currency Code",
+                "Unit Price (LCY)",SalesHeader."Currency Factor"));
+            END;
+          END;
+        END;
+
+        IF SalesLine."Line Discount %" <> "Line Discount %" THEN BEGIN
+          SalesLine.VALIDATE("Line Discount %","Line Discount %");
+        END;
+        IF "Starting Date" <> 0D THEN BEGIN
+          SalesLine."Shipment Date" := "Starting Date";
+          SalesLine.UpdateDates;
+        END;
+
+        SalesLine."Job No." := "PSA Job PSP Line"."Job No.";
+        SalesLine."Phase Code" := "PSA Job PSP Line"."Phase Code";
+        SalesLine."Task Code" := "PSA Job PSP Line"."Task Code";
+        SalesLine."Step Code" := "PSA Job PSP Line"."Step Code";
+        SalesLine."Budget Line No." := "Line No.";
+        SalesLine."To-Do No." := "To-Do No.";
+        SalesLine."Work Package Code" := "PSA Job PSP Line"."No.";
+        SalesLine."Work Type Code" := "PSA Job PSP Line"."Work Type Code";
+        SalesLine.Description := Description;
+        SalesLine."Description 2" := "Description 2";
+        SalesLine."Source IC Partner Job No." := Job."Source IC Partner Job No.";
+        SalesLine."Source IC Partner Work Package" := "PSA Job PSP Line"."Source IC Partner Work Package";
+        SalesLine."Source IC Partner Phase Code" := "PSA Job PSP Line"."Source IC Partner Phase Code";
+        SalesLine."Source IC Partner Task Code" := "PSA Job PSP Line"."Source IC Partner Task Code";
+        SalesLine."Source IC Partner Step Code" := "PSA Job PSP Line"."Source IC Partner Step Code";
+        SalesLine."Source IC Partner Bud.Line No." := "Source IC Partner Bud.Line No.";
+        SalesLine.CreateDim(
+          DimMgt.TypeToTableID3(SalesLine.Type),SalesLine."No.",
+          DATABASE::Job,SalesLine."Job No.",
+          DATABASE::"Responsibility Center",SalesLine."Responsibility Center",
+          DATABASE::"Advance Planning Entry",FORMAT(SalesLine."Entry No. Planning Entry"));
+        SalesLine."Price Origin" := SalesLine."Price Origin"::Manual;  //to prevent changing SalesPrice by SalesPrice-functions
+        SalesLine."Line Discount Origin" := SalesLine."Line Discount Origin"::Manual;
+
+        // START PSA071.stw
+        OnAfterCopyPSAJobBudgetLineToSalesLine(SalesLine,PSAJobBudgetLineVar);
+        // STOP PSA071.stw
+
+        SalesLine.MODIFY(FALSE);
+      END;
+      // STOP PSA067.stw
+    END;
+
+    LOCAL PROCEDURE CreateSalesLineEndTotal@5025872();
+    BEGIN
+      // START PSA067.stw
+      SalesLine.INIT;
+      SalesLine."Document Type" := DocType;
+      SalesLine."Document No." := SalesHeader."No.";
+      SalesLine."Line No." := NextLineNo;
+      NextLineNo := NextLineNo + 10000;
+      SalesLine."Sell-to Customer No." := Job."Bill-to Customer No.";
+      SalesLine."Bill-to Customer No." := Job."Bill-to Customer No.";
+      SalesLine."Currency Code" := SalesHeader."Currency Code";
+      SalesLine.VALIDATE(Type,SalesLine.Type::"End-Subtotal/Bundle");
+      SalesLine.INSERT;
+      // STOP PSA067.stw
+    END;
+
+    LOCAL PROCEDURE CreateSalesLineForHOAIFee@5026320();
+    VAR
+      HOAIInvoiceMgtLoc@5026320 : Codeunit 5026334;
+      C_FeeLoc@5026321 : TextConst 'DEU=Honoarare nach HOAI;ENU=Fees according to HOAI';
+      JobSetupLoc@5026322 : Record 315;
+    BEGIN
+      // Start PSA073.psc
+      IF IncludeHOAIPositions = IncludeHOAIPositions::"Only PSP-Positions" THEN
+        EXIT;
+
+      JobSetupLoc.GET;
+      JobSetupLoc.TESTFIELD("G/L Account for HOAI Quotes");
+
+      SalesLine.INIT;
+      SalesLine."Document Type" := DocType;
+      SalesLine."Document No." := SalesHeader."No.";
+      SalesLine."Line No." := NextLineNo;
+      NextLineNo := NextLineNo + 10000;
+      SalesLine."Sell-to Customer No." := Job."Sell-to Customer No.";
+      SalesLine."Bill-to Customer No." := Job."Bill-to Customer No.";
+      SalesLine."Currency Code" := SalesHeader."Currency Code";
+      SalesLine.INSERT(FALSE);
+
+      SalesLine.VALIDATE(Type,SalesLine.Type::"G/L Account");
+      SalesLine.VALIDATE("No.",JobSetupLoc."G/L Account for HOAI Quotes");
+
+      SalesLine.Description := C_FeeLoc;
+      SalesLine.VALIDATE(Quantity,1);
+      IF SalesHeader."Currency Code" = '' THEN
+        SalesLine.VALIDATE("Unit Price",HOAIInvoiceMgtLoc.CalcClosingInvoiceAmount(JobNo))
+      ELSE BEGIN
+        SalesHeader.TESTFIELD("Currency Factor");
+        SalesLine.VALIDATE("Unit Price",
+          CurrExchRate.ExchangeAmtLCYToFCY(
+            TODAY,SalesHeader."Currency Code",
+            HOAIInvoiceMgtLoc.CalcClosingInvoiceAmount(JobNo),SalesHeader."Currency Factor"));
+      END;
+      SalesLine."Job No." := JobNo;
+      SalesLine."Price Origin" := SalesLine."Price Origin"::Manual;  // to prevent changing SalesPrice by SalesPrice-functions
+      SalesLine."Line Discount Origin" := SalesLine."Line Discount Origin"::Manual;
+
+      SalesLine.CreateDim(
+        DimMgt.TypeToTableID3(SalesLine.Type),SalesLine."No.",
+        DATABASE::Job,SalesLine."Job No.",
+        DATABASE::"Responsibility Center",SalesLine."Responsibility Center",
+        DATABASE::"Advance Planning Entry",FORMAT(SalesLine."Entry No. Planning Entry"));
+
+      SalesLine."HOAI Quote Line" := TRUE;
+      SalesLine.MODIFY(FALSE);
+      // Stop PSA073.psc
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyPSPLineToSalesLine@5025858(VAR SalesLineVar@5025850 : Record 37;VAR PSAJobPSPLineVar@5025851 : Record 5026264);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyPSAJobBudgetLineToSalesLine@5025861(VAR SalesLineVar@5025850 : Record 37;VAR PSAJobBudgetLineVar@5025851 : Record 5026261);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : Project PSA
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      dm   David Maravic (Ever Near)
+      psc  Patrick Schwarzfischer
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      ...             mr                old Descriptions deleted
+      54  2013-08-01  stw               Bugfix: Separator and therefore Formatting lost
+      55  2013-08-30  stw               Delete existing ExtText (from Item) if ExtText will be transfered by BudgetLine
+      56  2013-11-15  stw               Bugfix wrong variable, change CopyPSPText to loop
+      057 2014-01-29  stw  397          Abandon Job To-Do (Dataitem deleted)
+      057 2013-12-18  mr   359          Prevent changing the sales Price in SalesLine
+      058 2014-01-02  mr                Transfer IC Fields
+      059 2014-05-08  mr                Validate job.Sell-to-CustTemplate into SalesHeader.Sell-to-CustTemplate
+      060 2014-06-06  stw  469          Update Job Team Status
+      061 2014-07-22  mr   506          Test if PSP-Line has to be transfered
+      062 2014-10-21  mr                Update to NAV2015
+      062 2014-11-11  mr                BugFix: Transfer LanguageCode into SalesHeaders
+      063 2015-04-24  stw               Replace WorkPaket by WorkPackage
+      064 2015-07-15  stw  QA           Bugfix CopyPSPText
+      065 2016-02-17  stw  1097         Missing Name 3 Transfer
+      066 2017-01-23  stw  1413         Transfer Formatted Text
+      067 2017-06-07  stw               Use Names instead of Nos.
+      068 2017-07-18  mr                BugFix: Get WorkPackage on BudgetLine-Level
+      069 2017-09-07  dm   1694         OMA Tool suggestions applied
+      070 2017-10-10  mr   1718         Validation of JobNo transfers all Customer + Invoicing fields from Job into SalesHeader
+      071 2018-02-16  stw  1851         New Publisher
+      072 2018-02-13  dm   1885         Function UpdateJobInJobTeam is now in CU 5025972
+      073 2018-05-30  psc  1895         Integration for HOAI:
+                                        Code added
+                                        Function added: CreateSalesLineForHOAIFee
+                                        Globals added: ShowHOAI, IncludeHOAIPositions
+                                        Control added to RequestPage: IncludeHOAIPositions
+      074 2018-08-21  stw  2016         Add Tooltips, Apply Guidelines
+      075 2018-09-25  stw  2079         Delete Parameters from CreateDim Using Events, (Undocumented)
+      076 2020-08-05  dm   2781         Handle the possibility that Begin-Total and End-Total can have Budget-Lines value in
+                                        Transfer in Sales Doc field.
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

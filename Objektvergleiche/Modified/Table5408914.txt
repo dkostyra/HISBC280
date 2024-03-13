@@ -1,0 +1,1969 @@
+OBJECT Table 5408914 Fieldmapping Function
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.05.23;
+    Time=16:34:28;
+    Modified=Yes;
+    Version List=ECM2.1.02,KVS14.21;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF System AND ((STRPOS(Code,'[') = 0) OR (STRPOS(Code,']') = 0)) THEN
+                 ERROR(Text0001);
+             END;
+
+    OnDelete=BEGIN
+               TESTFIELD(System,FALSE);
+             END;
+
+    OnRename=BEGIN
+               TESTFIELD(System,FALSE);
+             END;
+
+    CaptionML=[DEU=Feldzuordnung Funktion;
+               ENU=Fieldmapping Function];
+  }
+  FIELDS
+  {
+    { 10  ;   ;Code                ;Code50        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 15  ;   ;Schema Type         ;Option        ;CaptionML=[DEU=Schema Type;
+                                                              ENU=Schema Type];
+                                                   OptionCaptionML=[DEU=ECMBridge Schema,SAPERION DDC;
+                                                                    ENU=ECMBridge Schema,SAPERION DDC];
+                                                   OptionString=ECMBridge,SAPERION }
+    { 20  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 30  ;   ;System              ;Boolean       ;CaptionML=[DEU=System;
+                                                              ENU=System] }
+  }
+  KEYS
+  {
+    {    ;Code,Schema Type                        ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text0001@1000000000 : TextConst 'DEU=Falsche Syntax. Verwenden Sie [ und ].;ENU=Wrong syntax. Use [ and ].';
+
+    PROCEDURE GetAlternativeValue@1000000000(EntryNo@1000000000 : Integer;TableID@1000000001 : Integer;RecPosition@1000000002 : Text[1024];Object@1000000003 : 'Index,Report,Scan,File,Image,Tray,Print Document';"Archive/Query"@1000000004 : 'Archive,Query';FileName@1000000005 : Text[1024];BatchCode@1000000006 : Code[10];VAR ReturnValue@1000000007 : ARRAY [1000] OF Text);
+    VAR
+      ArchiveSetup@1000000057 : Record 5408911;
+      Project@1000000056 : Record 167;
+      Kreditor@1000000055 : Record 23;
+      Debitor@1000000054 : Record 18;
+      SalesHeader@1000000053 : Record 36;
+      SalesLine@1000000052 : Record 37;
+      SalesHeaderArchive@1000000051 : Record 5107;
+      SalesShipmHdr@1000000050 : Record 110;
+      SalesShipmLineLoc@1000000049 : Record 111;
+      SalesInvHdr@1000000048 : Record 112;
+      SalesInvLineLoc@1000000047 : Record 113;
+      SalesCrMemoHdr@1000000046 : Record 114;
+      SalesCrMemoLineLoc@1000000045 : Record 115;
+      RetRcptHdr@1000000044 : Record 6660;
+      ReturnReceiptLineLoc@1000000043 : Record 6661;
+      PurchaseHeader@1000000042 : Record 38;
+      PurchaseHeaderArchive@1000000041 : Record 5109;
+      PurchaseLineLoc@1000000040 : Record 39;
+      PurchRcptHdr@1000000039 : Record 120;
+      PurchInvHdr@1000000038 : Record 122;
+      PurchRcptLine@1000000037 : Record 121;
+      PurchInvLine@1000000036 : Record 123;
+      PurchCrMemoHdrLoc@1000000035 : Record 124;
+      PurchCrMemoLineLoc@1000000034 : Record 125;
+      RetShipmHdrLoc@1000000033 : Record 6650;
+      ReturnShipmentLineLoc@1000000032 : Record 6651;
+      ContBusRel@1000000031 : Record 5054;
+      Cust@1000000030 : Record 18;
+      Vend@1000000029 : Record 23;
+      WinLan@1000000028 : Record 2000000045;
+      SaperionBridge@1000000027 : Codeunit 5408907;
+      RecRef@1000000026 : RecordRef;
+      FldRef@1000000025 : FieldRef;
+      CR@1000000024 : Char;
+      LF@1000000023 : Char;
+      Bridge2@1000000022 : Integer;
+      i@1000000021 : Integer;
+      iLoc@1000000020 : Integer;
+      jLoc@1000000019 : Integer;
+      retval@1000000018 : Integer;
+      retvalx@1000000017 : Text;
+      txvalue1@1000000016 : Text[255];
+      txvalue2@1000000015 : Text[255];
+      day@1000000014 : Text[30];
+      month@1000000013 : Text[30];
+      year@1000000012 : Text[30];
+      dtvalue@1000000011 : DateTime;
+      ok@1000000010 : Boolean;
+      ValueExistsLoc@1000000009 : Boolean;
+      d@1000000008 : Dialog;
+      _kfw_@50041 : Boolean;
+      contactLoc@50040 : Record 5050;
+      jobLoc@50039 : Record 167;
+      ServHeaderLoc@50038 : Record 5900;
+      purchaseHeaderLoc@50037 : Record 38;
+      PurchLineLoc@50036 : Record 39;
+      ReturnShipHeaderLoc@50035 : Record 6650;
+      salesShipmentHeaderLoc@50034 : Record 110;
+      salesShipmentLineLoc@50033 : Record 111;
+      salesInvoiceHeaderLoc@50032 : Record 112;
+      salesInvoiceLineLoc@50031 : Record 113;
+      salesCrMemoHeaderLoc@50030 : Record 114;
+      PurchRcptHeaderLoc@50029 : Record 120;
+      PurchRcptLineLoc@50028 : Record 121;
+      PurchInvHeaderLoc@50027 : Record 122;
+      purchInvLineLoc@50026 : Record 123;
+      PurchCrMemoHeaderLoc@50025 : Record 124;
+      purchaseHeaderArchiveLoc@50024 : Record 5109;
+      purchaseLineArchiveLoc@50023 : Record 5110;
+      salesHeaderArchiveLoc@50022 : Record 5107;
+      salesLineArchiveLoc@50021 : Record 5108;
+      jobNoTestLoc@50020 : Code[400];
+      _PSA_@50019 : Integer;
+      TEAccountLoc@50018 : Record 5050254;
+      TEPartAccountLoc@50017 : Record 5050255;
+      TEPartAccountLineLoc@50016 : Record 5050256;
+      TEPostedAccountLoc@50015 : Record 5050264;
+      TEPostedPartAccountLoc@50014 : Record 5050265;
+      TEPostedPartAccountLineLoc@50013 : Record 5050266;
+      TEEmployeeLoc@50012 : Record 5050250;
+      barcodeFlagLoc@50011 : Record 50037;
+      _HIS_@50010 : Integer;
+      GuaranteeStatementLoc@50009 : Record 50034;
+      TimeSheetLineLoc@50008 : Record 951;
+      TimeSheetStartDateLoc@50007 : Date;
+      ResourceLoc@50006 : Record 156;
+      ResourceNoLoc@50005 : Code[20];
+      TimeSheetHeaderLoc@50004 : Record 950;
+      AdvancePlanningEntryLoc@50003 : Record 67420;
+      TimeSheetLine2Loc@50002 : Record 951;
+      TimeSheetHeaderNoLoc@50001 : Code[20];
+      InsuranceLoc@50000 : Record 5628;
+      AdvancePlanningEntry2Loc@50042 : Record 67420;
+      SessionManagementLoc@50043 : Codeunit 5408912;
+      WorkNoStringLoc@50045 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String" RUNONCLIENT;
+      SeparatorLoc@50047 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String" RUNONCLIENT;
+      WorkNoLoc@50046 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String" RUNONCLIENT;
+    BEGIN
+      CASE Code OF
+        '[KEEPEMPTY]':
+            ReturnValue[1] := '';
+        '[DATETIME]':
+            ReturnValue[1] := FORMAT(CURRENTDATETIME);
+        '[TIME]':
+            ReturnValue[1] := FORMAT(TIME);
+        // Start KVS003
+        '[YEAR]':
+            ReturnValue[1] := FORMAT(CURRENTDATETIME,0,'<Week Year4>');
+        '[WEEK]':
+            ReturnValue[1] := FORMAT(CURRENTDATETIME,0,'<Week>');
+        // Stop KVS003
+        '[TABLENAME]':
+          BEGIN
+            RecRef.OPEN(TableID);
+            RecRef.SETPOSITION(RecPosition);
+            RecRef.FIND('=');
+            ReturnValue[1] := RecRef.NAME;
+            RecRef.CLOSE;
+          END;
+        '[TABLECAPTION]':
+          BEGIN
+            RecRef.OPEN(TableID);
+            RecRef.SETPOSITION(RecPosition);
+            RecRef.FIND('=');
+            ReturnValue[1] := RecRef.CAPTION;
+            RecRef.CLOSE;
+          END;
+
+        '[TODAY]':
+          BEGIN
+            dtvalue := CURRENTDATETIME;
+            day := FORMAT(DATE2DMY(DT2DATE(dtvalue), 1));
+            IF STRLEN(day) < 2 THEN
+              day := '0' + day;
+            month := FORMAT(DATE2DMY(DT2DATE(dtvalue),2));
+            IF STRLEN(month) < 2 THEN
+              month := '0' + month;
+            year := FORMAT(DATE2DMY(DT2DATE(dtvalue),3));
+      //002.HAG/kh, start
+              CASE WINDOWSLANGUAGE OF
+              //1043: Holland - TT-MM-JJJJ   (nl-NL)
+              //2067: Belgien - TT/MM/JJJJ   (nl-BE)
+              //1038: Ungarn - JJJJ.MM.TT.   (hu-HU)
+              //1051: Slowakei - TT.MM.JJJJ  (sk-SK)
+
+              1031,3079,2055,1051: //Deutschland, ™sterreich, Schweiz, Slowakei
+                BEGIN
+                    txvalue1 := day +'.'+ month + '.' + year;
+                END;
+              1036,1040,2067:  //Frankreich, Italien, Belgien
+                BEGIN
+                    txvalue1 := day +'/'+ month + '/' + year;
+                END;
+              1043:  //Holland
+                BEGIN
+                    txvalue1 := day +'-'+ month + '-' + year;
+                END;
+              1038: //Ungarn
+                BEGIN
+                    txvalue1 :=  year +'.'+ month + '.' +day;
+                END;
+              ELSE
+                BEGIN
+                    txvalue1 := month +'/'+ day + '/' + year;
+                END;
+            END;
+      //002.HAG/kh, end
+            ReturnValue[1] := txvalue1;
+          END;
+        '[TODAYNORMALIZED]':
+          BEGIN
+            dtvalue := CURRENTDATETIME;
+            day := FORMAT(DATE2DMY(DT2DATE(dtvalue), 1));
+            IF STRLEN(day) < 2 THEN
+              day := '0' + day;
+            month := FORMAT(DATE2DMY(DT2DATE(dtvalue),2));
+            IF STRLEN(month) < 2 THEN
+              month := '0' + month;
+            year := FORMAT(DATE2DMY(DT2DATE(dtvalue),3));
+            txvalue1 := day +'.'+ month + '.' + year;
+            ReturnValue[1] := txvalue1;
+          END;
+        '[WORKDATE]':
+            ReturnValue[1] := FORMAT(WORKDATE);
+        '[USERID]':
+            ReturnValue[1] := FORMAT(USERID);
+        '[COMPANYNAME]':
+          BEGIN
+            ArchiveSetup.GET;
+            IF ArchiveSetup."Company Name" <> '' THEN
+              ReturnValue[1] := ArchiveSetup."Company Name"
+            ELSE
+              ReturnValue[1] := COMPANYNAME;
+          END;
+
+        //Mehrfachfeld Artikelnr!
+        '[ARTIKELNR]':
+          BEGIN
+            SalesHeader.SETPOSITION(RecPosition);
+            SalesHeader.FIND('=');
+            SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+            SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+            SalesLine.SETRANGE(Type,SalesLine.Type::Item);
+            SalesLine.SETFILTER("No.",'<>%1','');
+            iLoc := 0;
+            IF SalesLine.FINDSET THEN
+              REPEAT
+                iLoc += 1;
+                IF iLoc <= 1000 THEN
+                  ReturnValue[iLoc] := SalesLine."No.";
+              UNTIL SalesLine.NEXT = 0;
+          END;
+        '[VORGANGSNR]':
+          CASE TableID OF
+            36:
+              BEGIN
+                SalesHeader.SETPOSITION(RecPosition);
+                SalesHeader.FIND('=');
+                IF SalesHeader."Quote No." <> '' THEN
+                  ReturnValue[1] := SalesHeader."Quote No."
+                ELSE
+                  ReturnValue[1] := SalesHeader."No.";
+              END;
+            110:
+              BEGIN
+                SalesShipmHdr.SETPOSITION(RecPosition);
+                SalesShipmHdr.FIND('=');
+                IF SalesShipmHdr."Quote No." <> '' THEN
+                  ReturnValue[1] := SalesShipmHdr."Quote No."
+                ELSE
+                  ReturnValue[1] := SalesShipmHdr."Order No.";
+              END;
+            112:
+              BEGIN
+                SalesInvHdr.SETPOSITION(RecPosition);
+                SalesInvHdr.FIND('=');
+                IF SalesInvHdr."Quote No." <> '' THEN
+                  ReturnValue[1] := SalesInvHdr."Quote No."
+                ELSE
+                  IF SalesInvHdr."Order No." <> '' THEN
+                    ReturnValue[1] := SalesInvHdr."Order No."
+                  ELSE
+                    ReturnValue[1] := SalesInvHdr."No.";
+              END;
+
+            //Achtung GS und R±cksendung noch definieren
+            {
+            114:
+              BEGIN
+                SalesCrMemoHdr.SETPOSITION(RecPosition);
+                SalesCrMemoHdr.FIND('=');
+                ReturnValue[1] := SalesCrMemoHdr."No.";
+              END;
+
+            6660:
+              BEGIN
+                RetRcptHdr.SETPOSITION(RecPosition);
+                RetRcptHdr.FIND('=');
+                ReturnValue[1] := RetRcptHdr."No.";
+              END;
+            }
+            //ab hier Einkauf
+            38:
+              BEGIN
+                PurchaseHeader.SETPOSITION(RecPosition);
+                PurchaseHeader.FIND('=');
+                IF PurchaseHeader."Quote No." <> '' THEN
+                  ReturnValue[1] := PurchaseHeader."Quote No."
+                ELSE
+                  ReturnValue[1] := PurchaseHeader."No.";
+              END;
+            120:
+              BEGIN
+                PurchRcptHdr.SETPOSITION(RecPosition);
+                PurchRcptHdr.FIND('=');
+                IF PurchRcptHdr."Quote No." <> '' THEN
+                  ReturnValue[1] := PurchRcptHdr."Quote No."
+                ELSE
+                  IF PurchRcptHdr."Order No." <> '' THEN
+                    ReturnValue[1] := PurchRcptHdr."Order No."
+                  ELSE
+                    ReturnValue[1] := PurchRcptHdr."No.";
+              END;
+            122:
+              BEGIN
+                PurchInvHdr.SETPOSITION(RecPosition);
+                PurchInvHdr.FIND('=');
+                IF PurchInvHdr."Quote No." <> '' THEN
+                  ReturnValue[1] := PurchInvHdr."Quote No."
+                ELSE
+                  IF PurchInvHdr."Order No." <> '' THEN
+                    ReturnValue[1] := PurchInvHdr."Order No."
+                  ELSE
+                    ReturnValue[1] := PurchInvHdr."No.";
+               END;
+
+            //Achtung GS und R±cksendung noch definieren
+            {
+            124:
+              BEGIN
+                PurchCrMemoHdr.SETPOSITION(RecPosition);
+                PurchCrMemoHdr.FIND('=');
+                ReturnValue[1] := PurchCrMemoHdr."No.";
+              END;
+            6650:
+              BEGIN
+                RetShipmHdr.SETPOSITION(RecPosition);
+                RetShipmHdr.FIND('=');
+                ReturnValue[1] := RetShipmHdr."No.";
+              END;
+            }
+          END;
+        '[CONTACTSEARCH]':
+          BEGIN
+            RecRef.OPEN(TableID);
+            RecRef.SETPOSITION(RecPosition);
+            RecRef.GET(RecRef.RECORDID);
+            FldRef := RecRef.FIELD(1);
+            ContBusRel.SETRANGE("Contact No.",FORMAT(FldRef));
+            IF ContBusRel.FINDFIRST THEN
+              IF ContBusRel."Business Relation Code" = 'DEB' THEN BEGIN
+                IF Cust.GET(ContBusRel."No.") THEN
+                  ReturnValue[1] := Cust."No."
+                ELSE BEGIN
+                  IF Vend.GET(ContBusRel."No.") THEN
+                    ReturnValue[1] := Vend."No.";
+                END;
+              END
+            ELSE
+              ReturnValue[1] := '';
+          END;
+        '[CONTACTSEARCHCUST]':
+          BEGIN
+            RecRef.OPEN(TableID);
+            RecRef.SETPOSITION(RecPosition);
+            RecRef.GET(RecRef.RECORDID);
+            FldRef := RecRef.FIELD(1);
+            ContBusRel.SETRANGE("No.",FORMAT(FldRef));
+            ContBusRel.SETRANGE("Business Relation Code",'DEB');
+            IF ContBusRel.FINDFIRST THEN
+              ReturnValue[1] := ContBusRel."Contact No."
+            ELSE
+              ReturnValue[1] := '';
+          END;
+        '[CONTACTSEARCHVEND]':
+          BEGIN
+            RecRef.OPEN(TableID);
+            RecRef.SETPOSITION(RecPosition);
+            RecRef.GET(RecRef.RECORDID);
+            FldRef := RecRef.FIELD(1);
+            ContBusRel.SETRANGE("No.",FORMAT(FldRef));
+            ContBusRel.SETRANGE("Business Relation Code",'KRED');
+            IF ContBusRel.FINDFIRST THEN
+              ReturnValue[1] := ContBusRel."Contact No."
+            ELSE
+              ReturnValue[1] := '';
+          END;
+        '[CONTACTSEARCHBOTH]':
+          BEGIN
+            RecRef.OPEN(TableID);
+            RecRef.SETPOSITION(RecPosition);
+            RecRef.GET(RecRef.RECORDID);
+            FldRef := RecRef.FIELD(1);
+            ContBusRel.SETRANGE("No.",FORMAT(FldRef));
+            IF ContBusRel.FINDSET THEN
+              IF ContBusRel.COUNT > 1 THEN BEGIN
+                iLoc := 0;
+                REPEAT
+                  iLoc += 1;
+                  IF iLoc <= 1000 THEN
+                    ReturnValue[iLoc] := ContBusRel."Contact No.";
+                UNTIL SalesLine.NEXT = 0;
+              END ELSE
+                ReturnValue[1] := ContBusRel."Contact No."
+            ELSE
+                ReturnValue[1] := '';
+          END;
+
+        // start 003       2016-04-18  HAG/rb   Vorgangsnummer mit Mehrfachwerten versorgen
+        // Start KVS004.tme
+        '[GETVORGANG]':
+          BEGIN
+            CASE TableID OF
+              // Sales Header
+              36:
+                BEGIN
+                  SalesHeader.SETPOSITION(RecPosition);
+                  SalesHeader.FIND('=');
+                  iLoc := 0;
+                  IF SalesHeader."No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,SalesHeader."No.");
+                  END;
+                  IF SalesHeader."Quote No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,SalesHeader."Quote No.");
+                  END;
+                   IF SalesHeader."Return Receipt No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,SalesHeader."Return Receipt No.");
+                  END;
+                  SalesLine.RESET;
+                  SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+                  SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+                  IF SalesLine.FINDSET(FALSE,FALSE) THEN BEGIN
+                    REPEAT
+                      IF SalesLine."Shipment No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,SalesLine."Shipment No.");
+                      END;
+                      IF SalesLine."Purchase Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,SalesLine."Purchase Order No.");
+                      END;
+                      IF SalesLine."Blanket Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,SalesLine."Blanket Order No.");
+                      END;
+                      IF SalesLine."Return Receipt No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,SalesLine."Return Receipt No.");
+                      END;
+                    UNTIL (SalesLine.NEXT = 0) OR (iLoc >= 1000)
+                  END;
+
+                END;
+
+              // Purchase Header
+              38:
+                BEGIN
+                  PurchaseHeader.SETPOSITION(RecPosition);
+                  PurchaseHeader.FIND('=');
+                  iLoc := 0;
+                  IF PurchaseHeader."No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,PurchaseHeader."No.");
+                  END;
+                  IF PurchaseHeader."Quote No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,PurchaseHeader."Quote No.");
+                  END;
+                  IF PurchaseHeader."Return Shipment No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,PurchaseHeader."Return Shipment No.");
+                  END;
+                  // Start KVS004
+                  IF PurchaseHeader."No." <> '' THEN BEGIN
+                    GuaranteeStatementLoc.RESET;
+                    GuaranteeStatementLoc.SETRANGE("Order No.",PurchaseHeader."No.");
+                    IF GuaranteeStatementLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+                      REPEAT
+                        SetValuetoArray(ReturnValue,iLoc,GuaranteeStatementLoc."No.");
+                      UNTIL (GuaranteeStatementLoc.NEXT = 0) OR (iLoc >= 1000)
+                    END;
+                  END;
+                  // Stop KVS004
+                  // Start KVS011.mfe
+                  IF PurchaseHeader."Last Posting No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,PurchaseHeader."Last Posting No.");
+                  END;
+                  purchInvLineLoc.RESET;
+                  purchInvLineLoc.SETRANGE("Order No.",PurchaseHeader."No.");
+                  purchInvLineLoc.SETRANGE("Buy-from Vendor No.",PurchaseHeader."Buy-from Vendor No.");
+                  IF purchInvLineLoc.FINDFIRST THEN BEGIN
+                    REPEAT
+                      SetValuetoArray(ReturnValue,iLoc,purchInvLineLoc."Document No.");
+                    UNTIL (purchInvLineLoc.NEXT = 0) OR (iLoc >= 1000)
+                  END;
+                  // Stop KVS001.mfe
+                  PurchaseLineLoc.RESET;
+                  PurchaseLineLoc.SETRANGE("Document Type",PurchaseHeader."Document Type");
+                  PurchaseLineLoc.SETRANGE("Document No.",PurchaseHeader."No.");
+                  IF PurchaseLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+                    REPEAT
+                      IF PurchaseLineLoc."Receipt No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,PurchaseLineLoc."Receipt No.");
+                      END;
+                      IF PurchaseLineLoc."Return Shipment No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,PurchaseLineLoc."Return Shipment No.");
+                      END;
+                      IF PurchaseLineLoc."Sales Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,PurchaseLineLoc."Sales Order No.");
+                      END;
+                      IF PurchaseLineLoc."Blanket Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,PurchaseLineLoc."Blanket Order No.");
+                      END;
+      // Start KVS009.mfe
+      //                IF PurchaseLineLoc."Order No. (Old)" <> '' THEN BEGIN
+      //                  SetValuetoArray(ReturnValue,iLoc,PurchaseLineLoc."Order No. (Old)");
+                      IF PurchaseLineLoc."Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,PurchaseLineLoc."Order No.");
+                      END;
+      // Stop KVS009.mfe
+      // Start KVS012.mfe
+                      IF PurchaseLineLoc."Job No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,PurchaseLineLoc."Job No.");
+                      END;
+      // Stop KVS012.mfe
+                    UNTIL (PurchaseLineLoc.NEXT = 0) OR (iLoc >= 1000)
+                  END;
+                END;
+
+              // Purchase Header Archive
+              5109:
+                BEGIN
+                  PurchaseHeaderArchive.SETPOSITION(RecPosition);
+                  PurchaseHeaderArchive.FIND('=');
+                  iLoc := 0;
+                  IF PurchaseHeaderArchive."No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,PurchaseHeaderArchive."No.");
+                  END;
+                  IF PurchaseHeaderArchive."Purchase Quote No."<> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,PurchaseHeaderArchive."Purchase Quote No.");
+                  END;
+                  IF PurchaseHeaderArchive."Return Shipment No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,PurchaseHeaderArchive."Return Shipment No.");
+                  END;
+                  // Start KVS004
+                  IF PurchaseHeaderArchive."No." <> '' THEN BEGIN
+                    GuaranteeStatementLoc.RESET;
+                    GuaranteeStatementLoc.SETRANGE("Order No.",PurchaseHeaderArchive."No.");
+                    IF GuaranteeStatementLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+                      REPEAT
+                        SetValuetoArray(ReturnValue,iLoc,GuaranteeStatementLoc."No.");
+                      UNTIL (GuaranteeStatementLoc.NEXT = 0) OR (iLoc >= 1000)
+                    END;
+                  END;
+                  // Stop KVS004
+                  // Start KVS011.mfe
+                  IF PurchaseHeaderArchive."Last Posting No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,PurchaseHeaderArchive."Last Posting No.");
+                  END;
+                  purchInvLineLoc.RESET;
+                  purchInvLineLoc.SETRANGE("Order No.",PurchaseHeaderArchive."No.");
+                  purchInvLineLoc.SETRANGE("Buy-from Vendor No.",PurchaseHeaderArchive."Buy-from Vendor No.");
+                  IF purchInvLineLoc.FINDFIRST THEN BEGIN
+                    REPEAT
+                      SetValuetoArray(ReturnValue,iLoc,purchInvLineLoc."Document No.");
+                    UNTIL (purchInvLineLoc.NEXT = 0) OR (iLoc >= 1000)
+                  END;
+                  // Stop KVS001.mfe
+                  purchaseLineArchiveLoc.RESET;
+                  purchaseLineArchiveLoc.SETRANGE("Document Type",PurchaseHeaderArchive."Document Type");
+                  purchaseLineArchiveLoc.SETRANGE("Document No.",PurchaseHeaderArchive."No.");
+                  IF purchaseLineArchiveLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+                    REPEAT
+                      IF purchaseLineArchiveLoc."Receipt No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,purchaseLineArchiveLoc."Receipt No.");
+                      END;
+                      IF purchaseLineArchiveLoc."Return Shipment No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,purchaseLineArchiveLoc."Return Shipment No.");
+                      END;
+                      IF purchaseLineArchiveLoc."Sales Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,purchaseLineArchiveLoc."Sales Order No.");
+                      END;
+                      IF purchaseLineArchiveLoc."Blanket Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,purchaseLineArchiveLoc."Blanket Order No.");
+                      END;
+                    UNTIL (purchaseLineArchiveLoc.NEXT = 0) OR (iLoc >= 1000)
+                  END;
+                END;
+              // Sales Shipment
+
+              110:
+                BEGIN
+                  SalesShipmHdr.SETPOSITION(RecPosition);
+                  SalesShipmHdr.FIND('=');
+                  iLoc := 0;
+                  IF SalesShipmHdr."No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,SalesShipmHdr."No.");
+                  END;
+                  IF SalesShipmHdr."Quote No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,SalesShipmHdr."Quote No.");
+                  END;
+                  IF SalesShipmHdr."Order No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,SalesShipmHdr."Order No.");
+                  END;
+                  SalesShipmLineLoc.RESET;
+                  SalesShipmLineLoc.SETRANGE("Document No.",SalesShipmHdr."No.");
+                  IF SalesShipmLineLoc.FINDSET(FALSE,FALSE) THEN
+                    REPEAT
+                      IF SalesShipmLineLoc."Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,SalesShipmLineLoc."Order No.");
+                      END;
+                      IF SalesShipmLineLoc."Purchase Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,SalesShipmLineLoc."Purchase Order No.");
+                      END;
+                      IF SalesShipmLineLoc."Blanket Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,SalesShipmLineLoc."Blanket Order No.");
+                      END;
+                    UNTIL (SalesShipmLineLoc.NEXT = 0) OR (iLoc >= 1000);
+                END;
+
+              // Sales Invoice
+              112:
+                BEGIN
+                  SalesInvHdr.SETPOSITION(RecPosition);
+                  SalesInvHdr.FIND('=');
+                  iLoc := 0;
+                  IF SalesInvHdr."No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,SalesInvHdr."No.");
+                  END;
+                  IF SalesInvHdr."Quote No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,SalesInvHdr."Quote No.");
+                  END;
+                  IF SalesInvHdr."Order No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,SalesInvHdr."Order No.");
+                  END;
+                  IF SalesInvHdr."Pre-Assigned No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,SalesInvHdr."Pre-Assigned No.");
+                  END;
+                  SalesInvLineLoc.RESET;
+                  SalesInvLineLoc.SETRANGE("Document No.",SalesInvHdr."No.");
+                  IF SalesInvLineLoc.FINDSET(FALSE,FALSE) THEN
+                    REPEAT
+                      IF SalesInvLineLoc."Order No. (Old)" <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,SalesInvLineLoc."Order No. (Old)");
+                      END;
+                      IF SalesInvLineLoc."Shipment No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,SalesInvLineLoc."Shipment No.");
+                      END;
+                      IF SalesInvLineLoc."Blanket Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,SalesInvLineLoc."Blanket Order No.");
+                      END;
+                      // Start KVS005/mfe
+                      // get project no.
+                      IF SalesInvLineLoc."Job No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,SalesInvLineLoc."Job No.");
+                      END;
+                      // get booked sales delivery
+
+      //                IF SalesInvLineLoc."Order No." <> '' THEN BEGIN
+      //                  SalesShipmHdr.RESET;
+      //                  SalesShipmHdr.SETFILTER("Order No.", SalesInvLineLoc."Order No.");
+      //                  IF SalesShipmHdr.FINDSET(FALSE, FALSE) THEN BEGIN
+      //                    REPEAT
+      //                      SetValuetoArray(ReturnValue,iLoc,SalesShipmHdr."No.");
+      //                    UNTIL (SalesShipmHdr.NEXT = 0) OR (iLoc >= 1000);
+      //                  END;
+      //                END;
+                      // Stop KVS005/mfe
+                    UNTIL (SalesInvLineLoc.NEXT = 0) OR (iLoc >= 1000);
+                END;
+
+              // Sales Credit Memo
+              114:
+                BEGIN
+                  SalesCrMemoHdr.SETPOSITION(RecPosition);
+                  SalesCrMemoHdr.FIND('=');
+                  iLoc := 0;
+                  IF SalesCrMemoHdr."No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,SalesCrMemoHdr."No.");
+                  END;
+                  IF SalesCrMemoHdr."Pre-Assigned No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,SalesCrMemoHdr."Pre-Assigned No.");
+                  END;
+                  IF SalesCrMemoHdr."Return Order No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,SalesCrMemoHdr."Return Order No.");
+                  END;
+                  SalesCrMemoLineLoc.RESET;
+                  SalesCrMemoLineLoc.SETRANGE("Document No.",SalesCrMemoHdr."No.");
+                  IF SalesCrMemoLineLoc.FINDSET(FALSE,FALSE) THEN
+                    REPEAT
+                      IF SalesCrMemoLineLoc."Order No. (Old)" <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,SalesCrMemoLineLoc."Order No. (Old)");
+                      END;
+                      IF SalesCrMemoLineLoc."Return Receipt No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,SalesCrMemoLineLoc."Return Receipt No.");
+                      END;
+                      IF SalesCrMemoLineLoc."Blanket Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,SalesCrMemoLineLoc."Blanket Order No.");
+                      END;
+                    UNTIL (SalesCrMemoLineLoc.NEXT = 0) OR (iLoc >= 1000);
+                END;
+
+              // Purchase Receipt
+              120:
+                BEGIN
+                  PurchRcptHdr.SETPOSITION(RecPosition);
+                  PurchRcptHdr.FIND('=');
+                  iLoc := 0;
+                  IF PurchRcptHdr."No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,PurchRcptHdr."No.");
+                  END;
+                  IF PurchRcptHdr."Quote No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,PurchRcptHdr."Quote No.");
+                  END;
+                  IF PurchRcptHdr."Order No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,PurchRcptHdr."Order No.");
+                  END;
+                  PurchRcptLine.RESET;
+                  PurchRcptLine.SETRANGE("Document No.",PurchRcptHdr."No.");
+                  IF PurchRcptLine.FINDSET(FALSE,FALSE) THEN BEGIN
+                    REPEAT
+                      IF PurchRcptLine."Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,PurchRcptLine."Order No.");
+                      END;
+                      IF PurchRcptLine."Sales Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,PurchRcptLine."Sales Order No.");
+                      END;
+                      IF PurchRcptLine."Blanket Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,PurchRcptLine."Blanket Order No.");
+                      END;
+                    UNTIL (PurchRcptLine.NEXT = 0) OR (iLoc >= 1000);
+                  END;
+                END;
+
+              // Purchase Invoice
+              122:
+                BEGIN
+                  PurchInvHdr.SETPOSITION(RecPosition);
+                  PurchInvHdr.FIND('=');
+                  iLoc := 0;
+                  IF PurchInvHdr."No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,PurchInvHdr."No.");
+                  END;
+                  IF PurchInvHdr."Quote No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,PurchInvHdr."Quote No.");
+                  END;
+                  IF PurchInvHdr."Order No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,PurchInvHdr."Order No.");
+                  END;
+                  IF PurchInvHdr."Pre-Assigned No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,PurchInvHdr."Pre-Assigned No.");
+                  END;
+                  PurchInvLine.RESET;
+                  PurchInvLine.SETRANGE("Document No.",PurchInvHdr."No.");
+                  IF PurchInvLine.FINDSET(FALSE,FALSE) THEN BEGIN
+                    REPEAT
+      // Start KVS009.mfe
+      //                IF PurchInvLine."Order No. (Old)" <> '' THEN BEGIN
+                      IF PurchInvLine."Order No." <> '' THEN BEGIN
+      //                  SetValuetoArray(ReturnValue,iLoc,PurchInvLine."Order No. (Old)");
+                        SetValuetoArray(ReturnValue,iLoc,PurchInvLine."Order No.");
+      // Stop KVS009.mfe
+                      END;
+                      IF PurchInvLine."Receipt No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,PurchInvLine."Receipt No.");
+                      END;
+                      IF PurchInvLine."Blanket Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,PurchInvLine."Blanket Order No.");
+                      END;
+      // Start KVS012.mfe
+                      IF PurchInvLine."Job No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,PurchInvLine."Job No.");
+                      END;
+      // Stop KVS012.mfe
+                    UNTIL (PurchInvLine.NEXT = 0) OR (iLoc >= 1000);
+                  END;
+                END;
+
+              // Purchase Credit Memo
+              124 :
+                BEGIN
+                  PurchCrMemoHdrLoc.SETPOSITION(RecPosition);
+                  PurchCrMemoHdrLoc.FIND('=');
+                  iLoc := 0;
+                  IF PurchCrMemoHdrLoc."No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,PurchCrMemoHdrLoc."No.");
+                  END;
+                  IF PurchCrMemoHdrLoc."Return Order No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,PurchCrMemoHdrLoc."Return Order No.");
+                  END;
+                  IF PurchCrMemoHdrLoc."Pre-Assigned No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,PurchCrMemoHdrLoc."Pre-Assigned No.");
+                  END;
+                  PurchCrMemoLineLoc.RESET;
+                  PurchCrMemoLineLoc.SETRANGE("Document No.",PurchCrMemoHdrLoc."No.");
+                  IF PurchCrMemoLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+                    REPEAT
+                      IF PurchCrMemoLineLoc."Return Shipment No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,PurchCrMemoLineLoc."Return Shipment No.");
+                      END;
+                      IF PurchCrMemoLineLoc."Blanket Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,PurchCrMemoLineLoc."Blanket Order No.");
+                      END;
+      // Start KVS009.mfe
+      //                IF PurchCrMemoLineLoc."Order No. (Old)" <> '' THEN BEGIN
+      //                  SetValuetoArray(ReturnValue,iLoc,PurchCrMemoLineLoc."Order No. (Old)");
+                      IF PurchCrMemoLineLoc."Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,PurchCrMemoLineLoc."Order No.");
+      // Stop KVS009.mfe
+      // Start KVS012.mfe
+                      IF PurchCrMemoLineLoc."Job No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,PurchCrMemoLineLoc."Job No.");
+                      END;
+      // Stop KVS012.mfe
+                      END;
+                    UNTIL (PurchCrMemoLineLoc.NEXT = 0) OR (iLoc >= 1000);
+                  END;
+                END;
+
+
+              // Return Shipment (Purchase)
+              6650 :
+                BEGIN
+                  RetShipmHdrLoc.SETPOSITION(RecPosition);
+                  RetShipmHdrLoc.FIND('=');
+                  iLoc := 0;
+                  IF RetShipmHdrLoc."No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,RetShipmHdrLoc."No.");
+                  END;
+                  IF RetShipmHdrLoc."Return Order No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,RetShipmHdrLoc."Return Order No.");
+                  END;
+                  ReturnShipmentLineLoc.RESET;
+                  ReturnShipmentLineLoc.SETRANGE("Document No.",RetShipmHdrLoc."No.");
+                  IF ReturnShipmentLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+                    REPEAT
+                      IF ReturnShipmentLineLoc."Return Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,ReturnShipmentLineLoc."Return Order No.");
+                      END;
+                      IF ReturnShipmentLineLoc."Blanket Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,ReturnShipmentLineLoc."Blanket Order No.");
+                      END;
+                    UNTIL (ReturnShipmentLineLoc.NEXT = 0) OR (iLoc >= 1000);
+                  END;
+                END;
+
+              // Return Receipt (Sales)
+              6660 :
+                BEGIN
+                  RetRcptHdr.SETPOSITION(RecPosition);
+                  RetRcptHdr.FIND('=');
+                  iLoc := 0;
+                  IF RetRcptHdr."No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,RetRcptHdr."No.");
+                  END;
+                  IF RetRcptHdr."Return Order No." <> '' THEN BEGIN
+                    SetValuetoArray(ReturnValue,iLoc,RetRcptHdr."Return Order No.");
+                  END;
+                  ReturnReceiptLineLoc.RESET;
+                  ReturnReceiptLineLoc.SETRANGE("Document No.",RetRcptHdr."No.");
+                  IF ReturnReceiptLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+                    REPEAT
+                      IF ReturnReceiptLineLoc."Return Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,ReturnReceiptLineLoc."Return Order No.");
+                      END;
+                      IF ReturnReceiptLineLoc."Blanket Order No." <> '' THEN BEGIN
+                        SetValuetoArray(ReturnValue,iLoc,ReturnReceiptLineLoc."Blanket Order No.");
+                      END;
+                    UNTIL (ReturnReceiptLineLoc.NEXT = 0) OR (iLoc >= 1000);
+                  END;
+                END;
+
+            END;
+          END;
+        // stop 003         2016-04-18  HAG/rb   Vorgangsnummer mit Mehrfachwerten versorgen
+        // start kfw001.mr
+        '[COMPANYCONTACTNO]':
+            CASE TableID OF
+              36:
+                BEGIN
+                  SalesHeader.SETPOSITION(RecPosition);
+                  SalesHeader.FIND('=');
+                  ReturnValue[1] := SalesHeader."Sell-to Contact No.";
+                  IF contactLoc.GET(SalesHeader."Sell-to Contact No.") THEN BEGIN
+                    ReturnValue[1] := contactLoc."Company No.";
+                  END;
+                END;
+              38:
+                BEGIN
+                  PurchaseHeader.SETPOSITION(RecPosition);
+                  PurchaseHeader.FIND('=');
+                  ReturnValue[1] := PurchaseHeader."Buy-from Contact No.";
+                  IF contactLoc.GET(PurchaseHeader."Buy-from Contact No.") THEN BEGIN
+                    ReturnValue[1] := contactLoc."Company No.";
+                  END;
+                END;
+              110:
+                BEGIN
+                  SalesShipmHdr.SETPOSITION(RecPosition);
+                  SalesShipmHdr.FIND('=');
+                  ReturnValue[1] := SalesShipmHdr."Sell-to Contact No.";
+                  IF contactLoc.GET(SalesShipmHdr."Sell-to Contact No.") THEN BEGIN
+                    ReturnValue[1] := contactLoc."Company No.";
+                  END;
+                END;
+              112:
+                BEGIN
+                  SalesInvHdr.SETPOSITION(RecPosition);
+                  SalesInvHdr.FIND('=');
+                  ReturnValue[1] := SalesInvHdr."Sell-to Contact No.";
+                  IF contactLoc.GET(SalesInvHdr."Sell-to Contact No.") THEN BEGIN
+                    ReturnValue[1] := contactLoc."Company No.";
+                  END;
+                END;
+              167:
+                BEGIN
+                  jobLoc.SETPOSITION(RecPosition);
+                  jobLoc.FIND('=');
+                  ReturnValue[1] := jobLoc."Bill-to Contact No.";
+                  IF contactLoc.GET(jobLoc."Bill-to Contact No.") THEN BEGIN
+                    ReturnValue[1] := contactLoc."Company No.";
+                  END;
+                END;
+            END;
+        //Mehrfachfeld Projektnr!
+        '[PROJECTNO]':
+          CASE TableID OF
+            36:
+              BEGIN
+                SalesHeader.SETPOSITION(RecPosition);
+                SalesHeader.FIND('=');
+                CLEAR(SalesLine);
+                SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+                SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+                SalesLine.SETFILTER("Job No.",'<>%1','');
+                iLoc := 0;
+                jobNoTestLoc := '';
+                IF SalesLine.FINDSET THEN
+                  REPEAT
+                    iLoc += 1;
+                    IF iLoc <= 1000 THEN
+                      IF (STRPOS(FORMAT(jobNoTestLoc), SalesLine."Job No.") = 0 ) THEN BEGIN
+                        jobNoTestLoc := STRSUBSTNO('%1%2;',jobNoTestLoc, SalesLine."Job No.");
+                        ReturnValue[iLoc] := SalesLine."Job No.";
+                      END;
+                  UNTIL SalesLine.NEXT = 0;
+              END;
+            38:
+              BEGIN
+                PurchaseHeader.SETPOSITION(RecPosition);
+                PurchaseHeader.FIND('=');
+                CLEAR(PurchLineLoc);
+                PurchLineLoc.SETRANGE("Document Type",PurchaseHeader."Document Type");
+                PurchLineLoc.SETRANGE("Document No.",PurchaseHeader."No.");
+                PurchLineLoc.SETFILTER("Job No.",'<>%1','');
+                iLoc := 0;
+                jobNoTestLoc := '';
+                IF PurchLineLoc.FINDSET THEN
+                  REPEAT
+                    iLoc += 1;
+                    IF iLoc <= 1000 THEN
+                      IF (STRPOS(FORMAT(jobNoTestLoc), PurchLineLoc."Job No.") = 0 ) THEN BEGIN
+                        jobNoTestLoc := STRSUBSTNO('%1%2;',jobNoTestLoc, PurchLineLoc."Job No.");
+                        ReturnValue[iLoc] := PurchLineLoc."Job No.";
+                      END;
+                  UNTIL PurchLineLoc.NEXT = 0;
+              END;
+            110:
+              BEGIN
+                salesShipmentHeaderLoc.SETPOSITION(RecPosition);
+                salesShipmentHeaderLoc.FIND('=');
+                CLEAR(salesShipmentLineLoc);
+                salesShipmentLineLoc.SETRANGE("Document No.",salesShipmentHeaderLoc."No.");
+                salesShipmentLineLoc.SETFILTER("Job No.",'<>%1','');
+                iLoc := 0;
+                jobNoTestLoc := '';
+                IF salesShipmentLineLoc.FINDSET THEN
+                  REPEAT
+                    iLoc += 1;
+                    IF iLoc <= 1000 THEN
+                      IF (STRPOS(FORMAT(jobNoTestLoc), salesShipmentLineLoc."Job No.") = 0 ) THEN BEGIN
+                        jobNoTestLoc := STRSUBSTNO('%1%2;',jobNoTestLoc, salesShipmentLineLoc."Job No.");
+                        ReturnValue[iLoc] := salesShipmentLineLoc."Job No.";
+                      END;
+                  UNTIL salesShipmentLineLoc.NEXT = 0;
+              END;
+            112:
+              BEGIN
+                salesInvoiceHeaderLoc.SETPOSITION(RecPosition);
+                salesInvoiceHeaderLoc.FIND('=');
+                CLEAR(salesInvoiceLineLoc);
+                salesInvoiceLineLoc.SETRANGE("Document No.",salesInvoiceHeaderLoc."No.");
+                salesInvoiceLineLoc.SETFILTER("Job No.",'<>%1','');
+                iLoc := 0;
+                jobNoTestLoc := '';
+                IF salesInvoiceLineLoc.FINDSET THEN
+                  REPEAT
+                    iLoc += 1;
+                    IF iLoc <= 1000 THEN
+                      IF (STRPOS(FORMAT(jobNoTestLoc), salesInvoiceLineLoc."Job No.") = 0 ) THEN BEGIN
+                        jobNoTestLoc := STRSUBSTNO('%1%2;',jobNoTestLoc, salesInvoiceLineLoc."Job No.");
+                        ReturnValue[iLoc] := salesInvoiceLineLoc."Job No.";
+                      END;
+                  UNTIL salesInvoiceLineLoc.NEXT = 0;
+              END;
+            114:
+              BEGIN
+                salesCrMemoHeaderLoc.SETPOSITION(RecPosition);
+                salesCrMemoHeaderLoc.FIND('=');
+                CLEAR(SalesCrMemoLineLoc);
+                SalesCrMemoLineLoc.SETRANGE("Document No.",salesCrMemoHeaderLoc."No.");
+                SalesCrMemoLineLoc.SETFILTER("Job No.",'<>%1','');
+                iLoc := 0;
+                jobNoTestLoc := '';
+                IF SalesCrMemoLineLoc.FINDSET THEN
+                  REPEAT
+                    iLoc += 1;
+                    IF iLoc <= 1000 THEN
+                      IF (STRPOS(FORMAT(jobNoTestLoc), SalesCrMemoLineLoc."Job No.") = 0 ) THEN BEGIN
+                        jobNoTestLoc := STRSUBSTNO('%1%2;',jobNoTestLoc, SalesCrMemoLineLoc."Job No.");
+                        ReturnValue[iLoc] := SalesCrMemoLineLoc."Job No.";
+                      END;
+                  UNTIL SalesCrMemoLineLoc.NEXT = 0;
+              END;
+            120:
+              BEGIN
+                PurchRcptHeaderLoc.SETPOSITION(RecPosition);
+                PurchRcptHeaderLoc.FIND('=');
+                CLEAR(PurchRcptLineLoc);
+                PurchRcptLineLoc.SETRANGE("Document No.",PurchRcptHeaderLoc."No.");
+                PurchRcptLineLoc.SETFILTER("Job No.",'<>%1','');
+                iLoc := 0;
+                jobNoTestLoc := '';
+                IF PurchRcptLineLoc.FINDSET THEN
+                  REPEAT
+                    iLoc += 1;
+                    IF iLoc <= 1000 THEN
+                      IF (STRPOS(FORMAT(jobNoTestLoc), PurchRcptLineLoc."Job No.") = 0 ) THEN BEGIN
+                        jobNoTestLoc := STRSUBSTNO('%1%2;',jobNoTestLoc, PurchRcptLineLoc."Job No.");
+                        ReturnValue[iLoc] := PurchRcptLineLoc."Job No.";
+                      END;
+                  UNTIL PurchRcptLineLoc.NEXT = 0;
+              END;
+            122:
+              BEGIN
+                PurchInvHeaderLoc.SETPOSITION(RecPosition);
+                PurchInvHeaderLoc.FIND('=');
+                CLEAR(purchInvLineLoc);
+                purchInvLineLoc.SETRANGE("Document No.",PurchInvHeaderLoc."No.");
+                purchInvLineLoc.SETFILTER("Job No.",'<>%1','');
+                iLoc := 0;
+                jobNoTestLoc := '';
+                IF purchInvLineLoc.FINDSET THEN
+                  REPEAT
+                    iLoc += 1;
+                    IF iLoc <= 1000 THEN
+                      IF (STRPOS(FORMAT(jobNoTestLoc), purchInvLineLoc."Job No.") = 0 ) THEN BEGIN
+                        jobNoTestLoc := STRSUBSTNO('%1%2;',jobNoTestLoc, purchInvLineLoc."Job No.");
+                        ReturnValue[iLoc] := purchInvLineLoc."Job No.";
+                      END;
+                  UNTIL purchInvLineLoc.NEXT = 0;
+              END;
+            124:
+              BEGIN
+                PurchCrMemoHeaderLoc.SETPOSITION(RecPosition);
+                PurchCrMemoHeaderLoc.FIND('=');
+                CLEAR(PurchCrMemoLineLoc);
+                PurchCrMemoLineLoc.SETRANGE("Document No.",PurchCrMemoHeaderLoc."No.");
+                PurchCrMemoLineLoc.SETFILTER("Job No.",'<>%1','');
+                iLoc := 0;
+                jobNoTestLoc := '';
+                IF PurchCrMemoLineLoc.FINDSET THEN
+                  REPEAT
+                    iLoc += 1;
+                    IF iLoc <= 1000 THEN
+                      IF (STRPOS(FORMAT(jobNoTestLoc), PurchCrMemoLineLoc."Job No.") = 0 ) THEN BEGIN
+                        jobNoTestLoc := STRSUBSTNO('%1%2;',jobNoTestLoc, PurchCrMemoLineLoc."Job No.");
+                        ReturnValue[iLoc] := PurchCrMemoLineLoc."Job No.";
+                      END;
+                  UNTIL PurchCrMemoLineLoc.NEXT = 0;
+              END;
+            5107:
+              BEGIN
+                salesHeaderArchiveLoc.SETPOSITION(RecPosition);
+                salesHeaderArchiveLoc.FIND('=');
+                CLEAR(salesLineArchiveLoc);
+                salesLineArchiveLoc.SETRANGE("Document Type",salesHeaderArchiveLoc."Document Type");
+                salesLineArchiveLoc.SETRANGE("Document No.",salesHeaderArchiveLoc."No.");
+                salesLineArchiveLoc.SETFILTER("Job No.",'<>%1','');
+                iLoc := 0;
+                jobNoTestLoc := '';
+                IF salesLineArchiveLoc.FINDSET THEN
+                  REPEAT
+                    iLoc += 1;
+                    IF iLoc <= 1000 THEN
+                      IF (STRPOS(FORMAT(jobNoTestLoc), salesLineArchiveLoc."Job No.") = 0 ) THEN BEGIN
+                        jobNoTestLoc := STRSUBSTNO('%1%2;',jobNoTestLoc, salesLineArchiveLoc."Job No.");
+                        ReturnValue[iLoc] := salesLineArchiveLoc."Job No.";
+                      END;
+                  UNTIL salesLineArchiveLoc.NEXT = 0;
+              END;
+            5109:
+              BEGIN
+                purchaseHeaderArchiveLoc.SETPOSITION(RecPosition);
+                purchaseHeaderArchiveLoc.FIND('=');
+                CLEAR(purchaseLineArchiveLoc);
+                purchaseLineArchiveLoc.SETRANGE("Document Type",purchaseHeaderArchiveLoc."Document Type");
+                purchaseLineArchiveLoc.SETRANGE("Document No.",purchaseHeaderArchiveLoc."No.");
+                purchaseLineArchiveLoc.SETFILTER("Job No.",'<>%1','');
+                iLoc := 0;
+                jobNoTestLoc := '';
+                IF purchaseLineArchiveLoc.FINDSET THEN
+                  REPEAT
+                    iLoc += 1;
+                    IF iLoc <= 1000 THEN
+                      IF (STRPOS(FORMAT(jobNoTestLoc), purchaseLineArchiveLoc."Job No.") = 0 ) THEN BEGIN
+                        jobNoTestLoc := STRSUBSTNO('%1%2;',jobNoTestLoc, purchaseLineArchiveLoc."Job No.");
+                        ReturnValue[iLoc] := purchaseLineArchiveLoc."Job No.";
+                      END;
+                  UNTIL purchaseLineArchiveLoc.NEXT = 0;
+              END;
+            5050264:
+              BEGIN
+                TEPostedAccountLoc.SETPOSITION(RecPosition);
+                TEPostedAccountLoc.FIND('=');
+                CLEAR(TEPostedPartAccountLoc);
+                TEPostedPartAccountLoc.SETRANGE("Account No.", TEPostedAccountLoc."No.");
+                TEPostedPartAccountLoc.SETFILTER("Job No.",'<>%1','');
+                iLoc := 0;
+                jobNoTestLoc := '';
+                IF TEPostedPartAccountLoc.FINDSET THEN
+                  REPEAT
+                    iLoc += 1;
+                    IF iLoc <= 1000 THEN
+                      IF (STRPOS(FORMAT(jobNoTestLoc), TEPostedPartAccountLoc."Job No.") = 0 ) THEN BEGIN
+                        jobNoTestLoc := STRSUBSTNO('%1%2;',jobNoTestLoc, TEPostedPartAccountLoc."Job No.");
+                        ReturnValue[iLoc] := TEPostedPartAccountLoc."Job No.";
+                      END;
+                  UNTIL TEPostedPartAccountLoc.NEXT = 0;
+              END;
+            5050265:
+              BEGIN
+                TEPostedPartAccountLoc.SETPOSITION(RecPosition);
+                TEPostedPartAccountLoc.FIND('=');
+                CLEAR(TEPostedPartAccountLineLoc);
+                TEPostedPartAccountLineLoc.SETRANGE("Account No.", TEPostedPartAccountLoc."Account No.");
+                TEPostedPartAccountLineLoc.SETRANGE("Part Account No.", TEPostedPartAccountLoc."Part Account No.");
+                TEPostedPartAccountLineLoc.SETFILTER("Job No.",'<>%1','');
+                iLoc := 0;
+                jobNoTestLoc := '';
+                IF TEPostedPartAccountLineLoc.FINDSET THEN
+                  REPEAT
+                    iLoc += 1;
+                    IF iLoc <= 1000 THEN
+                      IF (STRPOS(FORMAT(jobNoTestLoc), TEPostedPartAccountLineLoc."Job No.") = 0 ) THEN BEGIN
+                        jobNoTestLoc := STRSUBSTNO('%1%2;',jobNoTestLoc, TEPostedPartAccountLineLoc."Job No.");
+                        ReturnValue[iLoc] := TEPostedPartAccountLineLoc."Job No.";
+                      END;
+                  UNTIL TEPostedPartAccountLineLoc.NEXT = 0;
+              END;
+            5050254:
+              BEGIN
+                TEAccountLoc.SETPOSITION(RecPosition);
+                TEAccountLoc.FIND('=');
+                CLEAR(TEPartAccountLoc);
+                TEPartAccountLoc.SETRANGE("Account No.", TEAccountLoc."No.");
+                TEPartAccountLoc.SETFILTER("Job No./Customer",'<>%1','');
+                iLoc := 0;
+                jobNoTestLoc := '';
+                IF TEPartAccountLoc.FINDSET THEN
+                  REPEAT
+                    iLoc += 1;
+                    IF iLoc <= 1000 THEN
+                      IF (STRPOS(FORMAT(jobNoTestLoc), TEPartAccountLoc."Job No./Customer") = 0 ) THEN BEGIN
+                        jobNoTestLoc := STRSUBSTNO('%1%2;',jobNoTestLoc, TEPartAccountLoc."Job No./Customer");
+                        ReturnValue[iLoc] := TEPartAccountLoc."Job No./Customer";
+                      END;
+                  UNTIL TEPartAccountLoc.NEXT = 0;
+              END;
+            5050255:
+              BEGIN
+                TEPartAccountLoc.SETPOSITION(RecPosition);
+                TEPartAccountLoc.FIND('=');
+                CLEAR(TEPartAccountLineLoc);
+                TEPartAccountLineLoc.SETRANGE("Account No.", TEPartAccountLoc."Account No.");
+                TEPartAccountLineLoc.SETRANGE("Part Account No.", TEPartAccountLoc."Part Account No.");
+                TEPartAccountLineLoc.SETFILTER("Job No./Customer",'<>%1','');
+                iLoc := 0;
+                jobNoTestLoc := '';
+                IF TEPartAccountLineLoc.FINDSET THEN
+                  REPEAT
+                    iLoc += 1;
+                    IF iLoc <= 1000 THEN
+                      IF (STRPOS(FORMAT(jobNoTestLoc), TEPartAccountLineLoc."Job No./Customer") = 0 ) THEN BEGIN
+                        jobNoTestLoc := STRSUBSTNO('%1%2;',jobNoTestLoc, TEPartAccountLineLoc."Job No./Customer");
+                        ReturnValue[iLoc] := TEPartAccountLineLoc."Job No./Customer";
+                      END;
+                  UNTIL TEPartAccountLineLoc.NEXT = 0;
+              END;
+          END;
+        '[DOCTYPE]':
+          BEGIN
+            ReturnValue[1] := '';
+            CASE TableID OF
+              36:
+                BEGIN
+                  SalesHeader.SETPOSITION(RecPosition);
+                  IF SalesHeader.FIND('=') THEN BEGIN
+                    CASE SalesHeader."Document Type" OF
+                      SalesHeader."Document Type"::Invoice :
+                      BEGIN
+                        ReturnValue[1] := 'Ausgangsrechnung';
+                      END;
+                      SalesHeader."Document Type"::"Credit Memo" :
+                      BEGIN
+                        ReturnValue[1] := 'Ausgangsgutschrift';
+                      END;
+                      SalesHeader."Document Type"::Quote :
+                      BEGIN
+                        ReturnValue[1] := 'Ausgangsangebot';
+                      END;
+                      SalesHeader."Document Type"::Order :
+                      BEGIN
+                        ReturnValue[1] := 'Auftragsbest„tigung';
+                      END;
+                      SalesHeader."Document Type"::"Blanket Order" :
+                      BEGIN
+                        ReturnValue[1] := 'Rahmenauftrag';
+                      END;
+                      SalesHeader."Document Type"::"Return Order" :
+                      BEGIN
+                        ReturnValue[1] := 'Rcknahme';
+                      END;
+                    END;
+                  END;
+                END;
+              38:
+                BEGIN
+                  purchaseHeaderLoc.SETPOSITION(RecPosition);
+                  IF purchaseHeaderLoc.FIND('=') THEN BEGIN
+                    CASE purchaseHeaderLoc."Document Type" OF
+                      purchaseHeaderLoc."Document Type"::Invoice :
+                      BEGIN
+                        ReturnValue[1] := 'Eingangsrechnung';
+                      END;
+                      purchaseHeaderLoc."Document Type"::"Credit Memo" :
+                      BEGIN
+                        ReturnValue[1] := 'Eingangsgutschrift';
+                      END;
+                      purchaseHeaderLoc."Document Type"::Quote :
+                      BEGIN
+                        ReturnValue[1] := 'Eingangsangebot';
+                      END;
+                      purchaseHeaderLoc."Document Type"::Order :
+                      BEGIN
+                        ReturnValue[1] := 'Bestellung';
+                      END;
+                      purchaseHeaderLoc."Document Type"::"Blanket Order" :
+                      BEGIN
+                        ReturnValue[1] := 'Rahmenbestellung';
+                      END;
+                    END;
+                  END;
+                END;
+              5107:
+                BEGIN
+                  salesHeaderArchiveLoc.SETPOSITION(RecPosition);
+                  IF salesHeaderArchiveLoc.FIND('=') THEN BEGIN
+                     CASE salesHeaderArchiveLoc."Document Type" OF
+                      salesHeaderArchiveLoc."Document Type"::Quote :
+                      BEGIN
+                        ReturnValue[1] := 'Ausgangsangebot';
+                      END;
+                      salesHeaderArchiveLoc."Document Type"::Order :
+                      BEGIN
+                        ReturnValue[1] := 'Auftragsbest„tigung';
+                      END;
+                      salesHeaderArchiveLoc."Document Type"::"Blanket Order" :
+                      BEGIN
+                        ReturnValue[1] := 'Rahmenauftrag';
+                      END;
+                      salesHeaderArchiveLoc."Document Type"::"Return Order" :
+                      BEGIN
+                        ReturnValue[1] := 'Rcknahme';
+                      END;
+                    END;
+                  END;
+                END;
+              5109:
+                BEGIN
+                  purchaseHeaderArchiveLoc.SETPOSITION(RecPosition);
+                  IF purchaseHeaderArchiveLoc.FIND('=') THEN BEGIN
+                    CASE purchaseHeaderArchiveLoc."Document Type" OF
+                      purchaseHeaderArchiveLoc."Document Type"::Quote :
+                      BEGIN
+                        ReturnValue[1] := 'Eingangsangebot';
+                      END;
+                      purchaseHeaderArchiveLoc."Document Type"::Order :
+                      BEGIN
+                        ReturnValue[1] := 'Bestellung';
+                      END;
+                      purchaseHeaderArchiveLoc."Document Type"::"Blanket Order" :
+                      BEGIN
+                        ReturnValue[1] := 'Rahmenbestellung';
+                      END;
+                    END;
+                  END;
+                END;
+              110:
+                BEGIN
+                  ReturnValue[1] := 'Ausgangslieferung';
+                END;
+              112:
+                BEGIN
+                  ReturnValue[1] := 'Ausgangsrechnung';
+                END;
+              114:
+                BEGIN
+                  ReturnValue[1] := 'Ausgangsgutschrift';
+                END;
+              122:
+                BEGIN
+                  ReturnValue[1] := 'Eingangsrechnung';
+                END;
+              124:
+                BEGIN
+                  ReturnValue[1] := 'Eingangsgutschrift';
+                END;
+            END;
+          END;
+        '[DOCNO]':
+          BEGIN
+            ReturnValue[1] := '';
+            CASE TableID OF
+              122:
+                BEGIN
+                  PurchInvHeaderLoc.SETPOSITION(RecPosition);
+                  IF PurchInvHeaderLoc.FIND('=') THEN BEGIN
+                    IF PurchInvHeaderLoc."Pre-Assigned No." <> '' THEN BEGIN
+                      ReturnValue[1] := PurchInvHeaderLoc."Pre-Assigned No.";
+                    END ELSE BEGIN
+                      ReturnValue[1] := PurchInvHeaderLoc."Order No.";
+                    END;
+                  END;
+                END;
+              112:
+                BEGIN
+                  salesInvoiceHeaderLoc.SETPOSITION(RecPosition);
+                  IF salesInvoiceHeaderLoc.FIND('=') THEN BEGIN
+                    IF salesInvoiceHeaderLoc."Pre-Assigned No." <> '' THEN BEGIN
+                      ReturnValue[1] := salesInvoiceHeaderLoc."Pre-Assigned No.";
+                    END ELSE BEGIN
+                      ReturnValue[1] := salesInvoiceHeaderLoc."Order No.";
+                    END;
+                  END;
+                END;
+            END;
+          END;
+        '[VENDORNO]':
+          BEGIN
+            ReturnValue[1] := '';
+            CASE TableID OF
+              5050254:
+                BEGIN
+                  TEAccountLoc.SETPOSITION(RecPosition);
+                  IF TEAccountLoc.FIND('=') THEN BEGIN
+                    IF TEEmployeeLoc.GET(TEAccountLoc."Employee-No.") THEN BEGIN
+                      ReturnValue[1] := TEEmployeeLoc."Vendor No.";
+                    END;
+                  END;
+                END;
+              5050255:
+                BEGIN
+                  TEPartAccountLoc.SETPOSITION(RecPosition);
+                  IF TEPartAccountLoc.FIND('=') THEN BEGIN
+                    IF TEEmployeeLoc.GET(TEPartAccountLoc."Employee No.") THEN BEGIN
+                      ReturnValue[1] := TEEmployeeLoc."Vendor No.";
+                    END;
+                  END;
+                END;
+              5050264:
+                BEGIN
+                  TEPostedAccountLoc.SETPOSITION(RecPosition);
+                  IF TEPostedAccountLoc.FIND('=') THEN BEGIN
+                    IF TEEmployeeLoc.GET(TEPostedAccountLoc."Employee-No.") THEN BEGIN
+                      ReturnValue[1] := TEEmployeeLoc."Vendor No.";
+                    END;
+                  END;
+                END;
+              5050265:
+                BEGIN
+                  TEPostedPartAccountLoc.SETPOSITION(RecPosition);
+                  IF TEPostedPartAccountLoc.FIND('=') THEN BEGIN
+                    IF TEEmployeeLoc.GET(TEPostedPartAccountLoc."Employee No.") THEN BEGIN
+                      ReturnValue[1] := TEEmployeeLoc."Vendor No.";
+                    END;
+                  END;
+                END;
+            END;
+          END;
+        '[VENDORNAME]':
+          BEGIN
+            ReturnValue[1] := '';
+            CASE TableID OF
+              5050254:
+                BEGIN
+                  TEAccountLoc.SETPOSITION(RecPosition);
+                  IF TEAccountLoc.FIND('=') THEN BEGIN
+                    IF TEEmployeeLoc.GET(TEAccountLoc."Employee-No.") THEN BEGIN
+                      IF Kreditor.GET(TEEmployeeLoc."Vendor No.") THEN BEGIN
+                        ReturnValue[1] := Kreditor.Name;
+                      END;
+                    END;
+                  END;
+                END;
+              5050255:
+                BEGIN
+                  TEPartAccountLoc.SETPOSITION(RecPosition);
+                  IF TEPartAccountLoc.FIND('=') THEN BEGIN
+                    IF TEEmployeeLoc.GET(TEPartAccountLoc."Employee No.") THEN BEGIN
+                      IF Kreditor.GET(TEEmployeeLoc."Vendor No.") THEN BEGIN
+                        ReturnValue[1] := Kreditor.Name;
+                      END;
+                    END;
+                  END;
+                END;
+              5050264:
+                BEGIN
+                  TEPostedAccountLoc.SETPOSITION(RecPosition);
+                  IF TEPostedAccountLoc.FIND('=') THEN BEGIN
+                    IF TEEmployeeLoc.GET(TEPostedAccountLoc."Employee-No.") THEN BEGIN
+                      IF Kreditor.GET( TEEmployeeLoc."Vendor No." ) THEN BEGIN
+                        ReturnValue[1] := Kreditor.Name;
+                      END;
+                    END;
+                  END;
+                END;
+              5050265:
+                BEGIN
+                  TEPostedPartAccountLoc.SETPOSITION(RecPosition);
+                  IF TEPostedPartAccountLoc.FIND('=') THEN BEGIN
+                    IF TEEmployeeLoc.GET(TEPostedPartAccountLoc."Employee No.") THEN BEGIN
+                      IF Kreditor.GET( TEEmployeeLoc."Vendor No." ) THEN BEGIN
+                        ReturnValue[1] := Kreditor.Name;
+                      END;
+                    END;
+                  END;
+                END;
+            END;
+          END;
+        '[TRAVELBARCODE]':
+          BEGIN
+            ReturnValue[1] := '';
+            CASE TableID OF
+              5050264:
+                BEGIN
+                  TEPostedAccountLoc.SETPOSITION(RecPosition);
+                  IF TEPostedAccountLoc.FIND('=') THEN BEGIN
+                    ReturnValue[1] := FORMAT(TEPostedAccountLoc."No.") + FORMAT('0')
+                  END;
+                END;
+              5050265:
+                BEGIN
+                  TEPostedPartAccountLoc.SETPOSITION(RecPosition);
+                  IF TEPostedPartAccountLoc.FIND('=') THEN BEGIN
+                    IF TEEmployeeLoc.GET(TEPostedPartAccountLoc."Employee No.") THEN BEGIN
+                      ReturnValue[1] := FORMAT(TEPostedPartAccountLoc."Account No.") + FORMAT(TEPostedPartAccountLoc."Travel No.")
+                    END;
+                  END;
+                END;
+            END;
+          END;
+        '[BARCODEFLAG]':
+          BEGIN
+            barcodeFlagLoc.SETRANGE(TableID, TableID);
+            barcodeFlagLoc.SETRANGE(Position, RecPosition);
+            barcodeFlagLoc.SETRANGE(SessionID, SESSIONID);
+            IF barcodeFlagLoc.FINDFIRST THEN BEGIN
+              ReturnValue[1] := barcodeFlagLoc.Barcode;
+              barcodeFlagLoc.DELETE;
+            END ELSE BEGIN
+              ReturnValue[1] := '';
+            END;
+          END;
+      // stop kfw001.mr
+      // start kfw002.mr
+        '[EXTPURCHDOCNO]':
+          BEGIN
+            ReturnValue[1] := '';
+            CASE TableID OF
+              38:
+                BEGIN
+                  PurchaseHeader.SETPOSITION(RecPosition);
+                  PurchaseHeader.FIND('=');
+                  IF PurchaseHeader."Document Type" = PurchaseHeader."Document Type"::"Credit Memo" THEN
+                    ReturnValue[1] := PurchaseHeader."Vendor Cr. Memo No."
+                  ELSE
+                    ReturnValue[1] := PurchaseHeader."Vendor Invoice No.";
+                END;
+            END;
+          END;
+      // stop kfw002.mr
+      // Start KVS002.mfe
+        '[GETGDEBNO]':
+          BEGIN
+            ReturnValue[1] := '';
+            CASE TableID OF
+              50034:
+                BEGIN
+                  GuaranteeStatementLoc.SETPOSITION(RecPosition);
+                  GuaranteeStatementLoc.FIND('=');
+                  IF GuaranteeStatementLoc.Type = GuaranteeStatementLoc.Type::Customer THEN
+                    ReturnValue[1] := GuaranteeStatementLoc."Cust. Vend. No."
+                  ELSE
+                    ReturnValue[1] := '';
+                END;
+            END;
+          END;
+        '[GETGDEBNAME]':
+          BEGIN
+            ReturnValue[1] := '';
+            CASE TableID OF
+              50034:
+                BEGIN
+                  GuaranteeStatementLoc.SETPOSITION(RecPosition);
+                  GuaranteeStatementLoc.FIND('=');
+                  IF GuaranteeStatementLoc.Type = GuaranteeStatementLoc.Type::Customer THEN
+                    ReturnValue[1] := GuaranteeStatementLoc."Cust. Vend. Name"
+                  ELSE
+                    ReturnValue[1] := '';
+                END;
+            END;
+          END;
+        '[GETGKREDNO]':
+          BEGIN
+            ReturnValue[1] := '';
+            CASE TableID OF
+              50034:
+                BEGIN
+                  GuaranteeStatementLoc.SETPOSITION(RecPosition);
+                  GuaranteeStatementLoc.FIND('=');
+                  IF GuaranteeStatementLoc.Type = GuaranteeStatementLoc.Type::Vendor THEN
+                    ReturnValue[1] := GuaranteeStatementLoc."Cust. Vend. No."
+                  ELSE
+                    ReturnValue[1] := '';
+                END;
+            END;
+          END;
+        '[GETGKREDNAME]':
+          BEGIN
+            ReturnValue[1] := '';
+            CASE TableID OF
+              50034:
+                BEGIN
+                  GuaranteeStatementLoc.SETPOSITION(RecPosition);
+                  GuaranteeStatementLoc.FIND('=');
+                  IF GuaranteeStatementLoc.Type = GuaranteeStatementLoc.Type::Vendor THEN
+                    ReturnValue[1] := GuaranteeStatementLoc."Cust. Vend. Name"
+                  ELSE
+                    ReturnValue[1] := '';
+                END;
+            END;
+          END;
+      // Stop KVS002.mfe
+
+      // Start KVS003
+        '[TIMESHEETYEAR]':
+          BEGIN
+            ReturnValue[1] := '';
+            CASE TableID OF
+              951:
+                BEGIN
+                  TimeSheetLineLoc.SETPOSITION(RecPosition);
+                  TimeSheetLineLoc.FIND('=');
+                  IF TimeSheetLineLoc."Time Sheet Starting Date" <> 0D THEN BEGIN
+                    TimeSheetStartDateLoc := TimeSheetLineLoc."Time Sheet Starting Date";
+                    ReturnValue[1] := FORMAT(TimeSheetStartDateLoc,0,'<Week Year4>');
+                  END ELSE
+                    ReturnValue[1] := '';
+                END;
+            END;
+          END;
+        '[TIMESHEETWEEK]':
+          BEGIN
+            ReturnValue[1] := '';
+            CASE TableID OF
+              951:
+                BEGIN
+                  TimeSheetLineLoc.SETPOSITION(RecPosition);
+                  TimeSheetLineLoc.FIND('=');
+                  IF TimeSheetLineLoc."Time Sheet Starting Date" <> 0D THEN BEGIN
+                    TimeSheetStartDateLoc := TimeSheetLineLoc."Time Sheet Starting Date";
+                    ReturnValue[1] := FORMAT(TimeSheetStartDateLoc,0,'<Week>');
+                  END ELSE
+                    ReturnValue[1] := '';
+                END;
+            END;
+          END;
+      '[GETRESOURCENAME]':
+          BEGIN
+            ReturnValue[1] := '';
+            CASE TableID OF
+              951:
+                BEGIN
+                  TimeSheetLineLoc.SETPOSITION(RecPosition);
+                  TimeSheetLineLoc.FIND('=');
+                  CLEAR(TimeSheetHeaderLoc);
+                  TimeSheetHeaderLoc.SETRANGE("No.",TimeSheetLineLoc."Time Sheet No.");
+                  IF TimeSheetHeaderLoc.FINDFIRST THEN BEGIN
+                    ResourceLoc.RESET;
+                    ResourceLoc.SETRANGE("No.", TimeSheetHeaderLoc."Resource No.");
+                    IF ResourceLoc.FINDFIRST THEN BEGIN
+                      ReturnValue[1] := ResourceLoc.Name;
+                    END ELSE
+                      ReturnValue[1] := '';
+                  END;
+                END;
+            END;
+          END;
+        // Stop KVS003
+        // Start KVS006
+        '[GETJOBSTIMESHEET]':
+            BEGIN
+              ReturnValue[1] := '';
+              CASE TableID OF
+                951:
+                  BEGIN
+                    TimeSheetLineLoc.SETPOSITION(RecPosition);
+                    TimeSheetLineLoc.FIND('=');
+                    CLEAR(TimeSheetLine2Loc);
+                    TimeSheetLine2Loc.SETRANGE("Time Sheet No.",TimeSheetLineLoc."Time Sheet No.");
+                    iLoc := 0;
+                    IF TimeSheetLine2Loc.FINDFIRST THEN BEGIN
+                      REPEAT
+                        iLoc += 1;
+                        IF iLoc <= 1000 THEN
+                          ReturnValue[iLoc] := TimeSheetLine2Loc."Job No.";
+                      UNTIL TimeSheetLine2Loc.NEXT = 0;
+                    END ELSE BEGIN
+                        ReturnValue[1] := '';
+                    END;
+                  END;
+              END;
+            END;
+        // Stop KVS006
+        // Start KVS007
+        '[GETPERIODOFNOT]':
+            BEGIN
+              ReturnValue[1] := '';
+              CASE TableID OF
+                5628:
+                  BEGIN
+                    InsuranceLoc.SETPOSITION(RecPosition);
+                    InsuranceLoc.FIND('=');
+                    IF FORMAT(InsuranceLoc."Period of Notice") <> '' THEN
+                      ReturnValue[1] := FORMAT(InsuranceLoc."Period of Notice")
+                    ELSE
+                      ReturnValue[1] := '';
+                  END;
+              END;
+            END;
+        // Stop KVS007
+        // start kvs001.mfe + KVS005.mfe +KVS008.mfe
+        '[ADVPLANNO]':
+           CASE TableID OF
+            112:
+              BEGIN
+                salesInvoiceHeaderLoc.SETPOSITION(RecPosition);
+                salesInvoiceHeaderLoc.FIND('=');
+                CLEAR(salesInvoiceLineLoc);
+                salesInvoiceLineLoc.SETRANGE("Document No.",salesInvoiceHeaderLoc."No.");
+                salesInvoiceLineLoc.SETFILTER("Entry No. Planning Entry", '<>%1',0);
+                iLoc := 0;
+                IF salesInvoiceLineLoc.FINDSET THEN
+                  REPEAT
+                    iLoc += 1;
+                    IF iLoc <= 1000 THEN
+                      SetValuetoArray(ReturnValue,iLoc,FORMAT(salesInvoiceLineLoc."Entry No. Planning Entry"));
+                  UNTIL salesInvoiceLineLoc.NEXT = 0;
+              END;
+             50034:
+              BEGIN
+                GuaranteeStatementLoc.SETPOSITION(RecPosition);
+                GuaranteeStatementLoc.FIND('=');
+                CLEAR(AdvancePlanningEntryLoc);
+                AdvancePlanningEntryLoc.SETRANGE("Guarantee Statement No.",GuaranteeStatementLoc."No.");
+                iLoc := 0;
+                IF AdvancePlanningEntryLoc.FINDSET THEN BEGIN
+                  REPEAT
+                    iLoc += 1;
+                    IF iLoc <= 1000 THEN
+                      SetValuetoArray(ReturnValue,iLoc,FORMAT(AdvancePlanningEntryLoc."Entry No."));
+                  UNTIL AdvancePlanningEntryLoc.NEXT = 0;
+                END;
+              END;
+             67420:
+              BEGIN
+                AdvancePlanningEntryLoc.SETPOSITION(RecPosition);
+                AdvancePlanningEntryLoc.FIND('=');
+                CLEAR(AdvancePlanningEntry2Loc);
+                AdvancePlanningEntry2Loc.SETRANGE("Job No.", AdvancePlanningEntryLoc."Job No.");
+                AdvancePlanningEntry2Loc.SETRANGE("Source Type", AdvancePlanningEntryLoc."Source Type");
+                AdvancePlanningEntry2Loc.SETRANGE("Customer Reference No.", AdvancePlanningEntryLoc."Customer Reference No.");
+                iLoc := 0;
+                IF AdvancePlanningEntry2Loc.FINDSET THEN BEGIN
+                  REPEAT
+                    iLoc += 1;
+                    IF iLoc <= 1000 THEN
+                      SetValuetoArray(ReturnValue,iLoc,FORMAT(AdvancePlanningEntry2Loc."Entry No."));
+                  UNTIL AdvancePlanningEntry2Loc.NEXT = 0;
+                END;
+              END;
+            ELSE
+              ReturnValue[1] := '';
+            END;
+      // stop kvs001.mfe + KVS005.mfe + KVS008.mfe
+      // start kvs009.kha
+        '[GETWORKPACKAGECODES]':
+          BEGIN
+            SeparatorLoc := ';';
+            WorkNoStringLoc := SessionManagementLoc.GetWorkNo();
+            iLoc := 0;
+            FOREACH WorkNoLoc IN WorkNoStringLoc.Split(SeparatorLoc.ToCharArray()) DO BEGIN
+              iLoc += 1;
+              ReturnValue[iLoc] := WorkNoLoc;
+            END;
+          END;
+      // stop kvs009.kha
+      END;
+      // Call Publisher to Expand the Request
+      OnAfterGetAlternativeValue(EntryNo,TableID,RecPosition,Object,"Archive/Query",FileName,BatchCode,ReturnValue);
+      // Stop KVS004.tme
+    END;
+
+    PROCEDURE GetAlternativeValueDA@1000000001(EntryNo@1000000007 : Integer;TableID@1000000006 : Integer;RecPosition@1000000005 : Text[1024];Object@1000000004 : 'Index,Report,Scan,File,Image,Tray,Print Document';"Archive/Query"@1000000003 : 'Archive,Query';FileName@1000000002 : Text[1024];BatchCode@1000000001 : Code[10];VAR FieldArray@1000000008 : ARRAY [4,100] OF Variant;FieldCount@1000000000 : Integer;VAR ReturnValue@1000000009 : Variant);
+    VAR
+      SaperionBridge@1000000014 : Codeunit 5408907;
+      RecRef@1000000013 : RecordRef;
+      FldRef@1000000012 : FieldRef;
+      ArchiveSetup@1000000011 : Record 5408911;
+      txvalue1@1000000010 : Text[255];
+      dtvalue@1000000018 : DateTime;
+      day@1000000017 : Text[30];
+      month@1000000016 : Text[30];
+      year@1000000015 : Text[30];
+      FldMapHeader@1000000019 : Record 5408912;
+      FldRefLoc@1000000022 : FieldRef;
+      OptionNoLoc@1000000021 : Integer;
+      DocTypeTranslationLoc@1000000020 : Record 5408926;
+    BEGIN
+      CASE Code OF
+        '[GETCATEGORY]':
+            BEGIN
+              FldMapHeader.SETRANGE("Entry No.", EntryNo);
+              FldMapHeader.FINDFIRST();
+              IF FldMapHeader."ECMBridge Schema" = '' THEN
+                ReturnValue := ''
+              ELSE BEGIN
+                ReturnValue := FldMapHeader."ECMBridge Schema";
+                IF FldMapHeader."Field No. Schema Extension" <> 0 THEN BEGIN
+                  RecRef.OPEN(TableID);
+                  RecRef.SETPOSITION(RecPosition);
+                  RecRef.FIND('=');
+                  FldRefLoc := RecRef.FIELD( FldMapHeader."Field No. Schema Extension");
+                  OptionNoLoc := FldRefLoc.VALUE;
+                  DocTypeTranslationLoc.INIT;
+                  DocTypeTranslationLoc.SETRANGE("Table ID", TableID);
+                  DocTypeTranslationLoc.SETRANGE("Document Type", OptionNoLoc);
+                  IF DocTypeTranslationLoc.FINDFIRST THEN
+                    ReturnValue := FldMapHeader."ECMBridge Schema" + '/' + DocTypeTranslationLoc."Schema Extension";;
+                END;
+              END;
+            END;
+        '[DATETIME]':
+            ReturnValue := FORMAT(CURRENTDATETIME);
+        '[TIME]':
+            ReturnValue := FORMAT(TIME);
+        '[TABLENAME]':
+          BEGIN
+            RecRef.OPEN(TableID);
+            RecRef.SETPOSITION(RecPosition);
+            RecRef.FIND('=');
+            ReturnValue := RecRef.NAME;
+            RecRef.CLOSE;
+          END;
+        '[TABLECAPTION]':
+          BEGIN
+            RecRef.OPEN(TableID);
+            RecRef.SETPOSITION(RecPosition);
+            RecRef.FIND('=');
+            ReturnValue := RecRef.CAPTION;
+            RecRef.CLOSE;
+          END;
+
+        '[TODAY]':
+          BEGIN
+            dtvalue := CURRENTDATETIME;
+            day := FORMAT(DATE2DMY(DT2DATE(dtvalue), 1));
+            IF STRLEN(day) < 2 THEN
+              day := '0' + day;
+            month := FORMAT(DATE2DMY(DT2DATE(dtvalue),2));
+            IF STRLEN(month) < 2 THEN
+              month := '0' + month;
+            year := FORMAT(DATE2DMY(DT2DATE(dtvalue),3));
+      //002.HAG/kh, start
+              CASE WINDOWSLANGUAGE OF
+              1031,3079,2055:
+                BEGIN
+                    txvalue1 := day +'.'+ month + '.' + year;
+                END;
+              1036,1040:
+                BEGIN
+                    txvalue1 := day +'/'+ month + '/' + year;
+                END;
+              ELSE
+                BEGIN
+                    txvalue1 := month +'/'+ day + '/' + year;
+                END;
+            END;
+      //002.HAG/kh, end
+            ReturnValue := txvalue1;
+          END;
+        '[WORKDATE]':
+            ReturnValue := FORMAT(WORKDATE);
+        '[USERID]':
+            ReturnValue := FORMAT(USERID);
+        '[BARCODE]':
+            ReturnValue := FORMAT(SaperionBridge.GetActualBarcode);
+        '[COMPANYNAME]':
+          BEGIN
+            ArchiveSetup.GET;
+            txvalue1 := ArchiveSetup."Company Name Direct Access";
+            IF txvalue1 = '' THEN
+              txvalue1 := ArchiveSetup."Company Name";
+            IF txvalue1 = '' THEN
+              txvalue1 := COMPANYNAME;
+            ReturnValue := txvalue1;
+          END;
+
+      END;
+    END;
+
+    LOCAL PROCEDURE SetValuetoArray@1000000005(VAR ReturnValueVar@1000000000 : ARRAY [2000] OF Text;VAR iVar@1000000002 : Integer;NewValuePar@1000000001 : Text);
+    VAR
+      jLoc@1000000003 : Integer;
+      ValueExistsLoc@1000000004 : Boolean;
+    BEGIN
+      // Start KVS004.tme
+      // Filled Returnvaluearray from function GetAlternativeValue
+      IF NewValuePar = '' THEN BEGIN
+        EXIT;
+      END;
+      ValueExistsLoc := FALSE;
+      FOR jLoc := 1 TO iVar DO BEGIN
+        IF ReturnValueVar[jLoc] = NewValuePar THEN BEGIN
+          ValueExistsLoc := TRUE;
+        END;
+      END;
+      IF (ValueExistsLoc = FALSE) THEN BEGIN
+        iVar += 1;
+        ReturnValueVar[iVar] := NewValuePar;
+      END;
+      // Stop KVS004.tme
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterGetAlternativeValue@1000000033(EntryNo@1000000007 : Integer;TableID@1000000006 : Integer;RecPosition@1000000005 : Text[1024];Object@1000000004 : 'Index,Report,Scan,File,Image,Tray,Print Document';"Archive/Query"@1000000003 : 'Archive,Query';FileName@1000000002 : Text[1024];BatchCode@1000000001 : Code[10];VAR ReturnValue@1000000000 : ARRAY [2000] OF Text);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge
+      ------------------------------------------------------------------------------
+      Table for ECMBridge
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/sr    Stefan Reck
+      HAG/kh    Klaus Haslach
+      KVS/tme   Thomas Meyer
+      KVS/mfe   Michael Feise
+
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2012-12-17  HAG/sr              Create table ...
+      001       2015-09-21  HAG/kh              [TODAY] use current locale settings
+      002       2015-11-17  HAG/kh              [TODAY] corrections
+      003       2016-04-18  HAG/rb              Vorgangsnummer mit Mehrfachwerten versorgen in Tabellen 38, 120 und 122
+      004       2017-07-24  KVS/tme             Redesign
+      005       2017-07-31  KVS/mfe             Additional transaction numbers determined
+
+
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Modul : KUMAVISION Framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      001 2014-08-18  mr   539          SalesHeader + PurchaseHeader - ContactNo of company
+      002 2016-09-29  mr                EXTPurchDocNo
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Modul : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      001 2015-10-22  mr                Travel Documents
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Modul : KUMAVISION Projekt HIS
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-06-02  mfe  1509         Add funktion [ADVPLANNO]
+      002 2022-02-09  mfe  1596         Add functions [GETGDEBNO], [GETGDEBNAME], [GETGKREDNO], [GETGKREDNAME]
+      003 2022-02-11  mfe  1587         Add functions [TIMESHEETWEEK], [TIMESHEETYEAR], [YEAR], [WEEK], [GETRESOURCENAME]
+      004 2022-02-14  mfe  1596_01      add Table "GuaranteeStatementLoc" to function [GETVORGANG] for table 38.
+      005 2022-02-18  mfe  1596_02      add table 50034 to function [ADVPLANNO]
+      006 2022-02-25  mfe  1587_01      add function [GETJOBSTIMESHEET]
+      007 2022-04-08  mfe  1695         add function [GETPERIODOFNOT]
+      008 2022-11-03  mfe  P0034        extend function [ADVPLANNO] for table 67420
+      009 2022-11-09  mfe  HOER46-26    function [GETVORGANG]: table 38, 122, 124: use "Order No." instead of "Order No. (OLD)"
+      010 2023-02-13  kha  HOER46-61    add function [GETWORKPACKAGECODES]
+      011 2023-02-16  mfe  HOER46-70    exted funktion [GETVORGANG], searching posted invoice from order too
+                                        and search from 5109
+      012 2023-05-10  mfe  HOER45-61_03 Add "Job No." to function [GETVORGANG] in Table 38, 122
+    }
+    END.
+  }
+}
+

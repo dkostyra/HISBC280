@@ -1,0 +1,770 @@
+OBJECT Codeunit 5048888 Purch. Price Calc. Lib
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.05.17;
+    Time=12:00:00;
+    Version List=KFW10.00.20;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      C_KFW_CopyPriceErr@5048750 : TextConst 'DEU=Interner Fehler in Codeunit 5048888: Es ist nicht zulÑssig, in Eink.-%4 %5 die Felder "%1" und "%2" von der Zeile %3 auf die Zeile %6 zu Åbertragen.;ENU=Internal error in codeunit 5048888: It is not allowed to copy %1 and %2 from line %3 of Purchase %4 %5 to line %6.';
+      C_KFW_DifferentVATPctErr@5048751 : TextConst 'DEU=In Eink.-%4 %5 kînnen nicht die Felder "%1" und "%2" von der Zeile %3 auf die Zeile %6 Åbertragen werden, da in den Zeilen "%7" unterschiedlich ist und im Beleg "%8" gesetzt ist.;ENU=Fields %1 and %2 cannot be copied from line %3 of Purchase %4 %5 to line %6, because %7 is different in the lines and %8 is set in the header.';
+      C_KFW_UpdateDirectUnitCostsQst@5048752 : TextConst 'DEU=Mîchten Sie in Eink.-%1 %2 den %3 und %4 fÅr alle Artikelzeilen aktualisieren, deren Mengen bei der Preisfindung summiert werden?;ENU=Do you want to update in Purchase %1 %2 %3 and %4 for all item lines whose quantities are summed up in finding purchase prices?';
+      C_KFW_NoLinesToUpdateMsg@5048753 : TextConst 'DEU=In Eink.-%1 %2 gibt es keine Artikelzeilen, deren Preise aktualisiert werden mÅssen.;ENU=In Purchase %1 %2 there are no item lines for updating direct unit costs.';
+      C_KFW_DocTypeErr@5048754 : TextConst 'DEU=Interner Fehler in Codeunit 5048888: Es ist nicht zulÑssig, die Felder "%1" und "%2" automatisch in anderen Zeilen von Reklamationen und Gutschriften zu aktualisieren (Eink.-%3 %4).;ENU=Internal error in codeunit 5048888: It is not allowed to automatically update %1 and %2 in other lines of return orders or credit memos (Purchase %3 %4).';
+      PurchSetup@5048800 : Record 312;
+      PurchPriceLib@5048801 : Codeunit 5048889;
+
+    PROCEDURE IsPriceOrDiscMinQtyPerLine@5048800(PurchHeaderPar@5048750 : Record 38;PurchLinePar@5048751 : Record 39) MinQtyIsPerLine : Boolean;
+    BEGIN
+      // Function returns TRUE if minimum quantity for calculating direct unit cost
+      // or line discount % is taken per line, not summed up for all lines
+      // of the same item or item price group
+
+      // NOTE:
+      // Conditions in this function must match filters in function FilterPurchLineToSumUpQty2
+
+      WITH PurchLinePar DO BEGIN
+        IF (Type <> Type::Item) OR ("No." = '') THEN
+          EXIT(TRUE);
+
+        IF ("Blanket Order No." <> '') OR ("Blanket Order Line No." <> 0) THEN
+          EXIT(TRUE);
+
+        IF ("Receipt No." <> '') OR ("Receipt Line No." <> 0) THEN
+          EXIT(TRUE);
+
+        IF ("Return Shipment No." <> '') OR ("Return Shipment Line No." <> 0) THEN
+          EXIT(TRUE);
+
+        IF "Price Origin" IN ["Price Origin"::Manual,"Price Origin"::External] THEN
+          EXIT(TRUE);
+
+        IF "Line Discount Origin" IN ["Line Discount Origin"::Manual,"Line Discount Origin"::External] THEN
+          EXIT(TRUE);
+
+        EXIT(FALSE);
+      END; // WITH PurchLinePar DO
+    END;
+
+    LOCAL PROCEDURE FilterPurchLineToSumUpQty2@5048810(VAR PurchLineVar@5048750 : Record 39);
+    BEGIN
+      // NOTE:
+      // Filters in this function must match conditions in function IsPriceOrDiscMinQtyPerLine,
+      // so that only lines are got for which IsPriceOrDiscMinQtyPerLine = FALSE
+
+      WITH PurchLineVar DO BEGIN
+        SETRANGE("Blanket Order No.",'');
+        SETRANGE("Blanket Order Line No.",0);
+        SETRANGE("Receipt No.",'');
+        SETRANGE("Receipt Line No.",0);
+        SETRANGE("Return Shipment No.",'');
+        SETRANGE("Return Shipment Line No.",0);
+        SETFILTER("Price Origin",'<>%1&<>%2',"Price Origin"::Manual,"Price Origin"::External);
+        SETFILTER("Line Discount Origin",'<>%1&<>%2',"Line Discount Origin"::Manual,"Line Discount Origin"::External);
+      END; // WITH PurchLineVar DO
+    END;
+
+    LOCAL PROCEDURE FilterPurchLineToSumUpQty@5048820(CurrentPurchLinePar@5048750 : Record 39;VAR PurchLineVar@5048751 : Record 39);
+    BEGIN
+      WITH PurchLineVar DO BEGIN
+        SETRANGE("Unit of Measure Code",CurrentPurchLinePar."Unit of Measure Code");
+        SETRANGE("Qty. per Unit of Measure",CurrentPurchLinePar."Qty. per Unit of Measure");
+        FilterPurchLineToSumUpQty2(PurchLineVar);
+      END; // WITH PurchLineVar DO
+    END;
+
+    PROCEDURE GetTotalItemQty@5048900(PurchHeaderPar@5048750 : Record 38;CurrentPurchLinePar@5048751 : Record 39) TotalQty : Decimal;
+    VAR
+      PurchLineLoc@5048752 : Record 39;
+    BEGIN
+      WITH PurchLineLoc DO BEGIN
+        TotalQty := CurrentPurchLinePar."Quantity (Original)";
+
+        IF CurrentPurchLinePar."Document No." = '' THEN
+          EXIT(TotalQty);
+
+        IF IsPriceOrDiscMinQtyPerLine(PurchHeaderPar,CurrentPurchLinePar) THEN
+          EXIT(TotalQty);
+
+        CurrentPurchLinePar.TESTFIELD(Type,CurrentPurchLinePar.Type::Item);
+        CurrentPurchLinePar.TESTFIELD("No.");
+
+        RESET;
+        SETRANGE("Document Type",CurrentPurchLinePar."Document Type");
+        SETRANGE("Document No.",CurrentPurchLinePar."Document No.");
+        SETRANGE(Type,CurrentPurchLinePar.Type);
+        SETRANGE("No.",CurrentPurchLinePar."No.");
+        SETRANGE("Variant Code",CurrentPurchLinePar."Variant Code");
+        FilterPurchLineToSumUpQty(CurrentPurchLinePar,PurchLineLoc);
+        IF FINDSET(FALSE) THEN BEGIN
+          REPEAT
+            IF "Line No." <> CurrentPurchLinePar."Line No." THEN BEGIN
+              TotalQty := TotalQty + "Quantity (Original)";
+            END;
+          UNTIL NEXT = 0;
+        END;
+
+        EXIT(TotalQty);
+      END; // WITH PurchLineLoc DO
+    END;
+
+    PROCEDURE GetTotalItemPriceGrpQty@5048910(PurchHeaderPar@5048750 : Record 38;CurrentPurchLinePar@5048751 : Record 39) TotalQty : Decimal;
+    VAR
+      PurchLineLoc@5048752 : Record 39;
+    BEGIN
+      WITH PurchLineLoc DO BEGIN
+        TotalQty := CurrentPurchLinePar."Quantity (Original)";
+
+        IF (CurrentPurchLinePar."Item Price Group" = '') OR
+           (CurrentPurchLinePar."Document No." = '')
+        THEN
+          EXIT(TotalQty);
+
+        IF IsPriceOrDiscMinQtyPerLine(PurchHeaderPar,CurrentPurchLinePar) THEN
+          EXIT(TotalQty);
+
+        CurrentPurchLinePar.TESTFIELD(Type,CurrentPurchLinePar.Type::Item);
+
+        RESET;
+        SETRANGE("Document Type",CurrentPurchLinePar."Document Type");
+        SETRANGE("Document No.",CurrentPurchLinePar."Document No.");
+        SETRANGE(Type,Type::Item);
+        SETRANGE("Item Price Group",CurrentPurchLinePar."Item Price Group");
+        FilterPurchLineToSumUpQty(CurrentPurchLinePar,PurchLineLoc);
+        IF FINDSET(FALSE) THEN BEGIN
+          REPEAT
+            IF "Line No." <> CurrentPurchLinePar."Line No." THEN BEGIN
+              TotalQty := TotalQty + "Quantity (Original)";
+            END;
+          UNTIL NEXT = 0;
+        END;
+
+        EXIT(TotalQty);
+      END; // WITH PurchLineLoc DO
+    END;
+
+    LOCAL PROCEDURE AddItemToPriceCalcBuffer@5048990(PurchHeaderPar@5048750 : Record 38;PurchLinePar@5048751 : Record 39;VAR TempPriceCalcBufferVar@5048752 : TEMPORARY Record 5048782;VAR NextEntryNoVar@5048753 : Integer);
+    BEGIN
+      WITH PurchLinePar DO BEGIN
+        // Consider only items with at least one document line with Quantity = 0 or not completely invoiced
+        IF (Quantity <> 0) AND
+           ("Quantity Invoiced" = Quantity)
+        THEN
+          EXIT;
+
+        IF IsPriceOrDiscMinQtyPerLine(PurchHeaderPar,PurchLinePar) THEN
+          EXIT;
+
+        TESTFIELD(Type,Type::Item);
+        TESTFIELD("No.");
+
+        TempPriceCalcBufferVar.SETRANGE("Item No.","No.");
+        TempPriceCalcBufferVar.SETRANGE("Variant Code","Variant Code");
+        TempPriceCalcBufferVar.SETRANGE("Unit of Measure Code","Unit of Measure Code");
+        TempPriceCalcBufferVar.SETRANGE("Qty. per Unit of Measure","Qty. per Unit of Measure");
+        IF NOT TempPriceCalcBufferVar.ISEMPTY THEN
+          EXIT;
+
+        TempPriceCalcBufferVar.INIT;
+        TempPriceCalcBufferVar."Entry No." := NextEntryNoVar;
+        NextEntryNoVar := NextEntryNoVar + 1;
+
+        TempPriceCalcBufferVar."Item No." := "No.";
+        TempPriceCalcBufferVar."Variant Code" := "Variant Code";
+        TempPriceCalcBufferVar."Unit of Measure Code" := "Unit of Measure Code";
+        TempPriceCalcBufferVar."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
+        TempPriceCalcBufferVar.INSERT(FALSE);
+      END; // WITH PurchLinePar DO
+    END;
+
+    LOCAL PROCEDURE CollectItemsOfPurchDoc@5049000(PurchHeaderPar@5048750 : Record 38;VAR TempPriceCalcBufferVar@5048751 : TEMPORARY Record 5048782);
+    VAR
+      PurchLineLoc@5048752 : Record 39;
+      NextEntryNoLoc@5048753 : Integer;
+    BEGIN
+      // Collect all combinations of item no., variant code, unit of measure code, etc. of the purch. document
+      // in temporary buffer table.
+      // Only those purch. lines are considered which are not excluded from summing up quantity in finding
+      // direct unit cost or line discount % (see function IsPriceOrDiscMinQtyPerLine).
+
+      PurchHeaderPar.TESTFIELD("No.");
+
+      TempPriceCalcBufferVar.RESET;
+      TempPriceCalcBufferVar.DELETEALL(FALSE);
+
+      NextEntryNoLoc := 1;
+      TempPriceCalcBufferVar.SETCURRENTKEY(
+        "Item No.","Variant Code","Unit of Measure Code","Qty. per Unit of Measure");
+
+      PurchLineLoc.RESET;
+      PurchLineLoc.SETRANGE("Document Type",PurchHeaderPar."Document Type");
+      PurchLineLoc.SETRANGE("Document No.",PurchHeaderPar."No.");
+      PurchLineLoc.SETRANGE(Type,PurchLineLoc.Type::Item);
+      PurchLineLoc.SETFILTER("No.",'<>%1','');
+      FilterPurchLineToSumUpQty2(PurchLineLoc);
+      IF PurchLineLoc.FINDSET(FALSE) THEN BEGIN
+        REPEAT
+          AddItemToPriceCalcBuffer(PurchHeaderPar,PurchLineLoc,TempPriceCalcBufferVar,NextEntryNoLoc);
+        UNTIL PurchLineLoc.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CollectOtherItemsOfPurchDoc@5049010(PurchHeaderPar@5048750 : Record 38;CurrentPurchLinePar@5048751 : Record 39;IncludeCurrentPurchLinePar@5048752 : Boolean;VAR TempPriceCalcBufferVar@5048753 : TEMPORARY Record 5048782;DeleteAllBufferRecordsPar@5048756 : Boolean);
+    VAR
+      PurchLineLoc@5048754 : Record 39;
+      NextEntryNoLoc@5048755 : Integer;
+    BEGIN
+      // Collect in temporary buffer table combinations of item no., variant code, unit of measure code, etc.
+      // for purch. lines with different item no. and same "Item Price Group" as the current purch. line.
+      // Only those purch. lines are considered which are not excluded from summing up quantity in finding
+      // direct unit cost or line discount % (see function IsPriceOrDiscMinQtyPerLine).
+      // If IncludeCurrentPurchLinePar is set, combination of current purch. line is saved in TempPriceCalcBufferVar.
+
+      CurrentPurchLinePar.TESTFIELD("Document No.");
+      CurrentPurchLinePar.TESTFIELD(Type,CurrentPurchLinePar.Type::Item);
+      CurrentPurchLinePar.TESTFIELD("No.");
+
+      IF DeleteAllBufferRecordsPar THEN BEGIN
+        TempPriceCalcBufferVar.RESET;
+        TempPriceCalcBufferVar.DELETEALL(FALSE);
+        NextEntryNoLoc := 1;
+      END ELSE BEGIN
+        TempPriceCalcBufferVar.RESET;
+        IF TempPriceCalcBufferVar.FINDLAST THEN BEGIN
+          NextEntryNoLoc := TempPriceCalcBufferVar."Entry No." + 1;
+        END ELSE BEGIN
+          NextEntryNoLoc := 1;
+        END;
+      END;
+
+      TempPriceCalcBufferVar.SETCURRENTKEY(
+        "Item No.","Variant Code","Unit of Measure Code","Qty. per Unit of Measure");
+
+      IF IncludeCurrentPurchLinePar THEN BEGIN
+        AddItemToPriceCalcBuffer(PurchHeaderPar,CurrentPurchLinePar,TempPriceCalcBufferVar,NextEntryNoLoc);
+      END;
+
+      IF CurrentPurchLinePar."Item Price Group" = '' THEN
+        EXIT;
+
+      PurchLineLoc.RESET;
+      PurchLineLoc.SETRANGE("Document Type",CurrentPurchLinePar."Document Type");
+      PurchLineLoc.SETRANGE("Document No.",CurrentPurchLinePar."Document No.");
+      PurchLineLoc.SETRANGE(Type,PurchLineLoc.Type::Item);
+      PurchLineLoc.SETFILTER("No.",'<>%1','');
+      PurchLineLoc.SETRANGE("Item Price Group",CurrentPurchLinePar."Item Price Group");
+      FilterPurchLineToSumUpQty(CurrentPurchLinePar,PurchLineLoc);
+      IF PurchLineLoc.FINDSET(FALSE) THEN BEGIN
+        REPEAT
+          IF (PurchLineLoc."No." <> CurrentPurchLinePar."No.") OR
+             (PurchLineLoc."Variant Code" <> CurrentPurchLinePar."Variant Code")
+          THEN BEGIN
+            AddItemToPriceCalcBuffer(PurchHeaderPar,PurchLineLoc,TempPriceCalcBufferVar,NextEntryNoLoc);
+          END;
+        UNTIL PurchLineLoc.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetFirstPurchLine@5049020(PriceCalcBufferPar@5048750 : Record 5048782;PurchHeaderPar@5048751 : Record 38;VAR PurchLineVar@5048752 : Record 39) Found : Boolean;
+    BEGIN
+      // Get first purch. line of the item, variant code, unit of measure code, etc. which
+      // is not excluded from summing up quantity in finding direct unit cost or line discount %
+
+      WITH PurchLineVar DO BEGIN
+        PriceCalcBufferPar.TESTFIELD("Item No.");
+        PurchHeaderPar.TESTFIELD("No.");
+
+        RESET;
+        SETRANGE("Document Type",PurchHeaderPar."Document Type");
+        SETRANGE("Document No.",PurchHeaderPar."No.");
+        SETRANGE(Type,Type::Item);
+        SETRANGE("No.",PriceCalcBufferPar."Item No.");
+        SETRANGE("Variant Code",PriceCalcBufferPar."Variant Code");
+        SETRANGE("Unit of Measure Code",PriceCalcBufferPar."Unit of Measure Code");
+        SETRANGE("Qty. per Unit of Measure",PriceCalcBufferPar."Qty. per Unit of Measure");
+        FilterPurchLineToSumUpQty2(PurchLineVar);
+        Found := FINDFIRST;
+        EXIT(Found);
+      END; // WITH PurchLineVar DO
+    END;
+
+    LOCAL PROCEDURE UpdatePurchLineDirectUnitCost@5049030(PurchHeaderPar@5048750 : Record 38;VAR PurchLineVar@5048751 : Record 39;OldPurchLinePar@5048753 : Record 39) IsCalculated : Boolean;
+    VAR
+      PurchLineLoc@5048752 : Record 39;
+    BEGIN
+      // Function runs a new calculation of "Direct Unit Cost" and "Line Discount %"
+
+      IF IsPriceOrDiscMinQtyPerLine(PurchHeaderPar,PurchLineVar) THEN
+        EXIT(FALSE);
+
+      PurchLineLoc := PurchLineVar;
+      PurchLineLoc.SetCurrentFieldNo(PurchLineLoc.FIELDNO("No."));
+      PurchLineLoc.UpdateDUnitCostByExternCall(OldPurchLinePar); // In function, xRec is temporarily set to OldPurchLinePar
+      PurchLineLoc.SetCurrentFieldNo(0);
+      PurchLineVar := PurchLineLoc;
+      PurchLineVar.MODIFY(FALSE);
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CopyDirectUnitCostAndLineDiscToOtherLines@5049040(PurchHeaderPar@5048750 : Record 38;FromPurchLinePar@5048751 : Record 39);
+    VAR
+      ToPurchLineLoc@5048752 : Record 39;
+    BEGIN
+      // Copy "Direct Unit Cost" and "Line Discount %" (including price/discount calculation lines)
+      // to all other purch. lines of the same item, variant code, unit of measure code, etc.
+
+      WITH ToPurchLineLoc DO BEGIN
+        FromPurchLinePar.TESTFIELD("Document No.");
+
+        IF IsPriceOrDiscMinQtyPerLine(PurchHeaderPar,FromPurchLinePar) THEN
+          EXIT;
+
+        FromPurchLinePar.TESTFIELD(Type,FromPurchLinePar.Type::Item);
+        FromPurchLinePar.TESTFIELD("No.");
+
+        RESET;
+        SETRANGE("Document Type",FromPurchLinePar."Document Type");
+        SETRANGE("Document No.",FromPurchLinePar."Document No.");
+        SETRANGE(Type,FromPurchLinePar.Type);
+        SETRANGE("No.",FromPurchLinePar."No.");
+        SETRANGE("Variant Code",FromPurchLinePar."Variant Code");
+        FilterPurchLineToSumUpQty(FromPurchLinePar,ToPurchLineLoc);
+        IF FINDSET(TRUE,FALSE) THEN BEGIN
+          REPEAT
+            IF "Line No." <> FromPurchLinePar."Line No." THEN BEGIN
+              CopyDirectUnitCostAndLineDiscToOtherLine(PurchHeaderPar,FromPurchLinePar,ToPurchLineLoc);
+            END;
+          UNTIL NEXT = 0;
+        END;
+      END; // WITH ToPurchLineLoc DO
+    END;
+
+    LOCAL PROCEDURE CopyDirectUnitCostAndLineDiscToOtherLine@5049050(PurchHeaderPar@5048750 : Record 38;FromPurchLinePar@5048751 : Record 39;ToPurchLinePar@5048752 : Record 39);
+    VAR
+      ModifyLineLoc@5048753 : Boolean;
+    BEGIN
+      // Copy "Direct Unit Cost" and "Line Discount %" (including price/discount calculation lines)
+      // from one purch. line to another
+
+      WITH FromPurchLinePar DO BEGIN
+        TESTFIELD("Document No.");
+        TESTFIELD(Type,Type::Item);
+        TESTFIELD("No.");
+
+        ToPurchLinePar.TESTFIELD("Document Type","Document Type");
+        ToPurchLinePar.TESTFIELD("Document No.","Document No.");
+        ToPurchLinePar.TESTFIELD(Type,Type);
+        ToPurchLinePar.TESTFIELD("No.","No.");
+        ToPurchLinePar.TESTFIELD("Variant Code","Variant Code");
+        ToPurchLinePar.TESTFIELD("Unit of Measure Code","Unit of Measure Code");
+        ToPurchLinePar.TESTFIELD("Qty. per Unit of Measure","Qty. per Unit of Measure");
+
+        IF PurchHeaderPar."Prices Including VAT" AND
+           (ToPurchLinePar."VAT %" <> "VAT %")
+        THEN
+          ERROR(
+            C_KFW_DifferentVATPctErr,
+            FIELDCAPTION("Direct Unit Cost"),FIELDCAPTION("Line Discount %"),
+            "Line No.","Document Type","Document No.",
+            ToPurchLinePar."Line No.",
+            FIELDCAPTION("VAT %"),
+            PurchHeaderPar.FIELDCAPTION("Prices Including VAT"));
+
+        IF IsPriceOrDiscMinQtyPerLine(PurchHeaderPar,FromPurchLinePar) OR
+           IsPriceOrDiscMinQtyPerLine(PurchHeaderPar,ToPurchLinePar) OR
+           (ToPurchLinePar."Line No." = "Line No.")
+        THEN
+          ERROR(
+            C_KFW_CopyPriceErr,
+            FIELDCAPTION("Direct Unit Cost"),FIELDCAPTION("Line Discount %"),
+            "Line No.","Document Type","Document No.",
+            ToPurchLinePar."Line No.");
+
+        ModifyLineLoc := FALSE;
+
+        IF ToPurchLinePar."Allow Invoice Disc." <> "Allow Invoice Disc." THEN BEGIN
+          ToPurchLinePar.VALIDATE("Allow Invoice Disc.","Allow Invoice Disc.");
+          ModifyLineLoc := TRUE;
+        END;
+
+        IF ToPurchLinePar."Price Unit" <> "Price Unit" THEN BEGIN
+          ToPurchLinePar.VALIDATE("Price Unit","Price Unit");
+          ModifyLineLoc := TRUE;
+        END;
+
+        IF ToPurchLinePar."Direct Unit Cost" <> "Direct Unit Cost" THEN BEGIN
+          ToPurchLinePar.VALIDATE("Direct Unit Cost","Direct Unit Cost");
+          ModifyLineLoc := TRUE;
+        END;
+
+        IF ToPurchLinePar."Line Discount %" <> "Line Discount %" THEN BEGIN
+          ToPurchLinePar.VALIDATE("Line Discount %","Line Discount %");
+          ModifyLineLoc := TRUE;
+        END;
+
+        IF (ToPurchLinePar."Price Origin" <> "Price Origin") OR
+           (ToPurchLinePar."Line Discount Origin" <> "Line Discount Origin")
+        THEN BEGIN
+          ToPurchLinePar."Price Origin" := "Price Origin";
+          ToPurchLinePar."Line Discount Origin" := "Line Discount Origin";
+          ModifyLineLoc := TRUE;
+        END;
+
+        IF ModifyLineLoc THEN BEGIN
+          ToPurchLinePar.MODIFY(FALSE);
+        END;
+
+        // Copy price/discount calculation lines
+        PurchPriceLib.DeletePurchPriceDiscCalcTab39(
+          ToPurchLinePar,0, // 0: LineType = Price
+          TRUE, // TRUE: Delete the calculation lines unconditionally
+          0,FALSE);
+        PurchPriceLib.DeletePurchPriceDiscCalcTab39(
+          ToPurchLinePar,1, // 1: Line Type = Line Discount
+          TRUE, // TRUE: Delete the calculation lines unconditionally
+          0,FALSE);
+        PurchPriceLib.CopyPurchPriceDiscTab39Tab39(
+          FromPurchLinePar,ToPurchLinePar);
+      END; // WITH FromPurchLinePar DO
+    END;
+
+    PROCEDURE UpdateItemPurchLinesDirectUnitCost@5049060(PriceCalcBufferPar@5048750 : Record 5048782;PurchHeaderPar@5048751 : Record 38);
+    VAR
+      PurchLineLoc@5048752 : Record 39;
+      OldPurchLineLoc@5048753 : Record 39;
+    BEGIN
+      // For the combination of item, variant code, unit of measure code, etc. as stored in PriceCalcBufferPar:
+      // 1. Get first purch. line which is not excluded from summing up quantity in finding direct unit cost or line discount %
+      // 2. Run a new calculation of "Direct Unit Cost" and "Line Discount %"
+      // 3. Copy "Direct Unit Cost" and "Line Discount %" (including price/discount calculation lines)
+      //    to all other purch. lines of the same item, variant code, unit of measure code, etc.
+
+      PriceCalcBufferPar.TESTFIELD("Item No.");
+      PurchHeaderPar.TESTFIELD("No.");
+
+      // 1. Get first purch. line of the item, variant code, unit of measure code, etc.
+      // which is not excluded from summing up quantity in finding direct unit cost or line discount %
+      IF NOT GetFirstPurchLine(PriceCalcBufferPar,PurchHeaderPar,PurchLineLoc) THEN
+        EXIT;
+
+      OldPurchLineLoc := PurchLineLoc;
+
+      // 2. Run a new calculation of "Direct Unit Cost" and "Line Discount %"
+      IF NOT UpdatePurchLineDirectUnitCost(PurchHeaderPar,PurchLineLoc,OldPurchLineLoc) THEN
+        EXIT;
+
+      // 3. Copy "Direct Unit Cost" and "Line Discount %" (including price/discount calculation lines)
+      // to all other purch. lines of the same item, variant code, unit of measure code, etc.
+      CopyDirectUnitCostAndLineDiscToOtherLines(PurchHeaderPar,PurchLineLoc);
+    END;
+
+    PROCEDURE UpdatePurchDocLinesDirectUnitCost@5049100(PurchHeaderPar@5048750 : Record 38;WithConfirmPar@5048751 : Boolean;ShowMessagePar@5048752 : Boolean) LinesHaveBeenUpdated : Boolean;
+    VAR
+      PurchLineLoc@5048753 : Record 39;
+      TempPriceCalcBufferLoc@5048754 : TEMPORARY Record 5048782;
+    BEGIN
+      // Update "Direct Unit Cost" and "Line Discount %" of all item purch. document lines not excluded
+      // from summing up quantity in finding direct unit cost or line discount %
+
+      WITH PurchHeaderPar DO BEGIN
+        TESTFIELD("No.");
+
+        IF WithConfirmPar THEN BEGIN
+          IF NOT
+             CONFIRM(
+               C_KFW_UpdateDirectUnitCostsQst,FALSE,
+               "Document Type","No.",
+               PurchLineLoc.FIELDCAPTION("Direct Unit Cost"),
+               PurchLineLoc.FIELDCAPTION("Line Discount %"))
+          THEN
+            EXIT(FALSE);
+        END;
+
+        CollectItemsOfPurchDoc(PurchHeaderPar,TempPriceCalcBufferLoc);
+
+        TempPriceCalcBufferLoc.RESET;
+        IF NOT TempPriceCalcBufferLoc.FINDSET(FALSE) THEN BEGIN
+          IF ShowMessagePar THEN BEGIN
+            MESSAGE(C_KFW_NoLinesToUpdateMsg,"Document Type","No.");
+          END;
+          EXIT(FALSE);
+        END;
+
+        REPEAT
+          UpdateItemPurchLinesDirectUnitCost(TempPriceCalcBufferLoc,PurchHeaderPar);
+        UNTIL TempPriceCalcBufferLoc.NEXT = 0;
+        TempPriceCalcBufferLoc.DELETEALL(FALSE);
+
+        EXIT(TRUE);
+      END; // WITH PurchHeaderPar DO
+    END;
+
+    [EventSubscriber(Table,39,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE UpdateOtherLinesDirectUnitCostOnAfterDeletePurchLine@5049200(VAR Rec@5048750 : Record 39;RunTrigger@5048751 : Boolean);
+    VAR
+      PurchHeaderLoc@5048752 : Record 38;
+      TempPriceCalcBufferLoc@5048753 : TEMPORARY Record 5048782;
+    BEGIN
+      // If "Immediate Dir.Unit Cost Update" is set in purchase setup, update direct unit cost and line discount %
+      // of other purch. lines of the same item / item price group after deleting a purch. line in a page
+
+      IF (NOT RunTrigger) OR
+         Rec.ISTEMPORARY OR
+         (Rec.CURRENTCOMPANY <> COMPANYNAME)
+      THEN
+        EXIT;
+
+      IF NOT Rec.IsDeletedInPage THEN
+        EXIT;
+
+      Rec.SetDeletedInPage(FALSE);
+
+      IF (Rec.Type <> Rec.Type::Item) OR
+         (Rec."No." = '')
+      THEN
+        EXIT;
+
+      PurchSetup.GET;
+      IF NOT PurchSetup."Immediate Dir.Unit Cost Update" THEN
+        EXIT;
+
+      Rec.TESTFIELD("Document No.");
+
+      // In return order or credit memo, do not automatically update direct unit cost of other lines
+      IF Rec."Document Type" IN [Rec."Document Type"::"Return Order",Rec."Document Type"::"Credit Memo"] THEN
+        EXIT;
+
+      PurchHeaderLoc.GET(Rec."Document Type",Rec."Document No.");
+
+      // Collect in temporary buffer table combinations of item no., variant code, unit of measure code, etc.
+      // for purch. lines with same item no. or "Item Price Group" as the current purch. line
+      CollectOtherItemsOfPurchDoc(
+        PurchHeaderLoc,Rec,TRUE, // TRUE = Include combination of current purch. line
+        TempPriceCalcBufferLoc,TRUE); // TRUE = Delete all buffer records
+
+      // For each combination, update direct unit cost and line discount % in all purch. lines
+      TempPriceCalcBufferLoc.RESET;
+      IF TempPriceCalcBufferLoc.FINDSET(FALSE) THEN BEGIN
+        REPEAT
+          UpdateItemPurchLinesDirectUnitCost(TempPriceCalcBufferLoc,PurchHeaderLoc);
+        UNTIL TempPriceCalcBufferLoc.NEXT = 0;
+        TempPriceCalcBufferLoc.DELETEALL(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE OtherLinesToUpdateExist@5049250(PurchHeaderPar@5048750 : Record 38;CurrentPurchLinePar@5048751 : Record 39) OtherLinesExist : Boolean;
+    VAR
+      PurchLineLoc@5048752 : Record 39;
+    BEGIN
+      // Function returns TRUE if there are other purch. lines for which direct unit costs and line discounts
+      // depend on the current purch. line
+
+      WITH PurchLineLoc DO BEGIN
+        IF CurrentPurchLinePar."Quantity (Original)" = 0 THEN
+          EXIT(FALSE);
+
+        IF IsPriceOrDiscMinQtyPerLine(PurchHeaderPar,CurrentPurchLinePar) THEN
+          EXIT(FALSE);
+
+        CurrentPurchLinePar.TESTFIELD("Document No.");
+        CurrentPurchLinePar.TESTFIELD(Type,CurrentPurchLinePar.Type::Item);
+        CurrentPurchLinePar.TESTFIELD("No.");
+
+        RESET;
+        SETRANGE("Document Type",CurrentPurchLinePar."Document Type");
+        SETRANGE("Document No.",CurrentPurchLinePar."Document No.");
+        SETRANGE(Type,CurrentPurchLinePar.Type);
+        SETRANGE("No.",CurrentPurchLinePar."No.");
+        SETRANGE("Variant Code",CurrentPurchLinePar."Variant Code");
+        FilterPurchLineToSumUpQty(CurrentPurchLinePar,PurchLineLoc);
+        SETFILTER("Line No.",'<>%1',CurrentPurchLinePar."Line No.");
+        IF NOT ISEMPTY THEN
+          EXIT(TRUE);
+
+        IF CurrentPurchLinePar."Item Price Group" <> '' THEN BEGIN
+          RESET;
+          SETRANGE("Document Type",CurrentPurchLinePar."Document Type");
+          SETRANGE("Document No.",CurrentPurchLinePar."Document No.");
+          SETRANGE(Type,Type::Item);
+          SETRANGE("Item Price Group",CurrentPurchLinePar."Item Price Group");
+          FilterPurchLineToSumUpQty(CurrentPurchLinePar,PurchLineLoc);
+          SETFILTER("Line No.",'<>%1',CurrentPurchLinePar."Line No.");
+          IF NOT ISEMPTY THEN
+            EXIT(TRUE);
+        END; // "Item Price Group" <> ''
+
+        EXIT(FALSE);
+      END; // WITH PurchLineLoc DO
+    END;
+
+    PROCEDURE IsDirectUnitCostUpdateOfOtherLinesRequired@5049300(NewPurchLinePar@5048750 : Record 39;OldPurchLinePar@5048751 : Record 39) DirectUnitCostUpdateIsRequired : Boolean;
+    VAR
+      PurchHeaderLoc@5048752 : Record 38;
+      OldLineMinQtyIsPerLineLoc@5048753 : Boolean;
+      NewLineMinQtyIsPerLineLoc@5048754 : Boolean;
+    BEGIN
+      // Function returns TRUE if direct unit cost and line discount % must be updated
+      // in other purch. lines of the same item or item price group
+
+      WITH NewPurchLinePar DO BEGIN
+        TESTFIELD("Document No.");
+
+        // In return order or credit memo, do not automatically update direct unit cost of other lines
+        IF "Document Type" IN ["Document Type"::"Return Order","Document Type"::"Credit Memo"] THEN
+          EXIT(FALSE);
+
+        PurchHeaderLoc.GET("Document Type","Document No.");
+
+        OldLineMinQtyIsPerLineLoc := IsPriceOrDiscMinQtyPerLine(PurchHeaderLoc,OldPurchLinePar);
+        NewLineMinQtyIsPerLineLoc := IsPriceOrDiscMinQtyPerLine(PurchHeaderLoc,NewPurchLinePar);
+        IF OldLineMinQtyIsPerLineLoc AND NewLineMinQtyIsPerLineLoc THEN
+          // Old an new purch. lines are excluded from summing up quantity in finding
+          // direct unit cost or line discount %
+          EXIT(FALSE);
+
+        IF (NOT OldLineMinQtyIsPerLineLoc) AND
+           (NOT NewLineMinQtyIsPerLineLoc) AND
+           (OldPurchLinePar."No." = "No.") AND
+           (OldPurchLinePar."Variant Code" = "Variant Code") AND
+           (OldPurchLinePar."Item Price Group" = "Item Price Group") AND
+           (OldPurchLinePar."Unit of Measure Code" = "Unit of Measure Code") AND
+           (OldPurchLinePar."Qty. per Unit of Measure" = "Qty. per Unit of Measure") AND
+           (OldPurchLinePar."Quantity (Original)" = "Quantity (Original)") AND
+           ((NOT PurchHeaderLoc."Prices Including VAT") OR
+            (OldPurchLinePar."VAT %" = "VAT %"))
+        THEN
+          // All price relevant fields are unchanged
+          EXIT(FALSE);
+
+        IF (OldPurchLinePar."Quantity (Original)" = 0) AND
+           ("Quantity (Original)" = 0)
+        THEN
+          // Changes in current line do not influence direct unit cost or line discount of other lines
+          EXIT(FALSE);
+
+        PurchSetup.GET;
+        IF NOT PurchSetup."Immediate Dir.Unit Cost Update" THEN
+          EXIT(FALSE);
+
+        IF NOT OtherLinesToUpdateExist(PurchHeaderLoc,OldPurchLinePar) THEN BEGIN
+          IF NOT OtherLinesToUpdateExist(PurchHeaderLoc,NewPurchLinePar) THEN
+            // There are no other lines to update
+            EXIT(FALSE);
+        END;
+
+        EXIT(TRUE);
+      END; // WITH NewPurchLinePar DO
+    END;
+
+    PROCEDURE UpdateOtherPurchLinesDirectUnitCost@5049320(NewPurchLinePar@5048750 : Record 39;OldPurchLinePar@5048751 : Record 39);
+    VAR
+      PurchHeaderLoc@5048752 : Record 38;
+      TempPriceCalcBufferLoc@5048753 : TEMPORARY Record 5048782;
+      OldLineMinQtyIsPerLineLoc@5048754 : Boolean;
+      NewLineMinQtyIsPerLineLoc@5048755 : Boolean;
+    BEGIN
+      // Function is called in subpages of purchase documents in OnValidate triggers of price relevant fields.
+
+      // "Direct Unit Cost" and "Line Discount %" are copied to other lines of the same item no., variant code,
+      // unit of measure code, etc.
+
+      // For other lines of the same item price group, "Direct Unit Cost" and "Line Discount %" are updated.
+      // The same applies to lines with the old item no., variant code, etc., if one of these fields is changed.
+
+      WITH NewPurchLinePar DO BEGIN
+        TESTFIELD("Document No.");
+
+        // In return order or credit memo, direct unit cost of other lines must not be automatically updated
+        IF "Document Type" IN ["Document Type"::"Return Order","Document Type"::"Credit Memo"] THEN
+          ERROR(
+            C_KFW_DocTypeErr,
+            FIELDCAPTION("Direct Unit Cost"),FIELDCAPTION("Line Discount %"),
+            "Document Type","Document No.");
+
+        PurchHeaderLoc.GET("Document Type","Document No.");
+
+        OldLineMinQtyIsPerLineLoc := IsPriceOrDiscMinQtyPerLine(PurchHeaderLoc,OldPurchLinePar);
+        NewLineMinQtyIsPerLineLoc := IsPriceOrDiscMinQtyPerLine(PurchHeaderLoc,NewPurchLinePar);
+
+        IF (OldPurchLinePar."Quantity (Original)" <> 0) AND
+           (NOT OldLineMinQtyIsPerLineLoc)
+        THEN BEGIN
+          // Collect in temporary buffer table combinations of item no., variant code, unit of measure code, etc.
+          // for purch. lines with same item no. or "Item Price Group" as the old purch. line
+          CollectOtherItemsOfPurchDoc(
+            PurchHeaderLoc,OldPurchLinePar,TRUE, // TRUE = Include combination of old purch. line
+            TempPriceCalcBufferLoc,TRUE); // TRUE = Delete all buffer records
+        END ELSE BEGIN
+          TempPriceCalcBufferLoc.RESET;
+          TempPriceCalcBufferLoc.DELETEALL(FALSE);
+        END;
+
+        IF ("Quantity (Original)" <> 0) AND
+           (NOT NewLineMinQtyIsPerLineLoc)
+        THEN BEGIN
+          // Collect in temporary buffer table combinations of item no., variant code, unit of measure code, etc.
+          // for purch. lines with different item no. and same "Item Price Group" as the current purch. line
+          CollectOtherItemsOfPurchDoc(
+            PurchHeaderLoc,NewPurchLinePar,FALSE, // FALSE = Do not include combination of current purch. line
+            TempPriceCalcBufferLoc,FALSE); // FALSE = Do not delete all buffer records
+        END;
+
+        IF NOT NewLineMinQtyIsPerLineLoc THEN BEGIN
+          // Copy direct unit cost and line discount % to all other lines of the same item no., variant code,
+          // unit of measure code, etc. as the current purch. line
+          CopyDirectUnitCostAndLineDiscToOtherLines(PurchHeaderLoc,NewPurchLinePar);
+        END;
+
+        // For each other combination, update direct unit cost and line discount % in all purch. lines.
+        // Update direct unit cost and line discount % in other lines of the same combination, if new line is excluded
+        // from summing up quantity in finding direct unit cost or line discount %, and old line is not (e.g. because
+        // "Blanket Order No." has been entered by user).
+        TempPriceCalcBufferLoc.RESET;
+        IF TempPriceCalcBufferLoc.FINDSET(FALSE) THEN BEGIN
+          REPEAT
+            IF (TempPriceCalcBufferLoc."Item No." <> "No.") OR
+               (TempPriceCalcBufferLoc."Variant Code" <> "Variant Code") OR
+               (TempPriceCalcBufferLoc."Unit of Measure Code" <> "Unit of Measure Code") OR
+               (TempPriceCalcBufferLoc."Qty. per Unit of Measure" <> "Qty. per Unit of Measure") OR
+               // New line is excluded from summing up quantity in finding direct unit cost, and old line is not:
+               ((NOT OldLineMinQtyIsPerLineLoc) AND NewLineMinQtyIsPerLineLoc)
+            THEN BEGIN
+              UpdateItemPurchLinesDirectUnitCost(TempPriceCalcBufferLoc,PurchHeaderLoc);
+            END;
+          UNTIL TempPriceCalcBufferLoc.NEXT = 0;
+          TempPriceCalcBufferLoc.DELETEALL(FALSE);
+        END;
+      END; // WITH NewPurchLinePar DO
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      Module : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      This codeunit contains functions for calculating and updating
+      direct unit cost and line discount % if there are several purchase
+      document lines with the same item or item price group.
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      WME  Walter Melchior
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2016-12-13  wme  545          Object created.
+    }
+    END.
+  }
+}
+

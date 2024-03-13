@@ -1,0 +1,297 @@
+OBJECT Page 5056800 EmployeeList1/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.11.14;
+    Time=17:56:38;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=PersonalÅbersicht 1 TM;
+               ENU=Employee List 1 TM];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5056260;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 GuApplServices.TMUserAccessCheck('P5056800');
+
+                 GrSetupTM.GET('1');
+
+                 FILTERGROUP(4);
+
+                 IF GbEmplStatusActive THEN BEGIN
+                   IF GrSetupTM.EmplProcStatusFilterActive THEN BEGIN
+                     Rec.SETRANGE(Rec.EmployeeStatus,Rec.EmployeeStatus::active);
+                   END;
+                 END;
+                 IF GbProcStatusFilterStd THEN BEGIN
+                   IF GrSetupTM.EmplProcStatusFilterStd <> '' THEN BEGIN
+                     Rec.SETFILTER(Rec.ProcessingStatus,GrSetupTM.EmplProcStatusFilterStd);
+                   END;
+                 END ELSE BEGIN
+                   IF GbProcStatusFilterAppl THEN BEGIN
+                     IF GrSetupTM.EmplProcStatusFilterAppl <> '' THEN BEGIN
+                       Rec.SETFILTER(Rec.ProcessingStatus,GrSetupTM.EmplProcStatusFilterAppl);
+                     END;
+                   END ELSE BEGIN
+                     IF GbProcStatusFilterContact THEN BEGIN
+                       Rec.SETRANGE(Rec.ProcessingStatus,Rec.ProcessingStatus::"Contact Person");
+                     END;
+                   END;
+                 END;
+
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GtDynFilter := '';
+                   GrUserLineTM.RESET;
+                   GrUserLineTM.SETRANGE(GrUserLineTM."User No.",UPPERCASE(USERID));
+                   IF GrUserLineTM.FIND('-') THEN BEGIN
+                     IF GrUserLineTM.AccessOnlyOwnDataUser THEN BEGIN
+                       Rec.SETRANGE(Rec."Employee User ID",UPPERCASE(USERID));
+                     END ELSE BEGIN
+                       GtDynFilter := '';
+                       IF (GrUserLineTM.DimensionValueFrom1 <> '') AND (GrUserLineTM.DimensionValueTo1 <> '') THEN BEGIN
+                         IF GrUserLineTM.DimensionCodeNOT1 THEN BEGIN
+                           GtDynFilter := '<' + GrUserLineTM.DimensionValueFrom1 + '|' + '>' + GrUserLineTM.DimensionValueTo1;
+                         END ELSE BEGIN
+                           GtDynFilter := GrUserLineTM.DimensionValueFrom1 + '..' + GrUserLineTM.DimensionValueTo1;
+                         END;
+                       END ELSE BEGIN
+                         IF GrUserLineTM.DimensionGroupNo1 <> '' THEN BEGIN
+                           GrDimGroupLine.RESET;
+                           GrDimGroupLine.SETRANGE(GrDimGroupLine."Dimension Group No.",GrUserLineTM.DimensionGroupNo1);
+                           IF GrDimGroupLine.FIND('-') THEN BEGIN
+                             REPEAT
+                               IF GrDimGroupLine.DimensionValue <> '' THEN BEGIN
+                                 IF GrUserLineTM.DimensionCodeNOT1 THEN BEGIN
+                                   IF STRLEN(GtDynFilter + '|' + GrDimGroupLine.DimensionValue) <= 1024 THEN BEGIN
+                                     IF GtDynFilter = '' THEN BEGIN
+                                       GtDynFilter := '<>' + GrDimGroupLine.DimensionValue;
+                                     END ELSE BEGIN
+                                       GtDynFilter := GtDynFilter + '&<>' + GrDimGroupLine.DimensionValue;
+                                     END;
+                                   END;
+                                 END ELSE BEGIN
+                                   IF STRLEN(GtDynFilter + '|' + GrDimGroupLine.DimensionValue) <= 1024 THEN BEGIN
+                                     IF GtDynFilter = '' THEN BEGIN
+                                       GtDynFilter := GrDimGroupLine.DimensionValue;
+                                     END ELSE BEGIN
+                                       GtDynFilter := GtDynFilter + '|' + GrDimGroupLine.DimensionValue;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                             UNTIL GrDimGroupLine.NEXT = 0;
+                           END;
+                         END;
+                       END;
+                       IF GtDynFilter <> '' THEN BEGIN
+                         IF GrUserLineTM.DimensionCode1 <> '' THEN BEGIN
+                           IF GrUserLineTM.DimensionCode1 = GrSetupTM.DimensionCodeAccess1 THEN BEGIN
+                             Rec.SETFILTER(Rec.DimensionCodeAccess1,GrSetupTM.DimensionCodeAccess1);
+                             Rec.SETFILTER(Rec.DimensionValueAccess1,GtDynFilter);
+                           END ELSE BEGIN
+                             IF GrUserLineTM.DimensionCode1 = GrSetupTM.DimensionCodeAccess2 THEN BEGIN
+                               Rec.SETFILTER(Rec.DimensionCodeAccess2,GrSetupTM.DimensionCodeAccess2);
+                               Rec.SETFILTER(Rec.DimensionValueAccess2,GtDynFilter);
+                             END ELSE BEGIN
+                               IF GrUserLineTM.DimensionCode1 = GrSetupTM.DimensionCodeAccess3 THEN BEGIN
+                                 Rec.SETFILTER(Rec.DimensionCodeAccess3,GrSetupTM.DimensionCodeAccess3);
+                                 Rec.SETFILTER(Rec.DimensionValueAccess3,GtDynFilter);
+                               END ELSE BEGIN
+                                 IF GrUserLineTM.DimensionCode1 = GrSetupTM.DimensionCodeAccess4 THEN BEGIN
+                                   Rec.SETFILTER(Rec.DimensionCodeAccess4,GrSetupTM.DimensionCodeAccess4);
+                                   Rec.SETFILTER(Rec.DimensionValueAccess4,GtDynFilter);
+                                 END;
+                               END;
+                             END;
+                           END;
+                         END;
+                       END;
+
+                       GtDynFilter := '';
+                       IF (GrUserLineTM.DimensionValueFrom2 <> '') AND (GrUserLineTM.DimensionValueTo2 <> '') THEN BEGIN
+                         IF GrUserLineTM.DimensionCodeNOT2 THEN BEGIN
+                           GtDynFilter := '<' + GrUserLineTM.DimensionValueFrom2 + '|' + '>' + GrUserLineTM.DimensionValueTo2;
+                         END ELSE BEGIN
+                           GtDynFilter := GrUserLineTM.DimensionValueFrom2 + '..' + GrUserLineTM.DimensionValueTo2;
+                         END;
+                       END ELSE BEGIN
+                         IF GrUserLineTM.DimensionGroupNo2 <> '' THEN BEGIN
+                           GrDimGroupLine.RESET;
+                           GrDimGroupLine.SETRANGE(GrDimGroupLine."Dimension Group No.",GrUserLineTM.DimensionGroupNo2);
+                           IF GrDimGroupLine.FIND('-') THEN BEGIN
+                             REPEAT
+                               IF GrDimGroupLine.DimensionValue <> '' THEN BEGIN
+                                 IF GrUserLineTM.DimensionCodeNOT2 THEN BEGIN
+                                   IF STRLEN(GtDynFilter + '|' + GrDimGroupLine.DimensionValue) <= 1024 THEN BEGIN
+                                     IF GtDynFilter = '' THEN BEGIN
+                                       GtDynFilter := '<>' + GrDimGroupLine.DimensionValue;
+                                     END ELSE BEGIN
+                                       GtDynFilter := GtDynFilter + '&<>' + GrDimGroupLine.DimensionValue;
+                                     END;
+                                   END;
+                                 END ELSE BEGIN
+                                   IF STRLEN(GtDynFilter + '|' + GrDimGroupLine.DimensionValue) <= 1024 THEN BEGIN
+                                     IF GtDynFilter = '' THEN BEGIN
+                                       GtDynFilter := GrDimGroupLine.DimensionValue;
+                                     END ELSE BEGIN
+                                       GtDynFilter := GtDynFilter + '|' + GrDimGroupLine.DimensionValue;
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                             UNTIL GrDimGroupLine.NEXT = 0;
+                           END;
+                         END;
+                       END;
+                       IF GtDynFilter <> '' THEN BEGIN
+                         IF GrUserLineTM.DimensionCode2 <> '' THEN BEGIN
+                           IF GrUserLineTM.DimensionCode2 = GrSetupTM.DimensionCodeAccess1 THEN BEGIN
+                             Rec.SETFILTER(Rec.DimensionCodeAccess1,GrSetupTM.DimensionCodeAccess1);
+                             Rec.SETFILTER(Rec.DimensionValueAccess1,GtDynFilter);
+                           END ELSE BEGIN
+                             IF GrUserLineTM.DimensionCode2 = GrSetupTM.DimensionCodeAccess2 THEN BEGIN
+                               Rec.SETFILTER(Rec.DimensionCodeAccess2,GrSetupTM.DimensionCodeAccess2);
+                               Rec.SETFILTER(Rec.DimensionValueAccess2,GtDynFilter);
+                             END ELSE BEGIN
+                               IF GrUserLineTM.DimensionCode2 = GrSetupTM.DimensionCodeAccess3 THEN BEGIN
+                                 Rec.SETFILTER(Rec.DimensionCodeAccess3,GrSetupTM.DimensionCodeAccess3);
+                                 Rec.SETFILTER(Rec.DimensionValueAccess3,GtDynFilter);
+                               END ELSE BEGIN
+                                 IF GrUserLineTM.DimensionCode2 = GrSetupTM.DimensionCodeAccess4 THEN BEGIN
+                                   Rec.SETFILTER(Rec.DimensionCodeAccess4,GrSetupTM.DimensionCodeAccess4);
+                                   Rec.SETFILTER(Rec.DimensionValueAccess4,GtDynFilter);
+                                 END;
+                               END;
+                             END;
+                           END;
+                         END;
+                       END;
+                     END;
+                   END;
+                 END;
+
+                 FILTERGROUP(0);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1113500000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1113500001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1113500139;2;Field  ;
+                Name=No.;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                SourceExpr="No.";
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Code20 }
+
+    { 1113500138;2;Field  ;
+                Name=Name;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=Name;
+                OnValidate=VAR
+                             LiI@1113500006 : Integer;
+                             LiNumPastName@1113500005 : Integer;
+                             LiNumPreName@1113500004 : Integer;
+                             LtPastName@1113500003 : Text[30];
+                             LtPreName@1113500002 : Text[30];
+                             LtByte@1113500001 : Text[1];
+                             LbPreName@1113500000 : Boolean;
+                           BEGIN
+                           END;
+
+                OnLookup=BEGIN
+                           //NOT ACTIVE BY TEMPRAS
+                         END;
+
+                OnDrillDown=BEGIN
+                              //NOT ACTIVE BY TEMPRAS
+                            END;
+
+                ImplicitType=Text50 }
+
+    { 1113500135;2;Field  ;
+                Name=Search Item;
+                CaptionML=[DEU=Suchbegriff;
+                           ENU=Search Item];
+                SourceExpr="Search Item";
+                ImplicitType=Code30 }
+
+    { 1113500134;2;Field  ;
+                Name=ShortSign;
+                CaptionML=[DEU=Kurzzeichen;
+                           ENU=Short Sign];
+                SourceExpr=ShortSign;
+                ImplicitType=Code20 }
+
+    { 1113500133;2;Field  ;
+                Name=Initials;
+                CaptionML=[DEU=Initialen;
+                           ENU=Initials];
+                SourceExpr=Initials;
+                ImplicitType=Text30 }
+
+    { 1113500129;2;Field  ;
+                Name=ProcessingStatus;
+                CaptionML=[DEU=Verarbeitungsstatus;
+                           ENU=Processing Status];
+                SourceExpr=ProcessingStatus;
+                Style=StrongAccent;
+                StyleExpr=TRUE;
+                ImplicitType=Option }
+
+    { 1113500128;2;Field  ;
+                Name=EmployeeStatus;
+                CaptionML=[DEU=aktueller Mitarbeiterstatus;
+                           ENU=Employee Status];
+                SourceExpr=EmployeeStatus;
+                Style=StrongAccent;
+                StyleExpr=TRUE;
+                ImplicitType=Option }
+
+  }
+  CODE
+  {
+    VAR
+      GuApplServices@1000000000 : Codeunit 5056255;
+      GrSetupTM@1113500019 : Record 5056275;
+      GrUserLineTM@1113500020 : Record 5056261;
+      GrDimGroupLine@1000000001 : Record 5056408;
+      GtDynFilter@1113500021 : Text[1024];
+      GbEmplStatusActive@1000000005 : Boolean;
+      GbProcStatusFilterStd@1000000004 : Boolean;
+      GbProcStatusFilterAppl@1000000003 : Boolean;
+      GbProcStatusFilterContact@1000000006 : Boolean;
+
+    PROCEDURE Def@1000000000(PbEmplStatusActive@1000000000 : Boolean;PbProcStatusFilterStd@1000000001 : Boolean;PbProcStatusFilterAppl@1000000002 : Boolean;PbProcStatusFilterContact@1000000004 : Boolean);
+    BEGIN
+      GbEmplStatusActive := PbEmplStatusActive;
+      GbProcStatusFilterStd := PbProcStatusFilterStd;
+      GbProcStatusFilterAppl := PbProcStatusFilterAppl;
+      GbProcStatusFilterContact := PbProcStatusFilterContact;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

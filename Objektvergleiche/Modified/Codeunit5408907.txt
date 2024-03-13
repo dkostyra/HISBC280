@@ -1,0 +1,3621 @@
+OBJECT Codeunit 5408907 ECMBridge
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.03.23;
+    Time=12:00:00;
+    Version List=ECM2.1.08,KVS14.23;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            InitECMBridge;
+            InitDirectAccess;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text0001@1000000012 : TextConst 'ENU=Keine Zuordnung fÅr Tabelle %1 gefunden.';
+      Text0002@1000000007 : TextConst 'ENU=Archivierung ist nicht aktiv oder ECMBridge Direct Access nicht installiert.';
+      Text0004@1000000001 : TextConst 'DEU=Das Feld %1 in der Tabelle %2 ist nicht vorhanden.;ENU=Field %1 in table %2 is not present.';
+      Text0005@1000000023 : TextConst 'ENU=Dateiauswahl';
+      Text0006@1000000009 : TextConst 'DEU=Datenbanken;ENU=Databases';
+      Text0007@1000000008 : TextConst 'DEU=Felder;ENU=Fields';
+      Text0008@1000000004 : TextConst 'ENU=Masken';
+      Text0009@1000000010 : TextConst 'DEU=Dieser Vorgang lîscht die bestehenden\Einrichtungsdaten. Fortfahren?;ENU=This action deletes the existing\setup. Continue anyway?';
+      Window@1000000005 : Dialog;
+      ECMBridgeParamBuilder@1000000000 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder" RUNONCLIENT;
+      ECMBridgeConfig@1000000021 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Configuration" RUNONCLIENT;
+      Text0010@1000000016 : TextConst 'ENU=Dieser Vorgang wurde bereits archiviert. Fortfahren?';
+      Text0011@1000000014 : TextConst 'ENU=Doppelarchivierung abgebrochen durch Benutzer';
+      Text0012@1000000015 : TextConst 'ENU=Doppelarchivierung abgebrochen';
+      Text0013@1000000017 : TextConst 'ENU=Bilddatei';
+      Text0014@1000000018 : TextConst 'ENU=Korbdokument';
+      Text0015@1000000011 : TextConst 'ENU=Diese Feldzuordnung ist inaktiv.';
+      Text0016@1000000024 : TextConst 'ENU=Aktion nicht unterstÅtzt.';
+      Text0017@1000000019 : TextConst 'ENU=Es wurde keine Datei ausgewÑhlt! Archivierung abgebrochen';
+      Text0022@1000000022 : TextConst 'DEU=Es ist kein Standard - Mapping fÅr Tabelle Nr. %1 mit Aktionstyp %2 vorhanden! Bitte definieren Sie ein Standard - Mapping.;ENU=No Default - Mapping for this table available! Please define a Default - Mapping.';
+      ECMBridgeQuery@1000000002 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Query" RUNONCLIENT;
+      ECMBridgeSetup@1000000025 : Record 5408911;
+      Text0024@1000000020 : TextConst 'DEU=Bei der Abfrage der ECMBridge Konfiguration ist ein Fehler aufgetreten.;ENU=Error while retrieving ECMBridge configuration';
+      Text0030@1000000027 : TextConst 'DEU=Es konnte kein passendes Dokument gefunden werden;ENU=No matching documents found';
+      Saperion@1000000003 : DotNet "'EcmBridge.DirectAccess.SaperionDA, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge.DirectAccess.SaperionDA.EcmBridgeSaperion" RUNONCLIENT;
+      SqlCond@1000000006 : Text[1024];
+      RUID@1000000013 : Text[1024];
+      Print@1000000026 : Codeunit 5408910;
+      Text0031@1000000028 : TextConst 'DEU=Die ECMBridge Lizenz ist ungÅltig;ENU=ECMBridge license not valid';
+      DFEntry@1000000029 : ARRAY [5,1024] OF Text[1024];
+      Text0032@1000000030 : TextConst 'DEU=no matching documents found;ENU=Es konnten keine passenden Dokumente gefunden werden';
+      Text0033@1000000031 : TextConst 'DEU=Es konnten nicht alle Fieldmappings angepasst werden.\Bitte prÅfen Sie die nachfolgend aufgefÅhrten Mappings:\%1;ENU=Es konnten nicht alle Fieldmappings angepasst werden.\Bitte prÅfen Sie die nachfolgend aufgefÅhrten Mappings:\%1';
+      SessionManager@1000000032 : Codeunit 5408912;
+      ClientSession@1000000033 : Text;
+      Text0044@1000000034 : TextConst 'DEU=Die Archivierung wurde aus SicherheitsgrÅnden deaktiviert. \Bitte prÅfen Sie die Eintellungen in der ECMBridge Einrichtung;ENU=Archiving is deactivated!\Please check ECMBridge Setup';
+
+    PROCEDURE ArchivingActive@1000000000() : Boolean;
+    BEGIN
+      IF NOT ECMBridgeSetup.GET THEN
+        EXIT(FALSE);
+      EXIT(ECMBridgeSetup."Archiving Active");
+    END;
+
+    LOCAL PROCEDURE BuildSchemaList@1000000006();
+    VAR
+      ECMBridgeDefLoc@1000000000 : Record 5408907;
+      SchemaArrayLoc@1000000001 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+      iLoc@1000000002 : Integer;
+      LengthLoc@1000000003 : Integer;
+    BEGIN
+      //013.HAG/kh start
+      ECMBridgeDefLoc.SETRANGE("Schema Type", ECMBridgeDefLoc."Schema Type"::ECMBridge);
+      //013.HAG/kh end
+      ECMBridgeDefLoc.DELETEALL;
+      Window.UPDATE(1,Text0006);
+      //026.HAG/kh start
+      //ECMBridgeConfig := ECMBridgeConfig.Configuration;
+      //026.HAG/kh end
+      SchemaArrayLoc := ECMBridgeConfig.Categories;
+      LengthLoc := SchemaArrayLoc.Length - 1;
+
+      FOR iLoc := 0 TO LengthLoc DO BEGIN
+        Window.UPDATE(2,ROUND(iLoc / (SchemaArrayLoc.Length - 1) * 10000,1));
+        ECMBridgeDefLoc.INIT;
+      //013.HAG/kh start
+        ECMBridgeDefLoc."Schema Type" := ECMBridgeDefLoc."Schema Type"::ECMBridge;
+      //013.HAG/kh end
+        ECMBridgeDefLoc.Name := SchemaArrayLoc.GetValue(iLoc);
+        IF NOT ECMBridgeDefLoc.INSERT THEN
+          ECMBridgeDefLoc.MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE BuildFieldList@1000000004();
+    VAR
+      ECMBridgeDefLoc@1000000001 : Record 5408907;
+      ECMBridgeFieldLoc@1000000000 : Record 5408908;
+      iLoc@1000000002 : Integer;
+      FieldArrayLoc@1000000003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+      FieldDescLoc@1000000004 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.FieldDescription" RUNONCLIENT;
+      FieldTempLoc@1000000005 : TEMPORARY Record 5408908;
+      MustRelocateFieldNos@1000000006 : Boolean;
+      FMHeaderLoc@1000000007 : Record 5408912;
+      FMLineLoc@1000000008 : Record 5408913;
+      FMtoCheck@1000000009 : Text;
+    BEGIN
+      //022 start
+      //013.HAG/kh start
+      //ECMBridgeFieldLoc.SETRANGE("Schema Type", ECMBridgeDefLoc."Schema Type"::ECMBridge);
+      //013.HAG/kh end
+      //ECMBridgeFieldLoc.DELETEALL;
+      //022 end
+      ECMBridgeDefLoc.SETRANGE("Schema Type", ECMBridgeDefLoc."Schema Type"::ECMBridge);
+      IF ECMBridgeDefLoc.FINDSET THEN
+        REPEAT
+          Window.UPDATE(1,Text0007 + ':' + ECMBridgeDefLoc.Name);
+      //022 start
+          CLEAR(FieldTempLoc);
+          FieldTempLoc.DELETEALL;
+          CLEAR(ECMBridgeFieldLoc);
+          ECMBridgeFieldLoc.SETRANGE("Schema Type", ECMBridgeDefLoc."Schema Type"::ECMBridge);
+          ECMBridgeFieldLoc.SETRANGE("Schema Name", ECMBridgeDefLoc.Name);
+          IF ECMBridgeFieldLoc.FINDSET THEN BEGIN
+            REPEAT
+              FieldTempLoc.INIT;
+              FieldTempLoc."No." := ECMBridgeFieldLoc."No.";
+              FieldTempLoc.Name := ECMBridgeFieldLoc.Name;
+              FieldTempLoc.Length := 0; // use length for new Fieldno.
+      // Start 009 KVS/kh
+              FieldTempLoc."Multi Value" := ECMBridgeFieldLoc."Multi Value";
+      // Stop 009 KVS/kh
+              FieldTempLoc.INSERT;
+            UNTIL ECMBridgeFieldLoc.NEXT = 0;
+            ECMBridgeFieldLoc.DELETEALL;
+          END;
+          MustRelocateFieldNos := FALSE;
+      //022 end
+          FieldArrayLoc := ECMBridgeConfig.Fields(ECMBridgeDefLoc.Name);
+          FOR iLoc := 0 TO (FieldArrayLoc.Length - 1) DO BEGIN
+            Window.UPDATE(2,ROUND(iLoc / (FieldArrayLoc.Length - 1) * 10000,1));
+            FieldDescLoc := FieldDescLoc.FieldDescription;
+            FieldDescLoc := FieldArrayLoc.GetValue(iLoc);
+            ECMBridgeFieldLoc.INIT;
+            ECMBridgeFieldLoc."Schema Name" := ECMBridgeDefLoc.Name;
+            ECMBridgeFieldLoc."No." := iLoc + 1;
+            ECMBridgeFieldLoc.Name := FieldDescLoc.Name;
+            ECMBridgeFieldLoc.Type := FieldDescLoc.DataType;
+            ECMBridgeFieldLoc.Length := FieldDescLoc.MaxLength;
+      // Start 009 KVS/kh
+            ECMBridgeFieldLoc."Multi Value" := FieldDescLoc.MultiValue;
+      // Stop 009 KVS/kh
+            IF NOT ECMBridgeFieldLoc.INSERT THEN
+              ECMBridgeFieldLoc.MODIFY;
+      //022 start
+      // attach new Fieldno to temp
+            CLEAR(FieldTempLoc);
+            FieldTempLoc.INIT;
+            FieldTempLoc.SETRANGE(Name, ECMBridgeFieldLoc.Name);
+            IF FieldTempLoc.FINDFIRST THEN BEGIN
+              FieldTempLoc.Length := ECMBridgeFieldLoc."No.";
+              FieldTempLoc.MODIFY;
+              IF FieldTempLoc."No." <> FieldTempLoc.Length THEN
+                MustRelocateFieldNos := TRUE;
+            END;
+            IF NOT MustRelocateFieldNos THEN BEGIN
+              CLEAR(FieldTempLoc);
+              FieldTempLoc.SETRANGE(Length, 0);
+              IF FieldTempLoc.FINDFIRST THEN
+                MustRelocateFieldNos := TRUE;
+            END;
+
+      //022 end
+          END;
+      //022 start
+      // update all fieldmapping lines for current schema
+          IF MustRelocateFieldNos THEN BEGIN
+            FMHeaderLoc.INIT;
+            FMHeaderLoc.SETRANGE("Schema Type", ECMBridgeDefLoc."Schema Type"::ECMBridge);
+            FMHeaderLoc.SETRANGE(Schema, ECMBridgeDefLoc.Name);
+            IF FMHeaderLoc.FINDSET THEN
+              REPEAT
+                FMLineLoc.INIT;
+                FMLineLoc.SETRANGE("Schema Type", ECMBridgeDefLoc."Schema Type"::ECMBridge);
+                FMLineLoc.SETRANGE("Entry No.", FMHeaderLoc."Entry No.");
+                IF FMLineLoc.FINDSET THEN
+                  REPEAT
+                    CLEAR(FieldTempLoc);
+                    FieldTempLoc.INIT;
+                    FieldTempLoc.SETRANGE("No.", FMLineLoc."Schema Field No.");
+                    IF FieldTempLoc.FINDFIRST THEN BEGIN
+                      IF FieldTempLoc.Length = 0 THEN
+                        FMtoCheck += FORMAT(FMHeaderLoc."Entry No.") + ' - '
+                      ELSE BEGIN
+                        IF FieldTempLoc."No." <> FieldTempLoc.Length THEN BEGIN
+                          FMLineLoc."Schema Field No." := FieldTempLoc.Length;
+                          FMLineLoc.CALCFIELDS("Schema Field Name");
+                          FMLineLoc.MODIFY;
+                        END;
+                      END;
+                    END;
+                  UNTIL FMLineLoc.NEXT = 0;
+              UNTIL FMHeaderLoc.NEXT = 0;
+          END;
+      //022 end
+        UNTIL ECMBridgeDefLoc.NEXT = 0;
+      //022 start
+        IF FMtoCheck <> '' THEN
+          MESSAGE(Text0033, FMtoCheck);
+      //022 end
+    END;
+
+    PROCEDURE GetDocType@1000000005(RecRefPar@1000000000 : RecordRef;SchemaPar@1000000001 : Text[250];TableIDPar@1000000004 : Integer;DocTypeFieldNoPar@1000000008 : Integer) DocType : Text[250];
+    VAR
+      FirstStrLoc@1000000002 : Text[80];
+      DocTypeGerLoc@1000000003 : Text[250];
+      FldRefLoc@1000000005 : FieldRef;
+      OptionNoLoc@1000000006 : Integer;
+      DocTypeTranslationLoc@1000000007 : Record 5408926;
+    BEGIN
+      //002.HAG/kh start
+      //FldRefLoc := RecRefPar.FIELD(1);
+      //OptionNoLoc := FldRefLoc.VALUE;
+      //002.HAG/kh end
+
+      FirstStrLoc := COPYSTR(SchemaPar,STRPOS(SchemaPar,'/') + 1);
+      //002.HAG/kh start
+      IF (DocTypeFieldNoPar = 0) OR (STRPOS(FirstStrLoc,'/') > 0) THEN
+        DocType := SchemaPar
+      ELSE BEGIN
+        FldRefLoc := RecRefPar.FIELD(DocTypeFieldNoPar);
+        OptionNoLoc := FldRefLoc.VALUE;
+        DocTypeTranslationLoc.INIT;
+        DocTypeTranslationLoc.SETRANGE("Table ID", TableIDPar);
+        DocTypeTranslationLoc.SETRANGE("Document Type", OptionNoLoc);
+        IF DocTypeTranslationLoc.FINDFIRST THEN
+          DocTypeGerLoc := DocTypeTranslationLoc."Schema Extension";
+
+        {
+        //CASE FORMAT(RecRefPar.FIELD(1)) OF
+        CASE OptionNoLoc OF
+          //'Quote':
+          0:
+            IF TableIDPar = DATABASE::"Sales Header" THEN
+              DocTypeGerLoc := 'Angebot'
+            ELSE
+              DocTypeGerLoc := 'Anfrage';
+          //'Order':
+          1:
+            IF TableIDPar = DATABASE::"Sales Header" THEN
+              DocTypeGerLoc := 'Auftrag'
+            ELSE
+              DocTypeGerLoc := 'Bestellung';
+          //'Invoice':
+          2:
+            DocTypeGerLoc := 'Rechnung';
+          //'Credit Memo':
+          3:
+            DocTypeGerLoc := 'Gutschrift';
+          //'Blanket Order':
+          4:
+            IF TableIDPar = DATABASE::"Sales Header" THEN
+              DocTypeGerLoc := 'Rahmenauftrag'
+            ELSE
+              DocTypeGerLoc := 'Rahmenbestellung';
+          //'Return Order':
+          5:
+            DocTypeGerLoc := 'Reklamation';
+          ELSE
+            DocTypeGerLoc := FORMAT(RecRefPar.FIELD(1));
+        END;
+        }
+      //002.HAG/kh end
+        DocType := SchemaPar + '/' + DocTypeGerLoc;
+      END;
+
+      EXIT(DocType);
+    END;
+
+    PROCEDURE GetECMSetup@1000000007();
+    BEGIN
+      InitECMBridge;
+      //026.HAG/kh start
+      //ECMBridgeConfig := ECMBridgeConfig.Configuration;
+      ECMBridgeConfig := ECMBridgeConfig.Configuration(ClientSession);
+      //026.HAG/kh end
+      IF ECMBridgeConfig.IsConnected THEN BEGIN
+        IF NOT CONFIRM(Text0009,TRUE) THEN
+          EXIT;
+        Window.OPEN('#1###################################\' + '@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
+        BuildSchemaList;
+        BuildFieldList;
+
+        Window.CLOSE;
+      END ELSE
+        ERROR(Text0024);
+    END;
+
+    PROCEDURE GetTableID@3("Table Name"@1000 : Text[250]) : Integer;
+    VAR
+      Object@1002 : Record 2000000001;
+    BEGIN
+      Object.SETRANGE(Type,Object.Type::Table);
+      Object.SETRANGE("Company Name",COMPANYNAME);
+      Object.SETRANGE(Name,"Table Name");
+
+      IF Object.FINDFIRST THEN
+        EXIT(Object.ID)
+      ELSE BEGIN
+        Object.SETRANGE("Company Name");
+        IF Object.FINDFIRST THEN
+          EXIT(Object.ID)
+        ELSE
+          EXIT(0);
+      END;
+    END;
+
+    PROCEDURE GetTableName@6(TableID@1000 : Integer) TableName : Text[250];
+    VAR
+      Object@1001 : Record 2000000001;
+    BEGIN
+      IF Object.GET(Object.Type::Table,'',TableID) THEN
+        EXIT(Object.Name)
+      ELSE
+        EXIT('');
+    END;
+
+    PROCEDURE InitECMBridge@1000000012() ok : Text;
+    BEGIN
+      //026.KVS/kh, start
+      //IF NOT ArchivingActive THEN
+      //  EXIT(false);
+      //IF NOT ECMBridgeSetup.GET THEN
+      //  EXIT(false);
+      IF NOT ArchivingActive THEN
+        EXIT('');
+      IF NOT ECMBridgeSetup.GET THEN
+        EXIT('');
+
+      //SendCompany;
+      //007.HAG/kh, start
+      //EXIT(TRUE);
+      EXIT(SendCompany);
+      //007.HAG/kh, end
+      //026.KVS/kh, end
+    END;
+
+    PROCEDURE IsFlowField@10(TableID@1001 : Integer;FieldID@1002 : Integer) : Boolean;
+    VAR
+      Field@1000 : Record 2000000041;
+    BEGIN
+      Field.GET(TableID,FieldID);
+      EXIT(Field.Class = Field.Class::FlowField);
+    END;
+
+    PROCEDURE PerformMapping@1000000021(ActionTypePar@1000000003 : 'Archive,Query,Category';TableNamePar@1000000002 : Text[250];RecPositionPar@1000000001 : Text[1024];FieldMapNoPar@1000000006 : Integer) RetValToAddin : Text;
+    VAR
+      FldMapHeadLoc@1000000005 : Record 5408912;
+      TableIDLoc@1000000007 : Integer;
+      ArchivingSetupLoc@1000000020 : Record 5408911;
+      FldMapTranslationLoc@1000000019 : Record 5408915;
+      WinLanLoc@1000000018 : Record 2000000045;
+      TempStandardTextLoc@1000000017 : TEMPORARY Record 7;
+      IntegerLoc@1000000016 : Integer;
+      CategoryLoc@1000000000 : Text[1024];
+      DescriptionLoc@1000000004 : Text;
+    BEGIN
+      IF ArchivingSetupLoc.GET THEN;
+      IF WinLanLoc.GET(GLOBALLANGUAGE) THEN;
+
+      TableIDLoc := GetTableID(TableNamePar);
+
+      IF FieldMapNoPar <> 0 THEN BEGIN
+        FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+        FldMapHeadLoc.SETRANGE("Entry No.",FieldMapNoPar);
+        IF FldMapHeadLoc.FINDFIRST THEN;
+      END ELSE BEGIN
+        FldMapHeadLoc.SETRANGE("Table ID",TableIDLoc);
+        FldMapHeadLoc.SETRANGE(Hide,FALSE);
+        FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+        FldMapHeadLoc.SETRANGE("Action Type",ActionTypePar);
+        IF FldMapHeadLoc.FINDSET THEN BEGIN
+          IF FldMapHeadLoc.COUNT > 1 THEN BEGIN
+            IntegerLoc := 0;
+            REPEAT
+      //006.HAG/kh start
+      //        IF NOT FldMapTranslationLoc.GET(FldMapHeadLoc."Entry No.",WinLanLoc."Abbreviated Name") THEN
+      //          FldMapTranslationLoc.GET(FldMapHeadLoc."Entry No.",ArchivingSetupLoc."Primary Language");
+              IF FldMapTranslationLoc.GET(FldMapHeadLoc."Entry No.",WinLanLoc."Abbreviated Name") THEN
+                DescriptionLoc := FldMapTranslationLoc.Description
+              ELSE
+                IF FldMapTranslationLoc.GET(FldMapHeadLoc."Entry No.",ArchivingSetupLoc."Primary Language") THEN
+                  DescriptionLoc := FldMapTranslationLoc.Description;
+      //006.HAG/kh end
+              TempStandardTextLoc.INIT;
+              TempStandardTextLoc.Code := FORMAT(IntegerLoc);
+      //006.HAG/kh start
+              //TempStandardTextLoc.Description := FldMapTranslationLoc.Description;
+              TempStandardTextLoc.Description := DescriptionLoc;
+      //006.HAG/kh end
+              TempStandardTextLoc.INSERT;
+              IntegerLoc += 1;
+            UNTIL FldMapHeadLoc.NEXT = 0;
+            IF PAGE.RUNMODAL(5408921,TempStandardTextLoc) = ACTION::LookupOK THEN BEGIN
+              FldMapHeadLoc.FINDFIRST;
+              EVALUATE(IntegerLoc,TempStandardTextLoc.Code);
+              FldMapHeadLoc.NEXT(IntegerLoc);
+            END;
+          END;
+        END;
+      END;
+      CategoryLoc := '';
+      RetValToAddin := StartArchiveOrQuery(TableIDLoc,FldMapHeadLoc,RecPositionPar,CategoryLoc);
+    END;
+
+    PROCEDURE PerformMappingActionObject@1000000082(ActionTypePar@1000000003 : 'Archive,Query,Category';ActionObjectPar@1000000008 : 'Index,Report,Scan,File,Image,Tray,Print Document,Store Incoming,Update Incoming,Show Document,Incoming Documents,Check Document';TableNamePar@1000000002 : Text[250];RecPositionPar@1000000001 : Text[1024];FieldMapNoPar@1000000006 : Integer) RetValToAddin : Text;
+    VAR
+      FldMapHeadLoc@1000000005 : Record 5408912;
+      TableIDLoc@1000000007 : Integer;
+      ArchivingSetupLoc@1000000020 : Record 5408911;
+      FldMapTranslationLoc@1000000019 : Record 5408915;
+      WinLanLoc@1000000018 : Record 2000000045;
+      TempStandardTextLoc@1000000017 : TEMPORARY Record 7;
+      IntegerLoc@1000000016 : Integer;
+      CategoryLoc@1000000000 : Text[1024];
+      DescriptionLoc@1000000004 : Text;
+    BEGIN
+      IF ArchivingSetupLoc.GET THEN;
+      IF WinLanLoc.GET(GLOBALLANGUAGE) THEN;
+
+      TableIDLoc := GetTableID(TableNamePar);
+
+      IF FieldMapNoPar <> 0 THEN BEGIN
+        FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+        FldMapHeadLoc.SETRANGE("Entry No.",FieldMapNoPar);
+        IF FldMapHeadLoc.FINDFIRST THEN;
+      END ELSE BEGIN
+        FldMapHeadLoc.SETRANGE("Table ID",TableIDLoc);
+        FldMapHeadLoc.SETRANGE(Hide,FALSE);
+        FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+        FldMapHeadLoc.SETRANGE("Action Type",ActionTypePar);
+        FldMapHeadLoc.SETRANGE("Action Object",ActionObjectPar);
+        IF FldMapHeadLoc.FINDSET THEN BEGIN
+          IF FldMapHeadLoc.COUNT > 1 THEN BEGIN
+            IntegerLoc := 0;
+            REPEAT
+              IF FldMapTranslationLoc.GET(FldMapHeadLoc."Entry No.",WinLanLoc."Abbreviated Name") THEN
+                DescriptionLoc := FldMapTranslationLoc.Description
+              ELSE
+                IF FldMapTranslationLoc.GET(FldMapHeadLoc."Entry No.",ArchivingSetupLoc."Primary Language") THEN
+                  DescriptionLoc := FldMapTranslationLoc.Description;
+              TempStandardTextLoc.INIT;
+              TempStandardTextLoc.Code := FORMAT(IntegerLoc);
+              TempStandardTextLoc.Description := DescriptionLoc;
+              TempStandardTextLoc.INSERT;
+              IntegerLoc += 1;
+            UNTIL FldMapHeadLoc.NEXT = 0;
+            IF PAGE.RUNMODAL(5408921,TempStandardTextLoc) = ACTION::LookupOK THEN BEGIN
+              FldMapHeadLoc.FINDFIRST;
+              EVALUATE(IntegerLoc,TempStandardTextLoc.Code);
+              FldMapHeadLoc.NEXT(IntegerLoc);
+            END;
+          END;
+        END;
+      END;
+      CategoryLoc := '';
+      RetValToAddin := StartArchiveOrQuery(TableIDLoc,FldMapHeadLoc,RecPositionPar,CategoryLoc);
+    END;
+
+    PROCEDURE PerformMappingAktenplan@1000000039(ActionTypePar@1000000003 : 'Archive,Query,Category';TableNamePar@1000000002 : Text[250];RecPositionPar@1000000001 : Text[1024];FieldMapNoPar@1000000006 : Integer;CategoryPar@1000000000 : Text[1024]) RetValToAddin : Text;
+    VAR
+      FldMapHeadLoc@1000000005 : Record 5408912;
+      TableIDLoc@1000000007 : Integer;
+      ArchivingSetupLoc@1000000020 : Record 5408911;
+      FldMapTranslationLoc@1000000019 : Record 5408915;
+      WinLanLoc@1000000018 : Record 2000000045;
+      TempStandardTextLoc@1000000017 : TEMPORARY Record 7;
+      IntegerLoc@1000000016 : Integer;
+    BEGIN
+      IF ArchivingSetupLoc.GET THEN;
+      IF WinLanLoc.GET(GLOBALLANGUAGE) THEN;
+
+      TableIDLoc := GetTableID(TableNamePar);
+
+      IF FieldMapNoPar <> 0 THEN BEGIN
+        FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+        FldMapHeadLoc.SETRANGE("Entry No.",FieldMapNoPar);
+        IF FldMapHeadLoc.FINDFIRST THEN;
+      END ELSE BEGIN
+        FldMapHeadLoc.SETRANGE("Table ID",TableIDLoc);
+        FldMapHeadLoc.SETRANGE(Hide,FALSE);
+        FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+        FldMapHeadLoc.SETRANGE("Action Type",ActionTypePar);
+      //008.HAG/kh start
+        FldMapHeadLoc.SETRANGE("Action Object",FldMapHeadLoc."Action Object"::Index);
+      //008.HAG/kh end
+        IF FldMapHeadLoc.FINDSET THEN
+          IF FldMapHeadLoc.COUNT > 1 THEN BEGIN
+            IntegerLoc := 0;
+            REPEAT
+              IF NOT FldMapTranslationLoc.GET(FldMapHeadLoc."Entry No.",WinLanLoc."Abbreviated Name") THEN
+                FldMapTranslationLoc.GET(FldMapHeadLoc."Entry No.",ArchivingSetupLoc."Primary Language");
+              TempStandardTextLoc.INIT;
+              TempStandardTextLoc.Code := FORMAT(IntegerLoc);
+              TempStandardTextLoc.Description := FldMapTranslationLoc.Description;
+              TempStandardTextLoc.INSERT;
+              IntegerLoc += 1;
+            UNTIL FldMapHeadLoc.NEXT = 0;
+            IF PAGE.RUNMODAL(5408921,TempStandardTextLoc) = ACTION::LookupOK THEN BEGIN
+              FldMapHeadLoc.FINDFIRST;
+              EVALUATE(IntegerLoc,TempStandardTextLoc.Code);
+              FldMapHeadLoc.NEXT(IntegerLoc);
+            END;
+          END;
+      END;
+      RetValToAddin := StartArchiveOrQuery(TableIDLoc,FldMapHeadLoc,RecPositionPar,CategoryPar);
+    END;
+
+    LOCAL PROCEDURE DefaultMappingExists@1000000010(ActionTypePar@1000000002 : 'Archive,Query,Category';TableNamePar@1000000001 : Text[250]) : Boolean;
+    VAR
+      FldMapHeadLoc@1000000003 : Record 5408912;
+      TableIDLoc@1000000000 : Integer;
+    BEGIN
+      TableIDLoc := GetTableID(TableNamePar);
+      FldMapHeadLoc.SETRANGE("Default Mapping",TRUE);
+      FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+      FldMapHeadLoc.SETRANGE("Table ID",TableIDLoc);
+      FldMapHeadLoc.SETRANGE("Action Type",ActionTypePar);
+      EXIT (FldMapHeadLoc.FINDFIRST);
+    END;
+
+    PROCEDURE PerformDefaultMapping@1000000028(ActionTypePar@1000000003 : 'Archive,Query,Category';TableNamePar@1000000002 : Text[250];RecPositionPar@1000000001 : Text[1024]) RetValToAddin : Text;
+    VAR
+      FldMapHeadLoc@1000000005 : Record 5408912;
+      TableIDLoc@1000000007 : Integer;
+      ArchivingSetupLoc@1000000020 : Record 5408911;
+      CategoryLoc@1000000000 : Text[1024];
+    BEGIN
+      TableIDLoc := GetTableID(TableNamePar);
+      CategoryLoc := '';
+      FldMapHeadLoc.SETRANGE("Default Mapping",TRUE);
+      FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+      FldMapHeadLoc.SETRANGE("Table ID",TableIDLoc);
+      FldMapHeadLoc.SETRANGE("Action Type",ActionTypePar);
+      //008.HAG/kh start
+      FldMapHeadLoc.SETRANGE("Action Object",FldMapHeadLoc."Action Object"::Index);
+      //008.HAG/kh end
+      IF FldMapHeadLoc.FINDFIRST THEN
+        RetValToAddin := StartArchiveOrQuery(TableIDLoc,FldMapHeadLoc,RecPositionPar,CategoryLoc)
+      ELSE
+        ERROR(Text0022,TableIDLoc,ActionTypePar);
+    END;
+
+    PROCEDURE PerformDefaultMappingAktenplan@1000000029(ActionTypePar@1000000003 : 'Archive,Query,Category';TableNamePar@1000000002 : Text[250];RecPositionPar@1000000001 : Text[1024];CategoryPar@1000000000 : Text[1024]) RetValToAddin : Text;
+    VAR
+      FldMapHeadLoc@1000000005 : Record 5408912;
+      TableIDLoc@1000000007 : Integer;
+      ArchivingSetupLoc@1000000020 : Record 5408911;
+    BEGIN
+      TableIDLoc := GetTableID(TableNamePar);
+      FldMapHeadLoc.SETRANGE("Default Mapping",TRUE);
+      FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+      FldMapHeadLoc.SETRANGE("Table ID",TableIDLoc);
+      FldMapHeadLoc.SETRANGE("Action Type",ActionTypePar);
+      //008.HAG/kh start
+      FldMapHeadLoc.SETRANGE("Action Object",FldMapHeadLoc."Action Object"::Index);
+      //008.HAG/kh end
+      IF FldMapHeadLoc.FINDFIRST THEN
+        RetValToAddin := StartArchiveOrQuery(TableIDLoc,FldMapHeadLoc,RecPositionPar,CategoryPar)
+      ELSE
+        ERROR(Text0022,TableIDLoc,ActionTypePar);
+    END;
+
+    PROCEDURE PerformDefaultMappingBericht@1000000067(TableNamePar@1000000002 : Text[250];RecPositionPar@1000000001 : Text[1024]) RetValToAddin : Text;
+    VAR
+      FldMapHeadLoc@1000000005 : Record 5408912;
+      TableIDLoc@1000000007 : Integer;
+      ArchivingSetupLoc@1000000020 : Record 5408911;
+    BEGIN
+      // 030.KVS/mf start
+      TableIDLoc := GetTableID(TableNamePar);
+      FldMapHeadLoc.SETRANGE("Default Mapping",TRUE);
+      FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+      FldMapHeadLoc.SETRANGE("Table ID",TableIDLoc);
+      FldMapHeadLoc.SETRANGE("Action Type",FldMapHeadLoc."Action Type"::Archive);
+      FldMapHeadLoc.SETRANGE("Action Object",FldMapHeadLoc."Action Object"::Report);
+      IF FldMapHeadLoc.FINDFIRST THEN
+        RetValToAddin := StartArchiveOrQuery(TableIDLoc,FldMapHeadLoc,RecPositionPar,'')
+      ELSE
+        ERROR(Text0022,TableIDLoc,FldMapHeadLoc."Action Type"::Archive);
+      // 030.KVS/mf stop
+    END;
+
+    PROCEDURE PerformMappingBericht@1000000071(TableNamePar@1000000002 : Text[250];RecPositionPar@1000000001 : Text[1024];FieldMapNoPar@1000000000 : Integer) RetValToAddin : Text;
+    VAR
+      FldMapHeadLoc@1000000005 : Record 5408912;
+      TableIDLoc@1000000007 : Integer;
+      ArchivingSetupLoc@1000000020 : Record 5408911;
+    BEGIN
+      //KVS002.kha start
+      IF FieldMapNoPar = 0 THEN BEGIN
+        RetValToAddin := PerformDefaultMappingBericht(TableNamePar, RecPositionPar);
+        EXIT;
+      END;
+
+      FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+      FldMapHeadLoc.SETRANGE("Entry No.",FieldMapNoPar);
+      IF FldMapHeadLoc.FINDFIRST THEN BEGIN
+        TableIDLoc := GetTableID(TableNamePar);
+        RetValToAddin := StartArchiveOrQuery(TableIDLoc,FldMapHeadLoc,RecPositionPar,'');
+      END
+      ELSE
+        ERROR(Text0022,TableIDLoc,FldMapHeadLoc."Action Type"::Archive);
+      //KVS002.kha stop
+    END;
+
+    PROCEDURE SendCompany@1000000009() : Text;
+    VAR
+      ECMBridgeConnectLoc@1000000000 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Connect" RUNONCLIENT;
+      IdentityManagementLoc@1000000002 : Codeunit 9801;
+      WindowsUserNameLoc@1000000001 : Text[208];
+      UserLoc@1000000003 : Record 2000000120;
+      WindowsIdLoc@1000000004 : Text;
+    BEGIN
+      //001.HAG/kh start
+      //026.KVS/kh, start
+      //IF NOT ECMBridgeSetup.GET THEN
+      //  EXIT;
+      //IF NOT ECMBridgeSetup."Archiving Active" THEN
+      //  EXIT('');
+      IF NOT ECMBridgeSetup.GET THEN
+        EXIT;
+      IF NOT ECMBridgeSetup."Archiving Active" THEN
+        EXIT('');
+      //KVS007.kha start
+      IF NOT ECMBridgeSetup.IsInstanceIdValid THEN BEGIN
+        ECMBridgeSetup."Archiving Active" := FALSE;
+        ECMBridgeSetup.MODIFY;
+        ERROR(Text0044);
+        EXIT('');
+      END;
+      //KVS007.kha end
+      //026.KVS/kh, start
+      //026.HAG/kh start
+      ClientSession := SessionManager.CreateSession;
+      //ECMBridgeConnectLoc := ECMBridgeConnectLoc.Connect;
+      ECMBridgeConnectLoc := ECMBridgeConnectLoc.Connect(ClientSession);
+      //026.HAG/kh end
+      // Start KVS009.kha
+      IF ECMBridgeSetup."Enhanced Security" THEN
+        ECMBridgeConnectLoc.SetSecurity();
+      // Stop KVS009.kha
+
+      ECMBridgeConnectLoc.ServerUrl := ECMBridgeSetup.URL;
+      //001.HAG/kh end
+      ECMBridgeConnectLoc.Client := ECMBridgeSetup."Company Name";
+      //014.HAG/kh start
+      //ECMBridgeConnectLoc.Language := FORMAT(GLOBALLANGUAGE);
+      ECMBridgeConnectLoc.SetLanguage(FORMAT(WINDOWSLANGUAGE),FORMAT(GLOBALLANGUAGE));
+      //014.HAG/kh end
+      //003.HAG/kh start
+      // Start KVS011.kha
+      // IF ECMBridgeSetup."NAV Authentication" THEN
+      //  ECMBridgeConnectLoc.UserName := COPYSTR(USERID,1,50);
+      IF ECMBridgeSetup."NAV Authentication" THEN BEGIN
+        // START KVS001.stw
+        IF ECMBridgeSetup."NAV Authentication Simple" AND
+           (ECMBridgeSetup."NAV Authentication Simple User" <> '')
+        THEN BEGIN
+          ECMBridgeConnectLoc.UserName := ECMBridgeSetup."NAV Authentication Simple User";
+        END ELSE BEGIN
+        // STOP KVS001.stw
+          IF ECMBridgeSetup."Use Windows User" THEN BEGIN
+            UserLoc.SETRANGE("User Name",USERID);
+            UserLoc.FINDFIRST();
+            WindowsIdLoc := UserLoc."Windows Security ID";
+            WindowsUserNameLoc := IdentityManagementLoc.UserName(WindowsIdLoc);
+            ECMBridgeConnectLoc.UserName := COPYSTR(WindowsUserNameLoc,1,50);
+          END ELSE
+            ECMBridgeConnectLoc.UserName := COPYSTR(USERID,1,50);
+        // START KVS001.stw
+        END;
+        // STOP KVS001.stw
+      END;
+      // Stop KVS011.kha
+      ECMBridgeConnectLoc.LogOn;
+      //003.HAG/kh end
+      //026.KVS/kh, start
+      EXIT(ClientSession);
+      //026.KVS/kh, end
+    END;
+
+    PROCEDURE StartArchiveOrQuery@1000000027(TableIDPar@1000000000 : Integer;FldMapHeadPar@1000000001 : Record 5408912;RecPositionPar@1000000006 : Text[1024];CategoryPar@1000000018 : Text[1024]) RetValToAddin : Text;
+    VAR
+      FldValArrayLoc@1000000002 : ARRAY [100] OF Text;
+      SchemaFldNameArrayLoc@1000000005 : ARRAY [100] OF Text;
+      DisplayfieldArrayLoc@1000000013 : ARRAY [100] OF Boolean;
+      EditfieldArrayLoc@1000000019 : ARRAY [100] OF Boolean;
+      IsKeyfieldArrayLoc@1000000020 : ARRAY [100] OF Boolean;
+      LineNoArrayLoc@1000000014 : ARRAY [100] OF Integer;
+      DataTypeArrayLoc@1000000021 : ARRAY [100] OF Text;
+      SchemaFiedLoc@1000000022 : Record 5408908;
+      RecRefLoc@1000000004 : RecordRef;
+      FldRefLoc@1000000003 : FieldRef;
+      FldMapLineLoc@1000000007 : Record 5408913;
+      LoopCountLoc@1000000009 : Integer;
+      StartCountLoc@1000000008 : Integer;
+      OldFldMapLineLoc@1000000010 : Record 5408913;
+      FldMapFunctionLoc@1000000011 : Record 5408914;
+      ReturnValueLoc@1000000012 : ARRAY [1000] OF Text;
+      DocTypeLoc@1000000015 : Text[250];
+      UIDLoc@1000000016 : Text[50];
+      OptionNoLoc@1000000017 : Integer;
+      SortDirectionArrayLoc@1000000023 : ARRAY [100] OF Integer;
+      SortOrderArrayLoc@1000000024 : ARRAY [100] OF Integer;
+      OptionValueAsTextLoc@1000000025 : Text[250];
+    BEGIN
+      CLEAR(FldValArrayLoc);
+      CLEAR(SchemaFldNameArrayLoc);
+      CLEAR(DisplayfieldArrayLoc);
+      CLEAR(EditfieldArrayLoc);
+      CLEAR(LineNoArrayLoc);
+      CLEAR(IsKeyfieldArrayLoc);
+      CLEAR(ECMBridgeParamBuilder);
+      CLEAR(DataTypeArrayLoc);
+      CLEAR(SortDirectionArrayLoc);
+      CLEAR(SortOrderArrayLoc);
+
+      IF ECMBridgeSetup.GET THEN;
+      ECMBridgeParamBuilder := ECMBridgeParamBuilder.ParameterBuilder;
+      RecRefLoc.OPEN(TableIDPar);
+      RecRefLoc.SETPOSITION(RecPositionPar);
+      IF RecRefLoc.GET(RecRefLoc.RECORDID) THEN;
+      FldMapLineLoc.SETRANGE("Entry No.",FldMapHeadPar."Entry No.");
+      IF FldMapLineLoc.FINDSET THEN BEGIN
+        LoopCountLoc := 0;
+        REPEAT
+          FldMapLineLoc.CALCFIELDS("Schema Field Name");
+          IF OldFldMapLineLoc."Schema Field No." <> FldMapLineLoc."Schema Field No." THEN BEGIN
+            LoopCountLoc := LoopCountLoc + 1;
+            FldValArrayLoc[LoopCountLoc] := '';
+          END;
+
+          SchemaFldNameArrayLoc[LoopCountLoc] := FldMapLineLoc."Schema Field Name";
+          DisplayfieldArrayLoc[LoopCountLoc] := FldMapLineLoc.Displayfield;
+          EditfieldArrayLoc[LoopCountLoc] := FldMapLineLoc.Editfield;
+          LineNoArrayLoc[LoopCountLoc] := FldMapLineLoc."Line No.";
+          IsKeyfieldArrayLoc[LoopCountLoc] := FldMapLineLoc.IsKeyField;
+          IF SchemaFiedLoc.GET(FldMapHeadPar.Schema,FldMapHeadPar."Schema Type",FldMapLineLoc."Schema Field No.") THEN
+            DataTypeArrayLoc[LoopCountLoc] := SchemaFiedLoc.Type;
+          SortDirectionArrayLoc[LoopCountLoc] := FldMapLineLoc.SortDirection;
+          SortOrderArrayLoc[LoopCountLoc] := FldMapLineLoc.SortOrder;
+
+          IF FldMapLineLoc."NAV Field No." = 0 THEN BEGIN
+            FldValArrayLoc[LoopCountLoc] := FldMapLineLoc."Alternative Value";
+      //011.HAG/kh, start
+            IF  FldMapLineLoc."Alternative Value" <> '' THEN BEGIN
+      //011.HAG/kh, end
+              IF FldMapFunctionLoc.GET(FldMapLineLoc."Alternative Value",FldMapLineLoc."Schema Type") THEN BEGIN
+                CLEAR(ReturnValueLoc);
+                FldMapFunctionLoc.GetAlternativeValue(FldMapHeadPar."Entry No.",
+                                        TableIDPar,
+                                        RecPositionPar,
+                                        FldMapHeadPar."Action Object",
+                                        FldMapHeadPar."Action Type",
+                                        '',
+                                        '',
+                                        ReturnValueLoc);
+      //029.KVS/kh, start
+                FOR StartCountLoc := 1 TO 1000 DO
+                  IF ((StartCountLoc = 1) AND (FldMapHeadPar."Action Type" = FldMapHeadPar."Action Type"::Archive)) OR (ReturnValueLoc[StartCountLoc] <> '') THEN
+                    ECMBridgeParamBuilder.AddField(SchemaFldNameArrayLoc[LoopCountLoc], ReturnValueLoc[StartCountLoc], DisplayfieldArrayLoc[LoopCountLoc], EditfieldArrayLoc[LoopCountLoc],
+                                                   LineNoArrayLoc[LoopCountLoc], IsKeyfieldArrayLoc[LoopCountLoc], DataTypeArrayLoc[LoopCountLoc]);
+      //029.KVS/kh, end
+              END ELSE
+                ECMBridgeParamBuilder.AddField(SchemaFldNameArrayLoc[LoopCountLoc], FldValArrayLoc[LoopCountLoc], DisplayfieldArrayLoc[LoopCountLoc], EditfieldArrayLoc[LoopCountLoc],
+                                               LineNoArrayLoc[LoopCountLoc], IsKeyfieldArrayLoc[LoopCountLoc], DataTypeArrayLoc[LoopCountLoc]);
+      //011.HAG/kh, start
+            END ELSE BEGIN
+                IF FldMapHeadPar."Action Type" = FldMapHeadPar."Action Type"::Archive THEN
+                  ECMBridgeParamBuilder.AddField(SchemaFldNameArrayLoc[LoopCountLoc], '', DisplayfieldArrayLoc[LoopCountLoc], EditfieldArrayLoc[LoopCountLoc],
+                                            LineNoArrayLoc[LoopCountLoc], IsKeyfieldArrayLoc[LoopCountLoc], DataTypeArrayLoc[LoopCountLoc]);
+            END;
+      //011.HAG/kh, send
+          END ELSE BEGIN
+            FldRefLoc := RecRefLoc.FIELD(FldMapLineLoc."NAV Field No.");
+            IF IsFlowField(FldMapLineLoc."Table ID",FldMapLineLoc."NAV Field No.") THEN
+              FldRefLoc.CALCFIELD;
+
+      //KVS004.kha, start
+            OptionValueAsTextLoc := GetOptionValue(RecRefLoc.NUMBER,FldRefLoc.NUMBER,RecRefLoc.GETPOSITION(FALSE));
+            IF OptionValueAsTextLoc <> '' THEN
+              ECMBridgeParamBuilder.AddField(SchemaFldNameArrayLoc[LoopCountLoc], OptionValueAsTextLoc, DisplayfieldArrayLoc[LoopCountLoc], EditfieldArrayLoc[LoopCountLoc],
+                                            LineNoArrayLoc[LoopCountLoc], IsKeyfieldArrayLoc[LoopCountLoc], DataTypeArrayLoc[LoopCountLoc])
+            ELSE
+      //KVS004.kha, end
+
+      //010.HAG/kh, start
+      //      ECMBridgeParamBuilder.AddField(SchemaFldNameArrayLoc[LoopCountLoc], FORMAT(FldRefLoc.VALUE), DisplayfieldArrayLoc[LoopCountLoc], EditfieldArrayLoc[LoopCountLoc],
+      //                                    LineNoArrayLoc[LoopCountLoc], IsKeyfieldArrayLoc[LoopCountLoc], DataTypeArrayLoc[LoopCountLoc]);
+              ECMBridgeParamBuilder.AddField(SchemaFldNameArrayLoc[LoopCountLoc], FldRefLoc.VALUE, DisplayfieldArrayLoc[LoopCountLoc], EditfieldArrayLoc[LoopCountLoc],
+                                            LineNoArrayLoc[LoopCountLoc], IsKeyfieldArrayLoc[LoopCountLoc], DataTypeArrayLoc[LoopCountLoc]);
+      //010.HAG/kh, end
+          END;
+
+          IF SortDirectionArrayLoc[LoopCountLoc] <> FldMapLineLoc.SortDirection::None THEN
+            ECMBridgeParamBuilder.AddSortItem(SchemaFldNameArrayLoc[LoopCountLoc], SortDirectionArrayLoc[LoopCountLoc], SortOrderArrayLoc[LoopCountLoc]);
+
+          OldFldMapLineLoc := FldMapLineLoc;
+
+        UNTIL FldMapLineLoc.NEXT = 0;
+      END;
+      IF CategoryPar <> '' THEN
+        DocTypeLoc := COPYSTR(CategoryPar,1,250)
+      ELSE BEGIN
+        DocTypeLoc := FldMapHeadPar.Schema;
+      //002.HAG/kh start
+        //IF (((TableIDPar = DATABASE::"Sales Header") OR (TableIDPar = DATABASE::"Purchase Header") OR (TableIDPar = DATABASE::"Sales Header Archive") OR (TableIDPar = DATABASE::"Purchase Header Archive"))
+        //  AND (FldMapHeadPar."Action Type" = FldMapHeadPar."Action Type"::Archive)) THEN
+        IF FldMapHeadPar."Action Type" = FldMapHeadPar."Action Type"::Archive THEN
+          DocTypeLoc := GetDocType(RecRefLoc,FldMapHeadPar.Schema,TableIDPar,FldMapHeadPar."Field No. Schema Extension");
+      //002.HAG/kh end
+      END;
+      ECMBridgeParamBuilder.Category := DocTypeLoc;
+      ECMBridgeParamBuilder.AddProperty('FldMappingNo',FldMapHeadPar."Entry No.");
+      ECMBridgeParamBuilder.AddProperty('ActionObject',FldMapHeadPar."Action Object");
+      OptionNoLoc := FldMapHeadPar."Multiple Archiving";
+      ECMBridgeParamBuilder.AddProperty('MultipleArchiving',OptionNoLoc);
+      ECMBridgeParamBuilder.AddProperty('Revision',FldMapHeadPar.Revision);
+      ECMBridgeParamBuilder.AddProperty('Image', ECMBridgeSetup."Archiving Image");
+      ECMBridgeParamBuilder.ExpandLevel := ECMBridgeSetup."Fileplan Expansion Level";
+      //009.HAG/kh start
+      ECMBridgeParamBuilder.AddProperty('HitlistResultLimit', FldMapHeadPar."Hitlist Result Limit");
+      //009.HAG/kh end
+      //018.HAG/kh start
+      ECMBridgeParamBuilder.AddProperty('AllowDocumentsOnlyAtLeaveLevel', ECMBridgeSetup.AllowDocsOnlyAtLeaveLevel);
+      //018.HAG/kh end
+      RetValToAddin := ECMBridgeParamBuilder.GetParameterString;
+    END;
+
+    PROCEDURE GetContextId@1000000037(ObjectIdPar@1000000000 : Text) : Text;
+    BEGIN
+      IF ObjectIdPar = '' THEN
+        EXIT(USERID)
+      ELSE
+        EXIT(USERID + '_' + ObjectIdPar);
+    END;
+
+    PROCEDURE GetFileUrl@1000000040(SearchStringPar@1000000000 : Text) : Text;
+    VAR
+      NoOfDocLoc@1000000001 : Integer;
+      FileUrlLoc@1000000002 : Text;
+    BEGIN
+      //026.HAG/kh start
+      //ECMBridgeQuery := ECMBridgeQuery.Query;
+      ECMBridgeQuery := ECMBridgeQuery.Query(ClientSession);
+      //026.HAG/kh end
+      IF ECMBridgeQuery.IsConnected THEN BEGIN
+        ECMBridgeQuery.SetFieldValues(SearchStringPar);
+        NoOfDocLoc := ECMBridgeQuery.Search;
+        IF NoOfDocLoc <> 0 THEN BEGIN
+          FileUrlLoc := ECMBridgeQuery.GetValue('$Id');
+          EXIT(FileUrlLoc);
+        END ELSE
+          IF GUIALLOWED THEN
+            ERROR(Text0030);
+      END ELSE
+        IF GUIALLOWED THEN
+          ERROR(Text0024);
+    END;
+
+    PROCEDURE GetDocumentFilter@1000000041() RetValToAddIn : Text;
+    VAR
+      FilterLoc@1000000002 : Record 5408924;
+      FilterNoLoc@1000000003 : Integer;
+      FilterLineLoc@1000000000 : Record 5408925;
+      ParamBuilder@1000000001 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder" RUNONCLIENT;
+      SchemaFieldLoc@1000000004 : Record 5408908;
+      ValueLoc@1000000005 : Text;
+      DynamicFilterLoc@1000000006 : Page 5408942;
+      DynamicFilterActionLoc@1000000007 : Action;
+      DynamicUsedLoc@1000000008 : Boolean;
+      IndexLoc@1000000009 : Integer;
+      FilterIndexLoc@1000000010 : Integer;
+    BEGIN
+      FilterNoLoc := SelectDocumentFilter;
+      IF FilterNoLoc < 0 THEN BEGIN
+        RetValToAddIn := '';
+        EXIT;
+      END;
+
+      ParamBuilder := ParamBuilder.ParameterBuilder;
+      FilterLoc.GET(FilterNoLoc);
+
+      FilterLineLoc.SETRANGE("Entry No.",FilterLoc."Entry No.");
+      IF FilterLineLoc.FINDSET THEN BEGIN
+        REPEAT
+          FilterLineLoc.CALCFIELDS("Schema Field Name");
+          IF SchemaFieldLoc.GET('',0,FilterLineLoc."Schema Field No.") THEN
+            IF FilterLineLoc."Filter Value" = '?' THEN BEGIN
+              DynamicUsedLoc := TRUE;
+              DynamicFilterLoc.InitField(SchemaFieldLoc.Type,FilterLineLoc."Schema Field Name",FilterLineLoc."Schema Field Name",'');
+            END;
+        UNTIL FilterLineLoc.NEXT = 0;
+
+        IF DynamicUsedLoc THEN BEGIN
+          DynamicFilterActionLoc := DynamicFilterLoc.RUNMODAL;
+          IF DynamicFilterActionLoc <> ACTION::OK THEN BEGIN
+            RetValToAddIn := '';
+            EXIT;
+          END;
+        END;
+
+        FilterLineLoc.FINDFIRST;
+        REPEAT
+          FilterLineLoc.CALCFIELDS("Schema Field Name");
+          IF SchemaFieldLoc.GET('',0,FilterLineLoc."Schema Field No.") THEN BEGIN
+            IF FilterLineLoc."Filter Value" = '?' THEN BEGIN
+              IndexLoc += 1;
+              ValueLoc := DynamicFilterLoc.GetField(IndexLoc);
+            END ELSE
+              ValueLoc := FilterLineLoc."Filter Value";
+            IF ValueLoc <> '' THEN BEGIN
+              FilterIndexLoc += 1;
+              ParamBuilder.AddField(FilterLineLoc."Schema Field Name",ValueLoc,TRUE,TRUE,
+                                           FilterIndexLoc,TRUE,SchemaFieldLoc.Type);
+            END;
+          END;
+        UNTIL FilterLineLoc.NEXT = 0;
+
+      END;
+
+      RetValToAddIn := ParamBuilder.GetParameterString;
+    END;
+
+    PROCEDURE GetDynamicFilter@1000000045(FilterValuesPar@1000000009 : Text;FieldMapNoPar@1000000012 : Integer) RetValToAddIn : Text;
+    VAR
+      FilterLoc@1000000007 : Record 5408924;
+      FilterNoLoc@1000000006 : Integer;
+      FilterLineLoc@1000000005 : Record 5408925;
+      ParamBuilder@1000000004 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder" RUNONCLIENT;
+      SchemaFieldLoc@1000000003 : Record 5408908;
+      ValueLoc@1000000002 : Text;
+      DynamicFilterLoc@1000000001 : Page 5408942;
+      DynamicFilterActionLoc@1000000000 : Action;
+      IndexLoc@1000000008 : Integer;
+      InitValuesLoc@1000000010 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder" RUNONCLIENT;
+      FieldMapLineLoc@1000000011 : Record 5408913;
+      NameLoc@1000000013 : Text[250];
+      TypeLoc@1000000014 : Text[50];
+      DisplayNameLoc@1000000015 : Text[250];
+      FieldArrayLoc@1000000016 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+      FieldDescLoc@1000000017 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.FieldDescription" RUNONCLIENT;
+      iLoc@1000000018 : Integer;
+      FilterIsEmptyLoc@60000 : Boolean;
+    BEGIN
+      InitValuesLoc := InitValuesLoc.ParameterBuilder;
+      IF FilterValuesPar <> '' THEN
+        InitValuesLoc.ParseParameterString(FilterValuesPar);
+
+      ParamBuilder := ParamBuilder.ParameterBuilder;
+
+      //KVS006.kha start
+      ECMBridgeConfig := ECMBridgeConfig.Configuration(ClientSession);
+      FieldArrayLoc := ECMBridgeConfig.Fields('');
+
+      IndexLoc := 1;
+      FieldMapLineLoc.SETRANGE("Entry No.",FieldMapNoPar);
+      IF FieldMapLineLoc.FINDSET THEN BEGIN
+        REPEAT
+          IF FieldMapLineLoc.IsFilterField THEN BEGIN
+            FieldMapLineLoc.CALCFIELDS("Schema Field Name");
+            SchemaFieldLoc.SETRANGE("Schema Name",'');
+            SchemaFieldLoc.SETRANGE("Schema Type",SchemaFieldLoc."Schema Type"::ECMBridge);
+            SchemaFieldLoc.SETRANGE(Name, FieldMapLineLoc."Schema Field Name");
+            IF SchemaFieldLoc.FINDFIRST THEN  BEGIN
+              NameLoc := SchemaFieldLoc.Name;
+              TypeLoc := SchemaFieldLoc.Type;
+            END ELSE BEGIN
+              NameLoc := FieldMapLineLoc."Schema Field Name";
+              TypeLoc := 'String';
+            END;
+            IF FilterValuesPar <> '' THEN
+              ValueLoc := InitValuesLoc.GetFieldByName(NameLoc);
+            DisplayNameLoc := NameLoc;
+            FOR iLoc := 0 TO (FieldArrayLoc.Length - 1) DO BEGIN
+              FieldDescLoc := FieldDescLoc.FieldDescription;
+              FieldDescLoc := FieldArrayLoc.GetValue(iLoc);
+              IF FieldDescLoc.Name = NameLoc THEN
+                DisplayNameLoc := FieldDescLoc.DisplayName;
+            END;
+            DynamicFilterLoc.InitField(TypeLoc,NameLoc,DisplayNameLoc,ValueLoc);
+            IndexLoc += 1;
+          END;
+        UNTIL (FieldMapLineLoc.NEXT = 0) AND (IndexLoc <= 10);
+      END;
+      DynamicFilterActionLoc := DynamicFilterLoc.RUNMODAL;
+      // start KVS002.mfe
+      FilterIsEmptyLoc := TRUE;
+      // stop KVS002.mfe
+      IF DynamicFilterActionLoc = ACTION::OK THEN BEGIN
+        FOR IndexLoc := 1 TO 10 DO BEGIN
+          ValueLoc := DynamicFilterLoc.GetField(IndexLoc);
+          NameLoc := DynamicFilterLoc.GetFieldId(IndexLoc);
+          TypeLoc := DynamicFilterLoc.GetFieldType(IndexLoc);
+          // start KVS002.mfe
+      //    IF ValueLoc <> '' THEN
+      //      ParamBuilder.AddField(NameLoc,ValueLoc,TRUE,TRUE,
+      //                                IndexLoc,TRUE,TypeLoc);
+           IF ValueLoc <> '' THEN BEGIN
+             ParamBuilder.AddField(NameLoc,ValueLoc,TRUE,TRUE,
+                                      IndexLoc,TRUE,TypeLoc);
+             FilterIsEmptyLoc := FALSE;
+           END;
+           // stop KVS002.mfe
+        END;
+      // start KVS002.mfe
+      END ELSE BEGIN
+        FilterIsEmptyLoc := TRUE;
+      // start KVS002.mfe
+      END;
+      //KVS006.kha stop
+
+      // start KVS002.mfe
+      // RetValToAddIn := ParamBuilder.GetParameterString;
+      IF FilterIsEmptyLoc THEN
+        RetValToAddIn := ''
+      ELSE
+        RetValToAddIn := ParamBuilder.GetParameterString;
+      // stop KVS002.mfe
+    END;
+
+    PROCEDURE SelectDocumentFilter@1000000042() FilterNo : Integer;
+    VAR
+      TempStandardTextLoc@1000000001 : TEMPORARY Record 7;
+      IntegerLoc@1000000000 : Integer;
+      FilterLoc@1000000002 : Record 5408924;
+    BEGIN
+      FilterNo := -1;
+      FilterLoc.SETRANGE(User,USERID);
+      IF FilterLoc.FINDSET THEN BEGIN
+        IF FilterLoc.COUNT = 1 THEN
+          FilterNo := FilterLoc."Entry No.";
+        IF FilterLoc.COUNT > 1 THEN BEGIN
+          IntegerLoc := 0;
+          REPEAT
+            TempStandardTextLoc.INIT;
+            TempStandardTextLoc.Code := FORMAT(IntegerLoc);
+            TempStandardTextLoc.Description := FilterLoc.Description;
+            TempStandardTextLoc.INSERT;
+            IntegerLoc += 1;
+          UNTIL FilterLoc.NEXT = 0;
+          IF PAGE.RUNMODAL(5408941,TempStandardTextLoc) = ACTION::LookupOK THEN BEGIN
+            FilterLoc.FINDFIRST;
+            EVALUATE(IntegerLoc,TempStandardTextLoc.Code);
+            FilterLoc.NEXT(IntegerLoc);
+          END ELSE
+            EXIT;
+          FilterNo := FilterLoc."Entry No.";
+        END;
+      END;
+    END;
+
+    PROCEDURE GetCompanyName@1000000003() : Text;
+    BEGIN
+      //012.HAG/kh start
+      IF ECMBridgeSetup.GET THEN BEGIN
+        IF ECMBridgeSetup."Company Name" <> '' THEN BEGIN
+          EXIT(ECMBridgeSetup."Company Name");
+        END;
+      END;
+
+      EXIT(COMPANYNAME);
+      //012.HAG/kh end
+    END;
+
+    PROCEDURE CheckFieldmappingExsistForPage@1000000008(tableNoPar@1000000000 : Integer) : Boolean;
+    VAR
+      fieldmappingHeaderLoc@1000000001 : Record 5408912;
+    BEGIN
+      //012.HAG/kh start
+      // Um sicherzustellen das die ECM Addins nicht auf Pages Aktiv sind
+      // FÅr die es kein Standard Fieldmapping gibt
+      // Muss geprÅft werden ob fÅr eine Tabelle die Fieldmappings fÅr Recherche, Archivierung und Aktenplan gibt
+
+      // PrÅfen Aktenplan
+      fieldmappingHeaderLoc.RESET;
+      fieldmappingHeaderLoc.SETRANGE("Table ID",tableNoPar);
+      fieldmappingHeaderLoc.SETRANGE("Action Type",fieldmappingHeaderLoc."Action Type"::Category);
+      fieldmappingHeaderLoc.SETRANGE("Default Mapping",TRUE);
+      IF fieldmappingHeaderLoc.ISEMPTY THEN BEGIN
+        EXIT(FALSE);
+      END;
+
+      // PrÅfen Recherche
+      fieldmappingHeaderLoc.RESET;
+      fieldmappingHeaderLoc.SETRANGE("Table ID",tableNoPar);
+      fieldmappingHeaderLoc.SETRANGE("Action Type",fieldmappingHeaderLoc."Action Type"::Query);
+      fieldmappingHeaderLoc.SETRANGE("Default Mapping",TRUE);
+      IF fieldmappingHeaderLoc.ISEMPTY THEN BEGIN
+        EXIT(FALSE);
+      END;
+
+      // PrÅfen Archivierung
+      fieldmappingHeaderLoc.RESET;
+      fieldmappingHeaderLoc.SETRANGE("Table ID",tableNoPar);
+      fieldmappingHeaderLoc.SETRANGE("Action Type",fieldmappingHeaderLoc."Action Type"::Archive);
+      fieldmappingHeaderLoc.SETRANGE("Default Mapping",TRUE);
+      IF fieldmappingHeaderLoc.ISEMPTY THEN BEGIN
+        EXIT(FALSE);
+      END;
+
+
+      // Alle Fieldmappings sind vorhanden die Addins dÅrfen angezeigt werden.
+      EXIT(TRUE)
+      //012.HAG/kh end
+    END;
+
+    PROCEDURE ViewDocument@1000000055(TableNamePar@1000000002 : Text[250];RecPositionPar@1000000001 : Text[1024];FieldMapNoPar@1000000006 : Integer);
+    VAR
+      FldMapHeadLoc@1000000005 : Record 5408912;
+      TableIDLoc@1000000007 : Integer;
+      ArchivingSetupLoc@1000000020 : Record 5408911;
+      FldMapTranslationLoc@1000000019 : Record 5408915;
+      WinLanLoc@1000000018 : Record 2000000045;
+      TempStandardTextLoc@1000000017 : TEMPORARY Record 7;
+      IntegerLoc@1000000016 : Integer;
+      CategoryLoc@1000000000 : Text[1024];
+      DescriptionLoc@1000000004 : Text;
+      QueryLoc@1000000003 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Query" RUNONCLIENT;
+      ParamsLoc@1000000008 : Text;
+    BEGIN
+      IF ArchivingSetupLoc.GET THEN;
+      IF WinLanLoc.GET(GLOBALLANGUAGE) THEN;
+
+      TableIDLoc := GetTableID(TableNamePar);
+
+      FldMapHeadLoc.SETRANGE("Action Type",FldMapHeadLoc."Action Type"::Query);
+      IF FieldMapNoPar <> 0 THEN BEGIN
+        FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+        FldMapHeadLoc.SETRANGE("Entry No.",FieldMapNoPar);
+        IF FldMapHeadLoc.FINDFIRST THEN;
+      END ELSE BEGIN
+        FldMapHeadLoc.SETRANGE("Table ID",TableIDLoc);
+        FldMapHeadLoc.SETRANGE(Hide,FALSE);
+        FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+        IF FldMapHeadLoc.FINDSET THEN BEGIN
+          IF FldMapHeadLoc.COUNT > 1 THEN BEGIN
+            IntegerLoc := 0;
+            REPEAT
+              IF FldMapTranslationLoc.GET(FldMapHeadLoc."Entry No.",WinLanLoc."Abbreviated Name") THEN
+                DescriptionLoc := FldMapTranslationLoc.Description
+              ELSE
+                IF FldMapTranslationLoc.GET(FldMapHeadLoc."Entry No.",ArchivingSetupLoc."Primary Language") THEN
+                  DescriptionLoc := FldMapTranslationLoc.Description;
+              TempStandardTextLoc.INIT;
+              TempStandardTextLoc.Code := FORMAT(IntegerLoc);
+              TempStandardTextLoc.Description := DescriptionLoc;
+              TempStandardTextLoc.INSERT;
+              IntegerLoc += 1;
+            UNTIL FldMapHeadLoc.NEXT = 0;
+            IF PAGE.RUNMODAL(5408921,TempStandardTextLoc) = ACTION::LookupOK THEN BEGIN
+              FldMapHeadLoc.FINDFIRST;
+              EVALUATE(IntegerLoc,TempStandardTextLoc.Code);
+              FldMapHeadLoc.NEXT(IntegerLoc);
+            END;
+          END;
+        END;
+      END;
+      CategoryLoc := '';
+      ParamsLoc := StartArchiveOrQuery(TableIDLoc,FldMapHeadLoc,RecPositionPar,CategoryLoc);
+      //026.HAG/kh start
+      //SendCompany;
+      //QueryLoc := QueryLoc.Query;
+      QueryLoc := QueryLoc.Query(ClientSession);
+      //026.HAG/kh start
+      QueryLoc.SetFieldValues(ParamsLoc);
+      IF QueryLoc.Search() > 0 THEN
+        QueryLoc.ShowDocument
+      ELSE
+        MESSAGE(Text0032);
+    END;
+
+    PROCEDURE ArchiveFile@1000000065(FileNamePar@1000000000 : Text[250];TableNamePar@1000000003 : Text[250];RecPositionPar@1000000002 : Text[1024];FieldMapNoPar@1000000001 : Integer) DocumentId : Text;
+    VAR
+      ParameterStringLoc@1000000004 : Text;
+      IndexArchivingLoc@1000000005 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.IndexArchiving" RUNONCLIENT;
+    BEGIN
+      InitECMBridge;
+      IndexArchivingLoc := IndexArchivingLoc.IndexArchiving(ClientSession);
+      ParameterStringLoc := PerformMapping(0, TableNamePar, RecPositionPar, FieldMapNoPar);
+      IndexArchivingLoc.SetFieldValues(ParameterStringLoc);
+      IndexArchivingLoc.AddFile(FileNamePar);
+      DocumentId := IndexArchivingLoc.Save;
+    END;
+
+    PROCEDURE GetClientSession@1000000066() : Text;
+    BEGIN
+      //026.KVS/kh start
+      EXIT(ClientSession);
+      //026.KVS/kh end
+    END;
+
+    PROCEDURE ArchiveReport@1000000069(FileNamePar@1000000000 : ARRAY [100] OF Text[255];TableNamePar@1000000001 : Text[250];RecPositionPar@1000000002 : Text[1024];FieldMapNoPar@1000000003 : Integer) DocumentId : Text;
+    VAR
+      ParameterStringLoc@1000000004 : Text;
+      IndexArchivingLoc@1000000005 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.IndexArchiving" RUNONCLIENT;
+      iLoc@1000000006 : Integer;
+    BEGIN
+      // 030.KVS/mf start
+      InitECMBridge;
+      IndexArchivingLoc := IndexArchivingLoc.IndexArchiving(ClientSession);
+      IF FieldMapNoPar = 0 THEN
+        ParameterStringLoc := PerformDefaultMappingBericht(TableNamePar, RecPositionPar)
+      ELSE
+        ParameterStringLoc := PerformMapping(0,TableNamePar, RecPositionPar, FieldMapNoPar);
+      IF ParameterStringLoc <> '' THEN BEGIN
+        IndexArchivingLoc.SetFieldValues(ParameterStringLoc);
+        FOR iLoc := 1 TO 99 DO BEGIN
+          IF FileNamePar[iLoc] <> '' THEN
+            IndexArchivingLoc.AddFile(FileNamePar[iLoc]);
+        END;
+        DocumentId := IndexArchivingLoc.Save;
+      END;
+      // 030.KVS/mf stop
+    END;
+
+    PROCEDURE ArchiveReportFromStream@1100022000(FileNamePar@1100022000 : ARRAY [100] OF Text[250];FileStreamPar@1000000000 : ARRAY [100] OF DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.MemoryStream" RUNONCLIENT;TableNamePar@1000000001 : Text[250];RecPositionPar@1000000002 : Text[1024];FieldMapNoPar@1000000003 : Integer) DocumentId : Text;
+    VAR
+      ParameterStringLoc@1000000004 : Text;
+      IndexArchivingLoc@1000000005 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.IndexArchiving" RUNONCLIENT;
+      iLoc@1000000006 : Integer;
+    BEGIN
+      // 008.KVS/kh start
+      InitECMBridge;
+      IndexArchivingLoc := IndexArchivingLoc.IndexArchiving(ClientSession);
+      IF FieldMapNoPar = 0 THEN
+        ParameterStringLoc := PerformDefaultMappingBericht(TableNamePar, RecPositionPar)
+      ELSE
+        ParameterStringLoc := PerformMapping(0,TableNamePar, RecPositionPar, FieldMapNoPar);
+      IF ParameterStringLoc <> '' THEN BEGIN
+        IndexArchivingLoc.SetFieldValues(ParameterStringLoc);
+        FOR iLoc := 1 TO 99 DO BEGIN
+          IF FileNamePar[iLoc] <> '' THEN
+            IndexArchivingLoc.AddFileAsStream(FileNamePar[iLoc], FileStreamPar[iLoc]);
+        END;
+        DocumentId := IndexArchivingLoc.Save;
+      END;
+      // 008.KVS/kh stop
+    END;
+
+    PROCEDURE CheckNUpdateBarocdeDoc@1000000070(TablenamePar@1000000005 : Text[250];RecPositionPar@1000000006 : Text[250];FieldmappingNrPar@1000000001 : Integer;arrayRecFieldNoPar@1000000028 : ARRAY [10] OF Text[20];FieldNameVorgangPar@1000000000 : Text[50]) ReturnValue : Boolean;
+    VAR
+      QueryLoc@1000000003 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Query" RUNONCLIENT;
+      ECMBridgeParamBuilderLoc@1000000016 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder" RUNONCLIENT;
+      ECMFieldList@1000000014 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.List`1" RUNONCLIENT;
+      ECMField@1000000009 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.NavParameter.Configuration.Field" RUNONCLIENT;
+      iLoc@1000000004 : Integer;
+      jLoc@1000000015 : Integer;
+      kLoc@1000000011 : Integer;
+      lLoc@1000000029 : Integer;
+      countMaxLoc@1000000013 : Integer;
+      BarcodeDocFouncLoc@1000000007 : Boolean;
+      UpdateOkLoc@1000000021 : Boolean;
+      ParameterLoc@1000000008 : Text;
+      ParameterLoc2@1000000017 : Text;
+      ParameterUpdLoc@1000000019 : Text;
+      ParameterNewLoc@1000000020 : Text;
+      arrayCurrVorgangsNrLoc@1000000010 : ARRAY [1000] OF Text;
+      MyFieldValueLoc@1000000012 : Text;
+      NewVorgangsNrLoc@1000000018 : Text[100];
+      ERROR001@1000000022 : TextConst 'DEU=Mehr als ein Dokument gefunden.;ENU=More then one document found.';
+      ERROR002@1000000023 : TextConst 'DEU=Fehler beim Update des Dokuments.;ENU=Error while updating the document.';
+      ERROR003@1000000024 : TextConst 'DEU=Fehler bei Verbindung zur ECMBridge;ENU=No connection to ECMBridge';
+      RecRefLoc@1000000025 : RecordRef;
+      FldRefLoc@1000000026 : FieldRef;
+      TableIDLoc@1000000027 : Integer;
+      FldNoLoc@1000000030 : Integer;
+      HitlistLoc@1000000031 : Page 5408930;
+      DocIdLoc@1000000002 : Text;
+      DocIdCurrentLoc@1000000032 : Text;
+      NeedUpdateLoc@1000000033 : Boolean;
+      IsValueModifiedLoc@1000000034 : Boolean;
+    BEGIN
+      // KVS001.mfe start
+      // *********************
+      // Function checks, if there is a document with a Barcode in Fieldmapping "FieldmappingNrPar" (BarcodehÅlle).
+      // If a document is found, the values in "arrayRecFieldNoPar" (max. 10) are added to the process-field (multivalue)
+      // with the name in "FieldNameVorgangPar".
+      // The returns a boolean:
+      //    TRUE:  A document found an the process-values are added
+      //    FALSE: No document found.
+      //
+      // Example:
+      //    FldNoLoc[1] := '1';
+      //    FldNoLoc[2] := '2';
+      //    IF CheckNUpdateBarocdeDoc(RecDebitorLoc.TABLENAME, RecDebitorLoc.GETPOSITION(FALSE), 64, FldNoLoc )THEN BEGIN
+      //      MESSAGE('ok');
+      //      DoNothing();
+      //    END ELSE BEGIN
+      //      MESSAGE('nok');
+      //      CreateBarcodeDoc();
+      //    END;
+      // **********************
+
+        CLEAR(ParameterLoc);
+        CLEAR(arrayCurrVorgangsNrLoc);
+        CLEAR(ParameterLoc2);
+        CLEAR(ParameterNewLoc);
+        CLEAR(ParameterUpdLoc);
+
+        IsValueModifiedLoc := FALSE;
+
+        InitECMBridge;
+        ParameterLoc := PerformMapping(1, TablenamePar, RecPositionPar, FieldmappingNrPar);
+        QueryLoc := QueryLoc.Query(ClientSession);
+
+        IF QueryLoc.IsConnected THEN BEGIN
+          QueryLoc.SetFieldValues(ParameterLoc);
+          iLoc := QueryLoc.Search();
+
+          IF iLoc > 0 THEN BEGIN
+            BarcodeDocFouncLoc := TRUE;
+            IF iLoc > 1 THEN BEGIN
+              // mehr als ein Dokument gefunden.
+              HitlistLoc.InitECMBridgeQueryParams(ParameterLoc,0,TRUE,'');
+              HitlistLoc.RUNMODAL;
+              DocIdLoc := HitlistLoc.GetIdOfFirstSelected();
+              WHILE QueryLoc.GetValue('$Id') <> DocIdLoc DO BEGIN
+                IF QueryLoc.Next() = FALSE THEN BEGIN
+                  ERROR(ERROR001);
+                  EXIT(FALSE);
+                END;
+              END;
+            END;
+
+            ParameterLoc2 := QueryLoc.GetIndexValues;
+            ECMBridgeParamBuilderLoc := ECMBridgeParamBuilderLoc.ParameterBuilder;
+
+            ECMBridgeParamBuilderLoc.Clear;
+            countMaxLoc := ECMBridgeParamBuilderLoc.ParseParameterString(ParameterLoc2);
+            ECMFieldList := ECMBridgeParamBuilderLoc.Fields;
+
+            kLoc := 0;
+            FOR iLoc := 0 TO countMaxLoc - 1 DO BEGIN
+              ECMField := ECMFieldList.Item(iLoc);
+              IF ECMField.Name = FieldNameVorgangPar THEN BEGIN
+                kLoc += 1;
+                arrayCurrVorgangsNrLoc[kLoc] := FORMAT(ECMField.Value);
+              END;
+            END;
+
+            ECMBridgeParamBuilderLoc.Clear();
+
+      // *** Neue Vorgangsnummer definieren
+            TableIDLoc := GetTableID(TablenamePar);
+            RecRefLoc.OPEN(TableIDLoc);
+            RecRefLoc.SETPOSITION(RecPositionPar);
+            IF RecRefLoc.GET(RecRefLoc.RECORDID) THEN BEGIN
+              FOR lLoc := 1 TO 10 DO BEGIN
+                IF arrayRecFieldNoPar[lLoc] <> '' THEN BEGIN
+                  IF EVALUATE(FldNoLoc, arrayRecFieldNoPar[lLoc]) THEN BEGIN
+                    FldRefLoc := RecRefLoc.FIELD(FldNoLoc);
+                    NewVorgangsNrLoc := FORMAT(FldRefLoc.VALUE);
+                    NeedUpdateLoc := SetValuetoArray(arrayCurrVorgangsNrLoc, kLoc, NewVorgangsNrLoc);
+                    IF NOT IsValueModifiedLoc THEN
+                      IsValueModifiedLoc := NeedUpdateLoc;
+                    kLoc += 1;
+                  END ELSE BEGIN
+                    // ignore empty value
+                  END;
+                END;
+              END;
+            END;
+      // *** Neue Vorgangsnummer definieren Ende
+
+            IF IsValueModifiedLoc THEN BEGIN
+              FOR jLoc := 1 TO kLoc DO BEGIN
+                ECMBridgeParamBuilderLoc.AddField(FieldNameVorgangPar,arrayCurrVorgangsNrLoc[jLoc],TRUE,TRUE,0,FALSE,'String');
+              END;
+              ParameterUpdLoc := ECMBridgeParamBuilderLoc.GetParameterString();
+              ParameterNewLoc := ECMBridgeParamBuilderLoc.Update(ParameterLoc2, ParameterUpdLoc, TRUE);
+              IF QueryLoc.SetIndexValues(ParameterNewLoc) THEN BEGIN
+                UpdateOkLoc := QueryLoc.Update;
+                IF NOT UpdateOkLoc THEN BEGIN
+                  ERROR(ERROR002);
+                  EXIT(FALSE);
+                END;
+              END;
+            END;
+          END;
+        END ELSE BEGIN
+          ERROR(ERROR003);
+        END;
+        EXIT(BarcodeDocFouncLoc);
+      // KVS001.mfe stop
+    END;
+
+    LOCAL PROCEDURE SetValuetoArray@1000000068(VAR ReturnValueVar@1000000000 : ARRAY [1000] OF Text;VAR iVar@1000000002 : Integer;NewValuePar@1000000001 : Text) NeedUpdate : Boolean;
+    VAR
+      jLoc@1000000003 : Integer;
+      ValueExistsLoc@1000000004 : Boolean;
+    BEGIN
+      // KVS001.mfe start
+      // Fill Returnvaluearray from function GetAlternativeValue
+      NeedUpdate := FALSE;
+      IF NewValuePar = '' THEN BEGIN
+        EXIT;
+      END;
+      ValueExistsLoc := FALSE;
+      FOR jLoc := 1 TO iVar DO BEGIN
+        IF ReturnValueVar[jLoc] = NewValuePar THEN BEGIN
+          ValueExistsLoc := TRUE;
+        END;
+      END;
+      IF (ValueExistsLoc = FALSE) THEN BEGIN
+        iVar += 1;
+        ReturnValueVar[iVar] := NewValuePar;
+        NeedUpdate := TRUE;
+      END;
+      // KVS001.mfe stop
+    END;
+
+    PROCEDURE GetDefaultFieldmapNo@1000000084(ActionTypePar@1000000002 : 'Archive,Query,Category';TableNamePar@1000000001 : Text[250]) : Integer;
+    VAR
+      FldMapHeadLoc@1000000004 : Record 5408912;
+      TableIDLoc@1000000003 : Integer;
+    BEGIN
+      TableIDLoc := GetTableID(TableNamePar);
+      FldMapHeadLoc.SETRANGE("Default Mapping",TRUE);
+      FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+      FldMapHeadLoc.SETRANGE("Table ID",TableIDLoc);
+      FldMapHeadLoc.SETRANGE("Action Type",ActionTypePar);
+      FldMapHeadLoc.SETRANGE("Action Object",FldMapHeadLoc."Action Object"::Index);
+      IF FldMapHeadLoc.FINDFIRST THEN
+        EXIT (FldMapHeadLoc."Entry No.");
+    END;
+
+    PROCEDURE InStreamToMemoryStream@5007211(inStreamPar@5007200 : InStream;VAR memoryStreamVar@5007202 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.MemoryStream");
+    VAR
+      streamLoc@5007201 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Stream";
+    BEGIN
+      // 008.KVS/kh start
+      streamLoc := inStreamPar;
+      memoryStreamVar := memoryStreamVar.MemoryStream;
+      streamLoc.CopyTo(memoryStreamVar);
+      // 008.KVS/kh stop
+    END;
+
+    PROCEDURE "*********************Functions for Print Portal*********************"@1000000025();
+    BEGIN
+    END;
+
+    PROCEDURE PerformFileNameMapping@1000000079(TableNamePar@1000000002 : Text[250];RecPositionPar@1000000001 : Text[1024];FieldMapNoPar@1000000006 : Integer) Filename : Text;
+    VAR
+      FldMapHeadLoc@1000000005 : Record 5408912;
+      TableIDLoc@1000000007 : Integer;
+      FldMapLineLoc@1000000003 : Record 5408913;
+      RecRefLoc@1000000009 : RecordRef;
+      FldRefLoc@1000000008 : FieldRef;
+      FldMapFunctionLoc@1000000010 : Record 5408914;
+      ReturnValueLoc@1000000011 : ARRAY [1000] OF Text;
+    BEGIN
+      //KVS002.kha start
+      TableIDLoc := GetTableID(TableNamePar);
+
+      IF FieldMapNoPar <> 0 THEN BEGIN
+        FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+        FldMapHeadLoc.SETRANGE("Entry No.",FieldMapNoPar);
+        IF FldMapHeadLoc.FINDFIRST THEN;
+      END ELSE BEGIN
+        FldMapHeadLoc.SETRANGE("Table ID",TableIDLoc);
+        FldMapHeadLoc.SETRANGE(Hide,FALSE);
+        FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+        FldMapHeadLoc.SETRANGE("Action Type",FldMapHeadLoc."Action Type"::Archive);
+        FldMapHeadLoc.SETRANGE("Action Object",FldMapHeadLoc."Action Object"::File);
+        IF NOT FldMapHeadLoc.FINDSET THEN
+          EXIT('');
+      END;
+
+      RecRefLoc.OPEN(TableIDLoc);
+      RecRefLoc.SETPOSITION(RecPositionPar);
+      IF RecRefLoc.GET(RecRefLoc.RECORDID) THEN;
+      FldMapLineLoc.SETRANGE("Entry No.",FldMapHeadLoc."Entry No.");
+      IF FldMapLineLoc.FINDSET THEN BEGIN
+        REPEAT
+          IF FldMapLineLoc."NAV Field No." = 0 THEN BEGIN
+            IF  FldMapLineLoc."Alternative Value" <> '' THEN BEGIN
+              IF FldMapFunctionLoc.GET(FldMapLineLoc."Alternative Value",FldMapLineLoc."Schema Type") THEN BEGIN
+                CLEAR(ReturnValueLoc);
+                FldMapFunctionLoc.GetAlternativeValue(FldMapHeadLoc."Entry No.",
+                                        TableIDLoc,
+                                        RecPositionPar,
+                                        FldMapHeadLoc."Action Object",
+                                        FldMapHeadLoc."Action Type",
+                                        '',
+                                        '',
+                                        ReturnValueLoc);
+                Filename += ReturnValueLoc[1];
+              END ELSE
+                Filename += FldMapLineLoc."Alternative Value";
+            END;
+          END
+          ELSE BEGIN
+            FldRefLoc := RecRefLoc.FIELD(FldMapLineLoc."NAV Field No.");
+            IF IsFlowField(FldMapLineLoc."Table ID",FldMapLineLoc."NAV Field No.") THEN
+              FldRefLoc.CALCFIELD;
+            Filename += FORMAT(FldRefLoc.VALUE);
+          END;
+        UNTIL FldMapLineLoc.NEXT = 0;
+      END;
+      //KVS002.kha stop
+    END;
+
+    PROCEDURE SetIndexFields@5007708(TableNamePar@5007701 : Text[250];RecPositionPar@5007700 : Text[1024];isChainedPrintingPar@1000000001 : Boolean;isPDFPar@1000000003 : Boolean;FieldMapNoPar@1000000006 : Integer;FileNamePar@1000000007 : Text[255]) : Text[100];
+    VAR
+      FldMapHeadLoc@5007702 : Record 5408912;
+      FldMapLineLoc@5007705 : Record 5408913;
+      FldMapFunctionLoc@5007710 : Record 5408914;
+      ECMBridgeJobLoc@5007706 : Record 5408920;
+      ECMBridgeIndexLoc@5007707 : Record 5408921;
+      ECMBridgeLinkedDocLoc@5007708 : Record 5408922;
+      TableIDLoc@5007703 : Integer;
+      LoopCountLoc@5007714 : Integer;
+      RecRefLoc@5007704 : RecordRef;
+      FldRefLoc@5007709 : FieldRef;
+      ReturnValueLoc@5007711 : ARRAY [1000] OF Text;
+      FieldArrayLoc@5007712 : ARRAY [4,1024] OF Text;
+      OptionValueAsTextLoc@5007713 : Text[250];
+      DocTypeLoc@1000000000 : Text[250];
+      RetValCountLoc@1000000002 : Integer;
+      DocNoLoc@1000000004 : Text[20];
+      DocDateLoc@1000000005 : Text[20];
+    BEGIN
+      //016.HAG/kh start
+      //die gesamte Funktion wurde nach SetIndexFieldsExt verschoben
+      EXIT(SetIndexFieldsExt(TableNamePar,RecPositionPar,isChainedPrintingPar,isPDFPar,0,0,TRUE));
+      //016.HAG/kh end
+    END;
+
+    PROCEDURE SetIndexFieldsExt@1000000057(TableNamePar@5007701 : Text[250];RecPositionPar@5007700 : Text[1024];isChainedPrintingPar@1000000001 : Boolean;isPDFPar@1000000003 : Boolean;FieldMapNoReportPar@1000000006 : Integer;FieldMapNoChainedPrintingPar@1000000007 : Integer;ShowHitlistChainedPrintingPar@1000000008 : Boolean) : Text[100];
+    VAR
+      FldMapHeadLoc@5007702 : Record 5408912;
+      FldMapLineLoc@5007705 : Record 5408913;
+      FldMapFunctionLoc@5007710 : Record 5408914;
+      ECMBridgeJobLoc@5007706 : Record 5408920;
+      ECMBridgeIndexLoc@5007707 : Record 5408921;
+      ECMBridgeLinkedDocLoc@5007708 : Record 5408922;
+      TableIDLoc@5007703 : Integer;
+      LoopCountLoc@5007714 : Integer;
+      RecRefLoc@5007704 : RecordRef;
+      FldRefLoc@5007709 : FieldRef;
+      ReturnValueLoc@5007711 : ARRAY [1000] OF Text;
+      FieldArrayLoc@5007712 : ARRAY [4,1024] OF Text;
+      OptionValueAsTextLoc@5007713 : Text[250];
+      DocTypeLoc@1000000000 : Text[250];
+      RetValCountLoc@1000000002 : Integer;
+      DocNoLoc@1000000004 : Text[20];
+      DocDateLoc@1000000005 : Text[20];
+      varValue@1000000009 : Variant;
+    BEGIN
+      // Check if Archive is active
+      //InitECMBridge;
+      ECMBridgeSetup.GET;
+      TableIDLoc := GetTableID(TableNamePar);
+
+      // Find Record
+      RecRefLoc.OPEN(TableIDLoc);
+      RecRefLoc.SETPOSITION(RecPositionPar);
+      IF RecRefLoc.GET(RecRefLoc.RECORDID) THEN; // Check Error?
+
+      // Find Fieldmapping
+      //016.HAG/kh start
+      IF FieldMapNoReportPar = 0 THEN BEGIN
+        FldMapHeadLoc.SETRANGE("Action Type",FldMapHeadLoc."Action Type"::Archive);
+        FldMapHeadLoc.SETRANGE("Action Object",FldMapHeadLoc."Action Object"::Report);
+        FldMapHeadLoc.SETRANGE("Table ID",TableIDLoc);
+        FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+      END ELSE BEGIN
+        FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+        FldMapHeadLoc.SETRANGE("Entry No.",FieldMapNoReportPar);
+      END;
+      //016.HAG/kh end
+
+      IF FldMapHeadLoc.FINDSET THEN BEGIN
+      // Write new Job
+        ECMBridgeJobLoc.INIT;
+      //005.HAG/kh start
+        //ECMBridgeJobLoc.Company := COMPANYNAME;
+        ECMBridgeJobLoc.Company := ECMBridgeSetup."Company Name";
+      //005.HAG/kh end
+        ECMBridgeJobLoc.DocumentID := GetUniqueID;
+      //004.HAG/kh start
+        ECMBridgeJobLoc.CreationDate := TODAY;
+        ECMBridgeJobLoc.CreationTime := TIME;
+        ECMBridgeJobLoc.User := COPYSTR(USERID,1,50);
+      //004.HAG/kh end
+        DocTypeLoc := FldMapHeadLoc.Schema;
+      //002.HAG/kh start
+        //IF (((TableIDLoc = DATABASE::"Sales Header") OR (TableIDLoc = DATABASE::"Purchase Header")) AND (FldMapHeadLoc."Action Type" = FldMapHeadLoc."Action Type"::Archive)) THEN
+        IF FldMapHeadLoc."Action Type" = FldMapHeadLoc."Action Type"::Archive THEN
+          DocTypeLoc := GetDocType(RecRefLoc,FldMapHeadLoc.Schema,TableIDLoc,FldMapHeadLoc."Field No. Schema Extension");
+      //002.HAG/kh end
+        ECMBridgeJobLoc.Definition := DocTypeLoc;
+        ECMBridgeJobLoc.FieldmappingNo := FldMapHeadLoc."Entry No.";
+        ECMBridgeJobLoc.IsRevision := FldMapHeadLoc.Revision;
+        //Set Flag for Multiple Archiving
+        ECMBridgeJobLoc.MultipleArchiving := FALSE;
+        IF FldMapHeadLoc."Multiple Archiving" = 0 THEN
+          ECMBridgeJobLoc.MultipleArchiving := TRUE;
+
+        ECMBridgeJobLoc.Status := ECMBridgeJobLoc.Status::Created;
+        ECMBridgeJobLoc."Table Name" := TableNamePar;
+        ECMBridgeJobLoc."Record Position" := COPYSTR(RecPositionPar,1,250);
+
+        IF isPDFPar THEN BEGIN
+          //Special fÅr Protics, start
+          //DocNoLoc := FORMAT(RecRefLoc.FIELD(3));
+          //DocDateLoc := FORMAT(RecRefLoc.FIELD(99));
+          //ECMBridgeJobLoc.PrintPath := ECMBridgeSetup.PrintPath + '\' + DocNoLoc + '_' + DocDateLoc + '.pdf';
+          //Special fÅr Protics, end
+          //Special fÅr Prego, start
+          //ECMBridgeJobLoc.PrintPath := ECMBridgeSetup.PrintPath + '\DUP_' + GetUniqueID + '.pdf';
+          //Special fÅr Prego, end
+        //024, start
+          IF FldMapHeadLoc."PDF Name Template" = '' THEN
+            ECMBridgeJobLoc.PrintPath := ECMBridgeSetup.PrintPath + '\' + GetUniqueID + '.pdf'
+          ELSE
+            IF ECMBridgeSetup.PrintPath <> '' THEN
+              ECMBridgeJobLoc.PrintPath := ECMBridgeSetup.PrintPath + '\' + ResolvePdfNameTemplate(FldMapHeadLoc."PDF Name Template", RecRefLoc) + '.pdf'
+            ELSE
+              ECMBridgeJobLoc.PrintPath := ResolvePdfNameTemplate(FldMapHeadLoc."PDF Name Template", RecRefLoc) + '.pdf'
+        //024, end
+        END ELSE
+          ECMBridgeJobLoc.PrintPath := '';
+        ECMBridgeJobLoc.PrintAsPDF := isPDFPar;
+
+        ECMBridgeJobLoc."Add Business Paper" := FldMapHeadLoc."Add Business Paper";
+        ECMBridgeJobLoc."Business Paper Code" := FldMapHeadLoc."Business Paper Code";
+      //015.HAG/kh start
+        ECMBridgeJobLoc.ServerUrl := ECMBridgeSetup.URL;
+      //015.HAG/kh end
+        IF ECMBridgeJobLoc.INSERT THEN;
+
+      // Write Job Index Lines
+        CLEAR(FldMapLineLoc);
+        FldMapLineLoc.SETRANGE("Entry No.",FldMapHeadLoc."Entry No.");
+        IF FldMapLineLoc.FINDSET THEN BEGIN
+          LoopCountLoc := 1;
+          REPEAT
+            FldMapLineLoc.CALCFIELDS("Schema Field Name");
+
+            ECMBridgeIndexLoc.INIT;
+            ECMBridgeIndexLoc.JobNo := ECMBridgeJobLoc."No.";
+            ECMBridgeIndexLoc.DMSFieldName := FldMapLineLoc."Schema Field Name";
+            ECMBridgeIndexLoc.LineNo := LoopCountLoc;
+
+            IF FldMapLineLoc."NAV Field No." = 0 THEN BEGIN
+              ECMBridgeIndexLoc.DMSFieldValue := FldMapLineLoc."Alternative Value";
+              IF FldMapFunctionLoc.GET(FldMapLineLoc."Alternative Value",FldMapLineLoc."Schema Type") THEN BEGIN
+                CLEAR(ReturnValueLoc);
+                FldMapFunctionLoc.GetAlternativeValue(FldMapHeadLoc."Entry No.",
+                                          TableIDLoc,
+                                          RecPositionPar,
+                                          FldMapHeadLoc."Action Object",
+                                          FldMapHeadLoc."Action Type",
+                                          '',
+                                          '',
+                                          ReturnValueLoc);
+
+      //029.KVS/kh, start
+                FOR RetValCountLoc := 1 TO 1000 DO
+                  IF ((RetValCountLoc = 1)  AND (FldMapHeadLoc."Action Type" = FldMapHeadLoc."Action Type"::Archive)) OR (ReturnValueLoc[RetValCountLoc] <> '') THEN BEGIN
+      //029.KVS/kh, end
+                    ECMBridgeIndexLoc.LineNo := LoopCountLoc;
+                    ECMBridgeIndexLoc.DMSFieldValue := ReturnValueLoc[RetValCountLoc];
+                    ECMBridgeIndexLoc.IsFilter := FldMapLineLoc.IsKeyField;
+                    IF ECMBridgeIndexLoc.INSERT THEN;
+                    LoopCountLoc += 1;
+                  END;
+              END ELSE BEGIN
+                IF ECMBridgeIndexLoc.INSERT THEN;
+                LoopCountLoc += 1;
+                END;
+            END ELSE BEGIN
+              FldRefLoc := RecRefLoc.FIELD(FldMapLineLoc."NAV Field No.");
+              IF IsFlowField(FldMapLineLoc."Table ID",FldMapLineLoc."NAV Field No.") THEN
+                FldRefLoc.CALCFIELD;
+
+              OptionValueAsTextLoc := GetOptionValue(RecRefLoc.NUMBER,FldRefLoc.NUMBER,RecRefLoc.GETPOSITION(FALSE));
+      //019.HAG/kh start
+              IF OptionValueAsTextLoc <> '' THEN
+                ECMBridgeIndexLoc.DMSFieldValue := OptionValueAsTextLoc
+              ELSE BEGIN
+                varValue := FldRefLoc.VALUE;
+      //023 start
+                IF varValue.ISDATE THEN
+                  ECMBridgeIndexLoc.DMSFieldValue := NormalizeDate(varValue)
+                ELSE IF varValue.ISDECIMAL THEN
+                  ECMBridgeIndexLoc.DMSFieldValue := FORMAT(varValue, 0, 1)
+      //023 end
+                ELSE
+                  ECMBridgeIndexLoc.DMSFieldValue := FORMAT(FldRefLoc.VALUE);
+              END;
+      //        ELSE
+      //          ECMBridgeIndexLoc.DMSFieldValue := FORMAT(FldRefLoc.VALUE);
+      //019.HAG/kh end
+              ECMBridgeIndexLoc.IsFilter := FldMapLineLoc.IsKeyField;
+      //KVS005.kha start
+      //        IF ECMBridgeIndexLoc.INSERT THEN;
+              IF ECMBridgeIndexLoc.DMSFieldValue <> '' THEN BEGIN
+                IF ECMBridgeIndexLoc.INSERT THEN;
+              END;
+      //KVS005.kha end
+              LoopCountLoc += 1;
+            END;
+          UNTIL FldMapLineLoc.NEXT = 0;
+          COMMIT;
+        END;
+        IF isChainedPrintingPar THEN BEGIN
+          SearchLinkedDocs(TableIDLoc,ECMBridgeJobLoc."No.",RecPositionPar,FieldMapNoChainedPrintingPar,ShowHitlistChainedPrintingPar);
+          EXIT (GetDocID(TableNamePar, RecPositionPar));
+       END ELSE
+      //021.HAG/kh start
+      //    IF isPDFPar THEN
+      //      EXIT('®~#LP2#~®' + FORMAT(ECMBridgeJobLoc.DocumentID))
+      //    ELSE
+      //      EXIT('®~#LP0#~®' + FORMAT(ECMBridgeJobLoc.DocumentID));
+          IF isPDFPar THEN
+            EXIT('®~#' + ECMBridgeSetup.DatabaseCode + '2#~®' + FORMAT(ECMBridgeJobLoc.DocumentID))
+          ELSE
+            EXIT('®~#' + ECMBridgeSetup.DatabaseCode + '0#~®' + FORMAT(ECMBridgeJobLoc.DocumentID));
+      //021.HAG/kh end
+      END;
+    END;
+
+    PROCEDURE SetIndexFieldsDirectAccess@1000000054(TableIdPar@1000000003 : Integer;RecPositionPar@5007700 : Text[1024];FieldMapNoPar@1000000001 : Integer) : Text[100];
+    VAR
+      FldMapHeadLoc@5007702 : Record 5408912;
+      FldMapLineLoc@5007705 : Record 5408913;
+      FldMapFunctionLoc@5007710 : Record 5408914;
+      ECMBridgeJobLoc@5007706 : Record 5408920;
+      ECMBridgeIndexLoc@5007707 : Record 5408921;
+      ECMBridgeLinkedDocLoc@5007708 : Record 5408922;
+      LoopCountLoc@5007714 : Integer;
+      RecRefLoc@5007704 : RecordRef;
+      FldRefLoc@5007709 : FieldRef;
+      ReturnValueLoc@5007711 : Variant;
+      FieldArrayLoc@5007712 : ARRAY [4,1024] OF Variant;
+      OptionValueAsTextLoc@5007713 : Text[250];
+      DocTypeLoc@1000000000 : Text[250];
+      RetValCountLoc@1000000002 : Integer;
+      DocNoLoc@1000000004 : Text[20];
+      DocDateLoc@1000000005 : Text[20];
+    BEGIN
+      ECMBridgeSetup.GET;
+      // Find Record
+      RecRefLoc.OPEN(TableIdPar);
+      RecRefLoc.SETPOSITION(RecPositionPar);
+      IF RecRefLoc.GET(RecRefLoc.RECORDID) THEN; // Check Error?
+
+      // Find Fieldmapping
+      FldMapHeadLoc.SETRANGE("Entry No.",FieldMapNoPar);
+      IF FldMapHeadLoc.FINDSET THEN BEGIN
+      // Write new Job
+        ECMBridgeJobLoc.INIT;
+        ECMBridgeJobLoc.Company := ECMBridgeSetup."Company Name";
+        ECMBridgeJobLoc.DocumentID := GetUniqueID;
+        ECMBridgeJobLoc.CreationDate := TODAY;
+        ECMBridgeJobLoc.CreationTime := TIME;
+        ECMBridgeJobLoc.User := COPYSTR(USERID,1,50);
+        ECMBridgeJobLoc.Definition := FldMapHeadLoc.Schema;
+        ECMBridgeJobLoc.FieldmappingNo := FldMapHeadLoc."Entry No.";
+        ECMBridgeJobLoc.IsRevision := FldMapHeadLoc.Revision;
+        ECMBridgeJobLoc.MultipleArchiving := FALSE;
+        IF FldMapHeadLoc."Multiple Archiving" = 0 THEN
+          ECMBridgeJobLoc.MultipleArchiving := TRUE;
+        ECMBridgeJobLoc.Status := ECMBridgeJobLoc.Status::Created;
+        ECMBridgeJobLoc."Table Name" := RecRefLoc.NAME;
+        ECMBridgeJobLoc."Record Position" := COPYSTR(RecPositionPar,1,250);
+        ECMBridgeJobLoc.PrintPath := '';
+        ECMBridgeJobLoc.PrintAsPDF := FALSE;
+        ECMBridgeJobLoc."Add Business Paper" := FldMapHeadLoc."Add Business Paper";
+        ECMBridgeJobLoc."Business Paper Code" := FldMapHeadLoc."Business Paper Code";
+        IF ECMBridgeJobLoc.INSERT THEN;
+
+      // Write Job Index Lines
+        CLEAR(FldMapLineLoc);
+        FldMapLineLoc.SETRANGE("Entry No.",FldMapHeadLoc."Entry No.");
+        IF FldMapLineLoc.FINDSET THEN BEGIN
+          LoopCountLoc := 1;
+          REPEAT
+            FldMapLineLoc.CALCFIELDS("Schema Field Name");
+            ECMBridgeIndexLoc.INIT;
+            ECMBridgeIndexLoc.JobNo := ECMBridgeJobLoc."No.";
+            ECMBridgeIndexLoc.DMSFieldName := FldMapLineLoc."Schema Field Name";
+            ECMBridgeIndexLoc.LineNo := LoopCountLoc;
+
+            IF FldMapLineLoc."NAV Field No." = 0 THEN BEGIN
+              ECMBridgeIndexLoc.DMSFieldValue := FldMapLineLoc."Alternative Value";
+              IF FldMapFunctionLoc.GET(FldMapLineLoc."Alternative Value",FldMapLineLoc."Schema Type") THEN BEGIN
+                CLEAR(ReturnValueLoc);
+                FldMapFunctionLoc.GetAlternativeValueDA(FldMapHeadLoc."Entry No.",
+                                          TableIdPar,
+                                          RecPositionPar,
+                                          FldMapHeadLoc."Action Object",
+                                          FldMapHeadLoc."Action Type",
+                                          '',
+                                          '',
+                                          FieldArrayLoc,
+                                          LoopCountLoc,
+                                          ReturnValueLoc);
+
+                IF FORMAT(ReturnValueLoc) <> '' THEN BEGIN
+                  ECMBridgeIndexLoc.LineNo := LoopCountLoc;
+                  ECMBridgeIndexLoc.DMSFieldValue := ReturnValueLoc;
+                  ECMBridgeIndexLoc.IsFilter := FldMapLineLoc.IsKeyField;
+                  IF ECMBridgeIndexLoc.INSERT THEN;
+                  LoopCountLoc += 1;
+                END;
+              END ELSE BEGIN
+                IF ECMBridgeIndexLoc.INSERT THEN;
+                LoopCountLoc += 1;
+                END;
+            END ELSE BEGIN
+              FldRefLoc := RecRefLoc.FIELD(FldMapLineLoc."NAV Field No.");
+              IF IsFlowField(FldMapLineLoc."Table ID",FldMapLineLoc."NAV Field No.") THEN
+                FldRefLoc.CALCFIELD;
+
+              OptionValueAsTextLoc := GetOptionValue(RecRefLoc.NUMBER,FldRefLoc.NUMBER,RecRefLoc.GETPOSITION(FALSE));
+              IF OptionValueAsTextLoc <> '' THEN
+                ECMBridgeIndexLoc.DMSFieldValue := OptionValueAsTextLoc
+              ELSE
+                ECMBridgeIndexLoc.DMSFieldValue := FORMAT(FldRefLoc.VALUE);
+              ECMBridgeIndexLoc.IsFilter := FldMapLineLoc.IsKeyField;
+              IF ECMBridgeIndexLoc.INSERT THEN;
+              LoopCountLoc += 1;
+            END;
+          UNTIL FldMapLineLoc.NEXT = 0;
+          COMMIT;
+        END;
+        EXIT(FORMAT(ECMBridgeJobLoc.DocumentID));
+      END;
+    END;
+
+    PROCEDURE SearchLinkedDocs@1000000001(TableIDPar@1000000001 : Integer;JobNoPar@1000000008 : Integer;RecPositionPar@1000000000 : Text[1024];FieldMapNoChainedPrintingPar@1000000009 : Integer;ShowHitlistChainedPrintingPar@1000000010 : Boolean);
+    VAR
+      FldMapHeadLoc@1000000005 : Record 5408912;
+      RecRefLoc@1000000004 : RecordRef;
+      FldRefLoc@1000000003 : FieldRef;
+      CategoryLoc@1000000002 : Text[1024];
+      QueryParamsLoc@1000000006 : Text;
+      HitlistByButtonLoc@1000000007 : Page 5408930;
+      QueryLoc@1000000011 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Query" RUNONCLIENT;
+      HitCountLoc@1000000012 : Integer;
+      ECMBridgeLinkedDocLoc@1000000013 : Record 5408922;
+      ECMBridgeLinkedDocLoc2@1000000014 : Record 5408922;
+      iLoc@1000000015 : Integer;
+    BEGIN
+      CategoryLoc := '';
+      RecRefLoc.OPEN(TableIDPar);
+      RecRefLoc.SETPOSITION(RecPositionPar);
+      IF RecRefLoc.GET(RecRefLoc.RECORDID) THEN;
+
+      //Find Fieldmapping
+      //016.HAG/kh start
+      IF FieldMapNoChainedPrintingPar = 0 THEN BEGIN
+        FldMapHeadLoc.SETRANGE("Action Type",FldMapHeadLoc."Action Type"::Query);
+        FldMapHeadLoc.SETRANGE("Action Object",FldMapHeadLoc."Action Object"::Report);
+        FldMapHeadLoc.SETRANGE("Table ID",TableIDPar);
+        FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+      END ELSE BEGIN
+        FldMapHeadLoc.SETRANGE(Disabled,FALSE);
+        FldMapHeadLoc.SETRANGE("Entry No.",FieldMapNoChainedPrintingPar);
+      END;
+      //016.HAG/kh end
+      IF FldMapHeadLoc.FINDSET THEN BEGIN
+        QueryParamsLoc := StartArchiveOrQuery(TableIDPar,FldMapHeadLoc,RecPositionPar,CategoryLoc);
+      //016.HAG/kh start
+        IF ShowHitlistChainedPrintingPar THEN BEGIN
+          HitlistByButtonLoc.InitECMBridgeQueryParams(QueryParamsLoc,JobNoPar,TRUE,'');
+          HitlistByButtonLoc.RUNMODAL;
+        END ELSE BEGIN
+          //026.HAG/kh start
+          //QueryLoc := QueryLoc.Query;
+          QueryLoc := QueryLoc.Query(ClientSession);
+          //026.HAG/kh end
+          QueryLoc.SetFieldValues(QueryParamsLoc);
+          HitCountLoc := QueryLoc.Search();
+          IF HitCountLoc > 0 THEN BEGIN
+            ECMBridgeLinkedDocLoc.INIT;
+            ECMBridgeLinkedDocLoc2.SETRANGE(JobNo,JobNoPar);
+            IF ECMBridgeLinkedDocLoc2.FINDLAST THEN
+              ECMBridgeLinkedDocLoc.LineNo := ECMBridgeLinkedDocLoc2.LineNo
+            ELSE BEGIN
+              ECMBridgeLinkedDocLoc.LineNo := 0;
+              REPEAT
+                ECMBridgeLinkedDocLoc.JobNo := JobNoPar;
+                ECMBridgeLinkedDocLoc.LineNo += 10000;
+                ECMBridgeLinkedDocLoc.Type := ECMBridgeLinkedDocLoc.Type::DMS;
+                ECMBridgeLinkedDocLoc.ID := QueryLoc.GetValue('$Id');
+                ECMBridgeLinkedDocLoc.INSERT;
+              UNTIL QueryLoc.Next = FALSE;
+            END;
+          END;
+        END;
+      //016.HAG/kh end
+      END;
+    END;
+
+    PROCEDURE SetLinkedDocs@1000000002(JobNoPar@1000000001 : Integer;SelectedDocsArrayPar@1000000003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT);
+    VAR
+      ECMBridgeLinkedDocLoc@1000000000 : Record 5408922;
+      ECMBridgeLinkedDocLoc2@1000000005 : Record 5408922;
+      LengthLoc@1000000002 : Integer;
+      iLoc@1000000004 : Integer;
+    BEGIN
+      InitECMBridge;
+      LengthLoc := SelectedDocsArrayPar.Length - 1;
+      ECMBridgeLinkedDocLoc2.SETRANGE(JobNo,JobNoPar);
+      IF ECMBridgeLinkedDocLoc2.FINDLAST THEN
+        ECMBridgeLinkedDocLoc.LineNo := ECMBridgeLinkedDocLoc2.LineNo
+      ELSE
+        ECMBridgeLinkedDocLoc.LineNo := 0;
+
+      ECMBridgeLinkedDocLoc.INIT;
+      FOR iLoc := 0 TO LengthLoc DO BEGIN
+        ECMBridgeLinkedDocLoc.JobNo := JobNoPar;
+        ECMBridgeLinkedDocLoc.LineNo += 10000;
+        ECMBridgeLinkedDocLoc.Type := ECMBridgeLinkedDocLoc.Type::DMS;
+        ECMBridgeLinkedDocLoc.ID := SelectedDocsArrayPar.GetValue(iLoc);
+        ECMBridgeLinkedDocLoc.INSERT;
+      END;
+    END;
+
+    PROCEDURE GetDocID@1000000015(TableNamePar@1000000000 : Text[250];RecPositionPar@1000000001 : Text[1024]) : Text;
+    VAR
+      ECMBridgeJobLoc@1000000002 : Record 5408920;
+      ECMBridgeLinkedDocLoc@1000000003 : Record 5408922;
+    BEGIN
+      //021.HAG/kh, start
+      ECMBridgeSetup.GET;
+      //021.HAG/kh, end
+      ECMBridgeJobLoc.SETRANGE("Table Name",TableNamePar);
+      ECMBridgeJobLoc.SETRANGE("Record Position",COPYSTR(RecPositionPar,1,250));
+      IF ECMBridgeJobLoc.FINDLAST THEN BEGIN
+        ECMBridgeLinkedDocLoc.SETRANGE(JobNo,ECMBridgeJobLoc."No.");
+        IF ECMBridgeLinkedDocLoc.FINDFIRST THEN BEGIN
+      //021.HAG/kh, start
+      //    IF ECMBridgeJobLoc.PrintAsPDF THEN
+      //      EXIT('®~#LP3#~®' + FORMAT(ECMBridgeJobLoc.DocumentID))
+      //    ELSE
+      //      EXIT('®~#LP1#~®' + FORMAT(ECMBridgeJobLoc.DocumentID));
+      //    END ELSE
+      //    IF ECMBridgeJobLoc.PrintAsPDF THEN
+      //      EXIT('®~#LP2#~®' + FORMAT(ECMBridgeJobLoc.DocumentID))
+      //    ELSE
+      //      EXIT('®~#LP0#~®' + FORMAT(ECMBridgeJobLoc.DocumentID));
+          IF ECMBridgeJobLoc.PrintAsPDF THEN
+            EXIT('®~#' + ECMBridgeSetup.DatabaseCode + '3#~®' + FORMAT(ECMBridgeJobLoc.DocumentID))
+          ELSE
+            EXIT('®~#' + ECMBridgeSetup.DatabaseCode + '1#~®' + FORMAT(ECMBridgeJobLoc.DocumentID));
+        END ELSE
+          IF ECMBridgeJobLoc.PrintAsPDF THEN
+            EXIT('®~#' + ECMBridgeSetup.DatabaseCode + '2#~®' + FORMAT(ECMBridgeJobLoc.DocumentID))
+          ELSE
+            EXIT('®~#' + ECMBridgeSetup.DatabaseCode + '0#~®' + FORMAT(ECMBridgeJobLoc.DocumentID));
+      //021.HAG/kh, end
+      END;
+    END;
+
+    LOCAL PROCEDURE GetUniqueID@5007709() : Text[40];
+    BEGIN
+      EXIT(DELCHR(CREATEGUID,'=','{-}'));
+    END;
+
+    PROCEDURE GetOptionValue@8(TableIDPar@1001 : Integer;FieldIDPar@1002 : Integer;RecPositionPar@1007 : Text[1024]) OptionText : Text[250];
+    VAR
+      RecRefLoc@1005 : RecordRef;
+      FldRefLoc@1006 : FieldRef;
+      FieldLoc@1000 : Record 2000000041;
+      TempTextLoc@1003 : Text[250];
+      TempIntegerLoc@1004 : Integer;
+    BEGIN
+      IF FieldLoc.GET(TableIDPar,FieldIDPar) THEN
+        IF FieldLoc.Type = FieldLoc.Type::Option THEN BEGIN
+          RecRefLoc.OPEN(TableIDPar);
+          RecRefLoc.SETPOSITION(RecPositionPar);
+          RecRefLoc.GET(RecRefLoc.RECORDID);
+          FldRefLoc := RecRefLoc.FIELD(FieldIDPar);
+          TempIntegerLoc := FldRefLoc.VALUE;
+          TempIntegerLoc += 1;
+          TempTextLoc := FldRefLoc.OPTIONCAPTION;
+          OptionText := SELECTSTR(TempIntegerLoc,TempTextLoc);
+          EXIT(OptionText);
+        END ELSE
+          EXIT('')
+      ELSE
+        ERROR(Text0004,FieldIDPar,TableIDPar);
+    END;
+
+    LOCAL PROCEDURE NormalizeDate@1000000060(date@1000000000 : Date) : Text[10];
+    VAR
+      day@1000000001 : Text[10];
+      month@1000000002 : Text[10];
+      year@1000000003 : Text[10];
+      varDate@1000000004 : Date;
+    BEGIN
+      //025.HAG/kh start
+      IF date = 0D THEN
+        EXIT ('');
+      //025.HAG/kh end
+      //019.HAG/kh start
+      day := FORMAT(DATE2DMY(date, 1));
+      IF STRLEN(day) < 2 THEN
+        day := '0' + day;
+      month := FORMAT(DATE2DMY(date,2));
+      IF STRLEN(month) < 2 THEN
+        month := '0' + month;
+      year := FORMAT(DATE2DMY(date,3));
+      EXIT(day +'.'+ month + '.' + year);
+      //019.HAG/kh end
+    END;
+
+    LOCAL PROCEDURE ResolvePdfNameTemplate@1000000062(TemplatePar@1000000000 : Text[250];RecRefPar@1000000001 : RecordRef) : Text[250];
+    VAR
+      nameLoc@1000000002 : Text[250];
+      templateLoc@1000000003 : Text[250];
+      escapePosLoc@1000000004 : Integer;
+      fieldIdLoc@1000000005 : Text[250];
+      fieldValueLoc@1000000006 : Text[250];
+      fieldNoLoc@1000000007 : Integer;
+    BEGIN
+      templateLoc := TemplatePar;
+      WHILE STRLEN(templateLoc) > 0 DO BEGIN
+        escapePosLoc := STRPOS(templateLoc, '%');
+        IF escapePosLoc > 0 THEN BEGIN
+          IF escapePosLoc > 1 THEN
+            nameLoc += COPYSTR(templateLoc, 1, escapePosLoc-1);
+          templateLoc := COPYSTR(templateLoc, escapePosLoc+1);
+          escapePosLoc := STRPOS(templateLoc, '%'); // evtl. fehlendes % absichern
+          fieldIdLoc := COPYSTR(templateLoc, 1, escapePosLoc-1);
+          templateLoc := COPYSTR(templateLoc, escapePosLoc+1);
+          IF fieldIdLoc = 'UID' THEN
+            fieldValueLoc := GetUniqueID
+          ELSE BEGIN
+            EVALUATE(fieldNoLoc, fieldIdLoc);
+            fieldValueLoc := FORMAT(RecRefPar.FIELD(fieldNoLoc));
+          END;
+          nameLoc += fieldValueLoc;
+        END ELSE BEGIN
+          nameLoc += templateLoc;
+          templateLoc := '';
+        END;
+      END;
+      EXIT (nameLoc);
+    END;
+
+    PROCEDURE "*********************Functions for SAPERION Direct Access*********************"@1000000043();
+    BEGIN
+    END;
+
+    PROCEDURE InitDirectAccess@1000000019() : Boolean;
+    VAR
+      ResultLoc@1000000000 : Boolean;
+    BEGIN
+      //013.HAG/kh start
+      IF NOT DirectAccessActive THEN
+        EXIT(FALSE);
+      ECMBridgeSetup.TESTFIELD(License);
+      ECMBridgeSetup.TESTFIELD("Data Separator");
+      Saperion := Saperion.EcmBridgeSaperion;
+      Saperion.Cleanup;
+      Saperion.ParameterSeparator(ECMBridgeSetup."Data Separator");
+      ResultLoc := Saperion.SetCommand('unlock',ECMBridgeSetup.License);
+      IF NOT ResultLoc THEN BEGIN
+        ERROR(Text0031);
+        EXIT (FALSE);
+      END;
+      IF ECMBridgeSetup."Hide Structure Window" THEN
+        Saperion.SetCommand('hidestructwindow','true')
+      ELSE
+        Saperion.SetCommand('hidestructwindow','false');
+      Saperion.SetCommand('useexistingsession','true');
+      EXIT (TRUE);
+      //013.HAG/kh end
+    END;
+
+    PROCEDURE DirectAccessActive@1000000016() : Boolean;
+    BEGIN
+      //013.HAG/kh start
+      IF NOT ECMBridgeSetup.GET THEN
+        EXIT(FALSE);
+      EXIT(ECMBridgeSetup."SAPERION Direct Access Active");
+      //013.HAG/kh end
+    END;
+
+    PROCEDURE GetSaperionSetup@1000000023();
+    BEGIN
+
+      IF NOT CONFIRM(Text0009,TRUE) THEN
+        EXIT;
+      InitDirectAccess;
+      Window.OPEN('#1###################################\'+
+                  '@2@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
+      BuildDDCList;
+      BuildDDCFieldList;
+      BuildMaskList;
+      Window.CLOSE;
+    END;
+
+    PROCEDURE BuildDDCList@1000000014();
+    VAR
+      ECMBridgeDefLoc@1000000000 : Record 5408907;
+      iLoc@1000000001 : Integer;
+      NoOfDatabasesLoc@1000000002 : Integer;
+    BEGIN
+      //013.HAG/kh start
+      ECMBridgeDefLoc.SETRANGE("Schema Type", ECMBridgeDefLoc."Schema Type"::SAPERION);
+      ECMBridgeDefLoc.DELETEALL;
+      Window.UPDATE(1,Text0006);
+
+      NoOfDatabasesLoc := Saperion.SetCommand('DatabaseCount','');
+      IF NoOfDatabasesLoc >0 THEN BEGIN
+        FOR iLoc := 1 TO NoOfDatabasesLoc DO BEGIN
+          Window.UPDATE(2,ROUND(iLoc/NoOfDatabasesLoc*10000,1));
+          ECMBridgeDefLoc.INIT;
+          ECMBridgeDefLoc."Schema Type" := ECMBridgeDefLoc."Schema Type"::SAPERION;
+          ECMBridgeDefLoc.Name := Saperion.SetCommand('GetDDCName',iLoc);
+          IF NOT ECMBridgeDefLoc.INSERT THEN
+            ECMBridgeDefLoc.MODIFY;
+        END;
+      END;
+      //013.HAG/kh end
+    END;
+
+    PROCEDURE BuildDDCFieldList@1000000013();
+    VAR
+      ECMBridgeDefLoc@1000000004 : Record 5408907;
+      ECMBridgeFieldLoc@1000000003 : Record 5408908;
+      NoOfFieldsLoc@1000000002 : Integer;
+      iLoc@1000000001 : Integer;
+      i2Loc@1000000000 : Integer;
+    BEGIN
+      //013.HAG/kh start
+      ECMBridgeFieldLoc.SETRANGE("Schema Type", ECMBridgeDefLoc."Schema Type"::SAPERION);
+      ECMBridgeFieldLoc.DELETEALL;
+
+      ECMBridgeDefLoc.SETRANGE("Schema Type", ECMBridgeDefLoc."Schema Type"::SAPERION);
+      IF ECMBridgeDefLoc.FINDSET THEN BEGIN
+        REPEAT
+          Window.UPDATE(1,Text0007 + ':'+ECMBridgeDefLoc.Name);
+          iLoc := 1;
+          Saperion.SetCommand('Definition',ECMBridgeDefLoc.Name);
+          NoOfFieldsLoc := Saperion.SetCommand('DDCFieldCount','');
+          FOR i2Loc := 1 TO NoOfFieldsLoc DO BEGIN
+            Window.UPDATE(2,ROUND(iLoc/NoOfFieldsLoc * 10000,1));
+            ECMBridgeFieldLoc.INIT;
+            ECMBridgeFieldLoc."Schema Type" := ECMBridgeDefLoc."Schema Type"::SAPERION;
+            ECMBridgeFieldLoc."Schema Name" := ECMBridgeDefLoc.Name;
+            ECMBridgeFieldLoc."No." := i2Loc;
+            ECMBridgeFieldLoc.Name := Saperion.SetCommand('DDCFieldName',i2Loc);
+            ECMBridgeFieldLoc.Type := Saperion.SetCommand('DDCFieldType',i2Loc);
+            ECMBridgeFieldLoc."Has Lookup Table" := Saperion.SetCommand('DDCFieldHasLookup',i2Loc);
+            ECMBridgeFieldLoc.Index := Saperion.SetCommand('DDCFieldIsIndex',i2Loc);
+            ECMBridgeFieldLoc.Mandatory := Saperion.SetCommand('DDCFieldIsMandatory',i2Loc);
+            ECMBridgeFieldLoc."Multi Value" := Saperion.SetCommand('DDCFieldIsMultivalue',i2Loc);
+            ECMBridgeFieldLoc.Unique := Saperion.SetCommand('DDCFieldIsUnique',i2Loc);
+            ECMBridgeFieldLoc.Length := Saperion.SetCommand('DDCFieldLength',i2Loc);
+            ECMBridgeFieldLoc."Lookup Table" := Saperion.SetCommand('DDCFieldLookupTable',i2Loc);
+            ECMBridgeFieldLoc."Lookup Table FIeld" := Saperion.SetCommand('DDCFieldLookupTableField',i2Loc);
+            ECMBridgeFieldLoc."Lookup Table Is Direct" := Saperion.SetCommand('DDCFieldLookupTableIsDirect',i2Loc);
+            ECMBridgeFieldLoc."Multi Value Separators" := Saperion.SetCommand('DDCFieldMultivalueSeparators',i2Loc);
+            ECMBridgeFieldLoc."Lookup Table Mask" := Saperion.SetCommand('DDCFieldLookupTableMask',i2Loc);
+            IF NOT ECMBridgeFieldLoc.INSERT THEN
+              ECMBridgeFieldLoc.MODIFY;
+            iLoc += 1;
+          END;
+          ECMBridgeDefLoc."Number Of Fields" := NoOfFieldsLoc;
+          ECMBridgeDefLoc.MODIFY;
+        UNTIL ECMBridgeDefLoc.NEXT = 0;
+      END;
+      //013.HAG/kh end
+    END;
+
+    PROCEDURE BuildMaskList@1000000011();
+    VAR
+      DefinitionLoc@1000000003 : Record 5408907;
+      MaskLoc@1000000002 : Record 5408910;
+      iLoc@1000000001 : Integer;
+      NoOfEntriesLoc@1000000000 : Integer;
+    BEGIN
+      //013.HAG/kh start
+      MaskLoc.DELETEALL;
+      DefinitionLoc.SETRANGE("Schema Type", DefinitionLoc."Schema Type"::SAPERION);
+      IF DefinitionLoc.FINDSET THEN BEGIN
+        REPEAT
+          Window.UPDATE(1,Text0008 + ':' + DefinitionLoc.Name);
+          Saperion.SetCommand('definition',DefinitionLoc.Name);
+          NoOfEntriesLoc := Saperion.SetCommand('MaskCount','');
+          FOR iLoc := 1 TO NoOfEntriesLoc DO BEGIN
+            Window.UPDATE(2,ROUND(iLoc/NoOfEntriesLoc*10000,1));
+            MaskLoc.INIT;
+            MaskLoc."DDC Name" := DefinitionLoc.Name;
+            MaskLoc.Name := Saperion.SetCommand('GetMaskName',iLoc);
+            MaskLoc.Type := Saperion.SetCommand('GetMaskType',iLoc);
+            IF NOT MaskLoc.INSERT THEN
+              MaskLoc.MODIFY;
+          END;
+        UNTIL DefinitionLoc.NEXT = 0;
+      END;
+      //013.HAG/kh, end
+    END;
+
+    PROCEDURE DeleteDocument@1000000020(Uid@1000000000 : Text[250]) : Boolean;
+    BEGIN
+      //013.HAG/kh, start
+      InitDirectAccess;
+      EXIT (Saperion.SetCommand('deletedocument',Uid));
+      //013.HAG/kh, end
+    END;
+
+    PROCEDURE FindBarcode@1000000026(VAR FieldArray@1000000000 : ARRAY [4,1024] OF Variant;FieldCount@1000000001 : Integer) : Text[50];
+    VAR
+      UidLoc@1000000002 : Text[50];
+      iLoc@1000000003 : Integer;
+      HitlistCountLoc@1000000004 : Integer;
+    BEGIN
+      //013.HAG/kh, start
+      ECMBridgeSetup.GET;
+      FOR iLoc := 1 TO FieldCount DO BEGIN
+        IF UPPERCASE(FORMAT(FieldArray[2,iLoc])) = 'SCANBARCODE' THEN BEGIN
+          Saperion.SetCommand('addindexfield',FORMAT(FieldArray[2,iLoc]) + ECMBridgeSetup."Data Separator" +
+                                              FORMAT(FieldArray[1,iLoc]) + ECMBridgeSetup."Data Separator" +
+                                              FORMAT(FieldArray[4,iLoc]));
+          Saperion.SetCommand('query','');
+          HitlistCountLoc := Saperion.SetCommand('hitlistcount','');
+          IF HitlistCountLoc > 0 THEN BEGIN
+            UidLoc := Saperion.SetCommand('getentry','1');
+            Saperion.SetCommand('addproperty','' + ECMBridgeSetup."Data Separator" +
+                              'Navisionstatus' + ECMBridgeSetup."Data Separator" +
+                              'true' + ECMBridgeSetup."Data Separator" +'100');
+            Saperion.SetCommand('addproperty','' + ECMBridgeSetup."Data Separator" +
+                              'SVRevComment' + ECMBridgeSetup."Data Separator" +
+                              'true' + ECMBridgeSetup."Data Separator" + 'Nachindexierung');
+            EXIT(UidLoc);
+          END;
+        END;
+      END;
+      EXIT('');
+      //013.HAG/kh, end
+    END;
+
+    PROCEDURE FindDirect@1000000031(VAR FieldArray@1000000000 : ARRAY [4,1024] OF Variant;FieldCount@1000000001 : Integer) : Text[50];
+    VAR
+      UidLoc@1000000002 : Text[50];
+      iLoc@1000000003 : Integer;
+      HitlistCountLoc@1000000004 : Integer;
+      SuchenLoc@1000000005 : Boolean;
+    BEGIN
+      //013.HAG/kh, start
+      ECMBridgeSetup.GET;
+      UidLoc := '';
+      SuchenLoc := FALSE;
+      Saperion.SetCommand('deleteindexfields','');
+      FOR iLoc := 1 TO FieldCount DO BEGIN
+        IF (FORMAT(FieldArray[3,iLoc]) = FORMAT(TRUE)) AND (STRLEN(FORMAT(FieldArray[1,iLoc])) > 0) THEN BEGIN
+          Saperion.SetCommand('addindexfield',FORMAT(FieldArray[2,iLoc]) + ECMBridgeSetup."Data Separator" +
+                                              FORMAT(FieldArray[1,iLoc]) + ECMBridgeSetup."Data Separator" +
+                                              FORMAT(FieldArray[4,iLoc]));
+          SuchenLoc := TRUE;
+        END;
+      END;
+      IF SuchenLoc THEN BEGIN
+        Saperion.SetCommand('query','');
+        HitlistCountLoc := Saperion.SetCommand('hitlistcount','');
+        IF HitlistCountLoc > 0 THEN BEGIN
+          UidLoc := Saperion.SetCommand('getentry','1');
+          EXIT(UidLoc);
+        END;
+      END;
+      EXIT('');
+      //013.HAG/kh, end
+    END;
+
+    PROCEDURE FindDirectDelayed@1000000033(VAR FieldArray@1000000000 : ARRAY [4,1024] OF Variant;FieldCount@1000000001 : Integer) : Text[50];
+    VAR
+      iLoc@1000000003 : Integer;
+      SuchenLoc@1000000005 : Boolean;
+    BEGIN
+      //013.HAG/kh, start
+      ECMBridgeSetup.GET;
+      SqlCond := '';
+      SuchenLoc := FALSE;
+      Saperion.SetCommand('deleteindexfields','');
+      FOR iLoc := 1 TO FieldCount DO BEGIN
+        IF (FORMAT(FieldArray[3,iLoc]) = FORMAT(TRUE)) AND (STRLEN(FORMAT(FieldArray[1,iLoc])) > 0) THEN BEGIN
+          Saperion.SetCommand('addindexfield',FORMAT(FieldArray[2,iLoc]) + ECMBridgeSetup."Data Separator" +
+                                              FORMAT(FieldArray[1,iLoc]) + ECMBridgeSetup."Data Separator" +
+                                              FORMAT(FieldArray[4,iLoc]));
+          SuchenLoc := TRUE;
+        END;
+      END;
+      IF SuchenLoc THEN BEGIN
+          SqlCond := Saperion.SetCommand('buildsqlcond','');
+          EXIT(SqlCond);
+      END;
+      EXIT('');
+      //013.HAG/kh, end
+    END;
+
+    PROCEDURE GetActualBarcode@1000000036() ActualBarcode : Code[40];
+    VAR
+      NoSeriesMgmt@1000000000 : Codeunit 396;
+      CodeDummy@1000000001 : Code[20];
+    BEGIN
+      //013.HAG/kh, start
+      NoSeriesMgmt.InitSeries(GetNoSeriesCode,'',TODAY,ActualBarcode,CodeDummy);
+      //013.HAG/kh, end
+    END;
+
+    PROCEDURE GetNoSeriesCode@1000000038() : Code[20];
+    BEGIN
+      //013.HAG/kh, start
+      ECMBridgeSetup.GET;
+      ECMBridgeSetup.TESTFIELD("Barcode Nos.");
+      EXIT(ECMBridgeSetup."Barcode Nos.");
+      //013.HAG/kh, end
+    END;
+
+    PROCEDURE GetDocNo@1000000046() DocNo : Code[20];
+    VAR
+      NoSeriesMgmt@1000000001 : Codeunit 396;
+      CodeDummy@1000000000 : Code[20];
+    BEGIN
+      //013.HAG/kh, start
+      ECMBridgeSetup.GET;
+      ECMBridgeSetup.TESTFIELD("Document Nos.");
+      NoSeriesMgmt.InitSeries(ECMBridgeSetup."Document Nos.",'',TODAY,DocNo,CodeDummy);
+      COMMIT;
+      //013.HAG/kh, end
+    END;
+
+    PROCEDURE PrintDocument@1000000049(Uid@1000000000 : Text[1024]) : Boolean;
+    VAR
+      Printer@1000000001 : Record 2000000039;
+    BEGIN
+      //013.HAG/kh, start
+      ECMBridgeSetup.GET;
+      InitDirectAccess;
+
+      IF ECMBridgeSetup."Saperion Printer" = '' THEN BEGIN
+        IF PAGE.RUNMODAL(356,Printer) = ACTION::LookupOK THEN BEGIN
+          ECMBridgeSetup."Saperion Printer" := Printer.Name;
+        END;
+        IF ECMBridgeSetup."Saperion Printer" = '' THEN BEGIN
+          MESSAGE('Kein Saperion Drucker definiert');
+          EXIT(FALSE);
+        END;
+      END;
+
+      EXIT(Saperion.SetCommand('printdocument',Uid+ECMBridgeSetup."Data Separator"+
+            ECMBridgeSetup."Saperion Printer"+ECMBridgeSetup."Data Separator"+'0'+
+            ECMBridgeSetup."Data Separator"+'C1,SN'));
+      //013.HAG/kh, end
+    END;
+
+    PROCEDURE ReadArchive@1000000050(FldMapHead@1000000000 : Record 5408912;VAR FieldArray@1000000001 : ARRAY [4,1024] OF Variant;FieldCount@1000000002 : Integer;VAR Document@1000000003 : Record 5408909;Filename@1000000004 : Text[1024]) : Boolean;
+    VAR
+      UidLoc@1000000005 : Text[50];
+      loopCountLoc@1000000006 : Integer;
+      NoOfFieldsLoc@1000000007 : Integer;
+      iLoc@1000000008 : Integer;
+      TempInt@1000000009 : Integer;
+      SubExistsLoc@1000000010 : Integer;
+      SubDocsLoc@1000000011 : Integer;
+    BEGIN
+      ECMBridgeSetup.GET;
+      InitDirectAccess;
+      Saperion.SetCommand('definition',FldMapHead.Schema);
+      IF FldMapHead."Action Object" = FldMapHead."Action Object"::"Show Document" THEN
+        Saperion.SetCommand('querymaskname','')
+      ELSE
+        Saperion.SetCommand('querymaskname',FldMapHead.Mask);
+
+      IF FieldCount > 0 THEN
+        FOR iLoc := 1 TO FieldCount DO
+          Saperion.SetCommand('addindexfield',FORMAT(FieldArray[2,iLoc]) + ECMBridgeSetup."Data Separator" +
+                              FORMAT(FieldArray[1,iLoc]) + ECMBridgeSetup."Data Separator" + FORMAT(FieldArray[4,iLoc]));
+      IF FldMapHead."Cursor Export" THEN
+        Saperion.SetCommand('query',FldMapHead.Filename + ECMBridgeSetup."Data Separator" +
+                                  FORMAT(FldMapHead.Mode) + ECMBridgeSetup."Data Separator" +
+                                  TrueFalse(FldMapHead."Only Search Data") + ECMBridgeSetup."Data Separator"+
+                                  FldMapHead."Query Mask" + ECMBridgeSetup."Data Separator"+
+                                  TrueFalse(FldMapHead."Use MediaData"))
+      ELSE
+        Saperion.SetCommand('query','');
+
+      IF (FldMapHead.Mask = '') OR (FldMapHead."Action Object" = FldMapHead."Action Object"::"Show Document") THEN BEGIN
+        IF FldMapHead."Action Object" = FldMapHead."Action Object"::Index THEN BEGIN
+          EVALUATE(TempInt,FORMAT(Saperion.SetCommand('hitlistcount','')));
+          FOR loopCountLoc := 1 TO TempInt DO BEGIN
+            Saperion.SetCommand('deleteindexfields','');
+            UidLoc := Saperion.SetCommand('getentry',loopCountLoc);
+            NoOfFieldsLoc := Saperion.SetCommand('fillindexfields',UidLoc);
+            FOR iLoc := 1 TO NoOfFieldsLoc DO BEGIN
+              Document.INIT;
+              Document.UID := UidLoc;
+              Document.Name := FORMAT(Saperion.SetCommand('getindexfieldname',iLoc));
+              Document.Value :=FORMAT(Saperion.SetCommand('getindexfieldvalue',iLoc));
+              Document.INSERT;
+            END;
+          END;
+        END;
+        IF FldMapHead."Action Object" = FldMapHead."Action Object"::"Show Document" THEN BEGIN
+          EVALUATE(TempInt,FORMAT(Saperion.SetCommand('hitlistcount','')));
+          SubExistsLoc := 1;
+          // wenn vorhanden, prÅfen ob dokumente ohne Struktur vorhanden
+          IF TempInt > 0 THEN BEGIN
+            FOR loopCountLoc := 1 TO TempInt DO BEGIN
+              UidLoc := Saperion.SetCommand('getentry',loopCountLoc);
+              SubDocsLoc := Saperion.SetCommand('subdocumentexists',UidLoc);
+              IF SubDocsLoc = 0 THEN
+                SubExistsLoc := 0;
+            END;
+          END;
+          IF (TempInt > 1) OR (SubExistsLoc < 1) THEN BEGIN
+            InitDirectAccess;
+            Saperion.SetCommand('deleteindexfields','');
+            Saperion.SetCommand('definition',FldMapHead.Schema);
+            Saperion.SetCommand('querymaskname',FldMapHead.Mask);
+            Saperion.SetCommand('hidestructwindow','false');
+            IF FieldCount > 0 THEN
+              FOR iLoc := 1 TO FieldCount DO
+                Saperion.SetCommand('addindexfield',FORMAT(FieldArray[2,iLoc]) + ECMBridgeSetup."Data Separator" +
+                                    FORMAT(FieldArray[1,iLoc]) + ECMBridgeSetup."Data Separator" +
+                                    FORMAT(FieldArray[4,iLoc]));
+            Saperion.SetCommand('query','');
+          END ELSE
+            FOR iLoc := 1 TO TempInt DO BEGIN
+              UidLoc:= Saperion.SetCommand('getentry',iLoc);
+              ShowDocument(UidLoc);
+            END;
+        END;
+
+        IF FldMapHead."Action Object" = FldMapHead."Action Object"::"Print Document" THEN BEGIN
+          EVALUATE(TempInt,FORMAT(Saperion.SetCommand('hitlistcount','')));
+          FOR iLoc := 1 TO TempInt DO BEGIN
+            UidLoc := Saperion.SetCommand('getentry',iLoc);
+            Saperion.SetCommand('printdocument',UidLoc + ECMBridgeSetup."Data Separator" +
+                               ECMBridgeSetup."Saperion Printer" +
+                               ECMBridgeSetup."Data Separator" + '0' +
+                               ECMBridgeSetup."Data Separator" + 'C1,SN,N-');
+          END;
+        END;
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE TrueFalse@1000000017(JaNein@1000000000 : Boolean) : Text[50];
+    BEGIN
+      IF JaNein THEN
+        EXIT('True')
+      ELSE
+        EXIT('False');
+    END;
+
+    PROCEDURE ShowDocument@1000000018(Uid@1000000000 : Text[50]) : Boolean;
+    BEGIN
+      ECMBridgeSetup.GET;
+      InitDirectAccess;
+      EXIT(Saperion.SetCommand('show', Uid + ECMBridgeSetup."Data Separator" +
+                                      'False' + ECMBridgeSetup."Data Separator" + '0'));
+    END;
+
+    PROCEDURE SelectAction@1000000024(TableName@1000000000 : Text[250];RecPosition@1000000001 : Text[1024];ECMBridgeAction@1000000002 : 'Query,Archive');
+    VAR
+      FldMapHead@1000000003 : Record 5408912;
+      FldMapLine@1000000004 : Record 5408913;
+      FldMapTranslation@1000000005 : Record 5408915;
+      WinLan@1000000006 : Record 2000000045;
+      TempStandardText@1000000007 : TEMPORARY Record 7;
+      Document@1000000008 : Record 5408909;
+      ArchivingJob@1000000014 : Record 5408916;
+      SelectionPage@1000000009 : Page 5408921;
+      TableID@1000000010 : Integer;
+      Integer@1000000011 : Integer;
+      CreatedJobID@1000000012 : Integer;
+      QueryArchive@1000000013 : Integer;
+    BEGIN
+      IF ECMBridgeAction = ECMBridgeAction::Archive THEN
+        CheckAllowed(GetTableID(TableName),RecPosition);
+
+      ECMBridgeSetup.GET;
+      WinLan.GET(GLOBALLANGUAGE);
+      TableID := GetTableID(TableName);
+      IF ECMBridgeAction = ECMBridgeAction::Query THEN BEGIN
+        FldMapHead.SETRANGE("Action Type",FldMapHead."Action Type"::Query);
+        QueryArchive := 1;
+      END;
+      IF ECMBridgeAction = ECMBridgeAction::Archive THEN BEGIN
+        FldMapHead.SETRANGE("Action Type",FldMapHead."Action Type"::Archive);
+        QueryArchive := 0;
+      END;
+      FldMapHead.SETRANGE("Schema Type",FldMapHead."Schema Type"::SAPERION);
+      FldMapHead.SETRANGE("Table ID",TableID);
+      FldMapHead.SETRANGE(Hide,FALSE);
+      IF FldMapHead.FINDSET THEN BEGIN
+        IF FldMapHead.COUNT > 1 THEN BEGIN
+          Integer := 0;
+          REPEAT
+            IF NOT FldMapTranslation.GET(FldMapHead."Entry No.",WinLan."Abbreviated Name") THEN
+              FldMapTranslation.GET(FldMapHead."Entry No.",ECMBridgeSetup."Primary Language");
+            TempStandardText.INIT;
+            TempStandardText.Code := FORMAT(Integer);
+            TempStandardText.Description := FldMapTranslation.Description;
+            TempStandardText.INSERT;
+            Integer += 1;
+          UNTIL FldMapHead.NEXT = 0;
+          IF PAGE.RUNMODAL(5408921,TempStandardText) = ACTION::LookupOK THEN BEGIN
+            FldMapHead.FINDSET;
+            EVALUATE(Integer,TempStandardText.Code);
+            FldMapHead.NEXT(Integer);
+            CreatedJobID:=ArchivingJob.CreateJob(FldMapHead."Entry No.",TableID,RecPosition,0,QueryArchive,'','',USERID);
+            IF NOT FldMapHead."Delayed Processing" THEN BEGIN
+              ArchivingJob.ProcessJob(CreatedJobID,Document);
+            END;
+          END;
+        END ELSE BEGIN
+          CreatedJobID:=ArchivingJob.CreateJob(FldMapHead."Entry No.",TableID,RecPosition,0,QueryArchive,'','',USERID);
+          IF NOT FldMapHead."Delayed Processing" THEN BEGIN
+            ArchivingJob.ProcessJob(CreatedJobID,Document);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE SelectActionReport@1000000052(TableName@1000000000 : Text[250];RecPosition@1000000001 : Text[1024];ECMBridgeAction@1000000002 : 'Query,Archive');
+    VAR
+      FldMapHead@1000000003 : Record 5408912;
+      FldMapLine@1000000004 : Record 5408913;
+      FldMapTranslation@1000000005 : Record 5408915;
+      WinLan@1000000006 : Record 2000000045;
+      TempStandardText@1000000007 : TEMPORARY Record 7;
+      Document@1000000008 : Record 5408909;
+      ArchivingJob@1000000014 : Record 5408916;
+      SelectionPage@1000000009 : Page 5408921;
+      TableID@1000000010 : Integer;
+      Integer@1000000011 : Integer;
+      CreatedJobID@1000000012 : Integer;
+      QueryArchive@1000000013 : Integer;
+    BEGIN
+      IF ECMBridgeAction = ECMBridgeAction::Archive THEN
+        CheckAllowed(GetTableID(TableName),RecPosition);
+
+      ECMBridgeSetup.GET;
+      WinLan.GET(GLOBALLANGUAGE);
+      TableID := GetTableID(TableName);
+      IF ECMBridgeAction = ECMBridgeAction::Query THEN BEGIN
+        FldMapHead.SETRANGE("Action Type",FldMapHead."Action Type"::Query);
+        QueryArchive := 1;
+      END;
+      IF ECMBridgeAction = ECMBridgeAction::Archive THEN BEGIN
+        FldMapHead.SETRANGE("Action Type",FldMapHead."Action Type"::Archive);
+        QueryArchive := 0;
+      END;
+      FldMapHead.SETRANGE("Schema Type",FldMapHead."Schema Type"::SAPERION);
+      FldMapHead.SETRANGE("Action Object",FldMapHead."Action Object"::Report);
+      FldMapHead.SETRANGE("Table ID",TableID);
+      IF FldMapHead.FINDSET THEN BEGIN
+        IF FldMapHead.COUNT > 1 THEN BEGIN
+          Integer := 0;
+          REPEAT
+            IF NOT FldMapTranslation.GET(FldMapHead."Entry No.",WinLan."Abbreviated Name") THEN
+              FldMapTranslation.GET(FldMapHead."Entry No.",ECMBridgeSetup."Primary Language");
+            TempStandardText.INIT;
+            TempStandardText.Code := FORMAT(Integer);
+            TempStandardText.Description := FldMapTranslation.Description;
+            TempStandardText.INSERT;
+            Integer += 1;
+          UNTIL FldMapHead.NEXT = 0;
+          IF PAGE.RUNMODAL(5408921,TempStandardText) = ACTION::LookupOK THEN BEGIN
+            FldMapHead.FINDSET;
+            EVALUATE(Integer,TempStandardText.Code);
+            FldMapHead.NEXT(Integer);
+            CreatedJobID:=ArchivingJob.CreateJob(FldMapHead."Entry No.",TableID,RecPosition,0,QueryArchive,'','',USERID);
+            IF NOT FldMapHead."Delayed Processing" THEN BEGIN
+              ArchivingJob.ProcessJob(CreatedJobID,Document);
+            END;
+          END;
+        END ELSE BEGIN
+          CreatedJobID:=ArchivingJob.CreateJob(FldMapHead."Entry No.",TableID,RecPosition,0,QueryArchive,'','',USERID);
+          IF NOT FldMapHead."Delayed Processing" THEN BEGIN
+            ArchivingJob.ProcessJob(CreatedJobID,Document);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE SelectAction_fmap@1000000035(TableName@1000000000 : Text[250];RecPosition@1000000001 : Text[1024];ECMBridgeAction@1000000002 : 'Query,Archive';Entry@1000000003 : Integer);
+    VAR
+      FldMapHeadLoc@1000000004 : Record 5408912;
+      DocumentLoc@1000000006 : Record 5408909;
+      ArchivingJobLoc@1000000007 : Record 5408916;
+      WinLan@1000000008 : Record 2000000045;
+      JobIdLoc@1000000005 : Integer;
+      TableIdLoc@1000000009 : Integer;
+    BEGIN
+      ECMBridgeSetup.GET;
+      WinLan.GET(GLOBALLANGUAGE);
+      TableIdLoc := GetTableID(TableName);
+      FldMapHeadLoc.SETRANGE("Schema Type",FldMapHeadLoc."Schema Type"::SAPERION);
+      IF ECMBridgeAction = ECMBridgeAction::Query THEN
+        FldMapHeadLoc.SETRANGE("Action Type",FldMapHeadLoc."Action Type"::Query);
+      IF ECMBridgeAction = ECMBridgeAction::Archive THEN
+        FldMapHeadLoc.SETRANGE("Action Type",FldMapHeadLoc."Action Type"::Archive);
+      FldMapHeadLoc.SETRANGE("Table ID",TableIdLoc);
+      FldMapHeadLoc.SETRANGE("Entry No.",Entry);
+      IF FldMapHeadLoc.FINDSET THEN BEGIN
+        JobIdLoc:=ArchivingJobLoc.CreateJob(FldMapHeadLoc."Entry No.",TableIdLoc,RecPosition,0,0,'','',USERID);
+        IF NOT FldMapHeadLoc."Delayed Processing" THEN BEGIN
+          IF NOT ArchivingJobLoc.ProcessJob(JobIdLoc,DocumentLoc) THEN BEGIN
+            IF ArchivingJobLoc.GET(JobIdLoc) THEN;
+            ERROR(ArchivingJobLoc.Description);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE SelectAction_fsearch@1000000047(TableName@1000000000 : Text[250];ECMBridgeAction@1000000001 : 'Query,Archive';KeyValue@1000000002 : Text[1024];RecPos@1000000003 : Text[1024]);
+    VAR
+      FldMapHeadLoc@1000000004 : Record 5408912;
+      WinLanLoc@1000000005 : Record 2000000045;
+      CustomerLoc@1000000008 : Record 18;
+      VendorLoc@1000000009 : Record 23;
+      DocumentLoc@1000000010 : Record 5408909;
+      ArchivingJobLoc@1000000011 : Record 5408916;
+      TableIDLoc@1000000006 : Integer;
+      RecPosLoc@1000000007 : Text[1024];
+      JobIDLoc@1000000012 : Integer;
+    BEGIN
+      ECMBridgeSetup.GET;
+      WinLanLoc.GET(GLOBALLANGUAGE);
+      TableIDLoc := GetTableID(TableName);
+      // bei query zuerst nach show document suchen
+      FldMapHeadLoc.RESET;
+      FldMapHeadLoc.SETRANGE("Schema Type",FldMapHeadLoc."Schema Type"::SAPERION);
+      FldMapHeadLoc.SETRANGE("Table ID",TableIDLoc);
+      IF ECMBridgeAction = ECMBridgeAction::Query THEN
+        FldMapHeadLoc.SETRANGE("Action Type",FldMapHeadLoc."Action Type"::Query);
+      FldMapHeadLoc.SETRANGE("Action Object",FldMapHeadLoc."Action Object"::"Show Document");
+      IF ECMBridgeAction = ECMBridgeAction::Archive THEN
+        FldMapHeadLoc.SETRANGE("Action Type",FldMapHeadLoc."Action Type"::Archive);
+
+      // dann nach mapping mit tableid als description suchen
+      IF FldMapHeadLoc.FINDSET = FALSE THEN BEGIN
+        FldMapHeadLoc.RESET;
+        FldMapHeadLoc.SETRANGE("Schema Type",FldMapHeadLoc."Schema Type"::SAPERION);
+        FldMapHeadLoc.SETRANGE("Table ID",TableIDLoc);
+        IF ECMBridgeAction = ECMBridgeAction::Query THEN
+          FldMapHeadLoc.SETRANGE("Action Type",FldMapHeadLoc."Action Type"::Query);
+        IF ECMBridgeAction = ECMBridgeAction::Archive THEN
+          FldMapHeadLoc.SETRANGE("Action Type",FldMapHeadLoc."Action Type"::Archive);
+        FldMapHeadLoc.SETRANGE(FldMapHeadLoc.Description,FORMAT(TableIDLoc));
+      END;
+      // dann erstes mapping mit query suchen
+      IF FldMapHeadLoc.FINDSET = FALSE THEN BEGIN
+        FldMapHeadLoc.RESET;
+        FldMapHeadLoc.SETRANGE("Schema Type",FldMapHeadLoc."Schema Type"::SAPERION);
+        FldMapHeadLoc.SETRANGE("Table ID",TableIDLoc);
+        IF ECMBridgeAction = ECMBridgeAction::Query THEN
+          FldMapHeadLoc.SETRANGE("Action Type",FldMapHeadLoc."Action Type"::Query);
+        IF ECMBridgeAction = ECMBridgeAction::Archive THEN
+          FldMapHeadLoc.SETRANGE("Action Type",FldMapHeadLoc."Action Type"::Archive);
+      END;
+
+      IF FldMapHeadLoc.FINDSET THEN BEGIN
+        IF KeyValue = '' THEN BEGIN
+          RecPosLoc := RecPos;
+        END ELSE BEGIN
+          CASE TableIDLoc OF
+             18:
+               BEGIN
+                 CustomerLoc."No.":=FORMAT(KeyValue);
+                 CustomerLoc.FIND;
+                 RecPosLoc := CustomerLoc.GETPOSITION(FALSE);
+               END;
+            23:
+              BEGIN
+                VendorLoc."No." := FORMAT(KeyValue);
+                VendorLoc.FIND;
+                RecPosLoc := VendorLoc.GETPOSITION(FALSE);
+              END;
+          END;
+        END;
+
+        JobIDLoc:=ArchivingJobLoc.CreateJob(FldMapHeadLoc."Entry No.",TableIDLoc,RecPosLoc,0,0,'','',USERID);
+        IF NOT FldMapHeadLoc."Delayed Processing" THEN BEGIN
+          ArchivingJobLoc.ProcessJob(JobIDLoc,DocumentLoc);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckAllowed@1000000032(TableID@1000000000 : Integer;RecPosition@1000000001 : Text[1024]);
+    VAR
+      RecRefLoc@1000000002 : RecordRef;
+      FieldRefLoc@1000000003 : FieldRef;
+      FieldRef2Loc@1000000004 : FieldRef;
+      DateTimeLoc@1000000005 : DateTime;
+      BoolLoc@1000000006 : Boolean;
+      TextAlreadyArchived@1000000007 : TextConst 'ENU=Dieser Beleg ist bereits archivert';
+      TextOutofRange@1000000008 : TextConst 'ENU=Eine Archivierung dieses Belegs im DMS ist auf Grund des Alters des Belegs nicht gestattet';
+    BEGIN
+      RecRefLoc.OPEN(TableID);
+      RecRefLoc.SETPOSITION(RecPosition);
+      RecRefLoc.FIND;
+      IF NOT RecRefLoc.FIELDEXIST(67090) THEN BEGIN
+        EXIT
+      END;
+      FieldRefLoc := RecRefLoc.FIELD(67090);
+      IF FieldRefLoc.NAME <> 'Saperion Archive Date' THEN
+        ERROR('Bad error in ECMBridge CU 5076905');
+      IF EVALUATE(DateTimeLoc,FORMAT(FieldRefLoc.VALUE)) THEN;
+      DateTimeLoc := FieldRefLoc.VALUE;
+      IF RecRefLoc.FIELDEXIST(67091) THEN BEGIN
+        FieldRef2Loc := RecRefLoc.FIELD(67091);
+        IF FieldRef2Loc.NAME <> 'Modified After Archiving' THEN
+          ERROR('Bad error in ECMBridge CU 5076905.'); // dot at the end to separate from first error
+        EVALUATE(BoolLoc,FORMAT(FieldRef2Loc.VALUE));
+      END;
+      RecRefLoc.CLOSE;
+      IF (DateTimeLoc = 0DT) OR BoolLoc THEN
+        EXIT
+      ELSE BEGIN
+        IF DateTimeLoc > CREATEDATETIME(010107D,120000T) THEN
+          ERROR(TextAlreadyArchived)
+        ELSE
+          ERROR(TextOutofRange);
+      END;
+    END;
+
+    PROCEDURE StartSaperion@1000000022(EntryNo@1000000000 : Integer;TableID@1000000001 : Integer;RecPosition@1000000002 : Text[1024];Object@1000000003 : 'Index,Report,Scan,File,Image,Tray,Print Document';ECMBridgeAction@1000000004 : 'Archive,Query';Filename@1000000005 : Text[1024];BatchCode@1000000006 : Code[10];VAR Document@1000000007 : Record 5408909;JobID@1000000008 : Integer;VAR ReturnedEntryNo@1000000009 : Integer) OK : Boolean;
+    VAR
+      FldMapHeadLoc@1000000010 : Record 5408912;
+      FldMapLineLoc@1000000011 : Record 5408913;
+      OldFldMapLineLoc@1000000012 : Record 5408913;
+      FldMapFunctionLoc@1000000013 : Record 5408914;
+      HistoryLoc@1000000014 : Record 5408916;
+      SapFldDefLoc@1000000025 : Record 5408908;
+      RecRefLoc@1000000015 : RecordRef;
+      FldRefLoc@1000000016 : FieldRef;
+      FieldArrayLoc@1000000017 : ARRAY [4,1024] OF Variant;
+      ReturnValueLoc@1000000018 : Variant;
+      OptionValueAsTextLoc@1000000019 : Text[250];
+      MaxFieldNoLoc@1000000020 : Integer;
+      IntegerLoc@1000000021 : Integer;
+      LoopCountLoc@1000000022 : Integer;
+      DmsBarcodeLoc@1000000023 : Text[250];
+      DateValueAsTextLoc@1000000024 : Text[30];
+      WertLoc@1000000026 : Text[1024];
+      FieldValueLoc@1000000027 : Text;
+      AddFieldValueLoc@1000000028 : Text;
+      VariantLoc@1000000029 : Variant;
+    BEGIN
+      ECMBridgeSetup.GET;
+      IF NOT ArchivingActive THEN BEGIN
+          IF GUIALLOWED THEN
+            ERROR(Text0002)
+          ELSE
+            EXIT(FALSE);
+      END;
+      CLEAR(FieldArrayLoc);
+      IF EntryNo > 0 THEN BEGIN
+        FldMapHeadLoc.SETRANGE("Entry No.",EntryNo);
+      END ELSE BEGIN
+        FldMapHeadLoc.SETRANGE("Schema Type",FldMapHeadLoc."Schema Type"::SAPERION);
+        IF ECMBridgeAction = ECMBridgeAction::Archive THEN BEGIN
+          FldMapHeadLoc.SETRANGE("Action Type",FldMapHeadLoc."Action Type"::Archive);
+          FldMapHeadLoc.SETRANGE("Action Object",Object);
+        END;
+        IF ECMBridgeAction = ECMBridgeAction::Query THEN BEGIN
+          FldMapHeadLoc.SETRANGE("Action Type",FldMapHeadLoc."Action Type"::Query);
+          FldMapHeadLoc.SETRANGE("Action Object",FldMapHeadLoc."Action Object"::Index);
+        END;
+      END;
+      IF FldMapHeadLoc.FINDSET THEN BEGIN
+        IF FldMapHeadLoc.Disabled THEN BEGIN
+            IF GUIALLOWED THEN
+              ERROR(Text0015)
+            ELSE
+              EXIT(FALSE);
+        END;
+        Object := FldMapHeadLoc."Action Object";
+        ECMBridgeAction := FldMapHeadLoc."Action Type";
+
+        IF FldMapHeadLoc."Action Object" <> FldMapHeadLoc."Action Object"::"Store Incoming" THEN BEGIN
+          RecRefLoc.OPEN(TableID);
+          RecRefLoc.SETPOSITION(RecPosition);
+          IF RecRefLoc.GET(RecRefLoc.RECORDID) THEN;
+        END;
+
+        REPEAT
+          FldMapLineLoc.SETRANGE("Entry No.",FldMapHeadLoc."Entry No.");
+          IF FldMapLineLoc.FINDSET THEN BEGIN
+            LoopCountLoc := 1;
+      //?Print?      InitDirectAccess;
+            REPEAT
+              FldMapLineLoc.CALCFIELDS("Schema Field Name");
+              IF OldFldMapLineLoc."Schema Field No." <> FldMapLineLoc."Schema Field No." THEN
+                FieldArrayLoc[1,LoopCountLoc] := ''
+              ELSE
+                LoopCountLoc := LoopCountLoc - 1;
+
+              FieldArrayLoc[2,LoopCountLoc] := FldMapLineLoc."Schema Field Name";
+              FieldArrayLoc[3,LoopCountLoc] := FldMapLineLoc.IsKeyField;
+              CASE FldMapLineLoc.Condition OF
+                0:
+                  BEGIN
+                    FieldArrayLoc[4,LoopCountLoc] := '=';
+                  END;
+                1:
+                  BEGIN
+                    FieldArrayLoc[4,LoopCountLoc] := '<=';
+                  END;
+                2:
+                  BEGIN
+                    FieldArrayLoc[4,LoopCountLoc] := '>=';
+                  END;
+                3:
+                  BEGIN
+                    FieldArrayLoc[4,LoopCountLoc] := '><';
+                  END;
+                ELSE
+                  BEGIN
+                  END;
+              END;
+              IF FldMapLineLoc."NAV Field No." = 0 THEN BEGIN
+                FieldArrayLoc[1,LoopCountLoc] := FldMapLineLoc."Alternative Value";
+                IF (FldMapLineLoc."Alternative Value" = '[DMSBARCODE]') AND (DmsBarcodeLoc <> '') THEN BEGIN
+                  FieldArrayLoc[1,LoopCountLoc] := DmsBarcodeLoc;
+                END ELSE BEGIN
+                  IF FldMapFunctionLoc.GET(FldMapLineLoc."Alternative Value",FldMapLineLoc."Schema Type") THEN BEGIN
+                    CLEAR(ReturnValueLoc);
+                    FldMapFunctionLoc.GetAlternativeValueDA(EntryNo,
+                                            TableID,
+                                            RecPosition,
+                                            FldMapHeadLoc."Action Object",
+                                            FldMapHeadLoc."Action Type",
+                                            Filename,
+                                            BatchCode,
+                                            FieldArrayLoc,
+                                            LoopCountLoc,
+                                            ReturnValueLoc);
+                    FieldArrayLoc[1,LoopCountLoc] := ReturnValueLoc;
+                    IF FldMapLineLoc."Alternative Value" = '[DMSBARCODE]' THEN BEGIN
+                      DmsBarcodeLoc := FORMAT(FieldArrayLoc[1,LoopCountLoc]);
+                    END;
+                  END;
+                END;
+              END ELSE BEGIN
+                FldRefLoc := RecRefLoc.FIELD(FldMapLineLoc."NAV Field No.");
+                IF IsFlowField(FldMapLineLoc."Table ID",FldMapLineLoc."NAV Field No.") THEN
+                  FldRefLoc.CALCFIELD;
+
+                OptionValueAsTextLoc := GetOptionValue(RecRefLoc.NUMBER,FldRefLoc.NUMBER,RecRefLoc.GETPOSITION(FALSE));
+                //Start MEDEL01.kha
+                DateValueAsTextLoc := '';
+                VariantLoc := FldRefLoc.VALUE;
+                IF VariantLoc.ISDATE THEN
+                  DateValueAsTextLoc := NormalizeDateDirectAccess(VariantLoc);
+                //Stop MEDEL01.kha
+                // Mehrfachzuweisung an ein Feld
+                IF OldFldMapLineLoc."Schema Field No." = FldMapLineLoc."Schema Field No." THEN BEGIN
+                  //EVALUATE(FieldArrayLoc[1,LoopCountLoc], FieldValueLoc);
+                  FieldValueLoc := FORMAT(FieldArrayLoc[1,LoopCountLoc]);
+                  IF FieldValueLoc <> '' THEN
+                    FieldValueLoc += ' ';
+                  IF OptionValueAsTextLoc <> '' THEN
+                    FieldValueLoc += OptionValueAsTextLoc
+                  ELSE BEGIN
+                    //VariantLoc := FldRefLoc.VALUE;
+                    //EVALUATE(VariantLoc, AddFieldValueLoc);
+                    //AddFieldValueLoc := Format(variantloc);
+                    //FieldValueLoc += AddFieldValueLoc;
+                    FieldValueLoc += FORMAT(FldRefLoc.VALUE);
+                  END;
+                  FieldArrayLoc[1,LoopCountLoc] := FieldValueLoc;
+      //            IF OptionValueAsTextLoc <> '' THEN BEGIN
+      //              InitDirectAccess;
+      //              Saperion.SetCommand('cleartempvariant','');
+      //              Saperion.SetCommand('addtotempvariant',FieldArrayLoc[1,LoopCountLoc]);
+      //              Saperion.SetCommand('addtotempvariant',' ');
+      //              Saperion.SetCommand('addtotempvariant',OptionValueAsTextLoc);
+      //              FieldArrayLoc[1,LoopCountLoc] := Saperion.SetCommand('gettempvariant','');
+      //              Saperion.SetCommand('cleartempvariant','');
+      //            END ELSE BEGIN
+      //              InitDirectAccess;
+      //              Saperion.SetCommand('cleartempvariant','');
+      //              Saperion.SetCommand('addtotempvariant',FieldArrayLoc[1,LoopCountLoc]);
+      //              Saperion.SetCommand('addtotempvariant',' ');
+      //              Saperion.SetCommand('addtotempvariant',FldRefLoc.VALUE);
+      //              FieldArrayLoc[1,LoopCountLoc] := Saperion.SetCommand('gettempvariant','');
+      //              Saperion.SetCommand('cleartempvariant','');
+      //            END;
+                END ELSE BEGIN
+                  IF OptionValueAsTextLoc <> '' THEN
+                    FieldArrayLoc[1,LoopCountLoc] := OptionValueAsTextLoc
+                  ELSE IF DateValueAsTextLoc <> '' THEN
+                    FieldArrayLoc[1,LoopCountLoc] := DateValueAsTextLoc
+                  ELSE BEGIN
+                    FieldArrayLoc[1,LoopCountLoc] :=FORMAT(FldRefLoc.VALUE)
+                  END;
+                END;
+              END;
+              SapFldDefLoc.RESET;
+              SapFldDefLoc.SETRANGE(SapFldDefLoc."Schema Type",SapFldDefLoc."Schema Type"::SAPERION);
+              SapFldDefLoc.SETRANGE(SapFldDefLoc."Schema Name",FldMapLineLoc.Schema);
+              SapFldDefLoc.SETRANGE(SapFldDefLoc."No.",FldMapLineLoc."Schema Field No.");
+              IF SapFldDefLoc.FINDSET THEN BEGIN
+                CASE UPPERCASE(SapFldDefLoc.Type) OF
+                  'STRING':
+                    BEGIN
+                      WertLoc := FieldArrayLoc[1,LoopCountLoc];
+                      FieldArrayLoc[1,LoopCountLoc] := COPYSTR(WertLoc,1,SapFldDefLoc.Length);
+                    END;
+                  'BOOLEAN':
+                    BEGIN
+                      CASE LOWERCASE(FORMAT(FieldArrayLoc[1,LoopCountLoc])) OF
+                        'true', 'wahr', 'ja', 'yes':
+                          BEGIN
+                            FieldArrayLoc[1,LoopCountLoc] := '1'
+                          END;
+                        ELSE
+                          BEGIN
+                            FieldArrayLoc[1,LoopCountLoc] := '0'
+                          END;
+                      END;
+                    END;
+                  'DATE':
+                    BEGIN
+                    END;
+                  //020,HAG/kh, start
+                  'INTEGER', 'COUNTER', 'REAL':
+                    BEGIN
+                    END;
+                  //020,HAG/kh, end
+                  ELSE
+                    BEGIN
+                      WertLoc := FieldArrayLoc[1,LoopCountLoc];
+                      FieldArrayLoc[1,LoopCountLoc] := COPYSTR(WertLoc,1,SapFldDefLoc.Length);
+                    END;
+                END;
+              END;
+              LoopCountLoc := LoopCountLoc + 1;
+              OldFldMapLineLoc := FldMapLineLoc;
+            UNTIL FldMapLineLoc.NEXT = 0;
+          END ELSE
+            ERROR(Text0001,RecRefLoc.CAPTION);
+
+          MaxFieldNoLoc := LoopCountLoc - 1;
+
+          IF ECMBridgeAction = ECMBridgeAction::Archive THEN
+            OK := WriteArchive(TableID,RecPosition,FldMapHeadLoc,FieldArrayLoc,MaxFieldNoLoc,Filename,BatchCode,JobID,ReturnedEntryNo);
+
+          IF ECMBridgeAction = ECMBridgeAction::Query THEN
+            OK := ReadArchive(FldMapHeadLoc,FieldArrayLoc,MaxFieldNoLoc,Document,Filename);
+
+        UNTIL FldMapHeadLoc.NEXT = 0;
+        RecRefLoc.CLOSE;
+      END ELSE BEGIN
+          IF GUIALLOWED THEN
+            ERROR(Text0001,RecRefLoc.CAPTION)
+          ELSE
+            EXIT(FALSE);
+      END;
+    END;
+
+    PROCEDURE WriteArchive@1000000030(TableID@1000000000 : Integer;RecPosition@1000000001 : Text[1024];FldMapHead@1000000002 : Record 5408912;VAR FieldArray@1000000003 : ARRAY [4,1024] OF Variant;FieldCount@1000000004 : Integer;Filename@1000000005 : Text[250];BatchCode@1000000006 : Code[10];JobID@1000000007 : Integer;VAR ReturnedEntryNo@1000000008 : Integer) OK : Boolean;
+    VAR
+      HistoryLoc@1000000009 : Record 5408917;
+      DocPropLoc@1000000010 : Record 5408927;
+      ReturnValueLoc@1000000011 : Variant;
+      VariantLoc@1000000012 : Variant;
+      UIDLoc@1000000013 : Text[50];
+      HashLoc@1000000014 : Text[50];
+      CRCLoc@1000000015 : Integer;
+      LoopCountLoc@1000000016 : Integer;
+    BEGIN
+      IF FieldCount > 0 THEN BEGIN
+        CRCLoc := 0;
+        HashLoc := '';
+        VariantLoc := '';
+        RUID := '';
+        UIDLoc := '';
+        ECMBridgeSetup.GET;
+
+      //027, start
+        IF FldMapHead."Action Object" <> FldMapHead."Action Object"::Report THEN BEGIN
+      //027 end
+          HashLoc := CalculateChecksum(0,FieldArray,FieldCount);
+          IF EVALUATE(CRCLoc,CalculateChecksum(1,FieldArray,FieldCount)) THEN;
+          HistoryLoc.SETRANGE("Table ID",TableID);
+          HistoryLoc.SETRANGE("Record Position",RecPosition);
+          HistoryLoc.SETRANGE(Deleted,FALSE);
+
+          IF FldMapHead.Revision THEN BEGIN
+            HistoryLoc.SETRANGE(Hash,HashLoc);
+            HistoryLoc.SETRANGE(Checksum,CRCLoc);
+          END;
+          HistoryLoc.SETRANGE(Success,TRUE);
+          IF (HistoryLoc.FIND('+')) OR (RUID <> '') THEN BEGIN
+            IF FldMapHead."Multiple Archiving" = FldMapHead."Multiple Archiving"::No THEN BEGIN
+              WriteHistory(TableID,RecPosition,FldMapHead."Action Object",BatchCode,UIDLoc,FALSE,CRCLoc,
+                           Text0012,HashLoc,FldMapHead."Entry No.",JobID,ReturnedEntryNo);
+              EXIT(FALSE);
+            END;
+            IF FldMapHead."Multiple Archiving" = FldMapHead."Multiple Archiving"::Ask THEN BEGIN
+              IF NOT CONFIRM(Text0010,FALSE) THEN BEGIN
+                WriteHistory(TableID,RecPosition,FldMapHead."Action Object",BatchCode,UIDLoc,FALSE,CRCLoc,
+                             Text0011,HashLoc,FldMapHead."Entry No.",JobID,ReturnedEntryNo);
+                EXIT(FALSE);
+              END;
+            END;
+          END;
+
+      //027, start
+      //  IF FldMapHead."Action Object" <> FldMapHead."Action Object"::Report THEN BEGIN
+      //027 end
+          InitDirectAccess;
+          Saperion.SetCommand('Definition',FldMapHead.Schema);
+
+          // Mîglichkeit zum direkten suchen in Saperion
+          IF (FldMapHead."Direct Query") AND (FldMapHead."Delayed Archiving" = FALSE) THEN BEGIN
+            RUID := FindDirect(FieldArray,FieldCount);
+          END ELSE BEGIN
+            RUID := '';
+          END;
+
+          IF (FldMapHead."Direct Query") AND (FldMapHead."Delayed Archiving" = TRUE) THEN BEGIN
+            SqlCond := FindDirectDelayed(FieldArray,FieldCount);
+          END;
+          Saperion.SetCommand('IndexMaskName',FldMapHead.Mask);
+          IF FldMapHead."Use Macros" THEN
+            Saperion.SetCommand('UseMacro','true')
+          ELSE
+            Saperion.SetCommand('UseMacro','false');
+
+
+          UIDLoc := FindBarcode(FieldArray,FieldCount);
+          IF (STRLEN(UIDLoc) = 0) AND (STRLEN(RUID) > 0) THEN BEGIN
+            UIDLoc := RUID;
+          END;
+          IF (FldMapHead.Revision) AND (HistoryLoc.UID <> '') THEN BEGIN
+            RUID := HistoryLoc.UID;
+          END;
+          IF STRLEN(UIDLoc) > 1 THEN BEGIN
+            Saperion.SetCommand('RevisionUID',UIDLoc);
+            RUID := UIDLoc;
+          END;
+
+          FOR LoopCountLoc := 1 TO FieldCount DO
+            Saperion.SetCommand('addindexfield',FORMAT(FieldArray[2,LoopCountLoc]) + ECMBridgeSetup."Data Separator" +
+                                                FORMAT(FieldArray[1,LoopCountLoc]) + ECMBridgeSetup."Data Separator" +
+                                                FORMAT(FieldArray[4,LoopCountLoc]));
+
+          DocPropLoc.SETRANGE("Fieldmapping No.",FldMapHead."Entry No.");
+          IF DocPropLoc.FINDSET THEN BEGIN
+            REPEAT
+              ReturnValueLoc := DocPropLoc.Value;
+              DocPropLoc.Func(FldMapHead."Entry No.",TableID,RecPosition,FldMapHead."Action Object",
+                                 FldMapHead."Action Type",Filename,BatchCode,FieldArray,FieldCount,ReturnValueLoc);
+              CASE DocPropLoc."Property Name" OF
+                'ACL':
+                  BEGIN
+                    Saperion.SetCommand('addacl',DocPropLoc.Value);
+                  END;
+                ELSE
+                  BEGIN
+                    Saperion.SetCommand('addproperty','' + ECMBridgeSetup."Data Separator" +
+                                      DocPropLoc."Property Name" + ECMBridgeSetup."Data Separator" +
+                                      FORMAT(DocPropLoc.Persistent) + ECMBridgeSetup."Data Separator" +
+                                      FORMAT(ReturnValueLoc));
+                  END
+              END;
+            UNTIL DocPropLoc.NEXT = 0;
+          END;
+        END;
+
+        CASE FldMapHead."Action Object" OF
+          FldMapHead."Action Object"::Report:
+            BEGIN
+      //TODO: ???
+      //        Saperion.SetCommand('DeletePages',FALSE);
+      //        IF (FldMapHead.Watermark <> '') AND (NOT FldMapHead."Delayed Archiving") THEN
+      //          SetWatermark(FldMapHead.Watermark);
+      //        IF (RUID <> '') AND (FldMapHead.Revision) THEN
+      //          Saperion.SetCommand('RevisionUID',RUID);
+                OK := Print.Print(TableID,RecPosition,FldMapHead,BatchCode,CRCLoc,HashLoc,JobID,ReturnedEntryNo);
+      //        Saperion.SetCommand('revisionuid','');
+      //        IF (FldMapHead.Watermark <> '') AND (NOT FldMapHead."Delayed Archiving") THEN
+      //          SetWatermark('');
+            END;
+          FldMapHead."Action Object"::Index:
+            BEGIN
+              IF FldMapHead."Delayed Archiving" THEN BEGIN
+                SqlCond := FindDirectDelayed(FieldArray,FieldCount);
+                OK := Saperion.SetCommand('createcsf','@PID1.T1:' + ECMBridgeSetup."Data Separator" +
+                                        ECMBridgeSetup."CSF Path"+'\' + FldMapHead.Schema + '.csf' +
+                                        ECMBridgeSetup."Data Separator" + ECMBridgeSetup."Data Separator" + ' ' +
+                                        ECMBridgeSetup."Data Separator" + SqlCond);
+              END ELSE BEGIN
+                IF (RUID <> '') AND (FldMapHead.Revision) THEN BEGIN
+                  OK := Saperion.SetCommand('changeindex',RUID);
+                  IF OK THEN
+                    UIDLoc := RUID;
+                END;
+                IF (NOT FldMapHead.Revision) OR (RUID = '') THEN BEGIN
+                  IF Filename <> '' THEN BEGIN
+                    IF(STRPOS('jpg,bmp,iff,peg,png,gif,tif',LOWERCASE( COPYSTR(Filename, STRLEN(Filename)-2, 3) ) ) > 0 ) THEN BEGIN
+                      UIDLoc := Saperion.SetCommand('ArchiveImage',Filename + ECMBridgeSetup."Data Separator" + Text0013);
+                    END ELSE BEGIN
+                      UIDLoc := Saperion.SetCommand('ArchiveFile',Filename + ECMBridgeSetup."Data Separator" + Filename);
+                    END;
+                  END ELSE BEGIN
+                    UIDLoc := Saperion.SetCommand('archiveraw','');
+                  END;
+                END;
+                OK := UIDLoc <> '';
+              END;
+              OK := OK AND WriteHistory(TableID,RecPosition,FldMapHead."Action Object",BatchCode,UIDLoc,OK,CRCLoc,
+                                        '',HashLoc,FldMapHead."Entry No.",JobID,ReturnedEntryNo);
+            END;
+          FldMapHead."Action Object"::Tray:
+            BEGIN
+              UIDLoc := Saperion.SetCommand('ArchiveTray','1' + ECMBridgeSetup."Data Separator" + Text0014);
+              OK := UIDLoc <> '';
+              OK := OK AND WriteHistory(TableID,RecPosition,FldMapHead."Action Object",BatchCode,UIDLoc,OK,CRCLoc,
+                                        '',HashLoc,FldMapHead."Entry No.",JobID,ReturnedEntryNo);
+            END;
+          FldMapHead."Action Object"::File:
+            BEGIN
+              IF Filename = '' THEN
+                Filename := FileSelection(Text0005,'','*.*',0);
+              IF STRLEN( Filename ) > 0 THEN BEGIN
+                IF (STRPOS('jpg,bmp,iff,peg,png,gif,tif', LOWERCASE( COPYSTR(Filename, STRLEN(Filename)-2, 3) ) ) > 0 ) THEN BEGIN
+                  UIDLoc := Saperion.SetCommand('ArchiveImage',Filename + ECMBridgeSetup."Data Separator" + Text0013);
+                END ELSE BEGIN
+                  UIDLoc := Saperion.SetCommand('ArchiveFile',Filename + ECMBridgeSetup."Data Separator" + Filename);
+                END;
+                IF Filename = '' THEN BEGIN
+                  UIDLoc := '' ;
+                  MESSAGE(Text0017);
+                END;
+                OK := UIDLoc <> '';
+                OK := OK AND WriteHistory(TableID,RecPosition,FldMapHead."Action Object",BatchCode,UIDLoc,OK,CRCLoc,
+                                          '',HashLoc,FldMapHead."Entry No.",JobID,ReturnedEntryNo);
+              END;
+            END;
+          FldMapHead."Action Object"::Image:
+            BEGIN
+              IF Filename = '' THEN
+                Filename := FileSelection(Text0005,'','*.*',0);
+              UIDLoc := Saperion.SetCommand('ArchiveImage',Filename + ECMBridgeSetup."Data Separator" + Text0013);
+              OK := UIDLoc <> '';
+              OK := OK AND WriteHistory(TableID,RecPosition,FldMapHead."Action Object",BatchCode,UIDLoc,OK,CRCLoc,
+                                        '',HashLoc,FldMapHead."Entry No.",JobID,ReturnedEntryNo);
+            END;
+          FldMapHead."Action Object"::Scan:
+            BEGIN
+              UIDLoc := Saperion.SetCommand('ArchiveScan','TRUE');
+              OK := UIDLoc <> '';
+              OK := OK AND WriteHistory(TableID,RecPosition,FldMapHead."Action Object",BatchCode,UIDLoc,OK,CRCLoc,
+                                        '',HashLoc,FldMapHead."Entry No.",JobID,ReturnedEntryNo);
+            END;
+        END;
+      END;
+    END;
+
+    PROCEDURE WriteHistory@1000000051(TableID@1000000000 : Integer;RecPosition@1000000001 : Text[1024];ActionObject@1000000002 : 'Index,Report,Scan,File,Image,Tray,Print Document';BatchCode@1000000003 : Code[10];UID@1000000004 : Text[50];Success@1000000005 : Boolean;CRC@1000000006 : Integer;Text@1000000007 : Text[250];Hash@1000000008 : Text[50];Fieldmapping@1000000009 : Integer;JobID@1000000010 : Integer;VAR ReturnedEntryNo@1000000011 : Integer) OK : Boolean;
+    VAR
+      HistoryLoc@1000000012 : Record 5408917;
+    BEGIN
+      HistoryLoc.INIT;
+      HistoryLoc."Table ID" := TableID;
+      HistoryLoc."Record Position" := RecPosition;
+      HistoryLoc."Entry No." := 0;
+      HistoryLoc.UID := UID;
+      HistoryLoc."Batch Code" := BatchCode;
+      HistoryLoc."Archiving Date" := TODAY;
+      HistoryLoc."Archiving Time" := TIME;
+      HistoryLoc.Type := ActionObject;
+      HistoryLoc."User ID" := USERID;
+      HistoryLoc.Success := Success;
+      HistoryLoc.Checksum:=CRC;
+      HistoryLoc.Description := Text;
+      HistoryLoc.Hash := Hash;
+      HistoryLoc."Fieldmapping No." := Fieldmapping;
+      HistoryLoc."Job Entry No." := JobID;
+      REPEAT
+        HistoryLoc."Entry No." += 1;
+      UNTIL HistoryLoc.INSERT;
+      ReturnedEntryNo := HistoryLoc."Entry No.";
+      COMMIT;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE CalculateChecksum@1000000034(Type@1000000000 : 'SHA1,CRC32';VAR FieldArray@1000000001 : ARRAY [4,1024] OF Variant;FieldCount@1000000002 : Integer) : Text[1024];
+    VAR
+      VariantLoc@1000000003 : Variant;
+      HashLoc@1000000004 : Text[1024];
+      CRCLoc@1000000005 : Text[1024];
+      LoopCountLoc@1000000006 : Integer;
+    BEGIN
+      InitDirectAccess;
+      CLEAR(VariantLoc);
+      Saperion.SetCommand('cleartempvariant','');
+      FOR LoopCountLoc := 1 TO FieldCount DO BEGIN
+        IF FORMAT(FieldArray[3,LoopCountLoc]) = FORMAT(TRUE) THEN BEGIN
+          Saperion.SetCommand('addtotempvariant',FieldArray[1,LoopCountLoc]);
+        END;
+      END;
+      VariantLoc := Saperion.SetCommand('gettempvariant','');
+      Saperion.SetCommand('cleartempvariant','');
+      IF FORMAT(VariantLoc) = '' THEN
+        EXIT('');
+
+      IF Type = Type::SHA1 THEN
+        HashLoc := Saperion.SetCommand('hash',VariantLoc)
+      ELSE
+        IF EVALUATE(HashLoc,FORMAT(Saperion.SetCommand('crc32',VariantLoc))) THEN;
+      EXIT(HashLoc);
+    END;
+
+    PROCEDURE FileSelection@1000000048(WindowTitle@1000000000 : Text[50];DefaultFileName@1000000001 : Text[1024];FilterString@1000000002 : Text[1024];Action@1000000003 : 'Open,Save') : Text[1024];
+    VAR
+      CMDLG@1000000004 : DotNet "'System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.FileDialog";
+      DialogResultLoc@1000000005 : Text;
+    BEGIN
+      IF Action = Action::Open THEN BEGIN
+        EXIT(Saperion.OpenFileDialog(WindowTitle,DefaultFileName,FilterString));
+      END ELSE BEGIN
+        EXIT(Saperion.SaveFileDialog(WindowTitle,DefaultFileName,FilterString));
+      END;
+    END;
+
+    PROCEDURE GetContactNo@1000000056(TableID@1000000000 : Integer;RecPosition@1000000001 : Text[1024]) ContactNo : Code[20];
+    VAR
+      ContBusRelLoc@1000000002 : Record 5054;
+      ContactLoc@1000000003 : Record 5050;
+      RecRefLoc@1000000004 : RecordRef;
+      FldRefLoc@1000000005 : FieldRef;
+    BEGIN
+      RecRefLoc.OPEN(TableID);
+      RecRefLoc.SETPOSITION(RecPosition);
+      RecRefLoc.GET(RecRefLoc.RECORDID);
+
+      ContBusRelLoc.SETCURRENTKEY("Link to Table","No.");
+      CASE TableID OF
+        18:
+          BEGIN
+            ContBusRelLoc.SETRANGE("Link to Table",ContBusRelLoc."Link to Table"::Customer);
+            FldRefLoc := RecRefLoc.FIELD(1);
+          END;
+        23:
+          BEGIN
+            ContBusRelLoc.SETRANGE("Link to Table",ContBusRelLoc."Link to Table"::Vendor);
+            FldRefLoc := RecRefLoc.FIELD(1);
+          END;
+        36:
+          BEGIN
+            ContBusRelLoc.SETRANGE("Link to Table",ContBusRelLoc."Link to Table"::Customer);
+            FldRefLoc := RecRefLoc.FIELD(2);
+          END;
+        38:
+          BEGIN
+            ContBusRelLoc.SETRANGE("Link to Table",ContBusRelLoc."Link to Table"::Vendor);
+            FldRefLoc := RecRefLoc.FIELD(2);
+          END;
+        110:
+          BEGIN
+            ContBusRelLoc.SETRANGE("Link to Table",ContBusRelLoc."Link to Table"::Customer);
+            FldRefLoc := RecRefLoc.FIELD(2);
+          END;
+        112:
+          BEGIN
+            ContBusRelLoc.SETRANGE("Link to Table",ContBusRelLoc."Link to Table"::Customer);
+            FldRefLoc := RecRefLoc.FIELD(2);
+          END;
+        114:
+          BEGIN
+            ContBusRelLoc.SETRANGE("Link to Table",ContBusRelLoc."Link to Table"::Customer);
+            FldRefLoc := RecRefLoc.FIELD(2);
+          END;
+        120:
+          BEGIN
+            ContBusRelLoc.SETRANGE("Link to Table",ContBusRelLoc."Link to Table"::Vendor);
+            FldRefLoc := RecRefLoc.FIELD(2);
+          END;
+        122:
+          BEGIN
+            ContBusRelLoc.SETRANGE("Link to Table",ContBusRelLoc."Link to Table"::Vendor);
+            FldRefLoc := RecRefLoc.FIELD(2);
+          END;
+        124:
+          BEGIN
+            ContBusRelLoc.SETRANGE("Link to Table",ContBusRelLoc."Link to Table"::Vendor);
+            FldRefLoc := RecRefLoc.FIELD(2);
+          END;
+        270:
+          BEGIN
+            ContBusRelLoc.SETRANGE("Link to Table",ContBusRelLoc."Link to Table"::"Bank Account");
+            FldRefLoc := RecRefLoc.FIELD(1);
+          END;
+        ELSE
+          EXIT('');
+      END;
+
+      ContBusRelLoc.SETRANGE("No.",FORMAT(FldRefLoc.VALUE));
+      IF ContBusRelLoc.FINDSET THEN
+        EXIT(ContBusRelLoc."Contact No.")
+      ELSE
+        EXIT('');
+    END;
+
+    PROCEDURE GetCompanyNo@1000000058(TableID@1000000000 : Integer;RecPosition@1000000001 : Text[1024]) : Code[20];
+    VAR
+      ContactLoc@1000000002 : Record 5050;
+    BEGIN
+      IF ContactLoc.GET(GetContactNo(TableID,RecPosition)) THEN
+        EXIT(ContactLoc."Company No.")
+      ELSE
+        EXIT('');
+    END;
+
+    PROCEDURE SelectDFAction@1000000059(UID@1000000000 : Text[50];Parameter@1000000001 : Variant) ReturnVlaue : Text[1024];
+    VAR
+      StandardTextLoc@1000000002 : TEMPORARY Record 7;
+      NoOfEntriesLoc@1000000004 : Integer;
+      LoopCountLoc@1000000005 : Integer;
+      UmlautPosLoc@1000000006 : Integer;
+    BEGIN
+      InitDirectAccess;
+      NoOfEntriesLoc:= GetDFMenuCount(UID);
+      IF NoOfEntriesLoc > 0 THEN BEGIN
+        FOR LoopCountLoc := 1 TO NoOfEntriesLoc DO BEGIN
+          DFEntry[1,LoopCountLoc] := GetDFMenuEntry(LoopCountLoc,'Enabled');
+          DFEntry[2,LoopCountLoc] := GetDFMenuEntry(LoopCountLoc,'FunctionID');
+          DFEntry[3,LoopCountLoc] := GetDFMenuEntry(LoopCountLoc,'ids');
+          DFEntry[4,LoopCountLoc] := GetDFMenuEntry(LoopCountLoc,'LinkID');
+          DFEntry[5,LoopCountLoc] := DELCHR(GetDFMenuEntry(LoopCountLoc,'MenuStr'),'<=>','&');
+          IF DFEntry[1,LoopCountLoc] = FORMAT(TRUE) THEN BEGIN
+            StandardTextLoc.INIT;
+            StandardTextLoc.Code := FORMAT(LoopCountLoc);
+            StandardTextLoc.Description := DFEntry[5,LoopCountLoc];
+            StandardTextLoc.INSERT;
+          END;
+        END;
+
+        IF TRUE IN [FORMAT(Parameter)<>'',PAGE.RUNMODAL(PAGE::"Dynamic selection",StandardTextLoc) = ACTION::LookupOK] THEN
+          EXIT(ParamFunc(UID,Parameter,StandardTextLoc));
+      END;
+    END;
+
+    PROCEDURE ParamFunc@1000000061(UID@1000000000 : Text[50];Parameter@1000000001 : Variant;StandardText@1000000002 : Record 7) ReturnValue : Text[1024];
+    VAR
+      SeparatorLoc@1000000003 : Text[50];
+      LoopCountLoc@1000000004 : Integer;
+    BEGIN
+      ECMBridgeSetup.GET;
+      SeparatorLoc:=ECMBridgeSetup."Data Separator";
+
+      IF FORMAT(Parameter) = '' THEN
+        EVALUATE(LoopCountLoc,StandardText.Code)
+      ELSE
+        LoopCountLoc := Parameter;
+      CASE DFEntry[2,LoopCountLoc] OF
+        '2': //Forward
+          BEGIN;
+            IF FORMAT(DFEntry[4,LoopCountLoc]) = '0' THEN BEGIN
+              ReturnValue := FORMAT(Saperion.SetCommand('dfaction',UID + SeparatorLoc +
+                                    DFEntry[2,LoopCountLoc] + SeparatorLoc +
+                                    '' + SeparatorLoc +
+                                    '' + SeparatorLoc +
+                                    '' + SeparatorLoc +
+                                    '' + SeparatorLoc +
+                                    '' + SeparatorLoc +
+                                    '' + SeparatorLoc +
+                                    '' + SeparatorLoc +
+                                    ''));
+            END ELSE BEGIN
+              ReturnValue := FORMAT(Saperion.SetCommand('dfaction',UID + SeparatorLoc +
+                                    DFEntry[2,LoopCountLoc] + SeparatorLoc +
+                                    DFEntry[4,LoopCountLoc] + SeparatorLoc +
+                                    '' + SeparatorLoc +
+                                    '' + SeparatorLoc +
+                                    '' + SeparatorLoc +
+                                    '' + SeparatorLoc +
+                                    '' + SeparatorLoc +
+                                    '' + SeparatorLoc +
+                                    ''));
+            END;
+          END;
+        '3': //OK
+          ReturnValue := FORMAT(Saperion.SetCommand('dfaction',UID + SeparatorLoc +
+                                DFEntry[2,LoopCountLoc] + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                ''));
+        '4': //Reject
+          ReturnValue := FORMAT(Saperion.SetCommand('dfaction',UID + SeparatorLoc +
+                                DFEntry[2,LoopCountLoc] + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                ''));
+        '5': //For Correction
+          ReturnValue := FORMAT(Saperion.SetCommand('dfaction',UID + SeparatorLoc +
+                                DFEntry[2,LoopCountLoc] + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                ''));
+        '7': //Take
+          ReturnValue := FORMAT(Saperion.SetCommand('dfaction',UID + SeparatorLoc +
+                                DFEntry[2,LoopCountLoc] + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                ''));
+        '8': //Delete
+          ReturnValue := FORMAT(Saperion.SetCommand('dfaction',UID + SeparatorLoc +
+                                DFEntry[2,LoopCountLoc] + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                ''));
+        '22': //Put Back
+          ReturnValue := FORMAT(Saperion.SetCommand('dfaction',UID + SeparatorLoc +
+                                DFEntry[2,LoopCountLoc] + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                'True' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                '' + SeparatorLoc +
+                                ''));
+
+        '26': //GetComments
+          BEGIN;
+            ReturnValue := FORMAT(Saperion.SetCommand('dfaction',UID + SeparatorLoc +
+                                  DFEntry[2,LoopCountLoc] + SeparatorLoc +
+                                  '' + SeparatorLoc +
+                                  '' + SeparatorLoc +
+                                  '' + SeparatorLoc +
+                                  '' + SeparatorLoc +
+                                  '' + SeparatorLoc +
+                                  '' + SeparatorLoc +
+                                  '' + SeparatorLoc +
+                                  ''));
+            MESSAGE(ReturnValue);
+          END;
+
+        ELSE
+          ERROR(Text0016);
+        END;
+    END;
+
+    PROCEDURE GetDFMenuCount@1000000063(UID@1000000000 : Text[50]) Count : Integer;
+    BEGIN
+      EVALUATE(Count,FORMAT(Saperion.SetCommand('DFMenuCount',UID)));
+    END;
+
+    PROCEDURE GetDFMenuEntry@1000000064(ID@1000000000 : Integer;Name@1000000001 : Text[1024]) : Text[1024];
+    BEGIN
+      ECMBridgeSetup.GET;
+      EXIT(FORMAT(Saperion.SetCommand('GetDFMenuEntry',FORMAT(ID)+ECMBridgeSetup."Data Separator"+Name)));
+    END;
+
+    PROCEDURE GetDAInstance@1000000044(VAR Instance@1000000000 : DotNet "'EcmBridge.DirectAccess.SaperionDA, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge.DirectAccess.SaperionDA.EcmBridgeSaperion");
+    BEGIN
+      Instance := Saperion;
+    END;
+
+    PROCEDURE CLoseAll@1000000053(Definition@1000000000 : Text[150]) OK : Boolean;
+    BEGIN
+      InitDirectAccess;
+      IF Definition <> '' THEN
+        Saperion.SetCommand('definition',Definition);
+      OK := Saperion.SetCommand('closeall','');
+    END;
+
+    LOCAL PROCEDURE NormalizeDateDirectAccess@1000000072(date@1000000000 : Date) : Text[10];
+    VAR
+      day@1000000001 : Text[10];
+      month@1000000002 : Text[10];
+      year@1000000003 : Text[10];
+    BEGIN
+      // Start MEDEL01.kha
+      //  Function created
+      // Stop MEDEL01.kha
+      IF date = 0D THEN
+        EXIT ('');
+      day := FORMAT(DATE2DMY(date, 1));
+      IF STRLEN(day) < 2 THEN
+        day := '0' + day;
+      month := FORMAT(DATE2DMY(date,2));
+      IF STRLEN(month) < 2 THEN
+        month := '0' + month;
+      year := FORMAT(DATE2DMY(date,3));
+      EXIT(day +'.'+ month + '.' + year);
+    END;
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge
+      ------------------------------------------------------------------------------
+      Codeunit to manage ECMBridge (Windows-) clientside functionality
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/sr    Stefan Reck
+      HAG/kh    Klaus Haslach
+
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2012-12-17  HAG/sr              Create codeunit to manage ECMBridge Addin
+      001       2014-04-08  HAG/kh              Set Server URL in SendCompany
+      002       2015-01-28  HAG/kh              GetDocType replace Hardcoded Translate with Table 5408926 ECMBridge DocType Translation
+      003       2015-03-03  HAG/kh              SendCompany: NAV Authentication
+      004       2015-05-08  HAG/kh              SetIndexFields: CreationDate, CreationTime and User added
+      005       2015-05-21  HAG/kh              SetIndexFields: Use Companyname from ECMBridge Setup
+      006       2015-06-10  HAG/kh              PerformMapping: ignore missing Description in Fieldmapping Record
+      007       2015-06-19  HAG/kh              InitECMBridge: return the correct result value
+      008       2015-08-10  HAG/kh              PerformDefaultMapping: Filter added
+                                                PerformDefaultMappingAktenplan: Filter added
+                                                PerformMappingAktenplan: Filter added
+      009       2015-08-27  HAG/kh              StartArchiveOrQuery: Property HitlistResultLimit added
+      010       2015-09-18  HAG/kh              StartArchiveOrQuery: Remove value Formatting for correct locale handling
+      011       2015-09-30  HAG/kh              StartArchiveOrQuery: add field, even if value is empty
+      012       2015-10-08  HAG/kh              functions GetCompanyName and CheckFieldmappingExsistForPage added
+      013       2015-10-20  HAG/kh              Implementing SAPERION DIrect Access
+      014       2015-11-17  HAG/kh              correct language settings
+      015       2015-11-21  HAG/kh              SetIndexFields: ServerUrl added
+      016       2016-02-09  HAG/kh              extend parameters and functionality of function SetIndexFields
+                                                ==> new function SetIndexFieldsExt
+      017       2016-02-16  HAG/kh              Function ViewDocument added
+      018       2016-02-16  HAG/kh              all Mapping functions: add property "AllowDocumentsOnlyAtLeaveLevel"
+      019       2016-05-25  HAG/kh              new function NormalizeDate
+                                                SetIndexFieldsExt: normalize Date Fields
+      020       2016-06-30  HAG/kh              StartSaperion: no trim for numeric datatypes
+      021       2016-07-21  HAG/kh              Implementation of EcmBridgeSetup.DatabaseCode
+      022       2016-07-26  HAG/kh              Optimized handling of Fieldmapping Lines when reload ECMBridge Schema Configuration
+      023       2016-07-28  HAG/kh              SetIndexFieldsExt: Normalize Number Fields
+      024       2016-08-04  HAG/kh              SetIndexFieldsExt: Template fÅr PDF Namensgebung
+      025       2016-10-05  HAG/kh              NormalizeDate: PrÅfung auf leeres Datumsfeld
+      026       2016-10-06  HAG/kh              use client sessions
+      027       2017-03-16  KVS/kh              supress writeHistory on reports
+      028       2017-04-05  KVS/kh              ArchiveFile added
+      029       2017-05-12  KVS/kh              use empty return value of AlternativeValue
+      030       2017-06-22  KVS/mf              PerformDefaultMappingBericht, ArchiveReport: new functions
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : ECMBRIDGE
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      mfe Michael Feise
+      kha Klaus Haslach
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2017-08-09  mfe               New Functions "CheckNUpdateBarocdeDoc", "SetValuetoArray"
+      002 2017-09-04  kha               use internal document processing alternative to PrintPortal
+      003 2017-09-20  kha               neue Funktion PerformMappingActionObject
+      004 2018-06-08  kha               Auflîsung von Optionsfedlwerten in StartArchiveOrQuery
+      005 2018-06-19  kha               remove empty date fields in SetIndexFieldsExt
+      006 2018-06-28  kha               new function GetDefaultFieldMapNo
+                                        GetDynamicFilter: Use Fieldmapping
+      007 2018-08-29  kha               SendCompany: InstanceId check added
+      008 2019-06-04  kha               new function: ArchiveReportFromStream
+      009 2019-06-19  kha               add Multi Value to Schema Field
+      010 2019-12-06  kha               add Security when connecting
+      011 2019-12-13  kha               alternative logon with windows user
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-09  stw                 add Simple NAV Authentication
+      002 2023-03-10  mfe                 For global search, set DocumentFilter to documentdate=WORKDATE, if DocumentFilter is ""
+    }
+    END.
+  }
+}
+

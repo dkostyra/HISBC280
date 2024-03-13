@@ -1,0 +1,310 @@
+OBJECT Table 5056278 Organization Group/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.05.19;
+    Time=00:22:45;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.,Description;
+    OnInsert=BEGIN
+               IF "Processing Type" = "Processing Type"::"Duty Scheduling" THEN BEGIN
+                 "Date of Last Change" := TODAY;
+                 "Time of Last Change" := TIME;
+                 "User No. of Last Change" := UPPERCASE(USERID);
+               END;
+             END;
+
+    OnDelete=BEGIN
+               IF "Processing Type" = "Processing Type"::"Organization Groups" THEN BEGIN
+                 GrUserLine.RESET;
+                 GrUserLine.SETRANGE(GrUserLine."Org-Group No. 1","No.");
+                 IF GrUserLine.FIND('-') THEN
+                   ERROR(TgError001,GrUserLine.TABLECAPTION,GrUserLine."User No.");
+
+                 GrCASE.RESET;
+                 GrCASE.SETRANGE(GrCASE."Org-Group No. 1","No.");
+                 IF GrCASE.FIND('-') THEN
+                   ERROR(TgError001,GrCASE.TABLECAPTION,GrCASE."No.");
+               END;
+
+               GrOrgGrLine.RESET;
+               GrOrgGrLine.SETRANGE(GrOrgGrLine."Organization Group No.","No.");
+               IF GrOrgGrLine.FIND('-') THEN BEGIN
+                 GrOrgGrLine.DELETEALL;
+               END;
+             END;
+
+    CaptionML=[DEU=Organisationsgruppe;
+               ENU=Organization Group];
+    Description=GrOrgGroup;
+    LookupPageID=Page5056307;
+    DrillDownPageID=Page5056307;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text80        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Description 2       ;Text10        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+    { 20  ;   ;Output only Time Accounts;Boolean  ;CaptionML=[DEU=Ausgabe nur Zeitkonten;
+                                                              ENU=Output only Time Accounts] }
+    { 21  ;   ;Output TA-Group No. ;Code10        ;TableRelation="Time Account Group/T".No.;
+                                                   CaptionML=[DEU=Ausgabe ZK-Gruppennr.;
+                                                              ENU=Output TA-Group No.] }
+    { 22  ;   ;Filter Day Object   ;Code10        ;TableRelation="Day Object/T".No.;
+                                                   CaptionML=[DEU=Filter Tagesobjekt;
+                                                              ENU=Filter Day Object] }
+    { 23  ;   ;Filter Shift Classification;Option ;CaptionML=[DEU=Filter Schichttyp;
+                                                              ENU=Filter Shift Classification];
+                                                   OptionCaptionML=[DEU=" ,FrÅhschicht,SpÑtschicht,Nachtschicht,Normalschicht,Sonderschicht";
+                                                                    ENU=" ,Early Shift,Late Shift,Night Shift,Normal Shift,Special Shift"];
+                                                   OptionString=[ ,Early Shift,Late Shift,Night Shift,Normal Shift,Special Shift] }
+    { 24  ;   ;Filter Absent Days  ;Option        ;CaptionML=[DEU=Filter Fehltage;
+                                                              ENU=Filter Absent Days];
+                                                   OptionCaptionML=[DEU=Ohne Fehltage,Mit Fehltagen;
+                                                                    ENU=Without Absent Days,With Absent Days];
+                                                   OptionString=Without Absent Days,With Absent Days }
+    { 25  ;   ;Filter Display      ;Option        ;CaptionML=[DEU=Filter Anzeige;
+                                                              ENU=Filter Display];
+                                                   OptionCaptionML=[DEU=Ausgabe nur gefilterte Tage,Ausgabe alle Tage;
+                                                                    ENU=Output only filtered Days,Output all Days];
+                                                   OptionString=Output only filtered Days,Output all Days }
+    { 26  ;   ;Output only Attendees;Boolean      ;CaptionML=[DEU=Ausgabe nur Anwesende;
+                                                              ENU=Output only Attendees] }
+    { 27  ;   ;Output Abs.Days as Worktime;Boolean;CaptionML=[DEU=Ausgabe Fehltage als Arb.Zeit;
+                                                              ENU=Output Abs.Days as Worktime] }
+    { 30  ;   ;Processing Type     ;Option        ;CaptionML=[DEU=Verarbeitungsart;
+                                                              ENU=Processing Type];
+                                                   OptionCaptionML=[DEU=Organisationsgruppen,Einsatzplanung,Auftragsdaten;
+                                                                    ENU=Organization Groups,Duty Scheduling,Order Data];
+                                                   OptionString=Organization Groups,Duty Scheduling,Order Data }
+    { 31  ;   ;Org-Form            ;Option        ;CaptionML=[DEU=Organisationsform;
+                                                              ENU=Org-Form];
+                                                   OptionCaptionML=[DEU=" ,Kostenstelle,Abteilung,TÑtigkeit,Firma,Abrechnungskreis,Gruppe 1,Gruppe 2,Gruppe 3,Zeitobjekt";
+                                                                    ENU=" ,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object"];
+                                                   OptionString=[ ,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object] }
+    { 32  ;   ;Org-Value from      ;Code20        ;TableRelation=IF (Org-Form=CONST(Department)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department))
+                                                                 ELSE IF (Org-Form=CONST(Division)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Division))
+                                                                 ELSE IF (Org-Form=CONST(Activity)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Activity))
+                                                                 ELSE IF (Org-Form=CONST(Company)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Company))
+                                                                 ELSE IF (Org-Form=CONST(Pay Group)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Pay Group))
+                                                                 ELSE IF (Org-Form=CONST(Group 1)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 1))
+                                                                 ELSE IF (Org-Form=CONST(Group 2)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 2))
+                                                                 ELSE IF (Org-Form=CONST(Group 3)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 3))
+                                                                 ELSE IF (Org-Form=CONST(Time Object)) "Time Object/T".No.;
+                                                   CaptionML=[DEU=Organisationswert von;
+                                                              ENU=Org-Value from] }
+    { 33  ;   ;Org-Value to        ;Code20        ;TableRelation=IF (Org-Form=CONST(Department)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department))
+                                                                 ELSE IF (Org-Form=CONST(Division)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Division))
+                                                                 ELSE IF (Org-Form=CONST(Activity)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Activity))
+                                                                 ELSE IF (Org-Form=CONST(Company)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Company))
+                                                                 ELSE IF (Org-Form=CONST(Pay Group)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Pay Group))
+                                                                 ELSE IF (Org-Form=CONST(Group 1)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 1))
+                                                                 ELSE IF (Org-Form=CONST(Group 2)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 2))
+                                                                 ELSE IF (Org-Form=CONST(Group 3)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 3))
+                                                                 ELSE IF (Org-Form=CONST(Time Object)) "Time Object/T".No.;
+                                                   CaptionML=[DEU=Organisationswert bis;
+                                                              ENU=Org-Value to] }
+    { 35  ;   ;From Date           ;Date          ;CaptionML=[DEU=Von Datum;
+                                                              ENU=From Date] }
+    { 36  ;   ;To Date             ;Date          ;CaptionML=[DEU=Bis Datum;
+                                                              ENU=To Date] }
+    { 37  ;   ;Output Time Range   ;Option        ;CaptionML=[DEU=Ausgabe Zeitstrahl;
+                                                              ENU=Output Time Range];
+                                                   OptionCaptionML=[DEU=Datum,Uhrzeit;
+                                                                    ENU=Date,Time];
+                                                   OptionString=Date,Time }
+    { 38  ;   ;Output Day Objects  ;Option        ;CaptionML=[DEU=Ausgabe Tagesobjekte;
+                                                              ENU=Output Day Objects];
+                                                   OptionCaptionML=[DEU=Beschreibung,Beschreibung / Nummer,Beschreibung 2,Beschreibung 2 / Nummer,Symbol,Symbol / Nummer,Nummer,Uhrzeit;
+                                                                    ENU=Description,Description / Number,Description 2,Description 2 / Number,Symbol,Symbol / Number,Number,Time];
+                                                   OptionString=Description,Description / Number,Description 2,Description 2 / Number,Symbol,Symbol / Number,Number,Time }
+    { 39  ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   NotBlank=Yes }
+    { 40  ;   ;Date of Last Change ;Date          ;CaptionML=[DEU=Datum letzte énderung;
+                                                              ENU=Date of Last Change] }
+    { 41  ;   ;Time of Last Change ;Time          ;CaptionML=[DEU=Uhrzeit letzte énderung;
+                                                              ENU=Time of Last Change] }
+    { 42  ;   ;User No. of Last Change;Code50     ;TableRelation="User Line Vol.1/T"."User No.";
+                                                   CaptionML=[DEU=Benutzernr. letzte énderung;
+                                                              ENU=User No. of Last Change] }
+    { 43  ;   ;Output Defaults     ;Option        ;CaptionML=[DEU=Ausgabe Vorgaben;
+                                                              ENU=Output Defaults];
+                                                   OptionCaptionML=[DEU=Ist,Ist / Sollvorgabe,Ist / Sollvorgabe / Differenz;
+                                                                    ENU=Actual,Actual / Default,Actual / Default / Difference];
+                                                   OptionString=Actual,Actual / Default,Actual / Default / Difference }
+    { 44  ;   ;Output Font Bold    ;Boolean       ;CaptionML=[DEU=Ausgabe Fett;
+                                                              ENU=Output Font Bold] }
+    { 45  ;   ;Output Absent Days  ;Option        ;CaptionML=[DEU=Ausgabe Fehltage;
+                                                              ENU=Output Absent Days];
+                                                   OptionCaptionML=[DEU=Beschreibung,Beschreibung / Nummer,Beschreibung 2,Beschreibung 2 / Nummer,Symbol Ganztag,Symbol Ganztag / Nummer,Symbol Halbtage,Zeichen Ganztag,Zeichen Ganztag / Nummer,Zeichen Halbtage,Nummer Ganztag,Nummer Halbtage;
+                                                                    ENU=Description,Description / Number,Description 2,Description 2 / Number,Symbol Fullday,Symbol Fullday / Number,Symbol Halfday,Character Fullday,Character Fullday / Number,Character Halfday,Number Fullday,Number Halfday];
+                                                   OptionString=Description,Description / Number,Description 2,Description 2 / Number,Symbol Fullday,Symbol Fullday / Number,Symbol Halfday,Character Fullday,Character Fullday / Number,Character Halfday,Number Fullday,Number Halfday }
+    { 46  ;   ;Output Capacities   ;Option        ;CaptionML=[DEU=Ausgabe KapazitÑten;
+                                                              ENU=Output Capacities];
+                                                   OptionCaptionML=[DEU=Tage,Stunden;
+                                                                    ENU=Days,Hours];
+                                                   OptionString=Days,Hours }
+    { 47  ;   ;Entry Day Objects   ;Option        ;CaptionML=[DEU=Eingabe Tagesobjekte;
+                                                              ENU=Entry Day Objects];
+                                                   OptionCaptionML=[DEU=Nummer,Beschreibung 2,Symbol;
+                                                                    ENU=Number,Description 2,Symbol];
+                                                   OptionString=Number,Description 2,Symbol }
+    { 48  ;   ;Entry Absent Days   ;Option        ;CaptionML=[DEU=Eingabe Fehltage;
+                                                              ENU=Entry Absent Days];
+                                                   OptionCaptionML=[DEU=Nummer,Beschreibung 2,Symbol,Zeichen;
+                                                                    ENU=Number,Description 2,Symbol,Character];
+                                                   OptionString=Number,Description 2,Symbol,Character }
+    { 49  ;   ;Output only own Employees;Boolean  ;CaptionML=[DEU=Ausgabe nur Stamm-Mitarbeiter;
+                                                              ENU=Output only own Employees] }
+    { 50  ;   ;Empl. Time Object Inactive;Boolean ;CaptionML=[DEU=Pers. Zeitobjekt deaktiv;
+                                                              ENU=Empl. Time Object Inactive] }
+    { 51  ;   ;Empl. Default Inactive;Boolean     ;CaptionML=[DEU=Pers. Vorgabe deaktiv;
+                                                              ENU=Empl. Default Inactive] }
+    { 52  ;   ;Empl. Planned Inactive;Boolean     ;CaptionML=[DEU=Pers. Geplant deaktiv;
+                                                              ENU=Empl. Planned Inactive] }
+    { 53  ;   ;Empl. Processed Inactive;Boolean   ;CaptionML=[DEU=Pers. Verarbeitet deaktiv;
+                                                              ENU=Empl. Processed Inactive] }
+    { 54  ;   ;Empl. Coming/Leaving Inactive;Boolean;
+                                                   CaptionML=[DEU=Pers. Kommen/Gehen deaktiv;
+                                                              ENU=Empl. Coming/Leaving Inactive] }
+    { 55  ;   ;Empl. Time Grid Inactive;Boolean   ;CaptionML=[DEU=Pers. Zeitraster deaktiv;
+                                                              ENU=Empl. Time Grid Inactive] }
+    { 56  ;   ;Empl. Break Inactive;Boolean       ;CaptionML=[DEU=Pers. Pause deaktiv;
+                                                              ENU=Empl. Break Inactive] }
+    { 57  ;   ;Empl. Miss. Day 1 Inactive;Boolean ;CaptionML=[DEU=Pers. Fehltag 1 deaktiv;
+                                                              ENU=Empl. Miss. Day 1 Inactive] }
+    { 58  ;   ;Empl. Miss. Day 2 Inactive;Boolean ;CaptionML=[DEU=Pers. Fehltag 2 deaktiv;
+                                                              ENU=Empl. Miss. Day 2 Inactive] }
+    { 59  ;   ;Empl. Net Time Inactive;Boolean    ;CaptionML=[DEU=Pers. Nettozeit deaktiv;
+                                                              ENU=Empl. Net Time Inactive] }
+    { 60  ;   ;Empl. Overtime Inactive;Boolean    ;CaptionML=[DEU=Pers. Mehrarbeit deaktiv;
+                                                              ENU=Empl. Overtime Inactive] }
+    { 61  ;   ;Empl. Miss. Time Inactive;Boolean  ;CaptionML=[DEU=Pers. Fehlzeit deaktiv;
+                                                              ENU=Empl. Miss. Time Inactive] }
+    { 62  ;   ;Empl. Department Inactive;Boolean  ;CaptionML=[DEU=Pers. Kostenstelle deaktiv;
+                                                              ENU=Empl. Department Inactive] }
+    { 63  ;   ;Empl. Order Inactive;Boolean       ;CaptionML=[DEU=Pers. Auftrag deaktiv;
+                                                              ENU=Empl. Order Inactive] }
+    { 64  ;   ;Empl. Task Inactive ;Boolean       ;CaptionML=[DEU=Pers. Arbeitsgang deaktiv;
+                                                              ENU=Empl. Task Inactive] }
+    { 65  ;   ;Empl. Dimension 1 Inactive;Boolean ;CaptionML=[DEU=Pers. Dimension 1 deaktiv;
+                                                              ENU=Empl. Dimension 1 Inactive] }
+    { 66  ;   ;Empl. Dimension 2 Inactive;Boolean ;CaptionML=[DEU=Pers. Dimension 2 deaktiv;
+                                                              ENU=Empl. Dimension 2 Inactive] }
+    { 67  ;   ;Empl. Dimension 3 Inactive;Boolean ;CaptionML=[DEU=Pers. Dimension 3 deaktiv;
+                                                              ENU=Empl. Dimension 3 Inactive] }
+    { 68  ;   ;Empl. Dimension 4 Inactive;Boolean ;CaptionML=[DEU=Pers. Dimension 4 deaktiv;
+                                                              ENU=Empl. Dimension 4 Inactive] }
+    { 69  ;   ;Num. Total Inactive ;Boolean       ;CaptionML=[DEU=Anz. Gesamt deaktiv;
+                                                              ENU=Num. Total Inactive] }
+    { 70  ;   ;Num. Planned Inactive;Boolean      ;CaptionML=[DEU=Anz. Verplant deaktiv;
+                                                              ENU=Num. Planned Inactive] }
+    { 71  ;   ;Num. Absent Inactive;Boolean       ;CaptionML=[DEU=Anz. Fehlend deaktiv;
+                                                              ENU=Num. Absent Inactive] }
+    { 72  ;   ;Num. Available Inactive;Boolean    ;CaptionML=[DEU=Anz. VerfÅgbar deaktiv;
+                                                              ENU=Num. Available Inactive] }
+    { 73  ;   ;Empl. Plan B Inactive;Boolean      ;CaptionML=[DEU=Pers. Plan B deaktiv;
+                                                              ENU=Empl. Plan B Inactive] }
+    { 80  ;   ;Num. Qual.Level 1 Inactive;Boolean ;CaptionML=[DEU=Anz. Qual.Level 1 deaktiv;
+                                                              ENU=Num. Qual.Level 1 Inactive] }
+    { 81  ;   ;Num. Qual.Level 2 Inactive;Boolean ;CaptionML=[DEU=Anz. Qual.Level 2 deaktiv;
+                                                              ENU=Num. Qual.Level 2 Inactive] }
+    { 82  ;   ;Num. Qual.Level 3 Inactive;Boolean ;CaptionML=[DEU=Anz. Qual.Level 3 deaktiv;
+                                                              ENU=Num. Qual.Level 3 Inactive] }
+    { 83  ;   ;Num. Qual.Level 4 Inactive;Boolean ;CaptionML=[DEU=Anz. Qual.Level 4 deaktiv;
+                                                              ENU=Num. Qual.Level 4 Inactive] }
+    { 84  ;   ;Num. Qual.Level 5 Inactive;Boolean ;CaptionML=[DEU=Anz. Qual.Level 5 deaktiv;
+                                                              ENU=Num. Qual.Level 5 Inactive] }
+    { 85  ;   ;Num. Qual.Level 6 Inactive;Boolean ;CaptionML=[DEU=Anz. Qual.Level 6 deaktiv;
+                                                              ENU=Num. Qual.Level 6 Inactive] }
+    { 86  ;   ;Num. Qual.Level 7 Inactive;Boolean ;CaptionML=[DEU=Anz. Qual.Level 7 deaktiv;
+                                                              ENU=Num. Qual.Level 7 Inactive] }
+    { 87  ;   ;Num. Qual.Level 8 Inactive;Boolean ;CaptionML=[DEU=Anz. Qual.Level 8 deaktiv;
+                                                              ENU=Num. Qual.Level 8 Inactive] }
+    { 88  ;   ;Num. Qual.Level 9 Inactive;Boolean ;CaptionML=[DEU=Anz. Qual.Level 9 deaktiv;
+                                                              ENU=Num. Qual.Level 9 Inactive] }
+    { 89  ;   ;Num. Qual.Level 10 Inactive;Boolean;CaptionML=[DEU=Anz. Qual.Level 10 deaktiv;
+                                                              ENU=Num. Qual.Level 10 Inactive] }
+    { 90  ;   ;Num. Day Object Inactive;Boolean   ;CaptionML=[DEU=Anz. Tagesobjekt deaktiv;
+                                                              ENU=Num. Day Object Inactive] }
+    { 91  ;   ;Num. Early Shift Inactive;Boolean  ;CaptionML=[DEU=Anz. FrÅhschicht deaktiv;
+                                                              ENU=Num. Early Shift Inactive] }
+    { 92  ;   ;Num. Late Shift Inactive;Boolean   ;CaptionML=[DEU=Anz. SpÑtschicht deaktiv;
+                                                              ENU=Num. Late Shift Inactive] }
+    { 93  ;   ;Num. Night Shift Inactive;Boolean  ;CaptionML=[DEU=Anz. Nachtschicht deaktiv;
+                                                              ENU=Num. Night Shift Inactive] }
+    { 94  ;   ;Num. Normal Shift Inactive;Boolean ;CaptionML=[DEU=Anz. Normalschicht deaktiv;
+                                                              ENU=Num. Normal Shift Inactive] }
+    { 95  ;   ;Num. Special Shift Inactive;Boolean;CaptionML=[DEU=Anz. Sonderschicht deaktiv;
+                                                              ENU=Num. Special Shift Inactive] }
+    { 96  ;   ;Num. Department Inactive;Boolean   ;CaptionML=[DEU=Anz. Kostenstelle deaktiv;
+                                                              ENU=Num. Department Inactive] }
+    { 97  ;   ;Num. Order Inactive ;Boolean       ;CaptionML=[DEU=Anz. Auftrag deaktiv;
+                                                              ENU=Num. Order Inactive] }
+    { 98  ;   ;Num. Task Inactive  ;Boolean       ;CaptionML=[DEU=Anz. Arbeitsgang deaktiv;
+                                                              ENU=Num. Task Inactive] }
+    { 99  ;   ;Num. Dimension 1 Inactive;Boolean  ;CaptionML=[DEU=Anz. Dimension 1 deaktiv;
+                                                              ENU=Num. Dimension 1 Inactive] }
+    { 100 ;   ;Num. Dimension 2 Inactive;Boolean  ;CaptionML=[DEU=Anz. Dimension 2 deaktiv;
+                                                              ENU=Num. Dimension 2 Inactive] }
+    { 101 ;   ;Num. Dimension 3 Inactive;Boolean  ;CaptionML=[DEU=Anz. Dimension 3 deaktiv;
+                                                              ENU=Num. Dimension 3 Inactive] }
+    { 102 ;   ;Num. Dimension 4 Inactive;Boolean  ;CaptionML=[DEU=Anz. Dimension 4 deaktiv;
+                                                              ENU=Num. Dimension 4 Inactive] }
+    { 103 ;   ;Empl. TA Target inactive;Boolean   ;CaptionML=[DEU=Pers. ZK Soll deaktiv;
+                                                              ENU=Empl. TA Target inactive] }
+    { 104 ;   ;Empl. TA Present inactive;Boolean  ;CaptionML=[DEU=Pers. ZK Anwesend deaktiv;
+                                                              ENU=Empl. TA Present inactive] }
+    { 105 ;   ;Empl. TA Balance inactive;Boolean  ;CaptionML=[DEU=Pers. ZK Saldo deaktiv;
+                                                              ENU=Empl. TA Balance inactive] }
+    { 106 ;   ;Empl. TA Indiv inactive;Boolean    ;CaptionML=[DEU=Pers. ZK Indiv deaktiv;
+                                                              ENU=Empl. TA Indiv inactive] }
+    { 110 ;   ;Num. Qual.Level 11 Inactive;Boolean;CaptionML=[DEU=Anz. Qual.Level 11 deaktiv;
+                                                              ENU=Num. Qual.Level 11 Inactive] }
+    { 111 ;   ;Num. Qual.Level 12 Inactive;Boolean;CaptionML=[DEU=Anz. Qual.Level 12 deaktiv;
+                                                              ENU=Num. Qual.Level 12 Inactive] }
+    { 112 ;   ;Num. Qual.Level 13 Inactive;Boolean;CaptionML=[DEU=Anz. Qual.Level 13 deaktiv;
+                                                              ENU=Num. Qual.Level 13 Inactive] }
+    { 113 ;   ;Num. Qual.Level 14 Inactive;Boolean;CaptionML=[DEU=Anz. Qual.Level 14 deaktiv;
+                                                              ENU=Num. Qual.Level 14 Inactive] }
+    { 114 ;   ;Num. Qual.Level 15 Inactive;Boolean;CaptionML=[DEU=Anz. Qual.Level 15 deaktiv;
+                                                              ENU=Num. Qual.Level 15 Inactive] }
+    { 115 ;   ;Num. Qual.Level 16 Inactive;Boolean;CaptionML=[DEU=Anz. Qual.Level 16 deaktiv;
+                                                              ENU=Num. Qual.Level 16 Inactive] }
+    { 116 ;   ;Num. Qual.Level 17 Inactive;Boolean;CaptionML=[DEU=Anz. Qual.Level 17 deaktiv;
+                                                              ENU=Num. Qual.Level 17 Inactive] }
+    { 117 ;   ;Num. Qual.Level 18 Inactive;Boolean;CaptionML=[DEU=Anz. Qual.Level 18 deaktiv;
+                                                              ENU=Num. Qual.Level 18 Inactive] }
+    { 118 ;   ;Num. Qual.Level 19 Inactive;Boolean;CaptionML=[DEU=Anz. Qual.Level 19 deaktiv;
+                                                              ENU=Num. Qual.Level 19 Inactive] }
+    { 119 ;   ;Num. Qual.Level 20 Inactive;Boolean;CaptionML=[DEU=Anz. Qual.Level 20 deaktiv;
+                                                              ENU=Num. Qual.Level 20 Inactive] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GrUserLine@1113500000 : Record 5056251;
+      GrCASE@1113500001 : Record 5056293;
+      GrOrgGrLine@1113500003 : Record 5056279;
+      TgError001@1113500002 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit dem ZugriffsschlÅssel %2 zugeordnet und daher nicht lîschbar ";ENU=This record is still allocated to table %1 with key %2 and thus cannot be deleted.';
+
+    BEGIN
+    END.
+  }
+}
+

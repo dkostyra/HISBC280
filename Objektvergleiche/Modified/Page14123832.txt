@@ -1,0 +1,97 @@
+OBJECT Page 14123832 ES Dynamic Filters
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Dynamische Filter;
+               ENU=Dynamic Filters];
+    ApplicationArea=#All;
+    SourceTable=Table14123818;
+    PageType=List;
+    UsageCategory=Lists;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1240520013;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 1240520014;2 ;Action    ;
+                      CaptionML=[DEU=Standardfilter einfÅgen;
+                                 ENU=Insert Standard Filters];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=AddAction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 InsertStandardFilters(FALSE);
+                               END;
+                                }
+      { 1240520017;2 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Filter von Codeunit einfÅgen;
+                                 ENU=Insert Filters from Codeunit];
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=AddAction;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 InsertStandardFilters(TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520001;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520002;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Code;
+                ImplicitType=Code10 }
+
+    { 1240520015;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Description;
+                ImplicitType=Text250 }
+
+    { 1240520008;2;Field  ;
+                CaptionML=[DEU=Filterwert;
+                           ENU=Filter Value];
+                ApplicationArea=#ALL;
+                SourceExpr=CalculateFilterValue(FALSE) }
+
+    { 1240520018;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Fixed Filter Value";
+                ImplicitType=Text250 }
+
+    { 1240520006;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Calculation Codeunit ID";
+                ImplicitType=Integer }
+
+    { 1240520004;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Calculation Code";
+                ImplicitType=Code10 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

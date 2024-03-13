@@ -1,0 +1,549 @@
+OBJECT Page 5025936 PSP Scheduling
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA10.00.40,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=PSP Terminplanung;
+               ENU=PSP Scheduling];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5026264;
+    PageType=List;
+    OnOpenPage=VAR
+                 PSATaskLinkPlanningMgtLoc@5025850 : Codeunit 5025862;
+               BEGIN
+                 IF PSAJobPSPHeader."Job No." = '' THEN BEGIN
+                   ERROR(C_PSA001);
+                 END;
+                 PSATaskLinkPlanningMgtLoc.SetPageRelevantFilters(PSAJobPSPHeader,Rec);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CalcStyles;
+                     END;
+
+    OnQueryClosePage=VAR
+                       PSATaskLinkPlanningMgtLoc@5025850 : Codeunit 5025862;
+                     BEGIN
+                       PSATaskLinkPlanningMgtLoc.Finish(PSAJobPSPHeader,FALSE);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5025881 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5025863 ;1   ;Action    ;
+                      CaptionML=[DEU=VorgÑnger;
+                                 ENU=PreCursors];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=RoutingVersions;
+                      PromotedCategory=New;
+                      OnAction=VAR
+                                 PSAJobPSPHeaderLoc@5025850 : Record 5026266;
+                               BEGIN
+                                 // START PSA026.stw
+                                 ShowTaskLinksToLine;
+                                 PSAJobPSPHeaderLoc.GET("Job No.","Job Budget Name","Version No.");
+                                 PSAJobPSPHeaderLoc.CalculatePrecursor;
+                                 CurrPage.UPDATE(FALSE);
+                                 // STOP PSA026.stw
+                               END;
+                                }
+      { 5025864 ;1   ;Action    ;
+                      CaptionML=[DEU=Nachfolger;
+                                 ENU=Successor];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=RoutingVersions;
+                      PromotedCategory=New;
+                      OnAction=VAR
+                                 PSAJobPSPHeaderLoc@5025850 : Record 5026266;
+                               BEGIN
+                                 // START PSA026.stw
+                                 ShowTaskLinksFromLine;
+                                 PSAJobPSPHeaderLoc.GET("Job No.","Job Budget Name","Version No.");
+                                 PSAJobPSPHeaderLoc.CalculatePrecursor;
+                                 CurrPage.UPDATE(FALSE);
+                                 // STOP PSA026.stw
+                               END;
+                                }
+      { 5025862 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5025865 ;1   ;Action    ;
+                      CaptionML=[DEU=Planung Starten;
+                                 ENU=Start Planning];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=Planning;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PSATaskLinkPlanningMgtLoc@5025851 : Codeunit 5025862;
+                               BEGIN
+                                 PSATaskLinkPlanningMgtLoc.ManualPlanning(PSAJobPSPHeader);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5025882 ;1   ;Action    ;
+                      CaptionML=[DEU=Planung Åbernehmen;
+                                 ENU=Accept Planning];
+                      ApplicationArea=#KVSPSABasic;
+                      Promoted=Yes;
+                      Image=Replan;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PSATaskLinkPlanningMgtLoc@5025851 : Codeunit 5025862;
+                               BEGIN
+                                 PSATaskLinkPlanningMgtLoc.Finish(PSAJobPSPHeader,TRUE);
+                                 // START PSA003.stw
+                                 CLEAR(Job);
+                                 // STOP PSA003.stw
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5025861;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025853;1;Group     ;
+                GroupType=Repeater }
+
+    { 5025850;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025870;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job Budget Name";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025851;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Version No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025852;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Line No.";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 5025868;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Milestone;
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025886;2;Field     ;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Assigned as Milestone Base";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5025872;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Position No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025869;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Type;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 5025871;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025883;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Work Status";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 5025885;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Planning Type";
+                OnValidate=BEGIN
+                             // START PSA002.stw
+                             CalcStyles;
+                             // STOP PSA002.stw
+                           END;
+
+                ImplicitType=Option }
+
+    { 5025877;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Description;
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 5025878;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Description 2";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 5025854;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Starting Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 5025855;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Ending Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 5025856;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Duration in Days";
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 5025879;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Fixed Starting Date";
+                Editable=FALSE;
+                OnValidate=BEGIN
+                             CalcStyles;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 5025857;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="New Starting Date (PL)";
+                StyleExpr=StartingStyle;
+                OnValidate=BEGIN
+                             CalcStyles;
+                           END;
+
+                ImplicitType=Date }
+
+    { 5025880;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Fixed Ending Date";
+                Editable=FALSE;
+                OnValidate=BEGIN
+                             CalcStyles;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 5025858;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="New Ending Date (PL)";
+                StyleExpr=EndingStyle;
+                OnValidate=BEGIN
+                             CalcStyles;
+                           END;
+
+                ImplicitType=Date }
+
+    { 5025859;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="New Duration in Days (PL)";
+                StyleExpr=DurationStyle;
+                OnValidate=BEGIN
+                             CalcStyles;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 5025860;2;Field     ;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No. of Precursors";
+                DrillDownPageID=PSP Line Task Links ForLine;
+                ImplicitType=Integer }
+
+    { 5025874;2;Field     ;
+                DrillDown=No;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No. of Successors";
+                DrillDownPageID=PSP Line Task Links ToLine;
+                ImplicitType=Integer }
+
+    { 5025866;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Precursors;
+                ImplicitType=Text250 }
+
+    { 5025876;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Successors;
+                ImplicitType=Text250 }
+
+    { 5025867;2;Field     ;
+                ApplicationArea=#KVSPSAMSP;
+                SourceExpr="Precursors MS-Project";
+                Visible=FALSE;
+                ImplicitType=Text250 }
+
+    { 50020;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50019;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50018;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Administration Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50017;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50016;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50015;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50014;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Total Cost with Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50013;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50012;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50010;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Administr. Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50011;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50009;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50008;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50007;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Total Cost w. Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50006;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50005;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50004;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Administration Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50003;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50001;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50000;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Total Cost with Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 5025884;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                SubPageView=SORTING(Job No.,Job Budget Name,Version No.,PSP Line No.,Line No.);
+                SubPageLink=Job No.=FIELD(Job No.),
+                            Job Budget Name=FIELD(Job Budget Name),
+                            Version No.=FIELD(Version No.),
+                            PSP Line No.=FIELD(Line No.);
+                PagePartID=Page5025941;
+                PartType=Page }
+
+    { 5025873;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5025875;1;Part      ;
+                ApplicationArea=#KVSPSABasic;
+                PagePartID=Page5025937;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      PSAJobPSPHeader@5025854 : Record 5026266;
+      Job@5025851 : Record 167;
+      StartingStyle@5025852 : Text INDATASET;
+      EndingStyle@5025853 : Text INDATASET;
+      C_PSA001@5025855 : TextConst 'DEU=PSP Kopf ist unbekannt. Page muss anders augerufen werden.;ENU=PSP Header is unknown. Page must be called by code.';
+      DurationStyle@5025850 : Text INDATASET;
+
+    PROCEDURE SetPSPHeader@5025854(PSAJobPSPHeaderPar@5025850 : Record 5026266);
+    BEGIN
+      PSAJobPSPHeader := PSAJobPSPHeaderPar;
+    END;
+
+    LOCAL PROCEDURE GetJob@5025852();
+    BEGIN
+      IF "Job No." <> Job."No." THEN BEGIN
+        Job.GET("Job No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcStyles@5025853();
+    BEGIN
+      StartingStyle := GetStartingStyle;
+      EndingStyle := GetEndingStyle;
+      DurationStyle := GetDurationStyle;
+    END;
+
+    LOCAL PROCEDURE GetStartingStyle@5025850() : Text;
+    BEGIN
+      GetJob;
+      // START PSA001.stw
+      IF "Planning Conflict (PL)" THEN BEGIN
+        EXIT('Ambiguous');
+      END;
+
+      IF "Planning Type" = "Planning Type"::Manual THEN BEGIN
+        EXIT('Subordinate');
+      END;
+      // STOP PSA001.stw
+
+      IF Job."Starting Date" > "New Starting Date (PL)" THEN BEGIN
+        EXIT('Unfavorable');
+      END;
+      IF ("New Starting Date (PL)" < WORKDATE) AND
+         ("Work Status" IN ["Work Status"::" ","Work Status"::open,"Work Status"::"on hold"])
+      THEN BEGIN
+        EXIT('Attention');
+      END;
+      IF "New Starting Date (PL)" <> "Starting Date" THEN BEGIN
+        EXIT('Favorable');
+      END;
+      IF "Fixed Starting Date" THEN BEGIN
+        EXIT('StrongAccent');
+      END;
+      EXIT('Standard');
+    END;
+
+    LOCAL PROCEDURE GetEndingStyle@5025851() : Text;
+    BEGIN
+      GetJob;
+      // START PSA001.stw
+      IF "Planning Conflict (PL)" THEN BEGIN
+        EXIT('Ambiguous');
+      END;
+
+      IF "Planning Type" = "Planning Type"::Manual THEN BEGIN
+        EXIT('Subordinate');
+      END;
+      // STOP PSA001.stw
+
+      // START PSA002.stw
+      // IF Job."Ending Date" < "New Ending Date (PL)" THEN BEGIN
+      IF (Job."Ending Date" <> 0D) AND
+         (Job."Ending Date" < "New Ending Date (PL)")
+      THEN BEGIN
+      // STOP PSA002.stw
+        EXIT('Unfavorable');
+      END;
+      IF ("New Ending Date (PL)" < WORKDATE) AND
+         ("Work Status" IN ["Work Status"::" ","Work Status"::open,"Work Status"::"in progress","Work Status"::"on hold"])
+      THEN BEGIN
+        EXIT('Attention');
+      END;
+      IF "New Ending Date (PL)" <> "Ending Date" THEN BEGIN
+        EXIT('Favorable');
+      END;
+      IF "Fixed Ending Date" THEN BEGIN
+        EXIT('StrongAccent');
+      END;
+      EXIT('Standard');
+    END;
+
+    LOCAL PROCEDURE GetDurationStyle@5025855() : Text;
+    BEGIN
+      IF "New Duration in Days (PL)" <> "Duration in Days" THEN BEGIN
+        EXIT('Favorable');
+      END;
+      EXIT('Standard');
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2015-05-07  stw  619          Created
+      001 2015-08-26  stw  842          Extended Planning
+      002 2016-04-08  stw  1176         Bugfixes
+      003 2017-07-20  stw  1579         Insert "Assigned as Milestone Base"
+    }
+    END.
+  }
+}
+

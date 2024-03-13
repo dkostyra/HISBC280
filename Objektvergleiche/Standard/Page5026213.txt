@@ -1,0 +1,160 @@
+OBJECT Page 5026213 Post. ZDE-Header Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.18;
+    Time=12:00:00;
+    Version List=PSA11.00.20;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Geb. ZDE-Kopf Subform;
+               ENU=Post. ZDE-Header Subform];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5026247;
+    PageType=CardPart;
+    RefreshOnActivate=Yes;
+    OnAfterGetRecord=BEGIN
+                       IF ResNo <> "No." THEN BEGIN
+                         IF GET(ResNo,Date) THEN;
+                       END;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5025850;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025864;1;Group     ;
+                GroupType=Group }
+
+    { 5025863;2;Group     ;
+                GroupType=GridLayout;
+                Layout=Rows }
+
+    { 5025862;3;Group     ;
+                GroupType=Group }
+
+    { 5025860;4;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="From Time";
+                ShowMandatory=TRUE;
+                ImplicitType=Time }
+
+    { 5025861;4;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="To Time";
+                ShowMandatory=TRUE;
+                ImplicitType=Time }
+
+    { 5025859;4;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Break Time";
+                ShowMandatory=TRUE;
+                ImplicitType=Decimal }
+
+    { 5025858;4;Field     ;
+                ToolTipML=[DEU=Gibt die Nettomenge der Arbeitszeit des Tages an. Wird automatisch berechnet aus Startzeit, Endzeit und Pausenzeit.;
+                           ENU=Specifies the netto quantity of the working hours of that day. It is automatically calculated by start time, end time and break.];
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Quantity;
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025857;4;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                DecimalPlaces=0:5;
+                SourceExpr="Qty. Allocated";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025856;4;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 5025855;3;Group     ;
+                GroupType=Group }
+
+    { 5025854;4;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Status;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 5025853;4;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Reason Absence Code";
+                OnValidate=BEGIN
+                             // START PSA025.stw
+                             CurrPage.UPDATE;
+                             // STOP PSA025.stw
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 5025852;4;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Last posted ZDE-Card Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 5025851;4;Field     ;
+                CaptionML=[DEU=Noch zu verteilen;
+                           ENU=to allocate];
+                ApplicationArea=#KVSPSABasic;
+                DecimalPlaces=0:5;
+                SourceExpr=0;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      ResNo@5025850 : Code[20];
+
+    PROCEDURE SetResNo@5025853(ResNoPar@5025850 : Code[20]);
+    BEGIN
+      FILTERGROUP(50);
+      "No." := ResNoPar;
+      SETRANGE("No.",ResNoPar);
+      ResNo := ResNoPar;
+      FILTERGROUP(0);
+    END;
+
+    PROCEDURE ShowDimensions@5025852();
+    BEGIN
+      Rec.ShowDimensions;
+      CurrPage.SAVERECORD;
+    END;
+
+    PROCEDURE CancelCard@5025851();
+    BEGIN
+      Cancel;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Combined ZDE-Card
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2015-11-13  stw  879          created
+      001 2018-08-17  stw  2016         Add Tooltips
+    }
+    END.
+  }
+}
+

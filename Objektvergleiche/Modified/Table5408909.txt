@@ -1,0 +1,32 @@
+OBJECT Table 5408909 ECMBridge Document
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.07.18;
+    Time=12:00:00;
+    Version List=ECM2.1.03;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 10  ;   ;UID                 ;Text50         }
+    { 20  ;   ;Name                ;Text50         }
+    { 30  ;   ;Value               ;Text250        }
+  }
+  KEYS
+  {
+    {    ;UID,Name                                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

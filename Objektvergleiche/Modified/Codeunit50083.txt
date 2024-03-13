@@ -1,0 +1,30 @@
+OBJECT Codeunit 50083 HISGLEntryEdit
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.02.24;
+    Time=10:21:46;
+    Modified=Yes;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,115,OnBeforeGLLedgEntryModify)]
+    LOCAL PROCEDURE EditFieldsInGLEntry@60000(VAR GLEntry@60000 : Record 17;FromGLEntry@60001 : Record 17);
+    BEGIN
+      GLEntry.Mark1 := FromGLEntry.Mark1;
+      GLEntry.Mark2 := FromGLEntry.Mark2;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

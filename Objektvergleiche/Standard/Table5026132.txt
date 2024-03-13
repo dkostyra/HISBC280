@@ -1,0 +1,57 @@
+OBJECT Table 5026132 UPG Sales Header Arch.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.06.18;
+    Time=12:00:00;
+    Version List=UPG PSA11.00;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               SalesLineArchive@1000 : Record 5108;
+               DeferralHeaderArchive@1001 : Record 5127;
+               NonstockItemMgt@1002 : Codeunit 5703;
+               DeferralUtilities@1003 : Codeunit 1720;
+             BEGIN
+             END;
+
+    CaptionML=[DEU=Verkaufskopfarchiv;
+               ENU=Sales Header Archive];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation;
+                                                                    ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order];
+                                                   OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order }
+    { 2   ;   ;Sell-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Verk. an Deb.-Nr.;
+                                                              ENU=Sell-to Customer No.] }
+    { 3   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 5047;   ;Version No.         ;Integer       ;CaptionML=[DEU=Versionsnr.;
+                                                              ENU=Version No.] }
+    { 5048;   ;Doc. No. Occurrence ;Integer       ;CaptionML=[DEU=Belegnr.-HÑufigkeit;
+                                                              ENU=Doc. No. Occurrence] }
+    { 5048760;;Quote Valid Until Date;Date        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Angebot GÅltig bis Datum;
+                                                              ENU=Quote Valid Until Date] }
+  }
+  KEYS
+  {
+    {    ;Document Type,No.,Doc. No. Occurrence,Version No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

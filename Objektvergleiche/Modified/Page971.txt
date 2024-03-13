@@ -1,0 +1,203 @@
+OBJECT Page 971 Activity Details FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.07.23;
+    Time=11:59:01;
+    Version List=NAVW114.05,PSA14.00.10,KVS14.34;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktivit„tsdetails;
+               ENU=Activity Details];
+    SourceTable=Table951;
+    PageType=CardPart;
+    OnAfterGetRecord=VAR
+                       Job@50001 : Record 167;
+                     BEGIN
+                       TimeSheetMgt.GetActivityInfo(Rec,ActivityCaption,ActivitiID,ActivitySubCaption,ActivitySubID);
+                       // HIS.DAKO++
+                       IF Job.GET(ActivitiID) THEN
+                         JobName := Job.Description
+                       ELSE
+                         JobName := '';
+                       // HIS.DAKO--
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 4   ;1   ;Field     ;
+                DrillDown=No;
+                CaptionML=[DEU=Zeilenbemerkung;
+                           ENU=Line Comment];
+                ToolTipML=[DEU=Gibt an, dass eine Bemerkung zu diesem Beleg eingegeben wurde.;
+                           ENU=Specifies that a comment about this document has been entered.];
+                ApplicationArea=#Comments;
+                SourceExpr=Comment;
+                ImplicitType=Boolean }
+
+    { 3   ;1   ;Field     ;
+                DrillDown=No;
+                CaptionML=[DEU=Zeilensumme;
+                           ENU=Line Total];
+                ToolTipML=[DEU=Gibt die Gesamtanzahl der Stunden an, die in einen Arbeitszeitnachweis eingegeben wurden.;
+                           ENU=Specifies the total number of hours that have been entered on a time sheet.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Total Quantity";
+                ImplicitType=Decimal }
+
+    { 1   ;1   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=ActivitiID;
+                CaptionClass='3,' + ActivityCaption;
+                OnLookup=BEGIN
+                           LookupActivity;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 2   ;1   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=ActivitySubID;
+                CaptionClass='3,' + ActivitySubCaption;
+                OnLookup=BEGIN
+                           LookupSubActivity;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 50000;1  ;Field     ;
+                CaptionML=[DEU=Projektname;
+                           ENU=Job Description];
+                SourceExpr=JobName;
+                ImplicitType=Text100 }
+
+  }
+  CODE
+  {
+    VAR
+      TimeSheetMgt@1000 : Codeunit 950;
+      ActivityCaption@1002 : Text[30];
+      ActivitySubCaption@1010 : Text;
+      ActivitiID@1003 : Code[20];
+      ActivitySubID@1011 : Code[20];
+      JobName@50000 : Text[100];
+
+    [External]
+    PROCEDURE SetEmptyLine@2();
+    BEGIN
+      ActivityCaption := '';
+      ActivitiID := '';
+      ActivitySubCaption := '';
+      ActivitiID := '';
+    END;
+
+    LOCAL PROCEDURE LookupActivity@3();
+    VAR
+      Job@1000 : Record 167;
+      CauseOfAbsence@1002 : Record 5206;
+      ServiceHeader@1004 : Record 5900;
+      AssemblyHeader@1006 : Record 900;
+      JobList@1001 : Page 89;
+      CausesOfAbsence@1003 : Page 5210;
+      ServiceOrders@1005 : Page 9318;
+      AssemblyOrders@1007 : Page 902;
+    BEGIN
+      CASE Type OF
+        Type::Job:
+          BEGIN
+            CLEAR(JobList);
+            IF "Job No." <> '' THEN BEGIN
+              Job.GET("Job No.");
+              JobList.SETRECORD(Job);
+            END;
+            JobList.RUNMODAL;
+          END;
+        Type::Absence:
+          BEGIN
+            CLEAR(CausesOfAbsence);
+            IF "Cause of Absence Code" <> '' THEN BEGIN
+              CauseOfAbsence.GET("Cause of Absence Code");
+              CausesOfAbsence.SETRECORD(CauseOfAbsence);
+            END;
+            CausesOfAbsence.RUNMODAL;
+          END;
+        Type::Service:
+          BEGIN
+            CLEAR(ServiceOrders);
+            IF "Service Order No." <> '' THEN
+              IF ServiceHeader.GET(ServiceHeader."Document Type"::Order,"Service Order No.") THEN
+                ServiceOrders.SETRECORD(ServiceHeader);
+            ServiceOrders.RUNMODAL;
+          END;
+        Type::"Assembly Order":
+          BEGIN
+            CLEAR(AssemblyOrders);
+            IF "Assembly Order No." <> '' THEN
+              IF AssemblyHeader.GET(AssemblyHeader."Document Type"::Order,"Assembly Order No.") THEN
+                AssemblyOrders.SETRECORD(AssemblyHeader);
+            AssemblyOrders.RUNMODAL;
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE LookupSubActivity@4();
+    VAR
+      JobTask@1000 : Record 1001;
+      JobTaskList@1001 : Page 1004;
+      _PSA_@5025851 : Boolean;
+      PSAJobBudgetLineLoc@5025852 : Record 5026261;
+    BEGIN
+      IF Type = Type::Job THEN BEGIN
+      // START PSA001.mr
+      //  CLEAR(JobTaskList);
+      //  IF "Job Task No." <> '' THEN BEGIN
+      //    JobTask.GET("Job No.","Job Task No.");
+      //    JobTaskList.SETRECORD(JobTask);
+      //  END;
+      //  JobTaskList.RUNMODAL;
+
+        CLEAR(PSAJobBudgetLineLoc);
+        PSAJobBudgetLineLoc.RESET;
+        PSAJobBudgetLineLoc.SETCURRENTKEY("Job No.",Active,"Work Package Code","Phase Code","Task Code","Step Code","Line No.");
+        PSAJobBudgetLineLoc.FILTERGROUP(2);
+        PSAJobBudgetLineLoc.SETRANGE("Job No.","Job No.");
+        PSAJobBudgetLineLoc.SETRANGE(Active,TRUE);
+        PSAJobBudgetLineLoc.SETRANGE("Work Package Code", "Work Package Code");
+        PSAJobBudgetLineLoc.SETRANGE("Phase Code", "Phase Code");
+        PSAJobBudgetLineLoc.SETRANGE("Task Code", "Task Code");
+        PSAJobBudgetLineLoc.SETRANGE("Step Code", "Step Code");
+        PSAJobBudgetLineLoc.SETRANGE("To-Do No.","To-Do No.");
+        PSAJobBudgetLineLoc.FILTERGROUP(0);
+        PAGE.RUNMODAL(PAGE::"Budget Line To-Do Card",PSAJobBudgetLineLoc);
+      // STOP PSA001.mr
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Acitivty Details Factbox
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr  Michael Romano
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2013-09-02  mr                Use JobListPSA
+                                        Use JobBudgetLineCard for JobToDo
+      002 2019-07-10  stw  2266         Restore Job List Standard
+    }
+    END.
+  }
+}
+

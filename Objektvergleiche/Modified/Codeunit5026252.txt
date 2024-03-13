@@ -1,0 +1,939 @@
+OBJECT Codeunit 5026252 Copy PSP Template Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.09.23;
+    Time=13:53:02;
+    Version List=PSA14.00.20,HIS14.00,KVS14.36;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      C_PSA_PSPCreationNoteQst@5025850 : TextConst 'DEU=Der PSP sollte aus der Projektvorlage erst dann erstellt werden, wenn die Projektdimensionen und die Projektpreise zum Projekt hinterlegt wurden. PSP aus Projektvorlage jetzt errichten?;ENU=Please create the PSP only, if you have created the job dimensions and the job prices for the job. Create PSP out of job template?';
+      C_PSA_NoTemplateFoundMsg@5025851 : TextConst 'DEU=Keine PSP-Vorlage zur Projektvorlage %1 gefunden.;ENU=No PSP Template for job template %1.';
+      C_PSA_PSPExistsErr@5025853 : TextConst 'DEU=Der PSP wird in die 1. Version des Standard Budget kopiert. Dies ist in diesem Projekt bereits belegt worden. Lîschen Sie ggfls. diesen PSP zuvor.;ENU=The PSP will be copied in the 1st version of the standard budget. This is already use in this job. Please delete this PSP if you want to use the PSP from the template.';
+      C_PSA_FirstPSPSuccessMsg@5025852 : TextConst 'DEU=PSP wurde aus Vorlage errichtet.;ENU=PSP has been created.';
+      Job@5025859 : Record 167;
+      JobSetup@5025857 : Record 315;
+      ModifiedBudgetLine@5025868 : Record 5026261;
+      DimMgt@5025854 : Codeunit 408;
+      GeneralFunctions@5025855 : Codeunit 5025948;
+      C_PSA_AddPSPSuccessMsg@5025861 : TextConst 'DEU=PSP wurde aus Vorlage ergÑnzt.;ENU=PSP has been inserted.';
+      C_PSA_JobMissingFieldErr@5025856 : TextConst 'DEU=Sie mÅssen %1 in Projekt %2 angeben.;ENU=You have to fill %1 in Job %2.';
+      PSADimMgt@5025869 : Codeunit 5025947;
+      HasGotJobSetup@5025858 : Boolean;
+      C_PSA_RenumberFirstMsg@5025860 : TextConst 'DEU=Um die %1 PSPZeilen aus der Vorlage zwischen Zeile %2 und %3 einzufÅgen, reicht der Platz nicht. Bitte nummerieren Sie die Zeilen zuerst neu.;ENU=To insert %1 PSP Lines from template between Line %2 and %3, the free lines are not sufficient. Please renumber the lines first.';
+      NewPhaseCode@5025864 : Code[10];
+      NewTaskCode@5025865 : Code[10];
+      NewStepCode@5025866 : Code[10];
+      NewStartDate@5025862 : Date;
+      NewEndDate@5025863 : Date;
+      HideMessage@5025867 : Boolean;
+      _KVSV_@50000 : Boolean;
+      ForceStartingDateFromJob@50001 : Boolean;
+
+    [External]
+    PROCEDURE InsertFirstPSPFromTemplate@5025907(VAR JobVar@5025851 : Record 167);
+    VAR
+      PSPHeaderLoc@5025852 : Record 5026266;
+      PSPLineTemplateLoc@5025908 : Record 5025878;
+      NextLineNoLoc@5025916 : Integer;
+      ShouldPSPBeCreatedLoc@5025850 : Boolean;
+      HandledLoc@5025853 : Boolean;
+    BEGIN
+      // START PSA005.stw
+      IF NOT PSPCreationConfirmated THEN BEGIN
+        EXIT;
+      END;
+      // STOP PSA005.stw
+
+      // START PSA012.stw
+      ShouldPSPBeCreatedLoc := TRUE;
+      OnBeforeCreatePSP(JobVar,HandledLoc,ShouldPSPBeCreatedLoc);
+      IF HandledLoc THEN BEGIN
+        IF NOT ShouldPSPBeCreatedLoc THEN BEGIN
+          EXIT;
+        END;
+      END;
+      // STOP PSA012.stw
+
+      Job := JobVar;
+
+      GetJobSetup;
+
+      PSPLineTemplateLoc.RESET;
+      PSPLineTemplateLoc.SETRANGE("Template No.",JobVar."Copy PSP from Template");
+      IF NOT PSPLineTemplateLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        MESSAGE(C_PSA_NoTemplateFoundMsg,JobVar."Copy PSP from Template");
+        EXIT;
+      END;
+
+      IF JobVar."Starting Date" = 0D THEN BEGIN
+        ERROR(C_PSA_JobMissingFieldErr,JobVar.FIELDCAPTION("Starting Date"),JobVar."No.");
+      END;
+
+      InsertNewPSPHeader(PSPHeaderLoc);
+
+      IF ExistsPSPLines(PSPHeaderLoc) THEN BEGIN
+        // START KVS001.stw
+        IF HideMessage THEN BEGIN
+          EXIT; //Skip this Job
+        END;
+        // STOP KVS001.stw
+        ERROR(C_PSA_PSPExistsErr);
+      END;
+
+      ActivatePSPHeader(PSPHeaderLoc);
+
+      NextLineNoLoc := 10000;
+
+      REPEAT
+        CopyPSPLineFromTemplate(PSPHeaderLoc,PSPLineTemplateLoc,NextLineNoLoc);
+        NextLineNoLoc := NextLineNoLoc + 10000;
+      UNTIL PSPLineTemplateLoc.NEXT = 0;
+
+      Finish(PSPHeaderLoc);
+
+      // START PSA005.stw
+      InformUser;
+      // STOP PSA005.stw
+    END;
+
+    PROCEDURE AddPSP@5025855(PSPHeaderPar@5025850 : Record 5026266);
+    VAR
+      PSPLineTemplateLoc@5025857 : Record 5025878;
+      AddTemplateToPSPOptionsLoc@5025851 : Page 5026084;
+      JobTemplateCodeLoc@5025852 : Code[20];
+      TargetLineNoLoc@5025853 : Integer;
+      StepSizeLoc@5025861 : Integer;
+      NextLineNoLoc@5025862 : Integer;
+      LineQtyLoc@5025858 : Integer;
+      PhaseCodeLoc@5025854 : Code[10];
+      TaskCodeLoc@5025855 : Code[10];
+      StepCodeLoc@5025856 : Code[10];
+      PTSCodeArrEnabledLoc@5025864 : ARRAY [3] OF Boolean;
+      StartDateLoc@5025859 : Date;
+      EndDateLoc@5025860 : Date;
+    BEGIN
+      PSPHeaderPar.TESTFIELD("Job No.");
+      Job.GET(PSPHeaderPar."Job No.");
+      GetJobSetup;
+
+      PTSCodeArrEnabledLoc[1] := JobSetup."Auto Activity Code" <> JobSetup."Auto Activity Code"::"Phase Code";
+      PTSCodeArrEnabledLoc[2] := JobSetup."Auto Activity Code" <> JobSetup."Auto Activity Code"::"Task Code";
+      PTSCodeArrEnabledLoc[3] := JobSetup."Auto Activity Code" <> JobSetup."Auto Activity Code"::"Step Code";
+
+      // Choice of Template, Position, ...?
+      AddTemplateToPSPOptionsLoc.SetParameter(PSPHeaderPar,PTSCodeArrEnabledLoc);
+      IF AddTemplateToPSPOptionsLoc.RUNMODAL <> ACTION::OK THEN BEGIN
+        EXIT;
+      END;
+      // start psa008
+      AddTemplateToPSPOptionsLoc.GetParameter(JobTemplateCodeLoc,TargetLineNoLoc,PhaseCodeLoc,TaskCodeLoc,StepCodeLoc,StartDateLoc,EndDateLoc);
+
+      PSPLineTemplateLoc.RESET;
+      PSPLineTemplateLoc.SETRANGE("Template No.",JobTemplateCodeLoc);
+      IF NOT PSPLineTemplateLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        MESSAGE(C_PSA_NoTemplateFoundMsg,JobTemplateCodeLoc);
+        EXIT;
+      END;
+
+      // Calc Line Qty and StepSize
+      LineQtyLoc := PSPLineTemplateLoc.COUNT;
+
+      CalcStepSize(PSPHeaderPar,TargetLineNoLoc,LineQtyLoc,NextLineNoLoc,StepSizeLoc);
+
+      NewPhaseCode := PhaseCodeLoc;
+      NewTaskCode := TaskCodeLoc;
+      NewStepCode := StepCodeLoc;
+      NewStartDate := StartDateLoc;
+      NewEndDate := EndDateLoc;
+      // stop psa008.mr
+      REPEAT
+        CopyPSPLineFromTemplate(PSPHeaderPar,PSPLineTemplateLoc,NextLineNoLoc);
+        NextLineNoLoc := NextLineNoLoc + StepSizeLoc;
+      UNTIL PSPLineTemplateLoc.NEXT = 0;
+
+      Finish(PSPHeaderPar);
+
+      MESSAGE(C_PSA_AddPSPSuccessMsg);
+    END;
+
+    PROCEDURE ExplodeCatalog@5025852(PSPLinePar@5025850 : Record 5026264);
+    VAR
+      PSPHeaderLoc@5025860 : Record 5026266;
+      PSPLineTemplateLoc@5025853 : Record 5025878;
+      JobTemplateCodeLoc@5025852 : Code[20];
+      TargetLineNoLoc@5025851 : Integer;
+      LineQtyLoc@5025855 : Integer;
+      StepSizeLoc@5025856 : Integer;
+      NextLineNoLoc@5025857 : Integer;
+    BEGIN
+      PSPLinePar.TESTFIELD(Type,PSPLinePar.Type::Block);
+      PSPLinePar.TESTFIELD("No.");
+      PSPLinePar.TESTFIELD("Job No.");
+      Job.GET(PSPLinePar."Job No.");
+      GetJobSetup;
+
+      JobTemplateCodeLoc := PSPLinePar."No.";
+      TargetLineNoLoc := PSPLinePar."Line No.";
+
+      PSPHeaderLoc.GET(PSPLinePar."Job No.",PSPLinePar."Job Budget Name",PSPLinePar."Version No.");
+
+      PSPLineTemplateLoc.RESET;
+      PSPLineTemplateLoc.SETRANGE("Template No.",JobTemplateCodeLoc);
+      IF NOT PSPLineTemplateLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        MESSAGE(C_PSA_NoTemplateFoundMsg,JobTemplateCodeLoc);
+        EXIT;
+      END;
+
+      // Calc Line Qty and StepSize
+      LineQtyLoc := PSPLineTemplateLoc.COUNT;
+
+      CalcStepSize(PSPHeaderLoc,TargetLineNoLoc,LineQtyLoc,NextLineNoLoc,StepSizeLoc);
+
+      NewPhaseCode := PSPLinePar."Phase Code";
+      NewTaskCode := PSPLinePar."Task Code";
+      NewStepCode := PSPLinePar."Step Code";
+      // Start psa002.mr
+      NewStartDate := PSPLinePar."Starting Date";
+      NewEndDate := PSPLinePar."Ending Date";
+      // Stop psa002.mr
+
+      PSPLinePar.DELETE(TRUE);
+
+      REPEAT
+        CopyPSPLineFromTemplate(PSPHeaderLoc,PSPLineTemplateLoc,NextLineNoLoc);
+        NextLineNoLoc := NextLineNoLoc + StepSizeLoc;
+      UNTIL PSPLineTemplateLoc.NEXT = 0;
+
+      Finish(PSPHeaderLoc);
+
+      MESSAGE(C_PSA_AddPSPSuccessMsg);
+    END;
+
+    LOCAL PROCEDURE GetJobSetup@5025853();
+    BEGIN
+      IF HasGotJobSetup THEN BEGIN
+        EXIT;
+      END;
+      JobSetup.GET;
+      HasGotJobSetup := TRUE;
+    END;
+
+    LOCAL PROCEDURE GetNextBudgetLineNo@5025951(JobNoPar@5025952 : Code[20];BudgetNamePar@5025953 : Code[10];VersionNoPar@5025954 : Code[10];PSPLineNoPar@5025955 : Integer) : Integer;
+    VAR
+      JobBudgetLineLoc@5025956 : Record 5026261;
+      NextBudgetlineNoLoc@5025957 : Integer;
+    BEGIN
+      JobBudgetLineLoc.RESET;
+      JobBudgetLineLoc.LOCKTABLE;
+      JobBudgetLineLoc.SETRANGE("Job No.",JobNoPar);
+      JobBudgetLineLoc.SETRANGE("Job Budget Name",BudgetNamePar);
+      JobBudgetLineLoc.SETRANGE("Version No.",VersionNoPar);
+      JobBudgetLineLoc.SETRANGE("PSP Line No.",PSPLineNoPar);
+      IF NOT JobBudgetLineLoc.FINDLAST THEN BEGIN
+        NextBudgetlineNoLoc := 10000;
+      END ELSE BEGIN
+        NextBudgetlineNoLoc := JobBudgetLineLoc."Line No." + 10000;
+      END;
+      EXIT(NextBudgetlineNoLoc);
+    END;
+
+    PROCEDURE CalcStepSize@5025857(PSPHeaderPar@5025850 : Record 5026266;TargetLineNoPar@5025851 : Integer;LineQtyPar@5025857 : Integer;VAR NextLineNoVar@5025852 : Integer;VAR StepSizeVar@5025853 : Integer);
+    VAR
+      PSPLineLoc@5025856 : Record 5026264;
+      MaxLineNoLoc@5025855 : Integer;
+      FreeRangeLoc@5025854 : Integer;
+    BEGIN
+      // Calculates the Line No. Gap Size between inserted Lines
+      PSPLineLoc.RESET;
+      PSPLineLoc.SETRANGE("Job No.",PSPHeaderPar."Job No.");
+      PSPLineLoc.SETRANGE("Job Budget Name",PSPHeaderPar."Job Budget Name");
+      PSPLineLoc.SETRANGE("Version No.",PSPHeaderPar."Version No.");
+      PSPLineLoc.SETFILTER("Line No.",'>%1',TargetLineNoPar);
+      IF NOT PSPLineLoc.FINDFIRST THEN BEGIN
+        StepSizeVar := 10000;
+        NextLineNoVar := TargetLineNoPar + StepSizeVar;
+      END ELSE BEGIN
+        MaxLineNoLoc := PSPLineLoc."Line No.";
+        FreeRangeLoc := MaxLineNoLoc - TargetLineNoPar - 1;
+        IF LineQtyPar > FreeRangeLoc THEN BEGIN
+          ERROR(C_PSA_RenumberFirstMsg,LineQtyPar,TargetLineNoPar,MaxLineNoLoc);
+        END;
+        StepSizeVar := ROUND(FreeRangeLoc / LineQtyPar,1,'<');
+        NextLineNoVar := TargetLineNoPar + StepSizeVar;
+      END;
+    END;
+
+    LOCAL PROCEDURE ExistsPSPLines@5025865(PSAJobPSPHeaderPar@5025851 : Record 5026266) : Boolean;
+    VAR
+      PSPLineLoc@5025850 : Record 5026264;
+    BEGIN
+      PSPLineLoc.RESET;
+      PSPLineLoc.SETRANGE("Job No.",PSAJobPSPHeaderPar."Job No.");
+      PSPLineLoc.SETRANGE("Job Budget Name",PSAJobPSPHeaderPar."Job Budget Name");
+      PSPLineLoc.SETRANGE("Version No.",PSAJobPSPHeaderPar."Version No.");
+      EXIT(NOT PSPLineLoc.ISEMPTY);
+    END;
+
+    LOCAL PROCEDURE InsertStep@5025869(JobNoPar@5025850 : Code[20];StepCodePar@5025851 : Code[10]);
+    VAR
+      StepLoc@5025852 : Record 5025861;
+    BEGIN
+      IF StepCodePar = '' THEN BEGIN
+        EXIT;
+      END;
+
+      IF StepLoc.GET(JobNoPar,StepCodePar) THEN BEGIN
+        EXIT;
+      END;
+      StepLoc.INIT;
+      StepLoc."Job No." := JobNoPar;
+      StepLoc.Code := StepCodePar;
+      StepLoc.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE InsertNewPSPHeader@5025851(VAR PSPHeaderVar@5025850 : Record 5026266);
+    VAR
+      JobBudgetNameLoc@5025851 : Record 5026265;
+    BEGIN
+      JobBudgetNameLoc.RESET;
+      JobBudgetNameLoc.SETRANGE("Standard Budget Name",TRUE);
+      IF NOT JobBudgetNameLoc.FINDFIRST THEN BEGIN
+        JobBudgetNameLoc.INIT;
+      END;
+
+      WITH PSPHeaderVar DO BEGIN
+        RESET;
+        SETRANGE("Job No.",Job."No.");
+        SETRANGE("Job Budget Name",JobBudgetNameLoc.Name);
+        SETRANGE("Version No.",'1');
+        IF FINDFIRST THEN BEGIN
+          EXIT;
+        END;
+        INIT;
+        "Job No." := Job."No.";
+        "Job Budget Name" := JobBudgetNameLoc.Name;
+        "Version No." := '1';
+        INSERT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE ActivatePSPHeader@5025854(VAR PSPHeaderVar@5025850 : Record 5026266);
+    VAR
+      JobTemplateLoc@5025851 : Record 5025876;
+    BEGIN
+      // Activates Header, if necessary
+      IF NOT JobTemplateLoc.GET(Job."Copy PSP from Template") THEN BEGIN
+        EXIT;
+      END;
+
+      IF NOT JobTemplateLoc."Active Start-PSP" THEN BEGIN
+        EXIT;
+      END;
+
+      Job.CALCFIELDS("Active Version No.");
+      IF Job."Active Version No." = '' THEN BEGIN
+        PSPHeaderVar.Active := TRUE;
+        PSPHeaderVar.MODIFY(FALSE);
+      END;
+    END;
+
+    PROCEDURE Finish@5025850(PSPHeaderPar@5025850 : Record 5026266);
+    BEGIN
+      COMMIT;
+      GeneralFunctions.EvaluatePSPLine(PSPHeaderPar,TRUE);
+    END;
+
+    LOCAL PROCEDURE CopyPSPLineFromTemplate@5025868(PSPHeaderPar@5025852 : Record 5026266;PSPLineTemplatePar@5025850 : Record 5025878;NextLineNoPar@5025853 : Integer);
+    VAR
+      NewPSPLineLoc@5025851 : Record 5026264;
+      CustomerLoc@5025854 : Record 18;
+      TemplateSkillLoc@5025856 : Record 5025901;
+      PSPLineSkillLoc@5025855 : Record 5025900;
+      _KVSLoc_@50000 : Boolean;
+      ExtPSAJobPSPLineLoc@50001 : Codeunit 50121;
+    BEGIN
+      // Creates a new PSP Line from a Template Line
+      WITH NewPSPLineLoc DO BEGIN
+        INIT;
+        "Job No." := PSPHeaderPar."Job No.";
+        "Job Budget Name" := PSPHeaderPar."Job Budget Name";
+        "Version No." := PSPHeaderPar."Version No.";
+        "Line No." := NextLineNoPar;
+        "Invoice Currency Factor" := PSPHeaderPar."Invoice Currency Factor";
+        "Invoice Currency Date" := PSPHeaderPar."Invoice Currency Date";
+        VALIDATE(Type,PSPLineTemplatePar.Type);
+        // start psa002.mr
+        IF NewStartDate = 0D THEN BEGIN
+        // stop psa002.mr
+          // START KVS001.stw
+          // "Starting Date" := Job."Starting Date";
+          // VALIDATE("Ending Date",Job."Ending Date"); // Duration Calculation
+          IF ForceStartingDateFromJob THEN BEGIN
+            "Starting Date" := Job."Starting Date";
+          END ELSE BEGIN
+            "Starting Date" := ExtPSAJobPSPLineLoc.GetStartingDate(NewPSPLineLoc);
+          END;
+          "Ending Date" := ExtPSAJobPSPLineLoc.GetEndingDate(NewPSPLineLoc);
+          VALIDATE("Ending Date");
+          // STOP KVS001.stw
+        // start psa002.mr
+        END ELSE BEGIN
+          "Starting Date" := NewStartDate;
+          VALIDATE("Ending Date",NewEndDate); // Duration Calculation
+        END;
+        // stop psa002.mr
+
+        SetSkipWPText; // no more Text from WP
+        // START PSA015.stw
+        // "Phase Code" := PSPLineTemplatePar."Phase Code";
+        // "Task Code" := PSPLineTemplatePar."Task Code";
+        // "Step Code" := PSPLineTemplatePar."Step Code";
+        IF JobSetup."Auto Activity Code" <> JobSetup."Auto Activity Code"::"Phase Code" THEN BEGIN
+          "Phase Code" := PSPLineTemplatePar."Phase Code";
+        END;
+        IF JobSetup."Auto Activity Code" <> JobSetup."Auto Activity Code"::"Task Code" THEN BEGIN
+          "Task Code" := PSPLineTemplatePar."Task Code";
+        END;
+        IF JobSetup."Auto Activity Code" <> JobSetup."Auto Activity Code"::"Step Code" THEN BEGIN
+          "Step Code" := PSPLineTemplatePar."Step Code";
+        END;
+        // STOP PSA015.stw
+        // New PTS - Fields, only used when Adding PSP Parts
+        IF Type = Type::"Work Package" THEN BEGIN
+          IF NewPhaseCode <> '' THEN BEGIN
+            "Phase Code" := NewPhaseCode;
+          END;
+          IF NewTaskCode <> '' THEN BEGIN
+            "Task Code" := NewTaskCode;
+          END;
+          IF NewStepCode <> '' THEN BEGIN
+            "Step Code" := NewStepCode;
+          END;
+        END;
+        VALIDATE("No.",PSPLineTemplatePar."No.");
+        Description := PSPLineTemplatePar.Description;
+        "Description 2" := PSPLineTemplatePar."Description 2";
+        "Differing Sales Description" := PSPLineTemplatePar."Differing Sales Description";
+        "Differing Sales Description 2" := PSPLineTemplatePar."Differing Sales Description 2";
+        "Use as bundle" := PSPLineTemplatePar."Use as bundle";
+
+        // HIS310.DAKO++
+        HIS_TransferAdditionalFields(NewPSPLineLoc,PSPLineTemplatePar);
+        // HIS310.DAKO--
+        //start psa010.mr
+        IF PSPLineTemplatePar.Type = PSPLineTemplatePar.Type::"Work Package" THEN
+          CASE PSPLineTemplatePar."Budget calculation" OF
+            PSPLineTemplatePar."Budget calculation"::Yes:
+              BEGIN
+                "Budget calculation" := TRUE;
+              END;
+            PSPLineTemplatePar."Budget calculation"::No:
+              BEGIN
+                "Budget calculation" := FALSE;
+              END;
+            ELSE BEGIN
+              IF Job."Calc. with Deduction-Resource" THEN
+                "Budget calculation" := FALSE;
+              //in other case use BudgetCalculation of WP (by Validation of No.)
+            END;
+          END;
+        //stop psa010.mr
+
+
+        IF "Work Type Code" <> PSPLineTemplatePar."Work Type Code" THEN
+          VALIDATE("Work Type Code",PSPLineTemplatePar."Work Type Code");
+        VALIDATE("Unit of Measure Code",PSPLineTemplatePar."Unit of Measure Code");
+        VALIDATE("Invoicing Unit of Measure Code",PSPLineTemplatePar."Invoicing Unit of Measure Code");
+
+        IF (Type = Type::"Work Package") AND
+            (PSPLineTemplatePar.Quantity <> 0)
+        THEN
+          VALIDATE(Quantity,PSPLineTemplatePar.Quantity);
+        IF Type = Type::"Work Package" THEN
+          VALIDATE("Invoicing Quantity",PSPLineTemplatePar."Invoicing Quantity");
+        "Position No." := PSPLineTemplatePar."Position No.";
+
+        "Invoicing Type" := PSPLineTemplatePar."Invoicing Type";
+        VALIDATE("Invoicing Type");
+
+        "Invoicing Delimination" := PSPLineTemplatePar."Invoicing Delimination";
+        "Invoicing Delimination %" := PSPLineTemplatePar."Invoicing Delimination %";
+
+        InsertStep(Job."No.","Step Code");
+
+        VALIDATE("Transfer in Sales Doc",PSPLineTemplatePar."Transfer in Sales Doc");
+
+        IF Job.Status >= Job.Status::Open THEN BEGIN
+          Status := Status::Order;
+        END;
+
+        "Work Status" := PSPLineTemplatePar."Work Status";
+        // START PSA006.stw
+        // IF (Job.Status <> Job.Status::Open) AND
+        IF NOT JobHasValidStatusForPosting AND
+        // STOP PSA006.stw
+           ("Work Status" = "Work Status"::"in progress")
+        THEN BEGIN
+          "Work Status" := "Work Status"::" ";
+        END;
+
+        Milestone := PSPLineTemplatePar.Milestone;
+        Active := PSPHeaderPar.Active;
+        IF Type = Type::"Work Package" THEN BEGIN
+          IF ("Location Code" = '') AND
+              CustomerLoc.GET(Job."Bill-to Customer No.")
+          THEN
+            "Location Code" := CustomerLoc."Location Code";
+          SetSkipWPText;
+          TemplateSkillLoc.SETRANGE("Job Template No.",PSPLineTemplatePar."Template No.");
+          TemplateSkillLoc.SETRANGE("PSP Line No.",PSPLineTemplatePar."Line No.");
+          TemplateSkillLoc.SETRANGE("Budget Line No.",0);
+          IF TemplateSkillLoc.FINDSET THEN
+            REPEAT
+              PSPLineSkillLoc.INIT;
+              PSPLineSkillLoc."Job No." := "Job No.";
+              PSPLineSkillLoc."Job Budget Name" := "Job Budget Name";
+              PSPLineSkillLoc."Version No." := "Version No.";
+              PSPLineSkillLoc."PSP Line No." := "Line No.";
+              PSPLineSkillLoc."Skill Code" := TemplateSkillLoc."Skill Code";
+              PSPLineSkillLoc.Description := TemplateSkillLoc.Description;
+              PSPLineSkillLoc.INSERT(FALSE);
+            UNTIL TemplateSkillLoc.NEXT = 0;
+        END;
+
+        IF Type = Type::"Begin-Total" THEN BEGIN
+          ActualExpansionStatus := 1;
+        END;
+
+        IF Type <> Type::"Work Package" THEN BEGIN
+          "Starting Date" := 0D;
+          "Ending Date" := 0D;
+        END;
+
+        // START KVS001.stw
+        VALIDATE("Outline Agreement Performance",PSPLineTemplatePar."Outline Agreement Performance");
+        // STOP KVS001.stw
+
+        DefInsertByTemplate(TRUE); // to avoid insert Skill by WP
+        // START PSA016.stw
+        "Dimension Set ID" := PSADimMgt.MergeDimensionIDSetInExistingSet("Dimension Set ID",PSPLineTemplatePar."Dimension Set ID",FALSE);
+        // STOP PSA016.stw
+        DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+
+        // START PSA009.stw
+        OnAfterCopyPSPLineFieldsFromTemplate(PSPLineTemplatePar,NewPSPLineLoc);
+        // STOP PSA009.stw
+
+        INSERT(TRUE);
+
+        CopyPSPTextFromTemplate(
+          // START PSA017.stw
+          // Job."Copy PSP from Template","Job No.","Job Budget Name","Version No.",
+          PSPLineTemplatePar."Template No.","Job No.","Job Budget Name","Version No.",
+          // STOP PSA017.stw
+          PSPLineTemplatePar."Line No.",NextLineNoPar);
+
+        CopyBudgetLinesfromTemplate(PSPLineTemplatePar,NewPSPLineLoc);
+
+        IF "Budget calculation" THEN BEGIN
+          CALCFIELDS(
+            "Total Cost (Budget LCY)","Total Price (Budget LCY)","Budget Line Disc. Amount (LCY)",
+            "Total Price Budget (ICY)","Budget Line Disc. Amount (ICY)");
+          BudgetIntoPSPLine("Total Cost (Budget LCY)","Total Price (Budget LCY)",
+          "Budget Line Disc. Amount (LCY)",
+          "Total Price Budget (ICY)","Budget Line Disc. Amount (ICY)");
+          MODIFY(FALSE);
+        END ELSE
+          IF Type = Type::"Work Package" THEN BEGIN
+            IF PSPLineTemplatePar.Quantity > 0 THEN
+              VALIDATE(Quantity,PSPLineTemplatePar.Quantity);
+            IF (PSPLineTemplatePar."Invoicing Type" <> PSPLineTemplatePar."Invoicing Type"::"without Calc.") AND
+                (PSPLineTemplatePar."Invoicing Quantity" <> "Invoicing Quantity")
+            THEN
+              VALIDATE("Invoicing Quantity",PSPLineTemplatePar."Invoicing Quantity");
+            // HIS.DAKO++
+            "Sales Budget Blocked" := SetSalesBudgetBlocked("No.");
+            // HIS.DAKO--
+            MODIFY(FALSE);
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyBudgetLinesfromTemplate@5025856(PSAJobPSPLineTemplatePar@5025944 : Record 5025878;NewPSPLinePar@5025945 : Record 5026264);
+    VAR
+      JobBudgetLineTemplateLoc@5025946 : Record 5025886;
+    BEGIN
+      // Checks, if Template Budget Lines exists, and copies them
+      WITH PSAJobPSPLineTemplatePar DO BEGIN
+        JobBudgetLineTemplateLoc.RESET;
+        JobBudgetLineTemplateLoc.SETRANGE("Template No.","Template No.");
+        JobBudgetLineTemplateLoc.SETRANGE("PSP Template Line No.","Line No.");
+        JobBudgetLineTemplateLoc.SETFILTER("No.",'<>%1',''); //no empty budgetlines
+        IF NOT JobBudgetLineTemplateLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+          EXIT;
+        END;
+        REPEAT
+          CopyBudgetLinefromTemplate(NewPSPLinePar,JobBudgetLineTemplateLoc);
+        UNTIL JobBudgetLineTemplateLoc.NEXT <= 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyBudgetLinefromTemplate@5025943(NewPSPLinePar@5025945 : Record 5026264;BudgetLineTemplatePar@5025850 : Record 5025886);
+    VAR
+      NewBudgetLineLoc@5025947 : Record 5026261;
+    BEGIN
+      // Creates Budget Line From Template Line
+      WITH NewBudgetLineLoc DO BEGIN
+        INIT;
+        "Job No." := NewPSPLinePar."Job No.";
+        "Job Budget Name" := NewPSPLinePar."Job Budget Name";
+        "Version No." := NewPSPLinePar."Version No.";
+        "PSP Line No." := NewPSPLinePar."Line No.";
+        "Line No." :=
+          GetNextBudgetLineNo(NewPSPLinePar."Job No.",NewPSPLinePar."Job Budget Name",
+            NewPSPLinePar."Version No.",NewPSPLinePar."Line No.");
+        INSERT(TRUE);
+        //start psa013.mr
+        "Starting Date" := NewPSPLinePar."Starting Date";
+        "Ending Date" := NewPSPLinePar."Ending Date";
+        //stop psa013.mr
+        VALIDATE(Type,BudgetLineTemplatePar.Type);
+        VALIDATE("No.",BudgetLineTemplatePar."No.");
+        "Work Package Code" := NewPSPLinePar."No.";
+        "Phase Code" := NewPSPLinePar."Phase Code";
+        "Task Code" := NewPSPLinePar."Task Code";
+        "Step Code" := NewPSPLinePar."Step Code";
+        Description := BudgetLineTemplatePar.Description;
+
+        // HIS301.DAKO++
+        "Budget Calculation" := BudgetLineTemplatePar."Budget Calculation";
+        // HIS301.DAKO--
+
+        IF ("Work Type Code" <> BudgetLineTemplatePar."Work Type Code") AND
+           (BudgetLineTemplatePar."Work Type Code" <> '')
+        THEN
+          VALIDATE("Work Type Code",BudgetLineTemplatePar."Work Type Code");
+        IF ("Unit of Measure Code" <> BudgetLineTemplatePar."Unit of Measure Code") AND
+            (BudgetLineTemplatePar."Unit of Measure Code" <> '')
+        THEN
+          VALIDATE("Unit of Measure Code",BudgetLineTemplatePar."Unit of Measure Code");
+        IF ("Invoicing Unit of Measure Code" <> BudgetLineTemplatePar."Invoicing Unit of Measure Code") AND
+            (BudgetLineTemplatePar."Invoicing Unit of Measure Code" <> '')
+        THEN BEGIN
+          VALIDATE("Invoicing Unit of Measure Code",BudgetLineTemplatePar."Invoicing Unit of Measure Code");
+        END;
+
+        IF NewPSPLinePar."Starting Date" = 0D THEN BEGIN
+          ERROR(C_PSA_JobMissingFieldErr,Job.FIELDCAPTION("Starting Date"),Job."No.");
+        END;
+      //start psa013.mr position changed to have date for price finding
+      //  "Starting Date" := NewPSPLinePar."Starting Date";
+      //  "Ending Date" := NewPSPLinePar."Ending Date";
+      //stop psa013.mr
+
+        // START KVS001.stw
+        IF BudgetLineTemplatePar."Effort Type Code" <> '' THEN BEGIN
+          VALIDATE("Effort Type Code",BudgetLineTemplatePar."Effort Type Code");
+        END;
+        IF BudgetLineTemplatePar."Purchase By Vendor" <> '' THEN BEGIN
+          VALIDATE("Purchase By Vendor",BudgetLineTemplatePar."Purchase By Vendor");
+        END;
+        IF BudgetLineTemplatePar."Direct Unit Cost (LCY)" <> 0 THEN BEGIN
+          VALIDATE("Direct Unit Cost (LCY)",BudgetLineTemplatePar."Direct Unit Cost (LCY)");
+        END;
+        // STOP KVS001.stw
+
+        // START PSA009.stw
+        OnAfterCopyBudgetLineFieldsFromTemplate(BudgetLineTemplatePar,NewBudgetLineLoc);
+        // STOP PSA009.stw
+
+        MODIFY(FALSE);
+
+        // Quantity
+        IF (NewPSPLinePar.Type = NewPSPLinePar.Type::"Work Package") AND
+           (BudgetLineTemplatePar.Quantity <> 0)
+        THEN BEGIN
+          SetDontCalcQty; // to avoid problem in function CalcEstimation
+          VALIDATE(Quantity,BudgetLineTemplatePar.Quantity);
+          IF "Invoicing Quantity" <> BudgetLineTemplatePar."Invoicing Quantity" THEN BEGIN
+            VALIDATE("Invoicing Quantity",BudgetLineTemplatePar."Invoicing Quantity");
+          END;
+          IF JobSetup."Auto Res. Budget Allocation" THEN BEGIN
+            AutoAllocation;
+          END;
+        END;
+
+        // Skills
+        CopySkillsFromTemplate(BudgetLineTemplatePar,NewBudgetLineLoc);
+
+        // START PSA009.stw
+        OnAfterCopiedBudgetLineFromTemplate(BudgetLineTemplatePar,NewBudgetLineLoc);
+        // STOP PSA009.stw
+      END;
+      // Start PSA014.TORA
+      ModifiedBudgetLine := NewBudgetLineLoc;
+      // Stop PSA014.TORA
+    END;
+
+    LOCAL PROCEDURE CopySkillsFromTemplate@5025861(BudgetLineTemplatePar@5025850 : Record 5025886;NewBudgetLinePar@5025851 : Record 5026261);
+    VAR
+      TemplateSkillLoc@5025853 : Record 5025900;
+      PSPLineSkillLoc@5025852 : Record 5025900;
+    BEGIN
+      // Copy SKills from Template to New BudgetLine
+      WITH TemplateSkillLoc DO BEGIN
+        SETRANGE("Job No.",BudgetLineTemplatePar."Template No.");
+        SETRANGE("Job Budget Name",'');
+        SETRANGE("Version No.",'');
+        SETRANGE("PSP Line No.",BudgetLineTemplatePar."PSP Template Line No.");
+        SETRANGE("Budget Line No.",BudgetLineTemplatePar."Line No.");
+        IF NOT FINDSET(FALSE,FALSE) THEN BEGIN
+          EXIT;
+        END;
+        REPEAT
+          IF NOT PSPLineSkillLoc.GET(
+               NewBudgetLinePar."Job No.",NewBudgetLinePar."Job Budget Name",NewBudgetLinePar."Version No.",NewBudgetLinePar."Line No.",NewBudgetLinePar."Line No.","Skill Code")
+          THEN BEGIN
+            PSPLineSkillLoc.INIT;
+            PSPLineSkillLoc."Job No." := NewBudgetLinePar."Job No.";
+            PSPLineSkillLoc."Job Budget Name" := NewBudgetLinePar."Job Budget Name";
+            PSPLineSkillLoc."Version No." := NewBudgetLinePar."Version No.";
+            PSPLineSkillLoc."PSP Line No." := NewBudgetLinePar."Line No.";
+            PSPLineSkillLoc."Budget Line No." := NewBudgetLinePar."Line No.";
+            PSPLineSkillLoc."Skill Code" := "Skill Code";
+            PSPLineSkillLoc.Description := Description;
+            // START PSA009.stw
+            OnAfterCopyPSPLineSkillFieldsFromTemplate(TemplateSkillLoc,PSPLineSkillLoc);
+            // STOP PSA009.stw
+            PSPLineSkillLoc.INSERT(FALSE);
+          END;
+        UNTIL NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyPSPTextFromTemplate@5025859(TemplateCode@5025850 : Code[20];JobNo@5025854 : Code[20];JobBudgetname@5025855 : Text[30];Version@5025856 : Code[10];LineNo@5025859 : Integer;NewLineNo@5025860 : Integer);
+    VAR
+      JobTemplateTextLoc@5025853 : Record 5026295;
+      PSPJobTextLineLoc@5025852 : Record 5026260;
+    BEGIN
+      // Copy the Template Texts to the new line
+      WITH JobTemplateTextLoc DO BEGIN
+        RESET;
+        SETRANGE("Template No.",TemplateCode);
+        SETRANGE("Template Line No.",LineNo);
+        // START PSA016.stw
+        SETAUTOCALCFIELDS("Formatted Text");
+        // STOP PSA016.stw
+        IF FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            PSPJobTextLineLoc.INIT;
+            PSPJobTextLineLoc."Table Name" := PSPJobTextLineLoc."Table Name"::"PSA Job PSP Line";
+            PSPJobTextLineLoc."Job No." := JobNo;
+            PSPJobTextLineLoc."Job Budget Name" := JobBudgetname;
+            PSPJobTextLineLoc."Version No." := Version;
+            PSPJobTextLineLoc."Table Line" := NewLineNo;
+            PSPJobTextLineLoc."Budget Line No." := 0;
+            PSPJobTextLineLoc."Line No." := "Line No.";
+            PSPJobTextLineLoc.Position := Position;
+            PSPJobTextLineLoc.TransferFieldsFromTemplateLine(JobTemplateTextLoc);
+            PSPJobTextLineLoc.INSERT(FALSE);
+          UNTIL NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE PSPCreationConfirmated@5025862() : Boolean;
+    BEGIN
+      // START PSA005.stw
+      IF HideMessage THEN BEGIN
+        EXIT(TRUE);
+      END;
+      EXIT(CONFIRM(C_PSA_PSPCreationNoteQst,FALSE));
+      // STOP PSA005.stw
+    END;
+
+    LOCAL PROCEDURE InformUser@5025863();
+    BEGIN
+      // START PSA005.stw
+      IF NOT HideMessage THEN BEGIN
+        MESSAGE(C_PSA_FirstPSPSuccessMsg);
+      END;
+      // STOP PSA005.stw
+    END;
+
+    [External]
+    PROCEDURE SetHideMessage@5025858(NewHideMessagePar@5025850 : Boolean);
+    BEGIN
+      // START PSA005.stw
+      HideMessage := NewHideMessagePar;
+      // STOP PSA005.stw
+    END;
+
+    LOCAL PROCEDURE JobHasValidStatusForPosting@5025867() : Boolean;
+    BEGIN
+      // START PSA006.stw
+      // START KVS001.stw
+      // IF JobSetup."Job Posting in Quote" THEN BEGIN
+      IF Job."Job Posting in Quote" THEN BEGIN
+      // STOP KVS001.stw
+        EXIT(Job.Status IN [Job.Status::Quote,Job.Status::Open]);
+      END;
+      EXIT(Job.Status = Job.Status::Open);
+      // STOP PSA006.stw
+    END;
+
+    PROCEDURE CopyPSPLineFromTemplatePublic@5026321(PSPHeaderPar@5026322 : Record 5026266;PSPLineTemplatePar@5026320 : Record 5025878;NextLineNoPar@5026323 : Integer);
+    BEGIN
+      // Start PSA011.psc
+      // This function only deals as a public wrapper for the same named existing function
+      IF Job."No." <> PSPHeaderPar."Job No." THEN
+        Job.GET(PSPHeaderPar."Job No.");
+      CopyPSPLineFromTemplate(PSPHeaderPar, PSPLineTemplatePar, NextLineNoPar);
+      // Stop PSA011.psc
+    END;
+
+    [External]
+    PROCEDURE CopyBudgetLinefromTemplateWrapper@5025870(NewPSPLinePar@5025945 : Record 5026264;BudgetLineTemplatePar@5025850 : Record 5025886;VAR BudgetLineVar@5025851 : Record 5026261);
+    BEGIN
+      // Start PS014.tora
+      // This function only deals as a public wrapper for the same named existing function
+      CopyBudgetLinefromTemplate(NewPSPLinePar, BudgetLineTemplatePar);
+      BudgetLineVar := ModifiedBudgetLine;
+      // Stop PS014.tora
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyPSPLineFieldsFromTemplate@5025860(VAR FromPSAJobPSPLineTemplateVar@5025851 : Record 5025878;VAR ToPSAJobPSPLineVar@5025850 : Record 5026264);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyBudgetLineFieldsFromTemplate@5025866(VAR FromPSAJobBudgetLineTemplateVar@5025851 : Record 5025886;VAR ToPSAJobBudgetLineVar@5025850 : Record 5026261);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopiedBudgetLineFromTemplate@5025872(VAR FromPSAJobBudgetLineTemplateVar@5025851 : Record 5025886;VAR ToPSAJobBudgetLineVar@5025850 : Record 5026261);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyPSPLineSkillFieldsFromTemplate@5025875(VAR FromTemplatePSPLineSkillVar@5025850 : Record 5025900;VAR ToPSPLineSkillVar@5025851 : Record 5025900);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePSP@5025864(VAR JobVar@5025850 : Record 167;VAR HandledVar@5025851 : Boolean;VAR ShouldBeCreatedVar@5025852 : Boolean);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE _KVSF_@50000();
+    BEGIN
+    END;
+
+    PROCEDURE SetForceStartingDateFromJob@50002(ValuePar@50000 : Boolean);
+    BEGIN
+      // Start KVS003.psc
+      // Stop KVS003.psc
+    END;
+
+    LOCAL PROCEDURE _HISFNC_@60000();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetSalesBudgetBlocked@60001(pWorkPackage@60000 : Code[20]) : Boolean;
+    VAR
+      rWorkPackage@60001 : Record 5026269;
+    BEGIN
+      // HIS.DAKO++
+      IF NOT rWorkPackage.GET(pWorkPackage) THEN
+        EXIT(FALSE);
+      EXIT(rWorkPackage."Sales Budget Blocked")
+      // HIS.DAKO--
+    END;
+
+    LOCAL PROCEDURE HIS_TransferAdditionalFields@50001(VAR pNewPSPLine@50000 : Record 5026264;pPSPLineTemplate@50001 : Record 5025878);
+    BEGIN
+      // HIS301.DAKO++
+      pNewPSPLine."Print Order No. Addition" := pPSPLineTemplate."Print Order No. Addition";
+      pNewPSPLine."Differ. Budget Calculation" := pPSPLineTemplate."Differ. Budget Calculation";
+      pNewPSPLine."Subproject Manager" := pPSPLineTemplate."Sub-Project Manager";
+      // HIS301.DAKO--
+    END;
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Integration Job Template PSP/Job PSP
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dm   David Maravic (Ever Near)
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      psc  Patrick Schwarzfischer
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2016-01-14  stw  959          created
+      002 2016-10-24  mr   1338         Start / EndDate for Block
+      003 2017-01-23  stw  1413         Formatted Text
+      004 2017-02-20  mr   1478         CopyPSPLineFromTemplate: TemplateSkillLoc changed to new table
+      005 2017-04-12  stw  1460         Option to Hide Messages
+      006 2017-08-18  stw  QA           Handle Setup Setting "Posting in Quotes"
+      007 2017-09-11  dm   1694         OMA Tool suggestions applied
+      008 2017-12-01  mr   1788         Start/Enddate
+      009 2017-12-13  stw  QA           New Publisher
+      010 2018-03-08  mr                Code redesign
+      011 2018-05-30  psc  1895         Integration for HOAI:
+                                        Function added: copyPSPLineFromTemplatePublic
+                                        Set Functions: Finish, CalcStepSize to public
+      012 2018-05-28  stw  1851         New Publisher
+      013 2018-07-25  mr   2026         Budgetline StartDate setting position changed to be available for price finding
+      014 2018-12-21  TORA 1574         Set FunctionVisibility in "InsertFirstPSPFromTemplate" and "SetHideMessage" to External for GAEB Interface
+                                        added Code in CopyBudgetLinefromTemplate
+                                        added function CopyBudgetLinefromTemplateWrapper
+                                        added Global "ModifiedBudgetLine"
+      015 2019-02-08  stw  2176         More Respect for Autoactivity.
+      016 2019-06-14  stw  2249         Moved Function into PSA DimMgt.
+      017 2019-11-18  stw  1958         if a block is textended, the reference from Job. PSP Template code is wrong
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-09  stw     39           Transfer Outline Agreement Performance - From TemplateLine to PSPLine
+                              108          Fill Starting Date with Actual Month-Date
+                              128          Functions added: SetForceStartingDateFromJob
+                                           Global added: ForceStartingDateFromJob
+                              185          Use Effort Type From Template
+                              697          transfer new fields from budget line template
+                              901          Transfer Price only, if filled.
+                              380          If the job has "Posting in Quote" allowed, keep work status in PSP Lines
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSTECHNIK GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001         2021-08-02  DAKO    200053731    Transfer "Print Order No. Addition"
+      002         2021-09-01  DAKO    200053730    Transfer "budget Calculation, "Differ. Budget Calculation"
+      003         2022-05-16  DAKO    Merge        New Function SetSalesBudgetBlocked
+    }
+    END.
+  }
+}
+

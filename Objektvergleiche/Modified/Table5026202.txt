@@ -1,0 +1,110 @@
+OBJECT Table 5026202 Interface :project TempVision
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA9.00,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Schnittstelle :project nach TempVision;
+               ENU=Interface :project to TempVision];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Employee No.        ;Code20        ;TableRelation=Employee/T.No.;
+                                                   OnLookup=BEGIN
+                                                              ERROR(PSA001);
+                                                            END;
+
+                                                   CaptionML=[DEU=Personalnr.;
+                                                              ENU=Employee No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date];
+                                                   NotBlank=Yes }
+    { 4   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   NotBlank=Yes }
+    { 10  ;   ;Employee Name       ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee/T.Name WHERE (No.=FIELD(Employee No.)));
+                                                   CaptionML=[DEU=Personalname;
+                                                              ENU=Employee Name];
+                                                   Editable=No }
+    { 41  ;   ;Job No.             ;Code20        ;TableRelation=Job.No.;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.] }
+    { 42  ;   ;Work Package Code   ;Code20        ;TableRelation="Work Package";
+                                                   CaptionML=[DEU=Arbeitspaketcode;
+                                                              ENU=Work Package Code] }
+    { 45  ;   ;Phase Code          ;Code10        ;TableRelation=Phase.Code;
+                                                   CaptionML=[DEU=Hauptaktivit„tscode;
+                                                              ENU=Phase Code] }
+    { 46  ;   ;Task Code           ;Code10        ;TableRelation=Task.Code;
+                                                   CaptionML=[DEU=Unteraktivit„tscode;
+                                                              ENU=Task Code] }
+    { 47  ;   ;Step Code           ;Code10        ;TableRelation=Step.Code WHERE (Job No.=FIELD(Job No.));
+                                                   CaptionML=[DEU=Teilaktivit„tscode;
+                                                              ENU=Step Code] }
+    { 73  ;   ;Reversal            ;Boolean       ;CaptionML=[DEU=Storno;
+                                                              ENU=Reversal] }
+    { 150 ;   ;Start Time          ;Time          ;CaptionML=[DEU=von Uhr;
+                                                              ENU=Start Time] }
+    { 151 ;   ;End Time            ;Time          ;CaptionML=[DEU=bis Uhr;
+                                                              ENU=End Time] }
+    { 152 ;   ;Work Time Qty.      ;Decimal       ;CaptionML=[DEU=Arbeitszeitmenge;
+                                                              ENU=Work Time Qty.] }
+    { 200 ;   ;Processed           ;Boolean       ;CaptionML=[DEU=Verarbeitet;
+                                                              ENU=Processed] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Interface :project TempVision"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Employee No.,Date,Line No.              ;Clustered=Yes }
+    {    ;Processed                                }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      PSA001@1050000 : TextConst 'DEU=Zugriff auf die Tabelle ist nicht erlaubt.;ENU=Access Denied.';
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Interface :project TempVision
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dde  Daniel Detzel
+      STW  Stephan Weidmann
+      MR   Michael Romano
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 21.04.09    stw  3185         created.
+      002 26.08.14    mr   566          New Field  152 Time Qty.Decimal
+      003 2016-02-04  dde  1077         increase field length from Code10 to Code20 for field 42 "Work Package Code"
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-15  stw     195          New Field 90000 "Job No. Filter" Code20
+    }
+    END.
+  }
+}
+

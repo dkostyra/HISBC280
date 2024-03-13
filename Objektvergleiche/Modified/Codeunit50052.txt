@@ -1,0 +1,314 @@
+OBJECT Codeunit 50052 ECM Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVSECM14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE _ECM_@50000();
+    BEGIN
+    END;
+
+    PROCEDURE ECMActive@5157103(TabNoPar@5157102 : Integer;ActionTypePar@5157105 : 'Archive,Query,Category') : Boolean;
+    VAR
+      FilemappingHeaderLoc@5157103 : Record 5408912;
+      ECMSetup@5157106 : Record 5408911;
+    BEGIN
+      IF NOT ECMSetup.GET THEN
+        EXIT(FALSE);
+
+      IF NOT ECMSetup."Archiving Active" THEN
+        EXIT(FALSE);
+
+      IF TabNoPar = 0 THEN
+        EXIT(FALSE);
+
+      FilemappingHeaderLoc.SETRANGE("Action Type",ActionTypePar);
+      FilemappingHeaderLoc.SETRANGE("Action Object",FilemappingHeaderLoc."Action Object"::Index);
+      FilemappingHeaderLoc.SETRANGE("Table ID",TabNoPar);
+      FilemappingHeaderLoc.SETRANGE("Default Mapping",TRUE);
+      FilemappingHeaderLoc.SETRANGE(Disabled,FALSE);
+      EXIT(FilemappingHeaderLoc.FINDFIRST);
+    END;
+
+    PROCEDURE ECMIsLicensed@5007200() : Boolean;
+    VAR
+      LicensePermissionLoc@5157102 : Record 2000000043;
+      ecmBridgeSetupLoc@5007201 : Record 5408911;
+    BEGIN
+      IF ecmBridgeSetupLoc.GET THEN
+        EXIT(ecmBridgeSetupLoc."Archiving Active");
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE CreateBarcodeFlag@5007201(VAR barcodePar@5048750 : Text;tablenamePar@5048751 : Text;positionPar@5048752 : Text);
+    VAR
+      barcodeFlagRecLoc@5048753 : Record 50037;
+      ecmBridgeLoc@5048754 : Codeunit 5408907;
+      barcodeFlagPageLoc@5048755 : Page 5049017;
+      returnValueLoc@5048756 : Text;
+      ecmBridgeIndexArchLoc@5048757 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.IndexArchiving" RUNONCLIENT;
+      C_KFW001Loc@5048759 : TextConst 'DEU=Das Feld Barcode darf nicht leer sein;ENU=Barcode may not be empty';
+      C_KFW002Loc@5048760 : TextConst 'DEU=Barcode Vormerkung wurde erstellt;ENU=Barcode flag was created';
+      C_KFW004Loc@5048762 : TextConst 'DEU=Es besteht keine Verbindung zur ECMBridge;ENU=There is no connection to the ECMBridge';
+      imDialog@5048763 : Boolean;
+    BEGIN
+      imDialog := (barcodePar = '');
+
+      IF barcodePar = '' THEN BEGIN
+        IF barcodeFlagPageLoc.RUNMODAL <> ACTION::OK THEN BEGIN
+          ERROR(C_KFW001Loc);
+        END ELSE BEGIN
+          barcodePar := barcodeFlagPageLoc.GetBarcodeFlag;
+          IF barcodePar = '' THEN BEGIN
+            ERROR(C_KFW001Loc);
+          END;
+        END;
+      END;
+
+      IF imDialog THEN BEGIN
+        barcodeFlagRecLoc.INIT;
+        barcodeFlagRecLoc.Barcode := barcodePar;
+        barcodeFlagRecLoc.SessionID := SESSIONID;
+        barcodeFlagRecLoc.TableID := ecmBridgeLoc.GetTableID(tablenamePar);
+        barcodeFlagRecLoc.Position := positionPar;
+        barcodeFlagRecLoc."Creation Date" := TODAY;
+        barcodeFlagRecLoc.INSERT;
+      END;
+
+      ecmBridgeIndexArchLoc := ecmBridgeIndexArchLoc.IndexArchiving(ecmBridgeLoc.SendCompany);
+
+      IF ecmBridgeIndexArchLoc.IsConnected THEN BEGIN
+        returnValueLoc := ecmBridgeLoc.PerformDefaultMapping(0, tablenamePar, positionPar);
+        ecmBridgeIndexArchLoc.SetFieldValues(returnValueLoc);
+        ecmBridgeIndexArchLoc.Save;
+        IF imDialog THEN BEGIN
+          MESSAGE(C_KFW002Loc);
+        END;
+      END ELSE BEGIN
+        ERROR(C_KFW004Loc);
+      END;
+    END;
+
+    PROCEDURE CreateBarcodeFlagIncDoc@5007203(barcodePar@5048750 : Text;tablenamePar@5048751 : Text;positionPar@5048752 : Text;fieldmapPar@1000000000 : Integer);
+    VAR
+      barcodeFlagRecLoc@5048753 : Record 50037;
+      ecmBridgeLoc@5048754 : Codeunit 5408907;
+      barcodeFlagPageLoc@5048755 : Page 5049017;
+      returnValueLoc@5048756 : Text;
+      ecmBridgeIndexArchLoc@5048757 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.IndexArchiving" RUNONCLIENT;
+      C_KFW001Loc@5048759 : TextConst 'DEU=Das Feld Barcode darf nicht leer sein;ENU=Barcode may not be empty';
+      C_KFW002Loc@5048760 : TextConst 'DEU=Barcode Vormerkung wurde erstellt;ENU=Barcode flag was created';
+      C_KFW004Loc@5048762 : TextConst 'DEU=Es besteht keine Verbindung zur ECMBridge;ENU=There is no connection to the ECMBridge';
+      imDialog@5048763 : Boolean;
+    BEGIN
+      imDialog := (barcodePar = '');
+
+      IF barcodePar = '' THEN BEGIN
+        IF barcodeFlagPageLoc.RUNMODAL <> ACTION::OK THEN BEGIN
+          EXIT;
+        END ELSE BEGIN
+          barcodePar := barcodeFlagPageLoc.GetBarcodeFlag;
+          IF barcodePar = '' THEN BEGIN
+            ERROR(C_KFW001Loc);
+          END;
+        END;
+      END;
+
+      IF imDialog THEN BEGIN
+        barcodeFlagRecLoc.INIT;
+        barcodeFlagRecLoc.Barcode := barcodePar;
+        barcodeFlagRecLoc.SessionID := SESSIONID;
+        barcodeFlagRecLoc.TableID := ecmBridgeLoc.GetTableID(tablenamePar);
+        barcodeFlagRecLoc.Position := positionPar;
+        barcodeFlagRecLoc."Creation Date" := TODAY;
+        barcodeFlagRecLoc.INSERT;
+      END;
+
+      ecmBridgeIndexArchLoc := ecmBridgeIndexArchLoc.IndexArchiving(ecmBridgeLoc.SendCompany);
+
+      IF ecmBridgeIndexArchLoc.IsConnected THEN BEGIN
+        returnValueLoc := ecmBridgeLoc.PerformMapping(0, tablenamePar, positionPar,fieldmapPar);
+        ecmBridgeIndexArchLoc.SetFieldValues(returnValueLoc);
+        ecmBridgeIndexArchLoc.Save;
+        IF imDialog THEN BEGIN
+          MESSAGE(C_KFW002Loc);
+        END;
+      END ELSE BEGIN
+        ERROR(C_KFW004Loc);
+      END;
+    END;
+
+    PROCEDURE CreateBarcodeFlagViaJobQeue@5007202(VAR barcodePar@5048750 : Text;tablenamePar@5048751 : Text;positionPar@5048752 : Text);
+    VAR
+      barcodeFlagRecLoc@5048753 : Record 50037;
+      ecmBridgeLoc@5048754 : Codeunit 5408907;
+      barcodeFlagPageLoc@5048755 : Page 5049017;
+      returnValueLoc@5048756 : Text;
+      ecmBridgeIndexArchLoc@5048758 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.IndexArchiving";
+      C_KFW001Loc@5048759 : TextConst 'DEU=Das Feld Barcode darf nicht leer sein;ENU=Barcode may not be empty';
+      C_KFW002Loc@5048760 : TextConst 'DEU=Barcode Vormerkung wurde erstellt;ENU=Barcode flag was created';
+      C_KFW004Loc@5048762 : TextConst 'DEU=Es besteht keine Verbindung zur ECMBridge;ENU=There is no connection to the ECMBridge';
+      imDialog@5048763 : Boolean;
+    BEGIN
+      // same as CreateBarcodeFlag
+      // Difference: ecmBridgeIndexArchLoc RunOnClient FALSE
+
+      imDialog := (barcodePar = '');
+
+      IF barcodePar = '' THEN BEGIN
+        IF barcodeFlagPageLoc.RUNMODAL <> ACTION::OK THEN BEGIN
+          ERROR(C_KFW001Loc);
+        END ELSE BEGIN
+          barcodePar := barcodeFlagPageLoc.GetBarcodeFlag;
+          IF barcodePar = '' THEN BEGIN
+            ERROR(C_KFW001Loc);
+          END;
+        END;
+      END;
+
+      IF imDialog THEN BEGIN
+        barcodeFlagRecLoc.INIT;
+        barcodeFlagRecLoc.Barcode := barcodePar;
+        barcodeFlagRecLoc.SessionID := SESSIONID;
+        barcodeFlagRecLoc.TableID := ecmBridgeLoc.GetTableID(tablenamePar);
+        barcodeFlagRecLoc.Position := positionPar;
+        barcodeFlagRecLoc."Creation Date" := TODAY;
+        barcodeFlagRecLoc.INSERT;
+      END;
+
+      ecmBridgeIndexArchLoc := ecmBridgeIndexArchLoc.IndexArchiving(ecmBridgeLoc.SendCompany);
+      IF ecmBridgeIndexArchLoc.IsConnected THEN BEGIN
+        returnValueLoc := ecmBridgeLoc.PerformDefaultMapping(0, tablenamePar, positionPar);
+        ecmBridgeIndexArchLoc.SetFieldValues(returnValueLoc);
+        ecmBridgeIndexArchLoc.Save;
+        IF imDialog THEN BEGIN
+          MESSAGE(C_KFW002Loc);
+        END;
+      END ELSE BEGIN
+        ERROR(C_KFW004Loc);
+      END;
+    END;
+
+    PROCEDURE Reindex@1000000001(tableNameOldPar@1000000000 : Text;positionOldPar@1000000001 : Text;tableNameNewPar@1000000002 : Text;positionNewPar@1000000003 : Text;FiledMapNoPar@1000000007 : Integer;barcodePar@1000000009 : Text[30];FieldMapNoPDFPar@50000 : Integer;FieldMapNoPDFPar2@1000000008 : Integer);
+    VAR
+      parameterLoc@1000000004 : Text;
+      ecmBridgeLoc@1000000005 : Codeunit 5408907;
+      queryLoc@1000000006 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Query" RUNONCLIENT;
+      parameterBuilderLoc@1000000010 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder" RUNONCLIENT;
+      parameterBuilder2Loc@1000000011 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder" RUNONCLIENT;
+      parameter2Loc@1000000012 : Text;
+    BEGIN
+      IF barcodePar <> '' THEN BEGIN
+        parameterLoc := ecmBridgeLoc.PerformDefaultMapping(1, tableNameOldPar, positionOldPar);
+        parameterBuilderLoc := parameterBuilderLoc.ParameterBuilder;
+        parameterBuilderLoc.ParseParameterString(parameterLoc);
+        parameterBuilder2Loc := parameterBuilder2Loc.ParameterBuilder;
+        parameterBuilder2Loc.AddField('Barcode', barcodePar, TRUE, TRUE, 20000, FALSE, 'String');
+        parameter2Loc := parameterBuilder2Loc.GetParameterString;
+        parameterLoc := parameterBuilder2Loc.Update(parameterLoc, parameter2Loc, FALSE);
+      END ELSE
+        parameterLoc := ecmBridgeLoc.PerformMapping(1, tableNameNewPar, positionNewPar,FieldMapNoPDFPar);
+
+      queryLoc := queryLoc.Query(ecmBridgeLoc.SendCompany);
+      queryLoc.SetFieldValues(parameterLoc);
+
+      IF queryLoc.Search > 0 THEN BEGIN
+        REPEAT
+          IF barcodePar <> '' THEN
+            parameterLoc := ecmBridgeLoc.PerformMapping(0, tableNameNewPar, positionNewPar,FiledMapNoPar)
+          ELSE
+            parameterLoc := ecmBridgeLoc.PerformMapping(0, tableNameNewPar, positionNewPar,FieldMapNoPDFPar2);
+          queryLoc.SetIndexValues(parameterLoc);
+          queryLoc.Update;
+        UNTIL NOT queryLoc.Next;
+      END;
+    END;
+
+    LOCAL PROCEDURE AssignCertificateOfAchievement@50002(VAR SalesHeader@50001 : Record 36;SalesInvHdrNo@50000 : Code[20]);
+    VAR
+      ECMBridgeLoc@50002 : Codeunit 5408908;
+      queryLoc@50003 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Query";
+      SalesInvHdrLoc@50004 : Record 112;
+      FieldmappingQueryCOALoc@50005 : Integer;
+      ECMBridgeSetupLoc@50006 : Record 5408911;
+      parameterLoc@50007 : Text;
+    BEGIN
+      ECMBridgeSetupLoc.GET;
+
+      SalesInvHdrLoc.RESET;
+      IF SalesInvHdrLoc.GET(SalesInvHdrNo) THEN BEGIN
+        IF SalesInvHdrLoc.FINDFIRST THEN BEGIN
+          SalesInvHdrLoc.SETRANGE("No.",SalesInvHdrNo);
+          IF SalesInvHdrLoc.FINDFIRST THEN BEGIN
+            // Use Query-Fieldmapping
+            parameterLoc := ECMBridgeLoc.PerformMapping(1, SalesInvHdrLoc.TABLENAME, SalesInvHdrLoc.GETPOSITION(FALSE), ECMBridgeSetupLoc.FieldMapInvLedgerEntriesQry);
+            ECMBridgeLoc.InitECMBridge;
+            queryLoc := queryLoc.Query(ECMBridgeLoc.GetClientSession);
+            queryLoc.SetFieldValues(parameterLoc);
+            IF queryLoc.Search > 0 THEN BEGIN
+              REPEAT
+                // reindex with indexfieldmapping
+                parameterLoc := ECMBridgeLoc.PerformMapping(0, SalesInvHdrLoc.TABLENAME, SalesInvHdrLoc.GETPOSITION(FALSE), ECMBridgeSetupLoc.FieldMapInvLedgerEntries);
+                queryLoc.SetIndexValues(parameterLoc);
+                queryLoc.Update;
+              UNTIL NOT queryLoc.Next;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,80,OnAfterPostSalesDoc,"",Error,Skip)]
+    PROCEDURE AssignCertificateOfAchievementAfterPostSalesDoc@50001(VAR SalesHeader@50000 : Record 36;SalesInvHdrNo@50004 : Code[20]);
+    BEGIN
+      // HIS.DAKO++
+      IF UPPERCASE(GetActivationStatus) = 'ACTIVATED' THEN
+      // HIS.DAKO--
+        AssignCertificateOfAchievement(SalesHeader,SalesInvHdrNo);
+    END;
+
+    LOCAL PROCEDURE GetActivationStatus@6085576() : Text[30];
+    VAR
+      AboutDC@6085573 : Codeunit 6085589;
+      ContiniaOnlineLicenseMgt@50000 : Codeunit 6192773;
+    BEGIN
+      // HIS.DAKO++
+      EXIT(ContiniaOnlineLicenseMgt.GetActivationStatusText(AboutDC.ProductCode));
+      // HIS.DAKO--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-09  stw     1594         Implemented ECM Back Again
+                                           (From: General Lib)
+                              1509         Subscriber OnAfterPostSalesDocAssignCertificateOfAchievement
+
+            HIS.DAKO:  2014-09-25  mr   579          new function ECMActive
+            HIS.DAKO:  2015-03-02  mr   682          new function ECMIsLicensed
+            HIS.DAKO:  2015-03-16  mr   682          new function CreateBarcodeFlag
+            HIS.DAKO:  2015-06-10  gg/hag            new function CreateBarcodeFlagIncDoc
+            HIS.DAKO:  2015-06-25  jp   682          new function Reindex
+            HIS.DAKO   2022-03-07                    LicPermission Check removed
+    }
+    END.
+  }
+}
+

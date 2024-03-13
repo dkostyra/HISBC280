@@ -1,0 +1,103 @@
+OBJECT Page 50800 Outline Agreement Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rahmenvertrag Einrichtung;
+               ENU=Outline Agreement Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table50800;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 50012   ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50011   ;1   ;Action    ;
+                      CaptionML=[DEU=Auftragseingangs&stat. in Betrieb nehmen;
+                                 ENU=Startup Order &Flow Statistic];
+                      RunObject=Codeunit 5048757;
+                      Image=Setup }
+    }
+  }
+  CONTROLS
+  {
+    { 50005;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50004;1  ;Group     ;
+                CaptionML=[DEU=Nummerierung;
+                           ENU=Numbering] }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Outline Agreement Nos.";
+                ShowMandatory=TRUE;
+                ImplicitType=Code20 }
+
+    { 50006;1  ;Group     ;
+                CaptionML=[DEU=RÅckstellungen;
+                           ENU=Accruals];
+                GroupType=Group }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Work Package Accruals";
+                ShowMandatory=TRUE;
+                ImplicitType=Code20 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Bonus Accrual G/L Account No.";
+                ShowMandatory=TRUE;
+                ImplicitType=Code20 }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Job Journal Template Name";
+                ShowMandatory=TRUE;
+                ImplicitType=Code10 }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Job Journal Batch Name";
+                ShowMandatory="Job Journal Template Name" <> '';
+                ImplicitType=Code10 }
+
+    { 50002;0  ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 50001;1  ;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 50000;1  ;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     39           created
+    }
+    END.
+  }
+}
+

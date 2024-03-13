@@ -1,0 +1,373 @@
+OBJECT Codeunit 50081 KWP Mgt
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.07.23;
+    Time=16:22:57;
+    Version List=HIS14.00,KVS14.35;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+
+            CurrFileName := FileMgt.OpenFileDialog('Import Document xml File','','XML Files (*.xml)|*.xml');
+            ImportKWPDocXMLFile(CurrFileName);
+            //MESSAGE('Anz: %1',DocCount);
+            rData.SETFILTER("Node ID",'guid|#text|name');
+            rData.SETFILTER("Parent Node ID",'document|keywords|extension');
+            IF rData.FINDSET THEN BEGIN
+              FindCSVFile;
+              COMMIT;
+              FindPDFFile;
+            END;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      XMLInStream@50000 : InStream;
+      TempBlob@50001 : TEMPORARY Record 99008535;
+      CurrAttrib@50002 : Integer;
+      rData@50003 : TEMPORARY Record 1221;
+      NextEplanNo@50004 : Integer;
+      txtItemImport@50005 : TextConst 'DEU=Artikel %1 importiert.;ENU=Item %1 imported.';
+      txtItemExport@50006 : TextConst 'DEU=Artikel %1 exportiert.;ENU=Item %1 exported.';
+      txtBOMImport@50007 : TextConst 'DEU=StÅckliste %1 importiert.;ENU=BOM %1 imported.';
+      txtBOMExport@50008 : TextConst 'DEU=StÅckliste %1 exportiert.;ENU=BOM %1 exported.';
+      txtItemCreated@50009 : TextConst 'DEU=Artikel %1 angelegt.;ENU=Item %1 created.';
+      txtBOMCreted@50010 : TextConst 'DEU=StÅckliste %1 angelegt.;ENU=BOM %1 created.';
+      CurrFileName@50011 : Text[250];
+      txtItemModified@50014 : TextConst 'DEU=Artikel %1 geÑndert.;ENU=Item %1 modified.';
+      txtBOMModified@50015 : TextConst 'DEU=StÅckliste %1 geÑndert.;ENU=BOM %1 modified.';
+      CurrMainName@50021 : Text[250];
+      CurrGroupName@50020 : Text[250];
+      CurrGroupAmount@50023 : Decimal;
+      f@50016 : Dialog;
+      GlobalTreat@50017 : Boolean;
+      bLastMapWasFound@50018 : Boolean;
+      CurrBOMElementName@50022 : Text[50];
+      GlobalEntryNo@50024 : Integer;
+      CurrColNo@60001 : Integer;
+      CurrLineNo@60002 : Integer;
+      DocCount@60003 : Integer;
+      PrevElementName@60004 : Text[250];
+      CurrGUID@60005 : Text[250];
+      FileMgt@60007 : Codeunit 419;
+      CurrDirectoryName@60008 : Text[250];
+      GenJnlTemplateName@60006 : Code[20];
+      GenJnlBatchName@60009 : Code[20];
+      IncDocSetup@50025 : Record 131;
+
+    PROCEDURE ImportKWPDocXMLFile@50005(pFilename@50022 : Text[150]);
+    VAR
+      ItemXMLFile@50000 : File;
+      InStream@50001 : InStream;
+      XMLDomDoc@50002 : Automation "{F5078F18-C551-11D3-89B9-0000F81FE221} 6.0:{88D96A05-F192-11D4-A65F-0040963251E5}:'Microsoft XML, v6.0'.DOMDocument60";
+      XMLDomDocDN@50013 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      XMLNodeList@50003 : Automation "{F5078F18-C551-11D3-89B9-0000F81FE221} 6.0:{2933BF82-7B36-11D2-B20E-00C04F983E60}:'Microsoft XML, v6.0'.IXMLDOMNodeList";
+      XMLNodeListDN@50014 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      XMLNodeList2@50004 : Automation "{F5078F18-C551-11D3-89B9-0000F81FE221} 6.0:{2933BF82-7B36-11D2-B20E-00C04F983E60}:'Microsoft XML, v6.0'.IXMLDOMNodeList";
+      XMLNodeList2DN@50015 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      XMLNodeList3@50005 : Automation "{F5078F18-C551-11D3-89B9-0000F81FE221} 6.0:{2933BF82-7B36-11D2-B20E-00C04F983E60}:'Microsoft XML, v6.0'.IXMLDOMNodeList";
+      XMLNodeList3DN@50016 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      i@50006 : Integer;
+      j@50007 : Integer;
+      XMLDomElem@50008 : Automation "{F5078F18-C551-11D3-89B9-0000F81FE221} 6.0:{2933BF86-7B36-11D2-B20E-00C04F983E60}:'Microsoft XML, v6.0'.IXMLDOMElement";
+      XMLDomElemDN@50017 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlElement";
+      XMLDomElem2@50009 : Automation "{F5078F18-C551-11D3-89B9-0000F81FE221} 6.0:{2933BF86-7B36-11D2-B20E-00C04F983E60}:'Microsoft XML, v6.0'.IXMLDOMElement";
+      XMLDomElem2DN@50018 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlElement";
+      XMLDomElem3@50010 : Automation "{F5078F18-C551-11D3-89B9-0000F81FE221} 6.0:{2933BF86-7B36-11D2-B20E-00C04F983E60}:'Microsoft XML, v6.0'.IXMLDOMElement";
+      XMLDomElem3DN@50019 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlElement";
+      XMLNodeDN@50021 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      txtOut1@50011 : Text[100];
+      txtOut2@50012 : Text[100];
+      XMLReaderDN@50020 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlReader";
+    BEGIN
+      IncDocSetup.GET;
+      IncDocSetup.TESTFIELD("General Journal Template Name");
+      IncDocSetup.TESTFIELD("General Journal Batch Name");
+      IncDocSetup.TESTFIELD("CSV Port KWP");
+
+      Set(IncDocSetup."General Journal Template Name",IncDocSetup."General Journal Batch Name");
+
+      rData.RESET;
+      IF rData.FINDLAST THEN
+        NextEplanNo := rData."Line No."
+      ELSE
+        NextEplanNo := 0;
+      XMLDomDocDN := XMLDomDocDN.XmlDocument;
+      IF pFilename = '' THEN
+        CurrFileName := 'C:\Users\hiadkadm\Desktop\KWP_Data\document.xml'
+      ELSE
+        CurrFileName := pFilename;
+      CurrDirectoryName := FileMgt.GetDirectoryName(CurrFileName);
+      IF GUIALLOWED THEN
+        f.OPEN('Reading xml File ########1#');
+      XMLDomDocDN.Load(CurrFileName);
+      XMLNodeListDN := XMLDomDocDN.ChildNodes;
+      //MESSAGE(FORMAT(XMLNodeListDN.Count));
+      FOR i := 0 TO XMLNodeListDN.Count -1 DO BEGIN
+
+        XMLNodeDN := XMLNodeListDN.Item(i);
+        IF GUIALLOWED THEN
+          f.UPDATE(1,XMLNodeDN);
+        ReadChildNode(XMLNodeDN);
+      END;
+      IF GUIALLOWED THEN
+        f.CLOSE;
+    END;
+
+    LOCAL PROCEDURE FindCSVFile@60014();
+    VAR
+      OPPCSVPortProcedures@60000 : Codeunit 5157804;
+    BEGIN
+      rData.RESET;
+      rData.SETRANGE("Node ID",'name');
+      rData.SETRANGE("Parent Node ID",'extension');
+      rData.SETFILTER(Value,'*.csv');
+      CurrFileName := '';
+      IF rData.FINDSET THEN REPEAT
+        IF CurrFileName = '' THEN BEGIN
+          OPPCSVPortProcedures.Import(IncDocSetup."CSV Port KWP",rData.Value,FALSE);
+          CurrFileName := rData.Value;
+
+        END ELSE
+          IF CurrFileName <> rData.Value THEN BEGIN
+            OPPCSVPortProcedures.Import(IncDocSetup."CSV Port KWP", CurrDirectoryName + '\' + rData.Value,FALSE);
+            CurrFileName := rData.Value;
+          END;
+      UNTIL rData.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE FindPDFFile@60015();
+    VAR
+      GLJournal@60000 : Record 81;
+    BEGIN
+      rData.RESET;
+      rData.SETFILTER("Node ID",'guid|#text|name');
+      rData.SETFILTER("Parent Node ID",'document|keywords|extension');
+
+      //rData.SETFILTER(Value,'*.csv');
+      CurrFileName := '';
+      CurrGUID := '';
+      CurrLineNo := 1;
+      IF rData.FINDSET THEN BEGIN
+        CurrLineNo := rData."Line No.";
+        REPEAT
+          IF (rData."Line No." > CurrLineNo) THEN BEGIN
+            CurrLineNo := rData."Line No.";
+            IF (CurrGUID <> '') AND (STRPOS(CurrFileName,'.pdf')<>0) THEN BEGIN
+              GLJournal.SETRANGE("Journal Template Name",GenJnlTemplateName);
+              GLJournal.SETRANGE("Journal Batch Name",GenJnlBatchName);
+              GLJournal.SETRANGE(Comment,STRSUBSTNO('"BEDI ""%1"""',CurrGUID));
+              //"BEDI ""b3f41305-34dc-47f2-87be-10473acd1fa4"""
+              IF GLJournal.FINDLAST THEN
+                UploadPDF(CurrGUID,CurrDirectoryName + '\' + CurrFileName,GLJournal."Line No.");
+              CurrGUID := '';
+              CurrFileName := '';
+            END;
+          END;
+          IF (rData."Parent Node ID" = 'document') AND (rData."Node ID" = 'guid') THEN
+            CurrGUID := rData.Value;
+          IF (rData."Parent Node ID" = 'extension') AND (rData."Node ID" = 'name') THEN
+            IF rData."Line No." = CurrLineNo THEN
+            CurrFileName := rData.Value;
+        UNTIL rData.NEXT = 0;
+      END;
+      IF (CurrGUID <> '') AND (STRPOS(CurrFileName,'.pdf') <> 0) THEN BEGIN
+        GLJournal.SETRANGE("Journal Template Name",GenJnlTemplateName);
+        GLJournal.SETRANGE("Journal Batch Name",GenJnlBatchName);
+        GLJournal.SETRANGE(Comment,CurrGUID);
+        IF GLJournal.FINDLAST THEN
+          IF STRPOS(CurrFileName,'.pdf') <> 0 THEN
+            UploadPDF(CurrGUID,CurrDirectoryName + '\' + CurrFileName,GLJournal."Line No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE UploadPDF@60016(pGUID@60000 : Text[250];pFileName@60001 : Text[250];pLineNo@60008 : Integer);
+    VAR
+      IncomingDocumentAttachment@60002 : Record 133;
+      IncomingDocument@60003 : Record 130;
+      IncDocAttOverview@60004 : Record 137;
+      TempIncDocAtt@60005 : Record 137;
+      ImpAtt@60006 : Codeunit 134;
+      Success@60007 : Boolean;
+    BEGIN
+      //IncomingDocumentAttachment.INIT;
+      IncomingDocumentAttachment.SETRANGE("Journal Template Name Filter", GenJnlTemplateName);
+      IncomingDocumentAttachment.SETRANGE("Journal Batch Name Filter", GenJnlBatchName);
+      IncomingDocumentAttachment.SETRANGE("Journal Line No. Filter", pLineNo);
+      //IncomingDocumentAttachment.Name := pFileName;
+      Success := ImpAtt.ImportAttachment(IncomingDocumentAttachment,pFileName);
+
+      {
+      IF IncomingDocumentAttachment.Import THEN
+        IF IncomingDocument.GET(IncomingDocumentAttachment."Incoming Document Entry No.") THEN
+          IncDocAttOverview.InsertFromIncomingDocument(IncomingDocument,TempIncDocAtt);
+          //LoadDataFromIncomingDocument(IncomingDocument);
+      }
+    END;
+
+    LOCAL PROCEDURE ReadChildNode@50000(CurrXMLNode@50000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode");
+    VAR
+      TempXMLNodeList@50001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      TempXMLAttribList@50002 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlAttributeCollection";
+      j@50003 : Integer;
+      k@50004 : Integer;
+      CurrXMLNode1@50005 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      CurrElementName@50007 : Text[50];
+      CurrElementValue@60000 : Text[250];
+    BEGIN
+      CurrXMLNode1 := CurrXMLNode;
+      CASE FORMAT(CurrXMLNode1.NodeType) OF
+        'Element':
+          BEGIN
+            CurrElementName := CurrXMLNode1.Name;
+            CurrElementValue := CurrXMLNode1.Value;
+            CurrColNo += 1;
+            PrevElementName := CurrElementName;
+            IF CurrElementName = 'document' THEN
+                CurrLineNo += 1;
+              InsertDataField(1,CurrLineNo,CurrColNo,FORMAT(CurrXMLNode1.Value),CurrElementName);
+              GlobalEntryNo := rData."Line No.";
+            TempXMLAttribList := CurrXMLNode1.Attributes;
+            FOR k := 0 TO TempXMLAttribList.Count - 1 DO
+              ReadChildNode(TempXMLAttribList.Item(k));
+            TempXMLNodeList := CurrXMLNode1.ChildNodes;
+            FOR j := 0 TO TempXMLNodeList.Count - 1 DO
+              ReadChildNode(TempXMLNodeList.Item(j));
+          END;
+        'Attribute':
+          BEGIN
+            CurrElementName := CurrXMLNode1.Name;
+            CurrElementValue := CurrXMLNode1.Value;
+            CurrColNo += 1;
+              InsertDataField(1,CurrLineNo,CurrColNo,FORMAT(CurrXMLNode1.Value),CurrElementName);
+              GlobalEntryNo := rData."Line No.";
+          END;
+        'Text':
+          BEGIN
+            CurrElementName := CurrXMLNode1.Name;
+            CurrElementValue := CurrXMLNode1.Value;
+                  //IF CurrElementName = 'document guid' THEN BEGIN
+              CurrColNo += 1;
+              InsertDataField(1,CurrLineNo,CurrColNo,FORMAT(CurrXMLNode1.Value),CurrElementName);
+              GlobalEntryNo := rData."Line No.";
+            //END;
+          END;
+      END;  //CASE
+    END;
+
+    LOCAL PROCEDURE InsertDataField@60002(ImportNo@60000 : Integer;LineNo@60001 : Integer;ColumnNo@60002 : Integer;Value@60003 : Text[250];NodeName@60004 : Text[250]);
+    BEGIN
+      rData.INIT;
+      rData."Data Exch. No." := ImportNo;
+      rData."Line No." := LineNo;
+      rData."Column No." := ColumnNo;
+      rData.Value := Value;
+      rData."Node ID" := NodeName;
+      rData."Parent Node ID" := PrevElementName;
+      rData.INSERT(TRUE);
+      DocCount +=1;
+    END;
+
+    LOCAL PROCEDURE InsertLog@50007(pType@50000 : ' ,Item Import,Item Export,BOM Import,BOM Export,Item Created,BOM Created,Item modified,BOM modified,Error';"pNo."@50001 : Text[250];pFilename@50002 : Text;pBOMFactor@50003 : Decimal;pEPlanNo@50005 : Text[100];pDescription@50006 : Text[250];IsBOM@60000 : Boolean);
+    VAR
+      rLog@50004 : Record 50021;
+    BEGIN
+      rLog.INIT;
+      rLog.Type := pType;
+      rLog."EPlan No.":= pEPlanNo;
+      rLog."BOM Factor" := pBOMFactor;
+      rLog.Filename := pFilename;
+      rLog.Description := pDescription;
+      rLog."Import Entry No." := GlobalEntryNo;
+      CASE pType OF
+        pType::"Item Import":
+          BEGIN
+            rLog."Item No." := "pNo.";
+            IF pDescription = '' THEN
+              rLog.Description := STRSUBSTNO(txtItemImport,"pNo.");
+          END;
+        pType::"Item Export":
+          BEGIN
+            rLog."Item No." := "pNo.";
+            IF pDescription = '' THEN
+             rLog.Description := STRSUBSTNO(txtItemExport,"pNo.");
+          END;
+        pType::"BOM Import":
+          BEGIN
+            rLog."BOM No." := "pNo.";
+            IF pDescription = '' THEN
+              rLog.Description := STRSUBSTNO(txtBOMImport,"pNo.");
+          END;
+        pType::"BOM Export":
+          BEGIN
+            rLog."BOM No." := "pNo.";
+            IF pDescription = '' THEN
+              rLog.Description := STRSUBSTNO(txtBOMExport,"pNo.");
+          END;
+        pType::"Item Created":
+          BEGIN
+            rLog."Item No." := "pNo.";
+            IF pDescription = '' THEN
+              rLog.Description := STRSUBSTNO(txtItemCreated,"pNo.");
+          END;
+        pType::"BOM Created":
+          BEGIN
+            rLog."BOM No." := "pNo.";
+            IF pDescription = '' THEN
+              rLog.Description := STRSUBSTNO(txtBOMCreted,"pNo.");
+          END;
+          pType::"Item modified":
+          BEGIN
+            rLog."Item No." := "pNo.";
+            IF pDescription = '' THEN
+              rLog.Description := STRSUBSTNO(txtItemCreated,"pNo.");
+          END;
+        pType::"BOM modified":
+          BEGIN
+            rLog."BOM No." := "pNo.";
+            IF pDescription = '' THEN
+              rLog.Description := STRSUBSTNO(txtBOMCreted,"pNo.");
+          END;
+        pType::Error:
+          BEGIN
+            IF IsBOM THEN
+              rLog."BOM No." := "pNo."
+            ELSE
+              rLog."Item No." := "pNo.";
+            rLog."EPlan No." := pEPlanNo;
+            rLog.Description := pDescription;
+            GlobalTreat := FALSE;
+          END;
+      END;
+      rLog.INSERT(TRUE);
+    END;
+
+    LOCAL PROCEDURE DeleteLog@50010(pType@60000 : 'Item,BOM');
+    VAR
+      rLog@50000 : Record 50021;
+    BEGIN
+      IF pType = pType::BOM THEN BEGIN
+        rLog.SETFILTER(Type,'%1|%2',rLog.Type::"BOM Import",rLog.Type::Error);
+        rLog.SETFILTER("BOM No.",'<>%1','');
+      END ELSE BEGIN
+        rLog.SETFILTER(Type,'%1|%2',rLog.Type::"Item Import",rLog.Type::Error);
+        //rLog.SETFILTER("Item No.",'<>%1','');
+      END;
+      rLog.DELETEALL;
+    END;
+
+    PROCEDURE Set@60000(pGenJnlTemplate@60000 : Code[20];pGenJnlLineBatch@60001 : Code[20]);
+    BEGIN
+      GenJnlTemplateName := pGenJnlTemplate;
+      GenJnlBatchName := pGenJnlLineBatch;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

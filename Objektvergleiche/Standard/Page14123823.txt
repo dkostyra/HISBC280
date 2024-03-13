@@ -1,0 +1,89 @@
+OBJECT Page 14123823 ES Field Level SecCodesFactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=ENU=Field Level Security Codes;
+    ApplicationArea=#All;
+    SourceTable=Table14123803;
+    PageType=ListPart;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1240520021;1 ;Action    ;
+                      ShortCutKey=Return;
+                      CaptionML=ENU=Open;
+                      ApplicationArea=#ALL;
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OpenForm;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Source Table ID";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Code;
+                ImplicitType=Code20 }
+
+    { 1240520013;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Description;
+                Visible=FALSE;
+                ImplicitType=Text250 }
+
+    { 1240520015;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Default;
+                ImplicitType=Boolean }
+
+    { 1240520017;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Objects;
+                ImplicitType=Integer }
+
+    { 1240520019;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="User Security Setups";
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+
+    PROCEDURE OpenForm@1240520008();
+    VAR
+      ESFieldLevelSecurityCode@1240520008 : Record 14123803;
+    BEGIN
+      ESFieldLevelSecurityCode := Rec;
+      ESFieldLevelSecurityCode.COPYFILTERS(Rec);
+      PAGE.RUNMODAL(0,ESFieldLevelSecurityCode);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

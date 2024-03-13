@@ -1,0 +1,166 @@
+OBJECT Codeunit 50033 AZ DC Install
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.23;
+    Time=10:06:45;
+    Version List=KVS14.37_1;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            InitializeDCTEmplates;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      FieldNameAdvanceDocTypeLbl@50000 : TextConst 'DEU=[U]msatzwirksam/[A]nzahlungsrechnung;ENU=[R]egular/[A]dvance';
+      AdvanceInvoiceLbl@50001 : TextConst 'DEU=Anzahlungsrechnung;ENU=Advance Invoice';
+      RegularInvoiceLbl@50002 : TextConst 'DEU=Umsatzwirksame Rechnung;ENU=Regular Invoice';
+      AdvanceFirstLetterLbl@50003 : TextConst 'DEU=A;ENU=A';
+      RegularInvoiceFirstLetterLbl@50004 : TextConst 'DEU=R;ENU=R';
+      CaptionAdvanceLbl@50005 : TextConst 'DEU=A: Anzahlungsrechnung;ENU=A: Advance Invoice';
+      CaptionDeductionLbl@50006 : TextConst 'DEU=A: Abschlagsrechnung;ENU=A: Deduction Invoice';
+      CaptionOnAccountLbl@50007 : TextConst 'DEU=A: Akontorechnung;ENU=A: Invoice on Account';
+      CaptionAdvanceENULbl@50008 : TextConst 'DEU=A: Advance Invoice;ENU=A: Advance Invoice';
+      CaptionDeductionENULbl@50009 : TextConst 'DEU=A: Deduction Invoice;ENU=A: Deduction Invoice';
+      CaptionPrepaymentENULbl@50010 : TextConst 'DEU=A: Prepayment Inovice;ENU=A: Prepayment Inovice';
+      CaptionInvoiceLbl@50011 : TextConst 'DEU=R: Rechnung;ENU=R: Invoice';
+      CaptionInvoiceENULbl@50012 : TextConst 'DEU=R: Invoice;ENU=R: Invoice';
+      FieldNameApplyToInvoiceLbl@50013 : TextConst 'DEU=Ausgleich mit Rechnungsnr.;ENU=Apply to Invoice No.';
+
+    LOCAL PROCEDURE InitializeDCTEmplates@50000();
+    VAR
+      DCTemplate@50000 : Record 6085579;
+    BEGIN
+      IF FindMasterTemplatesToUpdate(DCTemplate) THEN
+        REPEAT
+          AddTemplateFieldsToTemplate(DCTemplate);
+        UNTIL DCTemplate.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE FindMasterTemplatesToUpdate@50001(VAR DCTemplate@50000 : Record 6085579) : Boolean;
+    VAR
+      DocumentCategory@50001 : Record 6085575;
+      CategoryCodeFilter@50002 : Text;
+    BEGIN
+      DocumentCategory.SETRANGE("Source Table No.",DATABASE::Vendor);
+      DocumentCategory.SETRANGE("Destination Header Table No.",DATABASE::"Purchase Header");
+      IF NOT DocumentCategory.FINDSET(FALSE) THEN
+        EXIT(FALSE);
+
+      REPEAT
+        IF CategoryCodeFilter <> '' THEN
+          CategoryCodeFilter += '|';
+        CategoryCodeFilter += DocumentCategory.Code;
+      UNTIL DocumentCategory.NEXT = 0;
+
+      DCTemplate.RESET;
+      DCTemplate.SETFILTER("Category Code",CategoryCodeFilter);
+      // START KVS001.stw
+      DCTemplate.SETFILTER(Type,'%1|%2',DCTemplate.Type::" ",DCTemplate.Type::Master);
+      // STOP KVS001.stw
+      EXIT(DCTemplate.FINDSET(FALSE));
+    END;
+
+    LOCAL PROCEDURE AddTemplateFieldsToTemplate@50002(DCTemplate@50000 : Record 6085579);
+    VAR
+      DCTemplateField@50001 : Record 6085580;
+      DCTemplateFieldRule@50002 : Record 6085583;
+      BridgeLib@50003 : Codeunit 50032;
+    BEGIN
+      // Field Advance Document Type
+      DCTemplateField.INIT;
+      DCTemplateField."Template No." := DCTemplate."No.";
+      DCTemplateField.Type := DCTemplateField.Type::Header;
+      DCTemplateField.Code := BridgeLib.GetAdvanceDocTypeFieldCode;
+      IF DCTemplateField.FIND('=') THEN
+        EXIT;
+      DCTemplateField.INSERT(TRUE);
+
+      DCTemplateField.VALIDATE("Field Name",FieldNameAdvanceDocTypeLbl);
+      DCTemplateField.VALIDATE(Required,TRUE);
+      DCTemplateField.VALIDATE("Search for Value",TRUE);
+      DCTemplateField.VALIDATE("Insert on new Templates",TRUE);
+      DCTemplateField.VALIDATE("Data Type",DCTemplateField."Data Type"::Text);
+      DCTemplateField.VALIDATE("Codeunit ID: Validate",CODEUNIT::AZDCBridgeLib);
+      DCTemplateField.MODIFY(TRUE);
+
+      DCTemplateFieldRule.INIT;
+      DCTemplateFieldRule."Template No." := DCTemplate."No.";
+      DCTemplateFieldRule.Type := DCTemplateFieldRule.Type::Header;
+      DCTemplateFieldRule.Code := BridgeLib.GetAdvanceDocTypeFieldCode;
+      DCTemplateFieldRule."Entry No." := 1;
+      DCTemplateFieldRule.Rule := AdvanceFirstLetterLbl;
+      DCTemplateFieldRule.Description := AdvanceInvoiceLbl;
+      DCTemplateFieldRule.INSERT(TRUE);
+
+      DCTemplateFieldRule.INIT;
+      DCTemplateFieldRule."Template No." := DCTemplate."No.";
+      DCTemplateFieldRule.Type := DCTemplateFieldRule.Type::Header;
+      DCTemplateFieldRule.Code := BridgeLib.GetAdvanceDocTypeFieldCode;
+      DCTemplateFieldRule."Entry No." := 2;
+      DCTemplateFieldRule.Rule := RegularInvoiceFirstLetterLbl;
+      DCTemplateFieldRule.Description := RegularInvoiceLbl;
+      DCTemplateFieldRule.INSERT(TRUE);
+
+      AddFieldCaption(DCTemplateField,10000,CaptionAdvanceLbl);
+      AddFieldCaption(DCTemplateField,20000,CaptionDeductionLbl);
+      AddFieldCaption(DCTemplateField,30000,CaptionOnAccountLbl);
+      IF CaptionInvoiceENULbl <> CaptionInvoiceLbl THEN BEGIN // Non-english language
+        AddFieldCaption(DCTemplateField,40000,CaptionAdvanceENULbl);
+        AddFieldCaption(DCTemplateField,50000,CaptionDeductionENULbl);
+        AddFieldCaption(DCTemplateField,60000,CaptionPrepaymentENULbl);
+      END;
+
+      AddFieldCaption(DCTemplateField,70000,CaptionInvoiceLbl);
+
+      IF CaptionInvoiceENULbl <> CaptionInvoiceLbl THEN  // Non-english language
+        AddFieldCaption(DCTemplateField,80000,CaptionInvoiceENULbl);
+
+      // Field Apply to Invoice
+      DCTemplateField.INIT;
+      DCTemplateField."Template No." := DCTemplate."No.";
+      DCTemplateField.Type := DCTemplateField.Type::Header;
+      DCTemplateField.Code := BridgeLib.GetApplyToInvoiceNoFieldCode;
+      DCTemplateField.INSERT(TRUE);
+
+      DCTemplateField.VALIDATE("Field Name",FieldNameApplyToInvoiceLbl);
+      DCTemplateField.VALIDATE(Required,FALSE);
+      DCTemplateField.VALIDATE("Search for Value",FALSE);
+      DCTemplateField.VALIDATE("Insert on new Templates",TRUE);
+      DCTemplateField.VALIDATE("Data Type",DCTemplateField."Data Type"::Text);
+      // START KVS001.stw
+      DCTemplateField.VALIDATE("Codeunit ID: Lookup",CODEUNIT::AZDCBridgeLib);
+      // STOP KVS001.stw
+      DCTemplateField.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE AddFieldCaption@50004(DCTEmplateField@50000 : Record 6085580;LineNo@50001 : Integer;Caption@50002 : Text[250]);
+    VAR
+      DCTemplateFieldCaption@50003 : Record 6085581;
+    BEGIN
+      DCTemplateFieldCaption.INIT;
+      DCTemplateFieldCaption."Template No." := DCTEmplateField."Template No.";
+      DCTemplateFieldCaption.Type := DCTEmplateField.Type;
+      DCTemplateFieldCaption.Code := DCTEmplateField.Code;
+      DCTemplateFieldCaption."Line No." := LineNo;
+      DCTemplateFieldCaption.Caption := Caption;
+      DCTemplateFieldCaption.INSERT(TRUE);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2023-10-06  stw  HOER99-1763  Created
+    }
+    END.
+  }
+}
+

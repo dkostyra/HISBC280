@@ -1,0 +1,458 @@
+OBJECT Report 50510 Split Budget Line Dir. U. Cost
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Budgetzeile EK-Preis aufteilen;
+               ENU=Split Budget Line Direct Unit Cost];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  CheckBudgetLine;
+
+                  CreateNewBudgetLine;  // Create New Budget Line
+                  UpdateOldBudgetLine; // Update Original Budget Line (Remaining Quantity)
+                END;
+
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnOpenPage=BEGIN
+                   OnOpenRequestPage;
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 50006;0  ;Container ;
+                  ContainerType=ContentArea }
+
+      { 50008;1  ;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options];
+                  GroupType=Group }
+
+      { 50004;2  ;Field     ;
+                  CaptionML=[DEU=Art;
+                             ENU=Type];
+                  OptionCaptionML=[DEU=Ressource,Artikel,Sachkonto,Ressourcengruppe;
+                                   ENU=Resource,Item,Account (G/L),Group (Resource)];
+                  SourceExpr=PSAJobBudgetLine.Type;
+                  Editable=FALSE }
+
+      { 50005;2  ;Field     ;
+                  CaptionML=[DEU=Nr.;
+                             ENU=OldNo.];
+                  SourceExpr=PSAJobBudgetLine."No.";
+                  Editable=FALSE }
+
+      { 50007;2  ;Field     ;
+                  CaptionML=[DEU=Budgetmenge;
+                             ENU=Budget Qty.];
+                  SourceExpr=PSAJobBudgetLine.Quantity;
+                  Editable=FALSE }
+
+      { 50002;2  ;Field     ;
+                  CaptionML=[DEU=EK-Preis (MW);
+                             ENU=Direct Unit Cost (LCY)];
+                  SourceExpr=PSAJobBudgetLine."Direct Unit Cost (LCY)";
+                  Editable=FALSE }
+
+      { 50003;2  ;Field     ;
+                  CaptionML=[DEU=Einstandspreis (MW);
+                             ENU=Unit Cost (LCY)];
+                  SourceExpr=PSAJobBudgetLine."Unit Cost (LCY)";
+                  Editable=FALSE }
+
+      { 50009;2  ;Field     ;
+                  CaptionML=[DEU=Einstandsbetrag (MW);
+                             ENU=Total Cost (LCY)];
+                  SourceExpr=PSAJobBudgetLine."Total Cost (LCY)";
+                  Editable=FALSE }
+
+      { 50010;2  ;Field     ;
+                  CaptionML=[DEU=Verbrauch Einstandsbetrag (MW);
+                             ENU=Usage Cost (LCY)];
+                  SourceExpr=PSAJobBudgetLine."Usage Cost (LCY)";
+                  Editable=FALSE }
+
+      { 50011;2  ;Field     ;
+                  CaptionML=[DEU=Zusatztexte beibehalten;
+                             ENU=Copy Ext. Txt];
+                  SourceExpr=SaveExtTxt }
+
+      { 50015;2  ;Field     ;
+                  CaptionML=[DEU=Art/Nr. neue Zeile Ñndern;
+                             ENU=Type/No. new line:];
+                  SourceExpr=ChangeNewLineToResource;
+                  OnValidate=BEGIN
+                               IF NOT ChangeNewLineToResource THEN BEGIN
+                                 NewResourceNo := '';
+                                 NewDirectUCost := 0;
+                                 NewCost := 0;
+                                 NewQty := 0;
+                                 PriceForNewLine := 0;
+                                 OnValidateNewPrice;
+                               END;
+                             END;
+                              }
+
+      { 50012;2  ;Field     ;
+                  CaptionML=[DEU=Neue Ressourcennr.;
+                             ENU=New Resource No.];
+                  SourceExpr=NewResourceNo;
+                  TableRelation=Resource;
+                  Enabled=ChangeNewLineToResource;
+                  Editable=ChangeNewLineToResource;
+                  OnValidate=VAR
+                               NewDirectCostLoc@50001 : Decimal;
+                               NewCostLoc@50000 : Decimal;
+                             BEGIN
+                               IF FindCost(NewDirectCostLoc,NewCostLoc,FALSE) THEN BEGIN
+                                 NewDirectUCost := NewDirectCostLoc;
+                                 NewCost := NewCostLoc;
+                               END ELSE BEGIN
+                                 LastErrorText := GETLASTERRORTEXT;
+                                 NewDirectUCost := 0;
+                                 NewCost := 0;
+                               END;
+                               CalcNewAmount;
+                             END;
+
+                  ShowMandatory=ChangeNewLineToResource }
+
+      { 50013;2  ;Field     ;
+                  CaptionML=[DEU=Menge;
+                             ENU=Quantity];
+                  DecimalPlaces=0:5;
+                  SourceExpr=NewQty;
+                  Enabled=ChangeNewLineToResource;
+                  Editable=ChangeNewLineToResource;
+                  OnValidate=BEGIN
+                               CalcNewAmount;
+                             END;
+
+                  ShowMandatory=ChangeNewLineToResource }
+
+      { 50017;2  ;Field     ;
+                  CaptionML=[DEU=EK-Preis;
+                             ENU=New Direct Unit Cost];
+                  SourceExpr=NewDirectUCost;
+                  OnValidate=VAR
+                               NewDirectCostLoc@50001 : Decimal;
+                               NewCostLoc@50000 : Decimal;
+                             BEGIN
+                               IF FindCost(NewDirectCostLoc,NewCostLoc,TRUE) THEN BEGIN
+                                 NewDirectUCost := NewDirectCostLoc;
+                                 NewCost := NewCostLoc;
+                               END ELSE BEGIN
+                                 LastErrorText := GETLASTERRORTEXT;
+                                 NewDirectUCost := 0;
+                                 NewCost := 0;
+                               END;
+                               CalcNewAmount;
+                             END;
+                              }
+
+      { 50014;2  ;Field     ;
+                  CaptionML=[DEU=Einstandspreis;
+                             ENU=Unit Cost];
+                  SourceExpr=NewCost;
+                  Enabled=ChangeNewLineToResource;
+                  Editable=FALSE }
+
+      { 50016;2  ;Field     ;
+                  CaptionML=[DEU=Problem Preisfindung:;
+                             ENU=Problem while calculating price:];
+                  SourceExpr=LastErrorText;
+                  Editable=FALSE }
+
+      { 50000;2  ;Field     ;
+                  Name=OldPrice;
+                  CaptionML=[DEU=Beizubehaltender EK-Preis (MW);
+                             ENU=Total Cost (LCY) to keep];
+                  DecimalPlaces=0:2;
+                  SourceExpr=PriceForOldLine;
+                  Editable=NOT ChangeNewLineToResource;
+                  OnValidate=BEGIN
+                               OnValidateOldPrice;
+                             END;
+                              }
+
+      { 50001;2  ;Field     ;
+                  Name=NewPrice;
+                  CaptionML=[DEU=In neue Zeile zu Åbernehmender EK-Preis (MW);
+                             ENU=Total Cost (LCY) Transfered to New Line];
+                  DecimalPlaces=0:2;
+                  SourceExpr=PriceForNewLine;
+                  Editable=NOT ChangeNewLineToResource;
+                  OnValidate=BEGIN
+                               OnValidateNewPrice;
+                             END;
+                              }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      PSAJobBudgetLine@50004 : Record 5026261;
+      NoNewLineErr@50005 : TextConst 'DEU=Es ist nicht mîglich eine weitere Budgetzeile an dieser Stelle zu errichten.;ENU=It is not possible to create a new budget line at this line.';
+      TransferExtendedText@50003 : Codeunit 378;
+      SingleInstanceMgt@50007 : Codeunit 50503;
+      SaveExtTxt@50006 : Boolean;
+      PriceForOldLine@50000 : Decimal;
+      PriceForNewLine@50001 : Decimal;
+      PriceToHighErr@50002 : TextConst 'DEU=Keiner der beiden Preise darf hîher sein als %1 %2.;ENU=None of the both prices must be higher than %1 %2.';
+      NewResourceNo@50008 : Code[20];
+      NewQty@50009 : Decimal;
+      NewDirectUCost@50014 : Decimal;
+      NewCost@50010 : Decimal;
+      ChangeNewLineToResource@50012 : Boolean INDATASET;
+      LastErrorText@50011 : Text;
+      EnterDataErr@50013 : TextConst 'DEU=Bitte Ressourcennr. und Menge angeben.;ENU=Please enter resource no. and quantity.';
+
+    PROCEDURE SetJobBudgetLine@50000(PSAJobBudgetLinePar@50000 : Record 5026261);
+    BEGIN
+      PSAJobBudgetLine := PSAJobBudgetLinePar;
+      PSAJobBudgetLine.TESTFIELD(Quantity,1);
+      PSAJobBudgetLine.TESTFIELD("Quantity (Base)",1);
+    END;
+
+    LOCAL PROCEDURE CheckBudgetLine@50002();
+    BEGIN
+      PSAJobBudgetLine.TESTFIELD("Line No.");
+      PSAJobBudgetLine.CALCFIELDS("Total Cost (LCY)","Usage Cost (LCY)");
+
+      IF ChangeNewLineToResource THEN BEGIN
+        IF NewResourceNo = '' THEN BEGIN
+          ERROR(EnterDataErr);
+        END;
+        IF NewQty = 0 THEN BEGIN
+          ERROR(EnterDataErr);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateNewBudgetLine@50008();
+    VAR
+      NewBudgetLineLoc@50000 : Record 5026261;
+      NewLineNoLoc@50001 : Integer;
+    BEGIN
+      NewLineNoLoc := GetNewLineNo;
+      NewBudgetLineLoc.INIT;
+      NewBudgetLineLoc := PSAJobBudgetLine;
+      NewBudgetLineLoc."Line No." := NewLineNoLoc;
+      SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+      NewBudgetLineLoc.INSERT(TRUE);
+      SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange;
+      IF ChangeNewLineToResource THEN BEGIN
+        SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+        NewBudgetLineLoc.VALIDATE(Type,NewBudgetLineLoc.Type::Resource);
+        SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange;
+
+        SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+        NewBudgetLineLoc.VALIDATE("No.",NewResourceNo);
+        SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange
+      END;
+      NewBudgetLineLoc."To-Do No." := '';
+      NewBudgetLineLoc.DefBudgetToDoNo;
+      NewBudgetLineLoc."Progress %" := 0;
+      SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+      NewBudgetLineLoc.MODIFY(FALSE);
+      SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange;
+      NewBudgetLineLoc.SetDontCalcQty;
+      SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+      IF NOT ChangeNewLineToResource THEN BEGIN
+        NewBudgetLineLoc.VALIDATE(Quantity,1);
+        NewBudgetLineLoc.VALIDATE("Direct Unit Cost (LCY)",PriceForNewLine);
+      END ELSE BEGIN
+        NewBudgetLineLoc.VALIDATE(Quantity,NewQty);
+        IF NewBudgetLineLoc."Direct Unit Cost (LCY)" <> NewDirectUCost THEN BEGIN
+          NewBudgetLineLoc.VALIDATE("Direct Unit Cost (LCY)",NewDirectUCost);
+        END;
+      END;
+      SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange;
+      NewBudgetLineLoc.VALIDATE("Progress %");
+      SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+      NewBudgetLineLoc.MODIFY(TRUE);
+
+      NewBudgetLineLoc.AutoAllocation;
+      SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange;
+      CopyCommentsToNewLine(NewLineNoLoc);
+
+      HandleExtTexts(NewBudgetLineLoc);
+    END;
+
+    LOCAL PROCEDURE GetNewLineNo@50009() NewLineNo : Integer;
+    VAR
+      BudgetLineLoc@50000 : Record 5026261;
+    BEGIN
+      BudgetLineLoc.GET(PSAJobBudgetLine."Job No.",PSAJobBudgetLine."Job Budget Name",PSAJobBudgetLine."Version No.",
+        PSAJobBudgetLine."PSP Line No.",PSAJobBudgetLine."Line No.");
+      BudgetLineLoc.SETRANGE("Job No.",PSAJobBudgetLine."Job No.");
+      BudgetLineLoc.SETRANGE("Job Budget Name",PSAJobBudgetLine."Job Budget Name");
+      BudgetLineLoc.SETRANGE("Version No.",PSAJobBudgetLine."Version No.");
+      BudgetLineLoc.SETRANGE("PSP Line No.",PSAJobBudgetLine."PSP Line No.");
+      IF BudgetLineLoc.NEXT = 1 THEN BEGIN
+        NewLineNo := (BudgetLineLoc."Line No." - PSAJobBudgetLine."Line No.") DIV 2;
+        IF NewLineNo < 0 THEN BEGIN
+          ERROR(NoNewLineErr);
+        END;
+        EXIT(PSAJobBudgetLine."Line No." + NewLineNo);
+      END;
+      EXIT(PSAJobBudgetLine."Line No." + 10000);
+    END;
+
+    LOCAL PROCEDURE OnValidateNewPrice@50004();
+    BEGIN
+      CalcOtherPrice(PriceForNewLine,PriceForOldLine);
+    END;
+
+    LOCAL PROCEDURE OnValidateOldPrice@50005();
+    BEGIN
+      CalcOtherPrice(PriceForNewLine,PriceForOldLine);
+    END;
+
+    LOCAL PROCEDURE UpdateOldBudgetLine@50007();
+    BEGIN
+      SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+      PSAJobBudgetLine.VALIDATE("Direct Unit Cost (LCY)",PriceForOldLine);
+      PSAJobBudgetLine.VALIDATE("Progress %");
+      PSAJobBudgetLine.MODIFY(FALSE);
+      SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+    END;
+
+    LOCAL PROCEDURE CheckMax@50003(PricePar@50000 : Decimal);
+    BEGIN
+      IF PricePar > PSAJobBudgetLine."Direct Unit Cost (LCY)" THEN BEGIN
+        ERROR(PriceToHighErr,PSAJobBudgetLine.FIELDCAPTION("Direct Unit Cost (LCY)"),PSAJobBudgetLine."Direct Unit Cost (LCY)");
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcOtherPrice@50014(ChangedPricePar@50000 : Decimal;VAR OtherPriceVar@50001 : Decimal);
+    BEGIN
+      CheckMax(ChangedPricePar);
+
+      OtherPriceVar := PSAJobBudgetLine."Direct Unit Cost (LCY)" - ChangedPricePar;
+      IF OtherPriceVar < 0 THEN BEGIN
+        OtherPriceVar := 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CopyCommentsToNewLine@50001(NewLineNoPar@50002 : Integer);
+    VAR
+      OldCommentLoc@50001 : Record 5026263;
+      NewCommentLoc@50000 : Record 5026263;
+    BEGIN
+      OldCommentLoc.SETRANGE("Table Name",OldCommentLoc."Table Name"::"Job Budget Line");
+      OldCommentLoc.SETRANGE("No.",PSAJobBudgetLine."Job No.");
+      OldCommentLoc.SETRANGE("Job Budget Name",PSAJobBudgetLine."Job Budget Name");
+      OldCommentLoc.SETRANGE("Version No.",PSAJobBudgetLine."Version No.");
+      OldCommentLoc.SETRANGE("Table Line",PSAJobBudgetLine."PSP Line No.");
+      OldCommentLoc.SETRANGE("Budget Line No.",PSAJobBudgetLine."Line No.");
+      IF NOT OldCommentLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        EXIT;
+      END;
+      REPEAT
+        NewCommentLoc.INIT;
+        NewCommentLoc := OldCommentLoc;
+        NewCommentLoc."Budget Line No." := NewLineNoPar;
+        NewCommentLoc.INSERT;
+      UNTIL OldCommentLoc.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE HandleExtTexts@50006(VAR NewPSAJobBudgetLineVar@50003 : Record 5026261);
+    VAR
+      OldPSPJobTextLineLoc@50001 : Record 5026260;
+      NewPSPLineTextLoc@50002 : Record 5026260;
+    BEGIN
+      IF NOT SaveExtTxt THEN BEGIN
+        TransferExtendedText.AutomLineTypeNo2BudgetText(NewPSAJobBudgetLineVar);
+        EXIT;
+      END;
+
+      OldPSPJobTextLineLoc.SETRANGE("Table Name",OldPSPJobTextLineLoc."Table Name"::"PSA Job Budgetline"); //BudgetLine
+      OldPSPJobTextLineLoc.SETRANGE("Job No.",PSAJobBudgetLine."Job No.");
+      OldPSPJobTextLineLoc.SETRANGE("Job Budget Name",PSAJobBudgetLine."Job Budget Name");
+      OldPSPJobTextLineLoc.SETRANGE("Version No.",PSAJobBudgetLine."Version No.");
+      OldPSPJobTextLineLoc.SETRANGE("Table Line",PSAJobBudgetLine."PSP Line No.");
+      OldPSPJobTextLineLoc.SETRANGE("Budget Line No.",PSAJobBudgetLine."Line No.");
+      IF NOT OldPSPJobTextLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        EXIT;
+      END;
+      REPEAT
+        NewPSPLineTextLoc.INIT;
+        NewPSPLineTextLoc := OldPSPJobTextLineLoc;
+        NewPSPLineTextLoc."Budget Line No." := NewPSAJobBudgetLineVar."Line No.";
+        NewPSPLineTextLoc.INSERT;
+      UNTIL OldPSPJobTextLineLoc.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE OnOpenRequestPage@50017();
+    BEGIN
+      CheckBudgetLine;
+
+      PriceForOldLine := PSAJobBudgetLine."Direct Unit Cost (LCY)";
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE FindCost@50010(VAR NewDirectCostVar@50002 : Decimal;VAR NewCostVar@50001 : Decimal;FromDirectCostPar@50003 : Boolean);
+    VAR
+      PSAJobBudgetLineTEMPLoc@50000 : TEMPORARY Record 5026261;
+    BEGIN
+      LastErrorText := '';
+      // Problem? This function should not write to the database, and this behaviour is checked in later versions.
+      // to simulate work package Worktype and so, the resource no. ist validated
+      PSAJobBudgetLineTEMPLoc := PSAJobBudgetLine;
+      PSAJobBudgetLineTEMPLoc."Line No." := 0;
+      PSAJobBudgetLineTEMPLoc.VALIDATE(Type,PSAJobBudgetLineTEMPLoc.Type::Resource);
+      PSAJobBudgetLineTEMPLoc.VALIDATE("No.",NewResourceNo);
+      IF NOT FromDirectCostPar THEN BEGIN
+        PSAJobBudgetLineTEMPLoc.FindUnitPrice(PSAJobBudgetLineTEMPLoc.FIELDNO("No."));
+      END ELSE BEGIN
+        PSAJobBudgetLineTEMPLoc.VALIDATE("Direct Unit Cost (LCY)",NewDirectUCost);
+      END;
+      NewDirectCostVar := PSAJobBudgetLineTEMPLoc."Direct Unit Cost (LCY)";
+      NewCostVar := PSAJobBudgetLineTEMPLoc."Unit Cost (LCY)";
+    END;
+
+    LOCAL PROCEDURE CalcNewAmount@50012();
+    BEGIN
+      IF NOT ChangeNewLineToResource THEN BEGIN
+        EXIT;
+      END;
+
+      PriceForNewLine := ROUND(NewQty * NewCost,0.01);
+      OnValidateNewPrice;
+    END;
+
+    BEGIN
+    {
+      ----------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      00 2021-11-18  stw     61           created, Based on Standard PSA Report 5025963 Version 9.00.10
+                             93           Allow Split Function for all Users
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

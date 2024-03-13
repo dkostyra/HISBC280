@@ -1,0 +1,50 @@
+OBJECT Table 6086369 CEM Lookup Value Temp
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=EMW16.00.10.6.50,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lookup Wert Temp (CEM);
+               ENU=Lookup Value Temp (CEM)];
+    Description=KVS TableCaption Unique;
+    LookupPageID=Page6086382;
+    DrillDownPageID=Page6086382;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.];
+                                                   Editable=No }
+    { 2   ;   ;Value               ;Text50        ;CaptionML=[DEU=Wert;
+                                                              ENU=Value];
+                                                   Editable=No }
+    { 3   ;   ;Choose              ;Boolean       ;CaptionML=[DEU=Ausw„hlen;
+                                                              ENU=Choose] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          Change Table Caption (Unique Captions)
+    }
+    END.
+  }
+}
+

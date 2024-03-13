@@ -1,0 +1,35 @@
+OBJECT Codeunit 50078 Ext. LoginManagement
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 91=rm;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,40,OnBeforeLogInStart)]
+    LOCAL PROCEDURE LoginSelectRespCenter@60000();
+    VAR
+      ClientTypeManagement@60000 : Codeunit 4;
+      HISMgt@60001 : Codeunit 50005;
+    BEGIN
+      // HIS446.DAKO++
+      IF GUIALLOWED AND (ClientTypeManagement.GetCurrentClientType <> CLIENTTYPE::Background) THEN
+        HISMgt.SetResponsibilityCenter;
+      // HIS446.DAKO--
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

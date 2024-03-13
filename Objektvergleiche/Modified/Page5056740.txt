@@ -1,0 +1,1195 @@
+OBJECT Page 5056740 CockpitKeyData/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.05.19;
+    Time=02:22:22;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=TempVision Kennzahlen;
+               ENU=TempVision Key Data];
+    PageType=CardPart;
+    OnOpenPage=VAR
+                 LnNumApplTotal@1000000006 : Decimal;
+                 LnNumApplEngagement@1000000007 : Decimal;
+                 LiYearToday@1000000008 : Integer;
+                 LiYearAppl@1000000009 : Integer;
+                 LiDays@1000000010 : Integer;
+                 LnNumApplSum@1000000005 : Decimal;
+                 LnNumApplPos@1000000002 : Decimal;
+               BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetupTM.GET('1');
+
+                 GnNumEmplTotal := 0;
+                 GnNumEmplEmpl := 0;
+                 GnNumEmplSub := 0;
+                 GnNumEmplLeased := 0;
+                 GnNumEmplAppl := 0;
+                 GnNumEmplService := 0;
+                 GnNumEmplTrainee := 0;
+                 GnNumEmplAppr := 0;
+                 GnNumEmplStud := 0;
+                 GnNumEmplIndi := 0;
+                 GnNumEmplFullTime := 0;
+                 GnNumEmplPartTime := 0;
+                 GnTotalFemaleMaleDiverse := 0;
+                 GnNumFemale := 0;
+                 GnNumMale := 0;
+                 GnNumDiverse := 0;
+                 GnRelFemale := 0;
+                 GnRelMale := 0;
+                 GnRelDiverse := 0;
+                 GnTotalAge := 0;
+                 GnNumAge := 0;
+                 GnAverageAge := 0;
+                 GnTotalSeniority := 0;
+                 GnNumSeniority := 0;
+                 GnAverageSeniority := 0;
+                 GnTotalSalariedCommercial := 0;
+                 GnNumSalaried := 0;
+                 GnRelSalaried := 0;
+                 GnRelCommercial := 0;
+                 GnEducationRate := 0;
+                 GnEngagementRate := 0;
+                 GnAverageApplProcTime := 0;
+                 GnJobsUnfilled := 0;
+                 GnContractsLimited := 0;
+                 GnContractsUnlimited := 0;
+                 GnAbsDayPlannedTAGroup := 0;
+                 GnAbsDayUnplannedTAGroup := 0;
+                 GnAbsDayIndiv1TAGroup := 0;
+                 GnAbsDayIndiv2TAGroup := 0;
+
+                 GbNumEmplTotalVisi := FALSE;
+                 GbNumEmplEmplVisi := FALSE;
+                 GbNumEmplSubVisi := FALSE;
+                 GbNumEmplLeasedVisi := FALSE;
+                 GbNumEmplApplVisi := FALSE;
+                 GbNumEmplServiceVisi := FALSE;
+                 GbNumEmplTraineeVisi := FALSE;
+                 GbNumEmplApprVisi := FALSE;
+                 GbNumEmplStudVisi := FALSE;
+                 GbNumEmplIndiVisi := FALSE;
+                 GbNumEmplHrsWeekVisi := FALSE;
+                 GbRelFemaleMaleDiverseVisi := FALSE;
+                 GbAverageAgeVisi := FALSE;
+                 GbAverageSeniorityVisi := FALSE;
+                 GbRelSalariedCommercialVisi := FALSE;
+                 GbEducationRateVisi := FALSE;
+                 GbEngagementRateVisi := FALSE;
+                 GbAverageApplProcTimeVisi := FALSE;
+                 GbJobsUnfilledVisi := FALSE;
+                 GbContractsLimitedVisi := FALSE;
+                 GbContractsUnlimitedVisi := FALSE;
+                 GbAbsDayPlannedTAGroupVisi := FALSE;
+                 GbAbsDayUnplannedTAGroupVisi := FALSE;
+                 GbAbsDayIndiv1TAGroupVisi := FALSE;
+                 GbAbsDayIndiv2TAGroupVisi := FALSE;
+
+                 IF GrSetupCock.GET('1') THEN BEGIN
+                   GbFilterEmplStatusActive := GrSetupCock.FilterEmplStatusActive;
+                   GbNumEmplTotalFiltEmpl := GrSetupCock.NumEmplTotalFiltEmpl;
+                   GbNumEmplTotalFiltSub := GrSetupCock.NumEmplTotalFiltSub;
+                   GbNumEmplTotalFiltLeased := GrSetupCock.NumEmplTotalFiltLeased;
+                   GbNumEmplTotalFiltAppl := GrSetupCock.NumEmplTotalFiltAppl;
+                   GbNumEmplTotalFiltService := GrSetupCock.NumEmplTotalFiltService;
+                   GbNumEmplTotalFiltTrainee := GrSetupCock.NumEmplTotalFiltTrainee;
+                   GbNumEmplTotalFiltAppr := GrSetupCock.NumEmplTotalFiltAppr;
+                   GbNumEmplTotalFiltStud := GrSetupCock.NumEmplTotalFiltStud;
+                   GbNumEmplTotalFiltIndi := GrSetupCock.NumEmplTotalFiltIndi;
+                   GbNumEmplTotal := GrSetupCock.NumEmplTotal;
+                   GbNumEmplEmpl := GrSetupCock.NumEmplEmpl;
+                   GbNumEmplSub := GrSetupCock.NumEmplSub;
+                   GbNumEmplLeased := GrSetupCock.NumEmplLeased;
+                   GbNumEmplAppl := GrSetupCock.NumEmplAppl;
+                   GbNumEmplService := GrSetupCock.NumEmplService;
+                   GbNumEmplTrainee := GrSetupCock.NumEmplTrainee;
+                   GbNumEmplAppr := GrSetupCock.NumEmplAppr;
+                   GbNumEmplStud := GrSetupCock.NumEmplStud;
+                   GbNumEmplIndi := GrSetupCock.NumEmplIndi;
+                   GbNumEmplHrsWeek := GrSetupCock.NumEmplHrsWeek;
+                   GnNumEmplHrsWeekThreshold := GrSetupCock.NumEmplHrsWeekThreshold;
+                   GbRelFemaleMaleDiverse := GrSetupCock.RelFemaleMaleDiverse;
+                   GbAverageAge := GrSetupCock.AverageAge;
+                   GbAverageSeniority := GrSetupCock.AverageSeniority;
+                   GbRelSalariedCommercial := GrSetupCock.RelSalariedCommercial;
+                   GbEducationRate := GrSetupCock.EducationRate;
+                   GbEngagementRate := GrSetupCock.EngagementRate;
+                   GbAverageApplProcTime := GrSetupCock.AverageApplProcTime;
+                   GbJobsUnfilled := GrSetupCock.JobsUnfilled;
+                   GbContractsLimited := GrSetupCock.ContractsLimited;
+                   GbContractsUnlimited := GrSetupCock.ContractsUnlimited;
+                   GcAbsDayPlannedTAGroup := GrSetupCock.AbsDayPlannedTAGroup;
+                   GcAbsDayUnplannedTAGroup := GrSetupCock.AbsDayUnplannedTAGroup;
+                   GcAbsDayIndiv1TAGroup := GrSetupCock.AbsDayIndiv1TAGroup;
+                   GcAbsDayIndiv2TAGroup := GrSetupCock.AbsDayIndiv2TAGroup;
+                 END;
+
+                 GrUserCock.RESET;
+                 GrUserCock.SETRANGE(GrUserCock."User No.",UPPERCASE(USERID));
+                 IF GrUserCock.FIND('-') THEN BEGIN
+                   IF GrUserCock.ControlActive THEN BEGIN
+                     GbFilterEmplStatusActive := GrUserCock.FilterEmplStatusActive;
+                     GbNumEmplTotalFiltEmpl := GrUserCock.NumEmplTotalFiltEmpl;
+                     GbNumEmplTotalFiltSub := GrUserCock.NumEmplTotalFiltSub;
+                     GbNumEmplTotalFiltLeased := GrUserCock.NumEmplTotalFiltLeased;
+                     GbNumEmplTotalFiltAppl := GrUserCock.NumEmplTotalFiltAppl;
+                     GbNumEmplTotalFiltService := GrUserCock.NumEmplTotalFiltService;
+                     GbNumEmplTotalFiltTrainee := GrUserCock.NumEmplTotalFiltTrainee;
+                     GbNumEmplTotalFiltAppr := GrUserCock.NumEmplTotalFiltAppr;
+                     GbNumEmplTotalFiltStud := GrUserCock.NumEmplTotalFiltStud;
+                     GbNumEmplTotalFiltIndi := GrUserCock.NumEmplTotalFiltIndi;
+                     GbNumEmplTotal := GrUserCock.NumEmplTotal;
+                     GbNumEmplEmpl := GrUserCock.NumEmplEmpl;
+                     GbNumEmplSub := GrUserCock.NumEmplSub;
+                     GbNumEmplLeased := GrUserCock.NumEmplLeased;
+                     GbNumEmplAppl := GrUserCock.NumEmplAppl;
+                     GbNumEmplService := GrUserCock.NumEmplService;
+                     GbNumEmplTrainee := GrUserCock.NumEmplTrainee;
+                     GbNumEmplAppr := GrUserCock.NumEmplAppr;
+                     GbNumEmplStud := GrUserCock.NumEmplStud;
+                     GbNumEmplIndi := GrUserCock.NumEmplIndi;
+                     GbNumEmplHrsWeek := GrUserCock.NumEmplHrsWeek;
+                     GnNumEmplHrsWeekThreshold := GrUserCock.NumEmplHrsWeekThreshold;
+                     GbRelFemaleMaleDiverse := GrUserCock.RelFemaleMaleDiverse;
+                     GbAverageAge := GrUserCock.AverageAge;
+                     GbAverageSeniority := GrUserCock.AverageSeniority;
+                     GbRelSalariedCommercial := GrUserCock.RelSalariedCommercial;
+                     GbEducationRate := GrUserCock.EducationRate;
+                     GbEngagementRate := GrUserCock.EngagementRate;
+                     GbAverageApplProcTime := GrUserCock.AverageApplProcTime;
+                     GbJobsUnfilled := GrUserCock.JobsUnfilled;
+                     GbContractsLimited := GrUserCock.ContractsLimited;
+                     GbContractsUnlimited := GrUserCock.ContractsUnlimited;
+                     GcAbsDayPlannedTAGroup := GrUserCock.AbsDayPlannedTAGroup;
+                     GcAbsDayUnplannedTAGroup := GrUserCock.AbsDayUnplannedTAGroup;
+                     GcAbsDayIndiv1TAGroup := GrUserCock.AbsDayIndiv1TAGroup;
+                     GcAbsDayIndiv2TAGroup := GrUserCock.AbsDayIndiv2TAGroup;
+                   END;
+                 END;
+
+                 GtDynFilter := '';
+                 IF GbNumEmplTotalFiltEmpl THEN BEGIN
+                   IF GtDynFilter = '' THEN BEGIN
+                     GtDynFilter := '1';
+                   END ELSE BEGIN
+                     GtDynFilter := GtDynFilter + '|1';
+                   END;
+                 END;
+                 IF GbNumEmplTotalFiltSub THEN BEGIN
+                   IF GtDynFilter = '' THEN BEGIN
+                     GtDynFilter := '3';
+                   END ELSE BEGIN
+                     GtDynFilter := GtDynFilter + '|3';
+                   END;
+                 END;
+                 IF GbNumEmplTotalFiltLeased THEN BEGIN
+                   IF GtDynFilter = '' THEN BEGIN
+                     GtDynFilter := '4';
+                   END ELSE BEGIN
+                     GtDynFilter := GtDynFilter + '|4';
+                   END;
+                 END;
+                 IF GbNumEmplTotalFiltAppl THEN BEGIN
+                   IF GtDynFilter = '' THEN BEGIN
+                     GtDynFilter := '5';
+                   END ELSE BEGIN
+                     GtDynFilter := GtDynFilter + '|5';
+                   END;
+                 END;
+                 IF GbNumEmplTotalFiltService THEN BEGIN
+                   IF GtDynFilter = '' THEN BEGIN
+                     GtDynFilter := '10';
+                   END ELSE BEGIN
+                     GtDynFilter := GtDynFilter + '|10';
+                   END;
+                 END;
+                 IF GbNumEmplTotalFiltTrainee THEN BEGIN
+                   IF GtDynFilter = '' THEN BEGIN
+                     GtDynFilter := '11';
+                   END ELSE BEGIN
+                     GtDynFilter := GtDynFilter + '|11';
+                   END;
+                 END;
+                 IF GbNumEmplTotalFiltAppr THEN BEGIN
+                   IF GtDynFilter = '' THEN BEGIN
+                     GtDynFilter := '12';
+                   END ELSE BEGIN
+                     GtDynFilter := GtDynFilter + '|12';
+                   END;
+                 END;
+                 IF GbNumEmplTotalFiltStud THEN BEGIN
+                   IF GtDynFilter = '' THEN BEGIN
+                     GtDynFilter := '13';
+                   END ELSE BEGIN
+                     GtDynFilter := GtDynFilter + '|13';
+                   END;
+                 END;
+                 IF GbNumEmplTotalFiltIndi THEN BEGIN
+                   IF GtDynFilter = '' THEN BEGIN
+                     GtDynFilter := '14';
+                   END ELSE BEGIN
+                     GtDynFilter := GtDynFilter + '|14';
+                   END;
+                 END;
+
+                 IF GbNumEmplTotal THEN BEGIN
+                   GbNumEmplTotalVisi := TRUE;
+                   GrEmployee.RESET;
+                   GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+                   IF GbFilterEmplStatusActive THEN BEGIN
+                     GrEmployee.SETRANGE(GrEmployee.EmployeeStatus,1);
+                   END;
+                   IF GtDynFilter <> '' THEN BEGIN
+                     GrEmployee.SETFILTER(GrEmployee.ProcessingStatus,GtDynFilter);
+                   END;
+                   IF GrEmployee.FIND('-') THEN BEGIN
+                     REPEAT
+                       GnNumEmplTotal := GnNumEmplTotal + 1;
+                     UNTIL GrEmployee.NEXT = 0;
+                   END;
+                 END;
+
+                 IF GbNumEmplEmpl THEN BEGIN
+                   GbNumEmplEmplVisi := TRUE;
+                   GrEmployee.RESET;
+                   GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+                   IF GbFilterEmplStatusActive THEN BEGIN
+                     GrEmployee.SETRANGE(GrEmployee.EmployeeStatus,1);
+                   END;
+                   GrEmployee.SETRANGE(GrEmployee.ProcessingStatus,GrEmployee.ProcessingStatus::Employee);
+                   IF GrEmployee.FIND('-') THEN BEGIN
+                     REPEAT
+                       GnNumEmplEmpl := GnNumEmplEmpl + 1;
+                     UNTIL GrEmployee.NEXT = 0;
+                   END;
+                 END;
+
+                 IF GbNumEmplSub THEN BEGIN
+                   GbNumEmplSubVisi := TRUE;
+                   GrEmployee.RESET;
+                   GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+                   IF GbFilterEmplStatusActive THEN BEGIN
+                     GrEmployee.SETRANGE(GrEmployee.EmployeeStatus,1);
+                   END;
+                   GrEmployee.SETRANGE(GrEmployee.ProcessingStatus,GrEmployee.ProcessingStatus::"Sub Contractor");
+                   IF GrEmployee.FIND('-') THEN BEGIN
+                     REPEAT
+                       GnNumEmplSub := GnNumEmplSub + 1;
+                     UNTIL GrEmployee.NEXT = 0;
+                   END;
+                 END;
+
+                 IF GbNumEmplLeased THEN BEGIN
+                   GbNumEmplLeasedVisi := TRUE;
+                   GrEmployee.RESET;
+                   GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+                   IF GbFilterEmplStatusActive THEN BEGIN
+                     GrEmployee.SETRANGE(GrEmployee.EmployeeStatus,1);
+                   END;
+                   GrEmployee.SETRANGE(GrEmployee.ProcessingStatus,GrEmployee.ProcessingStatus::"Leased Labourer");
+                   IF GrEmployee.FIND('-') THEN BEGIN
+                     REPEAT
+                       GnNumEmplLeased := GnNumEmplLeased + 1;
+                     UNTIL GrEmployee.NEXT = 0;
+                   END;
+                 END;
+
+                 IF GbNumEmplAppl THEN BEGIN
+                   GbNumEmplApplVisi := TRUE;
+                   GrEmployee.RESET;
+                   GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+                   IF GbFilterEmplStatusActive THEN BEGIN
+                     GrEmployee.SETRANGE(GrEmployee.EmployeeStatus,1);
+                   END;
+                   GrEmployee.SETRANGE(GrEmployee.ProcessingStatus,GrEmployee.ProcessingStatus::Applicant);
+                   IF GrEmployee.FIND('-') THEN BEGIN
+                     REPEAT
+                       GnNumEmplAppl := GnNumEmplAppl + 1;
+                     UNTIL GrEmployee.NEXT = 0;
+                   END;
+                 END;
+
+                 IF GbNumEmplService THEN BEGIN
+                   GbNumEmplServiceVisi := TRUE;
+                   GrEmployee.RESET;
+                   IF GbFilterEmplStatusActive THEN BEGIN
+                     GrEmployee.SETRANGE(GrEmployee.EmployeeStatus,1);
+                   END;
+                   GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+                   GrEmployee.SETRANGE(GrEmployee.ProcessingStatus,GrEmployee.ProcessingStatus::"Service Provider");
+                   IF GrEmployee.FIND('-') THEN BEGIN
+                     REPEAT
+                       GnNumEmplService := GnNumEmplService + 1;
+                     UNTIL GrEmployee.NEXT = 0;
+                   END;
+                 END;
+
+                 IF GbNumEmplTrainee THEN BEGIN
+                   GbNumEmplTraineeVisi := TRUE;
+                   GrEmployee.RESET;
+                   GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+                   IF GbFilterEmplStatusActive THEN BEGIN
+                     GrEmployee.SETRANGE(GrEmployee.EmployeeStatus,1);
+                   END;
+                   GrEmployee.SETRANGE(GrEmployee.ProcessingStatus,GrEmployee.ProcessingStatus::Trainee);
+                   IF GrEmployee.FIND('-') THEN BEGIN
+                     REPEAT
+                       GnNumEmplTrainee := GnNumEmplTrainee + 1;
+                     UNTIL GrEmployee.NEXT = 0;
+                   END;
+                 END;
+
+                 IF GbNumEmplAppr THEN BEGIN
+                   GbNumEmplApprVisi := TRUE;
+                   GrEmployee.RESET;
+                   GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+                   IF GbFilterEmplStatusActive THEN BEGIN
+                     GrEmployee.SETRANGE(GrEmployee.EmployeeStatus,1);
+                   END;
+                   GrEmployee.SETRANGE(GrEmployee.ProcessingStatus,GrEmployee.ProcessingStatus::Apprentice);
+                   IF GrEmployee.FIND('-') THEN BEGIN
+                     REPEAT
+                       GnNumEmplAppr := GnNumEmplAppr + 1;
+                     UNTIL GrEmployee.NEXT = 0;
+                   END;
+                 END;
+
+                 IF GbNumEmplStud THEN BEGIN
+                   GbNumEmplStudVisi := TRUE;
+                   GrEmployee.RESET;
+                   GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+                   IF GbFilterEmplStatusActive THEN BEGIN
+                     GrEmployee.SETRANGE(GrEmployee.EmployeeStatus,1);
+                   END;
+                   GrEmployee.SETRANGE(GrEmployee.ProcessingStatus,GrEmployee.ProcessingStatus::Student);
+                   IF GrEmployee.FIND('-') THEN BEGIN
+                     REPEAT
+                       GnNumEmplStud := GnNumEmplStud + 1;
+                     UNTIL GrEmployee.NEXT = 0;
+                   END;
+                 END;
+
+                 IF GbNumEmplIndi THEN BEGIN
+                   GbNumEmplIndiVisi := TRUE;
+                   GrEmployee.RESET;
+                   GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+                   IF GbFilterEmplStatusActive THEN BEGIN
+                     GrEmployee.SETRANGE(GrEmployee.EmployeeStatus,1);
+                   END;
+                   GrEmployee.SETRANGE(GrEmployee.ProcessingStatus,GrEmployee.ProcessingStatus::Individual);
+                   IF GrEmployee.FIND('-') THEN BEGIN
+                     REPEAT
+                       GnNumEmplIndi := GnNumEmplIndi + 1;
+                     UNTIL GrEmployee.NEXT = 0;
+                   END;
+                 END;
+
+                 IF GbNumEmplHrsWeek THEN BEGIN
+                   GbNumEmplHrsWeekVisi := TRUE;
+                   GrEmployee.RESET;
+                   GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+                   IF GbFilterEmplStatusActive THEN BEGIN
+                     GrEmployee.SETRANGE(GrEmployee.EmployeeStatus,1);
+                   END;
+                   IF GtDynFilter <> '' THEN BEGIN
+                     GrEmployee.SETFILTER(GrEmployee.ProcessingStatus,GtDynFilter);
+                   END;
+                   IF GrEmployee.FIND('-') THEN BEGIN
+                     REPEAT
+                       IF GrEmployee.HoursPerWeek > 0 THEN BEGIN
+                         IF GnNumEmplHrsWeekThreshold > 0 THEN BEGIN
+                           IF GrEmployee.HoursPerWeek >= GnNumEmplHrsWeekThreshold THEN BEGIN
+                             GnNumEmplFullTime := GnNumEmplFullTime + 1;
+                           END ELSE BEGIN
+                             GnNumEmplPartTime := GnNumEmplPartTime + 1;
+                           END;
+                         END ELSE BEGIN
+                           GnNumEmplFullTime := GnNumEmplFullTime + 1;
+                         END;
+                       END;
+                     UNTIL GrEmployee.NEXT = 0;
+                   END;
+                 END;
+
+                 IF GbRelFemaleMaleDiverse THEN BEGIN
+                   GbRelFemaleMaleDiverseVisi := TRUE;
+                   GrEmployee.RESET;
+                   GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+                   IF GbFilterEmplStatusActive THEN BEGIN
+                     GrEmployee.SETRANGE(GrEmployee.EmployeeStatus,1);
+                   END;
+                   IF GtDynFilter <> '' THEN BEGIN
+                     GrEmployee.SETFILTER(GrEmployee.ProcessingStatus,GtDynFilter);
+                   END;
+                   IF GrEmployee.FIND('-') THEN BEGIN
+                     REPEAT
+                       IF (GrEmployee.Sex = GrEmployee.Sex::female) OR (GrEmployee.Sex = GrEmployee.Sex::male) OR (GrEmployee.Sex = GrEmployee.Sex::diverse) THEN BEGIN
+                         GnTotalFemaleMaleDiverse := GnTotalFemaleMaleDiverse + 1;
+                       END;
+                       IF GrEmployee.Sex = GrEmployee.Sex::female THEN BEGIN
+                         GnNumFemale := GnNumFemale + 1;
+                       END;
+                       IF GrEmployee.Sex = GrEmployee.Sex::male THEN BEGIN
+                         GnNumMale := GnNumMale + 1;
+                       END;
+                       IF GrEmployee.Sex = GrEmployee.Sex::diverse THEN BEGIN
+                         GnNumDiverse := GnNumDiverse + 1;
+                       END;
+                     UNTIL GrEmployee.NEXT = 0;
+                   END;
+                   IF GnTotalFemaleMaleDiverse > 0 THEN BEGIN
+                     GnRelFemale := GnNumFemale * 100 / GnTotalFemaleMaleDiverse;
+                     GnRelMale := GnNumMale * 100 / GnTotalFemaleMaleDiverse;
+                     GnRelDiverse := GnNumDiverse * 100 / GnTotalFemaleMaleDiverse;
+                   END;
+                 END;
+
+                 IF GbAverageAge THEN BEGIN
+                   GbAverageAgeVisi := TRUE;
+                   GrEmployee.RESET;
+                   GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+                   IF GbFilterEmplStatusActive THEN BEGIN
+                     GrEmployee.SETRANGE(GrEmployee.EmployeeStatus,1);
+                   END;
+                   IF GtDynFilter <> '' THEN BEGIN
+                     GrEmployee.SETFILTER(GrEmployee.ProcessingStatus,GtDynFilter);
+                   END;
+                   IF GrEmployee.FIND('-') THEN BEGIN
+                     REPEAT
+                       IF GrEmployee.Age > 0 THEN BEGIN
+                         GnTotalAge := GnTotalAge + GrEmployee.Age;
+                         GnNumAge := GnNumAge + 1;
+                       END;
+                     UNTIL GrEmployee.NEXT = 0;
+                   END;
+                   IF GnNumAge > 0 THEN BEGIN
+                     GnAverageAge := GnTotalAge / GnNumAge;
+                   END;
+                 END;
+
+                 IF GbAverageSeniority THEN BEGIN
+                   GbAverageSeniorityVisi := TRUE;
+                   GrEmployee.RESET;
+                   GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+                   IF GbFilterEmplStatusActive THEN BEGIN
+                     GrEmployee.SETRANGE(GrEmployee.EmployeeStatus,1);
+                   END;
+                   IF GtDynFilter <> '' THEN BEGIN
+                     GrEmployee.SETFILTER(GrEmployee.ProcessingStatus,GtDynFilter);
+                   END;
+                   IF GrEmployee.FIND('-') THEN BEGIN
+                     REPEAT
+                       IF GrEmployee.Seniority > 0 THEN BEGIN
+                         GnTotalSeniority := GnTotalSeniority + GrEmployee.Seniority;
+                         GnNumSeniority := GnNumSeniority + 1;
+                       END;
+                     UNTIL GrEmployee.NEXT = 0;
+                   END;
+                   IF GnNumSeniority > 0 THEN BEGIN
+                     GnAverageSeniority := GnTotalSeniority / GnNumSeniority;
+                   END;
+                 END;
+
+                 IF GbRelSalariedCommercial THEN BEGIN
+                   GbRelSalariedCommercialVisi := TRUE;
+                   GrEmployee.RESET;
+                   GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+                   IF GbFilterEmplStatusActive THEN BEGIN
+                     GrEmployee.SETRANGE(GrEmployee.EmployeeStatus,1);
+                   END;
+                   IF GtDynFilter <> '' THEN BEGIN
+                     GrEmployee.SETFILTER(GrEmployee.ProcessingStatus,GtDynFilter);
+                   END;
+                   IF GrEmployee.FIND('-') THEN BEGIN
+                     REPEAT
+                       IF (GrEmployee.EmploymentStatus = GrEmployee.EmploymentStatus::salaried) OR
+                          (GrEmployee.EmploymentStatus = GrEmployee.EmploymentStatus::commercial) THEN BEGIN
+                         GnTotalSalariedCommercial := GnTotalSalariedCommercial + 1;
+                       END;
+                       IF GrEmployee.EmploymentStatus = GrEmployee.EmploymentStatus::salaried THEN BEGIN
+                         GnNumSalaried := GnNumSalaried + 1;
+                       END;
+                     UNTIL GrEmployee.NEXT = 0;
+                   END;
+                   IF GnTotalSalariedCommercial > 0 THEN BEGIN
+                     GnRelSalaried := GnNumSalaried * 100 / GnTotalSalariedCommercial;
+                     GnRelCommercial := 100 - GnRelSalaried;
+                   END;
+                 END;
+
+                 IF GbEducationRate THEN BEGIN
+                   GbEducationRateVisi := TRUE;
+                   IF (GnNumEmplTotal > 0) AND (GnNumEmplAppr > 0) THEN BEGIN
+                     GnEducationRate := GnNumEmplAppr * 100 / GnNumEmplTotal;
+                   END;
+                 END;
+
+                 IF GbEngagementRate THEN BEGIN
+                   GbEngagementRateVisi := TRUE;
+                   LnNumApplTotal := 0;
+                   LnNumApplEngagement := 0;
+                   LiYearToday := DATE2DMY(TODAY,3);
+                   LiYearAppl := 0;
+                   GrEmplAppl.RESET;
+                   IF GrEmplAppl.FIND('-') THEN BEGIN
+                     REPEAT
+                       IF GrEmplAppl.EntryDate <> 0D THEN BEGIN
+                         LiYearAppl := DATE2DMY(GrEmplAppl.EntryDate,3);
+                         IF LiYearToday = LiYearAppl THEN BEGIN
+                           LnNumApplTotal := LnNumApplTotal + 1;
+                           IF GrEmplAppl.CurrentProcessingStatus = GrEmplAppl.CurrentProcessingStatus::Engagement THEN BEGIN
+                             LnNumApplEngagement := LnNumApplEngagement + 1;
+                           END;
+                         END;
+                       END;
+                     UNTIL GrEmplAppl.NEXT = 0;
+                   END;
+                   IF (LnNumApplTotal > 0) AND (LnNumApplEngagement > 0) THEN BEGIN
+                     GnEngagementRate := LnNumApplEngagement * 100 / LnNumApplTotal;
+                   END;
+                 END;
+
+                 IF GbAverageApplProcTime THEN BEGIN
+                   GbAverageApplProcTimeVisi := TRUE;
+                   LnNumApplSum := 0;
+                   LnNumApplPos := 0;
+                   GrEmplAppl.RESET;
+                   IF GrEmplAppl.FIND('-') THEN BEGIN
+                     REPEAT
+                       IF GrEmplAppl.EntryDate <> 0D THEN BEGIN
+                         IF GrEmplAppl.DateReminder <> 0D THEN BEGIN
+                           IF GrEmplAppl.DateReminder > GrEmplAppl.EntryDate THEN BEGIN
+                             LiDays := GrEmplAppl.DateReminder - GrEmplAppl.EntryDate;
+                             LnNumApplSum := LnNumApplSum + LiDays;
+                             LnNumApplPos := LnNumApplPos + 1;
+                           END;
+                         END;
+                         IF GrEmplAppl.DateEngagement <> 0D THEN BEGIN
+                           IF GrEmplAppl.DateEngagement > GrEmplAppl.EntryDate THEN BEGIN
+                             LiDays := GrEmplAppl.DateEngagement - GrEmplAppl.EntryDate;
+                             LnNumApplSum := LnNumApplSum + LiDays;
+                             LnNumApplPos := LnNumApplPos + 1;
+                           END;
+                         END;
+                         IF GrEmplAppl.DateRejection <> 0D THEN BEGIN
+                           IF GrEmplAppl.DateRejection > GrEmplAppl.EntryDate THEN BEGIN
+                             LiDays := GrEmplAppl.DateRejection - GrEmplAppl.EntryDate;
+                             LnNumApplSum := LnNumApplSum + LiDays;
+                             LnNumApplPos := LnNumApplPos + 1;
+                           END;
+                         END;
+                       END;
+                     UNTIL GrEmplAppl.NEXT = 0;
+                   END;
+                   IF (LnNumApplSum > 0) AND (LnNumApplPos > 0) THEN BEGIN
+                     GnAverageApplProcTime := LnNumApplSum / LnNumApplPos;
+                   END;
+                 END;
+
+                 IF GbJobsUnfilled THEN BEGIN
+                   GbJobsUnfilledVisi := TRUE;
+                   GrProperty.RESET;
+                   GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::Job);
+                   GrProperty.SETRANGE(GrProperty.JobType,GrProperty.JobType::"Job Description");
+                   IF GrProperty.FIND('-') THEN BEGIN
+                     REPEAT
+                       IF NOT GrProperty.JobDescrJobGroup THEN BEGIN
+                         GrEmplControl.RESET;
+                         GrEmplControl.SETRANGE(GrEmplControl.PropertyNo,GrProperty."No.");
+                         GrEmplControl.SETRANGE(GrEmplControl.PropertyLineNo,GrProperty."Line No.");
+                         IF NOT GrEmplControl.FIND('-') THEN BEGIN
+                           GnJobsUnfilled := GnJobsUnfilled + 1;
+                         END;
+                       END;
+                     UNTIL GrProperty.NEXT = 0;
+                   END;
+                 END;
+
+                 IF GbContractsLimited THEN BEGIN
+                   GbContractsLimitedVisi := TRUE;
+                   GrProperty.RESET;
+                   GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::Contract);
+                   IF GrProperty.FIND('-') THEN BEGIN
+                     REPEAT
+                       GrEmplControl.RESET;
+                       GrEmplControl.SETRANGE(GrEmplControl.PropertyNo,GrProperty."No.");
+                       GrEmplControl.SETRANGE(GrEmplControl.PropertyLineNo,GrProperty."Line No.");
+                       IF GrEmplControl.FIND('-') THEN BEGIN
+                         REPEAT
+                           IF (GrEmplControl.DimensionFromDate <> 0D) AND (GrEmplControl.DimensionToDate <> 0D) THEN BEGIN
+                             IF (GrEmplControl.DimensionFromDate <= TODAY) AND (GrEmplControl.DimensionToDate >= TODAY) THEN BEGIN
+                               GnContractsLimited := GnContractsLimited + 1;
+                             END;
+                           END;
+                         UNTIL GrEmplControl.NEXT = 0;
+                       END;
+                     UNTIL GrProperty.NEXT = 0;
+                   END;
+                 END;
+
+                 IF GbContractsUnlimited THEN BEGIN
+                   GbContractsUnlimitedVisi := TRUE;
+                   GrProperty.RESET;
+                   GrProperty.SETRANGE(GrProperty.PropertyType,GrProperty.PropertyType::Contract);
+                   IF GrProperty.FIND('-') THEN BEGIN
+                     REPEAT
+                       GrEmplControl.RESET;
+                       GrEmplControl.SETRANGE(GrEmplControl.PropertyNo,GrProperty."No.");
+                       GrEmplControl.SETRANGE(GrEmplControl.PropertyLineNo,GrProperty."Line No.");
+                       IF GrEmplControl.FIND('-') THEN BEGIN
+                         REPEAT
+                           IF GrEmplControl.DimensionToDate = 0D THEN BEGIN
+                             GnContractsUnlimited := GnContractsUnlimited + 1;
+                           END;
+                         UNTIL GrEmplControl.NEXT = 0;
+                       END;
+                     UNTIL GrProperty.NEXT = 0;
+                   END;
+                 END;
+
+                 IF GcAbsDayPlannedTAGroup <> '' THEN BEGIN
+                   IF GrTAGroup.GET(GcAbsDayPlannedTAGroup) THEN BEGIN
+                     GbAbsDayPlannedTAGroupVisi := TRUE;
+                     GrEmployee.RESET;
+                     GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+                     IF GbFilterEmplStatusActive THEN BEGIN
+                       GrEmployee.SETRANGE(GrEmployee.EmployeeStatus,1);
+                     END;
+                     IF GtDynFilter <> '' THEN BEGIN
+                       GrEmployee.SETFILTER(GrEmployee.ProcessingStatus,GtDynFilter);
+                     END;
+                     IF GrEmployee.FIND('-') THEN BEGIN
+                       REPEAT
+                         IF GrTimePlan.GET(GrEmployee."No.",TODAY) THEN BEGIN
+                           IF (GrTimePlan."TA No. Absent Day 1" <> '') OR (GrTimePlan."TA No. Absent Day 2" <> '') THEN BEGIN
+                             GrTAGrLine.RESET;
+                             GrTAGrLine.SETRANGE(GrTAGrLine."Time Account Group No.",GrTAGroup."No.");
+                             IF GrTAGrLine.FIND('-') THEN BEGIN
+                               REPEAT
+                                 IF GrTAGrLine."Time Account No." <> '' THEN BEGIN
+                                   IF (GrTimePlan."TA No. Absent Day 1" = GrTAGrLine."Time Account No.") OR
+                                      (GrTimePlan."TA No. Absent Day 2" = GrTAGrLine."Time Account No.") THEN BEGIN
+                                     GnAbsDayPlannedTAGroup := GnAbsDayPlannedTAGroup + 1;
+                                   END;
+                                 END;
+                               UNTIL GrTAGrLine.NEXT = 0;
+                             END;
+                           END;
+                         END;
+                       UNTIL GrEmployee.NEXT = 0;
+                     END;
+                   END;
+                 END;
+
+                 IF GcAbsDayUnplannedTAGroup <> '' THEN BEGIN
+                   IF GrTAGroup.GET(GcAbsDayUnplannedTAGroup) THEN BEGIN
+                     GbAbsDayUnplannedTAGroupVisi := TRUE;
+                     GrEmployee.RESET;
+                     GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+                     IF GbFilterEmplStatusActive THEN BEGIN
+                       GrEmployee.SETRANGE(GrEmployee.EmployeeStatus,1);
+                     END;
+                     IF GtDynFilter <> '' THEN BEGIN
+                       GrEmployee.SETFILTER(GrEmployee.ProcessingStatus,GtDynFilter);
+                     END;
+                     IF GrEmployee.FIND('-') THEN BEGIN
+                       REPEAT
+                         IF GrTimePlan.GET(GrEmployee."No.",TODAY) THEN BEGIN
+                           IF (GrTimePlan."TA No. Absent Day 1" <> '') OR (GrTimePlan."TA No. Absent Day 2" <> '') THEN BEGIN
+                             GrTAGrLine.RESET;
+                             GrTAGrLine.SETRANGE(GrTAGrLine."Time Account Group No.",GrTAGroup."No.");
+                             IF GrTAGrLine.FIND('-') THEN BEGIN
+                               REPEAT
+                                 IF GrTAGrLine."Time Account No." <> '' THEN BEGIN
+                                   IF (GrTimePlan."TA No. Absent Day 1" = GrTAGrLine."Time Account No.") OR
+                                      (GrTimePlan."TA No. Absent Day 2" = GrTAGrLine."Time Account No.") THEN BEGIN
+                                     GnAbsDayUnplannedTAGroup := GnAbsDayUnplannedTAGroup + 1;
+                                   END;
+                                 END;
+                               UNTIL GrTAGrLine.NEXT = 0;
+                             END;
+                           END;
+                         END;
+                       UNTIL GrEmployee.NEXT = 0;
+                     END;
+                   END;
+                 END;
+
+                 IF GcAbsDayIndiv1TAGroup <> '' THEN BEGIN
+                   IF GrTAGroup.GET(GcAbsDayIndiv1TAGroup) THEN BEGIN
+                     GbAbsDayIndiv1TAGroupVisi := TRUE;
+                     GrEmployee.RESET;
+                     GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+                     IF GbFilterEmplStatusActive THEN BEGIN
+                       GrEmployee.SETRANGE(GrEmployee.EmployeeStatus,1);
+                     END;
+                     IF GtDynFilter <> '' THEN BEGIN
+                       GrEmployee.SETFILTER(GrEmployee.ProcessingStatus,GtDynFilter);
+                     END;
+                     IF GrEmployee.FIND('-') THEN BEGIN
+                       REPEAT
+                         IF GrTimePlan.GET(GrEmployee."No.",TODAY) THEN BEGIN
+                           IF (GrTimePlan."TA No. Absent Day 1" <> '') OR (GrTimePlan."TA No. Absent Day 2" <> '') THEN BEGIN
+                             GrTAGrLine.RESET;
+                             GrTAGrLine.SETRANGE(GrTAGrLine."Time Account Group No.",GrTAGroup."No.");
+                             IF GrTAGrLine.FIND('-') THEN BEGIN
+                               REPEAT
+                                 IF GrTAGrLine."Time Account No." <> '' THEN BEGIN
+                                   IF (GrTimePlan."TA No. Absent Day 1" = GrTAGrLine."Time Account No.") OR
+                                      (GrTimePlan."TA No. Absent Day 2" = GrTAGrLine."Time Account No.") THEN BEGIN
+                                     GnAbsDayIndiv1TAGroup := GnAbsDayIndiv1TAGroup + 1;
+                                   END;
+                                 END;
+                               UNTIL GrTAGrLine.NEXT = 0;
+                             END;
+                           END;
+                         END;
+                       UNTIL GrEmployee.NEXT = 0;
+                     END;
+                   END;
+                 END;
+
+                 IF GcAbsDayIndiv2TAGroup <> '' THEN BEGIN
+                   IF GrTAGroup.GET(GcAbsDayIndiv2TAGroup) THEN BEGIN
+                     GbAbsDayIndiv2TAGroupVisi := TRUE;
+                     GrEmployee.RESET;
+                     GrEmployee.SETRANGE(GrEmployee."All Modules Inactive",FALSE);
+                     IF GbFilterEmplStatusActive THEN BEGIN
+                       GrEmployee.SETRANGE(GrEmployee.EmployeeStatus,1);
+                     END;
+                     IF GtDynFilter <> '' THEN BEGIN
+                       GrEmployee.SETFILTER(GrEmployee.ProcessingStatus,GtDynFilter);
+                     END;
+                     IF GrEmployee.FIND('-') THEN BEGIN
+                       REPEAT
+                         IF GrTimePlan.GET(GrEmployee."No.",TODAY) THEN BEGIN
+                           IF (GrTimePlan."TA No. Absent Day 1" <> '') OR (GrTimePlan."TA No. Absent Day 2" <> '') THEN BEGIN
+                             GrTAGrLine.RESET;
+                             GrTAGrLine.SETRANGE(GrTAGrLine."Time Account Group No.",GrTAGroup."No.");
+                             IF GrTAGrLine.FIND('-') THEN BEGIN
+                               REPEAT
+                                 IF GrTAGrLine."Time Account No." <> '' THEN BEGIN
+                                   IF (GrTimePlan."TA No. Absent Day 1" = GrTAGrLine."Time Account No.") OR
+                                      (GrTimePlan."TA No. Absent Day 2" = GrTAGrLine."Time Account No.") THEN BEGIN
+                                     GnAbsDayIndiv2TAGroup := GnAbsDayIndiv2TAGroup + 1;
+                                   END;
+                                 END;
+                               UNTIL GrTAGrLine.NEXT = 0;
+                             END;
+                           END;
+                         END;
+                       UNTIL GrEmployee.NEXT = 0;
+                     END;
+                   END;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1113500006;0;Container;
+                ContainerType=ContentArea }
+
+    { 1113500005;1;Group  ;
+                Editable=false;
+                GroupType=Group }
+
+    { 1113500001;2;Field  ;
+                Name=GnNumEmplTotal;
+                CaptionML=[DEU=Anzahl Personal Gesamt;
+                           ENU=Number Empl Total];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnNumEmplTotal;
+                Visible=GbNumEmplTotalVisi }
+
+    { 1113500000;2;Field  ;
+                Name=GnNumEmplEmpl;
+                CaptionML=[DEU=Anzahl Personal Mitarbeiter;
+                           ENU=Number Empl Employees];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnNumEmplEmpl;
+                Visible=GbNumEmplEmplVisi }
+
+    { 1113500002;2;Field  ;
+                Name=GnNumEmplSub;
+                CaptionML=[DEU=Anzahl Personal externe Mitarbeiter;
+                           ENU=Number Empl Sub Contractors];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnNumEmplSub;
+                Visible=GbNumEmplSubVisi }
+
+    { 1113500003;2;Field  ;
+                Name=GnNumEmplLeased;
+                CaptionML=[DEU=Anzahl Personal Leiharbeiter;
+                           ENU=Number Empl Leased Labourers];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnNumEmplLeased;
+                Visible=GbNumEmplLeasedVisi }
+
+    { 1113500010;2;Field  ;
+                Name=GnNumEmplAppl;
+                CaptionML=[DEU=Anzahl Personal Bewerber;
+                           ENU=Number Empl Applicants];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnNumEmplAppl;
+                Visible=GbNumEmplApplVisi }
+
+    { 1113500004;2;Field  ;
+                Name=GnNumEmplService;
+                CaptionML=[DEU=Anzahl Personal Dienstleister;
+                           ENU=Number Empl Service Providers];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnNumEmplService;
+                Visible=GbNumEmplServiceVisi }
+
+    { 1113500007;2;Field  ;
+                Name=GnNumEmplTrainee;
+                CaptionML=[DEU=Anzahl Personal Praktikanten;
+                           ENU=Number Empl Trainees];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnNumEmplTrainee;
+                Visible=GbNumEmplTraineeVisi }
+
+    { 1113500008;2;Field  ;
+                Name=GnNumEmplAppr;
+                CaptionML=[DEU=Anzahl Personal Auszubildende;
+                           ENU=Number Empl Apprentices];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnNumEmplAppr;
+                Visible=GbNumEmplApprVisi }
+
+    { 1000000003;2;Field  ;
+                Name=GnNumEmplStud;
+                CaptionML=[DEU=Anzahl Personal Studenten;
+                           ENU=Number Empl Students];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnNumEmplStud;
+                Visible=GbNumEmplStudVisi }
+
+    { 1000000002;2;Field  ;
+                Name=GnNumEmplIndi;
+                CaptionML=[DEU=Anzahl Personal Individual;
+                           ENU=Number Empl Individuals];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnNumEmplIndi;
+                Visible=GbNumEmplIndiVisi }
+
+    { 1113500009;2;Field  ;
+                Name=GnNumEmplFullTime;
+                CaptionML=[DEU=Anzahl Personal Vollzeit;
+                           ENU=Number Empl Full Time];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnNumEmplFullTime;
+                Visible=GbNumEmplHrsWeekVisi }
+
+    { 1113500011;2;Field  ;
+                Name=GnNumEmplPartTime;
+                CaptionML=[DEU=Anzahl Personal Teilzeit;
+                           ENU=Number Empl Part Time];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnNumEmplPartTime;
+                Visible=GbNumEmplHrsWeekVisi }
+
+    { 1113500012;2;Field  ;
+                Name=GnRelFemale;
+                CaptionML=[DEU=Mitarbeiteranteil Weiblich;
+                           ENU=Employee Relation Female];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnRelFemale;
+                Visible=GbRelFemaleMaleDiverseVisi }
+
+    { 1113500013;2;Field  ;
+                Name=GnRelMale;
+                CaptionML=[DEU=Mitarbeiteranteil M„nnlich;
+                           ENU=Employee Relation Male];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnRelMale;
+                Visible=GbRelFemaleMaleDiverseVisi }
+
+    { 1000000004;2;Field  ;
+                Name=GnRelDiverse;
+                CaptionML=[DEU=Mitarbeiteranteil Divers;
+                           ENU=Employee Relation Diverse];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnRelDiverse;
+                Visible=GbRelFemaleMaleDiverseVisi }
+
+    { 1113500014;2;Field  ;
+                Name=GnAverageAge;
+                CaptionML=[DEU=Alter Durchschnitt;
+                           ENU=Average Age];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnAverageAge;
+                Visible=GbAverageAgeVisi }
+
+    { 1113500015;2;Field  ;
+                Name=GnAverageSeniority;
+                CaptionML=[DEU=Betriebszugeh”rigkeit/Jahre Durchschnitt;
+                           ENU=Average Seniority];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnAverageSeniority;
+                Visible=GbAverageSeniorityVisi }
+
+    { 1113500016;2;Field  ;
+                Name=GnRelSalaried;
+                CaptionML=[DEU=Anteil Angestellte;
+                           ENU=Relation Salaried];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnRelSalaried;
+                Visible=GbRelSalariedCommercialVisi }
+
+    { 1113500017;2;Field  ;
+                Name=GnRelCommercial;
+                CaptionML=[DEU=Anteil Gewerbliche;
+                           ENU=Relation Commercial];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnRelCommercial;
+                Visible=GbRelSalariedCommercialVisi }
+
+    { 1113500018;2;Field  ;
+                Name=GnEducationRate;
+                CaptionML=[DEU=Ausbildungsquote;
+                           ENU=Education Rate];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnEducationRate;
+                Visible=GbEducationRateVisi }
+
+    { 1000000000;2;Field  ;
+                Name=GnEngagementRate;
+                CaptionML=[DEU=Einstellungsquote;
+                           ENU=Engagement Rate];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnEngagementRate;
+                Visible=GbEngagementRateVisi }
+
+    { 1000000001;2;Field  ;
+                Name=GnAverageApplProcTime;
+                CaptionML=[DEU=Bewerbungen Durchlaufzeit/Tage Durchschnitt;
+                           ENU=Average Appl Proc Time];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnAverageApplProcTime;
+                Visible=GbAverageApplProcTimeVisi }
+
+    { 1113500019;2;Field  ;
+                Name=GnJobsUnfilled;
+                CaptionML=[DEU=Unbesetzte Stellen;
+                           ENU=Jobs Unfilled];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnJobsUnfilled;
+                Visible=GbJobsUnfilledVisi }
+
+    { 1113500020;2;Field  ;
+                Name=GnContractsLimited;
+                CaptionML=[DEU=Arbeitsvertr„ge befristet;
+                           ENU=Contracts Limited];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnContractsLimited;
+                Visible=GbContractsLimitedVisi }
+
+    { 1113500021;2;Field  ;
+                Name=GnContractsUnlimited;
+                CaptionML=[DEU=Arbeitsvertr„ge unbefristet;
+                           ENU=Contracts Unlimited];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnContractsUnlimited;
+                Visible=GbContractsUnlimitedVisi }
+
+    { 1113500022;2;Field  ;
+                Name=GnAbsDayPlannedTAGroup;
+                CaptionML=[DEU=Fehltage geplant;
+                           ENU=Absent Days Planned];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnAbsDayPlannedTAGroup;
+                Visible=GbAbsDayPlannedTAGroupVisi }
+
+    { 1113500023;2;Field  ;
+                Name=GnAbsDayUnplannedTAGroup;
+                CaptionML=[DEU=Fehltage ungeplant;
+                           ENU=Absent Days Unplanned];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnAbsDayUnplannedTAGroup;
+                Visible=GbAbsDayUnplannedTAGroupVisi }
+
+    { 1113500024;2;Field  ;
+                Name=GnAbsDayIndiv1TAGroup;
+                CaptionML=[DEU=Fehltage individual 1;
+                           ENU=Absent Days Indiv1];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnAbsDayIndiv1TAGroup;
+                Visible=GbAbsDayIndiv1TAGroupVisi }
+
+    { 1113500025;2;Field  ;
+                Name=GnAbsDayIndiv2TAGroup;
+                CaptionML=[DEU=Fehltage individual 2;
+                           ENU=Absent Days Indiv2];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr=GnAbsDayIndiv2TAGroup;
+                Visible=GbAbsDayIndiv2TAGroupVisi }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1000000017 : Codeunit 5056250;
+      GuApplServices@1113500097 : Codeunit 5056255;
+      GrEmployee@1113500035 : Record 5056260;
+      GrTAGroup@1113500002 : Record 5056291;
+      GrTAGrLine@1113500038 : Record 5056292;
+      GrTimePlan@1113500039 : Record 5056320;
+      GrSetupTM@1113500037 : Record 5056275;
+      GrSetupCock@1000000000 : Record 5056429;
+      GrUserLineTM@1113500036 : Record 5056261;
+      GrUserCock@1000000001 : Record 5056430;
+      GrProperty@1113500096 : Record 5056400;
+      GrEmplControl@1113500000 : Record 5056317;
+      GrEmplAppl@1000000008 : Record 5056404;
+      GoPermissionType@1000000022 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000021 : Boolean;
+      GtDynFilter@1113500006 : Text[1024];
+      GbFilterEmplStatusActive@1113500044 : Boolean;
+      GbNumEmplTotalFiltEmpl@1113500009 : Boolean;
+      GbNumEmplTotalFiltSub@1113500010 : Boolean;
+      GbNumEmplTotalFiltLeased@1113500011 : Boolean;
+      GbNumEmplTotalFiltAppl@1113500012 : Boolean;
+      GbNumEmplTotalFiltService@1113500013 : Boolean;
+      GbNumEmplTotalFiltTrainee@1113500014 : Boolean;
+      GbNumEmplTotalFiltAppr@1113500015 : Boolean;
+      GbNumEmplTotalFiltStud@1000000010 : Boolean;
+      GbNumEmplTotalFiltIndi@1000000009 : Boolean;
+      GbNumEmplTotal@1113500016 : Boolean;
+      GbNumEmplEmpl@1113500017 : Boolean;
+      GbNumEmplSub@1113500018 : Boolean;
+      GbNumEmplLeased@1113500019 : Boolean;
+      GbNumEmplAppl@1113500020 : Boolean;
+      GbNumEmplService@1113500021 : Boolean;
+      GbNumEmplTrainee@1113500022 : Boolean;
+      GbNumEmplAppr@1113500023 : Boolean;
+      GbNumEmplStud@1000000012 : Boolean;
+      GbNumEmplIndi@1000000011 : Boolean;
+      GbNumEmplHrsWeek@1113500024 : Boolean;
+      GnNumEmplHrsWeekThreshold@1113500025 : Decimal;
+      GbRelFemaleMaleDiverse@1113500026 : Boolean;
+      GbAverageAge@1113500027 : Boolean;
+      GbTotalSeniority@1113500088 : Boolean;
+      GbAverageSeniority@1113500028 : Boolean;
+      GbRelSalariedCommercial@1113500029 : Boolean;
+      GbEducationRate@1113500030 : Boolean;
+      GbEngagementRate@1000000002 : Boolean;
+      GbAverageApplProcTime@1000000003 : Boolean;
+      GbJobsUnfilled@1113500031 : Boolean;
+      GbContractsLimited@1113500032 : Boolean;
+      GbContractsUnlimited@1113500033 : Boolean;
+      GcAbsDayPlannedTAGroup@1113500001 : Code[10];
+      GcAbsDayUnplannedTAGroup@1113500003 : Code[10];
+      GcAbsDayIndiv1TAGroup@1113500004 : Code[10];
+      GcAbsDayIndiv2TAGroup@1113500005 : Code[10];
+      GnNumEmplTotal@1113500062 : Decimal;
+      GnNumEmplEmpl@1113500061 : Decimal;
+      GnNumEmplSub@1113500060 : Decimal;
+      GnNumEmplLeased@1113500059 : Decimal;
+      GnNumEmplAppl@1113500058 : Decimal;
+      GnNumEmplService@1113500057 : Decimal;
+      GnNumEmplTrainee@1113500056 : Decimal;
+      GnNumEmplAppr@1113500055 : Decimal;
+      GnNumEmplStud@1000000013 : Decimal;
+      GnNumEmplIndi@1000000014 : Decimal;
+      GnNumEmplFullTime@1113500054 : Decimal;
+      GnNumEmplPartTime@1113500083 : Decimal;
+      GnTotalFemaleMaleDiverse@1113500093 : Decimal;
+      GnNumFemale@1113500086 : Decimal;
+      GnNumMale@1000000019 : Decimal;
+      GnNumDiverse@1000000020 : Decimal;
+      GnRelFemale@1113500052 : Decimal;
+      GnRelMale@1113500087 : Decimal;
+      GnRelDiverse@1000000018 : Decimal;
+      GnTotalAge@1113500089 : Decimal;
+      GnNumAge@1113500090 : Decimal;
+      GnAverageAge@1113500051 : Decimal;
+      GnTotalSeniority@1113500085 : Decimal;
+      GnNumSeniority@1113500091 : Decimal;
+      GnAverageSeniority@1113500050 : Decimal;
+      GnTotalSalariedCommercial@1113500094 : Decimal;
+      GnNumSalaried@1113500092 : Decimal;
+      GnRelSalaried@1113500049 : Decimal;
+      GnRelCommercial@1113500095 : Decimal;
+      GnEducationRate@1113500048 : Decimal;
+      GnEngagementRate@1000000005 : Decimal;
+      GnAverageApplProcTime@1000000004 : Decimal;
+      GnJobsUnfilled@1113500047 : Decimal;
+      GnContractsLimited@1113500046 : Decimal;
+      GnContractsUnlimited@1113500045 : Decimal;
+      GnAbsDayPlannedTAGroup@1113500040 : Decimal;
+      GnAbsDayUnplannedTAGroup@1113500041 : Decimal;
+      GnAbsDayIndiv1TAGroup@1113500042 : Decimal;
+      GnAbsDayIndiv2TAGroup@1113500043 : Decimal;
+      GbNumEmplTotalVisi@1113500077 : Boolean INDATASET;
+      GbNumEmplEmplVisi@1113500076 : Boolean INDATASET;
+      GbNumEmplSubVisi@1113500075 : Boolean INDATASET;
+      GbNumEmplLeasedVisi@1113500074 : Boolean INDATASET;
+      GbNumEmplApplVisi@1113500073 : Boolean INDATASET;
+      GbNumEmplServiceVisi@1113500072 : Boolean INDATASET;
+      GbNumEmplTraineeVisi@1113500071 : Boolean INDATASET;
+      GbNumEmplApprVisi@1113500070 : Boolean INDATASET;
+      GbNumEmplStudVisi@1000000016 : Boolean INDATASET;
+      GbNumEmplIndiVisi@1000000015 : Boolean INDATASET;
+      GbNumEmplHrsWeekVisi@1113500069 : Boolean INDATASET;
+      GbRelFemaleMaleDiverseVisi@1113500067 : Boolean INDATASET;
+      GbAverageAgeVisi@1113500066 : Boolean INDATASET;
+      GbAverageSeniorityVisi@1113500065 : Boolean INDATASET;
+      GbRelSalariedCommercialVisi@1113500064 : Boolean INDATASET;
+      GbEducationRateVisi@1113500063 : Boolean INDATASET;
+      GbEngagementRateVisi@1000000007 : Boolean INDATASET;
+      GbAverageApplProcTimeVisi@1000000006 : Boolean INDATASET;
+      GbJobsUnfilledVisi@1113500034 : Boolean INDATASET;
+      GbContractsLimitedVisi@1113500008 : Boolean INDATASET;
+      GbContractsUnlimitedVisi@1113500007 : Boolean INDATASET;
+      GbAbsDayPlannedTAGroupVisi@1113500081 : Boolean INDATASET;
+      GbAbsDayUnplannedTAGroupVisi@1113500080 : Boolean INDATASET;
+      GbAbsDayIndiv1TAGroupVisi@1113500079 : Boolean INDATASET;
+      GbAbsDayIndiv2TAGroupVisi@1113500078 : Boolean INDATASET;
+
+    BEGIN
+    END.
+  }
+}
+

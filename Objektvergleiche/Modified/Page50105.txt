@@ -1,0 +1,416 @@
+OBJECT Page 50105 HKN HR Management Activities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=AktivitÑten;
+               ENU=AktivitÑten];
+    SourceTable=Table5025874;
+    PageType=CardPart;
+    OnOpenPage=VAR
+                 ResCapacityEntryLoc@5025850 : Record 160;
+                 JobTimeLedgerEntryLoc@5025851 : Record 5025854;
+               BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+
+                 SETFILTER("Date Filter this Week",'%1..%2', CALCDATE('<-WD1>'),TODAY);
+                 SETFILTER("Date Filter last Week",'%1..%2', CALCDATE('<-WD1-1W>'),CALCDATE('<-WD7>'));
+                 IF UserSetup.GET(USERID) THEN;
+                 SETFILTER("Resource Filter",'%1',UserSetup."Resource No.");
+
+                 PercThisWeek := 0;
+                 PercLastWeek := 0;
+
+                 UserHasReadPermission := ResCapacityEntryLoc.READPERMISSION AND JobTimeLedgerEntryLoc.READPERMISSION;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IF UserHasReadPermission THEN BEGIN
+                         CALCFIELDS("Res. Capacity t. Week","Res. Capacity l. Week");
+
+                         IF "Res. Capacity t. Week" > 0 THEN BEGIN
+                           PercThisWeek := "Time Qty. this Week" / "Res. Capacity t. Week";
+                         END;
+
+                         IF "Res. Capacity l. Week" > 0 THEN BEGIN
+                           PercLastWeek :=  "Time Qty. last Week" / "Res. Capacity l. Week" ;
+                         END;
+                       END;
+
+                       SetCounter;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5025857; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5025859;1;Group     ;
+                Name=JobTimeRecording;
+                CaptionML=[DEU=Projektzeiterfassung;
+                           ENU=Job Time Recording];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 50006   ;    ;Action    ;
+                                  CaptionML=[DEU=Arbeitszeittabellen;
+                                             ENU=Time Sheet List];
+                                  RunObject=Page 5025893 }
+                  { 50007   ;    ;Action    ;
+                                  CaptionML=[DEU=Neue Arbeitszeittabellen erstellen;
+                                             ENU=Create Time Sheets];
+                                  RunObject=Report 950 }
+                  { 50008   ;    ;Action    ;
+                                  CaptionML=[DEU=Arbeitszeittabellen buchen;
+                                             ENU=Post Time Sheets];
+                                  RunObject=Codeunit 5025886 }
+                  { 5025856 ;    ;Action    ;
+                                  CaptionML=[DEU=ZDE Karte;
+                                             ENU=ZDE Card];
+                                  RunObject=Page 5026223;
+                                  Image=TileYellow }
+                  { 5025862 ;    ;Action    ;
+                                  CaptionML=[DEU=ZDE Zeiterfassung;
+                                             ENU=ZDE Time Recording];
+                                  RunObject=Page 5026211;
+                                  Image=TilePeople }
+                }
+                 }
+
+    { 50002;2  ;Field     ;
+                CaptionML=[DEU=Arbeitszeittabellen
+
+                           Åbersicht;
+                           ENU=Time Sheet List];
+                SourceExpr=TimeSheetCount;
+                OnDrillDown=BEGIN
+                              // Start KVS001.LUDU
+                              PAGE.RUN(PAGE::"Time Sheet List PSA",TimeSheetHeader);
+                              // Stop KVS001.LUDU
+                            END;
+
+                ImplicitType=Integer }
+
+    { 50000;1  ;Group     ;
+                Name=Travel;
+                CaptionML=[DEU=Reisekosten;
+                           ENU=TE Account];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 50003   ;    ;Action    ;
+                                  Name=<Action5025852>;
+                                  AccessByPermission=TableData 5050254=R;
+                                  CaptionML=[DEU=Reisekosten erfassen;
+                                             ENU=Travel Recording];
+                                  RunObject=Page 5050291;
+                                  Image=TileCurrency }
+                  { 50011   ;    ;Action    ;
+                                  CaptionML=[DEU=Neue RK-Abrechnung erstellen;
+                                             ENU=TE New Account];
+                                  RunObject=Page 5050290;
+                                  Image=Travel;
+                                  RunPageMode=Create }
+                }
+                 }
+
+    { 50009;2  ;Field     ;
+                CaptionML=[DEU=RK-Erfassung;
+                           ENU=TE-Collection];
+                SourceExpr=TECollection;
+                OnDrillDown=BEGIN
+                              // Start KVS001.LUDU
+                              PAGE.RUN(PAGE::"CRK List");
+                              // Stop KVS001.LUDU
+                            END;
+
+                ImplicitType=Integer }
+
+    { 50025;2  ;Field     ;
+                CaptionML=[DEU=RK-Fachliche PrÅfung;
+                           ENU=TE-Professional Examination];
+                SourceExpr=TEAccToApprove;
+                OnDrillDown=BEGIN
+                              // Start KVS001.LUDU
+                              PAGE.RUN(PAGE::"CRK Account List");
+                              // Stop KVS001.LUDU
+                            END;
+
+                ImplicitType=Integer }
+
+    { 50010;2  ;Field     ;
+                CaptionML=[DEU=RK-Gebuchte Abrechnungen;
+                           ENU=TE-Posted Account];
+                SourceExpr=TEPostedAccount;
+                OnDrillDown=BEGIN
+                              // Start KVS001.LUDU
+                              PAGE.RUN(PAGE::"CRK Posted Account List");
+                              // Stop KVS001.LUDU
+                            END;
+
+                ImplicitType=Integer }
+
+    { 50004;1  ;Group     ;
+                CaptionML=[DEU=Personalanlage / -Ñnderung;
+                           ENU=Employee additions / changes];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 50005   ;    ;Action    ;
+                                  CaptionML=[DEU=Personalcockpit;
+                                             ENU=HR Cockpit];
+                                  RunObject=Page 5026205 }
+                  { 50014   ;    ;Action    ;
+                                  CaptionML=DEU=Eingehende HR-Daten öbersicht;
+                                  RunObject=Page 50205 }
+                }
+                 }
+
+    { 50012;2  ;Field     ;
+                CaptionML=[DEU=Personalcockpit - Neuanlage;
+                           ENU=HR Cockpit - New];
+                SourceExpr=NewHRCockpitCount;
+                OnDrillDown=BEGIN
+                              // Start KVS001.LUDU
+                              OpenHRCockpit(0);
+                              // Stop KVS001.LUDU
+                            END;
+
+                ImplicitType=Integer }
+
+    { 50013;2  ;Field     ;
+                CaptionML=[DEU=Personalcockpit - énderungen;
+                           ENU=HR Cockpit - Update];
+                SourceExpr=ModifyHRCockpitCount;
+                OnDrillDown=BEGIN
+                              // Start KVS001.LUDU
+                              OpenHRCockpit(1);
+                              // Stop KVS001.LUDU
+                            END;
+
+                ImplicitType=Integer }
+
+    { 50015;2  ;Field     ;
+                CaptionML=[DEU=Eingehende HR-Daten Fehler;
+                           ENU=Incoming HR Data Error Log];
+                SourceExpr=ImportHRDataErrorCount;
+                Style=Unfavorable;
+                StyleExpr=TRUE;
+                OnDrillDown=BEGIN
+                              // Start KVS001.LUDU
+                              PAGE.RUN(PAGE::"Incoming HR Data Error List");
+                              // Stop KVS001.LUDU
+                            END;
+
+                ImplicitType=Integer }
+
+    { 50001;1  ;Group     ;
+                CaptionML=[DEU=Personal Zeitmanagement (TempVision);
+                           ENU=Emplyoee Time Management (TempVision)];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 50024   ;    ;Action    ;
+                                  CaptionML=[DEU=Offene Posten;
+                                             ENU=Open Entries];
+                                  RunObject=Page 5056381 }
+                  { 50020   ;    ;Action    ;
+                                  CaptionML=[DEU=Personal;
+                                             ENU=Employees];
+                                  RunObject=Page 5056271 }
+                  { 50021   ;    ;Action    ;
+                                  CaptionML=[DEU=Zeitverarbeitung;
+                                             ENU=Time Processing];
+                                  RunObject=Page 5056400 }
+                  { 50022   ;    ;Action    ;
+                                  CaptionML=[DEU=Personalplanung;
+                                             ENU=Employee Planning];
+                                  RunObject=Page 5056420 }
+                  { 50023   ;    ;Action    ;
+                                  CaptionML=DEU=Periodenbewertung;
+                                  RunObject=Page 5056401 }
+                }
+                 }
+
+    { 50016;2  ;Field     ;
+                CaptionML=[DEU=Offene Posten;
+                           ENU=Open Entries] }
+
+    { 50017;2  ;Field     ;
+                CaptionML=[DEU=Personal;
+                           ENU=Employees];
+                SourceExpr=EmployeeCount;
+                OnDrillDown=BEGIN
+                              // Start KVS001.LUDU
+                              PAGE.RUN(PAGE::"Employee List/T",EmployeeT);
+                              // Stop KVS001.LUDU
+                            END;
+
+                ImplicitType=Integer }
+
+    { 50018;2  ;Field     ;
+                CaptionML=[DEU=Zeitverarbeitung;
+                           ENU=Time Processing] }
+
+    { 50019;2  ;Field     ;
+                CaptionML=[DEU=Personalplanung;
+                           ENU=Employee Planning] }
+
+    { 1000000001;1;Group  ;
+                CaptionML=[DEU=Finanzbuchhaltung;
+                           ENU=Finance Management];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 1000000003;0 ;Action    ;
+                                  CaptionML=[DEU=Eingehende SAP Fibudaten;
+                                             ENU=Incoming SAP G/L Data];
+                                  RunObject=Page 50201 }
+                }
+                 }
+
+    { 1000000002;2;Field  ;
+                Name=GLImportCount;
+                CaptionML=[DEU=Importierte Fibudaten;
+                           ENU=Imported Finance Data];
+                SourceExpr=GLImportCount;
+                OnDrillDown=BEGIN
+                              // Start KVS001.LUDU
+                              PAGE.RUN(PAGE::"Incoming SAP G/L Data List");
+                              // Stop KVS001.LUDU
+                            END;
+
+                ImplicitType=Integer }
+
+    { 1000000000;2;Field  ;
+                CaptionML=[DEU=Eingehende Fibudaten Fehler;
+                           ENU=Incoming G/L Data Errors];
+                SourceExpr=GLImportErrorCount;
+                OnDrillDown=BEGIN
+                              // Start KVS001.LUDU
+                              PAGE.RUN(PAGE::"SAP Inc. G/L Data Error Log");
+                              // Stop KVS001.LUDU
+                            END;
+
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+    VAR
+      UserSetup@5025850 : Record 91;
+      PercThisWeek@5025851 : Decimal;
+      PercLastWeek@5025852 : Decimal;
+      C_PSA001@5025853 : TextConst 'DEU=Bitte einen Monat auswÑhlen.;ENU=Please choose a month.';
+      UserHasReadPermission@5025854 : Boolean INDATASET;
+      TimeSheetCount@50000 : Integer;
+      HRCockpit@50006 : Record 5025891;
+      TECollection@50004 : Integer;
+      TEPostedAccount@50005 : Integer;
+      NewHRCockpitCount@50001 : Integer;
+      ModifyHRCockpitCount@50007 : Integer;
+      ImportHRDataErrorCount@50008 : Integer;
+      EmployeeCount@50002 : Integer;
+      GLImportCount@1000000000 : Integer;
+      GLImportErrorCount@1000000001 : Integer;
+      TEAccToApprove@50003 : Integer;
+      EmployeeT@50009 : Record 5056260;
+      TimeSheetHeader@50010 : Record 950;
+
+    LOCAL PROCEDURE selectMonth@5025850(VAR startDateVar@5025850 : Date;VAR endDateVar@5025851 : Date) : Boolean;
+    VAR
+      dateLoc@5025853 : Record 2000000007;
+      currDateLoc@5025852 : Date;
+      selectedLoc@5025858 : Integer;
+      iLoc@5025854 : Integer;
+      numberOfMonthsLoc@5025857 : Integer;
+      monthStrLoc@5025855 : Text;
+    BEGIN
+      numberOfMonthsLoc := 6;
+
+      dateLoc.SETRANGE("Period Type", dateLoc."Period Type"::Month);
+      dateLoc.GET(dateLoc."Period Type"::Month,CALCDATE('<-CM>',TODAY));
+
+      FOR iLoc := 1 TO numberOfMonthsLoc DO BEGIN
+        monthStrLoc := monthStrLoc + dateLoc."Period Name" + ' ' + FORMAT(DATE2DMY(dateLoc."Period Start", 3));
+        IF iLoc <> numberOfMonthsLoc THEN BEGIN
+          monthStrLoc := monthStrLoc + ',';
+        END;
+        dateLoc.NEXT(-1);
+      END;
+
+      selectedLoc := STRMENU(monthStrLoc,1,C_PSA001);
+      IF selectedLoc = 0 THEN BEGIN
+        EXIT(FALSE);
+      END;
+      dateLoc.NEXT(numberOfMonthsLoc - selectedLoc + 1);
+
+      startDateVar := dateLoc."Period Start";
+      endDateVar := DMY2DATE(DATE2DMY(dateLoc."Period End", 1), DATE2DMY(dateLoc."Period End", 2), DATE2DMY(dateLoc."Period End", 3));
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE SetCounter@50027();
+    VAR
+      TECueDevicesLoc@50000 : Record 5050282;
+      IncHRDataErrorLogLoc@50002 : Record 50205;
+      SAPGLDataBufferLoc@1000000000 : Record 50201;
+      SAPIncGLDataErrorLogLoc@1000000001 : Record 50207;
+      TVSetupV1Loc@50001 : Record 5056250;
+    BEGIN
+      TVSetupV1Loc.GET('1');
+      TimeSheetHeader.SETFILTER("Starting Date",'>=%1',CALCDATE('<-7D>',TVSetupV1Loc."GE/Begin of Current Period"));
+      TimeSheetHeader.SETFILTER("Ending Date",'<=%1',CALCDATE('<+7D>',TVSetupV1Loc."GE/End of Current Period"));
+      TimeSheetCount := TimeSheetHeader.COUNT;
+      TECollection := TECueDevicesLoc.CountTEAccount;
+      TEPostedAccount := TECueDevicesLoc.CountTEAccountPosted;
+      HRCockpit.SETRANGE(Type,HRCockpit.Type::New);
+      NewHRCockpitCount := HRCockpit.COUNT;
+      HRCockpit.SETRANGE(Type,HRCockpit.Type::Update);
+      ModifyHRCockpitCount := HRCockpit.COUNT;
+      ImportHRDataErrorCount := IncHRDataErrorLogLoc.COUNT;
+      EmployeeT.SETRANGE("All Modules Inactive",FALSE);
+      EmployeeCount := EmployeeT.COUNT;
+      GLImportCount := SAPGLDataBufferLoc.COUNT;
+      GLImportErrorCount := SAPIncGLDataErrorLogLoc.COUNT;
+      TEAccToApprove := TECueDevicesLoc.CountTEAccountFinishEntry;
+    END;
+
+    LOCAL PROCEDURE OpenHRCockpit@50028(TypePar@50000 : 'New,Update');
+    VAR
+      HRCockpitLoc@50001 : Page 5026205;
+    BEGIN
+      IF TypePar = TypePar::New THEN BEGIN
+        HRCockpit.SETRANGE(Type,HRCockpit.Type::New);
+      END ELSE BEGIN
+        HRCockpit.SETRANGE(Type,HRCockpit.Type::Update);
+      END;
+      HRCockpitLoc.SETTABLEVIEW(HRCockpit);
+      HRCockpitLoc.RUN;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     154          Created
+                              183          Redesigned for HR Management
+    }
+    END.
+  }
+}
+

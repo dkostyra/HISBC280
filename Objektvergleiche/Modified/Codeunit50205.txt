@@ -1,0 +1,63 @@
+OBJECT Codeunit 50205 SAP Execute Import G/L Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      C_XMLError@1000000000 : TextConst 'DEU=Die Åbergebene XML Struktur konnte nicht Åbergeben werden.;ENU=The imported XML structure could not be transfered.';
+
+    [External]
+    PROCEDURE ImportData@50000(VAR AccUnitPar@50003 : Code[10];VAR ImportGeneralLedgerDataVar@50000 : XMLport 50202) : Boolean;
+    VAR
+      SAPIncomingHRCockpitDataLoc@50002 : Codeunit 50200;
+      SAPInterfaceSetupLoc@50001 : Record 50200;
+      UserSetupLoc@1000000000 : Record 91;
+    BEGIN
+      SAPInterfaceSetupLoc.GET;
+      IF NOT SAPInterfaceSetupLoc."SAP Interface active" THEN BEGIN
+        SAPInterfaceSetupLoc.TESTFIELD("SAP Interface active",TRUE);
+        EXIT(FALSE);
+      END ELSE BEGIN
+        IF SAPInterfaceSetupLoc."Accounting Unit" <> AccUnitPar THEN BEGIN
+          SAPInterfaceSetupLoc.TESTFIELD("Accounting Unit",AccUnitPar);
+          EXIT(FALSE);
+        END;
+      END;
+
+      UserSetupLoc.GET(USERID);
+      IF NOT UserSetupLoc."SAP Interface Administrator" THEN BEGIN
+        UserSetupLoc.TESTFIELD("SAP Interface Administrator",TRUE);
+        EXIT(FALSE);
+      END;
+
+      IF NOT ImportGeneralLedgerDataVar.IMPORT THEN BEGIN
+        ERROR(C_XMLError);
+        EXIT(FALSE);
+      END;
+      EXIT(TRUE);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     134          Created
+    }
+    END.
+  }
+}
+

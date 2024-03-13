@@ -1,0 +1,129 @@
+OBJECT Codeunit 50106 Ext. Job
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      HISMgt@50000 : Codeunit 50005;
+
+    [EventSubscriber(Table,167,OnBeforeValidateEvent,Status)]
+    LOCAL PROCEDURE CheckUserPermissionBeforeCompleteStatusInJob@50001(VAR Rec@50000 : Record 167;VAR xRec@50001 : Record 167;CurrFieldNo@50002 : Integer);
+    VAR
+      UserSetupLoc@50003 : Record 91;
+    BEGIN
+      IF Rec.Status <> xRec.Status THEN BEGIN
+        IF Rec.Status IN [Rec.Status::Completed,Rec.Status::Lost] THEN BEGIN
+          UserSetupLoc.GET(USERID);
+          UserSetupLoc.TESTFIELD("Set Job Status to Completed",TRUE);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnAfterValidateEvent,"Responsibility Center")]
+    LOCAL PROCEDURE UpdateDocsFromJobAfterValidateResponsibilityCenterInJob@50000(VAR Rec@50000 : Record 167;VAR xRec@50001 : Record 167;CurrFieldNo@50002 : Integer);
+    VAR
+      GLSetup@50005 : Record 98;
+      DefDim@50004 : Record 352;
+      DimValue@50003 : Record 349;
+    BEGIN
+      // HIS253.DAKO++
+      GLSetup.GET;
+      DefDim."Dimension Code" := GLSetup."Global Dimension 1 Code";
+      DefDim."Dimension Value Code" := Rec."Global Dimension 1 Code";
+      IF Rec."Global Dimension 1 Code" = '' THEN
+        HISMgt.UpdateDocsFromJob(Rec,TRUE,DefDim,TRUE)
+      ELSE BEGIN
+        DimValue.GET(DefDim."Dimension Code",DefDim."Dimension Value Code");
+        HISMgt.UpdateDocsFromJob(Rec,FALSE,DefDim,TRUE);
+      END;
+      // HIS253.DAKO--
+    END;
+
+    [EventSubscriber(Table,167,OnAfterValidateEvent,"Closing Invoice created")]
+    LOCAL PROCEDURE BlockPSPAfterClosingInvoiceCreated@50002(VAR Rec@50000 : Record 167;VAR xRec@50001 : Record 167;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec."Closing Invoice created" THEN BEGIN
+        BlockPSP(Rec."No.");
+      END;
+    END;
+
+    [EventSubscriber(Codeunit,5026325,OnCopyFieldsFromTmplate)]
+    LOCAL PROCEDURE CopyFieldsFromTemplateOnJobCreation@50003(VAR JobVar@50000 : Record 167;VAR JobTemplateVar@50001 : Record 5025876);
+    BEGIN
+      JobVar."Individual Field Caption 1" := JobTemplateVar."Individual Field Caption 1";
+      JobVar."Individual Field Value 1" := JobTemplateVar."Individual Field Value 1";
+      JobVar."Individual Field Caption 2" := JobTemplateVar."Individual Field Caption 2";
+      JobVar."Individual Field Value 2" := JobTemplateVar."Individual Field Value 2";
+      JobVar."Individual Field Caption 3" := JobTemplateVar."Individual Field Caption 3";
+      JobVar."Individual Field Value 3" := JobTemplateVar."Individual Field Value 3";
+      JobVar."Individual Field Caption 4" := JobTemplateVar."Individual Field Caption 4";
+      JobVar."Individual Field Value 4" := JobTemplateVar."Individual Field Value 4";
+      JobVar."Individual Field Caption 5" := JobTemplateVar."Individual Field Caption 5";
+      JobVar."Individual Field Value 5" := JobTemplateVar."Individual Field Value 5";
+      JobVar."Individual Field Caption 6" := JobTemplateVar."Individual Field Caption 6";
+      JobVar."Individual Field Value 6" := JobTemplateVar."Individual Field Value 6";
+      JobVar.VALIDATE("Outline Agreement No.",JobTemplateVar."Outline Agreement No.");
+      JobVar."Responsibility Center" := JobTemplateVar."Responsibility Center";
+    END;
+
+    LOCAL PROCEDURE BlockPSP@50004(JobNoPar@50001 : Code[20]);
+    VAR
+      PSAJobPSPHeaderLoc@50000 : Record 5026266;
+    BEGIN
+      PSAJobPSPHeaderLoc.RESET;
+      PSAJobPSPHeaderLoc.SETRANGE("Job No.",JobNoPar);
+      IF PSAJobPSPHeaderLoc.FINDFIRST THEN BEGIN
+        REPEAT
+          PSAJobPSPHeaderLoc.VALIDATE(Blocked,TRUE);
+          PSAJobPSPHeaderLoc.MODIFY;
+        UNTIL PSAJobPSPHeaderLoc.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-08  stw     153          Extend Status with Lost
+                              540          New Field: "Postings allowed until"
+                                            - Don't block job on validate "Final Invoice Created"
+                                            set function OpenEvalEntriesExisting from local to global
+                              38           IndividualFields
+                              281          New Field "Final Invoice Created" (Boolean)
+                              102          New Field "Job Posting in Quote"
+                              1055         new field 50601 Deactivated with Cl. Invoice (Boolean)
+                              51           New Field: Quote Value (LCY)
+                              54           New Field Purchase Liability w. OH.(LCY), Change Code
+                              96           New Field Purch. Liability w. OH.L2 (LCY)
+                              39           New Field 50800 Outline Agreement No. (Code 20)
+                              195          New Field 90000 "Job No. Filter" Code20
+                              70           Handle Diff. No. Series
+                              174          New function "CreateJobShipment"
+                              38           New Function for Job List PSA
+                              815/HIS009   New Fields "Job Proceeds", "Post. Sales Inv. Amount Adv."
+                              922          posting after "Closing Invoice created" allowed, if User "Edit Job Closing"
+                                            Delete Check in Bill-to contact no. OnValidate (Blocked -> Error Linked Entry)
+                              922          field 50000: DEU caption changed to "Schlussrechnungsdatum"
+                                           change status to completed: check UserSetup
+                              1093         Correct Captions, Editable False for HIS002
+                              1306         Skip Block Check
+                              1420         Transfer Administration Job from Job Template to new integrated Dimension Value
+    }
+    END.
+  }
+}
+

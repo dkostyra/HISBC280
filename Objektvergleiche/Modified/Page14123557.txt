@@ -1,0 +1,113 @@
+OBJECT Page 14123557 ES Login Access Ctrls. FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Anmeldungszugriffssteuerungen;
+               ENU=Login Access Controls];
+    ApplicationArea=#All;
+    SourceTable=Table14123528;
+    PageType=ListPart;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1240520028;1 ;Action    ;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Offen;
+                                 ENU=Open];
+                      ApplicationArea=#ALL;
+                      Image=View;
+                      OnAction=BEGIN
+                                 OpenForm;
+                               END;
+                                }
+      { 1240520029;1 ;Action    ;
+                      CaptionML=[DEU=&Zugriffsrechtsatz Verwendung;
+                                 ENU=&Permission Set Where-Used];
+                      ApplicationArea=#ALL;
+                      Image=Where-Used;
+                      OnAction=BEGIN
+                                 RoleWhereUsed;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520008;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Login Type";
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Login User ID";
+                Visible=FALSE;
+                ImplicitType=Code50 }
+
+    { 1240520013;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="User Name";
+                Visible=FALSE;
+                ImplicitType=Text208 }
+
+    { 1240520015;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Role Type";
+                ImplicitType=Option }
+
+    { 1240520017;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Role ID";
+                ImplicitType=Code20 }
+
+    { 1240520019;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Company Group ID";
+                ImplicitType=Code30 }
+
+    { 1240520021;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Company Group Name";
+                Visible=FALSE;
+                ImplicitType=Text250 }
+
+    { 1240520026;2;Field  ;
+                CaptionML=[DEU=Mandantenenliste;
+                           ENU=Company List];
+                ApplicationArea=#ALL;
+                SourceExpr=CompanyList;
+                Visible=FALSE;
+                ImplicitType=Text1000 }
+
+  }
+  CODE
+  {
+
+    PROCEDURE OpenForm@1240520008();
+    VAR
+      ESLoginAccessControl@1240520008 : Record 14123528;
+    BEGIN
+      ESLoginAccessControl := Rec;
+      ESLoginAccessControl.COPYFILTERS(Rec);
+      PAGE.RUN(0,ESLoginAccessControl);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

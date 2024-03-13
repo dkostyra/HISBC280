@@ -1,0 +1,142 @@
+OBJECT Page 5056331 Time Type List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.01.12;
+    Time=22:54:22;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=ZeitartenÅbersicht;
+               ENU=Time Type List];
+    SourceTable=Table5056296;
+    PageType=List;
+    CardPageID=Time Type Card/T;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserAccessCheck('F5056330');
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                SourceExpr="No.";
+                ImplicitType=Code10 }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Satzart;
+                           ENU=Record Type];
+                SourceExpr="Record Type";
+                ImplicitType=Option }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Org-Form;
+                           ENU=Org-Form];
+                SourceExpr="Org-Form 1";
+                ImplicitType=Option }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=von;
+                           ENU=From];
+                SourceExpr="Org-Value from 1";
+                ImplicitType=Code20 }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=bis;
+                           ENU=To];
+                SourceExpr="Org-Value to 1";
+                ImplicitType=Code20 }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Org-Gruppe;
+                           ENU=Org-Group];
+                SourceExpr="Org-Group No. 1";
+                ImplicitType=Code20 }
+
+    { 29  ;2   ;Field     ;
+                CaptionML=[DEU=NOT;
+                           ENU=NOT];
+                SourceExpr="Org-Form NOT 1";
+                ImplicitType=Boolean }
+
+    { 31  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Zeitkontennr.;
+                           ENU=If Time Account No.];
+                SourceExpr="If Time Account No.";
+                ImplicitType=Code10 }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Dann Lohnart;
+                           ENU=Then Pay Type];
+                SourceExpr="Then Pay Type";
+                ImplicitType=Code10 }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Vortrag;
+                           ENU=Value Car. Fwd.];
+                SourceExpr="Then TA No.Value Car. Fwd.";
+                ImplicitType=Code10 }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Kostenstellennr.;
+                           ENU=If Department No.];
+                SourceExpr="If Department No.";
+                ImplicitType=Code10 }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Auftragsnr.;
+                           ENU=If Order No.];
+                SourceExpr="If Order No.";
+                ImplicitType=Code20 }
+
+    { 27  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Arbeitsgangnr.;
+                           ENU=If Task No.];
+                SourceExpr="If Task No.";
+                ImplicitType=Code20 }
+
+    { 33  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Dimension 1;
+                           ENU=If Dimension 1];
+                SourceExpr="If Dimension 1";
+                ImplicitType=Code20 }
+
+    { 35  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Dimension 2;
+                           ENU=If Dimension 2];
+                SourceExpr="If Dimension 2";
+                ImplicitType=Code20 }
+
+    { 37  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Dimension 3;
+                           ENU=If Dimension 3];
+                SourceExpr="If Dimension 3";
+                ImplicitType=Code20 }
+
+    { 39  ;2   ;Field     ;
+                CaptionML=[DEU=Wenn Dimension 4;
+                           ENU=If Dimension 4];
+                SourceExpr="If Dimension 4";
+                ImplicitType=Code20 }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500000 : Codeunit 5056250;
+
+    BEGIN
+    END.
+  }
+}
+

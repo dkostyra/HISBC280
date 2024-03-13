@@ -1,0 +1,147 @@
+OBJECT Table 50033 Job Budget Change Log
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.11.22;
+    Time=10:59:19;
+    Version List=HIS14.06,KVS14.08;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektbudget Žnderungsprotokoll;
+               ENU=Job Budget Change Log];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 3   ;   ;Job No.             ;Code20        ;TableRelation=Job.No.;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.] }
+    { 4   ;   ;Version No.         ;Code20        ;CaptionML=[DEU=Versionsnummer.;
+                                                              ENU=Version No.] }
+    { 5   ;   ;Work Package Code   ;Code70        ;TableRelation="Work Package".Code WHERE (Code=FIELD(Work Package Code));
+                                                   CaptionML=[DEU=Arbeitspaketcode;
+                                                              ENU=Work Package Code] }
+    { 6   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 7   ;   ;Starting Date       ;Date          ;CaptionML=[DEU=Startdatum;
+                                                              ENU=Starting Date] }
+    { 8   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 9   ;   ;Total Price (LCY)   ;Decimal       ;CaptionML=[DEU=Verkaufsbetrag (MW);
+                                                              ENU=Total Price (LCY)] }
+    { 10  ;   ;Active              ;Boolean       ;CaptionML=[DEU=Aktiv;
+                                                              ENU=Active] }
+    { 11  ;   ;Work Status         ;Integer       ;CaptionML=[DEU=Arbeitsstatus;
+                                                              ENU=Work Status] }
+    { 12  ;   ;Customer Reference  ;Text50        ;CaptionML=[DEU=Kundenreferenz;
+                                                              ENU=Customer Reference] }
+    { 20  ;   ;Old Value           ;Text250       ;CaptionML=[DEU=Alter Wert;
+                                                              ENU=Old Value] }
+    { 21  ;   ;New Value           ;Text250       ;CaptionML=[DEU=Neuer Wert;
+                                                              ENU=New Value] }
+    { 22  ;   ;Difference          ;Decimal       ;CaptionML=[DEU=Differenz;
+                                                              ENU=Difference] }
+    { 23  ;   ;Change Log Entry No.;Integer       ;TableRelation="Change Log Entry"."Entry No." WHERE (Entry No.=FIELD(Change Log Entry No.));
+                                                   CaptionML=[DEU=Žnderungsprot. Lfd. Nr.;
+                                                              ENU=Change Log Entry No.] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE InsertNewRecord@50002(ChangeLogEntry@50000 : Record 405);
+    VAR
+      JobBudEntry@50001 : Record 50033;
+      RecRef@50002 : RecordRef;
+      JobPSPLine@50003 : Record 5026264;
+      KeyString@50004 : Text[250];
+      DecOldValue@50005 : Decimal;
+      DecNewValue@50006 : Decimal;
+      RecFound@50007 : Boolean;
+    BEGIN
+      IF ChangeLogEntry."Table No." <> DATABASE::"PSA Job PSP Line" THEN
+        EXIT;
+      IF ChangeLogEntry."Field No." <> JobPSPLine.FIELDNO("Total Price (LCY)") THEN
+        EXIT;
+      RecFound := FALSE;
+      IF RecRef.GET(ChangeLogEntry."Record ID") THEN BEGIN
+        KeyString := RecRef.GETPOSITION(TRUE);
+
+          //JobPSPLine.SETPOSITION(KeyString);
+        JobPSPLine.SETVIEW(STRSUBSTNO('WHERE(%1)',KeyString));
+        IF JobPSPLine.FINDFIRST THEN BEGIN
+          WITH JobBudEntry DO BEGIN
+            RecFound := TRUE;
+            INIT;
+            Date := TODAY;
+            "Job No." := JobPSPLine."Job No.";
+            "Version No." := JobPSPLine."Version No.";
+            "Work Package Code" := JobPSPLine."No.";
+            "Line No." := JobPSPLine."Line No.";
+            "Starting Date" := JobPSPLine."Starting Date";
+            Description := JobPSPLine.Description;
+            //"Total Price (LCY)" := JobPSPLine."Total Price (LCY)";
+            Active := JobPSPLine.Active;
+            "Work Status" := JobPSPLine."Work Status";
+            "Customer Reference" := JobPSPLine."Customer Reference";
+            IF ChangeLogEntry.GetLocalOldValue <> '' THEN BEGIN
+              EVALUATE(DecOldValue,ChangeLogEntry.GetLocalOldValue);
+              "Old Value" := FORMAT(DecOldValue,0); //,'<Sign><Integer><Decimals>');
+            END ELSE BEGIN
+              "Old Value" := '0';
+              DecOldValue := 0;
+            END;
+
+            IF ChangeLogEntry.GetLocalNewValue <> '' THEN BEGIN
+              EVALUATE(DecNewValue,ChangeLogEntry.GetLocalNewValue);
+              "New Value" := FORMAT(DecNewValue,0); //,'<Sign><Integer><Decimals>');
+            END ELSE BEGIN
+              "New Value" := '0';
+              DecNewValue := 0;
+            END;
+            Difference := DecNewValue - DecOldValue;
+            "Total Price (LCY)" := DecNewValue;
+            "Change Log Entry No." := ChangeLogEntry."Entry No.";
+            INSERT;
+          END;
+        END;
+      END;
+      IF NOT RecFound THEN BEGIN
+        WITH JobBudEntry DO BEGIN
+          INIT;
+          Date := TODAY;
+          IF ChangeLogEntry.GetLocalOldValue = '' THEN
+            DecOldValue := 0
+          ELSE
+            EVALUATE(DecOldValue,ChangeLogEntry.GetLocalOldValue);
+          IF ChangeLogEntry.GetLocalNewValue = '' THEN
+            DecNewValue := 0
+          ELSE
+            EVALUATE(DecNewValue,ChangeLogEntry.GetLocalNewValue);
+          "Job No." := ChangeLogEntry."Primary Key Field 1 Value";
+          "Old Value" := FORMAT(DecOldValue,0); //,'<Sign><Integer><Decimals>');
+          "New Value" := FORMAT(DecNewValue,0); //,'<Sign><Integer><Decimals>');
+          Difference := DecNewValue - DecOldValue;
+          "Total Price (LCY)" := DecNewValue;
+          "Change Log Entry No." := ChangeLogEntry."Entry No.";
+          INSERT;
+        END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

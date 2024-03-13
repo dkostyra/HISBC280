@@ -1,0 +1,174 @@
+OBJECT Table 50204 Incoming HR Cockpit Data Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               IncomingHRCockpitDataLineLoc@50000 : Record 50204;
+             BEGIN
+             END;
+
+    CaptionML=[DEU=Eingehende HR Cockpit Datenzeile;
+               ENU=Incoming HR Cockpit Data Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Inc. G/L Data Header Entry No.;Integer;
+                                                   TableRelation="Incoming HR Cockpit Data Hdr.";
+                                                   CaptionML=[DEU=Eingehender HR Datenkopf Lfd. Nr.;
+                                                              ENU=Incoming HR Data Header Entry No.];
+                                                   Editable=No }
+    { 2   ;   ;Incoming Accounting Unit;Code10    ;TableRelation="SAP Interface Setup"."Accounting Unit";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Eingehender Buchungskreis;
+                                                              ENU=Incoming Accounting Unit];
+                                                   Editable=No }
+    { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   Editable=No }
+    { 10  ;   ;Employee No.        ;Code20        ;TableRelation=Employee;
+                                                   OnValidate=VAR
+                                                                EmployeeLoc@5025850 : Record 5200;
+                                                              BEGIN
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Mitarbeiternr.;
+                                                              ENU=Employee No.];
+                                                   Editable=No }
+    { 12  ;   ;Abbreviation        ;Code10        ;OnValidate=VAR
+                                                                EmployeeLoc@5025850 : Record 5200;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=KÅrzel;
+                                                              ENU=Abbreviation];
+                                                   Editable=No }
+    { 13  ;   ;County              ;Text30        ;TableRelation="Calendar Code Setup"."SAP Region Code";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Bundesregion;
+                                                              ENU=County];
+                                                   Editable=No }
+    { 14  ;   ;Sex                 ;Option        ;CaptionML=[DEU=Geschlecht;
+                                                              ENU=Sex];
+                                                   OptionCaptionML=[DEU=" ,Weiblich,MÑnnlich";
+                                                                    ENU=" ,Female,Male"];
+                                                   OptionString=[ ,Female,Male];
+                                                   Editable=No }
+    { 15  ;   ;First Name          ;Text50        ;CaptionML=[DEU=Vorname;
+                                                              ENU=First Name];
+                                                   Editable=No }
+    { 16  ;   ;Last Name           ;Text50        ;CaptionML=[DEU=Nachname;
+                                                              ENU=Last Name];
+                                                   Editable=No }
+    { 17  ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+                                                              ENU=Address];
+                                                   Editable=No }
+    { 18  ;   ;Post Code           ;Code20        ;TableRelation="Post Code";
+                                                   OnValidate=VAR
+                                                                PostCodeLoc@5025850 : Record 225;
+                                                              BEGIN
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=PLZ-Code;
+                                                              ENU=Post Code];
+                                                   Editable=No }
+    { 19  ;   ;City                ;Text30        ;OnValidate=VAR
+                                                                PostCodeLoc@5025850 : Record 225;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Ort;
+                                                              ENU=City];
+                                                   Editable=No }
+    { 21  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=LÑnder-/Regionscode;
+                                                              ENU=Country/Region Code];
+                                                   Editable=No }
+    { 24  ;   ;Birth Date          ;Date          ;CaptionML=[DEU=Geburtsdatum;
+                                                              ENU=Birth Date];
+                                                   Editable=No }
+    { 25  ;   ;Employment Date     ;Date          ;CaptionML=[DEU=Anstellungsdatum;
+                                                              ENU=Employment Date];
+                                                   Editable=No }
+    { 26  ;   ;Bank Name           ;Text50        ;CaptionML=[DEU=Bank Name;
+                                                              ENU=Bank Name];
+                                                   Editable=No }
+    { 27  ;   ;IBAN                ;Code50        ;OnValidate=VAR
+                                                                CompanyInfo@5025850 : Record 79;
+                                                                TempVendorBankAccountLoc@5025855 : Record 288;
+                                                                RecIBANHash@5025854 : Code[50];
+                                                                xRecIBANHash@5025853 : Code[50];
+                                                                OPplusClearing@5025852 : Codeunit 5157893;
+                                                                PmtTools@5025851 : Codeunit 5157892;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=IBAN;
+                                                              ENU=IBAN];
+                                                   Editable=No }
+    { 28  ;   ;Inactive Date       ;Date          ;CaptionML=[DEU=Datum InaktivitÑt;
+                                                              ENU=Inactive Date];
+                                                   Editable=No }
+    { 29  ;   ;Cost Center Code    ;Code20        ;OnValidate=BEGIN
+                                                                IF HRCockpit.GET("Employee No.") THEN BEGIN
+                                                                  HRCockpit.ValidateShortcutDimCode(1,ShortcutDimCode[1]);
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              IF HRCockpit.GET("Employee No.") THEN BEGIN
+                                                                HRCockpit.LookupShortcutDimCode(1,ShortcutDimCode[1]);
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Kostenstellen Code;
+                                                              ENU=Cost Center Code];
+                                                   Editable=No }
+    { 30  ;   ;Record ID           ;RecordID      ;CaptionML=[DEU=Datensatz ID;
+                                                              ENU=Record ID];
+                                                   Editable=No }
+    { 31  ;   ;New Employee        ;Boolean       ;CaptionML=[DEU=Neuer Mitarbeiter;
+                                                              ENU=New Employee];
+                                                   Editable=No }
+    { 32  ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
+                                                              ENU=Address 2];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Inc. G/L Data Header Entry No.,Incoming Accounting Unit,Line No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      HRCockpit@50001 : Record 5025891;
+      ShortcutDimCode@50000 : ARRAY [1] OF Code[10];
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw     0131         Created
+    }
+    END.
+  }
+}
+

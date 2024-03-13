@@ -1,0 +1,1025 @@
+OBJECT Codeunit 50051 Arch. Posted Doc. per NAS
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.10.22;
+    Time=10:37:27;
+    Version List=KVSECM14.00;
+  }
+  PROPERTIES
+  {
+    TableNo=472;
+    Permissions=TableData 110=rm,
+                TableData 112=rm,
+                TableData 114=rm,
+                TableData 297=rm,
+                TableData 6650=rm,
+                TableData 6660=rm;
+    OnRun=BEGIN
+            ECMBridgeJobErrorTemp.RESET;
+            ECMBridgeJobErrorTemp.DELETEALL;
+
+            ECMBridgeJob.RESET;
+
+            ECMBridgeSetup.GET;
+
+            CASE UPPERCASE("Parameter String") OF
+                'RUNONNAS': "RunOnClient" := FALSE;
+                'RUNONCLIENT': "RunOnClient" := TRUE;
+              ELSE
+                "RunOnClient" := FALSE;
+            END;
+
+            ProcessingPer := ProcessingPer::DirectECM;
+            // Start TestMode
+            // For testmode change these flags to TRUE.
+            // Effect: Only try one document, no change of flag 'Document archived', Run on Client
+            TestMode := FALSE;
+            // "RunOnClient" := FALSE;
+            // Stop TestMode
+
+            IF ProcessingPer = ProcessingPer::DirectECM THEN BEGIN
+              TempDirectory := FileManagement.ServerCreateTempSubDirectory;
+
+              ArchiveSalesShipmentHeaderDirectECM;
+
+              ArchiveSalesInvoiceHeaderDirectECM;
+
+              ArchiveSalesCreditMemoHeaderDirectECM;
+
+              ArchivePurchInvoiceHeaderDirectECM;
+
+              ArchiveIssuedReminderDirectECM;
+            END;
+
+            ECMBridgeJobErrorTemp.RESET;
+            IF NOT ECMBridgeJobErrorTemp.ISEMPTY THEN BEGIN
+              COMMIT;
+              IF (ECMBridgeSetup."ErrorMessage e-mail-Adress" <> '') AND
+                 (ECMBridgeSetup."Send ErrorMess. e-mail-Adress" <> '')
+              THEN
+                SendErrorPerMail(ECMBridgeSetup."ErrorMessage e-mail-Adress")
+              ELSE
+                ERROR(C_ArchiveErr);
+            END;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ECMBridgeJob@5048750 : Record 5408920;
+      ECMBridgeJobErrorTemp@5048751 : TEMPORARY Record 5408920;
+      ReportSelection@5048752 : Record 77;
+      ApplicationMgt@5048753 : Codeunit 9015;
+      JobQueueMgmt@5048754 : Codeunit 448;
+      C_SourceTxt@5048755 : TextConst 'DEU=Projektwarteschlange (Automatische Archivierung);ENU=Job Queue (periodic Archiving)';
+      C_ArchiveErr@5048756 : TextConst 'DEU=Fehler der automatischen Archivierung von geb. Belegen.;ENU=Error archiving posted documents';
+      ECMBridgeSetup@5048757 : Record 5408911;
+      ProcessingPer@50010 : 'PrintPortal,PrintPortalPolling,DirectECM';
+      FileManagement@50009 : Codeunit 419;
+      TempDirectory@50008 : Text;
+      ECMBridge@50007 : Codeunit 5408908;
+      FileNameArray@50006 : ARRAY [100] OF Text[255];
+      ServerFilePath@50005 : Text;
+      ReturnValue@50004 : Text;
+      Successful@50003 : Boolean;
+      TestMode@50002 : Boolean;
+      RunOnClient@50001 : Boolean;
+      ErrorTextExport@50000 : Text[250];
+
+    LOCAL PROCEDURE ArchiveSalesShipmentHeader@5048750();
+    VAR
+      SalesShipmentHeaderLoc@5048750 : Record 110;
+      SameDocumentLoc@5048751 : Record 110;
+    BEGIN
+      IF (ECMBridgeSetup."Archive Posted Sales Shipment" IN [ECMBridgeSetup."Archive Posted Sales Shipment"::No]) THEN BEGIN
+        EXIT;
+      END;
+
+      WITH SalesShipmentHeaderLoc DO BEGIN
+        RESET;
+        SETCURRENTKEY("Document Archived");
+        SETRANGE("Document Archived",FALSE);
+        IF FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            ECMBridgeJob.SETRANGE(Company,ECMBridgeSetup."Company Name");
+            ECMBridgeJob.SETRANGE("Record Position",GETPOSITION(FALSE));
+            ECMBridgeJob.SETRANGE(Status,ECMBridgeJob.Status::Archived,ECMBridgeJob.Status::Completed);
+            ECMBridgeJob.SETRANGE("Table Name",TABLENAME);
+            IF NOT ECMBridgeJob.ISEMPTY THEN BEGIN
+              SameDocumentLoc.RESET;
+              SameDocumentLoc.GET("No.");
+              SameDocumentLoc."Document Archived" := TRUE;
+              SameDocumentLoc.MODIFY(FALSE);
+            END ELSE BEGIN
+              ECMBridgeJob.SETRANGE(Status,ECMBridgeJob.Status::Created);
+              IF ECMBridgeJob.ISEMPTY THEN BEGIN
+                SameDocumentLoc.RESET;
+                SameDocumentLoc.GET("No.");
+                SameDocumentLoc.SETRECFILTER;
+                SameDocumentLoc.PrintRecords(FALSE);
+              END;
+            END;
+          UNTIL NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ArchiveSalesInvoiceHeader@5048751();
+    VAR
+      SalesInvoiceHeaderLoc@5048750 : Record 112;
+      SameDocumentLoc@5048751 : Record 112;
+    BEGIN
+      IF ECMBridgeSetup."Archive Posted Sales Invoice" IN [ECMBridgeSetup."Archive Posted Sales Invoice"::No] THEN BEGIN
+        EXIT;
+      END;
+
+      WITH SalesInvoiceHeaderLoc DO BEGIN
+        RESET;
+        SETCURRENTKEY("Document Archived");
+        SETRANGE("Document Archived",FALSE);
+        IF FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            ECMBridgeJob.SETRANGE(Company,ECMBridgeSetup."Company Name");
+            ECMBridgeJob.SETRANGE("Record Position",GETPOSITION(FALSE));
+            ECMBridgeJob.SETRANGE(Status,ECMBridgeJob.Status::Archived,ECMBridgeJob.Status::Completed);
+            ECMBridgeJob.SETRANGE("Table Name",TABLENAME);
+            IF NOT ECMBridgeJob.ISEMPTY THEN BEGIN
+              SameDocumentLoc.RESET;
+              SameDocumentLoc.GET("No.");
+              SameDocumentLoc."Document Archived" := TRUE;
+              SameDocumentLoc.MODIFY(FALSE);
+            END ELSE BEGIN
+              ECMBridgeJob.SETRANGE(Status,ECMBridgeJob.Status::Created);
+              IF ECMBridgeJob.ISEMPTY THEN BEGIN
+                SameDocumentLoc.RESET;
+                SameDocumentLoc.GET("No.");
+                SameDocumentLoc.SETRECFILTER;
+                SameDocumentLoc.PrintRecords(FALSE);
+              END;
+            END;
+          UNTIL NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ArchiveSalesCreditMemoHeader@5048752();
+    VAR
+      SalesCMemoHeaderLoc@5048750 : Record 114;
+      SameDocumentLoc@5048751 : Record 114;
+    BEGIN
+      IF ECMBridgeSetup."Archive Post. Sal. Credit Memo" IN [ECMBridgeSetup."Archive Post. Sal. Credit Memo"::No] THEN BEGIN
+        EXIT;
+      END;
+
+      WITH SalesCMemoHeaderLoc DO BEGIN
+        RESET;
+        SETCURRENTKEY("Document Archived");
+        SETRANGE("Document Archived",FALSE);
+        IF FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            IF SalesCMemoHeaderLoc."Advance Document Type" = SalesCMemoHeaderLoc."Advance Document Type"::"AdvClos. Credit Memo" THEN BEGIN
+              SameDocumentLoc.RESET;
+              SameDocumentLoc.GET("No.");
+              SameDocumentLoc."Document Archived" := TRUE;
+              SameDocumentLoc.MODIFY(FALSE);
+            END ELSE BEGIN
+              ECMBridgeJob.SETRANGE(Company,ECMBridgeSetup."Company Name");
+              ECMBridgeJob.SETRANGE("Record Position",GETPOSITION(FALSE));
+              ECMBridgeJob.SETRANGE(Status,ECMBridgeJob.Status::Archived,ECMBridgeJob.Status::Completed);
+              ECMBridgeJob.SETRANGE("Table Name",TABLENAME);
+              IF NOT ECMBridgeJob.ISEMPTY THEN BEGIN
+                SameDocumentLoc.RESET;
+                SameDocumentLoc.GET("No.");
+                SameDocumentLoc."Document Archived" := TRUE;
+                SameDocumentLoc.MODIFY(FALSE);
+              END ELSE BEGIN
+                ECMBridgeJob.SETRANGE(Status,ECMBridgeJob.Status::Created);
+                IF ECMBridgeJob.ISEMPTY THEN BEGIN
+                  SameDocumentLoc.RESET;
+                  SameDocumentLoc.GET("No.");
+                  SameDocumentLoc.SETRECFILTER;
+                  SameDocumentLoc.PrintRecords(FALSE);
+                END;
+
+              END;
+            END;
+          UNTIL NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ArchiveReturnReceiptHeader@5048753();
+    VAR
+      ReturnReceiptHeaderLoc@5048750 : Record 6660;
+      SameDocumentLoc@5048751 : Record 6660;
+    BEGIN
+      IF ECMBridgeSetup."Archive P.Sales Return Receipt" IN [ECMBridgeSetup."Archive P.Sales Return Receipt"::No] THEN BEGIN
+        EXIT;
+      END;
+
+      WITH ReturnReceiptHeaderLoc DO BEGIN
+        RESET;
+        SETCURRENTKEY("Document Archived");
+        SETRANGE("Document Archived",FALSE);
+        IF FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            ECMBridgeJob.SETRANGE(Company,ECMBridgeSetup."Company Name");
+            ECMBridgeJob.SETRANGE("Record Position",GETPOSITION(FALSE));
+            ECMBridgeJob.SETRANGE(Status,ECMBridgeJob.Status::Archived,ECMBridgeJob.Status::Completed);
+            ECMBridgeJob.SETRANGE("Table Name",TABLENAME);
+            IF NOT ECMBridgeJob.ISEMPTY THEN BEGIN
+              SameDocumentLoc.RESET;
+              SameDocumentLoc.GET("No.");
+              SameDocumentLoc."Document Archived" := TRUE;
+              SameDocumentLoc.MODIFY(FALSE);
+            END ELSE BEGIN
+              ECMBridgeJob.SETRANGE(Status,ECMBridgeJob.Status::Created);
+              IF ECMBridgeJob.ISEMPTY THEN BEGIN
+                SameDocumentLoc.RESET;
+                SameDocumentLoc.GET("No.");
+                SameDocumentLoc.SETRECFILTER;
+                SameDocumentLoc.PrintRecords(FALSE);
+              END;
+            END;
+          UNTIL NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ArchiveReturnShipmentHeader@5048754();
+    VAR
+      ReturnShipmentHeaderLoc@5048750 : Record 6650;
+      SameDocumentLoc@5048751 : Record 6650;
+    BEGIN
+      IF ECMBridgeSetup."Archive Post. Purch. Ret. Ship" IN [ECMBridgeSetup."Archive Post. Purch. Ret. Ship"::No] THEN BEGIN
+        EXIT;
+      END;
+
+      WITH ReturnShipmentHeaderLoc DO BEGIN
+        RESET;
+        SETCURRENTKEY("Document Archived");
+        SETRANGE("Document Archived",FALSE);
+        IF FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            ECMBridgeJob.SETRANGE(Company,ECMBridgeSetup."Company Name");
+            ECMBridgeJob.SETRANGE("Record Position",GETPOSITION(FALSE));
+            ECMBridgeJob.SETRANGE(Status,ECMBridgeJob.Status::Archived,ECMBridgeJob.Status::Completed);
+            ECMBridgeJob.SETRANGE("Table Name",TABLENAME);
+            IF NOT ECMBridgeJob.ISEMPTY THEN BEGIN
+              SameDocumentLoc.RESET;
+              SameDocumentLoc.GET("No.");
+              SameDocumentLoc."Document Archived" := TRUE;
+              SameDocumentLoc.MODIFY(FALSE);
+            END ELSE BEGIN
+              ECMBridgeJob.SETRANGE(Status,ECMBridgeJob.Status::Created);
+              IF ECMBridgeJob.ISEMPTY THEN BEGIN
+                SameDocumentLoc.RESET;
+                SameDocumentLoc.GET("No.");
+                SameDocumentLoc.SETRECFILTER;
+                SameDocumentLoc.PrintRecords(FALSE);
+              END;
+            END;
+          UNTIL NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ArchiveIssuedReminder@5048756();
+    VAR
+      IssuedReminderHeaderLoc@5048750 : Record 297;
+      SameDocumentLoc@5048751 : Record 297;
+    BEGIN
+      IF ECMBridgeSetup."Archive Issued Reminders" IN [ECMBridgeSetup."Archive Issued Reminders"::No] THEN BEGIN
+        EXIT;
+      END;
+
+      WITH IssuedReminderHeaderLoc DO BEGIN
+        RESET;
+        SETCURRENTKEY("Document Archived");
+        SETRANGE("Document Archived",FALSE);
+        IF FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            ECMBridgeJob.SETRANGE(Company,ECMBridgeSetup."Company Name");
+            ECMBridgeJob.SETRANGE("Record Position",GETPOSITION(FALSE));
+            ECMBridgeJob.SETRANGE(Status,ECMBridgeJob.Status::Archived,ECMBridgeJob.Status::Completed);
+            ECMBridgeJob.SETRANGE("Table Name",TABLENAME);
+            IF NOT ECMBridgeJob.ISEMPTY THEN BEGIN
+              SameDocumentLoc.RESET;
+              SameDocumentLoc.GET("No.");
+              SameDocumentLoc."Document Archived" := TRUE;
+              SameDocumentLoc.MODIFY(FALSE);
+            END ELSE BEGIN
+              ECMBridgeJob.SETRANGE(Status,ECMBridgeJob.Status::Created);
+              IF ECMBridgeJob.ISEMPTY THEN BEGIN
+                SameDocumentLoc.RESET;
+                SameDocumentLoc.GET("No.");
+                SameDocumentLoc.SETRECFILTER;
+                SameDocumentLoc.PrintRecords(FALSE,FALSE,TRUE);
+              END;
+            END;
+          UNTIL NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE SendErrorPerMail@5048755(mailAddressPar@5048750 : Text[250]);
+    VAR
+      SMTPMail@5048751 : Codeunit 400;
+      SMTPMailSetup@5048752 : Record 409;
+      errorMessageLoc@5048753 : Text;
+      Text003@5048754 : TextConst 'DEU="<font size=""2"" color=""#FF0000"" face=""Verdana""><h4>%1</h4></font><font size=""1"" color=""#00C000"" face=""Verdana""><p>%2</p><p><p>Automatisch generierte Nachricht von</p></p>%3 (%4)";ENU="<font size=""2"" color=""#FF0000"" face=""Verdana""><h4>%1</h4></font><font size=""2"" color=""#00C000"" face=""Verdana""><p>%2</p><p><p>Automatic generated message from</p></p>%3 (%4)"';
+      Text004@5048755 : TextConst 'DEU=Folgende Belege konnten nicht archiviert werden:\\;ENU=Follow documents was not archived:';
+      errorListLoc@5048756 : Text;
+    BEGIN
+      IF NOT SMTPMailSetup.GET THEN
+        EXIT;
+      IF mailAddressPar = '' THEN
+        EXIT;
+
+      IF ECMBridgeJobErrorTemp.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          errorListLoc += '<p>' + ECMBridgeJobErrorTemp."Table Name" + ': ' + ECMBridgeJobErrorTemp."Record Position" + '</p>';
+        UNTIL ECMBridgeJobErrorTemp.NEXT = 0;
+      END;
+
+      errorMessageLoc := STRSUBSTNO(Text003,Text004,errorListLoc,C_SourceTxt,ApplicationMgt.ApplicationVersion);
+
+      IF (SMTPMailSetup."SMTP Server" <> '') AND
+         (SMTPMailSetup."SMTP Server Port" <> 0)
+      THEN BEGIN
+        SMTPMail.CreateMessage(
+          C_SourceTxt,                                             // SenderName
+          ECMBridgeSetup."Send ErrorMess. e-mail-Adress",      // Sender-eMail
+          mailAddressPar,                                      // Receipient
+          C_ArchiveErr,                                             // Subject
+          errorMessageLoc,                                     // Body
+          TRUE); // HTML Formatted
+        SMTPMail.Send;
+      END;
+    END;
+
+    LOCAL PROCEDURE NormalizeDate@1000000060(date@1000000000 : Date) : Text[10];
+    VAR
+      day@1000000001 : Text[10];
+      month@1000000002 : Text[10];
+      year@1000000003 : Text[10];
+      varDate@1000000004 : Date;
+    BEGIN
+      IF date = 0D THEN
+        EXIT ('');
+      day := FORMAT(DATE2DMY(date, 1));
+      IF STRLEN(day) < 2 THEN
+        day := '0' + day;
+      month := FORMAT(DATE2DMY(date,2));
+      IF STRLEN(month) < 2 THEN
+        month := '0' + month;
+      year := FORMAT(DATE2DMY(date,3));
+      EXIT(year +'-'+ month + '-' + day);
+    END;
+
+    LOCAL PROCEDURE ArchiveSalesShipmentHeaderDirectECM@50001();
+    VAR
+      SalesShipmentHeaderLoc@61000 : Record 110;
+      SameDocumentLoc@61001 : Record 110;
+      TempFileNameLoc@50000 : Text;
+      TempDateTextLoc@50001 : Text;
+      TempDateLoc@50002 : Date;
+      TempFilePathLoc@50003 : Text;
+      TempCountyLoc@50004 : Text;
+      CurrentPrintCountLoc@50005 : Integer;
+      CurrentPrintCount@50006 : Integer;
+    BEGIN
+      IF ECMBridgeSetup."Archive Posted Sales Shipment" IN [ECMBridgeSetup."Archive Posted Sales Shipment"::No] THEN BEGIN
+        EXIT;
+      END;
+
+      WITH SalesShipmentHeaderLoc DO BEGIN
+        RESET;
+        SETCURRENTKEY("Document Archived");
+        SETRANGE("Document Archived",FALSE);
+        SETFILTER("No. Printed", '>0');
+        IF FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            SameDocumentLoc.RESET;
+            SameDocumentLoc.GET("No.");
+            SameDocumentLoc.SETRECFILTER;
+            CurrentPrintCount := SameDocumentLoc."No. Printed";
+            IF CurrentPrintCount > 0 THEN BEGIN
+              SameDocumentLoc."No. Printed" := 0 ;
+              SameDocumentLoc.MODIFY;
+              COMMIT;
+            END;
+
+            ReportSelection.SETRANGE(Usage,ReportSelection.Usage::"S.Shipment");
+            ReportSelection.SETFILTER("Report ID",'<>0');
+            IF ReportSelection.FINDSET(FALSE, FALSE) THEN BEGIN
+
+              TempDateTextLoc := NormalizeDate(SameDocumentLoc."Document Date");
+              IF SameDocumentLoc."Sell-to Country/Region Code" = '' THEN
+                TempCountyLoc := 'DE'
+              ELSE
+                TempCountyLoc := SameDocumentLoc."Sell-to Country/Region Code";
+
+              TempFileNameLoc := TempCountyLoc + '_LS_' + SameDocumentLoc."No." + '_' + TempDateTextLoc + '_' + SameDocumentLoc."Sell-to Customer No.";
+              ServerFilePath :=  TempDirectory + '\' + TempFileNameLoc + '.pdf';
+
+              REPORT.SAVEASPDF(ReportSelection."Report ID",ServerFilePath,SameDocumentLoc);
+
+              IF FileManagement.ServerFileExists(ServerFilePath) THEN BEGIN
+                IF "RunOnClient" THEN BEGIN
+                  TempFilePathLoc := FileManagement.CreateClientTempSubDirectory;
+                  //MESSAGE(TempFilePathLoc);
+                  FileManagement.DownloadToFile(ServerFilePath, TempFilePathLoc + '\' + TempFileNameLoc + '.pdf');
+                  FileNameArray[1] := TempFilePathLoc + '\' + TempFileNameLoc + '.pdf';
+                END ELSE BEGIN
+                  FileNameArray[1] := ServerFilePath;
+                END;
+                IF TestMode THEN BEGIN
+                  TempFilePathLoc := FileManagement.CreateClientTempSubDirectory;
+                  //MESSAGE(TempFilePathLoc);
+                  FileManagement.DownloadToFile(ServerFilePath, TempFilePathLoc + '\' + TempFileNameLoc + '.pdf');
+                  HYPERLINK(TempFilePathLoc + '\' + TempFileNameLoc + '.pdf');
+                  Successful := TRUE;
+                  IF Successful THEN BEGIN
+                    SameDocumentLoc.GET(SameDocumentLoc."No.");
+                    SameDocumentLoc."No. Printed" := CurrentPrintCount;
+                    SameDocumentLoc.MODIFY;
+                    COMMIT;
+                    IF ECMBridgeSetup."Export Posted Sales Shipment" THEN BEGIN
+                      IF NOT SavePDFToExportPath(FileNameArray, ErrorTextExport, TempFileNameLoc + '.pdf') THEN BEGIN
+                        // ggf. ErrorTextExport auswerten
+                      END;
+                    END;
+                    FileManagement.DeleteClientDirectory(TempFilePathLoc + '\' + TempFileNameLoc + '.pdf');
+                  END ELSE BEGIN
+                    ERROR('%1 - %2: %3',ReturnValue,SameDocumentLoc.TABLECAPTION,SameDocumentLoc."No.");
+                  END;
+                  EXIT;
+                END ELSE BEGIN
+                  ReturnValue := ECMBridge.ArchiveReport(FileNameArray,
+                                              SameDocumentLoc.TABLENAME,
+                                              SameDocumentLoc.GETPOSITION(FALSE),
+                                              0);
+                  Successful := (ReturnValue = '');
+
+                  IF Successful THEN BEGIN
+                    SameDocumentLoc.GET(SameDocumentLoc."No.");
+                    SameDocumentLoc."Document Archived" := TRUE;
+                    SameDocumentLoc."No. Printed" := CurrentPrintCount;
+                    SameDocumentLoc.MODIFY;
+                    COMMIT;
+                    IF ECMBridgeSetup."Export Posted Sales Shipment" THEN BEGIN
+                      IF NOT SavePDFToExportPath(FileNameArray, ErrorTextExport, TempFileNameLoc + '.pdf') THEN BEGIN
+                        // ggf. ErrorTextExport auswerten
+                      END;
+                    END;
+                  END ELSE BEGIN
+                    ERROR('%1 - %2: %3',ReturnValue,SameDocumentLoc.TABLECAPTION,SameDocumentLoc."No.");
+                  END;
+                  FileManagement.DeleteServerFile(ServerFilePath);
+                END;
+              END;
+            END;
+          UNTIL NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ArchiveSalesInvoiceHeaderDirectECM@50004();
+    VAR
+      SalesInvoiceHeaderLoc@61000 : Record 112;
+      SameDocumentLoc@61001 : Record 112;
+      TempFileNameLoc@50000 : Text;
+      TempDateTextLoc@50001 : Text;
+      TempDateLoc@50002 : Date;
+      TempFilePathLoc@50003 : Text;
+      TempCountyLoc@50004 : Text;
+      CurrentPrintCount@50005 : Integer;
+    BEGIN
+      IF ECMBridgeSetup."Archive Posted Sales Invoice" IN [ECMBridgeSetup."Archive Posted Sales Invoice"::No] THEN BEGIN
+        EXIT;
+      END;
+
+      WITH SalesInvoiceHeaderLoc DO BEGIN
+        RESET;
+        SETCURRENTKEY("Document Archived");
+        SETRANGE("Document Archived",FALSE);
+        IF FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            SameDocumentLoc.RESET;
+            SameDocumentLoc.GET("No.");
+            SameDocumentLoc.SETRECFILTER;
+            CurrentPrintCount := SameDocumentLoc."No. Printed";
+            IF CurrentPrintCount > 0 THEN BEGIN
+              SameDocumentLoc."No. Printed" := 0 ;
+              SameDocumentLoc.MODIFY;
+              COMMIT;
+            END;
+
+            // Start KVS003.mfe
+            SameDocumentLoc.CALCFIELDS("Print Closing Invoice");
+            IF SameDocumentLoc."Print Closing Invoice" THEN
+              ReportSelection.SETRANGE(Usage,ReportSelection.Usage::"S.Adv.Cl.Cr.M")
+            ELSE
+              ReportSelection.SETRANGE(Usage,ReportSelection.Usage::"S.Invoice");
+            // Stop KVS003.mfe
+            ReportSelection.SETFILTER("Report ID",'<>0');
+            IF ReportSelection.FINDSET(FALSE, FALSE) THEN BEGIN
+
+              TempDateTextLoc := NormalizeDate(SameDocumentLoc."Document Date");
+              IF SameDocumentLoc."Sell-to Country/Region Code" = '' THEN
+                TempCountyLoc := 'DE'
+              ELSE
+                TempCountyLoc := SameDocumentLoc."Sell-to Country/Region Code";
+
+              TempFileNameLoc := TempCountyLoc + '_RE_' + SameDocumentLoc."No." + '_' + TempDateTextLoc + '_' + SameDocumentLoc."Sell-to Customer No.";
+              ServerFilePath :=  TempDirectory + '\' + TempFileNameLoc + '.pdf';
+              //TempFileNameLoc := ServerFilePath + '.empty';
+
+              REPORT.SAVEASPDF(ReportSelection."Report ID",ServerFilePath,SameDocumentLoc);
+
+              IF FileManagement.ServerFileExists(ServerFilePath) THEN BEGIN
+                IF "RunOnClient" THEN BEGIN
+                  TempFilePathLoc := FileManagement.CreateClientTempSubDirectory;
+                  //MESSAGE(TempFilePathLoc);
+                  FileManagement.DownloadToFile(ServerFilePath, TempFilePathLoc + '\' + TempFileNameLoc + '.pdf');
+                  FileNameArray[1] := TempFilePathLoc + '\' + TempFileNameLoc + '.pdf';
+                END ELSE BEGIN
+                  FileNameArray[1] := ServerFilePath;
+                END;
+                IF TestMode THEN BEGIN
+                  TempFilePathLoc := FileManagement.CreateClientTempSubDirectory;
+                  //MESSAGE(TempFilePathLoc);
+                  FileManagement.DownloadToFile(ServerFilePath, TempFilePathLoc + '\' + TempFileNameLoc + '.pdf');
+                  HYPERLINK(TempFilePathLoc + '\' + TempFileNameLoc + '.pdf');
+                  Successful := TRUE;
+                  IF Successful THEN BEGIN
+                    SameDocumentLoc.GET(SameDocumentLoc."No.");
+                    SameDocumentLoc."No. Printed" := CurrentPrintCount;
+                    SameDocumentLoc.MODIFY;
+                    COMMIT;
+                    IF CurrentPrintCount = 0 THEN BEGIN
+                      IF ECMBridgeSetup."Export Posted Sales Invoice" THEN BEGIN
+                        IF NOT SavePDFToExportPath(FileNameArray, ErrorTextExport, TempFileNameLoc + '.pdf') THEN BEGIN
+                          // ggf. ErrorTextExport auswerten
+                        END;
+                      END;
+                    END;
+                    FileManagement.DeleteClientDirectory(TempFilePathLoc + '\' + TempFileNameLoc + '.pdf');
+                  END ELSE BEGIN
+                    ERROR('%1 - %2: %3',ReturnValue,SameDocumentLoc.TABLECAPTION,SameDocumentLoc."No.");
+                  END;
+                  EXIT;
+                END ELSE BEGIN
+                  ReturnValue := ECMBridge.ArchiveReport(FileNameArray,
+                                              SameDocumentLoc.TABLENAME,
+                                              SameDocumentLoc.GETPOSITION(FALSE),
+                                              0);
+                  Successful := (ReturnValue = '');
+
+                  IF Successful THEN BEGIN
+                    SameDocumentLoc.GET(SameDocumentLoc."No.");
+                    SameDocumentLoc."Document Archived" := TRUE;
+                    SameDocumentLoc."No. Printed" := CurrentPrintCount;
+                    SameDocumentLoc.MODIFY;
+                    COMMIT;
+                    IF CurrentPrintCount = 0 THEN BEGIN
+                      IF ECMBridgeSetup."Export Posted Sales Invoice" THEN BEGIN
+                        IF NOT SavePDFToExportPath(FileNameArray, ErrorTextExport, TempFileNameLoc + '.pdf') THEN BEGIN
+                          // ggf. ErrorTextExport auswerten
+                        END;
+                      END;
+                    END;
+                  END ELSE BEGIN
+                    ERROR('%1 - %2: %3',ReturnValue,SameDocumentLoc.TABLECAPTION,SameDocumentLoc."No.");
+                  END;
+                  FileManagement.DeleteServerFile(ServerFilePath);
+                END;
+              END;
+            END;
+          UNTIL NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ArchiveSalesCreditMemoHeaderDirectECM@50000();
+    VAR
+      SalesCMemoHeaderLoc@50005 : Record 114;
+      SameDocumentLoc@61001 : Record 114;
+      TempFileNameLoc@50000 : Text;
+      TempDateTextLoc@50001 : Text;
+      TempDateLoc@50002 : Date;
+      TempFilePathLoc@50003 : Text;
+      TempCountyLoc@50004 : Text;
+      CurrentPrintCount@50006 : Integer;
+    BEGIN
+      IF ECMBridgeSetup."Archive Post. Sal. Credit Memo" IN [ECMBridgeSetup."Archive Post. Sal. Credit Memo"::No] THEN BEGIN
+        EXIT;
+      END;
+
+      WITH SalesCMemoHeaderLoc DO BEGIN
+        RESET;
+        SETCURRENTKEY("Document Archived");
+        SETRANGE("Document Archived",FALSE);
+        IF FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            SameDocumentLoc.RESET;
+            SameDocumentLoc.GET("No.");
+            SameDocumentLoc.SETRECFILTER;
+            CurrentPrintCount := SameDocumentLoc."No. Printed";
+            IF CurrentPrintCount > 0 THEN BEGIN
+              SameDocumentLoc."No. Printed" := 0 ;
+              SameDocumentLoc.MODIFY;
+              COMMIT;
+            END;
+
+            ReportSelection.SETRANGE(Usage,ReportSelection.Usage::"S.Cr.Memo");
+            ReportSelection.SETFILTER("Report ID",'<>0');
+            IF ReportSelection.FINDSET(FALSE, FALSE) THEN BEGIN
+
+              TempDateTextLoc := NormalizeDate(SameDocumentLoc."Document Date");
+              IF SameDocumentLoc."Sell-to Country/Region Code" = '' THEN
+                TempCountyLoc := 'DE'
+              ELSE
+                TempCountyLoc := SameDocumentLoc."Sell-to Country/Region Code";
+
+              TempFileNameLoc := TempCountyLoc + '_GU_' + SameDocumentLoc."No." + '_' + TempDateTextLoc + '_' + SameDocumentLoc."Sell-to Customer No.";
+              ServerFilePath :=  TempDirectory + '\' + TempFileNameLoc + '.pdf';
+              //TempFileNameLoc := ServerFilePath + '.empty';
+
+              REPORT.SAVEASPDF(ReportSelection."Report ID",ServerFilePath,SameDocumentLoc);
+
+              IF FileManagement.ServerFileExists(ServerFilePath) THEN BEGIN
+                IF "RunOnClient" THEN BEGIN
+                  TempFilePathLoc := FileManagement.CreateClientTempSubDirectory;
+                  //MESSAGE(TempFilePathLoc);
+                  FileManagement.DownloadToFile(ServerFilePath, TempFilePathLoc + '\' + TempFileNameLoc + '.pdf');
+                  FileNameArray[1] := TempFilePathLoc + '\' + TempFileNameLoc + '.pdf';
+                END ELSE BEGIN
+                  FileNameArray[1] := ServerFilePath;
+                END;
+                IF TestMode THEN BEGIN
+                  TempFilePathLoc := FileManagement.CreateClientTempSubDirectory;
+                  FileManagement.DownloadToFile(ServerFilePath, TempFilePathLoc + '\' + TempFileNameLoc + '.pdf');
+                  HYPERLINK(TempFilePathLoc + '\' + TempFileNameLoc + '.pdf');
+                  Successful := TRUE;
+                  IF Successful THEN BEGIN
+                    SameDocumentLoc.GET(SameDocumentLoc."No.");
+                    SameDocumentLoc."No. Printed" := CurrentPrintCount;
+                    SameDocumentLoc.MODIFY;
+                    COMMIT;
+                    IF CurrentPrintCount = 0 THEN BEGIN
+                      IF ECMBridgeSetup."Export Post. Sales Cr. Memo" THEN BEGIN
+                        IF NOT SavePDFToExportPath(FileNameArray, ErrorTextExport, TempFileNameLoc + '.pdf') THEN BEGIN
+                          // ggf. ErrorTextExport auswerten
+                        END;
+                      END;
+                    END;
+                    FileManagement.DeleteClientDirectory(TempFilePathLoc + '\' + TempFileNameLoc + '.pdf');
+                  END ELSE BEGIN
+                    ERROR('%1 - %2: %3',ReturnValue,SameDocumentLoc.TABLECAPTION,SameDocumentLoc."No.");
+                  END;
+                  EXIT;
+                END ELSE BEGIN
+                  ReturnValue := ECMBridge.ArchiveReport(FileNameArray,
+                                              SameDocumentLoc.TABLENAME,
+                                              SameDocumentLoc.GETPOSITION(FALSE),
+                                              0);
+                  Successful := (ReturnValue = '');
+
+                  IF Successful THEN BEGIN
+                    SameDocumentLoc.GET(SameDocumentLoc."No.");
+                    SameDocumentLoc."Document Archived" := TRUE;
+                    SameDocumentLoc."No. Printed" := CurrentPrintCount;
+                    SameDocumentLoc.MODIFY;
+                    COMMIT;
+                    IF CurrentPrintCount = 0 THEN BEGIN
+                      IF ECMBridgeSetup."Export Post. Sales Cr. Memo" THEN BEGIN
+                        IF NOT SavePDFToExportPath(FileNameArray, ErrorTextExport, TempFileNameLoc + '.pdf') THEN BEGIN
+                          // ggf. ErrorTextExport auswerten
+                        END;
+                      END;
+                    END;
+                  END ELSE BEGIN
+                    ERROR('%1 - %2: %3',ReturnValue,SameDocumentLoc.TABLECAPTION,SameDocumentLoc."No.");
+                  END;
+                  FileManagement.DeleteServerFile(ServerFilePath);
+                END;
+              END;
+            END;
+          UNTIL NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ArchiveIssuedReminderDirectECM@50006();
+    VAR
+      IssuedReminderHeaderLoc@50005 : Record 297;
+      SameDocumentLoc@61001 : Record 297;
+      TempFileNameLoc@50000 : Text;
+      TempDateTextLoc@50001 : Text;
+      TempDateLoc@50002 : Date;
+      TempFilePathLoc@50003 : Text;
+      TempCountyLoc@50004 : Text;
+      CurrentPrintCount@50006 : Integer;
+    BEGIN
+      IF ECMBridgeSetup."Archive Issued Reminders" IN [ECMBridgeSetup."Archive Issued Reminders"::No] THEN BEGIN
+        EXIT;
+      END;
+
+      WITH IssuedReminderHeaderLoc DO BEGIN
+        RESET;
+        SETCURRENTKEY("Document Archived");
+        SETRANGE("Document Archived",FALSE);
+        IF FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            SameDocumentLoc.RESET;
+            SameDocumentLoc.GET("No.");
+            SameDocumentLoc.SETRECFILTER;
+            CurrentPrintCount := SameDocumentLoc."No. Printed";
+            IF CurrentPrintCount > 0 THEN BEGIN
+              SameDocumentLoc."No. Printed" := 0 ;
+              SameDocumentLoc.MODIFY;
+              COMMIT;
+            END;
+
+            ReportSelection.SETRANGE(Usage,ReportSelection.Usage::Reminder);
+            ReportSelection.SETFILTER("Report ID",'<>0');
+            IF ReportSelection.FINDSET(FALSE, FALSE) THEN BEGIN
+
+              TempDateTextLoc := NormalizeDate(SameDocumentLoc."Document Date");
+              IF SameDocumentLoc."Country/Region Code" = '' THEN
+                TempCountyLoc := 'DE'
+              ELSE
+                TempCountyLoc := SameDocumentLoc."Country/Region Code";
+
+              TempFileNameLoc := TempCountyLoc + '_MA_' + SameDocumentLoc."No." + '_' + TempDateTextLoc + '_' + SameDocumentLoc."Customer No.";
+              ServerFilePath :=  TempDirectory + '\' + TempFileNameLoc + '.pdf';
+              //TempFileNameLoc := ServerFilePath + '.empty';
+
+              REPORT.SAVEASPDF(ReportSelection."Report ID",ServerFilePath,SameDocumentLoc);
+
+              IF FileManagement.ServerFileExists(ServerFilePath) THEN BEGIN
+                IF "RunOnClient" THEN BEGIN
+                  TempFilePathLoc := FileManagement.CreateClientTempSubDirectory;
+                  FileManagement.DownloadToFile(ServerFilePath, TempFilePathLoc + '\' + TempFileNameLoc + '.pdf');
+                  FileNameArray[1] := TempFilePathLoc + '\' + TempFileNameLoc + '.pdf';
+                END ELSE BEGIN
+                  FileNameArray[1] := ServerFilePath;
+                END;
+                IF TestMode THEN BEGIN
+                  TempFilePathLoc := FileManagement.CreateClientTempSubDirectory;
+                  FileManagement.DownloadToFile(ServerFilePath, TempFilePathLoc + '\' + TempFileNameLoc + '.pdf');
+                  HYPERLINK(TempFilePathLoc + '\' + TempFileNameLoc + '.pdf');
+                  Successful := TRUE;
+                  IF Successful THEN BEGIN
+                    SameDocumentLoc.GET(SameDocumentLoc."No.");
+                    SameDocumentLoc."No. Printed" := CurrentPrintCount;
+                    SameDocumentLoc.MODIFY;
+                    COMMIT;
+                    IF ECMBridgeSetup."Export Issued Reminders" THEN BEGIN
+                      IF NOT SavePDFToExportPath(FileNameArray, ErrorTextExport, TempFileNameLoc + '.pdf') THEN BEGIN
+                        // ggf. ErrorTextExport auswerten
+                      END;
+                    END;
+                    FileManagement.DeleteClientDirectory(TempFilePathLoc + '\' + TempFileNameLoc + '.pdf');
+                  END ELSE BEGIN
+                    ERROR('%1 - %2: %3',ReturnValue,SameDocumentLoc.TABLECAPTION,SameDocumentLoc."No.");
+                  END;
+                  EXIT;
+                END ELSE BEGIN
+                  ReturnValue := ECMBridge.ArchiveReport(FileNameArray,
+                                              SameDocumentLoc.TABLENAME,
+                                              SameDocumentLoc.GETPOSITION(FALSE),
+                                              0);
+                  Successful := (ReturnValue = '');
+
+                  IF Successful THEN BEGIN
+                    SameDocumentLoc.GET(SameDocumentLoc."No.");
+                    SameDocumentLoc."Document Archived" := TRUE;
+                    SameDocumentLoc."No. Printed" := CurrentPrintCount;
+                    SameDocumentLoc.MODIFY;
+                    COMMIT;
+                    IF ECMBridgeSetup."Export Issued Reminders" THEN BEGIN
+                      IF NOT SavePDFToExportPath(FileNameArray, ErrorTextExport, TempFileNameLoc + '.pdf') THEN BEGIN
+                        // ggf. ErrorTextExport auswerten
+                      END;
+                    END;
+                  END ELSE BEGIN
+                    ERROR('%1 - %2: %3',ReturnValue,SameDocumentLoc.TABLECAPTION,SameDocumentLoc."No.");
+                  END;
+                  FileManagement.DeleteServerFile(ServerFilePath);
+                END;
+              END;
+            END;
+          UNTIL NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ArchivePurchInvoiceHeaderDirectECM@50002();
+    VAR
+      PurchInvHeaderLoc@50005 : Record 122;
+      SameDocumentLoc@61001 : Record 122;
+      TempFileNameLoc@50000 : Text;
+      TempDateTextLoc@50001 : Text;
+      TempDateLoc@50002 : Date;
+      TempFilePathLoc@50003 : Text;
+      TempCountyLoc@50004 : Text;
+      CurrentPrintCount@50006 : Integer;
+    BEGIN
+      IF NOT ECMBridgeSetup.ArchivePostedInvoice THEN BEGIN
+        EXIT;
+      END;
+
+      WITH PurchInvHeaderLoc DO BEGIN
+        RESET;
+        SETCURRENTKEY("Document Archived");
+        SETRANGE("Document Archived",FALSE);
+        IF FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            SameDocumentLoc.RESET;
+            SameDocumentLoc.GET("No.");
+            SameDocumentLoc.SETRECFILTER;
+            CurrentPrintCount := SameDocumentLoc."No. Printed";
+            IF CurrentPrintCount > 0 THEN BEGIN
+              SameDocumentLoc."No. Printed" := 0 ;
+              SameDocumentLoc.MODIFY;
+              COMMIT;
+            END;
+
+            ReportSelection.SETRANGE(Usage,ReportSelection.Usage::"P.Invoice");
+            ReportSelection.SETFILTER("Report ID",'<>0');
+            IF ReportSelection.FINDSET(FALSE, FALSE) THEN BEGIN
+
+              TempDateTextLoc := NormalizeDate(SameDocumentLoc."Document Date");
+              IF SameDocumentLoc."Buy-from Country/Region Code" = '' THEN
+                TempCountyLoc := 'DE'
+              ELSE
+                TempCountyLoc := SameDocumentLoc."Buy-from Country/Region Code";
+
+              TempFileNameLoc := TempCountyLoc + '_ERG_' + SameDocumentLoc."No." + '_' + TempDateTextLoc + '_' + SameDocumentLoc."Buy-from Vendor No.";
+              ServerFilePath :=  TempDirectory + '\' + TempFileNameLoc + '.pdf';
+
+              REPORT.SAVEASPDF(ReportSelection."Report ID",ServerFilePath,SameDocumentLoc);
+
+              IF FileManagement.ServerFileExists(ServerFilePath) THEN BEGIN
+                IF "RunOnClient" THEN BEGIN
+                  TempFilePathLoc := FileManagement.CreateClientTempSubDirectory;
+                  FileManagement.DownloadToFile(ServerFilePath, TempFilePathLoc + '\' + TempFileNameLoc + '.pdf');
+                  FileNameArray[1] := TempFilePathLoc + '\' + TempFileNameLoc + '.pdf';
+                END ELSE BEGIN
+                  FileNameArray[1] := ServerFilePath;
+                END;
+                IF TestMode THEN BEGIN
+                  TempFilePathLoc := FileManagement.CreateClientTempSubDirectory;
+                  FileManagement.DownloadToFile(ServerFilePath, TempFilePathLoc + '\' + TempFileNameLoc + '.pdf');
+                  HYPERLINK(TempFilePathLoc + '\' + TempFileNameLoc + '.pdf');
+                  Successful := TRUE;
+                  IF Successful THEN BEGIN
+                    SameDocumentLoc.GET(SameDocumentLoc."No.");
+                    SameDocumentLoc."No. Printed" := CurrentPrintCount;
+                    SameDocumentLoc.MODIFY;
+                    COMMIT;
+                    IF ECMBridgeSetup."Export Posted Purch. Invoice" THEN BEGIN
+                      IF NOT SavePDFToExportPath(FileNameArray, ErrorTextExport, TempFileNameLoc + '.pdf') THEN BEGIN
+                        // ggf. ErrorTextExport auswerten
+                      END;
+                    END;
+                    FileManagement.DeleteClientDirectory(TempFilePathLoc + '\' + TempFileNameLoc + '.pdf');
+                  END ELSE BEGIN
+                    ERROR('%1 - %2: %3',ReturnValue,SameDocumentLoc.TABLECAPTION,SameDocumentLoc."No.");
+                  END;
+                  EXIT;
+                END ELSE BEGIN
+                  ReturnValue := ECMBridge.ArchiveReport(FileNameArray,
+                                              SameDocumentLoc.TABLENAME,
+                                              SameDocumentLoc.GETPOSITION(FALSE),
+                                              0);
+                  Successful := (ReturnValue = '');
+
+                  IF Successful THEN BEGIN
+                    SameDocumentLoc.GET(SameDocumentLoc."No.");
+                    SameDocumentLoc."Document Archived" := TRUE;
+                    SameDocumentLoc."No. Printed" := CurrentPrintCount;
+                    SameDocumentLoc.MODIFY;
+                    COMMIT;
+                    IF ECMBridgeSetup."Export Posted Purch. Invoice" THEN BEGIN
+                      IF NOT SavePDFToExportPath(FileNameArray, ErrorTextExport, TempFileNameLoc + '.pdf') THEN BEGIN
+                        // ggf. ErrorTextExport auswerten
+                      END;
+                    END;
+                  END ELSE BEGIN
+                    ERROR('%1 - %2: %3',ReturnValue,SameDocumentLoc.TABLECAPTION,SameDocumentLoc."No.");
+                  END;
+                  FileManagement.DeleteServerFile(ServerFilePath);
+                END;
+              END;
+            END;
+          UNTIL NEXT = 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE ResetFlag@50003();
+    VAR
+      SalesInvoiceHeader@50000 : Record 112;
+      SameDocumentLoc@50001 : Record 112;
+    BEGIN
+      WITH SalesInvoiceHeader DO BEGIN
+        RESET;
+        SETCURRENTKEY("Document Archived");
+        SETRANGE("Document Archived", TRUE);
+        SETRANGE("Print Closing Invoice", TRUE);
+        IF FINDSET(FALSE, FALSE) THEN BEGIN
+          REPEAT
+              SameDocumentLoc.RESET;
+              SameDocumentLoc.GET("No.");
+              SameDocumentLoc."Document Archived" := FALSE;
+              SameDocumentLoc.MODIFY;
+              COMMIT;
+          UNTIL NEXT = 0;
+        END;
+      END;
+      MESSAGE('Fertig');
+    END;
+
+    LOCAL PROCEDURE SavePDFToExportPath@1000000000(SourceFilePathArray@1000000000 : ARRAY [100] OF Text[255];VAR ErrorText@1000000001 : Text[250];FileName@1000000004 : Text[250]) : Boolean;
+    VAR
+      FoerchSetupLoc@1000000002 : Record 5408911;
+      ExportPathLoc@1000000003 : Text[255];
+      PathLoc@1000000005 : Record 5408911;
+      CurrentPrintCount@50000 : Integer;
+    BEGIN
+      ERROR('Saving to PDF Export Path is unsupported right now.');
+    END;
+
+    PROCEDURE ReIndexEcmDocs@50005(VAR xRecVar@50013 : Record 38;VAR RecVar@50014 : Record 38;VAR countPar@50015 : Integer;VAR countDocsChangedPar@50016 : Integer;OldVendNoPar@50019 : Code[10];NewVendNoPar@50018 : Code[10]) : Boolean;
+    VAR
+      ECMBridgeLoc@50002 : Codeunit 5408907;
+      QueryLoc@50003 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Query" RUNONCLIENT;
+      ParameterBuilderLoc@50004 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.ParameterBuilder" RUNONCLIENT;
+      ParameterLoc@50005 : Text;
+      ParameterNewLoc@50000 : Text;
+      count@50006 : Integer;
+      answerLoc@50007 : Boolean;
+      oldVendorNoLoc@50008 : Code[20];
+      newVendorNoLoc@50009 : Code[20];
+      belegNoLoc@50010 : Code[20];
+      exBelegNoLoc@50011 : Code[35];
+      countDocsChanged@50001 : Integer;
+      categoryLoc@50012 : Text;
+      Text001@50017 : TextConst 'DEU=Fehler beim Update des Dokuments %1;ENU=Error while updating document %1';
+    BEGIN
+      ECMBridgeLoc.InitECMBridge;
+      QueryLoc := QueryLoc.Query(ECMBridgeLoc.GetClientSession);
+      ParameterBuilderLoc := ParameterBuilderLoc.ParameterBuilder;
+
+      ParameterBuilderLoc.Category('PSA/Einkauf');
+      ParameterBuilderLoc.AddField('BelegNr',RecVar."No.",TRUE,TRUE,10000,TRUE,'string');
+      ParameterBuilderLoc.AddField('KreditorNr',OldVendNoPar,TRUE,TRUE,20000,TRUE,'string');
+      ParameterLoc := ParameterBuilderLoc.GetParameterString;
+
+      QueryLoc.SetFieldValues(ParameterLoc);
+      count := QueryLoc.Search();
+      countDocsChanged := 0;
+      IF count > 0 THEN BEGIN
+        REPEAT
+          QueryLoc.ModifyValue('KreditorNr', RecVar."Buy-from Vendor No.");
+          QueryLoc.ModifyValue('KreditorName', RecVar."Buy-from Vendor Name");
+          QueryLoc.ModifyValue('KontaktNr', RecVar."Buy-from Contact No.");
+          QueryLoc.ModifyValue('KontaktName', RecVar."Buy-from Contact");
+          categoryLoc := QueryLoc.Category;
+          IF QueryLoc.Update() = FALSE THEN BEGIN
+            MESSAGE(Text001, categoryLoc);
+          END ELSE BEGIN
+            countDocsChanged := countDocsChanged + 1
+          END;
+        UNTIL QueryLoc.Next = FALSE;
+      END;
+
+      countPar := count;
+      countDocsChangedPar := countDocsChanged;
+
+      EXIT(TRUE);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-09  stw     1594         Implemented ECM Back Again
+                              252          ArchiveSalesCreditMemoHeaderDirectECM: use correct setup-flag
+                              991_1        new function: ReIndexEcmDocs
+
+    }
+    END.
+  }
+}
+

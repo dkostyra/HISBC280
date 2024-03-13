@@ -1,0 +1,140 @@
+OBJECT Page 5025880 P5025880
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.09.19;
+    Time=12:00:00;
+    Version List=PSA14.00.10,DELETED;
+  }
+  PROPERTIES
+  {
+  }
+  CONTROLS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ----------------------------------------------
+      Kumavision AG : Modul Advance (Anzahlungen)
+      ----------------------------------------------
+      No. Date     Sign   Description
+      ----------------------------------------------
+      01  07.04.03 AZ.mf  Under Button 'Job' new item 'Advance PlanEntry'
+      02  17.07.07 az.mz  Under Button 'Job' new item 'Adv. Cust. Ledger Entries'
+      03  23.10.09 az.mr  Under Button 'Job' new item 'Adv. Statistic'
+
+      ---------------------------------------------------------------------------------------------
+      KUMAvision AG
+      Modul : KUMAvision:framework (KFW)
+      ---------------------------------------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------------------------------------
+      mr   Michael Romano
+      SF   Stephan Fichtel
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------------------------------------
+      01  2007-05-08  SF   01-01        call codeunit ChangeLogLib to show changelogentries
+      ...
+      004 2014-08-11  mr   539          ECM Bridge
+      005 2014-09-25  mr   579          new function ECMActive
+      006 2014-01-16  mr   661          ECM-Bridge Parts visible=FALSE, because the dynamic setting of visability is not working in WEB-Client
+      007 2015-08-19  stw  868          Delete Name4 Fields and Decrease Addr Array from 11 to 10
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dde  Daniel Detzel
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      dm   David Maravic (Ever Near)
+      psc  Patrick Schwarzfischer
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      ...             mr                old Descriptions deleted
+      29  09.01.13    mr                set "LedgerEntries" to Promoted
+      30  27.01.13    mr                set Page "PSA Job PSP List" to Promoted
+      31  29.01.14    mr                Name2 +3 +4 inserted set to Additional
+                                        Adress2 set to Additional
+      32  2014-02-26  stw  397          Delete Job To-Do
+      33  2014-03-17  mr   436          new field "Test Job-Team On Time-Posting"
+      34  2014-03-17  mr   64           <Page Sales - JobBudget Changing Log>
+      35  2014-03-25  stw  357          New Field Responsibility Center
+      36  2014-05-15  stw  464          Delete Field "show in Res. Capacity Plan"
+      37  2014-07-17  mr                Show AZ Menus only if AZ is licensed
+      038 2014-07-17  mr                Create PSP if not existing by clicking the PSP-withBudget-Page
+      039 2014-07-21  stw  522          Project Export
+      040 2014-07-14  stw  504          Compare Job List PSA Actions to Job Card PSA
+      041 2014-08-04  mr                Field "Fixed Time Period" in Posting inserted too
+      042 2014-10-22  mr   598          ShowMandatory
+      042 2014-10-21  tmi  591          new fields
+                                        - 5025871 "Print Working Hours"
+                                        - 5025872 "Print Null Position"
+                                        - 5025873 "Print Document No."
+                                        - 5025874 "Print Attachement"
+                                        - 5025875 "Print Grouping Resource"
+                                        - 5025876 "Print Item Lines"
+                                        - 5025877 "Print Resource Name"
+      043 2014-11-24  stw  611          Report "Differing Quantities"
+      044 2015-02-04  mr   651          New field "Copy PSP from Template"
+      045 2015-03-26  mr   715          Field "Posting Level for Sales" deleted
+      046 2015-04-15  mr   750          New fields
+                                          5025865 Responsible Name
+                                          5025866 Responsible Substitute Name
+      047 2015-04-15  mr   712          New field "Use Res. Prices of PSP"
+      048 2015-04-30  stw  619          Show Fields
+                                        - Planning Direction (Additional),
+                                        - Fixed Starting Date (Additional)
+                                        - Fixed Ending Date (Additional)
+                                        - "Ending Date On Order" (Additional)
+      049 2015-07-03  stw  811          Field "No Transfer To TempVision" (Register Planning)
+      050 2015-07-15  mr   796          New Field "Prevent Time Budget Overrun"
+      051 2015-07-16  mr   828          New MenuItem "Budget Lines List"
+      052 2015-08-26  stw  842          Delete Fixed Budget Period
+      053 2015-08-26  dde  93           new fields inserted:
+                                         - 5026040 "Job Controlling Lights User"
+                                         - 5026041 "Job Controlling Lights DT"
+      054 2015-08-26  dde  85           insert Job Controlling Lights FactBox
+      055 2016-02-17  stw  1097         New Field "Bill-to Code"
+      056 2016-03-16  dde  1140         new Action "Overview Budg. Res. and Res.- Groups"
+      057 2016-03-17  dde  1141         new Action "Graphical Job Planning"
+      058 2016-05-02  tmi  1180         use new field "Print Grouping" replacing "Print Grouping Resource"
+      059 2016-07-19  stw  1260         Show Salesperson
+      060 2016-10-07  mr   1307         new fields
+                                          5025910Maintenance
+                                        5025911Status Checking Mand. Fields
+                                        5025912Blocked By
+                                        5025913Blocked (User)
+      061 2016-10-10  mr   1307         Mandatory Fields
+      062 2017-04-10  tst  1392         EVA Module
+      063 2017-04-25  mr   1397         Menu Caption ML changed
+                                          DEU=PSP mit Budget (nur offene Arbeitspakete);ENU=PSP with Budget (only open Work Packages)
+      064 2017-07-20  stw  1579         Centralize Call of Payment Plan Pages
+      065 2017-07-24  mr   1578         <Page Job Travel Cost Flat Charge>
+      066 2017-09-11  dm   1694         OMA Tool suggestions applied
+      067 2018-01-18  mr   1752         New VJS Version in PageAction "Graphical Job Planning"
+      068 2018-02-14  stw  1844         Replaced old DLL Charts, Resort Factboxes
+      069 2018-04-12  dm                ApplicationArea property corrected for some fields/actions
+      070 2018-05-30  psc  1895         Integration for HOAI:
+                                        PageAction added: "Construction Sections", "HOAI Service Scopes"
+                                        Code added in OnOpenPage
+                                        Global added: ShowHOAI
+                                        Group added: HOAI
+      071 2018-07-12  mr   2016         ToolTips
+      072 2018-09-13  dm   2067         ECM Removed
+      073 2018-12-28  stw  2119         Removed Support Module
+      074 2019-01-14  stw  515          Own Codeunit for PSA MAndatory Fields
+      075 2019-06-27  mr                New Factbox Attached Documents
+    }
+    END.
+  }
+}
+

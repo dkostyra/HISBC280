@@ -1,0 +1,129 @@
+OBJECT Table 6086401 CEM Attachment Pages
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=EMW16.00.10.7.00,KVS14.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 6086320=rimd,
+                TableData 6086323=rimd;
+    OnInsert=VAR
+               AttachmentPages@1160040001 : Record 6086401;
+             BEGIN
+               AttachmentPages.SETRANGE("Table ID",Rec."Table ID");
+               AttachmentPages.SETRANGE("Document Type",Rec."Document Type");
+               AttachmentPages.SETRANGE("Document No.",Rec."Document No.");
+               AttachmentPages.SETRANGE("Doc. Ref. No.",Rec."Doc. Ref. No.");
+               AttachmentPages.SETRANGE("Entry No.",Rec."Entry No.");
+               IF AttachmentPages.FINDLAST THEN
+                 "Page No." := AttachmentPages."Page No." + 1
+               ELSE
+                 "Page No." := 1;
+             END;
+
+    OnDelete=BEGIN
+               EMDocFileInterface.ClearPage(Rec,TRUE);
+             END;
+
+    CaptionML=[DEU=Anhang Seite (CEM);
+               ENU=Attachment Pages (CEM)];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Table ID            ;Integer       ;CaptionML=[DEU=Tabellennumer;
+                                                              ENU=Table ID] }
+    { 2   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Budget,Abrechnung;
+                                                                    ENU=Budget,Settlement];
+                                                   OptionString=Budget,Settlement }
+    { 3   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnummer;
+                                                              ENU=Document No.] }
+    { 4   ;   ;Doc. Ref. No.       ;Integer       ;CaptionML=[DEU=Referenz Belegenummer;
+                                                              ENU=Doc. Ref. No.] }
+    { 6   ;   ;Page No.            ;Integer       ;CaptionML=[DEU=Seitennr.;
+                                                              ENU=Page No.] }
+    { 10  ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 11  ;   ;Attachment GUID     ;GUID          ;CaptionML=[DEU=Anhang GUID;
+                                                              ENU=Attachment GUID] }
+    { 12  ;   ;File Name           ;Text250       ;CaptionML=[DEU=Dateiname;
+                                                              ENU=File Name] }
+    { 13  ;   ;Attachment          ;BLOB          ;CaptionML=[DEU=Anhang;
+                                                              ENU=Attachment] }
+  }
+  KEYS
+  {
+    {    ;Table ID,Document Type,Document No.,Doc. Ref. No.,Entry No.,Page No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      EMDocFileInterface@1000 : Codeunit 6086396;
+      FileStorageErr@1001 : TextConst 'DEU=Die Datei kann nicht im angegebenen Speicher gespeichert werden. Bitte ÅberprÅfen Sie die Speichereinstellungen oder ÅberprÅfen Sie die Dateikonsistenz.;ENU=The file cannot be saved in the specified storage. Please review the storage settings or check the file consistency.';
+
+    PROCEDURE SetPage@7(VAR TempFile@1000 : TEMPORARY Record 6085614;ShowError@1001 : Boolean) : Boolean;
+    BEGIN
+      IF NOT EMDocFileInterface.SetPage(Rec,TempFile) THEN
+        IF ShowError THEN
+          ERROR(FileStorageErr)
+        ELSE
+          EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE GetAzureBlobFilename@15() "1024" : Text;
+    VAR
+      CDCOnlineMgt@1000 : Codeunit 6192772;
+    BEGIN
+      EXIT(CDCOnlineMgt.GetGUIDAsText("Attachment GUID") + '.' + GetFileExtension);
+    END;
+
+    PROCEDURE GetFileExtension@1() : Text[3];
+    BEGIN
+      EXIT('png'); // Pages are always PNG.
+    END;
+
+    PROCEDURE GetPageFileName@2() : Text[200];
+    BEGIN
+      EXIT(FORMAT("Page No.") + '.' + GetFileExtension);
+    END;
+
+    PROCEDURE GetCreatedDate@1160040000() : Date;
+    VAR
+      Expense@1160040001 : Record 6086320;
+      Mileage@1160040000 : Record 6086338;
+    BEGIN
+      CASE "Table ID" OF
+        DATABASE::"CEM Expense":
+          IF Expense.GET("Doc. Ref. No.") THEN
+            EXIT(Expense."Date Created");
+        DATABASE::"CEM Mileage":
+          IF Mileage.GET("Doc. Ref. No.") THEN
+            EXIT(Mileage."Date Created");
+      END;
+
+      EXIT(TODAY);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-20  stw     1594         Make Caption Unique
+    }
+    END.
+  }
+}
+

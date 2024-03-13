@@ -1,0 +1,49 @@
+OBJECT Page 5056308 Org.Group Lines Sub/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.05.20;
+    Time=23:48:27;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Org.Gruppenzeilen Sub;
+               ENU=Org.Group Lines Sub];
+    SourceTable=Table5056279;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnInsertRecord=BEGIN
+                     Rec.TESTFIELD(Rec."Organization Value");
+                   END;
+
+    OnModifyRecord=BEGIN
+                     Rec.TESTFIELD(Rec."Organization Value");
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Organisationswert;
+                           ENU=Organization Value];
+                ApplicationArea=#All;
+                SourceExpr="Organization Value";
+                ImplicitType=Code20 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

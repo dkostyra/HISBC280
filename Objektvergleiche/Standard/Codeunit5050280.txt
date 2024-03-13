@@ -1,0 +1,176 @@
+OBJECT Codeunit 5050280 CRK Wage Posting Facade
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.09.21;
+    Time=12:00:00;
+    Version List=CRK7.13.03.03;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TESetup@1113400000 : Record 5050253;
+      WagePostingNapa@1113400001 : Codeunit 5050255;
+      WagePostingLessor@1113400002 : Codeunit 5050251;
+      WagePostingOthers@1113400003 : Codeunit 5050270;
+
+    PROCEDURE PostWagePayment@1(VAR Paymentamount@1000 : Decimal;VAR ProposedPayType@1001 : Code[20];VAR Paytext@1002 : Text[50];VAR PayEmployer@1003 : Code[20];VAR JournalBatch@1004 : Code[20];VAR "JobNo."@1005 : Code[20];VAR Postdate@1006 : Date;Taxfree@1113400001 : Boolean;ProposedPayTypeReverse@1113400003 : Code[20];TEAccount@1140000 : Code[20]);
+    BEGIN
+    END;
+
+    PROCEDURE PostWagePaymentCorr@1113400005(VAR Paymentamount@1000 : Decimal;VAR ProposedPayType@1001 : Code[20];VAR Paytext@1002 : Text[50];VAR PayEmployer@1003 : Code[20];VAR JournalBatch@1004 : Code[20];VAR "JobNo."@1005 : Code[20];VAR CorrectionDate@1113400003 : Date;Taxfree@1113400001 : Boolean;ProposedPayTypeReverse@1113400005 : Code[20]);
+    BEGIN
+    END;
+
+    PROCEDURE PostWage@1113400004();
+    BEGIN
+    END;
+
+    PROCEDURE ConversePay@3(VAR Amount@1000 : Decimal;Postdate@1001 : Date);
+    BEGIN
+    END;
+
+    PROCEDURE GetBranchAddress@1113400002(BranchNo@1113400000 : Code[20]) DeparturePlace@1000 : Text[80];
+    BEGIN
+      GetTESetup;
+      CASE TESetup."Payroll Version" OF
+        TESetup."Payroll Version"::Lessor:
+          DeparturePlace := WagePostingLessor.GetBranchAddress(BranchNo);
+        TESetup."Payroll Version"::Napa:
+          DeparturePlace := WagePostingNapa.GetBranchAddress(BranchNo);
+        ELSE
+          DeparturePlace := '';
+      END;
+    END;
+
+    PROCEDURE GetWorkFreeDay@1113400003(DateIn@1113400000 : Date;EmployeePar@1113400002 : Code[20]) Holidayfind : Boolean;
+    BEGIN
+    END;
+
+    PROCEDURE LookupEmployee@1113400008(VAR TEEmployee@1113400000 : Record 5050250);
+    BEGIN
+    END;
+
+    PROCEDURE TaxToPay@2("AccountNo."@1000 : Code[20];JournalBatch@1001 : Code[20];"JobNo."@1002 : Code[20];VAR TempTableWages@1113400003 : TEMPORARY Record 5050259;PostYN@1113400005 : Boolean);
+    BEGIN
+    END;
+
+    PROCEDURE LookupPayType@1140000(VAR pPayType@1113400000 : Code[20]);
+    BEGIN
+      GetTESetup();
+      CASE TESetup."Payroll Version" OF
+        TESetup."Payroll Version"::Lessor: WagePostingLessor.LookupPayType(pPayType);
+        TESetup."Payroll Version"::Napa: WagePostingNapa.LookupPayType(pPayType);
+      END;
+    END;
+
+    PROCEDURE CheckPayType@1140001(VAR pPayType@1140000 : Code[20]);
+    BEGIN
+      GetTESetup();
+      CASE TESetup."Payroll Version" OF
+        TESetup."Payroll Version"::Lessor: WagePostingLessor.CheckPayType(pPayType);
+        TESetup."Payroll Version"::Napa: WagePostingNapa.CheckPayType(pPayType);
+      END;
+    END;
+
+    PROCEDURE LookupBatch@1140003(VAR BatchName@1113400000 : Code[20];VAR BatchTemplate@1113400002 : Code[10]);
+    BEGIN
+      GetTESetup();
+      CASE TESetup."Payroll Version" OF
+        TESetup."Payroll Version"::Lessor: WagePostingLessor.LookupBatch(BatchName);
+        TESetup."Payroll Version"::Napa: WagePostingNapa.LookupBatch(BatchName,BatchTemplate);
+      END;
+    END;
+
+    PROCEDURE CheckBatch@1140002(BatchName@1113400002 : Code[20];BatchTemplate@1113400001 : Code[10]);
+    BEGIN
+      GetTESetup();
+      CASE TESetup."Payroll Version" OF
+        TESetup."Payroll Version"::Lessor: WagePostingLessor.CheckBatch(BatchName);
+        TESetup."Payroll Version"::Napa: WagePostingNapa.CheckBatch(BatchName,BatchTemplate);
+      END;
+    END;
+
+    PROCEDURE TransferEmployee@1140006(VAR InsEmployee@1140004 : Integer;VAR ChangeEmployee@1140005 : Integer);
+    VAR
+      Text1000@1140011 : TextConst 'DEU=Sehr geehrter Herr;ENU=Dear Mr.';
+      Text1001@1140010 : TextConst 'DEU=Herr;ENU=Mr.';
+      Text1002@1140009 : TextConst 'DEU=Sehr geehrte Frau;ENU=Dear Mrs.';
+      Text1003@1140008 : TextConst 'DEU=Frau;ENU=Mrs.';
+      Text1004@1140007 : TextConst 'DEU=Mitarbeiter-Nr.;ENU=Employee-No.';
+    BEGIN
+    END;
+
+    PROCEDURE TransferTaxAmountToWages@1113400007(pCRKPostedAccount@1113400010 : Record 5050264;pCRKPostedPartAccountLine@1113400002 : Record 5050266;pTaxAmountFlat@1113400003 : Decimal;pTaxAmountRegular@1113400006 : Decimal);
+    VAR
+      lTEEmployee@1113400001 : Record 5050250;
+      lTEVouchType@1113400014 : Record 5050251;
+      lTaxAmountRev@1113400005 : Decimal;
+      lTaxAmountRegularRev@1113400004 : Decimal;
+      lDescription1@1113400000 : Text[100];
+    BEGIN
+      WITH pCRKPostedPartAccountLine DO BEGIN
+        lTEEmployee.GET("Employee No.");
+        lTEEmployee.TESTFIELD("Employee No. (Pay)");
+        lTEVouchType.GET("Voucher Type");
+
+        IF pTaxAmountFlat > 0 THEN
+          PostToPayrollVersion(pCRKPostedAccount,pCRKPostedPartAccountLine,lTEEmployee,pTaxAmountFlat,lTEVouchType."Pay Type Tax Regular",lTEVouchType.Description);
+        IF pTaxAmountFlat < 0 THEN BEGIN
+          lTaxAmountRev := pTaxAmountFlat * -1;
+          PostToPayrollVersion(pCRKPostedAccount,pCRKPostedPartAccountLine,lTEEmployee,lTaxAmountRev,lTEVouchType."Pay Type Tax Regular Reverse",lTEVouchType.Description);
+        END;
+        IF pTaxAmountRegular > 0 THEN
+          PostToPayrollVersion(pCRKPostedAccount,pCRKPostedPartAccountLine,lTEEmployee,pTaxAmountRegular,lTEVouchType."Pay Type Tax Flat",lTEVouchType.Description);
+        IF pTaxAmountRegular < 0 THEN BEGIN
+          lTaxAmountRegularRev := pTaxAmountRegular * -1;
+          PostToPayrollVersion(pCRKPostedAccount,pCRKPostedPartAccountLine,lTEEmployee,lTaxAmountRegularRev,lTEVouchType."Pay Type Tax Flat Reverse",lTEVouchType.Description);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE "-- local Functions"@1113400001();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetTESetup@1113400006();
+    BEGIN
+      TESetup.GET();
+    END;
+
+    LOCAL PROCEDURE PostToPayrollVersion@1113400000(pCRKPostedAccount@1113400007 : Record 5050264;pCRKPostedPartAccountLine@1113400006 : Record 5050266;pTEEmployee@1113400001 : Record 5050250;pPaymentAmmount@1113400008 : Decimal;pPayType@1113400009 : Code[20];pPayText@1113400010 : Text[100]);
+    VAR
+      lTESetup@1113400000 : Record 5050253;
+      lCRKLedgerEntry@1113400005 : Record 5050257;
+      lWagepostingNapa@1113400004 : Codeunit 5050255;
+      lWagepostingLessor@1113400003 : Codeunit 5050251;
+      lWagepostingOthers@1113400002 : Codeunit 5050270;
+    BEGIN
+      lTESetup.GET;
+      CASE lTESetup."Payroll Version" OF
+        lTESetup."Payroll Version"::Napa:
+          lWagepostingNapa.PostWagePayment(pPaymentAmmount,pPayType,pPayText,
+                      pTEEmployee."Employee No. (Pay)",lTESetup."Gen. Reg. Journal Batch Payr.",pCRKPostedPartAccountLine."Job No.",
+                      pCRKPostedAccount."Post Date",TRUE,lTESetup."Pay Type Certificate Reverse",pCRKPostedPartAccountLine."Account No.");
+        lTESetup."Payroll Version"::Lessor:
+          lWagepostingLessor.PostWagePayment(pPaymentAmmount,pPayType,pPayText,
+                      pTEEmployee."Employee No. (Pay)",lTESetup."Gen. Reg. Journal Batch Payr.",pCRKPostedPartAccountLine."Job No.",
+                      pCRKPostedAccount."Post Date",TRUE,lTESetup."Pay Type Certificate Reverse",pCRKPostedPartAccountLine."Account No.");
+        lTESetup."Payroll Version"::Others:
+          lWagepostingOthers.PostWagePayment(pPaymentAmmount,pPayType,pPayText,
+                      pTEEmployee."Employee No. (Pay)",pCRKPostedPartAccountLine."Job No.",
+                      pCRKPostedAccount."Post Date",TRUE,lTESetup."Pay Type Certificate Reverse",pCRKPostedPartAccountLine."Account No.",lCRKLedgerEntry);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

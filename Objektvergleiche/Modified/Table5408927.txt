@@ -1,0 +1,44 @@
+OBJECT Table 5408927 Document Property
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.07.17;
+    Time=12:00:00;
+    Version List=ECM2.1.00;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 10  ;   ;Fieldmapping No.    ;Integer       ;TableRelation="Fieldmapping Header"."Entry No." }
+    { 20  ;   ;Property Name       ;Text246        }
+    { 30  ;   ;Value               ;Text250        }
+    { 40  ;   ;Persistent          ;Boolean        }
+  }
+  KEYS
+  {
+    {    ;Fieldmapping No.                        ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE Func@1000000000(EntryNo@1000000000 : Integer;TableID@1000000001 : Integer;RecPosition@1000000002 : Text[1024];Object@1000000003 : 'Index,Report,Scan,File,Image,Tray,Print Document';ECMBridgeAction@1000000004 : 'Archive,Query';FileName@1000000005 : Text[250];BatchCode@1000000006 : Code[10];VAR FieldArray@1000000007 : ARRAY [4,1024] OF Variant;FieldCount@1000000008 : Integer;VAR ReturnValue@1000000009 : Variant);
+    BEGIN
+
+      CASE Value OF
+        '[TEST]':
+          BEGIN
+            ReturnValue := SYSTEM.TIME;
+          END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,75 @@
+OBJECT Codeunit 50003 ECM EventSubs
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.04.22;
+    Time=12:00:00;
+    Version List=KVSECM14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE AssignCertificateOfAchievement@50001(VAR SalesHeader@50001 : Record 36;SalesInvHdrNo@50000 : Code[20]);
+    VAR
+      ECMBridgeLoc@50002 : Codeunit 5408908;
+      queryLoc@50003 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.Query";
+      SalesInvHdrLoc@50004 : Record 112;
+      FieldmappingQueryCOALoc@50005 : Integer;
+      ECMBridgeSetupLoc@50006 : Record 5408911;
+      parameterLoc@50007 : Text;
+    BEGIN
+      //start KVS001.mfe
+      ECMBridgeSetupLoc.GET;
+
+      SalesInvHdrLoc.RESET;
+      IF SalesInvHdrLoc.GET(SalesInvHdrNo) THEN BEGIN
+        IF SalesInvHdrLoc.FINDFIRST THEN BEGIN
+          SalesInvHdrLoc.SETRANGE("No.",SalesInvHdrNo);
+          IF SalesInvHdrLoc.FINDFIRST THEN BEGIN
+            // Use Query-Fieldmapping
+            parameterLoc := ECMBridgeLoc.PerformMapping(1, SalesInvHdrLoc.TABLENAME, SalesInvHdrLoc.GETPOSITION(FALSE), ECMBridgeSetupLoc.FieldMapInvLedgerEntriesQry);
+            // MESSAGE(parameterLoc);
+            ECMBridgeLoc.InitECMBridge;
+            queryLoc := queryLoc.Query(ECMBridgeLoc.GetClientSession);
+            queryLoc.SetFieldValues(parameterLoc);
+            IF queryLoc.Search > 0 THEN BEGIN
+              REPEAT
+                // reindex with indexfieldmapping
+                parameterLoc := ECMBridgeLoc.PerformMapping(0, SalesInvHdrLoc.TABLENAME, SalesInvHdrLoc.GETPOSITION(FALSE), ECMBridgeSetupLoc.FieldMapInvLedgerEntries);
+                queryLoc.SetIndexValues(parameterLoc);
+                queryLoc.Update;
+              UNTIL NOT queryLoc.Next;
+            END;
+          END;
+        END;
+      END;
+      //stop KVS001.mfe
+    END;
+
+    [EventSubscriber(Codeunit,80,OnAfterPostSalesDoc,"",Error,Skip)]
+    PROCEDURE OnAfterPostSalesDocAssignCertificateOfAchievement@50000(VAR SalesHeader@50000 : Record 36;VAR GenJnlPostLine@50001 : Codeunit 12;SalesShptHdrNo@50002 : Code[20];RetRcpHdrNo@50003 : Code[20];SalesInvHdrNo@50004 : Code[20];SalesCrMemoHdrNo@50005 : Code[20]);
+    BEGIN
+      //start KVS001.mfe
+      AssignCertificateOfAchievement(SalesHeader,SalesInvHdrNo);
+      //stop KVS001.mfe
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 KVS035  2021-06-04  MFE     1509         Subscriber OnAfterPostSalesDocAssignCertificateOfAchievement
+    }
+    END.
+  }
+}
+

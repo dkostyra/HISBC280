@@ -1,0 +1,1072 @@
+OBJECT Codeunit 5048891 Report Utilities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.03.23;
+    Time=09:51:21;
+    Version List=ZPE13.00.30,HIS14.01,KVS14.26;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TextBlockArray@5048750 : ARRAY [200] OF Text;
+      TextHeaderArray@5048751 : ARRAY [200] OF Text;
+      BlockNo@5048752 : Integer;
+      DocLineFormatRec@5048753 : Record 5048750;
+      SalesDocText@5048754 : Record 5048850;
+      C_KFW001@5048755 : TextConst 'DEU=Textblîcke werden im Beleg %1 nicht unterstÅtzt.;ENU=Text blocks are not supported for document %1.';
+      C_KFW002@5048756 : TextConst 'DEU=Textblîcke werden im Verkaufsbeleg %1 nicht unterstÅtzt.;ENU=Text blocks are not supported for sales doc. %1.';
+      C_KFW003@5048757 : TextConst 'DEU=Textblîcke werden im geb. Verkaufsbeleg %1 nicht unterstÅtzt.;ENU=Text blocks are not supported for posted sales doc. %1.';
+      C_KFW004@5048758 : TextConst 'DEU=Textblîcke werden im Einkaufsbeleg %1 nicht unterstÅtzt.;ENU=Text blocks are not supported for purch. doc. %1.';
+      C_KFW005@5048759 : TextConst 'DEU=Textblîcke werden im geb. Einkaufsbeleg %1 nicht unterstÅtzt.;ENU=Text blocks are not supported for posted purch. doc. %1.';
+      CRLF@5048760 : Text[2];
+      ProFormaDocType@5048761 : ' ,Order,Invoice,Credit Memo';
+      C_KFW006@5048762 : TextConst 'DEU=ist in Proformabelegen noch nicht berÅcksichtigt;ENU=is not supported yet in pro forma documents';
+      C_KFW007@5048763 : TextConst 'DEU=Fehler beim Finden der Verkaufsbelegtext. Im Proformafall muss noch die Belegart gesetzt werden.;ENU=Error on finding sales document texts. In pro forma documents a document type must be set.';
+      C_KFW008@5048764 : TextConst 'DEU=Die maximale Anzahl von %1 unterstÅtzten Textblîcken wurde erreicht.;ENU=The maximum of %1 supported text blocks is reacheded.';
+
+    PROCEDURE FindTextBlocks@5048750(ReportIDPar@5048750 : Text[30];DocNoPar@5048751 : Code[20];DocLineNoPar@5048753 : Integer;PosPar@5048754 : Integer) BlockCountRet : Integer;
+    VAR
+      DocTextLoc@5048760 : Record 5048850;
+      ReportIDLoc@5048761 : Integer;
+      ReturnValue@5487186 : Integer;
+      HandledLoc@5487185 : Boolean;
+    BEGIN
+      IF NOT EVALUATE(ReportIDLoc,COPYSTR(ReportIDPar,7)) THEN
+        EXIT;
+
+      BlockCountRet := 0;
+      FOR BlockNo := 1 TO ARRAYLEN(TextBlockArray) DO BEGIN
+        TextBlockArray[BlockNo] := '';
+      END;
+
+      // Start ZPE001.tme
+      HandledLoc := FALSE;
+      ReturnValue := 0;
+      OnFindTextBlocksOnBeforeCaseReportID(ReportIDPar,DocNoPar,DocLineNoPar,PosPar,ReturnValue,HandledLoc);
+      IF HandledLoc THEN BEGIN
+        BlockCountRet := ReturnValue;
+        EXIT;
+      END;
+      // Stop ZPE001.tme
+      CASE ReportIDLoc OF
+        // start kfw003.tmi
+        //REPORT::"Sales - Quote",REPORT::"Order Confirmation",REPORT::"Sales - Pro forma invoice",REPORT::"Blanket Sales Order":
+        // HIS.DAKO++
+        REPORT::"HIN - Sales Quote",
+        REPORT::"HIN - Sales Confirmation",
+        REPORT::"HIN - Sales Pro forma invoice",
+        REPORT::"HIN - Sales Pro forma Cr.Memo",
+        REPORT::"HWS Order Confirmation",
+        REPORT::"HWS - Sales Pro forma invoice",
+        REPORT::"Order Confirmation HIS",
+        REPORT::"Blanket Sales Order HIS",
+        // HIS.DAKO--
+        REPORT::"Sales - Quote",REPORT::"Order Confirmation",
+        REPORT::"Sales - Pro forma invoice",
+        REPORT::"Blanket Sales Order",
+        REPORT::"Return Order Confirmation"
+          : BlockCountRet := FindSalesTextBlocks(ReportIDLoc,DocNoPar,DocLineNoPar,PosPar);
+        //REPORT::"Sales - Invoice",REPORT::"Sales - Credit Memo",REPORT::"Sales - Shipment":
+        // DAKO++
+        REPORT::"HIN - Sales Shipment",
+        REPORT::"HWS - Sales Shipment",
+        REPORT::"HWS - Sales Invoice",
+        REPORT::"HWS - Sales Credit Memo",
+        REPORT::"HBP - Sales Invoice",
+        REPORT::"Sales - Invoice HIS",
+        REPORT::"Sales - Shipment HIS",
+        REPORT::"Sales - Return Receipt HIS",
+        // DAKO--
+        // START KVS001.stw
+        REPORT::"HR - Sales - Invoice",
+        REPORT::"HR - Sales - Credit Memo",
+        REPORT::"JQ Pmt. Import",
+        REPORT::"HIN - Sales Invoice",
+        REPORT::"HIN - Sales Credit Memo",
+        REPORT::"HIN Sales Closing Adv. Invoice",
+        REPORT::"Sales - Closing Adv. Invoice",  // HIS.DAKO
+        REPORT::"HWS Sales Closing Adv. Invoice",
+        // STOP KVS001.stw
+        REPORT::"Sales - Invoice",
+        REPORT::"Sales - Credit Memo",
+        REPORT::"Sales - Shipment",
+        REPORT::"Sales - Return Receipt"
+          : BlockCountRet := FindPostedSalesTextBlocks(ReportIDLoc,DocNoPar,DocLineNoPar,PosPar);
+        //REPORT::"Purchase - Quote",REPORT::Order,REPORT::"Blanket Purchase Order":
+        // HIS.DAKO++
+        REPORT::"HR - Order",
+        REPORT::"HIN - Order",
+        REPORT::"HLG - Order",
+        REPORT::"HLA - Order",
+        REPORT::"HWS - Order",
+        REPORT::"Purchase - Quote HIS",
+        REPORT::"Order HIS",
+        REPORT::"Blanket Purchase Order HIS",
+        REPORT::"Return Order HIS",
+        REPORT::"HLG Purchase - Quote",
+        REPORT::"HILS - Order",
+        // HIS.DAKO--
+        REPORT::"Purchase - Quote",
+        REPORT::Order,
+        REPORT::"Blanket Purchase Order",
+        REPORT::"Return Order"
+          : BlockCountRet := FindPurchTextBlocks(ReportIDLoc,DocNoPar,DocLineNoPar,PosPar);
+        REPORT::"Purchase - Return Shipment",
+        // HIS.DAKO++
+        REPORT::"Purchase - Return Shipment HIS"
+          : BlockCountRet := FindPostedPurchaseTextBlocks(ReportIDLoc,DocNoPar,DocLineNoPar,PosPar);
+        // stop kfw003.tmi
+        // START KFW007.dde + kfw010.tmi
+        //REPORT::"Sales - Quote",
+        //REPORT::"Order Confirmation",
+        REPORT::"Service Quote",
+        REPORT::"Service Order",
+        // stop kfw010.tmi
+        REPORT::"Service - Pro Forma Invoice"
+          : BlockCountRet := FindServiceTextBlocks(ReportIDLoc,DocNoPar,DocLineNoPar,PosPar);
+        // STOP KFW007.dde
+        ELSE
+          ERROR(C_KFW001,ReportIDLoc);
+      END;
+    END;
+
+    LOCAL PROCEDURE FindSalesTextBlocks@5048751(ReportIDPar@5048750 : Integer;DocNoPar@5048751 : Code[20];DocLineNoPar@5048752 : Integer;PosPar@5048753 : Integer) BlockCountRet : Integer;
+    VAR
+      DocTextLoc@5048760 : Record 5048850;
+      HandledLoc@5487185 : Boolean;
+    BEGIN
+      WITH DocTextLoc DO BEGIN
+        BlockNo := 0;
+        BlockCountRet := 0;
+        RESET;
+        SETRANGE("Document No.",DocNoPar);
+        SETRANGE("Document Line No.",DocLineNoPar);
+        SETRANGE(Position, PosPar);
+
+        // Set filter depending on ReportID
+        // Start ZPE001.tme
+        HandledLoc := FALSE;
+        OnFindSalesTextBlocksOnBeforeSetFilterCaseReportID(ReportIDPar,DocNoPar,DocLineNoPar,PosPar,HandledLoc);
+        IF NOT HandledLoc THEN BEGIN
+          CASE ReportIDPar OF
+            // HIS.DAKO++
+            REPORT::"HIN - Sales Quote",
+            REPORT::"Sales - Quote HIS",
+            // HIS.DAKO--
+            REPORT::"Sales - Quote":
+              BEGIN
+                SETRANGE("Document Type","Document Type"::Quote);
+                SETRANGE("Quote Print",TRUE);
+              END;
+            // HIS.DAKO++
+            REPORT::"HIN - Sales Confirmation",
+            REPORT::"HWS Order Confirmation",
+            REPORT::"Order Confirmation HIS",
+            // HIS.DAKO--
+            REPORT::"Order Confirmation":
+              BEGIN
+                SETRANGE("Document Type","Document Type"::Order);
+                SETRANGE("Order Print",TRUE);
+              END;
+            // start kfw006.tmi
+            //REPORT::"Sales - Pro forma invoice":
+            // HIS.DAKO++
+            REPORT::"HIN - Sales Pro forma invoice",
+            REPORT::"HWS - Sales Pro forma invoice",
+            // HIS.DAKO--
+            REPORT::"Sales - Pro forma invoice":
+            // stop kfw006.tmi
+              BEGIN
+                // START KFW002.stw
+                // SETRANGE("Document Type","Document Type"::Order);
+                CASE ProFormaDocType OF
+                  ProFormaDocType::Order: SETRANGE("Document Type","Document Type"::Order);
+                  ProFormaDocType::Invoice: SETRANGE("Document Type","Document Type"::Invoice);
+                  ELSE
+                    ERROR(C_KFW007);
+                END;
+                // STOP KFW002.stw
+                SETRANGE("Posted Invoice Print",TRUE);
+              END;
+
+            // START KVS001.stw
+            REPORT::"HIN - Sales Pro forma Cr.Memo":
+              BEGIN
+                CASE ProFormaDocType OF
+                  ProFormaDocType::"Credit Memo": SETRANGE("Document Type","Document Type"::"Credit Memo");
+                  ELSE
+                    ERROR(C_KFW007);
+                END;
+                SETRANGE("Posted Credit Memo Print",TRUE);
+              END;
+            // STOP KVS001.stw
+
+            // start kfw001.tmi
+            // DAKO++
+            REPORT::"Blanket Sales Order HIS",
+            // DAKO--
+            REPORT::"Blanket Sales Order":
+              BEGIN
+                SETRANGE("Document Type","Document Type"::"Blanket Order");
+                SETRANGE("Blanket Order Print",TRUE);
+              END;
+            // stop kfw001.tmi
+
+            // start kfw003.tmi
+            REPORT::"Return Order Confirmation":
+              BEGIN
+                SETRANGE("Document Type","Document Type"::"Return Order");
+                SETRANGE("Return Order Print",TRUE);
+              END;
+            // stop kfw003.tmi
+
+            //DocTypePar::"Credit Memo":
+            //  SETRANGE("Posted Credit Memo Print",TRUE);
+
+            ELSE
+              ERROR(C_KFW002,ReportIDPar);
+          END;
+        END;
+        // Stop ZPE001.tme
+
+        IF NOT FINDSET(FALSE,FALSE) THEN
+          EXIT;
+        BlockNo := 1;
+        REPEAT
+          // While we have a Space-Separator, we append the text otherwise we start a new block
+          IF TextBlockArray[BlockNo] = '' THEN
+            TextBlockArray[BlockNo] := Text
+          ELSE
+            TextBlockArray[BlockNo] := TextBlockArray[BlockNo] + ' ' + Text;
+          IF Separator <> Separator::Space THEN
+            BlockNo := BlockNo + 1;
+        UNTIL (NEXT = 0) OR (BlockNo > ARRAYLEN(TextBlockArray));
+        IF (BlockNo > ARRAYLEN(TextBlockArray)) OR (Separator <> Separator::Space) THEN
+          BlockCountRet := BlockNo - 1
+        ELSE
+          BlockCountRet := BlockNo;
+        // start kfw005.tmi
+        IF BlockNo > ARRAYLEN(TextBlockArray) THEN BEGIN
+          MESSAGE(C_KFW008,ARRAYLEN(TextBlockArray));
+        END;
+        // stop kfw005.tmi
+      END;
+    END;
+
+    LOCAL PROCEDURE FindPostedSalesTextBlocks@5048752(ReportIDPar@5048750 : Integer;DocNoPar@5048751 : Code[20];DocLineNoPar@5048752 : Integer;PosPar@5048753 : Integer) BlockCountRet : Integer;
+    VAR
+      DocTextLoc@5048760 : Record 5048852;
+      HandledLoc@5487185 : Boolean;
+    BEGIN
+      WITH DocTextLoc DO BEGIN
+        BlockNo := 0;
+        BlockCountRet := 0;
+        RESET;
+        SETRANGE("Document No.",DocNoPar);
+        SETRANGE("Document Line No.",DocLineNoPar);
+        SETRANGE(Position, PosPar);
+
+        // Set filter depending on ReportID
+        // Start ZPE001.tme
+        HandledLoc := FALSE;
+        OnFindPostedSalesTextBlocksOnBeforeSetFilterCaseReportID(ReportIDPar,DocNoPar,DocLineNoPar,PosPar,HandledLoc);
+        IF NOT HandledLoc THEN BEGIN
+          CASE ReportIDPar OF
+            // START KVS001.stw
+            REPORT::"JQ Pmt. Import",
+            // STOP KVS001.stw
+            // HIS.DAKO++
+            REPORT::"HR - Sales - Invoice",
+            REPORT::"HIN - Sales Invoice",
+            REPORT::"HWS Order Confirmation",
+            REPORT::"HWS - Sales Pro forma invoice",
+            REPORT::"HWS - Sales Shipment",
+            REPORT::"HWS - Sales Invoice",
+            REPORT::"HWS - Sales Credit Memo",
+            REPORT::"HWS Sales Closing Adv. Invoice",
+            REPORT::"Sales - Closing Adv. Invoice",  // HIS.DAKO
+            REPORT::"HIN Sales Closing Adv. Invoice",
+            REPORT::"Sales - Invoice HIS",
+            REPORT::"Sales - Shipment HIS",
+            REPORT::"HBP - Sales Invoice",
+            // HIS.DAKO--
+            REPORT::"Sales - Invoice":
+              BEGIN
+                SETRANGE("Document Type","Document Type"::Invoice);
+                SETRANGE("Posted Invoice Print",TRUE);
+              END;
+            // HIS.DAKO++
+            REPORT::"HIN - Sales Credit Memo",
+            REPORT::"HIN - Sales Shipment",
+            REPORT::"HR - Sales - Credit Memo",
+            // HIS.DAKO--
+            REPORT::"Sales - Credit Memo":
+              BEGIN
+                SETRANGE("Document Type","Document Type"::"Credit Memo");
+                SETRANGE("Posted Credit Memo Print",TRUE);
+              END;
+            // HIS.DAKO++
+            REPORT::"HIN - Sales Pro forma Cr.Memo",
+            // HIS.DAKO--
+            REPORT::"Sales - Shipment":
+              BEGIN
+                SETRANGE("Document Type","Document Type"::Shipment);
+                SETRANGE("Posted Shipment Print",TRUE);
+              END;
+            // start kfw003.tmi
+            // HIS.DAKO++
+            REPORT::"Sales - Return Receipt HIS",
+            // HIS.DAKO--
+            REPORT::"Sales - Return Receipt":
+              BEGIN
+                SETRANGE("Document Type","Document Type"::"Return Receipt");
+                SETRANGE("Posted Return Receipt",TRUE);
+              END;
+            // stop kfw003.tmi
+            ELSE
+              ERROR(C_KFW003,ReportIDPar);
+          END;
+        END;
+        // Stop ZPE001.tme
+        IF NOT FINDSET(FALSE,FALSE) THEN
+          EXIT;
+        BlockNo := 1;
+        REPEAT
+          // While we have a Space-Separator, we append the text otherwise we start a new block
+          IF TextBlockArray[BlockNo] = '' THEN
+            TextBlockArray[BlockNo] := Text
+          ELSE
+            TextBlockArray[BlockNo] := TextBlockArray[BlockNo] + ' ' + Text;
+          IF Separator <> Separator::Space THEN
+            BlockNo := BlockNo + 1;
+        UNTIL (NEXT = 0) OR (BlockNo > ARRAYLEN(TextBlockArray));
+        IF (BlockNo > ARRAYLEN(TextBlockArray)) OR (Separator <> Separator::Space) THEN
+          BlockCountRet := BlockNo - 1
+        ELSE
+          BlockCountRet := BlockNo;
+        // start kfw005.tmi
+        IF BlockNo > ARRAYLEN(TextBlockArray) THEN BEGIN
+          MESSAGE(C_KFW008,ARRAYLEN(TextBlockArray));
+        END;
+        // stop kfw005.tmi
+      END;
+    END;
+
+    LOCAL PROCEDURE FindPurchTextBlocks@5048753(ReportIDPar@5048750 : Integer;DocNoPar@5048751 : Code[20];DocLineNoPar@5048752 : Integer;PosPar@5048753 : Integer) BlockCountRet : Integer;
+    VAR
+      DocTextLoc@5048760 : Record 5048855;
+    BEGIN
+      WITH DocTextLoc DO BEGIN
+        BlockNo := 0;
+        BlockCountRet := 0;
+        RESET;
+        SETRANGE("Document No.",DocNoPar);
+        SETRANGE("Document Line No.",DocLineNoPar);
+        SETRANGE(Position, PosPar);
+
+        // Set filter depending on ReportID
+        CASE ReportIDPar OF
+          // HIS.DAKO++
+          REPORT::"Purchase - Quote HIS",
+          REPORT::"HLG Purchase - Quote",
+          // HIS.DAKO--
+          REPORT::"Purchase - Quote":
+            BEGIN
+              SETRANGE("Document Type","Document Type"::Quote);
+              SETRANGE("Quote Print",TRUE);
+            END;
+          // HIS.DAKO++
+          REPORT::"HIN - Order",
+          REPORT::"HWS - Order",
+          REPORT::"HLG - Order",
+          REPORT::"HLA - Order",
+          REPORT::"Order HIS",
+          REPORT::"HILS - Order",
+          // HIS.DAKO--
+          // START KVS001.stw
+          REPORT::"HR - Order",
+          // STOP KVS001.stw
+          REPORT::Order:
+            BEGIN
+              SETRANGE("Document Type","Document Type"::Order);
+              SETRANGE("Order Print",TRUE);
+            END;
+          // start kfw001.tmi
+          // HIS.DAKO++
+          REPORT::"Blanket Purchase Order HIS",
+          // HIS.DAKO--
+          REPORT::"Blanket Purchase Order":
+            BEGIN
+              SETRANGE("Document Type","Document Type"::"Blanket Order");
+              SETRANGE("Blanket Order Print",TRUE);
+            END;
+          // stop kfw001.tmi
+          // start kfw003.tmi
+          // HIS.DAKO++
+          REPORT::"Return Order HIS",
+          REPORT::"Return Order":
+            BEGIN
+              SETRANGE("Document Type","Document Type"::"Return Order");
+              SETRANGE("Return Order Print",TRUE);
+            END;
+          // stop kfw003.tmi
+          ELSE
+            ERROR(C_KFW004,ReportIDPar);
+        END;
+
+        IF NOT FINDSET(FALSE,FALSE) THEN
+          EXIT;
+        BlockNo := 1;
+        REPEAT
+          // While we have a Space-Separator, we append the text otherwise we start a new block
+          IF TextBlockArray[BlockNo] = '' THEN
+            TextBlockArray[BlockNo] := Text
+          ELSE
+            TextBlockArray[BlockNo] := TextBlockArray[BlockNo] + ' ' + Text;
+          IF Separator <> Separator::Space THEN
+            BlockNo := BlockNo + 1;
+        UNTIL (NEXT=0) OR (BlockNo>ARRAYLEN(TextBlockArray));
+        IF (BlockNo>ARRAYLEN(TextBlockArray)) OR (Separator<>Separator::Space) THEN
+          BlockCountRet := BlockNo - 1
+        ELSE
+          BlockCountRet := BlockNo;
+        // start kfw005.tmi
+        IF BlockNo>ARRAYLEN(TextBlockArray) THEN BEGIN
+          MESSAGE(C_KFW008,ARRAYLEN(TextBlockArray));
+        END;
+        // stop kfw005.tmi
+      END;
+    END;
+
+    LOCAL PROCEDURE FindPostedPurchaseTextBlocks@5048754(ReportIDPar@5048750 : Integer;DocNoPar@5048751 : Code[20];DocLineNoPar@5048752 : Integer;PosPar@5048753 : Integer) BlockCountRet : Integer;
+    VAR
+      DocTextLoc@5048760 : Record 5048857;
+    BEGIN
+      WITH DocTextLoc DO BEGIN
+        BlockNo := 0;
+        BlockCountRet := 0;
+        RESET;
+        SETRANGE("Document No.",DocNoPar);
+        SETRANGE("Document Line No.",DocLineNoPar);
+        SETRANGE(Position, PosPar);
+
+        // Set filter depending on ReportID
+        CASE ReportIDPar OF
+          REPORT::"Purchase - Return Shipment":
+            BEGIN
+              SETRANGE("Document Type","Document Type"::"Return Shipment");
+              SETRANGE("Posted Return Shipment",TRUE);
+            END;
+          ELSE
+            ERROR(C_KFW003,ReportIDPar);
+        END;
+
+        IF NOT FINDSET(FALSE,FALSE) THEN
+          EXIT;
+        BlockNo := 1;
+        REPEAT
+          // While we have a Space-Separator, we append the text otherwise we start a new block
+          IF TextBlockArray[BlockNo] = '' THEN
+            TextBlockArray[BlockNo] := Text
+          ELSE
+            TextBlockArray[BlockNo] := TextBlockArray[BlockNo] + ' ' + Text;
+          IF Separator <> Separator::Space THEN
+            BlockNo := BlockNo + 1;
+        UNTIL (NEXT = 0) OR (BlockNo > ARRAYLEN(TextBlockArray));
+        IF (BlockNo > ARRAYLEN(TextBlockArray)) OR (Separator <> Separator::Space) THEN
+          BlockCountRet := BlockNo - 1
+        ELSE
+          BlockCountRet := BlockNo;
+        // start kfw005.tmi
+        IF BlockNo > ARRAYLEN(TextBlockArray) THEN BEGIN
+          MESSAGE(C_KFW008,ARRAYLEN(TextBlockArray));
+        END;
+        // stop kfw005.tmi
+      END;
+    END;
+
+    PROCEDURE FindTextBlocksArchive@5048755(ReportIDPar@5048750 : Text[30];DocNoPar@5048751 : Code[20];VersionNoPar@5048752 : Integer;DocLineNoPar@5048753 : Integer;PosPar@5048754 : Integer) BlockCountRet : Integer;
+    VAR
+      DocTextLoc@5048760 : Record 5048850;
+      ReportIDLoc@5048761 : Integer;
+    BEGIN
+      IF NOT EVALUATE(ReportIDLoc,COPYSTR(ReportIDPar,7)) THEN
+        EXIT;
+
+      BlockCountRet := 0;
+      FOR BlockNo := 1 TO ARRAYLEN(TextBlockArray) DO BEGIN
+        TextBlockArray[BlockNo] := '';
+      END;
+
+      CASE ReportIDLoc OF
+        REPORT::"Archived Sales Quote",
+        REPORT::"Archived Sales Order"
+          : BlockCountRet := FindSalesTextBlocksArchive(ReportIDLoc,DocNoPar,VersionNoPar,DocLineNoPar,PosPar);
+        ELSE
+          ERROR(C_KFW001,ReportIDLoc);
+      END;
+    END;
+
+    LOCAL PROCEDURE FindSalesTextBlocksArchive@5048756(ReportIDPar@5048750 : Integer;DocNoPar@5048751 : Code[20];VersionNoPar@5048752 : Integer;DocLineNoPar@5048753 : Integer;PosPar@5048754 : Integer) BlockCountRet : Integer;
+    VAR
+      DocTextLoc@5048760 : Record 5048851;
+    BEGIN
+      WITH DocTextLoc DO BEGIN
+        BlockNo := 0;
+        BlockCountRet := 0;
+        RESET;
+        SETRANGE("Document No.",DocNoPar);
+        SETRANGE("Version No.",VersionNoPar);
+        SETRANGE("Document Line No.",DocLineNoPar);
+        SETRANGE(Position, PosPar);
+
+        // Set filter depending on ReportID
+        CASE ReportIDPar OF
+          REPORT::"Archived Sales Quote":
+            BEGIN
+              SETRANGE("Document Type","Document Type"::Quote);
+              SETRANGE("Quote Print",TRUE);
+            END;
+          REPORT::"Archived Sales Order":
+            BEGIN
+              SETRANGE("Document Type","Document Type"::Order);
+              SETRANGE("Quote Print",TRUE);
+            END;
+          ELSE
+            ERROR(C_KFW002,ReportIDPar);
+        END;
+
+        IF NOT FINDSET(FALSE,FALSE) THEN
+          EXIT;
+        BlockNo := 1;
+        REPEAT
+          // While we have a Space-Separator, we append the text otherwise we start a new block
+          IF TextBlockArray[BlockNo] = '' THEN
+            TextBlockArray[BlockNo] := Text
+          ELSE
+            TextBlockArray[BlockNo] := TextBlockArray[BlockNo] + ' ' + Text;
+          IF Separator <> Separator::Space THEN
+            BlockNo := BlockNo + 1;
+        UNTIL (NEXT=0) OR (BlockNo>ARRAYLEN(TextBlockArray));
+        IF (BlockNo>ARRAYLEN(TextBlockArray)) OR (Separator<>Separator::Space) THEN
+          BlockCountRet := BlockNo - 1
+        ELSE
+          BlockCountRet := BlockNo;
+        IF BlockNo>ARRAYLEN(TextBlockArray) THEN BEGIN
+          MESSAGE(C_KFW008,ARRAYLEN(TextBlockArray));
+        END;
+      END;
+    END;
+
+    PROCEDURE FindExtTextBlocks@5048757(ReportIDPar@5048750 : Text[30];ExtTextNoPar@5048751 : Code[20];DatePar@5048752 : Date;LanguageCodePar@5048753 : Code[10]) BlockCountRet : Integer;
+    VAR
+      ExtTextHdrLoc@5048760 : Record 279;
+      ExtTextLineLoc@5048761 : Record 280;
+      ReportIDLoc@5048762 : Integer;
+    BEGIN
+      BlockNo := 0;
+      BlockCountRet := 0;
+      InitTextBlocks;
+
+      IF NOT EVALUATE(ReportIDLoc,COPYSTR(ReportIDPar,7)) THEN
+        EXIT;
+      IF ExtTextNoPar = '' THEN
+        EXIT;
+
+      ExtTextHdrLoc.RESET;
+      ExtTextHdrLoc.SETRANGE("Table Name",ExtTextHdrLoc."Table Name"::"Standard Text");
+      ExtTextHdrLoc.SETRANGE("No.",ExtTextNoPar);
+      ExtTextHdrLoc.SETCURRENTKEY(
+        "Table Name","No.","Language Code","All Language Codes","Starting Date","Ending Date");
+      ExtTextHdrLoc.SETRANGE("Starting Date",0D,DatePar);
+      ExtTextHdrLoc.SETFILTER("Ending Date",'%1..|%2',DatePar,0D);
+      IF LanguageCodePar = '' THEN BEGIN
+        ExtTextHdrLoc.SETRANGE("Language Code",'');
+        IF NOT ExtTextHdrLoc.FINDLAST THEN
+          EXIT;
+      END ELSE BEGIN
+        ExtTextHdrLoc.SETRANGE("Language Code",LanguageCodePar);
+        IF NOT ExtTextHdrLoc.FINDLAST THEN BEGIN
+          ExtTextHdrLoc.SETRANGE("All Language Codes",TRUE);
+          ExtTextHdrLoc.SETRANGE("Language Code",'');
+          IF NOT ExtTextHdrLoc.FINDLAST THEN
+            EXIT;
+        END;
+      END;
+
+      BlockNo := 1;
+
+      WITH ExtTextLineLoc DO BEGIN
+        REPEAT
+          RESET;
+          SETRANGE("Table Name",ExtTextHdrLoc."Table Name");
+          SETRANGE("No.",ExtTextHdrLoc."No.");
+          SETRANGE("Text No.",ExtTextHdrLoc."Text No.");
+          //SETRANGE("Language Code",LanguageCodePar);  // HIS.DAKO--
+          SETRANGE("Language Code",ExtTextHdrLoc."Language Code");  // HIS.DAKO++
+
+          IF NOT FINDSET(FALSE,FALSE) THEN
+            EXIT;
+          REPEAT
+            // While we have a Space-Separator, we append the text otherwise we start a new block
+            IF TextBlockArray[BlockNo] = '' THEN
+              TextBlockArray[BlockNo] := Text
+            ELSE
+              TextBlockArray[BlockNo] := TextBlockArray[BlockNo] + ' ' + Text;
+            IF Separator <> Separator::Space THEN
+              BlockNo := BlockNo + 1;
+          UNTIL (NEXT = 0) OR (BlockNo > ARRAYLEN(TextBlockArray));
+        UNTIL (ExtTextHdrLoc.NEXT = 0) OR (BlockNo > ARRAYLEN(TextBlockArray));
+        IF (BlockNo <= ARRAYLEN(TextBlockArray)) AND (Separator = Separator::Space) THEN
+          BlockNo := BlockNo + 1;
+        // start kfw005.tmi
+        IF BlockNo > ARRAYLEN(TextBlockArray) THEN BEGIN
+          MESSAGE(C_KFW008,ARRAYLEN(TextBlockArray));
+        END;
+        // stop kfw005.tmi
+      END;
+      BlockCountRet := BlockNo - 1;
+    END;
+
+    PROCEDURE FindExtTextBlocksWithHeader@5048759(ReportIDPar@5048750 : Text[30];ExtTextNoPar@5048751 : Code[20];DatePar@5048752 : Date;LanguageCodePar@5048753 : Code[10]) BlockCountRet : Integer;
+    VAR
+      ExtTextHdrLoc@5048760 : Record 279;
+      ExtTextLineLoc@5048761 : Record 280;
+      ReportIDLoc@5048762 : Integer;
+    BEGIN
+      BlockNo := 0;
+      BlockCountRet := 0;
+      InitTextBlocks;
+
+      IF NOT EVALUATE(ReportIDLoc,COPYSTR(ReportIDPar,7)) THEN
+        EXIT;
+      IF ExtTextNoPar = '' THEN
+        EXIT;
+
+      ExtTextHdrLoc.RESET;
+      ExtTextHdrLoc.SETRANGE("Table Name",ExtTextHdrLoc."Table Name"::"Standard Text");
+      ExtTextHdrLoc.SETRANGE("No.",ExtTextNoPar);
+      ExtTextHdrLoc.SETCURRENTKEY(
+        "Table Name","No.","Language Code","All Language Codes","Starting Date","Ending Date");
+      ExtTextHdrLoc.SETRANGE("Starting Date",0D,DatePar);
+      ExtTextHdrLoc.SETFILTER("Ending Date",'%1..|%2',DatePar,0D);
+      IF LanguageCodePar = '' THEN BEGIN
+        ExtTextHdrLoc.SETRANGE("Language Code",'');
+        IF NOT ExtTextHdrLoc.FINDLAST THEN
+          EXIT;
+      END ELSE BEGIN
+        ExtTextHdrLoc.SETRANGE("Language Code",LanguageCodePar);
+        IF NOT ExtTextHdrLoc.FINDLAST THEN BEGIN
+          ExtTextHdrLoc.SETRANGE("All Language Codes",TRUE);
+          ExtTextHdrLoc.SETRANGE("Language Code",'');
+          IF NOT ExtTextHdrLoc.FINDLAST THEN
+            EXIT;
+        END;
+      END;
+
+      BlockNo := 1;
+
+      WITH ExtTextLineLoc DO BEGIN
+        REPEAT
+          RESET;
+          SETRANGE("Table Name",ExtTextHdrLoc."Table Name");
+          SETRANGE("No.",ExtTextHdrLoc."No.");
+          SETRANGE("Text No.",ExtTextHdrLoc."Text No.");
+          SETRANGE("Language Code",LanguageCodePar);
+
+          IF NOT FINDSET(FALSE,FALSE) THEN
+            EXIT;
+          REPEAT
+            // While we have a Space-Separator, we append the text otherwise we start a new block
+            IF TextBlockArray[BlockNo] = '' THEN
+              TextBlockArray[BlockNo] := Text
+            ELSE
+              TextBlockArray[BlockNo] := TextBlockArray[BlockNo] + ' ' + Text;
+
+            IF Separator <> Separator::Space THEN BEGIN
+              IF TextHeaderArray[BlockNo] = '' THEN BEGIN
+                TextHeaderArray[BlockNo] := TextBlockArray[BlockNo];
+                TextBlockArray[BlockNo] := '';
+              END;
+              IF Text = '' THEN
+                BlockNo := BlockNo + 1;
+            END;
+          UNTIL (NEXT = 0) OR (BlockNo > ARRAYLEN(TextBlockArray));
+          // include last block, if we donÔt have an empty line at the end ...
+          IF BlockNo <= ARRAYLEN(TextBlockArray) THEN
+            IF (TextHeaderArray[BlockNo] <> '') OR (TextBlockArray[BlockNo] <> '') THEN
+              BlockNo := BlockNo + 1;
+        UNTIL (ExtTextHdrLoc.NEXT = 0) OR (BlockNo > ARRAYLEN(TextBlockArray));
+        IF (BlockNo <= ARRAYLEN(TextBlockArray)) AND (Separator = Separator::Space) THEN
+          BlockNo := BlockNo + 1;
+        // start kfw005.tmi
+        IF BlockNo > ARRAYLEN(TextBlockArray) THEN BEGIN
+          MESSAGE(C_KFW008,ARRAYLEN(TextBlockArray));
+        END;
+        // stop kfw005.tmi
+      END;
+      BlockCountRet := BlockNo - 1;
+    END;
+
+    PROCEDURE GetBlockLine@5048760(BlockNoPar@5048750 : Integer) TextBlockRet : Text;
+    BEGIN
+      TextBlockRet := '';
+      IF (BlockNoPar > 0) AND (BlockNoPar <= ARRAYLEN(TextBlockArray)) THEN
+        TextBlockRet := TextBlockArray[BlockNoPar];
+      EXIT;
+    END;
+
+    PROCEDURE GetBlockHeader@5048761(BlockNoPar@5048750 : Integer) TextBlockRet : Text;
+    BEGIN
+      TextBlockRet := '';
+      IF (BlockNoPar > 0) AND (BlockNoPar <= ARRAYLEN(TextHeaderArray)) THEN
+        TextBlockRet := TextHeaderArray[BlockNoPar];
+      EXIT;
+    END;
+
+    PROCEDURE GetSalesLineType@5048762(LineRecPar@5048750 : Record 37) LineTypeRet : Integer;
+    BEGIN
+      LineTypeRet := 0;
+
+      WITH LineRecPar DO BEGIN
+        CASE Type OF
+          Type::" ":
+            LineTypeRet := DocLineFormatRec."Line Type"::CommentLine;
+          Type::Heading:
+            LineTypeRet := DocLineFormatRec."Line Type"::HeaderLine;
+          Type::Subtotal:
+            LineTypeRet := DocLineFormatRec."Line Type"::SubtotalHeader;
+          Type::Bundle:
+            LineTypeRet := DocLineFormatRec."Line Type"::BundleHeader;
+          Type::"End-Subtotal/Bundle":
+            LineTypeRet := DocLineFormatRec."Line Type"::SubtotalBundleFooter;
+          ELSE
+            LineTypeRet := DocLineFormatRec."Line Type"::StandardLine;
+        END;
+        IF NOT ("Null Position" = "Null Position"::No) THEN
+          LineTypeRet := DocLineFormatRec."Line Type"::NullPosition;
+        IF NOT (Alternative = Alternative::" ") THEN
+          LineTypeRet := DocLineFormatRec."Line Type"::AlternativeLine;
+
+      END;
+    END;
+
+    PROCEDURE GetSalesArchiveLineType@5048763(LineRecPar@5048750 : Record 5108) LineTypeRet : Integer;
+    BEGIN
+      LineTypeRet := 0;
+
+      WITH LineRecPar DO BEGIN
+        CASE Type OF
+          Type::" ":
+            LineTypeRet := DocLineFormatRec."Line Type"::CommentLine;
+          Type::Heading:
+            LineTypeRet := DocLineFormatRec."Line Type"::HeaderLine;
+          Type::Subtotal:
+            LineTypeRet := DocLineFormatRec."Line Type"::SubtotalHeader;
+          Type::Bundle:
+            LineTypeRet := DocLineFormatRec."Line Type"::BundleHeader;
+          Type::"End-Subtotal/Bundle":
+            LineTypeRet := DocLineFormatRec."Line Type"::SubtotalBundleFooter;
+          ELSE
+            LineTypeRet := DocLineFormatRec."Line Type"::StandardLine;
+        END;
+        IF NOT ("Null Position" = "Null Position"::No) THEN
+          LineTypeRet := DocLineFormatRec."Line Type"::NullPosition;
+        IF NOT (Alternative = Alternative::" ") THEN
+          LineTypeRet := DocLineFormatRec."Line Type"::AlternativeLine;
+
+      END;
+    END;
+
+    PROCEDURE GetPurchLineType@5048764(LineRecPar@5048750 : Record 39) LineTypeRet : Integer;
+    BEGIN
+      LineTypeRet := 0;
+
+      WITH LineRecPar DO BEGIN
+        CASE Type OF
+          Type::" ":
+            LineTypeRet := DocLineFormatRec."Line Type"::CommentLine;
+          Type::Heading:
+            LineTypeRet := DocLineFormatRec."Line Type"::HeaderLine;
+          Type::Subtotal:
+            LineTypeRet := DocLineFormatRec."Line Type"::SubtotalHeader;
+          Type::Bundle:
+            LineTypeRet := DocLineFormatRec."Line Type"::BundleHeader;
+          Type::"End-Subtotal/Bundle":
+            LineTypeRet := DocLineFormatRec."Line Type"::SubtotalBundleFooter;
+          ELSE
+            LineTypeRet := DocLineFormatRec."Line Type"::StandardLine;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetPurchArchiveLineType@5048765(LineRecPar@5048750 : Record 5110) LineTypeRet : Integer;
+    BEGIN
+      LineTypeRet := 0;
+
+      WITH LineRecPar DO BEGIN
+        CASE Type OF
+          Type::" ":
+            LineTypeRet := DocLineFormatRec."Line Type"::CommentLine;
+          Type::Heading:
+            LineTypeRet := DocLineFormatRec."Line Type"::HeaderLine;
+          Type::Subtotal:
+            LineTypeRet := DocLineFormatRec."Line Type"::SubtotalHeader;
+          Type::Bundle:
+            LineTypeRet := DocLineFormatRec."Line Type"::BundleHeader;
+          Type::"End-Subtotal/Bundle":
+            LineTypeRet := DocLineFormatRec."Line Type"::SubtotalBundleFooter;
+          ELSE
+            LineTypeRet := DocLineFormatRec."Line Type"::StandardLine;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetServiceLineType@5048766(LineRecPar@5025850 : Record 5902) LineTypeRet : Integer;
+    BEGIN
+      // START KFW007.dde
+      LineTypeRet := 0;
+
+      WITH LineRecPar DO BEGIN
+        CASE Type OF
+          Type::" ":
+            LineTypeRet := DocLineFormatRec."Line Type"::CommentLine;
+          ELSE
+            LineTypeRet := DocLineFormatRec."Line Type"::StandardLine;
+        END;
+        IF NOT ("Null Position" = "Null Position"::No) THEN
+          LineTypeRet := DocLineFormatRec."Line Type"::NullPosition;
+      END;
+      // STOP KFW007.dde
+    END;
+
+    LOCAL PROCEDURE InitTextBlocks@5048781();
+    BEGIN
+      FOR BlockNo := 1 TO ARRAYLEN(TextBlockArray) DO BEGIN
+        TextBlockArray[BlockNo] := '';
+        TextHeaderArray[BlockNo] := '';
+      END;
+    END;
+
+    PROCEDURE GetSupportedReportsFilter@5048782() FilterRet : Text;
+    BEGIN
+      // start kfw003.tmi + kfw008.tmi
+      FilterRet := '204|205|206|207|208|210|215|216|404|405|410|6631|6636|6641|6646|67422|5048962';
+      // stop kfw003.tmi + kfw008.tmi
+      // START KVS001.stw
+      FilterRet := FilterRet + '|50001|50002|50003';
+      // STOP KVS001.stw
+    END;
+
+    PROCEDURE GetAddrBlockFromArray@5048783(AddrArrayPar@5048750 : ARRAY [10] OF Text[90]) BlockRet : Text;
+    VAR
+      i@5048760 : Integer;
+      MaxLengthLoc@5048761 : Integer;
+    BEGIN
+      // START KFW004.stw (11-> 10)
+      BlockRet := '';
+      IF (AddrArrayPar[1] <> '') OR
+         (AddrArrayPar[2] <> '')
+      THEN BEGIN
+        MaxLengthLoc := ARRAYLEN(AddrArrayPar);
+        FOR i := 1 TO MaxLengthLoc DO BEGIN
+          // skip emty lines at the end
+          IF AddrArrayPar[MaxLengthLoc + 1 - i] <> '' THEN BEGIN
+            BlockRet := AddrArrayPar[MaxLengthLoc + 1 - i] + GetCRLF + BlockRet;
+          END ELSE BEGIN
+            IF BlockRet <> '' THEN BEGIN
+              BlockRet := AddrArrayPar[MaxLengthLoc + 1 - i] + GetCRLF + BlockRet;
+            END;
+          END;
+        END;
+      END;
+      // STOP KFW004.stw
+    END;
+
+    PROCEDURE GetCRLF@5048784() : Text;
+    BEGIN
+      IF CRLF[1] <> 13 THEN BEGIN
+        CRLF[1] := 13;
+        CRLF[2] := 10;
+      END;
+      EXIT(CRLF);
+    END;
+
+    PROCEDURE SetSalesProformaDocType@5048785(SalesHeaderPar@5048750 : Record 36);
+    BEGIN
+      // START KFW002.stw
+      CASE SalesHeaderPar."Document Type" OF
+        SalesHeaderPar."Document Type"::Order: ProFormaDocType := ProFormaDocType::Order;
+        SalesHeaderPar."Document Type"::Invoice: ProFormaDocType := ProFormaDocType::Invoice;
+        // START KVS001.stw
+        SalesHeaderPar."Document Type"::"Credit Memo": ProFormaDocType := ProFormaDocType::"Credit Memo";
+        // STOP KVS001.stw
+        ELSE
+          SalesHeaderPar.FIELDERROR("Document Type",C_KFW006);
+      END;
+      // STOP KFW002.stw
+    END;
+
+    PROCEDURE SetServiceProformaDocType@5048786(ServiceHeaderPar@5048750 : Record 5900);
+    BEGIN
+      // START KFW007.dde
+      CASE ServiceHeaderPar."Document Type" OF
+        ServiceHeaderPar."Document Type"::Order: ProFormaDocType := ProFormaDocType::Order;
+        ServiceHeaderPar."Document Type"::Invoice: ProFormaDocType := ProFormaDocType::Invoice;
+        ELSE
+          ServiceHeaderPar.FIELDERROR("Document Type",C_KFW006);
+      END;
+      // STOP KFW007.dde
+    END;
+
+    LOCAL PROCEDURE FindServiceTextBlocks@5048787(ReportIDPar@5048750 : Integer;DocNoPar@5048751 : Code[20];DocLineNoPar@5048752 : Integer;PosPar@5048753 : Integer) BlockCountRet : Integer;
+    VAR
+      DocTextLoc@5048760 : Record 5048860;
+    BEGIN
+      // START KFW007.dde
+      WITH DocTextLoc DO BEGIN
+        BlockNo := 0;
+        BlockCountRet := 0;
+        RESET;
+        SETRANGE("Document No.",DocNoPar);
+        SETRANGE("Document Line No.",DocLineNoPar);
+        SETRANGE(Position, PosPar);
+
+        // Set filter depending on ReportID
+        CASE ReportIDPar OF
+          REPORT::"Service Quote":
+            BEGIN
+              SETRANGE("Document Type","Document Type"::Quote);
+              SETRANGE("Service Quote Print",TRUE);
+            END;
+          REPORT::"Service Order":
+            BEGIN
+              SETRANGE("Document Type","Document Type"::Order);
+              SETRANGE("Service Order Print",TRUE);
+            END;
+          REPORT::"Service - Pro Forma Invoice":
+            BEGIN
+              CASE ProFormaDocType OF
+                ProFormaDocType::Order: SETRANGE("Document Type","Document Type"::Order);
+                ProFormaDocType::Invoice: SETRANGE("Document Type","Document Type"::Invoice);
+                ELSE
+                  ERROR(C_KFW007);
+              END;
+              SETRANGE("Service Invoice Print",TRUE);
+            END;
+          ELSE
+            ERROR(C_KFW002,ReportIDPar);
+        END;
+
+        IF NOT FINDSET(FALSE,FALSE) THEN
+          EXIT;
+        BlockNo := 1;
+        REPEAT
+          // While we have a Space-Separator, we append the text otherwise we start a new block
+          IF TextBlockArray[BlockNo] = '' THEN
+            TextBlockArray[BlockNo] := Text
+          ELSE
+            TextBlockArray[BlockNo] := TextBlockArray[BlockNo] + ' ' + Text;
+          IF Separator <> Separator::Space THEN
+            BlockNo := BlockNo + 1;
+        UNTIL (NEXT=0) OR (BlockNo>ARRAYLEN(TextBlockArray));
+        IF (BlockNo>ARRAYLEN(TextBlockArray)) OR (Separator<>Separator::Space) THEN
+          BlockCountRet := BlockNo - 1
+        ELSE
+          BlockCountRet := BlockNo;
+        IF BlockNo>ARRAYLEN(TextBlockArray) THEN BEGIN
+          MESSAGE(C_KFW008,ARRAYLEN(TextBlockArray));
+        END;
+      END;
+      // STOP KFW007.dde
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFindTextBlocksOnBeforeCaseReportID@5487185(ReportID@5487188 : Text[30];DocNo@5487187 : Code[20];DocLineNo@5487186 : Integer;Pos@5487185 : Integer;VAR Returnvalue@5487189 : Integer;VAR Handled@5487190 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFindSalesTextBlocksOnBeforeSetFilterCaseReportID@5487186(ReportID@5487188 : Integer;DocNo@5487187 : Code[20];DocLineNo@5487186 : Integer;Pos@5487185 : Integer;VAR Handled@5487190 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnFindPostedSalesTextBlocksOnBeforeSetFilterCaseReportID@5487189(ReportID@5487188 : Integer;DocNo@5487187 : Code[20];DocLineNo@5487186 : Integer;Pos@5487185 : Integer;VAR Handled@5487190 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION Framework (KFW)
+      ---------------------------------------------------------------
+      This codeunit is a collection of utilitiy functions used in Reports
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      DDE Daniel Detzel
+      STW Stephan Weidmann
+      TMI Thomas Milz
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2013-12-10  TMI  360          created
+      001 2014-06-27  TMI  428          Included
+                                        - 210 "Blanket Order" and
+                                        - 410 "Blanket Purchase Order" to support text blocks
+      002 2014-10-14  stw  588          Proforma-Printing for Order Or Invoice
+      003 2014-11-15  tmi  554          Included
+                                        - 6631 Return Order Confirmation
+                                        - 6636 Purchase - Return Shipment
+                                        - 6641 Return Order
+                                        - 6646 Sales - Return Receipt
+      004 2015-08-14  stw  867          Delete Name-4 Fields
+      005 2016-02-03  TMI               Increase MaxBlockLimit to 200, Add Message if limit is reached
+      006 2016-03-17  TMI               Include KFW Master Document
+      007 2016-03-30  dde  1154         New functions "SetServiceProformaDocType" & "GetServiceLineType"
+      008 2016-05-25  TMI  1218         Include archived documents
+                                        New Functions:
+                                        - FindTextBlocksArchive
+                                        - findSalesTextBlocksArchive
+                                        - GetSalesArchiveLineType
+      009 2017-01-26  TMI  29           Extensions for generic MasterDoc
+                                        New Functions:
+                                        - GetPurchArchiveLineType
+      010 2017-05-18  TMI  29           Fix service doc text selection
+      011 2017-08-16  TMI  118          Fixed function naming
+      012 2017-09-22  DM   1707         OMA Tool suggestions applied
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      001 2019-02-02  tme 0515  new Publisher
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-09  stw     68,83,170,21,270,910,1222: Included Several Missing Reports
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HISXXX  2021-10-25  DAKO                 HôRMANN Reports included
+    }
+    END.
+  }
+}
+

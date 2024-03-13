@@ -1,0 +1,456 @@
+OBJECT Page 5056709 Soft-Terminal/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.05.17;
+    Time=13:30:36;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Soft-Terminal;
+               ENU=Soft-Terminal];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    DelayedInsert=No;
+    PageType=Card;
+    OnOpenPage=VAR
+                 LdBegActYear@1113500000 : Date;
+                 LdEndActYear@1113500001 : Date;
+                 LbNot@1113500002 : Boolean;
+               BEGIN
+                 GuStdServices.TvUserAccessCheck('F5056365');
+
+                 GrSetup.GET('1');
+                 GrSetup2.GET('1');
+
+                 GbComingActive := NOT GrSetup."CC/Soft Term. Coming Inactive";
+                 GbLeavingActive := NOT GrSetup."CC/Soft Term. Leaving Inactive";
+                 GbErrandActive := NOT GrSetup."CC/Soft Term. Errand Inactive";
+                 GbBreakActive := NOT GrSetup."CC/Soft Term. Break Inactive";
+                 GbEmplInfoActive := NOT GrSetup."CC/Soft Term. P. Info Inactive";
+                 GbEmplFileActive := NOT GrSetup."CC/Soft Term. P. File Inactive";
+                 GbCreateApplActive := NOT GrSetup."CC/Soft Term. Mk.Vac.Appl.ina.";
+                 GbApprApplActive := NOT GrSetup."CC/Soft Term. A.Vac.Appl.ina.";
+                 GbTCCreateApplActive := GrSetup2."CC/ST TC Make Corr. Pos1-21" > 0;
+                 GbTCApprApplActive := GrSetup2."CC/ST TP Approve Corr. Pos1-21" > 0;
+                 GbPasswordChangeActive := NOT GrSetup."CC/Soft Term. Passw. Chg. ina.";
+                 GbProjectActive := NOT GrSetup."CC/Soft Term. Project Inactive";
+                 GbPerformanceAssessmentActive := NOT GrSetup2."CC/ST PerformAssess inactive";
+
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLine.RESET;
+                   GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                   IF GrUserLine.FIND('-') THEN BEGIN
+                     IF GrUserLine."CC/Soft-Term. Control" THEN BEGIN
+                       GbComingActive := NOT GrUserLine."CC/Soft Term. Coming Inactive";
+                       GbLeavingActive := NOT GrUserLine."CC/Soft Term. Leaving Inactive";
+                       GbErrandActive := NOT GrUserLine."CC/Soft Term. Errand Inactive";
+                       GbBreakActive := NOT GrUserLine."CC/Soft Term. Break Inactive";
+                       GbEmplInfoActive := NOT GrUserLine."CC/Soft Term. P. Info Inactive";
+                       GbEmplFileActive := NOT GrUserLine."CC/Soft Term. P. File Inactive";
+                       GbCreateApplActive := NOT GrUserLine."CC/Soft Term. Mk.Vac.Appl.ina.";
+                       GbApprApplActive := NOT GrUserLine."CC/Soft Term. A.Vac.Appl.ina.";
+                       GbTCCreateApplActive := GrUserLine."CC/ST TC Make Corr. Pos1-21" > 0;
+                       GbTCApprApplActive := GrUserLine."CC/ST TP Approve Corr. Pos1-21" > 0;
+                       GbPasswordChangeActive := NOT GrUserLine."CC/Soft Term. Passw. Chg. ina.";
+                       GbProjectActive := NOT GrUserLine."CC/Soft Term. Project Inactive";
+                     END;
+                   END;
+                 END;
+
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrEmployee.RESET;
+                   GrEmployee.SETRANGE(GrEmployee."Employee User ID",UPPERCASE(USERID));
+                   IF GrEmployee.FIND('-') THEN BEGIN
+                     GcEmplNo := GrEmployee."No.";
+                   END;
+                 END;
+               END;
+
+    OnAfterGetRecord=VAR
+                       LdBegActYear@1113500000 : Date;
+                       LdEndActYear@1113500001 : Date;
+                       LiI@1113500002 : Integer;
+                       LtByte@1113500003 : Text[1];
+                       LbPreName@1113500004 : Boolean;
+                       LiNumPreName@1113500005 : Integer;
+                       LiNumPastName@1113500006 : Integer;
+                       LtPreName@1113500007 : Text[30];
+                       LtPastName@1113500008 : Text[30];
+                     BEGIN
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1113500001;  ;ActionContainer;
+                      Name=<Action1113500001>;
+                      CaptionML=DEU=<Action1113500001>;
+                      ActionContainerType=ActionItems }
+      { 36      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 265     ;2   ;Action    ;
+                      Name=BtnComing;
+                      CaptionML=[DEU=Kommen;
+                                 ENU=Coming];
+                      Promoted=Yes;
+                      Visible=GbComingActive;
+                      PromotedIsBig=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LdFrDate@1113500002 : Date;
+                                 LdToDate@1113500001 : Date;
+                               BEGIN
+                                 GoClock := GoClock::Kom;
+                                 CLEAR(GfSoftTermCloc);
+                                 GfSoftTermCloc.Parameter(GcEmplNo,GoClock);
+                                 GfSoftTermCloc.LOOKUPMODE(TRUE);
+                                 GfSoftTermCloc.RUNMODAL;
+                               END;
+                                }
+      { 1113500000;2 ;Action    ;
+                      Name=BtnLeaving;
+                      CaptionML=[DEU=Gehen;
+                                 ENU=Leaving];
+                      Promoted=Yes;
+                      Visible=GbLeavingActive;
+                      PromotedIsBig=Yes;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LdFrDate@1113500002 : Date;
+                                 LdToDate@1113500001 : Date;
+                               BEGIN
+                                 GoClock := GoClock::Geh;
+                                 CLEAR(GfSoftTermCloc);
+                                 GfSoftTermCloc.Parameter(GcEmplNo,GoClock);
+                                 GfSoftTermCloc.LOOKUPMODE(TRUE);
+                                 GfSoftTermCloc.RUNMODAL;
+                               END;
+                                }
+      { 1113500002;2 ;Action    ;
+                      Name=BtnErrand;
+                      CaptionML=[DEU=Dienstgang;
+                                 ENU=Errand];
+                      Promoted=Yes;
+                      Visible=GbErrandActive;
+                      PromotedIsBig=Yes;
+                      Image=Track;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LdFrDate@1113500002 : Date;
+                                 LdToDate@1113500001 : Date;
+                               BEGIN
+                                 GoClock := GoClock::Die;
+                                 CLEAR(GfSoftTermCloc);
+                                 GfSoftTermCloc.Parameter(GcEmplNo,GoClock);
+                                 GfSoftTermCloc.LOOKUPMODE(TRUE);
+                                 GfSoftTermCloc.RUNMODAL;
+                               END;
+                                }
+      { 1113500003;2 ;Action    ;
+                      Name=BtnBreak;
+                      CaptionML=[DEU=Pause;
+                                 ENU=Break];
+                      Promoted=Yes;
+                      Visible=GbBreakActive;
+                      PromotedIsBig=Yes;
+                      Image=NewSparkle;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LdFrDate@1113500002 : Date;
+                                 LdToDate@1113500001 : Date;
+                               BEGIN
+                                 GoClock := GoClock::Pau;
+                                 CLEAR(GfSoftTermCloc);
+                                 GfSoftTermCloc.Parameter(GcEmplNo,GoClock);
+                                 GfSoftTermCloc.LOOKUPMODE(TRUE);
+                                 GfSoftTermCloc.RUNMODAL;
+                               END;
+                                }
+      { 1113500004;2 ;Action    ;
+                      Name=BtnEmplInfo;
+                      CaptionML=[DEU=Personal- Info;
+                                 ENU=Employee- Info];
+                      Promoted=Yes;
+                      Visible=GbEmplInfoActive;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LdFrDate@1113500002 : Date;
+                                 LdToDate@1113500001 : Date;
+                               BEGIN
+                                 IF GcEmplNo <> '' THEN BEGIN
+                                   CLEAR(GfSoftTermList);
+                                   GfSoftTermList.SETTABLEVIEW(GrEmployee);
+                                   GfSoftTermCloc.LOOKUPMODE(TRUE);
+                                   GfSoftTermList.RUNMODAL;
+                                 END ELSE BEGIN
+                                   GoClock := GoClock::"P.Info";
+                                   CLEAR(GfSoftTermCloc);
+                                   GfSoftTermCloc.Parameter(GcEmplNo,GoClock);
+                                   GfSoftTermCloc.LOOKUPMODE(TRUE);
+                                   GfSoftTermCloc.RUNMODAL;
+                                 END;
+                               END;
+                                }
+      { 1113500008;2 ;Action    ;
+                      Name=BtnEmplFile;
+                      CaptionML=[DEU=Personal- Akte;
+                                 ENU=Employee- File];
+                      Promoted=Yes;
+                      Visible=GbEmplFileActive;
+                      PromotedIsBig=Yes;
+                      Image=Note;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LdFrDate@1113500002 : Date;
+                                 LdToDate@1113500001 : Date;
+                               BEGIN
+                                 IF GcEmplNo <> '' THEN BEGIN
+                                   IF GcEmplNo <> '' THEN BEGIN
+                                     CLEAR(GfEmployeeFile);
+                                     GfEmployeeFile.Def(GcEmplNo,TRUE);
+                                     GfSoftTermCloc.LOOKUPMODE(TRUE);
+                                     GfEmployeeFile.RUNMODAL;
+                                   END;
+                                 END ELSE BEGIN
+                                   GoClock := GoClock::"P.Akte";
+                                   CLEAR(GfSoftTermCloc);
+                                   GfSoftTermCloc.Parameter(GcEmplNo,GoClock);
+                                   GfSoftTermCloc.LOOKUPMODE(TRUE);
+                                   GfSoftTermCloc.RUNMODAL;
+                                 END;
+                               END;
+                                }
+      { 1000000004;2 ;Action    ;
+                      Name=BtnProject;
+                      CaptionML=[DEU=Projekt;
+                                 ENU=Project];
+                      Promoted=Yes;
+                      Visible=GbProjectActive;
+                      PromotedIsBig=Yes;
+                      Image=CalculateWIP;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LdFrDate@1113500002 : Date;
+                                 LdToDate@1113500001 : Date;
+                               BEGIN
+                                 GoClock := GoClock::Auftrag;
+                                 CLEAR(GfSoftTermProj);
+                                 GfSoftTermProj.Parameter(GcEmplNo,GoClock);
+                                 GfSoftTermProj.LOOKUPMODE(TRUE);
+                                 GfSoftTermProj.RUNMODAL;
+                               END;
+                                }
+      { 1113500005;2 ;Action    ;
+                      Name=BtnMakeAppl;
+                      CaptionML=[DEU=Antr„ge stellen;
+                                 ENU=Make Applications];
+                      Promoted=Yes;
+                      Visible=GbCreateApplActive;
+                      PromotedIsBig=Yes;
+                      Image=NewDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LdFrDate@1113500002 : Date;
+                                 LdToDate@1113500001 : Date;
+                               BEGIN
+                                 IF GcEmplNo <> '' THEN BEGIN
+                                   CLEAR(GfADApplMakeList);
+                                   GfADApplMakeList.Def(GcEmplNo);
+                                   GfADApplMakeList.RUNMODAL;
+                                 END ELSE BEGIN
+                                   GoClock := GoClock::"Antr.stellen";
+                                   CLEAR(GfSoftTermCloc);
+                                   GfSoftTermCloc.Parameter(GcEmplNo,GoClock);
+                                   GfSoftTermCloc.LOOKUPMODE(TRUE);
+                                   GfSoftTermCloc.RUNMODAL;
+                                 END;
+                               END;
+                                }
+      { 1113500006;2 ;Action    ;
+                      Name=BtnApprAppl;
+                      CaptionML=[DEU=Antr„ge genehmigen;
+                                 ENU=Approve Applications];
+                      Promoted=Yes;
+                      Visible=GbApprApplActive;
+                      PromotedIsBig=Yes;
+                      Image=Confirm;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF GcEmplNo <> '' THEN BEGIN
+                                   CLEAR(GfADApplApproveList);
+                                   GfADApplApproveList.Def(GcEmplNo);
+                                   GfSoftTermCloc.LOOKUPMODE(TRUE);
+                                   GfADApplApproveList.RUNMODAL;
+                                 END ELSE BEGIN
+                                   GoClock := GoClock::"Antr.genehmigen";
+                                   CLEAR(GfSoftTermCloc);
+                                   GfSoftTermCloc.Parameter(GcEmplNo,GoClock);
+                                   GfSoftTermCloc.LOOKUPMODE(TRUE);
+                                   GfSoftTermCloc.RUNMODAL;
+                                 END;
+                               END;
+                                }
+      { 1000000002;2 ;Action    ;
+                      Name=BtnTCMakeAppl;
+                      CaptionML=[DEU=Zeitkorrektur beantragen;
+                                 ENU=Make Time Correction];
+                      Promoted=Yes;
+                      Visible=GbTCCreateApplActive;
+                      PromotedIsBig=Yes;
+                      Image=DocumentEdit;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LdFrDate@1113500002 : Date;
+                                 LdToDate@1113500001 : Date;
+                               BEGIN
+                                 IF GcEmplNo <> '' THEN BEGIN
+                                   CLEAR(GfTCApplMakeList);
+                                   GfTCApplMakeList.Def(GcEmplNo);
+                                   GfTCApplMakeList.RUNMODAL;
+                                 END ELSE BEGIN
+                                   GoClock := GoClock::"ZK.beantragen";
+                                   CLEAR(GfSoftTermCloc);
+                                   GfSoftTermCloc.Parameter(GcEmplNo,GoClock);
+                                   GfSoftTermCloc.LOOKUPMODE(TRUE);
+                                   GfSoftTermCloc.RUNMODAL;
+                                 END;
+                               END;
+                                }
+      { 1000000001;2 ;Action    ;
+                      Name=BtnTCApprAppl;
+                      CaptionML=[DEU=Zeitkorrektur genehmigen;
+                                 ENU=Make Time Correction];
+                      Promoted=Yes;
+                      Visible=GbTCApprApplActive;
+                      PromotedIsBig=Yes;
+                      Image=ApplyEntries;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF GcEmplNo <> '' THEN BEGIN
+                                   CLEAR(GfTCApplApproveList);
+                                   GfTCApplApproveList.Def(GcEmplNo);
+                                   GfTCApplApproveList.RUNMODAL;
+                                 END ELSE BEGIN
+                                   GoClock := GoClock::"Zk.genehmigen";
+                                   CLEAR(GfSoftTermCloc);
+                                   GfSoftTermCloc.Parameter(GcEmplNo,GoClock);
+                                   GfSoftTermCloc.LOOKUPMODE(TRUE);
+                                   GfSoftTermCloc.RUNMODAL;
+                                 END;
+                               END;
+                                }
+      { 1113500007;2 ;Action    ;
+                      Name=BtnChangePW;
+                      CaptionML=[DEU=Passwort „ndern;
+                                 ENU=Change Password];
+                      Promoted=Yes;
+                      Visible=GbPasswordChangeActive;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LdFrDate@1113500002 : Date;
+                                 LdToDate@1113500001 : Date;
+                               BEGIN
+                                 GoClock := GoClock::"Pass.„ndern";
+                                 CLEAR(GfSoftTermPassChange);
+                                 GfSoftTermPassChange.Parameter(GcEmplNo,GoClock);
+                                 GfSoftTermCloc.LOOKUPMODE(TRUE);
+                                 GfSoftTermPassChange.RUNMODAL;
+                               END;
+                                }
+      { 1000000005;2 ;Action    ;
+                      Name=BtnPerformanceAssessment;
+                      CaptionML=[DEU=Leistungsbewertung;
+                                 ENU=Performance Assessment];
+                      Promoted=Yes;
+                      Visible=GbPerformanceAssessmentActive;
+                      PromotedIsBig=Yes;
+                      Image=Zones;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LdFrDate@1113500002 : Date;
+                                 LdToDate@1113500001 : Date;
+                               BEGIN
+                                 CLEAR(GfSoftTermAssessment);
+                                 GfSoftTermAssessment.Def(GcEmplNo);
+                                 GfSoftTermAssessment.LOOKUPMODE(TRUE);
+                                 GfSoftTermAssessment.RUNMODAL;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000010;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Field  ;
+                Name=Dummy;
+                CaptionML=[DEU=TempVision Soft-Terminal;
+                           ENU=TempVision Soft-Terminal] }
+
+  }
+  CODE
+  {
+    VAR
+      TgText001@1113500000 : TextConst 'DEU=Weitere offene Antr„ge vorhanden - m”chten Sie fortfahren?;ENU=There are further open applications - do you want to continue?';
+      GfSoftTermList@1113500013 : Page 5056711;
+      GfEmployeeFile@1113500028 : Page 5056366;
+      GfADApplMake@1113500017 : Page 5056701;
+      GfADApplMakeList@1113500027 : Page 5056700;
+      GfADApplApprove@1113500016 : Page 5056703;
+      GfADApplApproveList@1113500026 : Page 5056702;
+      GfTCApplMake@1000000005 : Page 5056829;
+      GfTCApplMakeList@1000000004 : Page 5056828;
+      GfTCApplApprove@1000000003 : Page 5056831;
+      GfTCApplApproveList@1000000002 : Page 5056830;
+      GfSoftTermCloc@1113500015 : Page 5056710;
+      GfSoftTermProj@1000000006 : Page 5056839;
+      GfSoftTermPassChange@1113500012 : Page 5056712;
+      GfSoftTermAssessment@1000000009 : Page 5056842;
+      GuStdServices@1113500011 : Codeunit 5056250;
+      GrSetup@1113500010 : Record 5056250;
+      GrSetup2@1113500009 : Record 5056318;
+      GrUserLine@1113500008 : Record 5056251;
+      GrEmployee@1113500007 : Record 5056260;
+      GrEmplFieldLine@1113500006 : Record 5056262;
+      GrATAppl@1113500014 : Record 5056321;
+      GcEmplNo@1113500005 : Code[20];
+      GoClock@1113500004 : 'Kom,Geh,Die,Pau,Kost,Auftrag,P.Info,P.Akte,Antr.stellen,Antr.genehmigen,Pass.„ndern,ZV,Korr,Abw,BDE-Auftrag,BDE-A.Beginn,BDE-A.Ende,BDE-Arb.Vorrat,BDE-Menge,BDE-Beendet,BDE-Sammel-Beg.,BDE-Sammel-Ende,ZK.beantragen,Zk.genehmigen';
+      GbSoftTermDea@1113500002 : Boolean;
+      GiSoftTermPos@1113500001 : Integer;
+      GbComingActive@1113500018 : Boolean INDATASET;
+      GbLeavingActive@1113500019 : Boolean INDATASET;
+      GbErrandActive@1113500020 : Boolean INDATASET;
+      GbBreakActive@1113500021 : Boolean INDATASET;
+      GbEmplInfoActive@1113500022 : Boolean INDATASET;
+      GbEmplFileActive@1113500030 : Boolean INDATASET;
+      GbCreateApplActive@1113500023 : Boolean INDATASET;
+      GbApprApplActive@1113500024 : Boolean INDATASET;
+      GbTCCreateApplActive@1000000001 : Boolean INDATASET;
+      GbTCApprApplActive@1000000000 : Boolean INDATASET;
+      GbPasswordChangeActive@1113500025 : Boolean INDATASET;
+      GbProjectActive@1000000007 : Boolean INDATASET;
+      GbPerformanceAssessmentActive@1000000008 : Boolean INDATASET;
+
+    PROCEDURE ControlSetup@1();
+    BEGIN
+    END;
+
+    PROCEDURE ControlUser@2();
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

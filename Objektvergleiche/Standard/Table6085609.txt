@@ -1,0 +1,36 @@
+OBJECT Table 6085609 CDC E-mail (UIC)
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.01.19;
+    Time=01:00:00;
+    Version List=DCW13.70.00.5.50;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=DC E-Mail;
+               ENU=DC Email];
+  }
+  FIELDS
+  {
+    { 1   ;   ;GUID                ;GUID          ;CaptionML=[DEU=GUID;
+                                                              ENU=GUID] }
+    { 10  ;   ;E-Mail File         ;BLOB          ;CaptionML=[DEU=E-mail datei;
+                                                              ENU=Email File] }
+  }
+  KEYS
+  {
+    {    ;GUID                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

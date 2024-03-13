@@ -1,0 +1,47 @@
+OBJECT Table 5048986 UPG Sales Invoice Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.10.18;
+    Time=01:00:00;
+    Version List=ZPEUPG11.00.30;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 3   ;   ;No.                 ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 5048770;;Document Archived   ;Boolean       ;ObsoleteState=Removed;
+                                                   ObsoleteReason=ZPE_ECM_Removed;
+                                                   DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beleg archiviert;
+                                                              ENU=Document Archived] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;No.,Field2,Field4,Field20,Field22        }
+    { 2   ;Brick               ;No.,Field79,Field60,Field24,Field61      }
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      000 2018-09-17  stw 0465  created for Upgrade
+    }
+    END.
+  }
+}
+

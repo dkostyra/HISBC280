@@ -1,0 +1,35 @@
+OBJECT Codeunit 50029 Purchase Order SI
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.11.22;
+    Time=11:19:38;
+    Version List=HIS14.00,KVS14.08;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      goDescrDecision@50000 : ' ,Keep Description,Overwrite Description';
+
+    PROCEDURE SetDecision@50001(poDescrDecision@50000 : ' ,Keep Description,Overwrite Description');
+    BEGIN
+      goDescrDecision := poDescrDecision;
+    END;
+
+    PROCEDURE GetDecision@50002() Descision : Integer;
+    BEGIN
+      EXIT(goDescrDecision);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

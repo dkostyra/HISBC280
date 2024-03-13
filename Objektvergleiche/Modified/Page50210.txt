@@ -1,0 +1,252 @@
+OBJECT Page 50210 Sanction Data Protocol
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Sanktionsdaten Protokoll;
+               ENU=Sanction Data Protocol];
+    SourceTable=Table50210;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       CheckStatus;
+                     END;
+
+    OnModifyRecord=BEGIN
+                     CheckStatus;
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           CheckStatus;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 50015   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50017   ;1   ;Action    ;
+                      Name=SendCurrTransPerMail;
+                      CaptionML=[DEU=Akt. Vorgang per Mail senden;
+                                 ENU=Send current Trans. per Mail];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SendMail;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ZerberusSanctionCheckMgtLoc@50000 : Codeunit 50210;
+                               BEGIN
+                                 ZerberusSanctionCheckMgtLoc.SendMailToSCheckOfficer(Rec."Transaction No.");
+                               END;
+                                }
+      { 60000   ;1   ;Action    ;
+                      Name=CheckCurrTansaction;
+                      CaptionML=[DEU=Akt. Vorgang prÅfen;
+                                 ENU=Check current Transaction];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PreviewChecks;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ZerberusSanctionCheckMgtLoc@60000 : Codeunit 50210;
+                               BEGIN
+                                 ZerberusSanctionCheckMgtLoc.RunSingleCheckFromLog(Rec."Transaction No.");
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 50000;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 50001;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 50002;2  ;Field     ;
+                SourceExpr="Transaction No.";
+                ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                SourceExpr="Date/Time";
+                Editable=FALSE;
+                ImplicitType=DateTime }
+
+    { 50004;2  ;Field     ;
+                SourceExpr=Type;
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Out. Name";
+                ImplicitType=Text100 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Out. City";
+                ImplicitType=Text50 }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Out. Country Code";
+                ImplicitType=Code10 }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Out. Address";
+                ImplicitType=Text100 }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Inc. Response";
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 50012;2  ;Field     ;
+                SourceExpr=Duration;
+                Editable=FALSE;
+                ImplicitType=Duration }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Sanction Check Response";
+                Editable=FALSE;
+                ImplicitType=BLOB }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Release Reason";
+                ImplicitType=Text100 }
+
+    { 50029;2  ;Field     ;
+                SourceExpr="Release given";
+                ImplicitType=Boolean }
+
+    { 50030;2  ;Field     ;
+                SourceExpr="Release given by";
+                Editable=FALSE;
+                ImplicitType=Code50 }
+
+    { 50031;2  ;Field     ;
+                SourceExpr="Release given on/at";
+                Editable=FALSE;
+                ImplicitType=DateTime }
+
+    { 50018;2  ;Field     ;
+                CaptionML=[DEU=Status SanktionsprÅfung in NAV;
+                           ENU=Sanction Check Status in NAV];
+                OptionCaptionML=[DEU=Ausstehend,Abgelehnt,Bestanden,Nicht notwendig,öbersprungen;
+                                 ENU=Pending,Failed,Passed,Not Required,Skipped];
+                SourceExpr=SanctionStatus;
+                Editable=false;
+                ImplicitType=Option }
+
+    { 50019;2  ;Field     ;
+                SourceExpr="Position of the audit log ID";
+                Editable=FALSE;
+                ImplicitType=Text10 }
+
+    { 50020;2  ;Field     ;
+                SourceExpr="Date of the check in Zerberus";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 50021;2  ;Field     ;
+                SourceExpr="Time of testing in Zerberus";
+                Editable=FALSE;
+                ImplicitType=Time }
+
+    { 50022;2  ;Field     ;
+                SourceExpr="SAP User ID";
+                Editable=FALSE;
+                ImplicitType=Code12 }
+
+    { 50023;2  ;Field     ;
+                SourceExpr="Status Address Check Zerberus";
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 50024;2  ;Field     ;
+                SourceExpr="Version No. of Sanc. List";
+                Editable=FALSE;
+                ImplicitType=Text16 }
+
+    { 50025;2  ;Field     ;
+                SourceExpr="ID of the audit log";
+                Editable=FALSE;
+                ImplicitType=Text10 }
+
+    { 50006;2  ;Field     ;
+                SourceExpr="Entry No. of suspect enties";
+                Editable=FALSE;
+                ImplicitType=Text6 }
+
+    { 50016;2  ;Field     ;
+                SourceExpr="Type of suspected case";
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 50026;2  ;Field     ;
+                SourceExpr="ID of list entry";
+                Editable=FALSE;
+                ImplicitType=Text30 }
+
+    { 50027;2  ;Field     ;
+                SourceExpr="Percentage value of matching";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 50028;2  ;Field     ;
+                SourceExpr="Rank of List Entries by pct.";
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+    VAR
+      SanctionStatus@50000 : 'Pending,Failed,Passed,Not Required,Skipped';
+
+    LOCAL PROCEDURE CheckStatus@50000();
+    VAR
+      RecRefLoc@50000 : RecordRef;
+      FieldRefLoc@50001 : FieldRef;
+    BEGIN
+      CASE Rec.Type OF
+        Type::Customer:
+          BEGIN
+            RecRefLoc.OPEN(DATABASE::Customer);
+          END;
+        Type::Vendor:
+          BEGIN
+            RecRefLoc.OPEN(DATABASE::Vendor);
+          END;
+        ELSE BEGIN
+          EXIT;
+        END;
+      END;
+      FieldRefLoc := RecRefLoc.FIELD(1);
+
+      FieldRefLoc.SETRANGE("No.");
+      IF RecRefLoc.FINDFIRST THEN BEGIN
+        FieldRefLoc := RecRefLoc.FIELD(91000); // Sanction Check Status
+        SanctionStatus := FieldRefLoc.VALUE;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-29  stw     209          Created
+    }
+    END.
+  }
+}
+

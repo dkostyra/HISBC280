@@ -1,0 +1,285 @@
+OBJECT Page 5026013 Posted Job Shipment Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA14.00.20,KVS14.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Geb. Projektbelegzeilen;
+               ENU=Posted Job Document Lines];
+    MultipleNewLines=Yes;
+    SourceTable=Table5025924;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnAfterGetRecord=BEGIN
+                       DescriptionIndent := 0;
+
+                       // START PSA011.stw
+                       IF Indention > 0 THEN BEGIN
+                         DescriptionIndent := Indention - 1;
+                       END;
+                       IF (Type = Type::"End-Total") AND (Totaling <> '') THEN BEGIN
+                         CALCFIELDS(Subtotal,SubtotalTotalCost);
+                         "Total Price (LCY)" := Subtotal;
+                         "Total Cost (LCY)" := SubtotalTotalCost;
+                       END;
+                       // STOP PSA011.stw
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5025858 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5025857 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 5025856 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=&Dimensionen;
+                                 ENU=&Dimensions];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 // START PSA010.stw
+                                 ShowDimensions;
+                                 // STOP PSa010.stw
+                               END;
+                                }
+      { 5025851 ;2   ;Action    ;
+                      CaptionML=[DEU=Artikel&verfolgungsposten;
+                                 ENU=Item &Tracking Entries];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=ItemTrackingLegder;
+                      OnAction=BEGIN
+                                 ShowItemTrackingLines;
+                               END;
+                                }
+      { 5025860 ;2   ;Action    ;
+                      CaptionML=[DEU=V&ortext;
+                                 ENU=&Beginning Text];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=BeginningText;
+                      OnAction=BEGIN
+                                 //start psa08.rd
+                                 ShowPostedJOBDocTextLines(0,"Line No.");
+                                 //stop psa08.rd
+                               END;
+                                }
+      { 5025859 ;2   ;Action    ;
+                      CaptionML=[DEU=N&achtext;
+                                 ENU=&Ending Text];
+                      ApplicationArea=#KVSPSABasic;
+                      Image=EndingText;
+                      OnAction=BEGIN
+                                 //start psa08.rd
+                                 ShowPostedJOBDocTextLines(1,"Line No.");
+                                 //stop psa08.rd
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5025875;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025861;1;Group     ;
+                IndentationColumnName=DescriptionIndent;
+                IndentationControls=Description;
+                GroupType=Repeater }
+
+    { 5025852;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Position No.";
+                ImplicitType=Code20 }
+
+    { 5025862;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Type;
+                ImplicitType=Option }
+
+    { 5025863;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 5025866;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Variant Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025864;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 5025874;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No Usage Posting";
+                ImplicitType=Boolean }
+
+    { 5025853;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Work Type Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025871;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Unit of Measure Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025865;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr=Quantity;
+                ImplicitType=Decimal }
+
+    { 5025854;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Invoicing Unit of Measure Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025855;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                BlankZero=Yes;
+                SourceExpr="Invoicing Quantity";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 5025850;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 5025873;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Work Package Code";
+                ImplicitType=Code20 }
+
+    { 5025867;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025868;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025869;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Location Code";
+                Visible=FALSE;
+                ImplicitType=Code10 }
+
+    { 5025870;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Bin Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025872;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Lot No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025876;2;Field     ;
+                SourceExpr="To-Do No.";
+                Visible=false;
+                ImplicitType=Code10 }
+
+    { 50005;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Net Weight";
+                ImplicitType=Decimal }
+
+    { 50004;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Gross Weight";
+                ImplicitType=Decimal }
+
+    { 50003;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Total Gross Weight";
+                ImplicitType=Decimal }
+
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Unit Cost (LCY)";
+                ImplicitType=Decimal }
+
+    { 50000;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Total Cost (LCY)";
+                ImplicitType=Decimal }
+
+    { 50001;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Direct Unit Cost (LCY)";
+                ImplicitType=Decimal }
+
+  }
+  CODE
+  {
+    VAR
+      DescriptionIndent@5025850 : Integer INDATASET;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Posted Job Shipment Subform
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      ms
+      rd
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      00  2002-09-06  mr                designed
+      01  2003-06-11  mr                Hight to 3300
+                                        new Field "No Usage Posting"
+      02  2005-08-22  mr   ST7-0080     new Function ShowItemTrackingLines
+      03  2009-04-23  mr                Blank Zero, Some Fields aranged
+      04  2009-09-10  rd   3234         New Types in Job Documents
+      05  2009-09-29  rd   3244         new functions added ShowJOBDocumentHeaderText,ShowJOBDocumentExtendedText
+      06  2010-03-26  mr                Object Captions changed
+      07  2010-07-01  mr   3304         All Price and Amount Fields deleted
+      08  2011-03-17  mr   3350         MenuItem itemTracking reaktivated
+      09  2012-04-18  2            fields placed:
+                                        - "Work type code", "Invoicing Unit of Measure Code", "Invoicing Quantity" (visible no)
+      010 2012-07-10  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet
+      011 2016-06-16  stw  1122         Delete obsolete IS-Service-Tier Code
+      012 2018-08-16  stw  2016         correct IDs, Delete Name=<Action..>
+      013 2019-11-13  dm   2380         new field To-Do No.
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-26  stw     932          Insert fields "Net Weight","Gross Weight","Unit Cost (LCY)","Total Cost (LCY)","Direct Unit Cost (LCY)"
+                              1049         Insert field "Total Gross Weight"
+    }
+    END.
+  }
+}
+

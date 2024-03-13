@@ -1,0 +1,697 @@
+OBJECT Page 5056600 Time Journal/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.08.17;
+    Time=15:23:52;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeit Buch.-blatt;
+               ENU=Time Journal];
+    SourceTable=Table5056332;
+    PageType=ListPlus;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserAccessCheck('F5056600');
+
+                 GrSetup.GET('1');
+                 RESET;
+                 Rec.SETCURRENTKEY(Rec."Line No.");
+                 FILTERGROUP(4);
+                 Rec.SETRANGE(Rec."User No.",UPPERCASE(USERID));
+                 Rec.SETFILTER(Rec."TP/Clocking Status",'%1|%2',0,1);
+                 FILTERGROUP(0);
+                 GbAllUser := FALSE;
+                 GbInput := TRUE;
+                 GbPosted := FALSE;
+               END;
+
+    OnInsertRecord=BEGIN
+                     IF Rec."Employee No." = '' THEN BEGIN
+                       EXIT(FALSE);
+                     END;
+                     Rec."TP/Clocking Status" := Rec."TP/Clocking Status"::Created;
+                     IF xRec."TP/Department No." <> '' THEN BEGIN
+                       Rec."TP/Department No." := xRec."TP/Department No.";
+                     END;
+                     IF xRec."TP/Current Date" <> 0D THEN BEGIN
+                       Rec."TP/Current Date" := xRec."TP/Current Date";
+                     END;
+                   END;
+
+    OnModifyRecord=BEGIN
+                     Rec."TP/Clocking Status" := Rec."TP/Clocking Status"::Created;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000000;  ;ActionContainer;
+                      Name=<Action1900000000>;
+                      ActionContainerType=ActionItems }
+      { 20      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 21      ;2   ;Action    ;
+                      ShortCutKey=F11;
+                      CaptionML=[DEU=&Buchen;
+                                 ENU=&Post];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Post;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LcmAddOn@1113500001 : ARRAY [3] OF Code[20];
+                                 LnmAddOn@1113500002 : ARRAY [2] OF Decimal;
+                               BEGIN
+                                 IF NOT CONFIRM(TgText001,FALSE) THEN BEGIN
+                                   EXIT;
+                                 END;
+
+                                 GwWindowMain.OPEN(TgField001 + TgField002);
+                                 Rec.RESET;
+                                 Rec.SETCURRENTKEY(Rec."Line No.");
+                                 FILTERGROUP(4);
+                                 Rec.SETRANGE(Rec."User No.",UPPERCASE(USERID));
+                                 Rec.SETFILTER(Rec."TP/Clocking Status",'%1',1);
+                                 FILTERGROUP(0);
+                                 IF Rec.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     IF (GrEmployee.GET(Rec."Employee No.") = TRUE) AND (Rec."TP/Current Date" <> 0D) THEN BEGIN
+                                       GwWindowMain.UPDATE(1,GrEmployee."No.");
+                                       GwWindowMain.UPDATE(2,GrEmployee.Name);
+                                       IF Rec."TP/Coming Clocking" <> 0T THEN BEGIN
+                                         IF GuTermServices.TimeClockInsertEmplNo(
+                                            GrEmployee."No.",'B1',1,Rec."TP/Current Date",Rec."TP/Coming Clocking",Rec."TP/Coming Reference",0,'9999',
+                                              '','','','','','','',LcmAddOn,LnmAddOn) THEN BEGIN
+                                           IF Rec."TP/Department No." <> '' THEN BEGIN
+                                             GuTermServices.TimeClockInsertEmplNo(
+                                               GrEmployee."No.",'B4',4,Rec."TP/Current Date",Rec."TP/Coming Clocking",Rec."TP/Coming Reference",0,'9999',
+                                                 Rec."TP/Department No.",'','','','','','',LcmAddOn,LnmAddOn);
+                                           END;
+                                           GuTermServices.TimePlanInsertEmplNo(GrEmployee."No.",Rec."TP/Current Date");
+                                         END;
+                                       END;
+                                       IF Rec."TP/Leaving Clocking" <> 0T THEN BEGIN
+                                         IF GuTermServices.TimeClockInsertEmplNo(
+                                            GrEmployee."No.",'B2',2,Rec."TP/Current Date",Rec."TP/Leaving Clocking",Rec."TP/Leaving Reference",0,'9999',
+                                              '','','','','','','',LcmAddOn,LnmAddOn) THEN BEGIN
+                                           GuTermServices.TimePlanInsertEmplNo(GrEmployee."No.",Rec."TP/Current Date");
+                                         END;
+                                       END;
+                                       IF Rec."TP/Break Begin Clocking" <> 0T THEN BEGIN
+                                         IF GuTermServices.TimeClockInsertEmplNo(
+                                            GrEmployee."No.",'B5',5,Rec."TP/Current Date",Rec."TP/Break Begin Clocking",Rec."TP/Break Begin Reference",0,'9999',
+                                              '','','','','','','',LcmAddOn,LnmAddOn) THEN BEGIN
+                                           GuTermServices.TimePlanInsertEmplNo(GrEmployee."No.",Rec."TP/Current Date");
+                                         END;
+                                       END;
+                                       IF Rec."TP/Break End Clocking" <> 0T THEN BEGIN
+                                         IF GuTermServices.TimeClockInsertEmplNo(
+                                            GrEmployee."No.",'B5',5,Rec."TP/Current Date",Rec."TP/Break End Clocking",Rec."TP/Break End Reference",0,'9999',
+                                              '','','','','','','',LcmAddOn,LnmAddOn) THEN BEGIN
+                                           GuTermServices.TimePlanInsertEmplNo(GrEmployee."No.",Rec."TP/Current Date");
+                                         END;
+                                       END;
+                                       IF (Rec."TP/Department Clocking" <> 0T) AND (Rec."TP/Dept. Entry" <> '') THEN BEGIN
+                                         IF GuTermServices.TimeClockInsertEmplNo(
+                                            GrEmployee."No.",'B4',4,Rec."TP/Current Date",Rec."TP/Department Clocking",Rec."TP/Department Reference",0,'9999',
+                                              Rec."TP/Dept. Entry",'','','','','','',LcmAddOn,LnmAddOn) THEN BEGIN
+                                           GuTermServices.TimePlanInsertEmplNo(GrEmployee."No.",Rec."TP/Current Date");
+                                         END;
+                                       END;
+                                       IF Rec."TP/Errand Begin Clocking" <> 0T THEN BEGIN
+                                         IF GuTermServices.TimeClockInsertEmplNo(
+                                            GrEmployee."No.",'B3',3,Rec."TP/Current Date",Rec."TP/Errand Begin Clocking",' ',0,'9999',
+                                              '','','','','','','',LcmAddOn,LnmAddOn) THEN BEGIN
+                                           GuTermServices.TimePlanInsertEmplNo(GrEmployee."No.",Rec."TP/Current Date");
+                                         END;
+                                       END;
+                                       IF Rec."TP/Errand End Clocking" <> 0T THEN BEGIN
+                                         IF GuTermServices.TimeClockInsertEmplNo(
+                                            GrEmployee."No.",'B3',3,Rec."TP/Current Date",Rec."TP/Errand End Clocking",' ',0,'9999',
+                                              '','','','','','','',LcmAddOn,LnmAddOn) THEN BEGIN
+                                           GuTermServices.TimePlanInsertEmplNo(GrEmployee."No.",Rec."TP/Current Date");
+                                         END;
+                                       END;
+                                       IF Rec."TP/Time Acc. No. - Miss. Day" <> '' THEN BEGIN
+                                         GuStdServices.TimePlanSave(GrEmployee."No.",Rec."TP/Current Date",Rec."TP/Current Date",
+                                           Rec."TP/Time Acc. No. - Miss. Day",Rec."TP/Time Acc. No. - Miss. Day",'','',0,TRUE);
+                                       END;
+                                     END;
+                                   UNTIL Rec.NEXT = 0;
+                                 END;
+                                 GwWindowMain.CLOSE();
+
+                                 Rec.MODIFYALL(Rec."TP/Clocking Status",Rec."TP/Clocking Status"::Posted);
+                                 GbInput := TRUE;
+                                 GbPosted := FALSE;
+                               END;
+                                }
+      { 4       ;2   ;Separator ;
+                      CaptionML=DEU="" }
+      { 5       ;2   ;Action    ;
+                      CaptionML=[DEU=&PrÅfen;
+                                 ENU=&Check];
+                      Promoted=Yes;
+                      Image=ImplementRegAbsence;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 LbFlag@1113500001 : Boolean;
+                               BEGIN
+                                 Rec.RESET;
+                                 Rec.SETFILTER(Rec."TP/Clocking Status",'%1|%2',1,2);
+                                 IF Rec.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     IF (Rec."TP/Coming Clocking" <> 0T) AND (Rec."TP/Leaving Clocking" <> 0T) THEN BEGIN
+                                       GrOrderEntry.RESET;
+                                       GrOrderEntry.SETRANGE(GrOrderEntry."Employee No.",Rec."Employee No.");
+                                       GrOrderEntry.SETRANGE(GrOrderEntry."TP/Current Date",Rec."TP/Current Date");
+                                       GrOrderEntry.SETFILTER(GrOrderEntry."TP/Clocking Status",'%1|%2',1,2);
+                                       IF GrOrderEntry.FIND('-') THEN BEGIN
+                                         REPEAT
+                                           IF (GrOrderEntry."TP/Coming Clocking" <> 0T) AND
+                                              (GrOrderEntry."TP/Leaving Clocking" <> 0T) THEN BEGIN
+                                             IF (GrOrderEntry."TP/Coming Clocking" <> Rec."TP/Coming Clocking") AND
+                                                (GrOrderEntry."TP/Leaving Clocking" <> Rec."TP/Leaving Clocking") THEN BEGIN
+                                               IF (GuStdServices.TvTimeInnerUnequal(GrOrderEntry."TP/Coming Clocking",GrOrderEntry.
+                                 "TP/Coming Reference"
+                                 ,
+                                                   Rec."TP/Coming Clocking",Rec."TP/Coming Reference",Rec."TP/Leaving Clocking",Rec."TP/Leaving Reference")) OR
+                                                  (GuStdServices.TvTimeInnerUnequal(GrOrderEntry."TP/Leaving Clocking",GrOrderEntry.
+                                 "TP/Leaving Reference",
+                                                   Rec."TP/Coming Clocking",Rec."TP/Coming Reference",Rec."TP/Leaving Clocking",Rec."TP/Leaving Reference")) OR
+                                                  (GuStdServices.TvTimeInnerUnequal(Rec."TP/Coming Clocking",Rec."TP/Coming Reference",
+                                                   GrOrderEntry."TP/Coming Clocking",GrOrderEntry."TP/Coming Reference",
+                                                   GrOrderEntry."TP/Leaving Clocking",GrOrderEntry."TP/Leaving Reference")) OR
+                                                  (GuStdServices.TvTimeInnerUnequal(Rec."TP/Leaving Clocking",Rec."TP/Leaving Reference",
+                                                   GrOrderEntry."TP/Coming Clocking",GrOrderEntry."TP/Coming Reference",
+                                                   GrOrderEntry."TP/Leaving Clocking",GrOrderEntry."TP/Leaving Reference")) THEN BEGIN
+                                                 GrOrderEntry."TP/Clocking Status" := GrOrderEntry."TP/Clocking Status"::Created;
+                                                 GrOrderEntry.MODIFY;
+                                                 MESSAGE(TgError002);
+                                               END;
+                                             END;
+                                           END;
+                                         UNTIL GrOrderEntry.NEXT = 0;
+                                       END;
+                                     END ELSE BEGIN
+                                       IF (Rec."TP/Coming Clocking" <> 0T) OR (Rec."TP/Leaving Clocking" <> 0T) THEN BEGIN
+                                         MESSAGE(TgError002);
+                                       END;
+                                     END;
+                                   UNTIL Rec.NEXT = 0;
+                                 END;
+                                 RESET;
+                                 Rec.SETCURRENTKEY(Rec."Line No.");
+                                 FILTERGROUP(4);
+                                 Rec.SETRANGE(Rec."User No.",UPPERCASE(USERID));
+                                 Rec.SETFILTER(Rec."TP/Clocking Status",'%1|%2',0,1);
+                                 FILTERGROUP(0);
+                                 GbAllUser := FALSE;
+                                 GbInput := TRUE;
+                                 GbPosted := FALSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 12  ;1   ;Group     ;
+                CaptionML=[DEU=Filter;
+                           ENU=Filter] }
+
+    { 1113500006;2;Field  ;
+                CaptionML=[DEU=Anzeige alle Benutzer;
+                           ENU=Display all Users];
+                SourceExpr=GbAllUser;
+                OnValidate=BEGIN
+                             FilterCreate;
+                               GbAllUserOnAfterValidate;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 27  ;2   ;Field     ;
+                CaptionML=[DEU=Anzeige erfasste Daten;
+                           ENU=Display Entered Data];
+                SourceExpr=GbInput;
+                OnValidate=BEGIN
+                             FilterCreate;
+                               GbInputOnAfterValidate;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=Anzeige verbuchte Daten;
+                           ENU=Display posted data];
+                SourceExpr=GbPosted;
+                OnValidate=BEGIN
+                             FilterCreate;
+                               GbPostedOnAfterValidate;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Persnr;
+                           ENU=Empl.No.];
+                SourceExpr="Employee No.";
+                OnValidate=BEGIN
+                             IF GrEmployee1.GET("Employee No.") THEN BEGIN
+                               IF (UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee1,TRUE) = FALSE) THEN BEGIN
+                                 "Employee No." := '';
+                               END;
+                             END;
+                             Rec.CALCFIELDS(Rec."JO/Name");
+                           END;
+
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               REPEAT
+                                 GvEmployee.DELETEALL;
+                               UNTIL GvEmployee.NEXT = 0;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 GcEmplNo := GvEmployee."No.";
+                                 Rec."Employee No." := GcEmplNo;
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               GcEmplNo := GrEmployee."No.";
+                               Rec."Employee No." := GcEmplNo;
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Code20 }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=Name;
+                ImplicitType=Text50 }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=Kostenstellennr.;
+                           ENU=Department No.];
+                SourceExpr="TP/Department No.";
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec."TP/Department Descr.");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 40  ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr="TP/Department Descr.";
+                ImplicitType=Text10 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Datum;
+                           ENU=Date];
+                SourceExpr="TP/Current Date";
+                ImplicitType=Date }
+
+    { 26  ;2   ;Field     ;
+                CaptionML=[DEU=Anwesenheit;
+                           ENU=Presence Time];
+                SourceExpr="TP/Present Time";
+                OnValidate=VAR
+                             LiTim@1113500001 : Integer;
+                             LcTargetObj@1113500002 : Code[10];
+                           BEGIN
+                             IF Rec."TP/Present Time" > 0 THEN BEGIN
+                               IF (Rec."TP/Coming Clocking" = 0T) AND (Rec."TP/Leaving Clocking" = 0T) THEN BEGIN
+                                 Rec."TP/Coming Clocking" := 080000T;
+                                 Rec."TP/Coming Reference" := ' ';
+                                 LiTim := GuStdServices.TvTimeAbs(Rec."TP/Coming Clocking",Rec."TP/Coming Reference");
+                                 LiTim := LiTim + ROUND(Rec."TP/Present Time" * 60,1);
+                                 Rec."TP/Leaving Clocking" := GuStdServices.TvAbsTime(LiTim);
+                                 Rec."TP/Leaving Reference" := GuStdServices.TvAbsRef(LiTim);
+                                 IF (GrEmployee.GET(Rec."Employee No.") = TRUE) AND (Rec."TP/Current Date" <> 0D) THEN BEGIN
+                                   LcTargetObj := GuStdServices.ReadTargetObj(GrEmployee,Rec."TP/Current Date");
+                                   IF GrTargetObj.GET(LcTargetObj) THEN BEGIN
+                                     IF GrTargetObj."Target Begin Clocking" <> 0T THEN BEGIN
+                                       Rec."TP/Coming Clocking" := GrTargetObj."Target Begin Clocking";
+                                       Rec."TP/Coming Reference" := GrTargetObj."Target Begin Reference";
+                                       LiTim := GuStdServices.TvTimeAbs(Rec."TP/Coming Clocking",Rec."TP/Coming Reference");
+                                       LiTim := LiTim + ROUND(Rec."TP/Present Time" * 60,1);
+                                       Rec."TP/Leaving Clocking" := GuStdServices.TvAbsTime(LiTim);
+                                       Rec."TP/Leaving Reference" := GuStdServices.TvAbsRef(LiTim);
+                                     END;
+                                   END;
+                                 END;
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Decimal }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Kommen;
+                           ENU=Coming];
+                SourceExpr="TP/Coming Clocking";
+                OnValidate=BEGIN
+                             IF (Rec."TP/Coming Clocking" <> 0T) AND (Rec."TP/Leaving Clocking" <> 0T) THEN BEGIN
+                               IF GuStdServices.TvTimeDiff(Rec."TP/Coming Clocking",Rec."TP/Coming Reference",
+                                  Rec."TP/Leaving Clocking",Rec."TP/Leaving Reference") < 0 THEN BEGIN
+                                 MESSAGE(TgError001);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Time }
+
+    { 33  ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Kommen Bezug;
+                           ENU=TP/Coming Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="TP/Coming Reference";
+                OnValidate=BEGIN
+                             IF (Rec."TP/Coming Clocking" <> 0T) AND (Rec."TP/Leaving Clocking" <> 0T) THEN BEGIN
+                               IF GuStdServices.TvTimeDiff(Rec."TP/Coming Clocking",Rec."TP/Coming Reference",
+                                  Rec."TP/Leaving Clocking",Rec."TP/Leaving Reference") < 0 THEN BEGIN
+                                 MESSAGE(TgError001);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Code1 }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Gehen;
+                           ENU=Leaving];
+                SourceExpr="TP/Leaving Clocking";
+                OnValidate=BEGIN
+                             IF (Rec."TP/Coming Clocking" <> 0T) AND (Rec."TP/Leaving Clocking" <> 0T) THEN BEGIN
+                               IF GuStdServices.TvTimeDiff(Rec."TP/Coming Clocking",Rec."TP/Coming Reference",
+                                  Rec."TP/Leaving Clocking",Rec."TP/Leaving Reference") < 0 THEN BEGIN
+                                 MESSAGE(TgError001);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Time }
+
+    { 38  ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Gehen Bezug;
+                           ENU=TP/Leaving Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="TP/Leaving Reference";
+                OnValidate=BEGIN
+                             IF (Rec."TP/Coming Clocking" <> 0T) AND (Rec."TP/Leaving Clocking" <> 0T) THEN BEGIN
+                               IF GuStdServices.TvTimeDiff(Rec."TP/Coming Clocking",Rec."TP/Coming Reference",
+                                  Rec."TP/Leaving Clocking",Rec."TP/Leaving Reference") < 0 THEN BEGIN
+                                 MESSAGE(TgError001);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Code1 }
+
+    { 15  ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Pause Beginn Buchung;
+                           ENU=TP/Break Begin Clocking];
+                SourceExpr="TP/Break Begin Clocking";
+                OnValidate=BEGIN
+                             IF (Rec."TP/Break Begin Clocking" <> 0T) AND (Rec."TP/Break End Clocking" <> 0T) THEN BEGIN
+                               IF GuStdServices.TvTimeDiff(Rec."TP/Break Begin Clocking",Rec."TP/Break Begin Reference",
+                                  Rec."TP/Break End Clocking",Rec."TP/Break End Reference") < 0 THEN BEGIN
+                                 MESSAGE(TgError001);
+                               END;
+                             END;
+                             IF (Rec."TP/Coming Clocking" <> 0T) AND (Rec."TP/Leaving Clocking" <> 0T) AND
+                                (Rec."TP/Break Begin Clocking" <> 0T) THEN BEGIN
+                               IF NOT GuStdServices.TvTimeInnerUnequal(Rec."TP/Break Begin Clocking",Rec."TP/Break Begin Reference",
+                                   Rec."TP/Coming Clocking",Rec."TP/Coming Reference",Rec."TP/Leaving Clocking",Rec."TP/Leaving Reference") THEN BEGIN
+                                 MESSAGE(TgError003);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Time }
+
+    { 44  ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Pause Beginn Bezug;
+                           ENU=TP/Break Begin Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="TP/Break Begin Reference";
+                OnValidate=BEGIN
+                             IF (Rec."TP/Break Begin Clocking" <> 0T) AND (Rec."TP/Break End Clocking" <> 0T) THEN BEGIN
+                               IF GuStdServices.TvTimeDiff(Rec."TP/Break Begin Clocking",Rec."TP/Break Begin Reference",
+                                  Rec."TP/Break End Clocking",Rec."TP/Break End Reference") < 0 THEN BEGIN
+                                 MESSAGE(TgError001);
+                               END;
+                             END;
+                             IF (Rec."TP/Coming Clocking" <> 0T) AND (Rec."TP/Leaving Clocking" <> 0T) AND
+                                (Rec."TP/Break Begin Clocking" <> 0T) THEN BEGIN
+                               IF NOT GuStdServices.TvTimeInnerUnequal(Rec."TP/Break Begin Clocking",Rec."TP/Break Begin Reference",
+                                   Rec."TP/Coming Clocking",Rec."TP/Coming Reference",Rec."TP/Leaving Clocking",Rec."TP/Leaving Reference") THEN BEGIN
+                                 MESSAGE(TgError003);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Code1 }
+
+    { 31  ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Pause Ende Buchung;
+                           ENU=TP/Break End Clocking];
+                SourceExpr="TP/Break End Clocking";
+                OnValidate=BEGIN
+                             IF (Rec."TP/Break Begin Clocking" <> 0T) AND (Rec."TP/Break End Clocking" <> 0T) THEN BEGIN
+                               IF GuStdServices.TvTimeDiff(Rec."TP/Break Begin Clocking",Rec."TP/Break Begin Reference",
+                                  Rec."TP/Break End Clocking",Rec."TP/Break End Reference") < 0 THEN BEGIN
+                                 MESSAGE(TgError001);
+                               END;
+                             END;
+                             IF (Rec."TP/Coming Clocking" <> 0T) AND (Rec."TP/Leaving Clocking" <> 0T) AND
+                                (Rec."TP/Break End Clocking" <> 0T) THEN BEGIN
+                               IF NOT GuStdServices.TvTimeInnerUnequal(Rec."TP/Break End Clocking",Rec."TP/Break End Reference",
+                                   Rec."TP/Coming Clocking",Rec."TP/Coming Reference",Rec."TP/Leaving Clocking",Rec."TP/Leaving Reference") THEN BEGIN
+                                 MESSAGE(TgError003);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Time }
+
+    { 50  ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Pause Ende Bezug;
+                           ENU=TP/Break End Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="TP/Break End Reference";
+                OnValidate=BEGIN
+                             IF (Rec."TP/Break Begin Clocking" <> 0T) AND (Rec."TP/Break End Clocking" <> 0T) THEN BEGIN
+                               IF GuStdServices.TvTimeDiff(Rec."TP/Break Begin Clocking",Rec."TP/Break Begin Reference",
+                                  Rec."TP/Break End Clocking",Rec."TP/Break End Reference") < 0 THEN BEGIN
+                                 MESSAGE(TgError001);
+                               END;
+                             END;
+                             IF (Rec."TP/Coming Clocking" <> 0T) AND (Rec."TP/Leaving Clocking" <> 0T) AND
+                                (Rec."TP/Break End Clocking" <> 0T) THEN BEGIN
+                               IF NOT GuStdServices.TvTimeInnerUnequal(Rec."TP/Break End Clocking",Rec."TP/Break End Reference",
+                                   Rec."TP/Coming Clocking",Rec."TP/Coming Reference",Rec."TP/Leaving Clocking",Rec."TP/Leaving Reference") THEN BEGIN
+                                 MESSAGE(TgError003);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Code1 }
+
+    { 42  ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Kostenstelle Buchung;
+                           ENU=TP/Department Clocking];
+                SourceExpr="TP/Department Clocking";
+                ImplicitType=Time }
+
+    { 54  ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Kostenstelle Bezug;
+                           ENU=TP/Department Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="TP/Department Reference";
+                ImplicitType=Code1 }
+
+    { 46  ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Kostenstelle Eingabe;
+                           ENU=TP/Dept. Entry];
+                SourceExpr="TP/Dept. Entry";
+                ImplicitType=Code10 }
+
+    { 48  ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Dienstgang Beginn Buchung;
+                           ENU=TP/Errand Begin Clocking];
+                SourceExpr="TP/Errand Begin Clocking";
+                ImplicitType=Time }
+
+    { 56  ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Dienstgang Beginn Bezug;
+                           ENU=TP/Errand Begin Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="TP/Errand Begin Reference";
+                ImplicitType=Code1 }
+
+    { 52  ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Dienstgang Ende Buchung;
+                           ENU=TP/Errand End Clocking];
+                SourceExpr="TP/Errand End Clocking";
+                ImplicitType=Time }
+
+    { 58  ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Dienstgang Ende Bezug;
+                           ENU=TP/Errand End Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="TP/Errand End Reference";
+                ImplicitType=Code1 }
+
+    { 13  ;2   ;Field     ;
+                CaptionML=[DEU=Fehltag;
+                           ENU=Absent Day];
+                SourceExpr="TP/Time Acc. No. - Miss. Day";
+                OnValidate=BEGIN
+                             Rec.CALCFIELDS(Rec."TP/Time Acc. Des. - Miss. Day");
+                           END;
+
+                ImplicitType=Code10 }
+
+    { 19  ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr="TP/Time Acc. Des. - Miss. Day";
+                ImplicitType=Text10 }
+
+    { 36  ;2   ;Field     ;
+                CaptionML=[DEU=Buchungsstatus;
+                           ENU=Clocking Status];
+                SourceExpr="TP/Clocking Status";
+                Editable=FALSE;
+                ImplicitType=Option }
+
+  }
+  CODE
+  {
+    VAR
+      GfEmployeeList1@1113500004 : Page 5056276;
+      GfEmployeeList2@1113500000 : Page 5056291;
+      GuStdServices@1113500016 : Codeunit 5056250;
+      GuTermServices@1113500001 : Codeunit 5056253;
+      GrInteger@1113500010 : Record 2000000026;
+      GrEmplNAV@1113500002 : Record 5200;
+      GrSetup@1113500003 : Record 5056250;
+      TgField001@1113500036 : TextConst 'DEU=Personalnummer ##############1#\;ENU=Employee No. ##############1#\';
+      TgField002@1113500037 : TextConst 'DEU=Name           ##############2#\;ENU=Name           ##############2#\';
+      TgText001@1113500071 : TextConst 'DEU=Mîchten Sie das Buch.-blatt verbuchen?;ENU=Do you want to post the journal?';
+      GrEmployee@1113500005 : Record 5056260;
+      GrEmployee1@1113500011 : Record 5056260;
+      GvEmployee@1113500012 : TEMPORARY Record 5056260;
+      GrTimeAcc@1113500017 : Record 5056290;
+      GrTargetObj@1113500014 : Record 5056305;
+      GrTimePlan@1113500025 : Record 5056320;
+      GrOrderEntry@1113500018 : Record 5056332;
+      GwWindowMain@1113500006 : Dialog;
+      GcEmplNo@1113500007 : Code[20];
+      GdFrDatInp@1113500019 : Date;
+      GdToDatInp@1113500020 : Date;
+      GoSelectFunction@1113500021 : 'EinfÅgen,Lîschen';
+      GcAbsDay1@1113500022 : Code[10];
+      GcAbsDay2@1113500023 : Code[10];
+      GbAllUser@1113500015 : Boolean;
+      GbInput@1113500008 : Boolean;
+      GbPosted@1113500009 : Boolean;
+      TgError001@1113500013 : TextConst 'DEU=Bis-Uhrzeit kleiner als Von-Uhrzeit;ENU=To Time smaller than From Time';
+      TgError002@1113500024 : TextConst 'DEU=ZeitÅberschneidung erkannt - Daten werden in den Status <erfasst> zurÅckgesetzt;ENU=Overlapping times - data will be reset to status <entered>.';
+      TgError003@1113500026 : TextConst 'DEU=Pausenbuchung liegt ausserhalb der Anwesenheitszeit;ENU=Break clockings not within presence times';
+
+    PROCEDURE FilterCreate@1();
+    BEGIN
+      RESET;
+      Rec.SETCURRENTKEY(Rec."Line No.");
+      FILTERGROUP(4);
+      IF NOT GbAllUser THEN BEGIN
+        Rec.SETRANGE(Rec."User No.",UPPERCASE(USERID));
+      END;
+      IF (GbInput = TRUE) AND (GbPosted = TRUE) THEN BEGIN
+        Rec.SETFILTER(Rec."TP/Clocking Status",'%1|%2|%3',0,1,2);
+      END;
+      IF (GbInput = TRUE) AND (GbPosted = FALSE) THEN BEGIN
+        Rec.SETFILTER(Rec."TP/Clocking Status",'%1|%2',0,1);
+      END;
+      IF (GbInput = FALSE) AND (GbPosted = TRUE) THEN BEGIN
+        Rec.SETFILTER(Rec."TP/Clocking Status",'%1|%2',0,2);
+      END;
+      IF (GbInput = FALSE) AND (GbPosted = FALSE) THEN BEGIN
+        Rec.SETFILTER(Rec."TP/Clocking Status",'%1',0);
+      END;
+      FILTERGROUP(0);
+    END;
+
+    LOCAL PROCEDURE GbInputOnAfterValidate@1113500072();
+    BEGIN
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE GbPostedOnAfterValidate@1113500073();
+    BEGIN
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE GbAllUserOnAfterValidate@1113500074();
+    BEGIN
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

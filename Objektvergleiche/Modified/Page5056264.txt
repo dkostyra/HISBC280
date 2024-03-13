@@ -1,0 +1,1302 @@
+OBJECT Page 5056264 Management-Info/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.10.21;
+    Time=14:08:25;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Management-Info;
+               ENU=Management Info];
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5056327;
+    DataCaptionExpr='';
+    PageType=ListPlus;
+    UsageCategory=ReportsAndAnalysis;
+    SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 GrSetup.GET('1');
+                 GrSetup2.GET('1');
+                 GdDate := TODAY;
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLine.RESET;
+                   GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                   IF GrUserLine.FIND('-') THEN BEGIN
+                     GbOnlyPreNoTar := GrUserLine."Mgt-Info only Pres. w/o Target";
+                   END;
+                 END;
+
+                 VarRecCreate;
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000001;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1113500000;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 3       ;2   ;Action    ;
+                      Name=<Action3>;
+                      CaptionML=[DEU=B&erechnen;
+                                 ENU=Calculate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 VarRecCreate;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000002;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1113500011;2;Field  ;
+                Name=GdDate;
+                CaptionML=[DEU=Tagesdatum;
+                           ENU=Current Date];
+                ApplicationArea=#All;
+                SourceExpr=GdDate;
+                ImplicitType=Date }
+
+    { 39  ;2   ;Field     ;
+                Name=GtFilterEmployee;
+                CaptionML=[DEU=Personalfilter;
+                           ENU=Employee Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterEmployee;
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF GuStdServices.TvMultiUserCheck THEN BEGIN
+                             LiCount := 0;
+                             GvEmployee.RESET;
+                             IF GvEmployee.FIND('-') THEN BEGIN
+                               GvEmployee.DELETEALL;
+                             END;
+                             GrEmployee1.RESET;
+                             GrEmployee1.SETRANGE(GrEmployee1."All Modules Inactive",FALSE);
+                             IF GrEmployee1.FIND('-') THEN BEGIN
+                               REPEAT
+                                 LbFlag := FALSE;
+                                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                                   IF GuStdServices.TvUserCheck(GrEmployee1,FALSE) THEN BEGIN
+                                     LbFlag := TRUE;
+                                   END;
+                                 END ELSE BEGIN
+                                   LbFlag := TRUE;
+                                 END;
+                                 IF LbFlag THEN BEGIN
+                                   GvEmployee.COPY(GrEmployee1);
+                                   GvEmployee.INSERT;
+                                   LiCount := LiCount + 1;
+                                   GvEmployee.Counter := LiCount;
+                                   GvEmployee.MODIFY;
+                                 END;
+                               UNTIL GrEmployee1.NEXT = 0;
+                             END;
+                             CLEAR(GfEmployeeList2);
+                             GfEmployeeList2.Def(GvEmployee);
+                             GfEmployeeList2.LOOKUPMODE(TRUE);
+                             IF GfEmployeeList2.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                               GfEmployeeList2.GETRECORD(GrInteger);
+                               GvEmployee.SETRANGE(GvEmployee.Counter,GrInteger.Number);
+                               IF GvEmployee.FIND('-') THEN BEGIN
+                                 GtFilterEmployee := GvEmployee."No.";
+                               END;
+                             END;
+                           END ELSE BEGIN
+                             IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                               LcEmplNo := GrEmployee."No.";
+                               IF LcEmplNo <> '' THEN BEGIN
+                                 GtFilterEmployee := LcEmplNo;
+                               END;
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Text30 }
+
+    { 1113500009;2;Field  ;
+                Name=GtFilterDepartment;
+                CaptionML=[DEU=Kostenstellenfilter;
+                           ENU=Department Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterDepartment;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department));
+                ImplicitType=Text30 }
+
+    { 1113500008;2;Field  ;
+                Name=GtFilterDivision;
+                CaptionML=[DEU=Abteilungsfilter;
+                           ENU=Division Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterDivision;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Division));
+                ImplicitType=Text30 }
+
+    { 1113500007;2;Field  ;
+                Name=GtFilterActivity;
+                CaptionML=[DEU=TÑtigkeitsfilter;
+                           ENU=Activity Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterActivity;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Activity));
+                ImplicitType=Text30 }
+
+    { 1113500006;2;Field  ;
+                Name=GtFilterComp;
+                CaptionML=[DEU=Firmenfilter;
+                           ENU=Company Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterComp;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Company));
+                ImplicitType=Text30 }
+
+    { 1113500005;2;Field  ;
+                Name=GtFilterPayGroup;
+                CaptionML=[DEU=Abrechnungskreisfilter;
+                           ENU=Pay Group Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterPayGroup;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Pay Group));
+                ImplicitType=Text30 }
+
+    { 1113500004;2;Field  ;
+                Name=GtFilterGroup1;
+                CaptionML=[DEU=Gruppe 1 Filter;
+                           ENU=Group 1 Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterGroup1;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 1));
+                ImplicitType=Text30 }
+
+    { 1113500003;2;Field  ;
+                Name=GtFilterGroup2;
+                CaptionML=[DEU=Gruppe 2 Filter;
+                           ENU=Group 2 Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterGroup2;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 2));
+                ImplicitType=Text30 }
+
+    { 1113500002;2;Field  ;
+                Name=GtFilterGroup3;
+                CaptionML=[DEU=Gruppe 3 Filter;
+                           ENU=Group 3 Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterGroup3;
+                TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 3));
+                ImplicitType=Text30 }
+
+    { 1113500001;2;Field  ;
+                Name=GtFilterTimeObj;
+                CaptionML=[DEU=Zeitobjektfilter;
+                           ENU=Time Object Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterTimeObj;
+                TableRelation="Time Object/T".No.;
+                ImplicitType=Text30 }
+
+    { 108 ;1   ;Group     ;
+                Name=TableVarSatz;
+                Enabled=FALSE;
+                GroupType=Repeater }
+
+    { 1113500010;2;Field  ;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Longtext 1";
+                ImplicitType=Text80 }
+
+    { 109 ;2   ;Field     ;
+                Width=150;
+                CaptionML=[DEU=.;
+                           ENU=.];
+                ApplicationArea=#All;
+                SourceExpr="Remark 1";
+                Editable=FALSE;
+                ImplicitType=Text80 }
+
+  }
+  CODE
+  {
+    VAR
+      GfEmployeeList1@1113500041 : Page 5056276;
+      GfEmployeeList2@1113500000 : Page 5056291;
+      GuStdServices@1113500078 : Codeunit 5056250;
+      GrInteger@1113500077 : Record 2000000026;
+      GrSetup@1113500073 : Record 5056250;
+      GrSetup2@1113500072 : Record 5056318;
+      GrUserLine@1113500071 : Record 5056251;
+      GrEmployee@1113500070 : Record 5056260;
+      GrEmployee1@1113500069 : Record 5056260;
+      GvEmployee@1113500068 : TEMPORARY Record 5056260;
+      GrDayObj@1113500067 : Record 5056304;
+      GrTargetObj@1113500066 : Record 5056305;
+      GrTimePlan@1113500065 : Record 5056320;
+      GrTimeClock@1113500064 : Record 5056323;
+      GoPermissionType@1000000001 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000000 : Boolean;
+      GwWindowMain@1113500063 : Dialog;
+      GiCurrentSteps@1113500062 : Integer;
+      GiRecCount@1113500061 : Integer;
+      GtFilterEmployee@1113500060 : Text[30];
+      GtFilterDepartment@1113500059 : Text[30];
+      GtFilterDivision@1113500058 : Text[30];
+      GtFilterActivity@1113500057 : Text[30];
+      GtFilterComp@1113500056 : Text[30];
+      GtFilterPayGroup@1113500055 : Text[30];
+      GtFilterGroup1@1113500054 : Text[30];
+      GtFilterGroup2@1113500053 : Text[30];
+      GtFilterGroup3@1113500052 : Text[30];
+      GtFilterTimeObj@1113500051 : Text[30];
+      GoClassAbsDay@1113500050 : ' ,Urlaub,Krank,Feiertag,Freizeit,Fortbildung,Dienstreise,Rufbereitschaft,Ohne LFZ,Antrag';
+      GbOnlyPreNoTar@1113500003 : Boolean;
+      TgField001@1113500035 : TextConst 'DEU=Personalnummer: ##############1#\;ENU=Employee No.: ##############1#\';
+      TgField002@1113500034 : TextConst 'DEU=Name:           ##############2#\;ENU=Name:           ##############2#\';
+      TgText001@1113500033 : TextConst 'DEU=fÅr den;ENU=for the';
+      TgText002@1113500032 : TextConst 'DEU=VIP-Geburtstage;ENU=VIP Birthdays';
+      TgText003@1113500031 : TextConst 'DEU=Krankenstand;ENU=Away Sick';
+      TgText004@1113500030 : TextConst 'DEU=Mitarbeiter;ENU=Employee';
+      TgText005@1113500029 : TextConst 'DEU=Prozent;ENU=Percent';
+      TgText006@1113500028 : TextConst 'DEU=Kernzeitverletzungen;ENU=Core Time Violation';
+      TgText007@1113500027 : TextConst 'DEU="in Hîhe von ";ENU=amounting to';
+      TgText008@1113500026 : TextConst 'DEU=Stunden im Zeitraum vom;ENU=Hours during the period of';
+      TgText009@1113500025 : TextConst 'DEU=bis;ENU=To';
+      TgText010@1113500024 : TextConst 'DEU=PausenÅberschreitungen;ENU=Break Exceedings';
+      TgText011@1113500023 : TextConst 'DEU=zu spÑt gekommene Mitarbeiter;ENU=Employees being late';
+      TgText012@1113500022 : TextConst 'DEU=nicht erschienene Mitarbeiter;ENU=Employees not present';
+      TgText013@1113500021 : TextConst 'DEU=um;ENU=at';
+      TgText014@1113500020 : TextConst 'DEU=Uhr;ENU=OClock';
+      TgText015@1113500019 : TextConst 'DEU=wird;ENU=is';
+      TgText016@1113500018 : TextConst 'DEU=Anwesend ohne Sollvorgabe;ENU=Present w/o Target Time';
+      TgText017@1113500017 : TextConst 'DEU=Andere Geburtstage;ENU=Other Birthdays';
+      TgText018@1113500016 : TextConst 'DEU=JubilÑen;ENU=Jubilees';
+      TgText019@1113500015 : TextConst 'DEU=hat;ENU=has';
+      TgText020@1113500014 : TextConst 'DEU=. FirmenjubilÑum am;ENU=". Jubilee on "';
+      TgText021@1113500013 : TextConst 'DEU=Eintrittsdatum am;ENU=Employment Date at';
+      TgText022@1113500012 : TextConst 'DEU=Austrittsdatum am;ENU=Leaving Date at';
+      TgText023@1113500011 : TextConst 'DEU=Medizinische Untersuchung am;ENU=Medical Checkup at';
+      TgText024@1113500010 : TextConst 'DEU=Befristeter Vertrag bis am;ENU=Fixed-term Contract until at';
+      TgText025@1113500009 : TextConst 'DEU=Ende Probezeit am;ENU=End Time of Probation at';
+      TgText026@1113500008 : TextConst 'DEU=Ende Arbeitserlaubnis am;ENU=End Work Permit at';
+      TgText027@1113500007 : TextConst 'DEU=Eintrittsdatum;ENU=Employment Date';
+      TgText028@1113500006 : TextConst 'DEU=Austrittsdatum;ENU=Leaving Date';
+      TgText029@1113500005 : TextConst 'DEU=Medizinische Untersuchung;ENU=Medical Checkup';
+      TgText030@1113500004 : TextConst 'DEU=Befristeter Vertrag bis;ENU=Fixed-term Contract until';
+      TgText031@1113500002 : TextConst 'DEU=Ende Probezeit;ENU=End Time of Probation';
+      TgText032@1113500001 : TextConst 'DEU=Ende Arbeitserlaubnis;ENU=End Work Permit';
+      GdDate@1113500036 : Date;
+      TgError999@1000000002 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE VarRecCreate@3();
+    VAR
+      LbFirstVIPBirthday@1117700000 : Boolean;
+      LbFirstBirthday@1140005 : Boolean;
+      LbFirstJubilee@1140000 : Boolean;
+      LbFirstIn@1140020 : Boolean;
+      LbFirstOut@1140021 : Boolean;
+      LbFirstDocVis@1140002 : Boolean;
+      LbFirstLimited@1140019 : Boolean;
+      LbFirstProbation@1140004 : Boolean;
+      LbFirstPermit@1140003 : Boolean;
+      LbFirstLate@1140006 : Boolean;
+      LbFirstNotArrived@1117700001 : Boolean;
+      LbFirstPreNoTar@1113500013 : Boolean;
+      LbFlag@1140007 : Boolean;
+      LbLoop@1113500001 : Boolean;
+      LbExit@1140009 : Boolean;
+      LnTotal@1113500002 : Decimal;
+      LnSick@1113500003 : Decimal;
+      LnSickDays@1113500004 : Decimal;
+      LnSickHours@1113500005 : Decimal;
+      LnPercent@1113500006 : Decimal;
+      LnCoreTime@1113500007 : Decimal;
+      LnBreak@1113500008 : Decimal;
+      LnTarTime@1113500014 : Decimal;
+      LoTAClassStatistics@1113500009 : ' ,Sollzeiten,Gesamtzeiten,Anwesenheiten,gen.Mehrarbeiten,ungen.Mehrarbeiten,gen.Fehlzeiten,ungen.Fehlzeiten,Arztbesuche,Urlaubstage,Kranktage,VortrÑge,Salden Periode,Salden Gesamt,DienstgÑnge,PausenÅberschreitungen,Kernzeitabweichungen';
+      LzCome@1113500010 : Time;
+      LbComeTooLate@1113500011 : Boolean;
+      LbNotArrived@1113500012 : Boolean;
+      LcDayObj@1113500015 : Code[10];
+      LdCheckDate@1140018 : Date;
+      LdFrCheckDate@1140017 : Date;
+      LdToCheckDate@1140016 : Date;
+      LdDate@1140001 : Date;
+      LiFrYear@1140015 : Integer;
+      LiFrMonth@1140014 : Integer;
+      LiFrDay@1140013 : Integer;
+      LiToYear@1140012 : Integer;
+      LiToMonth@1140011 : Integer;
+      LiToDay@1140010 : Integer;
+      LiYears@1140008 : Integer;
+    BEGIN
+      //VarRecCreate
+
+      GrEmployee.RESET;
+      IF GtFilterEmployee <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."No.",GtFilterEmployee);
+      IF GtFilterDepartment <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Department No.",GtFilterDepartment);
+      IF GtFilterDivision <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Division No.",GtFilterDivision);
+      IF GtFilterActivity <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Activity No.",GtFilterActivity);
+      IF GtFilterComp <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Company No.",GtFilterComp);
+      IF GtFilterPayGroup <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Pay Group No.",GtFilterPayGroup);
+      IF GtFilterGroup1 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 1",GtFilterGroup1);
+      IF GtFilterGroup2 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 2",GtFilterGroup2);
+      IF GtFilterGroup3 <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Group No. 3",GtFilterGroup3);
+      IF GtFilterTimeObj <> '' THEN
+        GrEmployee.SETFILTER(GrEmployee."Time Object No.",GtFilterTimeObj);
+
+      Rec.RESET;
+      IF Rec.FIND('-') THEN BEGIN
+        Rec.DELETEALL;
+      END;
+
+      GiRecCount := 0;
+      TempRecInsert(RecCountGet(0));
+      TempRecModify(TgText001 + ' ' + FORMAT(GdDate),TRUE,2);
+
+      LnTotal := 0;
+      LnSick := 0;
+      LnSickDays := 0;
+      LnSickHours := 0;
+      LnPercent := 0;
+      LnCoreTime := 0;
+      LnBreak := 0;
+
+      LbFirstVIPBirthday := TRUE;
+      LbFirstBirthday := TRUE;
+      LbFirstJubilee := TRUE;
+      LbFirstIn := TRUE;
+      LbFirstOut := TRUE;
+      LbFirstDocVis := TRUE;
+      LbFirstLimited := TRUE;
+      LbFirstProbation := TRUE;
+      LbFirstPermit := TRUE;
+      LbFirstLate := TRUE;
+      LbFirstNotArrived := TRUE;
+      LbFirstPreNoTar := TRUE;
+
+      GwWindowMain.OPEN(TgField001 + TgField002);
+      IF GrEmployee.FIND('-') THEN BEGIN
+        REPEAT
+          GwWindowMain.UPDATE(1,GrEmployee."No.");
+          GwWindowMain.UPDATE(2,GrEmployee.Name);
+
+          LbLoop := FALSE;
+          IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+             (GrEmployee."All Modules Inactive" = TRUE) OR
+             (GrEmployee."VIP (Management-Info/Cockpit)" = FALSE) OR
+             ((GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdDate)) OR
+             ((GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdDate)) THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF GbOnlyPreNoTar THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF GrEmployee."Date of Birth" = 0D THEN BEGIN
+            LbLoop := TRUE;
+          END ELSE BEGIN
+            IF (DATE2DMY(GrEmployee."Date of Birth",1) <> DATE2DMY(GdDate,1)) OR
+               (DATE2DMY(GrEmployee."Date of Birth",2) <> DATE2DMY(GdDate,2)) THEN BEGIN
+              LbLoop := TRUE;
+            END;
+          END;
+          IF NOT LbLoop THEN BEGIN
+            IF LbFirstVIPBirthday THEN BEGIN
+              LbFirstVIPBirthday := FALSE;
+              TempRecInsert(RecCountGet(10000));
+              TempRecModify(TgText002,TRUE,0);
+            END;
+            TempRecInsert(RecCountGet(10000));
+            TempRecModify(GrEmployee."No." + ' ' + GrEmployee.Name + ' ' + TgText015 + ' ' +
+              FORMAT(DATE2DMY(GdDate,3) - DATE2DMY(GrEmployee."Date of Birth",3)),FALSE,1);
+          END;
+
+          IF NOT GrSetup2."MI/Other Birthdays inactive" THEN BEGIN
+            LbLoop := FALSE;
+            IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+               (GrEmployee."All Modules Inactive" = TRUE) OR
+               (GrEmployee."VIP (Management-Info/Cockpit)" = TRUE) OR
+               ((GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdDate)) OR
+               ((GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdDate)) THEN BEGIN
+              LbLoop := TRUE;
+            END;
+            IF GbOnlyPreNoTar THEN BEGIN
+              LbLoop := TRUE;
+            END;
+            IF GrEmployee."Date of Birth" = 0D THEN BEGIN
+              LbLoop := TRUE;
+            END ELSE BEGIN
+              IF (DATE2DMY(GrEmployee."Date of Birth",1) <> DATE2DMY(GdDate,1)) OR
+                 (DATE2DMY(GrEmployee."Date of Birth",2) <> DATE2DMY(GdDate,2)) THEN BEGIN
+                LbLoop := TRUE;
+              END;
+            END;
+            IF NOT LbLoop THEN BEGIN
+              IF LbFirstBirthday THEN BEGIN
+                LbFirstBirthday := FALSE;
+                TempRecInsert(RecCountGet(20000));
+                TempRecModify(TgText017,TRUE,0);
+              END;
+              TempRecInsert(RecCountGet(20000));
+              TempRecModify(GrEmployee."No." + ' ' + GrEmployee.Name + ' ' + TgText015 + ' ' +
+                FORMAT(DATE2DMY(GdDate,3) - DATE2DMY(GrEmployee."Date of Birth",3)),FALSE,1);
+            END;
+          END;
+
+          IF (GrSetup2."MI/Jubilee Number of Years 1" <> 0) OR (GrSetup2."MI/Jubilee Number of Years 2" <> 0) OR
+             (GrSetup2."MI/Jubilee Number of Years 3" <> 0) OR (GrSetup2."MI/Jubilee Number of Years 4" <> 0) OR
+             (GrSetup2."MI/Jubilee Number of Years 5" <> 0) THEN BEGIN
+            LbLoop := FALSE;
+            IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+               (GrEmployee."All Modules Inactive" = TRUE) OR
+               ((GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdDate)) OR
+               ((GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdDate)) THEN BEGIN
+              LbLoop := TRUE;
+            END;
+            IF GbOnlyPreNoTar THEN BEGIN
+              LbLoop := TRUE;
+            END;
+            IF GrEmployee."Employment Date" = 0D THEN BEGIN
+              LbLoop := TRUE;
+            END ELSE BEGIN
+              LbFlag := FALSE;
+              LiYears := 0;
+              IF GrSetup2."MI/Jubilee Number of Years 1" <> 0 THEN BEGIN
+                LdCheckDate := 0D;
+                IF GrSetup2."MI/Jubilee Time Range Days" <> 0 THEN BEGIN
+                  LdFrCheckDate := GdDate;
+                  LdToCheckDate := GdDate + GrSetup2."MI/Jubilee Time Range Days";
+                  LbExit := FALSE;
+                  LdDate := LdFrCheckDate;
+                  REPEAT
+                    LiFrYear := DATE2DMY(GrEmployee."Employment Date",3);
+                    LiFrMonth := DATE2DMY(GrEmployee."Employment Date",2);
+                    LiFrDay := DATE2DMY(GrEmployee."Employment Date",1);
+                    LiToYear := DATE2DMY(LdDate,3);
+                    LiToMonth := DATE2DMY(LdDate,2);
+                    LiToDay := DATE2DMY(LdDate,1);
+                    IF (LiFrMonth = LiToMonth) AND (LiFrDay = LiToDay) THEN BEGIN
+                      LiYears := LiToYear - LiFrYear;
+                      IF LiYears = GrSetup2."MI/Jubilee Number of Years 1" THEN BEGIN
+                        LbFlag := TRUE;
+                        LbExit := TRUE;
+                        LdCheckDate := LdDate;
+                      END;
+                    END;
+                    LdDate := LdDate + 1;
+                  UNTIL (LbExit = TRUE) OR (LdDate > LdToCheckDate);
+                END ELSE BEGIN
+                  LdDate := GdDate;
+                  LiFrYear := DATE2DMY(GrEmployee."Employment Date",3);
+                  LiFrMonth := DATE2DMY(GrEmployee."Employment Date",2);
+                  LiFrDay := DATE2DMY(GrEmployee."Employment Date",1);
+                  LiToYear := DATE2DMY(LdDate,3);
+                  LiToMonth := DATE2DMY(LdDate,2);
+                  LiToDay := DATE2DMY(LdDate,1);
+                  IF (LiFrMonth = LiToMonth) AND (LiFrDay = LiToDay) THEN BEGIN
+                    LiYears := LiToYear - LiFrYear;
+                    IF LiYears = GrSetup2."MI/Jubilee Number of Years 1" THEN BEGIN
+                      LbFlag := TRUE;
+                      LdCheckDate := GdDate;
+                    END;
+                  END;
+                END;
+              END;
+
+              IF NOT LbFlag THEN BEGIN
+                IF GrSetup2."MI/Jubilee Number of Years 2" <> 0 THEN BEGIN
+                  LdCheckDate := 0D;
+                  IF GrSetup2."MI/Jubilee Time Range Days" <> 0 THEN BEGIN
+                    LdFrCheckDate := GdDate;
+                    LdToCheckDate := GdDate + GrSetup2."MI/Jubilee Time Range Days";
+                    LbExit := FALSE;
+                    LdDate := LdFrCheckDate;
+                    REPEAT
+                      LiFrYear := DATE2DMY(GrEmployee."Employment Date",3);
+                      LiFrMonth := DATE2DMY(GrEmployee."Employment Date",2);
+                      LiFrDay := DATE2DMY(GrEmployee."Employment Date",1);
+                      LiToYear := DATE2DMY(LdDate,3);
+                      LiToMonth := DATE2DMY(LdDate,2);
+                      LiToDay := DATE2DMY(LdDate,1);
+                      IF (LiFrMonth = LiToMonth) AND (LiFrDay = LiToDay) THEN BEGIN
+                        LiYears := LiToYear - LiFrYear;
+                        IF LiYears = GrSetup2."MI/Jubilee Number of Years 2" THEN BEGIN
+                          LbFlag := TRUE;
+                          LbExit := TRUE;
+                          LdCheckDate := LdDate;
+                        END;
+                      END;
+                      LdDate := LdDate + 1;
+                    UNTIL (LbExit = TRUE) OR (LdDate > LdToCheckDate);
+                  END ELSE BEGIN
+                    LdDate := GdDate;
+                    LiFrYear := DATE2DMY(GrEmployee."Employment Date",3);
+                    LiFrMonth := DATE2DMY(GrEmployee."Employment Date",2);
+                    LiFrDay := DATE2DMY(GrEmployee."Employment Date",1);
+                    LiToYear := DATE2DMY(LdDate,3);
+                    LiToMonth := DATE2DMY(LdDate,2);
+                    LiToDay := DATE2DMY(LdDate,1);
+                    IF (LiFrMonth = LiToMonth) AND (LiFrDay = LiToDay) THEN BEGIN
+                      LiYears := LiToYear - LiFrYear;
+                      IF LiYears = GrSetup2."MI/Jubilee Number of Years 2" THEN BEGIN
+                        LbFlag := TRUE;
+                        LdCheckDate := GdDate;
+                      END;
+                    END;
+                  END;
+                END;
+              END;
+
+              IF NOT LbFlag THEN BEGIN
+                IF GrSetup2."MI/Jubilee Number of Years 3" <> 0 THEN BEGIN
+                  LdCheckDate := 0D;
+                  IF GrSetup2."MI/Jubilee Time Range Days" <> 0 THEN BEGIN
+                    LdFrCheckDate := GdDate;
+                    LdToCheckDate := GdDate + GrSetup2."MI/Jubilee Time Range Days";
+                    LbExit := FALSE;
+                    LdDate := LdFrCheckDate;
+                    REPEAT
+                      LiFrYear := DATE2DMY(GrEmployee."Employment Date",3);
+                      LiFrMonth := DATE2DMY(GrEmployee."Employment Date",2);
+                      LiFrDay := DATE2DMY(GrEmployee."Employment Date",1);
+                      LiToYear := DATE2DMY(LdDate,3);
+                      LiToMonth := DATE2DMY(LdDate,2);
+                      LiToDay := DATE2DMY(LdDate,1);
+                      IF (LiFrMonth = LiToMonth) AND (LiFrDay = LiToDay) THEN BEGIN
+                        LiYears := LiToYear - LiFrYear;
+                        IF LiYears = GrSetup2."MI/Jubilee Number of Years 3" THEN BEGIN
+                          LbFlag := TRUE;
+                          LbExit := TRUE;
+                          LdCheckDate := LdDate;
+                        END;
+                      END;
+                      LdDate := LdDate + 1;
+                    UNTIL (LbExit = TRUE) OR (LdDate > LdToCheckDate);
+                  END ELSE BEGIN
+                    LdDate := GdDate;
+                    LiFrYear := DATE2DMY(GrEmployee."Employment Date",3);
+                    LiFrMonth := DATE2DMY(GrEmployee."Employment Date",2);
+                    LiFrDay := DATE2DMY(GrEmployee."Employment Date",1);
+                    LiToYear := DATE2DMY(LdDate,3);
+                    LiToMonth := DATE2DMY(LdDate,2);
+                    LiToDay := DATE2DMY(LdDate,1);
+                    IF (LiFrMonth = LiToMonth) AND (LiFrDay = LiToDay) THEN BEGIN
+                      LiYears := LiToYear - LiFrYear;
+                      IF LiYears = GrSetup2."MI/Jubilee Number of Years 3" THEN BEGIN
+                        LbFlag := TRUE;
+                        LdCheckDate := GdDate;
+                      END;
+                    END;
+                  END;
+                END;
+              END;
+
+              IF NOT LbFlag THEN BEGIN
+                IF GrSetup2."MI/Jubilee Number of Years 4" <> 0 THEN BEGIN
+                  LdCheckDate := 0D;
+                  IF GrSetup2."MI/Jubilee Time Range Days" <> 0 THEN BEGIN
+                    LdFrCheckDate := GdDate;
+                    LdToCheckDate := GdDate + GrSetup2."MI/Jubilee Time Range Days";
+                    LbExit := FALSE;
+                    LdDate := LdFrCheckDate;
+                    REPEAT
+                      LiFrYear := DATE2DMY(GrEmployee."Employment Date",3);
+                      LiFrMonth := DATE2DMY(GrEmployee."Employment Date",2);
+                      LiFrDay := DATE2DMY(GrEmployee."Employment Date",1);
+                      LiToYear := DATE2DMY(LdDate,3);
+                      LiToMonth := DATE2DMY(LdDate,2);
+                      LiToDay := DATE2DMY(LdDate,1);
+                      IF (LiFrMonth = LiToMonth) AND (LiFrDay = LiToDay) THEN BEGIN
+                        LiYears := LiToYear - LiFrYear;
+                        IF LiYears = GrSetup2."MI/Jubilee Number of Years 4" THEN BEGIN
+                          LbFlag := TRUE;
+                          LbExit := TRUE;
+                          LdCheckDate := LdDate;
+                        END;
+                      END;
+                      LdDate := LdDate + 1;
+                    UNTIL (LbExit = TRUE) OR (LdDate > LdToCheckDate);
+                  END ELSE BEGIN
+                    LdDate := GdDate;
+                    LiFrYear := DATE2DMY(GrEmployee."Employment Date",3);
+                    LiFrMonth := DATE2DMY(GrEmployee."Employment Date",2);
+                    LiFrDay := DATE2DMY(GrEmployee."Employment Date",1);
+                    LiToYear := DATE2DMY(LdDate,3);
+                    LiToMonth := DATE2DMY(LdDate,2);
+                    LiToDay := DATE2DMY(LdDate,1);
+                    IF (LiFrMonth = LiToMonth) AND (LiFrDay = LiToDay) THEN BEGIN
+                      LiYears := LiToYear - LiFrYear;
+                      IF LiYears = GrSetup2."MI/Jubilee Number of Years 4" THEN BEGIN
+                        LbFlag := TRUE;
+                        LdCheckDate := GdDate;
+                      END;
+                    END;
+                  END;
+                END;
+              END;
+
+              IF NOT LbFlag THEN BEGIN
+                IF GrSetup2."MI/Jubilee Number of Years 5" <> 0 THEN BEGIN
+                  LdCheckDate := 0D;
+                  IF GrSetup2."MI/Jubilee Time Range Days" <> 0 THEN BEGIN
+                    LdFrCheckDate := GdDate;
+                    LdToCheckDate := GdDate + GrSetup2."MI/Jubilee Time Range Days";
+                    LbExit := FALSE;
+                    LdDate := LdFrCheckDate;
+                    REPEAT
+                      LiFrYear := DATE2DMY(GrEmployee."Employment Date",3);
+                      LiFrMonth := DATE2DMY(GrEmployee."Employment Date",2);
+                      LiFrDay := DATE2DMY(GrEmployee."Employment Date",1);
+                      LiToYear := DATE2DMY(LdDate,3);
+                      LiToMonth := DATE2DMY(LdDate,2);
+                      LiToDay := DATE2DMY(LdDate,1);
+                      IF (LiFrMonth = LiToMonth) AND (LiFrDay = LiToDay) THEN BEGIN
+                        LiYears := LiToYear - LiFrYear;
+                        IF LiYears = GrSetup2."MI/Jubilee Number of Years 5" THEN BEGIN
+                          LbFlag := TRUE;
+                          LbExit := TRUE;
+                          LdCheckDate := LdDate;
+                        END;
+                      END;
+                      LdDate := LdDate + 1;
+                    UNTIL (LbExit = TRUE) OR (LdDate > LdToCheckDate);
+                  END ELSE BEGIN
+                    LdDate := GdDate;
+                    LiFrYear := DATE2DMY(GrEmployee."Employment Date",3);
+                    LiFrMonth := DATE2DMY(GrEmployee."Employment Date",2);
+                    LiFrDay := DATE2DMY(GrEmployee."Employment Date",1);
+                    LiToYear := DATE2DMY(LdDate,3);
+                    LiToMonth := DATE2DMY(LdDate,2);
+                    LiToDay := DATE2DMY(LdDate,1);
+                    IF (LiFrMonth = LiToMonth) AND (LiFrDay = LiToDay) THEN BEGIN
+                      LiYears := LiToYear - LiFrYear;
+                      IF LiYears = GrSetup2."MI/Jubilee Number of Years 5" THEN BEGIN
+                        LbFlag := TRUE;
+                        LdCheckDate := GdDate;
+                      END;
+                    END;
+                  END;
+                END;
+              END;
+
+              IF NOT LbFlag THEN BEGIN
+                LbLoop := TRUE;
+              END;
+              IF NOT LbLoop THEN BEGIN
+                IF LbFirstJubilee THEN BEGIN
+                  LbFirstJubilee := FALSE;
+                  TempRecInsert(RecCountGet(30000));
+                  TempRecModify(TgText018,TRUE,0);
+                END;
+                TempRecInsert(RecCountGet(30000));
+                TempRecModify(GrEmployee."No." + ' ' + GrEmployee.Name + ' ' + TgText019 + ' ' + FORMAT(LiYears) +
+                  TgText020 + ' ' + FORMAT(LdCheckDate),FALSE,1);
+              END;
+            END;
+          END;
+
+          LbLoop := FALSE;
+          IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+             (GrEmployee."All Modules Inactive" = TRUE) THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF GbOnlyPreNoTar THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF GrEmployee."Employment Date" = 0D THEN BEGIN
+            LbLoop := TRUE;
+          END ELSE BEGIN
+            LbFlag := FALSE;
+            LdCheckDate := 0D;
+            IF GrSetup2."MI/Employment Date" <> 0 THEN BEGIN
+              LdFrCheckDate := GdDate;
+              LdToCheckDate := GdDate + GrSetup2."MI/Employment Date";
+              LbExit := FALSE;
+              LdDate := LdFrCheckDate;
+              REPEAT
+                IF LdDate = GrEmployee."Employment Date" THEN BEGIN
+                  LbFlag := TRUE;
+                  LbExit := TRUE;
+                  LdCheckDate := LdDate;
+                END;
+                LdDate := LdDate + 1;
+              UNTIL (LbExit = TRUE) OR (LdDate > LdToCheckDate);
+            END ELSE BEGIN
+              IF LdDate = GrEmployee."Employment Date" THEN BEGIN
+                LbFlag := TRUE;
+                LdCheckDate := LdDate;
+              END;
+            END;
+          END;
+          IF NOT LbFlag THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF NOT LbLoop THEN BEGIN
+            IF LbFirstIn THEN BEGIN
+              LbFirstIn := FALSE;
+              TempRecInsert(RecCountGet(40000));
+              TempRecModify(TgText027,TRUE,0);
+            END;
+            TempRecInsert(RecCountGet(40000));
+            TempRecModify(GrEmployee."No." + ' ' + GrEmployee.Name + ' ' + TgText021 + ' ' + FORMAT(LdCheckDate),FALSE,1);
+          END;
+
+          LbLoop := FALSE;
+          IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+             (GrEmployee."All Modules Inactive" = TRUE) THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF GbOnlyPreNoTar THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF GrEmployee."Leaving Date" = 0D THEN BEGIN
+            LbLoop := TRUE;
+          END ELSE BEGIN
+            LbFlag := FALSE;
+            LdCheckDate := 0D;
+            IF GrSetup2."MI/Leaving Date" <> 0 THEN BEGIN
+              LdFrCheckDate := GdDate;
+              LdToCheckDate := GdDate + GrSetup2."MI/Leaving Date";
+              LbExit := FALSE;
+              LdDate := LdFrCheckDate;
+              REPEAT
+                IF LdDate = GrEmployee."Leaving Date" THEN BEGIN
+                  LbFlag := TRUE;
+                  LbExit := TRUE;
+                  LdCheckDate := LdDate;
+                END;
+                LdDate := LdDate + 1;
+              UNTIL (LbExit = TRUE) OR (LdDate > LdToCheckDate);
+            END ELSE BEGIN
+              IF LdDate = GrEmployee."Leaving Date" THEN BEGIN
+                LbFlag := TRUE;
+                LdCheckDate := LdDate;
+              END;
+            END;
+          END;
+          IF NOT LbFlag THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF NOT LbLoop THEN BEGIN
+            IF LbFirstOut THEN BEGIN
+              LbFirstOut := FALSE;
+              TempRecInsert(RecCountGet(50000));
+              TempRecModify(TgText028,TRUE,0);
+            END;
+            TempRecInsert(RecCountGet(50000));
+            TempRecModify(GrEmployee."No." + ' ' + GrEmployee.Name + ' ' + TgText022 + ' ' + FORMAT(LdCheckDate),FALSE,1);
+          END;
+
+          LbLoop := FALSE;
+          IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+             (GrEmployee."All Modules Inactive" = TRUE) THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF GbOnlyPreNoTar THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF GrEmployee."Medical Checkup" = 0D THEN BEGIN
+            LbLoop := TRUE;
+          END ELSE BEGIN
+            LbFlag := FALSE;
+            LdCheckDate := 0D;
+            IF GrSetup2."MI/Medical Checkup" <> 0 THEN BEGIN
+              LdFrCheckDate := GdDate;
+              LdToCheckDate := GdDate + GrSetup2."MI/Medical Checkup";
+              LbExit := FALSE;
+              LdDate := LdFrCheckDate;
+              REPEAT
+                IF LdDate = GrEmployee."Medical Checkup" THEN BEGIN
+                  LbFlag := TRUE;
+                  LbExit := TRUE;
+                  LdCheckDate := LdDate;
+                END;
+                LdDate := LdDate + 1;
+              UNTIL (LbExit = TRUE) OR (LdDate > LdToCheckDate);
+            END ELSE BEGIN
+              IF LdDate = GrEmployee."Medical Checkup" THEN BEGIN
+                LbFlag := TRUE;
+                LdCheckDate := LdDate;
+              END;
+            END;
+          END;
+          IF NOT LbFlag THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF NOT LbLoop THEN BEGIN
+            IF LbFirstDocVis THEN BEGIN
+              LbFirstDocVis := FALSE;
+              TempRecInsert(RecCountGet(60000));
+              TempRecModify(TgText029,TRUE,0);
+            END;
+            TempRecInsert(RecCountGet(60000));
+            TempRecModify(GrEmployee."No." + ' ' + GrEmployee.Name + ' ' + TgText023 + ' ' + FORMAT(LdCheckDate),FALSE,1);
+          END;
+
+          LbLoop := FALSE;
+          IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+             (GrEmployee."All Modules Inactive" = TRUE) THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF GbOnlyPreNoTar THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF GrEmployee."Fixed-term Contract until" = 0D THEN BEGIN
+            LbLoop := TRUE;
+          END ELSE BEGIN
+            LbFlag := FALSE;
+            LdCheckDate := 0D;
+            IF GrSetup2."MI/Fixed-term Contract until" <> 0 THEN BEGIN
+              LdFrCheckDate := GdDate;
+              LdToCheckDate := GdDate + GrSetup2."MI/Fixed-term Contract until";
+              LbExit := FALSE;
+              LdDate := LdFrCheckDate;
+              REPEAT
+                IF LdDate = GrEmployee."Fixed-term Contract until" THEN BEGIN
+                  LbFlag := TRUE;
+                  LbExit := TRUE;
+                  LdCheckDate := LdDate;
+                END;
+                LdDate := LdDate + 1;
+              UNTIL (LbExit = TRUE) OR (LdDate > LdToCheckDate);
+            END ELSE BEGIN
+              IF LdDate = GrEmployee."Fixed-term Contract until" THEN BEGIN
+                LbFlag := TRUE;
+                LdCheckDate := LdDate;
+              END;
+            END;
+          END;
+          IF NOT LbFlag THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF NOT LbLoop THEN BEGIN
+            IF LbFirstLimited THEN BEGIN
+              LbFirstLimited := FALSE;
+              TempRecInsert(RecCountGet(70000));
+              TempRecModify(TgText030,TRUE,0);
+            END;
+            TempRecInsert(RecCountGet(70000));
+            TempRecModify(GrEmployee."No." + ' ' + GrEmployee.Name + ' ' + TgText024 + ' ' + FORMAT(LdCheckDate),FALSE,1);
+          END;
+
+          LbLoop := FALSE;
+          IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+             (GrEmployee."All Modules Inactive" = TRUE) THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF GbOnlyPreNoTar THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF GrEmployee."End Time of Probation" = 0D THEN BEGIN
+            LbLoop := TRUE;
+          END ELSE BEGIN
+            LbFlag := FALSE;
+            LdCheckDate := 0D;
+            IF GrSetup2."MI/End Time of Probation" <> 0 THEN BEGIN
+              LdFrCheckDate := GdDate;
+              LdToCheckDate := GdDate + GrSetup2."MI/End Time of Probation";
+              LbExit := FALSE;
+              LdDate := LdFrCheckDate;
+              REPEAT
+                IF LdDate = GrEmployee."End Time of Probation" THEN BEGIN
+                  LbFlag := TRUE;
+                  LbExit := TRUE;
+                  LdCheckDate := LdDate;
+                END;
+                LdDate := LdDate + 1;
+              UNTIL (LbExit = TRUE) OR (LdDate > LdToCheckDate);
+            END ELSE BEGIN
+              IF LdDate = GrEmployee."End Time of Probation" THEN BEGIN
+                LbFlag := TRUE;
+                LdCheckDate := LdDate;
+              END;
+            END;
+          END;
+          IF NOT LbFlag THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF NOT LbLoop THEN BEGIN
+            IF LbFirstProbation THEN BEGIN
+              LbFirstProbation := FALSE;
+              TempRecInsert(RecCountGet(80000));
+              TempRecModify(TgText031,TRUE,0);
+            END;
+            TempRecInsert(RecCountGet(80000));
+            TempRecModify(GrEmployee."No." + ' ' + GrEmployee.Name + ' ' + TgText025 + ' ' + FORMAT(LdCheckDate),FALSE,1);
+          END;
+
+          LbLoop := FALSE;
+          IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+             (GrEmployee."All Modules Inactive" = TRUE) THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF GbOnlyPreNoTar THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF GrEmployee."End Work Permit" = 0D THEN BEGIN
+            LbLoop := TRUE;
+          END ELSE BEGIN
+            LbFlag := FALSE;
+            LdCheckDate := 0D;
+            IF GrSetup2."MI/End Work Permit" <> 0 THEN BEGIN
+              LdFrCheckDate := GdDate;
+              LdToCheckDate := GdDate + GrSetup2."MI/End Work Permit";
+              LbExit := FALSE;
+              LdDate := LdFrCheckDate;
+              REPEAT
+                IF LdDate = GrEmployee."End Work Permit" THEN BEGIN
+                  LbFlag := TRUE;
+                  LbExit := TRUE;
+                  LdCheckDate := LdDate;
+                END;
+                LdDate := LdDate + 1;
+              UNTIL (LbExit = TRUE) OR (LdDate > LdToCheckDate);
+            END ELSE BEGIN
+              IF LdDate = GrEmployee."End Work Permit" THEN BEGIN
+                LbFlag := TRUE;
+                LdCheckDate := LdDate;
+              END;
+            END;
+          END;
+          IF NOT LbFlag THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF NOT LbLoop THEN BEGIN
+            IF LbFirstPermit THEN BEGIN
+              LbFirstPermit := FALSE;
+              TempRecInsert(RecCountGet(90000));
+              TempRecModify(TgText032,TRUE,0);
+            END;
+            TempRecInsert(RecCountGet(90000));
+            TempRecModify(GrEmployee."No." + ' ' + GrEmployee.Name + ' ' + TgText026 + ' ' + FORMAT(LdCheckDate),FALSE,1);
+          END;
+
+          LbLoop := FALSE;
+          IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+             (GrEmployee."All Modules Inactive" = TRUE) OR
+             ((GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdDate)) OR
+             ((GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdDate)) THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF GbOnlyPreNoTar THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF NOT LbLoop THEN BEGIN
+            LnTotal := LnTotal + 1;
+            GuStdServices.ReadAbsDaySum(GrEmployee,GdDate,GdDate,GoClassAbsDay::Krank,LnSickDays,LnSickHours);
+            LnSick := LnSick + LnSickDays;
+            GuStdServices.ReadAbsDaySum(GrEmployee,GdDate,GdDate,GoClassAbsDay::"Ohne LFZ",LnSickDays,LnSickHours);
+            LnSick := LnSick + LnSickDays;
+          END;
+
+          LbLoop := FALSE;
+          IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+             (GrEmployee."All Modules Inactive" = TRUE) OR
+             ((GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdDate)) OR
+             ((GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdDate)) THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF GbOnlyPreNoTar THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF NOT LbLoop THEN BEGIN
+            LnCoreTime := LnCoreTime +  GuStdServices.ReadTimeEntryClass(GrEmployee,
+              GrSetup."GE/Begin of Current Period",GdDate - 1,0,LoTAClassStatistics::Kernzeitabweichungen,0);
+          END;
+
+          LbLoop := FALSE;
+          IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+             (GrEmployee."All Modules Inactive" = TRUE) OR
+             ((GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdDate)) OR
+             ((GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdDate)) THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF GbOnlyPreNoTar THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF NOT LbLoop THEN BEGIN
+            LnBreak := LnBreak +  GuStdServices.ReadTimeEntryClass(GrEmployee,
+              GrSetup."GE/Begin of Current Period",GdDate - 1,0,LoTAClassStatistics::PausenÅberschreitungen,0);
+          END;
+
+          LbLoop := FALSE;
+          IF GrSetup."GE/Present with TP/Inactive" THEN BEGIN
+            IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+               (GrEmployee."All Modules Inactive" = TRUE) OR
+               ((GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdDate)) OR
+               ((GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdDate)) THEN BEGIN
+              LbLoop := TRUE;
+            END;
+          END ELSE BEGIN
+            IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+               (GrEmployee."All Modules Inactive" = TRUE) OR
+               (GrEmployee."Time Processing Inactive" = TRUE) OR
+               ((GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdDate)) OR
+               ((GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdDate)) THEN BEGIN
+              LbLoop := TRUE;
+            END;
+          END;
+          IF GbOnlyPreNoTar THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF NOT LbLoop THEN BEGIN
+            LzCome := 0T;
+            LbComeTooLate := FALSE;
+            GrTimeClock.RESET;
+            GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+            GrTimeClock.SETRANGE(GrTimeClock."Current Date",GdDate);
+            IF GrTimeClock.FIND('-') THEN BEGIN
+              IF GrTimeClock."Coming Clocking Original" <> 0T THEN BEGIN
+                LzCome := GrTimeClock."Coming Clocking Original";
+              END;
+            END;
+            IF LzCome <> 0T THEN BEGIN
+              GrTimePlan.RESET;
+              IF GrTimePlan.GET(GrEmployee."No.",GdDate) THEN BEGIN
+                IF GrTimePlan."TA No. Absent Day 1" = '' THEN BEGIN
+                  IF (GrTimePlan."Day Object No. - Planned" <> '') AND (GrTimePlan."Alternative No." = '') THEN BEGIN
+                    IF GrDayObj.GET(GrTimePlan."Day Object No. - Planned") THEN BEGIN
+                      IF (GrDayObj."Target Object No. 1" <> '') AND
+                          GrTargetObj.GET(GrDayObj."Target Object No. 1") THEN BEGIN
+                        IF (GrTargetObj."Target Begin Clocking" <> 0T) AND
+                           (GrTargetObj."Target Begin Clocking" < LzCome) THEN BEGIN
+                          LbComeTooLate := TRUE;
+                        END ELSE BEGIN
+                          IF (GrTargetObj."Core Time Begin Clocking 1" <> 0T) AND
+                             (GrTargetObj."Core Time Begin Clocking 1" < LzCome) THEN BEGIN
+                            LbComeTooLate := TRUE;
+                          END;
+                        END;
+                      END;
+                    END;
+                  END;
+                END;
+              END;
+            END;
+            IF LbComeTooLate THEN BEGIN
+              IF LbFirstLate THEN BEGIN
+                LbFirstLate := FALSE;
+                TempRecInsert(RecCountGet(230000));
+                TempRecModify(TgText011,TRUE,0);
+              END;
+              TempRecInsert(RecCountGet(230000));
+              TempRecModify(TgText013 + ' ' + PADSTR(FORMAT(LzCome),5) + ' ' + TgText014 + ' ' + GrEmployee.Name,
+                FALSE,1);
+            END;
+          END;
+
+          LbLoop := FALSE;
+          IF GrSetup."GE/Present with TP/Inactive" THEN BEGIN
+            IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+               (GrEmployee."All Modules Inactive" = TRUE) OR
+               ((GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdDate)) OR
+               ((GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdDate)) THEN BEGIN
+              LbLoop := TRUE;
+            END;
+          END ELSE BEGIN
+            IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+               (GrEmployee."All Modules Inactive" = TRUE) OR
+               (GrEmployee."Time Processing Inactive" = TRUE) OR
+               ((GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdDate)) OR
+               ((GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdDate)) THEN BEGIN
+              LbLoop := TRUE;
+            END;
+          END;
+          IF GbOnlyPreNoTar THEN BEGIN
+            LbLoop := TRUE;
+          END;
+          IF NOT LbLoop THEN BEGIN
+            LzCome := 0T;
+            LbNotArrived := FALSE;
+            GrTimeClock.RESET;
+            GrTimeClock.SETRANGE(GrTimeClock."Employee No.",GrEmployee."No.");
+            GrTimeClock.SETRANGE(GrTimeClock."Current Date",GdDate);
+            IF GrTimeClock.FIND('-') THEN BEGIN
+              IF GrTimeClock."Coming Clocking Original" <> 0T THEN BEGIN
+                LzCome := GrTimeClock."Coming Clocking Original";
+              END;
+            END;
+            IF LzCome = 0T THEN BEGIN
+              GrTimePlan.RESET;
+              IF GrTimePlan.GET(GrEmployee."No.",GdDate) THEN BEGIN
+                IF GrTimePlan."TA No. Absent Day 1" = '' THEN BEGIN
+                  IF GrTimePlan."Day Object No. - Planned" <> '' THEN BEGIN
+                    IF GrDayObj.GET(GrTimePlan."Day Object No. - Planned") THEN BEGIN
+                      IF (GrDayObj."Target Object No. 1" <> '') AND
+                          GrTargetObj.GET(GrDayObj."Target Object No. 1") THEN BEGIN
+                        IF (GrTargetObj."Target Begin Clocking" <> 0T) AND
+                           (GrTargetObj."Target Begin Clocking" < TIME) THEN BEGIN
+                          LbNotArrived := TRUE;
+                        END ELSE BEGIN
+                          IF (GrTargetObj."Core Time Begin Clocking 1" <> 0T) AND
+                             (GrTargetObj."Core Time Begin Clocking 1" < TIME) THEN BEGIN
+                            LbNotArrived := TRUE;
+                          END;
+                        END;
+                      END;
+                    END;
+                  END;
+                END;
+              END;
+            END;
+            IF LbNotArrived THEN BEGIN
+              IF LbFirstNotArrived THEN BEGIN
+                LbFirstNotArrived := FALSE;
+                TempRecInsert(RecCountGet(240000));
+                TempRecModify(TgText012,TRUE,0);
+              END;
+              TempRecInsert(RecCountGet(240000));
+              TempRecModify(GrEmployee."No." + ' ' + GrEmployee.Name,FALSE,1);
+            END;
+          END;
+
+          LbLoop := FALSE;
+          IF GrSetup."GE/Present with TP/Inactive" THEN BEGIN
+            IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+               (GrEmployee."All Modules Inactive" = TRUE) OR
+               ((GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdDate)) OR
+               ((GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdDate)) THEN BEGIN
+              LbLoop := TRUE;
+            END;
+          END ELSE BEGIN
+            IF ((UPPERCASE(USERID) <> '') AND (GuStdServices.TvUserCheck(GrEmployee,FALSE) = FALSE)) OR
+               (GrEmployee."All Modules Inactive" = TRUE) OR
+               (GrEmployee."Time Processing Inactive" = TRUE) OR
+               ((GrEmployee."Employment Date" <> 0D) AND (GrEmployee."Employment Date" > GdDate)) OR
+               ((GrEmployee."Leaving Date" <> 0D) AND (GrEmployee."Leaving Date" < GdDate)) THEN BEGIN
+              LbLoop := TRUE;
+            END;
+          END;
+          IF NOT LbLoop THEN BEGIN
+            IF GuStdServices.StatusEmployeePresent(GrEmployee,GdDate,FALSE) = 1 THEN BEGIN
+              LnTarTime := GuStdServices.ReadTarTimeDay(GrEmployee,GdDate);
+              IF LnTarTime = 0 THEN BEGIN
+                IF LbFirstPreNoTar THEN BEGIN
+                  LbFirstPreNoTar := FALSE;
+                  TempRecInsert(RecCountGet(250000));
+                  TempRecModify(TgText016,TRUE,0);
+                END;
+                TempRecInsert(RecCountGet(250000));
+                TempRecModify(GrEmployee."No." + ' ' + GrEmployee.Name,FALSE,1);
+              END;
+            END;
+          END;
+        UNTIL GrEmployee.NEXT = 0;
+      END;
+      GwWindowMain.CLOSE();
+
+      IF LnTotal > 0 THEN BEGIN
+        LnPercent := LnSick * 100 / LnTotal;
+      END;
+      IF LnSick > 0 THEN BEGIN
+        TempRecInsert(RecCountGet(200000));
+        TempRecModify(TgText003,TRUE,0);
+        TempRecInsert(RecCountGet(200000));
+        TempRecModify(FORMAT(LnSick) + ' ' + TgText004 + ' / ' + FORMAT(ROUND(LnPercent,0.01)) + ' ' + TgText005,
+          FALSE,1);
+      END;
+
+      IF LnCoreTime > 0 THEN BEGIN
+        TempRecInsert(RecCountGet(210000));
+        TempRecModify(TgText006,TRUE,0);
+        TempRecInsert(RecCountGet(210000));
+        TempRecModify(TgText007 + ' ' + FORMAT(ROUND(LnCoreTime,0.01)) + ' ' + TgText008 + ' ' +
+          FORMAT(GrSetup."GE/Begin of Current Period") + ' ' + TgText009 + ' ' + FORMAT(GdDate - 1),
+          FALSE,1);
+      END;
+
+      IF LnBreak > 0 THEN BEGIN
+        TempRecInsert(RecCountGet(220000));
+        TempRecModify(TgText010,TRUE,0);
+        TempRecInsert(RecCountGet(220000));
+        TempRecModify(TgText007 + ' ' + FORMAT(ROUND(LnBreak,0.01)) + ' ' + TgText008 + ' ' +
+          FORMAT(GrSetup."GE/Begin of Current Period") + ' ' + TgText009 + ' ' + FORMAT(GdDate - 1),
+          FALSE,1)
+      END;
+
+      IF Rec.FIND('-') THEN;
+    END;
+
+    PROCEDURE RecCountGet@1117700001(LiAddVal@1117700000 : Integer) : Code[10];
+    BEGIN
+      //RecCountGet
+
+      LiAddVal := LiAddVal + 100000000;
+      GiRecCount := GiRecCount + 1;
+      EXIT(FORMAT(GiRecCount + LiAddVal));
+    END;
+
+    PROCEDURE TempRecInsert@1113500001(LcCode1@1117700000 : Code[10]);
+    BEGIN
+      //TempRecInsert
+
+      Rec.INIT;
+      Rec."Code 1" := LcCode1;
+      Rec.INSERT;
+    END;
+
+    PROCEDURE TempRecModify@1113500000(LcText1@1117700003 : Text[80];LbBoolean1@1113500001 : Boolean;LiInteger1@1113500000 : Integer);
+    BEGIN
+      //TempRecModify
+
+      IF LbBoolean1 THEN BEGIN
+        Rec."Longtext 1" := LcText1;
+      END ELSE BEGIN
+        Rec."Remark 1" := LcText1;
+      END;
+      Rec.MODIFY;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

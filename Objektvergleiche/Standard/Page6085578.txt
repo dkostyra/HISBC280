@@ -1,0 +1,883 @@
+OBJECT Page 6085578 CDC Document Category Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.08.21;
+    Time=01:00:00;
+    Version List=DCW17.00.00.8.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Belegkategorie;
+               ENU=Document Category];
+    SourceTable=Table6085575;
+    SourceTableView=WHERE(Drag and Drop Category=CONST(No));
+    PageType=Card;
+    OnOpenPage=VAR
+                 DCContiniaLicenseMgt@6085574 : Codeunit 6192771;
+                 CDCModuleLicense@6085575 : Codeunit 6086008;
+                 SaasMgt@6085577 : Codeunit 6085672;
+                 DiffCompaniesWithDC@6085576 : Boolean;
+               BEGIN
+                 DCSetup.GET;
+                 DiffCompaniesWithDC := DCContiniaLicenseMgt.DiffCompaniesWithDC;
+                 ShowUICDoc := DiffCompaniesWithDC OR DCSetup."Use UIC Documents";
+                 ShowAutoMoveToComp := DiffCompaniesWithDC;
+                 AdvCaptureModuleEnabled := CDCModuleLicense.IsAdvCaptureActivated(FALSE);
+                 ShowAdvOCRProperties := AdvCaptureModuleEnabled;
+                 UpdateMailSettingsTabVisibility;
+                 PageIsEditable := TRUE;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CUReopen := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Codeunit,"Codeunit ID: Reopen");
+                       CUShowRegDoc := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Codeunit,"Codeunit ID: Show Reg. Doc.");
+                       CUGetDocStatus := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Codeunit,"Codeunit ID: Get Doc. Status");
+                       CUGetFileCount := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Codeunit,"Codeunit ID: Get File Count");
+                       CUImportFiles := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Codeunit,"Codeunit ID: Import Files");
+                       CUDocJournal := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Codeunit,"Codeunit ID: Doc. or File");
+
+                       SourceTable := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Table,"Source Table No.");
+                       SourcePrimaryField := RecIDMgt.GetFieldCaption("Source Table No.","Source Field No.");
+                       SourceSearchField := RecIDMgt.GetFieldCaption("Source Table No.","Source Search Field No.");
+                       SourceNameField := RecIDMgt.GetFieldCaption("Source Table No.","Source Field No. (Name)");
+
+                       DestHeaderTable := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Table,"Destination Header Table No.");
+                       DestLineTable := RecIDMgt.GetObjectCaption(AllObjWithCaption."Object Type"::Table,"Destination Line Table No.");
+
+                       UpdateCounters;
+
+                       ShowCloudOCREMailSettings1 := DCSetup."Use Cloud OCR" AND ("E-Mail Prefix (Cloud OCR)" <> '');
+                       ShowCloudOCREMailSettings2 := DCSetup."Use Cloud OCR" AND ("E-Mail Prefix (Cloud OCR)" = '');
+                       ShowCloudOCREMailAddrGroup := DCSetup."Use Cloud OCR";
+                       ShowOnPremOCREMailSettings := NOT DCSetup."Use Cloud OCR";
+                       PageIsEditable := CurrPage.EDITABLE;
+                       OCRLanguage := GetCategoryOCRLanguages;
+
+                       SplitDocsAutomatically := CalculateSplitDocsAuto;
+
+                       UpdateMailSettingsTabVisibility;
+                       UpdateEwsFields;
+                     END;
+
+    OnNewRecord=BEGIN
+                  CUReopen := '';
+                  CUShowRegDoc := '';
+                  CUGetDocStatus := '';
+                  CUGetFileCount := '';
+                  CUImportFiles := '';
+                  CUDocJournal := '';
+
+                  SourceTable := '';
+                  SourcePrimaryField := '';
+                  SourceSearchField := '';
+                  SourceNameField := '';
+
+                  DestHeaderTable := '';
+                  DestLineTable := '';
+
+                  UpdateCounters;
+                END;
+
+    OnModifyRecord=VAR
+                     ExportDocCatConfig@6085574 : Codeunit 6085616;
+                   BEGIN
+                     IF DCSetup."Use Cloud OCR" AND
+                       (("TIFF Image Colour Mode"  <> xRec."TIFF Image Colour Mode") OR ("TIFF Image Resolution" <> xRec."TIFF Image Resolution") OR
+                        ("Max no. of Pages to Process" <> xRec."Max no. of Pages to Process"))
+                     THEN
+                       ExportDocCatConfig.ExportCategory(Rec);
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1160040025;  ;ActionContainer;
+                      Name=<Action161024072>;
+                      ActionContainerType=ActionItems }
+      { 1160040023;1 ;ActionGroup;
+                      Name=<Action161024076>;
+                      CaptionML=[DEU=Herkunftstabellen;
+                                 ENU=Source Table] }
+      { 1160040020;2 ;Action    ;
+                      Name=Identification Fields;
+                      CaptionML=[DEU=Identifikationsfelder;
+                                 ENU=Identification Fields];
+                      ToolTipML=[DEU=Richten Sie Identifikationsfelder ein, die zum Suchen und Identifizieren des Herkunftsdatensatzes von Dokumenten dienen sollen.;
+                                 ENU=Set up identification fields used to search and identify the source record of documents.];
+                      RunObject=Page 6085758;
+                      RunPageView=SORTING(Document Category Code,Table No.,Field No.);
+                      RunPageLink=Document Category Code=FIELD(Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Suggest;
+                      PromotedCategory=Process }
+      { 1160040022;2 ;Action    ;
+                      Name=Source Table Filters;
+                      CaptionML=[DEU=Herkunftstabellen Filter;
+                                 ENU=Source Table Filters];
+                      ToolTipML=[DEU=Richten Sie Filter ein, um die Herkunftsdatens„tze einzuschr„nken, die fr Dokumente verwendet werden k”nnen.;
+                                 ENU=Set up filters to limit the source records that can be used on documents.];
+                      Promoted=Yes;
+                      PromotedIsBig=No;
+                      Image=FilterLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 RecIDMgt@1160040000 : Codeunit 6085604;
+                               BEGIN
+                                 RecIDMgt.ShowTableFields("Source Table No.",'',0,FALSE,"Document Category GUID");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 1160040021;2 ;Action    ;
+                      Name=Excluded Sources;
+                      CaptionML=[DEU=Ausgeschlossenen Quellen;
+                                 ENU=Excluded Sources];
+                      ToolTipML=[DEU=Richten Sie Herkunftsdatens„tze ein, die nicht fr Dokumente verwendet werden drfen.;
+                                 ENU=Set up source records that are not allowed to be used on documents.];
+                      Promoted=Yes;
+                      PromotedIsBig=No;
+                      Image=CollapseDepositLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowDocCategorySrcExcl;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1000000000;;Container;
+                Name=Content;
+                ContainerType=ContentArea }
+
+    { 1000000001;1;Group  ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                Editable=PageIsEditable;
+                GroupType=Group }
+
+    { 1000000002;2;Field  ;
+                Name=Code;
+                ToolTipML=[DEU=Gibt den Code der Belegkategorie an.;
+                           ENU=Specifies a document category code.];
+                SourceExpr=Code;
+                Editable=AdvCaptureModuleEnabled;
+                ImplicitType=Code10 }
+
+    { 1000000003;2;Field  ;
+                Name=Description;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Belegkategorie an.;
+                           ENU=Specifies a description of the document category.];
+                SourceExpr=Description;
+                Editable=AdvCaptureModuleEnabled;
+                ImplicitType=Text50 }
+
+    { 1   ;2   ;Group     ;
+                Name=CloudOCREMailAddressGroup;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=ShowCloudOCREMailAddrGroup;
+                GroupType=Group }
+
+    { 1160040034;3;Field  ;
+                Name=E-Mail (Continia Cloud OCR);
+                ExtendedDatatype=E-Mail;
+                CaptionML=[DEU=E-Mail (Continia Cloud OCR);
+                           ENU=Email (Continia Cloud OCR)];
+                SourceExpr=GetEmail;
+                Editable=FALSE;
+                ImplicitType=Text250 }
+
+    { 6085575;2;Group     ;
+                Name=SourceTableAndFieldsGroup;
+                CaptionML=[DEU=Herkunftstabelle und Felder;
+                           ENU=Source Table and Fields];
+                Editable=AdvCaptureModuleEnabled;
+                GroupType=Group }
+
+    { 161024019;3;Field   ;
+                Name=SourceTable;
+                CaptionML=[DEU=Tabellen;
+                           ENU=Table];
+                ToolTipML=[DEU=Gibt die Haupttabelle an, zu der die Datens„tze der Belegkategorie geh”ren. Wenn Sie beispielsweise Dokumente mit Kreditoren verknpfen m”chten, w„hlen Sie die Tabelle Kreditor aus.;
+                           ENU=Specifies the main table that records of the document category belongs. For example, if you want to link documents to vendors then choose the vendor table.];
+                SourceExpr=SourceTable;
+                OnValidate=BEGIN
+                             VALIDATE("Source Table No.",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Table,SourceTable));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupObject(AllObjWithCaption."Object Type"::Table,Text));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 161024020;3;Field   ;
+                Name=SourcePrimaryField;
+                CaptionML=[DEU=Prim„rschlsselfeld;
+                           ENU=Primary Key Field];
+                ToolTipML=[DEU=Gibt das Prim„rschlsselfeld der Tabelle an.;
+                           ENU=Specifies the primary key field of the table.];
+                SourceExpr=SourcePrimaryField;
+                OnValidate=BEGIN
+                             VALIDATE("Source Field No.",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Table,SourcePrimaryField));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupField(Text,"Source Table No.",TRUE));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 161024021;3;Field   ;
+                Name=SourceNameField;
+                CaptionML=[DEU=Namensfeld;
+                           ENU=Name Field];
+                ToolTipML=[DEU=Gibt den Namen oder das Beschreibungsfeld der Tabelle an, das auf allen Seiten bei der Verarbeitung von Dokumenten und Vorlagen angezeigt werden soll.;
+                           ENU=Specifies the name or description field of the table, to show on all key screens for processing documents and templates.];
+                SourceExpr=SourceNameField;
+                LookupPageID=Field List;
+                OnValidate=BEGIN
+                             VALIDATE("Source Field No. (Name)",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Table,SourceNameField));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupField(Text,"Source Table No.",FALSE));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 1160040003;3;Field  ;
+                Name=SourceSearchField;
+                CaptionML=[DEU=Feld fr Suche;
+                           ENU=Search Field];
+                ToolTipML=[DEU=Gibt das Feld an, das verwendet wird, wenn ein Suchbegriff anstelle des Prim„rschlssels eingegeben wird.;
+                           ENU=Specifies the search field used when typing in a search text instead of the primary key.];
+                SourceExpr=SourceSearchField;
+                LookupPageID=Field List;
+                OnValidate=BEGIN
+                             VALIDATE("Source Search Field No.",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Table,SourceSearchField));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupField(Text,"Source Table No.",FALSE));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 1160040000;2;Group  ;
+                Name=Cloud OCR E-Mail Settings 1;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=ShowCloudOCREMailSettings1;
+                Editable=AdvCaptureModuleEnabled;
+                GroupType=Group }
+
+    { 1160040029;3;Field  ;
+                Name=E-Mail Prefix (Cloud OCR) 1;
+                CaptionML=[DEU=E-Mail-Pr„fix;
+                           ENU=Email Prefix];
+                SourceExpr="E-Mail Prefix (Cloud OCR)";
+                ImplicitType=Text10 }
+
+    { 1160040032;3;Field  ;
+                Name=Archive E-mails (On-Premise) 1;
+                ToolTipML=[DEU="Gibt an, ob die komplette eingegangene E-Mail zusammen mit dem angeh„ngten Dokument archiviert werden soll. ";
+                           ENU=Specifies whether to archive the full incoming email where documents were attached.];
+                SourceExpr="Import and Archive E-Mails";
+                ImplicitType=Boolean }
+
+    { 1160040036;2;Group  ;
+                Name=Cloud OCR E-Mail Settings 2;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=ShowCloudOCREMailSettings2;
+                GroupType=Group }
+
+    { 1160040033;3;Field  ;
+                Name=Archive E-mails (On-Premise) 2;
+                ToolTipML=[DEU="Gibt an, ob die komplette eingegangene E-Mail zusammen mit dem angeh„ngten Dokument archiviert werden soll. ";
+                           ENU=Specifies whether to archive the full incoming email where documents were attached.];
+                SourceExpr="Import and Archive E-Mails";
+                ImplicitType=Boolean }
+
+    { 1160040018;2;Field  ;
+                Name=Allow Deleting Documents;
+                ToolTipML=[DEU=Gibt an, ob das L”schen von Dokumenten in der Belegkategorie zul„ssig ist. Wenn das L”schen von Dokumenten nicht zul„ssig ist, k”nnen sie bei der Verarbeitung von Dokumenten noch mit der Funktion Ablehnen verworfen werden. Gel”schte Dokumente werden vollst„ndig aus der Datenbank entfernt. Abgelehnte Dokumente werden nicht aus der Datenbank gel”scht, sondern erhalten nur einen anderen Status.;
+                           ENU=Specifies whether deleting documents in the document category is allowed. If deleting documents is not allowed they can still be discarded using the reject function when processing documents. Deleted documents are removed completely from the database. Rejected documents are not deleted from the database but put under another view.];
+                SourceExpr="Allow Deleting Documents";
+                ImplicitType=Boolean }
+
+    { 161024015;2;Field   ;
+                Name=Register Documents Automatic.;
+                ToolTipML=[DEU=Gibt an, ob Dokumente beim Import automatisch erkannt und registriert werden sollen, wenn in den Dokumenten keine Fehler oder Warnungen angezeigt werden.;
+                           ENU=Specifies whether to automatically recognize and register documents when importing if there are no errors or warnings on the documents.];
+                SourceExpr="Register Documents Automatic.";
+                ImplicitType=Boolean }
+
+    { 6085576;2;Group     ;
+                Name=DestTablesGroup;
+                CaptionML=[DEU=Wert bertragen nach...;
+                           ENU=Transfer Value to...];
+                Editable=AdvCaptureModuleEnabled;
+                GroupType=Group }
+
+    { 161024022;3;Field   ;
+                Name=DestHeaderTable;
+                CaptionML=[DEU=Zielkopf-Tabellen;
+                           ENU=Header Table];
+                ToolTipML=[DEU=Gibt die Kopftabelle an, in die die Werte beim Registrieren von Dokumenten bertragen werden.;
+                           ENU=Specifies the header-table where values are transferred to when registering documents.];
+                SourceExpr=DestHeaderTable;
+                OnValidate=BEGIN
+                             VALIDATE("Destination Header Table No.",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Table,DestHeaderTable));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupObject(AllObjWithCaption."Object Type"::Table,Text));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 161024026;3;Field   ;
+                Name=DestLineTable;
+                CaptionML=[DEU=Zielzeile-Tabellen;
+                           ENU=Line Table];
+                ToolTipML=[DEU=Gibt die Zeilentabelle an, in die die Werte beim Registrieren von Dokumenten bertragen werden.;
+                           ENU=Specifies the line-table where values are transferred to when registering documents.];
+                SourceExpr=DestLineTable;
+                OnValidate=BEGIN
+                             VALIDATE("Destination Line Table No.",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Table,DestLineTable));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupObject(AllObjWithCaption."Object Type"::Table,Text));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 1160040001;1;Part   ;
+                Name=TemplateSubPage;
+                CaptionML=[DEU=Vorlagen;
+                           ENU=Templates];
+                SubPageView=SORTING(Category Code,Source Record ID Tree ID);
+                SubPageLink=Category Code=FIELD(Code);
+                PagePartID=Page6085580 }
+
+    { 1000000010;1;Group  ;
+                Name=OCR Processing;
+                CaptionML=[DEU=OCR Verarbeitung;
+                           ENU=OCR Processing];
+                GroupType=Group }
+
+    { 1160040016;2;Field  ;
+                Name=TIFF Image Resolution;
+                ToolTipML=[DEU=Legt die Aufl”sung fest, in der TIFF-Dateien nach der OCR-Verarbeitung gespeichert werden.;
+                           ENU=Specifies the resolution to save TIFF files in after they have been OCR-processed.];
+                SourceExpr="TIFF Image Resolution";
+                Visible=ShowAdvOCRProperties;
+                ImplicitType=Integer }
+
+    { 1160040017;2;Field  ;
+                Name=TIFF Image Colour Mode;
+                ToolTipML=[DEU=Gibt den Farbmodus an, in dem TIFF-Dateien nach der OCR-Verarbeitung gespeichert werden. Je mehr Farben in der TIFF-Datei gespeichert sind, desto l„nger dauert es, bis die Datei auf dem Bildschirm angezeigt wird. PDF-Dateien werden zu Archivierungszwecken verwendet und sind Kopien der ursprnglich empfangenen Dateien mit den Originalfarben und der Originalaufl”sung. Es wird empfohlen, weniger Farben in der TIFF-Datei zu belassen, damit diese schneller erscheinen. Sie k”nnen jederzeit auf die Original-PDF-Datei eines Dokuments zugreifen, um es bei Bedarf in allen Farben und Details anzuzeigen.;
+                           ENU=Specifies the color mode to save TIFF files in after they have been OCR-processed. The more colors stored in the TIFF file, the longer it will take to display the file on the screen. PDF files are used for archiving purpose, and are copies of the originally received files, with the original colors and resolution. It is recommended to keep fewer colors in the TIFF file to make them appear faster. You can always access the original PDF file of a document, to see it with all colors and details if you need to.];
+                SourceExpr="TIFF Image Colour Mode";
+                OnValidate=BEGIN
+                             IF SaaSMgt.SoftwareAsAService AND ("TIFF Image Colour Mode" = "TIFF Image Colour Mode"::Colour) THEN
+                               ERROR(ColorNotSupportedInCloudMsg);
+
+                             IF SaaSMgt.SoftwareAsAService AND (xRec."TIFF Image Colour Mode" = "TIFF Image Colour Mode"::Colour) AND
+                               ("TIFF Image Colour Mode" IN ["TIFF Image Colour Mode"::"Black & White","TIFF Image Colour Mode"::Gray])
+                             THEN
+                               IF NOT CONFIRM(NotAllowedToChangeBackConfirm,FALSE,FIELDCAPTION("TIFF Image Colour Mode")) THEN
+                                 ERROR(ActionCancelledByUser)
+                           END;
+
+                ImplicitType=Option }
+
+    { 6085573;2;Field     ;
+                Name=Max no. of Pages to Process;
+                ToolTipML=[DEU=Gibt das Limit der von der OCR-Engine exportierten W”rter an und optimiert dadurch die Zeit, die zum Importieren von Dateien ben”tigt wird. Unabh„ngig von dem in diesem Feld angegebenen Wert werden alle Seiten des Dokuments importiert. Es ist nur eine Frage der Beschr„nkung der zu importierenden Daten. Die letzten drei Seiten werden jederzeit verarbeitet, da diese normalerweise die zu extrahierenden wichtigen Informationen enthalten.;
+                           ENU=Specifies the limit of words exported by the OCR engine, and thereby optimize the time it takes to import files. No matter the value specified in this field, all the pages of the document are imported. It is only a matter of limiting the underlying data to import. The last three pages are processed at all times, as these typically contain the important information to extract.];
+                SourceExpr="Max no. of Pages to Process";
+                Visible=ShowAdvOCRProperties;
+                ImplicitType=Integer }
+
+    { 2   ;2   ;Field     ;
+                Name=OCR Language;
+                CaptionML=[DEU=OCR Sprachen;
+                           ENU=OCR Languages];
+                ToolTipML=[DEU=Aktivierte Sprache(n), wenn Dokumente in Document Capture ber die OCR verarbeitet werden. Sie sollten nur die wirklich verwendeten Sprachen aktivieren. Sie mssen die Konfigurationsdateien exportieren, wenn Sie diese Liste „ndern.;
+                           ENU=Language(s) enabled when OCR processing documents in Document Capture. You should only enable languages used. You must export the configuration files when changing this list.];
+                SourceExpr=OCRLanguage;
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              DocCatLanguages@1000 : Page 6085579;
+                              ExportDocCatConfig@6085574 : Codeunit 6085616;
+                            BEGIN
+                              DocCatLanguages.SetCategoryCode(Code);
+
+                              IF DocCatLanguages.RUNMODAL = ACTION::OK THEN
+                                DocCatLanguages.SaveSelectedLanguages;
+
+                              IF DCSetup."Use Cloud OCR" THEN
+                                ExportDocCatConfig.ExportCategory(Rec);
+
+                              CurrPage.UPDATE(FALSE);
+                            END;
+
+                ImplicitType=Text250 }
+
+    { 6086000;2;Field     ;
+                Name=Process Zugferd Files;
+                ToolTipML=[DEU=Gibt an, ob ZUGFeRD- oder Factur-X-PDF-Dateien verarbeitet werden sollen.;
+                           ENU=Specifies whether ZUGFeRD or Factur-X PDF files should be processed.];
+                SourceExpr="Process PDF with XML Files";
+                ImplicitType=Boolean }
+
+    { 6085578;2;Group     ;
+                Name=Split;
+                CaptionML=[DEU=Aufteilen;
+                           ENU=Split];
+                Visible=AdvCaptureModuleEnabled;
+                GroupType=Group }
+
+    { 6085574;3;Field     ;
+                Name=SplitDocumentsAutomatically;
+                CaptionML=[DEU=Dokumente automatisch teilen;
+                           ENU=Split Documents Automatically];
+                SourceExpr=SplitDocsAutomatically;
+                OnValidate=BEGIN
+                             OnValidateSplitDocsAuto(SplitDocsAutomatically);
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 6085577;3;Group     ;
+                Name=Document Splitting;
+                CaptionML=[DEU=Bei leerer...;
+                           ENU=Split on...];
+                Visible=SplitDocsAutomatically;
+                GroupType=Group }
+
+    { 1160040008;4;Field  ;
+                Name=Split on Blank Page;
+                CaptionML=[DEU=Seite aufteilen;
+                           ENU=Blank Page];
+                ToolTipML=[DEU=Gibt an, ob Dokumente automatisch aufgeteilt werden sollen, wenn sich in einer PDF-Datei eine leere Seite befindet. Dies kann ntzlich sein, wenn Sie viele Dokumente in eine PDF-Datei scannen, die durch eine leere Seite getrennt ist. Eine Seite mit weniger als 40 Zeichen wird als leere Seite betrachtet.;
+                           ENU=Specifies whether to split documents automatically when there is a blank page in a PDF file. This can be useful if you scan many documents into one PDF file separated by a blank page. A page with less than 40 characters is considered a blank page.];
+                SourceExpr="Split on Blank Page";
+                ImplicitType=Boolean }
+
+    { 1160040009;4;Field  ;
+                Name=Split on Source ID;
+                CaptionML=[DEU=Herkunfts-ID;
+                           ENU=Source ID];
+                ToolTipML=[DEU=Gibt an, ob Dokumente automatisch aufgeteilt werden sollen, wenn auf einer Seite in einer PDF-Datei ein neuer Herkunftsdatensatz vorhanden ist. Dies kann ntzlich sein, wenn Sie viele Dokumente in eine PDF-Datei scannen. Bei Dokumenten, die sich auf den Einkauf beziehen, handelt es sich beispielsweise bei den Herkunftsdatens„tzen um Kreditoren. Dadurch wird das Dokument aufgeteilt, wenn ein neuer Kreditor auf einer Seite erkannt wird.;
+                           ENU=Specifies whether to split documents automatically when there is a new source record on a page in a PDF file. This can be useful if you scan many documents into one PDF file. For example, with documents related to purchase the source records are vendors, and thereby it will split the document if there is a new vendor on a page.];
+                SourceExpr="Split on Source ID";
+                ImplicitType=Boolean }
+
+    { 1160040010;4;Field  ;
+                Name=Split on Sep. Fields;
+                CaptionML=[DEU=Trennzeichen Felder;
+                           ENU=Separator Fields];
+                ToolTipML=[DEU=Gibt an, ob Dokumente automatisch geteilt werden, wenn sich der Wert eines Belegtrennfelds auf einer Seite in einer PDF-Datei „ndert. Dies kann ntzlich sein, wenn Sie viele Dokumente in eine PDF-Datei scannen. Bei Dokumenten, die sich auf den Einkauf beziehen, ist das Belegtrennfeld beispielsweise die Kreditor Rechnungsnummer. Dadurch wird der Beleg aufgeteilt, wenn eine neue Rechnungsnummer auf einer Seite erkannt wird.;
+                           ENU=Specifies whether to split documents automatically when the value of a separator field changes on a page in a PDF file. This can be useful if you scan many documents into one PDF file. For example, with documents related to purchase the separator field is the vendor invoice number, and thereby it will split the document if there is a new invoice number on a page.];
+                SourceExpr="Split on Sep. Fields";
+                ImplicitType=Boolean }
+
+    { 1160040006;4;Field  ;
+                Name=Split on Barcode;
+                CaptionML=[DEU=Barcode;
+                           ENU=Barcode];
+                ToolTipML=[DEU=Gibt an, ob Dokumente automatisch geteilt werden sollen, wenn sich auf einer Seite in einer PDF-Datei ein bestimmter Barcode-Text befindet. Dies kann ntzlich sein, wenn Sie viele Dokumente in eine PDF-Datei scannen und fr jedes neue Dokument in der PDF-Datei einen Trennbarcode einfgen.;
+                           ENU=Specifies whether to split documents automatically when there is a specific barcode text on a page in a PDF file. This can be useful if you scan many documents into one PDF file and for each new document in the PDF file you put a separator barcode.];
+                SourceExpr="Split on Barcode";
+                ImplicitType=Boolean }
+
+    { 1160040007;4;Field  ;
+                Name=Split Barcode Text;
+                CaptionML=[DEU=Barcode Text;
+                           ENU=Barcode Text];
+                ToolTipML=[DEU=Gibt den Barcode-Text an, bei dem PDF-Dateien aufgeteilt werden sollen, wenn sie auf einer Seite gefunden werden.;
+                           ENU=Specifies the barcode text that should trigger PDF files to be split when found on a page.];
+                SourceExpr="Split Barcode Text";
+                ImplicitType=Text250 }
+
+    { 1160040011;2;Field  ;
+                Name=Auto Move to Company;
+                ToolTipML=[DEU=Gibt an, ob der Zielmandant von Dokumenten automatisch identifiziert werden soll und die Dokumente beim Import in diesen Mandanten verschoben werden sollen. Document Capture sucht in dem Fall mit den konfigurierten Mandanten-Suchtexten auf dem kompletten Dokument. Wenn sich in einem Dokument ein oder mehrere Mandanten Suchtexte befinden, wird das Dokument automatisch in die gleiche Belegkategorie in diesem Mandanten verschoben. Wenn ein Dokument keinen der Mandanten-Suchtexte enth„lt, wird das Dokument in den aktiven Mandant importiert.;
+                           ENU=Specifies whether to automatically identify the receiving company of documents and move them to the company they belong during import. To find the receiving company of a document Document Capture will search for all the company identification texts in that document. If one or more of the company identification text is in a document, then the document is automatically moved to the same document category in that company. If a document does not contain any of the company identification texts, then the document will be imported into the active company.];
+                SourceExpr="Auto Move to Company";
+                Visible=ShowAutoMoveToComp;
+                ImplicitType=Boolean }
+
+    { 1160040019;2;Field  ;
+                Name=Document with UIC;
+                ToolTipML=[DEU=Gibt an, wie mit importierten Dokumenten verfahren werden soll, bei denen der Zielmandant nicht anhand der Mandanten Suchtexte gefunden wurde.;
+                           ENU=Specifies what to do with imported documents where the receiving company could not be found using the company identification texts.];
+                SourceExpr="Document with UIC";
+                Visible=ShowUICDoc;
+                ImplicitType=Option }
+
+    { 161024013;1;Group   ;
+                Name=E-Mail;
+                CaptionML=[DEU=E-Mail;
+                           ENU=Email];
+                Visible=ShowOnPremOCREMailSettings;
+                GroupType=Group }
+
+    { 1160040002;2;Field  ;
+                Name=Archive E-mails (On-Premise);
+                ToolTipML=[DEU="Gibt an, ob die komplette eingegangene E-Mail zusammen mit dem angeh„ngten Dokument archiviert werden soll. ";
+                           ENU=Specifies whether to archive the full incoming email where documents were attached.];
+                SourceExpr="Import and Archive E-Mails";
+                ImplicitType=Boolean }
+
+    { 6085585;2;Group     ;
+                Name=EmailProtocolGroup;
+                CaptionML=[DEU="";
+                           ENU=""];
+                GroupType=Group }
+
+    { 6085584;3;Field     ;
+                Name=EMailProtocol;
+                SourceExpr="E-Mail Protocol";
+                OnValidate=BEGIN
+                             UpdateMailSettingsTabVisibility;
+                           END;
+
+                ImplicitType=Option }
+
+    { 1160040030;2;Group  ;
+                Name=IMAPSettingsGroup;
+                CaptionML=[DEU=IMAP;
+                           ENU=IMAP];
+                Visible=ImapVisible;
+                GroupType=Group }
+
+    { 1160040014;3;Field  ;
+                Name=IMAP Server Address;
+                CaptionML=[DEU=Server Adresse;
+                           ENU=Server Address];
+                ToolTipML=[DEU=Gibt die Serveradresse des IMAP-Servers an, der zum Herunterladen von E-Mail-Anh„ngen in die Kategorie verwendet wird.;
+                           ENU=Specifies the server address of the IMAP server used to download e-mail attachments to the category.];
+                SourceExpr="IMAP Server Address";
+                Visible=ImapVisible;
+                ImplicitType=Text250 }
+
+    { 1160040024;3;Field  ;
+                Name=IMAP Server Port;
+                CaptionML=[DEU=Server Port;
+                           ENU=Server Port];
+                ToolTipML=[DEU=Gibt den Serverport des IMAP-Servers an, der zum Herunterladen von E-Mail-Anh„ngen in die Kategorie verwendet wird. Normalerweise Port 143 oder 993.;
+                           ENU=Specifies the server port of the IMAP server used to download e-mail attachments to the category. Typically, port 143 or 993.];
+                SourceExpr="IMAP Server Port";
+                Visible=ImapVisible;
+                ImplicitType=Integer }
+
+    { 1160040026;3;Field  ;
+                Name=IMAP Username;
+                CaptionML=[DEU=Benutzername;
+                           ENU=Username];
+                ToolTipML=[DEU=Gibt den Benutzernamen des Kontos im IMAP-Server an, der zum Herunterladen von E-Mail-Anh„ngen in die Kategorie verwendet wird.;
+                           ENU=Specifies the username of the account in IMAP server used to download e-mail attachments to the category.];
+                SourceExpr="IMAP Username";
+                Visible=ImapVisible;
+                ImplicitType=Text80 }
+
+    { 1160040027;3;Field  ;
+                Name=IMAP Password;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Kennwort;
+                           ENU=Password];
+                ToolTipML=[DEU=Gibt das Kennwort fr das Konto im IMAP-Server an, das zum Herunterladen von E-Mail-Anh„ngen in die Kategorie verwendet wird.;
+                           ENU=Specifies the password for the account in IMAP server used to download e-mail attachments to the category.];
+                SourceExpr="IMAP Password";
+                Visible=ImapVisible;
+                ImplicitType=Text50 }
+
+    { 1160040028;3;Field  ;
+                Name=IMAP Delete After Download;
+                ToolTipML=[DEU=Gibt an, ob die vom IMAP-Server heruntergeladenen E-Mails nach dem Import gel”scht werden sollen.;
+                           ENU=Specifies if the e-mails downloaded from the IMAP server should be deleted after import.];
+                SourceExpr="IMAP Delete After Download";
+                Visible=ImapVisible;
+                ImplicitType=Boolean }
+
+    { 6085579;2;Group     ;
+                Name=EwsSettingsGroup;
+                CaptionML=[DEU=Exchange Webservices (EWS);
+                           ENU=Exchange Webservices (EWS)];
+                Visible=EwsVisible;
+                GroupType=Group }
+
+    { 6085586;3;Field     ;
+                Name=EWSMailboxAddress;
+                ToolTipML=[DEU=Gibt die Office 365 Exchange-Mailbox-Adresse an, die zum Herunterladen von E-Mail-Anh„ngen in die Kategorie verwendet wird.;
+                           ENU=Specifies the Office 365 Exchange mailbox address used to download e-mail attachments to the category.];
+                SourceExpr="EWS Mailbox Address";
+                ImplicitType=Text80 }
+
+    { 6085580;3;Field     ;
+                Name=EWSClientId;
+                ToolTipML=[DEU=Gibt die Client-ID der App-Registrierung an, die zur Authentifizierung beim Office 365 Exchange-Server verwendet wird.;
+                           ENU=Specifies the Client ID of the App Registration used to authenticate againt the Office 365 Exchange server.];
+                SourceExpr="EWS Client ID";
+                Visible=EwsVisible;
+                ImplicitType=Text36 }
+
+    { 6085581;3;Field     ;
+                Name=EWSTenantId;
+                ToolTipML=[DEU=Gibt die Mandanten-ID an, die in der App-Registrierung verwendet wird, um sich beim Office 365 Exchange-Server zu authentifizieren.;
+                           ENU=Specifies the Tenant ID used in the App Registration used to authenticate againt the Office 365 Exchange server.];
+                SourceExpr="EWS Tenant ID";
+                Visible=EwsVisible;
+                ImplicitType=Text36 }
+
+    { 6085582;3;Field     ;
+                Name=EWSClientSecret;
+                ToolTipML=[DEU=Gibt das Clientgeheimnis der App-Registrierung an, das zur Authentifizierung gegenber dem Office 365 Exchange-Server verwendet wird.;
+                           ENU=Specifies the Client Secret of the App Registration used to authenticate againt the Office 365 Exchange server.];
+                SourceExpr="EWS Client Secret";
+                Visible=EwsVisible;
+                Enabled=EwsClientSecretEditable;
+                OnValidate=BEGIN
+                             UpdateEwsFields;
+                           END;
+
+                ImplicitType=Text34 }
+
+    { 6085583;3;Field     ;
+                Name=EWSCertificateThumbprint;
+                ToolTipML=[DEU=Gibt den Zertifikatsfingerabdruck der App-Registrierung an, der zur Authentifizierung beim Office 365 Exchange-Server verwendet wird.;
+                           ENU=Specifies the Certificate Thumbprint of the App Registration used to authenticate againt the Office 365 Exchange server.];
+                SourceExpr="EWS Certificate Thumbprint";
+                Enabled=EwsThumbprintEditable;
+                OnValidate=BEGIN
+                             UpdateEwsFields;
+                           END;
+
+                ImplicitType=Text40 }
+
+    { 161024016;1;Group   ;
+                Name=Codeunits;
+                CaptionML=[DEU=Codeunits;
+                           ENU=Codeunits];
+                Visible=AdvCaptureModuleEnabled;
+                Editable=PageIsEditable;
+                GroupType=Group }
+
+    { 1160040015;2;Field  ;
+                Name=CUGetFileCount;
+                CaptionML=[DEU=Dateianzahl abrufen;
+                           ENU=Get File Counts];
+                ToolTipML=[DEU=Gibt eine Codeunit an, welche die Anzahl der zu importierenden Dateien z„hlt. Wenn Sie keine Codeunit zuweisen, verwendet Document Capture die Standardcodeunit, um die Anzahl der Dateien zu z„hlen.;
+                           ENU=Specifies a codeunit to run to count the number of files for import. If you do not assign a codeunit, Document Capture uses the default codeunit to count the number of files.];
+                SourceExpr=CUGetFileCount;
+                OnValidate=BEGIN
+                             VALIDATE("Codeunit ID: Get File Count",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Codeunit,CUGetFileCount));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupObject(AllObjWithCaption."Object Type"::Codeunit,Text));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 1160040012;2;Field  ;
+                Name=CUImportFiles;
+                CaptionML=[DEU=Dateien importieren;
+                           ENU=Import Files];
+                ToolTipML=[DEU=Gibt eine Codeunit an, die zum Importieren von Dateien ausgefhrt werden soll. Wenn Sie keine Codeunit zuweisen, verwendet Document Capture die Standardcodeunit.;
+                           ENU=Specifies a codeunit to run to import files. If you do not assign a codeunit, Document Capture uses the default codeunit.];
+                SourceExpr=CUImportFiles;
+                OnValidate=BEGIN
+                             VALIDATE("Codeunit ID: Import Files",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Codeunit,CUImportFiles));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupObject(AllObjWithCaption."Object Type"::Codeunit,Text));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 1160040005;2;Field  ;
+                Name=CUDocJournal;
+                CaptionML=[DEU=Belegjournal anzeigen;
+                           ENU=Show Document Journal];
+                ToolTipML=[DEU=Gibt eine Codeunit an, die beim Aufrufen des Belegjournals aus der Belegkategorie ausgefhrt werden soll. Wenn Sie keine Codeunit zuweisen, verwendet Document Capture die Standardcodunit namens Document List With Image.;
+                           ENU=Specifies a codeunit to run when editing a journal from the document categories list. If you do not assign a codeunit, Document Capture uses the default codeunit called Document List With Image.];
+                SourceExpr=CUDocJournal;
+                OnValidate=BEGIN
+                             VALIDATE("Codeunit ID: Doc. or File",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Codeunit,CUDocJournal));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupObject(AllObjWithCaption."Object Type"::Codeunit,Text));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 1160040013;2;Field  ;
+                Name=CUGetDocStatus;
+                CaptionML=[DEU=Belegstatus holen;
+                           ENU=Get Document Status];
+                ToolTipML=[DEU=Gibt eine Codeunit an, die den Status eines Dokuments im Belegjournal anzeigt.;
+                           ENU=Specifies a codeunit to run to show the status of a document in the document journal.];
+                SourceExpr=CUGetDocStatus;
+                OnValidate=BEGIN
+                             VALIDATE("Codeunit ID: Get Doc. Status",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Codeunit,CUGetDocStatus));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupObject(AllObjWithCaption."Object Type"::Codeunit,Text));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 161024017;2;Field   ;
+                Name=CUReopen;
+                CaptionML=[DEU=Erneut ”ffen;
+                           ENU=Reopen];
+                ToolTipML=[DEU=Gibt eine Codeunit an, die zum Zurcksetzen registrierter Dokumente aus dem Belegjournal oder der Dokumentkarte verwendet wird. Wenn keine Codeunit angegeben ist, k”nnen registrierte Dokumente nicht auf den Status "offen" zurckgesetzt werden.;
+                           ENU=Specifies a codeunit used to reopen registered documents from the document journal or the document card. If no codeunit is specified, then registered documents cannot be reopened.];
+                SourceExpr=CUReopen;
+                OnValidate=BEGIN
+                             VALIDATE("Codeunit ID: Reopen",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Codeunit,CUReopen));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupObject(AllObjWithCaption."Object Type"::Codeunit,Text));
+                         END;
+
+                ImplicitType=Text250 }
+
+    { 1160040004;2;Field  ;
+                Name=CUShowRegDoc;
+                CaptionML=[DEU=Reg. Belege zeigen;
+                           ENU=Show Registered Document];
+                ToolTipML=[DEU=Gibt eine Codeunit an, die das registrierte Dokument aus dem Belegjournal anzeigt.;
+                           ENU=Specifies a codeunit to run to show the registered document from the document journal.];
+                SourceExpr=CUShowRegDoc;
+                OnValidate=BEGIN
+                             VALIDATE("Codeunit ID: Show Reg. Doc.",RecIDMgt.GetObjectID(AllObjWithCaption."Object Type"::Codeunit,CUShowRegDoc));
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(RecIDMgt.LookupObject(AllObjWithCaption."Object Type"::Codeunit,Text));
+                         END;
+
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+    VAR
+      AllObjWithCaption@1001 : Record 2000000058;
+      SaaSMgt@6085290 : Codeunit 6085672;
+      RecIDMgt@1000 : Codeunit 6085604;
+      CUReopen@1160040000 : Text[250];
+      CUShowRegDoc@1160040002 : Text[250];
+      CUGetDocStatus@1160040003 : Text[250];
+      CUGetFileCount@1160040016 : Text[250];
+      CUImportFiles@1160040015 : Text[250];
+      CUDocJournal@1160040014 : Text[250];
+      SourceTable@1160040006 : Text[250];
+      SourcePrimaryField@1160040005 : Text[250];
+      SourceSearchField@1160040004 : Text[250];
+      SourceNameField@1160040001 : Text[250];
+      DestHeaderTable@1160040009 : Text[250];
+      DestLineTable@1160040010 : Text[250];
+      ImapVisible@6085581 : Boolean INDATASET;
+      EwsVisible@6085582 : Boolean INDATASET;
+      EwsThumbprintEditable@6085580 : Boolean INDATASET;
+      EwsClientSecretEditable@6085578 : Boolean INDATASET;
+      ShowAutoMoveToComp@6085573 : Boolean INDATASET;
+      ShowUICDoc@6085574 : Boolean INDATASET;
+      PageIsEditable@6085575 : Boolean INDATASET;
+      ShowCloudOCREMailSettings1@1160040007 : Boolean INDATASET;
+      ShowCloudOCREMailSettings2@1160040008 : Boolean INDATASET;
+      ShowOnPremOCREMailSettings@1160040011 : Boolean INDATASET;
+      ShowCloudOCREMailAddrGroup@1002 : Boolean INDATASET;
+      ShowAdvOCRProperties@6085579 : Boolean INDATASET;
+      OCRLanguage@1003 : Text[250] INDATASET;
+      LongLanguageMsg@1004 : TextConst 'DEU=%1 (%2 Sprachen insgesamt);ENU=%1 (%2 languages in total)';
+      NoLanguageMsg@1005 : TextConst 'DEU=Keine Sprache ausgew„hlt;ENU=No language selected';
+      AdvCaptureModuleEnabled@6085576 : Boolean INDATASET;
+      SplitDocsAutomatically@6085577 : Boolean INDATASET;
+      DCSetup@1160040012 : Record 6085573;
+      ColorNotSupportedInCloudMsg@6085291 : TextConst 'DEU=Aufgrund von Performance-Problemen in der Business Central Cloud haben wir diese Option deaktiviert. Wir arbeiten mit Microsoft zusammen, um eine L”sung fr das Problem zu finden.;ENU=Due to performance issues in the Business Central Cloud, we have disabled this option. We are working with Microsoft to find a solution to the issue.';
+      NotAllowedToChangeBackConfirm@6085292 : TextConst 'DEU=Wir haben Farbe als Option deaktiviert. Wenn Sie zu Schwarzweiá oder Graustufen wechseln, k”nnen Sie nicht zurckwechseln. M”chten Sie fortfahren und die %1 „ndern?;ENU=We have disabled Color as an option. If you switch to Black & White or Grayscale, you will not be able to change back. Do you wish to proceed and change the %1?';
+      ActionCancelledByUser@6085293 : TextConst 'DEU=Die Aktion wurde vom Benutzer abgebrochen.;ENU=The action was cancelled by the user.';
+
+    LOCAL PROCEDURE ShowDocCategorySrcExcl@1160040000();
+    VAR
+      DocCatSrcExcl@1160040000 : Record 6085598;
+    BEGIN
+      DocCatSrcExcl.FILTERGROUP(2);
+      DocCatSrcExcl.SETRANGE("Document Category Code",Code);
+      DocCatSrcExcl.FILTERGROUP(0);
+      PAGE.RUN(PAGE::"CDC Doc. Category Source Excl.",DocCatSrcExcl);
+    END;
+
+    LOCAL PROCEDURE GetCategoryOCRLanguages@1() : Text[250];
+    VAR
+      DocCatLang@1000 : Record 6085576;
+      DocLangText@1001 : Text[250];
+      RecCount@1002 : Integer;
+      NoOfLoops@1004 : Integer;
+    BEGIN
+      DocCatLang.SETRANGE("Document Category Code",Code);
+      RecCount := DocCatLang.COUNT;
+      IF DocCatLang.FINDSET THEN
+        REPEAT
+          NoOfLoops += 1;
+          IF NoOfLoops > 1 THEN
+            DocLangText := DocLangText + ', ';
+
+          DocCatLang.CALCFIELDS("Language Name");
+          DocLangText := DocLangText + DocCatLang."Language Name";
+        UNTIL (DocCatLang.NEXT = 0) OR (NoOfLoops = 3);
+
+      IF RecCount = 0 THEN
+        DocLangText := NoLanguageMsg;
+
+      IF RecCount > 3 THEN
+        DocLangText := STRSUBSTNO(LongLanguageMsg,DocLangText,RecCount);
+
+      EXIT(DocLangText);
+    END;
+
+    LOCAL PROCEDURE UpdateEwsFields@6085574();
+    BEGIN
+      EwsThumbprintEditable := "EWS Client Secret" = '';
+      EwsClientSecretEditable := "EWS Certificate Thumbprint" = '';
+    END;
+
+    LOCAL PROCEDURE UpdateMailSettingsTabVisibility@6085582();
+    BEGIN
+      ImapVisible := "E-Mail Protocol" = "E-Mail Protocol"::IMAP;
+      EwsVisible := "E-Mail Protocol" = "E-Mail Protocol"::EWS;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

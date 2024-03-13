@@ -1,0 +1,179 @@
+OBJECT Page 5056744 TempVision Role Center/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.08.17;
+    Time=09:47:50;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=TempVision Role Center TM;
+               ENU=TempVision Role Center TM];
+    PageType=RoleCenter;
+    ActionList=ACTIONS
+    {
+      { 1000000018;  ;ActionContainer;
+                      Name=<Action1000000007>;
+                      ActionContainerType=ActionItems }
+      { 1000000017;1 ;ActionGroup;
+                      Name=<Action1000000008>;
+                      CaptionML=DEU=Stammdaten;
+                      ActionContainerType=NewDocumentItems }
+      { 1000000016;2 ;Action    ;
+                      Name=Page DimensionCodeList/TM;
+                      CaptionML=[DEU=Dimension Codes;
+                                 ENU=Dimension Codes];
+                      RunObject=Page 5056394;
+                      Image=Edit }
+      { 1000000015;2 ;Action    ;
+                      Name=Page DimensionValueList/TM;
+                      CaptionML=[DEU=Dimension Werte;
+                                 ENU=Dimension Values];
+                      RunObject=Page 5056250;
+                      Image=EditLines }
+      { 1000000014;2 ;Action    ;
+                      Name=Page EmployeeList/TM;
+                      CaptionML=[DEU=Personal;
+                                 ENU=Employees];
+                      RunObject=Page 5056367;
+                      Image=ExportSalesPerson }
+      { 1000000013;1 ;ActionGroup;
+                      Name=<Action1000000012>;
+                      CaptionML=DEU=Eigenschaften }
+      { 1000000012;2 ;Action    ;
+                      Name=Page PropertySelect/TM;
+                      CaptionML=[DEU=Eigenschaften;
+                                 ENU=Propertys];
+                      RunObject=Page 5056309;
+                      Image=CopyToTask }
+      { 1000000011;1 ;ActionGroup;
+                      Name=<Action1000000013>;
+                      CaptionML=DEU=Management }
+      { 1000000010;2 ;Action    ;
+                      Name=Page JobDescriptionList/TM;
+                      CaptionML=[DEU=Stellenbeschreibung;
+                                 ENU=Job Description];
+                      RunObject=Page 5056395;
+                      Image=ListPage }
+      { 1000000009;2 ;Action    ;
+                      Name=Page JobAdvertiseList/TM;
+                      CaptionML=[DEU=Stellenausschreibung;
+                                 ENU=Job Advertisement];
+                      RunObject=Page 5056501;
+                      Image=CreatePutAway }
+      { 1000000008;2 ;Action    ;
+                      Name=Page EmployeeApplSelectList/TM;
+                      CaptionML=[DEU=Bewerbung;
+                                 ENU=Employee Application];
+                      RunObject=Page 5056718;
+                      Image=CreateMovement }
+      { 1000000007;2 ;Action    ;
+                      Name=Page EmployeeAssessmentList/TM;
+                      CaptionML=[DEU=Leistungsbewertung;
+                                 ENU=Employee Assessment];
+                      RunObject=Page 5056295;
+                      Image=PayrollStatistics }
+      { 1000000006;2 ;Action    ;
+                      Name=Page Soft-Terminal/T;
+                      CaptionML=[DEU=Soft-Terminal Full-Client;
+                                 ENU=Soft-Terminal Full-Client];
+                      RunObject=Page 5056709;
+                      Image=History }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000008;0;Container;
+                ContainerType=RoleCenterArea }
+
+    { 1900724708;1;Group  ;
+                Name=<Control1900724708>;
+                GroupType=Group }
+
+    { 1901377608;2;Part   ;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+    { 1000000001;2;Part   ;
+                PartType=System;
+                SystemPartID=Outlook }
+
+    { 1113500009;2;Group  ;
+                GroupType=Group }
+
+    { 1113500005;2;Part   ;
+                Name=TempVision Reminder Employee;
+                CaptionML=[DEU=TempVision-Cockpit Erinnerungen Personal;
+                           ENU=TempVision-Cockpit Reminder Employee];
+                PagePartID=Page5056741;
+                PartType=Page }
+
+    { 1000000005;2;Part   ;
+                Name=TempVision Reminder Empl/Prop;
+                CaptionML=[DEU=TempVision-Cockpit Erinnerungen Personal Eigenschaften;
+                           ENU=TempVision-Cockpit Reminder Employee Properties];
+                PagePartID=Page5056743;
+                PartType=Page }
+
+    { 1113500004;2;Part   ;
+                Name=TempVision Reminder Properties;
+                CaptionML=[DEU=TempVision-Cockpit Erinnerungen Eigenschaften;
+                           ENU=TempVision-Cockpit Reminder Properties];
+                PagePartID=Page5056742;
+                PartType=Page }
+
+    { 1000000004;2;Part   ;
+                Name=TempVision Applications;
+                CaptionML=[DEU=TempVision-Cockpit Bewerbungen;
+                           ENU=TempVision-Cockpit Applications];
+                PagePartID=Page5056745;
+                PartType=Page }
+
+    { 1113500002;2;Group  ;
+                GroupType=Group }
+
+    { 1000000003;2;Part   ;
+                Name=TempVision Key Data/TM;
+                CaptionML=[DEU=TempVision-Cockpit Kennzahlen;
+                           ENU=TempVision-Cockpit Key Data];
+                PagePartID=Page5056740;
+                PartType=Page }
+
+    { 1000000002;2;Part   ;
+                Name=TempVision Messages In-Box/TM;
+                CaptionML=[DEU=TempVision-Cockpit Nachrichten Eingang;
+                           ENU=TempVision-Cockpit Messages In-Box];
+                PagePartID=Page5056739;
+                PartType=Page }
+
+    { 1000000000;2;Part   ;
+                Name=TempVision Messages Outgoing/TM;
+                CaptionML=[DEU=TempVision-Cockpit Nachrichten Ausgang;
+                           ENU=TempVision-Cockpit Messages Outgoing];
+                PagePartID=Page5056761;
+                PartType=Page }
+
+    { 1113500001;2;Part   ;
+                Name=TempVision Open Entries Time;
+                CaptionML=[DEU=TempVision-Cockpit Offene Posten Zeitwirtschaft;
+                           ENU=TempVision-Cockpit Open Entries Time];
+                PagePartID=Page5056746;
+                PartType=Page }
+
+    { 1000000020;2;Part   ;
+                Name=TempVision Reminder Licence;
+                CaptionML=[DEU=TempVision-Cockpit Erinnerungen FÅhrerschein;
+                           ENU=TempVision-Cockpit Reminder Licence];
+                PagePartID=Page5056836;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

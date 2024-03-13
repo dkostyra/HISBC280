@@ -1,0 +1,134 @@
+OBJECT Table 50610 Job Reporting Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektauswertungseinrichtung;
+               ENU=Job Reporting Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=PrimÑrschlÅssel;
+                                                              ENU=Primary Key] }
+    { 10  ;   ;Reporting Type      ;Option        ;OnValidate=BEGIN
+                                                                IF "Reporting Type" <> "Reporting Type"::"By Amount" THEN BEGIN
+                                                                  VALIDATE("Order Value (LCY) f. Ext.",0);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Auswertungsart;
+                                                              ENU=Reporting Type];
+                                                   OptionCaptionML=[DEU=Abgespeckt,Erweitert,Abh. von Betrag;
+                                                                    ENU=Slim,Extended,By Amount];
+                                                   OptionString=Slim,Extended,By Amount }
+    { 11  ;   ;Order Value (LCY) f. Ext.;Decimal  ;OnValidate=BEGIN
+                                                                IF "Order Value (LCY) f. Ext." <> 0 THEN BEGIN
+                                                                  TESTFIELD("Reporting Type","Reporting Type"::"By Amount");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Auftragswert (MW) fÅr umfangreiche Auswertung;
+                                                              ENU=Order Value (LCY) for Extended Reporting];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 20  ;   ;Job Column Layout Name;Code10      ;TableRelation="Job Column Layout Name";
+                                                   CaptionML=[DEU=Projekt Spaltenlayoutname;
+                                                              ENU=Job Column Layout Name] }
+    { 21  ;   ;Job Acc. Schedule Name;Code10      ;TableRelation="Job Acc. Schedule Name";
+                                                   CaptionML=[DEU=Projektkontenschemaname;
+                                                              ENU=Job Acc. Schedule Name] }
+    { 33  ;   ;Job Result Acc. Sch. Line No.;Integer;
+                                                   TableRelation="Job Acc. Schedule Line"."Line No." WHERE (Schedule Name=FIELD(Job Acc. Schedule Name));
+                                                   CaptionML=[DEU=Zeilennr. Projekt Vollkosten in Kontenschemata;
+                                                              ENU=Job Result Full Cost Account Schedule Line No.] }
+    { 34  ;   ;Job Result Col. Lay. Line No.;Integer;
+                                                   TableRelation="Job Column Layout"."Line No." WHERE (Column Layout Name=FIELD(Job Column Layout Name));
+                                                   CaptionML=[DEU=Zeilennr. Projekt Vollkosten in Spaltenlayout;
+                                                              ENU=Job Result Full Cost Column Layout Line No.] }
+    { 40  ;   ;Alt. Job Column Layout Name;Code10 ;TableRelation="Job Column Layout Name";
+                                                   CaptionML=[DEU=Projekt Spaltenlayoutname (Alternative);
+                                                              ENU=Job Column Layout Name (Alternative)] }
+    { 41  ;   ;Alt. Job Acc. Schedule Name;Code10 ;TableRelation="Job Acc. Schedule Name";
+                                                   CaptionML=[DEU=Projektkontenschemaname (Alternative);
+                                                              ENU=Job Acc. Schedule Name (Alternative)] }
+    { 42  ;   ;Alt. Job Res. Acc.Sch.LineNo.;Integer;
+                                                   TableRelation="Job Acc. Schedule Line"."Line No." WHERE (Schedule Name=FIELD(Alt. Job Acc. Schedule Name));
+                                                   CaptionML=[DEU=Zeilennr. Projekt Vollkosten in Kontenschemata (Alternative);
+                                                              ENU=Job Result Full Cost Account Schedule Line No. (Alternative)] }
+    { 43  ;   ;Alt. Job Res. Col.Lay. LineNo.;Integer;
+                                                   TableRelation="Job Column Layout"."Line No." WHERE (Column Layout Name=FIELD(Alt. Job Column Layout Name));
+                                                   CaptionML=[DEU=Zeilennr. Projekt Vollkosten in Spaltenlayout (Alternative);
+                                                              ENU=Job Result Full Cost Column Layout Line No. (Alternative)] }
+    { 50  ;   ;Internal Accounting Debit;Code20   ;TableRelation="Job Account";
+                                                   OnValidate=BEGIN
+                                                                TestJobAccount("Internal Accounting Debit");
+                                                              END;
+
+                                                   CaptionML=[DEU=ILV Belastung;
+                                                              ENU=Internal Accounting Debit] }
+    { 51  ;   ;Internal Accounting Credit;Code20  ;TableRelation="Job Account";
+                                                   OnValidate=BEGIN
+                                                                TestJobAccount("Internal Accounting Credit");
+                                                              END;
+
+                                                   CaptionML=[DEU=ILV Entlastung;
+                                                              ENU=Internal Accounting Credit] }
+    { 50000;  ;Job Control Schedule Usage;Option  ;CaptionML=[DEU=Projekt Control Schema;
+                                                              ENU=Job Control Schedule Usage];
+                                                   OptionCaptionML=[DEU=Standard,Alternativ;
+                                                                    ENU=Standard,Alternative];
+                                                   OptionString=Standard,Alternative }
+    { 50001;  ;Calc Actual Result from Plan;Boolean;
+                                                   CaptionML=[DEU=Ist Auftragswert gegen Plan berechnen;
+                                                              ENU=Calc. Actual Result from Plan] }
+    { 50002;  ;Surcharge % Material;Decimal       ;CaptionML=[DEU=Zuschlag % Material;
+                                                              ENU=Surcharge % Material] }
+    { 50003;  ;Surcharge % Foreign Power;Decimal  ;CaptionML=[DEU=Zuschlag % Fremdleistung;
+                                                              ENU=Surcharge % Foreign Power] }
+    { 50004;  ;Row No. Prime Costs ;Code10        ;CaptionML=[DEU=Rubrikennr. Selbstkosten;
+                                                              ENU=Row No. Prime Costs] }
+    { 50005;  ;Line No. Actual Value;Code10       ;CaptionML=[DEU=Zeilennr. Ist-Werte;
+                                                              ENU=Line No. Actual Value] }
+    { 50006;  ;Row No. Invoiced    ;Code10        ;CaptionML=[DEU=Rubrikennr. Fakturiert;
+                                                              ENU=Row No. Invoiced] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE TestJobAccount@50000(JobAccNoPar@50000 : Code[20]);
+    VAR
+      JobAccountLoc@50001 : Record 5025869;
+    BEGIN
+      IF JobAccNoPar = '' THEN BEGIN
+        EXIT;
+      END;
+      IF NOT (JobAccountLoc."Account Type" IN [JobAccountLoc."Account Type"::Posting,JobAccountLoc."Account Type"::"End-Total",JobAccountLoc."Account Type"::Total]) THEN BEGIN
+        JobAccountLoc.FIELDERROR("Account Type");
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw     51,89,539,785,1192, 1350: created
+    }
+    END.
+  }
+}
+

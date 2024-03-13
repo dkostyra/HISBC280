@@ -1,0 +1,360 @@
+OBJECT Page 5050268 CRK Posted Part Account Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.09.22;
+    Time=12:00:00;
+    Version List=CRK13.13.00.01,PSA13.00.10;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Reisekosten Gebuchte Teilabrechnungen Karte;
+               ENU=TravelExpense Posted Part Account Card];
+    SourceTable=Table5050265;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 //Returncode Warranty
+                 //1 no filter
+                 //2 Employee
+                 // 3 Calculate warranty employee
+                 // 4 calculate warranty group
+
+                 // START PSA001.stw
+                 // FILTERGROUP(2);
+                 // CASE TEEmployee.AuthorizationAccAndEntry(Employee2,"Account Group Filter") OF
+                 //   2: SETRANGE("Employee No.",Employee2);
+                 //   3: SETRANGE("Employee Authorization",TRUE);
+                 //   4: SETRANGE("Group Authorization",TRUE);
+                 // END;
+                 // FILTERGROUP(0);
+                 // STOP PSA001.stw
+                 SETFILTER("Account Group Filter","Account Group Filter");
+                 CALCFIELDS("Group Authorization");
+                 CALCFIELDS("Employee Authorization");
+                   OnActivateForm;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1113400000;1 ;ActionGroup;
+                      CaptionML=[DEU=&Teilabrechung;
+                                 ENU=&Part Account];
+                      ToolTipML=[DEU=Part Account;
+                                 ENU=Part Account] }
+      { 1113400004;2 ;Action    ;
+                      CaptionML=[DEU=&Dimensionen;
+                                 ENU=&Dimensions];
+                      ToolTipML=[DEU=Dimensions;
+                                 ENU=Dimensions];
+                      ApplicationArea=#ALL;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 Rec.ShowDimensions;
+                               END;
+                                }
+      { 1113400005;2 ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ToolTipML=[DEU=Comments;
+                                 ENU=Comments];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 5050311;
+                      RunPageLink=Table ID=CONST(5050255),
+                                  Account No.=FIELD(Account No.),
+                                  Part Account No.=FIELD(Part Account No.),
+                                  Part Account Line No.=CONST(0);
+                      Image=Comment }
+      { 1113400003;2 ;Action    ;
+                      CaptionML=[DEU=&Aufteilung;
+                                 ENU=&Splitting];
+                      ToolTipML=[DEU=Splitting;
+                                 ENU=Splitting];
+                      ApplicationArea=#ALL;
+                      Image=Allocations;
+                      OnAction=BEGIN
+                                 ShowJobSplitting;
+                               END;
+                                }
+      { 1113400008;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1113400002;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction];
+                      ToolTipML=[DEU=Function;
+                                 ENU=Function] }
+      { 1113400010;2 ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Ab&rechnung Statistik;
+                                 ENU=Ac&count statistics];
+                      ToolTipML=[DEU=Account statistics;
+                                 ENU=Account statistics];
+                      ApplicationArea=#ALL;
+                      RunObject=Page 5050272;
+                      RunPageLink=No.=FIELD(Account No.);
+                      Image=Statistics }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[@@@="The Travel Expense No. (Document No.) will be filled in automatically and can not be changed. ";
+                           DEU="Dieses Feld wird automatisch mit der Abrechnungsnummer gefÅllt und kann nicht verÑndert werden. ";
+                           ENU="The Travel Expense No. (Document No.) will be filled in automatically and can not be changed. "];
+                ApplicationArea=#All;
+                SourceExpr="Account No.";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[@@@=?In this field you can assign an individual travel number. You can also easily number the individual journeys per billing;
+                           DEU=" In diesem Feld kînnen Sie eine individuelle Reisenummer vergeben. Sie kînnen die einzelnen Reisen je Abrechung auch einfach durchnummerieren";
+                           ENU=In this field you can assign an individual travel number. You can also easily number the individual journeys per billing];
+                ApplicationArea=#All;
+                SourceExpr="Travel No.";
+                ImplicitType=Code20 }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[@@@=Here you have the possibility to deposit the purpose of travel. Are available for 50 characters.;
+                           DEU="Sie haben hier die Mîglichkeit den Zweck der Reise zu hinterlegen. Ihnen stehen dafÅr 50 Zeichen zur VerfÅgung. ";
+                           ENU=Here you have the possibility to deposit the purpose of travel. Are available for 50 characters.];
+                ApplicationArea=#All;
+                SourceExpr="Travel-Purpose";
+                ImplicitType=Text50 }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[@@@=Here you enter the date on which the journey began.;
+                           DEU="Hier tragen Sie das Datum ein, an welchem die Reise begann. ";
+                           ENU=Here you enter the date on which the journey began.];
+                ApplicationArea=#All;
+                SourceExpr="Departure Date";
+                ImplicitType=Date }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[@@@=?Enter here had at what time started the journey.;
+                           DEU=" Hier tragen Sie ein um welche Uhrzeit die Reise begonnen hatte. ";
+                           ENU=Enter here had at what time started the journey.];
+                ApplicationArea=#All;
+                SourceExpr="Departure Time";
+                ImplicitType=Time }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[@@@=?Here you need to enter the date on which you complete the journey.;
+                           DEU=" Hier mÅssen Sie eintragen, an welchem Tag Sie die Reise beendet haben. ";
+                           ENU=Here you need to enter the date on which you complete the journey.];
+                ApplicationArea=#All;
+                SourceExpr="Arrival Date";
+                ImplicitType=Date }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[@@@=?You must enter at what time you finish the journey;
+                           DEU=" Hier mÅssen Sie eintragen, um welche Uhrzeit Sie die Reise beendet haben";
+                           ENU=You must enter at what time you finish the journey];
+                ApplicationArea=#All;
+                SourceExpr="Arrival Time";
+                ImplicitType=Time }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[@@@=This field shows the duration of the trip in hours. The value is calculated via the departure time and the arrival time. This field may not be changed manually;
+                           DEU=Dieses Feld gibt die Dauer der Reise in Stunden wieder. Diesen Wert errechnet das System aus Abfahrtsdatum und -zeit sowie Ankunftsdatum und -zeit. Der Inhalt dieses Feldes kann manuell nicht verÑndert werden;
+                           ENU=This field shows the duration of the trip in hours. The value is calculated via the departure time and the arrival time. This field may not be changed manually];
+                ApplicationArea=#All;
+                SourceExpr=Duration;
+                ImplicitType=Decimal }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[@@@=Here you can link the employees with a cost center code. To select a cost center code that was already set up in the table {\ cf2 cost center}, click the lookup button next to the field (or press F6).;
+                           DEU=Hier kînnen Sie den Mitarbeiter mit einem Kostenstellencode verknÅpfen. Um einen Kostenstellencode auszuwÑhlen, der bereits in der Tabelle {\cf2 Kostenstelle} eingerichtet wurde, klicken Sie auf den AssistButton rechts neben dem Feld (oder drÅcken F6).;
+                           ENU=Here you can link the employees with a cost center code. To select a cost center code that was already set up in the table {\ cf2 cost center}, click the lookup button next to the field (or press F6).];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 1 Code";
+                ImplicitType=Code20 }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[@@@=Here you can select a cost object code. To select a cost object code {cf2 payers \} was set already in the table, click the lookup button next to the field (or press F6).;
+                           DEU="Hier kînnen Sie einen KostentrÑgercode auswÑhlen. Um einen KostentrÑgercode auszuwÑhlen, der bereits in der Tabelle {\cf2 KostentrÑger} eingerichtet wurde, klicken Sie auf den AssistButton rechts neben dem Feld (oder drÅcken F6). ";
+                           ENU=Here you can select a cost object code. To select a cost object code {cf2 payers \} was set already in the table, click the lookup button next to the field (or press F6).];
+                ApplicationArea=#All;
+                SourceExpr="Shortcut Dimension 2 Code";
+                ImplicitType=Code20 }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[@@@=In this field, you can assign the trip a project. To view the decorated in the table Project Projects, click the lookup button next to the field (or press F6).;
+                           DEU=In diesem Feld kînnen Sie der Reise ein Projekt zuordnen. Um die in der Tabelle Projekt eingerichteten Projekte einzusehen, klicken Sie auf den AssistButton rechts neben dem Feld (oder drÅcken F6).;
+                           ENU=In this field, you can assign the trip a project. To view the decorated in the table Project Projects, click the lookup button next to the field (or press F6).];
+                ApplicationArea=#All;
+                SourceExpr="Job No.";
+                ImplicitType=Code20 }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[@@@=If the employee is created as a resource, this field displays the number of the resource with which the employee is associated. To view the set up in the table resource resources, click the lookup button next to the field (or press F6).;
+                           DEU=Wenn der Mitarbeiter auch als Ressource angelegt ist, zeigt dieses Feld die Nummer der Ressource mit der der Mitarbeiter verknÅpft ist. Um die in der Tabelle Ressource eingerichteten Ressourcen einzusehen, klicken Sie auf den AssistButton rechts neben dem Feld (oder drÅcken F6).;
+                           ENU=If the employee is created as a resource, this field displays the number of the resource with which the employee is associated. To view the set up in the table resource resources, click the lookup button next to the field (or press F6).];
+                ApplicationArea=#All;
+                SourceExpr="Resource No.";
+                ImplicitType=Code20 }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[@@@=You can enter the country code of the journey. One at the window {\ cf2 country} country code select, click the lookup button next to the field (or press F6). The change from the country code has no effect on existing RK-line;
+                           DEU=Hier kînnen Sie den LÑndercode der Reise eingeben. Um einen im Fenster {\cf2 Land} verfÅgbaren LÑndercode auszuwÑhlen, klicken Sie auf den AssistButton rechts neben dem Feld (oder drÅcken F6). Die énderung vom LÑndercode wirkt sich nicht auf bereits bestehende RK-Zeilen aus;
+                           ENU=You can enter the country code of the journey. One at the window {\ cf2 country} country code select, click the lookup button next to the field (or press F6). The change from the country code has no effect on existing RK-line];
+                ApplicationArea=#All;
+                SourceExpr="Country Code";
+                ImplicitType=Code10 }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[@@@=This field shows the amount of all invoices for the set in the Date Filter period is displayed. You can use the total amount field so that it is calculated only on the basis of a certain date or certain types of travel costs, cost centers or cost units filter.;
+                           DEU=In diesem Feld wird der Betrag aller Abrechnungen fÅr die im Feld Datumsfilter festgelegte Periode angezeigt. Sie kînnen das Feld Gesamtbetrag filtern, so da· es nur auf der Grundlage eines bestimmten Datums bzw. bestimmten Reisekostenarten, Kostenstellen oder KostentrÑgern berechnet wird.;
+                           ENU=This field shows the amount of all invoices for the set in the Date Filter period is displayed. You can use the total amount field so that it is calculated only on the basis of a certain date or certain types of travel costs, cost centers or cost units filter.];
+                ApplicationArea=#All;
+                SourceExpr="Total Amount (LCY)";
+                ImplicitType=Decimal }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[@@@=This field shows the amount of all tempered amounts is (amount paid) for the specified in the Date Filter period displayed. You can use the field tempered amount so that it is calculated only on the basis of a certain date or certain types of travel costs, cost centers or cost units Filter;
+                           DEU=In diesem Feld wird der Betrag aller vergÅteten BetrÑge (ausgezahlter Betrag) fÅr die im Feld Datumsfilter festgelegte Periode angezeigt. Sie kînnen das Feld VergÅteter Betrag filtern, so da· es nur auf der Grundlage eines bestimmten Datums bzw. bestimmten Reisekostenarten, Kostenstellen oder KostentrÑgern berechnet wird;
+                           ENU=This field shows the amount of all tempered amounts is (amount paid) for the specified in the Date Filter period displayed. You can use the field tempered amount so that it is calculated only on the basis of a certain date or certain types of travel costs, cost centers or cost units Filter];
+                ApplicationArea=#All;
+                SourceExpr="Total Payed (LCY)";
+                ImplicitType=Decimal }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[@@@=In this field, the amount of any further amounts billed for the time specified in the Date Filter period is displayed. You can use the field-allocated amounts, so that it is calculated only on the basis of a certain date or certain types of travel costs, cost centers or cost units Filter;
+                           DEU=In diesem Feld wird der Betrag aller weiterverrechneten BetrÑge fÅr die im Feld Datumsfilter festgelegte Periode angezeigt. Sie kînnen das Feld weiterverrechnete BetrÑge filtern, so da· es nur auf der Grundlage eines bestimmten Datums bzw. bestimmten Reisekostenarten, Kostenstellen oder KostentrÑgern berechnet wird;
+                           ENU=In this field, the amount of any further amounts billed for the time specified in the Date Filter period is displayed. You can use the field-allocated amounts, so that it is calculated only on the basis of a certain date or certain types of travel costs, cost centers or cost units Filter];
+                ApplicationArea=#All;
+                SourceExpr="Total Charged Job (LCY)";
+                ImplicitType=Decimal }
+
+    { 57  ;1   ;Part      ;
+                Name=TELines;
+                ApplicationArea=#All;
+                SubPageLink=Account No.=FIELD(Account No.),
+                            Part Account No.=FIELD(Part Account No.);
+                PagePartID=Page5050269;
+                Editable=FALSE }
+
+    { 1905321101;1;Group  ;
+                CaptionML=[DEU=Vorgaben;
+                           ENU=Default] }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[@@@=This field proposed for the billing currency code is displayed. The currency code is automatically taken when filling a RK-line and can be changed there. RK-be Belarten booked with a default amount, the client currency is always considered;
+                           DEU=In diesem Feld wird der fÅr die Abrechnung vorgeschlagene WÑhrungscode angezeigt. Der WÑhrungscode wird beim AusfÅllen einer RK-Zeile automatisch Åbernommen und kann dort verÑndert werden. Werden RK-Belarten mit einem Vorgabebetrag gebucht, wird immer die MandantenwÑhrung berÅcksichtigt;
+                           ENU=This field proposed for the billing currency code is displayed. The currency code is automatically taken when filling a RK-line and can be changed there. RK-be Belarten booked with a default amount, the client currency is always considered];
+                ApplicationArea=#All;
+                SourceExpr="Currency Code";
+                ImplicitType=Code10 }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[@@@=To view the decorated in the table RK-document type RK-document type, click the lookup button next to the field (or press F6). Deposited corresponding RK-document types in the workforce, they are copied to the billing and billing for travel. The Reisekostenart entered is a default value and can be changed at an expense report;
+                           DEU=Um die in der Tabelle RK-Belegart eingerichteten RK-Belegart einzusehen, klicken Sie auf den AssistButton rechts neben dem Feld (oder drÅcken F6). Wurden am Mitarbeiterstamm entsprechende RK-Belegarten hinterlegt, werden diese zur Abrechnung und von der Abrechnung zur Reise kopiert. Die eingegebene Reisekostenart ist ein Vorgabewert und kann bei einer Reisekostenabrechnung verÑndert werden;
+                           ENU=To view the decorated in the table RK-document type RK-document type, click the lookup button next to the field (or press F6). Deposited corresponding RK-document types in the workforce, they are copied to the billing and billing for travel. The Reisekostenart entered is a default value and can be changed at an expense report];
+                ApplicationArea=#All;
+                SourceExpr="Vouch Type Lodging";
+                ImplicitType=Code20 }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[@@@=To view the decorated in the table RK-document type RK-document type, click the lookup button next to the field (or press F6). Deposited corresponding RK-document types in the workforce, they are copied to the billing and billing for travel. The entered RK-document type is a default value and can be changed at an expense report.;
+                           DEU="Um die in der Tabelle RK-Belegart eingerichteten RK-Belegart einzusehen, klicken Sie auf den AssistButton rechts neben dem Feld (oder drÅcken F6). Wurden am Mitarbeiterstamm entsprechende RK-Belegarten hinterlegt, werden diese zur Abrechnung und von der Abrechnung zur Reise kopiert. Die eingegebene RK-Belegart ist ein Vorgabewert und kann bei einer Reisekostenabrechnung verÑndert werden. ";
+                           ENU=To view the decorated in the table RK-document type RK-document type, click the lookup button next to the field (or press F6). Deposited corresponding RK-document types in the workforce, they are copied to the billing and billing for travel. The entered RK-document type is a default value and can be changed at an expense report.];
+                ApplicationArea=#All;
+                SourceExpr="Vouch Type Boarding";
+                ImplicitType=Code20 }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[@@@=To view the decorated in the table RK-document type RK-document type, click the lookup button next to the field (or press F6). Deposited corresponding RK-document types in the workforce, they are copied to the billing and billing for travel;
+                           DEU=Um die in der Tabelle RK-Belegart eingerichteten RK-Belegart einzusehen, klicken Sie auf den AssistButton rechts neben dem Feld (oder drÅcken F6). Wurden am Mitarbeiterstamm entsprechende RK-Belegarten hinterlegt, werden diese zur Abrechnung und von der Abrechnung zur Reise kopiert;
+                           ENU=To view the decorated in the table RK-document type RK-document type, click the lookup button next to the field (or press F6). Deposited corresponding RK-document types in the workforce, they are copied to the billing and billing for travel];
+                ApplicationArea=#All;
+                SourceExpr="Vouch Type Driving";
+                ImplicitType=Code20 }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[@@@=Here the last modification date of the Beach appears. When you change data of the Beach Corrects field at automatically updated so that it is always the current working date is displayed.;
+                           DEU=Hier erscheint das letzte énderungsdatum der Reiseart. Wenn Sie Daten der Reiseart Ñndern wird das Feld Korrigiert am automatisch aktualisiert, so da· stets das aktuelle Arbeitsdatum angezeigt wird.;
+                           ENU=Here the last modification date of the Beach appears. When you change data of the Beach Corrects field at automatically updated so that it is always the current working date is displayed.];
+                ApplicationArea=#All;
+                SourceExpr="Last Date Modified";
+                ImplicitType=Date }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[@@@=Here the user identity of the employee who last changed the trip appears. When you change the data, lowest Corrects Updated field of automatic, so that it is always the current Benuteridentit?t appears.;
+                           DEU=Hier erscheint die BenutzeridentitÑt des Mitarbeiters der die Reise zuletzt geÑndert hat. Wenn Sie Daten der Reise Ñndern wird das Feld Korrigiert von automatisch aktualisiert, so da· stets die aktuelle BenuteridentitÑt angezeigt wird.;
+                           ENU=Here the user identity of the employee who last changed the trip appears. When you change the data, lowest Corrects Updated field of automatic, so that it is always the current Benuteridentitt appears.];
+                ApplicationArea=#All;
+                SourceExpr="Modified By";
+                ImplicitType=Code50 }
+
+    { 1113400007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1113400006;1;Part   ;
+                ApplicationArea=#All;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1113400001;1;Part   ;
+                ApplicationArea=#All;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      TEEmployee@1113400000 : Record 5050250;
+      Employee2@1113400001 : Code[20];
+
+    LOCAL PROCEDURE OnActivateForm@19002417();
+    BEGIN
+      //Returncode Warranty
+      //1 no filter
+      //2 Employee
+      // 3 Calculate warranty employee
+      // 4 calculate warranty group
+
+      // START PSA001.stw
+      // FILTERGROUP(2);
+      // CASE TEEmployee.AuthorizationAccAndEntry(Employee2,"Account Group Filter") OF
+      //   2: SETRANGE("Employee No.",Employee2);
+      //   3: SETRANGE("Employee Authorization",TRUE);
+      //   4: SETRANGE("Group Authorization",TRUE);
+      // END;
+      // FILTERGROUP(0);
+      // STOP PSA001.stw
+      SETFILTER("Account Group Filter","Account Group Filter");
+      CALCFIELDS("Group Authorization");
+      CALCFIELDS("Employee Authorization");
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      CRK Posted Part Account Card
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2019-05-31  stw  2237         Merge
+                                        No Security Filter in OnOpenPage, OnActivateForm (Form! 2019! Muahahaha)
+    }
+    END.
+  }
+}
+

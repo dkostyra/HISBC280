@@ -1,0 +1,929 @@
+OBJECT Report 5025977 Update Job Account Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.07.21;
+    Time=12:00:00;
+    Version List=PSA14.00.40;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5026261=rimd,
+                TableData 5026262=rim,
+                TableData 5026272=rimd;
+    CaptionML=[DEU=Projektkontoposten aktualisieren;
+               ENU=Update Job Account Entries];
+    ApplicationArea=#KVSPSAJobAcc;
+    OnPostReport=VAR
+                   PSAJobAccountEntryLoc@5025850 : Record 5026272;
+                 BEGIN
+                   UpdateWindow(2,'');
+                   UpdateWindow(1,C_PSA_SecondStepTxt);
+                   MoveFromBufferToJobAccountEntry;
+                 END;
+
+    UsageCategory=Tasks;
+  }
+  DATASET
+  {
+    { 5025855; ;DataItem;PSA Job PSP-Header  ;
+               DataItemTable=Table5026266;
+               DataItemTableView=SORTING(Job No.,Job Budget Name,Version No.);
+               OnPreDataItem=BEGIN
+                               OpenWindow(C_PSA_ProgressWindowTxt);
+                               UpdateWindow(1,C_PSA_FirstStepTxt);
+                               InsertedEntryNo := 1;
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  PSAJobAccountEntryLoc@5025850 : Record 5026272;
+                                BEGIN
+                                  UpdateWindow(2,"Job No.");
+                                  TESTFIELD("Job No.");
+                                  PSAJobAccountEntryLoc.RESET;
+                                  PSAJobAccountEntryLoc.SETRANGE("Job No.","Job No.");
+                                  PSAJobAccountEntryLoc.SETRANGE("Job Budget Name","Job Budget Name");
+                                  PSAJobAccountEntryLoc.SETRANGE("Version No.","Version No.");
+                                  PSAJobAccountEntryLoc.DELETEALL(TRUE);
+
+                                  IF Job."No." <> "Job No." THEN BEGIN
+                                    Job.GET("Job No.");
+                                  END;
+                                END;
+
+               ReqFilterFields=Job No.,Job Budget Name,Version No. }
+
+    { 5025852;1;DataItem;PSA Job PSP Line    ;
+               DataItemTable=Table5026264;
+               DataItemTableView=SORTING(Job No.,Job Budget Name,Version No.,Line No.)
+                                 WHERE(Milestone=CONST(No));
+               OnPreDataItem=BEGIN
+                               // MileStone = "No"- Filter!
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  FindTypeLoc@5025851 : 'Resource,Item,Account (G/L),Group (Resource),WorkPackage';
+                                  DateLoc@5025850 : Date;
+                                BEGIN
+                                  IF NOT "Budget calculation" AND
+                                     (Type = Type::"Work Package") AND
+                                     ("No." <> '')
+                                  THEN BEGIN
+                                    FindTypeLoc := FindTypeLoc::WorkPackage;
+                                    FindPSPJobAccountSetup(FindTypeLoc,"No.","No.");
+
+                                    CreateJobAccEntryFromPSP(
+                                      "PSA Job PSP Line",
+                                      TRUE,
+                                      "Starting Date",
+                                      Quantity,
+                                      "Total Cost (LCY)");
+
+                                    IF Job."Sales Job Account Entry From" = Job."Sales Job Account Entry From"::"Job Budget" THEN BEGIN
+                                      IF "Starting Date" = 0D THEN BEGIN
+                                        "Starting Date" := "Ending Date";
+                                      END;
+                                      IF "Starting Date" = 0D THEN BEGIN
+                                        "Starting Date" := Job."Starting Date";
+                                      END;
+                                      IF "Starting Date" = 0D THEN BEGIN
+                                        "Starting Date" := WORKDATE;
+                                      END;
+                                      DateLoc := "Starting Date";
+                                      IF Job."Base Date Sales Job Acc. Entry" = Job."Base Date Sales Job Acc. Entry"::"Date Formula" THEN
+                                        DateLoc := CALCDATE(Job."Date Formula Sales Job Acc. E.",DateLoc);
+                                      CreateJobAccEntryFromPSP(
+                                        "PSA Job PSP Line",
+                                        FALSE,
+                                        DateLoc,
+                                        "Invoicing Quantity",
+                                        "Total Price (LCY)");
+                                    END;
+                                  END;
+                                END;
+
+               DataItemLink=Job No.=FIELD(Job No.),
+                            Job Budget Name=FIELD(Job Budget Name),
+                            Version No.=FIELD(Version No.) }
+
+    { 5025854;2;DataItem;PSA Job Budget Entry;
+               DataItemTable=Table5026262;
+               DataItemTableView=SORTING(Job No.,Job Budget Name,Version No.,PSP Line No.,Line No.)
+                                 WHERE(Sales Budget=CONST(No));
+               OnAfterGetRecord=BEGIN
+                                  IF "PSA Job PSP Line"."Budget calculation" THEN BEGIN
+                                    CreateJobAccEntryFromBudgetEntry("PSA Job Budget Entry",TRUE);
+                                  END;
+                                END;
+
+               DataItemLink=Job No.=FIELD(Job No.),
+                            Job Budget Name=FIELD(Job Budget Name),
+                            Version No.=FIELD(Version No.),
+                            PSP Line No.=FIELD(Line No.) }
+
+    { 5025850;2;DataItem;PSA Job Sales Budget Entry;
+               DataItemTable=Table5026262;
+               DataItemTableView=SORTING(Job No.,Job Budget Name,Version No.,PSP Line No.,Line No.)
+                                 WHERE(Sales Budget=CONST(Yes));
+               OnAfterGetRecord=BEGIN
+                                  IF (Job."Sales Job Account Entry From" = Job."Sales Job Account Entry From"::"Job Budget") AND
+                                     "PSA Job PSP Line"."Budget calculation"
+                                  THEN BEGIN
+                                    CreateJobAccEntryFromBudgetEntry("PSA Job Sales Budget Entry",FALSE);
+                                  END;
+                                END;
+
+               DataItemLink=Job No.=FIELD(Job No.),
+                            Job Budget Name=FIELD(Job Budget Name),
+                            Version No.=FIELD(Version No.),
+                            PSP Line No.=FIELD(Line No.) }
+
+    { 5025851;1;DataItem;Advance Planning Entry;
+               DataItemTable=Table67420;
+               DataItemTableView=SORTING(Source Type,Source No.,Source Line No.,Planing Type)
+                                 WHERE(Source Type=CONST(Job));
+               OnPreDataItem=BEGIN
+                               IF Job."Sales Job Account Entry From" <> Job."Sales Job Account Entry From"::"Advance Plan" THEN
+                                 CurrReport.BREAK;
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  PSPLineLoc@5025850 : Record 5026264;
+                                  FindTypeLoc@5025851 : 'Resource,Item,Account (G/L),Group (Resource),WorkPackage';
+                                BEGIN
+                                  IF FindPSPLine(PSPLineLoc,"Work Package Code","Phase Code","Task Code","Step Code") THEN BEGIN
+                                    FindTypeLoc := FindTypeLoc::WorkPackage;
+                                    FindPSPJobAccountSetup(
+                                      FindTypeLoc,PSPLineLoc."No.",PSPLineLoc."No.");
+                                    CreateJobAccEntryFromPSP(
+                                      PSPLineLoc,
+                                      FALSE,
+                                      "Date of Invoice",
+                                      1, // Quantity is always = 1
+                                      "Adv. Amount");
+                                  END;
+                                END;
+
+               DataItemLink=Source No.=FIELD(Job No.) }
+
+    { 5025853;1;DataItem;Job Payment Planning Entry;
+               DataItemTable=Table5025881;
+               DataItemTableView=SORTING(Job No.,Planning Type);
+               OnPreDataItem=BEGIN
+                               IF Job."Sales Job Account Entry From" <> Job."Sales Job Account Entry From"::"Payment Plan" THEN BEGIN
+                                 CurrReport.BREAK;
+                               END;
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  PSPLineLoc@5025850 : Record 5026264;
+                                  FindTypeLoc@5025851 : 'Resource,Item,Account (G/L),Group (Resource),WorkPackage';
+                                BEGIN
+                                  IF FindPSPLine(PSPLineLoc,"Work Package Code","Phase Code","Task Code","Step Code") THEN BEGIN
+                                    FindTypeLoc := FindTypeLoc::WorkPackage;
+                                    FindPSPJobAccountSetup(
+                                      FindTypeLoc,PSPLineLoc."No.",PSPLineLoc."No.");
+                                    CreateJobAccEntryFromPSP(
+                                      PSPLineLoc,
+                                      FALSE,
+                                      "Invoice Date (Planned)",
+                                      1,// Quantity is always = 1
+                                      "Net Amount");
+                                  END;
+                                END;
+
+               DataItemLink=Job No.=FIELD(Job No.) }
+
+    { 5025856; ;DataItem;TempMissingJobAccountSetup;
+               DataItemTable=Table5025979;
+               DataItemTableView=SORTING(Gen. Prod. Posting Group,Job Type,Work Package Code);
+               OnAfterGetRecord=BEGIN
+                                  MissingCombinationTxt := STRSUBSTNO(C_PSA_JobAccountSetupToPrintTxt,"Gen. Prod. Posting Group","Job Type","Work Package Code");
+                                END;
+
+               Temporary=Yes }
+
+    { 5025857;1;Column  ;CompanyName         ;
+               SourceExpr=COMPANYNAME }
+
+    { 5025860;1;Column  ;MissingCombinationTxt;
+               SourceExpr=MissingCombinationTxt }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+    { 5025858;ReportCapLbl     ;CaptionML=[DEU=Fehlende Projektkontoeinrichtungen;
+                                           ENU=Missing Job Account Setups] }
+  }
+  CODE
+  {
+    VAR
+      Job@5025861 : Record 167;
+      TempJobAccountSetup@5025854 : TEMPORARY Record 5025979;
+      TempRes@5025865 : TEMPORARY Record 156;
+      TempResourceGroup@5025864 : TEMPORARY Record 152;
+      TempItem@5025863 : TEMPORARY Record 27;
+      TempGLAccount@5025862 : TEMPORARY Record 15;
+      TempWorkPackage@5025859 : TEMPORARY Record 5026269;
+      TempPSAJobAccountEntry@5025853 : TEMPORARY Record 5026272;
+      ProdPostGrp@5025858 : Code[20];
+      SalesAccount@5025857 : Code[20];
+      UsageAccount@5025856 : Code[20];
+      Dummy@5025860 : Code[20];
+      ProgrWindow@5025851 : Dialog;
+      C_PSA_ProgressWindowTxt@5025852 : TextConst '@@@="1 = Step Description, 2 = Job No.";DEU=#1######################### #2#########;ENU=#1########################  #2#########';
+      InsertedEntryNo@5025866 : Integer;
+      C_PSA_FirstStepTxt@5025867 : TextConst 'DEU=Projektkontoposten aktualisieren;ENU=Update Job Account Entries';
+      C_PSA_SecondStepTxt@5025850 : TextConst 'DEU=Projektkontoposten Åbertragen;ENU=Transfer Job Account Entries';
+      C_PSA_JobAccountSetupToPrintTxt@5025855 : TextConst 'DEU=Projektkonteneinrichtung konnte nicht gefunden werden fÅr folgende Parameter:  Produktbuchungsgruppe: %1 - Projekttyp: %2 - Arbeitspaketcode: %3. Bitte diese Kombination in der Projektkonteneinrichtung anlegen (lassen).;ENU=Job Account Setup not found, parameter: Product Posting Group: %1 - Job Type: %2 - Work Package Code: %3. Please define this combination in the job account setup.';
+      MissingCombinationTxt@5025868 : Text;
+
+    LOCAL PROCEDURE FindPSPJobAccountSetup@5025851(FindTypePar@5025850 : 'Resource,Item,Account (G/L),Group (Resource),WorkPackage';FindNoPar@1109600001 : Code[20];WorkPackagePar@1109600006 : Code[20]);
+    BEGIN
+      // Job Account Setup fÅr Job Account
+      SalesAccount := '';
+      UsageAccount := '';
+      ProdPostGrp := '';
+
+      CASE FindTypePar OF
+        FindTypePar::Resource:
+          BEGIN
+            FillProdPostingGrpFromRes(FindNoPar);
+          END;
+        FindTypePar::"Group (Resource)":
+          BEGIN
+            FillProdPostingGrpFromResGroup(FindNoPar);
+          END;
+        FindTypePar::Item:
+          BEGIN
+            FillProdPostingGrpFromItem(FindNoPar);
+          END;
+        FindTypePar::"Account (G/L)":
+          BEGIN
+            FillProdPostingGrpFromGLAccount(FindNoPar);
+          END;
+        FindTypePar::WorkPackage:
+          BEGIN
+            FillProdPostingGrpFromWorkPackage(FindNoPar);
+          END;
+      END;
+
+      IF TempJobAccountSetup.ISEMPTY THEN BEGIN
+        TempJobAccountSetup.CopyJobAccountSetupToTempJobAccountSetup;
+        TempJobAccountSetup.SetFindJobAccountFromReport;
+      END;
+
+      TempJobAccountSetup.FindJobAccount(ProdPostGrp,Job."Job Type",WorkPackagePar,SalesAccount,UsageAccount);
+      IF TempJobAccountSetup.GetDataToPrintOnReport(ProdPostGrp,Job."Job Type",WorkPackagePar) THEN BEGIN
+        IF NOT TempMissingJobAccountSetup.GET(ProdPostGrp,Job."Job Type",WorkPackagePar) THEN BEGIN
+          TempMissingJobAccountSetup.INIT;
+          TempMissingJobAccountSetup."Gen. Prod. Posting Group" := ProdPostGrp;
+          TempMissingJobAccountSetup."Job Type" := Job."Job Type";
+          TempMissingJobAccountSetup."Work Package Code" := WorkPackagePar;
+          TempMissingJobAccountSetup.INSERT(FALSE);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE FillProdPostingGrpFromRes@5025859(ResNoPar@5025850 : Code[20]);
+    VAR
+      ResLoc@5025851 : Record 156;
+    BEGIN
+      IF TempRes.GET(ResNoPar) THEN BEGIN
+        ProdPostGrp := TempRes."Gen. Prod. Posting Group";
+      END ELSE BEGIN
+        ResLoc.GET(ResNoPar);
+        ProdPostGrp := ResLoc."Gen. Prod. Posting Group";
+        TempRes := ResLoc;
+        TempRes.INSERT(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE FillProdPostingGrpFromResGroup@5025861(ResGrpNoPar@5025850 : Code[20]);
+    VAR
+      ResourceGroupLoc@5025851 : Record 152;
+    BEGIN
+      IF TempResourceGroup.GET(ResGrpNoPar) THEN BEGIN
+        ProdPostGrp := TempResourceGroup."Gen. Product Posting Group";
+      END ELSE BEGIN
+        ResourceGroupLoc.GET(ResGrpNoPar);
+        ProdPostGrp := ResourceGroupLoc."Gen. Product Posting Group";
+        TempResourceGroup := ResourceGroupLoc;
+        TempResourceGroup.INSERT(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE FillProdPostingGrpFromItem@5025864(ItemNoPar@5025850 : Code[20]);
+    VAR
+      ItemLoc@5025851 : Record 27;
+    BEGIN
+      IF TempItem.GET(ItemNoPar) THEN BEGIN
+        ProdPostGrp := TempItem."Gen. Prod. Posting Group";
+      END ELSE BEGIN
+        ItemLoc.GET(ItemNoPar);
+        ProdPostGrp := ItemLoc."Gen. Prod. Posting Group";
+        TempItem := ItemLoc;
+        TempItem.INSERT(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE FillProdPostingGrpFromGLAccount@5025866(GLAccNoPar@5025850 : Code[20]);
+    VAR
+      GLAccountLoc@5025852 : Record 15;
+    BEGIN
+      IF TempGLAccount.GET(GLAccNoPar) THEN BEGIN
+        ProdPostGrp := TempGLAccount."Gen. Prod. Posting Group";
+      END ELSE BEGIN
+        GLAccountLoc.GET(GLAccNoPar);
+        ProdPostGrp := GLAccountLoc."Gen. Prod. Posting Group";
+        TempGLAccount := GLAccountLoc;
+        TempGLAccount.INSERT(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE FillProdPostingGrpFromWorkPackage@5025869(WorkPackageCodePar@5025850 : Code[20]);
+    VAR
+      WorkPackageLoc@5025855 : Record 5026269;
+      ResLoc@5025854 : Record 156;
+      ItemLoc@5025853 : Record 27;
+      GLAccountLoc@5025851 : Record 15;
+    BEGIN
+      IF NOT TempWorkPackage.GET(WorkPackageCodePar) THEN BEGIN
+        WorkPackageLoc.GET(WorkPackageCodePar);
+        TempWorkPackage := WorkPackageLoc;
+        TempWorkPackage.INSERT(FALSE);
+      END;
+
+      CASE TempWorkPackage."Invoice Type" OF
+        TempWorkPackage."Invoice Type"::Resource:
+          BEGIN
+            TempWorkPackage.TESTFIELD("Invoice No.");
+            FillProdPostingGrpFromRes(TempWorkPackage."Invoice No.");
+          END;
+        TempWorkPackage."Invoice Type"::Item:
+          BEGIN
+            TempWorkPackage.TESTFIELD("Invoice No.");
+            FillProdPostingGrpFromItem(TempWorkPackage."Invoice No.");
+          END;
+        TempWorkPackage."Invoice Type"::"Account (GL)":
+          BEGIN
+            TempWorkPackage.TESTFIELD("Invoice No.");
+            FillProdPostingGrpFromGLAccount(TempWorkPackage."Invoice No.");
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateJobAccEntryFromPSP@5025850(PSPLinePar@5025851 : Record 5026264;IsCostPar@5025850 : Boolean;DatePar@5025852 : Date;QtyPar@5025853 : Decimal;AmountPar@5025854 : Decimal);
+    VAR
+      JobAccountEntryLoc@5025855 : Record 5026272;
+    BEGIN
+      WITH JobAccountEntryLoc DO BEGIN
+        INIT;
+        "Entry No." := InsertedEntryNo;
+        InsertedEntryNo := InsertedEntryNo + 1;
+        "Responsibility Center" := Job."Responsibility Center";
+        "User ID" := USERID;
+        "Job No." := PSPLinePar."Job No.";
+        "Job Status" := Job.Status;
+        "Job Budget Name" := PSPLinePar."Job Budget Name";
+        "Version No." := PSPLinePar."Version No.";
+        Type := Type::"Work Package";
+        "No." := PSPLinePar."No.";
+        "Phase Code" := PSPLinePar."Phase Code";
+        "Task Code" := PSPLinePar."Task Code";
+        "Step Code" := PSPLinePar."Step Code";
+        "Work Package Code" := PSPLinePar."No.";
+      //start psa002.mr
+        "PSP Line No." := PSPLinePar."Line No.";
+      //stop psa002.mr
+        "Resource Group No." := '';
+        "Quantity (Base)" := QtyPar;
+        "Global Dimension 1 Code" := PSPLinePar."Shortcut Dimension 1 Code";
+        "Global Dimension 2 Code" := PSPLinePar."Shortcut Dimension 2 Code";
+        "Dimension Set ID" := PSPLinePar."Dimension Set ID";
+        Active := PSPLinePar.Active;
+        Date := DatePar;
+        IF IsCostPar THEN BEGIN
+          "Total Cost (LCY)" := AmountPar;
+          "Job Account No." := UsageAccount;
+        END ELSE BEGIN
+          "Total Price (LCY)" := AmountPar;
+          "Sales Job Account No." := SalesAccount;
+        END;
+        InsertToBuffer(JobAccountEntryLoc);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateJobAccEntryFromBudgetEntry@5025858(VAR JobBudgetEntryVar@5025850 : Record 5026262;IsCostPar@5025851 : Boolean);
+    VAR
+      JobAccountEntryLoc@5025852 : Record 5026272;
+    BEGIN
+      WITH JobAccountEntryLoc DO BEGIN
+        INIT;
+        "Entry No." := InsertedEntryNo;
+        InsertedEntryNo := InsertedEntryNo + 1;
+        "Responsibility Center" := Job."Responsibility Center";
+        "User ID" := USERID;
+
+        "Job No." := JobBudgetEntryVar."Job No.";
+        "Job Status" := JobBudgetEntryVar."PSP Status";
+        "Job Budget Name" := JobBudgetEntryVar."Job Budget Name";
+        "Version No." := JobBudgetEntryVar."Version No.";
+        Type := JobBudgetEntryVar.Type;
+        "No." := JobBudgetEntryVar."No.";
+        "Phase Code" := JobBudgetEntryVar."Phase Code";
+        "Task Code" := JobBudgetEntryVar."Task Code";
+        "Step Code" := JobBudgetEntryVar."Step Code";
+        "Work Package Code" := JobBudgetEntryVar."Work Package Code";
+      //start psa002.mr
+        "PSP Line No." := JobBudgetEntryVar."PSP Line No.";
+        "Line No." := JobBudgetEntryVar."Line No.";
+      //stop psa002.mr
+        "Resource Group No." := JobBudgetEntryVar."Resource Group No.";
+        "Quantity (Base)" := JobBudgetEntryVar."Quantity (Base)";
+        "Global Dimension 1 Code" := JobBudgetEntryVar."Global Dimension 1 Code";
+        "Global Dimension 2 Code" := JobBudgetEntryVar."Global Dimension 2 Code";
+        "Dimension Set ID" := JobBudgetEntryVar."Dimension Set ID";
+
+        Active := JobBudgetEntryVar.Active;
+        Date := JobBudgetEntryVar.Date;
+
+        FindPSPJobAccountSetup(Type,"No.","Work Package Code");
+        IF IsCostPar THEN BEGIN
+          "Total Cost (LCY)" := JobBudgetEntryVar."Total Cost (LCY)";
+          "Job Account No." := UsageAccount;
+        END ELSE BEGIN
+          "Total Price (LCY)" := JobBudgetEntryVar."Total Price (LCY)";
+          "Sales Job Account No." := SalesAccount;
+          IF Job."Base Date Sales Job Acc. Entry" = Job."Base Date Sales Job Acc. Entry"::"Date Formula" THEN
+            Date := CALCDATE(Job."Date Formula Sales Job Acc. E.",Date);
+        END;
+        InsertToBuffer(JobAccountEntryLoc);
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertToBuffer@5025854(VAR PSAJobAccountEntryVar@5025850 : Record 5026272);
+    BEGIN
+      TempPSAJobAccountEntry := PSAJobAccountEntryVar;
+      TempPSAJobAccountEntry.INSERT(FALSE);
+    END;
+
+    LOCAL PROCEDURE MoveFromBufferToJobAccountEntry@5025856();
+    VAR
+      PSAJobAccountEntryLoc@5025850 : Record 5026272;
+      LastEntryNoLoc@5025851 : Integer;
+    BEGIN
+      PSAJobAccountEntryLoc.RESET;
+      PSAJobAccountEntryLoc.LOCKTABLE;
+      IF PSAJobAccountEntryLoc.FINDLAST THEN BEGIN
+        LastEntryNoLoc := PSAJobAccountEntryLoc."Entry No.";
+      END ELSE BEGIN
+        LastEntryNoLoc := 0;
+      END;
+
+      IF TempPSAJobAccountEntry.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          PSAJobAccountEntryLoc := TempPSAJobAccountEntry;
+          PSAJobAccountEntryLoc."Entry No." := PSAJobAccountEntryLoc."Entry No." + LastEntryNoLoc;
+          PSAJobAccountEntryLoc.INSERT(FALSE);
+        UNTIL TempPSAJobAccountEntry.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE FindPSPLine@5025855(VAR PSAJobPSPLineVar@5025850 : Record 5026264;WorkPackageCodePar@5025852 : Code[20];PhaseCodePar@5025853 : Code[10];TaskCodePar@5025854 : Code[10];StepCodePar@5025855 : Code[10]) : Boolean;
+    BEGIN
+      //start psa003.mr
+      PSAJobPSPLineVar.RESET;
+      PSAJobPSPLineVar.SETCURRENTKEY(
+        "Job No.","Job Budget Name","Version No.",Type,"No.","Phase Code","Task Code","Step Code");
+      PSAJobPSPLineVar.SETRANGE("Job No.","PSA Job PSP-Header"."Job No.");
+      PSAJobPSPLineVar.SETRANGE("Job Budget Name","PSA Job PSP-Header"."Job Budget Name");
+      PSAJobPSPLineVar.SETRANGE("Version No.","PSA Job PSP-Header"."Version No.");
+      PSAJobPSPLineVar.SETRANGE(Type,PSAJobPSPLineVar.Type::"Work Package");
+      PSAJobPSPLineVar.SETRANGE("No.",WorkPackageCodePar);
+      PSAJobPSPLineVar.SETRANGE("Phase Code",PhaseCodePar);
+      PSAJobPSPLineVar.SETRANGE("Task Code",TaskCodePar);
+      PSAJobPSPLineVar.SETRANGE("Step Code",StepCodePar);
+      EXIT(PSAJobPSPLineVar.FINDFIRST);
+      //stop psa003.mr
+    END;
+
+    LOCAL PROCEDURE OpenWindow@5025853(ContentPar@5025850 : Text);
+    BEGIN
+      IF NOT GUIALLOWED THEN BEGIN
+        EXIT;
+      END;
+      ProgrWindow.OPEN(ContentPar);
+    END;
+
+    LOCAL PROCEDURE UpdateWindow@5025852(StepPar@5025850 : Integer;ContentPar@5025851 : Text);
+    BEGIN
+      ProgrWindow.UPDATE(StepPar,ContentPar);
+    END;
+
+    LOCAL PROCEDURE AddToBuffer@5025860();
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : PSA 7.00
+      ---------------------------------------------------------------
+      Calculate Job PSP
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      mr   Michael Romano
+      ms
+      rd
+      stw  Stephan Weidmann
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2018-01-03  stw  1810         Total Code Review
+                                        - "Timer" For Windows Update
+      001 2018-04-04  stw  QA           Sorting for TempMissingJobAccountSetup-Dataitem
+      002 2019-05-29  mr                missing line nos
+      003 2020-05-28  mr   2723         BugFix
+      004 2021-05-10  mr                ProdPostGrp enlarged to 20
+    }
+    END.
+  }
+  RDLDATA
+  {
+    <?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+      <Fields>
+        <Field Name="CompanyName">
+          <DataField>CompanyName</DataField>
+        </Field>
+        <Field Name="MissingCombinationTxt">
+          <DataField>MissingCombinationTxt</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Tablix Name="DatamainTable">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>1.575cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.5cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.275cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.8cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>4.44444cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2cm</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.423cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Error_PL">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!MissingCombinationTxt.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>1pt</PaddingLeft>
+                            <PaddingRight>1pt</PaddingRight>
+                            <PaddingTop>1pt</PaddingTop>
+                            <PaddingBottom>1pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <ColSpan>9</ColSpan>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                    <TablixCell />
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <Group Name="Table1_Details_Group">
+                    <DataElementName>Detail</DataElementName>
+                  </Group>
+                  <TablixMembers>
+                    <TablixMember>
+                      <Visibility>
+                        <Hidden>=iif(Fields!MissingCombinationTxt.Value &lt;&gt; "",false,true)</Hidden>
+                      </Visibility>
+                    </TablixMember>
+                  </TablixMembers>
+                  <DataElementName>Detail_Collection</DataElementName>
+                  <DataElementOutput>Output</DataElementOutput>
+                  <KeepTogether>true</KeepTogether>
+                </TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>DataSet_Result</DataSetName>
+            <Top>0.17639cm</Top>
+            <Height>0.423cm</Height>
+            <Width>18.59444cm</Width>
+            <Style />
+          </Tablix>
+        </ReportItems>
+        <Height>4.02552in</Height>
+        <Style />
+      </Body>
+      <Width>7.67481in</Width>
+      <Page>
+        <PageHeader>
+          <Height>0.65971in</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage>
+          <PrintOnLastPage>true</PrintOnLastPage>
+          <ReportItems>
+            <Textbox Name="RepCap">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Parameters!ReportCapLbl.Value</Value>
+                      <Style>
+                        <FontSize>9pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.0356cm</Top>
+              <Left>0.19402cm</Left>
+              <Height>0.423cm</Height>
+              <Width>7.8cm</Width>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="Company">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=First(Fields!CompanyName.Value, "DataSet_Result")</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Left</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.56443cm</Top>
+              <Left>0.19402cm</Left>
+              <Height>0.423cm</Height>
+              <Width>7.48938cm</Width>
+              <ZIndex>1</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="ExecutionTimeTextBox">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Globals!ExecutionTime</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                        <Format>g</Format>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.0356cm</Top>
+              <Left>16.06704cm</Left>
+              <Height>0.423cm</Height>
+              <Width>3.21984cm</Width>
+              <ZIndex>2</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="PageNumberTextBox">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=Globals!PageNumber</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.63499cm</Top>
+              <Left>17.33688cm</Left>
+              <Height>0.423cm</Height>
+              <Width>1.95cm</Width>
+              <ZIndex>3</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="User">
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>=User!UserID</Value>
+                      <Style>
+                        <FontSize>7pt</FontSize>
+                        <Format>g</Format>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Top>1.25267cm</Top>
+              <Left>16.06704cm</Left>
+              <Height>0.423cm</Height>
+              <Width>3.21984cm</Width>
+              <ZIndex>4</ZIndex>
+              <Style>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+          </ReportItems>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+          </Style>
+        </PageHeader>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ReportParameters>
+    <ReportParameter Name="ReportCapLbl">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>ReportCapLbl</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>ReportCapLbl</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <ReportParametersLayout>
+    <GridLayoutDefinition>
+      <NumberOfColumns>1</NumberOfColumns>
+      <NumberOfRows>1</NumberOfRows>
+      <CellDefinitions>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>ReportCapLbl</ParameterName>
+        </CellDefinition>
+      </CellDefinitions>
+    </GridLayoutDefinition>
+  </ReportParametersLayout>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+</Report>
+    END_OF_RDLDATA
+  }
+}
+

@@ -1,0 +1,1385 @@
+OBJECT Codeunit 50054 Old Audit Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.10.23;
+    Time=11:42:02;
+    Version List=HIS14.01,KVS14.37;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      txtAuditExpired@50000 : TextConst 'DEU=Audit Sequenz ist abgelaufen;ENU=Audit Sequence expired.';
+      txtNoStdAuditType@50002 : TextConst 'DEU=Es wurde kein Standard Audit typ gefunden fÅr Typ %1.;ENU=No Standard Audit Type found for Type %1.';
+      txtAuditDescription@50001 : TextConst 'DEU=Audit %1 fÅr %2 %3 %4;ENU=Audit %1 for %2 %3 %4';
+
+    PROCEDURE CreateToDo@50002(AuditTypeCode@50003 : Code[20];VAR prToDo@50004 : TEMPORARY Record 50045);
+    VAR
+      rAuditType@50000 : Record 50022;
+      rAuditSeq@50001 : Record 50029;
+      bSeqFound@50002 : Boolean;
+    BEGIN
+      //---Common Audit -------------------------------------------------------
+      prToDo.DELETEALL;
+      rAuditType.RESET;
+      IF AuditTypeCode <> '' THEN
+        rAuditType.SETRANGE(Code,AuditTypeCode);
+      rAuditType.SETRANGE("Job Audit",FALSE);
+      rAuditType.SETRANGE(Optional,FALSE);
+      IF rAuditType.FINDSET THEN REPEAT
+        bSeqFound := FALSE;
+        rAuditSeq.RESET;
+        rAuditSeq.SETCURRENTKEY("Starting Date");
+        rAuditSeq.SETRANGE("Audit Type",rAuditType.Type);
+        rAuditSeq.SETRANGE("Audit Type Code",rAuditType.Code);
+        rAuditSeq.SETRANGE("Audit Reference",'');
+        rAuditSeq.SETFILTER("Starting Date",'<=%1|%2',WORKDATE,0D);
+        rAuditSeq.SETFILTER("Ending Date",'>=%1|%2',WORKDATE,0D);
+        IF rAuditSeq.FINDLAST THEN BEGIN
+          bSeqFound := TRUE;
+          CreateCommonAuditToDo(rAuditType,rAuditSeq,prToDo);
+        END ELSE BEGIN
+          rAuditSeq.RESET;
+          rAuditSeq.SETCURRENTKEY("Starting Date");
+          rAuditSeq.SETRANGE("Audit Type",rAuditType.Type);
+          rAuditSeq.SETRANGE("Audit Type Code",rAuditType.Code);
+          rAuditSeq.SETFILTER("Audit Reference",'<>%1','');
+          rAuditSeq.SETFILTER("Starting Date",'<=%1|%2',WORKDATE,0D);
+          rAuditSeq.SETFILTER("Ending Date",'>=%1|%2',WORKDATE,0D);
+          IF rAuditSeq.FINDSET THEN BEGIN
+            bSeqFound := TRUE;
+            REPEAT
+              CreateCommonAuditToDo(rAuditType,rAuditSeq,prToDo);
+            UNTIL rAuditSeq.NEXT = 0;
+          END;
+        END;
+        IF NOT bSeqFound THEN BEGIN
+          rAuditSeq.INIT;
+          rAuditSeq."Audit Type" := rAuditType.Type;
+          rAuditSeq."Audit Type Code" := rAuditType.Code;
+          rAuditSeq."Audit Reference" := '';
+          rAuditSeq."Audit Period" := rAuditSeq."Audit Period"::Always;
+          CreateCommonAuditToDo(rAuditType,rAuditSeq,prToDo);
+        END;
+      UNTIL rAuditType.NEXT = 0;
+
+      //---Job Audit------------------------------------------------------------
+      rAuditType.RESET;
+      IF AuditTypeCode <> '' THEN
+        rAuditType.SETRANGE(Code,AuditTypeCode);
+      rAuditType.SETRANGE("Job Audit",TRUE);
+      IF rAuditType.FINDSET THEN REPEAT
+        CreateJobAuditToDo(rAuditType,prToDo);
+      UNTIL rAuditType.NEXT = 0;
+
+      //---Optional Audit-------------------------------------------------------
+      rAuditType.RESET;
+      rAuditType.SETRANGE("Job Audit",FALSE);
+      rAuditType.SETRANGE(Optional,TRUE);
+      IF AuditTypeCode <> '' THEN
+        rAuditType.SETRANGE(Code,AuditTypeCode);
+      IF rAuditType.FINDSET THEN REPEAT
+        bSeqFound := FALSE;
+        rAuditSeq.RESET;
+        rAuditSeq.SETCURRENTKEY("Starting Date");
+        rAuditSeq.SETRANGE("Audit Type",rAuditType.Type);
+        rAuditSeq.SETRANGE("Audit Type Code",rAuditType.Code);
+        rAuditSeq.SETRANGE("Audit Reference",'');
+        rAuditSeq.SETFILTER("Starting Date",'<=%1|%2',WORKDATE,0D);
+        rAuditSeq.SETFILTER("Ending Date",'>=%1|%2',WORKDATE,0D);
+        IF rAuditSeq.FINDLAST THEN BEGIN
+          bSeqFound := TRUE;
+          CreateOptionalAuditToDo(rAuditType,rAuditSeq,prToDo);
+        END ELSE BEGIN
+          rAuditSeq.RESET;
+          rAuditSeq.SETCURRENTKEY("Starting Date");
+          rAuditSeq.SETRANGE("Audit Type",rAuditType.Type);
+          rAuditSeq.SETRANGE("Audit Type Code",rAuditType.Code);
+          rAuditSeq.SETFILTER("Audit Reference",'<>%1','');
+          rAuditSeq.SETFILTER("Starting Date",'<=%1|%2',WORKDATE,0D);
+          rAuditSeq.SETFILTER("Ending Date",'>=%1|%2',WORKDATE,0D);
+          IF rAuditSeq.FINDSET THEN BEGIN
+            bSeqFound := TRUE;
+            REPEAT
+              CreateOptionalAuditToDo(rAuditType,rAuditSeq,prToDo);
+            UNTIL rAuditSeq.NEXT = 0;
+          END;
+        END;
+        IF NOT bSeqFound THEN BEGIN
+          rAuditSeq.INIT;
+          rAuditSeq."Audit Type" := rAuditType.Type;
+          rAuditSeq."Audit Type Code" := rAuditType.Code;
+          rAuditSeq."Audit Reference" := '';
+          rAuditSeq."Audit Period" := rAuditSeq."Audit Period"::Always;
+          CreateOptionalAuditToDo(rAuditType,rAuditSeq,prToDo);
+        END;
+        IF rAuditSeq.FINDLAST THEN BEGIN
+          CreateOptionalAuditToDo(rAuditType,rAuditSeq,prToDo);
+        END;
+      UNTIL rAuditType.NEXT = 0;
+    END;
+
+    PROCEDURE CreateAudit@50006(pAuditType@50000 : ' ,Vendor,Customer,Job,Contact';pAuditReference@50001 : Code[20];pDocumentType@50002 : ' ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice';pDocumentNo@50003 : Code[20];pAuditTypeCode@50010 : Code[20];pDate@50017 : Date);
+    VAR
+      AuditHeader@50004 : Record 50024;
+      AuditType@50005 : Record 50022;
+      AuditCard@50007 : Page 50033;
+      AuditTypes@50009 : Page 50034;
+      AuditSeq@50015 : Record 50029;
+      rJob@50011 : Record 167;
+      JobNo@50012 : Code[20];
+      JobStatus@50013 : 'Planning,Quote,Open,Completed,,,,,Lost';
+      dDateBegin@50016 : Date;
+    BEGIN
+      // HIS140.DAKO++
+      IF pAuditTypeCode <> '' THEN BEGIN
+        AuditType.GET(pAuditTypeCode);
+      END ELSE BEGIN
+        AuditType.SETRANGE(Type,pAuditType);
+        AuditType.SETRANGE(Standard,TRUE);
+        IF NOT AuditType.FINDFIRST THEN BEGIN
+          AuditType.SETRANGE(Standard);
+          IF NOT AuditType.FINDFIRST THEN
+            ERROR(txtNoStdAuditType,FORMAT(pAuditType))
+          ELSE
+            IF AuditType.COUNT > 1 THEN BEGIN
+              AuditTypes.LOOKUPMODE(TRUE);
+              AuditTypes.SETTABLEVIEW(AuditType);
+              IF AuditTypes.RUNMODAL = ACTION::LookupOK THEN
+                AuditTypes.GETRECORD(AuditType);
+            END;
+        END;
+      END;
+
+      IF GetAuditSequence(AuditType,pAuditReference,AuditSeq) THEN
+        dDateBegin := CalculateBeginDate(AuditSeq)
+      ELSE
+        dDateBegin := 0D;
+
+      IF pDate < dDateBegin THEN BEGIN
+        MESSAGE(txtAuditExpired);
+        EXIT;
+      END;
+
+      IF (pDocumentType = 0) AND (pDocumentNo <> '') THEN
+        IF rJob.GET(pDocumentNo) THEN BEGIN
+          JobNo := rJob."No.";
+          JobStatus := rJob.Status;
+        END ELSE BEGIN
+          JobNo := '';
+          JobStatus := 0;
+        END;
+
+      IF GetExistingAudit(AuditType,
+                          pAuditReference,
+                          dDateBegin,
+                          JobNo,
+                          pDocumentType,
+                          pDocumentNo) = 0
+      THEN BEGIN
+
+        AuditHeader.INIT;
+        AuditHeader.INSERT(TRUE);
+        AuditHeader.VALIDATE("Audit Type Code", AuditType.Code);
+        AuditHeader.VALIDATE("Audit Reference",pAuditReference);
+        //IF (pAuditType <> pAuditType::Job) AND (pAuditType <> pAuditType::Contact) THEN BEGIN
+        IF (pDocumentType <> 0) AND (pDocumentNo <> '') THEN BEGIN
+          AuditHeader.VALIDATE("Document Type",pDocumentType);
+          AuditHeader.VALIDATE("Document No.",pDocumentNo);
+        END;
+        AuditHeader."Begin Date" := dDateBegin;
+        IF (pDocumentType = 0) AND (pDocumentNo <> '') THEN BEGIN
+          IF rJob.GET(pDocumentNo) THEN
+            AuditHeader.VALIDATE("Job No.",rJob."No.");
+        END;
+        AuditHeader.Description := COPYSTR(STRSUBSTNO(txtAuditDescription,
+                                              AuditType.Description,
+                                              FORMAT(AuditHeader."Audit Type"),
+                                              AuditHeader."Audit Reference",
+                                              AuditHeader."Reference Name"),1,250);
+        AuditHeader.MODIFY(TRUE);
+
+      END ELSE
+        AuditHeader.GET(GetExistingAudit(AuditType,
+                                        pAuditReference,
+                                        dDateBegin,
+                                        JobNo,
+                                        pDocumentType,
+                                        pDocumentNo));
+      IF GUIALLOWED THEN BEGIN
+        COMMIT;
+        AuditHeader.FILTERGROUP(2);
+        AuditHeader.SETRANGE("No.",AuditHeader."No.");
+        AuditHeader.FILTERGROUP(0);
+        AuditCard.SETRECORD(AuditHeader);
+        AuditCard.SETTABLEVIEW(AuditHeader);
+        AuditCard.RUNMODAL;
+      END;
+      // HIS140.DAKO--
+    END;
+
+    PROCEDURE CreatAuditFromToDo@50004(pAuditToDo@50000 : TEMPORARY Record 50045);
+    VAR
+      AuditHeader@50001 : Record 50024;
+      AuditSeq@50002 : Record 50029;
+      AuditType@50003 : Record 50022;
+      dDateBegin@50004 : Date;
+      AuditCard@50005 : Page 50033;
+    BEGIN
+      AuditType.GET(pAuditToDo."Audit Type Code");
+      IF GetAuditSequence(AuditType,pAuditToDo."Audit Reference",AuditSeq) THEN
+        dDateBegin := CalculateBeginDate(AuditSeq)
+      ELSE
+        dDateBegin := 0D;
+
+      IF pAuditToDo.Date < dDateBegin THEN BEGIN
+        MESSAGE(txtAuditExpired);
+        EXIT;
+      END;
+      IF GetExistingAudit(AuditType,
+                          pAuditToDo."Audit Reference",
+                          dDateBegin,
+                          pAuditToDo."Job No.",
+                          pAuditToDo."Document Type",
+                          pAuditToDo."Document No.") = 0
+      THEN BEGIN
+        AuditHeader.INIT;
+        AuditHeader.INSERT(TRUE);
+        AuditHeader.VALIDATE("Audit Type Code", pAuditToDo."Audit Type Code");
+        AuditHeader.VALIDATE("Audit Reference",pAuditToDo."Audit Reference");
+        //IF (pAuditType <> pAuditType::Job) AND (pAuditType <> pAuditType::Contact) THEN BEGIN
+        AuditHeader.VALIDATE("Document Type",pAuditToDo."Document Type");
+        AuditHeader.VALIDATE("Document No.",pAuditToDo."Document No.");
+        AuditHeader.VALIDATE("Job No.",pAuditToDo."Job No.");
+        AuditHeader.VALIDATE("Job Status",pAuditToDo."Job Status");
+        AuditHeader.Description := COPYSTR(STRSUBSTNO(txtAuditDescription,
+                                              AuditType.Description,
+                                              FORMAT(AuditHeader."Audit Type"),
+                                              AuditHeader."Audit Reference",
+                                              AuditHeader."Reference Name"),1,250);
+        AuditHeader."Begin Date" := dDateBegin;
+        AuditHeader.MODIFY(TRUE);
+
+      END ELSE
+        AuditHeader.GET(GetExistingAudit(AuditType,
+                                        pAuditToDo."Audit Reference",
+                                        dDateBegin,
+                                        pAuditToDo."Job No.",
+                                        pAuditToDo."Document Type",
+                                        pAuditToDo."Document No."));
+      IF GUIALLOWED THEN BEGIN
+        COMMIT;
+        AuditHeader.FILTERGROUP(2);
+        AuditHeader.SETRANGE("No.",AuditHeader."No.");
+        AuditHeader.FILTERGROUP(0);
+        AuditCard.SETRECORD(AuditHeader);
+        AuditCard.SETTABLEVIEW(AuditHeader);
+        AuditCard.RUNMODAL;
+      END;
+    END;
+
+    PROCEDURE CheckMandatoryAuditPurchase@50007(pPurchHeader@50000 : Record 38);
+    VAR
+      AuditHeader@50001 : Record 50024;
+      ErrAuditMandatory@50002 : TextConst 'DEU=Bitte erfassen Sie zunÑchst ein Audit fÅr diesen Beleg (Funktion - Neues Audit).;ENU=Please create an Audit for this Document first.';
+    BEGIN
+      IF pPurchHeader."Audit mandatory" = FALSE THEN
+        EXIT;
+      IF  pPurchHeader."Document Type" = pPurchHeader."Document Type"::Invoice THEN BEGIN
+        AuditHeader.SETRANGE("Document Type",AuditHeader."Document Type"::"Purchase Invoice");
+        AuditHeader.SETRANGE("Document No.",pPurchHeader."No.");
+        IF AuditHeader.FINDFIRST THEN BEGIN
+          IF AuditHeader.Status = AuditHeader.Status::Released THEN
+            CreateAudit(1,pPurchHeader."Buy-from Vendor No.",2,pPurchHeader."No.",'',pPurchHeader."Document Date")
+          ELSE BEGIN
+            IF pPurchHeader."Job No." = '' THEN
+              pPurchHeader."Job No." := pPurchHeader."aWF - Project No.";
+            AuditHeader.SetResponsible(pPurchHeader."Job No.");
+          END;
+        END ELSE
+          //CreateAudit(1,pPurchHeader."Buy-from Vendor No.",2,pPurchHeader."No.");
+          ERROR(ErrAuditMandatory);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateJobAuditToDo@50005(pAuditType@50015 : Record 50022;VAR prToDo@50012 : TEMPORARY Record 50045);
+    VAR
+      rJob@50011 : Record 167;
+      rAudit@50010 : Record 50024;
+      rAuditSeq@50014 : Record 50029;
+      rTempAudit@50009 : TEMPORARY Record 50024;
+      rPurchInv@50008 : Record 122;
+      rSalesInv@50007 : Record 112;
+      rJobContact@50006 : Record 5026284;
+      rContact@50005 : Record 5050;
+      rProfileQuest@50004 : Record 5088;
+      rProfileAnswer@50003 : Record 5089;
+      bCreateAudit@50002 : Boolean;
+      AuditSeq@50001 : Record 50029;
+      dDateBegin@50000 : Date;
+      txtAuditDescription@50013 : TextConst 'DEU=Audit %1 fÅr %2 %3 %4;ENU=Audit %1 for %2 %3 %4';
+      dDocDate@50016 : Date;
+    BEGIN
+      // Job Audit
+      // Depends on Job Status, not Sequence Period
+      // Sequence can be used for Filtering, Sequence Period has no effect
+      // For each Job, only Job Contacts will be listed
+      // For Contacs, Profile will be checked
+      //--------------------------------------------------------
+      // Find Jobs with Job Status
+      rJob.RESET;
+      IF pAuditType."Job Status" <> pAuditType."Job Status"::"not available" THEN
+        rJob.SETRANGE(Status,pAuditType."Job Status");
+
+      IF rJob.FINDSET THEN REPEAT
+        // Find all References from Job
+        IF pAuditType.Area = pAuditType.Area::Purchase THEN BEGIN
+          // Job Audit Area Purchase
+          IF pAuditType.Type = pAuditType.Type::Vendor THEN BEGIN
+            // Job Audit Area Purchase Vendor
+            // Find all Vendors with Job
+            rPurchInv.RESET;
+            rPurchInv.SETRANGE("Job No.",rJob."No.");
+            IF rPurchInv.FINDSET THEN REPEAT
+              // Check, if Audit already exists
+              IF GetAuditSequence(pAuditType,rPurchInv."Buy-from Vendor No.",rAuditSeq) THEN
+                dDateBegin := CalculateBeginDate(rAuditSeq)
+              ELSE
+                dDateBegin := 0D;
+              dDocDate := CalculateDocDate(rPurchInv."Document Date",pAuditType);
+              IF dDocDate >= dDateBegin THEN BEGIN
+                // Fall ##13
+                CheckAndInsertToDo(pAuditType,
+                                  rPurchInv."Buy-from Vendor No.",
+                                  rJob."No.",
+                                  5, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                                  rPurchInv."No.",
+                                  dDateBegin,
+                                  dDocDate,
+                                  rTempAudit);
+              END;
+            UNTIL rPurchInv.NEXT = 0;
+
+          END;
+          IF pAuditType.Type = pAuditType.Type::Contact THEN BEGIN
+            // Job Audit Area Purchase Contact
+            // Find all Contacts with Job in Purchase
+            IF pAuditType."Job Contacts" THEN BEGIN
+              rJobContact.RESET;
+              rJobContact.SETRANGE("Job No.",rJob."No.");
+              IF rJobContact.FINDSET THEN REPEAT
+                bCreateAudit := FALSE;
+                IF rContact.GET(rJobContact."Contact No.") THEN BEGIN
+                  IF rContact.Type = rContact.Type::Company THEN BEGIN
+                    IF GetAuditSequence(pAuditType,rJobContact."Contact No.",rAuditSeq) THEN
+                        dDateBegin := CalculateBeginDate(rAuditSeq)
+                      ELSE
+                        dDateBegin := 0D;
+                    // Check Contact Questionaire
+                    IF pAuditType."Profile Questionnaire Code" <> '' THEN
+                      bCreateAudit := CheckProfileQuest(pAuditType."Profile Questionnaire Code",rJobContact."Contact No.")
+                    ELSE
+                      bCreateAudit := TRUE;
+
+                    IF bCreateAudit THEN BEGIN
+                      // Check, if Audit already exists
+
+                      dDocDate := GetJobDate(rJob,pAuditType);
+                      IF dDocDate >= dDateBegin THEN BEGIN
+                        // Fall ##04.0
+                        CheckAndInsertToDo(pAuditType,
+                                          rJobContact."Contact No.",
+                                          rJob."No.",
+                                          0, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                                          '',
+                                          dDateBegin,
+                                          dDocDate,
+                                          rTempAudit);
+                      END;
+                    END;
+                  END;
+                END;
+              UNTIL rJobContact.NEXT = 0;
+            END ELSE BEGIN
+              rPurchInv.RESET;
+              rPurchInv.SETRANGE("Job No.",rJob."No.");
+              IF rPurchInv.FINDSET THEN REPEAT
+                bCreateAudit := FALSE;
+
+                IF rContact.GET(rPurchInv."Buy-from Contact No.") THEN BEGIN
+                  //IF rContact.Type = rContact.Type::Company THEN BEGIN
+                  GetCompanyContact(rContact);
+                  IF GetAuditSequence(pAuditType,rContact."No.",rAuditSeq) THEN
+                      dDateBegin := CalculateBeginDate(rAuditSeq)
+                    ELSE
+                      dDateBegin := 0D;
+                  // Check Contact Questionaire
+                  IF pAuditType."Profile Questionnaire Code" <> '' THEN
+                    bCreateAudit := CheckProfileQuest(pAuditType."Profile Questionnaire Code",rContact."No.")
+                  ELSE
+                    bCreateAudit := TRUE;
+
+                  IF bCreateAudit THEN BEGIN
+                    // Check, if Audit already exists
+
+                    dDocDate := GetJobDate(rJob,pAuditType);
+                    IF dDocDate >= dDateBegin THEN BEGIN
+                      // Fall ##04.1
+                      CheckAndInsertToDo(pAuditType,
+                                        rContact."No.",
+                                        rJob."No.",
+                                        0, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                                        '',
+                                        dDateBegin,
+                                        dDocDate,
+                                        rTempAudit);
+                    END;
+                  END;
+                  //END;
+                END;
+              UNTIL rPurchInv.NEXT = 0;
+            END;
+
+          END;
+        END;
+        IF pAuditType.Area = pAuditType.Area::Sales THEN BEGIN
+          // Job Audit Area Sales
+          IF pAuditType.Type = pAuditType.Type::Customer THEN BEGIN
+            // Job Audit Area Sales Customer
+            // Find all Customer with Job
+            rSalesInv.RESET;
+            rSalesInv.SETRANGE("Job No.",rJob."No.");
+            IF rSalesInv.FINDSET THEN REPEAT
+              // Check, if Audit already exists
+              IF GetAuditSequence(pAuditType,rSalesInv."Sell-to Customer No.",rAuditSeq) THEN
+                dDateBegin := CalculateBeginDate(rAuditSeq)
+              ELSE
+                dDateBegin := 0D;
+              dDocDate := CalculateDocDate(rSalesInv."Document Date",pAuditType);
+              IF dDocDate >= dDateBegin THEN BEGIN
+                // Fall ##16
+                CheckAndInsertToDo(pAuditType,
+                                   rSalesInv."Sell-to Customer No.",
+                                   rJob."No.",
+                                   6, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                                   rSalesInv."No.",
+                                   dDateBegin,
+                                   dDocDate,
+                                   rTempAudit);
+              END;
+            UNTIL rPurchInv.NEXT = 0;
+          END;
+          IF pAuditType.Type = pAuditType.Type::Contact THEN BEGIN
+            // Job Audit Area Sales Contact
+            // Find all Contacts with Job in Sales
+            // Check Contact Questionaire
+            IF pAuditType."Job Contacts" THEN BEGIN
+              rJobContact.RESET;
+              rJobContact.SETRANGE("Job No.",rJob."No.");
+              IF rJobContact.FINDSET THEN REPEAT
+                bCreateAudit := FALSE;
+                IF rContact.GET(rJobContact."Contact No.") THEN BEGIN
+                  IF rContact.Type = rContact.Type::Company THEN BEGIN
+                    // Check Contact Questionaire
+                    IF pAuditType."Profile Questionnaire Code" <> '' THEN
+                      bCreateAudit := CheckProfileQuest(pAuditType."Profile Questionnaire Code",rJobContact."Contact No.")
+                    ELSE
+                      bCreateAudit := TRUE;
+
+                    IF bCreateAudit THEN BEGIN
+                      // Check, if Audit already exists
+                      IF GetAuditSequence(pAuditType,rJobContact."Contact No.",rAuditSeq) THEN
+                        dDateBegin := CalculateBeginDate(rAuditSeq)
+                      ELSE
+                        dDateBegin := 0D;
+                      dDocDate := GetJobDate(rJob,pAuditType);
+                      IF dDocDate >= dDateBegin THEN BEGIN
+                        // Fall ##07
+                        CheckAndInsertToDo(pAuditType,
+                                        rJobContact."Contact No.",
+                                        rJob."No.",
+                                        0, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                                        '',
+                                        dDateBegin,
+                                        dDocDate,
+                                        rTempAudit);
+                      END;
+                    END;
+                  END;
+                END;
+              UNTIL rJobContact.NEXT = 0;
+            END ELSE BEGIN
+              rSalesInv.RESET;
+              rSalesInv.SETRANGE("Job No.",rJob."No.");
+              IF rSalesInv.FINDSET THEN REPEAT
+                IF rContact.GET(rSalesInv."Sell-to Contact No.") THEN BEGIN
+                  GetCompanyContact(rContact);
+                  // Check Contact Questionaire
+                  IF pAuditType."Profile Questionnaire Code" <> '' THEN
+                    bCreateAudit := CheckProfileQuest(pAuditType."Profile Questionnaire Code",rJobContact."Contact No.")
+                  ELSE
+                    bCreateAudit := TRUE;
+                  IF bCreateAudit THEN BEGIN
+                    // Check, if Audit already exists
+                    IF GetAuditSequence(pAuditType,rJobContact."Contact No.",rAuditSeq) THEN
+                      dDateBegin := CalculateBeginDate(rAuditSeq)
+                    ELSE
+                      dDateBegin := 0D;
+                    dDocDate := GetJobDate(rJob,pAuditType);
+                    IF dDocDate >= dDateBegin THEN BEGIN
+                      // Fall ##07
+                      CheckAndInsertToDo(pAuditType,
+                                      rJobContact."Contact No.",
+                                      rJob."No.",
+                                      0, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                                      '',
+                                      dDateBegin,
+                                      dDocDate,
+                                      rTempAudit);
+                    END;
+                  END;
+                END;
+              UNTIL rSalesInv.NEXT = 0;
+            END;
+          END;
+        END;
+        IF pAuditType.Area = pAuditType.Area::Job THEN BEGIN
+        // Job Audit Job
+          IF pAuditType.Type = pAuditType.Type::Contact THEN BEGIN
+            //IF pAuditType."Job Contacts" THEN BEGIN
+              rJobContact.RESET;
+              rJobContact.SETRANGE("Job No.",rJob."No.");
+              IF rJobContact.FINDSET THEN REPEAT
+                bCreateAudit := FALSE;
+                IF rContact.GET(rJobContact."Contact No.") THEN BEGIN
+                  IF rContact.Type = rContact.Type::Company THEN BEGIN
+                    // Check Contact Questionaire
+                    IF pAuditType."Profile Questionnaire Code" <> '' THEN
+                      bCreateAudit := CheckProfileQuest(pAuditType."Profile Questionnaire Code",rJobContact."Contact No.")
+                    ELSE
+                      bCreateAudit := TRUE;
+                  END;
+                  IF bCreateAudit THEN BEGIN
+                    IF GetAuditSequence(pAuditType,rJobContact."Contact No.",rAuditSeq) THEN
+                      dDateBegin := CalculateBeginDate(rAuditSeq)
+                    ELSE
+                      dDateBegin := 0D;
+                    dDocDate := GetJobDate(rJob,pAuditType);
+                    IF dDocDate <> 0D THEN
+                      IF dDocDate >= dDateBegin THEN BEGIN
+                        // Fall ##10
+                        CheckAndInsertToDo(pAuditType,
+                                          rContact."No.",
+                                          rJob."No.",
+                                          0, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                                          '',
+                                          dDateBegin,
+                                          dDocDate,
+                                          rTempAudit);
+                      END;
+                  END;
+                END;
+              UNTIL rJobContact.NEXT = 0;
+            //END;
+          END;
+          IF pAuditType.Type = pAuditType.Type::Job THEN BEGIN
+            IF GetAuditSequence(pAuditType,rJobContact."Contact No.",rAuditSeq) THEN
+              dDateBegin := CalculateBeginDate(rAuditSeq)
+            ELSE
+              dDateBegin := 0D;
+            dDocDate := GetJobDate(rJob,pAuditType);
+            IF dDocDate >= dDateBegin THEN BEGIN
+              // Fall ##19
+              CheckAndInsertToDo(pAuditType,
+                                  rJob."No.",
+                                  rJob."No.",
+                                  0, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                                  '',
+                                  dDateBegin,
+                                  dDocDate,
+                                  rTempAudit);
+            END;
+          END;
+        END;
+      UNTIL rJob.NEXT = 0;
+
+      InsertAuditToDo(rTempAudit,prToDo);
+    END;
+
+    LOCAL PROCEDURE CreateCommonAuditToDo@50008(pAuditType@50014 : Record 50022;pAuditSeq@50015 : Record 50029;VAR prToDo@50012 : TEMPORARY Record 50045);
+    VAR
+      rJob@50011 : Record 167;
+      rAudit@50010 : Record 50024;
+      rTempAudit@50009 : TEMPORARY Record 50024;
+      rPurchInv@50008 : Record 122;
+      rSalesInv@50007 : Record 112;
+      rJobContact@50006 : Record 5026284;
+      rContact@50005 : Record 5050;
+      rProfileQuest@50004 : Record 5088;
+      rProfileAnswer@50003 : Record 5089;
+      bCreateAudit@50002 : Boolean;
+      dDateBegin@50000 : Date;
+      txtAuditDescription@50013 : TextConst 'DEU=Audit %1 fÅr %2 %3 %4;ENU=Audit %1 for %2 %3 %4';
+      rAuditSeq@50001 : Record 50029;
+    BEGIN
+      // Common Audit
+      //----------------------------------------------------------
+      dDateBegin := CalculateBeginDate(pAuditSeq);
+      CASE pAuditType.Type  OF
+        pAuditType.Type::Contact:
+        // Common Audit Contact
+          BEGIN
+            // depends on Area, which Record to be checked
+
+            IF pAuditType.Area = pAuditType.Area::Purchase THEN BEGIN
+              // Common Audit Contact Area Purchase
+              rPurchInv.RESET;
+              rPurchInv.SETCURRENTKEY("Posting Date");
+
+              rPurchInv.SETFILTER("Posting Date",'>=%1',dDateBegin);
+              IF rPurchInv.FINDLAST THEN REPEAT
+                IF CalculateDocDate(rPurchInv."Posting Date",pAuditType) >= dDateBegin THEN BEGIN
+                  rPurchInv.CALCFIELDS(Amount);
+                  IF rPurchInv."Job No." = '' THEN
+                    rPurchInv."Job No." := rPurchInv."aWF - Project No.";
+                  IF rPurchInv."Company Contact No." = '' THEN
+                    IF rContact.GET(rPurchInv."Buy-from Contact No.") THEN
+                      IF rContact.Type = rContact.Type::Person THEN
+                        rPurchInv."Company Contact No." := rContact."Company No."
+                      ELSE
+                        rPurchInv."Company Contact No." := rContact."No.";
+                  IF rPurchInv.Amount >= pAuditSeq."Min. Net Amount" THEN BEGIN
+                    IF pAuditType."Profile Questionnaire Code" <> '' THEN
+                      bCreateAudit := CheckProfileQuest(pAuditType."Profile Questionnaire Code",rPurchInv."Company Contact No.")
+                    ELSE
+                      bCreateAudit := TRUE;
+                    IF bCreateAudit THEN
+                      // Fall ##02
+                      CheckAndInsertToDo(pAuditType,
+                                      rPurchInv."Company Contact No.",
+                                      rPurchInv."Job No.",
+                                      5, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                                      rPurchInv."No.",
+                                      dDateBegin,
+                                      rPurchInv."Document Date",
+                                      rTempAudit);
+                  END;
+                END;
+              UNTIL rPurchInv.NEXT(-1) = 0;
+            END;
+            IF pAuditType.Area = pAuditType.Area::Sales THEN BEGIN
+              // Common Audit Contact Area Sales
+              rSalesInv.RESET;
+              rSalesInv.SETCURRENTKEY("Posting Date");
+              rSalesInv.SETFILTER("Posting Date",'>=%1',dDateBegin);
+              IF rSalesInv.FINDLAST THEN REPEAT
+                IF CalculateDocDate(rSalesInv."Document Date",pAuditType) >= dDateBegin THEN BEGIN
+                  rSalesInv.CALCFIELDS(Amount);
+                  IF rContact.GET(rSalesInv."Sell-to Contact No.") THEN
+                    IF rContact.Type = rContact.Type::Person THEN
+                      rSalesInv."Sell-to Contact No." := rContact."Company No.";
+                  IF rSalesInv.Amount >= pAuditSeq."Min. Net Amount" THEN BEGIN
+                    IF pAuditType."Profile Questionnaire Code" <> '' THEN
+                      bCreateAudit := CheckProfileQuest(pAuditType."Profile Questionnaire Code",rSalesInv."Sell-to Contact No.")
+                    ELSE
+                      bCreateAudit := TRUE;
+                    IF bCreateAudit THEN
+                      // Fall ##05
+                      CheckAndInsertToDo(pAuditType,
+                                      rSalesInv."Sell-to Contact No.",
+                                      rSalesInv."Job No.",
+                                      6, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                                      rSalesInv."No.",
+                                      dDateBegin,
+                                      rSalesInv."Document Date",
+                                      rTempAudit);
+                  END;
+                END;
+              UNTIL rSalesInv.NEXT(-1) = 0;
+            END;
+            IF pAuditType.Area = pAuditType.Area::Job THEN BEGIN
+              // Common Audit Contact Area Job
+              rJob.RESET;
+              CASE pAuditType."Job Date Reference" OF
+                pAuditType."Job Date Reference"::"Starting Date": rJob.SETFILTER("Starting Date",'>=%1',dDateBegin);
+                pAuditType."Job Date Reference"::"Ending Date": rJob.SETFILTER("Ending Date",'>=%1',dDateBegin);
+                pAuditType."Job Date Reference"::"Creation Date": rJob.SETFILTER("Creation Date",'>=%1',dDateBegin);
+                pAuditType."Job Date Reference"::"Closing Date": rJob.SETFILTER("Closing Date",'>=%1',dDateBegin);
+                pAuditType."Job Date Reference"::"Postings Allowed Until": rJob.SETFILTER("Postings Allowed Until",'>=%1',dDateBegin);
+              ELSE
+                ERROR('Projekt Datumsreferenz muss angegeben werden in Audit Typ');
+              END;
+              IF rJob.FINDSET THEN REPEAT
+                IF rContact.GET(rJob."Sell-to Contact No.") THEN
+                  IF rContact.Type = rContact.Type::Person THEN
+                    rJob."Sell-to Contact No." := rContact."Company No.";
+                IF pAuditType."Profile Questionnaire Code" <> '' THEN
+                  bCreateAudit := CheckProfileQuest(pAuditType."Profile Questionnaire Code",rJob."Sell-to Contact No.")
+                ELSE
+                  bCreateAudit := TRUE;
+                IF bCreateAudit THEN
+                  // Fall ##08
+                  CheckAndInsertToDo(pAuditType,
+                                  rJob."Sell-to Contact No.",
+                                  rJob."No.",
+                                  0, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                                  '',
+                                  dDateBegin,
+                                  GetJobDate(rJob,pAuditType),
+                                  rTempAudit);
+              UNTIL rJob.NEXT = 0;
+            END;
+          END;
+        pAuditType.Type::Customer:
+          // Common Audit Customer
+          BEGIN
+            // Check Sales Invoices
+            rSalesInv.RESET;
+            rSalesInv.SETCURRENTKEY("Posting Date");
+            rSalesInv.SETFILTER("Posting Date",'>=%1',dDateBegin);
+            IF rSalesInv.FINDLAST THEN REPEAT
+              IF CalculateDocDate(rSalesInv."Document Date",pAuditType) >= dDateBegin THEN BEGIN
+                rSalesInv.CALCFIELDS(Amount);
+                IF rSalesInv.Amount >= pAuditSeq."Min. Net Amount" THEN BEGIN
+                  // Fall ##14
+                  CheckAndInsertToDo(pAuditType,
+                                  rSalesInv."Sell-to Customer No.",
+                                  rSalesInv."Job No.",
+                                  6, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                                  rSalesInv."No.",
+                                  dDateBegin,
+                                  rSalesInv."Document Date",
+                                  rTempAudit);
+                END;
+              END;
+            UNTIL rSalesInv.NEXT(-1) = 0;
+          END;
+        pAuditType.Type::Job:
+          // Common Audit Job
+          BEGIN
+            // Check Job
+            rJob.RESET;
+            CASE pAuditType."Job Date Reference" OF
+              pAuditType."Job Date Reference"::"Starting Date": rJob.SETFILTER("Starting Date",'>=%1',dDateBegin);
+              pAuditType."Job Date Reference"::"Ending Date": rJob.SETFILTER("Ending Date",'>=%1',dDateBegin);
+              pAuditType."Job Date Reference"::"Creation Date": rJob.SETFILTER("Creation Date",'>=%1',dDateBegin);
+              pAuditType."Job Date Reference"::"Closing Date": rJob.SETFILTER("Closing Date",'>=%1',dDateBegin);
+              pAuditType."Job Date Reference"::"Postings Allowed Until": rJob.SETFILTER("Postings Allowed Until",'>=%1',dDateBegin);
+            ELSE
+              ERROR('Projekt Datumsreferenz muss angegeben werden in Audit Typ');
+            END;
+            IF pAuditType."Job Status" <> pAuditType."Job Status"::"not available" THEN
+              rJob.SETRANGE(Status,pAuditType."Job Status");
+            IF rJob.FINDSET THEN REPEAT
+              // Fall ##17
+              CheckAndInsertToDo(pAuditType,
+                                 rJob."No.",
+                                 rJob."No.",
+                                 0, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                                 '',
+                                 dDateBegin,
+                                 GetJobDate(rJob,pAuditType),
+                                 rTempAudit);
+            UNTIL rJob.NEXT = 0;
+          END;
+        pAuditType.Type::Vendor:
+          // Common Audit Vendor
+          BEGIN
+            // Check Purchase Invoices
+            rPurchInv.RESET;
+            rPurchInv.SETCURRENTKEY("Posting Date");
+            rPurchInv.SETFILTER("Posting Date",'>=%1',dDateBegin);
+            IF rPurchInv.FINDLAST THEN REPEAT
+              IF CalculateDocDate(rPurchInv."Document Date",pAuditType) >= dDateBegin THEN BEGIN
+                rPurchInv.CALCFIELDS(Amount);
+                IF rPurchInv."Job No." = '' THEN
+                  rPurchInv."Job No." := rPurchInv."aWF - Project No.";
+                IF rPurchInv.Amount >= pAuditSeq."Min. Net Amount" THEN BEGIN
+                  // Fall ##11
+                  CheckAndInsertToDo(pAuditType,
+                          rPurchInv."Buy-from Vendor No.",
+                          rPurchInv."Job No.",
+                          5, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                          rPurchInv."No.",
+                          dDateBegin,
+                          rPurchInv."Document Date",
+                          rTempAudit);
+                END;
+              END;
+            UNTIL rPurchInv.NEXT(-1) = 0;
+          END;
+      END; // CASE
+
+      InsertAuditToDo(rTempAudit,prToDo);
+    END;
+
+    LOCAL PROCEDURE CreateOptionalAuditToDo@50001(pAuditType@50015 : Record 50022;pAuditSeq@50014 : Record 50029;VAR prToDo@50001 : TEMPORARY Record 50045);
+    VAR
+      rJob@50011 : Record 167;
+      rAudit@50010 : Record 50024;
+      rTempAudit@50009 : TEMPORARY Record 50024;
+      rPurchInv@50008 : Record 122;
+      rSalesInv@50007 : Record 112;
+      rJobContact@50006 : Record 5026284;
+      rContact@50005 : Record 5050;
+      rProfileQuest@50004 : Record 5088;
+      rProfileAnswer@50003 : Record 5089;
+      bCreateAudit@50002 : Boolean;
+      dDateBegin@50000 : Date;
+      txtAuditDescription@50013 : TextConst 'DEU=Audit %1 fÅr %2 %3 %4;ENU=Audit %1 for %2 %3 %4';
+    BEGIN
+      // Optional Audit
+      //----------------------------------------------------------
+      dDateBegin := CalculateBeginDate(pAuditSeq);
+      CASE pAuditType.Type  OF
+        pAuditType.Type::Contact:
+        // Common Audit Contact
+          BEGIN
+            // depends on Area, which Record to be checked
+
+            IF pAuditType.Area = pAuditType.Area::Purchase THEN BEGIN
+              // Common Audit Contact Area Purchase
+              rPurchInv.RESET;
+              rPurchInv.SETCURRENTKEY("Posting Date");
+
+              rPurchInv.SETFILTER("Posting Date",'>=%1',dDateBegin);
+              IF rPurchInv.FINDLAST THEN REPEAT
+                IF CalculateDocDate(rPurchInv."Document Date",pAuditType) >= dDateBegin THEN BEGIN
+                  rPurchInv.CALCFIELDS(Amount);
+                  IF rPurchInv."Job No." = '' THEN
+                    rPurchInv."Job No." := rPurchInv."aWF - Project No.";
+                  IF rPurchInv."Company Contact No." = '' THEN
+                    IF rContact.GET(rPurchInv."Buy-from Contact No.") THEN
+                      IF rContact.Type = rContact.Type::Person THEN
+                        rPurchInv."Company Contact No." := rContact."Company No."
+                      ELSE
+                        rPurchInv."Company Contact No." := rContact."No.";
+                  IF rPurchInv.Amount >= pAuditSeq."Min. Net Amount" THEN BEGIN
+                    IF pAuditType."Profile Questionnaire Code" <> '' THEN
+                      bCreateAudit := CheckProfileQuest(pAuditType."Profile Questionnaire Code",rPurchInv."Company Contact No.")
+                    ELSE
+                      bCreateAudit := TRUE;
+                    IF bCreateAudit THEN
+                      // Fall ##03
+                      CheckAndInsertToDo(pAuditType,
+                                    rPurchInv."Company Contact No.",
+                                    rPurchInv."Job No.",
+                                    0, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                                    '',
+                                    dDateBegin,
+                                    rPurchInv."Document Date",
+                                    rTempAudit);
+                  END;
+                END;
+              UNTIL rPurchInv.NEXT(-1) = 0;
+            END;
+            IF pAuditType.Area = pAuditType.Area::Sales THEN BEGIN
+              // Common Audit Contact Area Sales
+              rSalesInv.RESET;
+              rSalesInv.SETCURRENTKEY("Posting Date");
+              rSalesInv.SETFILTER("Posting Date",'>=%1',dDateBegin);
+              IF rSalesInv.FINDLAST THEN REPEAT
+                IF CalculateDocDate(rSalesInv."Document Date",pAuditType) >= dDateBegin THEN BEGIN
+                  rSalesInv.CALCFIELDS(Amount);
+                  //IF AuditSeq."Audit Period" <> AuditSeq."Audit Period"::Always THEN BEGIN
+                  IF rContact.GET(rSalesInv."Sell-to Contact No.") THEN
+                    IF rContact.Type = rContact.Type::Person THEN
+                      rSalesInv."Sell-to Contact No." := rContact."Company No."
+                    ELSE
+                      rSalesInv."Sell-to Contact No." := rContact."No.";
+
+                  IF rSalesInv.Amount >= pAuditSeq."Min. Net Amount" THEN BEGIN
+                    IF pAuditType."Profile Questionnaire Code" <> '' THEN
+                      bCreateAudit := CheckProfileQuest(pAuditType."Profile Questionnaire Code",rSalesInv."Sell-to Contact No.")
+                    ELSE
+                      bCreateAudit := TRUE;
+                    IF bCreateAudit THEN
+                      // Fall ##06
+                      CheckAndInsertToDo(pAuditType,
+                                    rSalesInv."Sell-to Contact No.",
+                                    rSalesInv."Job No.",
+                                    0, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                                    '',
+                                    dDateBegin,
+                                    rSalesInv."Document Date",
+                                    rTempAudit);
+                  END;
+                END;
+              UNTIL rSalesInv.NEXT(-1) = 0;
+            END;
+            IF pAuditType.Area = pAuditType.Area::Job THEN BEGIN
+              // Common Audit Contact Area Job
+              rJob.RESET;
+              CASE pAuditType."Job Date Reference" OF
+                pAuditType."Job Date Reference"::"Starting Date": rJob.SETFILTER("Starting Date",'>=%1',dDateBegin);
+                pAuditType."Job Date Reference"::"Ending Date": rJob.SETFILTER("Ending Date",'>=%1',dDateBegin);
+                pAuditType."Job Date Reference"::"Creation Date": rJob.SETFILTER("Creation Date",'>=%1',dDateBegin);
+                pAuditType."Job Date Reference"::"Closing Date": rJob.SETFILTER("Closing Date",'>=%1',dDateBegin);
+                pAuditType."Job Date Reference"::"Postings Allowed Until": rJob.SETFILTER("Postings Allowed Until",'>=%1',dDateBegin);
+              ELSE
+                ERROR('Projekt Datumsreferenz muss angegeben werden in Audit Typ');
+              END;
+              IF rJob.FINDSET THEN REPEAT
+                //IF AuditSeq."Audit Period" <> AuditSeq."Audit Period"::Always THEN BEGIN
+                  IF rContact.GET(rJob."Sell-to Contact No.") THEN
+                    IF rContact.Type = rContact.Type::Person THEN
+                      rJob."Sell-to Contact No." := rContact."Company No.";
+
+                  IF pAuditType."Profile Questionnaire Code" <> '' THEN
+                    bCreateAudit := CheckProfileQuest(pAuditType."Profile Questionnaire Code",rJob."Sell-to Contact No.")
+                  ELSE
+                    bCreateAudit := TRUE;
+
+                  IF bCreateAudit THEN BEGIN
+                    // Fall ##09
+                      CheckAndInsertToDo(pAuditType,
+                                         rJob."Sell-to Contact No.",
+                                         rJob."No.",
+                                         0, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                                         '',
+                                         dDateBegin,
+                                         GetJobDate(rJob,pAuditType),
+                                         rTempAudit);
+                  END;
+                //END;
+              UNTIL rJob.NEXT = 0;
+            END;
+          END;
+        pAuditType.Type::Customer:
+          // Common Audit Customer
+          BEGIN
+            // Check Sales Invoices
+            rSalesInv.RESET;
+            rSalesInv.SETCURRENTKEY("Posting Date");
+            rSalesInv.SETFILTER("Posting Date",'>=%1',dDateBegin);
+            IF rSalesInv.FINDLAST THEN REPEAT
+              IF CalculateDocDate(rSalesInv."Document Date",pAuditType) >= dDateBegin THEN BEGIN
+                rSalesInv.CALCFIELDS(Amount);
+                //IF AuditSeq."Audit Period" <> AuditSeq."Audit Period"::Always THEN BEGIN
+                // Fall ##15
+                IF rSalesInv.Amount >= pAuditSeq."Min. Net Amount" THEN BEGIN
+                  CheckAndInsertToDo(pAuditType,
+                                     rSalesInv."Sell-to Customer No.",
+                                     rSalesInv."Job No.",
+                                     0, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                                     '',
+                                     dDateBegin,
+                                     rSalesInv."Document Date",
+                                     rTempAudit);
+                END;
+              END;
+            UNTIL rSalesInv.NEXT(-1) = 0;
+          END;
+        pAuditType.Type::Job:
+          // Common Audit Job
+          BEGIN
+            // Check Job
+            rJob.RESET;
+            CASE pAuditType."Job Date Reference" OF
+              pAuditType."Job Date Reference"::"Starting Date": rJob.SETFILTER("Starting Date",'>=%1',dDateBegin);
+              pAuditType."Job Date Reference"::"Ending Date": rJob.SETFILTER("Ending Date",'>=%1',dDateBegin);
+              pAuditType."Job Date Reference"::"Creation Date": rJob.SETFILTER("Creation Date",'>=%1',dDateBegin);
+              pAuditType."Job Date Reference"::"Closing Date": rJob.SETFILTER("Closing Date",'>=%1',dDateBegin);
+              pAuditType."Job Date Reference"::"Postings Allowed Until": rJob.SETFILTER("Postings Allowed Until",'>=%1',dDateBegin);
+            ELSE
+              ERROR('Projekt Datumsreferenz muss angegeben werden in Audit Typ');
+            END;
+            IF pAuditType."Job Status" <> pAuditType."Job Status"::"not available" THEN
+              rJob.SETRANGE(Status,pAuditType."Job Status");
+            IF rJob.FINDSET THEN REPEAT
+              //IF AuditSeq."Audit Period" <> AuditSeq."Audit Period"::Always THEN BEGIN
+              // Fall ##18
+              CheckAndInsertToDo(pAuditType,
+                                 rJob."No.",
+                                 rJob."No.",
+                                 0, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                                 '',
+                                 dDateBegin,
+                                 GetJobDate(rJob,pAuditType),
+                                 rTempAudit);
+              //END;
+            UNTIL rJob.NEXT = 0;
+          END;
+        pAuditType.Type::Vendor:
+          // Common Audit Vendor
+          BEGIN
+            // Check Purchase Invoices
+            rPurchInv.RESET;
+            rPurchInv.SETCURRENTKEY("Posting Date");
+            rPurchInv.SETFILTER("Posting Date",'>=%1',dDateBegin);
+            IF rPurchInv.FINDLAST THEN REPEAT
+              IF CalculateDocDate(rSalesInv."Document Date",pAuditType) >= dDateBegin THEN BEGIN
+                rPurchInv.CALCFIELDS(Amount);
+                IF rPurchInv."Job No." = '' THEN
+                  rPurchInv."Job No." := rPurchInv."aWF - Project No.";
+                //IF AuditSeq."Audit Period" <> AuditSeq."Audit Period"::Always THEN BEGIN
+                // Fall ##12
+                IF rPurchInv.Amount >= pAuditSeq."Min. Net Amount" THEN BEGIN
+                  CheckAndInsertToDo(pAuditType,
+                                     rPurchInv."Buy-from Vendor No.",
+                                     rPurchInv."Job No.",
+                                     0, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                                     '',
+                                     dDateBegin,
+                                     rPurchInv."Document Date",
+                                     rTempAudit);
+                END;
+              END;
+            UNTIL rPurchInv.NEXT(-1) = 0;
+          END;
+      END; // CASE
+
+      InsertAuditToDo(rTempAudit,prToDo);
+    END;
+
+    LOCAL PROCEDURE CheckAndInsertToDo@50011(prAuditType@50006 : Record 50022;pcAuditReference@50005 : Code[20];pcJobNo@50004 : Code[20];poDocumentType@50003 : ' ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice';pcDocumentNo@50002 : Code[20];pDate@50001 : Date;pDocDate@50008 : Date;VAR prTempAudit@50000 : Record 50024);
+    VAR
+      ExDocNo@50007 : Integer;
+    BEGIN
+      IF prAuditType."Every Document" THEN
+        ExDocNo := GetExistingAudit(prAuditType,
+                              pcAuditReference,
+                              pDate,
+                              pcJobNo,
+                              poDocumentType,
+                              pcDocumentNo)
+      ELSE
+        ExDocNo := GetExistingAudit(prAuditType,
+                              pcAuditReference,
+                              pDate,
+                              pcJobNo,
+                              0,
+                              '');
+      IF ExDocNo = 0 THEN
+        InsertTempAudit(prAuditType,
+                        pcAuditReference,
+                        pcJobNo,
+                        poDocumentType, //  ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice
+                        pcDocumentNo,
+                        pDate,
+                        pDocDate,
+                        prTempAudit);
+    END;
+
+    LOCAL PROCEDURE InsertTempAudit@50010(prAuditType@50000 : Record 50022;pcAuditReference@50001 : Code[20];pcJobNo@50002 : Code[20];poDocumentType@50003 : ' ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice';pcDocumentNo@50004 : Code[20];pDate@50005 : Date;pDocDate@50010 : Date;VAR prTempAudit@50006 : TEMPORARY Record 50024);
+    VAR
+      rCont@50007 : Record 5050;
+      rContBusRel@50008 : Record 5054;
+      EntryNo@50009 : Integer;
+    BEGIN
+      IF prTempAudit.FINDLAST THEN
+        EntryNo := prTempAudit."No." + 1
+      ELSE
+        EntryNo := 1;
+      prTempAudit.INIT;
+      prTempAudit."No." := EntryNo;
+      prTempAudit."Audit Type" := prAuditType.Type;
+      IF prAuditType.Type = prAuditType.Type::Contact THEN
+        IF rCont.GET(pcAuditReference) THEN
+          IF rCont.Type = rCont.Type::Person THEN
+            pcAuditReference := rCont."Company No.";
+      prTempAudit."Audit Type Code" := prAuditType.Code;
+      prTempAudit."Audit Reference" := pcAuditReference;
+      prTempAudit."Job No." := pcJobNo;
+      prTempAudit."Document Type" := poDocumentType;
+      prTempAudit."Document No." := pcDocumentNo;
+      prTempAudit.Date := pDate;
+      prTempAudit."Document Date" := pDocDate;
+      IF prTempAudit.INSERT THEN;
+    END;
+
+    LOCAL PROCEDURE InsertAuditToDo@50009(VAR prTempAudit@50001 : Record 50024;VAR rToDo@50005 : TEMPORARY Record 50045);
+    VAR
+      EntryNo@50002 : Integer;
+      txtAuditDescription@50003 : TextConst 'DEU=Audit %1 fÅr %2 %3 %4;ENU=Audit %1 for %2 %3 %4';
+      rJob@50004 : Record 167;
+      rAuditType@50000 : Record 50022;
+      rAuditSeq@50006 : Record 50029;
+    BEGIN
+      IF rToDo.FINDLAST THEN
+        EntryNo := rToDo."Entry No." + 1
+      ELSE
+        EntryNo := 1;
+      IF prTempAudit.FINDSET THEN REPEAT
+        rAuditType.GET(prTempAudit."Audit Type Code");
+        //bSeqAvail := GetAuditSequence(rAuditType,prTempAudit."Audit Reference",rAuditSeq);
+        rToDo.RESET;
+        rToDo.SETRANGE("Audit Type Code",prTempAudit."Audit Type Code");
+        rToDo.SETRANGE("Audit Type",prTempAudit."Audit Type");
+        rToDo.SETRANGE("Audit Reference",prTempAudit."Audit Reference");
+        IF rAuditType."Every Document" THEN BEGIN
+          rToDo.SETRANGE("Document Type",prTempAudit."Document Type");
+          rToDo.SETRANGE("Document No.",prTempAudit."Document No.");
+          rToDo.SETRANGE("Job No.",prTempAudit."Job No.");
+        END;
+        IF ((rAuditType."Job Audit") AND (prTempAudit."Job No." <> '')) OR
+           (rAuditType.Type = rAuditType.Type::Job) THEN BEGIN
+          IF rJob.GET(prTempAudit."Job No.") THEN BEGIN
+            //rToDo.SETRANGE("Job No.",pJobNo);
+            IF rAuditType."Job Status" <> rAuditType."Job Status"::"not available" THEN
+              rToDo.SETRANGE("Job Status",rJob.Status);
+          END;
+        END;
+        IF prTempAudit.Date <> 0D THEN
+          rToDo.SETFILTER(Date,'>=%1',prTempAudit.Date);
+
+        IF rToDo.ISEMPTY THEN BEGIN
+          rToDo.INIT;
+          rToDo."Entry No." := EntryNo;
+          rToDo.VALIDATE("Audit Type Code",prTempAudit."Audit Type Code");
+          rToDo.VALIDATE("Audit Type",prTempAudit."Audit Type");
+          rToDo.VALIDATE("Audit Reference",prTempAudit."Audit Reference");
+          //IF prTempAuditSeq."Starting Date" <> 0D THEN
+          //  rToDo.Date := prTempAuditSeq."Starting Date"
+          //ELSE
+          rToDo.Date := WORKDATE;
+          rToDo."Date Begin" := prTempAudit.Date;
+          rToDo."Document Type" := prTempAudit."Document Type";
+          rToDo."Document No." := prTempAudit."Document No.";
+          rToDo.Description := COPYSTR(STRSUBSTNO(txtAuditDescription,
+                                              rAuditType.Description,
+                                              FORMAT(rToDo."Audit Type"),
+                                              rToDo."Audit Reference",
+                                              rToDo."Reference Name"),1,250);
+          rToDo.INSERT(TRUE);
+          IF rJob.GET(prTempAudit."Job No.") THEN BEGIN
+            rToDo.VALIDATE("Job No.",prTempAudit."Job No.");
+            rToDo.MODIFY;
+          END;
+
+          EntryNo +=1;
+        END;
+      UNTIL prTempAudit.NEXT = 0;
+      rToDo.RESET;
+      prTempAudit.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE CalculateBeginDate@50000(prAuditSeq@50000 : Record 50029) : Date;
+    VAR
+      dDateBegin@50002 : Date;
+      rCalendar@50001 : Record 2000000007;
+      AuditType@50004 : Record 50022;
+      EmptyDateFormula@50005 : DateFormula;
+    BEGIN
+      IF prAuditSeq."Starting Date" <> 0D THEN
+        IF (prAuditSeq."Starting Date" > WORKDATE) THEN BEGIN
+          dDateBegin := DMY2DATE(1,1,2099);
+          EXIT (dDateBegin);
+        END;
+      IF prAuditSeq."Ending Date" <> 0D THEN
+        IF prAuditSeq."Ending Date" < WORKDATE THEN BEGIN
+          dDateBegin := DMY2DATE(1,1,2099);
+          EXIT(dDateBegin);
+        END;
+      AuditType.GET(prAuditSeq."Audit Type Code");
+      CASE prAuditSeq."Audit Period" OF
+        prAuditSeq."Audit Period"::Year:
+          BEGIN
+            dDateBegin := DMY2DATE(1,1,DATE2DMY(WORKDATE,3));
+          END;
+        prAuditSeq."Audit Period"::Month:
+          BEGIN
+            dDateBegin := DMY2DATE(1,DATE2DMY(WORKDATE,2),DATE2DMY(WORKDATE,3));
+          END;
+        prAuditSeq."Audit Period"::Week:
+          BEGIN
+            rCalendar.SETRANGE("Period Type",rCalendar."Period Type"::Week);
+            rCalendar.SETFILTER("Period Start",'<=%1',WORKDATE);
+            rCalendar.FINDLAST;
+            dDateBegin := rCalendar."Period Start";
+          END;
+        prAuditSeq."Audit Period"::Always:
+          BEGIN
+            dDateBegin := 0D;
+          END;
+        prAuditSeq."Audit Period"::Quarter:
+          BEGIN
+            rCalendar.SETRANGE("Period Type",rCalendar."Period Type"::Quarter);
+            rCalendar.SETFILTER("Period Start",'<=%1',WORKDATE);
+            rCalendar.FINDLAST;
+            dDateBegin := rCalendar."Period Start";
+          END;
+        prAuditSeq."Audit Period"::Once:
+          BEGIN
+            dDateBegin := 0D;
+          END;
+      END; //CASE
+      AuditType.GET(prAuditSeq."Audit Type Code");
+
+      EXIT(dDateBegin);
+    END;
+
+    LOCAL PROCEDURE CalculateDocDate@50015(pDate@50000 : Date;prAuditType@50001 : Record 50022) : Date;
+    VAR
+      EmptyTimeSpan@50002 : DateFormula;
+    BEGIN
+      IF prAuditType."Timespan after Job finished" <> EmptyTimeSpan THEN BEGIN
+        IF pDate = 0D THEN
+          pDate := WORKDATE;
+        EXIT(CALCDATE(prAuditType."Timespan after Job finished",pDate))
+      END ELSE
+        EXIT(pDate);
+    END;
+
+    PROCEDURE GetExistingAudit@50019(prAuditType@50000 : Record 50022;pcAuditReference@50001 : Code[20];pdDate@50002 : Date;pJobNo@50004 : Code[20];pDocType@50005 : ' ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice';pDocNo@50006 : Code[20]) : Integer;
+    VAR
+      rAudit@50003 : Record 50024;
+      rJob@50008 : Record 167;
+      rAuditSeq@50007 : Record 50029;
+      bSeqAvail@50009 : Boolean;
+    BEGIN
+      bSeqAvail := GetAuditSequence(prAuditType,pcAuditReference,rAuditSeq);
+      rAudit.RESET;
+      rAudit.SETRANGE("Audit Type",prAuditType.Type);
+      rAudit.SETRANGE("Audit Type Code",prAuditType.Code);
+      rAudit.SETRANGE("Audit Reference",pcAuditReference);
+      IF prAuditType."Every Document" THEN BEGIN
+        rAudit.SETRANGE("Document Type",pDocType);
+        rAudit.SETRANGE("Document No.",pDocNo);
+        rAudit.SETRANGE("Job No.",pJobNo);
+      END;
+      IF ((prAuditType."Job Audit") AND (pJobNo <> '')) OR
+         (prAuditType.Type = prAuditType.Type::Job) THEN BEGIN
+        IF rJob.GET(pJobNo) THEN BEGIN
+          //rAudit.SETRANGE("Job No.",pJobNo);
+          IF prAuditType."Job Status" <> prAuditType."Job Status"::"not available" THEN
+            rAudit.SETRANGE("Job Status",rJob.Status);
+        END;
+      END;
+      IF pdDate <> 0D THEN
+        rAudit.SETFILTER("Begin Date",'>=%1',pdDate);
+
+      IF rAudit.FINDLAST THEN BEGIN
+        IF GetExistingTempAudit(prAuditType,pcAuditReference,pdDate,pJobNo,pDocType,pDocNo)=0 THEN
+          EXIT(rAudit."No.")
+        ELSE
+          EXIT(0);
+      END ELSE
+        EXIT(0);
+    END;
+
+    PROCEDURE GetExistingTempAudit@50012(prAuditType@50000 : Record 50022;pcAuditReference@50001 : Code[20];pdDate@50002 : Date;pJobNo@50004 : Code[20];pDocType@50005 : ' ,Purchase Rcpt.,Purchase Invoice,Sales Shipment,Sales Invoice,Posted Purch. Invoice,Posted Sales Invoice';pDocNo@50006 : Code[20]) : Integer;
+    VAR
+      rAudit@50003 : Record 50024;
+      rJob@50008 : Record 167;
+      rAuditSeq@50007 : Record 50029;
+      bSeqAvail@50009 : Boolean;
+    BEGIN
+      bSeqAvail := GetAuditSequence(prAuditType,pcAuditReference,rAuditSeq);
+      rAudit.RESET;
+      rAudit.SETRANGE("Audit Type",prAuditType.Type);
+      rAudit.SETRANGE("Audit Type Code",prAuditType.Code);
+      rAudit.SETRANGE("Audit Reference",pcAuditReference);
+      IF prAuditType."Every Document" THEN BEGIN
+        rAudit.SETRANGE("Document Type",pDocType);
+        rAudit.SETRANGE("Document No.",pDocNo);
+        rAudit.SETRANGE("Job No.",pJobNo);
+      END;
+      IF ((prAuditType."Job Audit") AND (pJobNo <> '')) OR
+         (prAuditType.Type = prAuditType.Type::Job) THEN BEGIN
+        IF rJob.GET(pJobNo) THEN BEGIN
+          //rAudit.SETRANGE("Job No.",pJobNo);
+          IF prAuditType."Job Status" <> prAuditType."Job Status"::"not available" THEN
+            rAudit.SETRANGE("Job Status",rJob.Status);
+        END;
+      END;
+      IF pdDate <> 0D THEN
+        rAudit.SETFILTER("Begin Date",'>=%1',pdDate);
+
+      IF rAudit.FINDLAST THEN
+        EXIT(rAudit."No.")
+      ELSE
+        EXIT(0);
+    END;
+
+    LOCAL PROCEDURE CheckProfileQuest@50027(pQuestCode@50002 : Code[20];pContactNo@50003 : Code[20]) : Boolean;
+    VAR
+      rProfileQuest@50000 : Record 5088;
+      rProfileAnswer@50001 : Record 5089;
+      bCreateAudit@50004 : Boolean;
+    BEGIN
+      bCreateAudit := FALSE;
+      rProfileQuest.RESET;
+      rProfileQuest.SETRANGE("Profile Questionnaire Code",pQuestCode);
+      rProfileQuest.SETRANGE("Audit mandatory",TRUE);
+      IF rProfileQuest.FINDSET THEN REPEAT
+        rProfileAnswer.RESET;
+        rProfileAnswer.SETRANGE("Contact No.",pContactNo);
+        rProfileAnswer.SETRANGE("Profile Questionnaire Code",rProfileQuest."Profile Questionnaire Code");
+        rProfileAnswer.SETRANGE("Line No.",rProfileQuest."Line No.");
+        IF rProfileAnswer.FINDFIRST THEN
+          bCreateAudit := TRUE;
+      UNTIL rProfileQuest.NEXT = 0;
+      EXIT(bCreateAudit);
+    END;
+
+    LOCAL PROCEDURE GetAuditSequence@50003(prAuditType@50001 : Record 50022;pcReference@50003 : Code[20];VAR prAuditSequence@50002 : Record 50029) : Boolean;
+    VAR
+      rSeq@50000 : Record 50029;
+    BEGIN
+      IF prAuditType."Every Document" THEN
+        EXIT(FALSE);
+      prAuditSequence.RESET;
+      prAuditSequence.SETRANGE("Audit Type",prAuditType.Type);
+      prAuditSequence.SETRANGE("Audit Type Code",prAuditType.Code);
+      prAuditSequence.SETRANGE("Audit Reference",pcReference);
+      prAuditSequence.SETFILTER("Starting Date",'<=%1|%2',WORKDATE,0D);
+      prAuditSequence.SETFILTER("Ending Date",'>=%1|%2',WORKDATE,0D);
+      IF NOT prAuditSequence.FINDLAST THEN BEGIN
+        prAuditSequence.SETRANGE("Audit Reference",'');
+        IF prAuditSequence.FINDLAST THEN
+          EXIT(TRUE);
+      END ELSE
+        EXIT(TRUE);
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE GetJobDate@50013(prJob@50000 : Record 167;prAuditType@50001 : Record 50022) : Date;
+    BEGIN
+      WITH prAuditType DO BEGIN
+        CASE "Job Date Reference" OF
+          "Job Date Reference"::"Creation Date": EXIT(CalculateDocDate(prJob."Creation Date",prAuditType));
+          "Job Date Reference"::"Starting Date": EXIT(CalculateDocDate(prJob."Starting Date",prAuditType));
+          "Job Date Reference"::"Ending Date": EXIT(CalculateDocDate(prJob."Ending Date",prAuditType));
+          "Job Date Reference"::"Closing Date": EXIT(CalculateDocDate(prJob."Closing Date",prAuditType));
+          "Job Date Reference"::"Postings Allowed Until": EXIT(CalculateDocDate(prJob."Postings Allowed Until",prAuditType));
+        ELSE
+          EXIT(0D);
+        END;//CASE
+      END;
+    END;
+
+    LOCAL PROCEDURE GetCompanyContact@50018(VAR prContact@50000 : Record 5050);
+    BEGIN
+      IF prContact.Type = prContact.Type::Person THEN
+        prContact.GET(prContact."Company No.");
+    END;
+
+    LOCAL PROCEDURE CreateMandatoryAuditToDo@50017(prTempAuditHeader@50000 : TEMPORARY Record 50024);
+    VAR
+      AuditToDo@50001 : Record 50045;
+      EntryNo@50002 : Integer;
+    BEGIN
+      WITH AuditToDo DO BEGIN
+        IF FINDLAST THEN
+          EntryNo := "Entry No." + 1
+        ELSE
+          EntryNo := 1;
+
+        INIT;
+        "Entry No." := EntryNo;
+        INSERT;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

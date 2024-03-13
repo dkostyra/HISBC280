@@ -1,0 +1,179 @@
+OBJECT Page 5730 Item Categories
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.04.20;
+    Time=12:00:00;
+    Version List=NAVW114.13,KFW11.00.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikelkategorien;
+               ENU=Item Categories];
+    ApplicationArea=#Basic,#Suite;
+    InsertAllowed=No;
+    SourceTable=Table5722;
+    SourceTableView=SORTING(Presentation Order);
+    PageType=List;
+    UsageCategory=Administration;
+    CardPageID=Item Category Card;
+    RefreshOnActivate=Yes;
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+                 ItemCategoryManagement.CheckPresentationOrder;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       StyleTxt := GetStyleText;
+                     END;
+
+    OnInsertRecord=BEGIN
+                     StyleTxt := GetStyleText;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     StyleTxt := GetStyleText;
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           StyleTxt := GetStyleText;
+                           CurrPage.ItemAttributesFactbox.PAGE.LoadCategoryAttributesData(Code);
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5048750 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5048751 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Kategorie;
+                                 ENU=&Category];
+                      Image=Category }
+      { 5048752 ;2   ;Action    ;
+                      Name=ItemsInHierarchy;
+                      CaptionML=[DEU=Arti&kel in Hierarchie;
+                                 ENU=&Items in Hierarchy];
+                      ToolTipML=[DEU=Zeigt die Artikel zu allen Kategorien in der Hierarchie an, ausgehend von der aktuellen Artikelkategorie.;
+                                 ENU=View the items related to all categories in the hierarchy, starting with the current item category.];
+                      ApplicationArea=#KVSBasic;
+                      Image=Item;
+                      OnAction=VAR
+                                 KFWItemAttributeMgtLoc@5048750 : Codeunit 5048784;
+                               BEGIN
+                                 // Start kfw001.wme
+                                 KFWItemAttributeMgtLoc.ShowItemsOfCategory(Rec);
+                                 // Stop kfw001.wme
+                               END;
+                                }
+      { 6       ;    ;ActionContainer;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New];
+                      ActionContainerType=NewDocumentItems }
+      { 7       ;1   ;Action    ;
+                      Name=Recalculate;
+                      CaptionML=[DEU=Neu berechnen;
+                                 ENU=Recalculate];
+                      ToolTipML=[DEU=Aktualisieren Sie die Struktur der Artikelkategorien auf Grundlage der letzten énderungen.;
+                                 ENU=Update the tree of item categories based on recent changes.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Hierarchy;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 ItemCategoryManagement.UpdatePresentationOrder;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                IndentationColumnName=Indentation;
+                IndentationControls=Code;
+                ShowAsTree=Yes;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code fÅr die Artikelkategorie an.;
+                           ENU=Specifies the code for the item category.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code;
+                StyleExpr=StyleTxt;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(FALSE);
+                             CurrPage.ItemAttributesFactbox.PAGE.LoadCategoryAttributesData(Code);
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Artikelkategorie an.;
+                           ENU=Specifies a description of the item category.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
+
+    { 5048753;2;Field     ;
+                ApplicationArea=#KVSBasic;
+                SourceExpr="Minimum Profit %";
+                ImplicitType=Decimal }
+
+    { 3   ;    ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5   ;1   ;Part      ;
+                Name=ItemAttributesFactbox;
+                CaptionML=[DEU=Attribute;
+                           ENU=Attributes];
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page9110;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      ItemCategoryManagement@1001 : Codeunit 5722;
+      StyleTxt@1000 : Text;
+
+    [External]
+    PROCEDURE GetSelectionFilter@2() : Text;
+    VAR
+      ItemCategory@1001 : Record 5722;
+      SelectionFilterManagement@1002 : Codeunit 46;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(ItemCategory);
+      EXIT(SelectionFilterManagement.GetSelectionFilterForItemCategory(ItemCategory));
+    END;
+
+    [External]
+    PROCEDURE SetSelection@1(VAR ItemCategory@1000 : Record 5722);
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(ItemCategory);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      Module : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      WME  Walter Melchior
+      DM   David Maravic
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2017-08-09  wme  1399         New action container "RelatedInformation" with group "Category"
+                                        and action "Items in Hierarchy".
+      002 2018-01-10  dm   256          Minimum Profit transfer
+    }
+    END.
+  }
+}
+

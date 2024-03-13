@@ -1,0 +1,157 @@
+OBJECT Page 5056853 Permission Role Lines List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.12.20;
+    Time=23:57:21;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Berechtigung Rollenzeilen öbersicht;
+               ENU=Permission Role Lines List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    SourceTable=Table5056452;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 Rec.SETCURRENTKEY("Object Grouping","Object Type","Object ID");
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1000000000;2;Field  ;
+                Name=Object Type;
+                CaptionML=[DEU=Objekt Art;
+                           ENU=Object Type];
+                ApplicationArea=#All;
+                SourceExpr="Object Type";
+                ImplicitType=Option }
+
+    { 1000000001;2;Field  ;
+                Name=Object ID;
+                CaptionML=[DEU=Objekt ID;
+                           ENU=Object ID];
+                ApplicationArea=#All;
+                SourceExpr="Object ID";
+                OnValidate=VAR
+                             LtName@1000000000 : Text[250];
+                             LtCaption@1000000001 : Text[250];
+                           BEGIN
+                           END;
+
+                ImplicitType=Integer }
+
+    { 1000000002;2;Field  ;
+                Name=Object Name;
+                CaptionML=[DEU=Objekt Name;
+                           ENU=Object Name];
+                ApplicationArea=#All;
+                SourceExpr="Object Name";
+                ImplicitType=Text250 }
+
+    { 1000000003;2;Field  ;
+                Name=Object Caption;
+                CaptionML=[DEU=Objekt Caption;
+                           ENU=Object Caption];
+                ApplicationArea=#All;
+                SourceExpr="Object Caption";
+                ImplicitType=Text250 }
+
+    { 1000000005;2;Field  ;
+                Name=Object Grouping;
+                CaptionML=[DEU=Objekt Gruppierung;
+                           ENU=Object Grouping];
+                ApplicationArea=#All;
+                SourceExpr="Object Grouping";
+                Style=StrongAccent;
+                StyleExpr=TRUE;
+                ImplicitType=Code80 }
+
+    { 1000000004;2;Field  ;
+                Name=Permission Type;
+                CaptionML=[DEU=Berechtigung Art;
+                           ENU=Permission Type];
+                ApplicationArea=#All;
+                SourceExpr="Permission Type";
+                Style=StrongAccent;
+                StyleExpr=TRUE;
+                ImplicitType=Option }
+
+    { 1000000006;2;Field  ;
+                Name=Source;
+                CaptionML=[DEU=Quelle;
+                           ENU=Source];
+                ApplicationArea=#All;
+                SourceExpr=Source;
+                Style=Unfavorable;
+                StyleExpr=TRUE;
+                ImplicitType=Option }
+
+    { 1000000007;2;Field  ;
+                Name=Object Grouping Proposal;
+                CaptionML=[DEU=Objekt Gruppierung Vorschlag;
+                           ENU=Object Grouping Proposal];
+                ApplicationArea=#All;
+                SourceExpr="Object Grouping Proposal";
+                ImplicitType=Code80 }
+
+    { 1000000008;2;Field  ;
+                Name=Object Grouping Old DEU;
+                CaptionML=[DEU=Objekt Gruppierung Alt DEU;
+                           ENU=Object Grouping Old DEU];
+                ApplicationArea=#All;
+                SourceExpr="Object Grouping Old DEU";
+                ImplicitType=Text250 }
+
+    { 1000000009;2;Field  ;
+                Name=Object Grouping Old ENU;
+                CaptionML=[DEU=Objekt Gruppierung Alt ENU;
+                           ENU=Object Grouping Old ENU];
+                ApplicationArea=#All;
+                SourceExpr="Object Grouping Old ENU";
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1000000003 : Codeunit 5056250;
+      GoPermissionType@1000000001 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000000 : Boolean;
+      TgError999@1000000002 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    BEGIN
+    END.
+  }
+}
+

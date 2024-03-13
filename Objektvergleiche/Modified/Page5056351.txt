@@ -1,0 +1,224 @@
+OBJECT Page 5056351 Rounding Object List/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.12.20;
+    Time=23:49:05;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=KarenzobjektÅbersicht;
+               ENU=Rounding Object List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    SourceTable=Table5056311;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 FILTERGROUP(4);
+                 IF UPPERCASE(USERID) <> '' THEN BEGIN
+                   GrUserLine.RESET;
+                   GrUserLine.SETRANGE(GrUserLine."User No.",UPPERCASE(USERID));
+                   IF GrUserLine.FIND('-') THEN BEGIN
+                     IF GrUserLine."Filter Rounding Objects" <> '' THEN BEGIN
+                       Rec.SETFILTER(Rec."No.",GrUserLine."Filter Rounding Objects");
+                     END;
+                   END;
+                 END;
+                 FILTERGROUP(0);
+
+                 Rec.SETRANGE(Rec.Hide,FALSE);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000005;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1000000004;1 ;ActionGroup;
+                      Name=<Action9>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1000000003;2 ;Action    ;
+                      Name=<Action1113500106>;
+                      CaptionML=[DEU=Mit Ausgeblendeten;
+                                 ENU=With Hided];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AddContacts;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.SETFILTER(Rec.Hide,'%1|%2',TRUE,FALSE);
+                               END;
+                                }
+      { 1000000002;2 ;Action    ;
+                      Name=<Action1113500108>;
+                      CaptionML=[DEU=Ohne Ausgeblendete;
+                                 ENU=Without Hided];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CancelledEntries;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec.SETRANGE(Rec.Hide,FALSE);
+                               END;
+                                }
+      { 1000000001;2 ;Action    ;
+                      Name=<Action1113500107>;
+                      CaptionML=[DEU=Ausgeblendete reaktivieren;
+                                 ENU=Hided reactivate];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=DefaultFault;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GrRoundObj.RESET;
+                                 GrRoundObj.MODIFYALL(GrRoundObj.Hide,FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung 2;
+                           ENU=Description 2];
+                ApplicationArea=#All;
+                SourceExpr="Description 2";
+                ImplicitType=Text10 }
+
+    { 1000000000;2;Field  ;
+                CaptionML=[DEU=Ausblenden;
+                           ENU=Hide];
+                ApplicationArea=#All;
+                SourceExpr=Hide;
+                ImplicitType=Boolean }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Terminaltaste;
+                           ENU=Terminal Key];
+                ApplicationArea=#All;
+                SourceExpr="Terminal Key";
+                ImplicitType=Option }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Relation;
+                           ENU=Relation];
+                ApplicationArea=#All;
+                SourceExpr=Relation;
+                ImplicitType=Option }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Aufrundung;
+                           ENU=Rounding up];
+                ApplicationArea=#All;
+                SourceExpr="Rounding up";
+                ImplicitType=Integer }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Toleranz bei Aufrundung;
+                           ENU=Tolerance on Rounding up];
+                ApplicationArea=#All;
+                SourceExpr="Tolerance on Rounding up";
+                ImplicitType=Integer }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Abrundung;
+                           ENU=Rounding off];
+                ApplicationArea=#All;
+                SourceExpr="Rounding off";
+                ImplicitType=Integer }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Toleranz bei Abrundung;
+                           ENU=Tolerance on Rounding off];
+                ApplicationArea=#All;
+                SourceExpr="Tolerance on Rounding off";
+                ImplicitType=Integer }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Beginn Karenzierung Buchung;
+                           ENU=Begin Rounding Clocking];
+                ApplicationArea=#All;
+                SourceExpr="Begin Rounding Clocking";
+                ImplicitType=Time }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Beginn Karenzierung Bezug;
+                           ENU=Begin Rounding Reference];
+                ApplicationArea=#All;
+                SourceExpr="Begin Rounding Reference";
+                ImplicitType=Code1 }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=Ende Karenzierung Buchung;
+                           ENU=End Rounding Clocking];
+                ApplicationArea=#All;
+                SourceExpr="End Rounding Clocking";
+                ImplicitType=Time }
+
+    { 26  ;2   ;Field     ;
+                CaptionML=[DEU=Ende Karenzierung Bezug;
+                           ENU=End Rounding Reference];
+                ApplicationArea=#All;
+                SourceExpr="End Rounding Reference";
+                ImplicitType=Code1 }
+
+    { 28  ;2   ;Field     ;
+                CaptionML=[DEU=Ergebnis Buchung;
+                           ENU=Result Clocking];
+                ApplicationArea=#All;
+                SourceExpr="Result Clocking";
+                ImplicitType=Time }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=Ergebnis Bezug;
+                           ENU=Result Reference];
+                ApplicationArea=#All;
+                SourceExpr="Result Reference";
+                ImplicitType=Code1 }
+
+    { 1000000007;2;Field  ;
+                CaptionML=[DEU=GeschÅtzt bei Deaktivierung;
+                           ENU=Protected at Deactivation];
+                ApplicationArea=#All;
+                SourceExpr="Protected at Deactivation";
+                ImplicitType=Boolean }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500001 : Codeunit 5056250;
+      GrUserLine@1113500000 : Record 5056251;
+      GrRoundObj@1000000000 : Record 5056311;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,117 @@
+OBJECT Page 5408955 ECMBridge FileList
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.05.19;
+    Time=12:00:00;
+    Version List=ECM2.1.07;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Dateien;
+               ENU=Files];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5408909;
+    DelayedInsert=No;
+    PageType=ListPart;
+    SourceTableTemporary=Yes;
+  }
+  CONTROLS
+  {
+    { 1000000000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000003;1;Field  ;
+                Name=Dropzone;
+                ControlAddIn=[EcmBridge4Nav.AddInJS.Dropzone;PublicKeyToken=feeafc8cfa1f94b1] }
+
+    { 1000000001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1000000002;2;Field  ;
+                CaptionML=[DEU=Dateiname;
+                           ENU=Filename];
+                SourceExpr=Value;
+                ImplicitType=Text250 }
+
+  }
+  CODE
+  {
+    VAR
+      FilesArray@1000000000 : ARRAY [100] OF Text;
+
+    PROCEDURE AddFile@1000000001(FilenamePar@1000000000 : Text[255]);
+    BEGIN
+      INIT;
+      UID := CREATEGUID;
+      Name := UID;
+      Value := FilenamePar;
+      INSERT;
+    END;
+
+    LOCAL PROCEDURE AddUrl@1000000000(Url@1000000000 : Text);
+    VAR
+      i@1000000001 : Integer;
+      StillSearching@1000000002 : Boolean;
+    BEGIN
+      i := 1;
+      StillSearching := TRUE;
+      WHILE (i <= 100) AND (StillSearching)  DO BEGIN
+        IF FilesArray[i] = '' THEN BEGIN
+          FilesArray[i] := Url;
+          StillSearching := FALSE;
+        END;
+        i += 1;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetFileName@1000000006(Url@1000000000 : Text) : Text;
+    VAR
+      PosLoc@1000000001 : Integer;
+    BEGIN
+      PosLoc := STRPOS(Url,';');
+      EXIT(COPYSTR(Url,1,PosLoc-1));
+    END;
+
+    PROCEDURE GetFileUrl@1000000008(IndexPar@1000000000 : Integer) : Text;
+    BEGIN
+      IF (IndexPar < 1) OR (IndexPar > 100) THEN
+        EXIT('');
+      EXIT(FilesArray[IndexPar]);
+    END;
+
+    EVENT Dropzone@-1000000003::ControlAddInReady@1();
+    BEGIN
+    END;
+
+    EVENT Dropzone@-1000000003::FileDropped@2(fileName@1000000001 : Text;fileUrl@1000000000 : Text);
+    BEGIN
+      AddFile(fileName);
+      AddUrl(fileName + ';' + fileUrl);
+      IF FINDLAST THEN;
+      IF FINDFIRST THEN;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : ECMBridge
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      kha Klaus Haslach
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2019-02-18  kha               created
+    }
+    END.
+  }
+}
+

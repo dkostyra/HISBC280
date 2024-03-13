@@ -1,0 +1,61 @@
+OBJECT Table 5408907 ECMBridge Schema
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.07.17;
+    Time=12:00:00;
+    Version List=ECM2.1.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Schema;
+               ENU=Schema];
+    LookupPageID=Page5408908;
+    DrillDownPageID=Page5408908;
+  }
+  FIELDS
+  {
+    { 10  ;   ;Name                ;Text250       ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 15  ;   ;Schema Type         ;Option        ;OptionCaptionML=[DEU=ECMBridge Schema,SAPERION DDC;
+                                                                    ENU=ECMBridge Schema,SAPERION DDC];
+                                                   OptionString=ECMBridge,SAPERION }
+    { 20  ;   ;Number Of Fields    ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("ECMBridge Schema Field" WHERE (Schema Name=FIELD(Name)));
+                                                   CaptionML=[DEU=Anzahl Felder;
+                                                              ENU=Number Of Fields];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Name,Schema Type                        ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge
+      ------------------------------------------------------------------------------
+      Table for ECMBridge holds a copy of all Recordtree Nodes defined in ECMBridge
+      Configuration
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/sr    Stefan Reck
+      HAG/kh    Klaus Haslach
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2012-12-17  HAG/sr              Create table ...
+      001       2015-10-20  HAG/kh              SAPERION Direct Access added ("Schema Type")
+    }
+    END.
+  }
+}
+

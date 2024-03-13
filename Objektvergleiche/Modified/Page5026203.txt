@@ -1,0 +1,128 @@
+OBJECT Page 5026203 HR Cockpit Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA13.00,KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Personalcockpit Einrichtung;
+               ENU=HR Cockpit Setup];
+    ApplicationArea=#KVSPSABasic;
+    SourceTable=Table5025890;
+    PageType=List;
+    UsageCategory=Administration;
+  }
+  CONTROLS
+  {
+    { 5025850;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5025851;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5025852;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="User ID";
+                ImplicitType=Code50 }
+
+    { 5025858;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="No. Series Vendor";
+                ImplicitType=Code20 }
+
+    { 50000;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Use No. from Employee/Vendor";
+                ImplicitType=Boolean }
+
+    { 50001;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Use No. from Employee/Res.";
+                ImplicitType=Boolean }
+
+    { 5025853;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Vendor Posting Group";
+                ImplicitType=Code20 }
+
+    { 5025854;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Payment Terms Code";
+                ImplicitType=Code10 }
+
+    { 5025855;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Payment Method Code";
+                ImplicitType=Code10 }
+
+    { 5025856;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Application Method";
+                ImplicitType=Option }
+
+    { 5025857;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Gen. Bus. Posting Group";
+                ImplicitType=Code20 }
+
+    { 5025859;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="VAT Bus. Posting Group";
+                ImplicitType=Code20 }
+
+    { 5025860;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Gen. Prod. Posting Group";
+                ImplicitType=Code20 }
+
+    { 5025861;2;Field     ;
+                ApplicationArea=#KVSPSABasic;
+                SourceExpr="Name Format";
+                ImplicitType=Option }
+
+    { 5025862;2;Field     ;
+                SourceExpr="Res. Prices Mandatory";
+                ImplicitType=Boolean }
+
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Default Effort Type Code";
+                ImplicitType=Code20 }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -------------------------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      HR Cockpit Setup
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      000 2016-01-18  stw  975          created (Combination of Create HR / Synchronisation HR)
+      001 2018-12-18  mr   2117         new field "Res. Prices Mandatory"
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-25  stw     59           Effort Type Inserted
+                              208          Add "Use No. from Employee" for Res/For Vendor
+    }
+    END.
+  }
+}
+

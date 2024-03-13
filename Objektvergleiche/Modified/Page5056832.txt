@@ -1,0 +1,311 @@
+OBJECT Page 5056832 Performance-Review/TM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.09.19;
+    Time=19:30:27;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Performance-Review;
+               ENU=Performance-Review];
+    SourceTable=Table5056260;
+    PageType=ListPlus;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1113500002;  ;ActionContainer;
+                      Name=<Action1900000001>;
+                      CaptionML=DEU=<Action1900000001>;
+                      ActionContainerType=ActionItems }
+      { 1113500000;1 ;ActionGroup;
+                      Name=<Action1113500002>;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1000000003;2 ;Action    ;
+                      Name=<Action5>;
+                      CaptionML=[DEU=A&n Excel Åbertragen;
+                                 ENU=To Excel];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Enabled=GbPermissionEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Excel;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF GtFilterEmployee = '' THEN BEGIN
+                                   MESSAGE(TgError001);
+                                 END ELSE BEGIN
+                                   ExportToExcel;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000003;0;Container;
+                ContainerType=ContentArea }
+
+    { 1900000002;1;Group  ;
+                CaptionML=[DEU=Filter;
+                           ENU=Filter] }
+
+    { 1000000004;2;Field  ;
+                Name=GtFilterEmployee;
+                CaptionML=[DEU=Personalfilter;
+                           ENU=Employee Filter];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterEmployee;
+                OnLookup=VAR
+                           LiCount@1113500002 : Integer;
+                           LbFlag@1113500003 : Boolean;
+                           LcEmplNo@1113500004 : Code[20];
+                         BEGIN
+                           IF PAGE.RUNMODAL(5056276,GrEmployee) = ACTION::LookupOK THEN BEGIN
+                             LcEmplNo := GrEmployee."No.";
+                             IF LcEmplNo <> '' THEN BEGIN
+                               GtFilterEmployee := LcEmplNo;
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Text30 }
+
+    { 1000000000;2;Field  ;
+                Name=GtFilterCompGoalPotGroup;
+                CaptionML=[DEU=Kompetenz/Ziel/Potenzial-Filter;
+                           ENU=Comp/Goal/Pot-Filtre];
+                ApplicationArea=#All;
+                SourceExpr=GtFilterCompGoalPotGroup;
+                TableRelation=EmployeeCGPGroup/TM.CompGoalPotGroupNo;
+                OnLookup=VAR
+                           LcCGPGroupNo@1000000000 : Code[30];
+                         BEGIN
+                           GrEmplCGPGroup.RESET;
+                           GrEmplCGPGroup.SETRANGE(GrEmplCGPGroup."Employee No.",GtFilterEmployee);
+                           IF PAGE.RUNMODAL(5056779,GrEmplCGPGroup) = ACTION::LookupOK THEN BEGIN
+                             LcCGPGroupNo := GrEmplCGPGroup.CompGoalPotGroupNo;
+                             IF LcCGPGroupNo <> '' THEN BEGIN
+                               GtFilterCompGoalPotGroup := LcCGPGroupNo;
+                             END;
+                           END;
+                         END;
+
+                ImplicitType=Text30 }
+
+    { 1000000001;2;Field  ;
+                Name=GdFromDate;
+                CaptionML=[DEU=Von Datum;
+                           ENU=From Date];
+                ApplicationArea=#All;
+                SourceExpr=GdFrDate;
+                ImplicitType=Date }
+
+    { 1000000002;2;Field  ;
+                Name=GdToDate;
+                CaptionML=[DEU=Bis Datum;
+                           ENU=To Date];
+                ApplicationArea=#All;
+                SourceExpr=GdToDate;
+                ImplicitType=Date }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1000000009 : Codeunit 5056250;
+      GuApplServices@1000000008 : Codeunit 5056255;
+      GrEmployee@1000000004 : Record 5056260;
+      GrCGPGroup@1000000002 : Record 5056273;
+      GrEmplCGPGroup@1000000001 : Record 5056431;
+      GoPermissionType@1000000011 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000010 : Boolean;
+      GtFilterCompGoalPotGroup@1000000000 : Text[30];
+      GtFilterEmployee@1000000003 : Text[30];
+      GdFrDate@1113500038 : Date;
+      GdToDate@1113500039 : Date;
+      TgText001@1000000005 : TextConst 'DEU=Performance Review;ENU=Performance Trend';
+      TgError001@1000000006 : TextConst 'DEU=Bitte zuerst einen Mitarbeiter auswÑhlen;ENU=Please select an Employee first';
+      GcEmplNo@1000000007 : Code[10];
+      TgError999@1000000012 : TextConst 'DEU=Bearbeitung des Datensatzes fÅr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE Def@1000000000(PcEmplNo@1000000001 : Code[20]);
+    BEGIN
+      GtFilterEmployee := PcEmplNo;
+    END;
+
+    PROCEDURE ExportToExcel@1000000005();
+    VAR
+      ExcelApplication@1000000008 : Automation "{00020813-0000-0000-C000-000000000046} 1.9:{00024500-0000-0000-C000-000000000046}:'Microsoft Excel 16.0 Object Library'.Application";
+      ExcelWorkbooks@1000000007 : Automation "{00020813-0000-0000-C000-000000000046} 1.9:{000208DB-0000-0000-C000-000000000046}:'Microsoft Excel 16.0 Object Library'.Workbooks";
+      ExcelWorkbook@1000000006 : Automation "{00020813-0000-0000-C000-000000000046} 1.9:{00020819-0000-0000-C000-000000000046}:'Microsoft Excel 16.0 Object Library'.Workbook";
+      ExcelWorkSheet@1000000005 : Automation "{00020813-0000-0000-C000-000000000046} 1.9:{00020820-0000-0000-C000-000000000046}:'Microsoft Excel 16.0 Object Library'.Worksheet";
+      ExcelRange@1000000004 : Automation "{00020813-0000-0000-C000-000000000046} 1.9:{00020846-0000-0000-C000-000000000046}:'Microsoft Excel 16.0 Object Library'.Range";
+      ExcelChart@1000000003 : Automation "{00020813-0000-0000-C000-000000000046} 1.9:{00020821-0000-0000-C000-000000000046}:'Microsoft Excel 16.0 Object Library'.Chart";
+      LiI@1000000002 : Integer;
+      LiIMax@1000000011 : Integer;
+      LtField@1000000001 : Text[10];
+      LtCell@1000000000 : Text[3];
+      LcGroupNo@1000000010 : Code[20];
+      LiGroup@1000000009 : Integer;
+    BEGIN
+      CREATE(ExcelApplication,TRUE,TRUE);
+      ExcelApplication.Visible(TRUE);
+      ExcelWorkbooks := ExcelApplication.Workbooks();
+      ExcelWorkbook := ExcelWorkbooks.Add();
+      ExcelWorkSheet := ExcelWorkbook.ActiveSheet();
+      ExcelRange := ExcelWorkSheet.Cells();
+
+      LiI := 3;
+      LiGroup := 1;
+      LcGroupNo := '';
+
+      GrEmplCGPGroup.RESET;
+      GrEmplCGPGroup.SETRANGE(GrEmplCGPGroup."Employee No.",GtFilterEmployee);
+      IF GrEmplCGPGroup.FIND('-') THEN BEGIN
+        GrEmplCGPGroup.CALCFIELDS(GrEmplCGPGroup.Name);
+        ExcelRange.Item(1,2,TgText001 + ' ' + GrEmplCGPGroup.Name);
+        IF GtFilterCompGoalPotGroup <> '' THEN BEGIN
+          GrEmplCGPGroup.SETRANGE(GrEmplCGPGroup.CompGoalPotGroupNo,GtFilterCompGoalPotGroup);
+          IF GrEmplCGPGroup.FIND('-') THEN BEGIN
+            IF (GdFrDate <> 0D) AND (GdToDate <> 0D) THEN BEGIN
+              GrEmplCGPGroup.SETRANGE(GrEmplCGPGroup.DimensionFromDate,GdFrDate,GdToDate);
+              GrEmplCGPGroup.SETRANGE(GrEmplCGPGroup.DimensionToDate,GdFrDate,GdToDate);
+              IF GrEmplCGPGroup.FIND('-') THEN BEGIN
+                REPEAT
+                  IF (LcGroupNo = '') OR (LcGroupNo <> GrEmplCGPGroup.CompGoalPotGroupNo) THEN BEGIN
+                    LcGroupNo := GrEmplCGPGroup.CompGoalPotGroupNo;
+                    LiI := 3;
+                    LiGroup := LiGroup + 1;
+                    ExcelRange.Item(LiI,LiGroup,GrEmplCGPGroup.CompGoalPotGroupNo);
+                  END;
+                  LiI := LiI + 1;
+                  IF LiI > LiIMax THEN
+                    LiIMax := LiI;
+                  ExcelRange.Item(LiI,1,GrEmplCGPGroup.DimensionFromDate);
+                  ExcelRange.Item(LiI,LiGroup,FORMAT(GrEmplCGPGroup.AssessmentResult));
+                UNTIL GrEmplCGPGroup.NEXT = 0;
+              END;
+            END ELSE BEGIN
+              REPEAT
+                IF (LcGroupNo = '') OR (LcGroupNo <> GrEmplCGPGroup.CompGoalPotGroupNo) THEN BEGIN
+                  LcGroupNo := GrEmplCGPGroup.CompGoalPotGroupNo;
+                  LiI := 3;
+                  LiGroup := LiGroup + 1;
+                  ExcelRange.Item(LiI,LiGroup,GrEmplCGPGroup.CompGoalPotGroupNo);
+                END;
+                LiI := LiI + 1;
+                IF LiI > LiIMax THEN
+                  LiIMax := LiI;
+                ExcelRange.Item(LiI,1,GrEmplCGPGroup.DimensionFromDate);
+                ExcelRange.Item(LiI,LiGroup,FORMAT(GrEmplCGPGroup.AssessmentResult));
+              UNTIL GrEmplCGPGroup.NEXT = 0;
+            END;
+          END;
+        END ELSE BEGIN
+          IF (GdFrDate <> 0D) AND (GdToDate <> 0D) THEN BEGIN
+            GrEmplCGPGroup.SETRANGE(GrEmplCGPGroup.DimensionFromDate,GdFrDate,GdToDate);
+            GrEmplCGPGroup.SETRANGE(GrEmplCGPGroup.DimensionToDate,GdFrDate,GdToDate);
+            IF GrEmplCGPGroup.FIND('-') THEN BEGIN
+              REPEAT
+                IF (LcGroupNo = '') OR (LcGroupNo <> GrEmplCGPGroup.CompGoalPotGroupNo) THEN BEGIN
+                  LcGroupNo := GrEmplCGPGroup.CompGoalPotGroupNo;
+                  LiI := 3;
+                  LiGroup := LiGroup + 1;
+                  ExcelRange.Item(LiI,LiGroup,GrEmplCGPGroup.CompGoalPotGroupNo);
+                END;
+                LiI := LiI + 1;
+                IF LiI > LiIMax THEN
+                  LiIMax := LiI;
+                ExcelRange.Item(LiI,1,GrEmplCGPGroup.DimensionFromDate);
+                ExcelRange.Item(LiI,LiGroup,FORMAT(GrEmplCGPGroup.AssessmentResult));
+              UNTIL GrEmplCGPGroup.NEXT = 0;
+            END;
+          END ELSE BEGIN
+            REPEAT
+              IF (LcGroupNo = '') OR (LcGroupNo <> GrEmplCGPGroup.CompGoalPotGroupNo) THEN BEGIN
+                LcGroupNo := GrEmplCGPGroup.CompGoalPotGroupNo;
+                LiI := 3;
+                LiGroup := LiGroup + 1;
+                ExcelRange.Item(LiI,LiGroup,GrEmplCGPGroup.CompGoalPotGroupNo);
+              END;
+              LiI := LiI + 1;
+              IF LiI > LiIMax THEN
+                LiIMax := LiI;
+              ExcelRange.Item(LiI,1,GrEmplCGPGroup.DimensionFromDate);
+              ExcelRange.Item(LiI,LiGroup,FORMAT(GrEmplCGPGroup.AssessmentResult));
+            UNTIL GrEmplCGPGroup.NEXT = 0;
+          END;
+        END;
+      END;
+
+      GrEmplCGPGroup.CALCFIELDS(GrEmplCGPGroup.Name);
+
+      ExcelWorkSheet.Range('B1').Font.Bold := TRUE;
+
+      LtCell := ExcelColNum2AlphRecursive(LiGroup) + FORMAT(LiIMax);
+      ExcelChart := ExcelWorkbook.Charts.Add();
+      ExcelRange := ExcelWorkSheet.Range('A3',LtCell);
+      ExcelChart.ChartWizard(ExcelRange,
+                              //52,            //Gallery: ChartType-Enumeration -> xlColumnStacked100
+                              51,              //Gallery: ChartType-Enumeration -> xlColumnClustered
+                              1,               //Format: The option number for the built-in auto formats.
+                              1,               //PlotBy: An integer specifying whether the data for each series is in rows or columns.
+                              1,               //CategoryLabels: An integer specifying whether the data for each series is in rows or
+                                               //                columns.
+                              1,               //SeriesLabels: An integer specifying the number of rows or columns within the source
+                                               //              range that contains series labels.
+                              TRUE,            //HasLgend: TRUE to include a legend.
+                              TgText001 + ' ' + GrEmplCGPGroup.Name);
+    END;
+
+    PROCEDURE ExcelColNum2AlphRecursive@1000000012(PiColNo@1000000001 : Integer) RtCol : Text[10];
+    VAR
+      LiAlpha@1000000000 : Integer;
+      LiRemainder@1000000002 : Integer;
+      LaRemainder@1000000003 : Char;
+      LaColNo@1000000004 : Char;
+    BEGIN
+      IF PiColNo <= 26 THEN BEGIN
+        LaColNo := PiColNo + 64;
+        RtCol := FORMAT(LaColNo);
+      END ELSE BEGIN
+        LiRemainder := PiColNo MOD 26;
+        LiAlpha := ROUND(PiColNo / 26,1.0,'<');
+        IF LiRemainder = 0 THEN BEGIN
+            LiRemainder := 26;
+            LiAlpha := LiAlpha - 1;
+        END;
+        LaRemainder := LiRemainder + 64;
+        RtCol := ExcelColNum2AlphRecursive(LiAlpha) + FORMAT(LaRemainder);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

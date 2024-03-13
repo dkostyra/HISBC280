@@ -1,0 +1,151 @@
+OBJECT Page 14123664 ES Trace Clients
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.10.19;
+    Time=12:00:00;
+    Version List=ES1.41.57;
+  }
+  PROPERTIES
+  {
+    CaptionML=ENU=Trace Clients;
+    ApplicationArea=#All;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table14123659;
+    PageType=List;
+    UsageCategory=Lists;
+    OnOpenPage=BEGIN
+                 ESSecuritySetup.TestPublishCompany;
+
+                 IF ESSecuritySetup."Remove Specific Table Perm." THEN
+                   SETFILTER("Object Type Filter",'<>1');
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1240520026;1 ;ActionGroup;
+                      CaptionML=ENU=T&race }
+      { 1240520027;2 ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=ENU=Trace Events;
+                      ApplicationArea=#ALL;
+                      RunObject=Page 14123665;
+                      RunPageLink=Recording Code=FIELD(Recording Code),
+                                  SPID=FIELD(SPID),
+                                  Company Name=FIELD(Company Name);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1240520000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1240520001;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Recording Code";
+                Visible=FALSE;
+                ImplicitType=Code30 }
+
+    { 1240520003;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=SPID;
+                ImplicitType=Integer }
+
+    { 1240520011;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Include in Rec. Permissions";
+                ImplicitType=Boolean }
+
+    { 1240520030;2;Field  ;
+                CaptionML=ENU=Client Information;
+                ApplicationArea=#ALL;
+                SourceExpr=ClientInformationText;
+                ImplicitType=Text250 }
+
+    { 1240520020;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=DatabaseName;
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 1240520005;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=LoginName;
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 1240520018;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Company Name";
+                Visible=FALSE;
+                ImplicitType=Text30 }
+
+    { 1240520016;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Trace Events";
+                ImplicitType=Integer }
+
+    { 1240520024;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="Object Trace Events";
+                ImplicitType=Integer }
+
+    { 1240520028;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr="TableData Trace Events";
+                ImplicitType=Integer }
+
+    { 1240520034;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Reads;
+                ImplicitType=Decimal }
+
+    { 1240520036;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Writes;
+                ImplicitType=Decimal }
+
+    { 1240520032;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=Duration;
+                ImplicitType=Decimal }
+
+    { 1240520022;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=HostName;
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 1240520007;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=ApplicationName;
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 1240520009;2;Field  ;
+                ApplicationArea=#ALL;
+                SourceExpr=ClientProcessID;
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+    VAR
+      ESSecuritySetup@1240520001 : Record 14123521;
+
+    BEGIN
+    END.
+  }
+}
+

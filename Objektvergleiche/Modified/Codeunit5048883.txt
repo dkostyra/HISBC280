@@ -1,0 +1,3900 @@
+OBJECT Codeunit 5048883 Purchase Lib
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.11.22;
+    Time=15:45:57;
+    Version List=ZPE14.00.30,KVS14.06;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5048855=rimd,
+                TableData 5048856=rimd,
+                TableData 5048857=rimd,
+                TableData 5048899=rimd;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      PurchSetup@5048757 : Record 312;
+      TextConsLngLib@5048755 : Report 5048761;
+      ItemPostLib@5048756 : Codeunit 5048754;
+      PurchSetupIsGeted@5048758 : Boolean;
+      C_KFW001@5048750 : TextConst 'DEU=Interner Fehler in Codeunit 5048883, Funktion %1: Parameter %2 (%3) ist ungÅltig.;ENU=Internal error in codeunit 5048883, function %1: Parameter %2 (%3) is not valid.';
+      C_KFW002@5048751 : TextConst 'DEU=Einkaufsbelege vom Typ %1 existieren nicht.;ENU=Purchase documents of type %1 do not exist.';
+      C_KFW_FieldNegativeErr@5048752 : TextConst 'DEU=darf nicht negativ sein;ENU=must not be negative';
+      C_KFW_ManualReleaseNecessaryErr@5487185 : TextConst 'DEU=Bitte geben Sie den Beleg %1 %2 noch einmal manuell frei.;ENU=Please release the Document %1 %2 again manually.';
+      SkipErroratNumbering@5487188 : Boolean;
+      SkipShowNumberingPage@5487187 : Boolean;
+
+    LOCAL PROCEDURE GetPurchSetup@5048751();
+    BEGIN
+      // START KFW045.dm
+      // Local = Yes
+      // STOP KFW045.dm
+
+      // start KFW33.ms
+      IF NOT PurchSetupIsGeted THEN BEGIN
+        PurchSetup.GET;
+        PurchSetupIsGeted := TRUE;
+      END;
+      // stop KFW33.ms
+    END;
+
+    PROCEDURE CreatePurchHeaderFromVend@5048773(VendPar@5048750 : Record 23;DocTypePar@5048751 : Option);
+    VAR
+      PayToVendLoc@5048753 : Record 23;
+      PurchHeaderLoc@5048752 : Record 38;
+    BEGIN
+      // Create and show a purchase document (starting from a vendor)
+
+      // Start KFW036.wme
+      WITH PurchHeaderLoc DO BEGIN
+        VendPar.TESTFIELD("No.");
+        IF NOT (DocTypePar IN ["Document Type"::Quote.."Document Type"::"Return Order"]) THEN
+          ERROR(
+            C_KFW001,
+            'CreatePurchHeaderFromVend','docTypePar',FORMAT(DocTypePar));
+
+        VendPar.CheckBlockedVendOnDocs(VendPar,FALSE);
+        VendPar.TESTFIELD("Gen. Bus. Posting Group");
+
+        IF VendPar."Pay-to Vendor No." = '' THEN BEGIN
+          PayToVendLoc := VendPar;
+        END ELSE BEGIN
+          PayToVendLoc.GET(VendPar."Pay-to Vendor No.");
+          PayToVendLoc.CheckBlockedVendOnDocs(PayToVendLoc,FALSE);
+        END;
+
+        PayToVendLoc.TESTFIELD("Vendor Posting Group");
+
+        INIT;
+        "Document Type" := DocTypePar;
+        "No." := '';
+        INSERT(TRUE);
+        COMMIT;
+
+        SetCurrentFieldNo(FIELDNO("Buy-from Vendor No."));
+        VALIDATE("Buy-from Vendor No.",VendPar."No.");
+        SetCurrentFieldNo(0);
+
+        MODIFY(TRUE);
+        COMMIT;
+
+        ShowPurchDoc(PurchHeaderLoc);
+      END; // WITH purchHeaderLoc DO
+      // Stop KFW036.wme
+    END;
+
+    PROCEDURE CreatePurchHeaderForSalesOrder@5048752(VAR PurchHeaderVar@5487185 : Record 38;VendorNoPar@5487186 : Code[20];SalesHeaderPar@5048755 : Record 36);
+    BEGIN
+      // start kfw01.mkl + kfw19.MS + KFW036.wme + kfw037.stw
+      //
+      // Creates a purchase header for a sales order
+      //
+
+      // start kfw19.MS:
+      // paramterlist of the function changed:
+      // - old (deleted): sellToCustNoPar, shipToCodePar
+      // - new:           salesHeaderPar
+
+      SalesHeaderPar.TESTFIELD("Document Type",SalesHeaderPar."Document Type"::Order);
+      SalesHeaderPar.TESTFIELD("Sell-to Customer No.");
+
+      CLEAR(PurchHeaderVar);
+      PurchHeaderVar."Document Type" := PurchHeaderVar."Document Type"::Order;
+      PurchHeaderVar.INSERT(TRUE);
+
+      PurchHeaderVar.VALIDATE("Buy-from Vendor No.",VendorNoPar);
+
+      PurchHeaderVar.VALIDATE("Sell-to Customer No.",SalesHeaderPar."Sell-to Customer No.");
+      PurchHeaderVar.VALIDATE("Ship-to Code",SalesHeaderPar."Ship-to Code");
+      PurchHeaderVar."Ship-to Name" := SalesHeaderPar."Ship-to Name";
+      PurchHeaderVar."Ship-to Name 2" := SalesHeaderPar."Ship-to Name 2";
+      PurchHeaderVar."Ship-to Address" := SalesHeaderPar."Ship-to Address";
+      PurchHeaderVar."Ship-to Address 2" := SalesHeaderPar."Ship-to Address 2";
+      PurchHeaderVar."Ship-to City" := SalesHeaderPar."Ship-to City";
+      PurchHeaderVar."Ship-to Contact" := SalesHeaderPar."Ship-to Contact";
+      PurchHeaderVar."Ship-to Post Code" := SalesHeaderPar."Ship-to Post Code";
+      PurchHeaderVar."Ship-to County" := SalesHeaderPar."Ship-to County";
+      PurchHeaderVar."Ship-to Country/Region Code" := SalesHeaderPar."Ship-to Country/Region Code";
+      PurchHeaderVar."Ship-to Name 3" := SalesHeaderPar."Ship-to Name 3";
+      // start zpe011.cj
+      OnCreatePurchHeaderForSalesOrderBeforePurchHeaderModify(PurchHeaderVar);
+      // stop zpe011.cj
+      PurchHeaderVar.MODIFY(TRUE);
+      // stop kfw01.mkl + kfw19.MS + KFW036.wme + kfw037.stw
+    END;
+
+    LOCAL PROCEDURE ShowPurchDoc@5048774(PurchHeaderPar@5048750 : Record 38);
+    BEGIN
+      // START KFW045.dm
+      // Set Local = Yes;
+      // STOP KFW045.dm
+
+      // Show a purchase document using PAGE.RUN (see function LookupPurchDocByHeader)
+
+      // Start KFW036.wme
+      WITH PurchHeaderPar DO BEGIN
+        TESTFIELD("No.");
+
+        CASE "Document Type" OF
+          "Document Type"::Quote:
+            BEGIN
+              PAGE.RUN(PAGE::"Purchase Quote",PurchHeaderPar);
+            END;
+          "Document Type"::Order:
+            BEGIN
+              PAGE.RUN(PAGE::"Purchase Order",PurchHeaderPar);
+            END;
+          "Document Type"::Invoice:
+            BEGIN
+              PAGE.RUN(PAGE::"Purchase Invoice",PurchHeaderPar);
+            END;
+          "Document Type"::"Credit Memo":
+            BEGIN
+              PAGE.RUN(PAGE::"Purchase Credit Memo",PurchHeaderPar);
+            END;
+          "Document Type"::"Blanket Order":
+            BEGIN
+              PAGE.RUN(PAGE::"Blanket Purchase Order",PurchHeaderPar);
+            END;
+          "Document Type"::"Return Order":
+            BEGIN
+              PAGE.RUN(PAGE::"Purchase Return Order",PurchHeaderPar);
+            END;
+          ELSE
+            ERROR(C_KFW002,"Document Type");
+        END;
+      END; // WITH purchHeaderPar DO
+      // Stop KFW036.wme
+    END;
+
+    PROCEDURE LookupPurchDocByHeader@5487194(PurchHeaderPar@5487185 : Record 38);
+    BEGIN
+      // start kfw01.mkl
+      //
+      // Opens a purchase document by the purchase header using PAGE.RUNMODAL (see function ShowPurchDoc)
+      //
+
+      CASE PurchHeaderPar."Document Type" OF
+
+        PurchHeaderPar."Document Type"::Quote:
+          BEGIN
+            PAGE.RUNMODAL(PAGE::"Purchase Quote",PurchHeaderPar);
+          END;
+
+        PurchHeaderPar."Document Type"::Order:
+          BEGIN
+            PAGE.RUNMODAL(PAGE::"Purchase Order",PurchHeaderPar);
+          END;
+
+        PurchHeaderPar."Document Type"::Invoice:
+          BEGIN
+            PAGE.RUNMODAL(PAGE::"Purchase Invoice",PurchHeaderPar);
+          END;
+
+        PurchHeaderPar."Document Type"::"Credit Memo":
+          BEGIN
+            PAGE.RUNMODAL(PAGE::"Purchase Credit Memo",PurchHeaderPar);
+          END;
+
+        PurchHeaderPar."Document Type"::"Blanket Order":
+          BEGIN
+            PAGE.RUNMODAL(PAGE::"Blanket Purchase Order",PurchHeaderPar);
+          END;
+
+        PurchHeaderPar."Document Type"::"Return Order":
+          BEGIN
+            PAGE.RUNMODAL(PAGE::"Purchase Return Order",PurchHeaderPar);
+          END;
+
+        ELSE BEGIN
+          // START ZPE009.stw
+          PurchHeaderPar.FIELDERROR("Document Type");
+          // STOP ZPE009.stw
+        END;
+      END;
+      // stop kfw01.mkl
+    END;
+
+    PROCEDURE CalcDUnitCostInPurchPrice@5048853(VAR PurchPriceVar@5487185 : Record 7012);
+    VAR
+      HandledLoc@5487186 : Boolean;
+    BEGIN
+      // this function will be called in Table "Purchase Price" in OnValidate of field "Direct Unit Cost"
+      // kfw04.ms
+      // start zpe011.cj
+      HandledLoc := FALSE;
+      OnBeforeCalcDUnitCostInPurchPrice(PurchPriceVar,HandledLoc);
+      IF HandledLoc THEN BEGIN
+        EXIT;
+      END;
+      // stop zpe011.cj
+
+      WITH PurchPriceVar DO BEGIN
+        IF "Price Unit" = 0 THEN BEGIN
+          "Price Unit" := 1;
+        END;
+        "Direct Unit Cost (Price Unit)" := "Direct Unit Cost" * "Price Unit";
+      END;
+    END;
+
+    PROCEDURE CalcDUnitCostPUInPurchPrice@5048779(VAR PurchPriceVar@5487185 : Record 7012);
+    VAR
+      PurchPriceLoc@5487186 : Record 7012;
+    BEGIN
+      // this function will be called in Table "Purchase Price" in OnValidate of field "Direct Unit Cost (PU)"
+      // kfw04.ms
+
+      PurchPriceLoc.COPY(PurchPriceVar);
+      WITH PurchPriceLoc DO BEGIN
+        IF "Price Unit" = 0 THEN BEGIN
+          "Price Unit" := 1;
+        END;
+        VALIDATE("Direct Unit Cost",ROUND("Direct Unit Cost (Price Unit)" / "Price Unit",0.00001));
+      END;
+      PurchPriceVar := PurchPriceLoc;
+      // stop kfw04.MS
+    END;
+
+    PROCEDURE CalcPUInPurchPrice@5048778(VAR PurchPriceVar@5487185 : Record 7012);
+    VAR
+      HandledLoc@5487186 : Boolean;
+    BEGIN
+      // this function will be called in Table "Purchase Price" in OnValidate of Field "Price Unit"
+      // kfw04.ms
+
+      // start zpe011.cj
+      HandledLoc := FALSE;
+      OnBeforeCalcPUInPurchPrice(PurchPriceVar,HandledLoc);
+      IF HandledLoc THEN BEGIN
+        EXIT;
+      END;
+      // stop zpe011.cj
+
+      WITH PurchPriceVar DO BEGIN
+        TESTFIELD("Price Unit");
+        "Direct Unit Cost (Price Unit)" := ROUND("Direct Unit Cost" * "Price Unit",0.00001);
+      END;
+    END;
+
+    PROCEDURE CalcNoInPurchLine@5048777(VAR PurchLineVar@5487185 : Record 39);
+    VAR
+      HandledLoc@5487186 : Boolean;
+    BEGIN
+      // this function will be called in Table "Purchase Line" in OnValidate of field "No."
+      // kfw04.ms
+
+      WITH PurchLineVar DO BEGIN
+        IF (Type <> Type::" ") AND ("No." <> '') THEN BEGIN
+          IF "Price Unit" = 0 THEN BEGIN
+            "Price Unit" := 1;
+          END;
+        END ELSE BEGIN
+          "Price Unit" := 0;
+        END;
+
+      // start zpe011.cj
+        HandledLoc := FALSE;
+        OnBeforeCalcNoInPurchLine(PurchLineVar,HandledLoc);
+        IF HandledLoc THEN BEGIN
+          EXIT;
+        END;
+        // stop zpe011.cj
+        "Direct Unit Cost (Price Unit)" := "Direct Unit Cost" * "Price Unit";
+      END;
+    END;
+
+    PROCEDURE CalcDUnitCostInPurchLine@5048772(VAR PurchLineVar@5487185 : Record 39);
+    VAR
+      C_KFW001Loc@5048750 : TextConst 'DEU=" muss 0 sein, wenn %1 %2 ist.";ENU=" must be 0 when %1 is %2."';
+      HandledLoc@5487186 : Boolean;
+    BEGIN
+      // this function will be called in Table "Purchase Line" in OnValidate of field "Direct Unit Cost"
+      // kfw04.ms
+
+      WITH PurchLineVar DO BEGIN
+
+      // start zpe011.cj
+        HandledLoc := FALSE;
+        OnBeforeCalcDUnitCostInPurchLine(PurchLineVar,HandledLoc);
+        IF HandledLoc THEN BEGIN
+          EXIT;
+        END;
+        // stop zpe011.cj
+        IF "Price Unit" = 0 THEN BEGIN
+          "Price Unit" := 1;
+        END;
+        "Direct Unit Cost (Price Unit)" := "Direct Unit Cost" * "Price Unit";
+
+        // start kfw05.ajy,MS, kfw23.MS
+        IF (Type IN [Type::Subtotal,Type::"End-Subtotal/Bundle",Type::Bundle,Type::Heading]) AND ("Direct Unit Cost" <> 0) THEN
+          FIELDERROR("Direct Unit Cost",
+            STRSUBSTNO(
+              C_KFW001Loc,
+              FIELDCAPTION(Type),FORMAT(Type)));
+        IF NOT "Print Line" THEN BEGIN
+          "Print Line" := "Direct Unit Cost" <> 0;
+        END;
+        // stop kfw05.ajy,MS, kfw23.MS
+      END;
+    END;
+
+    PROCEDURE CalcDUnitCostPUInPurchLine@5048754(VAR PurchLineVar@5487185 : Record 39);
+    VAR
+      PurchLineLoc@5048750 : Record 39;
+      HandledLoc@5487186 : Boolean;
+    BEGIN
+      // this function will be called in Table "Purchase Line" in OnValidate of field "Direct Unit Cost (PU)"
+      // kfw04.ms
+
+      PurchLineLoc.COPY(PurchLineVar);
+      WITH PurchLineLoc DO BEGIN
+        // start zpe011.cj
+        HandledLoc := FALSE;
+        OnBeforeCalcDUnitCostPUInPurchLine(PurchLineVar,HandledLoc);
+        IF HandledLoc THEN BEGIN
+          EXIT;
+        END;
+        // stop zpe011.cj
+        IF "Price Unit" = 0 THEN BEGIN
+          "Price Unit" := 1;
+        END;
+        VALIDATE("Direct Unit Cost",ROUND("Direct Unit Cost (Price Unit)" / "Price Unit",0.00001));
+      END;
+      PurchLineVar := PurchLineLoc;
+    END;
+
+    PROCEDURE CalcPUInPurchLine@5048753(VAR PurchLineVar@5048750 : Record 39);
+    VAR
+      HandledLoc@5487185 : Boolean;
+    BEGIN
+      // this function will be called in Table "Purchase Line" in OnValidate of Field "Price Unit"
+      // kfw04.ms
+
+      WITH PurchLineVar DO BEGIN
+        IF (Type = Type::" ") OR ("No." = '') THEN BEGIN
+          TESTFIELD("Price Unit",0);
+        END ELSE BEGIN
+          // start zpe011.cj
+          HandledLoc := FALSE;
+          OnBeforeCalcPUInPurchLine(PurchLineVar,HandledLoc);
+          IF HandledLoc THEN BEGIN
+            EXIT;
+          END;
+          // stop zpe011.cj
+          TESTFIELD("Price Unit");
+          "Direct Unit Cost (Price Unit)" := ROUND("Direct Unit Cost" * "Price Unit",0.00001);
+        END;
+      END;
+    END;
+
+    PROCEDURE CopyPriceUnitFromPurchPriceToPurchLine@5048750(PurchPricePar@5048751 : Record 7012;VAR PurchLineVar@5048750 : Record 39);
+    BEGIN
+      // Start kfw043.wme
+      WITH PurchLineVar DO BEGIN
+        PurchPricePar.TESTFIELD("Price Unit");
+        "Price Unit" := PurchPricePar."Price Unit";
+        "Direct Unit Cost (Price Unit)" := ROUND("Direct Unit Cost" * "Price Unit",0.00001);
+      END;
+      // Stop kfw043.wme
+    END;
+
+    PROCEDURE SetPurchLinePriceOriginFromPurchPrice@5048781(VAR PurchLineVar@5048751 : Record 39;PurchPricePar@5048750 : Record 7012);
+    BEGIN
+      // This function is called in codeunit 7010 to set "Price Origin"
+
+      // Start kfw043.wme
+      WITH PurchLineVar DO BEGIN
+        IF PurchPricePar."Price Descended From Item" THEN BEGIN
+          "Price Origin" := "Price Origin"::Item;
+        END ELSE BEGIN
+          CASE PurchPricePar.Type OF
+            PurchPricePar.Type::Item:
+              BEGIN
+                "Price Origin" := "Price Origin"::"Purchase Price";
+              END;
+            PurchPricePar.Type::"Item Price Group":
+              BEGIN
+                "Price Origin" := "Price Origin"::"Item Price Group";
+              END;
+            ELSE
+              PurchPricePar.FIELDERROR(Type);
+          END;
+        END;
+      END;
+      // Stop kfw043.wme
+    END;
+
+    PROCEDURE SetPurchLineLineDiscOriginFromPurchLineDisc@5048768(VAR PurchLineVar@5048751 : Record 39;PurchLineDiscPar@5048750 : Record 7014);
+    BEGIN
+      // This function is called in codeunit 7010 to set "Line Discount Origin"
+
+      // Start kfw043.wme
+      WITH PurchLineVar DO BEGIN
+        IF PurchLineDiscPar."Discount Descended From Item" THEN BEGIN
+          "Line Discount Origin" := "Line Discount Origin"::Item;
+        END ELSE BEGIN
+          "Line Discount Origin" := "Line Discount Origin"::"Purchase Line Discount";
+        END;
+      END;
+      // Stop kfw043.wme
+    END;
+
+    [External]
+    PROCEDURE SetSkipErroratNumbering@5487187(SkipErroratNumberingPar@5487185 : Boolean);
+    BEGIN
+      // Start ZPE003.tme
+      // to set a parameter that suppresses the error message in the function EvaluatePurchaseLine
+      SkipErroratNumbering := SkipErroratNumberingPar;
+      // Stop ZPE003.tme
+    END;
+
+    [External]
+    PROCEDURE SetSkipShowNumberingPage@5487189(SkipShowNumberingPagePar@5487185 : Boolean);
+    BEGIN
+      // Start ZPE003.tme
+      // to set a parameter that suppresses the opening of the query page in the function EvaluatePurchaseLine
+      SkipShowNumberingPage := SkipShowNumberingPagePar;
+      // Stop ZPE003.tme
+    END;
+
+    PROCEDURE CalcDUnitCostInReqLine@5048796(VAR ReqLineVar@5048750 : Record 246);
+    VAR
+      HandledLoc@5487185 : Boolean;
+    BEGIN
+      // this function will be called in Table "Requisition Line" in OnValidate of field "Direct Unit Cost"
+      // kfw04.ms
+      // start zpe011.cj
+      HandledLoc := FALSE;
+      OnBeforeCalcDUnitCostInReqLine(ReqLineVar,HandledLoc);
+      IF HandledLoc THEN BEGIN
+        EXIT;
+      END;
+      // stop zpe011.cj
+      WITH ReqLineVar DO BEGIN
+        IF "Price Unit" = 0 THEN BEGIN
+          "Price Unit" := 1;
+        END;
+        "Direct Unit Cost (Price Unit)" := "Direct Unit Cost" * "Price Unit";
+      END;
+    END;
+
+    PROCEDURE CalcDUnitCostPUInReqLine@5048795(VAR ReqLineVar@5487185 : Record 246);
+    VAR
+      ReqLineLoc@5487186 : Record 246;
+      HandledLoc@5487187 : Boolean;
+    BEGIN
+      // this function will be called in Table "Requisition Line" in OnValidate of field "Direct Unit Cost (PU)"
+      // kfw04.ms
+
+      ReqLineLoc.COPY(ReqLineVar);
+      WITH ReqLineLoc DO BEGIN
+
+        // start zpe011.cj
+        HandledLoc := FALSE;
+        OnBeforeCalcDUnitCostPUInReqLine(ReqLineLoc,HandledLoc);
+        IF HandledLoc THEN BEGIN
+          EXIT;
+        END;
+        // stop zpe011.cj
+
+        IF "Price Unit" = 0 THEN BEGIN
+          "Price Unit" := 1;
+        END;
+        VALIDATE("Direct Unit Cost",ROUND("Direct Unit Cost (Price Unit)" / "Price Unit",0.00001));
+      END;
+      ReqLineVar := ReqLineLoc;
+    END;
+
+    PROCEDURE CalcPUInReqLine@5048794(VAR ReqLineVar@5048750 : Record 246);
+    VAR
+      ReqLineLoc@5048751 : Record 246;
+      HandledLoc@5487185 : Boolean;
+    BEGIN
+      // this function will be called in Table "Requisition Line" in OnValidate of Field "Price Unit"
+      // kfw04.ms
+
+      ReqLineLoc.COPY(ReqLineVar);
+      WITH ReqLineLoc DO BEGIN
+        IF (Type = Type::" ") OR ("No." = '') THEN BEGIN
+          TESTFIELD("Price Unit",0);
+        END ELSE BEGIN
+          // start zpe011.cj
+          HandledLoc := FALSE;
+          OnBeforeCalcPUInReqLine(ReqLineLoc,HandledLoc);
+          IF HandledLoc THEN BEGIN
+            EXIT;
+          END;
+          // stop zpe011.cj
+          TESTFIELD("Price Unit");
+          "Direct Unit Cost (Price Unit)" := ROUND("Direct Unit Cost" * "Price Unit",0.00001);
+        END;
+      END;
+      ReqLineVar := ReqLineLoc;
+    END;
+
+    PROCEDURE CopyPriceUnitFromPurchPriceToReqLine@5048793(VAR ReqLineVar@5048751 : Record 246;PurchPricePar@5048750 : Record 7012);
+    BEGIN
+      // This function is called in codeunit 7010 to transfer "Price Unit" from "Purchase Price" to "Requisition Line"
+
+      // Start kfw043.wme
+      WITH ReqLineVar DO BEGIN
+        PurchPricePar.TESTFIELD("Price Unit");
+        "Price Unit" := PurchPricePar."Price Unit";
+        "Direct Unit Cost (Price Unit)" := ROUND("Direct Unit Cost" * "Price Unit",0.00001);
+      END;
+      // Stop kfw043.wme
+    END;
+
+    PROCEDURE CalcOverUnderDelivQtyInTab39@5048792(VAR PurchLineVar@5048750 : Record 39);
+    VAR
+      ItemLoc@5048752 : Record 27;
+      PurchLineLoc@5048751 : Record 39;
+    BEGIN
+      // this function will be called in table 39, field Quantity to calculate the fields for Over-/Underdelivery
+      //
+
+      PurchLineLoc.COPY(PurchLineVar);
+      WITH PurchLineLoc DO BEGIN
+        "Quantity (Original)" := Quantity;
+        CASE Type OF
+          Type::Item:
+            BEGIN
+              IF ItemLoc.GET("No.") THEN BEGIN
+                ItemLoc.TESTFIELD("Rounding Precision");
+                VALIDATE(
+                  "Max. Qty. Underdeliverable",
+                  "Quantity (Original)"-
+                    ROUND("Quantity (Original)" * ItemLoc."Purchase Underdelivery %" / 100,ItemLoc."Rounding Precision"));
+                VALIDATE(
+                  "Max. Qty. Overdeliverable",
+                  "Quantity (Original)" +
+                    ROUND("Quantity (Original)" * ItemLoc."Purchase Overdelivery %" / 100,ItemLoc."Rounding Precision"));
+              END;
+            END;
+          ELSE BEGIN
+            VALIDATE("Max. Qty. Underdeliverable","Quantity (Original)");
+            VALIDATE("Max. Qty. Overdeliverable","Quantity (Original)");
+          END;
+        END;
+      END;
+      PurchLineVar := PurchLineLoc;
+    END;
+
+    PROCEDURE CheckQtyToReceiveInTab39@5048791(VAR PurchLineVar@5048751 : Record 39;xRecQtyPar@5048750 : Decimal);
+    VAR
+      MaxQtyOverDelivAbleLoc@5048755 : Decimal;
+      MaxQtyUnderDelivAbleLoc@5048754 : Decimal;
+      NewQtyInOrderLineLoc@5048753 : Decimal;
+      QtyToHandleLoc@5048752 : Decimal;
+      C_KFW001Loc@5048760 : TextConst 'DEU=Soll die Menge im Beleg auf %1 erhîht werden ?;ENU=Raise the Quantity in the Order to %1 ?';
+      C_KFW002Loc@5048759 : TextConst 'DEU=Soll die Menge im Beleg auf %1 reduziert werden ?;ENU=Reduce the Quantity in the Order to %1 ?';
+      C_KFW003Loc@5048758 : TextConst 'DEU=Sie kînnen nicht mehr als %1 Einheiten erhalten.;ENU=You cannot receive more than %1 units.';
+      C_KFW001dLoc@5048757 : TextConst 'DEU=Soll die Menge im Beleg auf %1 erhîht werden? Dadurch wird die Menge im zugehîrigen Verkaufsbeleg %2 automatisch mit geÑndert.;ENU=Raise the Quantity in the Order to %1? In this case the corresponding Sales Line in %2 will be changed too.';
+      C_KFW002dLoc@5048756 : TextConst 'DEU=Soll die Menge im Beleg auf %1 reduziert werden? Dadurch wird die Menge im zugehîrigen Verkaufsbeleg %2 automatisch mit geÑndert.;ENU=Reduce the Quantity in the Order to %1? In this case the corresponding Sales Line in %2 will be changed too.';
+      HandledLoc@5487185 : Boolean;
+    BEGIN
+      // this function will be called in table 39, field "Quantity To Receive"
+      // the function will check the value for Over-/Inderdelivery and it will change the PurchLine.Quantity on the new value
+      //
+      WITH PurchLineVar DO BEGIN
+        // START ZPE009.stw
+        OnBeforeCheckQtyToReceive(PurchLineVar,xRecQtyPar,HandledLoc);
+        IF HandledLoc THEN BEGIN
+          EXIT;
+        END;
+        // STOP ZPE009.stw
+
+        QtyToHandleLoc := "Qty. to Receive";
+        IF QtyToHandleLoc = 0 THEN BEGIN
+          EXIT;
+        END;
+
+        MaxQtyOverDelivAbleLoc := "Max. Qty. Overdeliverable" - "Quantity Received";
+        MaxQtyUnderDelivAbleLoc := "Max. Qty. Underdeliverable" - "Quantity Received";
+        NewQtyInOrderLineLoc := QtyToHandleLoc + "Quantity Received";
+
+        CASE TRUE OF
+          (QtyToHandleLoc < MaxQtyUnderDelivAbleLoc):
+            ;
+          (MaxQtyUnderDelivAbleLoc <= QtyToHandleLoc) AND (QtyToHandleLoc < "Outstanding Quantity"):
+            BEGIN                                                   // Underdelivery
+              // Start ZPE010.tme
+              HandledLoc := FALSE;
+              OnCheckQtyToReceiveInTab39ChangeQtyatUnderdelivery(PurchLineVar,NewQtyInOrderLineLoc,HandledLoc);
+              IF NOT HandledLoc THEN BEGIN
+                 //start KFW045.dm
+                IF "Drop Shipment" THEN BEGIN
+                  IF CONFIRM(STRSUBSTNO(C_KFW002dLoc,NewQtyInOrderLineLoc,"Sales Order No.")) THEN BEGIN
+                    ChangeQtyInPurchLine(PurchLineVar,NewQtyInOrderLineLoc,FALSE);
+                  END;
+                END ELSE BEGIN
+                //stop KFW045.dm
+                  IF CONFIRM(STRSUBSTNO(C_KFW002Loc,NewQtyInOrderLineLoc)) THEN BEGIN
+                    ChangeQtyInPurchLine(PurchLineVar,NewQtyInOrderLineLoc,FALSE);
+                  END;
+                END;
+              END;
+              // Stop ZPE010.tme
+
+            END;
+          (QtyToHandleLoc = "Outstanding Quantity"):
+            ;
+          ("Outstanding Quantity" < QtyToHandleLoc) AND (QtyToHandleLoc <= MaxQtyOverDelivAbleLoc):
+            BEGIN
+               // Start ZPE010.tme
+              HandledLoc := FALSE;
+              // Start ZPE013.tme
+              OnCheckQtyToReceiveInTab39ChangeQtyatOverdelivery(PurchLineVar,NewQtyInOrderLineLoc,xRecQtyPar,HandledLoc);
+              // Stop ZPE013.tme
+              IF NOT HandledLoc THEN BEGIN
+                //start KFW045.dm
+                IF "Drop Shipment" THEN BEGIN
+                  IF CONFIRM(STRSUBSTNO(C_KFW001dLoc,NewQtyInOrderLineLoc,"Sales Order No.")) THEN BEGIN
+                    ChangeQtyInPurchLine(PurchLineVar,NewQtyInOrderLineLoc,FALSE);
+                  END ELSE BEGIN
+                    "Qty. to Receive" := xRecQtyPar;
+                    EXIT;
+                  END;
+                END ELSE BEGIN
+                //stop KFW045.dm
+                  IF CONFIRM(STRSUBSTNO(C_KFW001Loc,NewQtyInOrderLineLoc)) THEN BEGIN
+                    ChangeQtyInPurchLine(PurchLineVar,NewQtyInOrderLineLoc,FALSE);
+                  END ELSE BEGIN
+                    "Qty. to Receive" := xRecQtyPar;
+                    EXIT;
+                  END;
+                END;
+              END;
+              // Stop ZPE010.tme
+            END;
+          (MaxQtyOverDelivAbleLoc < QtyToHandleLoc):
+            BEGIN
+              ERROR(C_KFW003Loc,MaxQtyOverDelivAbleLoc);
+            END;
+        END;
+      END;
+    END;
+
+    PROCEDURE ChangeQtyInPurchLine@5048790(VAR PurchLineVar@5048752 : Record 39;NewQtyPar@5048751 : Decimal;UsedInWhsePar@5048750 : Boolean);
+    VAR
+      PurchLineLoc@5048756 : Record 39;
+      PurchaseLibZPELoc@5487185 : Codeunit 5487273;
+      PriceLoc@5048755 : Decimal;
+      LineDiscLoc@5048754 : Decimal;
+      PriceUnitLoc@5048753 : Decimal;
+    BEGIN
+      // this function will be used in this Codeunit and in Codeunit 5048756 ("Warehouse Lib")
+      // it change the field Quantity in the PurchLinePar to newQtyVar without changing prices and discount fields
+      //
+
+      PurchLineLoc.COPY(PurchLineVar);
+      WITH PurchLineLoc DO BEGIN
+        SuspendStatusCheck(TRUE);
+        IF UsedInWhsePar THEN BEGIN
+          SuspendChangeQty(TRUE);
+        END;
+
+        PriceLoc := "Direct Unit Cost";
+        LineDiscLoc := "Line Discount %";
+        PriceUnitLoc := "Price Unit";
+
+        VALIDATE(Quantity,NewQtyPar);
+        VALIDATE("Price Unit",PriceUnitLoc);
+        VALIDATE("Direct Unit Cost",PriceLoc);
+        VALIDATE("Line Discount %",LineDiscLoc);
+
+        SuspendStatusCheck(FALSE);
+        SuspendChangeQty(FALSE);
+      END;
+      PurchLineVar := PurchLineLoc;
+
+      // start zpe-002.mkl
+      PurchaseLibZPELoc.ChangeQtyInRelatedProdOrderLine(PurchLineVar,NewQtyPar,UsedInWhsePar);
+      // stop zpe-002.mkl
+    END;
+
+    PROCEDURE CalcQtyOvUndDeliveredTab39@5048789(PurchLinePar@5048750 : Record 39) : Decimal;
+    BEGIN
+      // this function will be called in a new function of table 39 ("Purchase Line")
+      // It will calculate the "Quantity Over-/Underdelivered" for the Purchase Line and give the result back in the return value
+      //
+
+      WITH PurchLinePar DO BEGIN
+        IF (Type = Type::" ") OR ("No." = '') THEN BEGIN
+          EXIT(0);
+        END;
+        IF "Outstanding Quantity" <> 0 THEN BEGIN
+          EXIT(0);  // the value is not able to calculate
+        END;
+        EXIT(Quantity - "Quantity (Original)");
+      END;
+    END;
+
+    PROCEDURE CalcQtyOvUndDeliveredTab5110@5048788(PurchLineArchPar@5048750 : Record 5110) : Decimal;
+    BEGIN
+      // this function will be called in a new function of table 5110 ("Purch. Line Archive")
+      // It will calculate the "Quantity Over-/Underdelivered" for the Purch. Line Archive and give the result back in the return value
+      //
+
+      WITH PurchLineArchPar DO BEGIN
+        IF (Type = Type::" ") OR ("No." = '') THEN BEGIN
+          EXIT(0);
+        END;
+        IF "Outstanding Quantity" <> 0 THEN BEGIN
+          EXIT(0);  // the value is not able to calculate
+        END;
+        EXIT(Quantity - "Quantity (Original)");
+      END;
+    END;
+
+    PROCEDURE TransferfieldsRcptLineInCU90@5048787(VAR PurchRcptLineVar@5487186 : Record 121;PurchLinePar@5487185 : Record 39);
+    BEGIN
+      // this function will be called in CU90 to transfer fields into table PurchRcptline from PurchLine
+      //
+      IF PurchLinePar.Quantity = PurchLinePar."Quantity Received" + PurchLinePar."Qty. to Receive" THEN BEGIN
+        PurchRcptLineVar."Qty. Over-/Underdelivered" :=
+          PurchLinePar."Quantity Received" + PurchLinePar."Qty. to Receive" - PurchLinePar."Quantity (Original)";
+      END ELSE BEGIN
+        PurchRcptLineVar."Qty. Over-/Underdelivered" := 0;
+      END;
+
+      PurchRcptLineVar."Order Qty. Received" := PurchLinePar."Quantity Received" + PurchLinePar."Qty. to Receive";
+    END;
+
+    PROCEDURE TransferfieldsSaShptLineInCU90@5048786(VAR SalesShptLineVar@5048751 : Record 111;SalesLinePar@5048750 : Record 37);
+    BEGIN
+      // this function will be called in CU90 to transfer fields into table SalesShptline from SalesLine  (Drop Shipment)
+      //
+
+      // stop kfw17.MS
+      SalesLinePar."Qty. to Ship" := SalesShptLineVar.Quantity;
+      // stop kfw17.MS
+
+      IF SalesLinePar.Quantity = SalesLinePar."Quantity Shipped" + SalesLinePar."Qty. to Ship" THEN BEGIN
+        SalesShptLineVar."Qty. Over-/Underdelivered" :=
+          SalesLinePar."Quantity Shipped" + SalesLinePar."Qty. to Ship" - SalesLinePar."Quantity (Original)";
+      END ELSE BEGIN
+        SalesShptLineVar."Qty. Over-/Underdelivered" := 0;
+      END;
+
+      SalesShptLineVar."Order Qty. Shipped" := SalesLinePar."Quantity Shipped" + SalesLinePar."Qty. to Ship";
+    END;
+
+    PROCEDURE UpdPurchLineQtyOnUndoRcpt@5048785(VAR PurchRcptLineVar@5048750 : Record 121);
+    VAR
+      PurchLineLoc@5048755 : Record 39;
+      ReservEntryLoc@5048754 : Record 337;
+      UpdQtyIsPossibleLoc@5048753 : Boolean;
+      LotNoLoc@5048752 : Code[50];
+      RemQtyBaseLoc@5048751 : Decimal;
+      C_KFW001Loc@5048756 : TextConst 'DEU=Hinweis:\\Die %3  zu %1 %2 wurde als öber-/Unterlieferung gebucht.\Nach Abschluss der Stornierung konnte in der zugehîrigen Einkaufszeile die Menge nicht automatisch auf die Originalmenge zurÅckgesetzt werden. \éndern Sie diese bei Bedarf manuell, ggf. mÅssen Sie hierzu die Mengen der Artikelverfolgung zunÑchst anpassen.;ENU=Note: \\The %3 with %1 %2 has been posted with an Under-/Overdelivery.\The Cancelation of the Purchase Receipt could not reduce automaticly the Quantity to the Original Quantity in the Purchase Line (the %1 belongs to).Please change it manually, if necessary. It could be, that you must reduce the Tracking Specification of the Line before.';
+    BEGIN
+      // this function will be called in CU5813 ("Undo Purchase ReceiptLine").
+      // In case of Over-/underdelivery it will be try to change in the Purchline the field Quantity to his former value.
+      //
+      // KFW31.MS: Also update the Tracking Specification if it contains only 1 unique Lot (not SN, not different Lots).
+      //           (Note: the fct. runs after the receipt line has been already canceled.
+      //                  In this moment a new "Reservation Entry" (tab337) has been new created and
+      //                  the former "Tracking Specification" (tab336) has been deleted (both by CU5813).
+
+      WITH PurchRcptLineVar DO BEGIN
+        IF "Qty. Over-/Underdelivered" <> 0 THEN BEGIN
+          PurchLineLoc.GET(PurchLineLoc."Document Type"::Order,"Order No.","Order Line No.");
+
+          // start kfw31.MS
+          UpdQtyIsPossibleLoc :=
+             (PurchLineLoc."Max. Qty. Underdeliverable" <= PurchLineLoc.Quantity - "Qty. Over-/Underdelivered") AND
+             (PurchLineLoc.Quantity - "Qty. Over-/Underdelivered" <= PurchLineLoc."Max. Qty. Overdeliverable");
+
+          IF UpdQtyIsPossibleLoc THEN BEGIN
+            LotNoLoc := '';
+            ReservEntryLoc.RESET;
+            ReservEntryLoc.SETCURRENTKEY(
+              "Source Type","Source Subtype","Source ID","Source Batch Name","Source Prod. Order Line","Source Ref. No.");
+            ReservEntryLoc.SETRANGE("Source Type",DATABASE::"Purchase Line");
+            ReservEntryLoc.SETRANGE("Source Subtype",PurchLineLoc."Document Type");
+            ReservEntryLoc.SETRANGE("Source ID",PurchLineLoc."Document No.");
+            ReservEntryLoc.SETRANGE("Source Ref. No.",PurchLineLoc."Line No.");
+            ReservEntryLoc.SETRANGE("Reservation Status",ReservEntryLoc."Reservation Status"::Surplus);
+            IF ReservEntryLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+              REPEAT
+                IF ReservEntryLoc."Lot No." = '' THEN BEGIN
+                  UpdQtyIsPossibleLoc := FALSE;
+                END ELSE BEGIN
+                  IF LotNoLoc = '' THEN BEGIN
+                    LotNoLoc := ReservEntryLoc."Lot No.";
+                  END ELSE BEGIN
+                    IF ReservEntryLoc."Lot No." <> LotNoLoc THEN
+                      UpdQtyIsPossibleLoc := FALSE;
+                  END;
+                END;
+              UNTIL (ReservEntryLoc.NEXT = 0) OR NOT UpdQtyIsPossibleLoc;
+            END;
+          END;
+
+          IF UpdQtyIsPossibleLoc THEN BEGIN
+            IF ReservEntryLoc.FINDSET(TRUE,TRUE) THEN BEGIN
+              REPEAT
+                RemQtyBaseLoc := "Qty. Over-/Underdelivered" * "Qty. per Unit of Measure";
+                IF ReservEntryLoc."Quantity (Base)" <= RemQtyBaseLoc THEN BEGIN
+                  ReservEntryLoc.DELETE(TRUE);
+                  RemQtyBaseLoc := RemQtyBaseLoc - ReservEntryLoc."Quantity (Base)";
+                END ELSE BEGIN
+                  ReservEntryLoc.VALIDATE("Quantity (Base)",ReservEntryLoc."Quantity (Base)" - RemQtyBaseLoc);
+                  ReservEntryLoc.MODIFY(TRUE);
+                  RemQtyBaseLoc := 0;
+                END;
+              UNTIL (ReservEntryLoc.NEXT = 0) OR (RemQtyBaseLoc = 0);
+            END;
+
+            ChangeQtyInPurchLine(
+              PurchLineLoc,PurchLineLoc.Quantity - "Qty. Over-/Underdelivered",FALSE);
+            PurchLineLoc.MODIFY(FALSE);
+          END ELSE BEGIN
+            MESSAGE(C_KFW001Loc,FORMAT(Type),"No.",TABLECAPTION);
+          END;
+
+          // stop kfw31.MS
+
+        END;
+      END;
+    END;
+
+    PROCEDURE "***BlanketOrders***"@5048784();
+    BEGIN
+    END;
+
+    PROCEDURE CalcOutstandingOrderQty@5048783(VAR BlanketOrderLineVar@5048750 : Record 39) outstQtyRet : Decimal;
+    VAR
+      PurchLineLoc@5048751 : Record 39;
+    BEGIN
+      // Sums up the outstanding qty. for a blanket order line
+      // The function is necessary because order lines with a production order
+      // don't have a base qty.
+
+      // start kfw03.mkl
+      PurchLineLoc.RESET;
+      PurchLineLoc.SETCURRENTKEY("Document Type","Blanket Order No.","Blanket Order Line No.");
+      PurchLineLoc.SETRANGE("Document Type",PurchLineLoc."Document Type"::Order);
+      PurchLineLoc.SETRANGE("Blanket Order No.",BlanketOrderLineVar."Document No.");
+      PurchLineLoc.SETRANGE("Blanket Order Line No.",BlanketOrderLineVar."Line No.");
+      IF PurchLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          IF BlanketOrderLineVar."Prod. Order No." = '' THEN BEGIN
+            outstQtyRet += PurchLineLoc."Outstanding Qty. (Base)";
+          END ELSE BEGIN
+            outstQtyRet += PurchLineLoc."Outstanding Quantity";
+          END;
+        UNTIL PurchLineLoc.NEXT = 0;
+      END;
+
+      IF BlanketOrderLineVar."Qty. per Unit of Measure" <> 0 THEN BEGIN
+        outstQtyRet := outstQtyRet / BlanketOrderLineVar."Qty. per Unit of Measure";
+      END;
+      // stop kfw03.mkl
+    END;
+
+    PROCEDURE DrillDownOutstandingOrderQty@5048782(VAR BlanketOrderLineVar@5048750 : Record 39);
+    VAR
+      PurchLineLoc@5048752 : Record 39;
+      PurchLinesLoc@5048751 : Page 518;
+    BEGIN
+      // Drill down for a blanket order line to see all related order lines
+      //
+      //
+
+      // start kfw03.mkl
+      PurchLineLoc.SETCURRENTKEY("Document Type","Blanket Order No.","Blanket Order Line No.");
+      PurchLineLoc.SETRANGE("Document Type",PurchLineLoc."Document Type"::Order);
+      PurchLineLoc.SETRANGE("Blanket Order No.",BlanketOrderLineVar."Document No.");
+      PurchLineLoc.SETRANGE("Blanket Order Line No.",BlanketOrderLineVar."Line No.");
+
+      PurchLinesLoc.SETTABLEVIEW(PurchLineLoc);
+      PurchLinesLoc.RUNMODAL;
+      // stop kfw03.mkl
+    END;
+
+    PROCEDURE __KFWF__@5048797();
+    BEGIN
+    END;
+
+    PROCEDURE EvaluatePurchaseLine@5487192(PurchHeaderPar@5048751 : Record 38;PosNumberingPar@5048750 : Boolean);
+    VAR
+      PurchLineLoc@5048760 : Record 39;
+      PagePositionsNumberingLoc@5487186 : Page 5048778;
+      WindowLoc@5048759 : Dialog;
+      PositionStructureLoc@5487189 : Code[20];
+      BeginTotalTextArrayLoc@5048758 : ARRAY [99] OF Text[250];
+      LineNoArrayLoc@5048757 : ARRAY [99] OF Integer;
+      TitleArrayLoc@5048756 : ARRAY [99] OF Integer;
+      PositionIntegerLoc@5048755 : Integer;
+      PositionStepLoc@5487188 : Integer;
+      CounterLoc@5048753 : Integer;
+      i@5048752 : Integer;
+      C_KFW001Loc@5048762 : TextConst 'DEU=Zeilen werden eingerÅckt   #1##########.;ENU=Indenting Lines   #1##########.';
+      C_KFW002Loc@5048761 : TextConst 'DEU=Bis-Summe hat keine zugehîrige Von-Summe.;ENU=End-Total has no Begin-Total.';
+      NumberingTypeLoc@5487187 : 'None,Numbering,Structure';
+    BEGIN
+      // This function will be called in purchase document pages to calculate the subtotal-structure of the lines of the Purchase Header
+      // Parameter posNumberingPar = TRUE: The field "Position No." of the lines will be newly calculated too
+      // Parameter showConfigPagePar =TRUE: if PurchSetup."Autom. Pos. Numbering Type"::" " then open a Page and the user can choose between 2 options of the type of numbering
+
+      // Start kfw14.MS + kfw24.MS + kfw25.MS + kfw28.MS + kfw33.MS + kfw040.wme
+      PositionIntegerLoc := 0;
+
+      // Start ZPE003.tme
+      NumberingTypeLoc := NumberingTypeLoc::None;
+      // Stop ZPE003.tme
+
+      CLEAR(BeginTotalTextArrayLoc);
+      CLEAR(LineNoArrayLoc);
+      CLEAR(TitleArrayLoc);
+      TitleArrayLoc[1] := 1;
+
+      IF PosNumberingPar THEN BEGIN
+        GetPurchSetup;
+        CASE PurchSetup."Autom. Pos. Numbering Type" OF
+          PurchSetup."Autom. Pos. Numbering Type"::Numbering:
+            BEGIN
+              PurchSetup.TESTFIELD("Autom. Pos. Numbering By Step");
+              IF PurchSetup."Autom. Pos. Numbering By Step" < 0 THEN
+                PurchSetup.FIELDERROR("Autom. Pos. Numbering By Step",C_KFW_FieldNegativeErr);
+
+              // Start ZPE003.tme
+              PositionStepLoc := PurchSetup."Autom. Pos. Numbering By Step";
+              NumberingTypeLoc := NumberingTypeLoc::Numbering;
+              // Stop ZPE003.tme
+
+            END;
+          PurchSetup."Autom. Pos. Numbering Type"::Structure:
+            BEGIN
+              // "Autom. Pos. Numbering By Step" is not relevant
+              // Start ZPE003.tme
+              NumberingTypeLoc := NumberingTypeLoc::Structure;
+              // Stop ZPE003.tme
+            END;
+          // Start ZPE003.tme
+          ELSE BEGIN
+            IF GUIALLOWED AND NOT SkipShowNumberingPage THEN BEGIN
+              NumberingTypeLoc := NumberingTypeLoc::Numbering;
+              CLEAR(PagePositionsNumberingLoc);
+              PagePositionsNumberingLoc.Set(NumberingTypeLoc,PositionStepLoc);
+              IF PagePositionsNumberingLoc.RUNMODAL = ACTION::OK THEN BEGIN
+                PagePositionsNumberingLoc.Get(NumberingTypeLoc,PositionStepLoc);
+              END;
+            END ELSE BEGIN
+              IF NOT SkipErroratNumbering THEN BEGIN
+                ERROR(C_KFW_ManualReleaseNecessaryErr,PurchHeaderPar."Document Type",PurchHeaderPar."No.");
+              END;
+            END;
+          END;
+          // Stop ZPE003.tme
+        END;
+      END;
+
+      CheckTotalStructureInPurchLine(
+        PurchHeaderPar,
+        FALSE); // FALSE: do not check field Totaling because it will be newly calculated below
+
+      // Start ZPE003.tme
+      IF GUIALLOWED AND PosNumberingPar THEN BEGIN
+      // Stop ZPE003.tme
+        WindowLoc.OPEN(C_KFW001Loc);
+      END;
+
+      i := 1;
+
+      PurchLineLoc.RESET;
+      PurchLineLoc.SETRANGE("Document Type",PurchHeaderPar."Document Type");
+      PurchLineLoc.SETRANGE("Document No.",PurchHeaderPar."No.");
+      IF PurchLineLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          // Start ZPE003.tme
+          IF GUIALLOWED AND PosNumberingPar THEN BEGIN
+          // Stop ZPE003.tme
+            WindowLoc.UPDATE(1,PurchLineLoc."No.");
+          END;
+
+          IF PurchLineLoc.Type = PurchLineLoc.Type::"End-Subtotal/Bundle" THEN BEGIN
+            IF i <= 1 THEN
+              ERROR(C_KFW002Loc);
+            PurchLineLoc.Totaling := FORMAT(LineNoArrayLoc[i]) + '..' + FORMAT(PurchLineLoc."Line No.");
+            PurchLineLoc.Description :=
+              COPYSTR(
+                TextConsLngLib.GetTextConstant(PurchHeaderPar."Language Code",1) + // 1: Text constant = 'Sum'
+                BeginTotalTextArrayLoc[i],
+                1,MAXSTRLEN(PurchLineLoc.Description));
+
+            i := i - 1;
+          END;
+
+          IF PosNumberingPar THEN BEGIN
+            // Start ZPE003.tme
+            CASE NumberingTypeLoc OF
+              NumberingTypeLoc::Numbering:
+            // Stop ZPE003.tme
+                BEGIN
+                  IF TypeAndNoAreStatedTab39(PurchLineLoc) THEN BEGIN
+                    // Start ZPE003.tme
+                    PositionIntegerLoc := PositionIntegerLoc + PositionStepLoc;
+                    // Stop ZPE003.tme
+
+                    PurchLineLoc.VALIDATE("Position No.",FORMAT(PositionIntegerLoc));
+                  END ELSE BEGIN
+                    PurchLineLoc.VALIDATE("Position No.",'');
+                  END;
+                END;
+              // Start ZPE003.tme
+              NumberingTypeLoc::Structure:
+              // Stop ZPE003.tme
+                BEGIN
+                  IF TypeAndNoAreStatedTab39(PurchLineLoc) OR
+                     (PurchLineLoc.Type IN [PurchLineLoc.Type::Subtotal,PurchLineLoc.Type::Bundle])
+                  THEN BEGIN
+                    PositionStructureLoc := '';
+                    FOR CounterLoc := 1 TO i DO BEGIN
+                      PositionStructureLoc := PositionStructureLoc + STRSUBSTNO('%1.',TitleArrayLoc[CounterLoc]);
+                    END;
+                    PositionStructureLoc := DELCHR(PositionStructureLoc,'>','.');
+                    PurchLineLoc.VALIDATE("Position No.",PositionStructureLoc);
+                  END ELSE BEGIN
+                    PurchLineLoc.VALIDATE("Position No.",'');
+                  END;
+                  IF TypeAndNoAreStatedTab39(PurchLineLoc) OR (PurchLineLoc.Type = PurchLineLoc.Type::"End-Subtotal/Bundle") THEN BEGIN
+                    TitleArrayLoc[i] := TitleArrayLoc[i] + 1;
+                  END;
+                END;
+            END; // CASE
+          END; // IF posNumberingPar THEN
+
+          PurchLineLoc.Indentation := i;
+          PurchLineLoc.MODIFY(FALSE);
+
+          IF PurchLineLoc.Type IN [PurchLineLoc.Type::Subtotal,PurchLineLoc.Type::Bundle] THEN BEGIN
+            i := i + 1;
+            LineNoArrayLoc[i] := PurchLineLoc."Line No.";
+            BeginTotalTextArrayLoc[i] := PurchLineLoc.Description;
+            TitleArrayLoc[i] := 1;
+          END;
+        UNTIL PurchLineLoc.NEXT = 0;
+      END;
+
+      // Start ZPE003.tme
+      IF GUIALLOWED AND PosNumberingPar THEN BEGIN
+      // Stop ZPE003.tme
+        WindowLoc.CLOSE;
+      END;
+      // Stop kfw14.MS + kfw24.MS + kfw25.MS + kfw28.MS + kfw33.MS + kfw040.wme
+    END;
+
+    PROCEDURE CalcSubTotals39@5048852(VAR PurchLineVar@5048750 : Record 39);
+    BEGIN
+      // start kfw05.MS
+      // calculating subtotals in Tab 39 (Purchase Line)
+      //
+      IF PurchLineVar.Type = PurchLineVar.Type::"End-Subtotal/Bundle" THEN BEGIN
+        IF PurchLineVar.Totaling = '' THEN BEGIN
+          PurchLineVar."Line Amount" := 0;
+        END ELSE BEGIN
+          PurchLineVar.CALCFIELDS(Subtotal);
+          PurchLineVar."Line Amount" := PurchLineVar.Subtotal;
+        END;
+      END;
+      // stop kfw05,MS
+    END;
+
+    PROCEDURE ResetSubTotalsTab39@5048851(VAR PurchLineVar@5048750 : Record 39);
+    BEGIN
+      // this function will be called in Subforms Tab 39 (Purchase Line) in OnModifyRecord  to reset subtotals
+      //
+      IF PurchLineVar.Type = PurchLineVar.Type::"End-Subtotal/Bundle" THEN BEGIN
+        PurchLineVar."Line Amount" := 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE TypeAndNoAreStatedTab39@5048850(PurchLinePar@5048750 : Record 39) : Boolean;
+    BEGIN
+      // START KFW045.dm
+      // Set Local = Yes;
+      // STOP KFW045.dm
+      // this function returns TRUE, if the salesLinePar is a Line with a Type and a No.
+      // if one of both is missing the function returns FALSE
+      //
+
+      IF (PurchLinePar.Type IN [PurchLinePar.Type::"G/L Account"..PurchLinePar.Type::"Charge (Item)"]) AND
+         (PurchLinePar."No." <> '')
+      THEN
+        EXIT(TRUE);
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE CalcFieldsAfterInitInTab39@5048849(VAR PurchLineVar@5048751 : Record 39;xPurchLinePar@5048750 : Record 39);
+    BEGIN
+      // this function will be called in Table 39 ("Purchase Line") after INIT in fields Type and "No." to calculate deleted fields new
+      //
+      PurchLineVar."Position No." := xPurchLinePar."Position No.";
+    END;
+
+    PROCEDURE CheckPrintLineInTab39@5048848(PurchLinePar@5048750 : Record 39);
+    BEGIN
+      // this function will be called in Table 39 ("Purchase Line") to check field "Print Line"
+      //
+      WITH PurchLinePar DO BEGIN
+        IF NOT "Print Line" THEN BEGIN
+          TESTFIELD("Line Amount",0);
+        END;
+      END;
+    END;
+
+    [External]
+    PROCEDURE FindBundlePurchRcptLine@5048846(PurchRcptLinePar@5048751 : Record 121;VAR PurchRcptLineBundStartVar@5048750 : Record 121) : Boolean;
+    VAR
+      PurchRcptLineLoc@5048753 : Record 121;
+      FoundLoc@5048752 : Boolean;
+    BEGIN
+      // START KFW045.dm
+      // Set Local = Yes;
+      // STOP KFW045.dm
+
+      // this function will find the PurchRcptBundStartVar that starts the Bundle the PurchRcptLinePar belongs to
+      // it returns FALSE, if PurchRcptLinePar do not belongs to a bundle
+      //
+      PurchRcptLineLoc.RESET;
+      PurchRcptLineLoc.SETRANGE("Document No.",PurchRcptLinePar."Document No.");
+      PurchRcptLineLoc.SETRANGE("Line No.",0,PurchRcptLinePar."Line No." -1);
+      IF PurchRcptLineLoc.FINDLAST THEN BEGIN
+        REPEAT
+          FoundLoc :=
+            (PurchRcptLineLoc.Type IN
+              [PurchRcptLineLoc.Type::Subtotal,
+               PurchRcptLineLoc.Type::"End-Subtotal/Bundle",
+               PurchRcptLineLoc.Type::Bundle]);
+          IF FoundLoc THEN BEGIN
+            PurchRcptLineBundStartVar := PurchRcptLineLoc;
+            EXIT(PurchRcptLineBundStartVar.Type = PurchRcptLineBundStartVar.Type::Bundle);
+          END;
+        UNTIL PurchRcptLineLoc.NEXT(-1) = 0;
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    [External]
+    PROCEDURE FindBundleReturnShptLine@5048844(ReturnShptLinePar@5048751 : Record 6651;VAR ReturnShptLineBundStartVar@5048750 : Record 6651) : Boolean;
+    VAR
+      ReturnShptLineLoc@5048753 : Record 6651;
+      FoundLoc@5048752 : Boolean;
+    BEGIN
+      // START KFW045.dm
+      // Set Local = Yes;
+      // STOP KFW045.dm
+
+      // this function will find the returnShptBundStartVar that starts the Bundle the returnShptLinePar belongs to
+      // it returns FALSE, if returnShptLinePar do not belongs to a bundle
+      //
+      ReturnShptLineLoc.RESET;
+      ReturnShptLineLoc.SETRANGE("Document No.",ReturnShptLinePar."Document No.");
+      ReturnShptLineLoc.SETRANGE("Line No.",0,ReturnShptLinePar."Line No." -1);
+      IF ReturnShptLineLoc.FINDLAST THEN BEGIN
+        REPEAT
+          FoundLoc :=
+            (ReturnShptLineLoc.Type IN
+              [ReturnShptLineLoc.Type::Subtotal,
+               ReturnShptLineLoc.Type::"End-Subtotal/Bundle",
+               ReturnShptLineLoc.Type::Bundle]);
+          IF FoundLoc THEN BEGIN
+            ReturnShptLineBundStartVar := ReturnShptLineLoc;
+            EXIT(ReturnShptLineBundStartVar.Type = ReturnShptLineBundStartVar.Type::Bundle);
+          END;
+        UNTIL ReturnShptLineLoc.NEXT(-1) = 0;
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    [External]
+    PROCEDURE InsertBundleLines@5048843(PurchLinePar@5048755 : Record 39;BeforeCurrLinePar@5048754 : Boolean;CloseOldBundlePar@5048753 : Boolean;OpenNewBundlePar@5048752 : Boolean;DescrPar@5048751 : Text[100];PosNoPar@5048750 : Code[20]);
+    VAR
+      PurchLineLoc@5048760 : Record 39;
+      NoofNewLinesLoc@5048759 : Integer;
+      LastLineNoLoc@5048758 : Integer;
+      LineSpacingLoc@5048757 : Integer;
+      NextLineNoLoc@5048756 : Integer;
+    BEGIN
+      // this function will be insert a new Purchline to finish a old bundle and/or open a new bundle.
+      // the function has the property Local=YES and will be used in this Codeunit only.
+      // if Parameter beforecurrLinePar = TRUE the new line(s) will be inserted before PurchLinePar,
+      // else it will be inserted after it.
+      // if Parameter closeOldBundlePar = TRUE it will be insert a Purchline to finish the old Bundle
+      // if Parameter newBundlePar = TRUE it will be insert a Purchline to start a new Bundle
+      //
+
+      NoofNewLinesLoc := 0;
+      IF CloseOldBundlePar THEN
+        NoofNewLinesLoc := NoofNewLinesLoc + 1;
+      IF OpenNewBundlePar THEN BEGIN
+        NoofNewLinesLoc := NoofNewLinesLoc + 1;
+      END;
+
+      IF NoofNewLinesLoc = 0 THEN
+        EXIT;
+
+      IF BeforeCurrLinePar THEN BEGIN
+        PurchLineLoc := PurchLinePar;
+        PurchLineLoc.RESET;
+        PurchLineLoc.SETRANGE("Document Type",PurchLinePar."Document Type");
+        PurchLineLoc.SETRANGE("Document No.",PurchLinePar."Document No.");
+        IF PurchLineLoc.FIND('<') THEN BEGIN
+          LastLineNoLoc := PurchLineLoc."Line No.";
+        END ELSE BEGIN
+          LastLineNoLoc := 0;
+        END;
+        LineSpacingLoc := (PurchLinePar."Line No." - LastLineNoLoc) DIV (1 + NoofNewLinesLoc);
+      END ELSE BEGIN
+        PurchLineLoc := PurchLinePar;
+        PurchLineLoc.RESET;
+        PurchLineLoc.SETRANGE("Document Type",PurchLinePar."Document Type");
+        PurchLineLoc.SETRANGE("Document No.",PurchLinePar."Document No.");
+        IF PurchLineLoc.FIND('>') THEN BEGIN
+          LineSpacingLoc := (PurchLineLoc."Line No." - PurchLinePar."Line No.") DIV (1 + NoofNewLinesLoc);
+        END ELSE BEGIN
+          LineSpacingLoc := 10000;
+        END;
+        LastLineNoLoc := PurchLinePar."Line No.";
+      END;
+      NextLineNoLoc := LastLineNoLoc + LineSpacingLoc;
+
+      IF CloseOldBundlePar THEN BEGIN
+        PurchLineLoc.INIT;
+        PurchLineLoc."Document Type" := PurchLinePar."Document Type";
+        PurchLineLoc."Document No." := PurchLinePar."Document No.";
+        PurchLineLoc."Line No." := NextLineNoLoc;
+        PurchLineLoc.Type := PurchLineLoc.Type::"End-Subtotal/Bundle";
+        PurchLineLoc.INSERT(FALSE);
+        NextLineNoLoc := NextLineNoLoc + LineSpacingLoc;
+      END;
+
+      IF OpenNewBundlePar THEN BEGIN
+        PurchLineLoc.INIT;
+        PurchLineLoc."Document Type" := PurchLinePar."Document Type";
+        PurchLineLoc."Document No." := PurchLinePar."Document No.";
+        PurchLineLoc."Line No." := NextLineNoLoc;
+        PurchLineLoc.Type := PurchLineLoc.Type::Bundle;
+        PurchLineLoc.Description := DescrPar;
+        PurchLineLoc."Position No." := PosNoPar;
+        PurchLineLoc.INSERT(FALSE);
+        NextLineNoLoc := NextLineNoLoc + LineSpacingLoc;
+      END;
+    END;
+
+    PROCEDURE InitFieldsInPurchLineAfterCopy@5048842(VAR PurchLineVar@5048750 : Record 39);
+    BEGIN
+      // This function will be called in CU 6620 ("Copy Document Mgt.")
+      // It contains the code to initialize new fields after copy a purchase Line
+      //
+      PurchLineVar.Totaling := '';
+      PurchLineVar.Indentation := 0;
+    END;
+
+    PROCEDURE CheckVendorCreatedTab38@5048841(VAR PurchHeaderVar@5048751 : Record 38;PromptPar@5048750 : Boolean) : Boolean;
+    VAR
+      ContLoc@5048752 : Record 5050;
+      C_KFW001Loc@5048753 : TextConst 'DEU=Sie kînnen keine Bestellung erstellen, solange Sie keinen Kreditor in der Anfrage angegeben haben.\\Mîchten Sie jetzt einen Kreditor erstellen?;ENU=You cannot Make Order unless you specify a vendor on the quote.\\Do you want to create vendor(s) now?';
+    BEGIN
+      // This function will be called in table 38
+      // It contains the checkings to do when a purchase quote will be transferred into a purchase order
+
+      WITH PurchHeaderVar DO BEGIN
+        IF ("Pay-to Vendor No." <> '') AND ("Buy-from Vendor No." <> '') THEN
+          EXIT(TRUE);
+
+        IF PromptPar THEN
+          IF NOT CONFIRM(C_KFW001Loc,TRUE) THEN
+            EXIT(FALSE);
+
+        IF "Buy-from Vendor No." = '' THEN BEGIN
+          TESTFIELD("Buy-from Contact No.");
+          TESTFIELD("Buy-from Vendor Template Code");
+          ContLoc.GET("Buy-from Contact No.");
+          ContLoc.CreateVendor("Buy-from Vendor Template Code");
+          COMMIT;
+          GET("Document Type"::Quote,"No.");
+        END;
+
+        IF "Pay-to Vendor No." = '' THEN BEGIN
+          TESTFIELD("Pay-to Contact No.");
+          TESTFIELD("Pay-to Vendor Template Code");
+          ContLoc.GET("Pay-to Contact No.");
+          ContLoc.CreateVendor("Pay-to Vendor Template Code");
+          COMMIT;
+          GET("Document Type"::Quote,"No.");
+        END;
+
+        EXIT(("Buy-from Vendor No." <> '') AND ("Pay-to Vendor No." <> ''));
+      END;
+    END;
+
+    PROCEDURE BuyFromVendTemplTab38@5048840(VAR PurchHeaderVar@5048753 : Record 38;xRecPar@5048752 : Record 38;InsertModePar@5048751 : Boolean;HideValidationDialogPar@5048750 : Boolean);
+    VAR
+      PurchLineLoc@5048756 : Record 39;
+      BuyFromVendTemplateLoc@5048755 : Record 5048781;
+      ConfirmedLoc@5048754 : Boolean;
+      C_KFW004Loc@5048758 : TextConst 'DEU=Mîchten Sie %1 Ñndern?;ENU=Do you want to change %1?';
+      C_KFW005Loc@5048757 : TextConst 'DEU=Sie kînnen %1 nicht zurÅcksetzen, da der Beleg eine oder mehrere Zeilen enthÑlt.;ENU=You cannot reset %1 because the document still has one or more lines.';
+    BEGIN
+      // This function will be called in Table 38
+      // It contains the code in OnValidate of the new field "Buy-from Vendor Templaate"
+      //
+      WITH PurchHeaderVar DO BEGIN
+        TESTFIELD("Document Type","Document Type"::Quote);
+        TESTFIELD(Status,Status::Open);
+
+        IF NOT InsertModePar AND
+           ("Buy-from Vendor Template Code" <> xRecPar."Buy-from Vendor Template Code") AND
+           (xRecPar."Buy-from Vendor Template Code" <> '')
+        THEN BEGIN
+          IF HideValidationDialogPar THEN
+            ConfirmedLoc := TRUE
+          ELSE
+            ConfirmedLoc := CONFIRM(C_KFW004Loc,FALSE,FIELDCAPTION("Buy-from Vendor Template Code"));
+          IF ConfirmedLoc THEN BEGIN
+            PurchLineLoc.RESET;
+            PurchLineLoc.SETRANGE("Document Type","Document Type");
+            PurchLineLoc.SETRANGE("Document No.","No.");
+            IF "Buy-from Vendor Template Code" = '' THEN BEGIN
+              IF NOT PurchLineLoc.ISEMPTY THEN
+                ERROR(C_KFW005Loc,FIELDCAPTION("Buy-from Vendor Template Code"));
+              INIT;
+              InitRecord;
+              "No. Series" := xRecPar."No. Series";
+              IF xRecPar."Receiving No." <> '' THEN BEGIN
+                "Receiving No. Series" := xRecPar."Receiving No. Series";
+                "Receiving No." := xRecPar."Receiving No.";
+              END;
+              IF xRecPar."Posting No." <> '' THEN BEGIN
+                "Posting No. Series" := xRecPar."Posting No. Series";
+                "Posting No." := xRecPar."Posting No.";
+              END;
+              IF xRecPar."Return Shipment No." <> '' THEN BEGIN
+                "Return Shipment No. Series" := xRecPar."Return Shipment No. Series";
+                "Return Shipment No." := xRecPar."Return Shipment No.";
+              END;
+              IF xRecPar."Prepayment No." <> '' THEN BEGIN
+                "Prepayment No. Series" := xRecPar."Prepayment No. Series";
+                "Prepayment No." := xRecPar."Prepayment No.";
+              END;
+              IF xRecPar."Prepmt. Cr. Memo No." <> '' THEN BEGIN
+                "Prepmt. Cr. Memo No. Series" := xRecPar."Prepmt. Cr. Memo No. Series";
+                "Prepmt. Cr. Memo No." := xRecPar."Prepmt. Cr. Memo No.";
+              END;
+              EXIT;
+            END;
+          END ELSE BEGIN
+            "Buy-from Vendor Template Code" := xRecPar."Buy-from Vendor Template Code";
+            EXIT;
+          END;
+        END;
+
+        IF BuyFromVendTemplateLoc.GET("Buy-from Vendor Template Code") THEN BEGIN
+          BuyFromVendTemplateLoc.TESTFIELD("Gen. Bus. Posting Group");
+          "Gen. Bus. Posting Group" := BuyFromVendTemplateLoc."Gen. Bus. Posting Group";
+          "VAT Bus. Posting Group" := BuyFromVendTemplateLoc."VAT Bus. Posting Group";
+          IF "Pay-to Vendor No." = '' THEN
+            VALIDATE("Pay-to Vendor Template Code","Buy-from Vendor Template Code");
+        END;
+
+        IF NOT InsertModePar AND
+           ((xRecPar."Buy-from Vendor Template Code" <> "Buy-from Vendor Template Code") OR
+            (xRecPar."Currency Code" <> "Currency Code"))
+        THEN
+          RecreatePurchLines(FIELDCAPTION("Buy-from Vendor Template Code"));
+      END;
+    END;
+
+    PROCEDURE PayToVendTemplTab38@5048839(VAR PurchHeaderVar@5048753 : Record 38;xRecPar@5048752 : Record 38;InsertModePar@5048751 : Boolean;HideValidationDialogPar@5048750 : Boolean);
+    VAR
+      PurchLineLoc@5048756 : Record 39;
+      PayToVendTemplateLoc@5048755 : Record 5048781;
+      ConfirmedLoc@5048754 : Boolean;
+      C_KFW004Loc@5048758 : TextConst 'DEU=Mîchten Sie %1 Ñndern?;ENU=Do you want to change %1?';
+      C_KFW005Loc@5048757 : TextConst 'DEU=Sie kînnen %1 nicht zurÅcksetzen, da der Beleg eine oder mehrere Zeilen enthÑlt.;ENU=You cannot reset %1 because the document still has one or more lines.';
+    BEGIN
+      // This function will be called in Table 38
+      // It contains the code in OnValidate of the new field "Pay-To Vendor Templaate"
+      //
+      WITH PurchHeaderVar DO BEGIN
+        TESTFIELD("Document Type","Document Type"::Quote);
+        TESTFIELD(Status,Status::Open);
+
+        IF NOT InsertModePar AND
+           ("Pay-to Vendor Template Code" <> xRecPar."Pay-to Vendor Template Code") AND
+           (xRecPar."Pay-to Vendor Template Code" <> '')
+        THEN BEGIN
+          IF HideValidationDialogPar THEN
+            ConfirmedLoc := TRUE
+          ELSE
+            ConfirmedLoc := CONFIRM(C_KFW004Loc,FALSE,FIELDCAPTION("Pay-to Vendor Template Code"));
+          IF ConfirmedLoc THEN BEGIN
+            PurchLineLoc.RESET;
+            PurchLineLoc.SETRANGE("Document Type","Document Type");
+            PurchLineLoc.SETRANGE("Document No.","No.");
+            IF "Pay-to Vendor Template Code" = '' THEN BEGIN
+              IF NOT PurchLineLoc.ISEMPTY THEN
+                ERROR(C_KFW005Loc,FIELDCAPTION("Pay-to Vendor Template Code"));
+              INIT;
+              InitRecord;
+              "No. Series" := xRecPar."No. Series";
+              IF xRecPar."Receiving No." <> '' THEN BEGIN
+                "Receiving No. Series" := xRecPar."Receiving No. Series";
+                "Receiving No." := xRecPar."Receiving No.";
+              END;
+              IF xRecPar."Posting No." <> '' THEN BEGIN
+                "Posting No. Series" := xRecPar."Posting No. Series";
+                "Posting No." := xRecPar."Posting No.";
+              END;
+              IF xRecPar."Return Shipment No." <> '' THEN BEGIN
+                "Return Shipment No. Series" := xRecPar."Return Shipment No. Series";
+                "Return Shipment No." := xRecPar."Return Shipment No.";
+              END;
+              IF xRecPar."Prepayment No." <> '' THEN BEGIN
+                "Prepayment No. Series" := xRecPar."Prepayment No. Series";
+                "Prepayment No." := xRecPar."Prepayment No.";
+              END;
+              IF xRecPar."Prepmt. Cr. Memo No." <> '' THEN BEGIN
+                "Prepmt. Cr. Memo No. Series" := xRecPar."Prepmt. Cr. Memo No. Series";
+                "Prepmt. Cr. Memo No." := xRecPar."Prepmt. Cr. Memo No.";
+              END;
+              EXIT;
+            END;
+          END ELSE BEGIN
+            "Pay-to Vendor Template Code" := xRecPar."Pay-to Vendor Template Code";
+            EXIT;
+          END;
+        END;
+
+        IF PayToVendTemplateLoc.GET("Pay-to Vendor Template Code") THEN BEGIN
+          PayToVendTemplateLoc.TESTFIELD("Vendor Posting Group");
+          "Vendor Posting Group" := PayToVendTemplateLoc."Vendor Posting Group";
+          "Invoice Disc. Code" := PayToVendTemplateLoc."Invoice Disc. Code";
+          VALIDATE("Payment Terms Code",PayToVendTemplateLoc."Payment Terms Code");
+          VALIDATE("Payment Method Code",PayToVendTemplateLoc."Payment Method Code");
+          "Shipment Method Code" := PayToVendTemplateLoc."Shipment Method Code";
+        END;
+
+        CreateDim(
+          DATABASE::Vendor,"Pay-to Vendor No.",
+          DATABASE::"Salesperson/Purchaser","Purchaser Code",
+          DATABASE::Campaign,"Campaign No.",
+          DATABASE::"Responsibility Center","Responsibility Center"
+          );
+
+        IF NOT InsertModePar AND
+           (xRecPar."Buy-from Vendor Template Code" = "Buy-from Vendor Template Code") AND
+           (xRecPar."Pay-to Vendor Template Code" <> "Pay-to Vendor Template Code")
+        THEN
+          RecreatePurchLines(FIELDCAPTION("Pay-to Vendor Template Code"));
+      END;
+    END;
+
+    PROCEDURE UpdBuyFromVendPart1Tab38@5048838(VAR PurchHeaderVar@5048751 : Record 38;ContPar@5048750 : Record 5050);
+    VAR
+      VendTemplateLoc@5048753 : Record 5048781;
+      ContCompLoc@5048752 : Record 5050;
+      C_KFW039Loc@5048754 : TextConst 'DEU=Kontakt %1 %2 ist mit keinem Kreditor verknÅpft.;ENU=Contact %1 %2 is not related to a vendor.';
+    BEGIN
+      // KFW037.stw: One Line deleted
+      // This function will be called in table 38 in function UpdateBuyFromVend
+      //
+
+      WITH PurchHeaderVar DO BEGIN
+        IF "Document Type" = "Document Type"::Quote THEN BEGIN
+          ContPar.TESTFIELD("Company No.");
+          ContCompLoc.GET(ContPar."Company No.");
+          "Buy-from Vendor Name" := ContCompLoc."Company Name";
+          "Buy-from Vendor Name 2" := ContCompLoc."Name 2";
+          "Buy-from Vendor Name 3" := ContCompLoc."Name 3";
+          IF ("Buy-from Vendor Template Code" = '') AND (NOT VendTemplateLoc.ISEMPTY) THEN
+            VALIDATE("Buy-from Vendor Template Code",ContPar.FindVendorTemplate);
+        END ELSE
+          ERROR(C_KFW039Loc,ContPar."No.",ContPar.Name);
+      END;
+    END;
+
+    PROCEDURE UpdBuyFromVendPart2Tab38@5048837(VAR PurchHeaderVar@5048752 : Record 38;ContPar@5048751 : Record 5050;ContBusinessRelationPar@5048750 : Record 5054);
+    VAR
+      VendLoc@5048753 : Record 23;
+    BEGIN
+      // This function will be called in table 38 in function UpdateBuyFromVend
+      //
+
+      WITH PurchHeaderVar DO BEGIN
+        IF ContPar.Type = ContPar.Type::Person THEN BEGIN
+          "Buy-from Contact" := ContPar.Name;
+        END ELSE BEGIN
+          IF VendLoc.GET("Buy-from Vendor No.") THEN BEGIN
+            "Buy-from Contact" := VendLoc.Contact;
+          END ELSE BEGIN
+            "Buy-from Contact" := '';
+          END;
+        END;
+
+        IF "Document Type" = "Document Type"::Quote THEN BEGIN
+          IF VendLoc.GET("Buy-from Vendor No.") OR VendLoc.GET(ContBusinessRelationPar."No.") THEN BEGIN
+            IF VendLoc."Copy Buy-from Addr.to Qte From" = VendLoc."Copy Buy-from Addr.to Qte From"::Company THEN BEGIN
+              ContPar.TESTFIELD("Company No.");
+              ContPar.GET(ContPar."Company No.");
+            END;
+          END ELSE BEGIN
+            ContPar.TESTFIELD("Company No.");
+            ContPar.GET(ContPar."Company No.");
+          END;
+          "Buy-from Address" := ContPar.Address;
+          "Buy-from Address 2" := ContPar."Address 2";
+          "Buy-from City" := ContPar.City;
+          "Buy-from Post Code" := ContPar."Post Code";
+          "Buy-from County" := ContPar.County;
+          "Buy-from Country/Region Code" := ContPar."Country/Region Code";
+        END;
+      END;
+    END;
+
+    PROCEDURE UpdPayToVendTab38@5048836(VAR PurchHeaderVar@5048751 : Record 38;ContPar@5048750 : Record 5050);
+    VAR
+      VendTemplateLoc@5048753 : Record 5048781;
+      ContCompLoc@5048752 : Record 5050;
+      C_KFW039Loc@5048754 : TextConst 'DEU=Kontakt %1 %2 ist mit keinem Kreditor verknÅpft.;ENU=Contact %1 %2 is not related to a vendor.';
+    BEGIN
+      // KFW038.stw: One Line Deleted
+      // This function will be called in table 38 in function UpdatePayToVend
+      //
+      WITH PurchHeaderVar DO BEGIN
+        IF "Document Type" = "Document Type"::Quote THEN BEGIN
+          ContPar.TESTFIELD("Company No.");
+          ContCompLoc.GET(ContPar."Company No.");
+          "Pay-to Name" := ContCompLoc."Company Name";
+          "Pay-to Name 2" := ContCompLoc."Name 2";
+          "Pay-to Name 3" := ContCompLoc."Name 3";
+          "Pay-to Address" := ContCompLoc.Address;
+          "Pay-to Address 2" := ContCompLoc."Address 2";
+          "Pay-to City" := ContCompLoc.City;
+          "Pay-to Post Code" := ContCompLoc."Post Code";
+          "Pay-to County" := ContCompLoc.County;
+          "Pay-to Country/Region Code" := ContCompLoc."Country/Region Code";
+          "VAT Registration No." := ContCompLoc."VAT Registration No.";
+          VALIDATE("Currency Code",ContCompLoc."Currency Code");
+          "Language Code" := ContCompLoc."Language Code";
+          IF ("Pay-to Vendor Template Code" = '') AND (NOT VendTemplateLoc.ISEMPTY) THEN
+            VALIDATE("Pay-to Vendor Template Code",ContPar.FindVendorTemplate);
+        END ELSE
+          ERROR(C_KFW039Loc,ContPar."No.",ContPar.Name);
+      END;
+    END;
+
+    PROCEDURE CheckVendorInNoTab39@5048835(PurchLinePar@5048751 : Record 39;PurchHeaderPar@5048750 : Record 38);
+    VAR
+      C_KFW003Loc@5048752 : TextConst 'DEU=Sie mÅssen entweder %1 oder %2 angeben.;ENU=You must either specify %1 or %2.';
+    BEGIN
+      // This function will be called in Table 39, OnValidate of field "No.".
+      // It check, if in the header a vendor or a contact is been chosen
+      //
+      WITH PurchLinePar DO BEGIN
+        IF PurchHeaderPar."Document Type" = PurchHeaderPar."Document Type"::Quote THEN BEGIN
+          IF (PurchHeaderPar."Buy-from Vendor No." = '') AND
+             (PurchHeaderPar."Buy-from Vendor Template Code" = '')
+          THEN
+            ERROR(
+              C_KFW003Loc,
+              PurchHeaderPar.FIELDCAPTION("Buy-from Vendor No."),
+              PurchHeaderPar.FIELDCAPTION("Buy-from Vendor Template Code"));
+          IF (PurchHeaderPar."Pay-to Vendor No." = '') AND
+             (PurchHeaderPar."Pay-to Vendor Template Code" = '')
+          THEN
+            ERROR(
+              C_KFW003Loc,
+              PurchHeaderPar.FIELDCAPTION("Pay-to Vendor No."),
+              PurchHeaderPar.FIELDCAPTION("Pay-to Vendor Template Code"));
+        END ELSE BEGIN
+          PurchHeaderPar.TESTFIELD("Buy-from Vendor No.");
+        END;
+      END;
+    END;
+
+    PROCEDURE PurchOrderTypeTab38@5048834(VAR PurchHeaderVar@5048750 : Record 38);
+    VAR
+      PurchaseHeaderLoc@5487185 : Record 38;
+      PurchOrderTypeLoc@5048751 : Record 5048754;
+    BEGIN
+      // This function will be called in Table 38
+      // It contains the code in OnValidate of the new field "Purchase Order Type"
+      //
+      WITH PurchHeaderVar DO BEGIN
+
+        // start kfw16.MS
+        IF "Purchase Order Type" <> '' THEN BEGIN
+          PurchOrderTypeLoc.GET("Purchase Order Type");
+        END;
+        VALIDATE("Posting Code",PurchOrderTypeLoc."Posting Code");
+        // stop kfw16.MS
+
+        // Start kfw039.dde + ZPE004.tme
+        IF ("No." <> '') AND PurchaseHeaderLoc.GET("Document Type","No.") THEN BEGIN
+          IF MODIFY THEN;
+        END;
+        // Stop kfw039.dde + ZPE004.tme
+
+        CreateDim(
+          DATABASE::Vendor,"Pay-to Vendor No.",
+          DATABASE::"Salesperson/Purchaser","Purchaser Code",
+          DATABASE::Campaign,"Campaign No.",
+          DATABASE::"Responsibility Center","Responsibility Center"
+          );
+
+      END;
+    END;
+
+    PROCEDURE CalcPurchHistoryDateFilter@5048833(VAR DateFilterVar@5048750 : Text[25]);
+    VAR
+      PurchSetupLoc@5048751 : Record 312;
+    BEGIN
+      // This function will be used in form 7181 "Purchase History"
+      // It calculates the defined period to show the document lines in subforms of the history form
+
+      DateFilterVar := '';
+
+      PurchSetupLoc.GET;
+      IF FORMAT(PurchSetupLoc."Date Formula Purchase History") = '' THEN BEGIN
+        EXIT;
+      END;
+
+      DateFilterVar := STRSUBSTNO('%1..',CALCDATE(PurchSetupLoc."Date Formula Purchase History",WORKDATE));
+    END;
+
+    PROCEDURE CalcNoOfDocuments@5048832(VAR VendVar@5048752 : Record 23;PayToPar@5048751 : Boolean;VAR NoOfDocsArrayVar@5048750 : ARRAY [6] OF Integer);
+    VAR
+      ArchPurchHeaderLoc@5048753 : Record 5109;
+    BEGIN
+      // This function will be called in form 7181 ("Purchase History")
+      // it calculate the numbers of archived document headers and give that back in the array noOfDocsArrayVar
+      //
+      // START KFW045.dm
+      // Function is only Called in Pages
+      IF NOT ArchPurchHeaderLoc.READPERMISSION THEN BEGIN
+        CLEAR(NoOfDocsArrayVar);
+        EXIT;
+      END;
+      // STOP KFW045.dm
+
+      IF VendVar."No." = '' THEN BEGIN
+        EXIT;
+      END;
+
+      IF PayToPar THEN BEGIN
+        ArchPurchHeaderLoc.SETCURRENTKEY("Pay-to Vendor No.","Document Type","No.","Date Archived");
+        ArchPurchHeaderLoc.SETRANGE("Pay-to Vendor No.",VendVar."No.");
+      END ELSE BEGIN
+        ArchPurchHeaderLoc.SETCURRENTKEY("Buy-from Vendor No.","Document Type","No.","Date Archived");
+        ArchPurchHeaderLoc.SETRANGE("Buy-from Vendor No.",VendVar."No.");
+      END;
+
+      // Arch. Quote (0)
+      ArchPurchHeaderLoc.SETRANGE("Document Type",ArchPurchHeaderLoc."Document Type"::Quote);
+      ArchPurchHeaderLoc.SETFILTER("Date Archived",VendVar.GETFILTER("Date Filter"));
+      NoOfDocsArrayVar[0 + 1] := ArchPurchHeaderLoc.COUNT;
+
+      // Arch. Orders (1)
+      // start kfw12.MS: new calculation !
+      // Note: this Code was used for arch. Orders too, because Table 23, Fields 130, 131 have in standard a wrong
+      //       calculation description and cannot be used to show the correct No. of archieved Orders
+      ArchPurchHeaderLoc.SETRANGE("Document Type",ArchPurchHeaderLoc."Document Type"::Order);
+      ArchPurchHeaderLoc.SETFILTER("Date Archived",VendVar.GETFILTER("Date Filter"));
+      NoOfDocsArrayVar[1 + 1] := ArchPurchHeaderLoc.COUNT;
+      // stop kfw12.MS
+
+      // Arch. Blanket Order (4)
+      ArchPurchHeaderLoc.SETRANGE("Document Type",ArchPurchHeaderLoc."Document Type"::"Blanket Order");
+      ArchPurchHeaderLoc.SETFILTER("Date Archived",VendVar.GETFILTER("Date Filter"));
+      NoOfDocsArrayVar[4 + 1] := ArchPurchHeaderLoc.COUNT;
+
+      // Arch. Return Order (5)    // new in Version 5.00, SP1
+      ArchPurchHeaderLoc.SETRANGE("Document Type",ArchPurchHeaderLoc."Document Type"::"Return Order");
+      ArchPurchHeaderLoc.SETFILTER("Date Archived",VendVar.GETFILTER("Date Filter"));
+      NoOfDocsArrayVar[5 + 1] := ArchPurchHeaderLoc.COUNT;
+    END;
+
+    PROCEDURE DeleteAddedTablesTab38@5048830(PurchHeaderPar@5048750 : Record 38);
+    VAR
+      PurchDocTextLoc@5048751 : Record 5048855;
+    BEGIN
+      // this functin contains the code to delete added tables to a Purchase Header
+      //
+      PurchDocTextLoc.RESET;
+      PurchDocTextLoc.SETRANGE("Document Type",PurchHeaderPar."Document Type");
+      PurchDocTextLoc.SETRANGE("Document No.",PurchHeaderPar."No.");
+      PurchDocTextLoc.SETRANGE("Document Line No.",0);
+      // START ZPE009.stw
+      IF NOT PurchDocTextLoc.ISEMPTY THEN BEGIN
+      // STOP ZPE009.stw
+        PurchDocTextLoc.DELETEALL(FALSE);
+      // START ZPE009.stw
+      END;
+      // STOP ZPE009.stw
+
+      // START ZPE009.stw
+      OnDeleteAddedTablesTab38(PurchHeaderPar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE DeleteAddedTablesTab39@5048829(PurchLinePar@5048750 : Record 39);
+    VAR
+      PurchDocTextLoc@5048752 : Record 5048855;
+      PurchOrderConfLineLoc@5048751 : Record 5048898;
+    BEGIN
+      // this functin contains the code to delete added tables to a Purchase Line
+      // it will be called in Table 37 - Ondelete
+      //
+      // HIS.DAKO++
+      // Document Texts for header disappear when Line No = 0.
+      IF PurchLinePar."Line No." = 0 THEN
+        EXIT;
+      // HIS.DAKO--
+      PurchDocTextLoc.RESET;
+      PurchDocTextLoc.SETRANGE("Document Type",PurchLinePar."Document Type");
+      PurchDocTextLoc.SETRANGE("Document No.",PurchLinePar."Document No.");
+      PurchDocTextLoc.SETRANGE("Document Line No.",PurchLinePar."Line No.");
+      // START ZPE009.stw
+      IF NOT PurchDocTextLoc.ISEMPTY THEN BEGIN
+      // STOP ZPE009.stw
+        PurchDocTextLoc.DELETEALL(FALSE);
+      // START ZPE009.stw
+      END;
+      // STOP ZPE009.stw
+
+      // start KFW29.MS
+      PurchOrderConfLineLoc.RESET;
+      PurchOrderConfLineLoc.SETRANGE("Document Type",PurchLinePar."Document Type");
+      PurchOrderConfLineLoc.SETRANGE("Document No.",PurchLinePar."Document No.");
+      PurchOrderConfLineLoc.SETRANGE("Line No.",PurchLinePar."Line No.");
+      // START ZPE009.stw
+      IF NOT PurchOrderConfLineLoc.ISEMPTY THEN BEGIN
+      // STOP ZPE009.stw
+        PurchOrderConfLineLoc.DELETEALL(FALSE);
+      // START ZPE009.stw
+      END;
+      // STOP ZPE009.stw
+      // stop KFW29.MS
+      // START ZPE009.stw
+      OnDeleteAddedTablesTab39(PurchLinePar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesVendToTab38@5048828(PurchHeaderPar@5048750 : Record 38);
+    VAR
+      TransferExtentedTextLoc@5048751 : Codeunit 378;
+    BEGIN
+      // this function will be called in Table 38, Onvalidate of field "Buy-from Vendor No.".
+      // it copy the added tables from Vendor (of the field purchHeaderPar."Buy-From Vendor No.") to the Purchase Header
+
+      TransferExtentedTextLoc.AutomVendor2PurchDocText(PurchHeaderPar);
+
+      // START ZPE009.stw
+      OnCopyAddedTablesVendToTab38(PurchHeaderPar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesLineNoToTab39@5048827(PurchLinePar@5048750 : Record 39);
+    VAR
+      TransferExtentedTextLoc@5048751 : Codeunit 378;
+    BEGIN
+      // this function will be called in Table 39, OnInsert, Onvalidate of field "No.".
+      // it copy the added tables from Standardtext, G/L-Account, Item to the Purchase Line
+
+      TransferExtentedTextLoc.AutomLineTypeNo2PurchDocText(PurchLinePar);
+
+      // START ZPE009.stw
+      OnCopyAddedTablesLineNoToTab39(PurchLinePar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab38ToTab38@5048826(FromPurchHeaderPar@5048751 : Record 38;ToPurchHeaderPar@5048750 : Record 38);
+    VAR
+      PurchDocTextLoc@5048753 : Record 5048855;
+      PurchDocTextLoc2@5048752 : Record 5048855;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchHeader to a other PurchHeader
+
+      PurchDocTextLoc.RESET;
+      PurchDocTextLoc.SETRANGE("Document Type",FromPurchHeaderPar."Document Type");
+      PurchDocTextLoc.SETRANGE("Document No.",FromPurchHeaderPar."No.");
+      PurchDocTextLoc.SETRANGE("Document Line No.",0);
+      // START KFW044.stw
+      PurchDocTextLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PurchDocTextLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          PurchDocTextLoc2 := PurchDocTextLoc;
+          PurchDocTextLoc2."Document Type" := ToPurchHeaderPar."Document Type";
+          PurchDocTextLoc2.VALIDATE("Document No.",ToPurchHeaderPar."No.");
+          PurchDocTextLoc2.INSERT(FALSE);
+        UNTIL PurchDocTextLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab38ToTab38(FromPurchHeaderPar,ToPurchHeaderPar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab38ToTab120@5048825(FromPurchHeaderPar@5048751 : Record 38;ToPurchRcptheader@5048750 : Record 120);
+    VAR
+      PurchDocTextLoc@5048753 : Record 5048855;
+      PostPurchDocTextLoc@5048752 : Record 5048857;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchHeader to a PurchRcptHeader
+
+      PurchDocTextLoc.RESET;
+      PurchDocTextLoc.SETRANGE("Document Type",FromPurchHeaderPar."Document Type");
+      PurchDocTextLoc.SETRANGE("Document No.",FromPurchHeaderPar."No.");
+      PurchDocTextLoc.SETRANGE("Document Line No.",0);
+      // START KFW044.stw
+      PurchDocTextLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PurchDocTextLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          PostPurchDocTextLoc.INIT;
+          PostPurchDocTextLoc.TRANSFERFIELDS(PurchDocTextLoc);
+          PostPurchDocTextLoc."Document Type" := PostPurchDocTextLoc."Document Type"::Receipt;
+          PostPurchDocTextLoc.VALIDATE("Document No.",ToPurchRcptheader."No.");
+          PostPurchDocTextLoc.INSERT(FALSE);
+        UNTIL PurchDocTextLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab38ToTab120(FromPurchHeaderPar,ToPurchRcptheader);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab38ToTab122@5048824(FromPurchHeaderPar@5048751 : Record 38;ToPurchInvHeaderPar@5048750 : Record 122);
+    VAR
+      PurchDocTextLoc@5048753 : Record 5048855;
+      PostPurchDocTextLoc@5048752 : Record 5048857;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchHeader to a PurchInvHeader
+
+      PurchDocTextLoc.RESET;
+      PurchDocTextLoc.SETRANGE("Document Type",FromPurchHeaderPar."Document Type");
+      PurchDocTextLoc.SETRANGE("Document No.",FromPurchHeaderPar."No.");
+      PurchDocTextLoc.SETRANGE("Document Line No.",0);
+      // START KFW044.stw
+      PurchDocTextLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PurchDocTextLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          PostPurchDocTextLoc.INIT;
+          PostPurchDocTextLoc.TRANSFERFIELDS(PurchDocTextLoc);
+          PostPurchDocTextLoc."Document Type" := PostPurchDocTextLoc."Document Type"::Invoice;
+          PostPurchDocTextLoc.VALIDATE("Document No.",ToPurchInvHeaderPar."No.");
+          PostPurchDocTextLoc.INSERT(FALSE);
+        UNTIL PurchDocTextLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab38ToTab122(FromPurchHeaderPar,ToPurchInvHeaderPar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab38ToTab124@5048823(FromPurchHeaderPar@5048751 : Record 38;ToPurchCrMemoHeader@5048750 : Record 124);
+    VAR
+      PurchDocTextLoc@5048753 : Record 5048855;
+      PostPurchDocTextLoc@5048752 : Record 5048857;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchHeader to a PurchCrMemoHeader
+
+      PurchDocTextLoc.RESET;
+      PurchDocTextLoc.SETRANGE("Document Type",FromPurchHeaderPar."Document Type");
+      PurchDocTextLoc.SETRANGE("Document No.",FromPurchHeaderPar."No.");
+      PurchDocTextLoc.SETRANGE("Document Line No.",0);
+      // START KFW044.stw
+      PurchDocTextLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PurchDocTextLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          PostPurchDocTextLoc.INIT;
+          PostPurchDocTextLoc.TRANSFERFIELDS(PurchDocTextLoc);
+          PostPurchDocTextLoc."Document Type" := PostPurchDocTextLoc."Document Type"::"Credit Memo";
+          PostPurchDocTextLoc.VALIDATE("Document No.",ToPurchCrMemoHeader."No.");
+          PostPurchDocTextLoc.INSERT(FALSE);
+        UNTIL PurchDocTextLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab38ToTab124(FromPurchHeaderPar,ToPurchCrMemoHeader);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab38ToTab6650@5048822(FromPurchHeaderPar@5048751 : Record 38;ToReturnShptHeaderPar@5048750 : Record 6650);
+    VAR
+      PurchDocTextLoc@5048753 : Record 5048855;
+      PostPurchDocTextLoc@5048752 : Record 5048857;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchHeader to a ReturnShptHeader
+
+      PurchDocTextLoc.RESET;
+      PurchDocTextLoc.SETRANGE("Document Type",FromPurchHeaderPar."Document Type");
+      PurchDocTextLoc.SETRANGE("Document No.",FromPurchHeaderPar."No.");
+      PurchDocTextLoc.SETRANGE("Document Line No.",0);
+      // START KFW044.stw
+      PurchDocTextLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PurchDocTextLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          PostPurchDocTextLoc.INIT;
+          PostPurchDocTextLoc.TRANSFERFIELDS(PurchDocTextLoc);
+          PostPurchDocTextLoc."Document Type" := PostPurchDocTextLoc."Document Type"::"Return Shipment";
+          PostPurchDocTextLoc.VALIDATE("Document No.",ToReturnShptHeaderPar."No.");
+          PostPurchDocTextLoc.INSERT(FALSE);
+        UNTIL PurchDocTextLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab38ToTab6650(FromPurchHeaderPar,ToReturnShptHeaderPar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab38ToTab5109@5048821(FromPurchHeaderPar@5048751 : Record 38;ToPurchHeaderArchPar@5048750 : Record 5109);
+    VAR
+      PurchDocTextLoc@5048753 : Record 5048855;
+      PurchDocTextArchLoc@5048752 : Record 5048856;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchHeader to a PurchHeaderArchive
+      // Note: The PurchHeaderArcive must have the same "Doc. Type" and "Document No." like the PurchHeader
+
+      PurchDocTextLoc.RESET;
+      PurchDocTextLoc.SETRANGE("Document Type",FromPurchHeaderPar."Document Type");
+      PurchDocTextLoc.SETRANGE("Document No.",FromPurchHeaderPar."No.");
+      PurchDocTextLoc.SETRANGE("Document Line No.",0);
+      // START KFW044.stw
+      PurchDocTextLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PurchDocTextLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          PurchDocTextArchLoc.INIT;
+          PurchDocTextArchLoc.TRANSFERFIELDS(PurchDocTextLoc);
+          PurchDocTextArchLoc."Document Type" := ToPurchHeaderArchPar."Document Type";
+          PurchDocTextArchLoc.VALIDATE("Document No.",ToPurchHeaderArchPar."No.");
+          PurchDocTextArchLoc.VALIDATE("Doc. No. Occurrence",ToPurchHeaderArchPar."Doc. No. Occurrence");
+          PurchDocTextArchLoc.VALIDATE("Version No.",ToPurchHeaderArchPar."Version No.");
+          PurchDocTextArchLoc.INSERT(FALSE);
+        UNTIL PurchDocTextLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab38ToTab5109(FromPurchHeaderPar,ToPurchHeaderArchPar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab39ToTab39@5048820(FromPurchLinePar@5048751 : Record 39;ToPurchLinePar@5048750 : Record 39);
+    VAR
+      PurchDocTextLoc@5048753 : Record 5048855;
+      PurchDocTextLoc2@5048752 : Record 5048855;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchLine to a other PurchLine
+
+      PurchDocTextLoc.RESET;
+      PurchDocTextLoc.SETRANGE("Document Type",FromPurchLinePar."Document Type");
+      PurchDocTextLoc.SETRANGE("Document No.",FromPurchLinePar."Document No.");
+      PurchDocTextLoc.SETRANGE("Document Line No.",FromPurchLinePar."Line No.");
+      // START KFW044.stw
+      PurchDocTextLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PurchDocTextLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          PurchDocTextLoc2 := PurchDocTextLoc;
+          PurchDocTextLoc2."Document Type" := ToPurchLinePar."Document Type";
+          PurchDocTextLoc2.VALIDATE("Document No.",ToPurchLinePar."Document No.");
+          PurchDocTextLoc2.VALIDATE("Document Line No.",ToPurchLinePar."Line No.");
+          PurchDocTextLoc2.INSERT(FALSE);
+        UNTIL PurchDocTextLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab39ToTab39(FromPurchLinePar,ToPurchLinePar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab39ToTab121@5048819(FromPurchLinePar@5048751 : Record 39;ToPurchRcptLinePar@5048750 : Record 121);
+    VAR
+      PurchDocTextLoc@5048753 : Record 5048855;
+      PostPurchDocTextLoc@5048752 : Record 5048857;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchLine to a PurchRcptLine
+
+      PurchDocTextLoc.RESET;
+      PurchDocTextLoc.SETRANGE("Document Type",FromPurchLinePar."Document Type");
+      PurchDocTextLoc.SETRANGE("Document No.",FromPurchLinePar."Document No.");
+      PurchDocTextLoc.SETRANGE("Document Line No.",FromPurchLinePar."Line No.");
+      // START KFW044.stw
+      PurchDocTextLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PurchDocTextLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          PostPurchDocTextLoc.INIT;
+          PostPurchDocTextLoc.TRANSFERFIELDS(PurchDocTextLoc);
+          PostPurchDocTextLoc."Document Type" := PostPurchDocTextLoc."Document Type"::Receipt;
+          PostPurchDocTextLoc.VALIDATE("Document No.",ToPurchRcptLinePar."Document No.");
+          PostPurchDocTextLoc.VALIDATE("Document Line No.",ToPurchRcptLinePar."Line No.");
+          PostPurchDocTextLoc.INSERT(FALSE);
+        UNTIL PurchDocTextLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab39ToTab121(FromPurchLinePar,ToPurchRcptLinePar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab39ToTab123@5048818(FromPurchLinePar@5048751 : Record 39;ToPurchInvLinePar@5048750 : Record 123);
+    VAR
+      PurchDocTextLoc@5048753 : Record 5048855;
+      PostPurchDocTextLoc@5048752 : Record 5048857;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchLine to a PurchInvLine
+
+      PurchDocTextLoc.RESET;
+      PurchDocTextLoc.SETRANGE("Document Type",FromPurchLinePar."Document Type");
+      PurchDocTextLoc.SETRANGE("Document No.",FromPurchLinePar."Document No.");
+      PurchDocTextLoc.SETRANGE("Document Line No.",FromPurchLinePar."Line No.");
+      // START KFW044.stw
+      PurchDocTextLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PurchDocTextLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          PostPurchDocTextLoc.INIT;
+          PostPurchDocTextLoc.TRANSFERFIELDS(PurchDocTextLoc);
+          PostPurchDocTextLoc."Document Type" := PostPurchDocTextLoc."Document Type"::Invoice;
+          PostPurchDocTextLoc.VALIDATE("Document No.",ToPurchInvLinePar."Document No.");
+          PostPurchDocTextLoc.VALIDATE("Document Line No.",ToPurchInvLinePar."Line No.");
+          PostPurchDocTextLoc.INSERT(FALSE);
+        UNTIL PurchDocTextLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab39ToTab123(FromPurchLinePar,ToPurchInvLinePar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab39ToTab125@5048817(FromPurchLinePar@5048751 : Record 39;ToPurchCrMemoLinePar@5048750 : Record 125);
+    VAR
+      PurchDocTextLoc@5048753 : Record 5048855;
+      PostPurchDocTextLoc@5048752 : Record 5048857;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchLine to a PurchCrMemoLine
+
+      PurchDocTextLoc.RESET;
+      PurchDocTextLoc.SETRANGE("Document Type",FromPurchLinePar."Document Type");
+      PurchDocTextLoc.SETRANGE("Document No.",FromPurchLinePar."Document No.");
+      PurchDocTextLoc.SETRANGE("Document Line No.",FromPurchLinePar."Line No.");
+      // START KFW044.stw
+      PurchDocTextLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PurchDocTextLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          PostPurchDocTextLoc.INIT;
+          PostPurchDocTextLoc.TRANSFERFIELDS(PurchDocTextLoc);
+          PostPurchDocTextLoc."Document Type" := PostPurchDocTextLoc."Document Type"::"Credit Memo";
+          PostPurchDocTextLoc.VALIDATE("Document No.",ToPurchCrMemoLinePar."Document No.");
+          PostPurchDocTextLoc.VALIDATE("Document Line No.",ToPurchCrMemoLinePar."Line No.");
+          PostPurchDocTextLoc.INSERT(FALSE);
+        UNTIL PurchDocTextLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab39ToTab125(FromPurchLinePar,ToPurchCrMemoLinePar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab39ToTab6651@5048816(FromPurchLinePar@5048751 : Record 39;ToReturnShptLinePar@5048750 : Record 6651);
+    VAR
+      PurchDocTextLoc@5048753 : Record 5048855;
+      PostPurchDocTextLoc@5048752 : Record 5048857;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchLine to a ReturnShptLine
+
+      PurchDocTextLoc.RESET;
+      PurchDocTextLoc.SETRANGE("Document Type",FromPurchLinePar."Document Type");
+      PurchDocTextLoc.SETRANGE("Document No.",FromPurchLinePar."Document No.");
+      PurchDocTextLoc.SETRANGE("Document Line No.",FromPurchLinePar."Line No.");
+      // START KFW044.stw
+      PurchDocTextLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PurchDocTextLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          PostPurchDocTextLoc.INIT;
+          PostPurchDocTextLoc.TRANSFERFIELDS(PurchDocTextLoc);
+          PostPurchDocTextLoc."Document Type" := PostPurchDocTextLoc."Document Type"::"Return Shipment";
+          PostPurchDocTextLoc.VALIDATE("Document No.",ToReturnShptLinePar."Document No.");
+          PostPurchDocTextLoc.VALIDATE("Document Line No.",ToReturnShptLinePar."Line No.");
+          PostPurchDocTextLoc.INSERT(FALSE);
+        UNTIL PurchDocTextLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab39ToTab6651(FromPurchLinePar,ToReturnShptLinePar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab39ToTab5110@5048815(FromPurchLinePar@5048751 : Record 39;ToPurchLineArchPar@5048750 : Record 5110);
+    VAR
+      PurchDocTextLoc@5048755 : Record 5048855;
+      PurchDocTextArchLoc@5048754 : Record 5048856;
+      PurchOrderConfLineLoc@5048753 : Record 5048898;
+      PurchOrderConfLineArchLoc@5048752 : Record 5048899;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchLine to a PurchLineArch
+
+      PurchDocTextLoc.RESET;
+      PurchDocTextLoc.SETRANGE("Document Type",FromPurchLinePar."Document Type");
+      PurchDocTextLoc.SETRANGE("Document No.",FromPurchLinePar."Document No.");
+      PurchDocTextLoc.SETRANGE("Document Line No.",FromPurchLinePar."Line No.");
+      // START KFW044.stw
+      PurchDocTextLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PurchDocTextLoc.FINDSET THEN BEGIN
+        REPEAT
+          PurchDocTextArchLoc.INIT;
+          PurchDocTextArchLoc.TRANSFERFIELDS(PurchDocTextLoc);
+          PurchDocTextArchLoc."Document Type" := ToPurchLineArchPar."Document Type";
+          PurchDocTextArchLoc.VALIDATE("Document No.",ToPurchLineArchPar."Document No.");
+          PurchDocTextArchLoc.VALIDATE("Doc. No. Occurrence",ToPurchLineArchPar."Doc. No. Occurrence");
+          PurchDocTextArchLoc.VALIDATE("Version No.",ToPurchLineArchPar."Version No.");
+          PurchDocTextArchLoc.VALIDATE("Document Line No.",ToPurchLineArchPar."Line No.");
+          PurchDocTextArchLoc.INSERT(FALSE);
+        UNTIL PurchDocTextLoc.NEXT = 0;
+      END;
+
+      // start kfw29.MS
+      PurchOrderConfLineLoc.RESET;
+      PurchOrderConfLineLoc.SETRANGE("Document Type",FromPurchLinePar."Document Type");
+      PurchOrderConfLineLoc.SETRANGE("Document No.",FromPurchLinePar."Document No.");
+      PurchOrderConfLineLoc.SETRANGE("Line No.",FromPurchLinePar."Line No.");
+      IF PurchOrderConfLineLoc.FINDSET THEN BEGIN
+        REPEAT
+          PurchOrderConfLineArchLoc.INIT;
+          PurchOrderConfLineArchLoc.TRANSFERFIELDS(PurchOrderConfLineLoc);
+          PurchOrderConfLineArchLoc."Document Type" := ToPurchLineArchPar."Document Type";
+          PurchOrderConfLineArchLoc.VALIDATE("Document No.",ToPurchLineArchPar."Document No.");
+          PurchOrderConfLineArchLoc.VALIDATE("Doc. No. Occurrence",ToPurchLineArchPar."Doc. No. Occurrence");
+          PurchOrderConfLineArchLoc.VALIDATE("Version No.",ToPurchLineArchPar."Version No.");
+          PurchOrderConfLineArchLoc.VALIDATE("Line No.",ToPurchLineArchPar."Line No.");
+          PurchOrderConfLineArchLoc.INSERT(FALSE);
+        UNTIL PurchOrderConfLineLoc.NEXT = 0;
+      END;
+      // stop KFW29.MS
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab39ToTab5110(FromPurchLinePar,ToPurchLineArchPar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab120ToTab38@5048814(FromPurchRcptHeaderPar@5048751 : Record 120;ToPurchHeaderPar@5048750 : Record 38);
+    VAR
+      PostPurchDocTextLoc@5048753 : Record 5048857;
+      PurchDocTextLoc@5048752 : Record 5048855;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchRcptHeader to a PurchHeader
+
+      PostPurchDocTextLoc.RESET;
+      PostPurchDocTextLoc.SETRANGE("Document Type",PostPurchDocTextLoc."Document Type"::Receipt);
+      PostPurchDocTextLoc.SETRANGE("Document No.",FromPurchRcptHeaderPar."No.");
+      PostPurchDocTextLoc.SETRANGE("Document Line No.",0);
+      // START KFW044.stw
+      PurchDocTextLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PostPurchDocTextLoc.FINDSET THEN BEGIN
+        REPEAT
+          PurchDocTextLoc.TRANSFERFIELDS(PostPurchDocTextLoc);
+          PurchDocTextLoc."Document Type" := ToPurchHeaderPar."Document Type";
+          PurchDocTextLoc.VALIDATE("Document No.",ToPurchHeaderPar."No.");
+          PurchDocTextLoc.INSERT(FALSE);
+        UNTIL PostPurchDocTextLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab120ToTab38(FromPurchRcptHeaderPar,ToPurchHeaderPar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab121ToTab39@5048813(FromPurchRcptLinePar@5048751 : Record 121;ToPurchLinePar@5048750 : Record 39);
+    VAR
+      PostPurchDocTextLoc@5048753 : Record 5048857;
+      PurchDocTextLoc@5048752 : Record 5048855;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchRcptLine to a PurchLine
+
+      PostPurchDocTextLoc.RESET;
+      PostPurchDocTextLoc.SETRANGE("Document Type",PostPurchDocTextLoc."Document Type"::Receipt);
+      PostPurchDocTextLoc.SETRANGE("Document No.",FromPurchRcptLinePar."Document No.");
+      PostPurchDocTextLoc.SETRANGE("Document Line No.",FromPurchRcptLinePar."Line No.");
+      // START KFW044.stw
+      PostPurchDocTextLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PostPurchDocTextLoc.FINDSET THEN BEGIN
+        REPEAT
+          PurchDocTextLoc.TRANSFERFIELDS(PostPurchDocTextLoc);
+          PurchDocTextLoc."Document Type" := ToPurchLinePar."Document Type";
+          PurchDocTextLoc.VALIDATE("Document No.",ToPurchLinePar."Document No.");
+          PurchDocTextLoc.VALIDATE("Document Line No.",ToPurchLinePar."Line No.");
+          PurchDocTextLoc.INSERT(FALSE);
+        UNTIL PostPurchDocTextLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab121ToTab39(FromPurchRcptLinePar,ToPurchLinePar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab122ToTab38@5048812(FromPurchInvHeaderPar@5048751 : Record 122;ToPurchHeaderPar@5048750 : Record 38);
+    VAR
+      PostPurchDocTextLoc@5048753 : Record 5048857;
+      PurchDocTextLoc@5048752 : Record 5048855;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchInvHeader to a PurchHeader
+
+      PostPurchDocTextLoc.RESET;
+      PostPurchDocTextLoc.SETRANGE("Document Type",PostPurchDocTextLoc."Document Type"::Invoice);
+      PostPurchDocTextLoc.SETRANGE("Document No.",FromPurchInvHeaderPar."No.");
+      PostPurchDocTextLoc.SETRANGE("Document Line No.",0);
+      // START KFW044.stw
+      PostPurchDocTextLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PostPurchDocTextLoc.FINDSET THEN BEGIN
+        REPEAT
+          PurchDocTextLoc.TRANSFERFIELDS(PostPurchDocTextLoc);
+          PurchDocTextLoc."Document Type" := ToPurchHeaderPar."Document Type";
+          PurchDocTextLoc.VALIDATE("Document No.",ToPurchHeaderPar."No.");
+          PurchDocTextLoc.INSERT(FALSE);
+        UNTIL PostPurchDocTextLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab122ToTab38(FromPurchInvHeaderPar,ToPurchHeaderPar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab123ToTab39@5048811(FromPurchInvLinePar@5048751 : Record 123;ToPurchLinePar@5048750 : Record 39);
+    VAR
+      PostPurchDocTextLoc@5048753 : Record 5048857;
+      PurchDocTextLoc@5048752 : Record 5048855;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchInvLine to a PurchLine
+
+      PostPurchDocTextLoc.RESET;
+      PostPurchDocTextLoc.SETRANGE("Document Type",PostPurchDocTextLoc."Document Type"::Invoice);
+      PostPurchDocTextLoc.SETRANGE("Document No.",FromPurchInvLinePar."Document No.");
+      PostPurchDocTextLoc.SETRANGE("Document Line No.",FromPurchInvLinePar."Line No.");
+      // START KFW044.stw
+      PostPurchDocTextLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PostPurchDocTextLoc.FINDSET THEN BEGIN
+        REPEAT
+          PurchDocTextLoc.TRANSFERFIELDS(PostPurchDocTextLoc);
+          PurchDocTextLoc."Document Type" := ToPurchLinePar."Document Type";
+          PurchDocTextLoc.VALIDATE("Document No.",ToPurchLinePar."Document No.");
+          PurchDocTextLoc.VALIDATE("Document Line No.",ToPurchLinePar."Line No.");
+          PurchDocTextLoc.INSERT(FALSE);
+        UNTIL PostPurchDocTextLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab123ToTab39(FromPurchInvLinePar,ToPurchLinePar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab124ToTab38@5048810(FromPurchCrMemoHeaderPar@5048751 : Record 124;ToPurchHeaderPar@5048750 : Record 38);
+    VAR
+      PostPurchDocTextLoc@5048753 : Record 5048857;
+      PurchDocTextLoc@5048752 : Record 5048855;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchCrMemoHeader to a PurchHeader
+
+      PostPurchDocTextLoc.RESET;
+      PostPurchDocTextLoc.SETRANGE("Document Type",PostPurchDocTextLoc."Document Type"::"Credit Memo");
+      PostPurchDocTextLoc.SETRANGE("Document No.",FromPurchCrMemoHeaderPar."No.");
+      PostPurchDocTextLoc.SETRANGE("Document Line No.",0);
+      // START KFW044.stw
+      PostPurchDocTextLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PostPurchDocTextLoc.FINDSET THEN BEGIN
+        REPEAT
+          PurchDocTextLoc.TRANSFERFIELDS(PostPurchDocTextLoc);
+          PurchDocTextLoc."Document Type" := ToPurchHeaderPar."Document Type";
+          PurchDocTextLoc.VALIDATE("Document No.",ToPurchHeaderPar."No.");
+          PurchDocTextLoc.INSERT(FALSE);
+        UNTIL PostPurchDocTextLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab124ToTab38(FromPurchCrMemoHeaderPar,ToPurchHeaderPar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab125ToTab39@5048809(FromPurchCrMemoLinePar@5487185 : Record 125;ToPurchLinePar@5487186 : Record 39);
+    VAR
+      PostPurchDocTextLoc@5487188 : Record 5048857;
+      PurchDocTextLoc@5487187 : Record 5048855;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchCrMemoLine to a PurchLine
+
+      PostPurchDocTextLoc.RESET;
+      PostPurchDocTextLoc.SETRANGE("Document Type",PostPurchDocTextLoc."Document Type"::"Credit Memo");
+      PostPurchDocTextLoc.SETRANGE("Document No.",FromPurchCrMemoLinePar."Document No.");
+      PostPurchDocTextLoc.SETRANGE("Document Line No.",FromPurchCrMemoLinePar."Line No.");
+      // START KFW044.stw
+      PostPurchDocTextLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PostPurchDocTextLoc.FINDSET THEN BEGIN
+        REPEAT
+          PurchDocTextLoc.TRANSFERFIELDS(PostPurchDocTextLoc);
+          PurchDocTextLoc."Document Type" := ToPurchLinePar."Document Type";
+          PurchDocTextLoc.VALIDATE("Document No.",ToPurchLinePar."Document No.");
+          PurchDocTextLoc.VALIDATE("Document Line No.",ToPurchLinePar."Line No.");
+          PurchDocTextLoc.INSERT(FALSE);
+        UNTIL PostPurchDocTextLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab125ToTab39(FromPurchCrMemoLinePar,ToPurchLinePar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab6650ToTab38@5048808(FromReturnShptHeaderPar@5048751 : Record 6650;ToPurchHeaderPar@5048750 : Record 38);
+    VAR
+      PostPurchDocTextLoc@5048753 : Record 5048857;
+      PurchDocTextLoc@5048752 : Record 5048855;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchRcptHeader to a PurchHeader
+
+      PostPurchDocTextLoc.RESET;
+      PostPurchDocTextLoc.SETRANGE("Document Type",PostPurchDocTextLoc."Document Type"::"Return Shipment");
+      PostPurchDocTextLoc.SETRANGE("Document No.",FromReturnShptHeaderPar."No.");
+      PostPurchDocTextLoc.SETRANGE("Document Line No.",0);
+      // START KFW044.stw
+      PostPurchDocTextLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PostPurchDocTextLoc.FINDSET THEN BEGIN
+        REPEAT
+          PurchDocTextLoc.TRANSFERFIELDS(PostPurchDocTextLoc);
+          PurchDocTextLoc."Document Type" := ToPurchHeaderPar."Document Type";
+          PurchDocTextLoc.VALIDATE("Document No.",ToPurchHeaderPar."No.");
+          PurchDocTextLoc.INSERT(FALSE);
+        UNTIL PostPurchDocTextLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab6650ToTab38(FromReturnShptHeaderPar,ToPurchHeaderPar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab6651ToTab39@5487191(FromReturnShptLinePar@5048751 : Record 6651;ToPurchLinePar@5048750 : Record 39);
+    VAR
+      PostPurchDocTextLoc@5048753 : Record 5048857;
+      PurchDocTextLoc@5048752 : Record 5048855;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchRcptLine to a PurchLine
+
+      PostPurchDocTextLoc.RESET;
+      PostPurchDocTextLoc.SETRANGE("Document Type",PostPurchDocTextLoc."Document Type"::"Return Shipment");
+      PostPurchDocTextLoc.SETRANGE("Document No.",FromReturnShptLinePar."Document No.");
+      PostPurchDocTextLoc.SETRANGE("Document Line No.",FromReturnShptLinePar."Line No.");
+      // START KFW044.stw
+      PostPurchDocTextLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PostPurchDocTextLoc.FINDSET THEN BEGIN
+        REPEAT
+          PurchDocTextLoc.TRANSFERFIELDS(PostPurchDocTextLoc);
+          PurchDocTextLoc."Document Type" := ToPurchLinePar."Document Type";
+          PurchDocTextLoc.VALIDATE("Document No.",ToPurchLinePar."Document No.");
+          PurchDocTextLoc.VALIDATE("Document Line No.",ToPurchLinePar."Line No.");
+          PurchDocTextLoc.INSERT(FALSE);
+        UNTIL PostPurchDocTextLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab6651ToTab39(FromReturnShptLinePar,ToPurchLinePar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab5109ToTab38@5048807(FromPurchHeaderArchPar@5048751 : Record 5109;ToPurchHeaderPar@5048750 : Record 38);
+    VAR
+      PurchDocTextArchLoc@5048753 : Record 5048856;
+      PurchDocTextLoc@5048752 : Record 5048855;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchHeaderArch to a PurchHeader
+
+      PurchDocTextArchLoc.RESET;
+      PurchDocTextArchLoc.SETRANGE("Document Type",FromPurchHeaderArchPar."Document Type");
+      PurchDocTextArchLoc.SETRANGE("Document No.",FromPurchHeaderArchPar."No.");
+      PurchDocTextArchLoc.SETRANGE("Doc. No. Occurrence",FromPurchHeaderArchPar."Doc. No. Occurrence");
+      PurchDocTextArchLoc.SETRANGE("Version No.",FromPurchHeaderArchPar."Version No.");
+      PurchDocTextArchLoc.SETRANGE("Document Line No.",0);
+      // START KFW044.stw
+      PurchDocTextArchLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PurchDocTextArchLoc.FINDSET THEN BEGIN
+        REPEAT
+          PurchDocTextLoc.TRANSFERFIELDS(PurchDocTextArchLoc);
+          PurchDocTextLoc."Document Type" := ToPurchHeaderPar."Document Type";
+          PurchDocTextLoc.VALIDATE("Document No.",ToPurchHeaderPar."No.");
+          PurchDocTextLoc.INSERT(FALSE);
+        UNTIL PurchDocTextArchLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab5109ToTab38(FromPurchHeaderArchPar,ToPurchHeaderPar);
+      // STOP ZPE009.stw
+    END;
+
+    PROCEDURE CopyAddedTablesTab5110ToTab39@5048806(FromPurchLineArchPar@5048751 : Record 5110;ToPurchLinePar@5048750 : Record 39);
+    VAR
+      PurchDocTextArchLoc@5048753 : Record 5048856;
+      PurchDocTextLoc@5048752 : Record 5048855;
+    BEGIN
+      // this functiom contains the code to copy added tables from a PurchLineArch to a PurchLine
+
+      PurchDocTextArchLoc.RESET;
+      PurchDocTextArchLoc.SETRANGE("Document Type",FromPurchLineArchPar."Document Type");
+      PurchDocTextArchLoc.SETRANGE("Document No.",FromPurchLineArchPar."Document No.");
+      PurchDocTextArchLoc.SETRANGE("Doc. No. Occurrence",FromPurchLineArchPar."Doc. No. Occurrence");
+      PurchDocTextArchLoc.SETRANGE("Version No.",FromPurchLineArchPar."Version No.");
+      PurchDocTextArchLoc.SETRANGE("Document Line No.",FromPurchLineArchPar."Line No.");
+      // START KFW044.stw
+      PurchDocTextArchLoc.SETAUTOCALCFIELDS("Formatted Text");
+      // STOP KFW044.stw
+      IF PurchDocTextArchLoc.FINDSET THEN BEGIN
+        REPEAT
+          PurchDocTextLoc.TRANSFERFIELDS(PurchDocTextArchLoc);
+          PurchDocTextLoc."Document Type" := ToPurchLinePar."Document Type";
+          PurchDocTextLoc.VALIDATE("Document No.",ToPurchLinePar."Document No.");
+          PurchDocTextLoc.VALIDATE("Document Line No.",ToPurchLinePar."Line No.");
+          PurchDocTextLoc.INSERT(FALSE);
+        UNTIL PurchDocTextArchLoc.NEXT = 0;
+      END;
+
+      // START ZPE009.stw
+      OnCopyAddedTablesTab5110ToTab39(FromPurchLineArchPar,ToPurchLinePar);
+      // STOP ZPE009.stw
+    END;
+
+    [External]
+    PROCEDURE DrillDownVendPurchArchivHistory@5048755(PurchaseHeaderArchivePar@5048751 : Record 5109;NoPar@5048750 : Code[20];UsePayToPar@5048752 : Boolean);
+    VAR
+      PurchaseHeaderArchiveLoc@5048753 : Record 5109;
+      PurchaseQuoteArchivesLoc@5048754 : Page 9346;
+      PurchaseOrderArchivesLoc@5048755 : Page 9347;
+      PurchaseReturnListArchiveLoc@5048756 : Page 6646;
+      BlanketPurchOrderArchivesLoc@5048757 : Page 6625;
+    BEGIN
+      // Start KFW046.tme
+      IF NOT GUIALLOWED THEN BEGIN
+        EXIT;
+      END;
+      IF NoPar = '' THEN BEGIN
+        EXIT;
+      END;
+      PurchaseHeaderArchiveLoc.RESET;
+      PurchaseHeaderArchiveLoc.SETRANGE("Document Type",PurchaseHeaderArchivePar."Document Type");
+      IF UsePayToPar THEN BEGIN
+        PurchaseHeaderArchiveLoc.SETRANGE("Pay-to Vendor No.",NoPar);
+      END ELSE BEGIN
+        PurchaseHeaderArchiveLoc.SETRANGE("Buy-from Vendor No.",NoPar);
+      END;
+
+      CASE PurchaseHeaderArchivePar."Document Type" OF
+        PurchaseHeaderArchivePar."Document Type"::Quote :
+          BEGIN
+            CLEAR(PurchaseQuoteArchivesLoc);
+            PurchaseQuoteArchivesLoc.SETTABLEVIEW(PurchaseHeaderArchiveLoc);
+            PurchaseQuoteArchivesLoc.RUN;
+          END;
+        PurchaseHeaderArchivePar."Document Type"::Order :
+          BEGIN
+            CLEAR(PurchaseOrderArchivesLoc);
+            PurchaseOrderArchivesLoc.SETTABLEVIEW(PurchaseHeaderArchiveLoc);
+            PurchaseOrderArchivesLoc.RUN;
+          END;
+        PurchaseHeaderArchivePar."Document Type"::"Return Order" :
+          BEGIN
+            CLEAR(PurchaseReturnListArchiveLoc);
+            PurchaseReturnListArchiveLoc.SETTABLEVIEW(PurchaseHeaderArchiveLoc);
+            PurchaseReturnListArchiveLoc.RUN;
+          END;
+        PurchaseHeaderArchivePar."Document Type"::"Blanket Order" :
+          BEGIN
+            CLEAR(BlanketPurchOrderArchivesLoc);
+            BlanketPurchOrderArchivesLoc.SETTABLEVIEW(PurchaseHeaderArchiveLoc);
+            BlanketPurchOrderArchivesLoc.RUN;
+          END;
+
+      END;
+      // Stop KFW046.tme
+    END;
+
+    PROCEDURE ShowPurchDocTextLines@5048805(DocTypePar@5048753 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';DocNoPar@5048752 : Code[20];DocLineNoPar@5048751 : Integer;PositionPar@5048750 : 'Beginning,Ending');
+    VAR
+      PurchDocTextLoc@5048754 : Record 5048855;
+    BEGIN
+      // this function shows the Purchase Document Lines
+
+      PurchDocTextLoc.RESET;
+      PurchDocTextLoc.SETRANGE("Document Type",DocTypePar);
+      PurchDocTextLoc.SETRANGE("Document No.",DocNoPar);
+      PurchDocTextLoc.SETRANGE("Document Line No.",DocLineNoPar);
+      PurchDocTextLoc.SETRANGE(Position,PositionPar);
+
+      PAGE.RUNMODAL(0,PurchDocTextLoc);
+    END;
+
+    PROCEDURE CalcNoOfPurchDocTextLines@5048804(DocTypePar@5048753 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';DocNoPar@5048752 : Code[20];DocLineNoPar@5048751 : Integer;PositionPar@5048750 : 'Beginning,Ending') : Integer;
+    VAR
+      PurchDocTextLoc@5048754 : Record 5048855;
+      ReturnValueLoc@5487185 : Decimal;
+      HandledLoc@5487186 : Boolean;
+    BEGIN
+      // this function returns the number of Purchase Document Lines
+
+      // Start ZPE010.tme
+      HandledLoc := FALSE;
+      ReturnValueLoc := 0;
+      OnBeforeCalcNoOfPurchDocTextLines(DocTypePar,DocNoPar,DocLineNoPar,PositionPar,ReturnValueLoc,HandledLoc);
+      IF HandledLoc THEN BEGIN
+        EXIT(ReturnValueLoc);
+      END;
+      // Stop ZPE010.tme
+
+      PurchDocTextLoc.RESET;
+      PurchDocTextLoc.SETRANGE("Document Type",DocTypePar);
+      PurchDocTextLoc.SETRANGE("Document No.",DocNoPar);
+      PurchDocTextLoc.SETRANGE("Document Line No.",DocLineNoPar);
+      PurchDocTextLoc.SETRANGE(Position,PositionPar);
+
+      EXIT(PurchDocTextLoc.COUNT);
+    END;
+
+    PROCEDURE VendOnDelete@5048803(VendPar@5048750 : Record 23);
+    VAR
+      ExtTextHeaderLoc@5048753 : Record 279;
+      AdvertGrpMemberLoc@5048752 : Record 5048859;
+      HierarchyRelShipLoc@5048751 : Record 5048755;
+    BEGIN
+      // this function will be called in table Vendor, OnDelete and will delete additional tables for the Vendor
+
+      ExtTextHeaderLoc.RESET;
+      ExtTextHeaderLoc.SETRANGE("Table Name",ExtTextHeaderLoc."Table Name"::Vendor);
+      ExtTextHeaderLoc.SETRANGE("No.",VendPar."No.");
+      ExtTextHeaderLoc.DELETEALL(TRUE);
+
+      AdvertGrpMemberLoc.RESET;
+      AdvertGrpMemberLoc.SETCURRENTKEY("Source Table","No.");
+      AdvertGrpMemberLoc.SETRANGE("Source Table",AdvertGrpMemberLoc."Source Table"::Vendor);
+      AdvertGrpMemberLoc.SETRANGE("No.",VendPar."No.");
+      AdvertGrpMemberLoc.DELETEALL(TRUE);
+
+      // start kfw18.MS
+      HierarchyRelShipLoc.RESET;
+      HierarchyRelShipLoc.SETCURRENTKEY("Source Key Field 1 Value","Source Table No.");
+      HierarchyRelShipLoc.SETRANGE("Source Table No.",DATABASE::Vendor);
+      HierarchyRelShipLoc.SETRANGE("Source Key Field 1 Value",VendPar."No.");
+      HierarchyRelShipLoc.DELETEALL(TRUE);
+
+      HierarchyRelShipLoc.RESET;
+      HierarchyRelShipLoc.SETCURRENTKEY("Target Key Field 1 Value");
+      HierarchyRelShipLoc.SETRANGE("Target Table No.",DATABASE::Vendor);
+      HierarchyRelShipLoc.SETRANGE("Target Key Field 1 Value",VendPar."No.");
+      HierarchyRelShipLoc.DELETEALL(TRUE);
+      // stop kfw18.MS
+    END;
+
+    PROCEDURE GetSpecialNote@5048802(DatabasePar@5048751 : Integer;NoPar@5048750 : Code[20]) commentTextRet : Text[50];
+    VAR
+      PurchSetupLoc@5048755 : Record 312;
+      CommentLineLoc@5048754 : Record 97;
+      TextLoc@5048753 : Text[250];
+      OkLoc@5048752 : Boolean;
+    BEGIN
+      // this function will be called in the Info-Panel of forms of Purchase Header, Purchase Line
+      // to get the special Note Text of the Vendor, Item
+
+      PurchSetupLoc.GET;
+      IF PurchSetupLoc."Code of Special Notes" = '' THEN
+        EXIT('');
+
+      IF NoPar = '' THEN
+        EXIT('');
+
+      TextLoc := '';
+
+      CommentLineLoc.RESET;
+
+      CASE DatabasePar OF
+        DATABASE::Vendor:
+          CommentLineLoc.SETRANGE("Table Name",CommentLineLoc."Table Name"::Vendor);
+        DATABASE::Item:
+          CommentLineLoc.SETRANGE("Table Name",CommentLineLoc."Table Name"::Item);
+        ELSE
+          EXIT('');
+      END;
+
+      CommentLineLoc.SETRANGE("No.",NoPar);
+      CommentLineLoc.SETRANGE(Code,PurchSetupLoc."Code of Special Notes");
+      // start zpe011.cj
+      OnGetSpecialNoteSetCommentLineFilter(CommentLineLoc);
+      // stop zpe011.cj
+      IF CommentLineLoc.FINDSET THEN BEGIN
+        REPEAT
+          IF TextLoc = '' THEN BEGIN
+            TextLoc := CommentLineLoc.Comment;
+          END ELSE BEGIN
+            TextLoc := TextLoc + ' ' + CommentLineLoc.Comment;
+          END;
+          OkLoc := STRLEN(TextLoc) > MAXSTRLEN(commentTextRet);
+        UNTIL (CommentLineLoc.NEXT = 0) OR OkLoc;
+      END;
+
+      EXIT(COPYSTR(TextLoc,1,MAXSTRLEN(commentTextRet)));
+    END;
+
+    PROCEDURE ShowSpecialNote@5048756(DatabasePar@5048751 : Integer;NoPar@5048750 : Code[20]);
+    VAR
+      PurchSetupLoc@5048753 : Record 312;
+      CommentLineLoc@5048752 : Record 97;
+    BEGIN
+      // this function will be called in the Info-Panel of forms of Purchase Header, Purchase Line
+      // to show the special Note Text of the Vendor, Item
+
+      PurchSetupLoc.GET;
+      IF PurchSetupLoc."Code of Special Notes" = '' THEN
+        EXIT;
+
+      IF NoPar = '' THEN
+        EXIT;
+
+      CommentLineLoc.RESET;
+
+      CASE DatabasePar OF
+        DATABASE::Vendor:
+          CommentLineLoc.SETRANGE("Table Name",CommentLineLoc."Table Name"::Vendor);
+        DATABASE::Item:
+          CommentLineLoc.SETRANGE("Table Name",CommentLineLoc."Table Name"::Item);
+        ELSE
+          EXIT;
+      END;
+
+      CommentLineLoc.SETRANGE("No.",NoPar);
+      CommentLineLoc.SETRANGE(Code,PurchSetupLoc."Code of Special Notes");
+      PAGE.RUNMODAL(0,CommentLineLoc);
+    END;
+
+    PROCEDURE CheckBlanketOrderLineToOrder@5048757(PurchLinePar@5048750 : Record 39) : Boolean;
+    VAR
+      PurchLineLoc@5048751 : Record 39;
+    BEGIN
+      // this function will be called in CU 97
+      // it returns TRUE, if the blanketOrderLinePar is to transfer to an order line. Else it returns FALSE
+      //
+
+      PurchLinePar.TESTFIELD("Document Type",PurchLinePar."Document Type"::"Blanket Order");
+
+      IF PurchLinePar.Type = PurchLinePar.Type::" " THEN BEGIN
+        IF PurchLinePar."Attached to Line No." = 0 THEN
+          EXIT(FALSE);
+        EXIT( // exit TRUE, if the check of the attached Line PurchLineLoc was positive
+          PurchLineLoc.GET(
+            PurchLinePar."Document Type",PurchLinePar."Document No.",PurchLinePar."Attached to Line No."));
+      END;
+
+      IF (PurchLinePar.Type <> PurchLinePar.Type::" ") AND (PurchLinePar."No." <> '') THEN BEGIN
+        EXIT(PurchLinePar."Qty. to Receive" <> 0);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE TransfldsOrdLineCU97@5048764(VAR PurchOrderLineVar@5048751 : Record 39;BlanketOrderPurchLinePar@5048750 : Record 39);
+    BEGIN
+      // this function will be used in CU97 ("Blanket Purchase Order to Order")
+      // It transfers or init new fields in purchOrderLineVar
+      //
+
+      PurchOrderLineVar."Price Origin" := PurchOrderLineVar."Price Origin"::"Blanket Order";
+
+      // start kfw15.MS
+      PurchOrderLineVar."Line Discount Origin" := PurchOrderLineVar."Line Discount Origin"::"Blanket Order";
+      // stop kfw15.MS
+    END;
+
+    PROCEDURE ChangePriceIncVATInPurchHeader@5048765(ReCalculatePricePar@5048752 : Boolean;VAR PurchHeaderVar@5048751 : Record 38;VAR PurchLineVar@5048750 : Record 39);
+    BEGIN
+      // this function will be called in table 38 (Purchase Header) in onvalide of field 35 (Prices Including VAT)
+      //
+      IF ReCalculatePricePar THEN BEGIN
+        PurchLineVar.VALIDATE("Direct Unit Cost");
+      END;
+    END;
+
+    PROCEDURE CheckTotalStructureInPurchLine@5048767(PurchHeaderPar@5048751 : Record 38;CheckTotalingPar@5048750 : Boolean);
+    VAR
+      C_KFW002Loc@5048760 : TextConst 'DEU=Die Bis-Summe hat keine zugehîrige Von-Summe oder Bundle in %1 %2 Zeilennr %3.;ENU=End-Total has no a Subotal or a Bundle in %1 %2 Line No. %3.';
+      C_KFW004Loc@5048759 : TextConst 'DEU=Die Anzahl der Bis-Summen ist ungleich der Zahl der Von-Summen zuzÅglich Bundles in %1 %2.;ENU=The number of End-Totals is not equal with the number of  Begin-Totals plus Bundles in %1 %2.';
+      C_KFW005Loc@5048758 : TextConst 'DEU=Ein Bundle darf keine weiteres Bundle beinhalten in %1 %2 Zeilennr %3.;ENU=A Bundle cannot contain another Bundle in %1 %2  Line No. %3.';
+      C_KFW006Loc@5048762 : TextConst 'DEU=Ein Bundle darf keine Von-Summe beinhalten in %1 %2 Zeilennr %3.;ENU=A Bundle cannot contain a  Subtotal in %1 %2 Line No. %3.';
+      C_KFW_WrongStructureErrLoc@5048766 : TextConst 'DEU=Sie mÅssen in %1 %2  die Funktion zur Berechnung der Zwischensummen erneut durchfÅhren, weil in Zeilennr. %3 der Wert des Feldes %4 fehlerhaft ist gegenÅber der aktuelle Summenstruktur der Zeilen.;ENU=You must call the function of Calculation Subtotals again in %1 %2, because in Line No. %3 the value of field %4 is wrong relating to the current total-structure of the lines.';
+      PurchLineLoc@5048756 : Record 39;
+      BundleStartedLoc@5048755 : Boolean;
+      NumberOpenSubtotalsLoc@5048754 : Integer;
+      LineNoArrayLoc@5048753 : ARRAY [99] OF Integer;
+      i@5048752 : Integer;
+    BEGIN
+      // this function will be called in function EvaluatePurchLine, in CU 90 and before printing the reports
+      // it will be check the structure of the lines in field Type: "Bundle", "Subtotal" and "End-Subtotal/Bundle"
+      //
+      // kfw25.MS: New parameter added: checkTotalingPar (Boolean)
+      //
+
+      BundleStartedLoc := FALSE;
+      NumberOpenSubtotalsLoc := 0;
+
+      // start kfw25.MS
+      IF CheckTotalingPar THEN BEGIN
+        CLEAR(LineNoArrayLoc);
+        i := 1;
+      END;
+      // stop kfw25.MS
+
+      PurchLineLoc.RESET;
+      PurchLineLoc.SETRANGE("Document Type",PurchHeaderPar."Document Type");
+      PurchLineLoc.SETRANGE("Document No.",PurchHeaderPar."No.");
+      IF PurchLineLoc.FINDSET THEN BEGIN
+        REPEAT
+          IF PurchLineLoc.Type = PurchLineLoc.Type::Bundle THEN BEGIN
+            IF BundleStartedLoc THEN
+              ERROR(
+                C_KFW005Loc,
+                FORMAT(PurchHeaderPar."Document Type"),PurchHeaderPar."No.",
+                PurchLineLoc."Line No.");
+            BundleStartedLoc := TRUE;
+
+            // start kfw25.MS
+            IF CheckTotalingPar THEN BEGIN
+              i := i + 1;
+              LineNoArrayLoc[i] := PurchLineLoc."Line No.";
+            END;
+            // stop kfw25.MS
+
+          END;
+
+          IF PurchLineLoc.Type = PurchLineLoc.Type::Subtotal THEN BEGIN
+            IF BundleStartedLoc THEN
+              ERROR(
+                C_KFW006Loc,
+                FORMAT(PurchHeaderPar."Document Type"),PurchHeaderPar."No.",
+                PurchLineLoc."Line No.");
+            NumberOpenSubtotalsLoc := NumberOpenSubtotalsLoc + 1;
+
+            // start kfw25.MS
+            IF CheckTotalingPar THEN BEGIN
+              i := i + 1;
+              LineNoArrayLoc[i] := PurchLineLoc."Line No.";
+            END;
+            // stop kfw25.MS
+
+          END;
+
+          IF PurchLineLoc.Type = PurchLineLoc.Type::"End-Subtotal/Bundle" THEN BEGIN
+            IF NOT BundleStartedLoc AND (NumberOpenSubtotalsLoc = 0) THEN
+              ERROR(
+                C_KFW002Loc,
+                FORMAT(PurchHeaderPar."Document Type"),PurchHeaderPar."No.",
+                PurchLineLoc."Line No.");
+            IF BundleStartedLoc THEN BEGIN
+              BundleStartedLoc := FALSE;
+            END ELSE BEGIN
+              NumberOpenSubtotalsLoc := NumberOpenSubtotalsLoc - 1;
+            END;
+
+            // start kfw25.MS
+            IF CheckTotalingPar THEN BEGIN
+              IF PurchLineLoc.Totaling <> FORMAT(LineNoArrayLoc[i]) + '..' + FORMAT(PurchLineLoc."Line No.") THEN
+                ERROR(
+                  C_KFW_WrongStructureErrLoc,
+                  FORMAT(PurchHeaderPar."Document Type"),PurchHeaderPar."No.",
+                  PurchLineLoc."Line No.",PurchLineLoc.FIELDCAPTION(Totaling));
+              i := i - 1;
+            END;
+            // stop kfw25.MS
+
+          END;
+        UNTIL PurchLineLoc.NEXT = 0;
+      END;
+
+      IF BundleStartedLoc OR (NumberOpenSubtotalsLoc > 0) THEN BEGIN
+        ERROR(
+          C_KFW004Loc,
+          FORMAT(PurchHeaderPar."Document Type"),PurchHeaderPar."No.");
+      END;
+    END;
+
+    PROCEDURE RunCalcPosNoInPurchLines@5048801(PurchHeaderPar@5048751 : Record 38;UnconditionallyPar@5048750 : Boolean) : Boolean;
+    VAR
+      PurchLineLoc@5048752 : Record 39;
+      IsOpenLoc@5487189 : Boolean;
+      ResultLoc@5487185 : 'all,none,some';
+      C_ZPE001Loc@5487188 : TextConst 'DEU=Die Positionsnummern der Zeilen sind unvollstÑndig.;ENU=The Pos. No. of the Lines are incomplete.';
+      C_ZPE002Loc@5487187 : TextConst 'DEU=Bei den Zeilen sind einzelne Positionsnummern vorhanden, jedoch unvollstÑndig. Sollen die Zeilen alle neu durchnummeriert werden? Falls ''Nein'', dann mÅssen diese von Hand ergÑnzt werden.;ENU=The Pos. No. are incomplete. Do you want to have them all automatically assigned to new values? If ''No'' you must add them manually.';
+      C_ZPE003Loc@5487186 : TextConst 'DEU=Bei den Zeilen sind einzelne Positionsnummern vorhanden, jedoch unvollstÑndig. Da die Funktion derzeit ohne BenutzeroberflÑche ausgefÅhrt wird, kann die Neuvergabe der Positionsnummern nicht vom Benutzer bestÑtigt werden und die AusfÅhrung wird abgebrochen.;ENU=The Pos. No. are incomplete. The function is excecuted without GUI, so the renumbering of the Pos. No. cannot be confirmed. The excecution will be cancelled.';
+    BEGIN
+      // this function runs the calculation of Pos.Nos in all Lines of PurchHeaderPar, if it is necessary. in this case it returns TRUE
+      // it returns with FALSE, if the calculation was not started
+      // Paramater: Unconditionally:
+      //            TRUE:  the Pos.Nos in the lines has to update
+      //            FALSE: the Pos.Nos in the lines has not to update. in this case the function only return TRUE or FALSE
+      //                   without changing the pos.Nos (Note: FALSE will be used in some reports to print the document)
+      // the function will be called in CU 91,92, 415, 445, 5063; report: 404, 405, 410, 6641
+
+      // start KFW33.MS
+      GetPurchSetup;
+      // Start ZPE003.tme
+      IF PurchSetup."Check Pos.-No. In Purch. Lines" = PurchSetup."Check Pos.-No. In Purch. Lines"::" " THEN BEGIN
+        EXIT(FALSE);
+      END;
+      // Stop ZPE003.tme
+
+      PurchLineLoc.RESET;
+      PurchLineLoc.SETRANGE("Document Type",PurchHeaderPar."Document Type");
+      PurchLineLoc.SETRANGE("Document No.",PurchHeaderPar."No.");
+      PurchLineLoc.SETRANGE(Type,PurchLineLoc.Type::"G/L Account",PurchLineLoc.Type::"Charge (Item)");
+      PurchLineLoc.SETFILTER("No.",'<>%1','');
+      PurchLineLoc.SETFILTER("Position No.",'%1','');
+      IF PurchLineLoc.ISEMPTY THEN
+        EXIT(FALSE);
+
+      IF UnconditionallyPar THEN BEGIN
+        // Start ZPE002.tme
+        IsOpenLoc := PurchHeaderPar.Status = PurchHeaderPar.Status::Open;
+        CASE PurchSetup."Check Pos.-No. In Purch. Lines" OF
+          PurchSetup."Check Pos.-No. In Purch. Lines"::"automatic numbering" :
+            BEGIN
+              CheckPosNoInPurchLine(PurchHeaderPar,ResultLoc);
+              CASE ResultLoc OF
+                ResultLoc::none :
+                  BEGIN
+                    IF IsOpenLoc THEN BEGIN
+                      EvaluatePurchaseLine(PurchHeaderPar,TRUE);
+                    END ELSE BEGIN
+                      ERROR(C_ZPE001Loc);
+                    END;
+                  END;
+                ResultLoc::some :
+                  BEGIN
+                    IF GUIALLOWED THEN BEGIN
+                      IF IsOpenLoc THEN BEGIN
+                        IF CONFIRM(C_ZPE002Loc) THEN BEGIN
+                          EvaluatePurchaseLine(PurchHeaderPar,TRUE);
+                        END ELSE BEGIN
+                          ERROR(C_ZPE001Loc);
+                        END;
+                      END ELSE BEGIN
+                        ERROR(C_ZPE001Loc);
+                      END;
+                    END ELSE BEGIN
+                      ERROR(C_ZPE003Loc);
+                    END;
+                  END;
+                ELSE BEGIN
+                  EvaluatePurchaseLine(PurchHeaderPar,FALSE);
+                END;
+              END;
+            END;
+          ELSE BEGIN
+            EvaluatePurchaseLine(PurchHeaderPar,FALSE);
+          END;
+        END;
+        // Stop ZPE002.tme
+      END;
+      EXIT(TRUE);
+      // stop KFW33.MS
+    END;
+
+    PROCEDURE CheckPosNoNotEmptyInPurchLine@5048766(PurchHeaderPar@5048750 : Record 38);
+    VAR
+      AutoNumLoc@5487189 : Boolean;
+      C_ZPE001Loc@5487187 : TextConst 'DEU=Die Positionsnummern der Zeilen sind unvollstÑndig.;ENU=The Pos. No. of the Lines are incomplete.';
+      C_ZPE002Loc@5487186 : TextConst 'DEU=Bei den Zeilen sind einzelne Positionsnummern vorhanden, jedoch unvollstÑndig. Sollen die Zeilen alle neu durchnummeriert werden? Falls ''Nein'', dann mÅssen diese von Hand ergÑnzt werden.;ENU=The Pos. No. are incomplete. Do you want to have them all automatically assigned to new values? If ''No'' you must add them manually.';
+      C_ZPE003Loc@5487185 : TextConst 'DEU=Bei den Zeilen sind einzelne Positionsnummern vorhanden, jedoch unvollstÑndig. Da die Funktion derzeit ohne BenutzeroberflÑche ausgefÅhrt wird, kann die Neuvergabe der Positionsnummern nicht vom Benutzer bestÑtigt werden und die AusfÅhrung wird abgebrochen.;ENU=The Pos. No. are incomplete. The function is excecuted without GUI, so the renumbering of the Pos. No. cannot be confirmed. The excecution will be cancelled.';
+      IsOpenLoc@5487190 : Boolean;
+      ResultLoc@5487188 : 'all,none,some';
+      HandledLoc@5487191 : Boolean;
+    BEGIN
+      // this function will be called in function in CU 90 and before printing the reports (optional)
+      // it will be check the field "Position No." of the lines is not empty
+
+      // START ZPE009.stw
+      OnBeforeCheckPosNoNotEmptyInPurchLine(PurchHeaderPar,HandledLoc);
+      IF HandledLoc THEN BEGIN
+        EXIT;
+      END;
+      // STOP ZPE009.stw
+
+      // Start ZPE003.tme
+      CheckPosNoInPurchLine(PurchHeaderPar,ResultLoc);
+
+      GetPurchSetup;
+      IsOpenLoc := PurchHeaderPar.Status = PurchHeaderPar.Status::Open;
+      AutoNumLoc := PurchSetup."Check Pos.-No. In Purch. Lines" = PurchSetup."Check Pos.-No. In Purch. Lines"::"automatic numbering";
+      CASE ResultLoc OF
+        ResultLoc::all :
+          BEGIN
+            EXIT;
+          END;
+        ResultLoc::none :
+          BEGIN
+            IF AutoNumLoc AND IsOpenLoc THEN BEGIN
+              EvaluatePurchaseLine(PurchHeaderPar,TRUE);
+            END ELSE BEGIN
+              ERROR(C_ZPE001Loc);
+            END;
+          END;
+        ResultLoc::some :
+          BEGIN
+            IF AutoNumLoc AND IsOpenLoc THEN BEGIN
+              IF GUIALLOWED THEN BEGIN
+                IF CONFIRM(C_ZPE002Loc) THEN BEGIN
+                  EvaluatePurchaseLine(PurchHeaderPar,TRUE);
+                END ELSE BEGIN
+                  ERROR(C_ZPE001Loc);
+                END;
+              END ELSE BEGIN
+                ERROR(C_ZPE003Loc);
+              END;
+            END ELSE BEGIN
+              ERROR(C_ZPE001Loc);
+            END;
+          END;
+      END;
+      // Stop ZPE002.tme
+    END;
+
+    LOCAL PROCEDURE CheckPosNoInPurchLine@5487186(PurchHeaderPar@5048750 : Record 38;VAR ResultVar@5487191 : 'All,None,Some');
+    VAR
+      PurchLineLoc@5048751 : Record 39;
+      FirstLineLoc@5487185 : Boolean;
+      ResultLoc@5487186 : 'All,None,Some';
+    BEGIN
+      // Start ZPE003.tme
+      // this function will be called in function CheckPosNoNotEmptyInPurchLine and RunCalcPosNoInPurchLines
+      // it will be check the field "Position No." of the lines is not empty
+
+      PurchLineLoc.RESET;
+      PurchLineLoc.SETRANGE("Document Type",PurchHeaderPar."Document Type");
+      PurchLineLoc.SETRANGE("Document No.",PurchHeaderPar."No.");
+
+      // Check if Position Nos. do exist (none, all of them, only some)
+      FirstLineLoc := TRUE;
+      IF PurchLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          IF TypeAndNoAreStatedTab39(PurchLineLoc) THEN BEGIN
+            IF FirstLineLoc THEN BEGIN
+              FirstLineLoc := FALSE;
+              IF PurchLineLoc."Position No." = '' THEN BEGIN
+                ResultLoc := ResultLoc::None;
+              END ELSE BEGIN
+                ResultLoc := ResultLoc::All;
+              END;
+            END ELSE BEGIN
+              IF (PurchLineLoc."Position No." = '') AND (ResultLoc = ResultLoc::All) THEN BEGIN
+                ResultLoc := ResultLoc::Some;
+              END;
+              IF (PurchLineLoc."Position No." <> '') AND (ResultLoc = ResultLoc::None) THEN BEGIN
+                ResultLoc := ResultLoc::Some;
+              END;
+            END;
+          END;
+        UNTIL (PurchLineLoc.NEXT = 0) OR (ResultLoc = ResultLoc::Some);
+      END;
+      ResultVar := ResultLoc;
+      // Stop ZPE003.tme
+    END;
+
+    PROCEDURE TransferPurchLine2ItemJnLine@5048758(PurchHeaderPar@5048752 : Record 38;PurchLinePar@5048751 : Record 39;VAR ItemJnlLineVar@5048750 : Record 83);
+    VAR
+      C_KFW001Loc@5048762 : TextConst 'DEU=Die bei der Fakturierung verwendete %1 unterscheidet sich von der bei der Lieferung (laut Feld %5) verwendeten %1 in der %2 mit %3 %4.;ENU=The %1 using for invoicing is different of the %1 used for shipment(see field %5)  in %2 with %3 %4.';
+      ItemLedgEntryShptLoc@5048756 : Record 32;
+      ItemPostLibLoc@5048755 : Codeunit 5048754;
+      ValidationTypeShptLoc@5048754 : Integer;
+      ValidationTypeInvLoc@5048753 : Integer;
+      HandledLoc@5487185 : Boolean;
+    BEGIN
+      // This function will be called in CU90
+      // It transfer added fields from PurchLinePar (or from purchHeaderPar) to the itemJnlLineVar
+
+      // Start ZPE010.tme
+      HandledLoc:= FALSE;
+      OnBeforeTransferPurchLine2ItemJnLine(PurchHeaderPar,PurchLinePar,ItemJnlLineVar,HandledLoc);
+      IF HandledLoc THEN BEGIN
+        EXIT;
+      END;
+      // Stop ZPE010.tme
+
+      ItemJnlLineVar."Posting Code" := PurchLinePar."Posting Code";
+
+      // start kfw22.MS
+      IF (ItemJnlLineVar."Item Shpt. Entry No." <> 0) AND
+         (PurchLinePar.Type = PurchLinePar.Type::Item)
+      THEN BEGIN
+      // stop kfw22.MS
+
+        ItemLedgEntryShptLoc.GET(ItemJnlLineVar."Item Shpt. Entry No.");
+        ValidationTypeShptLoc := ItemLedgEntryShptLoc."Validation Type";
+
+        ValidationTypeInvLoc :=
+          ItemPostLibLoc.CalculateValidationType(PurchLinePar."Posting Code");
+
+        IF ValidationTypeInvLoc <> ValidationTypeShptLoc THEN
+          ERROR(
+            C_KFW001Loc,
+            ItemLedgEntryShptLoc.FIELDCAPTION("Validation Type"),PurchLinePar.TABLECAPTION,
+            FORMAT(PurchLinePar.Type),PurchLinePar."No.",
+            PurchLinePar.FIELDCAPTION("Posting Code"));
+      END;
+    END;
+
+    PROCEDURE TransferfieldHeaderInTab39@5048760(PurchHeaderPar@5048751 : Record 38;VAR PurchLineVar@5048750 : Record 39);
+    VAR
+      HandledLoc@5487185 : Boolean;
+    BEGIN
+      // this function will be called in table 39 to transfer fields from PurchHeader into PurchLine (field "No.")
+      //
+
+      // Start ZPE010.tme
+      HandledLoc:= FALSE;
+      OnBeforeTransferfieldHeaderInTab39(PurchHeaderPar,PurchLineVar,HandledLoc);
+      IF HandledLoc THEN BEGIN
+        EXIT;
+      END;
+      // Stop ZPE010.tme
+
+      // start KFW34.MS
+      PurchLineVar."Posting Code" := PurchHeaderPar."Posting Code";             //       CurrFieldNo in table 39 !
+      // stop KFW34.MS
+    END;
+
+    PROCEDURE PostingCodeTab38@5048759(VAR PurchHeaderVar@5048751 : Record 38;xPurchHeaderPar@5048750 : Record 38);
+    BEGIN
+      // this function will be called in Table 38 Onvalidate of field "Posting Code"
+      //
+      WITH PurchHeaderVar DO BEGIN
+        TESTFIELD(Status,Status::Open);
+        IF "Posting Code" <> xPurchHeaderPar."Posting Code" THEN
+          // Start KFW045.dm
+          //UpdatePurchLines(FIELDCAPTION("Posting Code"),FALSE);
+          UpdatePurchLines(FIELDCAPTION("Posting Code"),TRUE);
+          // Stop KFW045.dm
+      END;
+    END;
+
+    PROCEDURE SetPosNoAllLinesPurchHead@5048761(PurchHeaderPar@5048750 : Record 38);
+    VAR
+      PurchLineLoc@5048752 : Record 39;
+      PositionIntegerLoc@5487186 : Integer;
+      PositionStepLoc@5487185 : Integer;
+    BEGIN
+      // this function will be called in CU "PurchProc",function CarryOutActComplPOBeforePrint
+      // (this will be called in CU 9900813 ("carry out action") after a purchorder is created and befor it will be printed)
+      //
+      // Start ZPE002.tme
+      GetPurchSetup;
+      CASE PurchSetup."Check Pos.-No. In Purch. Lines" OF
+        PurchSetup."Check Pos.-No. In Purch. Lines"::"automatic numbering" :
+          BEGIN
+            EvaluatePurchaseLine(PurchHeaderPar,TRUE);
+          END;
+        ELSE BEGIN
+          IF PurchSetup."Autom. Pos. Numbering By Step" > 0 THEN BEGIN
+            PositionStepLoc := PurchSetup."Autom. Pos. Numbering By Step";
+          END ELSE BEGIN
+            PositionStepLoc := 1;
+          END;
+          PurchLineLoc.RESET;
+          PurchLineLoc.SETRANGE("Document Type",PurchHeaderPar."Document Type");
+          PurchLineLoc.SETRANGE("Document No.",PurchHeaderPar."No.");
+          IF PurchLineLoc.FINDSET(TRUE,FALSE) THEN BEGIN
+            REPEAT
+              IF TypeAndNoAreStatedTab39(PurchLineLoc) THEN BEGIN
+                PositionIntegerLoc := PositionIntegerLoc + PositionStepLoc;
+                PurchLineLoc.VALIDATE("Position No.",FORMAT(PositionIntegerLoc));
+                PurchLineLoc.MODIFY(FALSE);
+              END;
+            UNTIL PurchLineLoc.NEXT = 0;
+          END;
+        END;
+      END;
+      // Stop ZPE002.tme
+    END;
+
+    PROCEDURE SetlLinePrintAllLinesPurchHead@5048762(PurchHeaderPar@5048750 : Record 38);
+    VAR
+      PurchLineLoc@5048751 : Record 39;
+    BEGIN
+      // this function will be called in CU "PurchProc",function CarryOutActComplPOBeforePrint
+      // (this will be called in CU 9900813 ("carry out action") after a purchorder is created and befor it will be printed)
+      //
+
+      PurchLineLoc.RESET;
+      PurchLineLoc.SETRANGE("Document Type",PurchHeaderPar."Document Type");
+      PurchLineLoc.SETRANGE("Document No.",PurchHeaderPar."No.");
+      IF PurchLineLoc.FINDSET THEN BEGIN
+        REPEAT
+          IF NOT PurchLineLoc."Print Line" THEN BEGIN
+            PurchLineLoc."Print Line" := TRUE;
+            PurchLineLoc.MODIFY(FALSE);
+          END;
+        UNTIL PurchLineLoc.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CheckPostingCodeInPurchLines@5048775(PurchHeaderPar@5048750 : Record 38);
+    VAR
+      C_KFW001Loc@5048758 : TextConst 'DEU=Die Einkaufszeile mit Artikel %1 darf keinen %2 mit %3 %4 verwenden, weil die zu buchende Menge der Zeile negativ ist.;ENU=The Purchase line with Item %1 cannot use a %2 with %3 %4, because the Quantity that will be posted is negative.';
+      PurchLineLoc@5048752 : Record 39;
+      ItemLedgEntryLoc@5048751 : Record 32;
+    BEGIN
+      // this function will be called in function in CU 415
+      // it will be check the field "Posting Code" in all lines of purchHeaderPar
+
+      PurchLineLoc.RESET;
+      PurchLineLoc.SETRANGE("Document Type",PurchHeaderPar."Document Type");
+      PurchLineLoc.SETRANGE("Document No.",PurchHeaderPar."No.");
+      IF PurchLineLoc.FINDSET THEN BEGIN
+        REPEAT
+          IF (PurchLineLoc.Type = PurchLineLoc.Type::Item) AND (PurchLineLoc."No." <> '') THEN BEGIN
+            ItemLedgEntryLoc."Validation Type" :=
+              ItemPostLib.CalculateValidationType(PurchLineLoc."Posting Code");
+            CASE ItemLedgEntryLoc."Validation Type" OF
+              ItemLedgEntryLoc."Validation Type"::"Mixed Valuation":
+                BEGIN
+                  IF PurchLineLoc.Signed(PurchLineLoc.Quantity) < 0 THEN
+                    ERROR(
+                      C_KFW001Loc,
+                      PurchLineLoc."No.",
+                      PurchLineLoc.FIELDCAPTION("Posting Code"),
+                      ItemLedgEntryLoc.FIELDCAPTION("Validation Type"),ItemLedgEntryLoc."Validation Type");
+                END;
+            END;
+          END;
+        UNTIL PurchLineLoc.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE UndoPurchRcptPurchLine2ItemJnl@5048776(PurchRcptLinePar@5048751 : Record 121;VAR ItemJnlLineVar@5048750 : Record 83);
+    VAR
+      PostingCodeLoc@5048752 : Record 5049001;
+    BEGIN
+      // this function will be called in CU 5813 ("Undo Purchase Receipt Line")
+      // it will transfer additional fields from the PurchLinePar to the itemJnlLineVar
+      // Note: In CU 5813 the function must be called before calculate WhsJnlIne
+      //       (to make sure transfering the fields in whseJnlLine too)
+      //
+
+      WITH PurchRcptLinePar DO BEGIN
+        IF "Posting Code" = '' THEN BEGIN
+          ItemJnlLineVar."Posting Code" := '';
+        END ELSE BEGIN
+          PostingCodeLoc.GET("Posting Code");
+          CASE PostingCodeLoc."Validation Type" OF
+            PostingCodeLoc."Validation Type"::"Mixed Valuation":
+              BEGIN
+                ItemJnlLineVar."Posting Code" := '';
+              END;
+            ELSE BEGIN
+              ItemJnlLineVar."Posting Code" := "Posting Code";
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE UndoRetShptPurchLine2ItemJnl@5048763(RetShptLinePar@5048751 : Record 6651;VAR ItemJnlLineVar@5048750 : Record 83);
+    VAR
+      PostingCodeLoc@5048752 : Record 5049001;
+    BEGIN
+      // this function will be called in CU 5814 ("Undo Return Shipment Line")
+      // it will transfer additional fields from the PurchLinePar to the itemJnlLineVar
+      // Note: In CU 5814 the function must be called before calculate WhsJnlIne
+      //       (to make sure transfering the fields in whseJnlLine too)
+      //
+
+      WITH RetShptLinePar DO BEGIN
+        IF "Posting Code" = '' THEN BEGIN
+          ItemJnlLineVar."Posting Code" := '';
+        END ELSE BEGIN
+          PostingCodeLoc.GET("Posting Code");
+          CASE PostingCodeLoc."Validation Type" OF
+            PostingCodeLoc."Validation Type"::"Mixed Valuation":
+              BEGIN
+                ItemJnlLineVar."Posting Code" := '';
+              END;
+            ELSE BEGIN
+              ItemJnlLineVar."Posting Code" := "Posting Code";
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE CreatePurchOrderConfLines@5048769(VAR PurchLineVar@5048750 : Record 39);
+    VAR
+      C_KFW001Loc@5048760 : TextConst 'DEU=Sie mÅssen eine BestellbestÑtigungsnr. angeben.;ENU=You must specify a Confirmation No.';
+      C_KFW002Loc@5048761 : TextConst 'DEU=Sie mÅssen ein BestellbestÑtigungsdatum angeben.;ENU=You must specify a Confirmation Date.';
+      PurchOrderConfLineLoc@5048755 : Record 5048898;
+      SavePurchOrderConfPageLoc@5048754 : Page 5048897;
+      ConfNoLoc@5048753 : Code[20];
+      ConfDateLoc@5048752 : Date;
+      OKLoc@5048751 : Boolean;
+      HandledLoc@5487185 : Boolean;
+    BEGIN
+      // This function will be called in form 54 (Purchase Order Subform)
+      // It will be used to create "Purch. Order Confirmation"s for all marked lines (parameter PurchLineVar)
+      // A confNoLoc and a confDateLoc will be added. Both will be getted by a dialog-form, opened at the beginning.
+      //
+
+      // Start ZPE010.tme
+      HandledLoc := FALSE;
+      OnBeforeCreatePurchOrderConfLines(PurchLineVar,HandledLoc);
+      IF HandledLoc THEN BEGIN
+        EXIT;
+      END;
+      // Stop ZPE010.tme
+
+      ConfNoLoc := '';
+      ConfDateLoc := WORKDATE;
+      SavePurchOrderConfPageLoc.Set(
+        ConfNoLoc,ConfDateLoc);
+      SavePurchOrderConfPageLoc.LOOKUPMODE(TRUE);
+      SavePurchOrderConfPageLoc.RUNMODAL;
+      SavePurchOrderConfPageLoc.GetVar(
+        ConfNoLoc,ConfDateLoc,OKLoc);
+
+      IF NOT OKLoc THEN
+        EXIT;
+
+      IF ConfNoLoc = '' THEN
+        ERROR(C_KFW001Loc);
+      IF ConfDateLoc = 0D THEN
+        ERROR(C_KFW002Loc);
+
+      IF PurchLineVar.FINDSET THEN BEGIN
+        REPEAT
+          CalcPurchOrderConfLine4PurchLi(
+            PurchLineVar,ConfNoLoc,ConfDateLoc,
+            PurchOrderConfLineLoc);
+          IF NOT PurchOrderConfLineLoc.MODIFY THEN
+            PurchOrderConfLineLoc.INSERT(FALSE);
+        UNTIL PurchLineVar.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CalcPurchOrderConfLine4PurchLi@5048771(PurchLinePar@5048753 : Record 39;ConfNoPar@5048752 : Code[20];ConfDatePar@5048751 : Date;VAR PurchOrderConfLineVar@5048750 : Record 5048898);
+    VAR
+      HandledLoc@5487185 : Boolean;
+    BEGIN
+      // Start ZPE010.tme
+      HandledLoc := FALSE;
+      OnBeforeCalcPurchOrderConfLine4PurchLi(PurchLinePar,ConfNoPar,ConfDatePar,PurchOrderConfLineVar,HandledLoc);
+      IF HandledLoc THEN BEGIN
+        EXIT;
+      END;
+      // Stop ZPE010.tme
+
+      PurchOrderConfLineVar.INIT;
+
+      PurchOrderConfLineVar."Document Type" := PurchLinePar."Document Type";
+      PurchOrderConfLineVar."Document No." := PurchLinePar."Document No.";
+      PurchOrderConfLineVar."Line No." := PurchLinePar."Line No.";
+      PurchOrderConfLineVar."Confirmation No." := ConfNoPar;
+
+      PurchOrderConfLineVar.TRANSFERFIELDS(PurchLinePar);
+
+      PurchOrderConfLineVar."Confirmation Date" := ConfDatePar;
+    END;
+
+    PROCEDURE ShowPurchOrderConfLines@5048770(DocTypePar@5048752 : Integer;DocNoPar@5048751 : Code[20];LineNoPar@5048750 : Integer);
+    VAR
+      PurchOrderConfLineLoc@5048753 : Record 5048898;
+    BEGIN
+      // this function will be used to show the filtered purchOrderConfLineLoc in the lookupForm
+      //
+
+      PurchOrderConfLineLoc.RESET;
+      PurchOrderConfLineLoc.SETRANGE("Document Type",DocTypePar);
+      PurchOrderConfLineLoc.SETRANGE("Document No.",DocNoPar);
+      PurchOrderConfLineLoc.SETRANGE("Line No.",LineNoPar);
+
+      PAGE.RUNMODAL(0,PurchOrderConfLineLoc);
+    END;
+
+    PROCEDURE GetDefaultPurchaseOrderType@5048799(VAR PurchaseHeaderVar@5048750 : Record 38);
+    VAR
+      PurchaseOrderTypeLoc@5048751 : Record 5048754;
+    BEGIN
+      // this function will be called in Table 38 "Purchase Header", Onvalidate of field "Buy-from Vendor No.".
+      //
+      // Start kfw039.dde
+      IF PurchaseHeaderVar."Document Type" <> PurchaseHeaderVar."Document Type"::Order THEN BEGIN
+        EXIT;
+      END;
+
+      PurchaseOrderTypeLoc.RESET;
+      PurchaseOrderTypeLoc.SETRANGE(Default,TRUE);
+      IF PurchaseOrderTypeLoc.FINDFIRST THEN BEGIN
+        PurchaseHeaderVar.VALIDATE("Purchase Order Type",PurchaseOrderTypeLoc.Code);
+      END;
+      // Stop kfw039.dde
+    END;
+
+    PROCEDURE SetAssignedUserID@5048798(VAR PurchHeaderVar@5048751 : Record 38;OnInsertPar@5048750 : Boolean);
+    VAR
+      UserMgtLoc@5048752 : Codeunit 5700;
+    BEGIN
+      // Start KFW045.dm
+      // Called from purch header record
+      IF OnInsertPar AND (PurchHeaderVar."Quote No." <> '') THEN BEGIN
+        EXIT;
+      END;
+      IF PurchHeaderVar."Responsibility Center" <> '' THEN BEGIN
+        IF UserMgtLoc.CheckRespCenter2(1,PurchHeaderVar."Responsibility Center",USERID) THEN BEGIN
+          PurchHeaderVar."Assigned User ID" := USERID;
+        END;
+      END ELSE BEGIN
+        PurchHeaderVar."Assigned User ID" := USERID;
+      END;
+      // Stop KFW045.dm
+
+      // HIS.DAKO++
+      PurchSetup.GET;
+      IF NOT PurchSetup."Set Purchaser in Purch. Doc." THEN
+        PurchHeaderVar."Assigned User ID" := '';
+      // HIS.DAKO--
+    END;
+
+    PROCEDURE TestAdditionalTableRelationatT39@5487185(PurchaseLinePar@5487185 : Record 39);
+    VAR
+      ItemLoc@5487188 : Record 27;
+      GLAccountLoc@5487186 : Record 15;
+    BEGIN
+      // Function is called in codeunit 5048880 "Purchase Subscribers KFW" at Subscriber OnBeforeValidateNoT37
+      // Test additional Relation at Field "No."
+
+      // Start ZPE005.tme
+      WITH PurchaseLinePar DO BEGIN
+        IF "No." = '' THEN BEGIN
+          EXIT;
+        END;
+        CASE Type OF
+          Type::"G/L Account" :
+            BEGIN
+              GLAccountLoc.GET("No.");
+              IF NOT "System-Created Entry" THEN BEGIN
+                GLAccountLoc.TESTFIELD("Direct in Purchase",TRUE);
+              END;
+            END;
+          Type::Item :
+            BEGIN
+              ItemLoc.GET("No.");
+              ItemLoc.TESTFIELD(Blocked,FALSE);
+              // Start ZPE006.tme
+              ItemLoc.TESTFIELD("Purchasing Blocked",FALSE);
+              // Stop ZPE006.tme
+            END;
+        END;
+        OnAfterTestAdditionalTableRelationatPurchLine(PurchaseLinePar);
+      END;
+      // Stop ZPE005.tme
+    END;
+
+    LOCAL PROCEDURE _EVENTS_@5007201();
+    BEGIN
+    END;
+
+    [EventSubscriber(Table,39,OnAfterValidateEvent,"No.")]
+    LOCAL PROCEDURE OnAfterValidatePurchLineNo@5007272(VAR Rec@5007200 : Record 39;VAR xRec@5007201 : Record 39;CurrFieldNo@5007202 : Integer);
+    VAR
+      PurchHeaderLoc@5007203 : Record 38;
+      TranslationLoc@5007204 : Record 5487270;
+    BEGIN
+      // start zpe-001-gte
+      // temp: auch
+      IF Rec.CURRENTCOMPANY <> COMPANYNAME THEN
+        EXIT;
+      IF Rec."No." = '' THEN
+        EXIT;
+
+      CASE Rec.Type OF
+        Rec.Type::"G/L Account":
+          BEGIN
+            IF NOT PurchHeaderLoc.GET(Rec."Document Type",Rec."Document No.") THEN
+              EXIT;
+            IF TranslationLoc.GET(TranslationLoc.Type::"GL Account",Rec."No.",PurchHeaderLoc."Language Code") THEN BEGIN
+              Rec.Description := TranslationLoc.Description;
+              Rec."Description 2" := TranslationLoc."Description 2";
+            END;
+          END;
+
+        ELSE
+          EXIT;
+      END;
+      // stop zpe-001.gte
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterTestAdditionalTableRelationatPurchLine@5487188(PurchaseLine@5487185 : Record 39);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcNoOfPurchDocTextLines@5487221(DocType@5487189 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';DocNo@5487188 : Code[20];DocLineNo@5487187 : Integer;Position@5487186 : 'Beginning,Ending';VAR ReturnValue@5487185 : Decimal;VAR Handled@5487190 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcPurchOrderConfLine4PurchLi@5487232(PurchaseLine@5487190 : Record 39;ConfNo@5487189 : Code[20];ConfDate@5487188 : Date;VAR PurchOrderConfLine@5487187 : Record 5048898;VAR Handled@5487185 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckQtyToReceive@5487190(VAR PurchaseLineVar@5048751 : Record 39;xRecQtyPar@5048750 : Decimal;VAR HandledVar@5487186 : Boolean);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCheckPosNoNotEmptyInPurchLine@5487193(PurchaseHeaderPar@5048750 : Record 38;VAR HandledVar@5487191 : Boolean);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCreatePurchOrderConfLines@5487231(VAR PurchaseLine@5487185 : Record 39;VAR Handled@5487186 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTransferfieldHeaderInTab39@5487226(PurchaseHeader@5487186 : Record 38;VAR PurchaseLine@5487185 : Record 39;VAR Handled@5487187 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeTransferPurchLine2ItemJnLine@5487225(PurchaseHeader@5487187 : Record 38;PurchaseLine@5487186 : Record 39;VAR ItemJournalLine@5487185 : Record 83;VAR Handled@5487188 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcPUInPurchLine@5487227(VAR PurchaseLine@5487185 : Record 39;VAR Handled@5487186 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcDUnitCostPUInPurchLine@5487229(VAR PurchaseLine@5487186 : Record 39;VAR Handled@5487185 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcDUnitCostInPurchLine@5487234(VAR PurchaseLine@5487186 : Record 39;VAR Handled@5487185 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcNoInPurchLine@5487236(VAR PurchaseLine@5487186 : Record 39;VAR Handled@5487185 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcPUInPurchPrice@5487238(VAR PurchasePrice@5487186 : Record 7012;VAR Handled@5487185 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcDUnitCostInPurchPrice@5487250(VAR PurchasePrice@5487186 : Record 7012;VAR Handled@5487185 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcPUInReqLine@5487239(VAR RequisitionLine@5487186 : Record 246;VAR Handled@5487185 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcDUnitCostPUInReqLine@5487241(VAR RequisitionLine@5487186 : Record 246;VAR Handled@5487185 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeCalcDUnitCostInReqLine@5487243(VAR RequisitionLine@5487186 : Record 246;VAR Handled@5487185 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesVendToTab38@5487218(PurchaseHeaderPar@5048750 : Record 38);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesLineNoToTab39@5487217(PurchaseLinePar@5048750 : Record 39);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab38ToTab38@5487216(FromPurchaseHeaderPar@5048751 : Record 38;ToPurchaseHeaderPar@5048750 : Record 38);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab38ToTab120@5487215(FromPurchaseHeaderPar@5048751 : Record 38;ToPurchRcptHeaderPar@5048750 : Record 120);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab38ToTab122@5487214(FromPurchaseHeaderPar@5048751 : Record 38;ToPurchInvHeaderPar@5048750 : Record 122);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab38ToTab124@5487213(FromPurchaseHeaderPar@5048751 : Record 38;ToPurchCrMemoHdrPar@5048750 : Record 124);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab38ToTab6650@5487212(FromPurchaseHeaderPar@5048751 : Record 38;ToReturnShipmentHeaderPar@5048750 : Record 6650);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab38ToTab5109@5487211(FromPurchaseHeaderPar@5048751 : Record 38;ToPurchaseHeaderArchivePar@5048750 : Record 5109);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab39ToTab39@5487210(FromPurchaseLinePar@5048751 : Record 39;ToPurchaseLinePar@5048750 : Record 39);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab39ToTab121@5487209(FromPurchaseLinePar@5048751 : Record 39;ToPurchRcptLinePar@5048750 : Record 121);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab39ToTab123@5487208(FromPurchaseLinePar@5048751 : Record 39;ToPurchInvLinePar@5048750 : Record 123);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab39ToTab125@5487207(FromPurchaseLinePar@5048751 : Record 39;ToPurchCrMemoLinePar@5048750 : Record 125);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab39ToTab6651@5487206(FromPurchaseLinePar@5048751 : Record 39;ToReturnShipmentLinePar@5048750 : Record 6651);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab39ToTab5110@5487205(FromPurchaseLinePar@5048751 : Record 39;ToPurchaseLineArchivePar@5048750 : Record 5110);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab120ToTab38@5487204(FromPurchRcptHeaderPar@5048751 : Record 120;ToPurchaseHeaderPar@5048750 : Record 38);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab121ToTab39@5487203(FromPurchRcptLinePar@5048751 : Record 121;ToPurchaseLinePar@5048750 : Record 39);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab122ToTab38@5487202(FromPurchInvHeaderPar@5048751 : Record 122;ToPurchaseHeaderPar@5048750 : Record 38);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab123ToTab39@5487201(FromPurchInvLinePar@5048751 : Record 123;ToPurchaseLinePar@5048750 : Record 39);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab124ToTab38@5487200(FromPurchCrMemoHdrPar@5048751 : Record 124;toPurchHeaderPar@5048750 : Record 38);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab125ToTab39@5487199(FromPurchCrMemoLinePar@5487185 : Record 125;ToPurchaseLinePar@5487186 : Record 39);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab6650ToTab38@5487198(FromReturnShipmentHeaderPar@5487186 : Record 6650;ToPurchaseHeaderPar@5487185 : Record 38);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab6651ToTab39@5487197(FromReturnShipmentLinePar@5048751 : Record 6651;ToPurchaseLinePar@5048750 : Record 39);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab5109ToTab38@5487196(FromPurchaseHeaderArchivePar@5048751 : Record 5109;ToPurchaseHeaderPar@5048750 : Record 38);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCopyAddedTablesTab5110ToTab39@5487195(FromPurchaseLineArchivePar@5048751 : Record 5110;ToPurchaseLinePar@5048750 : Record 39);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckQtyToReceiveInTab39ChangeQtyatOverdelivery@5487224(VAR PurchaseLine@5487185 : Record 39;NewQtyInOrderLine@5487186 : Decimal;xRecQty@5487188 : Decimal;VAR Handled@5487187 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCheckQtyToReceiveInTab39ChangeQtyatUnderdelivery@5487223(VAR PurchaseLine@5487185 : Record 39;NewQtyInOrderLine@5487186 : Decimal;VAR Handled@5487187 : Boolean);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnCreatePurchHeaderForSalesOrderBeforePurchHeaderModify@5487222(VAR PurchaseHeader@5487185 : Record 38);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDeleteAddedTablesTab38@5487220(PurchaseHeaderPar@5048750 : Record 38);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDeleteAddedTablesTab39@5487219(PurchaseLinePar@5048750 : Record 39);
+    BEGIN
+      // ZPE009.stw
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnGetSpecialNoteSetCommentLineFilter@5487247(VAR CommentLine@5487185 : Record 97);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      This codeunit handles all technical functions of non posted documents
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      AJY  Ajay Babu
+      DDE  Daniel Detzel
+      MKL  Michael Kahlert
+      MS   Matthias Schubert
+      she  Sascha Herbst
+      stw  Stephan Weidmann
+      WME  Walter Melchior
+      DM   David Maravic
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      01  2007-05-21  mkl  43-01        New functions: "CreatePurchHeaderByVendorNo", "LookupPurchDocByHeader"
+      02  2007-06-20  MS   40-04        New functions: CalcDUnitCostInPurchPrice, CalcDUnitCostPUInPurchPrice, CalcPUInPurchPrice,
+                                                       CalcNoInPurchLine,
+                                                       CalcDUnitCostInPurchLine, CalcDUnitCostPUInPurchLine, CalcPUInPurchLine
+                                                       TransferFieldsT39InCU7010
+                                                       CalcDUnitCostInReqLine, CalcDUnitCostPUInReqLine, CalcPUInReqLine
+                                                       TransferFieldsT246InCU7010
+      03  2007-07-11  MKL  42-01        New functions: CalcOutstQtyOrder, DrillDownOutstQtyOrder
+      04  2007-07-16  MS   40-05        New functions: CalcOverUnderDelivQtyInTab39,
+                                                       CheckQtyToReceiveInTab39,
+                                                       ChangeQtyInPurchLine
+                                                       CalcQtyOvUndDeliveredTab39
+                                                       CalcQtyOvUndDeliveredTab5110
+                                                       TransferfieldsRcptLineInCU90
+                                                       TransferfieldsSaShptLineInCU90
+                                                       UpdPurchLineQtyOnUndoRcpt
+      05  2008-01-22  ajy  01-06        "CalcDUnitCostInPurchLine" modified
+                      MS                New functions: EvaluatePurchaseLine (incl. Bugfixing 2008-06-09),
+                                                       CalcSubtotals39
+                                                       ResetSubtotalsTab39
+                                                       TypeAndNoAreStatedTab39
+                                                       SetFieldsAfterInitInTab39
+                                                       CheckPrintLineInTab39
+                                                       AddBundleLinesForPurchInv
+                                                       FindBundlePurchRcptLine
+                                                       AddBundleLinesForPurchCrMemo
+                                                       FindBundleReturnShptLine
+                                                       InsertBundleLines
+                                                       InitFieldsInPurchLineAfterCopy
+      06  2008-03-31  MS   42-02        New functionS  CheckVendorCreatedTab38
+                           01-05                       BuyFromVendTemplTab38
+                                                       PayToVendTemplTab38
+                                                       UpdBuyFromVendPart1Tab38
+                                                       UpdBuyFromVendPart2Tab38
+                                                       UpdPayToVendTab38
+                                                       CheckVendorInNoTab39
+      06  2008-03-31  MS   01-05,42-02  New function   PurchOrderTypeTab38
+      07  2008-04-15  MS   42-03        New functions  CalcPurchHistoryDateFilter
+                                                       CalcNoOfDocuments
+                                                       PurchLinesInTotals
+      08  2008-04-21  MS   01-07        New Function   Table38Ondelete
+                                                       Table39OnDelete
+                                                       CopyAddedTablesVendToTab38, CopyAddedTablesLineNoToTab39
+                                                       CopyAddedTablesTab38ToTab38, ... , CopyAddedTablesTab5110ToTab39
+                                                       ShowPurchDocTextLines
+                                                       CalcNoOfPurchDocTextLines
+                                                       VendOnDelete
+          2008-06-10  MS                Bugfixing:     Permissions of tables 5048855-57 added
+      09  2008-05-04  MS   01-10        New functions  GetSpecialNote, ShowSpecialNote
+      10  2008-06-04  MS   42-04        function TransferFieldsT39InCU7010 modified
+      11  2008-07-02  MS   43-05        New function   TransfldsOrdLineCU97
+      12  2008-07-28  MS   42-03        Function CalcNoOfDocuments changed: calc. NoOfArchivedOrders also here and not use the standard
+      13  2008-07-30  MS   40-04        New function   ChangePriceIncVATInPurchHeader
+      14  2008-12-17  MS   01-06.01     New functions  CheckTotalStructureInPurchLine, CheckPosNoNotEmptyInPurchLine
+                                        function EvaluatePurchLine: checking the Subtotal-structure in the Purch. Lines integrated
+      15  2008-03-03  MS   42-04.01     Function TransferFieldsT39InCU70100 renamed to TransferFieldsT39InCU7010Price
+                                        New Function   TransferFieldsT39InCU7010LDisc
+                                        Function TransfldsOrdLineCU97 enlarged
+      16  2009-04-09  MS   40-13        New functions  function PurchOrderTypeTab38: transfering fields from PurchOrderType to PurchHeader
+                                                       TransferPurchLine2ItemJnLine,
+                                                       TransferfieldHeaderInTab39
+                                                       PostingCodeTab38
+      17  2009-05-20  MS   40-05.KuQS04 Function TransferfieldsSaShptLineInCU90 corrected
+      18  2009-07-07  MS   01-04.KuQS02 Function VendOnDelete: also delete HierarchieRelationships
+      19  2009-07-08  MS   43-01.KuQS01 Function CreatePurchHeaderByVendorNo: transfer shipmentadress to purchase order
+      20  2009-07-17  MS   01-06.KuQS01 New function   SetPosNoAllLinesPurchHead
+      21  2009-07-17  MS   01-06.KuQS02 New function   SetlLinePrintAllLinesPurchHead
+      22  2009-08-03  MS   40-13.KuQS03 Function TransferPurchLine2ItemJnLine: Check PostingCode only for Type::Item
+      23  2009-08-09  MS   01-06.KUQS04 Function CalcDUnitCostInPurchLine: change field PurchLine."Print Line" only if Price <> 0
+      24  2009-08-18  MS   01-06.KuQS03 Delete changing if GLOBALLANGUAGE and using of TextConsLngLib.GetTextConstant
+      25  2009-08-21  MS   01-12.KuQS11 Function CheckTotalStructureInPurchLine: function will optional also check field Totaling in Lines
+                                                       (new paramter added)
+      26  2010-01-21  MS   40-13.02     New Function   CheckPostingCodeInPurchLines
+      27  2010-03-22  MS   40-13.KuQS08 New Functions  UndoPurchRcptPurchLine2ItemJnl, UndoRetShptPurchLine2ItemJnl
+      28  2010-06-01  MS   00-02.02     Corrections to transfer the form 5048769 ("Position Numbering") to RTC by Tif-Tool
+                                        - Function EvaluatePurchaseLine changed to call a page if RTC (not a form)
+      29  2010-08-20  MS   42-08        New functions  CreatePurchOrderConfLines, CalcPurchOrderConfLine4PurchLi,
+                                                       ShowPurchOrderConfLines
+                                        Funktions enlarged: DeleteAddedTablesTab39, CopyAddedTablesTab39ToTab5110
+                                        permissions RIMD to "Purch. Order Conf. Line Archiv"
+      30  2011-02-24  SFR  01-12.KuQS11 Text Constant "C_KFW010Loc" on function "CheckTotalStructureInPurchLine" changed
+      31  2011-05-15  MS   40-05.KuQS06 Bugfixing of Cancel. Purch.Receipt with Over/Underdelivery and using of Tracking Specifications
+                                        - Function UpdPurchLineQtyOnUndoRcpt
+      32  2011-07-01  she  43-11        New function GetDocSalutation
+      33  2011-07-14  MS   01-06.08     new function RunCalcPosNoInPurchLines (to run calculation of Pos.Nos. in all Lines of PurchHeader)
+                                        new function GetPurchSetup
+                                        function EvaluateSalesLine enlarged
+      34  2009-07-28  MS   40-13.KuQS02 Function TransferfieldHeaderInTab39: dont use Validate for field "Posting Code"
+      35  2012-09-07  DDE  00-31.02     Dimensionsmanagement of NAV2013 with DimensionSet (Deleted Code in PurchOrderTypeTab38 & PayToVendTemplTab38)
+      036 2015-04-07  wme  286          Function renamed:
+                                        - CreatePurchHeaderByVendorNo -> CreatePurchHeaderForSalesOrder
+                                        Function CreatePurchHeaderForSalesOrder:
+                                        - Check sales header.
+                                        New functions:
+                                        - CreatePurchHeaderFromVend
+                                        - ShowPurchDoc
+      037 2015-08-14  stw  867          Delete Name-4 Fields
+      038 2016-02-04  mr                Upgraded to NAV2016
+      039 2016-10-19  dde  1037         new function "GetDefaultPurchaseOrderType"
+      040 2016-11-14  wme  1359         Function EvaluatePurchaseLine:
+                                        Field "Autom. Pos. Numbering Type" is mandatory in purchase setup and cannot
+                                        be entered by user.
+      041 2016-11-18  wme  1360         Function CheckVendorCreatedTab38: Local text constant C_KFW001Loc modified.
+      042 2016-12-08  stw  1337         RenumberedKFW-Function in Contact
+      043 2016-12-19  wme  545          Function TransferFieldsT39InCU7010Price:
+                                        - Renamed to SetPurchLinePriceOriginFromPurchPrice.
+                                        - Set "Price Origin" to "Item Price Group".
+                                        - Setting "Price Unit" and "Direct Unit Cost (Price Unit)" moved to new
+                                          function CopyPriceUnitFromPurchPriceToPurchLine.
+                                        Function TransferFieldsT39InCU7010LDisc:
+                                        - Renamed to SetPurchLineLineDiscOriginFromPurchLineDisc.
+                                        Function TransferFieldsT246InCU7010:
+                                        - Renamed to CopyPriceUnitFromPurchPriceToReqLine.
+                                        - Do not copy "Direct Unit Cost (Price Unit)" from purchase price, but
+                                          calculate it.
+      044 2017-01-18  mr   1413         Transfer Formatted Texts
+      045 2017-11-09  dm   50200        Extraction of KFW from TRD
+                                        - Trade price adjustments adopted
+                           1707         OMA Tool suggestions applied
+      046 2018-01-24  tme  268          new Function DrillDownVendPurchArchivHistory (replace for TRD Function)
+
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev   ToDo    Description
+      ---------------------------------------------------------------
+      001 2017-09-04  GTE   119     Moved KT 4651  to ZPE KT 119
+      002 2017-10-30  MKL    83     Handle prod. order line in over-/underdelivery
+      003 2018-06-14  tme  0382     redesign Pos No., new Function CheckPosNoInPurchLine
+      004 2018-06-19  tme  0392     check Record exist before Modify at Function PurchOrderTypeTab38
+      005 2018-06-20  tme  0395     new Function TestAdditionalTableRelationatT39
+      006 2018-11-02  tme  0492     Use Standard Field "Purchasing Blocked"
+      007 2018-11-05  tme  0494     lotNoLoc enlarged Code 50
+      008 2018-11-08  kha  0496     Reset kfw CreateDim to Standard
+      009 2019-01-08  stw  0515     New Publishers;
+                                    Implement GuidelineCheck-Corrections, Internal Coding Guide
+                                    Delete Unused Functions:
+                                    - GetDocSalutation
+                                    - MessageExistBlankOrdTab39
+                                    - PurchLinesInTotals
+                                    - AddBundleLinesForPurchCrMemo
+                                    - AddBundleLinesForPurchInv
+      010 2019-01-24  tme  0515     New Publisher
+      011 2019-01-31  CJ   0515     New Publisher
+      012 2019-05-23  tme  0600     Function InsertBundleLines, FindBundleReturnShptLine, FindBundlePurchRcptLine set External (Global)
+      013 2019-07-23  tme  0642     At Publisher OnCheckQtyToReceiveInTab39ChangeQtyatOverdelivery Parameter xRecQty added
+      014 2019-09-18  tme  0661     Parameter DescrPar enlarged to Text 100 at Function InsertBundleLines
+      015 2020-03-16  gte  0768     Fix Parameter Length in Fct: InsertBundleLines
+
+
+      HIS.DAKO: 2022-11-07  DeleteAddedTablesTab39 only when Line No. <> 0
+    }
+    END.
+  }
+}
+

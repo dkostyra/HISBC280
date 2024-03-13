@@ -1,0 +1,3147 @@
+OBJECT Page 5056253 TempVision Setup Vol.2/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.05.18;
+    Time=08:37:27;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=TempVision Einrichtung Vol.2;
+               ENU=TempVision Setup Vol.2];
+    SourceTable=Table5056318;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 IF GUIALLOWED THEN BEGIN
+                   GuStdServices.TvUserAccessCheck('F5056253');
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000000;  ;ActionContainer;
+                      Name=<Action1900000000>;
+                      ActionContainerType=ActionItems }
+      { 849     ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 854     ;2   ;Action    ;
+                      Name=<Action854>;
+                      CaptionML=[DEU=Vorbelegung Einsatzplanung;
+                                 ENU=&Default Duty Scheduling];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ImportExport;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Rec."DS/Empl. Time Object Inactive" := TRUE;
+                                 Rec."DS/Empl. Default Inactive" := TRUE;
+                                 Rec."DS/Empl. Processed Inactive" := TRUE;
+                                 Rec."DS/Empl. Coming/Leav. Inactive" := TRUE;
+                                 Rec."DS/Empl. Time Grid Inactive" := TRUE;
+                                 Rec."DS/Empl. Break Inactive" := TRUE;
+                                 Rec."DS/Empl. Miss. Day 2 Inactive" := TRUE;
+                                 Rec."DS/Empl. Net Time Inactive" := TRUE;
+                                 Rec."DS/Empl. Overtime Inactive" := TRUE;
+                                 Rec."DS/Empl. Miss. Time Inactive" := TRUE;
+                                 Rec."DS/Empl. Department Inactive" := TRUE;
+                                 Rec."DS/Empl. Order Inactive" := TRUE;
+                                 Rec."DS/Empl. Task Inactive" := TRUE;
+                                 Rec."DS/Empl. Dimension 1 Inactive" := TRUE;
+                                 Rec."DS/Empl. Dimension 2 Inactive" := TRUE;
+                                 Rec."DS/Empl. Dimension 3 Inactive" := TRUE;
+                                 Rec."DS/Empl. Dimension 4 Inactive" := TRUE;
+                                 Rec."DS/Num. Total Inactive" := TRUE;
+                                 Rec."DS/Num. Planned Inactive" := TRUE;
+                                 Rec."DS/Num. Absent Inactive" := TRUE;
+                                 Rec."DS/Num. Available Inactive" := TRUE;
+                                 Rec."DS/Num. Qual.Level 1 Inactive" := TRUE;
+                                 Rec."DS/Num. Qual.Level 2 Inactive" := TRUE;
+                                 Rec."DS/Num. Qual.Level 3 Inactive" := TRUE;
+                                 Rec."DS/Num. Qual.Level 4 Inactive" := TRUE;
+                                 Rec."DS/Num. Qual.Level 5 Inactive" := TRUE;
+                                 Rec."DS/Num. Qual.Level 6 Inactive" := TRUE;
+                                 Rec."DS/Num. Qual.Level 7 Inactive" := TRUE;
+                                 Rec."DS/Num. Qual.Level 8 Inactive" := TRUE;
+                                 Rec."DS/Num. Qual.Level 9 Inactive" := TRUE;
+                                 Rec."DS/Num. Qual.Level 10 Inactive" := TRUE;
+                                 Rec."DS/Num. Day Object Inactive" := TRUE;
+                                 Rec."DS/Num. Early Shift Inactive" := TRUE;
+                                 Rec."DS/Num. Late Shift Inactive" := TRUE;
+                                 Rec."DS/Num. Night Shift Inactive" := TRUE;
+                                 Rec."DS/Num. Normal Shift Inactive" := TRUE;
+                                 Rec."DS/Num. Special Shift Inactive" := TRUE;
+                                 Rec."DS/Num. Department Inactive" := TRUE;
+                                 Rec."DS/Num. Order Inactive" := TRUE;
+                                 Rec."DS/Num. Task Inactive" := TRUE;
+                                 Rec."DS/Num. Dimension 1 Inactive" := TRUE;
+                                 Rec."DS/Num. Dimension 2 Inactive" := TRUE;
+                                 Rec."DS/Num. Dimension 3 Inactive" := TRUE;
+                                 Rec."DS/Num. Dimension 4 Inactive" := TRUE;
+                                 Rec."DS/Empl. TA Target inactive" := TRUE;
+                                 Rec."DS/Empl. TA Present inactive" := TRUE;
+                                 Rec."DS/Empl. TA Balance inactive" := TRUE;
+                                 Rec."DS/Empl. TA Indiv inactive" := TRUE;
+                                 Rec."DS/Num. Qual.Level 11 Inactive" := TRUE;
+                                 Rec."DS/Num. Qual.Level 12 Inactive" := TRUE;
+                                 Rec."DS/Num. Qual.Level 13 Inactive" := TRUE;
+                                 Rec."DS/Num. Qual.Level 14 Inactive" := TRUE;
+                                 Rec."DS/Num. Qual.Level 15 Inactive" := TRUE;
+                                 Rec."DS/Num. Qual.Level 16 Inactive" := TRUE;
+                                 Rec."DS/Num. Qual.Level 17 Inactive" := TRUE;
+                                 Rec."DS/Num. Qual.Level 18 Inactive" := TRUE;
+                                 Rec."DS/Num. Qual.Level 19 Inactive" := TRUE;
+                                 Rec."DS/Num. Qual.Level 20 Inactive" := TRUE;
+                                 Rec."DS/Empl. Plan B Inactive" := TRUE;
+                                 Rec.MODIFY;
+                               END;
+                                }
+      { 1000000010;2 ;Action    ;
+                      Name=<Action1000000051>;
+                      CaptionML=[DEU=Einrichtung TV Vol.1;
+                                 ENU=Setup TV Vol.1];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Components;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 GfSetup1.RUN;
+                               END;
+                                }
+      { 1000000028;2 ;Action    ;
+                      CaptionML=[DEU=Einrichtung TV Vol.3;
+                                 ENU=Setup TV Vol.3];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Components;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 GfSetup3.RUN;
+                               END;
+                                }
+      { 1000000009;2 ;Action    ;
+                      Name=<Action1000000052>;
+                      CaptionML=[DEU=Einrichtung TM;
+                                 ENU=Setup TM];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Where-Used;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 GfSetupTM.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000012;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=AL/Nr.;
+                           ENU=GE/No.];
+                SourceExpr="GE/No.";
+                ImplicitType=Code10 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=AL/Beschreibung;
+                           ENU=GE/Description];
+                SourceExpr="GE/Description";
+                ImplicitType=Text50 }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=AL/Deaktiv Insert PERS/ZK;
+                           ENU=GE/Inactive Insert EMPL/TA];
+                SourceExpr="GE/Inactive Insert EMPL/TA";
+                ImplicitType=Boolean }
+
+    { 197 ;2   ;Field     ;
+                CaptionML=[DEU=AL/ZK-Lohnarten editierbar;
+                           ENU=GE/TA Pay Types editable];
+                SourceExpr="GE/TA Pay Types editable";
+                ImplicitType=Boolean }
+
+    { 126 ;2   ;Field     ;
+                CaptionML=[DEU=AL/ZK-Gesamtwert aktivieren;
+                           ENU=GE/TA activate total Value];
+                SourceExpr="GE/TA activate total Value";
+                ImplicitType=Boolean }
+
+    { 112 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Fehl.Hist. Filter Zeitkonto;
+                           ENU=GE/Abs.Hist. Filter TA];
+                SourceExpr="GE/Abs.Hist. Filter TA";
+                ImplicitType=Text80 }
+
+    { 110 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Fehlgrundhistorie deaktiv;
+                           ENU=GE/Cause of Abs. Hist. Inact.];
+                SourceExpr="GE/Cause of Abs. Hist. Inact.";
+                ImplicitType=Boolean }
+
+    { 709 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Bearb. Plan-Zeilen deakiv;
+                           ENU=GE/Modify Plan-Lines Inactive];
+                SourceExpr="GE/Modify Plan-Lines Inactive";
+                ImplicitType=Boolean }
+
+    { 229 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Tagewoche;
+                           ENU=GE/Working Days / Week];
+                SourceExpr="GE/Working Days / Week";
+                ImplicitType=Integer }
+
+    { 787 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PrÅfung Ruhezeit in Stunden;
+                           ENU=GE/Check Relax Time in Hours];
+                SourceExpr="GE/Check Relax Time in Hours";
+                ImplicitType=Decimal }
+
+    { 533 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Steuerung Werktage;
+                           ENU=GE/Control Working Days];
+                SourceExpr="GE/Control Working Days";
+                ImplicitType=Boolean }
+
+    { 517 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Montag Werktag;
+                           ENU=GE/Monday Working Day];
+                SourceExpr="GE/Monday Working Day";
+                ImplicitType=Boolean }
+
+    { 519 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Dienstag Werktag;
+                           ENU=GE/Tuesday Working Day];
+                SourceExpr="GE/Tuesday Working Day";
+                ImplicitType=Boolean }
+
+    { 521 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Mittwoch Werktag;
+                           ENU=GE/Wednesday Working Day];
+                SourceExpr="GE/Wednesday Working Day";
+                ImplicitType=Boolean }
+
+    { 525 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Donnerstag Werktag;
+                           ENU=GE/Thursday Working Day];
+                SourceExpr="GE/Thursday Working Day";
+                ImplicitType=Boolean }
+
+    { 527 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Freitag Werktag;
+                           ENU=GE/Friday Working Day];
+                SourceExpr="GE/Friday Working Day";
+                ImplicitType=Boolean }
+
+    { 529 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Samstag Werktag;
+                           ENU=GE/Saturday Working Day];
+                SourceExpr="GE/Saturday Working Day";
+                ImplicitType=Boolean }
+
+    { 531 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Sonntag Werktag;
+                           ENU=GE/Sunday Working Day];
+                SourceExpr="GE/Sunday Working Day";
+                ImplicitType=Boolean }
+
+    { 102 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Personal Mandanten kopieren;
+                           ENU=GE/Copy Company Employees];
+                SourceExpr="GE/Copy Company Employees";
+                ImplicitType=Option }
+
+    { 120 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Auto Zielbuch.-blatt BDE;
+                           ENU=GE/Auto.Dest.Journal - FDC];
+                SourceExpr="GE/Auto.Dest.Journal - FDC";
+                ImplicitType=Option }
+
+    { 785 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Filter Planungszeilen;
+                           ENU=GE/Filter Planning Lines];
+                SourceExpr="GE/Filter Planning Lines";
+                ImplicitType=Option }
+
+    { 140 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersonalÅbersicht reduziert;
+                           ENU=GE/Minimized Employee List];
+                SourceExpr="GE/Minimized Employee List";
+                ImplicitType=Boolean }
+
+    { 231 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PP/Markierung kein Soll;
+                           ENU=GE/EP/Marked no Target Time];
+                SourceExpr="GE/EP/Marked no Target Time";
+                ImplicitType=Boolean }
+
+    { 427 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PP/Auto. 42-Tage Check;
+                           ENU=GE/EP/Auto. 42-Days Check];
+                SourceExpr="GE/EP/Auto. 42-Days Check";
+                ImplicitType=Boolean }
+
+    { 771 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PP/Auto. Vorverarb. deaktiv;
+                           ENU=GE/EP/Auto. Preproc. Inactive];
+                SourceExpr="GE/EP/Auto. Preproc. Inactive";
+                ImplicitType=Boolean }
+
+    { 783 ;2   ;Field     ;
+                CaptionML=[DEU=AL/ZK/Auto. Vorverarb. deaktiv;
+                           ENU=GE/TC/Auto. Preproc. Inactive];
+                SourceExpr="GE/TC/Auto. Preproc. Inactive";
+                ImplicitType=Boolean }
+
+    { 1113500004;2;Field  ;
+                CaptionML=[DEU=AL/PP/Auto. Vorverarb./Vortrag;
+                           ENU=GE/EM/Auto. Preproc./Car.Forw.];
+                SourceExpr="GE/EM/Auto. Preproc./Car.Forw.";
+                ImplicitType=Boolean }
+
+    { 1113500031;2;Field  ;
+                CaptionML=[DEU=AL/PP/Auto. Vorverarb. Zukunft;
+                           ENU=GE/EP/Auto. Preproc. Inactive];
+                SourceExpr="GE/EP/Auto. Preproc. Future";
+                ImplicitType=Boolean }
+
+    { 607 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Verzîgerung Srv.Zeit Sek.;
+                           ENU=GE/Server Time Delay (sec.)];
+                SourceExpr="GE/Server Time Delay (sec.)";
+                ImplicitType=Integer }
+
+    { 705 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Job Queue Verzîgerung Sek.;
+                           ENU=GE/Job Queue Delay Sec.];
+                SourceExpr="GE/Job Queue Delay Sec.";
+                ImplicitType=Integer }
+
+    { 821 ;2   ;Field     ;
+                CaptionML=[DEU=AL/KUMA Fehlzeiten-Export;
+                           ENU=GE/KUMA Absences-Export];
+                SourceExpr="GE/KUMA Absences-Export";
+                ImplicitType=Boolean }
+
+    { 651 ;2   ;Field     ;
+                CaptionML=[DEU=AL/NAPA Fehlzeiten-Export;
+                           ENU=GE/NAPA Absences-Export];
+                SourceExpr="GE/NAPA Absences-Export";
+                ImplicitType=Boolean }
+
+    { 653 ;2   ;Field     ;
+                CaptionML=[DEU=AL/SITE Fehlzeiten-Export;
+                           ENU=GE/SITE Absences-Export];
+                SourceExpr="GE/SITE Absences-Export";
+                ImplicitType=Boolean }
+
+    { 617 ;2   ;Field     ;
+                CaptionML=[DEU=AL/TV-Zugriff nur als TV-User;
+                           ENU=GE/TV-Access only for TV-User];
+                SourceExpr="GE/TV-Access only for TV-User";
+                ImplicitType=Boolean }
+
+    { 825 ;2   ;Field     ;
+                CaptionML=[DEU=AL/BDE-Modul aktiv;
+                           ENU=GE/FDC-Module active];
+                SourceExpr="GE/FDC-Module active";
+                ImplicitType=Option }
+
+    { 1113500018;2;Field  ;
+                CaptionML=[DEU=AL/ZK-Summen 1.Hierarchie;
+                           ENU=GE/TA-Sums 1.Hierarchy];
+                SourceExpr="GE/TA-Sums 1.Hierarchy";
+                ImplicitType=Option }
+
+    { 1113500019;2;Field  ;
+                CaptionML=[DEU=AL/ZK-Summen 2.Hierarchie;
+                           ENU=GE/TA-Sums 2.Hierarchy];
+                SourceExpr="GE/TA-Sums 2.Hierarchy";
+                ImplicitType=Option }
+
+    { 1113500020;2;Field  ;
+                CaptionML=[DEU=AL/ZK-Summen 3.Hierarchie;
+                           ENU=GE/TA-Sums 3.Hierarchy];
+                SourceExpr="GE/TA-Sums 3.Hierarchy";
+                ImplicitType=Option }
+
+    { 1000000022;2;Field  ;
+                CaptionML=[DEU=AL/Kundenparameter alternativ;
+                           ENU=GE/Customer Parameter alter];
+                SourceExpr="GE/Customer Parameter alter";
+                ImplicitType=Code10 }
+
+    { 1900000001;1;Group  ;
+                CaptionML=[DEU=Zeitverarbeitung;
+                           ENU=Time Processing] }
+
+    { 108 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Erstes Feld in der Form;
+                           ENU=TP/First Field in the Form];
+                SourceExpr="TP/First Field in the Form";
+                ImplicitType=Option }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Karenzierung Buchungen;
+                           ENU=TP/Rounding Clockings];
+                SourceExpr="TP/Rounding Clockings";
+                ImplicitType=Integer }
+
+    { 100 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Eingabe Kost/Auft mit Pause;
+                           ENU=TP/Dept.Entry/Order incl.Bre.];
+                SourceExpr="TP/Dept.Entry/Order incl.Bre.";
+                ImplicitType=Boolean }
+
+    { 106 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Pausen Soll gleich Anw;
+                           ENU=TP/Break Target equal Present];
+                SourceExpr="TP/Break Target equal Present";
+                ImplicitType=Boolean }
+
+    { 132 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Test Beginn Buchung;
+                           ENU=TP/Test Begin Clocking];
+                SourceExpr="TP/Test Begin Clocking";
+                ImplicitType=Time }
+
+    { 142 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Test Beginn Bezug;
+                           ENU=TP/Test Begin Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="TP/Test Begin Reference";
+                ImplicitType=Code1 }
+
+    { 144 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Test Ende Buchung;
+                           ENU=TP/Test End Clocking];
+                SourceExpr="TP/Test End Clocking";
+                ImplicitType=Time }
+
+    { 146 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Test Ende Bezug;
+                           ENU=TP/Test End Reference];
+                ToolTipML=[DEU="V=Variante Vortag,F=Variante Folgetag";
+                           ENU="V=Variant Day before,F=Variant Day following"];
+                SourceExpr="TP/Test End Reference";
+                ImplicitType=Code1 }
+
+    { 829 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Def. Auftragsnr. Dummy;
+                           ENU=TP/Def. Order No. Dummy];
+                SourceExpr="TP/Def. Order No. Dummy";
+                ImplicitType=Code20 }
+
+    { 835 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Def. Arb-Gangnr. Dummy;
+                           ENU=TP/Def. Task No. Dummy];
+                SourceExpr="TP/Def. Task No. Dummy";
+                ImplicitType=Code20 }
+
+    { 837 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Def. Dimension 1 Dummy;
+                           ENU=TP/Def. Dimension 1 Dummy];
+                SourceExpr="TP/Def. Dimension 1 Dummy";
+                ImplicitType=Code20 }
+
+    { 839 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Def. Dimension 2 Dummy;
+                           ENU=TP/Def. Dimension 2 Dummy];
+                SourceExpr="TP/Def. Dimension 2 Dummy";
+                ImplicitType=Code20 }
+
+    { 841 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Def. Dimension 3 Dummy;
+                           ENU=TP/Def. Dimension 3 Dummy];
+                SourceExpr="TP/Def. Dimension 3 Dummy";
+                ImplicitType=Code20 }
+
+    { 843 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Def. Dimension 4 Dummy;
+                           ENU=TP/Def. Dimension 4 Dummy];
+                SourceExpr="TP/Def. Dimension 4 Dummy";
+                ImplicitType=Code20 }
+
+    { 213 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Flex/Soll lÑngste Istzeit;
+                           ENU=TP/Flex/Targ. long. act. Time];
+                SourceExpr="TP/Flex/Targ. long. act. Time";
+                ImplicitType=Boolean }
+
+    { 755 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Flex/lÑngste Istzeit o.Info;
+                           ENU=TP/Flex/long.act.Time w/o Info];
+                SourceExpr="TP/Flex/long.act.Time w/o Info";
+                ImplicitType=Boolean }
+
+    { 225 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Rel. Pos. Soll 1.Buchung;
+                           ENU=TP/Rel. Pos. Target 1.Clocking];
+                SourceExpr="TP/Rel. Pos. Target 1.Clocking";
+                ImplicitType=Boolean }
+
+    { 221 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Prio.Tagesobj. statt Alter.;
+                           ENU=TP/Prio.Dayobj. instead Alter.];
+                SourceExpr="TP/Prio.Dayobj. instead Alter.";
+                ImplicitType=Boolean }
+
+    { 495 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/halber Fehltag dynamisch;
+                           ENU=TP/Half Absent Day dynamic];
+                SourceExpr="TP/Half Absent Day dynamic";
+                ImplicitType=Boolean }
+
+    { 751 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/dyn.Pause auf Anw.Strecke;
+                           ENU=TP/Dyn. Break to Present Range];
+                SourceExpr="TP/Dyn. Break to Present Range";
+                ImplicitType=Boolean }
+
+    { 779 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Auto. Vortragsberechnung;
+                           ENU=TP/Auto. Calc. Carried forward];
+                SourceExpr="TP/Auto. Calc. Carried forward";
+                ImplicitType=Boolean }
+
+    { 791 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Auto. Vorverarb. Aufgel. W.;
+                           ENU=TP/Auto. Preproc. Sum-Values];
+                SourceExpr="TP/Auto. Preproc. Sum-Values";
+                ImplicitType=Boolean }
+
+    { 1113500000;2;Field  ;
+                CaptionML=[DEU=ZV/Vorverarb. nur Unbearbeitet;
+                           ENU=TP/Preproc. only Unfinished];
+                SourceExpr="TP/Preproc. only Unfinished";
+                ImplicitType=Boolean }
+
+    { 850 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Verarbeitung Plan B deaktiv;
+                           ENU=TP/Processing Plan B Inactive];
+                SourceExpr="TP/Processing Plan B Inactive";
+                ImplicitType=Boolean }
+
+    { 845 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/kein BDE-Split aus Zeitplan;
+                           ENU=TP/no FDC-Split from Time-Plan];
+                SourceExpr="TP/no FDC-Split from Time-Plan";
+                ImplicitType=Boolean }
+
+    { 847 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/auto. BDE-Status Beendet;
+                           ENU=TP/auto. FDC-Status Finished];
+                SourceExpr="TP/auto. FDC-Status Finished";
+                ImplicitType=Boolean }
+
+    { 852 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Anzeige BDE-Buch. ungÅltig;
+                           ENU=TP/Output FDC-Clocking invalid];
+                SourceExpr="TP/Output FDC-Clocking invalid";
+                ImplicitType=Boolean }
+
+    { 1000000017;2;Field  ;
+                CaptionML=[DEU=ZV/CASE-Prozeduren Historie;
+                           ENU=TP/CASE-Procedures History];
+                SourceExpr="TP/CASE-Procedures History";
+                ImplicitType=Boolean }
+
+    { 1000000003;2;Field  ;
+                CaptionML=[DEU=ZV/Add-In Grî·e (Faktor);
+                           ENU=TP/Add-In Size (Factor)];
+                SourceExpr="TP/Add-In Size (Factor)";
+                ImplicitType=Decimal }
+
+    { 1000000018;2;Field  ;
+                CaptionML=[DEU=ZV/Vorjahr gesperrt;
+                           ENU=TP/Previous Year blocked];
+                SourceExpr="TP/Previous Year blocked";
+                ImplicitType=Boolean }
+
+    { 685 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korrektur Orig-Buch deaktiv;
+                           ENU=TP/Correction Orig Inactive];
+                SourceExpr="TP/Correction Orig Inactive";
+                ImplicitType=Boolean }
+
+    { 503 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korrektur Ist-Buch deaktiv;
+                           ENU=TP/Correction Actual Inactive];
+                SourceExpr="TP/Correction Actual Inactive";
+                ImplicitType=Boolean }
+
+    { 713 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korrektur Man-Buch deaktiv;
+                           ENU=TP/Correction Manual Inactive];
+                SourceExpr="TP/Correction Manual Inactive";
+                ImplicitType=Boolean }
+
+    { 150 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korrektur Soll deaktiv;
+                           ENU=TP/Correction Target Inactive];
+                SourceExpr="TP/Correction Target Inactive";
+                ImplicitType=Boolean }
+
+    { 157 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korrektur Dienst deaktiv;
+                           ENU=TP/Correction Errand Inactive];
+                SourceExpr="TP/Correction Errand Inactive";
+                ImplicitType=Boolean }
+
+    { 161 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korrektur Pause deaktiv;
+                           ENU=TP/Correction Break Inactive];
+                SourceExpr="TP/Correction Break Inactive";
+                ImplicitType=Boolean }
+
+    { 159 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korrektur Kost deaktiv;
+                           ENU=TP/Correction Dept Inactive];
+                SourceExpr="TP/Correction Dept Inactive";
+                ImplicitType=Boolean }
+
+    { 689 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korrektur Kost vb deaktiv;
+                           ENU=TP/Correction Dept ft Inactive];
+                SourceExpr="TP/Correction Dept ft Inactive";
+                ImplicitType=Boolean }
+
+    { 691 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korrektur Kost/BDE deaktiv;
+                           ENU=TP/Correction DeptFDC Inactive];
+                SourceExpr="TP/Correction DeptFDC Inactive";
+                ImplicitType=Boolean }
+
+    { 507 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korrektur BDE deaktiv;
+                           ENU=TP/Correction FDC Inactive];
+                SourceExpr="TP/Correction FDC Inactive";
+                ImplicitType=Boolean }
+
+    { 687 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korrektur Fehler deaktiv;
+                           ENU=TP/Correction Error Inactive];
+                SourceExpr="TP/Correction Error Inactive";
+                ImplicitType=Boolean }
+
+    { 505 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korrektur Info-Buch deaktiv;
+                           ENU=TP/Correction Info-B Inactive];
+                SourceExpr="TP/Correction Info-B Inactive";
+                ImplicitType=Boolean }
+
+    { 155 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korrektur Bezug deaktiv;
+                           ENU=TP/Correction Ref Inactive];
+                SourceExpr="TP/Correction Ref Inactive";
+                ImplicitType=Boolean }
+
+    { 163 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korrektur Konten deaktiv;
+                           ENU=TP/Correction Account Inactive];
+                SourceExpr="TP/Correction Account Inactive";
+                ImplicitType=Boolean }
+
+    { 703 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korrektur Planung deaktiv;
+                           ENU=TP/Correction Plan Inactive];
+                SourceExpr="TP/Correction Plan Inactive";
+                ImplicitType=Boolean }
+
+    { 1113500024;2;Field  ;
+                CaptionML=[DEU=ZV/Korrektur Fehltage deaktiv;
+                           ENU=TP/Correction Abs.Day Inactive];
+                SourceExpr="TP/Correction Abs.Day Inactive";
+                ImplicitType=Boolean }
+
+    { 683 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korrektur Karenz deaktiv;
+                           ENU=TP/Correction Round Inactive];
+                SourceExpr="TP/Correction Round Inactive";
+                ImplicitType=Boolean }
+
+    { 489 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korrektur Term deaktiv;
+                           ENU=TP/Correction Term Inactive];
+                SourceExpr="TP/Correction Term Inactive";
+                ImplicitType=Boolean }
+
+    { 152 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korrektur Herkunft deaktiv;
+                           ENU=TP/Correction Source Inactive];
+                SourceExpr="TP/Correction Source Inactive";
+                ImplicitType=Boolean }
+
+    { 165 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korrektur Info deaktiv;
+                           ENU=TP/Correction Info Inactive];
+                SourceExpr="TP/Correction Info Inactive";
+                ImplicitType=Boolean }
+
+    { 716 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korrektur ZusatzInf deaktiv;
+                           ENU=TP/Correction AddInfo Inactive];
+                SourceExpr="TP/Correction AddInfo Inactive";
+                ImplicitType=Boolean }
+
+    { 715 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korr Filter unbearbeitet;
+                           ENU=TP/Corr Filter unfinished];
+                SourceExpr="TP/Corr Filter unfinished";
+                ImplicitType=Boolean }
+
+    { 719 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korr Filter abweichend;
+                           ENU=TP/Corr Filter deviating];
+                SourceExpr="TP/Corr Filter deviating";
+                ImplicitType=Boolean }
+
+    { 721 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korr Filter in Ordnung;
+                           ENU=TP/Corr Filter OK];
+                SourceExpr="TP/Corr Filter OK";
+                ImplicitType=Boolean }
+
+    { 723 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korr Filter bearbeitet;
+                           ENU=TP/Corr Filter processed];
+                SourceExpr="TP/Corr Filter processed";
+                ImplicitType=Boolean }
+
+    { 725 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korr Filter manuell;
+                           ENU=TP/Corr Filter manual];
+                SourceExpr="TP/Corr Filter manual";
+                ImplicitType=Boolean }
+
+    { 727 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korr Filter unpaar.KomGeh;
+                           ENU=TP/Corr Filter unpair ComLeav];
+                SourceExpr="TP/Corr Filter unpair ComLeav";
+                ImplicitType=Boolean }
+
+    { 729 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korr Filter unpaar.Dienst;
+                           ENU=TP/Corr Filter unpair Errand];
+                SourceExpr="TP/Corr Filter unpair Errand";
+                ImplicitType=Boolean }
+
+    { 731 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korr Filter unpaar.Pause;
+                           ENU=TP/Corr Filter unpair Break];
+                SourceExpr="TP/Corr Filter unpair Break";
+                ImplicitType=Boolean }
+
+    { 733 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korr Filter unpaar.Info;
+                           ENU=TP/Corr Filter unpair Info];
+                SourceExpr="TP/Corr Filter unpair Info";
+                ImplicitType=Boolean }
+
+    { 735 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korr Filter unlog.KomGeh;
+                           ENU=TP/Corr Filter illog. ComLeav];
+                SourceExpr="TP/Corr Filter illog. ComLeav";
+                ImplicitType=Boolean }
+
+    { 737 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korr Filter öberschr.ZK;
+                           ENU=TP/Corr Filter TA Exceeded];
+                SourceExpr="TP/Corr Filter TA Exceeded";
+                ImplicitType=Boolean }
+
+    { 739 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korr Filter GleichFehlAnw;
+                           ENU=TP/Corr Filter Pres on AbsDay];
+                SourceExpr="TP/Corr Filter Pres on AbsDay";
+                ImplicitType=Boolean }
+
+    { 741 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korr Filter Kost ungÅltig;
+                           ENU=TP/Corr Filter Dept invalid];
+                SourceExpr="TP/Corr Filter Dept invalid";
+                ImplicitType=Boolean }
+
+    { 743 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korr Filter BDE ungÅltig;
+                           ENU=TP/Corr Filter FDC invalid];
+                SourceExpr="TP/Corr Filter FDC invalid";
+                ImplicitType=Boolean }
+
+    { 745 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korr Filter BDE unlogisch;
+                           ENU=TP/Corr Filter FDC illogical];
+                SourceExpr="TP/Corr Filter FDC illogical";
+                ImplicitType=Boolean }
+
+    { 747 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Korr Filter CASE-Prozedur;
+                           ENU=TP/Corr Filter CASE-Procedure];
+                SourceExpr="TP/Corr Filter CASE-Procedure";
+                ImplicitType=Boolean }
+
+    { 1900000002;1;Group  ;
+                CaptionML=[DEU=Kommunikation;
+                           ENU=Communication] }
+
+    { 187 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Alternative Terminal-SchSt.;
+                           ENU=CC/Alternative Terminal-I-Face];
+                SourceExpr="CC/Alternative Terminal-I-Face";
+                ImplicitType=Option }
+
+    { 673 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Opt. Alter. Filesend-Schst.;
+                           ENU=CC/Opt. Alter. Filesend-I-Face];
+                SourceExpr="CC/Opt. Alter. Filesend-I-Face";
+                ImplicitType=Option }
+
+    { 136 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Aufruf TimeClockInsert;
+                           ENU=CC/Call TimeclockingInsert];
+                SourceExpr="CC/Call TimeclockingInsert";
+                ImplicitType=Option }
+
+    { 199 ;2   ;Field     ;
+                CaptionML=[DEU=KB/identische Pausen lîschen;
+                           ENU=CC/Delete identical Breaks];
+                SourceExpr="CC/Delete identical Breaks";
+                ImplicitType=Boolean }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=KB/nicht zugewiesene Pausen;
+                           ENU=CC/Breaks not allocated];
+                SourceExpr="CC/Breaks not allocated";
+                ImplicitType=Boolean }
+
+    { 209 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Zugangsbuch. nicht karenz.;
+                           ENU=CC/Access Clocking not rounded];
+                SourceExpr="CC/Access Clocking not rounded";
+                ImplicitType=Boolean }
+
+    { 669 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Auto.Term-Lîschen Ein./Aus.;
+                           ENU=CC/Auto.Term-Delete Date/Leave];
+                SourceExpr="CC/Auto.Term-Delete Date/Leave";
+                ImplicitType=Boolean }
+
+    { 143 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Buchungen sequentiell;
+                           ENU=CC/Clockings sequential];
+                SourceExpr="CC/Clockings sequential";
+                ImplicitType=Boolean }
+
+    { 211 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Buchungen sequentiell/Pause;
+                           ENU=CC/Clockings sequential/Break];
+                SourceExpr="CC/Clockings sequential/Break";
+                ImplicitType=Boolean }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=KB/Filesend nach Mandant;
+                           ENU=CC/Filesend by Company];
+                SourceExpr="CC/Filesend by Company";
+                ImplicitType=Boolean }
+
+    { 667 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Filesend inklusive Vortrag;
+                           ENU=CC/Filesend incl. Carried Fwd.];
+                SourceExpr="CC/Filesend incl. Carried Fwd.";
+                ImplicitType=Boolean }
+
+    { 675 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Filesend ohne Lîsch-SÑtze;
+                           ENU=CC/Filesend without Del-Record];
+                SourceExpr="CC/Filesend without Del-Record";
+                ImplicitType=Boolean }
+
+    { 819 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Personalinfo in Tabelle;
+                           ENU=CC/Employee-Info to Table];
+                SourceExpr="CC/Employee-Info to Table";
+                ImplicitType=Boolean }
+
+    { 86  ;2   ;Field     ;
+                CaptionML=[DEU=KB/Scheduler von Uhrzeit;
+                           ENU=CC/Scheduler from Time];
+                SourceExpr="CC/Scheduler from Time";
+                ImplicitType=Time }
+
+    { 88  ;2   ;Field     ;
+                CaptionML=[DEU=KB/Scheduler bis Uhrzeit;
+                           ENU=CC/Scheduler to Time];
+                SourceExpr="CC/Scheduler to Time";
+                ImplicitType=Time }
+
+    { 128 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Anzahl Terminal-Aufrufe;
+                           ENU=CC/Number of Terminal Calls];
+                SourceExpr="CC/Number of Terminal Calls";
+                ImplicitType=Integer }
+
+    { 130 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Verzîgerung Term-Aufr. Sek.;
+                           ENU=CC/Delay Terminal Calls Sec.];
+                SourceExpr="CC/Delay Terminal Calls Sec.";
+                ImplicitType=Integer }
+
+    { 781 ;2   ;Field     ;
+                CaptionML=[DEU=KB/BuchungBatch nach Zeitsort.;
+                           ENU=CC/PostingBatch by Time-Sort.];
+                SourceExpr="CC/PostingBatch by Time-Sort.";
+                ImplicitType=Boolean }
+
+    { 767 ;2   ;Field     ;
+                CaptionML=[DEU=KB/BDE-PlausibilitÑt;
+                           ENU=CC/FDC-Valid-Check];
+                SourceExpr="CC/FDC-Valid-Check";
+                ImplicitType=Boolean }
+
+    { 769 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Projekt-PlausibilitÑt;
+                           ENU=CC/Project-Valid-Check];
+                SourceExpr="CC/Project-Valid-Check";
+                ImplicitType=Boolean }
+
+    { 481 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Auftrag erzeugt Kommen;
+                           ENU=CC/Order creates Coming];
+                SourceExpr="CC/Order creates Coming";
+                ImplicitType=Boolean }
+
+    { 615 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Auftrag karenziert Kommen;
+                           ENU=CC/Order rounded Coming];
+                SourceExpr="CC/Order rounded Coming";
+                ImplicitType=Boolean }
+
+    { 773 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Parallel-Beg erzeugt Kommen;
+                           ENU=CC/Parallel-Beg creates Coming];
+                SourceExpr="CC/Parallel-Beg creates Coming";
+                ImplicitType=Boolean }
+
+    { 775 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Parallel-End erzeugt Gehen;
+                           ENU=CC/Parallel-Beg creates Leav.];
+                SourceExpr="CC/Parallel-End creates Leav.";
+                ImplicitType=Boolean }
+
+    { 765 ;2   ;Field     ;
+                CaptionML=[DEU=KB/BDE-Status in Bearbeitung;
+                           ENU=CC/FDC-Status in Progress];
+                SourceExpr="CC/FDC-Status in Progress";
+                ImplicitType=Boolean }
+
+    { 1113500026;2;Field  ;
+                CaptionML=[DEU=KB/BDE-Sammel Ende Vorbelegung;
+                           ENU=CC/FDC-Collect End Allocation];
+                SourceExpr="CC/FDC-Collect End Allocation";
+                ImplicitType=Boolean }
+
+    { 1113500030;2;Field  ;
+                CaptionML=[DEU=KB/BDE-Menge Vorschl. letzter Auftrag;
+                           ENU=CC/FDC-Qty Alloc. last Order];
+                SourceExpr="CC/FDC-Qty Alloc. last Order";
+                ImplicitType=Boolean }
+
+    { 1000000023;2;Field  ;
+                CaptionML=[DEU=KB/ST Vorschl. Zeilennr.;
+                           ENU=CC/ST Alloc. Line No.];
+                SourceExpr="CC/ST Alloc. Line No.";
+                ImplicitType=Boolean }
+
+    { 595 ;2   ;Field     ;
+                CaptionML=[DEU=KB/LÑnge Datensatz;
+                           ENU=CC/Length Record];
+                SourceExpr="CC/Length Record";
+                ImplicitType=Integer }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=KB/Position Identnr.;
+                           ENU=CC/Position ID No.];
+                SourceExpr="CC/Position ID No.";
+                ImplicitType=Integer }
+
+    { 48  ;2   ;Field     ;
+                CaptionML=[DEU=KB/LÑnge Identnr.;
+                           ENU=CC/Length ID No.];
+                SourceExpr="CC/Length ID No.";
+                ImplicitType=Integer }
+
+    { 541 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Identnr. alphanumerisch;
+                           ENU=CC/ID No. alphanumeric];
+                SourceExpr="CC/ID No. alphanumeric";
+                ImplicitType=Boolean }
+
+    { 76  ;2   ;Field     ;
+                CaptionML=[DEU=KB/Position Datum (JJ);
+                           ENU=CC/Position Date (YY)];
+                SourceExpr="CC/Position Date (YY)";
+                ImplicitType=Integer }
+
+    { 78  ;2   ;Field     ;
+                CaptionML=[DEU=KB/Position Datum (MM);
+                           ENU=CC/Position Date (MM)];
+                SourceExpr="CC/Position Date (MM)";
+                ImplicitType=Integer }
+
+    { 80  ;2   ;Field     ;
+                CaptionML=[DEU=KB/Position Datum (TT);
+                           ENU=CC/Position Date (DD)];
+                SourceExpr="CC/Position Date (DD)";
+                ImplicitType=Integer }
+
+    { 82  ;2   ;Field     ;
+                CaptionML=[DEU=KB/Position Zeit (SS);
+                           ENU=CC/Position Time (HH)];
+                SourceExpr="CC/Position Time (HH)";
+                ImplicitType=Integer }
+
+    { 84  ;2   ;Field     ;
+                CaptionML=[DEU=KB/Position Zeit (MM);
+                           ENU=CC/Position Time (MM)];
+                SourceExpr="CC/Position Time (MM)";
+                ImplicitType=Integer }
+
+    { 52  ;2   ;Field     ;
+                CaptionML=[DEU=KB/Position Satzart;
+                           ENU=CC/Position Rec. Type];
+                SourceExpr="CC/Position Rec. Type";
+                ImplicitType=Integer }
+
+    { 543 ;2   ;Field     ;
+                CaptionML=[DEU=KB/LÑnge Satzart;
+                           ENU=CC/Length Rec. Type];
+                SourceExpr="CC/Length Rec. Type";
+                ImplicitType=Integer }
+
+    { 545 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Satzart Kommen;
+                           ENU=CC/Rec. Type Coming];
+                SourceExpr="CC/Rec. Type Coming";
+                ImplicitType=Code10 }
+
+    { 563 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Satzart Gehen;
+                           ENU=CC/Rec. Type Leaving];
+                SourceExpr="CC/Rec. Type Leaving";
+                ImplicitType=Code10 }
+
+    { 585 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Satzart Dienstgang;
+                           ENU=CC/Rec. Type Errand];
+                SourceExpr="CC/Rec. Type Errand";
+                ImplicitType=Code10 }
+
+    { 597 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Satzart Kostenstelle;
+                           ENU=CC/Rec. Type Department];
+                SourceExpr="CC/Rec. Type Department";
+                ImplicitType=Code10 }
+
+    { 587 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Satzart Pause;
+                           ENU=CC/Rec. Type Break];
+                SourceExpr="CC/Rec. Type Break";
+                ImplicitType=Code10 }
+
+    { 589 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Satzart Zugang;
+                           ENU=CC/Rec. Type Access];
+                SourceExpr="CC/Rec. Type Access";
+                ImplicitType=Code10 }
+
+    { 599 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Satzart Info;
+                           ENU=CC/Rec. Type Info];
+                SourceExpr="CC/Rec. Type Info";
+                ImplicitType=Code10 }
+
+    { 613 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Position Zugang Error-Code;
+                           ENU=CC/Position Access Error-Code];
+                SourceExpr="CC/Position Access Error-Code";
+                ImplicitType=Integer }
+
+    { 601 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Position Kostenstelle;
+                           ENU=CC/Position Department];
+                SourceExpr="CC/Position Department";
+                ImplicitType=Integer }
+
+    { 603 ;2   ;Field     ;
+                CaptionML=[DEU=KB/LÑnge Kostenstelle;
+                           ENU=CC/Length Department];
+                SourceExpr="CC/Length Department";
+                ImplicitType=Integer }
+
+    { 609 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Position Info;
+                           ENU=CC/Position Info];
+                SourceExpr="CC/Position Info";
+                ImplicitType=Integer }
+
+    { 611 ;2   ;Field     ;
+                CaptionML=[DEU=KB/LÑnge Info;
+                           ENU=CC/Length Info];
+                SourceExpr="CC/Length Info";
+                ImplicitType=Integer }
+
+    { 591 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Position Terminalnr.;
+                           ENU=CC/Position Terminal No.];
+                SourceExpr="CC/Position Terminal No.";
+                ImplicitType=Integer }
+
+    { 593 ;2   ;Field     ;
+                CaptionML=[DEU=KB/LÑnge Terminalnr.;
+                           ENU=CC/Length Terminal No.];
+                SourceExpr="CC/Length Terminal No.";
+                ImplicitType=Integer }
+
+    { 281 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Karenzierung Kommen;
+                           ENU=CC/Rounding Coming];
+                ToolTipML=[DEU=Karenzierung auf Null bitte Åber Eingabe von (-1), Alle Buchungen akzeptieren Åber Eingabe von (-2);
+                           ENU=For Rounding to Zero please enter (-1), Accept all clockings please enter (-2)];
+                SourceExpr="CC/Rounding Coming";
+                ImplicitType=Integer }
+
+    { 283 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Karenzierung Gehen;
+                           ENU=CC/Rounding Leaving];
+                ToolTipML=[DEU=Karenzierung auf Null bitte Åber Eingabe von (-1), Alle Buchungen akzeptieren Åber Eingabe von (-2);
+                           ENU=For Rounding to Zero please enter (-1), Accept all clockings please enter (-2)];
+                SourceExpr="CC/Rounding Leaving";
+                ImplicitType=Integer }
+
+    { 285 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Karenzierung Dienstgang;
+                           ENU=CC/Rounding Errand];
+                ToolTipML=[DEU=Karenzierung auf Null bitte Åber Eingabe von (-1), Alle Buchungen akzeptieren Åber Eingabe von (-2);
+                           ENU=For Rounding to Zero please enter (-1), Accept all clockings please enter (-2)];
+                SourceExpr="CC/Rounding Errand";
+                ImplicitType=Integer }
+
+    { 287 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Karenzierung Pause;
+                           ENU=CC/Rounding Break];
+                ToolTipML=[DEU=Karenzierung auf Null bitte Åber Eingabe von (-1), Alle Buchungen akzeptieren Åber Eingabe von (-2);
+                           ENU=For Rounding to Zero please enter (-1), Accept all clockings please enter (-2)];
+                SourceExpr="CC/Rounding Break";
+                ImplicitType=Integer }
+
+    { 289 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Karenzierung Kostenstelle;
+                           ENU=CC/Rounding Department];
+                ToolTipML=[DEU=Karenzierung auf Null bitte Åber Eingabe von (-1), Alle Buchungen akzeptieren Åber Eingabe von (-2);
+                           ENU=For Rounding to Zero please enter (-1), Accept all clockings please enter (-2)];
+                SourceExpr="CC/Rounding Department";
+                ImplicitType=Integer }
+
+    { 291 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Karenzierung Zugang;
+                           ENU=CC/Rounding Access];
+                ToolTipML=[DEU=Karenzierung auf Null bitte Åber Eingabe von (-1), Alle Buchungen akzeptieren Åber Eingabe von (-2);
+                           ENU=For Rounding to Zero please enter (-1), Accept all clockings please enter (-2)];
+                SourceExpr="CC/Rounding Access";
+                ImplicitType=Integer }
+
+    { 293 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Karenzierung Info;
+                           ENU=CC/Rounding Info];
+                ToolTipML=[DEU=Karenzierung auf Null bitte Åber Eingabe von (-1), Alle Buchungen akzeptieren Åber Eingabe von (-2);
+                           ENU=For Rounding to Zero please enter (-1), Accept all clockings please enter (-2)];
+                SourceExpr="CC/Rounding Info";
+                ImplicitType=Integer }
+
+    { 499 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Karenzierung Auftrag;
+                           ENU=CC/Rounding Order];
+                ToolTipML=[DEU=Karenzierung auf Null bitte Åber Eingabe von (-1), Alle Buchungen akzeptieren Åber Eingabe von (-2);
+                           ENU=For Rounding to Zero please enter (-1), Accept all clockings please enter (-2)];
+                SourceExpr="CC/Rounding Order";
+                ImplicitType=Integer }
+
+    { 679 ;2   ;Field     ;
+                CaptionML=[DEU=KB/erster Dienstgang -> Kommen;
+                           ENU=CC/first Errand -> Coming];
+                SourceExpr="CC/first Errand -> Coming";
+                ImplicitType=Time }
+
+    { 1900000003;1;Group  ;
+                CaptionML=[DEU=Soft-Terminal;
+                           ENU=Soft-Terminal] }
+
+    { 134 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Soft-Term. Passwort+UserID;
+                           ENU=CC/Soft Term. Password+User ID];
+                SourceExpr="CC/Soft Term. Password+User ID";
+                ImplicitType=Boolean }
+
+    { 295 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Soft-Term. mit Pers-Nr.;
+                           ENU=CC/Soft-Term. with Empl-No.];
+                SourceExpr="CC/Soft-Term. with Empl-No.";
+                ImplicitType=Boolean }
+
+    { 677 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Soft-Term. mit Suchbegriff;
+                           ENU=CC/Soft-Term. with Search Item];
+                SourceExpr="CC/Soft-Term. with Search Item";
+                ImplicitType=Boolean }
+
+    { 1000000029;2;Field  ;
+                CaptionML=[DEU=KB/Soft-Term. Pass.PersNr.;
+                           ENU=CC/Soft-Term. Pass.Empl-No.];
+                SourceExpr="CC/Soft-Term. Pass.Empl-No.";
+                ImplicitType=Boolean }
+
+    { 1000000030;2;Field  ;
+                CaptionML=[DEU=KB/Soft-Term. Pass.IDNr.;
+                           ENU=CC/Soft-Term. Pass.ID-No.];
+                SourceExpr="CC/Soft-Term. Pass.ID-No.";
+                ImplicitType=Boolean }
+
+    { 347 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Soft-Term. PlausibilitÑt;
+                           ENU=CC/Soft-Term. Clocking-Check];
+                SourceExpr="CC/Soft-Term. Clocking-Check";
+                ImplicitType=Boolean }
+
+    { 349 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Soft-Term. Direkt-Buchung;
+                           ENU=CC/Soft-Term. Direct-Save];
+                SourceExpr="CC/Soft-Term. Direct-Save";
+                ImplicitType=Boolean }
+
+    { 345 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Soft-Term. Time-Out P-Info;
+                           ENU=CC/Soft-Term. Time-Out E-Info];
+                SourceExpr="CC/Soft-Term. Time-Out E-Info";
+                ImplicitType=Boolean }
+
+    { 789 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Soft-Term. mit Message Abw.;
+                           ENU=CC/Soft-Term. w. Message Dev.];
+                SourceExpr="CC/Soft-Term. w. Message Dev.";
+                ImplicitType=Boolean }
+
+    { 167 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Soft-Term. Kommen Farbe;
+                           ENU=CC/Soft Term. Coming Color];
+                SourceExpr="CC/Soft Term. Coming Color";
+                ImplicitType=Option }
+
+    { 169 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Soft-Term. Gehen Farbe;
+                           ENU=CC/Soft Term. Leaving Color];
+                SourceExpr="CC/Soft Term. Leaving Color";
+                ImplicitType=Option }
+
+    { 171 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Soft-Term. Die-gang Farbe;
+                           ENU=CC/Soft Term. Errand Color];
+                SourceExpr="CC/Soft Term. Errand Color";
+                ImplicitType=Option }
+
+    { 173 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Soft-Term. Pause Farbe;
+                           ENU=CC/Soft Term. Break Color];
+                SourceExpr="CC/Soft Term. Break Color";
+                ImplicitType=Option }
+
+    { 175 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Soft-Term. Kost. Farbe;
+                           ENU=CC/Soft Term. Dept. Color];
+                SourceExpr="CC/Soft Term. Dept. Color";
+                ImplicitType=Option }
+
+    { 177 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Soft-Term. Projekt Farbe;
+                           ENU=CC/Soft Term. Project Color];
+                SourceExpr="CC/Soft Term. Project Color";
+                ImplicitType=Option }
+
+    { 179 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Soft-Term. P-Info Farbe;
+                           ENU=CC/Soft Term. P-Info Color];
+                SourceExpr="CC/Soft Term. P-Info Color";
+                ImplicitType=Option }
+
+    { 181 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Soft-Term. Pass-én. Farbe;
+                           ENU=CC/Soft Term. Pass. Chg. Color];
+                SourceExpr="CC/Soft Term. Pass. Chg. Color";
+                ImplicitType=Option }
+
+    { 183 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Soft-Term. Url-S. Farbe;
+                           ENU=CC/Soft Term. Mk.Vac.Ap.Color];
+                SourceExpr="CC/Soft Term. Mk.Vac.Ap.Color";
+                ImplicitType=Option }
+
+    { 185 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Soft-Term. Url-G. Farbe;
+                           ENU=CC/Soft Term. Vac-A. Color];
+                SourceExpr="CC/Soft Term. Vac-A. Color";
+                ImplicitType=Option }
+
+    { 122 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST ZV Korrektur genehmigen Pos1-21;
+                           ENU=CC/ST TP Approve Corr. Pos1-21];
+                SourceExpr="CC/ST TP Approve Corr. Pos1-21";
+                ImplicitType=Integer }
+
+    { 711 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST ZV öbergabedatum;
+                           ENU=CC/ST TP Transfer Date];
+                SourceExpr="CC/ST TP Transfer Date";
+                ImplicitType=Option }
+
+    { 501 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST ZKorr. Korrektur beantragen Pos1-21;
+                           ENU=CC/ST TC Make Corr. Pos1-21];
+                SourceExpr="CC/ST TC Make Corr. Pos1-21";
+                ImplicitType=Integer }
+
+    { 429 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST Abwesend Pos1-21;
+                           ENU=CC/ST Absence Pos1-21];
+                SourceExpr="CC/ST Absence Pos1-21";
+                ImplicitType=Integer }
+
+    { 431 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST BDE-Auftrag Pos1-21;
+                           ENU=CC/ST FDC-Order Pos1-21];
+                SourceExpr="CC/ST FDC-Order Pos1-21";
+                ImplicitType=Integer }
+
+    { 433 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST BDE-Auftragsbeg. Pos1-21;
+                           ENU=CC/ST FDC-Order Begin Pos1-21];
+                SourceExpr="CC/ST FDC-Order Begin Pos1-21";
+                ImplicitType=Integer }
+
+    { 435 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST BDE-Auftragsende Pos1-21;
+                           ENU=CC/ST FDC-Order End Pos1-21];
+                SourceExpr="CC/ST FDC-Order End Pos1-21";
+                ImplicitType=Integer }
+
+    { 469 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST BDE-Arb-Vorrat Pos1-21;
+                           ENU=CC/ST FDC-Task List Pos1-21];
+                SourceExpr="CC/ST FDC-Task List Pos1-21";
+                ImplicitType=Integer }
+
+    { 471 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST BDE-Menge Pos1-21;
+                           ENU=CC/ST FDC-Quantity Pos1-21];
+                SourceExpr="CC/ST FDC-Quantity Pos1-21";
+                ImplicitType=Integer }
+
+    { 473 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST BDE-Beendet Pos1-21;
+                           ENU=CC/ST FDC-Finished Pos1-21];
+                SourceExpr="CC/ST FDC-Finished Pos1-21";
+                ImplicitType=Integer }
+
+    { 639 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST BDE-Sammel-Beg. Pos1-21;
+                           ENU=CC/ST FDC-Collect Beg. Pos1-21];
+                SourceExpr="CC/ST FDC-Collect Beg. Pos1-21";
+                ImplicitType=Integer }
+
+    { 641 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST BDE-Sammel-Ende Pos1-21;
+                           ENU=CC/ST FDC-Collect End Pos1-21];
+                SourceExpr="CC/ST FDC-Collect End Pos1-21";
+                ImplicitType=Integer }
+
+    { 491 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST BDE Artikel/Zeilennummer;
+                           ENU=CC/ST FDC Item/Line-No];
+                SourceExpr="CC/ST FDC Item/Line-No";
+                ImplicitType=Option }
+
+    { 493 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST BDE Arbeitsplatz;
+                           ENU=CC/ST FDC Work Center];
+                SourceExpr="CC/ST FDC Work Center";
+                ImplicitType=Option }
+
+    { 511 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST BDE Arb-Gang Reihenfolge;
+                           ENU=CC/ST FDC Task Sequence];
+                SourceExpr="CC/ST FDC Task Sequence";
+                ImplicitType=Option }
+
+    { 513 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST BDE Arbg.Reihenfolge Msg;
+                           ENU=CC/ST FDC Task Sequence Msg];
+                SourceExpr="CC/ST FDC Task Sequence Msg";
+                ImplicitType=Option }
+
+    { 535 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST BDE Produktiv/RÅstzeit;
+                           ENU=CC/ST FDC Run/Setup Time];
+                SourceExpr="CC/ST FDC Run/Setup Time";
+                ImplicitType=Option }
+
+    { 539 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST BDE Nummernblock aktiv;
+                           ENU=CC/ST FDC Number-Block active];
+                SourceExpr="CC/ST FDC Number-Block active";
+                ImplicitType=Option }
+
+    { 645 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST BDE Methode Restmenge;
+                           ENU=CC/ST FDC Method Rem. Qty.];
+                SourceExpr="CC/ST FDC Method Rem. Qty.";
+                ImplicitType=Option }
+
+    { 637 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST BDE Message Restmenge;
+                           ENU=CC/ST FDC Message Rem. Qty.];
+                SourceExpr="CC/ST FDC Msg.Rem. Qty.Under.";
+                ImplicitType=Option }
+
+    { 1113500023;2;Field  ;
+                CaptionML=[DEU=KB/ST BDE Msg.Restmenge öber.;
+                           ENU=CC/ST FDC Msg.Rem. Qty.Over.];
+                SourceExpr="CC/ST FDC Msg.Rem. Qty.Over.";
+                ImplicitType=Option }
+
+    { 1000000026;2;Field  ;
+                CaptionML=[DEU=KB/ST BDE Meldung 0-Menge;
+                           ENU=CC/ST FDC Message 0-Qty.];
+                SourceExpr="CC/ST FDC Message 0-Qty.";
+                ImplicitType=Option }
+
+    { 537 ;2   ;Field     ;
+                CaptionML=[DEU=KB/ST BDE Barcode deaktiv;
+                           ENU=CC/ST FDC Barcode Inactive];
+                SourceExpr="CC/ST FDC Barcode Inactive";
+                ImplicitType=Boolean }
+
+    { 1000000025;2;Field  ;
+                CaptionML=[DEU=KB/ST BDE PAR mit Auswahl;
+                           ENU=CC/ST FDC PAR Selection];
+                SourceExpr="CC/ST FDC PAR Selection";
+                ImplicitType=Boolean }
+
+    { 1000000038;2;Field  ;
+                CaptionML=[DEU=KB/ST BDE Sam. Arbeitsplatz;
+                           ENU=CC/ST FDC Collect WorkCenter];
+                SourceExpr="CC/ST FDC Collect WorkCenter";
+                ImplicitType=Boolean }
+
+    { 1113500033;2;Field  ;
+                CaptionML=[DEU=AL/ST PasswortverschlÅsselung;
+                           ENU=GE/ST Password-Encryption];
+                SourceExpr="GE/ST Password-Encryption";
+                ImplicitType=Boolean }
+
+    { 1113500032;2;Field  ;
+                CaptionML=[DEU=AL/ST BuchungSpeichern mit TermServ;
+                           ENU=GE/ST SaveClocking w. TermServ];
+                SourceExpr="GE/ST SaveClocking w.TermServ";
+                ImplicitType=Boolean }
+
+    { 1000000021;2;Field  ;
+                CaptionML=[DEU=KB/ST Leistungsbewertung inaktiv;
+                           ENU=CC/ST PerformAssess inactive];
+                SourceExpr="CC/ST PerformAssess inactive";
+                ImplicitType=Boolean }
+
+    { 1000000031;1;Group  ;
+                CaptionML=[DEU=Workflow;
+                           ENU=Workflow];
+                GroupType=Group }
+
+    { 1000000037;2;Field  ;
+                CaptionML=[DEU=AL/FZ-Workflow an Vg. bei Abbr;
+                           ENU=GE/AT-Workflow to Sup. at Canc];
+                SourceExpr="GE/AT-Workflow to Sup. at Canc";
+                ImplicitType=Boolean }
+
+    { 1000000036;2;Field  ;
+                CaptionML=[DEU=AL/FZ-Workflow Parallel Vt/Vg;
+                           ENU=GE/AT-Workflow Parallel Si/Su];
+                SourceExpr="GE/AT-Workflow Parallel Si/Su";
+                ImplicitType=Boolean }
+
+    { 1000000034;2;Field  ;
+                CaptionML=[DEU=AL/FZ-Workflow E-Mail aktiv;
+                           ENU=GE/AT-Workflow E-Mail Active];
+                SourceExpr="GE/AT-Workflow E-Mail Active";
+                ImplicitType=Boolean }
+
+    { 1000000033;2;Field  ;
+                CaptionML=[DEU=AL/FZ-Workflow E-Mail-Adresse;
+                           ENU=GE/AT-Workflow E-Mail Address];
+                SourceExpr="GE/AT-Workflow E-Mail Address";
+                ImplicitType=Text80 }
+
+    { 1000000004;2;Field  ;
+                CaptionML=[DEU=AL/FZ-Workflow Edit;
+                           ENU=GE/AT-Workflow Edit];
+                SourceExpr="GE/AT-Workflow Edit";
+                ImplicitType=Option }
+
+    { 1000000032;2;Field  ;
+                CaptionML=[DEU=AL/Admin. E-Mail-Adresse;
+                           ENU=GE/Admin. E-Mail Address];
+                SourceExpr="GE/Admin. E-Mail Address";
+                ImplicitType=Text80 }
+
+    { 1000000035;2;Field  ;
+                CaptionML=[DEU=AL/FZ-Workflow ohne Matrix;
+                           ENU=GE/AT-Workflow wo. Matrix];
+                SourceExpr="GE/AT-Workflow wo. Matrix";
+                ImplicitType=Boolean }
+
+    { 1000000011;2;Field  ;
+                CaptionML=[DEU=KB/ST ZK Kommen inaktiv;
+                           ENU=CC/ST TC Coming inactive];
+                SourceExpr="CC/ST TC Coming inactive";
+                ImplicitType=Boolean }
+
+    { 1000000012;2;Field  ;
+                CaptionML=[DEU=KB/ST ZK Gehen inaktiv;
+                           ENU=CC/ST TC Leaving inactive];
+                SourceExpr="CC/ST TC Leaving inactive";
+                ImplicitType=Boolean }
+
+    { 1000000013;2;Field  ;
+                CaptionML=[DEU=KB/ST ZK Pause inaktiv;
+                           ENU=CC/ST TC Break inactive];
+                SourceExpr="CC/ST TC Break inactive";
+                ImplicitType=Boolean }
+
+    { 1000000014;2;Field  ;
+                CaptionML=[DEU=KB/ST ZK Dienstgang inaktiv;
+                           ENU=CC/ST TC Errand inactive];
+                SourceExpr="CC/ST TC Errand inactive";
+                ImplicitType=Boolean }
+
+    { 1000000015;2;Field  ;
+                CaptionML=[DEU=KB/ST ZK Info inaktiv;
+                           ENU=CC/ST TC Info inactive];
+                SourceExpr="CC/ST TC Info inactive";
+                ImplicitType=Boolean }
+
+    { 1000000027;2;Field  ;
+                CaptionML=[DEU=KB/ST ZK Kost. inaktiv;
+                           ENU=CC/ST TC Dept. inactive];
+                SourceExpr="CC/ST TC Dept. inactive";
+                ImplicitType=Boolean }
+
+    { 1000000016;2;Field  ;
+                CaptionML=[DEU=KB/ST ZK BDE inaktiv;
+                           ENU=CC/ST TC FDC inactive];
+                SourceExpr="CC/ST TC FDC inactive";
+                ImplicitType=Boolean }
+
+    { 1000000020;2;Field  ;
+                CaptionML=[DEU=KB/ST LimitedUser mit Hinweis;
+                           ENU=CC/ST LimitedUser w.Message];
+                SourceExpr="CC/ST LimitedUser w.Message";
+                ImplicitType=Boolean }
+
+    { 1000000019;2;Field  ;
+                CaptionML=[DEU=KB/ST ZK Mail zusammenfassen;
+                           ENU=CC/ST TC compact Mail];
+                SourceExpr="CC/ST TC compact Mail";
+                ImplicitType=Boolean }
+
+    { 1900000004;1;Group  ;
+                CaptionML=[DEU=Personal-Info;
+                           ENU=Employee-Info] }
+
+    { 148 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Personal Info Stempelkarte;
+                           ENU=GE/Employee Info Time Card];
+                SourceExpr="GE/Employee Info Time Card";
+                ImplicitType=Option }
+
+    { 222 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo KomOrig deaktiv;
+                           ENU=GE/EmplInfo ComeOrig Inactive];
+                SourceExpr="GE/EmplInfo ComeOrig Inactive";
+                ImplicitType=Boolean }
+
+    { 547 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo KomIst deaktiv;
+                           ENU=GE/EmplInfo ComeAct Inactive];
+                SourceExpr="GE/EmplInfo ComeAct Inactive";
+                ImplicitType=Boolean }
+
+    { 549 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo KomHerk deaktiv;
+                           ENU=GE/EmplInfo ComeRef Inactive];
+                SourceExpr="GE/EmplInfo ComeRef Inactive";
+                ImplicitType=Boolean }
+
+    { 551 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo GehOrig deaktiv;
+                           ENU=GE/EmplInfo LeaveOrig Inactive];
+                SourceExpr="GE/EmplInfo LeaveOrig Inactive";
+                ImplicitType=Boolean }
+
+    { 553 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo GehIst deaktiv;
+                           ENU=GE/EmplInfo LeaveAct Inactive];
+                SourceExpr="GE/EmplInfo LeaveAct Inactive";
+                ImplicitType=Boolean }
+
+    { 555 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo GehHerk deaktiv;
+                           ENU=GE/EmplInfo LeaveRef Inactive];
+                SourceExpr="GE/EmplInfo LeaveRef Inactive";
+                ImplicitType=Boolean }
+
+    { 557 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo DieOrig deaktiv;
+                           ENU=GE/EmplInfo ErrOrig Inactive];
+                SourceExpr="GE/EmplInfo ErrOrig Inactive";
+                ImplicitType=Boolean }
+
+    { 559 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo DieHerk deaktiv;
+                           ENU=GE/EmplInfo ErrRef Inactive];
+                SourceExpr="GE/EmplInfo ErrRef Inactive";
+                ImplicitType=Boolean }
+
+    { 561 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo KostOrig deaktiv;
+                           ENU=GE/EmplInfo DeptOrig Inactive];
+                SourceExpr="GE/EmplInfo DeptOrig Inactive";
+                ImplicitType=Boolean }
+
+    { 565 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo KostHerk deaktiv;
+                           ENU=GE/EmplInfo DeptRef Inactive];
+                SourceExpr="GE/EmplInfo DeptRef Inactive";
+                ImplicitType=Boolean }
+
+    { 567 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo KostEing deaktiv;
+                           ENU=GE/EmplInfo DeptEntry Inactive];
+                SourceExpr="GE/EmplInfo DeptEntry Inactive";
+                ImplicitType=Boolean }
+
+    { 569 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo PauOrig deaktiv;
+                           ENU=GE/EmplInfo BreOrig Inactive];
+                SourceExpr="GE/EmplInfo BreOrig Inactive";
+                ImplicitType=Boolean }
+
+    { 571 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo PauHerk deaktiv;
+                           ENU=GE/EmplInfo BreRef Inactive];
+                SourceExpr="GE/EmplInfo BreRef Inactive";
+                ImplicitType=Boolean }
+
+    { 573 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo ZugOrig deaktiv;
+                           ENU=GE/EmplInfo AccOrig Inactive];
+                SourceExpr="GE/EmplInfo AccOrig Inactive";
+                ImplicitType=Boolean }
+
+    { 575 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo ZugHerk deaktiv;
+                           ENU=GE/EmplInfo AccRef Inactive];
+                SourceExpr="GE/EmplInfo AccRef Inactive";
+                ImplicitType=Boolean }
+
+    { 421 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo InfoOrig deaktiv;
+                           ENU=GE/EmplInfo InfoOrig Inactive];
+                SourceExpr="GE/EmplInfo InfoOrig Inactive";
+                ImplicitType=Boolean }
+
+    { 423 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo InfoHerk deaktiv;
+                           ENU=GE/EmplInfo InfoRef Inactive];
+                SourceExpr="GE/EmplInfo InfoRef Inactive";
+                ImplicitType=Boolean }
+
+    { 425 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo InfoEing deaktiv;
+                           ENU=GE/EmplInfo InfoInp Inactive];
+                SourceExpr="GE/EmplInfo InfoInp Inactive";
+                ImplicitType=Boolean }
+
+    { 1000000001;2;Field  ;
+                CaptionML=[DEU=AL/PersInfo Seriell deaktiv;
+                           ENU=GE/EmplInfo Serial Inactive];
+                SourceExpr="GE/EmplInfo Serial Inactive";
+                ImplicitType=Boolean }
+
+    { 1000000002;2;Field  ;
+                CaptionML=[DEU=AL/PersInfo Parallel deaktiv;
+                           ENU=GE/EmplInfo Parallel Inactive];
+                SourceExpr="GE/EmplInfo Parallel Inactive";
+                ImplicitType=Boolean }
+
+    { 577 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo ABegOrig deaktiv;
+                           ENU=GE/EmplInfo OBegOrig Inactive];
+                SourceExpr="GE/EmplInfo OBegOrig Inactive";
+                ImplicitType=Boolean }
+
+    { 581 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo ABegEing deaktiv;
+                           ENU=GE/EmplInfo OBegEnt Inactive];
+                SourceExpr="GE/EmplInfo OBegEnt Inactive";
+                ImplicitType=Boolean }
+
+    { 583 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo AgBegEing deaktiv;
+                           ENU=GE/EmplInfo TaBegEnt Inactive];
+                SourceExpr="GE/EmplInfo TaBegEnt Inactive";
+                ImplicitType=Boolean }
+
+    { 68  ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo D1BegEing deaktiv;
+                           ENU=GE/EmplInfo D1BegEnt Inactive];
+                SourceExpr="GE/EmplInfo D1BegEnt Inactive";
+                ImplicitType=Boolean }
+
+    { 70  ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo D2BegEing deaktiv;
+                           ENU=GE/EmplInfo D2BegEnt Inactive];
+                SourceExpr="GE/EmplInfo D2BegEnt Inactive";
+                ImplicitType=Boolean }
+
+    { 72  ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo D3BegEing deaktiv;
+                           ENU=GE/EmplInfo D3BegEnt Inactive];
+                SourceExpr="GE/EmplInfo D3BegEnt Inactive";
+                ImplicitType=Boolean }
+
+    { 74  ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo D4BegEing deaktiv;
+                           ENU=GE/EmplInfo D4BegEnt Inactive];
+                SourceExpr="GE/EmplInfo D4BegEnt Inactive";
+                ImplicitType=Boolean }
+
+    { 643 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo Menge deaktiv;
+                           ENU=GE/EmplInfo Quantity Inactive];
+                SourceExpr="GE/EmplInfo Quantity Inactive";
+                ImplicitType=Boolean }
+
+    { 1113500025;2;Field  ;
+                CaptionML=[DEU=AL/PersInfo Ausschuss deaktiv;
+                           ENU=GE/EmplInfo Scrap Inactive];
+                SourceExpr="GE/EmplInfo Scrap Inactive";
+                ImplicitType=Boolean }
+
+    { 805 ;2   ;Field     ;
+                CaptionML=[DEU=AL/PersInfo Zeitkonten deaktiv;
+                           ENU=GE/EmplInfo Time Acc. Inactive];
+                SourceExpr="GE/EmplInfo Time Acc. Inactive";
+                ImplicitType=Boolean }
+
+    { 1113500006;1;Group  ;
+                CaptionML=[DEU=Management-Info;
+                           ENU=Management-Info] }
+
+    { 1113500022;2;Field  ;
+                CaptionML=[DEU=MI/Eintrittsdatum;
+                           ENU=MI/Employment Date];
+                SourceExpr="MI/Employment Date";
+                ImplicitType=Integer }
+
+    { 1113500021;2;Field  ;
+                CaptionML=[DEU=MI/Austrittsdatum;
+                           ENU=MI/Leaving Date];
+                SourceExpr="MI/Leaving Date";
+                ImplicitType=Integer }
+
+    { 1113500007;2;Field  ;
+                CaptionML=[DEU=MI/Medizinische Untersuchung;
+                           ENU=MI/Medical Checkup];
+                SourceExpr="MI/Medical Checkup";
+                ImplicitType=Integer }
+
+    { 1113500008;2;Field  ;
+                CaptionML=[DEU=MI/Befristeter Vertrag bis;
+                           ENU=MI/Fixed-term Contract until];
+                SourceExpr="MI/Fixed-term Contract until";
+                ImplicitType=Integer }
+
+    { 1113500009;2;Field  ;
+                CaptionML=[DEU=MI/Ende Probezeit;
+                           ENU=MI/End Time of Probation];
+                SourceExpr="MI/End Time of Probation";
+                ImplicitType=Integer }
+
+    { 1113500010;2;Field  ;
+                CaptionML=[DEU=MI/Ende Arbeitserlaubnis;
+                           ENU=MI/End Work Permit];
+                SourceExpr="MI/End Work Permit";
+                ImplicitType=Integer }
+
+    { 1113500011;2;Field  ;
+                CaptionML=[DEU=MI/JubilÑum Jahresanzahl 1;
+                           ENU=MI/Jubilee Number of Years 1];
+                SourceExpr="MI/Jubilee Number of Years 1";
+                ImplicitType=Integer }
+
+    { 1113500012;2;Field  ;
+                CaptionML=[DEU=MI/JubilÑum Jahresanzahl 2;
+                           ENU=MI/Jubilee Number of Years 2];
+                SourceExpr="MI/Jubilee Number of Years 2";
+                ImplicitType=Integer }
+
+    { 1113500013;2;Field  ;
+                CaptionML=[DEU=MI/JubilÑum Jahresanzahl 3;
+                           ENU=MI/Jubilee Number of Years 3];
+                SourceExpr="MI/Jubilee Number of Years 3";
+                ImplicitType=Integer }
+
+    { 1113500014;2;Field  ;
+                CaptionML=[DEU=MI/JubilÑum Jahresanzahl 4;
+                           ENU=MI/Jubilee Number of Years 4];
+                SourceExpr="MI/Jubilee Number of Years 4";
+                ImplicitType=Integer }
+
+    { 1113500015;2;Field  ;
+                CaptionML=[DEU=MI/JubilÑum Jahresanzahl 5;
+                           ENU=MI/Jubilee Number of Years 5];
+                SourceExpr="MI/Jubilee Number of Years 5";
+                ImplicitType=Integer }
+
+    { 1113500016;2;Field  ;
+                CaptionML=[DEU=MI/JubilÑum Zeitfenster Tage;
+                           ENU=MI/Jubilee Time Range Days];
+                SourceExpr="MI/Jubilee Time Range Days";
+                ImplicitType=Integer }
+
+    { 1113500017;2;Field  ;
+                CaptionML=[DEU=MI/Andere Geburtstage deaktiv;
+                           ENU=MI/Other Birthdays inactive];
+                SourceExpr="MI/Other Birthdays inactive";
+                ImplicitType=Boolean }
+
+    { 1900000005;1;Group  ;
+                CaptionML=[DEU=Einsatzplanung 1;
+                           ENU=Duty Scheduling 1];
+                GroupType=Group }
+
+    { 391 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Def. Org-Form;
+                           ENU=DS/Def. Org-Form];
+                SourceExpr="DS/Def. Org-Form";
+                ImplicitType=Option }
+
+    { 393 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Def. Org-Wert von;
+                           ENU=DS/Def. Org-Value from];
+                SourceExpr="DS/Def. Org-Value from";
+                ImplicitType=Code20 }
+
+    { 497 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Def. Org-Wert bis;
+                           ENU=DS/Def. Org-Value until];
+                SourceExpr="DS/Def. Org-Value until";
+                ImplicitType=Code20 }
+
+    { 655 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Def. Eingabe Tagesobjekte;
+                           ENU=DS/Def. Entry Day Objects];
+                SourceExpr="DS/Def. Entry Day Objects";
+                ImplicitType=Option }
+
+    { 515 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Def. Eingabe Fehltage;
+                           ENU=DS/Def. Entry Absent Days];
+                SourceExpr="DS/Def. Entry Absent Days";
+                ImplicitType=Option }
+
+    { 385 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Def. Ausgabe Zeitstrahl;
+                           ENU=DS/Def. Output Time Range];
+                SourceExpr="DS/Def. Output Time Range";
+                ImplicitType=Option }
+
+    { 387 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Def. Ausgabe Tagesobjekte;
+                           ENU=DS/Def. Output Day Objects];
+                SourceExpr="DS/Def. Output Day Objects";
+                ImplicitType=Option }
+
+    { 399 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Def. Ausgabe Fehltage;
+                           ENU=DS/Def. Output Absent Days];
+                SourceExpr="DS/Def. Output Absent Days";
+                ImplicitType=Option }
+
+    { 389 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Def. Ausgabe Vorgaben;
+                           ENU=DS/Def. Output Defaults];
+                SourceExpr="DS/Def. Output Defaults";
+                ImplicitType=Option }
+
+    { 401 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Def. Ausgabe KapazitÑten;
+                           ENU=DS/Def. Output Capacities];
+                SourceExpr="DS/Def. Output Capacities";
+                ImplicitType=Option }
+
+    { 657 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Def. Ausgabe ZK-Gruppennr.;
+                           ENU=DS/Def. Output TA-Group No.];
+                SourceExpr="DS/Def. Output TA-Group No.";
+                ImplicitType=Code10 }
+
+    { 395 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Def. Ausgabe Fett;
+                           ENU=DS/Def. Output Font Bold];
+                SourceExpr="DS/Def. Output Font Bold";
+                ImplicitType=Boolean }
+
+    { 757 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Def. Ausgabe nur Anwesende;
+                           ENU=DS/Def. Output only Attendees];
+                SourceExpr="DS/Def. Output only Attendees";
+                ImplicitType=Boolean }
+
+    { 763 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Def. Ausgabe Fehl. Arb.Zeit;
+                           ENU=DS/Def. Output  Abs.D.Worktime];
+                SourceExpr="DS/Def. Output  Abs.D.Worktime";
+                ImplicitType=Boolean }
+
+    { 759 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Def. Ausgabe nur Stamm-MA;
+                           ENU=DS/Def. Output only own Empl.];
+                SourceExpr="DS/Def. Output only own Empl.";
+                ImplicitType=Boolean }
+
+    { 761 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Def. Ausgabe nur Zeitkonten;
+                           ENU=DS/Def. Output  only Time Acc.];
+                SourceExpr="DS/Def. Output  only Time Acc.";
+                ImplicitType=Boolean }
+
+    { 235 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. Zeitobjekt deaktiv;
+                           ENU=DS/Empl. Time Object Inactive];
+                SourceExpr="DS/Empl. Time Object Inactive";
+                ImplicitType=Boolean }
+
+    { 237 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. Vorgabe deaktiv;
+                           ENU=DS/Empl. Default Inactive];
+                SourceExpr="DS/Empl. Default Inactive";
+                ImplicitType=Boolean }
+
+    { 239 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. Verplant deaktiv;
+                           ENU=DS/Empl. Planned Inactive];
+                SourceExpr="DS/Empl. Planned Inactive";
+                ImplicitType=Boolean }
+
+    { 827 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. Plan B deaktiv;
+                           ENU=DS/Empl. Plan B Inactive];
+                SourceExpr="DS/Empl. Plan B Inactive";
+                ImplicitType=Boolean }
+
+    { 241 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. Verarbeitet deaktiv;
+                           ENU=DS/Empl. Processed Inactive];
+                SourceExpr="DS/Empl. Processed Inactive";
+                ImplicitType=Boolean }
+
+    { 245 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. Zeitraster deaktiv;
+                           ENU=DS/Empl. Time Grid Inactive];
+                SourceExpr="DS/Empl. Time Grid Inactive";
+                ImplicitType=Boolean }
+
+    { 249 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. Fehltag 1 deaktiv;
+                           ENU=DS/Empl. Miss. Day 1 Inactive];
+                SourceExpr="DS/Empl. Miss. Day 1 Inactive";
+                ImplicitType=Boolean }
+
+    { 251 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. Fehltag 2 deaktiv;
+                           ENU=DS/Empl. Miss. Day 2 Inactive];
+                SourceExpr="DS/Empl. Miss. Day 2 Inactive";
+                ImplicitType=Boolean }
+
+    { 253 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. Nettozeit deaktiv;
+                           ENU=DS/Empl. Net Time Inactive];
+                SourceExpr="DS/Empl. Net Time Inactive";
+                ImplicitType=Boolean }
+
+    { 255 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. Mehrarbeit deaktiv;
+                           ENU=DS/Empl. Overtime Inactive];
+                SourceExpr="DS/Empl. Overtime Inactive";
+                ImplicitType=Boolean }
+
+    { 257 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. Fehlzeit deaktiv;
+                           ENU=DS/Empl. Miss. Time Inactive];
+                SourceExpr="DS/Empl. Miss. Time Inactive";
+                ImplicitType=Boolean }
+
+    { 243 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. Kommen/Gehen deaktiv;
+                           ENU=DS/Empl. Coming/Leav. Inactive];
+                SourceExpr="DS/Empl. Coming/Leav. Inactive";
+                ImplicitType=Boolean }
+
+    { 247 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. Pause deaktiv;
+                           ENU=DS/Empl. Break Inactive];
+                SourceExpr="DS/Empl. Break Inactive";
+                ImplicitType=Boolean }
+
+    { 659 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. ZK Soll deaktiv;
+                           ENU=DS/Empl. TA Target inactive];
+                SourceExpr="DS/Empl. TA Target inactive";
+                ImplicitType=Boolean }
+
+    { 661 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. ZK Anwesend deaktiv;
+                           ENU=DS/Empl. TA Present inactive];
+                SourceExpr="DS/Empl. TA Present inactive";
+                ImplicitType=Boolean }
+
+    { 663 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. ZK Saldo deaktiv;
+                           ENU=DS/Empl. TA Balance inactive];
+                SourceExpr="DS/Empl. TA Balance inactive";
+                ImplicitType=Boolean }
+
+    { 665 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. ZK Indiv deaktiv;
+                           ENU=DS/Empl. TA Indiv inactive];
+                SourceExpr="DS/Empl. TA Indiv inactive";
+                ImplicitType=Boolean }
+
+    { 259 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. Kostenstelle deaktiv;
+                           ENU=DS/Empl. Department Inactive];
+                SourceExpr="DS/Empl. Department Inactive";
+                ImplicitType=Boolean }
+
+    { 261 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. Auftrag deaktiv;
+                           ENU=DS/Empl. Order Inactive];
+                SourceExpr="DS/Empl. Order Inactive";
+                ImplicitType=Boolean }
+
+    { 263 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. Arbeitsgang deaktiv;
+                           ENU=DS/Empl. Task Inactive];
+                SourceExpr="DS/Empl. Task Inactive";
+                ImplicitType=Boolean }
+
+    { 265 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. Dimension 1 deaktiv;
+                           ENU=DS/Empl. Dimension 1 Inactive];
+                SourceExpr="DS/Empl. Dimension 1 Inactive";
+                ImplicitType=Boolean }
+
+    { 267 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. Dimension 2 deaktiv;
+                           ENU=DS/Empl. Dimension 2 Inactive];
+                SourceExpr="DS/Empl. Dimension 2 Inactive";
+                ImplicitType=Boolean }
+
+    { 269 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. Dimension 3 deaktiv;
+                           ENU=DS/Empl. Dimension 3 Inactive];
+                SourceExpr="DS/Empl. Dimension 3 Inactive";
+                ImplicitType=Boolean }
+
+    { 403 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Pers. Dimension 4 deaktiv;
+                           ENU=DS/Empl. Dimension 4 Inactive];
+                SourceExpr="DS/Empl. Dimension 4 Inactive";
+                ImplicitType=Boolean }
+
+    { 777 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Ausgabe TÑtigkeit/Prozent;
+                           ENU=DS/Output Activity/Percent];
+                SourceExpr="DS/Output Activity/Percent";
+                ImplicitType=Boolean }
+
+    { 793 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Eingabe Fehltag halbe Tage;
+                           ENU=DS/Entry Absent Days half Days];
+                SourceExpr="DS/Entry Absent Days half Days";
+                ImplicitType=Boolean }
+
+    { 799 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Alternativen nicht speich.;
+                           ENU=DS/Alternatives not save];
+                SourceExpr="DS/Alternatives not save";
+                ImplicitType=Boolean }
+
+    { 801 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Eingabe TObjekt inaktiv;
+                           ENU=DS/Entry TObject inactive];
+                SourceExpr="DS/Entry TObject inactive";
+                ImplicitType=Boolean }
+
+    { 803 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Eingabe Fehltag inaktiv;
+                           ENU=DS/Entry Absent Day inactive];
+                SourceExpr="DS/Entry Absent Day inactive";
+                ImplicitType=Boolean }
+
+    { 806 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Eingabe Mehrarbeit inaktiv;
+                           ENU=DS/Entry Overtime inactive];
+                SourceExpr="DS/Entry Overtime inactive";
+                ImplicitType=Boolean }
+
+    { 808 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Eingabe Fehlzeit inaktiv;
+                           ENU=DS/Entry Absent Time inactive];
+                SourceExpr="DS/Entry Absent Time inactive";
+                ImplicitType=Boolean }
+
+    { 810 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Eingabe Kostenst. inaktiv;
+                           ENU=DS/Entry Department inactive];
+                SourceExpr="DS/Entry Department inactive";
+                ImplicitType=Boolean }
+
+    { 812 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Eingabe BDE inaktiv;
+                           ENU=DS/Entry FDC inactive];
+                SourceExpr="DS/Entry FDC inactive";
+                ImplicitType=Boolean }
+
+    { 814 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Eingabe Zeitbuchung inaktiv;
+                           ENU=DS/Entry Time Clock. inactive];
+                SourceExpr="DS/Entry Time Clock. inactive";
+                ImplicitType=Boolean }
+
+    { 816 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Vormonate speichern inaktiv;
+                           ENU=DS/Prev. Periods save inactive];
+                SourceExpr="DS/Prev. Periods save inactive";
+                ImplicitType=Boolean }
+
+    { 649 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Personal Felder deaktiv;
+                           ENU=DS/Employee Fields Inactive];
+                SourceExpr="DS/Employee Fields Inactive";
+                ImplicitType=Boolean }
+
+    { 1113500027;2;Field  ;
+                CaptionML=[DEU=EP/Saldlo kalk. bei Verlassen;
+                           ENU=DS/Balance calc. when quit];
+                SourceExpr="DS/Balance calc. when quit";
+                ImplicitType=Boolean }
+
+    { 1113500028;2;Field  ;
+                CaptionML=[DEU=EP/Vorschlagsdatum Heute;
+                           ENU=DS/Default-Daydate Today];
+                SourceExpr="DS/Default-Daydate Today";
+                ImplicitType=Boolean }
+
+    { 1113500029;2;Field  ;
+                CaptionML=[DEU=EP/Sortierung Ausgabe;
+                           ENU=DS/Sorting Output];
+                SourceExpr="DS/Sorting Output";
+                ImplicitType=Option }
+
+    { 1900000006;1;Group  ;
+                CaptionML=[DEU=Einsatzplanung 2;
+                           ENU=Duty Scheduling 2] }
+
+    { 383 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Gesamt deaktiv;
+                           ENU=DS/Num. Total Inactive];
+                SourceExpr="DS/Num. Total Inactive";
+                ImplicitType=Boolean }
+
+    { 405 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Verplant deaktiv;
+                           ENU=DS/Num. Planned Inactive];
+                SourceExpr="DS/Num. Planned Inactive";
+                ImplicitType=Boolean }
+
+    { 407 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Fehlend deaktiv;
+                           ENU=DS/Num. Absent Inactive];
+                SourceExpr="DS/Num. Absent Inactive";
+                ImplicitType=Boolean }
+
+    { 124 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. VerfÅgbar deaktiv;
+                           ENU=DS/Num. Available Inactive];
+                SourceExpr="DS/Num. Available Inactive";
+                ImplicitType=Boolean }
+
+    { 315 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Tagesobjekt deaktiv;
+                           ENU=DS/Num. Day Object Inactive];
+                SourceExpr="DS/Num. Day Object Inactive";
+                ImplicitType=Boolean }
+
+    { 317 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. FrÅhschicht deaktiv;
+                           ENU=DS/Num. Early Shift Inactive];
+                SourceExpr="DS/Num. Early Shift Inactive";
+                ImplicitType=Boolean }
+
+    { 319 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. SpÑtschicht deaktiv;
+                           ENU=DS/Num. Late Shift Inactive];
+                SourceExpr="DS/Num. Late Shift Inactive";
+                ImplicitType=Boolean }
+
+    { 363 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Nachtschicht deaktiv;
+                           ENU=DS/Num. Night Shift Inactive];
+                SourceExpr="DS/Num. Night Shift Inactive";
+                ImplicitType=Boolean }
+
+    { 365 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Normalschicht deaktiv;
+                           ENU=DS/Num. Normal Shift Inactive];
+                SourceExpr="DS/Num. Normal Shift Inactive";
+                ImplicitType=Boolean }
+
+    { 367 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Sonderschicht deaktiv;
+                           ENU=DS/Num. Special Shift Inactive];
+                SourceExpr="DS/Num. Special Shift Inactive";
+                ImplicitType=Boolean }
+
+    { 369 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Kostenstelle deaktiv;
+                           ENU=DS/Num. Department Inactive];
+                SourceExpr="DS/Num. Department Inactive";
+                ImplicitType=Boolean }
+
+    { 371 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Auftrag deaktiv;
+                           ENU=DS/Num. Order Inactive];
+                SourceExpr="DS/Num. Order Inactive";
+                ImplicitType=Boolean }
+
+    { 373 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Arbeitsgang deaktiv;
+                           ENU=DS/Num. Task Inactive];
+                SourceExpr="DS/Num. Task Inactive";
+                ImplicitType=Boolean }
+
+    { 375 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Dimension 1 deaktiv;
+                           ENU=DS/Num. Dimension 1 Inactive];
+                SourceExpr="DS/Num. Dimension 1 Inactive";
+                ImplicitType=Boolean }
+
+    { 377 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Dimension 2 deaktiv;
+                           ENU=DS/Num. Dimension 2 Inactive];
+                SourceExpr="DS/Num. Dimension 2 Inactive";
+                ImplicitType=Boolean }
+
+    { 379 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Dimension 3 deaktiv;
+                           ENU=DS/Num. Dimension 3 Inactive];
+                SourceExpr="DS/Num. Dimension 3 Inactive";
+                ImplicitType=Boolean }
+
+    { 381 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Dimension 4 deaktiv;
+                           ENU=DS/Num. Dimension 4 Inactive];
+                SourceExpr="DS/Num. Dimension 4 Inactive";
+                ImplicitType=Boolean }
+
+    { 271 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Qual.Level 1 deaktiv;
+                           ENU=DS/Num. Qual.Level 1 Inactive];
+                SourceExpr="DS/Num. Qual.Level 1 Inactive";
+                ImplicitType=Boolean }
+
+    { 273 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Qual.Level 2 deaktiv;
+                           ENU=DS/Num. Qual.Level 2 Inactive];
+                SourceExpr="DS/Num. Qual.Level 2 Inactive";
+                ImplicitType=Boolean }
+
+    { 275 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Qual.Level 3 deaktiv;
+                           ENU=DS/Num. Qual.Level 3 Inactive];
+                SourceExpr="DS/Num. Qual.Level 3 Inactive";
+                ImplicitType=Boolean }
+
+    { 277 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Qual.Level 4 deaktiv;
+                           ENU=DS/Num. Qual.Level 4 Inactive];
+                SourceExpr="DS/Num. Qual.Level 4 Inactive";
+                ImplicitType=Boolean }
+
+    { 279 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Qual.Level 5 deaktiv;
+                           ENU=DS/Num. Qual.Level 5 Inactive];
+                SourceExpr="DS/Num. Qual.Level 5 Inactive";
+                ImplicitType=Boolean }
+
+    { 305 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Qual.Level 6 deaktiv;
+                           ENU=DS/Num. Qual.Level 6 Inactive];
+                SourceExpr="DS/Num. Qual.Level 6 Inactive";
+                ImplicitType=Boolean }
+
+    { 307 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Qual.Level 7 deaktiv;
+                           ENU=DS/Num. Qual.Level 7 Inactive];
+                SourceExpr="DS/Num. Qual.Level 7 Inactive";
+                ImplicitType=Boolean }
+
+    { 309 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Qual.Level 8 deaktiv;
+                           ENU=DS/Num. Qual.Level 8 Inactive];
+                SourceExpr="DS/Num. Qual.Level 8 Inactive";
+                ImplicitType=Boolean }
+
+    { 311 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Qual.Level 9 deaktiv;
+                           ENU=DS/Num. Qual.Level 9 Inactive];
+                SourceExpr="DS/Num. Qual.Level 9 Inactive";
+                ImplicitType=Boolean }
+
+    { 313 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Qual.Level 10 deaktiv;
+                           ENU=DS/Num. Qual.Level 10 Inactive];
+                SourceExpr="DS/Num. Qual.Level 10 Inactive";
+                ImplicitType=Boolean }
+
+    { 619 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Qual.Level 11 deaktiv;
+                           ENU=DS/Num. Qual.Level 11 Inactive];
+                SourceExpr="DS/Num. Qual.Level 11 Inactive";
+                ImplicitType=Boolean }
+
+    { 629 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Qual.Level 12 deaktiv;
+                           ENU=DS/Num. Qual.Level 12 Inactive];
+                SourceExpr="DS/Num. Qual.Level 12 Inactive";
+                ImplicitType=Boolean }
+
+    { 631 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Qual.Level 13 deaktiv;
+                           ENU=DS/Num. Qual.Level 13 Inactive];
+                SourceExpr="DS/Num. Qual.Level 13 Inactive";
+                ImplicitType=Boolean }
+
+    { 633 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Qual.Level 14 deaktiv;
+                           ENU=DS/Num. Qual.Level 14 Inactive];
+                SourceExpr="DS/Num. Qual.Level 14 Inactive";
+                ImplicitType=Boolean }
+
+    { 635 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Qual.Level 15 deaktiv;
+                           ENU=DS/Num. Qual.Level 15 Inactive];
+                SourceExpr="DS/Num. Qual.Level 15 Inactive";
+                ImplicitType=Boolean }
+
+    { 693 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Qual.Level 16 deaktiv;
+                           ENU=DS/Num. Qual.Level 16 Inactive];
+                SourceExpr="DS/Num. Qual.Level 16 Inactive";
+                ImplicitType=Boolean }
+
+    { 695 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Qual.Level 17 deaktiv;
+                           ENU=DS/Num. Qual.Level 17 Inactive];
+                SourceExpr="DS/Num. Qual.Level 17 Inactive";
+                ImplicitType=Boolean }
+
+    { 697 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Qual.Level 18 deaktiv;
+                           ENU=DS/Num. Qual.Level 18 Inactive];
+                SourceExpr="DS/Num. Qual.Level 18 Inactive";
+                ImplicitType=Boolean }
+
+    { 699 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Qual.Level 19 deaktiv;
+                           ENU=DS/Num. Qual.Level 19 Inactive];
+                SourceExpr="DS/Num. Qual.Level 19 Inactive";
+                ImplicitType=Boolean }
+
+    { 701 ;2   ;Field     ;
+                CaptionML=[DEU=EP/Anz. Qual.Level 20 deaktiv;
+                           ENU=DS/Num. Qual.Level 20 Inactive];
+                SourceExpr="DS/Num. Qual.Level 20 Inactive";
+                ImplicitType=Boolean }
+
+    { 1900000007;1;Group  ;
+                CaptionML=[DEU=Periodenende;
+                           ENU=End of Period] }
+
+    { 411 ;2   ;Field     ;
+                CaptionML=[DEU=PE/Externe Datei Org-Wert;
+                           ENU=PE/External File Org-Value];
+                SourceExpr="PE/External File Org-Value";
+                ImplicitType=Text20 }
+
+    { 90  ;2   ;Field     ;
+                CaptionML=[DEU=PE/PrÅfung Abweichungen;
+                           ENU=PE/Check Deviations];
+                SourceExpr="PE/Check Deviations";
+                ImplicitType=Option }
+
+    { 233 ;2   ;Field     ;
+                CaptionML=[DEU=PE/Zus. Filter bereits integr.;
+                           ENU=PE/Sum Filter already  integr.];
+                SourceExpr="PE/Sum Filter already  integr.";
+                ImplicitType=Boolean }
+
+    { 1113500005;2;Field  ;
+                CaptionML=[DEU=PE/Zusammenst.kein Filter Init;
+                           ENU=PE/Sum Payroll no Filter Init];
+                SourceExpr="PE/Sum Payroll no Filter Init";
+                ImplicitType=Boolean }
+
+    { 483 ;2   ;Field     ;
+                CaptionML=[DEU=PE/Resturl J-Ende Folgejahr;
+                           ENU=PE/Vac-Rem. EoYear Next Year];
+                SourceExpr="PE/Vac-Rem. EoYear Next Year";
+                ImplicitType=Boolean }
+
+    { 647 ;2   ;Field     ;
+                CaptionML=[DEU=PE/Pers-Nr-Lohn statt Pers-Nr;
+                           ENU=PE/Empl-No-Pay instead Empl-No];
+                SourceExpr="PE/Empl-No-Pay instead Empl-No";
+                ImplicitType=Boolean }
+
+    { 671 ;2   ;Field     ;
+                CaptionML=[DEU=PE/Url-Anspruch init. Austritt;
+                           ENU=PE/Vac-Entitlem. init. Leaving];
+                SourceExpr="PE/Vac-Entitlem. init. Leaving";
+                ImplicitType=Boolean }
+
+    { 707 ;2   ;Field     ;
+                CaptionML=[DEU=PE/BDE-Bis-Datum Periodenende;
+                           ENU=PE/FDC-To-Date End of Period];
+                SourceExpr="PE/FDC-To-Date End of Period";
+                ImplicitType=Boolean }
+
+    { 92  ;2   ;Field     ;
+                CaptionML=[DEU=PE/Int. in Korr-BuchBlatt;
+                           ENU=PE/Int. in Corr. Journal];
+                SourceExpr="PE/Int. in Corr. Journal";
+                ImplicitType=Boolean }
+
+    { 94  ;2   ;Field     ;
+                CaptionML=[DEU=PE/Int. in Korr-AbwBuchBlatt;
+                           ENU=PE/Int. in Corr. Abs. Journal];
+                SourceExpr="PE/Int. in Corr. Abs. Journal";
+                ImplicitType=Boolean }
+
+    { 96  ;2   ;Field     ;
+                CaptionML=[DEU=PE/FÅllen Periodendatum;
+                           ENU=PE/Enter Period Date];
+                SourceExpr="PE/Enter Period Date";
+                ImplicitType=Boolean }
+
+    { 98  ;2   ;Field     ;
+                CaptionML=[DEU=PE/FÅllen Periodendatum + 1;
+                           ENU=PE/Enter Period Date + 1];
+                SourceExpr="PE/Enter Period Date + 1";
+                ImplicitType=Boolean }
+
+    { 201 ;2   ;Field     ;
+                CaptionML=[DEU=PE/Auto.Verarbeitung Mandanten;
+                           ENU=PE/Autom. Processing Companies];
+                SourceExpr="PE/Autom. Processing Companies";
+                ImplicitType=Boolean }
+
+    { 1000000000;2;Field  ;
+                CaptionML=[DEU=PE/auto.Vorverarb. bei Vortrag;
+                           ENU=PE/auto.Preproc. when Carried];
+                SourceExpr="PE/auto.Preproc. when Carried";
+                ImplicitType=Boolean }
+
+    { 509 ;2   ;Field     ;
+                CaptionML=[DEU=PE/Storno Lohnintegration;
+                           ENU=PE/Cancel Payroll Integration];
+                SourceExpr="PE/Cancel daily Payroll Int.";
+                ImplicitType=Boolean }
+
+    { 485 ;2   ;Field     ;
+                CaptionML=[DEU=PE/Storno Fehltage Integration;
+                           ENU=PE/Cancel Absent Days Int.];
+                SourceExpr="PE/Cancel TV Absent Days Int.";
+                ImplicitType=Boolean }
+
+    { 419 ;2   ;Field     ;
+                CaptionML=[DEU=PE/Storno BDE Integration;
+                           ENU=PE/Cancel FDC Integration];
+                SourceExpr="PE/Cancel FDC Integration";
+                ImplicitType=Boolean }
+
+    { 681 ;2   ;Field     ;
+                CaptionML=[DEU=PE/Auftrag-Matchcode ablehnen;
+                           ENU=PE/Reject Order-Matchcode];
+                SourceExpr="PE/Reject Order-Matchcode";
+                ImplicitType=Code20 }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=PE/Auftragnr.unprod.ablehnen;
+                           ENU=PE/Reject unprod. Order No.];
+                SourceExpr="PE/Reject unprod. Order No.";
+                ImplicitType=Boolean }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=PE/Arb-Gangnr.unprod.ablehnen;
+                           ENU=PE/Reject unprod. Task No.];
+                SourceExpr="PE/Reject unprod. Task No.";
+                ImplicitType=Boolean }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=PE/Dimension1 unprod.ablehnen;
+                           ENU=PE/Reject unprod. Dimension1];
+                SourceExpr="PE/Reject unprod. Dimension1";
+                ImplicitType=Boolean }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=PE/Dimension2 unprod.ablehnen;
+                           ENU=PE/Reject unprod. Dimension2];
+                SourceExpr="PE/Reject unprod. Dimension2";
+                ImplicitType=Boolean }
+
+    { 26  ;2   ;Field     ;
+                CaptionML=[DEU=PE/Dimension3 unprod.ablehnen;
+                           ENU=PE/Reject unprod. Dimension3];
+                SourceExpr="PE/Reject unprod. Dimension3";
+                ImplicitType=Boolean }
+
+    { 50  ;2   ;Field     ;
+                CaptionML=[DEU=PE/Dimension4 unprod.ablehnen;
+                           ENU=PE/Dimension4 unprod.reject];
+                SourceExpr="PE/Dimension4 unprod.reject";
+                ImplicitType=Boolean }
+
+    { 1900000008;1;Group  ;
+                CaptionML=[DEU=Texte;
+                           ENU=Text] }
+
+    { 437 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Kom Orig;
+                           ENU=TP/Default Text Com. Orig];
+                SourceExpr="TP/Default Text Com. Orig";
+                ImplicitType=Text10 }
+
+    { 439 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Kom Ist;
+                           ENU=TP/Default Text Com. Act.];
+                SourceExpr="TP/Default Text Com. Act.";
+                ImplicitType=Text10 }
+
+    { 441 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Kom Soll;
+                           ENU=TP/Default Text Com. Targ.];
+                SourceExpr="TP/Default Text Com. Targ.";
+                ImplicitType=Text10 }
+
+    { 443 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Geh Orig;
+                           ENU=TP/Default Text Leav. Orig];
+                SourceExpr="TP/Default Text Leav. Orig";
+                ImplicitType=Text10 }
+
+    { 445 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Geh Ist;
+                           ENU=TP/Default Text Leav. Act.];
+                SourceExpr="TP/Default Text Leav. Act.";
+                ImplicitType=Text10 }
+
+    { 447 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Geh Soll;
+                           ENU=TP/Default Text Leav. Targ.];
+                SourceExpr="TP/Default Text Leav. Targ.";
+                ImplicitType=Text10 }
+
+    { 449 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Die Orig;
+                           ENU=TP/Default Text Err. Orig];
+                SourceExpr="TP/Default Text Err. Orig";
+                ImplicitType=Text10 }
+
+    { 451 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Pau Orig;
+                           ENU=TP/Default Text Bre. Orig];
+                SourceExpr="TP/Default Text Bre. Orig";
+                ImplicitType=Text10 }
+
+    { 453 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Kst Orig;
+                           ENU=TP/Default Text Dep. Orig];
+                SourceExpr="TP/Default Text Dep. Orig";
+                ImplicitType=Text10 }
+
+    { 455 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Kst Eing;
+                           ENU=TP/Default Text Dep. Entry];
+                SourceExpr="TP/Default Text Dep. Entry";
+                ImplicitType=Text10 }
+
+    { 457 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Zug Orig;
+                           ENU=TP/Default Text Acc. Orig];
+                SourceExpr="TP/Default Text Acc. Orig";
+                ImplicitType=Text10 }
+
+    { 459 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Inf Orig;
+                           ENU=TP/Default Text Inf. Orig];
+                SourceExpr="TP/Default Text Inf. Orig";
+                ImplicitType=Text10 }
+
+    { 523 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Inf Eing;
+                           ENU=TP/Default Text Inf. Entry];
+                SourceExpr="TP/Default Text Inf. Entry";
+                ImplicitType=Text10 }
+
+    { 461 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Auf Orig;
+                           ENU=TP/Default Text Ord. Orig];
+                SourceExpr="TP/Default Text Ord. Orig";
+                ImplicitType=Text10 }
+
+    { 463 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Auftrag;
+                           ENU=TP/Default Text Order];
+                SourceExpr="TP/Default Text Order";
+                ImplicitType=Text10 }
+
+    { 465 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Arb.gang;
+                           ENU=TP/Default Text Task];
+                SourceExpr="TP/Default Text Task";
+                ImplicitType=Text10 }
+
+    { 621 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Dim.1;
+                           ENU=TP/Default Text Dim.1];
+                SourceExpr="TP/Default Text Dim.1";
+                ImplicitType=Text10 }
+
+    { 623 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Dim.2;
+                           ENU=TP/Default Text Dim.2];
+                SourceExpr="TP/Default Text Dim.2";
+                ImplicitType=Text10 }
+
+    { 625 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Dim.3;
+                           ENU=TP/Default Text Dim.3];
+                SourceExpr="TP/Default Text Dim.3";
+                ImplicitType=Text10 }
+
+    { 627 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Dim.4;
+                           ENU=TP/Default Text Dim.4];
+                SourceExpr="TP/Default Text Dim.4";
+                ImplicitType=Text10 }
+
+    { 467 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Default Text Pau Ist;
+                           ENU=TP/Default Text Bre. Act.];
+                SourceExpr="TP/Default Text Bre. Act.";
+                ImplicitType=Text10 }
+
+    { 1900000009;1;Group  ;
+                CaptionML=[DEU=Pfade;
+                           ENU=Paths] }
+
+    { 191 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Pfad/Alt.Datei Extern.Dat;
+                           ENU=CC/Path/Alt.File Extern.Dat];
+                SourceExpr="CC/Path/Alt.File Extern.Dat";
+                ImplicitType=Text80 }
+
+    { 189 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Pfad/Alt.Datei Filesend.Dat;
+                           ENU=CC/Path/Alt.File Filesend.Dat];
+                SourceExpr="CC/Path/Alt.File Filesend.Dat";
+                ImplicitType=Text80 }
+
+    { 203 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Pfad/Alt.Datei Pers.Dat;
+                           ENU=CC/Path/Alt.File Empl.Dat];
+                SourceExpr="CC/Path/Alt.File Empl.Dat";
+                ImplicitType=Text80 }
+
+    { 205 ;2   ;Field     ;
+                CaptionML=[DEU=KB/Pfad/Alt.Datei Copy.Dat;
+                           ENU=CC/Path/Alt.File Copy.Dat];
+                SourceExpr="CC/Path/Alt.File Copy.Dat";
+                ImplicitType=Text80 }
+
+    { 227 ;2   ;Field     ;
+                CaptionML=[DEU=ZV/Vorverarbeitung Protokoll;
+                           ENU=TP/Preprocessing Log-File];
+                SourceExpr="TP/Preprocessing Log-File";
+                ImplicitType=Text80 }
+
+    { 487 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Personal Sync. Filter;
+                           ENU=GE/Employee Sync. Filter];
+                SourceExpr="GE/Employee Sync. Filter";
+                ImplicitType=Text80 }
+
+    { 1000000006;2;Field  ;
+                CaptionML=[DEU=AL/Pfad Server/DLL Import/Inst;
+                           ENU=GE/Path Server/DLL Import/Inst];
+                SourceExpr="GE/Path Server/DLL Import/Inst";
+                ImplicitType=Text120 }
+
+    { 1000000005;2;Field  ;
+                CaptionML=[DEU=AL/Pfad/Datei Pers. Import;
+                           ENU=GE/Path/File Empl. Import];
+                SourceExpr="GE/Path/File Empl. Import";
+                ImplicitType=Text120 }
+
+    { 1900000010;1;Group  ;
+                CaptionML=[DEU=Urlaub;
+                           ENU=Vacation] }
+
+    { 219 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Steuerung Urlaubsjahr;
+                           ENU=GE/Vacation Year Control];
+                SourceExpr="GE/Vacation Year Control";
+                ImplicitType=Option }
+
+    { 215 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Beginn alter. Urlaubsjahr;
+                           ENU=GE/Begin altern. Vac. Year];
+                SourceExpr="GE/Begin altern. Vac. Year";
+                ImplicitType=Date }
+
+    { 217 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Ende alter. Urlaubsjahr;
+                           ENU=GE/End altern. Vac. Year];
+                SourceExpr="GE/End altern. Vac. Year";
+                ImplicitType=Date }
+
+    { 831 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Filter Subform FZ-Workflow;
+                           ENU=GE/Filter Subform AT-Workflow];
+                SourceExpr="GE/Filter Subform AT-Workflow";
+                ImplicitType=Option }
+
+    { 749 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Urlaub/Wochen;
+                           ENU=GE/Vacation/Weeks];
+                SourceExpr="GE/Vacation/Weeks";
+                ImplicitType=Decimal }
+
+    { 753 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Urlaub Aliquotierung;
+                           ENU=GE/Vacation Aliquotation];
+                SourceExpr="GE/Vacation Aliquotation";
+                ImplicitType=Boolean }
+
+    { 343 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Jahresurlaub öbertrag deaktiv;
+                           ENU=GE/Vaca.Car.Fwd.Pr.Y. Inactive];
+                SourceExpr="GE/Vaca.Car.Fwd.Pr.Y. Inactive";
+                ImplicitType=Boolean }
+
+    { 1113500002;2;Field  ;
+                CaptionML=[DEU=PE/Monat fÅr auto. Urlaub-Lîschen;
+                           ENU=PE/Month auto.Vacation-Delete];
+                SourceExpr="PE/Month auto.Vacation-Delete";
+                ImplicitType=Integer }
+
+    { 1113500003;2;Field  ;
+                CaptionML=[DEU=PE/ZK fÅr auto. Urlaub-Lîschen;
+                           ENU=PE/TA auto.Vacation-Delete];
+                SourceExpr="PE/TA auto.Vacation-Delete";
+                ImplicitType=Code10 }
+
+    { 193 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Von Alter 1;
+                           ENU=GE/From Age 1];
+                SourceExpr="GE/From Age 1";
+                ImplicitType=Decimal }
+
+    { 28  ;2   ;Field     ;
+                CaptionML=[DEU=AL/Bis Alter 1;
+                           ENU=GE/Until Age 1];
+                SourceExpr="GE/Until Age 1";
+                ImplicitType=Decimal }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=AL/Tarifurlaub 1;
+                           ENU=GE/Standard Vacation 1];
+                SourceExpr="GE/Standard Vacation 1";
+                ImplicitType=Decimal }
+
+    { 195 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Von Alter 2;
+                           ENU=GE/From Age 2];
+                SourceExpr="GE/From Age 2";
+                ImplicitType=Decimal }
+
+    { 32  ;2   ;Field     ;
+                CaptionML=[DEU=AL/Bis Alter 2;
+                           ENU=GE/Until Age 2];
+                SourceExpr="GE/Until Age 2";
+                ImplicitType=Decimal }
+
+    { 34  ;2   ;Field     ;
+                CaptionML=[DEU=AL/Tarifurlaub 2;
+                           ENU=GE/Standard Vacation 2];
+                SourceExpr="GE/Standard Vacation 2";
+                ImplicitType=Decimal }
+
+    { 475 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Von Alter 3;
+                           ENU=GE/From Age 3];
+                SourceExpr="GE/From Age 3";
+                ImplicitType=Decimal }
+
+    { 36  ;2   ;Field     ;
+                CaptionML=[DEU=AL/Bis Alter 3;
+                           ENU=GE/Until Age 3];
+                SourceExpr="GE/Until Age 3";
+                ImplicitType=Decimal }
+
+    { 38  ;2   ;Field     ;
+                CaptionML=[DEU=AL/Tarifurlaub 3;
+                           ENU=GE/Standard Vacation 3];
+                SourceExpr="GE/Standard Vacation 3";
+                ImplicitType=Decimal }
+
+    { 477 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Von Alter 4;
+                           ENU=GE/From Age 4];
+                SourceExpr="GE/From Age 4";
+                ImplicitType=Decimal }
+
+    { 40  ;2   ;Field     ;
+                CaptionML=[DEU=AL/Bis Alter 4;
+                           ENU=GE/Until Age 4];
+                SourceExpr="GE/Until Age 4";
+                ImplicitType=Decimal }
+
+    { 42  ;2   ;Field     ;
+                CaptionML=[DEU=AL/Tarifurlaub 4;
+                           ENU=GE/Standard Vacation 4];
+                SourceExpr="GE/Standard Vacation 4";
+                ImplicitType=Decimal }
+
+    { 479 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Von Alter 5;
+                           ENU=GE/From Age 5];
+                SourceExpr="GE/From Age 5";
+                ImplicitType=Decimal }
+
+    { 44  ;2   ;Field     ;
+                CaptionML=[DEU=AL/Bis Alter 5;
+                           ENU=GE/Until Age 5];
+                SourceExpr="GE/Until Age 5";
+                ImplicitType=Decimal }
+
+    { 46  ;2   ;Field     ;
+                CaptionML=[DEU=AL/Tarifurlaub 5;
+                           ENU=GE/Standard Vacation 5];
+                SourceExpr="GE/Standard Vacation 5";
+                ImplicitType=Decimal }
+
+    { 297 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Von Betriebszugehîrigkeit 1;
+                           ENU=GE/From Belonging to Comp. 1];
+                SourceExpr="GE/From Belonging to Comp. 1";
+                ImplicitType=Decimal }
+
+    { 299 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Bis Betriebszugehîrigkeit 1;
+                           ENU=GE/Until Belonging to Comp. 1];
+                SourceExpr="GE/Until Belonging to Comp. 1";
+                ImplicitType=Decimal }
+
+    { 301 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Tarifurlaub Betrieb. 1;
+                           ENU=GE/Agreed Vacation Comp. 1];
+                SourceExpr="GE/Agreed Vacation Comp. 1";
+                ImplicitType=Decimal }
+
+    { 303 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Von Betriebszugehîrigkeit 2;
+                           ENU=GE/From Belonging to Comp. 2];
+                SourceExpr="GE/From Belonging to Comp. 2";
+                ImplicitType=Decimal }
+
+    { 321 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Bis Betriebszugehîrigkeit 2;
+                           ENU=GE/Until Belonging to Comp. 2];
+                SourceExpr="GE/Until Belonging to Comp. 2";
+                ImplicitType=Decimal }
+
+    { 323 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Tarifurlaub Betrieb. 2;
+                           ENU=GE/Agreed Vacation Comp. 2];
+                SourceExpr="GE/Agreed Vacation Comp. 2";
+                ImplicitType=Decimal }
+
+    { 325 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Von Betriebszugehîrigkeit 3;
+                           ENU=GE/From Belonging to Comp. 3];
+                SourceExpr="GE/From Belonging to Comp. 3";
+                ImplicitType=Decimal }
+
+    { 327 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Bis Betriebszugehîrigkeit 3;
+                           ENU=GE/Until Belonging to Comp. 3];
+                SourceExpr="GE/Until Belonging to Comp. 3";
+                ImplicitType=Decimal }
+
+    { 329 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Tarifurlaub Betrieb. 3;
+                           ENU=GE/Agreed Vacation Comp. 3];
+                SourceExpr="GE/Agreed Vacation Comp. 3";
+                ImplicitType=Decimal }
+
+    { 331 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Von Betriebszugehîrigkeit 4;
+                           ENU=GE/From Belonging to Comp. 4];
+                SourceExpr="GE/From Belonging to Comp. 4";
+                ImplicitType=Decimal }
+
+    { 333 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Bis Betriebszugehîrigkeit 4;
+                           ENU=GE/Until Belonging to Comp. 4];
+                SourceExpr="GE/Until Belonging to Comp. 4";
+                ImplicitType=Decimal }
+
+    { 335 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Tarifurlaub Betrieb. 4;
+                           ENU=GE/Agreed Vacation Comp. 4];
+                SourceExpr="GE/Agreed Vacation Comp. 4";
+                ImplicitType=Decimal }
+
+    { 337 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Von Betriebszugehîrigkeit 5;
+                           ENU=GE/From Belonging to Comp. 5];
+                SourceExpr="GE/From Belonging to Comp. 5";
+                ImplicitType=Decimal }
+
+    { 339 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Bis Betriebszugehîrigkeit 5;
+                           ENU=GE/Until Belonging to Comp. 5];
+                SourceExpr="GE/Until Belonging to Comp. 5";
+                ImplicitType=Decimal }
+
+    { 341 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Tarifurlaub Betrieb. 5;
+                           ENU=GE/Agreed Vacation Comp. 5];
+                SourceExpr="GE/Agreed Vacation Comp. 5";
+                ImplicitType=Decimal }
+
+    { 413 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Von Betriebszugehîrigkeit 6;
+                           ENU=GE/From Belonging to Comp. 6];
+                SourceExpr="GE/From Belonging to Comp. 6";
+                ImplicitType=Decimal }
+
+    { 415 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Bis Betriebszugehîrigkeit 6;
+                           ENU=GE/Until Belonging to Comp. 6];
+                SourceExpr="GE/Until Belonging to Comp. 6";
+                ImplicitType=Decimal }
+
+    { 417 ;2   ;Field     ;
+                CaptionML=[DEU=AL/Tarifurlaub Betrieb. 6;
+                           ENU=GE/Agreed Vacation Comp. 6];
+                SourceExpr="GE/Agreed Vacation Comp. 6";
+                ImplicitType=Decimal }
+
+    { 1900000011;1;Group  ;
+                CaptionML=[DEU=Projekte;
+                           ENU=Projects] }
+
+    { 351 ;2   ;Field     ;
+                CaptionML=[DEU=XU/Parameter SYSTEM 12-40;
+                           ENU=XU/Parameter SYSTEM 12-40];
+                SourceExpr="XU/Parameter SYSTEM 12-40";
+                ImplicitType=Boolean }
+
+    { 66  ;2   ;Field     ;
+                CaptionML=[DEU=XU/Parameter SYSTEM 12-50;
+                           ENU=XU/Parameter SYSTEM 12-50];
+                SourceExpr="XU/Parameter SYSTEM 12-50";
+                ImplicitType=Boolean }
+
+    { 353 ;2   ;Field     ;
+                CaptionML=[DEU=XU/Parameter SYSTEM 12-80;
+                           ENU=XU/Parameter SYSTEM 12-80];
+                SourceExpr="XU/Parameter SYSTEM 12-80";
+                ImplicitType=Boolean }
+
+    { 64  ;2   ;Field     ;
+                CaptionML=[DEU=XU/Parameter SYSTEM 12-120;
+                           ENU=XU/Parameter SYSTEM 12-120];
+                SourceExpr="XU/Parameter SYSTEM 12-120";
+                ImplicitType=Boolean }
+
+    { 355 ;2   ;Field     ;
+                CaptionML=[DEU=XU/Parameter SYSTEM 12-150;
+                           ENU=XU/Parameter SYSTEM 12-150];
+                SourceExpr="XU/Parameter SYSTEM 12-150";
+                ImplicitType=Boolean }
+
+    { 62  ;2   ;Field     ;
+                CaptionML=[DEU=XU/Parameter SYSTEM 12-250;
+                           ENU=XU/Parameter SYSTEM 12-250];
+                SourceExpr="XU/Parameter SYSTEM 12-250";
+                ImplicitType=Boolean }
+
+    { 357 ;2   ;Field     ;
+                CaptionML=[DEU=XU/Parameter SYSTEM 12-300;
+                           ENU=XU/Parameter SYSTEM 12-300];
+                SourceExpr="XU/Parameter SYSTEM 12-300";
+                ImplicitType=Boolean }
+
+    { 60  ;2   ;Field     ;
+                CaptionML=[DEU=XU/Parameter SYSTEM 12-500;
+                           ENU=XU/Parameter SYSTEM 12-500];
+                SourceExpr="XU/Parameter SYSTEM 12-500";
+                ImplicitType=Boolean }
+
+    { 58  ;2   ;Field     ;
+                CaptionML=[DEU=XU/Parameter SYSTEM 12-750;
+                           ENU=XU/Parameter SYSTEM 12-750];
+                SourceExpr="XU/Parameter SYSTEM 12-750";
+                ImplicitType=Boolean }
+
+    { 359 ;2   ;Field     ;
+                CaptionML=[DEU=XU/Parameter SYSTEM 12-850;
+                           ENU=XU/Parameter SYSTEM 12-850];
+                SourceExpr="XU/Parameter SYSTEM 12-850";
+                ImplicitType=Boolean }
+
+    { 1000000007;2;Field  ;
+                CaptionML=[DEU=XU/Parameter SYSTEM 12-1200;
+                           ENU=XU/Parameter SYSTEM 12-1200];
+                SourceExpr="XU/Parameter SYSTEM 12-1200";
+                ImplicitType=Boolean }
+
+    { 56  ;2   ;Field     ;
+                CaptionML=[DEU=XU/Parameter SYSTEM 12-1500;
+                           ENU=XU/Parameter SYSTEM 12-1500];
+                SourceExpr="XU/Parameter SYSTEM 12-1500";
+                ImplicitType=Boolean }
+
+    { 361 ;2   ;Field     ;
+                CaptionML=[DEU=XU/Parameter SYSTEM 12-3000;
+                           ENU=XU/Parameter SYSTEM 12-3000];
+                SourceExpr="XU/Parameter SYSTEM 12-3000";
+                ImplicitType=Boolean }
+
+    { 19  ;2   ;Field     ;
+                CaptionML=[DEU=XU/Parameter SYSTEM 12-5000;
+                           ENU=XU/Parameter SYSTEM 12-5000];
+                SourceExpr="XU/Parameter SYSTEM 12-5000";
+                ImplicitType=Boolean }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=XU/Parameter SYSTEM 12-Date;
+                           ENU=XU/Parameter SYSTEM 12-Date];
+                SourceExpr="XU/Parameter SYSTEM 12-Date";
+                ImplicitType=Date }
+
+    { 1000000024;2;Field  ;
+                SourceExpr="XU/Parameter SYSTEM variable";
+                ImplicitType=Integer }
+
+    { 1000000008;2;Field  ;
+                CaptionML=[DEU=XU/Parameter SYSTEM 12-LIC;
+                           ENU=XU/Parameter SYSTEM 12-LIC];
+                SourceExpr="XU/Parameter SYSTEM 12-LIC";
+                ImplicitType=Integer }
+
+    { 409 ;2   ;Field     ;
+                CaptionML=[DEU=XU/Parameter SYSTEM DS;
+                           ENU=XU/Parameter SYSTEM DS];
+                SourceExpr="XU/Parameter SYSTEM DS";
+                ImplicitType=Code10 }
+
+    { 397 ;2   ;Field     ;
+                CaptionML=[DEU=IE/Def. Terminalnr.;
+                           ENU=IE/Def. Terminal No.];
+                SourceExpr="IE/Def. Terminal No.";
+                ImplicitType=Code10 }
+
+    { 104 ;2   ;Field     ;
+                CaptionML=[DEU=IE/Def. Mandantenfremdbuchung;
+                           ENU=IE/Def. Ext. Company Clocking];
+                SourceExpr="IE/Def. Ext. Company Clocking";
+                ImplicitType=Code10 }
+
+    { 207 ;2   ;Field     ;
+                CaptionML=[DEU=IE/Def. TÑtigkeitsart ZV;
+                           ENU=IE/Def. Task Type TP];
+                SourceExpr="IE/Def. Task Type TP";
+                ImplicitType=Code20 }
+
+    { 114 ;2   ;Field     ;
+                CaptionML=[DEU=IE/Import Zeitobjekte;
+                           ENU=IE/Import Time Objects];
+                SourceExpr="IE/Import Time Objects";
+                ImplicitType=Boolean }
+
+    { 116 ;2   ;Field     ;
+                CaptionML=[DEU=IE/Import Anz. Tage Buchungen;
+                           ENU=IE/Import No. of Days Clocked];
+                SourceExpr="IE/Import No. of Days Clocked";
+                ImplicitType=Integer }
+
+    { 118 ;2   ;Field     ;
+                CaptionML=[DEU=IE/Import Zeitsalden ab Datum;
+                           ENU=IE/Import Balances from Date];
+                SourceExpr="IE/Import Balances from Date";
+                ImplicitType=Date }
+
+  }
+  CODE
+  {
+    VAR
+      GfSetup1@1000000000 : Page 5056260;
+      GfSetup3@1000000002 : Page 5056846;
+      GfSetupTM@1000000001 : Page 5056301;
+      GuStdServices@1113500000 : Codeunit 5056250;
+
+    BEGIN
+    END.
+  }
+}
+

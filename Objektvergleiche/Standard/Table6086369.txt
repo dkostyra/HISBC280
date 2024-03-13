@@ -1,0 +1,41 @@
+OBJECT Table 6086369 CEM Lookup Value Temp
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.08.20;
+    Time=01:00:00;
+    Version List=EMW16.00.10.6.50;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lookup Wert;
+               ENU=Lookup Value];
+    LookupPageID=Page6086382;
+    DrillDownPageID=Page6086382;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.];
+                                                   Editable=No }
+    { 2   ;   ;Value               ;Text50        ;CaptionML=[DEU=Wert;
+                                                              ENU=Value];
+                                                   Editable=No }
+    { 3   ;   ;Choose              ;Boolean       ;CaptionML=[DEU=Ausw„hlen;
+                                                              ENU=Choose] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

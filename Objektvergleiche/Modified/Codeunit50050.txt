@@ -1,0 +1,544 @@
+OBJECT Codeunit 50050 Arch. not post. Doc per NAS
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVSECM14.00;
+  }
+  PROPERTIES
+  {
+    TableNo=472;
+    OnRun=BEGIN
+            ECMBridgeJobErrorTemp.RESET;
+            ECMBridgeJobErrorTemp.DELETEALL;
+
+            ECMBridgeJob.RESET;
+
+            ECMBridgeSetup.GET;
+
+            ArchiveSalesQuote;
+            ArchiveSalesOrder;
+            ArchivePurchQuote;
+            ArchivePurchOrder;
+
+            ECMBridgeJobErrorTemp.RESET;
+            IF NOT ECMBridgeJobErrorTemp.ISEMPTY THEN BEGIN
+              COMMIT;
+              IF (ECMBridgeSetup."ErrorMessage e-mail-Adress" <> '') AND (ECMBridgeSetup."Send ErrorMess. e-mail-Adress" <> '') THEN
+                SendErrorPerMail(ECMBridgeSetup."ErrorMessage e-mail-Adress")
+              ELSE
+                ERROR(C_KFW_ArchiveErr);
+            END;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ECMBridgeJob@5048750 : Record 5408920;
+      ECMBridgeJobErrorTemp@5048751 : TEMPORARY Record 5408920;
+      ECMBridgeSetup@5048752 : Record 5408911;
+      ReportSelection@5048753 : Record 77;
+      ApplicationMgt@5048754 : Codeunit 9015;
+      JobQueueMgmt@5048755 : Codeunit 448;
+      C_KFW_SourceTxt@5048756 : TextConst 'DEU=Projektwarteschlange (Automatische Archivierung);ENU=Job Queue (periodic Archiving)';
+      C_KFW_ArchiveErr@5048757 : TextConst 'DEU=Fehler der automatischen Archivierung von ungeb. Belegen.;ENU=Error archiving un posted documents';
+      C_InternalError@5048758 : TextConst 'DEU=Parameter unbekannt.;ENU=Parameter not allowed.';
+      C_ECMInactive@50000 : TextConst 'DEU=<ECMBridge ist nicht aktiv.>;ENU=<ECMBridge isn''t active.>';
+
+    LOCAL PROCEDURE ArchiveSalesQuote@5048750();
+    BEGIN
+      IF ECMBridgeSetup."Archive Unp. Sales Quote" IN [ECMBridgeSetup."Archive Unp. Sales Quote"::No] THEN BEGIN
+        EXIT;
+      END;
+
+      ArchiveSalesHeader(0);
+    END;
+
+    LOCAL PROCEDURE ArchiveSalesOrder@5048751();
+    BEGIN
+      IF ECMBridgeSetup."Archive Unp. Sales Order" IN [ECMBridgeSetup."Archive Unp. Sales Order"::No] THEN BEGIN
+        EXIT;
+      END;
+      ArchiveSalesHeader(1);
+    END;
+
+    LOCAL PROCEDURE ArchiveSalesHeader@5048752(DocTypePar@5048750 : 'Quote,Order');
+    VAR
+      SalesHeaderLoc@5048751 : Record 36;
+      SameDocumentLoc@5048752 : Record 36;
+      ArchiveDocumentLoc@5048753 : Boolean;
+    BEGIN
+      IF NOT (DocTypePar IN [DocTypePar::Quote,DocTypePar::Order]) THEN BEGIN
+        ERROR(C_InternalError);
+      END;
+
+      // Sales Quote + Order
+      WITH SalesHeaderLoc DO BEGIN
+        RESET;
+        SETCURRENTKEY("Unp. Document to archive ECM");
+        SETRANGE("Unp. Document to archive ECM",TRUE);
+        SETRANGE("Document Type",DocTypePar);
+        IF FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            ArchiveDocumentLoc := FALSE;
+            ECMBridgeJob.SETRANGE(Company,ECMBridgeSetup."Company Name");
+            ECMBridgeJob.SETRANGE("Record Position",GETPOSITION(FALSE));
+            ECMBridgeJob.SETRANGE("Table Name",TABLENAME);
+            IF ECMBridgeJob.FINDLAST THEN BEGIN
+              IF ECMBridgeJob.Description <> '' THEN BEGIN
+                ECMBridgeJobErrorTemp := ECMBridgeJob;
+                ECMBridgeJobErrorTemp."Record Position" := GETPOSITION(TRUE);
+                ECMBridgeJobErrorTemp.INSERT;
+              END;
+              IF ECMBridgeJob.Status <> ECMBridgeJob.Status::Created THEN BEGIN
+                // if status=created it was for a former version of the document, user has printed it once more
+                ArchiveDocumentLoc := TRUE;
+              END;
+            END ELSE BEGIN
+              // there is no Archive-job for the document
+              ArchiveDocumentLoc := TRUE;
+            END;
+
+            IF ArchiveDocumentLoc THEN BEGIN
+              // Print the Document by JobQeueUser with ECMArchiveOnlyPrinter to have a PDF + a new Job in EcmBridgeJobTable created by the Report
+              ReportSelection.RESET;
+              CASE "Document Type" OF
+                "Document Type"::Quote: ReportSelection.SETRANGE(Usage,ReportSelection.Usage::"S.Quote");
+                "Document Type"::Order: ReportSelection.SETRANGE(Usage,ReportSelection.Usage::"S.Order");
+                ELSE
+                  FIELDERROR("Document Type");
+              END;
+              ReportSelection.SETFILTER("Report ID",'<>0');
+              ReportSelection.FINDSET(FALSE,FALSE);
+              REPEAT
+                REPORT.RUNMODAL(ReportSelection."Report ID",FALSE,FALSE,SalesHeaderLoc);
+              UNTIL ReportSelection.NEXT = 0;
+            END;
+            SameDocumentLoc.RESET;
+            IF SameDocumentLoc.GET("Document Type","No.") THEN BEGIN
+              SameDocumentLoc."Unp. Document to archive ECM" := FALSE;
+              SameDocumentLoc.MODIFY;
+            END;
+          UNTIL NEXT = 0;
+        END;
+      END;
+      // STOP KFW002.stw
+    END;
+
+    LOCAL PROCEDURE ArchivePurchQuote@5048753();
+    BEGIN
+      IF ECMBridgeSetup."Archive Unp. Purchase Quote" IN [ECMBridgeSetup."Archive Unp. Purchase Quote"::No] THEN BEGIN
+        EXIT;
+      END;
+      ArchivePurchHeader(0);
+    END;
+
+    LOCAL PROCEDURE ArchivePurchOrder@5048754();
+    BEGIN
+      IF ECMBridgeSetup."Archive Unp. Purchase Order" IN [ECMBridgeSetup."Archive Unp. Purchase Order"::No] THEN BEGIN
+        EXIT;
+      END;
+      ArchivePurchHeader(1);
+    END;
+
+    LOCAL PROCEDURE ArchivePurchHeader@5048755(DocTypePar@5048750 : 'Quote,Order');
+    VAR
+      PurchaseHeaderLoc@5048751 : Record 38;
+      SameDocumentLoc@5048752 : Record 38;
+      ArchiveDocumentLoc@5048753 : Boolean;
+    BEGIN
+      WITH PurchaseHeaderLoc DO BEGIN
+        RESET;
+        SETCURRENTKEY("Unp. Document to archive ECM");
+        SETRANGE("Unp. Document to archive ECM", TRUE);
+        SETRANGE("Document Type",DocTypePar);
+        IF FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            ArchiveDocumentLoc := FALSE;
+            ECMBridgeJob.SETRANGE(Company,ECMBridgeSetup."Company Name");
+            ECMBridgeJob.SETRANGE("Record Position",GETPOSITION(FALSE));
+            ECMBridgeJob.SETRANGE("Table Name",TABLENAME);
+            IF ECMBridgeJob.FINDLAST THEN BEGIN
+              IF ECMBridgeJob.Description <> '' THEN BEGIN
+                ECMBridgeJobErrorTemp := ECMBridgeJob;
+                ECMBridgeJobErrorTemp."Record Position" := GETPOSITION(TRUE);
+                ECMBridgeJobErrorTemp.INSERT;
+              END;
+              IF ECMBridgeJob.Status <> ECMBridgeJob.Status::Created THEN BEGIN
+                // if status=created it was for a former version of the document, user has printed it once more
+                ArchiveDocumentLoc := TRUE;
+              END;
+            END ELSE BEGIN
+              // there is no Archive-job for the document
+              ArchiveDocumentLoc := TRUE;
+            END;
+
+            IF ArchiveDocumentLoc THEN BEGIN
+              // Print the Document by JobQeueUser with ECMArchiveOnlyPrinter to have a PDF + a new Job in EcmBridgeJobTable created by the Report
+              ReportSelection.RESET;
+              CASE "Document Type" OF
+                "Document Type"::Quote: ReportSelection.SETRANGE(Usage,ReportSelection.Usage::"P.Quote");
+                "Document Type"::Order: ReportSelection.SETRANGE(Usage,ReportSelection.Usage::"P.Order");
+                ELSE
+                  FIELDERROR("Document Type");
+              END;
+              ReportSelection.SETFILTER("Report ID",'<>0');
+              ReportSelection.FINDSET(FALSE,FALSE);
+              REPEAT
+                REPORT.RUNMODAL(ReportSelection."Report ID",FALSE,FALSE,PurchaseHeaderLoc);
+              UNTIL ReportSelection.NEXT = 0;
+            END;
+            SameDocumentLoc.RESET;
+            IF SameDocumentLoc.GET("Document Type","No.") THEN BEGIN
+              SameDocumentLoc."Unp. Document to archive ECM" := FALSE;
+              SameDocumentLoc.MODIFY;
+            END;
+          UNTIL NEXT = 0;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE SendErrorPerMail@5048756(MailAddressPar@5048750 : Text[250]);
+    VAR
+      SMTPMail@5048751 : Codeunit 400;
+      SMTPMailSetup@5048752 : Record 409;
+      ErrorMessageLoc@5048753 : Text;
+      Text003@5048754 : TextConst 'DEU="<font size=""2"" color=""#FF0000"" face=""Verdana""><h4>%1</h4></font><font size=""1"" color=""#00C000"" face=""Verdana""><p>%2</p><p><p>Automatisch generierte Nachricht von</p></p>%3 (%4)";ENU="<font size=""2"" color=""#FF0000"" face=""Verdana""><h4>%1</h4></font><font size=""2"" color=""#00C000"" face=""Verdana""><p>%2</p><p><p>Automatic generated message from</p></p>%3 (%4)"';
+      Text004@5048755 : TextConst 'DEU=Folgende Belege konnten nicht archiviert werden:\\;ENU=Follow documents was not archived:';
+      ErrorListLoc@5048756 : Text;
+    BEGIN
+      IF NOT SMTPMailSetup.GET THEN
+        EXIT;
+      IF MailAddressPar = '' THEN
+        EXIT;
+
+      IF ECMBridgeJobErrorTemp.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          ErrorListLoc += '<p>' + ECMBridgeJobErrorTemp."Table Name" + ': ' + ECMBridgeJobErrorTemp."Record Position" + '</p>';
+        UNTIL ECMBridgeJobErrorTemp.NEXT = 0;
+      END;
+
+      ErrorMessageLoc := STRSUBSTNO(Text003,Text004,ErrorListLoc,C_KFW_SourceTxt,ApplicationMgt.ApplicationVersion);
+
+      IF (SMTPMailSetup."SMTP Server" <> '') AND (SMTPMailSetup."SMTP Server Port" <> 0) THEN BEGIN
+        SMTPMail.CreateMessage(
+          C_KFW_SourceTxt,                                             // SenderName
+          ECMBridgeSetup."Send ErrorMess. e-mail-Adress",      // Sender-eMail
+          MailAddressPar,                                      // Receipient
+          C_KFW_ArchiveErr,                                             // Subject
+          ErrorMessageLoc,                                     // Body
+          TRUE); // HTML Formatted
+        SMTPMail.Send;
+      END;
+    END;
+
+    PROCEDURE ArchivePurchHeaderPDF@1000000009(DocTypePar@1000000000 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';VAR PurchHeaderVar@1000000001 : Record 38);
+    BEGIN
+      IF NOT (DocTypePar IN [DocTypePar::Quote,DocTypePar::Order,DocTypePar::"Blanket Order",DocTypePar::"Return Order"]) THEN
+        ERROR(C_InternalError);
+
+      ECMBridgeSetup.GET;
+      IF NOT ECMBridgeSetup."Archiving Active" THEN
+        ERROR(C_ECMInactive);
+
+      IF (ECMBridgeSetup."Archive Unp. Purchase Quote" IN [ECMBridgeSetup."Archive Unp. Purchase Quote"::OnPrint]) AND
+         (DocTypePar = DocTypePar::Quote)
+      THEN BEGIN
+        ArchivePurchHeaderSingle(DocTypePar::Quote,PurchHeaderVar);
+      END;
+      IF (ECMBridgeSetup."Archive Unp. Purchase Order" IN [ECMBridgeSetup."Archive Unp. Purchase Order"::OnPrint]) AND
+         (DocTypePar = DocTypePar::Order)
+      THEN BEGIN
+        ArchivePurchHeaderSingle(DocTypePar::Order,PurchHeaderVar);
+      END;
+      IF (ECMBridgeSetup."Archive Purch. Blanket Order" IN [ECMBridgeSetup."Archive Purch. Blanket Order"::OnPrint]) AND
+         (DocTypePar = DocTypePar::"Blanket Order")
+      THEN BEGIN
+        ArchivePurchHeaderSingle(DocTypePar::"Blanket Order",PurchHeaderVar);
+      END;
+      IF (ECMBridgeSetup."Archive Purch. Return Order" IN [ECMBridgeSetup."Archive Purch. Return Order"::OnPrint]) AND
+         (DocTypePar = DocTypePar::"Return Order")
+      THEN BEGIN
+        ArchivePurchHeaderSingle(DocTypePar::"Return Order",PurchHeaderVar);
+      END;
+    END;
+
+    LOCAL PROCEDURE ArchivePurchHeaderSingle@1000000008(DocTypePar@5048750 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';VAR PurchHeaderVar@1000000006 : Record 38);
+    VAR
+      PurchaseHeaderLoc@5048751 : Record 38;
+      SameDocumentLoc@5048752 : Record 38;
+      ArchiveDocumentLoc@5048753 : Boolean;
+      RecIdLoc@1000000000 : RecordID;
+      VarRecRef@1000000002 : Variant;
+      ArchivingOK@1000000003 : Boolean;
+      DmsUIDLoc@1000000004 : Text[50];
+      ErrorTextLoc@1000000005 : Text[1024];
+    BEGIN
+      IF NOT (DocTypePar IN [DocTypePar::Quote,DocTypePar::Order,DocTypePar::"Blanket Order",DocTypePar::"Return Order"]) THEN
+        ERROR(C_InternalError);
+
+      WITH PurchaseHeaderLoc DO BEGIN
+        SETCURRENTKEY("No.","Document Type");
+        SETRANGE("No.",PurchHeaderVar."No.");
+        SETRANGE("Document Type",DocTypePar);
+
+        IF FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            ArchiveDocumentLoc := TRUE;
+
+            IF ArchiveDocumentLoc THEN BEGIN
+              ReportSelection.RESET;
+              CASE "Document Type" OF
+                "Document Type"::Quote: ReportSelection.SETRANGE(Usage,ReportSelection.Usage::"P.Quote");
+                "Document Type"::Order: ReportSelection.SETRANGE(Usage,ReportSelection.Usage::"P.Order");
+                "Document Type"::"Blanket Order": ReportSelection.SETRANGE(Usage,ReportSelection.Usage::"P.Blanket");
+                "Document Type"::"Return Order" : ReportSelection.SETRANGE(Usage,ReportSelection.Usage::"P.Ret.Shpt.");
+                ELSE
+                  FIELDERROR("Document Type");
+              END;
+
+              ReportSelection.SETFILTER("Report ID",'<>0');
+              ReportSelection.FINDSET(FALSE,FALSE);
+              REPEAT
+                SameDocumentLoc.RESET;
+                SameDocumentLoc.GET("Document Type","No.");
+                SameDocumentLoc.SETRECFILTER;
+                SameDocumentLoc."Unp. Document to archive ECM" := TRUE;
+                SameDocumentLoc.MODIFY(FALSE);
+                SameDocumentLoc.GET("Document Type","No.");
+                RecIdLoc := SameDocumentLoc.RECORDID;
+                ErrorTextLoc := '';
+                DmsUIDLoc := '';
+                ArchivingOK := FALSE;
+                ArchivingOK := ArchiveReportPDF(ReportSelection."Report ID",RecIdLoc,0,DmsUIDLoc,ErrorTextLoc);
+                ECMBridgeJob.SETRANGE(Company,ECMBridgeSetup."Company Name");
+                ECMBridgeJob.SETRANGE("Record Position",GETPOSITION(FALSE));
+                ECMBridgeJob.SETRANGE("Table Name",TABLENAME);
+                IF ECMBridgeJob.FINDLAST THEN BEGIN
+                  IF ArchivingOK THEN BEGIN
+                    IF ECMBridgeJob.Status = ECMBridgeJob.Status::Created THEN BEGIN
+                      ECMBridgeJob.DMSUID := DmsUIDLoc;
+                      ECMBridgeJob.Status := ECMBridgeJob.Status::Completed;
+                      ECMBridgeJob.MODIFY;
+                    END;
+                  END ELSE BEGIN
+                    IF ECMBridgeJob.Status = ECMBridgeJob.Status::Created THEN BEGIN
+                      ECMBridgeJob.Description := ErrorTextLoc;
+                      ECMBridgeJob.MODIFY;
+                    END;
+                  END;
+                END;
+
+              UNTIL ReportSelection.NEXT = 0;
+            END;
+            IF ArchivingOK THEN BEGIN
+              SameDocumentLoc.RESET;
+              IF SameDocumentLoc.GET("Document Type","No.") AND
+                 SameDocumentLoc."Unp. Document to archive ECM"
+              THEN BEGIN
+                SameDocumentLoc."Unp. Document to archive ECM" := FALSE;
+                SameDocumentLoc.MODIFY;
+              END;
+            END;
+          UNTIL NEXT = 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE ArchiveReportPDF@1000000003(ReportIdPar@1000000004 : Integer;RecordIDPar@1000000003 : RecordID;FieldMapNoPar@1000000002 : Integer;VAR DmsUIDVar@1000000001 : Text[50];VAR ErrorTextVar@1000000000 : Text[1024]) : Boolean;
+    VAR
+      ECMBridgeServerside@1000000021 : Codeunit 5408908;
+      TempFileNameLoc@1000000020 : Text;
+      TempDateTextLoc@1000000019 : Text;
+      TempDateLoc@1000000018 : Date;
+      TempFilePathLoc@1000000017 : Text;
+      TempCountyLoc@1000000016 : Text;
+      CurrentPrintCountLoc@1000000015 : Integer;
+      CurrentPrintCount@1000000014 : Integer;
+      FileManagementLoc@1000000013 : Codeunit 419;
+      RecRefLoc@1000000012 : RecordRef;
+      VarRecRefLoc@1000000011 : Variant;
+      FileNameArrayLoc@1000000010 : ARRAY [100] OF Text[255];
+      ReturnValue@1000000009 : Text[1024];
+      ParameterStringLoc@1000000008 : Text;
+      IndexArchivingLoc@1000000007 : DotNet "'EcmBridge4Nav.Api, Version=2.1.0.0, Culture=neutral, PublicKeyToken=feeafc8cfa1f94b1'.EcmBridge4Nav.Api.IndexArchivingSilent";
+      iLoc@1000000006 : Integer;
+      TableNameLoc@1000000005 : Text;
+      PurchHeaderLoc@1000000022 : Record 38;
+    BEGIN
+      IF ReportIdPar = 0 THEN
+        EXIT(FALSE);
+
+      TempFilePathLoc := FileManagementLoc.ServerTempFileName('PDF');
+
+      RecRefLoc.OPEN(RecordIDPar.TABLENO);
+      RecRefLoc.GET(RecordIDPar);
+      RecRefLoc.SETRECFILTER;
+      VarRecRefLoc := RecRefLoc;
+
+      REPORT.SAVEASPDF(ReportIdPar, TempFilePathLoc, VarRecRefLoc);
+
+      IF FileManagementLoc.ServerFileExists(TempFilePathLoc) THEN BEGIN
+        FileNameArrayLoc[1] := TempFilePathLoc;
+        ECMBridgeServerside.InitECMBridge;
+        IndexArchivingLoc := IndexArchivingLoc.IndexArchivingSilent(ECMBridgeServerside.GetClientSession);
+        TableNameLoc := RecRefLoc.NAME;
+        IF FieldMapNoPar = 0 THEN BEGIN
+          ParameterStringLoc := ECMBridgeServerside.PerformDefaultMappingBericht(TableNameLoc, RecRefLoc.GETPOSITION(FALSE))
+        END ELSE BEGIN
+          ParameterStringLoc := ECMBridgeServerside.PerformMapping(0,TableNameLoc, RecRefLoc.GETPOSITION(FALSE), FieldMapNoPar);
+        END;
+        IF ParameterStringLoc <> '' THEN BEGIN
+          IndexArchivingLoc.SetFieldValues(ParameterStringLoc);
+          FOR iLoc := 1 TO 99 DO BEGIN
+            IF FileNameArrayLoc[iLoc] <> '' THEN
+              IndexArchivingLoc.AddFile(FileNameArrayLoc[iLoc]);
+          END;
+          DmsUIDVar := IndexArchivingLoc.SaveAndGetId;
+          IF DmsUIDVar = '' THEN BEGIN
+            ErrorTextVar := IndexArchivingLoc.LastError();
+            EXIT(FALSE);
+          END;
+        END;
+      END ELSE BEGIN
+        ErrorTextVar := 'Datei wurde nicht erstellt: '+TempFilePathLoc;
+        EXIT(FALSE);
+      END;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE ArchiveSalesHeaderPDF@1000000005(DocTypePar@1000000000 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';VAR SalesHeaderVar@1000000001 : Record 36);
+    BEGIN
+      IF NOT (DocTypePar IN [DocTypePar::Quote,DocTypePar::Order,DocTypePar::"Blanket Order",DocTypePar::"Return Order"]) THEN
+        EXIT;
+      ECMBridgeSetup.GET;
+      IF NOT ECMBridgeSetup."Archiving Active" THEN
+        ERROR(C_ECMInactive);
+
+      IF (ECMBridgeSetup."Archive Unp. Sales Quote" IN [ECMBridgeSetup."Archive Unp. Sales Quote"::OnPrint]) AND
+         (DocTypePar = DocTypePar::Quote)
+      THEN BEGIN
+        ArchiveSalesHeaderSingle(DocTypePar::Quote,SalesHeaderVar);
+      END;
+      IF (ECMBridgeSetup."Archive Unp. Sales Order" IN [ECMBridgeSetup."Archive Unp. Sales Order"::OnPrint]) AND
+         (DocTypePar = DocTypePar::Order)
+      THEN BEGIN
+        ArchiveSalesHeaderSingle(DocTypePar::Order,SalesHeaderVar);
+      END;
+      IF (ECMBridgeSetup."Archive Sales Blanket Order" IN [ECMBridgeSetup."Archive Sales Blanket Order"::OnPrint]) AND
+         (DocTypePar = DocTypePar::"Blanket Order")
+      THEN BEGIN
+        ArchiveSalesHeaderSingle(DocTypePar::"Blanket Order",SalesHeaderVar);
+      END;
+      IF (ECMBridgeSetup."Archive Sales Return Order" IN [ECMBridgeSetup."Archive Sales Return Order"::OnPrint]) AND
+         (DocTypePar = DocTypePar::"Return Order")
+      THEN BEGIN
+        ArchiveSalesHeaderSingle(DocTypePar::"Return Order",SalesHeaderVar);
+      END;
+    END;
+
+    LOCAL PROCEDURE ArchiveSalesHeaderSingle@1000000004(DocTypePar@5048750 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';VAR SalesHeaderVar@1000000006 : Record 36);
+    VAR
+      SalesHeaderLoc@5048751 : Record 36;
+      SameDocumentLoc@5048752 : Record 36;
+      ArchiveDocumentLoc@5048753 : Boolean;
+      RecIdLoc@1000000000 : RecordID;
+      VarRecRef@1000000002 : Variant;
+      ArchivingOK@1000000003 : Boolean;
+      DmsUIDLoc@1000000004 : Text[50];
+      ErrorTextLoc@1000000005 : Text[1024];
+    BEGIN
+      IF NOT (DocTypePar IN [DocTypePar::Quote,DocTypePar::Order,DocTypePar::"Blanket Order",DocTypePar::"Return Order"]) THEN
+        ERROR(C_InternalError);
+
+      WITH SalesHeaderLoc DO BEGIN
+        SETCURRENTKEY("No.","Document Type");
+        SETRANGE("No.",SalesHeaderVar."No.");
+        SETRANGE("Document Type",DocTypePar);
+        IF FINDSET(FALSE,FALSE) THEN BEGIN
+          REPEAT
+            ArchiveDocumentLoc := TRUE;
+            IF ArchiveDocumentLoc THEN BEGIN
+              ReportSelection.RESET;
+              CASE "Document Type" OF
+                "Document Type"::Quote:
+                  ReportSelection.SETRANGE(Usage,ReportSelection.Usage::"S.Quote");
+                "Document Type"::Order:
+                  ReportSelection.SETRANGE(Usage,ReportSelection.Usage::"S.Order");
+                "Document Type"::"Blanket Order":
+                  ReportSelection.SETRANGE(Usage,ReportSelection.Usage::"S.Blanket");
+                "Document Type"::"Return Order":
+                  ReportSelection.SETRANGE(Usage,ReportSelection.Usage::"S.Ret.Rcpt.");
+                ELSE
+                  FIELDERROR("Document Type");
+              END;
+
+              ReportSelection.SETFILTER("Report ID",'<>0');
+              ReportSelection.FINDSET(FALSE,FALSE);
+              REPEAT
+                SameDocumentLoc.RESET;
+                SameDocumentLoc.GET("Document Type","No.");
+                SameDocumentLoc.SETRECFILTER;
+                SameDocumentLoc."Unp. Document to archive ECM" := TRUE;
+                SameDocumentLoc.MODIFY(FALSE);
+                SameDocumentLoc.GET("Document Type","No.");
+                RecIdLoc := SameDocumentLoc.RECORDID;
+                ErrorTextLoc := '';
+                DmsUIDLoc := '';
+                ArchivingOK := FALSE;
+                ArchivingOK := ArchiveReportPDF(ReportSelection."Report ID",RecIdLoc,0,DmsUIDLoc,ErrorTextLoc);
+                ECMBridgeJob.SETRANGE(Company,ECMBridgeSetup."Company Name");
+                ECMBridgeJob.SETRANGE("Record Position",GETPOSITION(FALSE));
+                ECMBridgeJob.SETRANGE("Table Name",TABLENAME);
+                IF ECMBridgeJob.FINDLAST THEN BEGIN
+                  IF ArchivingOK THEN BEGIN
+                    IF ECMBridgeJob.Status = ECMBridgeJob.Status::Created THEN BEGIN
+                      ECMBridgeJob.DMSUID := DmsUIDLoc;
+                      ECMBridgeJob.Status := ECMBridgeJob.Status::Completed;
+                      ECMBridgeJob.MODIFY;
+                    END;
+                  END ELSE BEGIN
+                    IF ECMBridgeJob.Status = ECMBridgeJob.Status::Created THEN BEGIN
+                      ECMBridgeJob.Description := ErrorTextLoc;
+                      ECMBridgeJob.MODIFY;
+                    END;
+                  END;
+                END;
+              UNTIL ReportSelection.NEXT = 0;
+            END;
+            IF ArchivingOK THEN BEGIN
+              SameDocumentLoc.RESET;
+              IF SameDocumentLoc.GET("Document Type","No.") AND
+                 SameDocumentLoc."Unp. Document to archive ECM"
+              THEN BEGIN
+                SameDocumentLoc."Unp. Document to archive ECM" := FALSE;
+                SameDocumentLoc.MODIFY;
+              END;
+            END;
+          UNTIL NEXT = 0;
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-09  stw     1594         Implemented ECM Back Again
+                              1097         Direct Archiving via ECMBridge API (New Functions
+                                            ArchivePurchHeaderPDF
+                                            ArchivePurchHeaderSingle
+                                            ArchiveReportPDF
+                                            ArchiveSalesHeaderPDF
+                                            ArchiveSalesHeaderSingle
+    }
+    END.
+  }
+}
+

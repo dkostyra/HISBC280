@@ -1,0 +1,114 @@
+OBJECT XMLport 50203 Export Absence Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Abwesenheitsdaten exportieren;
+               ENU=Export Absence Data];
+    UseDefaultNamespace=Yes;
+    OnInitXMLport=BEGIN
+                    //HIS028.dako++
+                    HISMgt.InsertSAPProtocol('ABSDATA',1,0,'Incoming Request',0);  //dako++
+                    iTransNo := HISMgt.GetNextSAPTransNo('ABSDATA');
+                    //HIS028.dako--
+                  END;
+
+    OnPostXMLport=BEGIN
+                    //HIS028.dako++
+                    HISMgt.InsertSAPProtocol('ABSDATA',1,0,STRSUBSTNO('%1 Records sent',iCounter),iTransNo);  //dako++
+                    //HIS028.dako--
+                  END;
+
+  }
+  ELEMENTS
+  {
+    { [{77B099A3-DD08-4768-904D-E3BADAB9F902}];  ;Root                ;Element ;Text     }
+
+    { [{9B57B18E-EFFE-48EE-A0ED-D8D4101F9069}];1 ;AbsenceExportBuffer ;Element ;Table   ;
+                                                  VariableName=AbsenceExportBuffer;
+                                                  SourceTable=Table50206;
+                                                  Export::OnAfterGetRecord=BEGIN
+                                                                             //HIS028.dako++
+                                                                             iCounter += 1;
+                                                                             //HIS028.dako--
+                                                                           END;
+                                                                            }
+
+    { [{6316DD03-BD45-45E0-A484-381828CEA530}];2 ;EmployeeNo          ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=AbsenceExportBuffer::Employee No. }
+
+    { [{19ED2BD9-3EE7-47D1-9DB8-AFFFD84DE17A}];2 ;StartDate           ;Element ;Text    ;
+                                                  VariableName=StartDateOut;
+                                                  DataType=Date;
+                                                  Export::OnBeforePassVariable=BEGIN
+                                                                                 StartDateOut := MyFormatDate(AbsenceExportBuffer."From Date");
+                                                                               END;
+                                                                                }
+
+    { [{CF23FD0F-770A-4308-968C-C103A7538278}];2 ;EndDate             ;Element ;Text    ;
+                                                  VariableName=EndDateOut;
+                                                  DataType=Date;
+                                                  Export::OnBeforePassVariable=BEGIN
+                                                                                 EndDateOut := MyFormatDate(AbsenceExportBuffer."To Date");
+                                                                               END;
+                                                                                }
+
+    { [{0DDB9DC4-F55A-4430-B4FE-15A3EDE5F28C}];2 ;AbsenceReason       ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=AbsenceExportBuffer::Cause of Absence Code }
+
+    { [{B7AF3D97-209D-4039-9B33-63AC436A8963}];2 ;DayCount            ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=AbsenceExportBuffer::Day Count }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      HISMgt@60000 : Codeunit 50005;
+      iCounter@60001 : Integer;
+      iTransNo@60002 : Integer;
+
+    LOCAL PROCEDURE MyFormatDate@50000(Date@50000 : Date) : Text;
+    BEGIN
+      EXIT(FORMAT(Date,8,'<Year4><Month,2><Day,2>'));
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-09  stw     133          Created
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS028  2019-11-22  DAKO    948          Write Protocol Record
+    }
+    END.
+  }
+}
+

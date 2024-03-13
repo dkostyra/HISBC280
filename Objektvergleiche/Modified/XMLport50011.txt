@@ -1,0 +1,72 @@
+OBJECT XMLport 50011 EPLAN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+    Direction=Export;
+    Encoding=UTF-8;
+    Format/Evaluate=XML Format/Evaluate;
+    Namespaces=[xa=No;
+                xb=Name];
+    OnInitXMLport=BEGIN
+                    tPropIndex := '0';
+                  END;
+
+  }
+  ELEMENTS
+  {
+    { [{16FFEE62-873F-4EA4-806C-A61AEDEE31D6}];  ;Parts               ;Element ;Text     }
+
+    { [{699B48A8-F58D-461F-B912-7848DBB4F74C}];1 ;Part                ;Element ;Table   ;
+                                                  SourceTable=Table27;
+                                                  Export::OnAfterGetRecord=BEGIN
+                                                                             tPropIndex := '0';
+                                                                           END;
+                                                                            }
+
+    { [{CB4DC4B7-01D8-4B2A-B983-770BEC30C216}];2 ;Properties          ;Element ;Text     }
+
+    { [{702DEDDC-9B45-4F19-B3FC-442CFB67781D}];3 ;PartProperty        ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Item::No. }
+
+    { [{C501119F-6D2D-4A98-9518-E37E5530DFC0}];3 ;PartProperty        ;Attribute;Field  ;
+                                                  DataType=Text;
+                                                  SourceField=Item::Description }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      tPropIndex@50000 : Text[4];
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 ?       ?           DAKO    ?            ?
+    }
+    END.
+  }
+}
+

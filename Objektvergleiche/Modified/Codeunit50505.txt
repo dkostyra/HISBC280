@@ -1,0 +1,97 @@
+OBJECT Codeunit 50505 Sub Job Transfer Posting Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      C_KVS_UsageMissingErr@50000 : TextConst 'DEU=In PSP Zeile %1 fehlt die Kostenbuchung aus dem anderen Projekt. Um fortzufahren, mÅssen Sie diese Umbuchung erledigen oder das Verbrauchsbudget korrigieren.;ENU=In PSP Line %1 the usage from the other job is missing. To continue, post this usage or correct the budgeted total cost.';
+      C_KVS_UsageDiffQst@50001 : TextConst 'DEU=Bei der Umbuchung in Zeile %1 ist ein Wert von %2 geplant, und ein Wert von %3 gebucht. Dies ergibt eine Differenz von %4. Wollen Sie trotzdem fortfahren?;ENU=The value in line %1 for the transfer posting has a planned value of %2, and an actual value of %3, which makes a difference of %4. Do you want to continue?';
+
+    [EventSubscriber(Table,167,OnBeforeValidateEvent,"Closing Invoice created")]
+    LOCAL PROCEDURE CheckPostingsFromSubJobsBeforeSetClosingIvoice@50000(VAR Rec@50000 : Record 167;VAR xRec@50001 : Record 167;CurrFieldNo@50002 : Integer);
+    VAR
+      WorkPackageLoc@50003 : Record 5026269;
+    BEGIN
+      IF NOT Rec."Closing Invoice created" THEN BEGIN
+        EXIT;
+      END;
+
+      WorkPackageLoc.RESET;
+      WorkPackageLoc.SETCURRENTKEY("Check Usage On Closing Invoice");
+      WorkPackageLoc.SETRANGE("Check Usage On Closing Invoice",TRUE);
+      IF NOT WorkPackageLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        EXIT;
+      END;
+
+      REPEAT
+        CheckWorkPackageInPSPLines(Rec."No.",WorkPackageLoc.Code);
+      UNTIL WorkPackageLoc.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CheckWorkPackageInPSPLines@50003(JobNoPar@50000 : Code[20];WorkPackageCodePar@50001 : Code[20]);
+    VAR
+      PSAJobPSPLineLoc@50002 : Record 5026264;
+    BEGIN
+      PSAJobPSPLineLoc.RESET;
+      PSAJobPSPLineLoc.SETRANGE("Job No.",JobNoPar);
+      PSAJobPSPLineLoc.SETRANGE(Active,TRUE);
+      PSAJobPSPLineLoc.SETRANGE(Type,PSAJobPSPLineLoc.Type::"Work Package");
+      PSAJobPSPLineLoc.SETRANGE("No.",WorkPackageCodePar);
+      PSAJobPSPLineLoc.SETAUTOCALCFIELDS("Usage Total Cost (LCY)");
+      IF NOT PSAJobPSPLineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+        EXIT;
+      END;
+
+      REPEAT
+        CheckUsageInPSPLine(PSAJobPSPLineLoc);
+      UNTIL PSAJobPSPLineLoc.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CheckUsageInPSPLine@50005(VAR PSAJobPSPLineVar@50003 : Record 5026264);
+    VAR
+      DifferenceLoc@50000 : Decimal;
+    BEGIN
+      IF PSAJobPSPLineVar."Total Cost (LCY)" = 0 THEN BEGIN
+        EXIT; // Yes, could also be used as a filter...
+      END;
+
+      IF PSAJobPSPLineVar."Usage Total Cost (LCY)" = 0 THEN BEGIN
+        ERROR(C_KVS_UsageMissingErr,PSAJobPSPLineVar.GetLineNoAndUniquePos);
+      END;
+
+      IF PSAJobPSPLineVar."Usage Total Cost (LCY)" <> PSAJobPSPLineVar."Total Cost (LCY)" THEN BEGIN
+        DifferenceLoc := PSAJobPSPLineVar."Total Cost (LCY)" - PSAJobPSPLineVar."Usage Total Cost (LCY)" ;
+
+        IF DifferenceLoc = 0 THEN BEGIN
+          EXIT;
+        END;
+        IF NOT CONFIRM(C_KVS_UsageDiffQst,FALSE,PSAJobPSPLineVar.GetLineNoAndUniquePos,PSAJobPSPLineVar."Total Cost (LCY)",PSAJobPSPLineVar."Usage Total Cost (LCY)",DifferenceLoc) THEN BEGIN
+          ERROR('');
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     250          Created
+    }
+    END.
+  }
+}
+

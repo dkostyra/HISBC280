@@ -1,0 +1,72 @@
+OBJECT Table 50800 Outline Agreement Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rahmenvertrag Einrichtung;
+               ENU=Outline Agreement Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=PrimÑrschlÅssel;
+                                                              ENU=Primary Key] }
+    { 10  ;   ;Outline Agreement Nos.;Code20      ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Rahmenvertragsnummern;
+                                                              ENU=Outline Agreement Nos.] }
+    { 20  ;   ;Work Package Accruals;Code20       ;TableRelation="Work Package";
+                                                   CaptionML=[DEU=Arbeitspaket RÅckstellungen;
+                                                              ENU=Work Package Accruals] }
+    { 21  ;   ;Bonus Accrual G/L Account No.;Code20;
+                                                   TableRelation="G/L Account";
+                                                   OnValidate=VAR
+                                                                GLAccountLoc@50000 : Record 15;
+                                                              BEGIN
+                                                                IF "Bonus Accrual G/L Account No." <> '' THEN BEGIN
+                                                                  GLAccountLoc.GET("Bonus Accrual G/L Account No.");
+                                                                  GLAccountLoc.TESTFIELD("Direct Posting",TRUE);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Bonus-RÅckstellungssachkontonr.;
+                                                              ENU=Bonus Accrual G/L Account No.] }
+    { 22  ;   ;Job Journal Template Name;Code10   ;TableRelation="Job Journal Template";
+                                                   OnValidate=BEGIN
+                                                                IF "Job Journal Template Name" <> xRec."Job Journal Template Name" THEN BEGIN
+                                                                  VALIDATE("Job Journal Batch Name",'');
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Projekt Buch.-Blattvorlagenname;
+                                                              ENU=Job Journal Template Name] }
+    { 23  ;   ;Job Journal Batch Name;Code10      ;TableRelation="Job Journal Batch".Name WHERE (Journal Template Name=FIELD(Job Journal Template Name));
+                                                   CaptionML=[DEU=Projektbuchblattmame;
+                                                              ENU=Job Journal Batch Name] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw     39           created
+    }
+    END.
+  }
+}
+

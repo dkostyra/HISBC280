@@ -1,0 +1,285 @@
+OBJECT Codeunit 50615 Time Check Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00,HIS14.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      C_KVS_MakeMoreBreaksErr@50000 : TextConst 'DEU=Ab einer Mindestarbeitszeit von %1 Std. mÅssen mindestens %2 Std. Pause gemacht werden. Ihnen fehlt noch %3 Std. Pause am %4.;ENU=From a working time of %1 hrs., you must make at least %2 hrs. break. You are missing a break of %3 hrs on %4.';
+      C_KVS_BurnOutErr@50001 : TextConst 'DEU=Am %1 wurde die Maximalarbeitszeit von %2 Åberschritten.;ENU=On %1, the maximum Work time of %2 has been reached.';
+      C_KVS_TVNotImplementedErr@50002 : TextConst 'DEU=Die TV Integration fÅr die Vorlage der Start/Endzeiten ist noch nicht implementiert.;ENU=TV Integration for Default Start/End Times is not yet implemented.';
+      C_KVS_NoZDELinesFoundErr@50004 : TextConst 'DEU=Es wurden keine alten ZDE-Zeilen gefunden.;ENU=No old ZDE-Lines has been found.';
+      C_KVS_ResourceUnknownErr@50003 : TextConst 'DEU=Bitte zuerst Ressource angeben.;ENU=Please enter Resource No. first.';
+      C_KVS_NoOldHeaderFoundErr@50005 : TextConst 'DEU=Es wurde weder eine ungebuchte noch eine gebuchte ZDE-Karte gefunden fÅr Ressource %1.;ENU=Neither a open nor a posted ZDE Card has been found for resource %1.';
+      C_KVS_FinishOldZDEFirstErr@50006 : TextConst 'DEU=Am %1 wurde eine ZDE-Karte gefunden, diese hat aber noch keine Zeilen. Bitte die alte ZDE-Karte zuerst erfassen, erst dann kann sie als Grundlage dienen.;ENU=On %1 a ZDE Card has been found, but without lines. Please finish the old ZDE-Card first, so that it can be used as a base.';
+
+    [EventSubscriber(Codeunit,5026225,OnBeforeReleaseZDEHeader)]
+    LOCAL PROCEDURE CheckTimesZDEHeaderOnRelease@50000(VAR ZDEHeaderVar@50000 : Record 5026244);
+    VAR
+      TimeCheckSetupLoc@50004 : Record 50615;
+      TimeCheckStageLoc@50003 : Record 50616;
+    BEGIN
+      //IF ZDEHeaderVar.Status <> ZDEHeaderVar.Status::released THEN BEGIN  // HIS.DAKO--
+      IF ZDEHeaderVar.Status = ZDEHeaderVar.Status::released THEN BEGIN     // HIS.DAKO++
+        EXIT;
+      END;
+
+      IF NOT TimeCheckSetupLoc.GET THEN BEGIN
+        EXIT;
+      END;
+      IF NOT TimeCheckSetupLoc."Time Check Activated" THEN BEGIN
+        EXIT;
+      END;
+
+      ZDEHeaderVar.CALCFIELDS("Qty. Allocated");
+      TimeCheckStageLoc.SETFILTER("From Minimum Working Time (H.)",'..%1',ZDEHeaderVar."Qty. Allocated");
+
+      // Keine Einrichtung oder Menge noch nicht erreicht.
+      IF NOT TimeCheckStageLoc.FINDLAST THEN BEGIN
+        EXIT;
+      END;
+
+      IF ZDEHeaderVar."Break Time" < TimeCheckStageLoc."Minimum Break (H.)" THEN BEGIN
+        ERROR(C_KVS_MakeMoreBreaksErr,
+          TimeCheckStageLoc."From Minimum Working Time (H.)",TimeCheckStageLoc."Minimum Break (H.)",
+          TimeCheckStageLoc."Minimum Break (H.)" - ZDEHeaderVar."Break Time",ZDEHeaderVar.Date);
+      END;
+      IF NOT TimeCheckStageLoc.Allowed THEN BEGIN
+        ERROR(C_KVS_BurnOutErr,ZDEHeaderVar.Date,TimeCheckStageLoc."From Minimum Working Time (H.)");
+      END;
+    END;
+
+    [EventSubscriber(Table,5026244,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE SetDefaultValuesInZDEHeaderInsert@50001(VAR Rec@50000 : Record 5026244;RunTrigger@50001 : Boolean);
+    VAR
+      StartTimeLoc@50008 : Time;
+      EndTimeLoc@50007 : Time;
+      BreakLoc@50006 : Decimal;
+    BEGIN
+      GetDefaultValues(Rec."No.",StartTimeLoc,EndTimeLoc,BreakLoc);
+      IF (BreakLoc = 0) AND
+         (StartTimeLoc = 0T) AND
+         (EndTimeLoc = 0T)
+      THEN BEGIN
+        EXIT;
+      END;
+
+      IF Rec."From Time" = 0T THEN BEGIN
+        Rec.VALIDATE("From Time",StartTimeLoc);
+      END;
+      IF Rec."To Time" = 0T THEN BEGIN
+        Rec.VALIDATE("To Time",EndTimeLoc);
+      END;
+      IF Rec."Break Time" = 0 THEN BEGIN
+        Rec.VALIDATE("Break Time",BreakLoc);
+      END;
+    END;
+
+    PROCEDURE GetDefaultValues@50002(ResNoPar@50003 : Code[20];VAR StartTimeVar@50000 : Time;VAR EndTimeVar@50001 : Time;VAR BreakVar@50002 : Decimal);
+    VAR
+      TimeCheckSetupLoc@50004 : Record 50615;
+      ResourceLoc@50005 : Record 156;
+      PSAWorkHourTemplateLoc@50006 : Record 5026276;
+    BEGIN
+      IF NOT TimeCheckSetupLoc.GET THEN BEGIN
+        EXIT;
+      END;
+
+      CASE TimeCheckSetupLoc."Default Time Source" OF
+        TimeCheckSetupLoc."Default Time Source"::None:
+          BEGIN
+            EXIT;
+          END;
+        TimeCheckSetupLoc."Default Time Source"::Setup:
+          BEGIN
+            StartTimeVar := TimeCheckSetupLoc."Default Start Time ZDE";
+            EndTimeVar := TimeCheckSetupLoc."Default End Time ZDE";
+            BreakVar := TimeCheckSetupLoc."Default Break in hrs.";
+          END;
+        TimeCheckSetupLoc."Default Time Source"::"Work Template":
+          BEGIN
+            IF ResourceLoc.GET(ResNoPar) THEN BEGIN
+              IF ResourceLoc."Working Hour Template" <> '' THEN BEGIN
+                PSAWorkHourTemplateLoc.GET(ResourceLoc."Working Hour Template");
+                StartTimeVar := PSAWorkHourTemplateLoc."Default Start Time ZDE";
+                EndTimeVar := PSAWorkHourTemplateLoc."Default End Time ZDE";
+                BreakVar := PSAWorkHourTemplateLoc."Default Break Time";
+              END;
+            END;
+          END;
+        TimeCheckSetupLoc."Default Time Source"::TempVision:
+          BEGIN
+            ERROR(C_KVS_TVNotImplementedErr);
+          END;
+      END;
+    END;
+
+    PROCEDURE CopyLastZDEtoZDE@50049(NoPar@50003 : Code[20];DatePar@50002 : Date);
+    VAR
+      ZDEHeaderLoc@50000 : Record 5026244;
+      ZDELineLoc@50016 : Record 5026243;
+      TEMPZDELineLoc@50018 : TEMPORARY Record 5026243;
+      NextLineNoLoc@50017 : Integer;
+    BEGIN
+      IF NoPar = '' THEN BEGIN
+        ERROR(C_KVS_ResourceUnknownErr);
+      END;
+
+      GetOldZDELines(TEMPZDELineLoc,NoPar,DatePar);
+      ZDEHeaderLoc.GET(NoPar,DatePar);
+      ZDEHeaderLoc.TESTFIELD(Status,ZDEHeaderLoc.Status::open);
+
+      IF TEMPZDELineLoc.ISEMPTY THEN BEGIN
+        ERROR(C_KVS_NoZDELinesFoundErr);
+      END;
+
+      ZDELineLoc.RESET;
+      ZDELineLoc.SETRANGE("ZDE No.",NoPar);
+      ZDELineLoc.SETRANGE(Date,DatePar);
+      IF ZDELineLoc.FINDLAST THEN BEGIN
+        NextLineNoLoc := ZDELineLoc."Line No.";
+      END;
+      NextLineNoLoc := NextLineNoLoc + 10000;
+
+      TEMPZDELineLoc.FINDSET(FALSE,FALSE);
+      REPEAT
+        //HIS281.DAKO++
+        IF TestJobNoForTimeRecording(TEMPZDELineLoc."Job No.") THEN BEGIN
+        //HIS281.DAKO--
+          ZDELineLoc.INIT;
+          ZDELineLoc.VALIDATE("ZDE No.",NoPar);
+          ZDELineLoc.VALIDATE(Date,DatePar);
+          ZDELineLoc."Line No." := NextLineNoLoc;
+          ZDELineLoc.VALIDATE("Res.-No.",NoPar);
+          ZDELineLoc.VALIDATE("Job No.",TEMPZDELineLoc."Job No.");
+          ZDELineLoc."Work Package Code" := TEMPZDELineLoc."Work Package Code";
+          ZDELineLoc."Phase Code" := TEMPZDELineLoc."Phase Code";
+          ZDELineLoc."Task Code" := TEMPZDELineLoc."Task Code";
+          ZDELineLoc."Step Code" := TEMPZDELineLoc."Step Code";
+          ZDELineLoc.VALIDATE("Work Package Code");
+          IF TEMPZDELineLoc."To-Do No." <> '' THEN BEGIN
+            ZDELineLoc.VALIDATE("To-Do No.",TEMPZDELineLoc."To-Do No.");
+          END;
+          ZDELineLoc.VALIDATE(Quantity,0);
+          ZDELineLoc.Description := TEMPZDELineLoc.Description;
+          ZDELineLoc."Description 2" := TEMPZDELineLoc."Description 2";
+          ZDELineLoc.INSERT(TRUE);
+          NextLineNoLoc := NextLineNoLoc + 10000;
+        // HIS281.DAKO++
+        END;
+        // HIS281.DAKO--
+      UNTIL TEMPZDELineLoc.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetOldZDELines@50053(VAR ZDELineBufferVar@50000 : Record 5026243;NoPar@50006 : Code[20];DatePar@50007 : Date);
+    VAR
+      LastPostedZDEHeaderLoc@50005 : Record 5026247;
+      LastZDEHeaderLoc@50004 : Record 5026244;
+      SourceZDELineLoc@50003 : Record 5026243;
+      SourcePostedZDELineLoc@50002 : Record 5026246;
+      SourcePostedLoc@50001 : Boolean;
+    BEGIN
+      LastZDEHeaderLoc.RESET;
+      LastZDEHeaderLoc.SETRANGE("No.",NoPar);
+      LastZDEHeaderLoc.SETFILTER(Date,'<%1',DatePar);
+      IF LastZDEHeaderLoc.FINDLAST THEN;
+
+      LastPostedZDEHeaderLoc.RESET;
+      LastPostedZDEHeaderLoc.SETRANGE("No.",NoPar);
+      LastPostedZDEHeaderLoc.SETFILTER(Date,'<%1',DatePar);
+      IF LastPostedZDEHeaderLoc.FINDLAST THEN;
+
+      IF (LastPostedZDEHeaderLoc.Date = 0D) AND
+         (LastZDEHeaderLoc.Date = 0D)
+      THEN BEGIN
+        ERROR(C_KVS_NoOldHeaderFoundErr,NoPar);
+      END;
+
+      SourcePostedLoc :=
+        (LastZDEHeaderLoc.Date < LastPostedZDEHeaderLoc.Date) OR
+        (LastZDEHeaderLoc.Date = 0D);
+
+      IF SourcePostedLoc THEN BEGIN
+        SourcePostedZDELineLoc.RESET;
+        SourcePostedZDELineLoc.SETRANGE("ZDE No.",LastPostedZDEHeaderLoc."No.");
+        SourcePostedZDELineLoc.SETRANGE(Date,LastPostedZDEHeaderLoc.Date);
+        SourcePostedZDELineLoc.FINDSET(FALSE,FALSE);
+        REPEAT
+          ZDELineBufferVar.TRANSFERFIELDS(SourcePostedZDELineLoc);
+          ZDELineBufferVar."Job No." := SourcePostedZDELineLoc."Job No.";
+          ZDELineBufferVar.INSERT(FALSE);
+        UNTIL SourcePostedZDELineLoc.NEXT = 0;
+      END ELSE BEGIN
+        SourceZDELineLoc.RESET;
+        SourceZDELineLoc.SETRANGE("ZDE No.",LastZDEHeaderLoc."No.");
+        SourceZDELineLoc.SETRANGE(Date,LastZDEHeaderLoc.Date);
+        IF NOT SourceZDELineLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+          ERROR(C_KVS_FinishOldZDEFirstErr,LastZDEHeaderLoc.Date);
+        END;
+        REPEAT
+          ZDELineBufferVar := SourceZDELineLoc;
+          ZDELineBufferVar.INSERT(FALSE);
+        UNTIL SourceZDELineLoc.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE TestJobNoForTimeRecording@50003(JobNoPar@5025850 : Code[20]) : Boolean;
+    VAR
+      Job@50000 : Record 167;
+    BEGIN
+      // HIS281.DAKO++
+      IF JobNoPar = '' THEN BEGIN
+        EXIT(TRUE);
+      END;
+
+      IF NOT Job.GET(JobNoPar) THEN
+        EXIT(FALSE);
+      IF (Job.Status = Job.Status::Completed) OR
+         (Job."Closing Invoice created")
+      THEN
+        EXIT(FALSE);
+
+      IF (Job.Blocked <> Job.Blocked::" ") THEN
+        EXIT(FALSE);
+      IF (Job."Job Posting in Quote" AND NOT (Job.Status IN [Job.Status::Quote,Job.Status::Open])) OR
+         (NOT Job."Job Posting in Quote" AND NOT (Job.Status IN [Job.Status::Open]))
+      THEN BEGIN
+        EXIT(FALSE);
+      END;
+      EXIT(TRUE);
+      // HIS281.DAKO--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     73           Created
+                              85           New Field "Default Time Source"
+                              234          New Functions CopyLastZDEtoZDE, GetOldZDELines
+
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS281  2021-06-15  DAKO   200050530    New Function "TestJobNoForTimeRecording"
+    }
+    END.
+  }
+}
+

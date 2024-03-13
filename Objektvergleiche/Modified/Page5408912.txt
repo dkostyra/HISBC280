@@ -1,0 +1,517 @@
+OBJECT Page 5408912 Fieldmapping
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.05.19;
+    Time=12:00:00;
+    Version List=ECM2.1.07;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Feldzuordnung;
+               ENU=Fieldmapping];
+    SourceTable=Table5408912;
+    PageType=Document;
+    RefreshOnActivate=Yes;
+    OnInit=BEGIN
+             DelayedProcessingEnable := TRUE;
+             PDFEnable := TRUE;
+             MultipleArchivingEnable := TRUE;
+             RevisionEnable := TRUE;
+             FieldmapEnable := TRUE;
+             //003.HAG/kh start
+             LimitEnable := TRUE;
+             //003.HAG/kh end
+             //004.HAG/kh start
+             ECMBridgeEnable := TRUE;
+             DirectAccessEnable := FALSE;
+             //004.HAG/kh end
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       OnAfterGetCurrRecord;
+
+                       IF IsLocked THEN
+                         FieldmapEnable := FALSE
+                       ELSE
+                         FieldmapEnable := TRUE;
+                       CurrPage.UPDATE;
+                     END;
+
+    OnNewRecord=BEGIN
+                  FldMapHead.RESET;
+                  IF FldMapHead.FINDLAST THEN
+                    "Entry No." := FldMapHead."Entry No." + 1
+                  ELSE
+                    "Entry No." := 1;
+
+                  OnAfterGetCurrRecord;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1000000021;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zuordnung;
+                                 ENU=Mapping] }
+      { 1000000023;2 ;Action    ;
+                      CaptionML=[DEU=Zeilen anlegen;
+                                 ENU=Create lines];
+                      Image=EditList;
+                      OnAction=BEGIN
+                                 CreateLines;
+                               END;
+                                }
+      { 1000000028;2 ;Action    ;
+                      CaptionML=[DEU=Leere Zeilen l”schen;
+                                 ENU=Delete empty lines];
+                      Image=delete;
+                      OnAction=BEGIN
+                                 DeleteEmptyLines;
+                               END;
+                                }
+      { 1000000025;2 ;Action    ;
+                      CaptionML=[DEU=Zeilen erg„nzen;
+                                 ENU=Add lines];
+                      Image=Add;
+                      OnAction=VAR
+                                 SaperionField@1000000002 : Record 5408908;
+                                 FldMapLine@1000000001 : Record 5408913;
+                                 LineNo@1000000000 : Integer;
+                                 FldMapLineLoc@1000000003 : Record 5408913;
+                               BEGIN
+                                 SaperionField.SETRANGE("Schema Name",Schema);
+                                 IF SaperionField.FIND('-') THEN BEGIN
+                                   LineNo := 0;
+                                   FldMapLine.SETRANGE("Entry No.","Entry No.");
+                                   IF FldMapLine.FIND('-') THEN BEGIN
+                                     REPEAT
+                                       IF FldMapLine."Line No." > LineNo THEN
+                                         LineNo := FldMapLine."Line No.";
+                                     UNTIL FldMapLine.NEXT = 0;
+                                   END;
+                                   LineNo += 10000;
+                                   REPEAT
+                                     FldMapLineLoc.SETRANGE("Entry No.","Entry No.");
+                                     FldMapLineLoc.SETRANGE("Schema Field No.",SaperionField."No.");
+                                     IF NOT FldMapLineLoc.FINDFIRST THEN BEGIN
+                                       FldMapLine.INIT;
+                                       FldMapLine."Entry No." := "Entry No.";
+                                       FldMapLine."Line No." := LineNo;
+                                       FldMapLine."Table ID" := "Table ID";
+                                       FldMapLine.Schema := Schema;
+                                       FldMapLine."Schema Field No." := SaperionField."No.";
+                                       FldMapLine.Displayfield := FALSE;
+                                       FldMapLine.Editfield := FALSE;
+                                       FldMapLine.INSERT;
+                                       LineNo += 10000;
+                                     END;
+                                   UNTIL SaperionField.NEXT = 0;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1000000004;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                Enabled=FieldmapEnable }
+
+    { 1000000001;2;Field  ;
+                SourceExpr="Action Type";
+                OnValidate=BEGIN
+                             ActionTypeOnAfterValidate;
+                           END;
+
+                ImplicitType=Option }
+
+    { 1000000003;2;Field  ;
+                SourceExpr="Action Object";
+                OnValidate=BEGIN
+                             ActionObjectOnAfterValidate;
+                           END;
+
+                ImplicitType=Option }
+
+    { 1000000027;2;Field  ;
+                SourceExpr="Schema Type";
+                OnValidate=BEGIN
+                             SchemaTypeOnAfterValidate;
+                           END;
+
+                ImplicitType=Option }
+
+    { 1000000005;2;Field  ;
+                SourceExpr=Schema;
+                ImplicitType=Text250 }
+
+    { 1000000045;2;Field  ;
+                SourceExpr="Field No. Schema Extension";
+                LookupPageID=Field;
+                ImplicitType=Integer }
+
+    { 1000000008;2;Group  ;
+                GroupType=GridLayout;
+                Layout=Rows }
+
+    { 1000000010;3;Group  ;
+                CaptionML=[DEU=Tabellen ID und Bezeichnung;
+                           ENU=Table ID and Description];
+                GroupType=Group;
+                Layout=Columns }
+
+    { 1000000009;4;Field  ;
+                SourceExpr="Table ID";
+                LookupPageID=Object;
+                OnValidate=BEGIN
+                             TableIDOnAfterValidate;
+                           END;
+
+                ShowCaption=No;
+                ImplicitType=Integer }
+
+    { 1000000015;4;Field  ;
+                SourceExpr="Table Caption";
+                Editable=FALSE;
+                ShowCaption=No;
+                ImplicitType=Text249 }
+
+    { 1000000013;2;Field  ;
+                SourceExpr=Description;
+                ImplicitType=Text50 }
+
+    { 1000000011;2;Field  ;
+                SourceExpr=Hide;
+                ImplicitType=Boolean }
+
+    { 1000000039;2;Field  ;
+                SourceExpr=Disabled;
+                ImplicitType=Boolean }
+
+    { 1000000024;2;Field  ;
+                SourceExpr="Multiple Archiving";
+                Enabled=MultipleArchivingEnable;
+                OnValidate=BEGIN
+                             MultipleArchivingOnAfterValida;
+                           END;
+
+                ImplicitType=Option }
+
+    { 1000000031;2;Field  ;
+                SourceExpr=Revision;
+                Enabled=RevisionEnable;
+                ImplicitType=Boolean }
+
+    { 1000000044;2;Field  ;
+                SourceExpr="Add Business Paper";
+                ImplicitType=Boolean }
+
+    { 1000000032;2;Field  ;
+                SourceExpr="Business Paper Code";
+                OnValidate=BEGIN
+                             IF "Business Paper Code" = '' THEN
+                               "Add Business Paper" := FALSE
+                             ELSE
+                               "Add Business Paper" := TRUE
+                           END;
+
+                ImplicitType=Text30 }
+
+    { 1000000047;2;Field  ;
+                SourceExpr="PDF Name Template";
+                ImplicitType=Text250 }
+
+    { 1000000007;1;Group  ;
+                CaptionML=ENU=ECMBridge;
+                Visible=ECMBridgeEnable;
+                GroupType=Group }
+
+    { 1000000022;2;Field  ;
+                SourceExpr="Default Mapping";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 1000000018;2;Field  ;
+                SourceExpr="Hitlist Result Limit";
+                Enabled=LimitEnable;
+                ImplicitType=Integer }
+
+    { 1000000048;2;Field  ;
+                SourceExpr="Fileplan Counter";
+                ImplicitType=Boolean }
+
+    { 1000000049;2;Field  ;
+                SourceExpr=OpenIndexMask;
+                ImplicitType=Boolean }
+
+    { 1000000017;1;Group  ;
+                CaptionML=[DEU=SAPERION Direktzugriff Allgemein;
+                           ENU=SAPERION Direct Access General];
+                Visible=DirectAccessEnable;
+                GroupType=Group }
+
+    { 1000000019;2;Field  ;
+                SourceExpr=Mask;
+                ImplicitType=Text50 }
+
+    { 1000000033;2;Field  ;
+                SourceExpr="Delayed Archiving";
+                ImplicitType=Boolean }
+
+    { 1000000030;2;Field  ;
+                SourceExpr="Delayed Processing";
+                Enabled=DelayedProcessingEnable;
+                ImplicitType=Boolean }
+
+    { 1000000034;2;Field  ;
+                SourceExpr="Use Macros";
+                ImplicitType=Boolean }
+
+    { 1000000035;2;Field  ;
+                SourceExpr="Direct Query";
+                ImplicitType=Boolean }
+
+    { 1000000026;2;Field  ;
+                SourceExpr="ECMBridge Schema";
+                ImplicitType=Text250 }
+
+    { 1000000029;1;Group  ;
+                CaptionML=[DEU=SAPERION Direktzugriff Erweitert;
+                           ENU=SAPERION Direct Access Extended];
+                Visible=DirectAccessEnable;
+                GroupType=Group }
+
+    { 1000000036;2;Field  ;
+                SourceExpr="Next Mapping No.";
+                ImplicitType=Integer }
+
+    { 1000000037;2;Field  ;
+                SourceExpr="Cursor Export";
+                ImplicitType=Boolean }
+
+    { 1000000038;2;Field  ;
+                SourceExpr=Filename;
+                ImplicitType=Text250 }
+
+    { 1000000040;2;Field  ;
+                SourceExpr=Mode;
+                ImplicitType=Integer }
+
+    { 1000000041;2;Field  ;
+                SourceExpr="Only Search Data";
+                ImplicitType=Boolean }
+
+    { 1000000042;2;Field  ;
+                SourceExpr="Query Mask";
+                ImplicitType=Text50 }
+
+    { 1000000043;2;Field  ;
+                SourceExpr="Use MediaData";
+                ImplicitType=Boolean }
+
+    { 1000000020;1;Part   ;
+                Name=Lines;
+                SubPageLink=Entry No.=FIELD(Entry No.);
+                PagePartID=Page5408913;
+                Visible=ECMBridgeEnable;
+                Enabled=FieldmapEnable }
+
+    { 1000000046;1;Part   ;
+                Name=LinesDA;
+                SubPageLink=Entry No.=FIELD(Entry No.);
+                PagePartID=Page5408945;
+                Visible=DirectAccessEnable;
+                Enabled=FieldmapEnable;
+                PartType=Page }
+
+    { 1000000002;1;Group  ;
+                CaptionML=[DEU=Erweitert;
+                           ENU=Extended];
+                Enabled=FieldmapEnable;
+                GroupType=Group }
+
+    { 1000000006;2;Field  ;
+                SourceExpr=IsLocked;
+                Editable=false;
+                ImplicitType=Boolean }
+
+    { 1000000012;2;Field  ;
+                SourceExpr="Changed by";
+                ImplicitType=Text50 }
+
+    { 1000000014;2;Field  ;
+                SourceExpr="Changed at";
+                ImplicitType=Date }
+
+    { 1000000016;2;Field  ;
+                SourceExpr="Changed on";
+                ImplicitType=Time }
+
+  }
+  CODE
+  {
+    VAR
+      FldMapHead@1000000000 : Record 5408912;
+      Text0001@1000000001 : TextConst 'DEU=Diese Aktion l”scht die bestehenden Zeilen und legt neue an.\Wollen Sie fortfahren?;ENU=This action deletes existing lines and creates new ones.\Do you want to continue?';
+      Text0002@1000000002 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Cancelled by user.';
+      RevisionEnable@19024943 : Boolean INDATASET;
+      MultipleArchivingEnable@19041451 : Boolean INDATASET;
+      PDFEnable@19076157 : Boolean INDATASET;
+      DelayedProcessingEnable@19068898 : Boolean INDATASET;
+      FieldmapEnable@1000000003 : Boolean;
+      LimitEnable@1000000004 : Boolean INDATASET;
+      ECMBridgeEnable@1000000005 : Boolean;
+      DirectAccessEnable@1000000006 : Boolean;
+
+    PROCEDURE CreateLines@1000000000();
+    VAR
+      SaperionField@1000000001 : Record 5408908;
+      FldMapLine@1000000000 : Record 5408913;
+      LineNo@1000000002 : Integer;
+    BEGIN
+      //TESTFIELD(Schema);
+      SaperionField.SETRANGE("Schema Name",Schema);
+      SaperionField.SETRANGE("Schema Type","Schema Type");
+      IF SaperionField.FINDSET THEN BEGIN
+        FldMapLine.SETRANGE("Entry No.","Entry No.");
+        IF FldMapLine.FINDFIRST THEN BEGIN
+          IF NOT CONFIRM(Text0001,FALSE) THEN
+            ERROR(Text0002);
+          FldMapLine.DELETEALL;
+        END;
+        LineNo := 10000;
+        REPEAT
+          FldMapLine.INIT;
+          FldMapLine."Entry No." := "Entry No.";
+          FldMapLine."Line No." := LineNo;
+          FldMapLine."Table ID" := "Table ID";
+          FldMapLine.Schema := Schema;
+          FldMapLine."Schema Field No." := SaperionField."No.";
+          FldMapLine.INSERT;
+          LineNo += 10000;
+        UNTIL SaperionField.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE DeleteEmptyLines@1000000001();
+    VAR
+      FldMapLine@1000000000 : Record 5408913;
+    BEGIN
+      FldMapLine.SETRANGE("Entry No.","Entry No.");
+      FldMapLine.SETRANGE("NAV Field No.",0);
+      FldMapLine.SETRANGE("Alternative Value",'');
+      FldMapLine.SETRANGE(SortOrder,0);
+      FldMapLine.DELETEALL;
+      FldMapLine.RESET;
+    END;
+
+    PROCEDURE UpdateControls@1000000006();
+    BEGIN
+      IF ("Multiple Archiving" = "Multiple Archiving"::Yes) OR ("Multiple Archiving" = "Multiple Archiving"::Ask) THEN
+        RevisionEnable := TRUE
+      ELSE BEGIN
+        RevisionEnable := FALSE;
+        Revision := FALSE;
+      END;
+
+      IF "Action Type" = "Action Type"::Query THEN BEGIN
+        Revision := FALSE;
+        "Delayed Processing" := FALSE;
+        "Multiple Archiving" := "Multiple Archiving"::No;
+      END;
+
+      MultipleArchivingEnable := "Action Type" = "Action Type"::Archive;
+      RevisionEnable := "Action Type" = "Action Type"::Archive;
+      PDFEnable := "Action Object" = "Action Object"::Report;
+      DelayedProcessingEnable := "Action Type" = "Action Type"::Archive;
+      //003.HAG/kh start
+      LimitEnable := ("Action Type" = "Action Type"::Query) OR ("Action Type" = "Action Type"::Category);
+      //003.HAG/kh end
+    END;
+
+    LOCAL PROCEDURE ActionTypeOnAfterValidate@19036612();
+    BEGIN
+      UpdateControls;
+    END;
+
+    LOCAL PROCEDURE ActionObjectOnAfterValidate@19066022();
+    BEGIN
+      UpdateControls;
+    END;
+
+    LOCAL PROCEDURE TableIDOnAfterValidate@19033357();
+    BEGIN
+      CALCFIELDS("Table Caption");
+    END;
+
+    LOCAL PROCEDURE MultipleArchivingOnAfterValida@19051342();
+    BEGIN
+      UpdateControls;
+    END;
+
+    LOCAL PROCEDURE OnAfterGetCurrRecord@19077479();
+    BEGIN
+      xRec := Rec;
+      UpdateControls;
+      SchemaTypeOnAfterValidate;
+    END;
+
+    LOCAL PROCEDURE SchemaTypeOnAfterValidate@1000000002();
+    BEGIN
+      IF "Schema Type" = "Schema Type"::ECMBridge THEN BEGIN
+        ECMBridgeEnable := TRUE;
+        DirectAccessEnable := FALSE;
+      END ELSE BEGIN
+        ECMBridgeEnable := FALSE;
+        DirectAccessEnable := TRUE;
+      END;
+    END;
+
+    BEGIN
+    {
+      ------------------------------------------------------------------------------
+      Henrichsen AG
+      Module : ECMBridge ()
+      ------------------------------------------------------------------------------
+      Page for ECMBridge Addin
+      ------------------------------------------------------------------------------
+      Dev       Name
+      ------------------------------------------------------------------------------
+      HAG/sr    Stefan Reck
+      HAG/kh    Klaus Haslach
+
+      ------------------------------------------------------------------------------
+      No.       Date        Dev     ToDo        Description
+      ------------------------------------------------------------------------------
+      000       2012-12-17  HAG/sr              Create page ...
+      001       2015-01-28  HAG/kh              Add Field "Field No. Schema Extension"
+      002       2015-08-07  HAG/kh              Add Action "Add Fields"
+      003       2015-08-27  HAG/kh              Added Field "Hitlist Result Limit"
+      004       2015-10-29  HAG/kh              Implementing SAPERION Direct Access
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION
+      ---------------------------------------------------------------
+      Dev Name
+      ---------------------------------------------------------------
+      kha Klaus Haslach
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2018-07-02  kha  J988         add field Fileplan Counter
+      002 2019-05-17  kha               add field OpenIndexMask
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,22 @@
+OBJECT Codeunit 5025901 Used for UPG PSA10.00.40
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.08.18;
+    Time=12:00:00;
+    Version List=UPG PSA10.00.40;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

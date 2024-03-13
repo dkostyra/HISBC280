@@ -1,0 +1,506 @@
+OBJECT Page 67456 Posted Purchase Adv. Invoice
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.18;
+    Time=12:00:00;
+    Version List=AZ10.00.20,PSA11.00.20;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Geb. Einkaufsanzahlungsrechnung;
+               ENU=Posted Purchase Advance Invoice];
+    InsertAllowed=No;
+    SourceTable=Table122;
+    SourceTableView=SORTING(Advance,No.)
+                    WHERE(Advance=CONST(Yes));
+    PageType=Document;
+    RefreshOnActivate=Yes;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 53      ;1   ;ActionGroup;
+                      CaptionML=[DEU=R&echnung;
+                                 ENU=&Invoice];
+                      Image=Invoice }
+      { 45      ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      ApplicationArea=#KVSAZBase;
+                      RunObject=Page 400;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 55      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ApplicationArea=#KVSAZBase;
+                      RunObject=Page 66;
+                      RunPageLink=Document Type=CONST(Posted Invoice),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 89      ;2   ;Action    ;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ApplicationArea=#KVSAZBase;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 // START PSA003.stw
+                                 ShowDimensions;
+                                 // STOP PSA003.stw
+                               END;
+                                }
+      { 1140004 ;2   ;Separator  }
+      { 1140005 ;2   ;Action    ;
+                      Name=PostedPurchDocBeginningText;
+                      CaptionML=[DEU=V&ortext;
+                                 ENU=&Beginning Text];
+                      ApplicationArea=#KVSAZBase;
+                      RunObject=Page 5048864;
+                      RunPageLink=Document Type=CONST(Invoice),
+                                  Document No.=FIELD(No.),
+                                  Document Line No.=CONST(0),
+                                  Position=CONST(Previous Text);
+                      Image=BeginningText }
+      { 1140006 ;2   ;Action    ;
+                      Name=PostedPurchDocEndingText;
+                      CaptionML=[DEU=N&achtext;
+                                 ENU=&Ending Text];
+                      ApplicationArea=#KVSAZBase;
+                      RunObject=Page 5048864;
+                      RunPageLink=Document Type=CONST(Invoice),
+                                  Document No.=FIELD(No.),
+                                  Document Line No.=CONST(0),
+                                  Position=CONST(After Text);
+                      Image=EndingText }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 56      ;1   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      ApplicationArea=#KVSAZBase;
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // Start PSA007.dde
+                                 PurchInvHeader := Rec;
+                                 // Stop PSA007.dde
+                                 CurrPage.SETSELECTIONFILTER(PurchInvHeader);
+                                 PurchInvHeader.PrintRecords(TRUE);
+                               END;
+                                }
+      { 57      ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      ApplicationArea=#KVSAZBase;
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Buy-from Vendor No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 59  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Buy-from Vendor Name";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 5025852;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Buy-from Vendor Name 2";
+                Importance=Additional;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 5025853;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Buy-from Vendor Name 3";
+                Importance=Additional;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 61  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Buy-from Address";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 63  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Buy-from Address 2";
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Buy-from Post Code";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 65  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Buy-from City";
+                Editable=FALSE;
+                ImplicitType=Text30 }
+
+    { 67  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Buy-from Contact";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 12  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Posting Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 71  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Document Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 5025850;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Job No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 5025851;2;Field     ;
+                DrillDown=No;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Job Description";
+                ImplicitType=Text100 }
+
+    { 81  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Order No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 83  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Pre-Assigned No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 14  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Vendor Invoice No.";
+                Editable=FALSE;
+                ImplicitType=Code35 }
+
+    { 7   ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Order Address Code";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 10  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Purchaser Code";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 92  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Responsibility Center";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 113 ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Adv. Source Type";
+                Editable=FALSE;
+                ImplicitType=Option }
+
+    { 115 ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Adv. Source No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 16  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="No. Printed";
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 52  ;1   ;Part      ;
+                Name=PurchInvLines;
+                ApplicationArea=#KVSAZBase;
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page67457 }
+
+    { 1905885101;1;Group  ;
+                CaptionML=[DEU=Fakturierung;
+                           ENU=Invoicing] }
+
+    { 18  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Pay-to Vendor No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 20  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Pay-to Name";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 5025854;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Pay-to Name 2";
+                Importance=Additional;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 5025855;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Pay-to Name 3";
+                Importance=Additional;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 22  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Pay-to Address";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 24  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Pay-to Address 2";
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 78  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Pay-to Post Code";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 26  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Pay-to City";
+                Editable=FALSE;
+                ImplicitType=Text30 }
+
+    { 28  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Pay-to Contact";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 72  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 74  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 30  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Payment Terms Code";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 32  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Due Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 34  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Payment Discount %";
+                Editable=FALSE;
+                ImplicitType=Decimal }
+
+    { 36  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Pmt. Discount Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 84  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Payment Method Code";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 1906801201;1;Group  ;
+                CaptionML=[DEU=Lieferung;
+                           ENU=Shipping] }
+
+    { 38  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to Name";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 5025856;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to Name 2";
+                Importance=Additional;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 5025857;2;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to Name 3";
+                Importance=Additional;
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 40  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to Address";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 42  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to Address 2";
+                Editable=FALSE;
+                ImplicitType=Text50 }
+
+    { 8   ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to Post Code";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 44  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to City";
+                Editable=FALSE;
+                ImplicitType=Text30 }
+
+    { 46  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Ship-to Contact";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 1907468901;1;Group  ;
+                CaptionML=[DEU=Auáenhandel;
+                           ENU=Foreign Trade] }
+
+    { 87  ;2   ;Field     ;
+                ApplicationArea=#KVSAZBase;
+                SourceExpr="Currency Code";
+                OnAssistEdit=BEGIN
+                               ChangeExchangeRate.SetParameter("Currency Code","Currency Factor","Posting Date");
+                               ChangeExchangeRate.EDITABLE(FALSE);
+                               IF ChangeExchangeRate.RUNMODAL = ACTION::OK THEN BEGIN
+                                 "Currency Factor" := ChangeExchangeRate.GetParameter;
+                                 MODIFY;
+                               END;
+                               CLEAR(ChangeExchangeRate);
+                             END;
+
+                ImplicitType=Code10 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                ApplicationArea=#KVSAZBase;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#KVSAZBase;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PurchInvHeader@1000 : Record 122;
+      ChangeExchangeRate@1001 : Page 511;
+      _PSA_@5025850 : Boolean;
+      GeneralLib@5025851 : Codeunit 5048750;
+
+    BEGIN
+    {
+      ----------------------------------------------
+      Kumavision AG : Modul Advance (Anzahlungen)
+      ----------------------------------------------
+      No. Date     Sign   Description
+      ----------------------------------------------
+      00  17.04.03 AZ.mr  Designed
+      01  14.01.09 az.mz  Button 'Invoice' 'list' changed Propertie Action from Lookupform to RunObject
+      02  28.04.09 mz 1062 Button 'Invoice' 'List' delete Propertie Action  RunObject and Code in On Push
+      003 2016-08-11  mr                not necessary Shippment fields deleted
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dde  Daniel Detzel
+      kpk
+      mbr  Marcel Braun
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      01  2007-11-05  kpk  3072         "Invoice" Menu Button -> New Meu Item "Header" & "Footer" Text
+                                        "Line" Menu Button - > New Menu Item "Headline" & "Extended Line"
+                                        New "Document Header" Command button "Header" & "Footer" Text
+      02  2010-11-18  MR                adaption to KFW (Text Tables changed)
+      003 2012-07-10  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet
+      004 2014-11-26  stw  610          Show Job No. & Description
+      005 2015-08-19  stw  868          Add Name 2 + 3
+      006 2016-03-07  dde  1132         ECM Bridge
+      007 2016-03-23  dde  1153         Filter for printing document corrected.
+      008 2017-08-01  mbr  1668         Renamed actions <Page Posted Purchase Document Text> to
+                                        "PostedPurchDocBeginningText" and "PostedPurchDocEndingText"
+      009 2018-09-13  dm   2067         ECM Removed
+    }
+    END.
+  }
+}
+

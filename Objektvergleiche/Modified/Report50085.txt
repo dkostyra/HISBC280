@@ -1,0 +1,147 @@
+OBJECT Report 50085 Set Company Contact
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
+  }
+  PROPERTIES
+  {
+  }
+  DATASET
+  {
+    { 50000;   ;DataItem;Sales Header        ;
+               DataItemTable=Table36;
+               DataItemTableView=WHERE(Sell-to Contact=FILTER(<>''));
+               OnAfterGetRecord=BEGIN
+                                  "Sales Header"."Company Contact No." := GetCompanyContact("Sales Header"."Sell-to Contact No.");
+                                  "Sales Header".MODIFY;
+                                END;
+                                 }
+
+    { 50001;0  ;DataItem;Purchase Header     ;
+               DataItemTable=Table38;
+               DataItemTableView=WHERE(Buy-from Contact No.=FILTER(<>''));
+               OnAfterGetRecord=BEGIN
+                                  "Purchase Header"."Company Contact No." := GetCompanyContact("Purchase Header"."Buy-from Contact No.");
+                                  "Purchase Header".MODIFY;
+                                END;
+                                 }
+
+    { 50003;0  ;DataItem;Sales Header Archive;
+               DataItemTable=Table5107;
+               DataItemTableView=WHERE(Sell-to Contact No.=FILTER(<>''));
+               OnAfterGetRecord=BEGIN
+                                  "Sales Header Archive"."Company Contact No." := GetCompanyContact("Sales Header Archive"."Sell-to Contact No.");
+                                  "Sales Header Archive".MODIFY;
+                                END;
+                                 }
+
+    { 50004;0  ;DataItem;Purchase Header Archive;
+               DataItemTable=Table5109;
+               DataItemTableView=WHERE(Buy-from Contact No.=FILTER(<>''));
+               OnAfterGetRecord=BEGIN
+                                  "Purchase Header Archive"."Company Contact No." := GetCompanyContact("Purchase Header Archive"."Buy-from Contact No.");
+                                  "Purchase Header Archive".MODIFY;
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE GetCompanyContact@50001(ContactNo@50000 : Code[20]) : Code[20];
+    VAR
+      rCont@50001 : Record 5050;
+    BEGIN
+      rCont.GET(ContactNo);
+      IF rCont.Type = rCont.Type::Company THEN
+        EXIT(rCont."No.")
+      ELSE
+        EXIT(rCont."Company No.");
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+    <?xml version="1.0" encoding="utf-8"?>
+<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+    </DataSource>
+  </DataSources>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <Height>2in</Height>
+        <Style />
+      </Body>
+      <Width>6.5in</Width>
+      <Page>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportID>0eeb6585-38ae-40f1-885b-8d50088d51b4</rd:ReportID>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+</Report>
+    END_OF_RDLDATA
+  }
+}
+

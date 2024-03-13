@@ -1,0 +1,116 @@
+OBJECT Page 5128141 aWF - To-do ARC CMT SubPage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.11.17;
+    Time=12:00:00;
+    Version List=WKFL5.14;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Aufgabe Textzeilenarchiv;
+               ENU=To-do Comments Archive];
+    SourceTable=Table5128114;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 5128014;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5128013;1;Group     ;
+                GroupType=Repeater }
+
+    { 5128012;2;Field     ;
+                SourceExpr="Workflow Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5128011;2;Field     ;
+                SourceExpr=Type;
+                Visible=FALSE;
+                ImplicitType=Option }
+
+    { 5128010;2;Field     ;
+                SourceExpr=Code;
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 5128009;2;Field     ;
+                SourceExpr=Date;
+                ImplicitType=Date }
+
+    { 5128008;2;Field     ;
+                SourceExpr=Text;
+                ImplicitType=Text250 }
+
+    { 5128007;2;Field     ;
+                SourceExpr="Public Comment";
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 5128006;2;Field     ;
+                SourceExpr="Use in E-mail Notification";
+                ImplicitType=Boolean }
+
+    { 5128015;2;Field     ;
+                SourceExpr="Version No.";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 5128016;2;Field     ;
+                SourceExpr="Doc. No. Occurrence";
+                Visible=FALSE;
+                ImplicitType=Integer }
+
+    { 5128005;2;Field     ;
+                SourceExpr="Created By";
+                Visible=FALSE;
+                ImplicitType=Code50 }
+
+    { 5128004;2;Field     ;
+                SourceExpr="Created On";
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 5128003;2;Field     ;
+                SourceExpr="Created At";
+                Visible=FALSE;
+                ImplicitType=Time }
+
+    { 5128002;2;Field     ;
+                SourceExpr="Changed By";
+                Visible=FALSE;
+                ImplicitType=Code50 }
+
+    { 5128001;2;Field     ;
+                SourceExpr="Changed On";
+                Visible=FALSE;
+                ImplicitType=Date }
+
+    { 5128000;2;Field     ;
+                SourceExpr="Changed At";
+                Visible=FALSE;
+                ImplicitType=Time }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ####
+      ## Minor Release 14
+      ####
+
+      No. Proj.To-do   Dev Date   Typ Description
+      ====================================================================
+      001 WKF6.00-050  SHe 250917 NEW - Created
+                                        + Copy from 5128041 / "aWF - To-do Comments Subform"
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,1922 @@
+OBJECT Page 5056278 User Card Vol.2/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.02.21;
+    Time=21:14:40;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Benutzerkarte Vol.2;
+               ENU=User Card Vol.2];
+    InsertAllowed=No;
+    SourceTable=Table5056445;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 GuStdServices.TvUserPermissionCheckPage(CurrPage.OBJECTID(FALSE),GoPermissionType);
+                 IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                   CurrPage.EDITABLE(FALSE);
+                   GbPermissionEnabled := FALSE;
+                 END ELSE BEGIN
+                   GbPermissionEnabled := TRUE;
+                 END;
+
+                 IF GcUserNo <> '' THEN BEGIN
+                   Rec.RESET;
+                   FILTERGROUP(4);
+                   Rec.SETRANGE(Rec."User No.",GcUserNo);
+                   Rec.SETRANGE(Rec."Line No.",10000);
+                   IF NOT Rec.FIND('-') THEN BEGIN
+                     Rec.INIT;
+                     Rec."User No." := GcUserNo;
+                     Rec."Line No." := 10000;
+                     Rec.INSERT;
+                   END;
+                   FILTERGROUP(0);
+                 END;
+               END;
+
+    OnModifyRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     IF GoPermissionType = GoPermissionType::read THEN BEGIN
+                       ERROR(TgError999);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000007;  ;ActionContainer;
+                      ActionContainerType=NewDocumentItems }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000009;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Benutzernr.;
+                           ENU=User No.];
+                ApplicationArea=#All;
+                SourceExpr="User No.";
+                Editable=FALSE;
+                ImplicitType=Code50 }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Zeilennr.;
+                           ENU=Line No.];
+                ApplicationArea=#All;
+                SourceExpr="Line No.";
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 1900000001;1;Group  ;
+                CaptionML=[DEU=Zeitverarbeitung Variable Positionierung;
+                           ENU=Time Processing variable positioning] }
+
+    { 1000000000;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Variable Pos. Active (1-57)";
+                ImplicitType=Boolean }
+
+    { 1000000001;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Output FDC-Entries Inactive";
+                ImplicitType=Boolean }
+
+    { 1000000003;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Coming Orig. VarPos";
+                OnValidate=VAR
+                             LiMaxFDCPos@1000000000 : Integer;
+                           BEGIN
+                             IF ("TP/Coming Orig. VarPos" < 0) OR ("TP/Coming Orig. VarPos" >= 56) THEN
+                               ERROR(TgError010);
+
+                             IF ("TP/Coming Orig. VarPos" = 0) THEN BEGIN
+                               "TP/Coming Act. VarPos" := 0;
+                               "TP/Coming Targ. VarPos" := 0;
+                             END;
+
+                             IF ("TP/Coming Orig. VarPos" > 0) AND ("TP/Coming Orig. VarPos" <= 55) THEN BEGIN
+                               "TP/Coming Act. VarPos" := "TP/Coming Orig. VarPos" + 1;
+                               "TP/Coming Targ. VarPos" := "TP/Coming Orig. VarPos" + 2;
+                               IF ("TP/Leaving Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Coming Orig. VarPos" >= "TP/Leaving Orig. VarPos") AND ("TP/Coming Orig. VarPos" <= "TP/Leaving Targ. VarPos")) OR
+                                    (("TP/Coming Targ. VarPos" >= "TP/Leaving Orig. VarPos") AND ("TP/Coming Targ. VarPos" <= "TP/Leaving Targ. VarPos")) THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                               END;
+                               IF ("TP/Errand Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Coming Orig. VarPos" = "TP/Errand Orig. VarPos") OR ("TP/Coming Orig. VarPos" = "TP/Errand Orig. VarPos" + 1)) OR
+                                    (("TP/Coming Act. VarPos" = "TP/Errand Orig. VarPos") OR ("TP/Coming Act. VarPos" = "TP/Errand Orig. VarPos" + 1)) OR
+                                    (("TP/Coming Targ. VarPos" = "TP/Errand Orig. VarPos") OR ("TP/Coming Targ. VarPos" = "TP/Errand Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Coming Orig. VarPos" = "TP/Break Orig. VarPos") OR ("TP/Coming Orig. VarPos" = "TP/Break Orig. VarPos" + 1)) OR
+                                    (("TP/Coming Act. VarPos" = "TP/Break Orig. VarPos") OR ("TP/Coming Act. VarPos" = "TP/Break Orig. VarPos" + 1)) OR
+                                    (("TP/Coming Targ. VarPos" = "TP/Break Orig. VarPos") OR ("TP/Coming Targ. VarPos" = "TP/Break Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Act. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Coming Orig. VarPos" = "TP/Break Act. VarPos") OR ("TP/Coming Orig. VarPos" = "TP/Break Act. VarPos" + 1)) OR
+                                    (("TP/Coming Act. VarPos" = "TP/Break Act. VarPos") OR ("TP/Coming Act. VarPos" = "TP/Break Act. VarPos" + 1)) OR
+                                    (("TP/Coming Targ. VarPos" = "TP/Break Act. VarPos") OR ("TP/Coming Targ. VarPos" = "TP/Break Act. VarPos" + 1)) THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                               END;
+                               IF ("TP/Department Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Coming Orig. VarPos" = "TP/Department Orig. VarPos") OR ("TP/Coming Orig. VarPos" = "TP/Department Orig. VarPos" + 1)) OR
+                                    (("TP/Coming Act. VarPos" = "TP/Department Orig. VarPos") OR ("TP/Coming Act. VarPos" = "TP/Department Orig. VarPos" + 1)) OR
+                                    (("TP/Coming Targ. VarPos" = "TP/Department Orig. VarPos") OR ("TP/Coming Targ. VarPos" = "TP/Department Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Info Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Coming Orig. VarPos" = "TP/Info Orig. VarPos") OR ("TP/Coming Orig. VarPos" = "TP/Info Orig. VarPos" + 2)) OR
+                                    (("TP/Coming Act. VarPos" = "TP/Info Orig. VarPos") OR ("TP/Coming Act. VarPos" = "TP/Info Orig. VarPos" + 2)) OR
+                                    (("TP/Coming Targ. VarPos" = "TP/Info Orig. VarPos") OR ("TP/Coming Targ. VarPos" = "TP/Info Orig. VarPos" + 2)) THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos" + 2);
+                               END;
+                               IF ("TP/Access Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Coming Orig. VarPos" = "TP/Access Orig. VarPos") OR ("TP/Coming Orig. VarPos" = "TP/Access Orig. VarPos")) OR
+                                    (("TP/Coming Act. VarPos" = "TP/Access Orig. VarPos") OR ("TP/Coming Act. VarPos" = "TP/Access Orig. VarPos")) OR
+                                    (("TP/Coming Targ. VarPos" = "TP/Access Orig. VarPos") OR ("TP/Coming Targ. VarPos" = "TP/Access Orig. VarPos")) THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                               END;
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) OR
+                                  ("TP/Order Beg. Orig. PAR VarPos" <> 0)  OR ("TP/Order End Orig. PAR VarPos" <> 0) OR
+                                  ("TP/Order Beg. Orig. COL VarPos" <> 0) OR ("TP/Order End Orig. COL VarPos" <> 0) OR
+                                  ("TP/Quantity Header VarPos" <> 0) THEN
+                                 CheckFDCVarLen(LiMaxFDCPos);
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Coming Orig. VarPos" >= "TP/Order Beg.Orig. VarPos") AND ("TP/Coming Orig. VarPos" <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Coming Targ. VarPos" >= "TP/Order Beg.Orig. VarPos") AND ("TP/Coming Targ. VarPos" <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError019, "TP/Order Beg.Orig. VarPos", "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Coming Orig. VarPos" >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Coming Orig. VarPos" <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Coming Targ. VarPos" >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Coming Targ. VarPos" <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError020, "TP/Order Beg. Orig. PAR VarPos", "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Coming Orig. VarPos" >= "TP/Order End Orig. PAR VarPos") AND ("TP/Coming Orig. VarPos" <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Coming Targ. VarPos" >= "TP/Order End Orig. PAR VarPos") AND ("TP/Coming Targ. VarPos" <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError021, "TP/Order End Orig. PAR VarPos", "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Coming Orig. VarPos" >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Coming Orig. VarPos" <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Coming Targ. VarPos" >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Coming Targ. VarPos" <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError022, "TP/Order Beg. Orig. COL VarPos", "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Coming Orig. VarPos" >= "TP/Order End Orig. COL VarPos") AND ("TP/Coming Orig. VarPos" <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Coming Targ. VarPos" >= "TP/Order End Orig. COL VarPos") AND ("TP/Coming Targ. VarPos" <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError023, "TP/Order End Orig. COL VarPos", "TP/Order End Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity Header VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Coming Orig. VarPos" >= "TP/Quantity Header VarPos") AND ("TP/Coming Orig. VarPos" <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Coming Targ. VarPos" >= "TP/Quantity Header VarPos") AND ("TP/Coming Targ. VarPos" <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError024, "TP/Quantity Header VarPos", "TP/Quantity Header VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity AddInfo VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Coming Orig. VarPos" >= "TP/Quantity AddInfo VarPos") AND ("TP/Coming Orig. VarPos" <= "TP/Quantity AddInfo VarPos" + 6)) OR
+                                    (("TP/Coming Targ. VarPos" >= "TP/Quantity AddInfo VarPos") AND ("TP/Coming Targ. VarPos" <= "TP/Quantity AddInfo VarPos" + 6)) THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                               END;
+                               IF ("TP/Split Dept Parallel VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Coming Orig. VarPos" >= "TP/Split Dept Parallel VarPos") OR ("TP/Coming Orig. VarPos" <= "TP/Split Dept Parallel VarPos" + 1)) OR
+                                    (("TP/Coming Targ. VarPos" >= "TP/Split Dept Parallel VarPos") OR ("TP/Coming Targ. VarPos" <= "TP/Split Dept Parallel VarPos" + 1)) THEN
+                                   ERROR(TgError026, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + 1);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 1000000004;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Coming Act. VarPos";
+                ImplicitType=Integer }
+
+    { 1000000005;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Coming Targ. VarPos";
+                ImplicitType=Integer }
+
+    { 1000000006;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Leaving Orig. VarPos";
+                OnValidate=VAR
+                             LiMaxFDCPos@1000000000 : Integer;
+                           BEGIN
+                             IF ("TP/Leaving Orig. VarPos" < 0) OR ("TP/Leaving Orig. VarPos" >= 56) THEN
+                               ERROR(TgError010);
+
+                             IF ("TP/Leaving Orig. VarPos" = 0) THEN BEGIN
+                               "TP/Leaving Act. VarPos" := 0;
+                               "TP/Leaving Targ. VarPos" := 0;
+                             END;
+
+                             IF ("TP/Leaving Orig. VarPos" > 0) AND ("TP/Leaving Orig. VarPos" <= 55) THEN BEGIN
+                               "TP/Leaving Act. VarPos" := "TP/Leaving Orig. VarPos" + 1;
+                               "TP/Leaving Targ. VarPos" := "TP/Leaving Orig. VarPos" + 2;
+                               IF ("TP/Coming Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Leaving Orig. VarPos" >= "TP/Coming Orig. VarPos") AND ("TP/Leaving Orig. VarPos" <= "TP/Coming Targ. VarPos")) OR
+                                    (("TP/Leaving Targ. VarPos" >= "TP/Coming Orig. VarPos") AND ("TP/Leaving Targ. VarPos" <= "TP/Coming Targ. VarPos")) THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                               END;
+                               IF ("TP/Errand Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Leaving Orig. VarPos" = "TP/Errand Orig. VarPos") OR ("TP/Leaving Orig. VarPos" = "TP/Errand Orig. VarPos" + 1)) OR
+                                    (("TP/Leaving Act. VarPos" = "TP/Errand Orig. VarPos") OR ("TP/Leaving Act. VarPos" = "TP/Errand Orig. VarPos" + 1)) OR
+                                    (("TP/Leaving Targ. VarPos" = "TP/Errand Orig. VarPos") OR ("TP/Leaving Targ. VarPos" = "TP/Errand Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Leaving Orig. VarPos" = "TP/Break Orig. VarPos") OR ("TP/Leaving Orig. VarPos" = "TP/Break Orig. VarPos" + 1)) OR
+                                    (("TP/Leaving Act. VarPos" = "TP/Break Orig. VarPos") OR ("TP/Leaving Act. VarPos" = "TP/Break Orig. VarPos" + 1)) OR
+                                    (("TP/Leaving Targ. VarPos" = "TP/Break Orig. VarPos") OR ("TP/Leaving Targ. VarPos" = "TP/Break Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Act. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Leaving Orig. VarPos" = "TP/Break Act. VarPos") OR ("TP/Leaving Orig. VarPos" = "TP/Break Act. VarPos" + 1)) OR
+                                    (("TP/Leaving Act. VarPos" = "TP/Break Act. VarPos") OR ("TP/Leaving Act. VarPos" = "TP/Break Act. VarPos" + 1)) OR
+                                    (("TP/Leaving Targ. VarPos" = "TP/Break Act. VarPos") OR ("TP/Leaving Targ. VarPos" = "TP/Break Act. VarPos" + 1)) THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                               END;
+                               IF ("TP/Department Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Leaving Orig. VarPos" = "TP/Department Orig. VarPos") OR ("TP/Leaving Orig. VarPos" = "TP/Department Orig. VarPos" + 1)) OR
+                                    (("TP/Leaving Act. VarPos" = "TP/Department Orig. VarPos") OR ("TP/Leaving Act. VarPos" = "TP/Department Orig. VarPos" + 1)) OR
+                                    (("TP/Leaving Targ. VarPos" = "TP/Department Orig. VarPos") OR ("TP/Leaving Targ. VarPos" = "TP/Department Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Info Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Leaving Orig. VarPos" = "TP/Info Orig. VarPos") OR ("TP/Leaving Orig. VarPos" = "TP/Info Orig. VarPos" + 2)) OR
+                                    (("TP/Leaving Act. VarPos" = "TP/Info Orig. VarPos") OR ("TP/Leaving Act. VarPos" = "TP/Info Orig. VarPos" + 2)) OR
+                                    (("TP/Leaving Targ. VarPos" = "TP/Info Orig. VarPos") OR ("TP/Leaving Targ. VarPos" = "TP/Info Orig. VarPos" + 2)) THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos" + 2);
+                               END;
+                               IF ("TP/Access Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Leaving Orig. VarPos" = "TP/Access Orig. VarPos") OR ("TP/Leaving Orig. VarPos" = "TP/Access Orig. VarPos")) OR
+                                    (("TP/Leaving Act. VarPos" = "TP/Access Orig. VarPos") OR ("TP/Leaving Act. VarPos" = "TP/Access Orig. VarPos")) OR
+                                    (("TP/Leaving Targ. VarPos" = "TP/Access Orig. VarPos") OR ("TP/Leaving Targ. VarPos" = "TP/Access Orig. VarPos")) THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                               END;
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) OR
+                                  ("TP/Order Beg. Orig. PAR VarPos" <> 0)  OR ("TP/Order End Orig. PAR VarPos" <> 0) OR
+                                  ("TP/Order Beg. Orig. COL VarPos" <> 0) OR ("TP/Order End Orig. COL VarPos" <> 0) OR
+                                  ("TP/Quantity Header VarPos" <> 0) THEN
+                                 CheckFDCVarLen(LiMaxFDCPos);
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Leaving Orig. VarPos" >= "TP/Order Beg.Orig. VarPos") AND ("TP/Leaving Orig. VarPos" <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Leaving Targ. VarPos" >= "TP/Order Beg.Orig. VarPos") AND ("TP/Leaving Targ. VarPos" <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError019, "TP/Order Beg.Orig. VarPos", "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Leaving Orig. VarPos" >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Leaving Orig. VarPos" <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Leaving Targ. VarPos" >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Leaving Targ. VarPos" <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError020, "TP/Order Beg. Orig. PAR VarPos", "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Leaving Orig. VarPos" >= "TP/Order End Orig. PAR VarPos") AND ("TP/Leaving Orig. VarPos" <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Leaving Targ. VarPos" >= "TP/Order End Orig. PAR VarPos") AND ("TP/Leaving Targ. VarPos" <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError021, "TP/Order End Orig. PAR VarPos", "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Leaving Orig. VarPos" >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Leaving Orig. VarPos" <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Leaving Targ. VarPos" >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Leaving Targ. VarPos" <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError022, "TP/Order Beg. Orig. COL VarPos", "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Leaving Orig. VarPos" >= "TP/Order End Orig. COL VarPos") AND ("TP/Leaving Orig. VarPos" <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Leaving Targ. VarPos" >= "TP/Order End Orig. COL VarPos") AND ("TP/Leaving Targ. VarPos" <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError023, "TP/Order End Orig. COL VarPos", "TP/Order End Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity Header VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Leaving Orig. VarPos" >= "TP/Order End Orig. COL VarPos") AND ("TP/Leaving Orig. VarPos" <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Leaving Targ. VarPos" >= "TP/Order End Orig. COL VarPos") AND ("TP/Leaving Targ. VarPos" <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError024, "TP/Quantity Header VarPos", "TP/Quantity Header VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity AddInfo VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Leaving Orig. VarPos" >= "TP/Quantity AddInfo VarPos") AND ("TP/Leaving Orig. VarPos" <= "TP/Quantity AddInfo VarPos" + 6)) OR
+                                    (("TP/Leaving Targ. VarPos" >= "TP/Quantity AddInfo VarPos") AND ("TP/Leaving Targ. VarPos" <= "TP/Quantity AddInfo VarPos" + 6)) THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                               END;
+                               IF ("TP/Split Dept Parallel VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Leaving Orig. VarPos" >= "TP/Split Dept Parallel VarPos") AND ("TP/Leaving Orig. VarPos" <= "TP/Split Dept Parallel VarPos" + 1)) OR
+                                    (("TP/Leaving Targ. VarPos" >= "TP/Split Dept Parallel VarPos") AND ("TP/Leaving Targ. VarPos" <= "TP/Split Dept Parallel VarPos" + 1)) THEN
+                                   ERROR(TgError026, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + 1);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 1000000008;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Leaving Act. VarPos";
+                ImplicitType=Integer }
+
+    { 1000000009;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Leaving Targ. VarPos";
+                ImplicitType=Integer }
+
+    { 1000000010;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Errand Orig. VarPos";
+                OnValidate=VAR
+                             LiMaxFDCPos@1000000000 : Integer;
+                           BEGIN
+                             IF ("TP/Errand Orig. VarPos" < 0) OR ("TP/Errand Orig. VarPos" >= 57) THEN
+                               ERROR(TgError010);
+
+                             IF ("TP/Errand Orig. VarPos" > 0) AND ("TP/Errand Orig. VarPos" <= 56) THEN BEGIN
+                               IF ("TP/Coming Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Errand Orig. VarPos" >= "TP/Coming Orig. VarPos") AND ("TP/Errand Orig. VarPos" <= "TP/Coming Targ. VarPos")) OR
+                                    (("TP/Errand Orig. VarPos" + 1 >= "TP/Coming Orig. VarPos") AND ("TP/Errand Orig. VarPos" + 1 <= "TP/Coming Targ. VarPos")) THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                               END;
+                               IF ("TP/Leaving Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Errand Orig. VarPos" >= "TP/Leaving Orig. VarPos") AND ("TP/Errand Orig. VarPos" <= "TP/Leaving Targ. VarPos")) OR
+                                    (("TP/Errand Orig. VarPos" + 1 >= "TP/Leaving Orig. VarPos") AND ("TP/Errand Orig. VarPos" + 1 <= "TP/Leaving Targ. VarPos")) THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                               END;
+                               IF ("TP/Break Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Errand Orig. VarPos" = "TP/Break Orig. VarPos") OR ("TP/Errand Orig. VarPos" = "TP/Break Orig. VarPos" + 1)) OR
+                                    (("TP/Errand Orig. VarPos" + 1 = "TP/Break Orig. VarPos") OR ("TP/Errand Orig. VarPos" + 1 = "TP/Break Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Act. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Errand Orig. VarPos" = "TP/Break Act. VarPos") OR ("TP/Errand Orig. VarPos" = "TP/Break Act. VarPos" + 1)) OR
+                                    (("TP/Errand Orig. VarPos" + 1 = "TP/Break Act. VarPos") OR ("TP/Errand Orig. VarPos" + 1 = "TP/Break Act. VarPos" + 1)) THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                               END;
+                               IF ("TP/Department Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Errand Orig. VarPos" = "TP/Department Orig. VarPos") OR ("TP/Errand Orig. VarPos" = "TP/Department Orig. VarPos" + 1)) OR
+                                    (("TP/Errand Orig. VarPos" + 1 = "TP/Department Orig. VarPos") OR ("TP/Errand Orig. VarPos" + 1 = "TP/Department Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Info Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Errand Orig. VarPos" = "TP/Info Orig. VarPos") OR ("TP/Errand Orig. VarPos" = "TP/Info Orig. VarPos" + 2)) OR
+                                    (("TP/Errand Orig. VarPos" + 1 = "TP/Info Orig. VarPos") OR ("TP/Errand Orig. VarPos" + 1 = "TP/Info Orig. VarPos" + 2)) THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos" + 2);
+                               END;
+                               IF ("TP/Access Orig. VarPos" <> 0) THEN BEGIN
+                                 IF ("TP/Errand Orig. VarPos" = "TP/Access Orig. VarPos")  OR
+                                    ("TP/Errand Orig. VarPos" + 1 = "TP/Access Orig. VarPos") THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                               END;
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) OR
+                                  ("TP/Order Beg. Orig. PAR VarPos" <> 0)  OR ("TP/Order End Orig. PAR VarPos" <> 0) OR
+                                  ("TP/Order Beg. Orig. COL VarPos" <> 0) OR ("TP/Order End Orig. COL VarPos" <> 0) OR
+                                  ("TP/Quantity Header VarPos" <> 0) THEN
+                                 CheckFDCVarLen(LiMaxFDCPos);
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Errand Orig. VarPos" >= "TP/Order Beg.Orig. VarPos") AND ("TP/Errand Orig. VarPos" <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Errand Orig. VarPos" + 1 >= "TP/Order Beg.Orig. VarPos") AND ("TP/Errand Orig. VarPos" + 1 <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError019, "TP/Order Beg.Orig. VarPos", "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Errand Orig. VarPos" >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Errand Orig. VarPos" <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Errand Orig. VarPos" + 1 >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Errand Orig. VarPos" + 1 <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError020, "TP/Order Beg. Orig. PAR VarPos", "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Errand Orig. VarPos" >= "TP/Order End Orig. PAR VarPos") AND ("TP/Errand Orig. VarPos" <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Errand Orig. VarPos" + 1 >= "TP/Order End Orig. PAR VarPos") AND ("TP/Errand Orig. VarPos" + 1 <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError021, "TP/Order End Orig. PAR VarPos", "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Errand Orig. VarPos" >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Errand Orig. VarPos" <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Errand Orig. VarPos" + 1 >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Errand Orig. VarPos" + 1 <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError022, "TP/Order Beg. Orig. COL VarPos", "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Errand Orig. VarPos" >= "TP/Order End Orig. COL VarPos") AND ("TP/Errand Orig. VarPos" <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Errand Orig. VarPos" + 1 >= "TP/Order End Orig. COL VarPos") AND ("TP/Errand Orig. VarPos" + 1 <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError023, "TP/Order End Orig. COL VarPos", "TP/Order End Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity Header VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Errand Orig. VarPos" >= "TP/Quantity Header VarPos") AND ("TP/Errand Orig. VarPos" <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Errand Orig. VarPos" + 1 >= "TP/Quantity Header VarPos") AND ("TP/Errand Orig. VarPos" + 1 <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError024, "TP/Quantity Header VarPos", "TP/Quantity Header VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity AddInfo VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Errand Orig. VarPos" >= "TP/Quantity AddInfo VarPos") AND ("TP/Errand Orig. VarPos" <= "TP/Quantity AddInfo VarPos" + 6)) OR
+                                    (("TP/Errand Orig. VarPos" + 1 >= "TP/Quantity AddInfo VarPos") AND ("TP/Errand Orig. VarPos" + 1 <= "TP/Quantity AddInfo VarPos" + 6)) THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                               END;
+                               IF ("TP/Split Dept Parallel VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Errand Orig. VarPos" >= "TP/Split Dept Parallel VarPos") AND ("TP/Errand Orig. VarPos" <= "TP/Split Dept Parallel VarPos" + 1)) OR
+                                    (("TP/Errand Orig. VarPos" + 1 >= "TP/Split Dept Parallel VarPos") AND ("TP/Errand Orig. VarPos" + 1 <= "TP/Split Dept Parallel VarPos" + 1)) THEN
+                                   ERROR(TgError026, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + 1);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 1000000024;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Break Orig. VarPos";
+                OnValidate=VAR
+                             LiMaxFDCPos@1000000000 : Integer;
+                           BEGIN
+                             IF ("TP/Break Orig. VarPos" < 0) OR ("TP/Break Orig. VarPos" >= 57) THEN
+                               ERROR(TgError010);
+
+                             IF ("TP/Break Orig. VarPos" > 0) AND ("TP/Break Orig. VarPos" <= 56) THEN BEGIN
+                               IF ("TP/Coming Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Orig. VarPos" >= "TP/Coming Orig. VarPos") AND ("TP/Break Orig. VarPos" <= "TP/Coming Targ. VarPos")) OR
+                                    (("TP/Break Orig. VarPos" + 1 >= "TP/Coming Orig. VarPos") AND ("TP/Break Orig. VarPos" + 1 <= "TP/Coming Targ. VarPos")) THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                               END;
+                               IF ("TP/Leaving Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Orig. VarPos" >= "TP/Leaving Orig. VarPos") AND ("TP/Break Orig. VarPos" <= "TP/Leaving Targ. VarPos")) OR
+                                    (("TP/Break Orig. VarPos" + 1 >= "TP/Leaving Orig. VarPos") AND ("TP/Break Orig. VarPos" + 1 <= "TP/Leaving Targ. VarPos")) THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                               END;
+                               IF ("TP/Errand Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Orig. VarPos" = "TP/Errand Orig. VarPos") OR ("TP/Break Orig. VarPos" = "TP/Errand Orig. VarPos" + 1)) OR
+                                    (("TP/Break Orig. VarPos" + 1 = "TP/Errand Orig. VarPos") OR ("TP/Break Orig. VarPos" + 1 = "TP/Errand Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Act. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Orig. VarPos" = "TP/Break Act. VarPos") OR ("TP/Break Orig. VarPos" = "TP/Break Act. VarPos" + 1)) OR
+                                    (("TP/Break Orig. VarPos" + 1 = "TP/Break Act. VarPos") OR ("TP/Break Orig. VarPos" + 1 = "TP/Break Act. VarPos" + 1)) THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                               END;
+                               IF ("TP/Department Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Orig. VarPos" = "TP/Department Orig. VarPos") OR ("TP/Break Orig. VarPos" = "TP/Department Orig. VarPos" + 1)) OR
+                                    (("TP/Break Orig. VarPos" + 1 = "TP/Department Orig. VarPos") OR ("TP/Break Orig. VarPos" + 1 = "TP/Department Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Info Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Orig. VarPos" = "TP/Info Orig. VarPos") OR ("TP/Break Orig. VarPos" = "TP/Info Orig. VarPos" + 2)) OR
+                                    (("TP/Break Orig. VarPos" + 1 = "TP/Info Orig. VarPos") OR ("TP/Break Orig. VarPos" + 1 = "TP/Info Orig. VarPos" + 2)) THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos" + 2);
+                               END;
+                               IF ("TP/Access Orig. VarPos" <> 0) THEN BEGIN
+                                 IF ("TP/Break Orig. VarPos" = "TP/Access Orig. VarPos") OR
+                                    ("TP/Break Orig. VarPos" + 1 = "TP/Access Orig. VarPos") THEN
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) OR
+                                  ("TP/Order Beg. Orig. PAR VarPos" <> 0)  OR ("TP/Order End Orig. PAR VarPos" <> 0) OR
+                                  ("TP/Order Beg. Orig. COL VarPos" <> 0) OR ("TP/Order End Orig. COL VarPos" <> 0) OR
+                                  ("TP/Quantity Header VarPos" <> 0) THEN
+                                 CheckFDCVarLen(LiMaxFDCPos);
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                               END;
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Orig. VarPos" >= "TP/Order Beg.Orig. VarPos") AND ("TP/Break Orig. VarPos" <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Break Orig. VarPos" + 1 >= "TP/Order Beg.Orig. VarPos") AND ("TP/Break Orig. VarPos" + 1 <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError019, "TP/Order Beg.Orig. VarPos", "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Orig. VarPos" >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Break Orig. VarPos" <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Break Orig. VarPos" + 1 >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Break Orig. VarPos" + 1 <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError020, "TP/Order Beg. Orig. PAR VarPos", "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Orig. VarPos" >= "TP/Order End Orig. PAR VarPos") AND ("TP/Break Orig. VarPos" <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Break Orig. VarPos" + 1 >= "TP/Order End Orig. PAR VarPos") AND ("TP/Break Orig. VarPos" + 1 <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError021, "TP/Order End Orig. PAR VarPos", "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Orig. VarPos" >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Break Orig. VarPos" <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Break Orig. VarPos" + 1 >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Break Orig. VarPos" + 1 <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError022, "TP/Order Beg. Orig. COL VarPos", "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Orig. VarPos" >= "TP/Order End Orig. COL VarPos") AND ("TP/Break Orig. VarPos" <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Break Orig. VarPos" + 1 >= "TP/Order End Orig. COL VarPos") AND ("TP/Break Orig. VarPos" + 1 <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError023, "TP/Order End Orig. COL VarPos", "TP/Order End Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity Header VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Orig. VarPos" >= "TP/Quantity Header VarPos") AND ("TP/Break Orig. VarPos" <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Break Orig. VarPos" + 1 >= "TP/Quantity Header VarPos") AND ("TP/Break Orig. VarPos" + 1 <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError024, "TP/Quantity Header VarPos", "TP/Quantity Header VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity AddInfo VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Orig. VarPos" >= "TP/Quantity AddInfo VarPos") AND ("TP/Break Orig. VarPos" <= "TP/Quantity AddInfo VarPos" + 6)) OR
+                                    (("TP/Break Orig. VarPos" + 1 >= "TP/Quantity AddInfo VarPos") AND ("TP/Break Orig. VarPos" + 1 <= "TP/Quantity AddInfo VarPos" + 6)) THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                               END;
+                               IF ("TP/Split Dept Parallel VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Orig. VarPos" >= "TP/Split Dept Parallel VarPos") AND ("TP/Break Orig. VarPos" <= "TP/Split Dept Parallel VarPos" + 1)) OR
+                                    (("TP/Break Orig. VarPos" + 1 >= "TP/Split Dept Parallel VarPos") AND ("TP/Break Orig. VarPos" + 1 <= "TP/Split Dept Parallel VarPos" + 1)) THEN
+                                   ERROR(TgError026, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + 1);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 1000000002;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Break Act. VarPos";
+                OnValidate=VAR
+                             LiMaxFDCPos@1000000000 : Integer;
+                           BEGIN
+                             IF ("TP/Break Act. VarPos" < 0) OR ("TP/Break Act. VarPos" >= 57) THEN
+                               ERROR(TgError010);
+
+                             IF ("TP/Break Act. VarPos" > 0) AND ("TP/Break Act. VarPos" <= 56) THEN BEGIN
+                               IF ("TP/Coming Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Act. VarPos" >= "TP/Coming Orig. VarPos") AND ("TP/Break Act. VarPos" <= "TP/Coming Targ. VarPos")) OR
+                                    (("TP/Break Act. VarPos" + 1 >= "TP/Coming Orig. VarPos") AND ("TP/Break Act. VarPos" + 1 <= "TP/Coming Targ. VarPos")) THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                               END;
+                               IF ("TP/Leaving Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Act. VarPos" >= "TP/Leaving Orig. VarPos") AND ("TP/Break Act. VarPos" <= "TP/Leaving Targ. VarPos")) OR
+                                    (("TP/Break Act. VarPos" + 1 >= "TP/Leaving Orig. VarPos") AND ("TP/Break Act. VarPos" + 1 <= "TP/Leaving Targ. VarPos")) THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                               END;
+                               IF ("TP/Errand Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Act. VarPos" = "TP/Errand Orig. VarPos") OR ("TP/Break Act. VarPos" = "TP/Errand Orig. VarPos" + 1)) OR
+                                    (("TP/Break Act. VarPos" + 1 = "TP/Errand Orig. VarPos") OR ("TP/Break Act. VarPos" + 1 = "TP/Errand Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Act. VarPos" = "TP/Break Orig. VarPos") OR ("TP/Break Act. VarPos" = "TP/Break Orig. VarPos" + 1)) OR
+                                    (("TP/Break Act. VarPos" + 1 = "TP/Break Orig. VarPos") OR ("TP/Break Act. VarPos" + 1 = "TP/Break Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" +1);
+                               END;
+                               IF ("TP/Department Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Act. VarPos" = "TP/Department Orig. VarPos") OR ("TP/Break Act. VarPos" = "TP/Department Orig. VarPos" + 1)) OR
+                                    (("TP/Break Act. VarPos" + 1 = "TP/Department Orig. VarPos") OR ("TP/Break Act. VarPos" + 1 = "TP/Department Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" +1);
+                               END;
+                               IF ("TP/Info Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Act. VarPos" = "TP/Info Orig. VarPos") OR ("TP/Break Act. VarPos" = "TP/Info Orig. VarPos" + 2)) OR
+                                    (("TP/Break Act. VarPos" + 1 = "TP/Info Orig. VarPos") OR ("TP/Break Act. VarPos" + 1 = "TP/Info Orig. VarPos" + 2)) THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos" + 2);
+                               END;
+                               IF ("TP/Access Orig. VarPos" <> 0) THEN BEGIN
+                                 IF ("TP/Break Act. VarPos" = "TP/Access Orig. VarPos") OR
+                                    ("TP/Break Act. VarPos" + 1 = "TP/Access Orig. VarPos") THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                               END;
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) OR
+                                  ("TP/Order Beg. Orig. PAR VarPos" <> 0)  OR ("TP/Order End Orig. PAR VarPos" <> 0) OR
+                                  ("TP/Order Beg. Orig. COL VarPos" <> 0) OR ("TP/Order End Orig. COL VarPos" <> 0) OR
+                                  ("TP/Quantity Header VarPos" <> 0) THEN
+                                 CheckFDCVarLen(LiMaxFDCPos);
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Act. VarPos" >= "TP/Order Beg.Orig. VarPos") AND ("TP/Break Act. VarPos" <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Break Act. VarPos" + 1 >= "TP/Order Beg.Orig. VarPos") AND ("TP/Break Act. VarPos" + 1 <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError019, "TP/Order Beg.Orig. VarPos", "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Act. VarPos" >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Break Act. VarPos" <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Break Act. VarPos" + 1 >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Break Act. VarPos" + 1 <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError020, "TP/Order Beg. Orig. PAR VarPos", "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Act. VarPos" >= "TP/Order End Orig. PAR VarPos") AND ("TP/Break Act. VarPos" <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Break Act. VarPos" + 1 >= "TP/Order End Orig. PAR VarPos") AND ("TP/Break Act. VarPos" + 1 <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError021, "TP/Order End Orig. PAR VarPos", "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Act. VarPos" >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Break Act. VarPos" <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Break Act. VarPos" + 1 >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Break Act. VarPos" + 1 <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError022, "TP/Order Beg. Orig. COL VarPos", "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Act. VarPos" >= "TP/Order End Orig. COL VarPos") AND ("TP/Break Act. VarPos" <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Break Act. VarPos" + 1 >= "TP/Order End Orig. COL VarPos") AND ("TP/Break Act. VarPos" + 1 <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError023, "TP/Order End Orig. COL VarPos", "TP/Order End Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity Header VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Act. VarPos" >= "TP/Quantity Header VarPos") AND ("TP/Break Act. VarPos" <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Break Act. VarPos" + 1 >= "TP/Quantity Header VarPos") AND ("TP/Break Act. VarPos" + 1 <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError024, "TP/Quantity Header VarPos", "TP/Quantity Header VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity AddInfo VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Act. VarPos" >= "TP/Quantity AddInfo VarPos") AND ("TP/Break Act. VarPos" <= "TP/Quantity AddInfo VarPos" + 6)) OR
+                                    (("TP/Break Act. VarPos" + 1 >= "TP/Quantity AddInfo VarPos") AND ("TP/Break Act. VarPos" + 1 <= "TP/Quantity AddInfo VarPos" + 6)) THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                               END;
+                               IF ("TP/Split Dept Parallel VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Break Act. VarPos" >= "TP/Split Dept Parallel VarPos") AND ("TP/Break Act. VarPos" <= "TP/Split Dept Parallel VarPos" + 1)) OR
+                                    (("TP/Break Act. VarPos" + 1 >= "TP/Split Dept Parallel VarPos") AND ("TP/Break Act. VarPos" + 1 <= "TP/Split Dept Parallel VarPos" + 1)) THEN
+                                   ERROR(TgError026, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + 1);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 1000000011;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Department Orig. VarPos";
+                OnValidate=VAR
+                             LiMaxFDCPos@1000000000 : Integer;
+                           BEGIN
+                             IF ("TP/Department Orig. VarPos" < 0) OR ("TP/Department Orig. VarPos" >= 57) THEN
+                               ERROR(TgError010);
+
+                             IF ("TP/Department Orig. VarPos" > 0) AND ("TP/Department Orig. VarPos" <= 56) THEN BEGIN
+                               IF ("TP/Coming Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Department Orig. VarPos" >= "TP/Coming Orig. VarPos") AND ("TP/Department Orig. VarPos" <= "TP/Coming Targ. VarPos")) OR
+                                    (("TP/Department Orig. VarPos" + 1 >= "TP/Coming Orig. VarPos") AND ("TP/Department Orig. VarPos" + 1 <= "TP/Coming Targ. VarPos")) THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                               END;
+                               IF ("TP/Leaving Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Department Orig. VarPos" >= "TP/Leaving Orig. VarPos") AND ("TP/Department Orig. VarPos" <= "TP/Leaving Targ. VarPos")) OR
+                                    (("TP/Department Orig. VarPos" + 1 >= "TP/Leaving Orig. VarPos") AND ("TP/Department Orig. VarPos" + 1 <= "TP/Leaving Targ. VarPos")) THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                               END;
+                               IF ("TP/Errand Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Department Orig. VarPos" = "TP/Errand Orig. VarPos") OR ("TP/Department Orig. VarPos" = "TP/Errand Orig. VarPos" + 1)) OR
+                                    (("TP/Department Orig. VarPos" + 1 = "TP/Errand Orig. VarPos") OR ("TP/Department Orig. VarPos" + 1 = "TP/Errand Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Department Orig. VarPos" = "TP/Break Orig. VarPos") OR ("TP/Department Orig. VarPos" = "TP/Break Orig. VarPos" + 1)) OR
+                                    (("TP/Department Orig. VarPos" + 1 = "TP/Break Orig. VarPos") OR ("TP/Department Orig. VarPos" + 1 = "TP/Break Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Act. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Department Orig. VarPos" = "TP/Break Act. VarPos") OR ("TP/Department Orig. VarPos" = "TP/Break Act. VarPos" + 1)) OR
+                                    (("TP/Department Orig. VarPos" + 1 = "TP/Break Act. VarPos") OR ("TP/Department Orig. VarPos" + 1 = "TP/Break Act. VarPos" + 1)) THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                               END;
+                               IF ("TP/Info Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Department Orig. VarPos" = "TP/Info Orig. VarPos") OR ("TP/Department Orig. VarPos" = "TP/Info Orig. VarPos" + 2)) OR
+                                    (("TP/Department Orig. VarPos" + 1 = "TP/Info Orig. VarPos") OR ("TP/Department Orig. VarPos" + 1 = "TP/Info Orig. VarPos" + 2)) THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos" + 2);
+                               END;
+                               IF ("TP/Access Orig. VarPos" <> 0) THEN BEGIN
+                                 IF ("TP/Department Orig. VarPos" = "TP/Access Orig. VarPos") OR
+                                    ("TP/Department Orig. VarPos" + 1 = "TP/Access Orig. VarPos") THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                               END;
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) OR
+                                  ("TP/Order Beg. Orig. PAR VarPos" <> 0)  OR ("TP/Order End Orig. PAR VarPos" <> 0) OR
+                                  ("TP/Order Beg. Orig. COL VarPos" <> 0) OR ("TP/Order End Orig. COL VarPos" <> 0) OR
+                                  ("TP/Quantity Header VarPos" <> 0) THEN
+                                 CheckFDCVarLen(LiMaxFDCPos);
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Department Orig. VarPos" >= "TP/Order Beg.Orig. VarPos") AND ("TP/Department Orig. VarPos" <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Department Orig. VarPos" + 1 >= "TP/Order Beg.Orig. VarPos") AND ("TP/Department Orig. VarPos" + 1 <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError019, "TP/Order Beg.Orig. VarPos", "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Department Orig. VarPos" >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Department Orig. VarPos" <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Department Orig. VarPos" + 1 >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Department Orig. VarPos" + 1 <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError020, "TP/Order Beg. Orig. PAR VarPos", "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Department Orig. VarPos" >= "TP/Order End Orig. PAR VarPos") AND ("TP/Department Orig. VarPos" <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Department Orig. VarPos" + 1 >= "TP/Order End Orig. PAR VarPos") AND ("TP/Department Orig. VarPos" + 1 <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError021, "TP/Order End Orig. PAR VarPos", "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Department Orig. VarPos" >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Department Orig. VarPos" <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Department Orig. VarPos" + 1 >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Department Orig. VarPos" + 1 <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError022, "TP/Order Beg. Orig. COL VarPos", "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Department Orig. VarPos" >= "TP/Order End Orig. COL VarPos") AND ("TP/Department Orig. VarPos" <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Department Orig. VarPos" + 1 >= "TP/Order End Orig. COL VarPos") AND ("TP/Department Orig. VarPos" + 1 <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError023, "TP/Order End Orig. COL VarPos", "TP/Order End Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity Header VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Department Orig. VarPos" >= "TP/Quantity Header VarPos") AND ("TP/Department Orig. VarPos" <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Department Orig. VarPos" + 1 >= "TP/Quantity Header VarPos") AND ("TP/Department Orig. VarPos" + 1 <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError024, "TP/Quantity Header VarPos", "TP/Quantity Header VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity AddInfo VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Department Orig. VarPos" >= "TP/Quantity AddInfo VarPos") AND ("TP/Department Orig. VarPos" <= "TP/Quantity AddInfo VarPos" + 6)) OR
+                                    (("TP/Department Orig. VarPos" + 1 >= "TP/Quantity AddInfo VarPos") AND ("TP/Department Orig. VarPos" + 1 <= "TP/Quantity AddInfo VarPos" + 6)) THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                               END;
+                               IF ("TP/Split Dept Parallel VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Department Orig. VarPos" >= "TP/Split Dept Parallel VarPos") AND ("TP/Department Orig. VarPos" <= "TP/Split Dept Parallel VarPos" + 1)) OR
+                                    (("TP/Department Orig. VarPos" + 1 >= "TP/Split Dept Parallel VarPos") AND ("TP/Department Orig. VarPos" + 1 <= "TP/Split Dept Parallel VarPos" + 1)) THEN
+                                   ERROR(TgError026, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + 1);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 1000000015;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Info Orig. VarPos";
+                OnValidate=VAR
+                             LiMaxFDCPos@1000000000 : Integer;
+                           BEGIN
+                             IF ("TP/Info Orig. VarPos" < 0) OR ("TP/Coming Orig. VarPos" >= 56) THEN
+                               ERROR(TgError010);
+
+                             IF ("TP/Info Orig. VarPos" > 0) AND ("TP/Info Orig. VarPos" <= 55) THEN BEGIN
+                               IF ("TP/Coming Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Info Orig. VarPos" >= "TP/Coming Orig. VarPos") AND ("TP/Info Orig. VarPos" <= "TP/Coming Targ. VarPos")) OR
+                                    (("TP/Info Orig. VarPos" + 2 >= "TP/Coming Orig. VarPos") AND ("TP/Info Orig. VarPos" + 2 <= "TP/Coming Targ. VarPos")) THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                               END;
+                               IF ("TP/Leaving Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Info Orig. VarPos" >= "TP/Leaving Orig. VarPos") AND ("TP/Info Orig. VarPos" <= "TP/Leaving Targ. VarPos")) OR
+                                    (("TP/Info Orig. VarPos" + 2 >= "TP/Leaving Orig. VarPos") AND ("TP/Info Orig. VarPos" + 2 <= "TP/Leaving Targ. VarPos")) THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                               END;
+                               IF ("TP/Errand Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Info Orig. VarPos" = "TP/Errand Orig. VarPos") OR ("TP/Info Orig. VarPos" = "TP/Errand Orig. VarPos" + 1)) OR
+                                    (("TP/Info Orig. VarPos" + 2 = "TP/Errand Orig. VarPos") OR ("TP/Info Orig. VarPos" + 2 = "TP/Errand Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Info Orig. VarPos" = "TP/Break Orig. VarPos") OR ("TP/Info Orig. VarPos" = "TP/Break Orig. VarPos" + 1)) OR
+                                    (("TP/Info Orig. VarPos" + 2 = "TP/Break Orig. VarPos") OR ("TP/Info Orig. VarPos" + 2 = "TP/Break Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Act. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Info Orig. VarPos" = "TP/Break Act. VarPos") OR ("TP/Info Orig. VarPos" = "TP/Break Act. VarPos" + 1)) OR
+                                    (("TP/Info Orig. VarPos" + 2 = "TP/Break Act. VarPos") OR ("TP/Info Orig. VarPos" + 2 = "TP/Break Act. VarPos" + 1)) THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                               END;
+                               IF ("TP/Department Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Info Orig. VarPos" = "TP/Department Orig. VarPos") OR ("TP/Info Orig. VarPos" = "TP/Department Orig. VarPos" + 1)) OR
+                                    (("TP/Info Orig. VarPos" + 2 = "TP/Department Orig. VarPos") OR ("TP/Info Orig. VarPos" + 2 = "TP/Department Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Access Orig. VarPos" <> 0) THEN BEGIN
+                                 IF ("TP/Info Orig. VarPos" = "TP/Access Orig. VarPos") OR
+                                    ("TP/Info Orig. VarPos" + 1 = "TP/Access Orig. VarPos") OR
+                                    ("TP/Info Orig. VarPos" + 2 = "TP/Access Orig. VarPos") THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                               END;
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) OR
+                                  ("TP/Order Beg. Orig. PAR VarPos" <> 0)  OR ("TP/Order End Orig. PAR VarPos" <> 0) OR
+                                  ("TP/Order Beg. Orig. COL VarPos" <> 0) OR ("TP/Order End Orig. COL VarPos" <> 0) OR
+                                  ("TP/Quantity Header VarPos" <> 0) THEN
+                                 CheckFDCVarLen(LiMaxFDCPos);
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Info Orig. VarPos" >= "TP/Order Beg.Orig. VarPos") AND ("TP/Info Orig. VarPos" <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Info Orig. VarPos" + 2 >= "TP/Order Beg.Orig. VarPos") AND ("TP/Info Orig. VarPos" + 2 <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError019, "TP/Order Beg.Orig. VarPos", "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Info Orig. VarPos" >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Info Orig. VarPos" <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Info Orig. VarPos" + 2 >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Info Orig. VarPos" + 2 <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError020, "TP/Order Beg. Orig. PAR VarPos", "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Info Orig. VarPos" >= "TP/Order End Orig. PAR VarPos") AND ("TP/Info Orig. VarPos" <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Info Orig. VarPos" + 2 >= "TP/Order End Orig. PAR VarPos") AND ("TP/Info Orig. VarPos" + 2 <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError021, "TP/Order End Orig. PAR VarPos", "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Info Orig. VarPos" >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Info Orig. VarPos" <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Info Orig. VarPos" + 2 >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Info Orig. VarPos" + 2 <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError022, "TP/Order Beg. Orig. COL VarPos", "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Info Orig. VarPos" >= "TP/Order End Orig. COL VarPos") AND ("TP/Info Orig. VarPos" <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Info Orig. VarPos" + 2 >= "TP/Order End Orig. COL VarPos") AND ("TP/Info Orig. VarPos" + 2 <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError023, "TP/Order End Orig. COL VarPos", "TP/Order End Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity Header VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Info Orig. VarPos" >= "TP/Quantity Header VarPos") AND ("TP/Info Orig. VarPos" <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Info Orig. VarPos" + 2 >= "TP/Quantity Header VarPos") AND ("TP/Info Orig. VarPos" + 2 <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError024, "TP/Quantity Header VarPos", "TP/Quantity Header VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity AddInfo VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Info Orig. VarPos" >= "TP/Quantity AddInfo VarPos") AND ("TP/Info Orig. VarPos" <= "TP/Quantity AddInfo VarPos" + 6)) OR
+                                    (("TP/Info Orig. VarPos" + 2 >= "TP/Quantity AddInfo VarPos") AND ("TP/Info Orig. VarPos" + 2 <= "TP/Quantity AddInfo VarPos" + 6)) THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                               END;
+                               IF ("TP/Split Dept Parallel VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Info Orig. VarPos" >= "TP/Split Dept Parallel VarPos") AND ("TP/Info Orig. VarPos" <= "TP/Split Dept Parallel VarPos" + 1)) OR
+                                    (("TP/Info Orig. VarPos" + 2 >= "TP/Split Dept Parallel VarPos") AND ("TP/Info Orig. VarPos" + 2 <= "TP/Split Dept Parallel VarPos" + 1)) THEN
+                                   ERROR(TgError026, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + 1);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 1000000012;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Access Orig. VarPos";
+                OnValidate=VAR
+                             LiMaxFDCPos@1000000000 : Integer;
+                           BEGIN
+                             IF ("TP/Access Orig. VarPos" < 0) OR ("TP/Access Orig. VarPos" >= 57) THEN
+                               ERROR(TgError010);
+
+                             IF ("TP/Access Orig. VarPos" > 0) AND ("TP/Access Orig. VarPos" <= 56) THEN BEGIN
+                               IF ("TP/Coming Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Access Orig. VarPos" >= "TP/Coming Orig. VarPos") AND ("TP/Access Orig. VarPos" <= "TP/Coming Targ. VarPos")) THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                               END;
+                               IF ("TP/Leaving Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Access Orig. VarPos" >= "TP/Leaving Orig. VarPos") AND ("TP/Access Orig. VarPos" <= "TP/Leaving Targ. VarPos")) THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                               END;
+                               IF ("TP/Errand Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Access Orig. VarPos" = "TP/Errand Orig. VarPos") OR ("TP/Access Orig. VarPos" = "TP/Errand Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Access Orig. VarPos" = "TP/Break Orig. VarPos") OR ("TP/Access Orig. VarPos" = "TP/Break Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Act. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Access Orig. VarPos" = "TP/Break Act. VarPos") OR ("TP/Access Orig. VarPos" = "TP/Break Act. VarPos" + 1)) THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                               END;
+                               IF ("TP/Department Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Access Orig. VarPos" = "TP/Department Orig. VarPos") OR ("TP/Access Orig. VarPos" = "TP/Department Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Info Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Access Orig. VarPos" >= "TP/Info Orig. VarPos") AND ("TP/Access Orig. VarPos" <= "TP/Info Orig. VarPos" + 2)) THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos" + 2);
+                               END;
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) OR
+                                  ("TP/Order Beg. Orig. PAR VarPos" <> 0)  OR ("TP/Order End Orig. PAR VarPos" <> 0) OR
+                                  ("TP/Order Beg. Orig. COL VarPos" <> 0) OR ("TP/Order End Orig. COL VarPos" <> 0) OR
+                                  ("TP/Quantity Header VarPos" <> 0) THEN
+                                 CheckFDCVarLen(LiMaxFDCPos);
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Access Orig. VarPos" >= "TP/Order Beg.Orig. VarPos") AND ("TP/Access Orig. VarPos" <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError019, "TP/Order Beg.Orig. VarPos", "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Access Orig. VarPos" + 1 >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Access Orig. VarPos" + 1 <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError020, "TP/Order Beg. Orig. PAR VarPos", "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Access Orig. VarPos" >= "TP/Order End Orig. PAR VarPos") AND ("TP/Access Orig. VarPos" <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError021, "TP/Order End Orig. PAR VarPos", "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Access Orig. VarPos" >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Access Orig. VarPos" <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError022, "TP/Order Beg. Orig. COL VarPos", "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Access Orig. VarPos" >= "TP/Order End Orig. COL VarPos") AND ("TP/Access Orig. VarPos" <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError023, "TP/Order End Orig. COL VarPos", "TP/Order End Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity Header VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Access Orig. VarPos" >= "TP/Quantity Header VarPos") AND ("TP/Access Orig. VarPos" <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError024, "TP/Quantity Header VarPos", "TP/Quantity Header VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity AddInfo VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Access Orig. VarPos" >= "TP/Quantity AddInfo VarPos") AND ("TP/Access Orig. VarPos" <= "TP/Quantity AddInfo VarPos" + 6)) THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                               END;
+                               IF ("TP/Split Dept Parallel VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Access Orig. VarPos" = "TP/Split Dept Parallel VarPos") OR ("TP/Access Orig. VarPos" = "TP/Split Dept Parallel VarPos" + 1)) THEN
+                                   ERROR(TgError026, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + 1);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 1000000016;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Order Beg.Orig. VarPos";
+                OnValidate=VAR
+                             LiMaxFDCPos@1000000000 : Integer;
+                           BEGIN
+                             IF ("TP/Order Beg.Orig. VarPos" <> 0) THEN
+                               CheckFDCVarLen(LiMaxFDCPos);
+
+                             IF ("TP/Order Beg.Orig. VarPos" < 0) OR ("TP/Order Beg.Orig. VarPos" >= (57 - LiMaxFDCPos)) THEN
+                               ERROR(TgError010);
+
+                             IF ("TP/Order Beg.Orig. VarPos" > 0) AND ("TP/Order Beg.Orig. VarPos" <= (57 - LiMaxFDCPos)) THEN BEGIN
+                               IF ("TP/Coming Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg.Orig. VarPos" >= "TP/Coming Orig. VarPos") AND ("TP/Order Beg.Orig. VarPos" <= "TP/Coming Targ. VarPos")) OR
+                                    (("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos >= "TP/Coming Orig. VarPos") AND ("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos <= "TP/Coming Targ. VarPos")) THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                                 IF CheckFDCVarPos("TP/Order Beg.Orig. VarPos" ,"TP/Order Beg.Orig. VarPos" + LiMaxFDCPos, 'COMING') THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                               END;
+                               IF ("TP/Leaving Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg.Orig. VarPos" >= "TP/Leaving Orig. VarPos") AND ("TP/Order Beg.Orig. VarPos" <= "TP/Leaving Targ. VarPos")) OR
+                                    (("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos >= "TP/Leaving Orig. VarPos") AND ("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos <= "TP/Leaving Targ. VarPos")) THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                                 IF CheckFDCVarPos("TP/Order Beg.Orig. VarPos" ,"TP/Order Beg.Orig. VarPos" + LiMaxFDCPos, 'LEAVING') THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                               END;
+                               IF ("TP/Errand Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg.Orig. VarPos" = "TP/Errand Orig. VarPos") OR ("TP/Order Beg.Orig. VarPos" = "TP/Errand Orig. VarPos" + 1)) OR
+                                    (("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos = "TP/Errand Orig. VarPos") OR ("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos = "TP/Errand Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order Beg.Orig. VarPos" ,"TP/Order Beg.Orig. VarPos" + LiMaxFDCPos, 'ERRAND') THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg.Orig. VarPos" = "TP/Break Orig. VarPos") OR ("TP/Order Beg.Orig. VarPos" = "TP/Break Orig. VarPos" + 1)) OR
+                                    (("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos = "TP/Break Orig. VarPos") OR ("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos = "TP/Break Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order Beg.Orig. VarPos" ,"TP/Order Beg.Orig. VarPos" + LiMaxFDCPos, 'BREAKORIG') THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Act. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg.Orig. VarPos" = "TP/Break Act. VarPos") OR ("TP/Order Beg.Orig. VarPos" = "TP/Break Act. VarPos" + 1)) OR
+                                    (("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos = "TP/Break Act. VarPos") OR ("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos = "TP/Break Act. VarPos" + 1)) THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order Beg.Orig. VarPos" ,"TP/Order Beg.Orig. VarPos" + LiMaxFDCPos, 'BREAKACT') THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                               END;
+                               IF ("TP/Department Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg.Orig. VarPos" = "TP/Department Orig. VarPos") OR ("TP/Order Beg.Orig. VarPos" = "TP/Department Orig. VarPos" + 1)) OR
+                                    (("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos = "TP/Department Orig. VarPos") OR ("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos = "TP/Department Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order Beg.Orig. VarPos" ,"TP/Order Beg.Orig. VarPos" + LiMaxFDCPos, 'DEPARTMENT') THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Info Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg.Orig. VarPos" = "TP/Info Orig. VarPos") OR ("TP/Order Beg.Orig. VarPos" = "TP/Info Orig. VarPos" + 2)) OR
+                                    (("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos = "TP/Info Orig. VarPos") OR ("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos = "TP/Info Orig. VarPos" + 2)) THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos" + 2);
+                                 IF CheckFDCVarPos("TP/Order Beg.Orig. VarPos" ,"TP/Order Beg.Orig. VarPos" + LiMaxFDCPos, 'INFO') THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos" + 2);
+                               END;
+                               IF ("TP/Access Orig. VarPos" <> 0) THEN BEGIN
+                                 IF ("TP/Order Beg.Orig. VarPos" = "TP/Access Orig. VarPos") OR
+                                    ("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos = "TP/Access Orig. VarPos") THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                                 IF CheckFDCVarPos("TP/Order Beg.Orig. VarPos" ,"TP/Order Beg.Orig. VarPos" + LiMaxFDCPos, 'ACCESS') THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                               END;
+                               IF ("TP/Order Beg. Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg.Orig. VarPos" >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Order Beg.Orig. VarPos" <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError020, "TP/Order Beg. Orig. PAR VarPos", "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg.Orig. VarPos" >= "TP/Order End Orig. PAR VarPos") AND ("TP/Order Beg.Orig. VarPos" <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos >= "TP/Order End Orig. PAR VarPos") AND ("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError021, "TP/Order End Orig. PAR VarPos", "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg.Orig. VarPos" >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Order Beg.Orig. VarPos" <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError022, "TP/Order Beg. Orig. COL VarPos", "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg.Orig. VarPos" >= "TP/Order End Orig. COL VarPos") AND ("TP/Order Beg.Orig. VarPos" <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos >= "TP/Order End Orig. COL VarPos") AND ("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError023, "TP/Order End Orig. COL VarPos", "TP/Order End Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity Header VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg.Orig. VarPos" >= "TP/Quantity Header VarPos") AND ("TP/Order Beg.Orig. VarPos" <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos >= "TP/Quantity Header VarPos") AND ("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError024, "TP/Quantity Header VarPos", "TP/Quantity Header VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity AddInfo VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg.Orig. VarPos" >= "TP/Quantity AddInfo VarPos") AND ("TP/Order Beg.Orig. VarPos" <= "TP/Quantity AddInfo VarPos" + 6)) OR
+                                    (("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos >= "TP/Quantity AddInfo VarPos") AND ("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos <= "TP/Quantity AddInfo VarPos" + 6)) THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                                 IF CheckFDCVarPos("TP/Order Beg.Orig. VarPos" ,"TP/Order Beg.Orig. VarPos" + LiMaxFDCPos, 'ADDINFO') THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                               END;
+                               IF ("TP/Split Dept Parallel VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg.Orig. VarPos" >= "TP/Split Dept Parallel VarPos") AND ("TP/Order Beg.Orig. VarPos" <= "TP/Split Dept Parallel VarPos" + 1)) OR
+                                    (("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos >= "TP/Split Dept Parallel VarPos") AND ("TP/Order Beg.Orig. VarPos" + LiMaxFDCPos <= "TP/Split Dept Parallel VarPos" + 1)) THEN
+                                   ERROR(TgError026, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order Beg.Orig. VarPos" ,"TP/Order Beg.Orig. VarPos" + LiMaxFDCPos, 'SPLITDEPT') THEN
+                                   ERROR(TgError026, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + 1);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 1000000017;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Order Beg. Orig. PAR VarPos";
+                OnValidate=VAR
+                             LiMaxFDCPos@1000000000 : Integer;
+                           BEGIN
+                             IF ("TP/Order Beg. Orig. PAR VarPos" <> 0) THEN
+                               CheckFDCVarLen(LiMaxFDCPos);
+
+                             IF ("TP/Order Beg. Orig. PAR VarPos" < 0) OR ("TP/Order Beg. Orig. PAR VarPos" >= (57 - LiMaxFDCPos)) THEN
+                               ERROR(TgError010);
+
+                             IF ("TP/Order Beg. Orig. PAR VarPos" > 0) AND ("TP/Order Beg. Orig. PAR VarPos" <= (57 - LiMaxFDCPos)) THEN BEGIN
+                               IF ("TP/Coming Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. PAR VarPos" >= "TP/Coming Orig. VarPos") AND ("TP/Order Beg. Orig. PAR VarPos" <= "TP/Coming Targ. VarPos")) OR
+                                    (("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos >= "TP/Coming Orig. VarPos") AND ("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos <= "TP/Coming Targ. VarPos")) THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                                 IF CheckFDCVarPos("TP/Order Beg. Orig. PAR VarPos" ,"TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos, 'COMING') THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                               END;
+                               IF ("TP/Leaving Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. PAR VarPos" >= "TP/Leaving Orig. VarPos") AND ("TP/Order Beg. Orig. PAR VarPos" <= "TP/Leaving Targ. VarPos")) OR
+                                    (("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos >= "TP/Leaving Orig. VarPos") AND ("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos <= "TP/Leaving Targ. VarPos")) THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                                 IF CheckFDCVarPos("TP/Order Beg. Orig. PAR VarPos" ,"TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos, 'LEAVING') THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                               END;
+                               IF ("TP/Errand Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. PAR VarPos" = "TP/Errand Orig. VarPos") OR ("TP/Order Beg. Orig. PAR VarPos" = "TP/Errand Orig. VarPos" + 1)) OR
+                                    (("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos = "TP/Errand Orig. VarPos") OR ("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos = "TP/Errand Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order Beg. Orig. PAR VarPos" ,"TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos, 'ERRAND') THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. PAR VarPos" = "TP/Break Orig. VarPos") OR ("TP/Order Beg. Orig. PAR VarPos" = "TP/Break Orig. VarPos" + 1)) OR
+                                    (("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos = "TP/Break Orig. VarPos") OR ("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos = "TP/Break Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order Beg. Orig. PAR VarPos" ,"TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos, 'BREAKORIG') THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Act. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. PAR VarPos" = "TP/Break Act. VarPos") OR ("TP/Order Beg. Orig. PAR VarPos" = "TP/Break Act. VarPos" + 1)) OR
+                                    (("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos = "TP/Break Act. VarPos") OR ("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos = "TP/Break Act. VarPos" + 1)) THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order Beg. Orig. PAR VarPos" ,"TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos, 'BREAKACT') THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                               END;
+                               IF ("TP/Department Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. PAR VarPos" = "TP/Department Orig. VarPos") OR ("TP/Order Beg. Orig. PAR VarPos" = "TP/Department Orig. VarPos" + 1)) OR
+                                    (("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos = "TP/Department Orig. VarPos") OR ("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos = "TP/Department Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order Beg. Orig. PAR VarPos" ,"TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos, 'DEPARTMENT') THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Info Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. PAR VarPos" = "TP/Info Orig. VarPos") OR ("TP/Order Beg. Orig. PAR VarPos" = "TP/Info Orig. VarPos" + 2)) OR
+                                    (("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos = "TP/Info Orig. VarPos") OR ("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos = "TP/Info Orig. VarPos" + 2)) THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos" + 2);
+                                 IF CheckFDCVarPos("TP/Order Beg. Orig. PAR VarPos" ,"TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos, 'INFO') THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos" + 2);
+                               END;
+                               IF ("TP/Access Orig. VarPos" <> 0) THEN BEGIN
+                                 IF ("TP/Order Beg. Orig. PAR VarPos" = "TP/Access Orig. VarPos") OR
+                                    ("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos = "TP/Access Orig. VarPos") THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                                 IF CheckFDCVarPos("TP/Order Beg. Orig. PAR VarPos" ,"TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos, 'ACCESS') THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                               END;
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. PAR VarPos" >= "TP/Order Beg.Orig. VarPos") AND ("TP/Order Beg. Orig. PAR VarPos" <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos >= "TP/Order Beg.Orig. VarPos") AND ("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError019, "TP/Order Beg.Orig. VarPos", "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. PAR VarPos" >= "TP/Order End Orig. PAR VarPos") AND ("TP/Order Beg. Orig. PAR VarPos" <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos >= "TP/Order End Orig. PAR VarPos") AND ("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError021, "TP/Order End Orig. PAR VarPos", "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. PAR VarPos" >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Order Beg. Orig. PAR VarPos" <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError022, "TP/Order Beg. Orig. COL VarPos", "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. PAR VarPos" >= "TP/Order End Orig. COL VarPos") AND ("TP/Order Beg. Orig. PAR VarPos" <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos >= "TP/Order End Orig. COL VarPos") AND ("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError023, "TP/Order End Orig. COL VarPos", "TP/Order End Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity Header VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. PAR VarPos" >= "TP/Quantity Header VarPos") AND ("TP/Order Beg. Orig. PAR VarPos" <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos >= "TP/Quantity Header VarPos") AND ("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError024, "TP/Quantity Header VarPos", "TP/Quantity Header VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity AddInfo VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. PAR VarPos" >= "TP/Quantity AddInfo VarPos") AND ("TP/Order Beg. Orig. PAR VarPos" <= "TP/Quantity AddInfo VarPos" + 6)) OR
+                                    (("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos >= "TP/Quantity AddInfo VarPos") AND ("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos <= "TP/Quantity AddInfo VarPos" + 6)) THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                                 IF CheckFDCVarPos("TP/Order Beg. Orig. PAR VarPos" ,"TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos, 'ADDINFO') THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                               END;
+                               IF ("TP/Split Dept Parallel VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. PAR VarPos" >= "TP/Split Dept Parallel VarPos") AND ("TP/Order Beg. Orig. PAR VarPos" <= "TP/Split Dept Parallel VarPos" + 1)) OR
+                                    (("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos >= "TP/Split Dept Parallel VarPos") AND ("TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos <= "TP/Split Dept Parallel VarPos" + 1)) THEN
+                                   ERROR(TgError026, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order Beg. Orig. PAR VarPos" ,"TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos, 'SPLITDEPT') THEN
+                                   ERROR(TgError026, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + 1);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 1000000018;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Order End Orig. PAR VarPos";
+                OnValidate=VAR
+                             LiMaxFDCPos@1000000000 : Integer;
+                           BEGIN
+                             IF "TP/Order End Orig. PAR VarPos" <> 0 THEN
+                               CheckFDCVarLen(LiMaxFDCPos);
+
+                             IF ("TP/Order End Orig. PAR VarPos" < 0) OR ("TP/Order End Orig. PAR VarPos" >= (57 - LiMaxFDCPos)) THEN
+                               ERROR(TgError010);
+
+                             IF ("TP/Order End Orig. PAR VarPos" > 0) AND ("TP/Order End Orig. PAR VarPos" <= (57 - LiMaxFDCPos)) THEN BEGIN
+                               IF ("TP/Coming Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. PAR VarPos" >= "TP/Coming Orig. VarPos") AND ("TP/Order End Orig. PAR VarPos" <= "TP/Coming Targ. VarPos")) OR
+                                    (("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos >= "TP/Coming Orig. VarPos") AND ("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos <= "TP/Coming Targ. VarPos")) THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                                 IF CheckFDCVarPos("TP/Order End Orig. PAR VarPos" ,"TP/Order End Orig. PAR VarPos" + LiMaxFDCPos, 'COMING') THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                               END;
+                               IF ("TP/Leaving Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. PAR VarPos" >= "TP/Leaving Orig. VarPos") AND ("TP/Order End Orig. PAR VarPos" <= "TP/Leaving Targ. VarPos")) OR
+                                    (("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos >= "TP/Leaving Orig. VarPos") AND ("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos <= "TP/Leaving Targ. VarPos")) THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                                 IF CheckFDCVarPos("TP/Order End Orig. PAR VarPos" ,"TP/Order End Orig. PAR VarPos" + LiMaxFDCPos, 'LEAVING') THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                               END;
+                               IF ("TP/Errand Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. PAR VarPos" = "TP/Errand Orig. VarPos") OR ("TP/Order End Orig. PAR VarPos" = "TP/Errand Orig. VarPos" + 1)) OR
+                                    (("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos = "TP/Errand Orig. VarPos") OR ("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos = "TP/Errand Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order End Orig. PAR VarPos" ,"TP/Order End Orig. PAR VarPos" + LiMaxFDCPos, 'ERRAND') THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. PAR VarPos" = "TP/Break Orig. VarPos") OR ("TP/Order End Orig. PAR VarPos" = "TP/Break Orig. VarPos" + 1)) OR
+                                    (("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos = "TP/Break Orig. VarPos") OR ("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos = "TP/Break Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order End Orig. PAR VarPos" ,"TP/Order End Orig. PAR VarPos" + LiMaxFDCPos, 'BREAKORIG') THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Act. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. PAR VarPos" = "TP/Break Act. VarPos") OR ("TP/Order End Orig. PAR VarPos" = "TP/Break Act. VarPos" + 1)) OR
+                                    (("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos = "TP/Break Act. VarPos") OR ("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos = "TP/Break Act. VarPos" + 1)) THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order End Orig. PAR VarPos" ,"TP/Order End Orig. PAR VarPos" + LiMaxFDCPos, 'BREAKACT') THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                               END;
+                               IF ("TP/Department Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. PAR VarPos" = "TP/Department Orig. VarPos") OR ("TP/Order End Orig. PAR VarPos" = "TP/Department Orig. VarPos" + 1)) OR
+                                    (("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos = "TP/Department Orig. VarPos") OR ("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos = "TP/Department Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order End Orig. PAR VarPos" ,"TP/Order End Orig. PAR VarPos" + LiMaxFDCPos, 'DEPARTMENT') THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Info Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. PAR VarPos" = "TP/Info Orig. VarPos") OR ("TP/Order End Orig. PAR VarPos" = "TP/Info Orig. VarPos" + 2)) OR
+                                    (("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos = "TP/Info Orig. VarPos") OR ("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos = "TP/Info Orig. VarPos" + 2)) THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos" + 2);
+                                 IF CheckFDCVarPos("TP/Order End Orig. PAR VarPos" ,"TP/Order End Orig. PAR VarPos" + LiMaxFDCPos, 'INFO') THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos" + 2);
+                               END;
+                               IF ("TP/Access Orig. VarPos" <> 0) THEN BEGIN
+                                 IF ("TP/Order End Orig. PAR VarPos" = "TP/Access Orig. VarPos") OR
+                                    ("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos = "TP/Access Orig. VarPos") THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                                 IF CheckFDCVarPos("TP/Order End Orig. PAR VarPos" ,"TP/Order End Orig. PAR VarPos" + LiMaxFDCPos, 'ACCESS') THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                               END;
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. PAR VarPos" >= "TP/Order Beg.Orig. VarPos") AND ("TP/Order End Orig. PAR VarPos" <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos >= "TP/Order Beg.Orig. VarPos") AND ("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError019, "TP/Order Beg.Orig. VarPos", "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. PAR VarPos" >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Order End Orig. PAR VarPos" <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError020, "TP/Order Beg. Orig. PAR VarPos", "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. PAR VarPos" >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Order End Orig. PAR VarPos" <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError021, "TP/Order Beg. Orig. COL VarPos", "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. PAR VarPos" >= "TP/Order End Orig. COL VarPos") AND ("TP/Order End Orig. PAR VarPos" <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos >= "TP/Order End Orig. COL VarPos") AND ("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError022, "TP/Order End Orig. COL VarPos", "TP/Order End Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity Header VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. PAR VarPos" >= "TP/Quantity Header VarPos") AND ("TP/Order End Orig. PAR VarPos" <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos >= "TP/Quantity Header VarPos") AND ("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError024, "TP/Quantity Header VarPos", "TP/Quantity Header VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity AddInfo VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. PAR VarPos" >= "TP/Quantity AddInfo VarPos") AND ("TP/Order End Orig. PAR VarPos" <= "TP/Quantity AddInfo VarPos" + 6)) OR
+                                    (("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos >= "TP/Quantity AddInfo VarPos") AND ("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos <= "TP/Quantity AddInfo VarPos" + 6)) THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                                 IF CheckFDCVarPos("TP/Order End Orig. PAR VarPos" ,"TP/Order End Orig. PAR VarPos" + LiMaxFDCPos, 'ADDINFO') THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                               END;
+                               IF ("TP/Split Dept Parallel VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. PAR VarPos" >= "TP/Split Dept Parallel VarPos") AND ("TP/Order End Orig. PAR VarPos" <= "TP/Split Dept Parallel VarPos" + 1)) OR
+                                    (("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos >= "TP/Split Dept Parallel VarPos") AND ("TP/Order End Orig. PAR VarPos" + LiMaxFDCPos <= "TP/Split Dept Parallel VarPos" + 1)) THEN
+                                   ERROR(TgError026, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order End Orig. PAR VarPos" ,"TP/Order End Orig. PAR VarPos" + LiMaxFDCPos, 'SPLITDEPT') THEN
+                                   ERROR(TgError026, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + 1);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 1000000019;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Order Beg. Orig. COL VarPos";
+                OnValidate=VAR
+                             LiMaxFDCPos@1000000000 : Integer;
+                           BEGIN
+                             IF ("TP/Order Beg. Orig. COL VarPos" <> 0) THEN
+                               CheckFDCVarLen(LiMaxFDCPos);
+
+                             IF ("TP/Order Beg. Orig. COL VarPos" < 0) OR ("TP/Order Beg. Orig. COL VarPos" >= (57 - LiMaxFDCPos)) THEN
+                               ERROR(TgError010);
+
+                             IF ("TP/Order Beg. Orig. COL VarPos" > 0) AND ("TP/Order Beg. Orig. COL VarPos" <= (57 - LiMaxFDCPos)) THEN BEGIN
+                               IF ("TP/Coming Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. COL VarPos" >= "TP/Coming Orig. VarPos") AND ("TP/Order Beg. Orig. COL VarPos" <= "TP/Coming Targ. VarPos")) OR
+                                    (("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos >= "TP/Coming Orig. VarPos") AND ("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos <= "TP/Coming Targ. VarPos")) THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                                 IF CheckFDCVarPos("TP/Order Beg. Orig. COL VarPos" ,"TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos, 'COMING') THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                               END;
+                               IF ("TP/Leaving Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. COL VarPos" >= "TP/Leaving Orig. VarPos") AND ("TP/Order Beg. Orig. COL VarPos" <= "TP/Leaving Targ. VarPos")) OR
+                                    (("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos >= "TP/Leaving Orig. VarPos") AND ("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos <= "TP/Leaving Targ. VarPos")) THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                                 IF CheckFDCVarPos("TP/Order Beg. Orig. COL VarPos" ,"TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos, 'LEAVING') THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                               END;
+                               IF ("TP/Errand Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. COL VarPos" = "TP/Errand Orig. VarPos") OR ("TP/Order Beg. Orig. COL VarPos" = "TP/Errand Orig. VarPos" + 1)) OR
+                                    (("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos = "TP/Errand Orig. VarPos") OR ("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos = "TP/Errand Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order Beg. Orig. COL VarPos" ,"TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos, 'ERRAND') THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. COL VarPos" = "TP/Break Orig. VarPos") OR ("TP/Order Beg. Orig. COL VarPos" = "TP/Break Orig. VarPos" + 1)) OR
+                                    (("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos = "TP/Break Orig. VarPos") OR ("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos = "TP/Break Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order Beg. Orig. COL VarPos" ,"TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos, 'BREAKORIG') THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Act. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. COL VarPos" = "TP/Break Act. VarPos") OR ("TP/Order Beg. Orig. COL VarPos" = "TP/Break Act. VarPos" + 1)) OR
+                                    (("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos = "TP/Break Act. VarPos") OR ("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos = "TP/Break Act. VarPos" + 1)) THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order Beg. Orig. COL VarPos" ,"TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos, 'BREAKACT') THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                               END;
+                               IF ("TP/Department Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. COL VarPos" = "TP/Department Orig. VarPos") OR ("TP/Order Beg. Orig. COL VarPos" = "TP/Department Orig. VarPos" + 1)) OR
+                                    (("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos = "TP/Department Orig. VarPos") OR ("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos = "TP/Department Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order Beg. Orig. COL VarPos" ,"TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos, 'DEPARTMENT') THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Info Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. COL VarPos" = "TP/Info Orig. VarPos") OR ("TP/Order Beg. Orig. COL VarPos" = "TP/Info Orig. VarPos" + 2)) OR
+                                    (("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos = "TP/Info Orig. VarPos") OR ("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos = "TP/Info Orig. VarPos" + 2)) THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos"+ 2);
+                                 IF CheckFDCVarPos("TP/Order Beg. Orig. COL VarPos" ,"TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos, 'INFO') THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos"+ 2);
+                               END;
+                               IF ("TP/Access Orig. VarPos" <> 0) THEN BEGIN
+                                 IF ("TP/Order Beg. Orig. COL VarPos" = "TP/Access Orig. VarPos") OR
+                                    ("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos = "TP/Access Orig. VarPos") THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                                 IF CheckFDCVarPos("TP/Order Beg. Orig. COL VarPos" ,"TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos, 'ACCESS') THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                               END;
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. COL VarPos" >= "TP/Order Beg.Orig. VarPos") AND ("TP/Order Beg. Orig. COL VarPos" <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos >= "TP/Order Beg.Orig. VarPos") AND ("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError019, "TP/Order Beg.Orig. VarPos", "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. COL VarPos" >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Order Beg. Orig. COL VarPos" <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError020, "TP/Order Beg. Orig. PAR VarPos", "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. COL VarPos" >= "TP/Order End Orig. PAR VarPos") AND ("TP/Order Beg. Orig. COL VarPos" <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos >= "TP/Order End Orig. PAR VarPos") AND ("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError021, "TP/Order End Orig. PAR VarPos", "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. COL VarPos" >= "TP/Order End Orig. COL VarPos") AND ("TP/Order Beg. Orig. COL VarPos" <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos >= "TP/Order End Orig. COL VarPos") AND ("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError023, "TP/Order End Orig. COL VarPos", "TP/Order End Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity Header VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. COL VarPos" >= "TP/Quantity Header VarPos") AND ("TP/Order Beg. Orig. COL VarPos" <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos >= "TP/Quantity Header VarPos") AND ("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError024, "TP/Quantity Header VarPos", "TP/Quantity Header VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity AddInfo VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. COL VarPos" >= "TP/Quantity AddInfo VarPos") AND ("TP/Order Beg. Orig. COL VarPos" <= "TP/Quantity AddInfo VarPos" + 6)) OR
+                                    (("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos >= "TP/Quantity AddInfo VarPos") AND ("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos <= "TP/Quantity AddInfo VarPos" + 6)) THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                                 IF CheckFDCVarPos("TP/Order Beg. Orig. COL VarPos" ,"TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos, 'ADDINFO') THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                               END;
+                               IF ("TP/Split Dept Parallel VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order Beg. Orig. COL VarPos" >= "TP/Split Dept Parallel VarPos") AND ("TP/Order Beg. Orig. COL VarPos" <= "TP/Split Dept Parallel VarPos" + 1)) OR
+                                    (("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos >= "TP/Split Dept Parallel VarPos") AND ("TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos <= "TP/Split Dept Parallel VarPos" + 1)) THEN
+                                   ERROR(TgError026, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order Beg. Orig. COL VarPos" ,"TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos, 'SPLITDEPT') THEN
+                                   ERROR(TgError026, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + 1);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 1000000020;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Order End Orig. COL VarPos";
+                OnValidate=VAR
+                             LiMaxFDCPos@1000000000 : Integer;
+                           BEGIN
+                             IF ("TP/Order End Orig. COL VarPos" <> 0) THEN
+                               CheckFDCVarLen(LiMaxFDCPos);
+
+                             IF ("TP/Order End Orig. COL VarPos" < 0) OR ("TP/Order End Orig. COL VarPos" >= (57 - LiMaxFDCPos)) THEN
+                               ERROR(TgError010);
+
+                             IF ("TP/Order End Orig. COL VarPos" > 0) AND ("TP/Order End Orig. COL VarPos" <= (57 - LiMaxFDCPos)) THEN BEGIN
+                               IF ("TP/Coming Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. COL VarPos" >= "TP/Coming Orig. VarPos") AND ("TP/Order End Orig. COL VarPos" <= "TP/Coming Targ. VarPos")) OR
+                                    (("TP/Order End Orig. COL VarPos" + LiMaxFDCPos >= "TP/Coming Orig. VarPos") AND ("TP/Order End Orig. COL VarPos" + LiMaxFDCPos <= "TP/Coming Targ. VarPos")) THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                                 IF CheckFDCVarPos("TP/Order End Orig. COL VarPos" ,"TP/Order End Orig. COL VarPos" + LiMaxFDCPos, 'COMING') THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                               END;
+                               IF ("TP/Leaving Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. COL VarPos" >= "TP/Leaving Orig. VarPos") AND ("TP/Order End Orig. COL VarPos" <= "TP/Leaving Targ. VarPos")) OR
+                                    (("TP/Order End Orig. COL VarPos" + LiMaxFDCPos >= "TP/Leaving Orig. VarPos") AND ("TP/Order End Orig. COL VarPos" + LiMaxFDCPos <= "TP/Leaving Targ. VarPos")) THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                                 IF CheckFDCVarPos("TP/Order End Orig. COL VarPos" ,"TP/Order End Orig. COL VarPos" + LiMaxFDCPos, 'LEAVING') THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                               END;
+                               IF ("TP/Errand Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. COL VarPos" = "TP/Errand Orig. VarPos") OR ("TP/Order End Orig. COL VarPos" = "TP/Errand Orig. VarPos" + 1)) OR
+                                    (("TP/Order End Orig. COL VarPos" + LiMaxFDCPos = "TP/Errand Orig. VarPos") OR ("TP/Order End Orig. COL VarPos" + LiMaxFDCPos = "TP/Errand Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order End Orig. COL VarPos" ,"TP/Order End Orig. COL VarPos" + LiMaxFDCPos, 'ERRAND') THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. COL VarPos" = "TP/Break Orig. VarPos") OR ("TP/Order End Orig. COL VarPos" = "TP/Break Orig. VarPos" + 1)) OR
+                                    (("TP/Order End Orig. COL VarPos" + LiMaxFDCPos = "TP/Break Orig. VarPos") OR ("TP/Order End Orig. COL VarPos" + LiMaxFDCPos = "TP/Break Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order End Orig. COL VarPos" ,"TP/Order End Orig. COL VarPos" + LiMaxFDCPos, 'BREAKORIG') THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Act. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. COL VarPos" = "TP/Break Act. VarPos") OR ("TP/Order End Orig. COL VarPos" = "TP/Break Act. VarPos" + 1)) OR
+                                    (("TP/Order End Orig. COL VarPos" + LiMaxFDCPos = "TP/Break Act. VarPos") OR ("TP/Order End Orig. COL VarPos" + LiMaxFDCPos = "TP/Break Act. VarPos" + 1)) THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order End Orig. COL VarPos" ,"TP/Order End Orig. COL VarPos" + LiMaxFDCPos, 'BREAKACT') THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                               END;
+                               IF ("TP/Department Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. COL VarPos" = "TP/Department Orig. VarPos") OR ("TP/Order End Orig. COL VarPos" = "TP/Department Orig. VarPos" + 1)) OR
+                                    (("TP/Order End Orig. COL VarPos" + LiMaxFDCPos = "TP/Department Orig. VarPos") OR ("TP/Order End Orig. COL VarPos" + LiMaxFDCPos = "TP/Department Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order End Orig. COL VarPos" ,"TP/Order End Orig. COL VarPos" + LiMaxFDCPos, 'DEPARTMENT') THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Info Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. COL VarPos" = "TP/Info Orig. VarPos") OR ("TP/Order End Orig. COL VarPos" = "TP/Info Orig. VarPos" + 2)) OR
+                                    (("TP/Order End Orig. COL VarPos" + LiMaxFDCPos = "TP/Info Orig. VarPos") OR ("TP/Order End Orig. COL VarPos" + LiMaxFDCPos = "TP/Info Orig. VarPos" + 2)) THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Order End Orig. COL VarPos" ,"TP/Order End Orig. COL VarPos" + LiMaxFDCPos, 'INFO') THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Access Orig. VarPos" <> 0) THEN BEGIN
+                                 IF ("TP/Order End Orig. COL VarPos" = "TP/Access Orig. VarPos") OR
+                                    ("TP/Order End Orig. COL VarPos" + LiMaxFDCPos = "TP/Access Orig. VarPos") THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                                 IF CheckFDCVarPos("TP/Order End Orig. COL VarPos" ,"TP/Order End Orig. COL VarPos" + LiMaxFDCPos, 'ACCESS') THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                               END;
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. COL VarPos" >= "TP/Order Beg.Orig. VarPos") AND ("TP/Order End Orig. COL VarPos" <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order End Orig. COL VarPos" + LiMaxFDCPos >= "TP/Order Beg.Orig. VarPos") AND ("TP/Order End Orig. COL VarPos" + LiMaxFDCPos <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError019, "TP/Order Beg.Orig. VarPos", "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. COL VarPos" >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Order End Orig. COL VarPos" <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order End Orig. COL VarPos" + LiMaxFDCPos >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Order End Orig. COL VarPos" + LiMaxFDCPos <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError020, "TP/Order End Orig. COL VarPos", "TP/Order End Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. COL VarPos" >= "TP/Order End Orig. PAR VarPos") AND ("TP/Order End Orig. COL VarPos" <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order End Orig. COL VarPos" + LiMaxFDCPos >= "TP/Order End Orig. PAR VarPos") AND ("TP/Order End Orig. COL VarPos" + LiMaxFDCPos <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError021, "TP/Order End Orig. PAR VarPos", "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. COL VarPos" >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Order End Orig. COL VarPos" <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order End Orig. COL VarPos" + LiMaxFDCPos >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Order End Orig. COL VarPos" + LiMaxFDCPos <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError022, "TP/Order Beg. Orig. COL VarPos", "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity Header VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. COL VarPos" >= "TP/Quantity Header VarPos") AND ("TP/Order End Orig. COL VarPos" <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Order End Orig. COL VarPos" + LiMaxFDCPos >= "TP/Quantity Header VarPos") AND ("TP/Order End Orig. COL VarPos" + LiMaxFDCPos <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError024, "TP/Quantity Header VarPos", "TP/Quantity Header VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity AddInfo VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. COL VarPos" >= "TP/Quantity AddInfo VarPos") AND ("TP/Order End Orig. COL VarPos" <= "TP/Quantity AddInfo VarPos" + 6)) OR
+                                    (("TP/Order End Orig. COL VarPos" + LiMaxFDCPos >= "TP/Quantity AddInfo VarPos") AND ("TP/Order End Orig. COL VarPos" + LiMaxFDCPos <= "TP/Quantity AddInfo VarPos" + 6)) THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                                 IF CheckFDCVarPos("TP/Order End Orig. COL VarPos" ,"TP/Order End Orig. COL VarPos" + LiMaxFDCPos, 'ADDINFO') THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                               END;
+                               IF ("TP/Split Dept Parallel VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Order End Orig. COL VarPos" >= "TP/Split Dept Parallel VarPos") AND ("TP/Order End Orig. COL VarPos" <= "TP/Split Dept Parallel VarPos" + 1)) OR
+                                    (("TP/Order End Orig. COL VarPos" + LiMaxFDCPos >= "TP/Split Dept Parallel VarPos") AND ("TP/Order End Orig. COL VarPos" + LiMaxFDCPos <= "TP/Split Dept Parallel VarPos" + 1)) THEN
+                                   ERROR(TgError026, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + LiMaxFDCPos);
+                                 IF CheckFDCVarPos("TP/Order End Orig. COL VarPos" ,"TP/Order End Orig. COL VarPos" + LiMaxFDCPos, 'SPLITDEPT') THEN
+                                   ERROR(TgError011, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + LiMaxFDCPos);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 1000000021;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Quantity Header VarPos";
+                OnValidate=VAR
+                             LiMaxFDCPos@1000000000 : Integer;
+                           BEGIN
+                             IF ("TP/Quantity Header VarPos" <> 0) THEN
+                               CheckFDCVarLen(LiMaxFDCPos);
+
+                             IF ("TP/Quantity Header VarPos" < 0) OR ("TP/Quantity Header VarPos" >= (57 - LiMaxFDCPos)) THEN
+                               ERROR(TgError010);
+
+                             IF ("TP/Quantity Header VarPos" > 0) AND ("TP/Quantity Header VarPos" <= (57 - LiMaxFDCPos)) THEN BEGIN
+                               IF ("TP/Coming Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity Header VarPos" >= "TP/Coming Orig. VarPos") AND ("TP/Quantity Header VarPos" <= "TP/Coming Targ. VarPos")) OR
+                                    (("TP/Quantity Header VarPos" + LiMaxFDCPos >= "TP/Coming Orig. VarPos") AND ("TP/Quantity Header VarPos" + LiMaxFDCPos <= "TP/Coming Targ. VarPos")) THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                                 IF CheckFDCVarPos("TP/Quantity Header VarPos" ,"TP/Quantity Header VarPos" + LiMaxFDCPos, 'COMING') THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                               END;
+                               IF ("TP/Leaving Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity Header VarPos" >= "TP/Leaving Orig. VarPos") AND ("TP/Quantity Header VarPos" <= "TP/Leaving Targ. VarPos")) OR
+                                    (("TP/Quantity Header VarPos" + LiMaxFDCPos >= "TP/Leaving Orig. VarPos") AND ("TP/Quantity Header VarPos" + LiMaxFDCPos <= "TP/Leaving Targ. VarPos")) THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                                 IF CheckFDCVarPos("TP/Quantity Header VarPos" ,"TP/Quantity Header VarPos" + LiMaxFDCPos, 'LEAVING') THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                               END;
+                               IF ("TP/Errand Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity Header VarPos" = "TP/Errand Orig. VarPos") OR ("TP/Quantity Header VarPos" = "TP/Errand Orig. VarPos" + 1)) OR
+                                    (("TP/Quantity Header VarPos" + LiMaxFDCPos = "TP/Errand Orig. VarPos") OR ("TP/Quantity Header VarPos" + LiMaxFDCPos = "TP/Errand Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Quantity Header VarPos" ,"TP/Quantity Header VarPos" + LiMaxFDCPos, 'ERRAND') THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity Header VarPos" = "TP/Break Orig. VarPos") OR ("TP/Quantity Header VarPos" = "TP/Break Orig. VarPos" + 1)) OR
+                                    (("TP/Quantity Header VarPos" + LiMaxFDCPos = "TP/Break Orig. VarPos") OR ("TP/Quantity Header VarPos" + LiMaxFDCPos = "TP/Break Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Quantity Header VarPos" ,"TP/Quantity Header VarPos" + LiMaxFDCPos, 'BREAKORIG') THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Act. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity Header VarPos" = "TP/Break Act. VarPos") OR ("TP/Quantity Header VarPos" = "TP/Break Act. VarPos" + 1)) OR
+                                    (("TP/Quantity Header VarPos" + LiMaxFDCPos = "TP/Break Act. VarPos") OR ("TP/Quantity Header VarPos" + LiMaxFDCPos = "TP/Break Act. VarPos" + 1)) THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Quantity Header VarPos" ,"TP/Quantity Header VarPos" + LiMaxFDCPos, 'BREAKACT') THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                               END;
+                               IF ("TP/Department Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity Header VarPos" = "TP/Department Orig. VarPos") OR ("TP/Quantity Header VarPos" = "TP/Department Orig. VarPos" + 1)) OR
+                                    (("TP/Quantity Header VarPos" + LiMaxFDCPos = "TP/Department Orig. VarPos") OR ("TP/Quantity Header VarPos" + LiMaxFDCPos = "TP/Department Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Quantity Header VarPos" ,"TP/Quantity Header VarPos" + LiMaxFDCPos, 'DEPARTMENT') THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Info Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity Header VarPos" = "TP/Info Orig. VarPos") OR ("TP/Quantity Header VarPos" = "TP/Info Orig. VarPos" + 2)) OR
+                                    (("TP/Quantity Header VarPos" + LiMaxFDCPos = "TP/Info Orig. VarPos") OR ("TP/Quantity Header VarPos" + LiMaxFDCPos = "TP/Info Orig. VarPos" + 2)) THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Quantity Header VarPos" ,"TP/Quantity Header VarPos" + LiMaxFDCPos, 'INFO') THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Access Orig. VarPos" <> 0) THEN BEGIN
+                                 IF ("TP/Quantity Header VarPos" = "TP/Access Orig. VarPos") OR
+                                    ("TP/Quantity Header VarPos" + LiMaxFDCPos = "TP/Access Orig. VarPos") THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                                 IF CheckFDCVarPos("TP/Quantity Header VarPos" ,"TP/Quantity Header VarPos" + LiMaxFDCPos, 'ACCESS') THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                               END;
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity Header VarPos" >= "TP/Order Beg.Orig. VarPos") AND ("TP/Quantity Header VarPos" <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Quantity Header VarPos" + LiMaxFDCPos >= "TP/Order Beg.Orig. VarPos") AND ("TP/Quantity Header VarPos" + LiMaxFDCPos <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError019, "TP/Order Beg.Orig. VarPos", "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity Header VarPos" >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Quantity Header VarPos" <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Quantity Header VarPos" + LiMaxFDCPos >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Quantity Header VarPos" + LiMaxFDCPos <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError020, "TP/Order Beg. Orig. PAR VarPos", "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity Header VarPos" >= "TP/Order End Orig. PAR VarPos") AND ("TP/Quantity Header VarPos" <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Quantity Header VarPos" + LiMaxFDCPos >= "TP/Order End Orig. PAR VarPos") AND ("TP/Quantity Header VarPos" + LiMaxFDCPos <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError021, "TP/Order End Orig. PAR VarPos", "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity Header VarPos" >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Quantity Header VarPos" <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Quantity Header VarPos" + LiMaxFDCPos >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Quantity Header VarPos" + LiMaxFDCPos <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError022, "TP/Order Beg. Orig. COL VarPos", "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity Header VarPos" >= "TP/Order End Orig. COL VarPos") AND ("TP/Quantity Header VarPos" <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Quantity Header VarPos" + LiMaxFDCPos >= "TP/Order End Orig. COL VarPos") AND ("TP/Quantity Header VarPos" + LiMaxFDCPos <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError023, "TP/Order End Orig. COL VarPos", "TP/Order End Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity AddInfo VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity Header VarPos" >= "TP/Quantity AddInfo VarPos") AND ("TP/Quantity Header VarPos" <= "TP/Quantity AddInfo VarPos" + 6)) OR
+                                    (("TP/Quantity Header VarPos" + LiMaxFDCPos >= "TP/Quantity AddInfo VarPos") AND ("TP/Quantity Header VarPos" + LiMaxFDCPos <= "TP/Quantity AddInfo VarPos" + 6)) THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                                 IF CheckFDCVarPos("TP/Quantity Header VarPos" ,"TP/Quantity Header VarPos" + LiMaxFDCPos, 'ADDINFO') THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                               END;
+                               IF ("TP/Split Dept Parallel VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity Header VarPos" >= "TP/Split Dept Parallel VarPos") AND ("TP/Quantity Header VarPos" <= "TP/Split Dept Parallel VarPos" + 1)) OR
+                                    (("TP/Quantity Header VarPos" + LiMaxFDCPos >= "TP/Split Dept Parallel VarPos") AND ("TP/Quantity Header VarPos" + LiMaxFDCPos <= "TP/Split Dept Parallel VarPos" + 1)) THEN
+                                   ERROR(TgError026, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + 1);
+                                 IF CheckFDCVarPos("TP/Quantity Header VarPos" ,"TP/Quantity Header VarPos" + LiMaxFDCPos, 'SPLITDEPT') THEN
+                                   ERROR(TgError026, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + 1);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 1000000022;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Quantity AddInfo VarPos";
+                OnValidate=VAR
+                             LiMaxFDCPos@1000000000 : Integer;
+                           BEGIN
+                             IF ("TP/Quantity AddInfo VarPos" < 0) OR ("TP/Quantity AddInfo VarPos" >= 53) THEN
+                               ERROR(TgError010);
+
+                             IF ("TP/Quantity AddInfo VarPos" > 0) AND ("TP/Quantity AddInfo VarPos" <= 52) THEN BEGIN
+                               IF ("TP/Coming Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity AddInfo VarPos" >= "TP/Coming Orig. VarPos") AND ("TP/Quantity AddInfo VarPos" <= "TP/Coming Targ. VarPos")) OR
+                                    (("TP/Quantity AddInfo VarPos" + 6 >= "TP/Coming Orig. VarPos") AND ("TP/Quantity AddInfo VarPos" + 6 <= "TP/Coming Targ. VarPos")) THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                               END;
+                               IF ("TP/Leaving Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity AddInfo VarPos" >= "TP/Leaving Orig. VarPos") AND ("TP/Quantity AddInfo VarPos" <= "TP/Leaving Targ. VarPos")) OR
+                                    (("TP/Quantity AddInfo VarPos" + 6 >= "TP/Leaving Orig. VarPos") AND ("TP/Quantity AddInfo VarPos" + 6 <= "TP/Leaving Targ. VarPos")) THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                               END;
+                               IF ("TP/Errand Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity AddInfo VarPos" = "TP/Errand Orig. VarPos") OR ("TP/Quantity AddInfo VarPos" = "TP/Errand Orig. VarPos" + 1)) OR
+                                    (("TP/Quantity AddInfo VarPos" + 6 = "TP/Errand Orig. VarPos") OR ("TP/Quantity AddInfo VarPos" + 6 = "TP/Errand Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity AddInfo VarPos" = "TP/Break Orig. VarPos") OR ("TP/Quantity AddInfo VarPos" = "TP/Break Orig. VarPos" + 1)) OR
+                                    (("TP/Quantity AddInfo VarPos" + 6 = "TP/Break Orig. VarPos") OR ("TP/Quantity AddInfo VarPos" + 6 = "TP/Break Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Act. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity AddInfo VarPos" = "TP/Break Act. VarPos") OR ("TP/Quantity AddInfo VarPos" = "TP/Break Act. VarPos" + 1)) OR
+                                    (("TP/Quantity AddInfo VarPos" + 6 = "TP/Break Act. VarPos") OR ("TP/Quantity AddInfo VarPos" + 6 = "TP/Break Act. VarPos" + 1)) THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                               END;
+                               IF ("TP/Department Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity AddInfo VarPos" = "TP/Department Orig. VarPos") OR ("TP/Quantity AddInfo VarPos" = "TP/Department Orig. VarPos" + 1)) OR
+                                    (("TP/Quantity AddInfo VarPos" + 6 = "TP/Department Orig. VarPos") OR ("TP/Quantity AddInfo VarPos" + 6 = "TP/Department Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Info Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity AddInfo VarPos" = "TP/Info Orig. VarPos") OR ("TP/Quantity AddInfo VarPos" = "TP/Info Orig. VarPos" + 2)) OR
+                                    (("TP/Quantity AddInfo VarPos" + 6 = "TP/Info Orig. VarPos") OR ("TP/Quantity AddInfo VarPos" + 6 = "TP/Info Orig. VarPos" + 2)) THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Access Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity AddInfo VarPos" = "TP/Access Orig. VarPos") OR ("TP/Quantity AddInfo VarPos" = "TP/Access Orig. VarPos")) OR
+                                    (("TP/Quantity AddInfo VarPos" + 6 = "TP/Access Orig. VarPos") OR ("TP/Quantity AddInfo VarPos" + 6 = "TP/Access Orig. VarPos")) THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                                 IF CheckFDCVarPos("TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6, 'ACCESS') THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                               END;
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) OR
+                                  ("TP/Order Beg. Orig. PAR VarPos" <> 0)  OR ("TP/Order End Orig. PAR VarPos" <> 0) OR
+                                  ("TP/Order Beg. Orig. COL VarPos" <> 0) OR ("TP/Order End Orig. COL VarPos" <> 0) OR
+                                  ("TP/Quantity Header VarPos" <> 0) THEN
+                                 CheckFDCVarLen(LiMaxFDCPos);
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity AddInfo VarPos" >= "TP/Order Beg.Orig. VarPos") AND ("TP/Quantity AddInfo VarPos" <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Quantity AddInfo VarPos" + 6 >= "TP/Order Beg.Orig. VarPos") AND ("TP/Quantity AddInfo VarPos" + 6 <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError019, "TP/Order Beg.Orig. VarPos", "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity AddInfo VarPos" >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Quantity AddInfo VarPos" <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Quantity AddInfo VarPos" + 6 >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Quantity AddInfo VarPos" + 6 <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError020, "TP/Order Beg. Orig. PAR VarPos", "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity AddInfo VarPos" >= "TP/Order End Orig. PAR VarPos") AND ("TP/Quantity AddInfo VarPos" <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Quantity AddInfo VarPos" + 6 >= "TP/Order End Orig. PAR VarPos") AND ("TP/Quantity AddInfo VarPos" + 6 <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError021, "TP/Order End Orig. PAR VarPos", "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity AddInfo VarPos" >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Quantity AddInfo VarPos" <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Quantity AddInfo VarPos" + 6 >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Quantity AddInfo VarPos" + 6 <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError022, "TP/Order Beg. Orig. COL VarPos", "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity AddInfo VarPos" >= "TP/Order End Orig. COL VarPos") AND ("TP/Quantity AddInfo VarPos" <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Quantity AddInfo VarPos" + 6 >= "TP/Order End Orig. COL VarPos") AND ("TP/Quantity AddInfo VarPos" + 6 <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError023, "TP/Order End Orig. COL VarPos", "TP/Order End Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity Header VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity AddInfo VarPos" >= "TP/Quantity Header VarPos") AND ("TP/Quantity AddInfo VarPos" <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Quantity AddInfo VarPos" + 6 >= "TP/Quantity Header VarPos") AND ("TP/Quantity AddInfo VarPos" + 6 <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError024, "TP/Quantity Header VarPos", "TP/Quantity Header VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Split Dept Parallel VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Quantity AddInfo VarPos" >= "TP/Split Dept Parallel VarPos") AND ("TP/Quantity AddInfo VarPos" <= "TP/Split Dept Parallel VarPos" + 1)) OR
+                                    (("TP/Quantity AddInfo VarPos" + 6 >= "TP/Split Dept Parallel VarPos") AND ("TP/Quantity AddInfo VarPos" + 6 <= "TP/Split Dept Parallel VarPos" + 1)) THEN
+                                   ERROR(TgError026, "TP/Split Dept Parallel VarPos", "TP/Split Dept Parallel VarPos" + LiMaxFDCPos);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 1000000023;2;Field  ;
+                ApplicationArea=#All;
+                SourceExpr="TP/Split Dept Parallel VarPos";
+                OnValidate=VAR
+                             LiMaxFDCPos@1000000000 : Integer;
+                           BEGIN
+                             IF ("TP/Split Dept Parallel VarPos" < 0) OR ("TP/Split Dept Parallel VarPos" >= 57) THEN
+                               ERROR(TgError010);
+
+                             IF ("TP/Split Dept Parallel VarPos" > 0) AND ("TP/Split Dept Parallel VarPos" <= 56) THEN BEGIN
+                               IF ("TP/Coming Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Split Dept Parallel VarPos" >= "TP/Coming Orig. VarPos") AND ("TP/Split Dept Parallel VarPos" <= "TP/Coming Targ. VarPos")) OR
+                                    (("TP/Split Dept Parallel VarPos" + 1 >= "TP/Coming Orig. VarPos") AND ("TP/Split Dept Parallel VarPos" + 1 <= "TP/Coming Targ. VarPos")) THEN
+                                   ERROR(TgError011, "TP/Coming Orig. VarPos", "TP/Coming Targ. VarPos");
+                               END;
+                               IF ("TP/Leaving Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Split Dept Parallel VarPos" >= "TP/Leaving Orig. VarPos") AND ("TP/Split Dept Parallel VarPos" <= "TP/Leaving Targ. VarPos")) OR
+                                    (("TP/Split Dept Parallel VarPos" + 1 >= "TP/Leaving Orig. VarPos") AND ("TP/Split Dept Parallel VarPos" + 1 <= "TP/Leaving Targ. VarPos")) THEN
+                                   ERROR(TgError012, "TP/Leaving Orig. VarPos", "TP/Leaving Targ. VarPos");
+                               END;
+                               IF ("TP/Errand Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Split Dept Parallel VarPos" = "TP/Errand Orig. VarPos") OR ("TP/Split Dept Parallel VarPos" = "TP/Errand Orig. VarPos" + 1)) OR
+                                    (("TP/Split Dept Parallel VarPos" + 1 = "TP/Errand Orig. VarPos") OR ("TP/Split Dept Parallel VarPos" + 1 = "TP/Errand Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError013, "TP/Errand Orig. VarPos", "TP/Errand Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Split Dept Parallel VarPos" = "TP/Break Orig. VarPos") OR ("TP/Split Dept Parallel VarPos" = "TP/Break Orig. VarPos" + 1)) OR
+                                    (("TP/Split Dept Parallel VarPos" + 1 = "TP/Break Orig. VarPos") OR ("TP/Split Dept Parallel VarPos" + 1 = "TP/Break Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError014, "TP/Break Orig. VarPos", "TP/Break Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Break Act. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Split Dept Parallel VarPos" = "TP/Break Act. VarPos") OR ("TP/Split Dept Parallel VarPos" = "TP/Break Act. VarPos" + 1)) OR
+                                    (("TP/Split Dept Parallel VarPos" + 1 = "TP/Break Act. VarPos") OR ("TP/Split Dept Parallel VarPos" + 1 = "TP/Break Act. VarPos" + 1)) THEN
+                                   ERROR(TgError015, "TP/Break Act. VarPos", "TP/Break Act. VarPos" + 1);
+                               END;
+                               IF ("TP/Department Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Split Dept Parallel VarPos" = "TP/Department Orig. VarPos") OR ("TP/Split Dept Parallel VarPos" = "TP/Department Orig. VarPos" + 1)) OR
+                                    (("TP/Split Dept Parallel VarPos" + 1 = "TP/Department Orig. VarPos") OR ("TP/Split Dept Parallel VarPos" + 1 = "TP/Department Orig. VarPos" + 1)) THEN
+                                   ERROR(TgError016, "TP/Department Orig. VarPos", "TP/Department Orig. VarPos" + 1);
+                               END;
+                               IF ("TP/Info Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Split Dept Parallel VarPos" = "TP/Info Orig. VarPos") OR ("TP/Split Dept Parallel VarPos" = "TP/Info Orig. VarPos" + 2)) OR
+                                    (("TP/Split Dept Parallel VarPos" + 1 = "TP/Info Orig. VarPos") OR ("TP/Split Dept Parallel VarPos" + 1 = "TP/Info Orig. VarPos" + 2)) THEN
+                                   ERROR(TgError017, "TP/Info Orig. VarPos", "TP/Info Orig. VarPos" + 2);
+                               END;
+                               IF ("TP/Access Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Split Dept Parallel VarPos" = "TP/Access Orig. VarPos") OR ("TP/Split Dept Parallel VarPos" = "TP/Access Orig. VarPos")) OR
+                                    (("TP/Split Dept Parallel VarPos" + 1 = "TP/Access Orig. VarPos") OR ("TP/Split Dept Parallel VarPos" + 1 = "TP/Access Orig. VarPos")) THEN
+                                   ERROR(TgError018, "TP/Access Orig. VarPos");
+                               END;
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) OR
+                                  ("TP/Order Beg. Orig. PAR VarPos" <> 0)  OR ("TP/Order End Orig. PAR VarPos" <> 0) OR
+                                  ("TP/Order Beg. Orig. COL VarPos" <> 0) OR ("TP/Order End Orig. COL VarPos" <> 0) OR
+                                  ("TP/Quantity Header VarPos" <> 0) THEN
+                                 CheckFDCVarLen(LiMaxFDCPos);
+                               IF ("TP/Order Beg.Orig. VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Split Dept Parallel VarPos" >= "TP/Order Beg.Orig. VarPos") AND ("TP/Split Dept Parallel VarPos" <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Split Dept Parallel VarPos" + 1 >= "TP/Order Beg.Orig. VarPos") AND ("TP/Split Dept Parallel VarPos" + 1 <= "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError019, "TP/Order Beg.Orig. VarPos", "TP/Order Beg.Orig. VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Split Dept Parallel VarPos" >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Split Dept Parallel VarPos" <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Split Dept Parallel VarPos" + 1 >= "TP/Order Beg. Orig. PAR VarPos") AND ("TP/Split Dept Parallel VarPos" + 1 <= "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError020, "TP/Order Beg. Orig. PAR VarPos", "TP/Order Beg. Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. PAR VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Split Dept Parallel VarPos" >= "TP/Order End Orig. PAR VarPos") AND ("TP/Split Dept Parallel VarPos" <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Split Dept Parallel VarPos" + 1 >= "TP/Order End Orig. PAR VarPos") AND ("TP/Split Dept Parallel VarPos" + 1 <= "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError021, "TP/Order End Orig. PAR VarPos", "TP/Order End Orig. PAR VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order Beg. Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Split Dept Parallel VarPos" >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Split Dept Parallel VarPos" <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Split Dept Parallel VarPos" + 1 >= "TP/Order Beg. Orig. COL VarPos") AND ("TP/Split Dept Parallel VarPos" + 1 <= "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError022, "TP/Order Beg. Orig. COL VarPos", "TP/Order Beg. Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Order End Orig. COL VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Split Dept Parallel VarPos" >= "TP/Order End Orig. COL VarPos") AND ("TP/Split Dept Parallel VarPos" <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Split Dept Parallel VarPos" + 1 >= "TP/Order End Orig. COL VarPos") AND ("TP/Split Dept Parallel VarPos" + 1 <= "TP/Order End Orig. COL VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError023, "TP/Order End Orig. COL VarPos", "TP/Order End Orig. COL VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity Header VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Split Dept Parallel VarPos" >= "TP/Quantity Header VarPos") AND ("TP/Split Dept Parallel VarPos" <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) OR
+                                    (("TP/Split Dept Parallel VarPos" + 1 >= "TP/Quantity Header VarPos") AND ("TP/Split Dept Parallel VarPos" + 1 <= "TP/Quantity Header VarPos" + LiMaxFDCPos)) THEN
+                                   ERROR(TgError024, "TP/Quantity Header VarPos", "TP/Quantity Header VarPos" + LiMaxFDCPos);
+                               END;
+                               IF ("TP/Quantity AddInfo VarPos" <> 0) THEN BEGIN
+                                 IF (("TP/Split Dept Parallel VarPos" >= "TP/Quantity AddInfo VarPos") AND ("TP/Split Dept Parallel VarPos" <= "TP/Quantity AddInfo VarPos" + 6)) OR
+                                    (("TP/Split Dept Parallel VarPos" + 1 >= "TP/Quantity AddInfo VarPos") AND ("TP/Split Dept Parallel VarPos" + 1 <= "TP/Quantity AddInfo VarPos" + 6)) THEN
+                                   ERROR(TgError025, "TP/Quantity AddInfo VarPos", "TP/Quantity AddInfo VarPos" + 6);
+                               END;
+                             END;
+                           END;
+
+                ImplicitType=Integer }
+
+  }
+  CODE
+  {
+    VAR
+      GuStdServices@1113500002 : Codeunit 5056250;
+      GrSetup@1000000000 : Record 5056250;
+      GrSetup2@1000000001 : Record 5056318;
+      TgText001@1113500004 : TextConst 'DEU=Bedenken Sie, dass alle Felder der Benutzertabelle (auáer den Org-Formen) nur in dem ersten Datensatz (Zeilennummer 10000) verarbeitet werden;ENU=All fields in the User Table (beside the Org-Form) are only processed in the first record (Line No. 10000)';
+      TgText002@1113500005 : TextConst 'DEU=Sie k”nnen nur Datens„tze mit Zeilennummer 10000 kopieren;ENU=You only can copy records with the Line No. 10000';
+      TgText003@1113500007 : TextConst 'DEU=Kopieren nicht erfolgreich - Ziel-Nummer bereits vorhanden;ENU=Copying not successful - number already exists.';
+      TgText004@1113500009 : TextConst 'DEU=Die Anzahl der Elemente in der zugewiesenen Organisationsgruppe fr die SETFILTER-Anweisung ist zu groá - Bitte reduzieren;ENU=The number of the elements in the allocated Organization-Group for the SETFILTER-Command is too large - please reduce';
+      GoPermissionType@1000000003 : 'read/write,read,blocked';
+      GbPermissionEnabled@1000000002 : Boolean;
+      GcUserNo@1000000004 : Code[50];
+      TgError010@1000000022 : TextConst 'DEU=Auáerhalb des zul„ssigem Wertebereich! (1 - 57);ENU=Out of the permissible value range!';
+      TgError011@1000000021 : TextConst 'DEU="Die angegebene Position ist bereits vergeben! Kommen: %1 - %2 ";ENU=The specified position is already taken! Coming: %1 - %2';
+      TgError012@1000000020 : TextConst 'DEU="Die angegebene Position ist bereits vergeben! Gehen: %1 - %2 ";ENU=The specified position is already taken! Leaving: %1 - %2';
+      TgError013@1000000019 : TextConst 'DEU="Die angegebene Position ist bereits vergeben! Dienstgang: %1 - %2 ";ENU=The specified position is already taken! Errand: %1 - %2';
+      TgError014@1000000018 : TextConst 'DEU="Die angegebene Position ist bereits vergeben! Pause Orig.: %1 - %2 ";ENU=The specified position is already taken! Break Orig.: %1 - %2';
+      TgError015@1000000017 : TextConst 'DEU="Die angegebene Position ist bereits vergeben! Pause Ist: %1 - %2 ";ENU=The specified position is already taken! Break Act.: %1 - %2';
+      TgError016@1000000016 : TextConst 'DEU="Die angegebene Position ist bereits vergeben! Kostenstelle: %1 - %2 ";ENU=The specified position is already taken! Department: %1 - %2';
+      TgError017@1000000015 : TextConst 'DEU="Die angegebene Position ist bereits vergeben! Info: %1 - %2 ";ENU=The specified position is already taken! Info: %1 - %2';
+      TgError018@1000000014 : TextConst 'DEU="Die angegebene Position ist bereits vergeben! Zugang: %1 ";ENU=The specified position is already taken! Access: %1 - %2';
+      TgError019@1000000013 : TextConst 'DEU="Die angegebene Position ist bereits vergeben! Auftrag Beginn Orig.: %1 - %2 ";ENU=The specified position is already taken! Order Beg. Orig.: %1 - %2';
+      TgError020@1000000012 : TextConst 'DEU="Die angegebene Position ist bereits vergeben! Auftrag Beginn Orig. Parallel: %1 - %2 ";ENU=The specified position is already taken! Order Beg. Orig PAR: %1 - %2';
+      TgError021@1000000011 : TextConst 'DEU="Die angegebene Position ist bereits vergeben! Auftrag Ende Orig. Parallel: %1 - %2 ";ENU=The specified position is already taken! Order End Orig. PAR: %1 - %2';
+      TgError022@1000000010 : TextConst 'DEU="Die angegebene Position ist bereits vergeben! Auftrag Beginn Orig. Sammel: %1 - %2 ";ENU=The specified position is already taken! Order Beg. Orig. COL: %1 - %2';
+      TgError023@1000000009 : TextConst 'DEU="Die angegebene Position ist bereits vergeben! Auftrag Ende Orig. Sammel: %1 - %2 ";ENU=The specified position is already taken! Order End Orig. COL: %1 - %2';
+      TgError024@1000000008 : TextConst 'DEU="Die angegebene Position ist bereits vergeben! Menge Kopf: %1 - %2 ";ENU=The specified position is already taken! Quantity Header: %1 - %2';
+      TgError025@1000000007 : TextConst 'DEU="Die angegebene Position ist bereits vergeben! Menge Zusatzinfo: %1 - %2 ";ENU=The specified position is already taken! Quantity AddInfo: %1 - %2';
+      TgError026@1000000006 : TextConst 'DEU="Die angegebene Position ist bereits vergeben! BDE-Splitting Kost. Parallel: %1 - %2 ";ENU=The specified position is already taken! Split Dept. Parallel: %1 - %2';
+      TgError999@1000000005 : TextConst 'DEU=Bearbeitung des Datensatzes fr ±diesen Benutzer nicht gestattet!;ENU=Modifying not allowed for this user';
+
+    PROCEDURE Def@1000000000(PcUserNo@1000000000 : Code[50]);
+    BEGIN
+      GcUserNo := PcUserNo;
+    END;
+
+    PROCEDURE InitVarPos@1000000008();
+    BEGIN
+      IF CONFIRM(TgText001) THEN BEGIN
+        CLEAR("TP/Coming Orig. VarPos");
+        CLEAR("TP/Coming Act. VarPos");
+        CLEAR("TP/Coming Targ. VarPos");
+        CLEAR("TP/Leaving Orig. VarPos");
+        CLEAR("TP/Leaving Act. VarPos");
+        CLEAR("TP/Leaving Targ. VarPos");
+        CLEAR("TP/Errand Orig. VarPos");
+        CLEAR("TP/Department Orig. VarPos");
+        CLEAR("TP/Break Orig. VarPos");
+        CLEAR("TP/Break Act. VarPos");
+        CLEAR("TP/Access Orig. VarPos");
+        CLEAR("TP/Info Orig. VarPos");
+        CLEAR("TP/Order Beg.Orig. VarPos");
+        CLEAR("TP/Order Beg. Orig. PAR VarPos");
+        CLEAR("TP/Order End Orig. PAR VarPos");
+        CLEAR("TP/Order Beg. Orig. COL VarPos");
+        CLEAR("TP/Order End Orig. COL VarPos");
+        CLEAR("TP/Quantity Header VarPos");
+        CLEAR("TP/Quantity AddInfo VarPos");
+        CLEAR("TP/Split Dept Parallel VarPos");
+      END;
+    END;
+
+    PROCEDURE CheckFDCVarLen@1000000014(VAR PiFDCPos@1000000000 : Integer);
+    BEGIN
+      CLEAR(PiFDCPos);
+
+      IF GrSetup."TP/FDC Key Length Order No." > 0 THEN
+        PiFDCPos := 1;
+      IF GrSetup."TP/FDC Key Length Task No." > 0 THEN
+        PiFDCPos := PiFDCPos + 1;
+      IF GrSetup."TP/FDC Key Length Dimension 1" > 0 THEN
+        PiFDCPos := PiFDCPos + 1;
+      IF GrSetup."TP/FDC Key Length Dimension 2" > 0 THEN
+        PiFDCPos := PiFDCPos + 1;
+      IF GrSetup."TP/FDC Key Length Dimension 3" > 0 THEN
+        PiFDCPos := PiFDCPos + 1;
+      IF GrSetup."TP/FDC Key Length Dimension 4" > 0 THEN
+        PiFDCPos := PiFDCPos + 1;
+    END;
+
+    PROCEDURE CheckFDCVarPos@1000000001(PiFDCBegPos@1000000000 : Integer;PiFDCEndPos@1000000001 : Integer;PtBookingType@1000000002 : Text) : Boolean;
+    VAR
+      LbFlag@1000000003 : Boolean;
+    BEGIN
+      LbFlag := FALSE;
+
+      IF PtBookingType = 'COMING' THEN BEGIN
+        IF ("TP/Coming Orig. VarPos" >= PiFDCBegPos) AND ("TP/Coming Orig. VarPos" <= PiFDCEndPos) OR
+           ("TP/Coming Targ. VarPos" >= PiFDCBegPos) AND ("TP/Coming Targ. VarPos" <= PiFDCEndPos) THEN BEGIN
+          LbFlag := TRUE;
+          EXIT(LbFlag);
+        END;
+      END;
+      IF PtBookingType = 'LEAVING' THEN BEGIN
+        IF ("TP/Leaving Orig. VarPos" >= PiFDCBegPos) AND ("TP/Leaving Orig. VarPos" <= PiFDCEndPos) OR
+           ("TP/Leaving Targ. VarPos" >= PiFDCBegPos) AND ("TP/Leaving Targ. VarPos" <= PiFDCEndPos) THEN BEGIN
+          LbFlag := TRUE;
+          EXIT(LbFlag);
+        END;
+      END;
+      IF PtBookingType = 'ERRAND' THEN BEGIN
+        IF ("TP/Errand Orig. VarPos" >= PiFDCBegPos) AND ("TP/Errand Orig. VarPos" <= PiFDCEndPos) OR
+           ("TP/Errand Orig. VarPos" + 1 >= PiFDCBegPos) AND ("TP/Errand Orig. VarPos" + 1 <= PiFDCEndPos) THEN BEGIN
+          LbFlag := TRUE;
+          EXIT(LbFlag);
+        END;
+      END;
+      IF PtBookingType = 'DEPARTMENT' THEN BEGIN
+        IF ("TP/Department Orig. VarPos" >= PiFDCBegPos) AND ("TP/Department Orig. VarPos" <= PiFDCEndPos) OR
+           ("TP/Department Orig. VarPos" + 1 >= PiFDCBegPos) AND ("TP/Department Orig. VarPos" + 1 <= PiFDCEndPos) THEN BEGIN
+          LbFlag := TRUE;
+          EXIT(LbFlag);
+        END;
+      END;
+      IF PtBookingType = 'BREAKORIG' THEN BEGIN
+        IF ("TP/Break Orig. VarPos" >= PiFDCBegPos) AND ("TP/Break Orig. VarPos" <= PiFDCEndPos) OR
+           ("TP/Break Orig. VarPos" + 1 >= PiFDCBegPos) AND ("TP/Break Orig. VarPos" + 1 <= PiFDCEndPos) THEN BEGIN
+          LbFlag := TRUE;
+          EXIT(LbFlag);
+        END;
+      END;
+      IF PtBookingType = 'BREAKACT' THEN BEGIN
+        IF ("TP/Break Act. VarPos" >= PiFDCBegPos) AND ("TP/Break Act. VarPos" <= PiFDCEndPos) OR
+           ("TP/Break Act. VarPos" + 1 >= PiFDCBegPos) AND ("TP/Break Act. VarPos" + 1 <= PiFDCEndPos) THEN BEGIN
+          LbFlag := TRUE;
+          EXIT(LbFlag);
+        END;
+      END;
+      IF PtBookingType = 'ACCESS' THEN BEGIN
+        IF ("TP/Access Orig. VarPos" >= PiFDCBegPos) AND ("TP/Access Orig. VarPos" <= PiFDCEndPos) THEN BEGIN
+          LbFlag := TRUE;
+          EXIT(LbFlag);
+        END;
+      END;
+      IF PtBookingType = 'INFO' THEN BEGIN
+        IF ("TP/Info Orig. VarPos" >= PiFDCBegPos) AND ("TP/Info Orig. VarPos" <= PiFDCEndPos) OR
+           ("TP/Info Orig. VarPos" + 1 >= PiFDCBegPos) AND ("TP/Info Orig. VarPos" + 1 <= PiFDCEndPos) THEN BEGIN
+          LbFlag := TRUE;
+          EXIT(LbFlag);
+        END;
+      END;
+      IF PtBookingType = 'ADDINFO' THEN BEGIN
+        IF ("TP/Quantity AddInfo VarPos" >= PiFDCBegPos) AND ("TP/Quantity AddInfo VarPos" <= PiFDCEndPos) OR
+           ("TP/Quantity AddInfo VarPos" + 6 >= PiFDCBegPos) AND ("TP/Quantity AddInfo VarPos" + 6 <= PiFDCEndPos) THEN BEGIN
+          LbFlag := TRUE;
+          EXIT(LbFlag);
+        END;
+      END;
+      IF PtBookingType = 'SPLITDEPT' THEN BEGIN
+        IF ("TP/Split Dept Parallel VarPos" >= PiFDCBegPos) AND ("TP/Split Dept Parallel VarPos" <= PiFDCEndPos) OR
+           ("TP/Split Dept Parallel VarPos" + 1 >= PiFDCBegPos) AND ("TP/Split Dept Parallel VarPos" + 1 <= PiFDCEndPos) THEN BEGIN
+          LbFlag := TRUE;
+          EXIT(LbFlag);
+        END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

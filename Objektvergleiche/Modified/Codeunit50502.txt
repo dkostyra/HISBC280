@@ -1,0 +1,1747 @@
+OBJECT Codeunit 50502 Job Status/Budget Modif. Check
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.11.22;
+    Time=09:57:47;
+    Version List=KVS14.09;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      C_KVS_NoAllowancetoChangeStatusErr@50000 : TextConst 'DEU=Sie haben laut Benutzereinrichtung, Feld %1, keine Erlaubnis zum éndern des Projektstatus.;ENU=You have, regarding to field %1 in user setup, no allowance to change the job status.';
+      JobsSetup@50001 : Record 315;
+      C_KVS_BudgetEntryError@50002 : TextConst 'DEU=Sie dÅrfen einen Budgetposten im Status Auftrag nicht einfÅgen, lîschen oder wertmÑssig Ñndern.;ENU=You are not allowed to insert, delete or modify a Budget Entry in Status Order.';
+      C_KVS_BudgetEntryFieldError@50007 : TextConst 'DEU=Sie dÅrfen das Feld %1 im Budgetposten im Status Auftrag nicht Ñndern.;ENU=You are not allowed modify field %1 in a Budget Entry in Status Order.';
+      C_KVS_PSPLineError@50003 : TextConst 'DEU=Sie dÅrfen PSP Zeile (%1) im Status Auftrag nicht einfÅgen, lîschen oder wertmÑssig Ñndern.;ENU=You are not allowed to insert or delete or PSP Line (%1) in Status Order.';
+      SingleInstanceMgt@50004 : Codeunit 50503;
+      IntegerTMP@50005 : TEMPORARY Record 2000000026;
+      C_KVS_PSPLineFieldError@50008 : TextConst 'DEU=Sie dÅrfen das Feld %1 in PSP Zeile (%2) im Status Auftrag nicht Ñndern.;ENU=You are not allowed to field %1 in PSP Line (%2) in Status Order.';
+      C_KVS_BudgetLineError@50006 : TextConst 'DEU=Sie dÅrfen Budgetzeile (%1) im Status Auftrag nicht einfÅgen oder lîschen.;ENU=You are not allowed to insert or delete budget line (%1) in Status Order.';
+      C_KVS_BudgetLineFieldError@50009 : TextConst 'DEU=Sie dÅrfen das Feld %1 in Budgetzeile im Status Auftrag nicht Ñndern.;ENU=You are not allowed to modify field %1 a budget line in Status Order.';
+      C_KVS_NoAllowancetoChangePostingQuoteErr@50011 : TextConst 'DEU=Sie haben laut Benutzereinrichtung, Feld "%1", keine Erlaubnis zum éndern des Feldes "%2".;ENU=You have, regarding to field "%1" in user setup, no allowance to change field "%2".';
+      C_KVS_UseSetLostFunctionErr@50010 : TextConst 'DEU=Der Status "Verloren" darf nur Åber die Funktion "Setze Projekt verloren" gesetzt werden.;ENU=Status "Lost" must only be set with Function "Set Job Lost".';
+      C_KVS_ResetStatusQst@50012 : TextConst 'DEU=Wollen Sie den Status auf Angebot zurÅcksetzen? %1 wird dabei geleert.;ENU=Do you want to reset the status to quote? %1 will be cleared.';
+      C_KVS_JobFinalInvoiceErr@50013 : TextConst 'DEU=In Projekt %1 wurde bereits die Schlussrechnung erstellt. Es darf keine Bestellung mehr erstellt werden. Wollen Sie fortfahren?;ENU=In Job %1, the final invoice has been created. No additional purchase order must be created. Do you want to continue?';
+      C_KVS_JobLinkMissingErr@50014 : TextConst 'DEU=Es mÅssen alle Zeilen mit einer Projektnr. versehen sein. In Beleg %1 %2 ist dies nicht der Fall.;ENU=All lines must have a job no.. In document %1 %2, this is not fullfilled.';
+      C_KVS_CancelByUserErr@50015 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Cancel by User.';
+
+    [EventSubscriber(Table,167,OnBeforeValidateEvent,"Job Posting in Quote")]
+    LOCAL PROCEDURE CheckUserPermOnJobPostingBeforeValidateInJob@50003(VAR Rec@50000 : Record 167;VAR xRec@50001 : Record 167;CurrFieldNo@50002 : Integer);
+    VAR
+      UserSetupLoc@50003 : Record 91;
+    BEGIN
+      IF Rec."Job Posting in Quote" = xRec."Job Posting in Quote" THEN BEGIN
+        EXIT;
+      END;
+      UserSetupLoc.GET(USERID);
+      IF NOT UserSetupLoc."Allow Job Posting Quote Change" THEN BEGIN
+        ERROR(C_KVS_NoAllowancetoChangePostingQuoteErr,UserSetupLoc.FIELDCAPTION("Allow Job Posting Quote Change"),Rec.FIELDCAPTION("Job Posting in Quote"));
+      END;
+    END;
+
+    [EventSubscriber(Table,167,OnBeforeValidateEvent,Status)]
+    LOCAL PROCEDURE CheckUserPermOnJobStatusChange@50001(VAR Rec@50000 : Record 167;VAR xRec@50001 : Record 167;CurrFieldNo@50002 : Integer);
+    VAR
+      UserSetupLoc@50003 : Record 91;
+    BEGIN
+      IF Rec.Status = xRec.Status THEN BEGIN
+        EXIT;
+      END;
+
+      IF (CurrFieldNo = Rec.FIELDNO(Status)) AND
+         (Rec.Status = Rec.Status::Lost)
+      THEN BEGIN
+        ERROR(C_KVS_UseSetLostFunctionErr);
+      END;
+
+      IF NOT RecordMustBeChecked THEN BEGIN
+        EXIT;
+      END;
+
+      ERROR(C_KVS_NoAllowancetoChangeStatusErr,UserSetupLoc.FIELDCAPTION("Allow Job Status Change"));
+    END;
+
+    [EventSubscriber(Table,5026262,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE CheckUserPermissionBeforeInsertBudgetEntry@50000(VAR Rec@50000 : Record 5026262;RunTrigger@50001 : Boolean);
+    BEGIN
+      IF ModificationIsNotAllowedBudgetEntry(Rec) THEN BEGIN
+        ERROR(C_KVS_BudgetEntryError);
+      END;
+    END;
+
+    [EventSubscriber(Table,5026262,OnBeforeDeleteEvent)]
+    LOCAL PROCEDURE CheckUserPermissionBeforeDeleteBudgetEntry@50007(VAR Rec@50000 : Record 5026262;RunTrigger@50001 : Boolean);
+    BEGIN
+      IF ModificationIsNotAllowedBudgetEntry(Rec) THEN BEGIN
+        ERROR(C_KVS_BudgetEntryError);
+      END;
+    END;
+
+    PROCEDURE CheckUserPermissionBeforeModificationBudgetEntry@50008(VAR Rec@50000 : Record 5026262;VAR xRec@50001 : Record 5026262;RunTrigger@50002 : Boolean);
+    VAR
+      RealxRec@50003 : Record 5026262;
+      RecordRefLoc@50005 : RecordRef;
+      RealxRecRefLoc@50006 : RecordRef;
+      FieldRefLoc@50007 : FieldRef;
+      xRecFieldRefLoc@50008 : FieldRef;
+      ProblemChildLoc@50009 : Integer;
+    BEGIN
+      // Directly used in Codeunit 50501
+      IF NOT RealxRec.GET(Rec."Entry No.") THEN BEGIN  // May occure with bad code like "If not modify then insert"...
+        EXIT;
+      END;
+      RecordRefLoc.GETTABLE(Rec);
+      RealxRecRefLoc.GETTABLE(RealxRec);
+
+      // List of relevant Fields Budget Entry
+
+      IntegerTMP.RESET;
+      IntegerTMP.DELETEALL(FALSE);
+      AddField(Rec.FIELDNO("PSP Status"));
+      AddField(Rec.FIELDNO("Quantity (Base)"));
+      AddField(Rec.FIELDNO("Total Cost (LCY)"));
+      AddField(Rec.FIELDNO("Total Price (LCY)"));
+      AddField(Rec.FIELDNO("Line Discount %"));
+      AddField(Rec.FIELDNO("Line Discount Amount (LCY)"));
+      AddField(Rec.FIELDNO(Quantity));
+      AddField(Rec.FIELDNO("Total Price (ICY)"));
+      AddField(Rec.FIELDNO("Line Discount Amount (ICY)"));
+      AddField(Rec.FIELDNO("Overhead Level 1 (LCY)"));
+      AddField(Rec.FIELDNO("Overhead Level 2 (LCY)"));
+      AddField(Rec.FIELDNO("Administration Overhead (LCY)"));
+      AddField(Rec.FIELDNO("Sales Overhead (LCY)"));
+      AddField(Rec.FIELDNO("Risk Overhead (LCY)"));
+      AddField(Rec.FIELDNO("Interest Overhead (LCY)"));
+      AddField(Rec.FIELDNO("Total Cost with Overhead (LCY)"));
+
+      IntegerTMP.FINDSET(FALSE);
+      REPEAT
+        FieldRefLoc := RecordRefLoc.FIELD(IntegerTMP.Number);
+        xRecFieldRefLoc := RealxRecRefLoc.FIELD(IntegerTMP.Number);
+        IF FieldRefLoc.VALUE <> xRecFieldRefLoc.VALUE THEN BEGIN
+          ProblemChildLoc := IntegerTMP.Number;
+        END;
+      UNTIL (IntegerTMP.NEXT = 0) OR (ProblemChildLoc <> 0);
+
+      IF ProblemChildLoc = 0 THEN BEGIN
+        EXIT;
+      END;
+      IF ModificationIsNotAllowedBudgetEntry(Rec) THEN BEGIN
+        ERROR(C_KVS_BudgetEntryFieldError,FieldRefLoc.CAPTION);
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE CheckUserPermissionBeforeInsertPSPLine@50018(VAR Rec@50000 : Record 5026264;RunTrigger@50001 : Boolean);
+    BEGIN
+      IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+        ERROR(C_KVS_PSPLineError,Rec.GetLineNoAndUniquePos);
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeDeleteEvent)]
+    LOCAL PROCEDURE CheckUserPermissionBeforeDeletePSPLine@50017(VAR Rec@50000 : Record 5026264;RunTrigger@50001 : Boolean);
+    BEGIN
+      IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+        ERROR(C_KVS_PSPLineError,Rec.GetLineNoAndUniquePos);
+      END;
+    END;
+
+    PROCEDURE CheckUserPermissionBeforeModificationPSPLine@50016(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;RunTrigger@50002 : Boolean);
+    VAR
+      RealxRec@50003 : Record 5026264;
+      RecordRefLoc@50008 : RecordRef;
+      RealxRecRefLoc@50007 : RecordRef;
+      FieldRefLoc@50006 : FieldRef;
+      xRecFieldRefLoc@50005 : FieldRef;
+      ProblemChildLoc@50004 : Integer;
+    BEGIN
+      // Directly used in Codeunit 50501
+      IF NOT RealxRec.GET(Rec."Job No.",Rec."Job Budget Name",Rec."Version No.",Rec."Line No.") THEN BEGIN
+        EXIT; // May occure with bad code like  "If not modify then insert"
+      END;
+
+      // START KVS001.stw
+      // Check xREc too - so no user might change the type.
+      IF (Rec.Type <> Rec.Type::"Work Package") AND
+         (RealxRec.Type <> RealxRec.Type::"Work Package")
+      THEN
+        EXIT;
+      // STOP KVS001.stw
+
+      RecordRefLoc.GETTABLE(Rec);
+      RealxRecRefLoc.GETTABLE(RealxRec);
+
+      // List of relevant Fields PSP Fields
+      IntegerTMP.RESET;
+      IntegerTMP.DELETEALL(FALSE);
+      WITH Rec DO BEGIN
+        AddField(FIELDNO(Type));
+        AddField(FIELDNO("No."));
+        AddField(FIELDNO(Quantity));
+        AddField(FIELDNO("Direct Unit Cost (LCY)"));
+        AddField(FIELDNO("Unit Cost (LCY)"));
+        AddField(FIELDNO("Unit Price (LCY)"));
+        AddField(FIELDNO("Manual Unit Price"));
+        AddField(FIELDNO("Total Cost (LCY)"));
+        AddField(FIELDNO("Total Price (LCY)"));
+        AddField(FIELDNO("Invoicing Quantity"));
+        AddField(FIELDNO("Manual Invoicing Quantity"));
+        AddField(FIELDNO("Invoicing Unit of Measure Code"));
+        AddField(FIELDNO("Unit of Measure Code"));
+        AddField(FIELDNO("Line Discount %"));
+        AddField(FIELDNO("Line Discount Amount (LCY)"));
+        AddField(FIELDNO("Cost Factor"));
+        AddField(FIELDNO(Status));
+        AddField(FIELDNO("Unit Price (ICY)"));
+        AddField(FIELDNO("Total Price (ICY)"));
+        AddField(FIELDNO("Line Discount Amount (ICY)"));
+        AddField(FIELDNO("PSP Overhead Level 1 (LCY)"));
+        AddField(FIELDNO("PSP Overhead Level 2 (LCY)"));
+        AddField(FIELDNO("PSP Administration Oh. (LCY)"));
+        AddField(FIELDNO("PSP Sales Overhead (LCY)"));
+        AddField(FIELDNO("PSP Risk Overhead (LCY)"));
+        AddField(FIELDNO("PSP Interest Overhead (LCY)"));
+        AddField(FIELDNO("PSP Total Cost with Oh. (LCY)"));
+      END;
+
+      IntegerTMP.FINDSET(FALSE);
+      REPEAT
+        FieldRefLoc := RecordRefLoc.FIELD(IntegerTMP.Number);
+        xRecFieldRefLoc := RealxRecRefLoc.FIELD(IntegerTMP.Number);
+        IF FieldRefLoc.VALUE <> xRecFieldRefLoc.VALUE THEN BEGIN
+          ProblemChildLoc := IntegerTMP.Number;
+        END;
+      UNTIL (IntegerTMP.NEXT = 0) OR (ProblemChildLoc <> 0);
+
+      IF ProblemChildLoc = 0 THEN BEGIN
+        EXIT;
+      END;
+      IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+        ERROR(C_KVS_PSPLineFieldError,FieldRefLoc.CAPTION,Rec.GetLineNoAndUniquePos);
+      END;
+    END;
+
+    [EventSubscriber(Table,5026261,OnBeforeInsertEvent)]
+    LOCAL PROCEDURE CheckUserPermissionBeforeInsertBudgetline@50027(VAR Rec@50000 : Record 5026261;RunTrigger@50001 : Boolean);
+    BEGIN
+      IF ModificationIsNotAllowedBudgetLine(Rec) THEN BEGIN
+        ERROR(C_KVS_BudgetLineError,Rec.GetLineNoAndUniquePos);
+      END;
+    END;
+
+    [EventSubscriber(Table,5026261,OnBeforeDeleteEvent)]
+    LOCAL PROCEDURE CheckUserPermissionBeforeDeleteBudgetLine@50026(VAR Rec@50000 : Record 5026261;RunTrigger@50001 : Boolean);
+    BEGIN
+      IF ModificationIsNotAllowedBudgetLine(Rec) THEN BEGIN
+        ERROR(C_KVS_BudgetLineError,Rec.GetLineNoAndUniquePos);
+      END;
+    END;
+
+    PROCEDURE CheckUserPermissionBeforeModificationBudgetLine@50025(VAR Rec@50000 : Record 5026261;VAR xRec@50001 : Record 5026261;RunTrigger@50002 : Boolean);
+    VAR
+      RealxRec@50003 : Record 5026261;
+      RecordRefLoc@50008 : RecordRef;
+      RealxRecRefLoc@50007 : RecordRef;
+      FieldRefLoc@50006 : FieldRef;
+      xRecFieldRefLoc@50005 : FieldRef;
+      ProblemChildLoc@50004 : Integer;
+    BEGIN
+      IF NOT RealxRec.GET(Rec."Job No.",Rec."Job Budget Name",Rec."Version No.",Rec."PSP Line No.",Rec."Line No.") THEN BEGIN
+        EXIT; // May occure with bad code like "If not modify then insert"
+      END;
+      RecordRefLoc.GETTABLE(Rec);
+      RealxRecRefLoc.GETTABLE(RealxRec);
+
+      // List of relevant Fields Budget Line Fields
+      IntegerTMP.RESET;
+      IntegerTMP.DELETEALL(FALSE);
+      WITH Rec DO BEGIN
+        AddField(FIELDNO(Type));
+        AddField(FIELDNO("No."));
+        AddField(FIELDNO("Direct Unit Cost (LCY)"));
+        AddField(FIELDNO("Unit Cost (LCY)"));
+        AddField(FIELDNO("Unit Price (LCY)"));
+        AddField(FIELDNO("Line Discount %"));
+        AddField(FIELDNO("Invoicing Type"));
+        AddField(FIELDNO("Invoicing Qty. per UOM"));
+        AddField(FIELDNO("Invoicing Unit Cost (LCY)"));
+        AddField(FIELDNO("Invoicing Unit of Measure Code"));
+        AddField(FIELDNO("Invoicing Qty. %"));
+        AddField(FIELDNO("Sales Price in FCY"));
+        AddField(FIELDNO("Unit Price (ICY)"));
+        AddField(FIELDNO("Sales Unit Cost"));
+        AddField(FIELDNO("Purch. Unit Price"));
+      END;
+
+      IntegerTMP.FINDSET(FALSE);
+      REPEAT
+        FieldRefLoc := RecordRefLoc.FIELD(IntegerTMP.Number);
+        xRecFieldRefLoc := RealxRecRefLoc.FIELD(IntegerTMP.Number);
+        IF FieldRefLoc.VALUE <> xRecFieldRefLoc.VALUE THEN BEGIN
+          ProblemChildLoc := IntegerTMP.Number;
+        END;
+      UNTIL (IntegerTMP.NEXT = 0) OR (ProblemChildLoc <> 0);
+
+      IF ProblemChildLoc = 0 THEN BEGIN
+        EXIT;
+      END;
+
+      IF ModificationIsNotAllowedBudgetLine(Rec) THEN BEGIN
+        ERROR(C_KVS_BudgetLineFieldError,FieldRefLoc.CAPTION,Rec.GetLineNoAndUniquePos);
+      END;
+    END;
+
+    LOCAL PROCEDURE ModificationIsNotAllowedBudgetEntry@50009(VAR PSAJobBudgetEntryVar@50001 : Record 5026262) : Boolean;
+    BEGIN
+      WITH PSAJobBudgetEntryVar DO BEGIN
+        IF ISTEMPORARY THEN BEGIN
+          EXIT(FALSE);
+        END;
+        IF "PSP Status" < "PSP Status"::Order THEN BEGIN
+          EXIT(FALSE);
+        END;
+
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT(FALSE);
+        END;
+        EXIT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE ModificationIsNotAllowedPSPLine@50015(VAR PSAJobPSPLineVar@50001 : Record 5026264) : Boolean;
+    BEGIN
+      WITH PSAJobPSPLineVar DO BEGIN
+        IF ISTEMPORARY THEN BEGIN
+          EXIT(FALSE);
+        END;
+        IF Status < Status::Order THEN BEGIN
+          EXIT(FALSE);
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT(FALSE);
+        END;
+        EXIT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE ModificationIsNotAllowedBudgetLine@50024(VAR PSAJobBudgetLineVar@50001 : Record 5026261) : Boolean;
+    BEGIN
+      WITH PSAJobBudgetLineVar DO BEGIN
+        IF ISTEMPORARY THEN BEGIN
+          EXIT(FALSE);
+        END;
+        CALCFIELDS("PSP Line Status");
+        IF "PSP Line Status" < "PSP Line Status"::Order THEN BEGIN
+          EXIT(FALSE);
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT(FALSE);
+        END;
+        EXIT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE RecordMustBeChecked@50004() : Boolean;
+    BEGIN
+      IF NOT CheckActivatedBySetup THEN BEGIN
+        EXIT(FALSE);
+      END;
+
+      IF UserHasPermission THEN BEGIN
+        EXIT(FALSE);
+      END;
+      IF SingleInstanceMgt.GetAllowUserJobStatusBudgetChange THEN BEGIN
+        EXIT(FALSE);
+      END;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CheckActivatedBySetup@50002() : Boolean;
+    BEGIN
+      JobsSetup.GET;
+      EXIT(JobsSetup."Budget Block in Order");
+    END;
+
+    LOCAL PROCEDURE UserHasPermission@50005() : Boolean;
+    VAR
+      UserSetupLoc@50000 : Record 91;
+    BEGIN
+      UserSetupLoc.GET(USERID);
+      EXIT(UserSetupLoc."Allow Job Status Change");
+    END;
+
+    LOCAL PROCEDURE AddField@50010(FieldNoPar@50000 : Integer);
+    BEGIN
+      WITH IntegerTMP DO BEGIN
+        INIT;
+        Number := FieldNoPar;
+        INSERT(FALSE);
+      END;
+    END;
+
+    [EventSubscriber(Table,5026262,OnBeforeValidateEvent,"Quantity (Base)")]
+    PROCEDURE CheckUserPermissionBeforeValidateQuantityBaseInBudgetEntry@60000(VAR Rec@50000 : Record 5026262;VAR xRec@50001 : Record 5026262;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Quantity (Base)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Quantity (Base)" = xRec."Quantity (Base)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetEntry(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetEntryFieldError,FIELDCAPTION("Quantity (Base)"));
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026262,OnBeforeValidateEvent,"Total Cost (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateTotalCostLCYInBudgetEntry@60001(VAR Rec@50000 : Record 5026262;VAR xRec@50001 : Record 5026262;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Total Cost (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Total Cost (LCY)" = xRec."Total Cost (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetEntry(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetEntryFieldError,FIELDCAPTION("Total Cost (LCY)"));
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026262,OnBeforeValidateEvent,"Total Price (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateTotalPriceLCYInBudgetEntry@60002(VAR Rec@50000 : Record 5026262;VAR xRec@50001 : Record 5026262;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Total Price (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Total Price (LCY)" = xRec."Total Price (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetEntry(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetEntryFieldError,FIELDCAPTION("Total Price (LCY)"));
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026262,OnBeforeValidateEvent,"Line Discount %")]
+    PROCEDURE CheckUserPermissionBeforeValidateLineDiscountInBudgetEntry@60003(VAR Rec@50000 : Record 5026262;VAR xRec@50001 : Record 5026262;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Line Discount %") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Line Discount %" = xRec."Line Discount %" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetEntry(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetEntryFieldError,FIELDCAPTION("Line Discount %"));
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026262,OnBeforeValidateEvent,"Line Discount Amount (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateLineDiscountAmountLCYInBudgetEntry@60004(VAR Rec@50000 : Record 5026262;VAR xRec@50001 : Record 5026262;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Line Discount Amount (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Line Discount Amount (LCY)" = xRec."Line Discount Amount (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetEntry(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetEntryFieldError,FIELDCAPTION("Line Discount Amount (LCY)"));
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026262,OnBeforeValidateEvent,Quantity)]
+    PROCEDURE CheckUserPermissionBeforeValidateQuantityInBudgetEntry@60005(VAR Rec@50000 : Record 5026262;VAR xRec@50001 : Record 5026262;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO(Quantity) THEN BEGIN
+          EXIT;
+        END;
+        IF Rec.Quantity = xRec.Quantity THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetEntry(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetEntryFieldError,FIELDCAPTION(Quantity));
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026262,OnBeforeValidateEvent,"Total Price (ICY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateTotalPriceICYInBudgetEntry@60006(VAR Rec@50000 : Record 5026262;VAR xRec@50001 : Record 5026262;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Total Price (ICY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Total Price (ICY)" = xRec."Total Price (ICY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetEntry(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetEntryFieldError,FIELDCAPTION("Total Price (ICY)"));
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026262,OnBeforeValidateEvent,"Line Discount Amount (ICY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateLineDiscountAmountICYInBudgetEntry@60007(VAR Rec@50000 : Record 5026262;VAR xRec@50001 : Record 5026262;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Line Discount Amount (ICY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Line Discount Amount (ICY)" = xRec."Line Discount Amount (ICY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetEntry(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetEntryFieldError,FIELDCAPTION("Line Discount Amount (ICY)"));
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026262,OnBeforeValidateEvent,"Overhead Level 1 (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateOverheadLevel1LCYInBudgetEntry@60008(VAR Rec@50000 : Record 5026262;VAR xRec@50001 : Record 5026262;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Overhead Level 1 (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Overhead Level 1 (LCY)" = xRec."Overhead Level 1 (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetEntry(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetEntryFieldError,FIELDCAPTION("Overhead Level 1 (LCY)"));
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026262,OnBeforeValidateEvent,"Overhead Level 2 (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateOverheadLevel2LCYInBudgetEntry@60009(VAR Rec@50000 : Record 5026262;VAR xRec@50001 : Record 5026262;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Overhead Level 2 (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Overhead Level 2 (LCY)" = xRec."Overhead Level 2 (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetEntry(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetEntryFieldError,FIELDCAPTION("Overhead Level 2 (LCY)"));
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026262,OnBeforeValidateEvent,"Administration Overhead (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateAdministrationOverheadLCYInBudgetEntry@60010(VAR Rec@50000 : Record 5026262;VAR xRec@50001 : Record 5026262;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Administration Overhead (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Administration Overhead (LCY)" = xRec."Administration Overhead (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetEntry(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetEntryFieldError,FIELDCAPTION("Administration Overhead (LCY)"));
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026262,OnBeforeValidateEvent,"Sales Overhead (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateSalesOverheadLCYInBudgetEntry@60011(VAR Rec@50000 : Record 5026262;VAR xRec@50001 : Record 5026262;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Sales Overhead (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Sales Overhead (LCY)" = xRec."Sales Overhead (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetEntry(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetEntryFieldError,FIELDCAPTION("Sales Overhead (LCY)"));
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026262,OnBeforeValidateEvent,"Risk Overhead (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateRiskOverheadLCYInBudgetEntry@60012(VAR Rec@50000 : Record 5026262;VAR xRec@50001 : Record 5026262;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Risk Overhead (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Risk Overhead (LCY)" = xRec."Risk Overhead (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetEntry(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetEntryFieldError,FIELDCAPTION("Risk Overhead (LCY)"));
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026262,OnBeforeValidateEvent,"Interest Overhead (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateInterestOverheadLCYInBudgetEntry@60013(VAR Rec@50000 : Record 5026262;VAR xRec@50001 : Record 5026262;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Interest Overhead (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Interest Overhead (LCY)" = xRec."Interest Overhead (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetEntry(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetEntryFieldError,FIELDCAPTION("Interest Overhead (LCY)"));
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026262,OnBeforeValidateEvent,"Total Cost with Overhead (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateTotalCostwithOverheadLCYInBudgetEntry@60014(VAR Rec@50000 : Record 5026262;VAR xRec@50001 : Record 5026262;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Total Cost with Overhead (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Total Cost with Overhead (LCY)" = xRec."Total Cost with Overhead (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetEntry(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetEntryFieldError,FIELDCAPTION("Total Cost with Overhead (LCY)"));
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,Type)]
+    PROCEDURE CheckUserPermissionBeforeValidateTypeInPSPLine@60015(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO(Type) THEN BEGIN
+          EXIT;
+        END;
+        IF Rec.Type = xRec.Type THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION(Type),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"No.")]
+    PROCEDURE CheckUserPermissionBeforeValidateNoInPSPLine@60016(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("No.") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."No." = xRec."No." THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("No."),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,Quantity)]
+    PROCEDURE CheckUserPermissionBeforeValidateQuantityInPSPLine@60017(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO(Quantity) THEN BEGIN
+          EXIT;
+        END;
+        IF Rec.Quantity = xRec.Quantity THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION(Quantity),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"Direct Unit Cost (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateDirectUnitCostLCYInPSPLine@60018(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Direct Unit Cost (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Direct Unit Cost (LCY)" = xRec."Direct Unit Cost (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("Direct Unit Cost (LCY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"Unit Cost (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateUnitCostLCYInPSPLine@60019(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Unit Cost (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Unit Cost (LCY)" = xRec."Unit Cost (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("Unit Cost (LCY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"Unit Price (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateUnitPriceLCYInPSPLine@60020(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Unit Price (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Unit Price (LCY)" = xRec."Unit Price (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("Unit Price (LCY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"Manual Unit Price")]
+    PROCEDURE CheckUserPermissionBeforeValidateManualUnitPriceInPSPLine@60021(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Manual Unit Price") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Manual Unit Price" = xRec."Manual Unit Price" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("Manual Unit Price"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"Total Cost (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateTotalCostLCYInPSPLine@60022(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Total Cost (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Total Cost (LCY)" = xRec."Total Cost (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("Total Cost (LCY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"Total Price (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateTotalPriceLCYInPSPLine@60023(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Total Price (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Total Price (LCY)" = xRec."Total Price (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("Total Price (LCY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"Invoicing Quantity")]
+    PROCEDURE CheckUserPermissionBeforeValidateInvoicingQuantityInPSPLine@60024(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Invoicing Quantity") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Invoicing Quantity" = xRec."Invoicing Quantity" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("Invoicing Quantity"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"Manual Invoicing Quantity")]
+    PROCEDURE CheckUserPermissionBeforeValidateManualInvoicingQuantityInPSPLine@60025(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Manual Invoicing Quantity") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Manual Invoicing Quantity" = xRec."Manual Invoicing Quantity" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("Manual Invoicing Quantity"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"Invoicing Unit of Measure Code")]
+    PROCEDURE CheckUserPermissionBeforeValidateInvoicingUnitofMeasureCodeInPSPLine@60026(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Invoicing Unit of Measure Code") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Invoicing Unit of Measure Code" = xRec."Invoicing Unit of Measure Code" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("Invoicing Unit of Measure Code"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"Unit of Measure Code")]
+    PROCEDURE CheckUserPermissionBeforeValidateUnitofMeasureCodeInPSPLine@60027(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Unit of Measure Code") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Unit of Measure Code" = xRec."Unit of Measure Code" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("Unit of Measure Code"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"Line Discount %")]
+    PROCEDURE CheckUserPermissionBeforeValidateLineDiscountInPSPLine@60028(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Line Discount %") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Line Discount %" = xRec."Line Discount %" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("Line Discount %"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"Line Discount Amount (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateLineDiscountAmountLCYInPSPLine@60029(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Line Discount Amount (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Line Discount Amount (LCY)" = xRec."Line Discount Amount (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("Line Discount Amount (LCY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"Cost Factor")]
+    PROCEDURE CheckUserPermissionBeforeValidateCostFactorInPSPLine@60030(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Cost Factor") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Cost Factor" = xRec."Cost Factor" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("Cost Factor"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,Status)]
+    PROCEDURE CheckUserPermissionBeforeValidateStatusInPSPLine@60031(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO(Status) THEN BEGIN
+          EXIT;
+        END;
+        IF Rec.Status = xRec.Status THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) OR
+           (Rec.Status <> xRec.Status)
+        THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION(Status),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"Unit Price (ICY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateUnitPriceICYInPSPLine@60032(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Unit Price (ICY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Unit Price (ICY)" = xRec."Unit Price (ICY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("Unit Price (ICY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"Total Price (ICY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateTotalPriceICYInPSPLine@60033(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Total Price (ICY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Total Price (ICY)" = xRec."Total Price (ICY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("Total Price (ICY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"Line Discount Amount (ICY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateLineDiscountAmountICYInPSPLine@60034(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Line Discount Amount (ICY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Line Discount Amount (ICY)" = xRec."Line Discount Amount (ICY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("Line Discount Amount (ICY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"PSP Overhead Level 1 (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidatePSPOverheadLevel1LCYInPSPLine@60035(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("PSP Overhead Level 1 (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."PSP Overhead Level 1 (LCY)" = xRec."PSP Overhead Level 1 (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("PSP Overhead Level 1 (LCY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"PSP Overhead Level 2 (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidatePSPOverheadLevel2LCYInPSPLine@60036(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("PSP Overhead Level 2 (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."PSP Overhead Level 2 (LCY)" = xRec."PSP Overhead Level 2 (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("PSP Overhead Level 2 (LCY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"PSP Administration Oh. (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidatePSPAdministrationOhLCYInPSPLine@60037(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("PSP Administration Oh. (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."PSP Administration Oh. (LCY)" = xRec."PSP Administration Oh. (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("PSP Administration Oh. (LCY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"PSP Sales Overhead (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidatePSPSalesOverheadLCYInPSPLine@60038(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("PSP Sales Overhead (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."PSP Sales Overhead (LCY)" = xRec."PSP Sales Overhead (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("PSP Sales Overhead (LCY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"PSP Risk Overhead (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidatePSPRiskOverheadLCYInPSPLine@60039(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("PSP Risk Overhead (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."PSP Risk Overhead (LCY)" = xRec."PSP Risk Overhead (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("PSP Risk Overhead (LCY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"PSP Interest Overhead (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidatePSPInterestOverheadLCYInPSPLine@60040(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("PSP Interest Overhead (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."PSP Interest Overhead (LCY)" = xRec."PSP Interest Overhead (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("PSP Interest Overhead (LCY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026264,OnBeforeValidateEvent,"PSP Total Cost with Oh. (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidatePSPTotalCostwithOhLCYInPSPLine@60041(VAR Rec@50000 : Record 5026264;VAR xRec@50001 : Record 5026264;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("PSP Total Cost with Oh. (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."PSP Total Cost with Oh. (LCY)" = xRec."PSP Total Cost with Oh. (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedPSPLine(Rec) THEN BEGIN
+          ERROR(C_KVS_PSPLineFieldError,FIELDCAPTION("PSP Total Cost with Oh. (LCY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026261,OnBeforeValidateEvent,Type)]
+    PROCEDURE CheckUserPermissionBeforeValidateTypeInBudgetLine@60042(VAR Rec@50000 : Record 5026261;VAR xRec@50001 : Record 5026261;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO(Type) THEN BEGIN
+          EXIT;
+        END;
+        IF Rec.Type = xRec.Type THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetLine(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetLineFieldError,FIELDCAPTION(Type),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026261,OnBeforeValidateEvent,"No.")]
+    PROCEDURE CheckUserPermissionBeforeValidateNoInBudgetLine@60043(VAR Rec@50000 : Record 5026261;VAR xRec@50001 : Record 5026261;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("No.") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."No." = xRec."No." THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetLine(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetLineFieldError,FIELDCAPTION("No."),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026261,OnBeforeValidateEvent,"Direct Unit Cost (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateDirectUnitCostLCYInBudgetLine@60044(VAR Rec@50000 : Record 5026261;VAR xRec@50001 : Record 5026261;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Direct Unit Cost (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Direct Unit Cost (LCY)" = xRec."Direct Unit Cost (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetLine(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetLineFieldError,FIELDCAPTION("Direct Unit Cost (LCY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026261,OnBeforeValidateEvent,"Unit Cost (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateUnitCostLCYInBudgetLine@60045(VAR Rec@50000 : Record 5026261;VAR xRec@50001 : Record 5026261;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Unit Cost (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Unit Cost (LCY)" = xRec."Unit Cost (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetLine(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetLineFieldError,FIELDCAPTION("Unit Cost (LCY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026261,OnBeforeValidateEvent,"Unit Price (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateUnitPriceLCYInBudgetLine@60046(VAR Rec@50000 : Record 5026261;VAR xRec@50001 : Record 5026261;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Unit Price (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Unit Price (LCY)" = xRec."Unit Price (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetLine(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetLineFieldError,FIELDCAPTION("Unit Price (LCY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026261,OnBeforeValidateEvent,"Line Discount %")]
+    PROCEDURE CheckUserPermissionBeforeValidateLineDiscountInBudgetLine@60047(VAR Rec@50000 : Record 5026261;VAR xRec@50001 : Record 5026261;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Line Discount %") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Line Discount %" = xRec."Line Discount %" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetLine(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetLineFieldError,FIELDCAPTION("Line Discount %"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026261,OnBeforeValidateEvent,"Invoicing Type")]
+    PROCEDURE CheckUserPermissionBeforeValidateInvoicingTypeInBudgetLine@60048(VAR Rec@50000 : Record 5026261;VAR xRec@50001 : Record 5026261;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Invoicing Type") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Invoicing Type" = xRec."Invoicing Type" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetLine(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetLineFieldError,FIELDCAPTION("Invoicing Type"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026261,OnBeforeValidateEvent,"Invoicing Qty. per UOM")]
+    PROCEDURE CheckUserPermissionBeforeValidateInvoicingQtyperUOMInBudgetLine@60049(VAR Rec@50000 : Record 5026261;VAR xRec@50001 : Record 5026261;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Invoicing Qty. per UOM") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Invoicing Qty. per UOM" = xRec."Invoicing Qty. per UOM" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetLine(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetLineFieldError,FIELDCAPTION("Invoicing Qty. per UOM"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026261,OnBeforeValidateEvent,"Invoicing Unit Cost (LCY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateInvoicingUnitCostLCYInBudgetLine@60050(VAR Rec@50000 : Record 5026261;VAR xRec@50001 : Record 5026261;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Invoicing Unit Cost (LCY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Invoicing Unit Cost (LCY)" = xRec."Invoicing Unit Cost (LCY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetLine(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetLineFieldError,FIELDCAPTION("Invoicing Unit Cost (LCY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026261,OnBeforeValidateEvent,"Invoicing Unit of Measure Code")]
+    PROCEDURE CheckUserPermissionBeforeValidateInvoicingUnitofMeasureCodeInBudgetLine@60051(VAR Rec@50000 : Record 5026261;VAR xRec@50001 : Record 5026261;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Invoicing Unit of Measure Code") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Invoicing Unit of Measure Code" = xRec."Invoicing Unit of Measure Code" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetLine(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetLineFieldError,FIELDCAPTION("Invoicing Unit of Measure Code"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026261,OnBeforeValidateEvent,"Invoicing Qty. %")]
+    PROCEDURE CheckUserPermissionBeforeValidateInvoicingQtyInBudgetLine@60052(VAR Rec@50000 : Record 5026261;VAR xRec@50001 : Record 5026261;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Invoicing Qty. %") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Invoicing Qty. %" = xRec."Invoicing Qty. %" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetLine(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetLineFieldError,FIELDCAPTION("Invoicing Qty. %"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026261,OnBeforeValidateEvent,"Sales Price in FCY")]
+    PROCEDURE CheckUserPermissionBeforeValidateSalesPriceinFCYInBudgetLine@60053(VAR Rec@50000 : Record 5026261;VAR xRec@50001 : Record 5026261;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Sales Price in FCY") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Sales Price in FCY" = xRec."Sales Price in FCY" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetLine(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetLineFieldError,FIELDCAPTION("Sales Price in FCY"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026261,OnBeforeValidateEvent,"Unit Price (ICY)")]
+    PROCEDURE CheckUserPermissionBeforeValidateUnitPriceICYInBudgetLine@60054(VAR Rec@50000 : Record 5026261;VAR xRec@50001 : Record 5026261;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Unit Price (ICY)") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Unit Price (ICY)" = xRec."Unit Price (ICY)" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetLine(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetLineFieldError,FIELDCAPTION("Unit Price (ICY)"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026261,OnBeforeValidateEvent,"Sales Unit Cost")]
+    PROCEDURE CheckUserPermissionBeforeValidateSalesUnitCostInBudgetLine@60055(VAR Rec@50000 : Record 5026261;VAR xRec@50001 : Record 5026261;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Sales Unit Cost") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Sales Unit Cost" = xRec."Sales Unit Cost" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetLine(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetLineFieldError,FIELDCAPTION("Sales Unit Cost"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5026261,OnBeforeValidateEvent,"Purch. Unit Price")]
+    PROCEDURE CheckUserPermissionBeforeValidatePurchUnitPriceInBudgetLine@60056(VAR Rec@50000 : Record 5026261;VAR xRec@50001 : Record 5026261;CurrFieldNo@50002 : Integer);
+    BEGIN
+      WITH Rec DO BEGIN
+        IF CurrFieldNo <> FIELDNO("Purch. Unit Price") THEN BEGIN
+          EXIT;
+        END;
+        IF Rec."Purch. Unit Price" = xRec."Purch. Unit Price" THEN BEGIN
+          EXIT;
+        END;
+        IF NOT RecordMustBeChecked THEN BEGIN
+          EXIT;
+        END;
+
+        IF ModificationIsNotAllowedBudgetLine(Rec) THEN BEGIN
+          ERROR(C_KVS_BudgetLineFieldError,FIELDCAPTION("Purch. Unit Price"),Rec.GetLineNoAndUniquePos);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetJobLost@50011(VAR JobVar@50000 : Record 167);
+    VAR
+      UserSetupLoc@50001 : Record 91;
+      JobLossReasonLoc@50002 : Record 50505;
+    BEGIN
+      IF CheckActivatedBySetup AND
+         NOT UserHasPermission
+      THEN BEGIN
+        ERROR(C_KVS_NoAllowancetoChangeStatusErr,UserSetupLoc.FIELDCAPTION("Allow Job Status Change"));
+      END;
+
+      IF NOT (JobVar.Status IN [JobVar.Status::Quote,JobVar.Status::Planning,JobVar.Status::Lost]) THEN BEGIN
+        JobVar.FIELDERROR(Status);
+      END;
+
+      JobLossReasonLoc.RESET;
+      JobLossReasonLoc.Code := JobVar."Job Loss Reason Code";
+      IF PAGE.RUNMODAL(0,JobLossReasonLoc) <> ACTION::LookupOK THEN BEGIN
+        IF JobVar.Status= JobVar.Status::Lost THEN BEGIN
+          IF CONFIRM(C_KVS_ResetStatusQst,FALSE,JobVar.FIELDCAPTION("Job Loss Reason Code")) THEN BEGIN
+            JobVar."Job Loss Reason Code" := '';
+            JobVar.VALIDATE(Status,JobVar.Status::Quote);
+            JobVar.MODIFY(TRUE);
+            EXIT;
+          END;
+        END;
+        EXIT;
+      END;
+
+      JobVar."Job Loss Reason Code" := JobLossReasonLoc.Code;
+      JobVar.VALIDATE(Status,JobVar.Status::Lost);
+      JobVar.MODIFY(TRUE);
+    END;
+
+    [EventSubscriber(Page,88,OnAfterActionEvent,SetLoss)]
+    LOCAL PROCEDURE SetJobLossOnJobCard@50006(VAR Rec@50000 : Record 167);
+    BEGIN
+      SetJobLost(Rec);
+    END;
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,"Job No.")]
+    LOCAL PROCEDURE CheckFinalInvoiceInJobAfterValidateJobNoInPurchaseHeader@50012(VAR Rec@50000 : Record 38;VAR xRec@50001 : Record 38;CurrFieldNo@50002 : Integer);
+    BEGIN
+      IF Rec."Document Type" = Rec."Document Type"::Order THEN BEGIN
+        CheckFinalInvoiceInJob(Rec."Job No.",xRec."Job No.");
+      END;
+    END;
+
+    [EventSubscriber(Table,39,OnAfterValidateEvent,"Job No.")]
+    LOCAL PROCEDURE CheckFinalInvoiceInJobAfterValidateJobNoInPurchaseLine@50014(VAR Rec@50000 : Record 39;VAR xRec@50001 : Record 39;CurrFieldNo@50002 : Integer);
+    VAR
+      PurchaseHeaderLoc@50003 : Record 38;
+    BEGIN
+      IF Rec."Document Type" = Rec."Document Type"::Order THEN BEGIN
+        // skip CheckFinalInvoiceInJob if message is already displayed on purchase header
+        PurchaseHeaderLoc.GET(Rec."Document Type",Rec."Document No.");
+        IF PurchaseHeaderLoc."Job No." <> Rec."Job No." THEN BEGIN
+          CheckFinalInvoiceInJob(Rec."Job No.",xRec."Job No.");
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckFinalInvoiceInJob@50013(JobNoPar@50000 : Code[20];xRecJobNoPar@50002 : Code[20]);
+    VAR
+      JobLoc@50001 : Record 167;
+    BEGIN
+      IF (JobNoPar = '') OR
+         (xRecJobNoPar = JobNoPar)
+      THEN BEGIN
+        EXIT;
+      END;
+
+      JobLoc.GET(JobNoPar);
+      IF JobLoc."Final Invoice Created" THEN BEGIN
+        IF NOT CONFIRM(C_KVS_JobFinalInvoiceErr,FALSE,JobNoPar) THEN BEGIN
+          ERROR(C_KVS_CancelByUserErr);
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,36,OnCheckSalesPostRestrictions)]
+    LOCAL PROCEDURE CheckJobPostingSetupCheckSalesPostRestrictions@50022(VAR Sender@50000 : Record 36);
+    BEGIN
+      CheckJobSalesSetup(Sender);
+    END;
+
+    [EventSubscriber(Table,38,OnCheckPurchasePostRestrictions)]
+    LOCAL PROCEDURE CheckJobPostingSetupCheckPurchasePostRestrictions@50021(VAR Sender@50000 : Record 38);
+    BEGIN
+      CheckJobPurchaseSetup(Sender);
+    END;
+
+    LOCAL PROCEDURE CheckJobSalesSetup@50020(SalesHeaderPar@50000 : Record 36);
+    VAR
+      SalesReceivablesSetupLoc@50001 : Record 311;
+      UserSetupLoc@50002 : Record 91;
+      SalesLineLoc@50003 : Record 37;
+      LinewithoutJobFoundLoc@50004 : Boolean;
+    BEGIN
+      SalesReceivablesSetupLoc.GET;
+      IF NOT SalesReceivablesSetupLoc."No Document Posting wo Job No." THEN BEGIN
+        EXIT;
+      END;
+
+      UserSetupLoc.GET(USERID);
+      IF UserSetupLoc."Allow Sales Posting wo Job No." THEN BEGIN
+        EXIT;
+      END;
+
+      SalesLineLoc.RESET;
+      SalesLineLoc.SETRANGE("Document Type",SalesHeaderPar."Document Type");
+      SalesLineLoc.SETRANGE("Document No.",SalesHeaderPar."No.");
+      SalesLineLoc.SETRANGE(Type,SalesLineLoc.Type::"G/L Account",SalesLineLoc.Type::Resource);
+      SalesLineLoc.SETFILTER("No.",'<>%1','');
+      SalesLineLoc.SETRANGE("Job No.",'');
+
+      IF SalesHeaderPar.Ship THEN BEGIN
+        SalesLineLoc.SETFILTER("Qty. to Ship",'<>0');
+        LinewithoutJobFoundLoc := NOT SalesLineLoc.ISEMPTY;
+        SalesLineLoc.SETRANGE("Qty. to Ship");
+      END;
+
+      IF NOT LinewithoutJobFoundLoc THEN BEGIN
+        IF SalesHeaderPar.Invoice THEN BEGIN
+          SalesLineLoc.SETFILTER("Qty. to Invoice",'<>0');
+          LinewithoutJobFoundLoc := NOT SalesLineLoc.ISEMPTY;
+          SalesLineLoc.SETRANGE("Qty. to Invoice");
+        END;
+      END;
+      IF NOT LinewithoutJobFoundLoc THEN BEGIN
+        IF SalesHeaderPar.Receive THEN BEGIN
+          SalesLineLoc.SETFILTER("Return Qty. to Receive",'<>0');
+          LinewithoutJobFoundLoc := NOT SalesLineLoc.ISEMPTY;
+          SalesLineLoc.SETRANGE("Return Qty. to Receive");
+        END;
+      END;
+
+      IF LinewithoutJobFoundLoc THEN BEGIN
+        ERROR(C_KVS_JobLinkMissingErr,SalesHeaderPar."Document Type",SalesHeaderPar."No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckJobPurchaseSetup@50019(PurchaseHeaderPar@50000 : Record 38);
+    VAR
+      PurchasesPayablesSetupLoc@50001 : Record 312;
+      UserSetupLoc@50002 : Record 91;
+      PurchaseLineLoc@50003 : Record 39;
+      LinewithoutJobFoundLoc@50004 : Boolean;
+    BEGIN
+      PurchasesPayablesSetupLoc.GET;
+      IF NOT PurchasesPayablesSetupLoc."No Document Posting wo Job No." THEN BEGIN
+        EXIT;
+      END;
+
+      UserSetupLoc.GET(USERID);
+      IF UserSetupLoc."Allow Purch Posting wo Job No." THEN BEGIN
+        EXIT;
+      END;
+
+      PurchaseLineLoc.RESET;
+      PurchaseLineLoc.SETRANGE("Document Type",PurchaseHeaderPar."Document Type");
+      PurchaseLineLoc.SETRANGE("Document No.",PurchaseHeaderPar."No.");
+      PurchaseLineLoc.SETRANGE(Type,PurchaseLineLoc.Type::"G/L Account",PurchaseLineLoc.Type::Resource);
+      PurchaseLineLoc.SETFILTER("No.",'<>%1','');
+      PurchaseLineLoc.SETRANGE("Job No.",'');
+
+      IF PurchaseHeaderPar.Receive THEN BEGIN
+        PurchaseLineLoc.SETFILTER("Qty. to Receive",'<>0');
+        LinewithoutJobFoundLoc := NOT PurchaseLineLoc.ISEMPTY;
+        PurchaseLineLoc.SETRANGE("Qty. to Receive");
+      END;
+
+      IF NOT LinewithoutJobFoundLoc THEN BEGIN
+        IF PurchaseHeaderPar.Invoice THEN BEGIN
+          PurchaseLineLoc.SETFILTER("Qty. to Invoice",'<>0');
+          LinewithoutJobFoundLoc := NOT PurchaseLineLoc.ISEMPTY;
+          PurchaseLineLoc.SETRANGE("Qty. to Invoice");
+        END;
+      END;
+      IF NOT LinewithoutJobFoundLoc THEN BEGIN
+        IF PurchaseHeaderPar.Ship THEN BEGIN
+          PurchaseLineLoc.SETFILTER("Return Qty. to Ship",'<>0');
+          LinewithoutJobFoundLoc := NOT PurchaseLineLoc.ISEMPTY;
+          PurchaseLineLoc.SETRANGE("Return Qty. to Ship");
+        END;
+      END;
+
+      IF LinewithoutJobFoundLoc THEN BEGIN
+        ERROR(C_KVS_JobLinkMissingErr,PurchaseHeaderPar."Document Type",PurchaseHeaderPar."No.");
+      END;
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-12-10  stw     86/93        created
+                              153          Extend Job Status with Lost SetJobLost
+                              153          Check Job Status before set lost
+                              281          Check "Final Invoice Created" (Boolean) in Job in Purchase Orders
+                              283          New Functions:
+                                            - CheckJobPostingSetupCheckSalesPostRestrictions (Subscriber)
+                                            - CheckJobPostingSetupCheckPurchasePostRestrictions (Subscriber)
+                                            - CheckJobSalesSetup
+                                            - CheckJobPurchaseSetup
+                              540          Change Error in "CheckFinalInvoiceInJob" to Message
+                              813/Mail     Hotfix
+      001 2022-11-14  stw     Mail         Allow Change for Sum Lines
+    }
+    END.
+  }
+}
+

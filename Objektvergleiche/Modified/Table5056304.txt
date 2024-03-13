@@ -1,0 +1,202 @@
+OBJECT Table 5056304 Day Object/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.03.21;
+    Time=11:40:47;
+    Version List=TempVision21.10.21;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.,Description;
+    OnDelete=BEGIN
+               GrCASE.RESET;
+               GrCASE.SETRANGE(GrCASE."If Day Object No.","No.");
+               IF GrCASE.FIND('-') THEN
+                 ERROR(TgError001,GrCASE.TABLECAPTION,GrCASE."No.");
+               GrCASE.RESET;
+               GrCASE.SETRANGE(GrCASE."Then D-Object No. plan.+proc.","No.");
+               IF GrCASE.FIND('-') THEN
+                 ERROR(TgError001,GrCASE.TABLECAPTION,GrCASE."No.");
+
+               GrTObjLine.RESET;
+               GrTObjLine.SETRANGE(GrTObjLine."Day Object No.","No.");
+               IF GrTObjLine.FIND('-') THEN
+                 ERROR(TgError001,GrTObjLine.TABLECAPTION,GrTObjLine."Time Object No.");
+
+               GrAlterLine.RESET;
+               GrAlterLine.SETRANGE(GrAlterLine."Day Object No.","No.");
+               IF GrAlterLine.FIND('-') THEN
+                 ERROR(TgError001,GrAlterLine.TABLECAPTION,GrAlterLine."Alternative No.");
+             END;
+
+    CaptionML=[DEU=Tagesobjekt;
+               ENU=Day Object];
+    Description=GrDayObj;
+    LookupPageID=Page5056339;
+    DrillDownPageID=Page5056339;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code10        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Description 2       ;Text10        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+    { 4   ;   ;Symbol              ;Text10        ;CaptionML=[DEU=Symbol;
+                                                              ENU=Symbol] }
+    { 6   ;   ;Hide                ;Boolean       ;CaptionML=[DEU=Ausblenden;
+                                                              ENU=Hide] }
+    { 10  ;   ;Target Object No. 1 ;Code10        ;TableRelation="Target Object/T".No.;
+                                                   CaptionML=[DEU=Sollobjektnr. 1;
+                                                              ENU=Target Object No. 1] }
+    { 12  ;   ;Target Object No. 2 ;Code10        ;TableRelation="Target Object/T".No.;
+                                                   CaptionML=[DEU=Sollobjektnr. 2;
+                                                              ENU=Target Object No. 2] }
+    { 14  ;   ;Break Object No. 1  ;Code10        ;TableRelation="Break Object/T".No.;
+                                                   CaptionML=[DEU=Pausenobjektnr. 1;
+                                                              ENU=Break Object No. 1] }
+    { 16  ;   ;Break Object No. 2  ;Code10        ;TableRelation="Break Object/T".No.;
+                                                   CaptionML=[DEU=Pausenobjektnr. 2;
+                                                              ENU=Break Object No. 2] }
+    { 18  ;   ;Break Object No. 3  ;Code10        ;TableRelation="Break Object/T".No.;
+                                                   CaptionML=[DEU=Pausenobjektnr. 3;
+                                                              ENU=Break Object No. 3] }
+    { 20  ;   ;Break Object No. 4  ;Code10        ;TableRelation="Break Object/T".No.;
+                                                   CaptionML=[DEU=Pausenobjektnr. 4;
+                                                              ENU=Break Object No. 4] }
+    { 22  ;   ;Rounding Group No.  ;Code20        ;TableRelation="Rounding Group/T".No.;
+                                                   CaptionML=[DEU=Karenzgruppennr.;
+                                                              ENU=Rounding Group No.] }
+    { 24  ;   ;Supplement Object No.;Code10       ;TableRelation="Time Grid/T".No. WHERE (Object Class=CONST(Supplement Object 4000-4999));
+                                                   CaptionML=[DEU=Zuschlagsobjektnr.;
+                                                              ENU=Supplement Object No.] }
+    { 25  ;   ;Supplement Object No. Planned;Code10;
+                                                   TableRelation="Time Grid/T".No. WHERE (Object Class=CONST(Supplement Object 4000-4999));
+                                                   CaptionML=[DEU=Zuschlagsobjektnr. geplant;
+                                                              ENU=Supplement Object No. Planned] }
+    { 26  ;   ;Special Object No.  ;Code10        ;TableRelation="Time Grid/T".No. WHERE (Object Class=CONST(Special Object 6000-6999));
+                                                   CaptionML=[DEU=Sonderobjektnr.;
+                                                              ENU=Special Object No.] }
+    { 27  ;   ;Key Reference No.   ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Key Reference));
+                                                   CaptionML=[DEU=Tastenbezugsnr.;
+                                                              ENU=Key Reference No.] }
+    { 30  ;   ;Classification      ;Option        ;CaptionML=[DEU=Typisierung;
+                                                              ENU=Classification];
+                                                   OptionCaptionML=[DEU=" ,FrÅhschicht,SpÑtschicht,Nachtschicht,Normalschicht,Sonderschicht";
+                                                                    ENU=" ,Early Shift,Late Shift,Night Shift,Normal Shift,Special Shift"];
+                                                   OptionString=[ ,Early Shift,Late Shift,Night Shift,Normal Shift,Special Shift] }
+    { 31  ;   ;Flexitime (connect Clockings);Boolean;
+                                                   CaptionML=[DEU=Flexzeit (Buchungen verbinden);
+                                                              ENU=Flexitime (connect Clockings)] }
+    { 35  ;   ;Target Obj. No. Bus. College;Code10;TableRelation="Target Object/T".No.;
+                                                   CaptionML=[DEU=Sollobjektnr. Berufsschule;
+                                                              ENU=Target Obj. No. Bus. College] }
+    { 37  ;   ;Off-Breaks          ;Boolean       ;CaptionML=[DEU=Pausen au·erhalb;
+                                                              ENU=Off-Breaks] }
+    { 38  ;   ;Color Duty Scheduling;Option       ;CaptionML=[DEU=Farbe Einsatzplanung;
+                                                              ENU=Color Duty Scheduling];
+                                                   OptionCaptionML=[DEU=" ,rot,dunkelrot,blau,dunkelblau,grÅn,dunkelgrÅn,gelb,tÅrkis,violett,lila,grau,teslagrau";
+                                                                    ENU=" ,red,darkred,blue,darkblue,green,darkgreen,yellow,turquoise,violet,lilac,grey,teslagrau"];
+                                                   OptionString=[ ,red,darkred,blue,darkblue,green,darkgreen,yellow,turquoise,violet,lilac,grey,teslagrau] }
+    { 39  ;   ;Color Value Duty Scheduling;Integer;CaptionML=[DEU=Farbwert Einsatzplanung;
+                                                              ENU=Color Value Duty Scheduling];
+                                                   Editable=No }
+    { 46  ;   ;Org-Value/Duty Sched.;Code10       ;TableRelation=IF (Org-Form/Duty Sched.=CONST(Department)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Department))
+                                                                 ELSE IF (Org-Form/Duty Sched.=CONST(Division)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Division))
+                                                                 ELSE IF (Org-Form/Duty Sched.=CONST(Activity)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Activity))
+                                                                 ELSE IF (Org-Form/Duty Sched.=CONST(Company)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Company))
+                                                                 ELSE IF (Org-Form/Duty Sched.=CONST(Pay Group)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Pay Group))
+                                                                 ELSE IF (Org-Form/Duty Sched.=CONST(Group 1)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 1))
+                                                                 ELSE IF (Org-Form/Duty Sched.=CONST(Group 2)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 2))
+                                                                 ELSE IF (Org-Form/Duty Sched.=CONST(Group 3)) Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Group 3))
+                                                                 ELSE IF (Org-Form/Duty Sched.=CONST(Time Object)) "Time Object/T".No.;
+                                                   CaptionML=[DEU=Org-Wert/Einsatzpl.;
+                                                              ENU=Org-Value/Duty Sched.] }
+    { 47  ;   ;Org-Form/Duty Sched.;Option        ;CaptionML=[DEU=Org-Form/Einsatzpl.;
+                                                              ENU=Org-Form/Duty Sched.];
+                                                   OptionCaptionML=[DEU=" ,Kostenstelle,Abteilung,TÑtigkeit,Firma,Abrechnungskreis,Gruppe 1,Gruppe 2,Gruppe 3,Zeitobjekt";
+                                                                    ENU=" ,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object"];
+                                                   OptionString=[ ,Department,Division,Activity,Company,Pay Group,Group 1,Group 2,Group 3,Time Object] }
+    { 48  ;   ;DS/Absent Day at Day Object;Code10 ;TableRelation="Time Account/T".No. WHERE (Class (General)=CONST(Absent Day));
+                                                   CaptionML=[DEU=EP/Fehltag bei Tagesobjekt;
+                                                              ENU=DS/Absent Day at Day Object] }
+    { 50  ;   ;Remark              ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("TempVision Remark Line/T" WHERE (Table Name=CONST(Day Object/T),
+                                                                                                       No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Remark];
+                                                   Editable=No }
+    { 51  ;   ;Terminal 1          ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Terminal));
+                                                   CaptionML=[DEU=Terminal 1;
+                                                              ENU=Terminal 1] }
+    { 52  ;   ;Time Profile 1      ;Text2         ;CaptionML=[DEU=Zeitprofil 1;
+                                                              ENU=Time Profile 1] }
+    { 53  ;   ;Terminal 2          ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Terminal));
+                                                   CaptionML=[DEU=Terminal 2;
+                                                              ENU=Terminal 2] }
+    { 54  ;   ;Time Profile 2      ;Text2         ;CaptionML=[DEU=Zeitprofil 2;
+                                                              ENU=Time Profile 2] }
+    { 55  ;   ;Terminal 3          ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Terminal));
+                                                   CaptionML=[DEU=Terminal 3;
+                                                              ENU=Terminal 3] }
+    { 56  ;   ;Time Profile 3      ;Text2         ;CaptionML=[DEU=Zeitprofil 3;
+                                                              ENU=Time Profile 3] }
+    { 57  ;   ;Terminal 4          ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Terminal));
+                                                   CaptionML=[DEU=Terminal 4;
+                                                              ENU=Terminal 4] }
+    { 58  ;   ;Time Profile 4      ;Text2         ;CaptionML=[DEU=Zeitprofil 4;
+                                                              ENU=Time Profile 4] }
+    { 59  ;   ;Terminal 5          ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Terminal));
+                                                   CaptionML=[DEU=Terminal 5;
+                                                              ENU=Terminal 5] }
+    { 60  ;   ;Time Profile 5      ;Text2         ;CaptionML=[DEU=Zeitprofil 5;
+                                                              ENU=Time Profile 5] }
+    { 61  ;   ;Terminal 6          ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Terminal));
+                                                   CaptionML=[DEU=Terminal 6;
+                                                              ENU=Terminal 6] }
+    { 62  ;   ;Time Profile 6      ;Text2         ;CaptionML=[DEU=Zeitprofil 6;
+                                                              ENU=Time Profile 6] }
+    { 63  ;   ;Terminal 7          ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Terminal));
+                                                   CaptionML=[DEU=Terminal 7;
+                                                              ENU=Terminal 7] }
+    { 64  ;   ;Time Profile 7      ;Text2         ;CaptionML=[DEU=Zeitprofil 7;
+                                                              ENU=Time Profile 7] }
+    { 65  ;   ;Terminal 8          ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Terminal));
+                                                   CaptionML=[DEU=Terminal 8;
+                                                              ENU=Terminal 8] }
+    { 66  ;   ;Time Profile 8      ;Text2         ;CaptionML=[DEU=Zeitprofil 8;
+                                                              ENU=Time Profile 8] }
+    { 67  ;   ;Terminal 9          ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Terminal));
+                                                   CaptionML=[DEU=Terminal 9;
+                                                              ENU=Terminal 9] }
+    { 68  ;   ;Time Profile 9      ;Text2         ;CaptionML=[DEU=Zeitprofil 9;
+                                                              ENU=Time Profile 9] }
+    { 69  ;   ;Terminal 10         ;Code10        ;TableRelation=Org-Form/T."Org-Form Code" WHERE (Org-Form Type=CONST(Terminal));
+                                                   CaptionML=[DEU=Terminal 10;
+                                                              ENU=Terminal 10] }
+    { 70  ;   ;Time Profile 10     ;Text2         ;CaptionML=[DEU=Zeitprofil 10;
+                                                              ENU=Time Profile 10] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GrCASE@1113500000 : Record 5056293;
+      GrTObjLine@1113500001 : Record 5056301;
+      GrAlterLine@1113500003 : Record 5056303;
+      TgError001@1113500002 : TextConst 'DEU="Dieser Satz ist noch der Tabelle %1 mit dem ZugriffsschlÅssel %2 zugeordnet und daher nicht lîschbar ";ENU=This record is still allocated to table %1 with key %2 and thus cannot be deleted.';
+
+    BEGIN
+    END.
+  }
+}
+

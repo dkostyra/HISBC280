@@ -1,0 +1,191 @@
+OBJECT Table 50100 Ref. Unit Posting Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=KVS14.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Reference Unit Code;
+    CaptionML=[DEU=Bezugsgr”áen Kontierungseinrichtung;
+               ENU=Ref. Unit Posting Setup];
+    LookupPageID=Page50108;
+    DrillDownPageID=Page50108;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Reference Unit Code ;Code10        ;TableRelation="Reference Unit";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Bezugsgr”áencode;
+                                                              ENU=Reference Unit Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Starting Date       ;Date          ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Startdatum;
+                                                              ENU=Starting Date];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Resource Group No.  ;Code20        ;TableRelation="Resource Group";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Ressourcengruppennr.;
+                                                              ENU=Resource Group No.];
+                                                   NotBlank=Yes }
+    { 4   ;   ;Resp. Center identical;Boolean     ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zust„ndigkeitseinheit identisch;
+                                                              ENU=Responsibilty Center identical] }
+    { 5   ;   ;Admin. Project Code ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Verwaltungskostentr„ger;
+                                                              ENU=Administration Project Code] }
+    { 6   ;   ;Proj. Acc. Direct Cost;Code20      ;TableRelation="Project Account";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Ktr.-konto Einzelkosten;
+                                                              ENU=Proj. Acc. Direct Cost] }
+    { 7   ;   ;Proj. Acc. Overhead Cost;Code20    ;TableRelation="Project Account";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Ktr.-konto Gemeinkosten;
+                                                              ENU=Proj. Acc. Overhead Cost] }
+    { 8   ;   ;Car Share           ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=KFZ Anteil;
+                                                              ENU=Car Share];
+                                                   DecimalPlaces=2:2;
+                                                   MinValue=0;
+                                                   BlankZero=Yes }
+    { 9   ;   ;Proj. Acc. Car Share;Code20        ;TableRelation="Project Account";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Ktr.-konto KFZ Anteil;
+                                                              ENU=Proj. Acc. Car Share] }
+    { 10  ;   ;Cost Type Direct Cost;Option       ;InitValue=Variable;
+                                                   OnValidate=BEGIN
+                                                                IF "Cost Type Direct Cost" <> "Cost Type Direct Cost"::"Mixed %" THEN
+                                                                  "Fix % Direct Cost" := 0;
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Kostencharakter EK-Preis;
+                                                              ENU=Cost Type Direct Cost];
+                                                   OptionCaptionML=[DEU=Fix,Variabel,Misch %;
+                                                                    ENU=Fix,Variable,Mixed %];
+                                                   OptionString=Fix,Variable,Mixed % }
+    { 11  ;   ;Fix % Direct Cost   ;Integer       ;OnValidate=BEGIN
+                                                                IF "Cost Type Direct Cost" <> "Cost Type Direct Cost"::"Mixed %" THEN BEGIN
+                                                                  MESSAGE(Msg_NoInputNec);
+                                                                  "Fix % Direct Cost" := 0;
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Fix % EK-Preis;
+                                                              ENU=Fix % Direct Cost];
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 12  ;   ;Cost Type Overhead Cost;Option     ;OnValidate=BEGIN
+                                                                IF "Cost Type Overhead Cost" <> "Cost Type Overhead Cost"::"Mixed %" THEN
+                                                                  "Fix % Overhead Cost" := 0;
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Kostencharakter Gemeinkosten;
+                                                              ENU=Cost Type Overhead Cost];
+                                                   OptionCaptionML=[DEU=Fix,Variabel,Misch %;
+                                                                    ENU=Fix,Variable,Mixed %];
+                                                   OptionString=Fix,Variable,Mixed % }
+    { 13  ;   ;Fix % Overhead Cost ;Integer       ;OnValidate=BEGIN
+                                                                IF "Cost Type Overhead Cost" <> "Cost Type Overhead Cost"::"Mixed %" THEN BEGIN
+                                                                  MESSAGE(Msg_NoInputNec);
+                                                                  "Fix % Overhead Cost" := 0;
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Fix % Gemeinkosten;
+                                                              ENU=Fix % Overhead Cost];
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+    { 14  ;   ;Cost Type Car Share ;Option        ;OnValidate=BEGIN
+                                                                IF "Cost Type Car Share" <> "Cost Type Car Share"::"Mixed %" THEN
+                                                                  "Fix % Car Share" := 0;
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Kostencharakter KFZ Anteil;
+                                                              ENU=Cost Type Car Share];
+                                                   OptionCaptionML=[DEU=Fix,Variabel,Misch %;
+                                                                    ENU=Fix,Variable,Mixed %];
+                                                   OptionString=Fix,Variable,Mixed % }
+    { 15  ;   ;Fix % Car Share     ;Integer       ;OnValidate=BEGIN
+                                                                IF "Cost Type Car Share" <> "Cost Type Car Share"::"Mixed %" THEN BEGIN
+                                                                  MESSAGE(Msg_NoInputNec);
+                                                                  "Fix % Car Share" := 0;
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Fix % KFZ Anteil;
+                                                              ENU=Fix % Car Share];
+                                                   MinValue=0;
+                                                   MaxValue=100 }
+  }
+  KEYS
+  {
+    {    ;Reference Unit Code,Starting Date,Resource Group No.,Resp. Center identical,Admin. Project Code;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Msg_NoInputNec@50000 : TextConst 'DEU=Die Eingabe ist nicht erforderlich.;ENU=This input is not necessary.';
+
+    PROCEDURE GetRefUnitPostingSetup@1105100000(RefUnitCode@50000 : Code[10];StartingDate@1105100002 : Date;ResGr@1105100004 : Code[20];Dim1Code@1105100008 : Code[20];Dim2Code@50001 : Code[20];VAR RefUnitPostingSetup@1105100007 : Record 50100) : Boolean;
+    VAR
+      GLSetup@50006 : Record 98;
+      ProjAccSetup@50003 : Record 5000221;
+      DimValue@50002 : Record 349;
+      RespCenterDim1@50004 : Record 5000063;
+      RespCenterDim2@50005 : Record 5000063;
+    BEGIN
+      GLSetup.GET;
+      ProjAccSetup.GET;
+      ProjAccSetup.TESTFIELD("Dim. Code Responsibility Cent.");
+
+      WITH RefUnitPostingSetup DO BEGIN
+        SETRANGE("Reference Unit Code",RefUnitCode);
+        SETFILTER("Starting Date",'<=%1',StartingDate);
+        SETRANGE("Resource Group No.",ResGr);
+
+        SETRANGE("Resp. Center identical",FALSE);
+        IF RespCenterDim1.GET(GLSetup."Global Dimension 1 Code",Dim1Code,ProjAccSetup."Dim. Code Responsibility Cent.") THEN BEGIN
+          IF RespCenterDim2.GET(GLSetup."Global Dimension 2 Code",Dim2Code,ProjAccSetup."Dim. Code Responsibility Cent.") THEN BEGIN
+            IF RespCenterDim1."Dimension Value Code" = RespCenterDim2."Dimension Value Code" THEN
+              SETRANGE("Resp. Center identical",TRUE);
+          END;
+        END;
+
+        SETRANGE("Admin. Project Code",FALSE);
+        IF DimValue.GET(GLSetup."Global Dimension 2 Code",Dim2Code) THEN BEGIN
+          IF DimValue."Admin. Project Code" THEN
+            SETRANGE("Admin. Project Code",TRUE);
+        END;
+
+        IF RefUnitPostingSetup.FINDLAST THEN
+          EXIT(TRUE);
+      END;
+      EXIT(FALSE);
+
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-10  stw     1015         Created
+    }
+    END.
+  }
+}
+

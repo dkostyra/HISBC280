@@ -1,0 +1,144 @@
+OBJECT Page 5056738 TempVision Role Center/T
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.11.16;
+    Time=13:39:35;
+    Version List=TempVision18.6.1;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=TempVision Role Center;
+               ENU=TempVision Role Center];
+    PageType=RoleCenter;
+    ActionList=ACTIONS
+    {
+      { 1000000000;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1000000016;1 ;ActionGroup;
+                      CaptionML=[DEU=öbersicht;
+                                 ENU=Lists] }
+      { 1000000002;2 ;Action    ;
+                      CaptionML=[DEU=Anwesenheit-öbersicht;
+                                 ENU=Presence Times List];
+                      RunObject=Page 5056380;
+                      Image=Reconcile }
+      { 1000000003;2 ;Action    ;
+                      CaptionML=[DEU=Anwesenheit-Tableau;
+                                 ENU=Presence Times Board];
+                      RunObject=Page 5056512;
+                      Image=CreateInteraction }
+      { 1000000005;2 ;Action    ;
+                      CaptionML=[DEU=Management-Info;
+                                 ENU=Management Info];
+                      RunObject=Page 5056264;
+                      Image=CustomerLedger }
+      { 1000000006;2 ;Action    ;
+                      CaptionML=[DEU=Zeitkonten-Summen;
+                                 ENU=Time Account Sums];
+                      RunObject=Page 5056383;
+                      Image=Zones }
+      { 1000000007;2 ;Action    ;
+                      CaptionML=[DEU=Offene Posten;
+                                 ENU=Open Entries];
+                      RunObject=Page 5056381;
+                      Image=TaskList }
+      { 1000000008;2 ;Action    ;
+                      CaptionML=[DEU=Fehltage-Matrix;
+                                 ENU=Absent Days Matrix];
+                      RunObject=Page 5056427;
+                      Image=Allocations }
+      { 1000000017;1 ;ActionGroup;
+                      CaptionML=[DEU=Verarbeitung;
+                                 ENU=Processing] }
+      { 1000000004;2 ;Action    ;
+                      CaptionML=[DEU=Soft-Terminal Full-Client;
+                                 ENU=Soft-Terminal Full-Client];
+                      RunObject=Page 5056709;
+                      Image=History }
+      { 1000000014;2 ;Action    ;
+                      CaptionML=[DEU=Zeitverarbeitung;
+                                 ENU=Time Processing];
+                      RunObject=Page 5056400;
+                      Image=CalcWorkCenterCalendar }
+      { 1000000015;2 ;Action    ;
+                      CaptionML=[DEU=Personalplanung;
+                                 ENU=Employee Planning];
+                      RunObject=Page 5056420;
+                      Image=CloseYear }
+      { 1000000009;1 ;ActionGroup;
+                      CaptionML=[DEU=Bericht;
+                                 ENU=Reports];
+                      ActionContainerType=Reports }
+      { 1000000010;2 ;Action    ;
+                      CaptionML=[DEU=Stempelkarte;
+                                 ENU=Time Card];
+                      RunObject=Report 5056300;
+                      Image=Report }
+      { 1000000011;2 ;Action    ;
+                      CaptionML=[DEU=Stempelkarte Individual;
+                                 ENU=Time Card - Individual];
+                      RunObject=Report 5056304;
+                      Image=Report }
+      { 1000000012;2 ;Action    ;
+                      CaptionML=[DEU=Fehlzeiten Jahreskalender;
+                                 ENU=Absent Times Calendar];
+                      RunObject=Report 5056286;
+                      Image=Report }
+      { 1000000013;2 ;Action    ;
+                      CaptionML=[DEU=Fehlzeiten MonatsÅbersicht;
+                                 ENU=Absent Times Month];
+                      RunObject=Report 5056287;
+                      Image=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000008;0;Container;
+                ContainerType=RoleCenterArea }
+
+    { 1900724708;1;Group  ;
+                Name=<Control1900724708>;
+                GroupType=Group }
+
+    { 1901377608;2;Part   ;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+    { 1000000001;2;Part   ;
+                PartType=System;
+                SystemPartID=Outlook }
+
+    { 1113500002;2;Group  ;
+                GroupType=Group }
+
+    { 1113500009;2;Part   ;
+                Name=TempVision Open Entries Time;
+                CaptionML=[DEU=TempVision-Cockpit Offene Posten Zeitwirtschaft;
+                           ENU=TempVision-Cockpit Open Entries Time];
+                PagePartID=Page5056746;
+                PartType=Page }
+
+    { 1000000018;2;Part   ;
+                Name=TempVisionCue/T;
+                CaptionML=[DEU=TempVision Kennzahlen;
+                           ENU=TempVision Cue];
+                PagePartID=Page5056826;
+                PartType=Page }
+
+    { 1000000019;2;Part   ;
+                Name=TempVision Reminder Licence;
+                CaptionML=[DEU=TempVision-Cockpit Erinnerungen FÅhrerschein;
+                           ENU=TempVision-Cockpit Reminder Licence];
+                PagePartID=Page5056836;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+
