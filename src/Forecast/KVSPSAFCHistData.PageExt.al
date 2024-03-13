@@ -1,3 +1,4 @@
+#pragma warning disable AL0432 // TODO: - // ToDo : Forecast
 pageextension 50236 "HISKVSPSAFC Hist. Data" extends "KVSPSAFC Hist. Data"
 {
     // #1..18
@@ -68,4 +69,4 @@ pageextension 50236 "HISKVSPSAFC Hist. Data" extends "KVSPSAFC Hist. Data"
         }
     }
 }
-
+#pragma warning disable AL0432 // TODO: - // ToDo : Forecast

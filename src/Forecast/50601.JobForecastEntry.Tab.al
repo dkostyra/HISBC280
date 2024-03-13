@@ -1,4 +1,4 @@
-#pragma warning disable AL0432
+#pragma warning disable AL0432 // TODO: - // ToDo : Forecast
 table 50601 "HISJob Forecast Entry"
 {
     // ---------------------------------------------------------------
@@ -21,6 +21,9 @@ table 50601 "HISJob Forecast Entry"
     DataClassification = CustomerContent;
     DrillDownPageId = "HISJob Forecast Entries";
     LookupPageId = "HISJob Forecast Entries";
+    ObsoleteReason = 'Will be replaced by Rolling Planning.';
+    ObsoleteState = Pending;
+    ObsoleteTag = '20.3';
 
     fields
     {

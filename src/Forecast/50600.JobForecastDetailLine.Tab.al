@@ -1,4 +1,4 @@
-#pragma warning disable AL0432
+#pragma warning disable AL0432 // TODO: - // ToDo : Forecast
 table 50600 "HISJob Forecast Detail Line"
 {
     // ---------------------------------------------------------------

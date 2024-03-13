@@ -4,7 +4,7 @@ codeunit 50002 HISREportUsageExtension
     local procedure ExtendWithMyValuesOnInitUsageFilterOnElseCase(ReportUsage: Enum "Report Selection Usage"; var ReportUsage2: Enum "Report Selection Usage Sales")
     begin
         case ReportUsage of
-            Enum::"Report Selection Usage"::HISProFormaCreditMemo:
+            Enum::"Report Selection Usage"::HISSalesProFormaCreditMemo:
                 ReportUsage2 := Enum::"Report Selection Usage Sales"::HISProFormaCreditMemo;
         end;
     end;
@@ -17,7 +17,7 @@ codeunit 50002 HISREportUsageExtension
         ReportSelectionUsageSales := Enum::"Report Selection Usage Sales"::HISProFormaCreditMemo;
         case ReportUsage2 of
             ReportSelectionUsageSales.AsInteger():
-                Rec.SetRange(Usage, Enum::"Report Selection Usage"::HISProFormaCreditMemo);
+                Rec.SetRange(Usage, Enum::"Report Selection Usage"::HISSalesProFormaCreditMemo);
         end;
     end;
 }

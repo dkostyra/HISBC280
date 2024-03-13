@@ -20,23 +20,23 @@ tableextension 50002 HISSalespersonPurchaser extends "Salesperson/Purchaser"
 
             trigger OnValidate()
             var
-                rReleaseLimit: Record "HISRelease Limit";
-                rRes: Record Resource;
-                rUserSetup: Record "User Setup";
-                HISUpdateFieldQst: Label 'Do you want to update Field %1 in Table %2? Current value is %3.';
+                ReleaseLimit: Record "HISRelease Limit";
+                Resource: Record Resource;
+                UserSetup: Record "User Setup";
+                UpdateFieldQst: Label 'Do you want to update Field %1 in Table %2? Current value is %3.';
             begin
-                if rReleaseLimit.Get("HISRelease Limit Code") then begin
-                    "HISRelease Limit Amount" := rReleaseLimit.Limit;
-                    rUserSetup.SetRange("Salespers./Purch. Code", Code);
-                    if rUserSetup.FindFirst() then
-                        if rRes.Get(rUserSetup."KVSPSAResource No.") then
-                            if rRes."HISRelease Limit Code" <> "HISRelease Limit Code" then
-                                if Confirm(HISUpdateFieldQst, true,
-                                    rRes.FieldCaption("HISRelease Limit Code"),
-                                    rRes.TableCaption,
-                                    rRes."HISRelease Limit Code") then begin
-                                    rRes.Validate("HISRelease Limit Code", "HISRelease Limit Code");
-                                    rRes.Modify();
+                if ReleaseLimit.Get("HISRelease Limit Code") then begin
+                    "HISRelease Limit Amount" := ReleaseLimit.Limit;
+                    UserSetup.SetRange("Salespers./Purch. Code", Code);
+                    if UserSetup.FindFirst() then
+                        if Resource.Get(UserSetup."KVSPSAResource No.") then
+                            if Resource."HISRelease Limit Code" <> "HISRelease Limit Code" then
+                                if Confirm(UpdateFieldQst, true,
+                                    Resource.FieldCaption("HISRelease Limit Code"),
+                                    Resource.TableCaption,
+                                    Resource."HISRelease Limit Code") then begin
+                                    Resource.Validate("HISRelease Limit Code", "HISRelease Limit Code");
+                                    Resource.Modify();
                                 end;
                 end else
                     "HISRelease Limit Amount" := 0;
@@ -47,7 +47,6 @@ tableextension 50002 HISSalespersonPurchaser extends "Salesperson/Purchaser"
             AutoFormatType = 1;
             Caption = 'Release Limit Amount';
             DataClassification = CustomerContent;
-            Description = 'HIS402.dako';
         }
     }
 }

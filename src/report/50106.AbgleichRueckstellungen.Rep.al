@@ -94,7 +94,7 @@ report 50106 "HISAbgleich Rueckstellungen"
                 if (TotalDiff = 0) and (TotalLineAmt = 0) and (TotalResAmt = 0) then
                     CurrReport.Skip();
                 TotalAmt := TotalLineAmt + TotalResAmt;
-                MatchBuffer.SetRange("Document No.", Job."No.");
+                TempLedgerEntryMatchBuffer.SetRange("Document No.", Job."No.");
                 //IF MatchBuffer.FINDFIRST THEN REPEAT
                 //  MESSAGE('Kto %1 Amt %2 Int %3',MatchBuffer."Account No.",MatchBuffer."Remaining Amount",MatchBuffer."Bal. Account No.");
                 //UNTIL MatchBuffer.NEXT = 0;
@@ -112,7 +112,9 @@ report 50106 "HISAbgleich Rueckstellungen"
     }
 
     var
-        MatchBuffer: Record "Ledger Entry Matching Buffer" temporary;
+#pragma warning disable AL0432
+        TempLedgerEntryMatchBuffer: Record "Ledger Entry Matching Buffer" temporary;
+#pragma warning restore AL0432
         DocDate: Date;
         DiffAmt: Decimal;
         GlobalActAmt: Decimal;
@@ -143,18 +145,18 @@ report 50106 "HISAbgleich Rueckstellungen"
                         ActAmt += JobEvalEntry."Post. Evaluation Amount";
                     until JobEvalEntry.Next() = 0;
                     if ActAmt <> 0 then begin
-                        MatchBuffer.Init();
-                        MatchBuffer."Entry No." := NextEntryNo;
+                        TempLedgerEntryMatchBuffer.Init();
+                        TempLedgerEntryMatchBuffer."Entry No." := NextEntryNo;
                         NextEntryNo += 1;
-                        MatchBuffer."Bal. Account No." := GLIntegration.Code;
-                        MatchBuffer."Account Type" := Enum::"Matching Ledger Account Type"::Customer;
-                        MatchBuffer."Document No." := JobNo;
+                        TempLedgerEntryMatchBuffer."Bal. Account No." := GLIntegration.Code;
+                        TempLedgerEntryMatchBuffer."Account Type" := Enum::"Matching Ledger Account Type"::Customer;
+                        TempLedgerEntryMatchBuffer."Document No." := JobNo;
                         if ActAmt > 0 then
-                            MatchBuffer."Account No." := GLIntegration."Debit Account Activation"
+                            TempLedgerEntryMatchBuffer."Account No." := GLIntegration."Debit Account Activation"
                         else
-                            MatchBuffer."Account No." := GLIntegration."Credit Account Activation";
-                        MatchBuffer."Remaining Amount" := ActAmt;
-                        MatchBuffer.Insert();
+                            TempLedgerEntryMatchBuffer."Account No." := GLIntegration."Credit Account Activation";
+                        TempLedgerEntryMatchBuffer."Remaining Amount" := ActAmt;
+                        TempLedgerEntryMatchBuffer.Insert();
                     end;
                 end;
 
@@ -167,25 +169,25 @@ report 50106 "HISAbgleich Rueckstellungen"
                         DeActAmt += JobEvalEntry."Post. Evaluation Amount";
                     until JobEvalEntry.Next() = 0;
                     if DeActAmt <> 0 then begin
-                        MatchBuffer.Init();
-                        MatchBuffer."Entry No." := NextEntryNo;
+                        TempLedgerEntryMatchBuffer.Init();
+                        TempLedgerEntryMatchBuffer."Entry No." := NextEntryNo;
                         NextEntryNo += 1;
-                        MatchBuffer."Bal. Account No." := GLIntegration.Code;
-                        MatchBuffer."Account Type" := ENum::"Matching Ledger Account Type"::vendor;
-                        MatchBuffer."Document No." := JobNo;
+                        TempLedgerEntryMatchBuffer."Bal. Account No." := GLIntegration.Code;
+                        TempLedgerEntryMatchBuffer."Account Type" := ENum::"Matching Ledger Account Type"::vendor;
+                        TempLedgerEntryMatchBuffer."Document No." := JobNo;
                         if DeActAmt > 0 then
-                            MatchBuffer."Account No." := GLIntegration."Debit Account Deactivation"
+                            TempLedgerEntryMatchBuffer."Account No." := GLIntegration."Debit Account Deactivation"
                         else
-                            MatchBuffer."Account No." := GLIntegration."Credit Account Deactivation";
-                        MatchBuffer."Remaining Amount" := DeActAmt;
-                        MatchBuffer.Insert();
+                            TempLedgerEntryMatchBuffer."Account No." := GLIntegration."Credit Account Deactivation";
+                        TempLedgerEntryMatchBuffer."Remaining Amount" := DeActAmt;
+                        TempLedgerEntryMatchBuffer.Insert();
                     end;
                 end;
             until GLIntegration.Next() = 0;
         if ActAmt - DeActAmt = 0 then begin
-            MatchBuffer.SetRange("Document No.", JobNo);
-            MatchBuffer.DeleteAll();
-            MatchBuffer.SetRange("Document No.");
+            TempLedgerEntryMatchBuffer.SetRange("Document No.", JobNo);
+            TempLedgerEntryMatchBuffer.DeleteAll();
+            TempLedgerEntryMatchBuffer.SetRange("Document No.");
         end;
         exit(ActAmt - DeActAmt);
     end;

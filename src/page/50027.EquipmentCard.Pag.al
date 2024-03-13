@@ -292,7 +292,7 @@ page 50027 "HISEquipment Card"
                             exit;
                         rEquipment.SetRange("Assigned to Vehicle", Rec."Assigned to Vehicle");
                         //rEquipment.SETFILTER(Status_old,'<>%1',rEquipment.Status_old::scrapped);
-                        rEquipment.SetFilter(Status, '<>%1', rEquipment.Status::blocked);
+                        rEquipment.SetFilter(Status, '<>%1', rEquipment.Status::Blocked);
                         fEquipmentList.SetTableView(rEquipment);
                         fEquipmentList.RunModal();
                     end;
@@ -792,7 +792,7 @@ page 50027 "HISEquipment Card"
                         rEqEntry."User ID" := UserId;
                         rEqEntry.Insert();
                         Rec.Status_old := Rec.Status_old::"under repair";
-                        Rec.Status := Rec.Status::"under repair";
+                        Rec.Status := Rec.Status::UnderRepair;
                         Rec.Modify();
                     end;
                 }
@@ -831,7 +831,7 @@ page 50027 "HISEquipment Card"
                         Rec."Responsible from" := 0D;
                         Rec."Responsible to" := 0D;
                         Rec.Status_old := Rec.Status_old::scrapped;
-                        Rec.Status := Rec.Status::blocked;
+                        Rec.Status := Rec.Status::Blocked;
                         Rec."Block Reason" := Rec."Block Reason"::disposed;
                         Rec.Modify();
                     end;
@@ -876,7 +876,7 @@ page 50027 "HISEquipment Card"
                                 rEqEntry."Location Code" := rLoc.Code;
                                 rEqEntry.Insert();
                                 Rec.Status_old := 0;
-                                Rec.Status := Rec.Status::ready;
+                                Rec.Status := Rec.Status::Ready;
                                 Rec."Block Reason" := Rec."Block Reason"::Empty;
                                 Rec."Location Code" := rLoc.Code;
                                 Rec.Responsible := rLoc."HISWhse. Clerk No.";
@@ -917,7 +917,7 @@ page 50027 "HISEquipment Card"
                             rEqEntry."Location Code" := '';
                             rEqEntry.Insert();
                             Rec.Status_old := 0;
-                            Rec.Status := Rec.Status::blocked;
+                            Rec.Status := Rec.Status::Blocked;
                             Rec."Block Reason" := Rec."Block Reason"::"back to owner";
                             Rec."Responsible from" := 0D;
                             Rec."Responsible to" := 0D;
@@ -1175,7 +1175,7 @@ page 50027 "HISEquipment Card"
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
         Rec.Status_old := Rec.Status_old::new;
-        Rec.Status := Rec.Status::ready;
+        Rec.Status := Rec.Status::Ready;
         Rec."Block Reason" := Rec."Block Reason"::Empty;
     end;
 

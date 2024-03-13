@@ -1,7 +1,7 @@
 enumextension 50001 HISReportSelectionUsage extends "Report Selection Usage"
 {
-    value(50000; HISProFormaCreditMemo)
+    value(50000; HISSalesProFormaCreditMemo)
     {
-        Caption = 'Pro Forma Credit Memo';
+        Caption = 'Sales Pro Forma Credit Memo';
     }
 }

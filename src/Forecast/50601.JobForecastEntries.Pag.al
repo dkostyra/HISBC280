@@ -1,3 +1,4 @@
+#pragma warning disable AL0432 // TODO: - // ToDo : Forecast
 page 50601 "HISJob Forecast Entries"
 {
     ApplicationArea = All;
@@ -12,6 +13,9 @@ page 50601 "HISJob Forecast Entries"
     Editable = false;
     PageType = List;
     SourceTable = "HISJob Forecast Entry";
+    ObsoleteReason = 'Will be replaced by Rolling Planning.';
+    ObsoleteState = Pending;
+    ObsoleteTag = '20.3';
 
     layout
     {
@@ -76,4 +80,4 @@ page 50601 "HISJob Forecast Entries"
         }
     }
 }
-
+#pragma warning restore AL0432 // TODO: - // ToDo : Forecast

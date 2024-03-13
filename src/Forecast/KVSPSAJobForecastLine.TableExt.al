@@ -1,3 +1,4 @@
+#pragma warning disable AL0432 // TODO: - // ToDo : Forecast
 tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Line"
 {
     // #1..40
@@ -351,3 +352,4 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
     */
     //end;
 }
+#pragma warning restore AL0432 // TODO: - // ToDo : Forecast

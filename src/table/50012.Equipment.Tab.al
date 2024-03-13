@@ -185,7 +185,7 @@ table 50012 HISEquipment
                     "Responsible from" := Today;
                     "Responsible to" := 0D;
                     Status_old := Status_old::"loaned out";
-                    Status := Status::"loaned out";
+                    Status := Status::LoandedOut;
                     "Block Reason" := Enum::HISEquipmentBlockReason::Empty;
                     "Location Code" := '';
                     Modify();
@@ -540,7 +540,7 @@ table 50012 HISEquipment
 
             trigger OnValidate()
             begin
-                TestField(Status, Status::blocked);
+                TestField(Status, Status::Blocked);
             end;
         }
         field(5702; "Item Category Code"; Code[20])
@@ -905,7 +905,7 @@ table 50012 HISEquipment
         rEq."No." := pResource."No.";
         rEq.Description := pResource.Name;
         rEq.Status_old := rEq.Status_old::new;
-        rEq.Status := rEq.Status::ready;
+        rEq.Status := rEq.Status::Ready;
         rEq."Block Reason" := rEq."Block Reason"::Empty;
         rEq.Insert(true);
         Commit();
@@ -931,7 +931,7 @@ table 50012 HISEquipment
         rEq."No." := pDimVal.Code;
         rEq.Description := pDimVal.HISDescription;
         rEq.Status_old := rEq.Status_old::new;
-        rEq.Status := rEq.Status::ready;
+        rEq.Status := rEq.Status::Ready;
         rEq."Block Reason" := rEq."Block Reason"::Empty;
         rEq.Insert(true);
         rDimMap.SetRange("Dimension Code", pDimVal."Dimension Code");
@@ -941,7 +941,7 @@ table 50012 HISEquipment
             if rDimMap."Responsible Code" <> '' then begin
                 rEq.Validate(Responsible, rDimMap."Responsible Code");
                 rEq.Status_old := rEq.Status_old::"loaned out";
-                rEq.Status := rEq.Status::"loaned out";
+                rEq.Status := rEq.Status::LoandedOut;
                 rEq."Block Reason" := rEq."Block Reason"::Empty;
             end;
             rEq."Serial No." := rDimMap.Number;
@@ -1015,7 +1015,7 @@ table 50012 HISEquipment
                 rEq.Validate("Order No.", pPurchInvLine."Order No.");
                 rEq.Validate("Order Line No.", pPurchInvLine."Order Line No.");
                 rEq.Status_old := rEq.Status_old::new;
-                rEq.Status := rEq.Status::ready;
+                rEq.Status := rEq.Status::Ready;
                 rEq."Block Reason" := rEq."Block Reason"::Empty;
                 rEq.Insert(true);
                 Commit();
@@ -1044,7 +1044,7 @@ table 50012 HISEquipment
         rEq.Description := pFixAsset.Description;
         rEq."Vendor No." := pFixAsset."Vendor No.";
         rEq.Status_old := rEq.Status_old::new;
-        rEq.Status := rEq.Status::ready;
+        rEq.Status := rEq.Status::Ready;
         rEq."Block Reason" := rEq."Block Reason"::Empty;
         rEq.Insert(true);
         Commit();
@@ -1135,7 +1135,7 @@ table 50012 HISEquipment
                     rEq.Validate("Order Line No.", pPurchOrderLine."Line No.");
                 end;
                 rEq.Status_old := rEq.Status_old::new;
-                rEq.Status := rEq.Status::ready;
+                rEq.Status := rEq.Status::Ready;
                 rEq."Block Reason" := rEq."Block Reason"::Empty;
                 rEq.Insert(true);
                 Commit();
@@ -1213,7 +1213,7 @@ table 50012 HISEquipment
                 end;
                 rEq.Insert(true);
                 rEq.Status_old := rEq.Status_old::new;
-                rEq.Status := rEq.Status::ready;
+                rEq.Status := rEq.Status::Ready;
                 rEq."Block Reason" := rEq."Block Reason"::Empty;
                 Commit();
             end;
@@ -1233,7 +1233,7 @@ table 50012 HISEquipment
         rDestEqRec.Init();
         rDestEqRec.TransferFields(pSourceEqRec, false);
         rDestEqRec.Status_old := rDestEqRec.Status_old::new;
-        rDestEqRec.Status := rDestEqRec.Status::ready;
+        rDestEqRec.Status := rDestEqRec.Status::Ready;
         rDestEqRec."Block Reason" := rDestEqRec."Block Reason"::Empty;
         rDestEqRec."Serial No. Manufacturer" := '';
         rDestEqRec.Responsible := '';

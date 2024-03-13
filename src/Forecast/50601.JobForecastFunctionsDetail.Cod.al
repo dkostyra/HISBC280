@@ -1,4 +1,4 @@
-#pragma warning disable AL0432
+#pragma warning disable AL0432 // TODO: - // ToDo : Forecast
 codeunit 50601 "Job Forecast Functions Detail"
 {
     var

@@ -287,17 +287,6 @@ pageextension 50223 "HISKVSPSAPSP Lines with Budget" extends "KVSPSAPSP Lines wi
     {
         addafter(BudgetResources)
         {
-            action(HISKVS_ForecastEntries)
-            {
-                ApplicationArea = All;
-                Caption = 'Job Forecast Entries';
-                Description = 'KVS New';
-                Image = Entries;
-                RunObject = page "HISJob Forecast Entries";
-                RunPageLink = "Job No." = field("Job No.");
-                RunPageView = sorting("Job No.");
-            }
-
             action("HISEPlan BOM Import")
             {
                 ApplicationArea = All;

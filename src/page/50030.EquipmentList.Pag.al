@@ -306,7 +306,7 @@ page 50030 "HISEquipment List"
                                 pResource.GetRecord(rResource);
 
                                 repeat
-                                    if (rResource."No." = rEq.Responsible) and (rEq.Status = rEq.Status::"loaned out") then
+                                    if (rResource."No." = rEq.Responsible) and (rEq.Status = rEq.Status::LoandedOut) then
                                         Error(ErrResourceIsResponsible, rResource."No.");
                                     if rEq.Type = rEq.Type::Resource then
                                         Error(ErrTypeResource, rEqEntry."Entry Type"::Handover);
@@ -359,7 +359,7 @@ page 50030 "HISEquipment List"
                                 rEqEntry."User ID" := UserId;
                                 rEqEntry.Insert();
                                 rEq.Status_old := rEq.Status_old::"under repair";
-                                rEq.Status := rEq.Status::"under repair";
+                                rEq.Status := rEq.Status::UnderRepair;
                                 rEq.Modify();
                             until rEq.Next() = 0;
                     end;
@@ -402,7 +402,7 @@ page 50030 "HISEquipment List"
                                 rEq."Responsible from" := 0D;
                                 rEq."Responsible to" := 0D;
                                 rEq.Status_old := rEq.Status_old::scrapped;
-                                rEq.Status := rEq.Status::blocked;
+                                rEq.Status := rEq.Status::Blocked;
                                 rEq."Block Reason" := rEq."Block Reason"::disposed;
                                 rEq.Modify();
                             until rEq.Next() = 0;
@@ -454,7 +454,7 @@ page 50030 "HISEquipment List"
                                     rEqEntry."Location Code" := rLoc.Code;
                                     rEqEntry.Insert();
                                     rEq.Status_old := 0;
-                                    rEq.Status := rEq.Status::ready;
+                                    rEq.Status := rEq.Status::Ready;
                                     rEq."Block Reason" := rEq."Block Reason"::Empty;
                                     rEq."Location Code" := rLoc.Code;
                                     rEq.Responsible := rLoc."HISWhse. Clerk No.";
@@ -501,7 +501,7 @@ page 50030 "HISEquipment List"
                                 rEqEntry."Location Code" := '';
                                 rEqEntry.Insert();
                                 rEq.Status_old := 0;
-                                rEq.Status := rEq.Status::blocked;
+                                rEq.Status := rEq.Status::Blocked;
                                 rEq."Block Reason" := rEq."Block Reason"::"back to owner";
                                 rEq."Responsible from" := 0D;
                                 rEq."Responsible to" := 0D;

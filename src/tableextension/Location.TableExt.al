@@ -1,16 +1,5 @@
 tableextension 50003 HISLocation extends Location
 {
-    // #1..40
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS074  2020-04-28  DAKO    100053968    New Fields - Responsible Code
-    //                                                         - Responsible Name
-    //                                                         - Whse. Clerk Code
-    //                                                         - Whse. Clerk Name
     fields
     {
         field(50000; "HISResponsible No."; Code[20])
@@ -45,12 +34,9 @@ tableextension 50003 HISLocation extends Location
 
                 Equipment.SetRange("Location Code", Rec.Code);
                 Equipment.SetRange(Responsible, xRec."HISWhse. Clerk No.");
-                Equipment.SetRange(Status, Equipment.Status::ready);
-                if Equipment.FindSet(true) then
-                    repeat
-                        Equipment.Validate("Location Code", Rec.Code);
-                        Equipment.Modify();
-                    until Equipment.Next() = 0;
+                Equipment.SetRange(Status, Enum::HISEquipmentStatus::Ready);
+                if not Equipment.IsEmpty() then
+                    Equipment.ModifyAll("Location Code", Rec.Code);
             end;
         }
         field(50003; "HISWhse. Clerk Name"; Text[100])

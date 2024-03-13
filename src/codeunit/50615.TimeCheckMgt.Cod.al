@@ -70,34 +70,28 @@ codeunit 50615 "HISTime Check Mgt."
     var
         TimeCheckSetupLoc: Record "HISTime Check Setup";
         ResourceLoc: Record Resource;
-        PSAWorkHourTemplateLoc: Record "Work-Hour Template";
+        WorkHourTemplate: Record "Work-Hour Template";
     begin
         if not TimeCheckSetupLoc.Get() then
             exit;
 
         case TimeCheckSetupLoc."Default Time Source" of
-            TimeCheckSetupLoc."Default Time Source"::None:
-
+            Enum::HISTimeSource::None:
                 exit;
-            TimeCheckSetupLoc."Default Time Source"::Setup:
+            Enum::HISTimeSource::Setup:
                 begin
                     StartTimeVar := TimeCheckSetupLoc."Default Start Time ZDE";
                     EndTimeVar := TimeCheckSetupLoc."Default End Time ZDE";
                     BreakVar := TimeCheckSetupLoc."Default Break in hrs.";
                 end;
-            TimeCheckSetupLoc."Default Time Source"::"Work Template":
-
+            Enum::HISTimeSource::"WorkTemplate":
                 if ResourceLoc.Get(ResNoPar) then
                     if ResourceLoc."KVSPSAWorking Hour Template" <> '' then begin
-                        PSAWorkHourTemplateLoc.Get(ResourceLoc."KVSPSAWorking Hour Template");
-                        // ToDo : Missing Fields in PSAWorkHourTemplate
-                        // StartTimeVar := PSAWorkHourTemplateLoc."Default Start Time ZDE";
-                        // EndTimeVar := PSAWorkHourTemplateLoc."Default End Time ZDE";
-                        BreakVar := PSAWorkHourTemplateLoc.KVSPSADefaultBreakTime;
+                        WorkHourTemplate.Get(ResourceLoc."KVSPSAWorking Hour Template");
+                        StartTimeVar := WorkHourTemplate."HISDefault Start Time ZDE";
+                        EndTimeVar := WorkHourTemplate."HISDefault End Time ZDE";
+                        BreakVar := WorkHourTemplate.KVSPSADefaultBreakTime;
                     end;
-            TimeCheckSetupLoc."Default Time Source"::TempVision:
-
-                Error(C_KVS_TVNotImplementedErr);
         end;
     end;
 

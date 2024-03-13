@@ -1,16 +1,6 @@
 page 50615 "HISTime Check Setup"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-29  stw     73           Created
-    //                         85           New Field "Default Time Source", Action for Work Hour Templates
-    //                         138          New Field: "Warning On Days Without Cap."
-    //                         1573         New Field "Auto Release on Posting"
-
     Caption = 'Time Check Setup';
     DeleteAllowed = false;
     InsertAllowed = false;
@@ -30,23 +20,26 @@ page 50615 "HISTime Check Setup"
             group(ZDE)
             {
                 Caption = 'ZDE';
-                field("Default Time Source"; Rec."Default Time Source") { }
+                field("Default Time Source"; Rec."Default Time Source")
+                {
+                    ToolTip = 'The starting and ending time will be suggested by the chosen source.';
+                }
                 field("Default Start Time ZDE"; Rec."Default Start Time ZDE") { }
                 field("Default End Time ZDE"; Rec."Default End Time ZDE") { }
                 field("Default Break in hrs."; Rec."Default Break in hrs.") { }
                 field("Auto Release on Posting"; Rec."Auto Release on Posting") { }
             }
-            part(Control50003; "HISTime Check Stages Subform")
+            part(HisTimeCheckStages; "HISTime Check Stages Subform")
             {
             }
         }
         area(FactBoxes)
         {
-            systempart(Control50005; Links)
+            systempart(LinksCtrl; Links)
             {
                 Visible = false;
             }
-            systempart(Control50006; Notes)
+            systempart(NotesCtrl; Notes)
             {
                 Visible = false;
             }
@@ -55,19 +48,18 @@ page 50615 "HISTime Check Setup"
 
     actions
     {
-        // ToDo : Missing Object Page PSA Work-Hour Templates
-        // area(navigation)
-        // {
-        //     action(PSAWorkHourTemplates)
-        //     {
-        //         Caption = 'Work Templates';
-        //         Image = AbsenceCalendar;
-        //         Promoted = true;
-        //         PromotedCategory = Process;
-        //         PromotedIsBig = true;
-        //         RunObject = Page "PSA Work-Hour Templates";
-        //     }
-        // }
+        area(navigation)
+        {
+            action(WorkHourTemplates)
+            {
+                Caption = 'Work Templates';
+                Image = AbsenceCalendar;
+                Promoted = true;
+                PromotedCategory = Process;
+                PromotedIsBig = true;
+                RunObject = Page "Work-Hour Templates";
+            }
+        }
     }
 
     trigger OnOpenPage()
