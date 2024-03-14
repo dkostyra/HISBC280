@@ -22,7 +22,7 @@ report 50000 HISApplyDeleteRessourceName
     var
         JobLedgerEntry: Record "Job Ledger Entry";
     begin
-        JobLedgerENtry.SetRange("KVSPSAEfficiency Resource No.", ResourceNo;
+        JobLedgerENtry.SetRange("KVSPSAEfficiency Resource No.", ResourceNo);
         if JobLedgerENtry.FindSet() then
             repeat
                 if JobLedgerENtry."KVSPSAEfficiency Resource Name" <> '' then begin

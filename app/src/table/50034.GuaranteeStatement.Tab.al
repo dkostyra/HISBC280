@@ -1,12 +1,5 @@
 table 50034 "HISGuarantee Statement"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION AG  KVS
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001         2022-02-28  HHX24   1596_03     Field 201 DC Description added
-
     Caption = 'Guarantee Statement';
     DataClassification = CustomerContent;
     DrillDownPageId = "HISGuarantee Statement List";
@@ -145,12 +138,9 @@ table 50034 "HISGuarantee Statement"
             Caption = 'Cust./Vend. Name';
             Editable = false;
         }
-        field(30; Status; Option)
+        field(30; Status; enum HISGuaranteeStatementStatus)
         {
             Caption = 'Status';
-            OptionCaption = ' ,not yet applied,requested,in the house (charged),Sent via courier,at the customer (charged),reclaimed,returned (discharged),expired';
-            OptionMembers = " ","not yet applied",requested,"in the house (charged)","Sent via courier","at the customer (charged)",reclaimed,"returned (discharged)",expired;
-
             trigger OnValidate()
             begin
                 if Status <> xRec.Status then begin
@@ -175,9 +165,9 @@ table 50034 "HISGuarantee Statement"
                     "Cust. Vend. No." := '';
                     "Cust. Vend. Name" := '';
                     if Type = Type::Customer then
-                        Status := 1
+                        Status := Enum::HISGuaranteeStatementStatus::"Not yet applied"
                     else
-                        Status := 0;
+                        Status := Enum::HISGuaranteeStatementStatus::" ";
                 end;
             end;
         }

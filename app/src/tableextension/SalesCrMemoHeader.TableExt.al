@@ -47,10 +47,11 @@ tableextension 50027 "HISSales Cr.Memo Header" extends "Sales Cr.Memo Header"
             Description = 'ECM';
         }
     }
-    // keys
-    // {
-    //     key(Key1; "Document Archived")
-    //     {
-    //     }
-    // }
+    keys
+    {
+        key(HISKey1; "HISDocument Archived")
+        {
+        }
+        // TODO : Check with newer Version 24.0
+    }
 }

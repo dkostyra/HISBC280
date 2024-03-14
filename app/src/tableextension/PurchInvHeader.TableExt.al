@@ -1,37 +1,5 @@
 tableextension 50031 "HISPurch.Inv.Header" extends "Purch. Inv. Header"
 {
-    // #1..148
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ECMModule
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-20  stw     1594         Implemented ECM Back Again
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-05  stw                  Field "Document Archived" added
-    //                         195          New Field 90000 "Job No. Filter" Code20
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS006  2019-09-26  DAKO                 New Fields added:
-    //                                              - 50010 aWF - Project No.
-    //                                              - 50011 aWF - Responsibility Center
-    // 002 HIS058  2020-02-04  DAKO   100050264     New Fields "Origin E-Mail Date", "Origin E-Mail Subject"
-    // 003 HIS060  2020-03-17  DAKO   100050268     New Field "aWF Amount"
-    // 004 HIS146  2020-10-29  DAKO   HIS146        New Fields "aWF Work Package Code", aWF Part Project Leader", "HISCustomer Reference"
-    // 005 HIS166  2020-12-17  DAKO   HIS166        New Field "Audit mandatory"
-    // 006 HIS468  2022-08-02  DAKO   200077808     New Field "Company Contact No."
-    // 007 HIS     2023-12-12  DAKO                 New Field "Order No. Calculated"
     fields
     {
         field(50010; "HISaWF - Project No."; Code[20])
@@ -145,10 +113,11 @@ tableextension 50031 "HISPurch.Inv.Header" extends "Purch. Inv. Header"
             DataClassification = CustomerContent;
         }
     }
-    // keys
-    // {
-    //     key(Key1; "Document Archived")
-    //     {
-    //     }
-    // }
+    keys
+    {
+        key(HISKey1; "HISDocument Archived")
+        {
+        }
+        // TODO : Check with newer Version 24.0
+    }
 }

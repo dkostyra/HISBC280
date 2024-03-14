@@ -1,29 +1,5 @@
 tableextension 50029 "HISPurch.Rcpt.Header" extends "Purch. Rcpt. Header"
 {
-    // #1..104
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ECMModule
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-20  stw     1594         Implemented ECM Back Again
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-05  stw                  Field "Document Archived" added
-    //                         195          New Field 90000 "Job No. Filter" Code20
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS166  2020-12-17  DAKO   HIS166        New Field "Audit mandatory"
     fields
     {
         field(50077; "HISAudit mandatory"; Boolean)
@@ -39,10 +15,11 @@ tableextension 50029 "HISPurch.Rcpt.Header" extends "Purch. Rcpt. Header"
             Description = 'ECM';
         }
     }
-    // keys
-    // {
-    //     key(Key1; "Document Archived")
-    //     {
-    //     }
-    // }
+    keys
+    {
+        key(HISKey1; "HISDocument Archived")
+        {
+        }
+        // TODO : Check with newer Version 24.0
+    }
 }
