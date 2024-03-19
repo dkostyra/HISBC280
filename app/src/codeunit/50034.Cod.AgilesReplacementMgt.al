@@ -84,10 +84,29 @@ codeunit 50034 HISAgilesReplacementMgt
             CommentLineTxtLoc + MyStringChar2
     end;
 
-
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::"aWF - Check Time of Absence", 'OnSomeEvent', 'ElementName', SkipOnMissingLicense, SkipOnMissingPermission)]
-    local procedure MyProcedure()
+    // TODO - bei Agiles beantragt
+    //[EventSubscriber(ObjectType::Codeunit, Codeunit::"aWF - Check Time of Absence", OnBeforeUpdateEmployeeAndEmployeeTemp, '', false, false)]
+    local procedure OnBeforeUpdateEmployeeAndEmployeeTemp(var SalesPersonPurchaser: Record "aWF - Employee"; VAR TimeofAbsence: Record "aWF - Time of Absence"; VAR SalespersonPurchaserTemp: Record "aWF - Employee" TEMPORARY; var IsHandled: Boolean)
     begin
+        IF NOT SalespersonPurchaser.Absent OR
+            (SalespersonPurchaser."Replacement by" <> TimeofAbsence."HISReplacement by")
+        THEN BEGIN
+            SalespersonPurchaser.VALIDATE(Absent, TRUE);
+            SalespersonPurchaser."Replacement by" := TimeofAbsence."HISReplacement by";
+            SalespersonPurchaser.MODIFY(TRUE);
+        END;
+        IF NOT SalespersonPurchaserTemp.GET(TimeofAbsence."Employee Code") THEN BEGIN
+            SalespersonPurchaserTemp.INIT;
+            SalespersonPurchaserTemp.Code := TimeofAbsence."Employee Code";
+            SalespersonPurchaserTemp.INSERT(FALSE);
+        END;
+        IsHandled := true;
+    end;
 
+    // TODO - bei Agiles beantragt
+    //[EventSubscriber(ObjectType::Codeunit, Codeunit::"aWF - Check Time of Absence", OnBeforeEmployeeModifyInRunUnsetTimeofAbsence, '', false, false)]
+    local procedure OnBeforeEmployeeModifyInRunUnsetTimeofAbsence(var SalesPersonPurchaser: Record "aWF - Employee")
+    begin
+        SalespersonPurchaser."Replacement by" := '';
     end;
 }
