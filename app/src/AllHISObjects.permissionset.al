@@ -283,7 +283,7 @@ permissionset 50000 AllHISObjects
         codeunit HISExtCalculateProdOrder = X,
         codeunit HISExtDimensionMgt = X,
         codeunit HISExtItemJnlPostLine = X,
-        codeunit "HISGen. Consistency Checks" = X,
+        codeunit "HISGenConsistencyChecks" = X,
         codeunit "HISGuarantee - Full Capture" = X,
         codeunit "HISGuarantee - Lookup" = X,
         codeunit "HISGuarantee - Register" = X,
