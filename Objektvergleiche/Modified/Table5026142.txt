@@ -1,0 +1,51 @@
+OBJECT Table 5026142 UPG Work-Hour Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.02.19;
+    Time=12:00:00;
+    Version List=UPG PSA13.00;
+  }
+  PROPERTIES
+  {
+    ReplicateData=No;
+    CaptionML=[DEU=Arbeitszeitvorlage;
+               ENU=Work-Hour Template];
+    LookupPageID=Page6017;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 5026303;;Default Break Time  ;Decimal       ;CaptionML=[DEU=Regelpause;
+                                                              ENU=Default break time] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAvision AG
+      Module : Project PSA
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2019-01-03  stw               Delete Field - 5026303 "Default Break Time"
+    }
+    END.
+  }
+}
+

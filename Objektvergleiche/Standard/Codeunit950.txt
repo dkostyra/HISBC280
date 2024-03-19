@@ -2,9 +2,9 @@ OBJECT Codeunit 950 Time Sheet Management
 {
   OBJECT-PROPERTIES
   {
-    Date=24.04.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.13,PSA11.00;
+    Version List=NAVW114.13,PSA11.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -1087,7 +1087,13 @@ OBJECT Codeunit 950 Time Sheet Management
         IF JobLoc.Status IN [JobLoc.Status::Planning,JobLoc.Status::Completed] THEN BEGIN
           EXIT(FALSE);
         END;
-        IF NOT JobSetup."Job Posting in Quote" AND
+        // START KVS001.stw
+        IF JobLoc.Status = JobLoc.Status::Lost THEN BEGIN
+          EXIT(FALSE);
+        END;
+        // IF NOT JobSetup."Job Posting in Quote" AND
+        IF NOT JobLoc."Job Posting in Quote" AND
+        // STOP KVS001.stw
            (JobLoc.Status = JobLoc.Status::Quote)
         THEN BEGIN
           EXIT(FALSE);
@@ -1140,6 +1146,14 @@ OBJECT Codeunit 950 Time Sheet Management
       011 2017-03-08  stw  QA           Ids corrected
       012 2017-07-17  stw  1378         Moved SplitBigText to PSA Time Mgt.
       013 2017-09-19  stw  1688         Allow Resource Assignment
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     102          Setup "Posting in Quote per Job"
+                              153          Extend Job Status with Lost
     }
     END.
   }

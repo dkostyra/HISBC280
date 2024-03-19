@@ -2,9 +2,9 @@ OBJECT Codeunit 5063 ArchiveManagement
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.03,KFW10.10.00,ZPE11.00.20,PSA14.00.20;
+    Version List=NAVW114.03,KFW10.10.00,ZPE11.00.20,PSA14.00.20,HIS14.00;
   }
   PROPERTIES
   {
@@ -34,6 +34,9 @@ OBJECT Codeunit 5063 ArchiveManagement
       PurchPriceLib@5048751 : Codeunit 5048889;
       RecordLinkLib@5048750 : Codeunit 5049001;
       RecordLinkManagement@1011 : Codeunit 447;
+      _HISV_@50001 : Boolean;
+      DisableChecksOnStorePurchDoc@50000 : Boolean;
+      HideDialog@50002 : Boolean;
 
     [External]
     PROCEDURE AutoArchiveSalesDocument@18(VAR SalesHeader@1004 : Record 36);
@@ -106,6 +109,14 @@ OBJECT Codeunit 5063 ArchiveManagement
           "Document Type"::"Return Order":
             IF PurchasesPayablesSetup."Archive Return Orders" THEN
               ArchPurchDocumentNoConfirm(PurchaseHeader);
+          // HIS100.DAKO++
+          "Document Type"::Invoice:
+            BEGIN
+              IF PurchasesPayablesSetup."Archiving Purchase Invoice" THEN BEGIN
+                ArchPurchDocumentNoConfirm(PurchaseHeader);
+              END;
+            END;
+          // HIS100.DAKO--
         END;
 
       OnAfterAutoArchivePurchDocument(PurchaseHeader);
@@ -129,10 +140,18 @@ OBJECT Codeunit 5063 ArchiveManagement
     VAR
       ConfirmManagement@1001 : Codeunit 27;
     BEGIN
-      IF ConfirmManagement.ConfirmProcess(
-           STRSUBSTNO(Text007,PurchHeader."Document Type",PurchHeader."No."),TRUE)
+      // START KVS002.psc
+      IF TRUE IN [HideDialog,
+        ConfirmManagement.ConfirmProcess(
+          STRSUBSTNO(Text007,PurchHeader."Document Type",PurchHeader."No."),TRUE)]
+      // IF ConfirmManagement.ConfirmProcess(
+      //     STRSUBSTNO(Text007,PurchHeader."Document Type",PurchHeader."No."),TRUE)
+      // STOP KVS002.psc
       THEN BEGIN
         StorePurchDocument(PurchHeader,FALSE);
+        // START KVS002.psc
+        IF NOT HideDialog THEN
+        // STOP KVS002.psc
         MESSAGE(Text001,PurchHeader."No.");
       END;
     END;
@@ -228,13 +247,19 @@ OBJECT Codeunit 5063 ArchiveManagement
     BEGIN
       // Start ZPE002.tme
       purchSetupLoc.GET;
-      PurchLib.CheckTotalStructureInPurchLine(
-        PurchHeader,
-        TRUE);          // TRUE: Also check field Totaling in the lines
+      // HIS196.DAKO+
+      IF NOT DisableChecksOnStorePurchDoc THEN BEGIN
+      // HIS196.DAKO--
+        PurchLib.CheckTotalStructureInPurchLine(
+          PurchHeader,
+          TRUE);          // TRUE: Also check field Totaling in the lines
 
-      IF purchSetupLoc."Check Pos.-No. In Purch. Lines" <> purchSetupLoc."Check Pos.-No. In Purch. Lines"::" " THEN BEGIN
-        PurchLib.CheckPosNoNotEmptyInPurchLine(PurchHeader);
+        IF purchSetupLoc."Check Pos.-No. In Purch. Lines" <> purchSetupLoc."Check Pos.-No. In Purch. Lines"::" " THEN BEGIN
+          PurchLib.CheckPosNoNotEmptyInPurchLine(PurchHeader);
+        END;
+      // HIS196.DAKO++
       END;
+      // HIS196.DAKO--
       // Stop ZPE002.tme
 
       PurchHeaderArchive.INIT;
@@ -249,7 +274,15 @@ OBJECT Codeunit 5063 ArchiveManagement
       OnBeforePurchHeaderArchiveInsert(PurchHeaderArchive,PurchHeader);
       PurchHeaderArchive.INSERT;
       OnAfterPurchHeaderArchiveInsert(PurchHeaderArchive,PurchHeader);
-
+      // HIS118.DAKO++
+      IF PurchHeader."Document Type" = PurchHeader."Document Type"::Invoice THEN BEGIN
+        IF PurchHeaderArchive."Last Posting No." = '' THEN
+          PurchHeaderArchive."Invoice Deleted By" := PurchHeaderArchive."Invoice Deleted By"::Deletion
+        ELSE
+          PurchHeaderArchive."Invoice Deleted By" := PurchHeaderArchive."Invoice Deleted By"::Posting;
+        PurchHeaderArchive.MODIFY;
+      END;
+      // HIS118.DAKO-
       StorePurchDocumentComments(
         PurchHeader."Document Type",PurchHeader."No.",
         PurchHeader."Doc. No. Occurrence",PurchHeaderArchive."Version No.");
@@ -926,6 +959,24 @@ OBJECT Codeunit 5063 ArchiveManagement
     BEGIN
     END;
 
+    PROCEDURE SetDisableChecksOnStorePurchDoc@50001();
+    BEGIN
+      // HIS196.DAKO++
+      DisableChecksOnStorePurchDoc := TRUE
+      // HIS196.DAKO--
+    END;
+
+    LOCAL PROCEDURE _KVSF_@50004();
+    BEGIN
+    END;
+
+    PROCEDURE SetHideDialog@50005(NewHideDialog@50000 : Boolean);
+    BEGIN
+      // Start KVS002.psc
+      HideDialog := NewHideDialog;
+      // Stop KVS002.psc
+    END;
+
     BEGIN
     {
       ---------------------------------------------------------------
@@ -1004,6 +1055,15 @@ OBJECT Codeunit 5063 ArchiveManagement
       012 2016-10-05  stw  QA           Ids corrected
       013 2019-01-28  dm   2159         Upgrade to BC CU2
       014 2019-03-21  dm   2203         Multiple lines of code moved to subscribers
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS100  2020-07-28  DAKO   100057739     Allow Archiving of Purchase Invoices
+      002 HIS118  2020-09-01  DAKO   100059060     Set Field "Invoice deleted by" (deletion / posting)
+      003 HIS196  2021-02-02  DAKO   200043958     New Function "SetDisableChecksOnStorePurchDoc"
     }
     END.
   }

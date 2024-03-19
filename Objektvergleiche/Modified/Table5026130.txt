@@ -1,0 +1,288 @@
+OBJECT Table 5026130 UPG Record Links
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.06.18;
+    Time=12:00:00;
+    Version List=UPG PSA11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=DatensatzverknÅpfung;
+               ENU=Record Link];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Link ID             ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=VerknÅpfungs-ID;
+                                                              ENU=Link ID] }
+    { 2   ;   ;Record ID           ;RecordID      ;CaptionML=[DEU=Datensatz-ID;
+                                                              ENU=Record ID] }
+    { 3   ;   ;URL1                ;Text250       ;CaptionML=[DEU=URL1;
+                                                              ENU=URL1] }
+    { 4   ;   ;URL2                ;Text250       ;CaptionML=[DEU=URL2;
+                                                              ENU=URL2] }
+    { 5   ;   ;URL3                ;Text250       ;CaptionML=[DEU=URL3;
+                                                              ENU=URL3] }
+    { 6   ;   ;URL4                ;Text250       ;CaptionML=[DEU=URL4;
+                                                              ENU=URL4] }
+    { 7   ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 10  ;   ;Created             ;DateTime      ;CaptionML=[DEU=Erstellt;
+                                                              ENU=Created] }
+    { 11  ;   ;User ID             ;Text132       ;CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+    { 200 ;   ;Service Quote       ;Option        ;InitValue=copy;
+                                                   CaptionML=[DEU=Service-Angebot;
+                                                              ENU=Service Quote];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 201 ;   ;Service Order       ;Option        ;InitValue=copy;
+                                                   CaptionML=[DEU=Service-Auftrag;
+                                                              ENU=Service Order];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 202 ;   ;Service Invoice     ;Option        ;InitValue=copy;
+                                                   CaptionML=[DEU=Service-Rechnung;
+                                                              ENU=Service Invoice];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 203 ;   ;Service Cr. Memo    ;Option        ;InitValue=copy;
+                                                   CaptionML=[DEU=Service-Gutschrift;
+                                                              ENU=Service Cr. Memo];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 210 ;   ;Posted Service Invoice;Option      ;InitValue=copy;
+                                                   CaptionML=[DEU=Geb. Service-Rechnung;
+                                                              ENU=Posted Service Invoice];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 211 ;   ;Posted Service Shipment;Option     ;InitValue=copy;
+                                                   CaptionML=[DEU=Geb. Service-Lieferung;
+                                                              ENU=Posted Service Shipment];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 212 ;   ;Posted Service Cr. Memo;Option     ;InitValue=copy;
+                                                   CaptionML=[DEU=Geb. Service-Gutschrift;
+                                                              ENU=Posted Service Cr. Memo];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157102;;Starting Date       ;Date          ;CaptionML=[DEU=Startdatum;
+                                                              ENU=Starting Date] }
+    { 5157103;;Ending Date         ;Date          ;CaptionML=[DEU=Enddatum;
+                                                              ENU=Ending Date] }
+    { 5157105;;Source ID           ;RecordID      ;CaptionML=[DEU=Herkunft;
+                                                              ENU=Source] }
+    { 5157110;;Sales Quote         ;Option        ;InitValue=copy;
+                                                   CaptionML=[DEU=VK-Angebot;
+                                                              ENU=Sales Quote];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157111;;Sales Order         ;Option        ;InitValue=copy;
+                                                   CaptionML=[DEU=VK-Auftrag;
+                                                              ENU=Sales Order];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157112;;Sales Invoice       ;Option        ;InitValue=copy;
+                                                   CaptionML=[DEU=VK-Rechnung;
+                                                              ENU=Sales Invoice];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157113;;Sales Cr. Memo      ;Option        ;InitValue=copy;
+                                                   CaptionML=[DEU=VK-Gutschrift;
+                                                              ENU=Sales Cr. Memo];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157114;;Sales Blanket Order ;Option        ;InitValue=copy;
+                                                   CaptionML=[DEU=VK-Rahmenauftrag;
+                                                              ENU=Sales Blanket Order];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157115;;Sales Return Order  ;Option        ;InitValue=copy;
+                                                   CaptionML=[DEU=VK-Reklamation;
+                                                              ENU=Sales Return Oder];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157116;;Archived Sales Quote;Option        ;InitValue=copy;
+                                                   CaptionML=[DEU=Archiv. VK-Angebot;
+                                                              ENU=Archived Sales Quote];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157117;;Archived Sales Order;Option        ;InitValue=copy;
+                                                   CaptionML=[DEU=Archiv. VK-Auftrag;
+                                                              ENU=Archived Sales Order];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157118;;Archived Sales Invoice;Option      ;CaptionML=[DEU=Archiv. VK-Rechnung;
+                                                              ENU=Archived Sales Invoice];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157119;;Archived Sales Cr. Memo;Option     ;CaptionML=[DEU=Archiv. VK-Gutschrift;
+                                                              ENU=Archived Sales Cr. Memo];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157120;;Archived Sales Blanket Order;Option;InitValue=copy;
+                                                   CaptionML=[DEU=Archiv. VK-Rahmenauftrag;
+                                                              ENU=Archived Sales Blanket Order];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157121;;Archived Sales Return Order;Option ;CaptionML=[DEU=Archiv. VK-Rekl.;
+                                                              ENU=Archived Sales Return Order];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157122;;Posted Sales Invoice;Option        ;InitValue=copy;
+                                                   CaptionML=[DEU=Geb. VK-Rechnung;
+                                                              ENU=Posted Sales Invoice];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157123;;Posted Sales Shipment;Option       ;InitValue=copy;
+                                                   CaptionML=[DEU=Geb. VK-Lieferung;
+                                                              ENU=Posted Sales Shipment];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157124;;Posted Sales Cr. Memo;Option       ;InitValue=copy;
+                                                   CaptionML=[DEU=Geb. VK-Gutschrift;
+                                                              ENU=Posted Sales Cr. Memo];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157125;;Posted Sales Ret. Receipt;Option   ;InitValue=copy;
+                                                   CaptionML=[DEU=Geb. VK-RÅcksendung;
+                                                              ENU=Posted Sales Ret. Receipt];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157126;;Purchase Quote      ;Option        ;InitValue=copy;
+                                                   CaptionML=[DEU=EK-Anfrage;
+                                                              ENU=Purchase Quote];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157127;;Purchase Order      ;Option        ;InitValue=copy;
+                                                   CaptionML=[DEU=EK-Bestellung;
+                                                              ENU=Purchase Order];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157128;;Purchase Invoice    ;Option        ;InitValue=copy;
+                                                   CaptionML=[DEU=EK-Rechnung;
+                                                              ENU=Purchase Invoice];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157129;;Purchase Cr. Memo   ;Option        ;InitValue=copy;
+                                                   CaptionML=[DEU=EK-Gutschrift;
+                                                              ENU=Purchase Cr. Memo];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157130;;Purchase Blanket Order;Option      ;InitValue=copy;
+                                                   CaptionML=[DEU=EK-Rahmenbestellung;
+                                                              ENU=Purchase Blanket Order];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157131;;Purchase Return Order;Option       ;InitValue=copy;
+                                                   CaptionML=[DEU=EK-Reklamation;
+                                                              ENU=Purchase Return Order];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157132;;Archived Purchase Quote;Option     ;InitValue=copy;
+                                                   CaptionML=[DEU=Archiv. EK-Anfrage;
+                                                              ENU=Archived Purchase Quote];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157133;;Archived Purchase Order;Option     ;InitValue=copy;
+                                                   CaptionML=[DEU=Archiv. EK-Bestellung;
+                                                              ENU=Archived Purchase Order];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157134;;Archived Purchase Invoice;Option   ;CaptionML=[DEU=Archiv. EK-Rechnung;
+                                                              ENU=Archived Purchase Invoice];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157135;;Archived Purchase Credit Memo;Option;
+                                                   CaptionML=[DEU=Archiv. EK-Gutschrift;
+                                                              ENU=Archived Purchase Credit Memo];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157136;;Archived Purchase Blkt. Order;Option;
+                                                   InitValue=copy;
+                                                   CaptionML=[DEU=Archiv. EK-Rahmenbestellung;
+                                                              ENU=Archived Purchase Blanket Order];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157137;;Archived Purchase Return Order;Option;
+                                                   CaptionML=[DEU=Archiv. EK-Reklamation;
+                                                              ENU=Archived Purchase Return Order];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157138;;Posted Purchase Invoice;Option     ;InitValue=copy;
+                                                   CaptionML=[DEU=Geb. EK-Rechnung;
+                                                              ENU=Posted Purchase Invoice];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157139;;Posted Purchase Receipt;Option     ;InitValue=copy;
+                                                   CaptionML=[DEU=Geb. EK-Lieferung;
+                                                              ENU=Posted Purchase Receipt];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157140;;Posted Purchase Cr. Memo;Option    ;InitValue=copy;
+                                                   CaptionML=[DEU=Geb. EK-Gutschrift;
+                                                              ENU=Posted Purchase Cr. Memo];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+    { 5157141;;Posted Purchase Ret. Shipm.;Option ;InitValue=copy;
+                                                   CaptionML=[DEU=Geb. EK-RÅcklieferung;
+                                                              ENU=Posted Purchase Ret. Shipm.];
+                                                   OptionCaptionML=[DEU=" ,kopieren,kopieren und drucken";
+                                                                    ENU=" ,copy,copy and print"];
+                                                   OptionString=[ ,copy,copyprint] }
+  }
+  KEYS
+  {
+    {    ;Link ID                                 ;Clustered=Yes }
+    {    ;Record ID                                }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

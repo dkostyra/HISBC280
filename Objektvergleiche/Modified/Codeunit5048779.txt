@@ -1,0 +1,30 @@
+OBJECT Codeunit 5048779 5048779
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.07.18;
+    Time=01:00:00;
+    Version List=KFW10.10.00,ZPE11.00.20;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION ZPE
+      ---------------------------------------------------------------
+      No. Date        Dev ToDo  Description
+      ---------------------------------------------------------------
+      000 2018-07-2  tme 0434  Old CU ClickOnce no longer needed
+    }
+    END.
+  }
+}
+

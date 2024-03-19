@@ -306,11 +306,12 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
             trigger OnValidate()
             var
                 ArchiveManagement: Codeunit ArchiveManagement;
+                ArchiveDocumentManualSubcr: Codeunit HISArchiveDocumentManualSubcr;
             begin
-                // HIS196.DAKO++
                 if "HISaWF Archive" then begin
-                    //ArchiveManagement.SetDisableChecksOnStorePurchDoc;
+                    bindsubscription(ArchiveDocumentManualSubcr);
                     ArchiveManagement.AutoArchivePurchDocument(Rec);
+                    unbindsubscription(ArchiveDocumentManualSubcr);
                     "HISaWF Archive" := false;
                 end;
                 // HIS196.DAKO--

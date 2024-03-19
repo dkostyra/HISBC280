@@ -1,0 +1,52 @@
+OBJECT Table 5026122 UPG Warehouse Receipt Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.06.18;
+    Time=12:00:00;
+    Version List=UPG PSA11.00;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   Editable=No }
+    { 5048755;;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.,Line No.                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      ---------------------------------------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------------------------------------
+      DM   David Maravic
+      ---------------------------------------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------------------------------------
+      001 2018-02-06  dm   1840         Created
+    }
+    END.
+  }
+}
+

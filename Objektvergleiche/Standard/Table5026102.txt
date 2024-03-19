@@ -2,9 +2,9 @@ OBJECT Table 5026102 FC Hist. Data
 {
   OBJECT-PROPERTIES
   {
-    Date=16.01.18;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA10.00.50;
+    Version List=PSA10.00.50,KVS14.00;
   }
   PROPERTIES
   {
@@ -80,12 +80,89 @@ OBJECT Table 5026102 FC Hist. Data
                                                               ENU=Description 2] }
     { 120 ;   ;Pre Payment         ;Boolean       ;CaptionML=[DEU=Anzahlung;
                                                               ENU=Pre Payment] }
+    { 50500;  ;Overhead Level 1 (LCY);Decimal     ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Gemeinkosten Stufe 1 (MW);
+                                                              ENU=Overhead Level 1 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50501;  ;Overhead Level 2 (LCY);Decimal     ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Gemeinkosten Stufe 2 (MW);
+                                                              ENU=Overhead Level 2 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50502;  ;Administration Overhead (LCY);Decimal;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Verwaltungsgemeinkostenzuschlag (MW);
+                                                              ENU=Administration Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50503;  ;Sales Overhead (LCY);Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Vertriebsgemeinkostenzuschlag (MW);
+                                                              ENU=Sales Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50504;  ;Risk Overhead (LCY) ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Risikogemeinkostenzuschlag (LCY);
+                                                              ENU=Risk Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50505;  ;Interest Overhead (LCY);Decimal    ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zinsgemeinkostenzuschlag (MW);
+                                                              ENU=Interest Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50509;  ;Total Cost with Overhead (LCY);Decimal;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Gesamtkosten inkl. GK (MW);
+                                                              ENU=Total Cost including Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50600;  ;Job Forecast Detail Line No.;Integer;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Job Forecast Detail Zeilennr.;
+                                                              ENU=Job Forecast Detail Line No.];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50601;  ;Budget Line No.     ;Integer       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Budgetzeilennr.;
+                                                              ENU=Budget Line No.];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("FC Hist. Data"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
   }
   KEYS
   {
     {    ;Entry No.                               ;Clustered=Yes }
     {    ;Job No.,Work Package Code,Phase Code,Task Code,Step Code }
     {    ;Job Forecast No.,Job Forecast Line No.,Table No. }
+    {    ;Job Forecast No.,Job Forecast Line No.,Job Forecast Detail Line No.;
+                                                   SumIndexFields=Overhead Level 1 (LCY),Overhead Level 2 (LCY),Administration Overhead (LCY),Sales Overhead (LCY),Risk Overhead (LCY),Interest Overhead (LCY),Total Cost with Overhead (LCY) }
   }
   FIELDGROUPS
   {
@@ -112,6 +189,16 @@ OBJECT Table 5026102 FC Hist. Data
       00  2010-08-05  mr   3293         created
       01  2012-01-30  mr   8            new field "Pre Payment"
       002 2016-02-04  dde  1077         increase field length from Code10 to Code20 for field 40 "Work Package Code"
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-15  stw     50           Forecast Budget level
+                                           Add Field "Budget Line No."
+                              54           Add Addition Fields
+                              195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

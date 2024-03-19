@@ -1,4 +1,4 @@
-tableextension 50193 "HISKVSPSACalendar Code Setup" extends "KVSPSACalendar Code Setup"
+tableextension 50193 "HISKVSPSATVCalendarCodeSetup" extends KVSPSATVCalendarCodeSetup
 {
     fields
     {
@@ -6,7 +6,6 @@ tableextension 50193 "HISKVSPSACalendar Code Setup" extends "KVSPSACalendar Code
         {
             Caption = 'SAP Region Code';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
         }
     }
 }

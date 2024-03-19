@@ -2,9 +2,9 @@ OBJECT Table 5026106 PSP-Job Budget To-do Overview
 {
   OBJECT-PROPERTIES
   {
-    Date=10.07.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA14.00;
+    Version List=PSA14.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -89,6 +89,12 @@ OBJECT Table 5026106 PSP-Job Budget To-do Overview
     { 28  ;   ;Level               ;Integer       ;CaptionML=[DEU=Ebene;
                                                               ENU=Level];
                                                    Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("PSP-Job Budget To-do Overview"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -124,6 +130,13 @@ OBJECT Table 5026106 PSP-Job Budget To-do Overview
       004 2017-06-20  stw  QA           All Fields Editable No
       005 2019-06-14  dm   2238         Increased field length for fields:
                                         - Description: Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-15  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

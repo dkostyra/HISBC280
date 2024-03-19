@@ -1,0 +1,214 @@
+OBJECT Table 5026131 UPG Sales Header_PSA11.00
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.06.18;
+    Time=12:00:00;
+    Version List=UPG PSA11.00;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               PostSalesDelete@1003 : Codeunit 363;
+               ArchiveManagement@1000 : Codeunit 5063;
+             BEGIN
+             END;
+
+    CaptionML=[DEU=Verkaufskopf;
+               ENU=Sales Header];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation;
+                                                                    ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order];
+                                                   OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order }
+    { 2   ;   ;Sell-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   OnValidate=VAR
+                                                                _PSALoc_@5025850 : Boolean;
+                                                                JobLoc@5025851 : Record 167;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Verk. an Deb.-Nr.;
+                                                              ENU=Sell-to Customer No.] }
+    { 3   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 5048760;;Quote Valid Until Date;Date        ;CaptionML=[DEU=Angebot gÅltig bis Datum;
+                                                              ENU=Quote Valid Until Date] }
+  }
+  KEYS
+  {
+    {    ;Document Type,No.                       ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;Brick               ;No.,Field79,Field60,Field84,Field61      }
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.05.12   OPplus Modules
+                      - New Field added
+      -----------------------------------------------------
+
+      ----------------------------------------------
+      Kumavision AG : Modul Advance (Anzahlungen)
+      ----------------------------------------------
+      No. Date     Sign   Description
+      ----------------------------------------------
+      ...          mr    old Descriptions deleted
+      37  30.09.12 mz    NAV7: insert Modify after set Prices including VAT
+      38  03.07.13 mr    not used variable deleted in "Adv. Source No."
+      39  03.12.13 mz    ZeroDivision if Amount in AdvInv. <> 0 and AmountInclVAT = 0
+      40  01.07.14 mz    RecreateSalesLIne: Check if there are Posted Adv.invoices
+      41  03.11.14 mz    Transfer Shipment Data in Header
+      42  10.02.15 stw   Bugfix
+      43  12.03.15 mz    InsertLineFromCustEntry: Transfer SalesDocumentText for AdvCredMemo
+      44  2016-04-12 mz  OnValidate Adv.Source No.: Limit AdvClosingCredMemo-Amt
+      45  2016-09-28 mz  UpdateAdvPlanentry: Check if order
+                         Part of az044 in new Function GetAmtPostedClosInv
+      46  2017-03-27 mz 1144 OnValidate Source No.: ClosingCM: for paid clos.CM also call CalcREalamt
+
+      .......
+      99  08.02.06 az.mr Integration into project
+      100 17.01.08 az.mz Fill jobno. for ClosingCreditMemo in Header
+      101 10.06.08 az.mr BugFix: Customer CurrencyCode
+      102 26.07.10 az.mz get currency code/factor only if not Advance
+      103 2017-11-07     correct copy of SalesDocumentText (2->3)
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : Support Contract (SUPS)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2016-04-14  dde               new fields:
+                                         - 72000 "Support Contract No."
+                                         - 72001 "Support Contract Startdate"
+                                         - 72002 "Support Contract Enddate"
+                                         - 72003 "Modul Version"
+                                        new function:
+                                         - "CheckIfUpdateJob"
+      002 2016-11-11  mr                check License File
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION framework (KFW)
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      MKL  Michael Kahlert
+      MS   Matthias Schubert
+      USC  Ulrich Schmitt
+      IKR  Ilona Kruck
+      MR   Michael Romano
+      she  Sascha Herbst
+      DDE  Daniel Detzel
+      stw  Stephan Weidmann
+      ---------------------------------------------------------------
+      No. Date        DEV  ToDo         Description
+      ---------------------------------------------------------------
+      ...             MR                old Descriptions deleted
+      24  2012-10-02  dde  00-21        new field:
+                                         - 5048888 "Assigned UserID"
+      25  2014-11-07  mr                Test on OPP License
+      26  2015-05-07  mr                new field + key  "unp. Document to archive" for ECM-Archive of Quote/Order
+      027 2015-08-07  mr   823          new field
+                                          5048780 Document Process ID
+                                        new function
+                                          NavigateDocProcID
+      028 2015-08-19  stw  868          Delete Name4 Fields and Decrease Addr Array from 11 to 10
+      029 2015-09-28  mr   870          Set Customer Foreign Fields
+      030 2015-12-24  stw  937          Moved DeleteRecordLink before commit
+      036 2016-04-15  wme  943          If sanction check is required, address fields can be validated in status "Open", only.
+      037 2016-12-08  mr                Upgrade to NAV2017
+      038 2017-01-23  stw  1413         Formatted Text
+      039 2016-12-15  stw  1337         RecordLink-KFW-Redesign: Delete Old Record Link-Code
+      ..
+      046 2017-11-29  mr   1785         AutoExt Text only if Document has been inserted
+
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      Module : KUMAVISION project (PSA)
+      ---------------------------------------------------------------
+      Sales Header
+      ---------------------------------------------------------------
+      Dev  Name
+      ---------------------------------------------------------------
+      dde  Daniel Detzel
+      mr   Michael Romano
+      stw  Stephan Weidmann
+      dm   David Maravic (Ever Near)
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      ...             mr                old Descriptions deleted
+      30  2013-04-15  mr                TKFW Hotfix: RecordLinkLib for Ship-to-Contact-No corrected
+      31  2013-06-20  mr                Test on AdvancePaymentModul in field PriceInclVAT
+      32  2013-07-03  mr   188          new fields
+                                          5025857 Created by
+                                          5025858 Created on
+                                          5025859 Changed by
+                                          5025860 Changed on
+      33  2013-07-24  mr                SalesHeader."Your Reference" := Job."Ext. Job No.";
+      34  2013-09-03  mr                Created by + Changed by enlarged to 50
+      35  2013-11-20  mr   351          start new function in SalesLine.SetSkipAddedTables;  //to avoid coping the ExtTexts of item etc.
+      37  2014-01-29  stw  397          Abandon Job To-Do
+      38  2014-03-25  stw  357          Get Responsibility Center from Job
+      39  2014-05-13  mr   471          No Salutation for CompanyContacts
+      40  2014-10-21  mr                Upgrade to NAV2015, new function CallInitInsert
+      40  2014-10-21  tmi  591          new function
+                                        - GetJobInfos
+                                        new fields
+                                        - 5025871 "Print Working Hours"
+                                        - 5025872 "Print Null Position"
+                                        - 5025873 "Print Document No."
+                                        - 5025874 "Print Attachement"
+                                        - 5025875 "Print Grouping Resource"
+                                        - 5025876 "Print Item Lines"
+                                        - 5025877 "Print Resource Name"
+      041 2014-11-25  stw  610          New Field 5025852 "Job Description"
+      042 2014-11-28  stw  623          Code Review
+      043 2015-02-02  stw  686          Shorten RecIDtxt
+      044 2015-03-24  mr   744          Transfer Invoicing Fields from Job even if customer is inserted + user is not on filed "Job No."
+      045 2015-04-08  mr   756          TabRelation in Job No. changed
+      046 2015-04-24  mr   757          Fields deleted
+                                          5157970 Electronic Document Dispatch
+                                          5157971 Bill-to E-Mail
+                                          5157972 Send As Copy
+      047 2015-07-01  mr                Upgrade to nav2015CU8
+      048 2015-07-03  dde  802          avoiding UserRequest for changing ContactNo during changing the Customer (TRD KT230)
+      049 2015-08-19  stw  QA           Delete Space from VariableNAme (Boosts Speed of Analysis by OMA)
+      050 2015-08-25  stw  872          Deactivate remaining usage of "Assigned User ID" (Shifting to Assigned UserID)
+      051 2016-01-28  mr                Test on Advance-Module in Lic
+      052 2016-02-16  stw  1097         New Field "Bill-to Code"
+      053 2016-03-07  mr                Transfer Bill-to-Contact even if Bill-to Customer = Job.Bill-toCustomer
+      054 2016-03-21  dde  1135         new fields:
+                                         - 5025880 "Efficiency Date"
+                                         - 5025881 "Latest Efficiency Date"
+                                         - 5025882 "Oldest Efficiency Date"
+                                        new function "FillEfficiencyDate"
+      055 2016-04-18  tmi  1180         new field 5025878 "Print Grouping" replacing "Print Grouping Resource"
+      056 2016-05-02  tmi  1180         use job setting for "Print Grouping"
+      057 2016-12-13  mr                Upgrade to NAV2017
+      058 2016-12-27  mr   1401         Calc new SalesPrice for JobLines by changing Currency
+      059 2017-05-02  mr   1544         don't transfer any customer fields from job if customer is given in SalesHeader
+      060 2017-09-15  dm   1706         Return usage of standard field 9000 "Assigned User ID" and deletion of KFW "Assigned UserID"
+      061 2017-10-04  DM   1715         Changed Field name incl. captions for: "Changed..." to "Modified..." and
+                                                                               "Created..." fields
+      062 2017-10-10  mr   1818         Validation of JobNo changed
+      063 2017-10-13  dm   1485         Removed .ISEMPTY check before DELETEALL if Variable is Temporary
+    }
+    END.
+  }
+}
+

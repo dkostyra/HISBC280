@@ -83,13 +83,10 @@ tableextension 50085 "HISPurchase Header Archive" extends "Purchase Header Archi
             DataClassification = CustomerContent;
             Description = 'HIS196';
         }
-        field(50020; "HISInvoice Deleted By"; Option)
+        field(50020; "HISInvoice Deleted By"; enum HISInvoiceDeletion)
         {
             Caption = 'Invoice Deleted By';
             DataClassification = CustomerContent;
-            Description = 'HIS118';
-            OptionCaption = ' ,Deletion,Posting';
-            OptionMembers = " ",Deletion,Posting;
         }
         field(50060; "HISShip-to Customer No."; Code[20])
         {
