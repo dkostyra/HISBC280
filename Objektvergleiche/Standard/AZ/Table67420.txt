@@ -265,6 +265,132 @@ OBJECT Table 67420 Advance Planning Entry
     { 35  ;   ;Prices Including VAT;Boolean       ;CaptionML=[DEU=Preise inkl. MwSt.;
                                                               ENU=Prices Including VAT];
                                                    Editable=No }
+    { 50000;  ;G/L Account No.     ;Code20        ;TableRelation="G/L Account" WHERE (Direct Posting=CONST(Yes));
+                                                   OnValidate=BEGIN
+                                                                // HIS126.DAKO++
+                                                                IF ("G/L Account No." <> '') AND
+                                                                   ("Planing Type" = "Planing Type"::Advance)
+                                                                THEN BEGIN
+                                                                  ERROR(C_HIS_GLAccNotForPlanningTypeAdvanceErr);
+                                                                END;
+                                                                // HIS126.DAKO--
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Sachkontonummer;
+                                                              ENU=G/L Account No.];
+                                                   Description=HIS126.DAKO }
+    { 50001;  ;Posting Date        ;Date          ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales Invoice Header"."Posting Date" WHERE (No.=FIELD(Advance Invoice No.)));
+                                                   CaptionML=[DEU=Buchungsdatum Verkauf;
+                                                              ENU=Sales Inv. Posting Date];
+                                                   Description=HIS126.DAKO;
+                                                   Editable=No }
+    { 50002;  ;Description 2       ;Text50        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2];
+                                                   Description=HIS126.DAKO }
+    { 50003;  ;Customer Reference No.;Code30      ;TableRelation=IF (Source Type=CONST(Job)) "Customer Reference"."Customer Reference No." WHERE (Job No.=FIELD(Source No.),
+                                                                                                                                                  Treated=CONST(No));
+                                                   OnValidate=BEGIN
+                                                                // Start KVS001.mfe
+                                                                //UpdateECMDocsOnJobValidate();
+                                                                // Stop KVS001.mfe
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              rJob@50002 : Record 167;
+                                                              rCustRef@50001 : Record 50002;
+                                                              fCustRef@50000 : Page 50016;
+                                                            BEGIN
+                                                              // HIS126.DAKO++
+                                                              rJob.GET("Job No.");
+                                                              //rCustRef.FILTERGROUP(2);
+                                                              rCustRef.SETRANGE("Job No.","Job No.");
+                                                              //rCustRef.FILTERGROUP(0);
+                                                              rCustRef.SETRANGE(Treated,FALSE);
+                                                              fCustRef.LOOKUPMODE(TRUE);
+
+                                                              fCustRef.SETRECORD(rCustRef);
+                                                              fCustRef.SETTABLEVIEW(rCustRef);
+                                                              IF fCustRef.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                                                fCustRef.GETRECORD(rCustRef);
+                                                                "Customer Reference No." := rCustRef."Customer Reference No.";
+                                                              END;
+                                                              // HIS126.DAKO--
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Kundenreferenznr.;
+                                                              ENU=Customer Reference No.];
+                                                   Description=HIS126.DAKO }
+    { 50004;  ;Remaining Amount    ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Detailed Cust. Ledg. Entry"."Net Amount (LCY)" WHERE (Document Type=CONST(Invoice),
+                                                                                                                          Document No.=FIELD(Advance Invoice No.),
+                                                                                                                          Adv. Source No.=FIELD(Source No.)));
+                                                   CaptionML=[DEU=Restbetrag (net) Verkauf;
+                                                              ENU=Remaining Amunt (net) Sales];
+                                                   Description=HIS146.DAKO;
+                                                   Editable=No }
+    { 50005;  ;Advance Credit Memo No.;Code20     ;TableRelation="Sales Cr.Memo Header";
+                                                   CaptionML=[DEU=Anzahlungsgutschriftsnr.;
+                                                              ENU=Advance Credit Memo No.];
+                                                   Description=HIS.DAKO;
+                                                   Editable=No }
+    { 50006;  ;Purch. Inv. Posting Date;Date      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Purch. Inv. Header"."Posting Date" WHERE (No.=FIELD(Advance Invoice No.)));
+                                                   CaptionML=[DEU=Buchungsdatum Einkauf;
+                                                              ENU=Purch. Inv. Posting Date];
+                                                   Description=HIS.DAKO;
+                                                   Editable=No }
+    { 50007;  ;Purchase Remaining Amount;Decimal  ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Detailed Vendor Ledg. Entry"."Net Amount (LCY)" WHERE (Document Type=CONST(Invoice),
+                                                                                                                           Document No.=FIELD(Advance Invoice No.),
+                                                                                                                           Adv. Source No.=FIELD(Source No.)));
+                                                   CaptionML=[DEU=Restbetrag (net) Einkauf;
+                                                              ENU=Remaining Amunt (net) Purch.];
+                                                   Description=HIS.DAKO;
+                                                   Editable=No }
+    { 50010;  ;Milestone Date      ;Date          ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Meilenstein Datum;
+                                                              ENU=Mailestone Date];
+                                                   Description=HIS126.DAKO }
+    { 50011;  ;Milestone UserID    ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Meilenstein Benutzer;
+                                                              ENU=Milestone User ID];
+                                                   Description=HIS126.DAKO }
+    { 50020;  ;Guarantee Statement No.;Code20     ;TableRelation=IF (Source Type=CONST(Sales)) "Guarantee Statement" WHERE (Type=CONST(Customer),
+                                                                                                                            Cust. Vend. No.=FIELD(Source Account No.),
+                                                                                                                            Job No.=FIELD(Job No.))
+                                                                                                                            ELSE IF (Source Type=CONST(Purchase)) "Guarantee Statement" WHERE (Type=CONST(Vendor),
+                                                                                                                                                                                               Cust. Vend. No.=FIELD(Source Account No.),
+                                                                                                                                                                                               Job No.=FIELD(Job No.))
+                                                                                                                                                                                               ELSE IF (Source Type=CONST(Job)) "Guarantee Statement" WHERE (Type=CONST(Customer),
+                                                                                                                                                                                                                                                             Cust. Vend. No.=FIELD(Source Account No.),
+                                                                                                                                                                                                                                                             Job No.=FIELD(Job No.));
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=BÅrgschaftsnr.;
+                                                              ENU=Guarantee Statement No.];
+                                                   Description=HIS317.DAKO }
+    { 50021;  ;Guarantee Statement Status;Option  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Guarantee Statement".Status WHERE (No.=FIELD(Guarantee Statement No.)));
+                                                   CaptionML=[DEU=BÅrgschaftsstatus;
+                                                              ENU=Guarantee Statement Status];
+                                                   OptionCaptionML=[DEU=" ,noch nicht beantragt,beantragt,im Haus (belastet),versendet Åber Kurier,beim Kunden (belastet),zurÅckgefordert,zurÅckgegeben (entlastet),abgelaufen";
+                                                                    ENU=" ,not yet applied,requested,in the house (charged),Sent via courier,at the customer (charged),reclaimed,returned (discharged),expired"];
+                                                   OptionString=[ ,not yet applied,requested,in the house (charged),Sent via courier,at the customer (charged),reclaimed,returned (discharged),expired];
+                                                   Description=HIS317.DAKO;
+                                                   Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Advance Planning Entry"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025880;;Work Package Code   ;Code20        ;TableRelation="Work Package";
                                                    CaptionML=[DEU=Arbeitspaketcode;
                                                               ENU=Work Package Code];
@@ -282,6 +408,11 @@ OBJECT Table 67420 Advance Planning Entry
                                                               ENU=Step Code];
                                                    Editable=No }
     { 5025890;;Source Work Package Code;Code20    ;TableRelation="Work Package";
+                                                   OnValidate=VAR
+                                                                PSPLine@50000 : Record 5026264;
+                                                              BEGIN
+                                                              END;
+
                                                    CaptionML=[DEU=Quell Arbeitspaketcode;
                                                               ENU=Source Work Package Code];
                                                    Editable=No }
@@ -314,7 +445,14 @@ OBJECT Table 67420 Advance Planning Entry
                                                                     ENU=" ,PSP-Line"];
                                                    OptionString=[ ,PSP-Line];
                                                    Editable=No }
-    { 5025895;;Milestone Passed    ;Boolean       ;CaptionML=[DEU=Meilenstein erreicht;
+    { 5025895;;Milestone Passed    ;Boolean       ;OnValidate=BEGIN
+                                                                // HIS126.DAKO++
+                                                                "Milestone Date" := TODAY;
+                                                                "Milestone UserID" := USERID;
+                                                                // HIS126.DAKO--
+                                                              END;
+
+                                                   CaptionML=[DEU=Meilenstein erreicht;
                                                               ENU=Milestone Passed] }
     { 5025896;;Source Invoicing Type;Option       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("PSA Job PSP Line"."Invoicing Type" WHERE (Active=CONST(Yes),
@@ -367,7 +505,7 @@ OBJECT Table 67420 Advance Planning Entry
                                                               ENU=Canceled];
                                                    Description=PSA029.psc;
                                                    Editable=No }
-    { 5026323;;Correction for Entry No.;Integer   ;TableRelation="Advance Planning Entry"."Entry No.";
+    { 5026323;;Correction for Entry No.;Integer   ;TableRelation="Advance Planning Entry";
                                                    CaptionML=[DEU=Korrektur fÅr Postennr.;
                                                               ENU=Correction for Entry No.];
                                                    Description=PSA029.psc;
@@ -452,14 +590,14 @@ OBJECT Table 67420 Advance Planning Entry
               JobLoc.SETFILTER("PSP Job-Budgetfilter",JobLoc."Active Job Budget Name");
               IF "Source Subtype" = "Source Subtype"::"PSP-Line" THEN BEGIN
                 TESTFIELD("Source Work Package Code");
-                JobLoc.SETRANGE("Work Package Filter", "Source Work Package Code");
-                JobLoc.SETRANGE("Phase Filter", "Source Phase Code");
-                JobLoc.SETRANGE("Task Filter", "Source Task Code");
-                JobLoc.SETRANGE("Step Filter", "Source Step Code");
+                JobLoc.SETRANGE("Work Package Filter","Source Work Package Code");
+                JobLoc.SETRANGE("Phase Filter","Source Phase Code");
+                JobLoc.SETRANGE("Task Filter","Source Task Code");
+                JobLoc.SETRANGE("Step Filter","Source Step Code");
               END;
               "Currency Code" := JobLoc."Invoice Currency Code";
               // start psa014.mz + psa020.mr
-              JobLoc.SETFILTER("Ignore Inv. Plan Filter", '%1', FALSE);
+              JobLoc.SETFILTER("Ignore Inv. Plan Filter",'%1',FALSE);
               JobLoc.CALCFIELDS("Budgeted Price PSP (ICY)");
               ActBaseAmount := JobLoc."Budgeted Price PSP (ICY)";
               // stop psa014.mz + psa020.mr
@@ -596,10 +734,10 @@ OBJECT Table 67420 Advance Planning Entry
       IF ("Source Type" = "Source Type"::Job) AND
          ("Source Subtype" = "Source Subtype"::"PSP-Line")
       THEN BEGIN
-        AdvancePlanningEntryLoc.SETRANGE("Source Work Package Code", "Source Work Package Code");
-        AdvancePlanningEntryLoc.SETRANGE("Source Phase Code", "Source Phase Code");
-        AdvancePlanningEntryLoc.SETRANGE("Source Task Code", "Source Task Code");
-        AdvancePlanningEntryLoc.SETRANGE("Source Step Code", "Source Step Code");
+        AdvancePlanningEntryLoc.SETRANGE("Source Work Package Code","Source Work Package Code");
+        AdvancePlanningEntryLoc.SETRANGE("Source Phase Code","Source Phase Code");
+        AdvancePlanningEntryLoc.SETRANGE("Source Task Code","Source Task Code");
+        AdvancePlanningEntryLoc.SETRANGE("Source Step Code","Source Step Code");
       END;
       //stop psa028.mr
       PlanningSumLoc := 0;
@@ -758,7 +896,7 @@ OBJECT Table 67420 Advance Planning Entry
            (salesHeaderLoc."Job No." <> '')
         THEN BEGIN
           IF "Work Package Code" = '' THEN BEGIN
-            WarningTextVar := STRSUBSTNO(C_PSA_PleaseEnterWPTxt, FORMAT("Source Type"), "Source No.");
+            WarningTextVar := STRSUBSTNO(C_PSA_PleaseEnterWPTxt,FORMAT("Source Type"),"Source No.");
             EXIT(TRUE);
           END;
         END;
@@ -771,7 +909,7 @@ OBJECT Table 67420 Advance Planning Entry
            (purchHeaderLoc."Job No." <> '')
         THEN BEGIN
           IF "Work Package Code" = '' THEN BEGIN
-            WarningTextVar := STRSUBSTNO(C_PSA_PleaseEnterWPTxt, FORMAT("Source Type"), "Source No.");
+            WarningTextVar := STRSUBSTNO(C_PSA_PleaseEnterWPTxt,FORMAT("Source Type"),"Source No.");
             EXIT(TRUE);
           END;
         END;
@@ -787,30 +925,30 @@ OBJECT Table 67420 Advance Planning Entry
         EXIT(TRUE);
       END;
 
-      jobLoc.CALCFIELDS("Active Job Budget Name", "Active Version No.");
+      jobLoc.CALCFIELDS("Active Job Budget Name","Active Version No.");
       IF jobLoc."Active Job Budget Name" = '' THEN BEGIN
-        WarningTextVar := STRSUBSTNO(C_PSA_JobNoActiveBudgetTxt, jobLoc."No.");
+        WarningTextVar := STRSUBSTNO(C_PSA_JobNoActiveBudgetTxt,jobLoc."No.");
         EXIT(TRUE);
       END;
 
       IF "Work Package Code" = '' THEN BEGIN
-        WarningTextVar := STRSUBSTNO(C_PSA_NoValidPSPLineTxt, jobLoc."No.", TABLECAPTION);
+        WarningTextVar := STRSUBSTNO(C_PSA_NoValidPSPLineTxt,jobLoc."No.",TABLECAPTION);
         EXIT(TRUE);
       END;
 
       PSPLineLoc.RESET;
       PSPLineLoc.SETCURRENTKEY(
-        "Job No.", "Job Budget Name", "Version No.", Type, "No.","Phase Code", "Task Code","Step Code");
-      PSPLineLoc.SETRANGE("Job No.", jobLoc."No.");
-      PSPLineLoc.SETRANGE("Job Budget Name", jobLoc."Active Job Budget Name");
-      PSPLineLoc.SETRANGE("Version No.", jobLoc."Active Version No.");
-      PSPLineLoc.SETRANGE(Type, PSPLineLoc.Type::"Work Package");
-      PSPLineLoc.SETRANGE("No.", "Work Package Code");
-      PSPLineLoc.SETRANGE("Phase Code", "Phase Code");
-      PSPLineLoc.SETRANGE("Task Code", "Task Code");
-      PSPLineLoc.SETRANGE("Step Code", "Step Code");
+        "Job No.","Job Budget Name","Version No.",Type,"No.","Phase Code","Task Code","Step Code");
+      PSPLineLoc.SETRANGE("Job No.",jobLoc."No.");
+      PSPLineLoc.SETRANGE("Job Budget Name",jobLoc."Active Job Budget Name");
+      PSPLineLoc.SETRANGE("Version No.",jobLoc."Active Version No.");
+      PSPLineLoc.SETRANGE(Type,PSPLineLoc.Type::"Work Package");
+      PSPLineLoc.SETRANGE("No.","Work Package Code");
+      PSPLineLoc.SETRANGE("Phase Code","Phase Code");
+      PSPLineLoc.SETRANGE("Task Code","Task Code");
+      PSPLineLoc.SETRANGE("Step Code","Step Code");
       IF NOT PSPLineLoc.FINDFIRST THEN BEGIN
-        WarningTextVar := STRSUBSTNO(C_PSA_NoValidPSPLineTxt, "Job No.", TABLECAPTION);
+        WarningTextVar := STRSUBSTNO(C_PSA_NoValidPSPLineTxt,"Job No.",TABLECAPTION);
         EXIT(TRUE);
       END;
 
@@ -826,7 +964,7 @@ OBJECT Table 67420 Advance Planning Entry
             PSPLineLoc."Invoicing Type"::Milestone])
       THEN BEGIN
               // Stop psa16.mr
-        WarningTextVar := STRSUBSTNO(C_PSA_PSPLineInvTypeTxt, PSPLineLoc.FIELDCAPTION("Invoicing Type"));
+        WarningTextVar := STRSUBSTNO(C_PSA_PSPLineInvTypeTxt,PSPLineLoc.FIELDCAPTION("Invoicing Type"));
         EXIT(TRUE);
       END;
       EXIT(FALSE);
@@ -845,7 +983,7 @@ OBJECT Table 67420 Advance Planning Entry
       THEN BEGIN
       // stop az06.mz
         JobLoc.GET("Source No.");
-        JobLoc.TESTFIELD("Adv./Paym. Planing Level", "Source Subtype");
+        JobLoc.TESTFIELD("Adv./Paym. Planing Level","Source Subtype");
         IF "Source Subtype" = "Source Subtype"::"PSP-Line" THEN
           TESTFIELD("Source Work Package Code");
       END;
@@ -863,7 +1001,7 @@ OBJECT Table 67420 Advance Planning Entry
       AdvPlanLoc.TRANSFERFIELDS(Rec);
       GetActivityLoc.GetActForAdvancePlanEntry(AdvPlanLoc);
       AdvPlanLoc.CreateDim;
-      Rec.TRANSFERFIELDS(AdvPlanLoc);
+      TRANSFERFIELDS(AdvPlanLoc);
       // STOP PSA021.stw
     END;
 
