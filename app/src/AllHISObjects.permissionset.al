@@ -267,7 +267,7 @@ permissionset 50000 AllHISObjects
         codeunit "HISExt. Production BOM Header" = X,
         codeunit "HISExt. PSA Job Account Entry" = X,
         codeunit "HISExt. PSA Job Budget Line" = X,
-        codeunit "HISExt. PSA Job PSP Line" = X,
+        codeunit HISExtPSAJobPSPLine = X,
         codeunit "HISExt. PSA Job PSP-Header" = X,
         codeunit "HISExt. Purch. Post" = X,
         codeunit "HISExt. Purch.-Get Receipt" = X,

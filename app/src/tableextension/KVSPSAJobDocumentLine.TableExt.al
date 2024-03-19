@@ -149,7 +149,7 @@ tableextension 50149 "HISKVSPSAJob Document Line" extends "KVSPSAJob Document Li
         {
             Caption = 'Total gross weight';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
 

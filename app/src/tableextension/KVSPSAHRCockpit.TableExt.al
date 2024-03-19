@@ -178,20 +178,20 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
         {
             Caption = 'Create aWF Employee';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50001; "HISaWF Employee No."; Code[50])
         {
             Caption = 'aWF Employee No.';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             TableRelation = "aWF - Employee";
         }
         field(50002; "HISCompany Location Code"; Code[20])
         {
             Caption = 'Company Location Code';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             TableRelation = "HISCompany Location";
         }
         field(50010; "HISVendor Background Release"; Boolean)
@@ -242,7 +242,7 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
         {
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             TableRelation = "HISEffort Type";
         }
     }

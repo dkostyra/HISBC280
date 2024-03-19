@@ -167,34 +167,34 @@ tableextension 50277 "HISCRK Setup" extends "CRK Setup"
         {
             Caption = 'Daily Total (Arrival / departure days)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50001; "HISVoucherTypeLodging fix rate"; Code[20])
         {
             Caption = 'Voucher Type Lodging fix rate (Arrival / departure days)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             TableRelation = "CRK Voucher Type";
         }
         field(50002; "HISVoucherType Lodging taxable"; Code[20])
         {
             Caption = 'Voucher Type Lodging fix rate taxable Freileit (Arrival / departure days)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             TableRelation = "CRK Voucher Type";
         }
         field(50003; "HISVoucher Type Lodging taxed"; Code[20])
         {
             Caption = 'Voucher Type Lodging flat taxed Freileit (Arrival / departure days)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             TableRelation = "CRK Voucher Type";
         }
         field(50004; "HISTravel-Type Freileitung"; Code[20])
         {
             Caption = 'Travel-Type Freileitung';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             TableRelation = "CRK Travel Type";
         }
         field(50005; "HISDaily Total 2"; Decimal)

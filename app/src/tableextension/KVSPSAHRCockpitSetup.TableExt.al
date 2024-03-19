@@ -15,19 +15,19 @@ tableextension 50142 "HISKVSPSAHR Cockpit Setup" extends "KVSPSAHR Cockpit Setup
         {
             Caption = 'Use No. from Employee for Vendor';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50001; "HISUse No. from Employee/Res."; Boolean)
         {
             Caption = 'Use No. from Employee for Resource';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50610; "HISDefault Effort Type Code"; Code[20])
         {
             Caption = 'Default Effort Type Code';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             TableRelation = "HISEffort Type";
         }
     }

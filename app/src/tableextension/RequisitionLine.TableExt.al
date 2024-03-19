@@ -190,7 +190,7 @@ tableextension 50045 "HISRequisition Line" extends "Requisition Line"
         {
             CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Caption = 'Vendor Name';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }

@@ -15,12 +15,12 @@ pageextension 50649 "HISCDCPurchaseCrMemoArchive" extends "CDC Purchase Cr. Memo
             field("HISaWF - Project No."; Rec."HISaWF - Project No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }

@@ -26,12 +26,12 @@ pageextension 50005 "HISG/L Account Card" extends "G/L Account Card"
             field("HISDebit Amount"; Rec."Debit Amount")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISCredit Amount"; Rec."Credit Amount")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
         addafter("Default Deferral Template Code")
@@ -66,11 +66,11 @@ pageextension 50005 "HISG/L Account Card" extends "G/L Account Card"
             group("HISJob Reporting")
             {
                 Caption = 'Job Reporting';
-                Description = 'KVS New';
+
                 field("HISEffort Type Code"; Rec."HISEffort Type Code")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
             }
         }

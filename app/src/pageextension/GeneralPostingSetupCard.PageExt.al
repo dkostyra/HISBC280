@@ -15,12 +15,12 @@ pageextension 50080 "HISGeneral Posting Setup Card" extends "General Posting Set
             field(HISRevaluationInvAdjmtAcc; Rec.HISRevaluationInvAdjmtAcc)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field(HISPhysInventoryAdjmtAccount; Rec.HISPhysInventoryAdjmtAccount)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
         addafter(Inventory)
@@ -28,17 +28,17 @@ pageextension 50080 "HISGeneral Posting Setup Card" extends "General Posting Set
             group(HISManufacturing)
             {
                 Caption = 'Manufacturing';
-                Description = 'KVS New';
+
                 Visible = PostInvAdjmtAccountsVisible;
                 field(HISDirectCostCapacityAccount; Rec.HISDirectCostCapacityAccount)
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISOverhead Capacity Account"; Rec."HISOverhead Capacity Account")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
             }
         }

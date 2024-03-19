@@ -10,14 +10,14 @@ pageextension 50635 "HISOPP Payment Proposal Lines" extends "OPP Payment Proposa
             field("HISGuarantee Statement No."; Rec."HISGuarantee Statement No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Editable = false;
                 Visible = false;
             }
             field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Editable = false;
                 Visible = false;
             }
@@ -27,7 +27,7 @@ pageextension 50635 "HISOPP Payment Proposal Lines" extends "OPP Payment Proposa
         //     part(CaptureUI; "DC Client Addin - Post.-Inv.")
         //     {
         //         Caption = 'Document';
-        //         Description = 'HIS New';
+        //         
         //         SubPageLink = "No." = FIELD("Applies-to Doc. No.");
         //         SubPageView = SORTING("No.");
         //         Visible = false;

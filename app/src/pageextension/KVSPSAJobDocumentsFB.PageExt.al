@@ -15,7 +15,7 @@ pageextension 50207 "HISKVSPSAJob Documents FB" extends "KVSPSAJob Documents FB"
             field("HISNo. of archived Purch. Orders"; Rec.HISNoOfArchivedPurchOrders)
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }

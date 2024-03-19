@@ -12,7 +12,7 @@ tableextension 50047 "HISGen.Product Posting Group" extends "Gen. Product Postin
         {
             Caption = 'Use Indirect Cost %';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
 
             trigger OnValidate()
             var

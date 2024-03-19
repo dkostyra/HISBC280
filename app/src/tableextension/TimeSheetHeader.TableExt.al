@@ -56,7 +56,7 @@ tableextension 50062 "HISTime Sheet Header" extends "Time Sheet Header"
         // {
         //     CalcFormula = Lookup (Resource.Name WHERE ("No." = FIELD ("Resource No.")));
         //     Caption = 'Resource Name';
-        //     Description = 'KVS001.stw';
+        //     
         //     Editable = false;
         //     FieldClass = FlowField;
         // }
@@ -79,7 +79,7 @@ tableextension 50062 "HISTime Sheet Header" extends "Time Sheet Header"
         {
             CalcFormula = lookup("Time Sheet Header"."No." where("No." = field("No.")));
             Caption = 'Job No. Filter (ES)';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }

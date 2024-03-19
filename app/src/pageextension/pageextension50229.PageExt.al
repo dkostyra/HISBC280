@@ -24,7 +24,7 @@ pageextension 50229 HISpageextension50229 extends KVSPSAJobPSPLineTemplateSub
             field(HISOutlineAgreementPerform; Rec.HISOutlineAgreementPerform)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
         addafter(Useasbundle)
@@ -32,7 +32,7 @@ pageextension 50229 HISpageextension50229 extends KVSPSAJobPSPLineTemplateSub
             field("HISPrint Order No. Addition"; Rec."HISPrint Order No. Addition")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter(WorkStatus)
@@ -44,7 +44,7 @@ pageextension 50229 HISpageextension50229 extends KVSPSAJobPSPLineTemplateSub
             field("HISDiffer. Budget Calculation"; Rec."HISDiffer. Budget Calculation")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }

@@ -25,7 +25,7 @@ pageextension 50245 "HISKVSPSATime Statistics" extends "KVSPSATime Statistics"
                 ApplicationArea = All;
                 Caption = 'Month Balance';
                 DecimalPlaces = 2 : 2;
-                Description = 'HIS NEw';
+
             }
         }
         addafter(PostedMonthCtrl)
@@ -34,14 +34,14 @@ pageextension 50245 "HISKVSPSATime Statistics" extends "KVSPSATime Statistics"
             {
                 ApplicationArea = All;
                 Caption = 'Planned Month';
-                Description = 'KVS New';
+
                 Editable = false;
             }
             field(HISHolidayBalance; HolidayBalance)
             {
                 ApplicationArea = All;
                 Caption = 'Vacation Balance';
-                Description = 'KVS New';
+
                 Editable = false;
             }
         }

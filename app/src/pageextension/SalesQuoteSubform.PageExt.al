@@ -21,7 +21,7 @@ pageextension 50041 "HISSales Quote Subform" extends "Sales Quote Subform"
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
             }
         }
     }

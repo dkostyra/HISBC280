@@ -34,7 +34,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
         {
             CalcFormula = lookup(Job.Description where("No." = field("Job No.")));
             Caption = 'Job Description';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -44,7 +44,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
             Caption = 'Value 1';
             CaptionClass = GetCaptionClass(1);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50602; "HISValue 2"; Decimal)
@@ -53,7 +53,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
             Caption = 'Value 2';
             CaptionClass = GetCaptionClass(2);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50603; "HISValue 3"; Decimal)
@@ -62,7 +62,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
             Caption = 'Value 3';
             CaptionClass = GetCaptionClass(3);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50604; "HISValue 4"; Decimal)
@@ -71,7 +71,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
             Caption = 'Value 4';
             CaptionClass = GetCaptionClass(4);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50605; "HISValue 5"; Decimal)
@@ -80,7 +80,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
             Caption = 'Value 5';
             CaptionClass = GetCaptionClass(5);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50606; "HISValue 6"; Decimal)
@@ -89,7 +89,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
             Caption = 'Value 6';
             CaptionClass = GetCaptionClass(6);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50607; "HISValue 7"; Decimal)
@@ -98,7 +98,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
             Caption = 'Value 7';
             CaptionClass = GetCaptionClass(7);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50608; "HISValue 8"; Decimal)
@@ -107,7 +107,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
             Caption = 'Value 8';
             CaptionClass = GetCaptionClass(8);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50609; "HISValue 9"; Decimal)
@@ -116,7 +116,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
             Caption = 'Value 9';
             CaptionClass = GetCaptionClass(9);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50610; "HISValue 10"; Decimal)
@@ -125,14 +125,14 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
             Caption = 'Value 10';
             CaptionClass = GetCaptionClass(10);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50611; "HISValue Type 1"; Code[20])
         {
             Caption = 'Value Type 1';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code".Code;
         }
@@ -140,7 +140,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
         {
             Caption = 'Value Type 2';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code".Code;
         }
@@ -148,7 +148,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
         {
             Caption = 'Value Type 3';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code".Code;
         }
@@ -156,7 +156,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
         {
             Caption = 'Value Type 4';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code".Code;
         }
@@ -164,7 +164,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
         {
             Caption = 'Value Type 5';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code".Code;
         }
@@ -172,7 +172,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
         {
             Caption = 'Value Type 6';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code".Code;
         }
@@ -180,7 +180,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
         {
             Caption = 'Value Type 7';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code".Code;
         }
@@ -188,7 +188,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
         {
             Caption = 'Value Type 8';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code".Code;
         }
@@ -196,7 +196,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
         {
             Caption = 'Value Type 9';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code".Code;
         }
@@ -204,7 +204,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
         {
             Caption = 'Value Type 10';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
             TableRelation = "KVSPSAG/L Integration Code".Code;
         }

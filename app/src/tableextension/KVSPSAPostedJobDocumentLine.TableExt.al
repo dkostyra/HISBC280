@@ -15,7 +15,7 @@ tableextension 50151 "HISKVSPSAPostedJobDocumentLine" extends "KVSPSAPosted Job 
         {
             Caption = 'Total gross weight';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
 

@@ -41,20 +41,20 @@ tableextension 50055 "HISJobs Setup" extends "Jobs Setup"
         {
             Caption = 'Item No. for Job Shipment';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             TableRelation = Item;
         }
         field(50001; "HISConfRelease Close Job Card"; Boolean)
         {
             Caption = 'Confirm Release On Close Job Card';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50002; "HISAllowNegValues in Forecast"; Boolean)
         {
             Caption = 'Allow Negative Values in Forecast';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50003; "HISAbsenceReplfrom last abs."; Boolean)
         {
@@ -66,7 +66,7 @@ tableextension 50055 "HISJobs Setup" extends "Jobs Setup"
         {
             Caption = 'Overhead Surcharge %';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50020; "HISUpdUnitCost for Job Shipmt."; Boolean)
         {
@@ -129,13 +129,13 @@ tableextension 50055 "HISJobs Setup" extends "Jobs Setup"
         {
             Caption = 'Ignore No. Series Job Template';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50501; "HISBudget Block in Order"; Boolean)
         {
             Caption = 'Budget Block in Order';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50600; "HISDefJobValue Forecast Filter"; Decimal)
         {

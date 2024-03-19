@@ -41,7 +41,7 @@ tableextension 50134 "HISKVSPSAJobPSPLineTemplate" extends "KVSPSA Job PSP Line 
         {
             Caption = 'Outline Agreement Performance';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
     }
 }

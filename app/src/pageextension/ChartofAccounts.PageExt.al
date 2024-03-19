@@ -17,14 +17,14 @@ pageextension 50004 "HISChart of Accounts" extends "Chart of Accounts"
             {
                 ApplicationArea = All;
                 Caption = 'Effort Type Code';
-                Description = 'KVS New';
+
                 Visible = false;
             }
             field("HISSearch Name"; Rec."Search Name")
             {
                 ApplicationArea = All;
                 Caption = 'Search Name';
-                Description = 'KVS New';
+
             }
         }
     }

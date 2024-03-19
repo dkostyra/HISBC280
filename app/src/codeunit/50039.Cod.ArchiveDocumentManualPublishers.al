@@ -11,7 +11,8 @@ codeunit 50039 HISArchiveDocumentManualSubcr
         ArchiveManagement.StorePurchDocument(PurchaseHeader, false);
     end;
 
-    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBAArchiveManagement, KVSKBAOnBeforePurchHeaderArchiveInsert, '', false, false)]
+    // TODO NEW KBA
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBAArchiveManagement, KVSKBAOnBeforePurchHeaderArchiveInsert, '', false, false)]
     local procedure SkipStructureCheck(var IsHandled: Boolean)
     begin
         IsHandled := true;

@@ -74,7 +74,7 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
             field("HISMin. Order Value"; Rec."HISMin. Order Value")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Creditor No.")

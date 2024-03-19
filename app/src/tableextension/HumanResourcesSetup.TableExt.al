@@ -15,7 +15,7 @@ tableextension 50087 "HISHuman Resources Setup" extends "Human Resources Setup"
         {
             Caption = 'Use Agiles Workflow';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
 
             trigger OnValidate()
             begin

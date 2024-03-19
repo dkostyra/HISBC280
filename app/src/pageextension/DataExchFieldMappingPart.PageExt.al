@@ -13,12 +13,12 @@ pageextension 50108 "HISDataExchFieldMappingPart" extends "Data Exch Field Mappi
             field("HISUse Default Value"; Rec."Use Default Value")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISDefault Value"; Rec."Default Value")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }

@@ -24,7 +24,7 @@ pageextension 50087 "HISInventory Setup" extends "Inventory Setup"
             field(HISPostInvAdjmtwithChanges; Rec.HISPostInvAdjmtwithChanges)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
         addafter("Location Mandatory")
@@ -32,17 +32,17 @@ pageextension 50087 "HISInventory Setup" extends "Inventory Setup"
             field("HISUpdate Shelf No."; Rec."HISUpdate Shelf No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field(HISLocationFilterShelfUpdate; Rec.HISLocationFilterShelfUpdate)
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISAuto-create Item Barcode"; Rec."HISAuto-create Item Barcode")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Posted Phys. Invt. Order Nos.")

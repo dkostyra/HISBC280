@@ -36,7 +36,7 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
                 ApplicationArea = All;
                 AssistEdit = false;
                 BlankZero = true;
-                Description = 'HIS New';
+
                 DrillDown = false;
                 Lookup = true;
                 LookupPageId = "HISPurchase Line Relationships";
@@ -47,13 +47,13 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
             field("HISGuarantee Statement No."; Rec."HISGuarantee Statement No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Visible = false;
             }
             field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Visible = false;
             }
         }
@@ -62,7 +62,7 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
             field("HISGen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Editable = false;
                 Visible = false;
             }

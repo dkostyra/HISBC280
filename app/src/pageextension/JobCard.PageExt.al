@@ -99,7 +99,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     HISJobStatusBudgetModifCheck: Codeunit HISJobStatusBudgetModifCheck;
                 begin
                     HISJobStatusBudgetModifCheck.SetJobLost(Rec);
-                end;                
+                end;
             }
         }
         addafter("Search Description")
@@ -130,7 +130,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
             field("HISIndividual Field Caption 1"; Rec."HISIndividual Field Caption 1")
             {
                 ApplicationArea = All;
-                Description = 'KVS';
+
 
                 trigger OnValidate()
                 begin
@@ -143,12 +143,12 @@ pageextension 50037 "HISJob Card" extends "Job Card"
             field("HISIndividual Field Value 1"; Rec."HISIndividual Field Value 1")
             {
                 ApplicationArea = All;
-                Description = 'KVS';
+
             }
             field("HISIndividual Field Caption 2"; Rec."HISIndividual Field Caption 2")
             {
                 ApplicationArea = All;
-                Description = 'KVS';
+
 
                 trigger OnValidate()
                 begin
@@ -161,12 +161,12 @@ pageextension 50037 "HISJob Card" extends "Job Card"
             field("HISIndividual Field Value 2"; Rec."HISIndividual Field Value 2")
             {
                 ApplicationArea = All;
-                Description = 'KVS';
+
             }
             field("HISIndividual Field Caption 3"; Rec."HISIndividual Field Caption 3")
             {
                 ApplicationArea = All;
-                Description = 'KVS';
+
 
                 trigger OnValidate()
                 begin
@@ -179,12 +179,12 @@ pageextension 50037 "HISJob Card" extends "Job Card"
             field("HISIndividual Field Value 3"; Rec."HISIndividual Field Value 3")
             {
                 ApplicationArea = All;
-                Description = 'KVS';
+
             }
             field("HISIndividual Field Caption 4"; Rec."HISIndividual Field Caption 4")
             {
                 ApplicationArea = All;
-                Description = 'KVS';
+
 
                 trigger OnValidate()
                 begin
@@ -197,12 +197,12 @@ pageextension 50037 "HISJob Card" extends "Job Card"
             field("HISIndividual Field Value 4"; Rec."HISIndividual Field Value 4")
             {
                 ApplicationArea = All;
-                Description = 'KVS';
+
             }
             field("HISIndividual Field Caption 5"; Rec."HISIndividual Field Caption 5")
             {
                 ApplicationArea = All;
-                Description = 'KVS';
+
 
                 trigger OnValidate()
                 begin
@@ -215,12 +215,12 @@ pageextension 50037 "HISJob Card" extends "Job Card"
             field("HISIndividual Field Value 5"; Rec."HISIndividual Field Value 5")
             {
                 ApplicationArea = All;
-                Description = 'KVS';
+
             }
             field("HISIndividual Field Caption 6"; Rec."HISIndividual Field Caption 6")
             {
                 ApplicationArea = All;
-                Description = 'KVS';
+
 
                 trigger OnValidate()
                 begin
@@ -233,7 +233,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
             field("HISIndividual Field Value 6"; Rec."HISIndividual Field Value 6")
             {
                 ApplicationArea = All;
-                Description = 'KVS';
+
             }
         }
         addafter(Status)
@@ -241,23 +241,23 @@ pageextension 50037 "HISJob Card" extends "Job Card"
             field("HISJob Loss Reason Code"; Rec."HISJob Loss Reason Code")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISJob Loss Reason Description"; Rec."HISJob Loss Reason Description")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 DrillDown = false;
             }
             field("HISFinal Invoice Created"; Rec."HISFinal Invoice Created")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             // ToDo : Advance payment
             // field("HISDeactivated with Cl. Invoice"; Rec."Deactivated with Cl. Invoice")
             // {
-            //     Description = 'KVS New';
+            //     
             // }
         }
         addafter(Posted)
@@ -265,16 +265,16 @@ pageextension 50037 "HISJob Card" extends "Job Card"
             group(HISControl50033)
             {
                 Caption = 'Hörmann';
-                Description = 'KVS New';
+
                 field("HISBusiness Area"; Rec."HISBusiness Area")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISOutline Agreement No."; Rec."HISOutline Agreement No.")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
 
                     trigger OnValidate()
                     begin
@@ -286,17 +286,17 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 field("HISJob Posting in Quote"; Rec."HISJob Posting in Quote")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISCredit Booking"; Rec."HISCredit Booking")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISPostings Allowed Until"; Rec."HISPostings Allowed Until")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                     Editable = not Rec."KVSPSAClosing Invoice created";
                 }
                 field("HISRequest Date"; Rec."HISRequest Date")
@@ -509,7 +509,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
             group("HISJob Reporting")
             {
                 Caption = 'Job Reporting';
-                Description = 'KVS New';
+
                 field("HISQuote Value (LCY)"; Rec."HISQuote Value (LCY)")
                 {
                     ApplicationArea = All;
@@ -544,8 +544,8 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Guarantee Statements';
-                    Description = 'HIS New';
-                                    Image = InsuranceRegisters;
+
+                    Image = InsuranceRegisters;
                     RunObject = page "HISGuarantee Statement List";
                     RunPageLink = "Job No." = field(filter("No."));
                 }
@@ -575,11 +575,11 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Job Addition Rates';
-                    Description = 'KVS New';
+
                     Enabled = false;
                     Image = LineDiscount;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                                    //PromotedCategory = Process;
+                    //PromotedCategory = Process;
                     RunObject = page "HISJob Addition Rates";
                     RunPageLink = "Job No." = field("No.");
                     RunPageView = sorting("Responsibility Center", "Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date");
@@ -596,7 +596,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Enter Job Loss';
-                    Description = 'KVS New';
+
                     Image = CloseDocument;
 
                     trigger OnAction()
@@ -637,7 +637,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 {
                     ApplicationArea = All;
                     Caption = 'New Audit';
-                    Description = 'HIS New';
+
                     Image = Answers;
 
                     trigger OnAction()

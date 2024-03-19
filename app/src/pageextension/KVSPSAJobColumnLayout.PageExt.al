@@ -15,7 +15,7 @@ pageextension 50181 "HISKVSPSAJob Column Layout" extends "KVSPSAJob Column Layou
             field("HISInclude in Project Control"; Rec."HISInclude in Project Control")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }

@@ -23,7 +23,7 @@ page 50106 "HISHKN Job Role Center"
                 part(MyPlanning; "My Planning")
                 {
                     AccessByPermission = TableData "Resource-Job Planning" = R;
-                    Description = 'KVS New';
+                    
                 }
                 part(Control5025864; "HKN Job Activities") { }
             }
@@ -124,7 +124,7 @@ page 50106 "HISHKN Job Role Center"
             action(Lost)
             {
                 Caption = 'Lost';
-                Description = 'KVS New';
+                
                 RunObject = Page "Job List";
                 RunPageView = WHERE(Status = FILTER(Lost));
             }

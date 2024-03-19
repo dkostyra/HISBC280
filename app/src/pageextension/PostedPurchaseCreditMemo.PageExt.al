@@ -30,7 +30,7 @@ pageextension 50057 "HISPosted Purchase Credit Memo" extends "Posted Purchase Cr
             field("HISPosting Description"; Rec."Posting Description")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
                 Editable = false;
             }
         }
@@ -85,35 +85,35 @@ pageextension 50057 "HISPosted Purchase Credit Memo" extends "Posted Purchase Cr
             field("HISOrigin E-Mail Date"; Rec."HISOrigin E-Mail Date")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Importance = Additional;
             }
             field("HISOrigin E-Mail Subject"; Rec."HISOrigin E-Mail Subject")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Importance = Additional;
             }
             // field("HISInvoice Receipt No."; Rec."Invoice Receipt No.")
             // {
-            //     Description = 'HIS NEw';
+            //     
             //     Editable = false;
             // }
             // field("HISInvoice Amount"; Rec."Invoice Amount")
             // {
-            //     Description = 'HIS New';
+            //     
             //     Editable = false;
             // }
             field("HISPayment Terms Code"; Rec."Payment Terms Code")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Editable = false;
             }
             field("HISOPP Mandate ID"; Rec."OPP Mandate ID")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Editable = false;
             }
         }

@@ -57,7 +57,7 @@ pageextension 50026 "HISPurchase Quote" extends "Purchase Quote"
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Invoice Details")
@@ -65,43 +65,43 @@ pageextension 50026 "HISPurchase Quote" extends "Purchase Quote"
             group(HISWorkflow)
             {
                 Caption = 'Workflow';
-                Description = 'HIS New';
+
                 field("HISaWF - Project No."; Rec."HISaWF - Project No.")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                     Editable = false;
                 }
                 field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                     Editable = false;
                 }
                 field("HISaWF Amount"; Rec."HISaWF Amount")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISaWF Status Code"; Rec."HISaWF Status Code")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISaWF Status Name"; Rec."HISaWF Status Name")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
             }
         }
@@ -114,12 +114,12 @@ pageextension 50026 "HISPurchase Quote" extends "Purchase Quote"
                 field("HISShip-to Vendor No."; Rec."HISShip-to Vendor No.")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISShip-to Vendor Address Code"; Rec."HISShip-to Vendor Address Code")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
             }
         }

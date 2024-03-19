@@ -170,7 +170,7 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
         {
             Caption = 'Finish Entry';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
 
             trigger OnValidate()
             var

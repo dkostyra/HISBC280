@@ -15,7 +15,7 @@ pageextension 50628 "HISOPPApplyendLedgerEntries" extends "OPP Apply Vend. Ledge
             field("HISPurchase (LCY)"; Rec."Purchase (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 Editable = false;
                 //StyleExpr = ColouredLineStyleExpr;
             }

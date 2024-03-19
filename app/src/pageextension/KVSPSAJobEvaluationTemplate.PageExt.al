@@ -15,7 +15,7 @@ pageextension 50209 "HISKVSPSAJobEvaluationTemplate" extends "KVSPSAJob Evaluati
             field("HISResponsibility Center"; Rec."HISResponsibility Center")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }

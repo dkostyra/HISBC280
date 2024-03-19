@@ -27,7 +27,7 @@ pageextension 50106 "HISJob G/L Journal" extends "Job G/L Journal"
             {
                 ApplicationArea = All;
                 Caption = 'CSV Import';
-                Description = 'KVS New';
+
                 Image = Import;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedCategory = Process;

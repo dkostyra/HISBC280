@@ -35,7 +35,7 @@ pageextension 50055 "HISPosted Purchase Invoice" extends "Posted Purchase Invoic
             field("HISOrder Date"; Rec."Order Date")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Editable = false;
             }
         }
@@ -44,7 +44,7 @@ pageextension 50055 "HISPosted Purchase Invoice" extends "Posted Purchase Invoic
             field("HISOPP Invoice Entrance Date"; Rec."OPP Invoice Entrance Date")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Editable = false;
             }
         }
@@ -60,7 +60,7 @@ pageextension 50055 "HISPosted Purchase Invoice" extends "Posted Purchase Invoic
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Editable = false;
             }
         }
@@ -69,7 +69,7 @@ pageextension 50055 "HISPosted Purchase Invoice" extends "Posted Purchase Invoic
             field("HISCampaign No."; Rec."Campaign No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Editable = false;
             }
         }
@@ -123,13 +123,13 @@ pageextension 50055 "HISPosted Purchase Invoice" extends "Posted Purchase Invoic
             field("HISOPP Payment Bank Code"; Rec."OPP Payment Bank Code")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Editable = false;
             }
             field("HISOPP Mandate ID"; Rec."OPP Mandate ID")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Editable = false;
             }
         }
@@ -138,61 +138,61 @@ pageextension 50055 "HISPosted Purchase Invoice" extends "Posted Purchase Invoic
             field("HISPrices Including VAT"; Rec."Prices Including VAT")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
                 Editable = false;
             }
             field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Editable = false;
             }
             field("HISPosting Description"; Rec."Posting Description")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Editable = false;
             }
             field("HISOrigin E-Mail Date"; Rec."HISOrigin E-Mail Date")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Importance = Additional;
             }
             field("HISOrigin E-Mail Subject"; Rec."HISOrigin E-Mail Subject")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Importance = Additional;
             }
             field("HISTransaction Type"; Rec."Transaction Type")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
                 Editable = false;
             }
             field("HISTransaction Specification"; Rec."Transaction Specification")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Editable = false;
             }
             field("HISTransport Method"; Rec."Transport Method")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
                 Editable = false;
             }
             field("HISEntry Point"; Rec."Entry Point")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
                 Editable = false;
             }
             field(HISArea; Rec."Area")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
                 Editable = false;
             }
         }
@@ -222,7 +222,7 @@ pageextension 50055 "HISPosted Purchase Invoice" extends "Posted Purchase Invoic
             {
                 ApplicationArea = All;
                 Caption = 'New Audit';
-                Description = 'HIS New';
+
                 Image = Answers;
 
                 trigger OnAction()

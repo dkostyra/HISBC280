@@ -20,7 +20,7 @@ pageextension 50129 "HISResponsibility Center Card" extends "Responsibility Cent
                 {
                     ApplicationArea = All;
                     Caption = 'Job Addition Rates';
-                    Description = 'KVS New';
+
                     Image = LineDiscount;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;

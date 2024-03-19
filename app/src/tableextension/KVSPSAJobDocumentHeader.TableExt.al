@@ -30,20 +30,20 @@ tableextension 50148 "HISKVSPSAJob Document Header" extends "KVSPSAJob Document 
         {
             Caption = 'Purchaser Code';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             TableRelation = "Salesperson/Purchaser";
         }
         field(50001; "HISYour order"; Text[20])
         {
             Caption = 'Your order';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50002; "HISOrder No."; Text[20])
         {
             Caption = 'Order No.';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50003; "HISTotal Gross Weight"; Decimal)
         {
@@ -51,7 +51,7 @@ tableextension 50148 "HISKVSPSAJob Document Header" extends "KVSPSAJob Document 
                                                                               "Document No." = field("No."),
                                                                               Type = const(Item)));
             Caption = 'Total Gross Weight';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -59,7 +59,7 @@ tableextension 50148 "HISKVSPSAJob Document Header" extends "KVSPSAJob Document 
         {
             Caption = 'Shipping Contact';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50010; "HISShip-to Contact No."; Code[20])
         {

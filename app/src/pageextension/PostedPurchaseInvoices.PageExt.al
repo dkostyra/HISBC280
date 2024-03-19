@@ -32,12 +32,12 @@ pageextension 50062 "HISPosted Purchase Invoices" extends "Posted Purchase Invoi
             field("HISPosting Description"; Rec."Posting Description")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Document Date")
@@ -45,7 +45,7 @@ pageextension 50062 "HISPosted Purchase Invoices" extends "Posted Purchase Invoi
             field("HISReason Code"; Rec."Reason Code")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter(Corrective)
@@ -53,7 +53,7 @@ pageextension 50062 "HISPosted Purchase Invoices" extends "Posted Purchase Invoi
             field("HISPre-Assigned No."; Rec."Pre-Assigned No.")
             {
                 ApplicationArea = All;
-                Description = 'KVS NEw';
+
             }
         }
         // ToDo : ECM File Plan integration

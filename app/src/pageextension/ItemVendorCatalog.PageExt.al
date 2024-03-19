@@ -17,7 +17,7 @@ pageextension 50045 "HISItem Vendor Catalog" extends "Item Vendor Catalog"
             field("HISVendor Name"; Rec."HISVendor Name")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 DrillDown = false;
             }
         }

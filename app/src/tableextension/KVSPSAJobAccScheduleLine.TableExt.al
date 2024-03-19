@@ -29,7 +29,7 @@ tableextension 50129 "HISKVSPSAJobAccSchedule Line" extends "KVSPSAJob Acc. Sche
         {
             Caption = 'Addition Type';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             OptionCaption = 'Normal,Level 1,Administration,Sales,Risk,Interest,Level 2,Total With Level 2';
             OptionMembers = Normal,"Level 1",Administration,Sales,Risk,Interest,"Level 2","Total With Level 2";
         }

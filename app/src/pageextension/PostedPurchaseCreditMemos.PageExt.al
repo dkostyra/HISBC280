@@ -34,7 +34,7 @@ pageextension 50063 "HISPostedPurchaseCreditMemos" extends "Posted Purchase Cred
             field("HISVendor Cr. Memo No."; Rec."Vendor Cr. Memo No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Posting Date")
@@ -42,12 +42,12 @@ pageextension 50063 "HISPostedPurchaseCreditMemos" extends "Posted Purchase Cred
             field("HISPosting Description"; Rec."Posting Description")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
             }
             field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Applies-to Doc. Type")
@@ -55,7 +55,7 @@ pageextension 50063 "HISPostedPurchaseCreditMemos" extends "Posted Purchase Cred
             field("HISPre-Assigned No."; Rec."Pre-Assigned No.")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
         // ToDo : ECM File Plan integration

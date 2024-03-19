@@ -19,7 +19,7 @@ tableextension 50161 "HISKVSPSAG/L Integration Code" extends "KVSPSAG/L Integrat
         {
             Caption = 'Show in Evaluation Template';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
 
             trigger OnValidate()
             var
@@ -39,13 +39,13 @@ tableextension 50161 "HISKVSPSAG/L Integration Code" extends "KVSPSAG/L Integrat
         {
             Caption = 'Evaluation after Closing Invoice';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50610; "HISPrint in Job Reporting"; Boolean)
         {
             Caption = 'Print in Job Reporting';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
 
             trigger OnValidate()
             begin
@@ -61,13 +61,13 @@ tableextension 50161 "HISKVSPSAG/L Integration Code" extends "KVSPSAG/L Integrat
         {
             Caption = 'Text for Job Reporting';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50612; "HISJob Reporting Order"; Integer)
         {
             Caption = 'Job Reporting Order';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
     }
     // keys

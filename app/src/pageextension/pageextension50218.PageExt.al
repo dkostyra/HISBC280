@@ -16,32 +16,32 @@ pageextension 50218 HISpageextension50218 extends KVSPSAPostedJobShipmentSubform
             field("HISNet Weight"; Rec."Net Weight")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISGross Weight"; Rec."Gross Weight")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISTotal Gross Weight"; Rec."HISTotal Gross Weight")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISUnit Cost (LCY)"; Rec."Unit Cost (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISTotal Cost (LCY)"; Rec."Total Cost (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISDirect Unit Cost (LCY)"; Rec."Direct Unit Cost (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
     }

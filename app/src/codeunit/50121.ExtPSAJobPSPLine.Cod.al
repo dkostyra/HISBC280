@@ -1,14 +1,29 @@
-codeunit 50121 "HISExt. PSA Job PSP Line"
+codeunit 50121 HISExtPSAJobPSPLine
 {
-    var
-        C_KVS_WorkStatusErr: Label 'You are not allowed to use Work Status %1, because Work Package has Status %2.';
 
-    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeValidateEvent, "Work Status", false, false)]
-    local procedure CheckWorkStatusBeforeValidateWorkStatus(var Rec: Record KVSPSAJobPSPLine; var xRec: Record KVSPSAJobPSPLine; CurrFieldNo: Integer)
+
+
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterTransferWorkPackageFieldToPSPLine, '', false, false)]
+    local procedure TransferDifferBudgetCalculation(var JobPSPLine: Record KVSPSAJobPSPLine; WorkPackage: Record "KVSPSAWork Package")
     begin
-        // HIS321.DAKO++
-        CheckWorkStatus(Rec);
-        // HIS321.DAKO--
+        jobpspline."HISDiffer. Budget Calculation" := workpackage."HISDiffer. Budget Calculation";
+        JobPSPLine."Work Status" := WorkPackage."HISWork Status";
+
+        JobPSPLine.HISAddendum := WorkPackage.HISAddendum;
+
+        JobPSPLine."Sales Budget Blocked" := WorkPackage."HISSales Budget Blocked";
+    end;
+
+    // TODO New PSA
+    //[EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterInitNewRecord, '', false, false)]
+    local procedure FillHISStartingDate(var JobPSPLine: Record KVSPSAJobPSPLine)
+    var
+        EndingDate: DAte;
+    begin
+        EndingDate := JobPSPLine."Ending Date";
+        JobPSPLine."Ending Date" := 0D;
+        JobPSPLine."Starting Date" := GetStartingDate(JobPSPLine);
+        JobPSPLine.Validate("Ending Date", EndingDate);
     end;
 
     internal procedure GetGenProductPostingGrp(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine): Code[10]
@@ -53,27 +68,6 @@ codeunit 50121 "HISExt. PSA Job PSP Line"
         EndingDateRetValue := JobLoc."Ending Date";
     end;
 
-    local procedure CheckWorkStatus(pPSPLine: Record KVSPSAJobPSPLine)
-    var
-        rWorkPackage: Record "KVSPSAWork Package";
-    begin
-        // HIS321.DAKO++
-        if pPSPLine.Type <> pPSPLine.Type::"Work Package" then
-            exit;
-        if not rWorkPackage.Get(pPSPLine."No.") then
-            exit;
-        case rWorkPackage."HISWork Status" of
-            rWorkPackage."HISWork Status"::open:
-
-                if not (pPSPLine."Work Status" in [pPSPLine."Work Status"::open, pPSPLine."Work Status"::finished, pPSPLine."Work Status"::canceled]) then
-                    Error(C_KVS_WorkStatusErr, pPSPLine."Work Status", rWorkPackage."HISWork Status");
-            rWorkPackage."HISWork Status"::"in progress":
-
-                if not (pPSPLine."Work Status" in [pPSPLine."Work Status"::"in progress", pPSPLine."Work Status"::finished, pPSPLine."Work Status"::canceled]) then
-                    Error(C_KVS_WorkStatusErr, pPSPLine."Work Status", rWorkPackage."HISWork Status");
-        end; //CASE
-        // HIS321.DAKO--
-    end;
 
     internal procedure DetailedBudgetIntoPSPLine(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine; var pCostSum: Decimal; var pPriceSum: Decimal; var pDiscountSum: Decimal; var pPriceSumFCY: Decimal; var pDiscountSumFCY: Decimal)
     var
@@ -112,7 +106,6 @@ codeunit 50121 "HISExt. PSA Job PSP Line"
                         pDiscountSumFCY += rBudgetEntry."Line Discount Amount (ICY)";
                     until rBudgetEntry.Next() = 0;
             until rBudgetLine.Next() = 0;
-        // HIS301.DAKO--
     end;
 
     internal procedure TransferDetailedBudgetQty(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine)
@@ -122,7 +115,6 @@ codeunit 50121 "HISExt. PSA Job PSP Line"
         Qty: Decimal;
         SalesQty: Decimal;
     begin
-        // HIS301.DAKO++
         BudgetLines.SetRange("Job No.", PSAJobPSPLineVar."Job No.");
         BudgetLines.SetRange("Job Budget Name", PSAJobPSPLineVar."Job Budget Name");
         BudgetLines.SetRange("Version No.", PSAJobPSPLineVar."Version No.");
@@ -161,6 +153,5 @@ codeunit 50121 "HISExt. PSA Job PSP Line"
             if not PSAJobPSPLineVar."Sales Budget Blocked" then
                 PSAJobPSPLineVar.Validate("Invoicing Quantity", 0);
         end;
-        // HIS301.DAKO--
     end;
 }

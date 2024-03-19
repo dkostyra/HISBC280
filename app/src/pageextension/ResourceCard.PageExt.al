@@ -33,7 +33,7 @@ pageextension 50035 "HISResource Card" extends "Resource Card"
             field("HISBlocked Since"; Rec."HISBlocked Since")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Time Sheet Approver User ID")
@@ -106,23 +106,23 @@ pageextension 50035 "HISResource Card" extends "Resource Card"
             field("HISGlobal Dimension 1 Code"; Rec."Global Dimension 1 Code")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISGlobal Dimension 2 Code"; Rec."Global Dimension 2 Code")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 Visible = false;
             }
             field("HISRelease Limit Code"; Rec."HISRelease Limit Code")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISRelease Limit Amount"; Rec."HISRelease Limit Amount")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Personal Data")
@@ -130,11 +130,11 @@ pageextension 50035 "HISResource Card" extends "Resource Card"
             group("HISJob Reporting")
             {
                 Caption = 'Job Reporting';
-                Description = 'KVS New';
+
                 field("HISEffort Type Code"; Rec."HISEffort Type Code")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
             }
         }

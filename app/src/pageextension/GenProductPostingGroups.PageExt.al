@@ -13,7 +13,7 @@ pageextension 50077 "HISGen. Product Posting Groups" extends "Gen. Product Posti
             field("HISUse Indirect Cost %"; Rec."HISUse Indirect Cost %")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
     }

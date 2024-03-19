@@ -12,7 +12,7 @@ tableextension 50156 "HISKVSPSAEvaluation Template" extends "KVSPSAEvaluation Te
         {
             Caption = 'Addition Type';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
 
         }
     }

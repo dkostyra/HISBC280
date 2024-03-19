@@ -29,7 +29,7 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
             field("HISJob Description"; Rec."Job Description")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 DrillDown = false;
             }
         }
@@ -38,7 +38,7 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
             field("HISShipment Date"; Rec."Shipment Date")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter(Status)
@@ -46,7 +46,7 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
             field("HISLanguage Code"; Rec."Language Code")
             {
                 ApplicationArea = All;
-                Description = 'KVS NEw';
+
 
                 trigger OnValidate()
                 begin
@@ -61,7 +61,7 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
             field("HISShip-to Contact No."; Rec."HISShip-to Contact No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter(Shipment)
@@ -69,43 +69,43 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
             group(HISShippinginformation)
             {
                 Caption = 'Shippinginformation';
-                Description = 'KVS New';
+
                 field("HISPurchaser Code"; Rec."HISPurchaser Code")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISShipping Agent Code"; Rec."Shipping Agent Code")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISShipping Contact"; Rec."HISShipping Contact")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISYour order"; Rec."HISYour order")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISOrder No."; Rec."HISOrder No.")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISTotal Gross Weight"; Rec."HISTotal Gross Weight")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
             }
             part("Pallet allocation"; "HISJob Shipment Pallet Line")
             {
                 ApplicationArea = All;
                 Caption = 'Pallet allocation';
-                Description = 'KVS New';
+
                 SubPageLink = "Document Type" = field("Document Type"),
                               "Document No." = field("No.");
             }

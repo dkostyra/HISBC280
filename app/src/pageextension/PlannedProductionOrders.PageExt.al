@@ -13,7 +13,7 @@ pageextension 50165 "HISPlanned Production Orders" extends "Planned Production O
             field("HISDescription 2"; Rec."Description 2")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Visible = false;
             }
         }

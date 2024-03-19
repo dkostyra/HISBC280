@@ -20,7 +20,7 @@ pageextension 50124 "HISFixed Asset List" extends "Fixed Asset List"
             field("HISDescription 2"; Rec."Description 2")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
         addafter(Acquired)
@@ -28,24 +28,24 @@ pageextension 50124 "HISFixed Asset List" extends "Fixed Asset List"
             field("HISGlobal Dimension 1 Code"; Rec."Global Dimension 1 Code")
             {
                 ApplicationArea = All;
-                Description = 'KVS NEw';
+
             }
             field("HISGlobal Dimension 2 Code"; Rec."Global Dimension 2 Code")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 Visible = false;
             }
             field(HISKVS_HGBBookValue; ExtFixedAsset.CalculateHGBBookValue(Rec))
             {
                 ApplicationArea = All;
                 Caption = 'HGB Booking Value';
-                Description = 'KVS New';
+
             }
             field("HISSerial No."; Rec."Serial No.")
             {
                 ApplicationArea = All;
-                Description = 'KVS NEw';
+
             }
         }
     }
@@ -57,7 +57,7 @@ pageextension 50124 "HISFixed Asset List" extends "Fixed Asset List"
             {
                 ApplicationArea = All;
                 Caption = 'Equipment Card';
-                Description = 'HIS New';
+
                 Image = MaintenanceRegistrations;
                 Promoted = true;
                 PromotedCategory = Process;

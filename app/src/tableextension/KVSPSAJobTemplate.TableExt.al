@@ -39,91 +39,91 @@ tableextension 50133 "HISKVSPSAJob Template" extends "KVSPSAJob Template"
         {
             Caption = 'Individual Field Caption 1';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50501; "HISIndividual Field Value 1"; Text[50])
         {
             Caption = 'Individual Field Value 1';
             CaptionClass = GetIndividualFieldCaption(1);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50502; "HISIndividual Field Caption 2"; Text[50])
         {
             Caption = 'Individual Field Caption 2';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50503; "HISIndividual Field Value 2"; Text[50])
         {
             Caption = 'Individual Field Value 2';
             CaptionClass = GetIndividualFieldCaption(2);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50504; "HISIndividual Field Caption 3"; Text[50])
         {
             Caption = 'Individual Field Caption 3';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50505; "HISIndividual Field Value 3"; Text[50])
         {
             Caption = 'Individual Field Value 3';
             CaptionClass = GetIndividualFieldCaption(3);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50506; "HISIndividual Field Caption 4"; Text[50])
         {
             Caption = 'Individual Field Caption 4';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50507; "HISIndividual Field Value 4"; Text[50])
         {
             Caption = 'Individual Field Value 4';
             CaptionClass = GetIndividualFieldCaption(4);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50508; "HISIndividual Field Caption 5"; Text[50])
         {
             Caption = 'Individual Field Caption 5';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50509; "HISIndividual Field Value 5"; Text[50])
         {
             Caption = 'Individual Field Value 5';
             CaptionClass = GetIndividualFieldCaption(5);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50510; "HISIndividual Field Caption 6"; Text[50])
         {
             Caption = 'Individual Field Caption 6';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50512; "HISIndividual Field Value 6"; Text[50])
         {
             Caption = 'Individual Field Value 6';
             CaptionClass = GetIndividualFieldCaption(6);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50513; "HISAdministration Job"; Boolean)
         {
             Caption = 'Administration Job';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50800; "HISOutline Agreement No."; Code[20])
         {
             Caption = 'Outline Agreement No.';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             TableRelation = "HISOutline Agreement";
         }
     }

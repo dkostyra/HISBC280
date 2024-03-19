@@ -204,7 +204,7 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
             Caption = 'Actual Quantity';
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
-            Description = 'KVS001.stw';
+
 
             trigger OnValidate()
             var
@@ -349,7 +349,7 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
             AutoFormatType = 1;
             Caption = 'Outstanding Amount (LCY) excl. VAT With Overhead Level 1';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50601; "HISOutstAmt w. OH Lvl 2 (LCY)"; Decimal)
@@ -433,7 +433,7 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
     DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
     VerifyItemLineDim;
     // HIS.DAKO++
-    DimMgt.ValidateJobNoToPurchLine(Rec,FieldNumber,ShortcutDimCode);
+    ValidateJobNoToPurchLine(FieldNumber,ShortcutDimCode);
     // HIS.DAKO--
     */
     //end;
@@ -550,4 +550,25 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
     // stop kvsxxx.mz
     */
     //end;
+
+    local procedure onaftervalidateshortcutdim(FieldNumber: Integer; ShortcutDimCode: Code[20])
+    begin
+        ValidateJobNoToPurchLine(FieldNumber, ShortcutDimCode);
+    end;
+
+
+    internal PROCEDURE ValidateJobNoToPurchLine(FieldNumber: Integer; ShortcutDimCode: Code[20]);
+    VAR
+        ExtDimensionMgt: Codeunit HISExtDimensionMgt;
+        JobNoDimValue: Code[20];
+    BEGIN
+        IF Rec."Job No." <> '' THEN
+            exit;
+
+        JobNoDimValue := ExtDimensionMgt.GetJobNoFromShortCutDim(ShortcutDimCode, FieldNumber);
+
+        Rec.VALIDATE("Job No.", JobNoDimValue);
+        Rec.MODIFY;
+    END;
+
 }

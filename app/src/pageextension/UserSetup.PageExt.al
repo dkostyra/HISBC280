@@ -42,7 +42,7 @@ pageextension 50047 "HISUser Setup" extends "User Setup"
             field("HISUser Full Name"; Rec."HISUser Full Name")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
                 DrillDown = false;
             }
         }
@@ -51,17 +51,17 @@ pageextension 50047 "HISUser Setup" extends "User Setup"
             field("HISAllow Purch. Order Release"; Rec."HISAllow Purch. Order Release")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
             }
             field(HISAllowPurchInvoiceRelease; Rec.HISAllowPurchInvoiceRelease)
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISAllow aWF To-Do deletion"; Rec."HISAllow aWF To-Do deletion")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Service Resp. Ctr. Filter")
@@ -76,33 +76,33 @@ pageextension 50047 "HISUser Setup" extends "User Setup"
             field("HISCost Center Filter ZDE"; Rec."HISCost Center Filter ZDE")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
 
             field("HISAllow Job Status Change"; Rec."HISAllow Job Status Change")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field(HISAllowJobPostingQuoteChange; Rec.HISAllowJobPostingQuoteChange)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISSAP Interface Administrator"; Rec."HISSAP Interface Administrator")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field(HISAllowSalesPostingwoJobNo; Rec.HISAllowSalesPostingwoJobNo)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISAllowPurchPostingwoJob No."; Rec."HISAllowPurchPostingwoJob No.")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISAllow Equipment License"; Rec."HISAllow Equipment License")
             {
@@ -119,32 +119,32 @@ pageextension 50047 "HISUser Setup" extends "User Setup"
             field("HISCompliance Officer"; Rec."HISCompliance Officer")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISCompany Location Code"; Rec."HISCompany Location Code")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISEdit Job Closing"; Rec."HISEdit Job Closing")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISEdit Job Sales Correction"; Rec."HISEdit Job Sales Correction")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISSet Job Status to Completed"; Rec."HISSet Job Status to Completed")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISUpdate Prices In Entries"; Rec."HISUpdate Prices In Entries")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 Visible = false;
             }
             field("HISAll Vendors visible"; Rec."HISAll Vendors visible")

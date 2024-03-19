@@ -16,12 +16,12 @@ pageextension 50237 "HISKVSPSAHR Cockpit Setup" extends "KVSPSAHR Cockpit Setup"
             field(HISUseNofromEmployeeVendor; Rec.HISUseNofromEmployeeVendor)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISUse No. from Employee/Res."; Rec."HISUse No. from Employee/Res.")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
         addafter(ResPricesMandatory)
@@ -29,7 +29,7 @@ pageextension 50237 "HISKVSPSAHR Cockpit Setup" extends "KVSPSAHR Cockpit Setup"
             field("HISDefault Effort Type Code"; Rec."HISDefault Effort Type Code")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
     }

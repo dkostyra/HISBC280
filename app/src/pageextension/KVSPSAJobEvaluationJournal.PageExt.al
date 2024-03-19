@@ -15,7 +15,7 @@ pageextension 50251 "HISKVSPSAJobEvaluationJournal" extends "KVSPSAJob Evaluatio
             field("HISG/L Integration"; Rec."G/L Integration")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
     }

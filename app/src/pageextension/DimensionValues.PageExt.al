@@ -19,41 +19,41 @@ pageextension 50093 "HISDimension Values" extends "Dimension Values"
             field(HISDescription; Rec.HISDescription)
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISIdentification Code"; Rec."HISIdentification Code")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISJob No."; Rec."HISJob No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 DrillDown = false;
             }
             field("HISJob Description"; Rec."HISJob Description")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 DrillDown = false;
             }
             field("HISJob Cost center"; Rec."HISJob Cost center")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 DrillDown = false;
             }
             field("HISResponsible Code"; Rec."HISResponsible Code")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 DrillDown = false;
             }
             field("HISResponsible Name"; Rec."HISResponsible Name")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 DrillDown = false;
             }
             field("HISResponsible Cost Center Code"; GetResponsibleCostCenter())
@@ -66,7 +66,7 @@ pageextension 50093 "HISDimension Values" extends "Dimension Values"
             field("HISNo. of Sets Used"; Rec."HISNo. of Sets Used")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISAdmin. Project Code"; Rec."HISAdmin. Project Code")
             {
@@ -82,7 +82,7 @@ pageextension 50093 "HISDimension Values" extends "Dimension Values"
             {
                 ApplicationArea = All;
                 Caption = 'Dimension Mapping';
-                Description = 'KVS New';
+
                 Image = MapAccounts;
                 RunObject = page "HISDimension Mapping List";
                 RunPageLink = "Dimension Code" = field("Dimension Code");

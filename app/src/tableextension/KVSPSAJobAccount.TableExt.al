@@ -51,7 +51,7 @@ tableextension 50130 "HISKVSPSAJob Account" extends "KVSPSAJob Account"
                                                                                       "Shortcut Dimension 2 Code" = field("Global Dimension 2 Filter"),
                                                                                       "Planned Receipt Date" = field("Date Filter")));
             Caption = 'Amount Received Not Invoiced (LCY)';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }

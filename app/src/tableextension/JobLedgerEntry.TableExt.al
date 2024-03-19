@@ -62,7 +62,7 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
             BlankZero = true;
             Caption = 'Overhead Level 1 (LCY)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50501; "HISOverhead Level 2 (LCY)"; Decimal)
@@ -72,7 +72,7 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
             BlankZero = true;
             Caption = 'Overhead Level 2 (LCY)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50502; "HISAdministrationOverhead(LCY)"; Decimal)
@@ -82,7 +82,7 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
             BlankZero = true;
             Caption = 'Administration Overhead (LCY)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50503; "HISSales Overhead (LCY)"; Decimal)
@@ -92,7 +92,7 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
             BlankZero = true;
             Caption = 'Sales Overhead (LCY)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50504; "HISRisk Overhead (LCY)"; Decimal)
@@ -102,7 +102,7 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
             BlankZero = true;
             Caption = 'Risk Overhead (LCY)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50505; "HISInterest Overhead (LCY)"; Decimal)
@@ -112,7 +112,7 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
             BlankZero = true;
             Caption = 'Interest Overhead (LCY)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50509; "HISTotalCostwithOverhead (LCY)"; Decimal)
@@ -122,14 +122,14 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
             BlankZero = true;
             Caption = 'Total Cost including Overhead (LCY)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50800; "HISOutline Agreement No."; Code[20])
         {
             Caption = 'Outline Agreement No.';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
             TableRelation = "HISOutline Agreement";
         }

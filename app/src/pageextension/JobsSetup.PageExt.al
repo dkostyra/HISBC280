@@ -53,37 +53,37 @@ pageextension 50088 "HISJobs Setup" extends "Jobs Setup"
                 field("HISIgnore No. Series Job Template"; Rec."HISIgnoreNoSeries Job Template")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISBudget Block in Order"; Rec."HISBudget Block in Order")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISDef. Job Value Forecast Filter"; Rec."HISDefJobValue Forecast Filter")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISItem No. for Job Shipment"; Rec."HISItem No. for Job Shipment")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISConf. Release Close Job Card"; Rec."HISConfRelease Close Job Card")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISAllow Neg. Values in Forecast"; Rec."HISAllowNegValues in Forecast")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISOverhead Surcharge %"; Rec."HISOverhead Surcharge %")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISUpd. Unit Cost for Job Shipmt."; Rec."HISUpdUnitCost for Job Shipmt.")
                 {
@@ -134,7 +134,7 @@ pageextension 50088 "HISJobs Setup" extends "Jobs Setup"
             {
                 ApplicationArea = All;
                 Caption = 'Job automatic Dimension Mapping';
-                Description = 'KVS New';
+
                 Image = LinkAccount;
                 Promoted = true;
                 PromotedCategory = Process;

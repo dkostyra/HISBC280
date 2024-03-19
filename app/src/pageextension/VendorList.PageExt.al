@@ -49,27 +49,27 @@ pageextension 50012 "HISVendor List" extends "Vendor List"
             field(HISAddress; Rec.Address)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISAddress 2"; Rec."Address 2")
             {
                 ApplicationArea = All;
-                Description = 'KVS NEw';
+
             }
             field("HISName 2"; Rec."Name 2")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field(HISCity; Rec.City)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field(HISBalance; Rec.Balance)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISRegistration No."; Rec."Registration Number")
             {
@@ -78,23 +78,23 @@ pageextension 50012 "HISVendor List" extends "Vendor List"
             field("HISOur Account No."; Rec."Our Account No.")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISVAT Registration No."; Rec."VAT Registration No.")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISPayment Method Code"; Rec."Payment Method Code")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field(HISGetAttributes; GetAttributes())
             {
                 ApplicationArea = All;
                 Caption = 'Assigned Attributes';
-                Description = 'HIS New';
+
                 Editable = false;
                 ToolTip = 'Cannot be filtered';
             }
@@ -105,12 +105,12 @@ pageextension 50012 "HISVendor List" extends "Vendor List"
             field("HISPurchases (LCY)"; Rec."Purchases (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISNet Change (LCY)"; Rec."Net Change (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
             }
             field("HISAudit Result"; Rec."HISAudit Result")
             {

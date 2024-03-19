@@ -8,28 +8,28 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
             field("HISJob Responsibility Center"; Rec."HISJob Responsibility Center")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISJob Person Responsible"; Rec."HISJob Person Responsible")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISJob Responsible Name"; Rec."HISJob Responsible Name")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 DrillDown = false;
             }
             field(HISJobPersonResponsibleSubst; Rec.HISJobPersonResponsibleSubst)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISJob Responsible Subst. Name"; Rec."HISJob Responsible Subst. Name")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 DrillDown = false;
             }
         }
@@ -38,34 +38,34 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
             group(HISStatus)
             {
                 Caption = 'Status';
-                Description = 'HIS New';
+
                 field("HISDegree of Completion"; Rec."HISDegree of Completion")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISProject Phase"; Rec."HISProject Phase")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISStatus Summary"; Rec."HISStatus Summary")
                 {
                     ApplicationArea = All;
                     ColumnSpan = 2;
-                    Description = 'HIS New';
+
                     MultiLine = true;
                     RowSpan = 2;
                 }
                 field("HISAcceptance Date"; Rec."HISAcceptance Date")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISBudget Status"; Rec."HISBudget Status")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                     StyleExpr = StyleBudget;
 
                     trigger OnValidate()
@@ -76,7 +76,7 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
                 field("HISAppointment Status"; Rec."HISAppointment Status")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                     StyleExpr = StyleAppointment;
 
                     trigger OnValidate()
@@ -87,7 +87,7 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
                 field("HISQuality Status"; Rec."HISQuality Status")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                     StyleExpr = StyleQuality;
 
                     trigger OnValidate()
@@ -98,7 +98,7 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
                 field("HISResource Status"; Rec."HISResource Status")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                     StyleExpr = StyleResource;
 
                     trigger OnValidate()
@@ -109,7 +109,7 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
                 field("HISRisk Status"; Rec."HISRisk Status")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                     StyleExpr = StyleRisk;
 
                     trigger OnValidate()
@@ -140,7 +140,7 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
             {
                 ApplicationArea = All;
                 Caption = 'Create Forecast Batch';
-                Description = 'KVS New';
+
                 Ellipsis = true;
                 Image = CreateLinesFromJob;
                 RunObject = report "HISCreate Job Forecast Batch";
@@ -149,7 +149,7 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
             {
                 ApplicationArea = All;
                 Caption = 'Delete Open Forecasts';
-                Description = 'KVS New';
+
                 Ellipsis = true;
                 Image = Delete;
                 RunObject = report "HISDelete Job Forecasts";
@@ -161,7 +161,7 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
             {
                 ApplicationArea = All;
                 Caption = 'Excel Export/Import';
-                Description = 'HIS New';
+
                 Image = Excel;
 
                 trigger OnAction()

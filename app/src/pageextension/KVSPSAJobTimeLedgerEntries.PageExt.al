@@ -15,12 +15,12 @@ pageextension 50180 "HISKVSPSAJob-TimeLedgerEntries" extends "KVSPSAJob-Time Led
             field("HISShortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISShortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Visible = false;
             }
         }

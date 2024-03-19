@@ -29,7 +29,7 @@ pageextension 50118 "HISPurchase Order Archive" extends "Purchase Order Archive"
             field("HISPosting Description"; Rec."Posting Description")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter(PurchLinesArchive)

@@ -58,7 +58,7 @@ tableextension 50138 "HISKVSPSAJobBudgetLineTemplate" extends "KVSPSA Job Budget
         {
             Caption = 'Purchase By Vendor';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             TableRelation = Vendor;
 
             trigger OnLookup()
@@ -77,7 +77,7 @@ tableextension 50138 "HISKVSPSAJobBudgetLineTemplate" extends "KVSPSA Job Budget
             AutoFormatType = 2;
             Caption = 'Direct Unit Cost (LCY)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50050; "HISBudget Calculation"; Boolean)
         {
@@ -89,7 +89,7 @@ tableextension 50138 "HISKVSPSAJobBudgetLineTemplate" extends "KVSPSA Job Budget
         {
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             TableRelation = "HISEffort Type";
         }
     }

@@ -61,7 +61,7 @@ pageextension 50238 "HISKVSPSAHR Cockpit Card" extends "KVSPSAHR Cockpit Card"
             field("HISEmployee Type"; Rec."HISEmployee Type")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("E-Mail Business")
@@ -76,7 +76,7 @@ pageextension 50238 "HISKVSPSAHR Cockpit Card" extends "KVSPSAHR Cockpit Card"
             field("HISCompany Location Code"; Rec."HISCompany Location Code")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISAdministration Project No."; Rec."HISAdministration Project No.")
             {

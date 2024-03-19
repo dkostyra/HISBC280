@@ -35,11 +35,11 @@ pageextension 50241 "HISKVSPSAZDE Time Recording" extends "KVSPSAZDE Time Record
             // group("Hörmann")
             // {
             //     Caption = 'Hörmann';
-            //     Description = 'KVS New';
+            //     
             //     action(HISKVS_CopyFromLastZDE)
             //     {
             //         Caption = 'Initialize from last ZDE-Card';
-            //         Description = 'KVS New';
+            //         
             //         Enabled = IsOpenZDE;
             //         Image = CopyWorksheet;
             //         Promoted = true;
@@ -55,13 +55,13 @@ pageextension 50241 "HISKVSPSAZDE Time Recording" extends "KVSPSAZDE Time Record
             // }
             // area(reporting)
             // {
-            //     Description = 'KVS New';
+            //     
             // }
             action("HISTime Card")
             {
                 ApplicationArea = All;
                 Caption = 'Time Card';
-                Description = 'KVS New';
+
                 Image = "Report";
                 Promoted = true;
                 PromotedCategory = "Report";
@@ -78,7 +78,7 @@ pageextension 50241 "HISKVSPSAZDE Time Recording" extends "KVSPSAZDE Time Record
             {
                 ApplicationArea = All;
                 Caption = 'Job Ledger Entries';
-                Description = 'KVS New';
+
                 Image = "Report";
                 Promoted = true;
                 PromotedCategory = "Report";
@@ -95,7 +95,7 @@ pageextension 50241 "HISKVSPSAZDE Time Recording" extends "KVSPSAZDE Time Record
             {
                 ApplicationArea = All;
                 Caption = 'Job Time Entries';
-                Description = 'KVS New';
+
                 Image = "Report";
                 Promoted = true;
                 PromotedCategory = "Report";

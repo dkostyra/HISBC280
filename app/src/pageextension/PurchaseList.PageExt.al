@@ -16,7 +16,7 @@ pageextension 50030 "HISPurchase List" extends "Purchase List"
             field("HISPosting Description"; Rec."Posting Description")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Visible = false;
             }
         }
@@ -29,41 +29,41 @@ pageextension 50030 "HISPurchase List" extends "Purchase List"
             field("HISaWF - Project No."; Rec."HISaWF - Project No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Visible = false;
             }
             field("HISaWF Status Code"; Rec."HISaWF Status Code")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISaWF Status Name"; Rec."HISaWF Status Name")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Visible = false;
             }
             field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Visible = false;
             }
             field("HISaWF Amount"; Rec."HISaWF Amount")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Visible = false;
             }
             field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Visible = false;
             }
         }

@@ -48,7 +48,7 @@ pageextension 50086 "HISPurchases & Payables Setup" extends "Purchases & Payable
             field("HISArchiving Purchase Invoice"; Rec."HISArchiving Purchase Invoice")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
             }
 
             group("Hörmann")
@@ -57,7 +57,7 @@ pageextension 50086 "HISPurchases & Payables Setup" extends "Purchases & Payable
                 field("HISDummy Vendor No."; Rec."HISDummy Vendor No.")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                     ShowMandatory = true;
                 }
                 field("HISVendor Filter"; Rec."HISVendor Filter")
@@ -67,82 +67,82 @@ pageextension 50086 "HISPurchases & Payables Setup" extends "Purchases & Payable
                 field(HISCrPurchQuoPermRoleID; Rec.HISCrPurchQuoPermRoleID)
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field(HISCrPurchOrdPermRoleID; Rec.HISCrPurchOrdPermRoleID)
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field(HISCrPurchInvPermRoleID; Rec.HISCrPurchInvPermRoleID)
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field(HISCrPurchCrMePermRoleID; Rec.HISCrPurchCrMePermRoleID)
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field(HISCrPurchBlOrdPermRoleID; Rec.HISCrPurchBlOrdPermRoleID)
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field(HISCrPurchRetOPermRoleID; Rec.HISCrPurchRetOPermRoleID)
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISText Code for Purch. Spec."; Rec."HISText Code for Purch. Spec.")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISShow Workflows Order"; Rec."HISShow Workflows Order")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISShow Workflows Invoice"; Rec."HISShow Workflows Invoice")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISShow Workflows Credit Memo"; Rec."HISShow Workflows Credit Memo")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field(HISNoDocumentPostingwoJobNo; Rec.HISNoDocumentPostingwoJobNo)
                 {
                     ApplicationArea = All;
-                    Description = 'KVS NEw';
+
                 }
                 field(HISSetPurchaserinPurchDoc; Rec.HISSetPurchaserinPurchDoc)
                 {
                     ApplicationArea = All;
-                    Description = 'HIS NEw';
+
                 }
                 field("HISInitial Purchase Order Type"; Rec."HISInitial Purchase Order Type")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field(HISInterdictDelofReleasedPO; Rec.HISInterdictDelofReleasedPO)
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field(HISUseItemDescrforCrossRef; Rec.HISUseItemDescrforCrossRef)
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISCheck Min. Order Value"; Rec."HISCheck Min. Order Value")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS NEw';
+
                 }
                 field("HISUse Finish Entry"; Rec."HISUse Finish Entry")
                 {

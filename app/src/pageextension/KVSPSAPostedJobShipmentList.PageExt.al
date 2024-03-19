@@ -30,7 +30,7 @@ pageextension 50220 "HISKVSPSAPostedJobShipmentList" extends "KVSPSAPosted Job S
             {
                 ApplicationArea = All;
                 Caption = 'Print Shipment';
-                Description = 'KVS New';
+
                 Ellipsis = true;
                 Image = Print;
                 Promoted = true;

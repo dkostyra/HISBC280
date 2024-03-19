@@ -92,7 +92,7 @@ tableextension 50164 "HISKVSPSAJob Forecast Header" extends "KVSPSAJob Forecast 
         {
             Caption = 'Job Responsibility Center';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
             TableRelation = "Responsibility Center";
         }
@@ -100,7 +100,7 @@ tableextension 50164 "HISKVSPSAJob Forecast Header" extends "KVSPSAJob Forecast 
         {
             Caption = 'Job Person Responsible';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
             TableRelation = Resource;
         }
@@ -108,7 +108,7 @@ tableextension 50164 "HISKVSPSAJob Forecast Header" extends "KVSPSAJob Forecast 
         {
             CalcFormula = lookup(Resource.Name where("No." = field("HISJob Person Responsible")));
             Caption = 'Job Responsible Name';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -116,7 +116,7 @@ tableextension 50164 "HISKVSPSAJob Forecast Header" extends "KVSPSAJob Forecast 
         {
             Caption = 'Job Person Responsible Substitute';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
             TableRelation = Resource;
         }
@@ -124,7 +124,7 @@ tableextension 50164 "HISKVSPSAJob Forecast Header" extends "KVSPSAJob Forecast 
         {
             CalcFormula = lookup(Resource.Name where("No." = field(HISJobPersonResponsibleSubst)));
             Caption = 'Job Responsible Substitute Name';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }

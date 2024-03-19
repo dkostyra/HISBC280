@@ -65,21 +65,21 @@ tableextension 50166 "HISKVSPSAFC Hist. Data" extends "KVSPSAFC Hist. Data"
             BlankZero = true;
             Caption = 'Total Cost including Overhead (LCY)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50600; HISJobForecastDetailLineNo; Integer)
         {
             Caption = 'Job Forecast Detail Line No.';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50601; "HISBudget Line No."; Integer)
         {
             Caption = 'Budget Line No.';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
 

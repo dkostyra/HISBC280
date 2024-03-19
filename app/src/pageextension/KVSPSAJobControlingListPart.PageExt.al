@@ -18,12 +18,12 @@ pageextension 50232 "HISKVSPSAJobControlingListPart" extends "KVSPSAJob Controli
             field("HISSell-to Name"; Rec."Sell-to Customer Name")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISBill-to Name"; Rec."Bill-to Name")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
         addafter(PersonResponsible)
@@ -31,7 +31,7 @@ pageextension 50232 "HISKVSPSAJobControlingListPart" extends "KVSPSAJob Controli
             field("HISResponsible Name"; Rec."KVSPSAResponsible Name")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 DrillDown = false;
             }
         }

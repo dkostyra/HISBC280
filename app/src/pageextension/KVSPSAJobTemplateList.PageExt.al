@@ -15,7 +15,7 @@ pageextension 50227 "HISKVSPSAJob Template List" extends "KVSPSAJob Template Lis
             field("HISOutline Agreement No."; Rec."HISOutline Agreement No.")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 Visible = false;
             }
         }

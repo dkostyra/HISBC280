@@ -1,5 +1,3 @@
-/*
-// ToDo : Missing Field "Lost Jobs as PM"
 pageextension 50203 HISpageextension50203 extends KVSPSAProjectManagerActivit
 {
     // #1..53
@@ -14,11 +12,11 @@ pageextension 50203 HISpageextension50203 extends KVSPSAProjectManagerActivit
     {
         addafter(CompletedJobsasPM)
         {
-            field("HISLost Jobs as PM"; Rec."Lost Jobs as PM")
+            field("HISLost Jobs as PM"; Rec."HISLost Jobs as PM")
             {
-                Description = 'KVS New';
+                ApplicationArea = All;
+                DrillDownPageId = "Job List";
             }
         }
     }
 }
-*/

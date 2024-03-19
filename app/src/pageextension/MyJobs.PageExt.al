@@ -18,7 +18,7 @@ pageextension 50157 "HISMy Jobs" extends "My Jobs"
                 AutoFormatExpression = '';
                 AutoFormatType = 1;
                 Caption = 'Quote Value (LCY)';
-                Description = 'KVS New';
+
                 Editable = false;
             }
         }

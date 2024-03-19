@@ -128,7 +128,7 @@ pageextension 50287 "HISCRK Setup" extends "CRK Setup"
             field("HISTravel-Type Freileitung"; Rec."HISTravel-Type Freileitung")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             group(HISGrpArrivalDepartureDays)
             {
@@ -136,22 +136,22 @@ pageextension 50287 "HISCRK Setup" extends "CRK Setup"
                 field("HISDaily Total"; Rec."HISDaily Total")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISVoucher Type Lodging fix rate"; Rec."HISVoucherTypeLodging fix rate")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISVoucher Type Lodging taxable"; Rec."HISVoucherType Lodging taxable")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISVoucher Type Lodging taxed"; Rec."HISVoucher Type Lodging taxed")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
             }
             group(HISGrpDuringTheTravel)
@@ -160,22 +160,22 @@ pageextension 50287 "HISCRK Setup" extends "CRK Setup"
                 field("HISDaily Total 2"; Rec."HISDaily Total 2")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISVouch. Type Lodging fix rate 2"; Rec."HISVouchTypeLodging fix rate 2")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISVoucher Type Lodging taxable 2"; Rec."HISVoucherTypeLodgingtaxable 2")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISVoucher Type Lodging taxed 2"; Rec."HISVoucherType Lodging taxed 2")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
             }
         }

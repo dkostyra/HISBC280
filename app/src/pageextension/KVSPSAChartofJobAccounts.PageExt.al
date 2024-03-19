@@ -15,7 +15,7 @@ pageextension 50184 "HISKVSPSAChart of Job Accounts" extends "KVSPSAChart of Job
             field("HISAmt. Rcd. Not Inv. (LCY)"; Rec."HISAmt. Rcd. Not Inv. (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
     }

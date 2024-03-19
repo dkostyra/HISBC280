@@ -14,7 +14,7 @@ pageextension 50205 "HISKVSPSAJob FactBox" extends "KVSPSAJob FactBox"
             field("HISPurch. Liability w. OH.L1(LCY)"; Rec."HISPurchLiability w OH.L1(LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
     }

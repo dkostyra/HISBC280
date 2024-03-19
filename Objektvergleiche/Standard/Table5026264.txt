@@ -2,9 +2,10 @@ OBJECT Table 5026264 PSA Job PSP Line
 {
   OBJECT-PROPERTIES
   {
-    Date=13.08.20;
-    Time=12:00:00;
-    Version List=PSA14.00.30,AZ10.00;
+    Date=07.03.24;
+    Time=10:29:10;
+    Modified=Yes;
+    Version List=PSA14.00.30,AZ10.00,HIS14.00,KVS14.36;
   }
   PROPERTIES
   {
@@ -12,6 +13,7 @@ OBJECT Table 5026264 PSA Job PSP Line
                 TableData 5025860=rimd,
                 TableData 5025861=rimd,
                 TableData 5026264=m;
+    DataCaptionFields=Job No.,Version No.,Line No.;
     OnInsert=BEGIN
                Job.GET("Job No.");
                GetPSPHeader;
@@ -147,6 +149,7 @@ OBJECT Table 5026264 PSA Job PSP Line
 
     CaptionML=[DEU=Projekt PSP-Zeile;
                ENU=Job PSP-Line];
+    Description=KVS: Add DatacaptionFields;
     PasteIsValid=No;
     LookupPageID=Page5026262;
     DrillDownPageID=Page5026262;
@@ -394,8 +397,12 @@ OBJECT Table 5026264 PSA Job PSP Line
 
                                                                 // start psa110.mr + psa116.mr + psa126.mr + PSA186.stw
                                                                 IF (Type = Type::"Work Package") AND ("Line No." <> 0) THEN BEGIN
-                                                                  "Starting Date" := Job."Starting Date";
-                                                                  "Ending Date" := Job."Ending Date";
+                                                                  // START KVS001.stw
+                                                                  // "Starting Date" := Job."Starting Date";
+                                                                  "Starting Date" := ExtPSAJobPSPLine.GetStartingDate(Rec);
+                                                                  // "Ending Date" := Job."Ending Date";
+                                                                  "Ending Date" := ExtPSAJobPSPLine.GetEndingDate(Rec);
+                                                                  // STOP KVS001.stw
                                                                   // START PSA193.stw
                                                                   VALIDATE("Ending Date"); // Calculate duration?
                                                                   // STOP PSA193.stw
@@ -526,6 +533,9 @@ OBJECT Table 5026264 PSA Job PSP Line
                                                                 Description := WorkPackage.Description;
                                                                 // start psa141.mr
                                                                 "Description 2" := WorkPackage."Description 2";
+                                                                // HIS301.DAKO++
+                                                                "Differ. Budget Calculation" := WorkPackage."Differ. Budget Calculation";
+                                                                // HIS301.DAKO--
                                                                 // START PSA193.stw
                                                                 GetDiffSalesText;
                                                                 // STOP PSA193.stw
@@ -550,8 +560,15 @@ OBJECT Table 5026264 PSA Job PSP Line
 
                                                                 VALIDATE("Work Type Code",WorkPackage."Work Type Code");
 
+                                                                // HIS168.DAKO++
+                                                                "Work Status" := WorkPackage."Work Status";
+                                                                // HIS168.DAKO--
+
                                                                 "Time Posting w. Progress" := WorkPackage."Time Posting w. Progress";
-                                                                IF Job.Status = Job.Status::Completed THEN
+                                                                // START KVS001.stw
+                                                                // IF Job.Status = Job.Status::Completed THEN
+                                                                IF Job.Status IN [Job.Status::Completed,Job.Status::Lost] THEN
+                                                                // STOP KVS013.stw
                                                                   Requisition := FALSE
                                                                 ELSE
                                                                   Requisition := WorkPackage.Requisition;
@@ -600,6 +617,14 @@ OBJECT Table 5026264 PSA Job PSP Line
                                                                 // START PSA193.stw
                                                                 "No Consideration in Planning" := WorkPackage."No Consideration in Planning";
                                                                 // STOP PSA193.stw
+                                                                // START KVS001.stw
+                                                                Addendum := WorkPackage.Addendum;
+                                                                // STOP KVS001.stw
+
+                                                                // HIS397.DAKO++
+                                                                IF CurrFieldNo <> 0 THEN
+                                                                  "Sales Budget Blocked" := WorkPackage."Sales Budget Blocked";
+                                                                // HIS397.DAKO--
 
                                                                 GetJob;
                                                                 // START PSA162.stw
@@ -734,6 +759,12 @@ OBJECT Table 5026264 PSA Job PSP Line
                                                                 CheckJobBlocked(TRUE,FALSE,FALSE);
                                                                 // STOP PSA193.stw + PSA213.stw
 
+                                                                // START KVS001.stw
+                                                                VALIDATE("Unit Cost (LCY)",
+                                                                  AdditionMgt.CalculateUnitCostFromDirectCostWithAddition(
+                                                                    "Direct Unit Cost (LCY)",0,"Job No.",ExtPSAJobPSPLine.GetGenProductPostingGrp(Rec),"Starting Date"));
+                                                                // STOP KVS001.stw
+
                                                                 CalcAmounts;
                                                               END;
 
@@ -752,6 +783,8 @@ OBJECT Table 5026264 PSA Job PSP Line
                                                    CaptionML=[DEU=Einstandspreis (MW);
                                                               ENU=Unit Cost (LCY)];
                                                    BlankZero=Yes;
+                                                   Description=KVS Editable no;
+                                                   Editable=No;
                                                    AutoFormatType=2 }
     { 14  ;   ;Total Cost (Budget LCY);Decimal    ;FieldClass=FlowField;
                                                    CalcFormula=Sum("PSA Job Budget Entry"."Total Cost (LCY)" WHERE (Job No.=FIELD(Job No.),
@@ -1033,9 +1066,10 @@ OBJECT Table 5026264 PSA Job PSP Line
                                                    CalcFormula=Lookup(Job.Status WHERE (No.=FIELD(Job No.)));
                                                    CaptionML=[DEU=Projektstatus;
                                                               ENU=Job Status];
-                                                   OptionCaptionML=[DEU=Planung,Angebot,Auftrag,Abgeschlossen;
-                                                                    ENU=Planning,Quote,Order,Completed];
-                                                   OptionString=Planning,Quote,Order,Completed;
+                                                   OptionCaptionML=[DEU=Planung,Angebot,Auftrag,Abgeschlossen,,,,,Verloren;
+                                                                    ENU=Planning,Quote,Order,Completed,,,,,Lost];
+                                                   OptionString=Planning,Quote,Order,Completed,,,,,Lost;
+                                                   Description=KVS Extend with Lost;
                                                    Editable=No }
     { 41  ;   ;Work Status         ;Option        ;OnValidate=BEGIN
                                                                 // start PSA197.mr
@@ -1047,9 +1081,12 @@ OBJECT Table 5026264 PSA Job PSP Line
                                                                     ChangeInvSuspToLinkedPSPLines;
                                                                 // stop PSA197.mr
 
-                                                                // START PSA193.stw + PSA213.stw
-                                                                CheckJobBlocked(TRUE,FALSE,FALSE);
-                                                                // STOP PSA193.stw + PSA213.stw
+                                                                // START KVS002.stw
+                                                                IF NOT SkipBlockedCheck THEN
+                                                                // STOP KVS002.stw
+                                                                  // START PSA193.stw + PSA213.stw
+                                                                  CheckJobBlocked(TRUE,FALSE,FALSE);
+                                                                  // STOP PSA193.stw + PSA213.stw
 
                                                                 // start psa166.mr
                                                                 CALCFIELDS("Job Status");
@@ -1062,7 +1099,10 @@ OBJECT Table 5026264 PSA Job PSP Line
                                                                 // START PSA186.stw
                                                                 GetJobSetup;
                                                                 // STOP PSA186.stw
-                                                                IF NOT JobSetup."Job Posting in Quote" AND
+                                                                // START KVS001.stw
+                                                                // IF NOT JobSetup."Default Job Posting in Quote" AND
+                                                                IF NOT ExtPSAJobPSPLine.IsPostingInQuoteAllowed(Rec) AND
+                                                                // STOP KVS001.stw
                                                                    (("Work Status" = "Work Status"::"in progress") OR
                                                                     ("Work Status" = "Work Status"::open)) AND
                                                                    (Status = Status::Quote)
@@ -1703,9 +1743,12 @@ OBJECT Table 5026264 PSA Job PSP Line
 
                                                    CaptionML=[DEU=Fertigstellungsgrad %;
                                                               ENU=Job Progress %];
+                                                   DecimalPlaces=2:2;
                                                    MinValue=0;
                                                    MaxValue=100;
-                                                   BlankZero=Yes }
+                                                   BlankZero=Yes;
+                                                   Description=KVS Editable No, Decimalplaces = 2:2;
+                                                   Editable=No }
     { 121 ;   ;Posting Progress %  ;Decimal       ;CaptionML=[DEU=Verbrauchsfortschritt %;
                                                               ENU=Posting Progress %];
                                                    BlankZero=Yes;
@@ -2157,7 +2200,10 @@ OBJECT Table 5026264 PSA Job PSP Line
                                                                 // START PSA186.stw
                                                                 GetJobSetup;
                                                                 // STOP PSA186.stw
-                                                                IF NOT JobSetup."Job Posting in Quote" AND
+                                                                // START KVS001.stw
+                                                                // IF NOT JobSetup."Default Job Posting in Quote" AND
+                                                                IF NOT ExtPSAJobPSPLine.IsPostingInQuoteAllowed(Rec) AND
+                                                                // STOP KVS001.stw
                                                                    ("Work Status" = "Work Status"::"in progress") AND
                                                                    (Status = Status::Quote)
                                                                 THEN
@@ -2205,7 +2251,10 @@ OBJECT Table 5026264 PSA Job PSP Line
                                                                 END;
 
                                                                 // start psa133.mr
-                                                                IF NOT JobSetup."Job Posting in Quote" AND
+                                                                // START KVS001.stw
+                                                                // IF NOT JobSetup."Default Job Posting in Quote" AND
+                                                                IF NOT ExtPSAJobPSPLine.IsPostingInQuoteAllowed(Rec) AND
+                                                                // STOP KVS001.stw
                                                                    (Status = Status::Quote)
                                                                 THEN BEGIN
                                                                   CALCFIELDS("Usage Quantity (Base)","Sale Quantity (Base)");
@@ -2890,6 +2939,575 @@ OBJECT Table 5026264 PSA Job PSP Line
                                                               ENU=HOAI Line];
                                                    Description=PSA234.psc;
                                                    Editable=No }
+    { 50000;  ;Customer Reference  ;Code30        ;TableRelation="Customer Reference"."Customer Reference No.";
+                                                   OnValidate=VAR
+                                                                rBudgetLine@50000 : Record 5026261;
+                                                              BEGIN
+                                                                // HIS146.DAKO++
+                                                                IF "Customer Reference" <> '' THEN BEGIN
+                                                                  rBudgetLine.SETRANGE("Job No.","Job No.");
+                                                                  rBudgetLine.SETRANGE("Job Budget Name","Job Budget Name");
+                                                                  rBudgetLine.SETRANGE("Version No.","Version No.");
+                                                                  rBudgetLine.SETRANGE("PSP Line No.","Line No.");
+                                                                  IF rBudgetLine.FINDSET(TRUE) THEN
+                                                                    REPEAT
+                                                                      IF rBudgetLine."Customer Reference" = '' THEN BEGIN
+                                                                        rBudgetLine."Customer Reference" := "Customer Reference";
+                                                                        rBudgetLine.MODIFY;
+                                                                      END;
+                                                                    UNTIL rBudgetLine.NEXT = 0;
+                                                                END;
+                                                                // HIS146.DAKO--
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              rJob@50002 : Record 167;
+                                                              rCustRef@50001 : Record 50002;
+                                                              fCustRef@50000 : Page 50016;
+                                                            BEGIN
+                                                              // HIS126.DAKO++
+                                                              rJob.GET("Job No.");
+                                                              FILTERGROUP(2);
+                                                              rCustRef.SETRANGE("Job No.","Job No.");
+                                                              FILTERGROUP(0);
+                                                              rCustRef.SETRANGE(Treated,FALSE);
+                                                              fCustRef.LOOKUPMODE := TRUE;
+                                                              fCustRef.SETTABLEVIEW(rCustRef);
+                                                              IF fCustRef.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                                                fCustRef.GETRECORD(rCustRef);
+                                                                VALIDATE("Customer Reference",rCustRef."Customer Reference No.");
+                                                              END;
+                                                              // HIS126.DAKO--
+                                                            END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Kundenreferenznr.;
+                                                              ENU=Customer Reference];
+                                                   Description=HIS127.DAKO }
+    { 50005;  ;Print Order No. Addition;Boolean   ;OnValidate=BEGIN
+                                                                // HIS310.DAKO++
+                                                                IF "Print Order No. Addition" THEN BEGIN
+                                                                  TESTFIELD(Type,Type::"Work Package");
+                                                                  WorkPackage.GET("No.");
+                                                                  WorkPackage.TESTFIELD("Add. Order No. Text");
+                                                                END;
+                                                                // HIS310.DAKO--
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Bestellnr. Zusatz drucken;
+                                                              ENU=Print Order No. Addition];
+                                                   Description=HIS310.DAKO }
+    { 50010;  ;Job Decription      ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Job.Description WHERE (No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projekt Beschreibung;
+                                                              ENU=Job Description];
+                                                   Description=HIS148.DAKO }
+    { 50020;  ;Differ. Budget Calculation;Boolean ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Differ. BudgetÅbernahme;
+                                                              ENU=Differ. Budget Calculation];
+                                                   Description=HIS301.DAKO }
+    { 50051;  ;Supplement Number   ;Code20        ;TableRelation="Supplement Number".Code;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Nachtragsnummer;
+                                                              ENU=Supplement Number];
+                                                   Description=HIS.DAKO }
+    { 50100;  ;Calc. Amount        ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("PSA Job Budget Line"."Calc. Cost Amount" WHERE (Job No.=FIELD(Job No.),
+                                                                                                                    Job Budget Name=FIELD(Job Budget Name),
+                                                                                                                    Version No.=FIELD(Version No.),
+                                                                                                                    PSP Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Kalkulationsbetrag;
+                                                              ENU=Calc. Amount];
+                                                   BlankZero=Yes;
+                                                   Description=HIS.DAKO;
+                                                   Editable=No }
+    { 50500;  ;PSP Overhead Level 1 (LCY);Decimal ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=PSP Gemeinkosten Stufe 1 (MW);
+                                                              ENU=PSP Overhead Level 1 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50501;  ;PSP Overhead Level 2 (LCY);Decimal ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=PSP Gemeinkosten Stufe 2 (MW);
+                                                              ENU=PSP Overhead Level 2 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50502;  ;PSP Administration Oh. (LCY);Decimal;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=PSP Verwaltungsgemeinkostenzuschlag (MW);
+                                                              ENU=PSP Administration Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50503;  ;PSP Sales Overhead (LCY);Decimal   ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=PSP Vertriebsgemeinkostenzuschlag (MW);
+                                                              ENU=PSP Sales Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50504;  ;PSP Risk Overhead (LCY);Decimal    ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=PSP Risikogemeinkostenzuschlag (LCY);
+                                                              ENU=PSP Risk Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50505;  ;PSP Interest Overhead (LCY);Decimal;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=PSP Zinsgemeinkostenzuschlag (MW);
+                                                              ENU=PSP Interest Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50509;  ;PSP Total Cost with Oh. (LCY);Decimal;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=PSP Gesamtkosten inkl. GK (MW);
+                                                              ENU=PSP Total Cost including Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50510;  ;Budget Overhead Level 1 (LCY);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("PSA Job Budget Entry"."Overhead Level 1 (LCY)" WHERE (Job No.=FIELD(Job No.),
+                                                                                                                          Job Budget Name=FIELD(Job Budget Name),
+                                                                                                                          Version No.=FIELD(Version No.),
+                                                                                                                          PSP Line No.=FIELD(Line No.),
+                                                                                                                          Sales Budget=CONST(No)));
+                                                   CaptionML=[DEU=Budget Gemeinkosten Stufe 1 (MW);
+                                                              ENU=Budget Overhead Level 1 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50511;  ;Budget Overhead Level 2 (LCY);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("PSA Job Budget Entry"."Overhead Level 2 (LCY)" WHERE (Job No.=FIELD(Job No.),
+                                                                                                                          Job Budget Name=FIELD(Job Budget Name),
+                                                                                                                          Version No.=FIELD(Version No.),
+                                                                                                                          PSP Line No.=FIELD(Line No.),
+                                                                                                                          Sales Budget=CONST(No)));
+                                                   CaptionML=[DEU=Budget Gemeinkosten Stufe 2 (MW);
+                                                              ENU=Budget Overhead Level 2 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50512;  ;Budget Administr. Oh. (LCY);Decimal;FieldClass=FlowField;
+                                                   CalcFormula=Sum("PSA Job Budget Entry"."Administration Overhead (LCY)" WHERE (Job No.=FIELD(Job No.),
+                                                                                                                                 Job Budget Name=FIELD(Job Budget Name),
+                                                                                                                                 Version No.=FIELD(Version No.),
+                                                                                                                                 PSP Line No.=FIELD(Line No.),
+                                                                                                                                 Sales Budget=CONST(No)));
+                                                   CaptionML=[DEU=Budget Verwaltungsgemeinkostenzuschlag (MW);
+                                                              ENU=Budget Administration Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50513;  ;Budget Sales Overhead (LCY);Decimal;FieldClass=FlowField;
+                                                   CalcFormula=Sum("PSA Job Budget Entry"."Sales Overhead (LCY)" WHERE (Job No.=FIELD(Job No.),
+                                                                                                                        Job Budget Name=FIELD(Job Budget Name),
+                                                                                                                        Version No.=FIELD(Version No.),
+                                                                                                                        PSP Line No.=FIELD(Line No.),
+                                                                                                                        Sales Budget=CONST(No)));
+                                                   CaptionML=[DEU=Budget Vertriebsgemeinkostenzuschlag (MW);
+                                                              ENU=Budget Sales Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50514;  ;Budget Risk Overhead (LCY);Decimal ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("PSA Job Budget Entry"."Risk Overhead (LCY)" WHERE (Job No.=FIELD(Job No.),
+                                                                                                                       Job Budget Name=FIELD(Job Budget Name),
+                                                                                                                       Version No.=FIELD(Version No.),
+                                                                                                                       PSP Line No.=FIELD(Line No.),
+                                                                                                                       Sales Budget=CONST(No)));
+                                                   CaptionML=[DEU=Budget Risikogemeinkostenzuschlag (LCY);
+                                                              ENU=Budget Risk Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50515;  ;Budget Interest Overhead (LCY);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("PSA Job Budget Entry"."Interest Overhead (LCY)" WHERE (Job No.=FIELD(Job No.),
+                                                                                                                           Job Budget Name=FIELD(Job Budget Name),
+                                                                                                                           Version No.=FIELD(Version No.),
+                                                                                                                           PSP Line No.=FIELD(Line No.),
+                                                                                                                           Sales Budget=CONST(No)));
+                                                   CaptionML=[DEU=Budget Zinsgemeinkostenzuschlag (MW);
+                                                              ENU=Budget Interest Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50519;  ;Budget Total Cost w. Oh. (LCY);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("PSA Job Budget Entry"."Total Cost with Overhead (LCY)" WHERE (Job No.=FIELD(Job No.),
+                                                                                                                                  Job Budget Name=FIELD(Job Budget Name),
+                                                                                                                                  Version No.=FIELD(Version No.),
+                                                                                                                                  PSP Line No.=FIELD(Line No.),
+                                                                                                                                  Sales Budget=CONST(No)));
+                                                   CaptionML=[DEU=Budget Gesamtkosten inkl. GK (MW);
+                                                              ENU=Budget Total Cost including Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50520;  ;Usg. Overhead Level 1 (LCY);Decimal;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Job Ledger Entry"."Overhead Level 1 (LCY)" WHERE (Job No.=FIELD(Job No.),
+                                                                                                                      Entry Type=CONST(Usage),
+                                                                                                                      Posting Date=FIELD(Date Filter),
+                                                                                                                      Work Package Code=FIELD(No.),
+                                                                                                                      Phase Code=FIELD(Phase Code),
+                                                                                                                      Task Code=FIELD(Task Code),
+                                                                                                                      Step Code=FIELD(Step Code),
+                                                                                                                      Advance=CONST(No),
+                                                                                                                      Prepayment Received/Payed=CONST(No),
+                                                                                                                      Prepayment Closing=CONST(No),
+                                                                                                                      Clear unreal. Advance=CONST(No)));
+                                                   CaptionML=[DEU=Verbrauch Gemeinkosten Stufe 1 (MW);
+                                                              ENU=Usage Overhead Level 1 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50521;  ;Usg. Overhead Level 2 (LCY);Decimal;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Job Ledger Entry"."Overhead Level 2 (LCY)" WHERE (Job No.=FIELD(Job No.),
+                                                                                                                      Entry Type=CONST(Usage),
+                                                                                                                      Posting Date=FIELD(Date Filter),
+                                                                                                                      Work Package Code=FIELD(No.),
+                                                                                                                      Phase Code=FIELD(Phase Code),
+                                                                                                                      Task Code=FIELD(Task Code),
+                                                                                                                      Step Code=FIELD(Step Code),
+                                                                                                                      Advance=CONST(No),
+                                                                                                                      Prepayment Received/Payed=CONST(No),
+                                                                                                                      Prepayment Closing=CONST(No),
+                                                                                                                      Clear unreal. Advance=CONST(No)));
+                                                   CaptionML=[DEU=Verbrauch Gemeinkosten Stufe 2 (MW);
+                                                              ENU=Usage Overhead Level 2 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50522;  ;Usg. Administration Oh. (LCY);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Job Ledger Entry"."Administration Overhead (LCY)" WHERE (Job No.=FIELD(Job No.),
+                                                                                                                             Entry Type=CONST(Usage),
+                                                                                                                             Posting Date=FIELD(Date Filter),
+                                                                                                                             Work Package Code=FIELD(No.),
+                                                                                                                             Phase Code=FIELD(Phase Code),
+                                                                                                                             Task Code=FIELD(Task Code),
+                                                                                                                             Step Code=FIELD(Step Code),
+                                                                                                                             Advance=CONST(No),
+                                                                                                                             Prepayment Received/Payed=CONST(No),
+                                                                                                                             Prepayment Closing=CONST(No),
+                                                                                                                             Clear unreal. Advance=CONST(No)));
+                                                   CaptionML=[DEU=Verbrauch Verwaltungsgemeinkostenzuschlag (MW);
+                                                              ENU=Usage Administration Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50523;  ;Usg. Sales Overhead (LCY);Decimal  ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Job Ledger Entry"."Sales Overhead (LCY)" WHERE (Job No.=FIELD(Job No.),
+                                                                                                                    Entry Type=CONST(Usage),
+                                                                                                                    Posting Date=FIELD(Date Filter),
+                                                                                                                    Work Package Code=FIELD(No.),
+                                                                                                                    Phase Code=FIELD(Phase Code),
+                                                                                                                    Task Code=FIELD(Task Code),
+                                                                                                                    Step Code=FIELD(Step Code),
+                                                                                                                    Advance=CONST(No),
+                                                                                                                    Prepayment Received/Payed=CONST(No),
+                                                                                                                    Prepayment Closing=CONST(No),
+                                                                                                                    Clear unreal. Advance=CONST(No)));
+                                                   CaptionML=[DEU=Verbrauch Vertriebsgemeinkostenzuschlag (MW);
+                                                              ENU=Usage Sales Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50524;  ;Usg. Risk Overhead (LCY);Decimal   ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Job Ledger Entry"."Risk Overhead (LCY)" WHERE (Job No.=FIELD(Job No.),
+                                                                                                                   Entry Type=CONST(Usage),
+                                                                                                                   Posting Date=FIELD(Date Filter),
+                                                                                                                   Work Package Code=FIELD(No.),
+                                                                                                                   Phase Code=FIELD(Phase Code),
+                                                                                                                   Task Code=FIELD(Task Code),
+                                                                                                                   Step Code=FIELD(Step Code),
+                                                                                                                   Advance=CONST(No),
+                                                                                                                   Prepayment Received/Payed=CONST(No),
+                                                                                                                   Prepayment Closing=CONST(No),
+                                                                                                                   Clear unreal. Advance=CONST(No)));
+                                                   CaptionML=[DEU=Verbrauch Risikogemeinkostenzuschlag (LCY);
+                                                              ENU=Usage Risk Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50525;  ;Usg. Interest Overhead (LCY);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Job Ledger Entry"."Interest Overhead (LCY)" WHERE (Job No.=FIELD(Job No.),
+                                                                                                                       Entry Type=CONST(Usage),
+                                                                                                                       Posting Date=FIELD(Date Filter),
+                                                                                                                       Work Package Code=FIELD(No.),
+                                                                                                                       Phase Code=FIELD(Phase Code),
+                                                                                                                       Task Code=FIELD(Task Code),
+                                                                                                                       Step Code=FIELD(Step Code),
+                                                                                                                       Advance=CONST(No),
+                                                                                                                       Prepayment Received/Payed=CONST(No),
+                                                                                                                       Prepayment Closing=CONST(No),
+                                                                                                                       Clear unreal. Advance=CONST(No)));
+                                                   CaptionML=[DEU=Verbrauch Zinsgemeinkostenzuschlag (MW);
+                                                              ENU=Usage Interest Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50529;  ;Usg. Total Cost with Oh. (LCY);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Job Ledger Entry"."Total Cost with Overhead (LCY)" WHERE (Job No.=FIELD(Job No.),
+                                                                                                                              Entry Type=CONST(Usage),
+                                                                                                                              Posting Date=FIELD(Date Filter),
+                                                                                                                              Work Package Code=FIELD(No.),
+                                                                                                                              Phase Code=FIELD(Phase Code),
+                                                                                                                              Task Code=FIELD(Task Code),
+                                                                                                                              Step Code=FIELD(Step Code),
+                                                                                                                              Advance=CONST(No),
+                                                                                                                              Prepayment Received/Payed=CONST(No),
+                                                                                                                              Prepayment Closing=CONST(No),
+                                                                                                                              Clear unreal. Advance=CONST(No)));
+                                                   CaptionML=[DEU=Verbrauch Gesamtkosten inkl. GK (MW);
+                                                              ENU=Usage Total Cost including Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50530;  ;FC Overhead Level 1 (LCY);Decimal  ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Forecast Gemeinkosten Stufe 1 (MW);
+                                                              ENU=Forecast Overhead Level 1 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50531;  ;FC Overhead Level 2 (LCY);Decimal  ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Forecast Gemeinkosten Stufe 2 (MW);
+                                                              ENU=Forecast Overhead Level 2 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50532;  ;FC Administration Oh. (LCY);Decimal;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Forecast Verwaltungsgemeinkostenzuschlag (MW);
+                                                              ENU=Forecast Administration Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50533;  ;FC Sales Overhead (LCY);Decimal    ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Forecast Vertriebsgemeinkostenzuschlag (MW);
+                                                              ENU=Forecast Sales Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50534;  ;FC Risk Overhead (LCY);Decimal     ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Forecast Risikogemeinkostenzuschlag (LCY);
+                                                              ENU=Forecast Risk Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50535;  ;FC Interest Overhead (LCY);Decimal ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Forecast Zinsgemeinkostenzuschlag (MW);
+                                                              ENU=Forecast Interest Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50539;  ;FC Total Cost with Oh. (LCY);Decimal;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Forecast Gesamtkosten inkl. GK (MW);
+                                                              ENU=Forecast Total Cost including Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50590;  ;Subt.PSP Total Cost w.Oh.(LCY);Decimal;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zwischensumme PSP Gesamtkosten inkl. GK (MW);
+                                                              ENU=Subtotal PSP Total Cost including Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50591;  ;SubtBudg. TotalCost w.Oh.(LCY);Decimal;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zwischensumme Budget Gesamtkosten inkl. GK (MW);
+                                                              ENU=Subtotal Budget Total Cost including Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50592;  ;Subt.Usg.Total Cost w.Oh.(LCY);Decimal;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zwischensumme Verbrauch Gesamtkosten inkl. GK (MW);
+                                                              ENU=Subtotal Usage Total Cost including Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50593;  ;Subt.FC Total Cost w.Oh.(LCY);Decimal;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zwischensumme Forecast Gesamtkosten inkl. GK (MW);
+                                                              ENU=Subtotal Forecast Total Cost including Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50600;  ;Quantity FC         ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Forecast Menge;
+                                                              ENU=Forecast Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50601;  ;Total Cost (LCY) FC ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Forecast Einstandsbetrag (MW);
+                                                              ENU=Forecast Total Cost (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=2;
+                                                   AutoFormatExpr='' }
+    { 50602;  ;Total Price (LCY) FC;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Forecast Verkaufsbetrag (MW);
+                                                              ENU=Forecast Total Price (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=2;
+                                                   AutoFormatExpr='' }
+    { 50605;  ;Subtotal Quantity FC;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zwischensumme Forecast Menge Zwischensumme;
+                                                              ENU=Subtotal Forecast Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50606;  ;Subtotal Total Cost (LCY) FC;Decimal;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zwischensumme Forecast Einstandsbetrag (MW) Zwischensumme;
+                                                              ENU=Subtotal Forecast Total Cost (LCY)];
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=2;
+                                                   AutoFormatExpr='' }
+    { 50610;  ;Addendum            ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Nachtrag;
+                                                              ENU=Addendum];
+                                                   Description=KVS001.stw }
+    { 50611;  ;Effort Range Code   ;Code20        ;TableRelation="Effort Range";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Leistungsbereichscode;
+                                                              ENU=Effort Range Code];
+                                                   Description=KVS001.stw }
+    { 50615;  ;Commitment w. OH Lvl 1 (LCY);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Purchase Line"."Outst. Amt. w. OH Lvl 1 (LCY)" WHERE (Document Type=CONST(Order),
+                                                                                                                          Job No.=FIELD(Job No.),
+                                                                                                                          Work Package Code=FIELD(No.),
+                                                                                                                          Phase Code=FIELD(Phase Code),
+                                                                                                                          Task Code=FIELD(Task Code),
+                                                                                                                          Step Code=FIELD(Step Code)));
+                                                   CaptionML=[DEU=Bestellobligo mit Gemeinkosten Stufe 1 (MW);
+                                                              ENU=Commitment with Overhead Level 1 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50616;  ;Subtotal Commit w. OH L1 (LCY);Decimal;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zwischensumme Obligo mit Gemeinkosten Stufe 1 (MW);
+                                                              ENU=Subtotal Commitment with Overhead Level 1 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50617;  ;Commitment w. OH Lvl 2 (LCY);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Purchase Line"."Outst. Amt. w. OH Lvl 2 (LCY)" WHERE (Document Type=CONST(Order),
+                                                                                                                          Job No.=FIELD(Job No.),
+                                                                                                                          Work Package Code=FIELD(No.),
+                                                                                                                          Phase Code=FIELD(Phase Code),
+                                                                                                                          Task Code=FIELD(Task Code),
+                                                                                                                          Step Code=FIELD(Step Code)));
+                                                   CaptionML=[DEU=Bestellobligo mit Gemeinkosten Stufe 2 (MW);
+                                                              ENU=Commitment with Overhead Level 2 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50618;  ;Subtotal Commit w. OH L2 (LCY);Decimal;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zwischensumme Obligo mit Gemeinkosten Stufe 2 (MW);
+                                                              ENU=Subtotal Commitment with Overhead Level 2 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50800;  ;Outline Agreement Performance;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Rahmenvertragsrelevante Leistung;
+                                                              ENU=Outline Agreement Performance];
+                                                   Description=KVS001.stw }
+    { 50801;  ;Outline Agreement No.;Code20       ;TableRelation="Outline Agreement";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Rahmenvertragsnr.;
+                                                              ENU=Outline Agreement No.];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("PSA Job PSP Line"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -2902,6 +3520,7 @@ OBJECT Table 5026264 PSA Job PSP Line
     {    ;Active,Job No.,Type,No.,Phase Code,Task Code,Step Code,Status;
                                                    SumIndexFields=Total Cost (LCY),Total Price (LCY),Total Price (ICY),Line Discount Amount (LCY),Line Discount Amount (ICY) }
     {    ;Job No.,Job Budget Name,Version No.,Source IC Partner Work Package,Source IC Partner Phase Code,Source IC Partner Task Code,Source IC Partner Step Code }
+    {    ;Outline Agreement No.,Active            ;SumIndexFields=Total Price (LCY) }
   }
   FIELDGROUPS
   {
@@ -3042,7 +3661,10 @@ OBJECT Table 5026264 PSA Job PSP Line
       Type := xRec.Type;
 
       GetJob;
-      "Starting Date" := Job."Starting Date";
+      // START KVS001.stw
+      // "Starting Date" := Job."Starting Date";
+      "Starting Date" := ExtPSAJobPSPLine.GetStartingDate(Rec);
+      // STOP KVS001.stw
       VALIDATE("Ending Date",Job."Ending Date"); // Calc. of Duration
 
       "Invoice Currency Factor" := Job."Invoice Currency Factor";
@@ -3822,7 +4444,7 @@ OBJECT Table 5026264 PSA Job PSP Line
       "Dimension Set ID" :=
         DimMgt.GetDefaultDimID(
           TableIDLoc,NoLoc,SourceCodeSetupLoc."Job Journal",
-          "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,0);
+          "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",0,167);  // DAKO: InheritFromTableNo was 0
       DimMgt.UpdateGlobalDimFromDimSetID("Dimension Set ID","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
 
       // START PSA216.stw + PSA237.stw

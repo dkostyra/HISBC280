@@ -13,7 +13,7 @@ pageextension 50097 "HISChart of Accounts (G/L)" extends "Chart of Accounts (G/L
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 Visible = false;
             }
         }

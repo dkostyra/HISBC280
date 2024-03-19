@@ -27,7 +27,7 @@ pageextension 50141 "HISPhysInventoryRecordingList" extends "Phys. Inventory Rec
             field("HISLocation Code"; Rec."Location Code")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Person Recorded")
@@ -35,13 +35,13 @@ pageextension 50141 "HISPhysInventoryRecordingList" extends "Phys. Inventory Rec
             field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 DrillDown = false;
             }
             field("HISRecording Resource Name"; Rec."HISRecording Resource Name")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 DrillDown = false;
             }
         }

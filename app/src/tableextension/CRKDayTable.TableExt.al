@@ -137,7 +137,7 @@ tableextension 50290 "HISCRK Day Table" extends "CRK Day Table"
             BlankZero = true;
             Caption = 'Lodging fix rate Freileitung';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50001; "HISLodging fix rate taxable"; Decimal)
@@ -145,7 +145,7 @@ tableextension 50290 "HISCRK Day Table" extends "CRK Day Table"
             BlankZero = true;
             Caption = 'Lodging fix rate taxable Freileitung';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50002; "HISLodging fix rate taxed"; Decimal)
@@ -153,7 +153,7 @@ tableextension 50290 "HISCRK Day Table" extends "CRK Day Table"
             BlankZero = true;
             Caption = 'Lodging fix rate taxed Freileitung';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
     }

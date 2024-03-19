@@ -38,7 +38,7 @@ pageextension 50162 "HISPurchase Order List" extends "Purchase Order List"
 
         modify("Posting Description")
         {
-            Description = 'HIS New';
+            description = 'what';
         }
         addafter("Posting Description")
         {
@@ -53,7 +53,7 @@ pageextension 50162 "HISPurchase Order List" extends "Purchase Order List"
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Posting Date")
@@ -61,7 +61,7 @@ pageextension 50162 "HISPurchase Order List" extends "Purchase Order List"
             field("HISPromised Receipt Date"; Rec."Promised Receipt Date")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Purchaser Code")
@@ -69,7 +69,7 @@ pageextension 50162 "HISPurchase Order List" extends "Purchase Order List"
             field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter(Status)
@@ -77,7 +77,7 @@ pageextension 50162 "HISPurchase Order List" extends "Purchase Order List"
             field("HISaWF Status Name"; Rec."HISaWF Status Name")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Amount Including VAT")
@@ -85,26 +85,26 @@ pageextension 50162 "HISPurchase Order List" extends "Purchase Order List"
             field("HISOutst. Amt. w. OH Lvl 1 (LCY)"; Rec."HISOutstAmt w. OH Lvl 1 (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISOutst. Amt. w. OH Lvl 2 (LCY)"; Rec."HISOutstAmt w. OH Lvl 2 (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISOutst. Amt. (LCY)"; Rec."HISOutst. Amt. (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISFinish Entry"; Rec.HISFinishEntry)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             // field("HISCreated By"; "KVSPSACreated By")
             // {
-            //     Description = 'KVS New';
+            //     
             // }
         }
         // ToDo : ECM File Plan Integration

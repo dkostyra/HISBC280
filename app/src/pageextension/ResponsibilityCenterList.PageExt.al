@@ -49,12 +49,12 @@ pageextension 50130 "HISResponsibility Center List" extends "Responsibility Cent
             group("Hörmann")
             {
                 Caption = 'Hörmann';
-                Description = 'KVS NEw';
+
                 action(HISJobAdditionRates)
                 {
                     ApplicationArea = All;
                     Caption = 'Job Addition Rates';
-                    Description = 'KVS New';
+
                     Image = LineDiscount;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;
