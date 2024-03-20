@@ -111,11 +111,10 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
                 end;
             end;
         }
-        field(50010; "HISVendor Item No."; Text[30])
+        field(50010; "HISVendor Item No."; Text[50])
         {
             Caption = 'Vendor Item No.';
             DataClassification = CustomerContent;
-            Description = 'HIS150.DAKO';
         }
         field(50011; "HISPurchase By Vendor Name"; Text[100])
         {

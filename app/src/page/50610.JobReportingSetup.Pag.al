@@ -26,9 +26,11 @@ page 50610 "HISJob Reporting Setup"
     // 004 HIS062  2020-03-02  DAKO                 New Fields "Row No. Prime Costs", "Line No. Actual Value","Row No. Invoiced"
 
     Caption = 'Job Reporting Setup';
+    AdditionalSearchTerms = 'Hörmann';
     DeleteAllowed = false;
     InsertAllowed = false;
     SourceTable = "HISJob Reporting Setup";
+    UsageCategory = Administration;
 
     layout
     {

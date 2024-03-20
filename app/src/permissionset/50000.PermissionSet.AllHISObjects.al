@@ -217,7 +217,6 @@ permissionset 50000 HISAllHISObjects
         report "Upd. Adv. Planning Entry Inv." = X,
         report "Update Blocked on finish. Jobs" = X,
         codeunit "Ext. JobEvaluationJnlPost Line" = X,
-        codeunit "Ext. PSA Job Budget Line Templ" = X,
         codeunit "Ext. PSA Job PSP Line Template" = X,
         codeunit "Ext. Release Purchase Document" = X,
         codeunit "Ext. Resource/Resource Group" = X,

@@ -1,13 +1,12 @@
-tableextension 50137 "HISKVSPSAJob Team Setup" extends "KVSPSAJob Team Setup"
+tableextension 50137 "HISKVSPSAJobTeamSetup" extends "KVSPSAJob Team Setup"
 {
     fields
     {
-
         field(50000; "HISResource Group Code"; Code[20])
         {
             Caption = 'Resource Group Code';
             DataClassification = CustomerContent;
-            TableRelation = "Resource Group"."No.";
+            TableRelation = "Resource Group";
         }
         field(50001; "HISResource Group Name"; Text[50])
         {
@@ -16,6 +15,5 @@ tableextension 50137 "HISKVSPSAJob Team Setup" extends "KVSPSAJob Team Setup"
             Editable = false;
             FieldClass = FlowField;
         }
-
     }
 }

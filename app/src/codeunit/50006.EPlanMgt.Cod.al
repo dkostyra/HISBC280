@@ -986,7 +986,7 @@ codeunit 50006 "HISEPlan Mgt"
                         rItem.Description := CopyStr(rEPlan."EPlan Description", 1, 50);
                         rItem."Description 2" := CopyStr(rEPlan."Eplan Description 2", 1, 50);
                         rItem."Manufacturer Code" := CopyStr(rEPlan."Vendor Short", 1, MaxStrLen(rItem."Manufacturer Code"));
-                        rItem."HISEPlan Manufacturer Item No." := CopyStr(rEPlan."Vendor Item No.", 1, 30);
+                        rItem."HISEPlan Manufacturer Item No." := CopyStr(rEPlan."Vendor Item No.", 1, MaxStrLen(rItem."HISEPlan Manufacturer Item No."));
                         // UOM
                         CurrValue := UpperCase(MapImportValue(rEPlan."Unit of Measure", rEPlan.FieldNo("Unit of Measure")));
                         if not rUnitOfMeasure.Get(CopyStr(CurrValue, 1, 10)) then begin
@@ -1005,7 +1005,7 @@ codeunit 50006 "HISEPlan Mgt"
                             end else
                                 rItem.Validate("Vendor No.", CurrValue);
 
-                        rItem.Validate("Vendor Item No.", CopyStr(rEPlan."Vendor Item No.", 1, 20));
+                        rItem.Validate("Vendor Item No.", CopyStr(rEPlan."Vendor Item No.", 1, MaxStrLen(rItem."Vendor Item No.")));
                         rItem.Blocked := rEPlan.Blocked;
                         rItem.Modify(true);
                         ImportItemTranslation(rItem."No.", rEPlan."EPlan Description ENU", rEPlan."Eplan Description 2 ENU");
@@ -1026,7 +1026,7 @@ codeunit 50006 "HISEPlan Mgt"
                             rItem.Description := CopyStr(rEPlan."EPlan Description", 1, 50);
                         rItem."Description 2" := CopyStr(rEPlan."Eplan Description 2", 1, 50);
                         rItem."Manufacturer Code" := rEPlan."Vendor Short";
-                        rItem."HISEPlan Manufacturer Item No." := CopyStr(rEPlan."Vendor Item No.", 1, 30);
+                        rItem."HISEPlan Manufacturer Item No." := CopyStr(rEPlan."Vendor Item No.", 1, maxstrlen(rItem."HISEPlan Manufacturer Item No."));
                         if rItem."HISEPlan No." = '' then
                             rItem."HISEPlan No." := CopyStr(rEPlan."EPlan No.", 1, MaxStrLen(rItem."HISEPlan No."));
 
@@ -1052,7 +1052,7 @@ codeunit 50006 "HISEPlan Mgt"
 
                         if (rItem."Vendor Item No." = '') and (rItem."Vendor No." <> '') and (rItem."Vendor No." = CurrValue) then
                             if rEPlan."Vendor Item No." <> '' then
-                                rItem.Validate("Vendor Item No.", CopyStr(rEPlan."Vendor Item No.", 1, 20));
+                                rItem.Validate("Vendor Item No.", CopyStr(rEPlan."Vendor Item No.", 1, MaxStrLen(Ritem."Vendor Item No.")));
 
                         if GlobalTreat then
                             rItem.Modify(true);
