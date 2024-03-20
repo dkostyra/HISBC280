@@ -2,9 +2,9 @@ OBJECT Table 5025890 HR Cockpit Setup
 {
   OBJECT-PROPERTIES
   {
-    Date=05.06.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA13.00.10;
+    Version List=PSA13.00.10,KVS14.00;
   }
   PROPERTIES
   {
@@ -72,6 +72,20 @@ OBJECT Table 5025890 HR Cockpit Setup
     { 31  ;   ;Res. Prices Mandatory;Boolean      ;DataClassification=CustomerContent;
                                                    CaptionML=[DEU=Ressourcenpreise als Pflichtfelder;
                                                               ENU=Res. Prices Mandatory] }
+    { 50000;  ;Use No. from Employee/Vendor;Boolean;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Verwende Nummer aus Mitarbeiter fÅr Kreditor;
+                                                              ENU=Use No. from Employee for Vendor];
+                                                   Description=KVS001.stw }
+    { 50001;  ;Use No. from Employee/Res.;Boolean ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Verwende Nummer aus Mitarbeiter fÅr Ressource;
+                                                              ENU=Use No. from Employee for Resource];
+                                                   Description=KVS001.stw }
+    { 50610;  ;Default Effort Type Code;Code20    ;TableRelation="Effort Type";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Vorgabe Leistungsartencode;
+                                                              ENU=Default Effort Type Code];
+                                                   Description=KVS001.stw }
   }
   KEYS
   {
@@ -104,6 +118,14 @@ OBJECT Table 5025890 HR Cockpit Setup
       001 2018-04-10  dm   1932         Enlarged fields: No. Series Vendor, VAT Bus. Posting Group, Gen. Prod. Posting Group to Code20 - Adapt to NAV2018
       002 2018-05-08  mr                Upgrade NAV2018 CU4: Property DataClassification changed to EndUserIdentifiableInformation in UserID Fields
       003 2018-12-18  mr   2117         new field "Res. Prices Mandatory"
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-11  stw     59           Effort Type Inserted
+                              208          Add "Use No. from Employee" - For Res/ for Vendor
     }
     END.
   }

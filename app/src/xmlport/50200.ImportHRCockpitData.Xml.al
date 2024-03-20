@@ -27,7 +27,7 @@ xmlport 50200 "HISImport HR Cockpit Data"
     {
         textelement(Root)
         {
-            tableelement(inchrdataline; "Incoming HR Cockpit Data Line")
+            tableelement(inchrdataline; HISSAPIncomingHRCockpitDataLin)
             {
                 RequestFilterFields = "Inc. G/L Data Header Entry No.";
                 XmlName = 'IncHrDataLine';
@@ -206,7 +206,7 @@ xmlport 50200 "HISImport HR Cockpit Data"
     trigger OnInitXmlPort()
     begin
         //HIS028.dako++
-        HISMgt.InsertSAPProtocol('HRDATA', 0, 0, 'Incoming Request', 0);
+        HISMgt.InsertSAPProtocol('HRDATA', Enum::HISSAPDirection::Incoming, enum::HISSAPActionType::Transfer, 'Incoming Request', 0);
         Commit();
         iCounter := 0;
         //HIS028.dako--
@@ -215,13 +215,13 @@ xmlport 50200 "HISImport HR Cockpit Data"
     trigger OnPostXmlPort()
     begin
         //HIS028.dako++
-        HISMgt.InsertSAPProtocol('HRDATA', 0, 0, StrSubstNo('%1 Records received', iCounter), IncHRHeaderNo);
+        HISMgt.InsertSAPProtocol('HRDATA', Enum::HISSAPDirection::Incoming, enum::HISSAPActionType::Transfer, StrSubstNo('%1 Records received', iCounter), IncHRHeaderNo);
         //HIS028.dako--
     end;
 
     var
         SAPInterfaceSetup: Record "HISSAP Interface Setup";
-        IncHRDataHeader: Record "Incoming HR Cockpit Data Hdr.";
+        IncHRDataHeader: Record HISSAPIncomingHRCockpitDataHdr;
         HISMgt: Codeunit "HIS Management";
         iCounter: Integer;
         IncHRHeaderNo: Integer;

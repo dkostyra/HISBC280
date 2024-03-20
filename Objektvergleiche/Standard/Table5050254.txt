@@ -2,10 +2,9 @@ OBJECT Table 5050254 CRK Account
 {
   OBJECT-PROPERTIES
   {
-    Date=27.09.21;
-    Time=14:18:06;
-    Modified=Yes;
-    Version List=CRK13.13.03.03,PSA13.00.10;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=CRK13.13.04.03,PSA13.00.10,ECM14.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -34,6 +33,8 @@ OBJECT Table 5050254 CRK Account
                  END;
                END;
 
+               Period := TESetup.Period;
+               PeriodendFormula := TESetup.PeriodendFormula;
                "Employer To G/L Account" := TESetup."Employer to G/L Account";
                TEEmployee.RESET;
                TEEmployee.SETCURRENTKEY("User ID");
@@ -75,6 +76,10 @@ OBJECT Table 5050254 CRK Account
                //CRK7.12.144.05 Start
                "Dimension Set ID" := TELine6.UpdTEPostingBuffer(5050254,"No.",0,0);
                //CRK7.12.144.05 End
+
+               // START ECM001.stw
+               CreateBarCode;
+               // STOP ECM001.stw
              END;
 
     OnModify=BEGIN
@@ -198,11 +203,12 @@ OBJECT Table 5050254 CRK Account
                                                                 IF TEEmployee.Blocked THEN
                                                                   ERROR(Text049);
                                                                 TESTFIELD("Employee-No.");
+                                                                "Travel-Type" := TESetup."Travel Type";
                                                                 IF TEEmployee."Travel-Type" <> '' THEN
                                                                   "Travel-Type" := TEEmployee."Travel-Type";
                                                                 "Currency Code" := GetCurrency;
                                                                 IF xRec."Employee-No." = '' THEN
-                                                                  AccountHooks.DefaultPostDates(Rec,TRUE);
+                                                                  AccountHooks.DefaultPostDates(Rec,TRUE,0);
                                                                 Employee2 := "Employee-No.";
                                                                 CALCFIELDS("Employee Authorization");
                                                                 CALCFIELDS("Account Group Authorization");
@@ -223,7 +229,7 @@ OBJECT Table 5050254 CRK Account
                                                                 TEDim.UpdateAllLineDim(5050254,"No.",0,TempTeDim);
 
                                                                 IF "Employee-No." <> '' THEN
-                                                                  EmployeeDefaults;
+                                                                  EmployeeDefaults();
                                                                 VALIDATE("Currency Code");
                                                               END;
 
@@ -542,33 +548,22 @@ OBJECT Table 5050254 CRK Account
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              //CRK7.12.142.04 JF/HKN - START
-                                                              IF "Counter Balance Type" = "Counter Balance Type"::Payroll THEN BEGIN
-                                                                TESetup.GET;
-                                                                IF TESetup."Payroll Version" = TESetup."Payroll Version"::Lessor THEN
-                                                                   PayManagement.LookupEmployee(TEEmployee2);
-                                                                IF TESetup."Payroll Version" = TESetup."Payroll Version"::Napa THEN
-                                                                   PayManagementNapa.LookupEmployee(TEEmployee2);
-                                                                "Counter Balance No." := TEEmployee2."No.";
-                                                              END;
-
-                                                              IF ("Counter Balance Type" = "Counter Balance Type"::Vendor) OR ("Counter Balance Type" = "Counter Balance Type"::"Incoming Invoice")  THEN BEGIN
-                                                                IF PAGE.RUNMODAL(0,Vendor) = ACTION::LookupOK THEN
-
-                                                                  VALIDATE("Counter Balance No.", Vendor."No.");
-                                                              END;
-
-                                                              IF "Counter Balance Type" = "Counter Balance Type"::"G/L Account" THEN BEGIN
-                                                                IF PAGE.RUNMODAL(0,GLAccount) = ACTION::LookupOK THEN
-
-                                                                  VALIDATE("Counter Balance No.",GLAccount."No.");
-                                                              END;
-                                                              //CRK7.12.142.04 JF/HKN - END
-
-                                                              IF "Counter Balance Type" = "Counter Balance Type"::Employee THEN BEGIN
-                                                                IF PAGE.RUNMODAL(0,Employee) = ACTION::LookupOK THEN
-
-                                                                  VALIDATE("Counter Balance No.",Employee."No.");
+                                                              CASE "Counter Balance Type" OF
+                                                                "Counter Balance Type"::Payroll:
+                                                                  BEGIN
+                                                                    WagePostingFacade.LookupEmployee(TEEmployee2);
+                                                                    "Counter Balance No." := TEEmployee2."No.";
+                                                                  END;
+                                                                "Counter Balance Type"::Vendor,
+                                                                "Counter Balance Type"::"Incoming Invoice":
+                                                                  IF PAGE.RUNMODAL(0,Vendor) = ACTION::LookupOK THEN
+                                                                    VALIDATE("Counter Balance No.", Vendor."No.");
+                                                                "Counter Balance Type"::"G/L Account":
+                                                                  IF PAGE.RUNMODAL(0,GLAccount) = ACTION::LookupOK THEN
+                                                                    VALIDATE("Counter Balance No.",GLAccount."No.");
+                                                                "Counter Balance Type"::Employee:
+                                                                  IF PAGE.RUNMODAL(0,Employee) = ACTION::LookupOK THEN
+                                                                    VALIDATE("Counter Balance No.",Employee."No.");
                                                               END;
                                                             END;
 
@@ -586,135 +581,13 @@ OBJECT Table 5050254 CRK Account
                                                               ENU=comment];
                                                    Editable=No }
     { 50  ;   ;Period Start Date   ;Date          ;OnValidate=BEGIN
-                                                                IF STRPOS (FORMAT(Period),'M') <> 0 THEN BEGIN
-                                                                  Days :=  STRPOS (FORMAT(Period),'M');
-                                                                  IF Days > 1 THEN
-                                                                    IF EVALUATE(Days,COPYSTR(FORMAT(Period),1,Days-1)) THEN;
-                                                                  IF Days < 0 THEN
-                                                                    Days := Days * -1;
-                                                                  "Period Final Date" := CALCDATE('<+' + FORMAT(Days) + 'M>',"Period Start Date");
-                                                                  "Period Final Date" := CALCDATE('<-1D>',"Period Final Date");
-                                                                  IF (COPYSTR(FORMAT("Period Start Date"),1,2) = '01') AND (Days = 1) THEN
-                                                                    Description := STRSUBSTNO(Text013,FORMAT("Period Start Date",0,'<Month Text> <Year4>'))
-                                                                   ELSE
-                                                                    Description := STRSUBSTNO(Text015,FORMAT("Period Start Date"), FORMAT("Period Final Date"));
-                                                                END;
-                                                                IF STRPOS (FORMAT(Period),'W') <> 0 THEN BEGIN
-                                                                  Days :=  STRPOS (FORMAT(Period),'W');
-                                                                  IF Days > 1 THEN
-                                                                    IF EVALUATE(Days,COPYSTR(FORMAT(Period),1,Days-1)) THEN;
-                                                                  IF Days < 0 THEN
-                                                                    Days := Days * -1;
-                                                                  "Period Final Date" := CALCDATE('<+' + FORMAT(Days) + 'W>',"Period Start Date");
-                                                                  "Period Final Date" := CALCDATE('<-1D>',"Period Final Date");
-                                                                  IF (FORMAT("Period Start Date",0,'<weekday>') = '1')  AND (Days = 1) THEN BEGIN
-                                                                    Description := STRSUBSTNO(Text013,FORMAT("Period Start Date",0,Text018));
-                                                                  END ELSE
-                                                                    Description := STRSUBSTNO(Text015,FORMAT("Period Start Date"), FORMAT("Period Final Date"));
-                                                                END;
-
-                                                                IF (STRPOS (FORMAT(Period),'T') <> 0) THEN BEGIN
-                                                                  Days :=  STRPOS (FORMAT(Period),'T');
-                                                                  IF Days > 1 THEN
-                                                                    IF EVALUATE(Days,COPYSTR(FORMAT(Period),1,Days-1)) THEN;
-                                                                  IF Days < 0 THEN
-                                                                    Days := Days * -1;
-                                                                  "Period Final Date" := CALCDATE('<+' + FORMAT(Days) + 'D>',"Period Start Date");
-                                                                  Description := STRSUBSTNO(Text015,FORMAT("Period Start Date"), FORMAT("Period Final Date"));
-
-                                                                END;
-                                                                IF (STRPOS (FORMAT(Period),'D') <> 0) THEN BEGIN
-                                                                  Days :=  STRPOS (FORMAT(Period),'D');
-                                                                  IF Days > 1 THEN
-                                                                    IF EVALUATE(Days,COPYSTR(FORMAT(Period),1,Days-1)) THEN;
-                                                                  IF Days < 0 THEN
-                                                                    Days := Days * -1;
-                                                                  "Period Final Date" := CALCDATE('<+' + FORMAT(Days) + 'D>',"Period Start Date");
-                                                                  Description := STRSUBSTNO(Text015,FORMAT("Period Start Date"), FORMAT("Period Final Date"));
-                                                                END;
-
-                                                                AccountHooks.DefaultPostDates(Rec,FALSE);
-                                                                TETravel.RESET;
-                                                                TETravel.SETRANGE("Account No.","No.");
-                                                                IF TETravel.FIND('-') THEN
-                                                                  REPEAT
-                                                                    IF (TETravel."Departure Date" <> 0D) AND (TETravel."Departure Date" < "Period Start Date") THEN
-                                                                      IF (TESetup."Check Date/Time" = TESetup."Check Date/Time"::Check) OR
-                                                                         (TESetup."Check Date/Time" = TESetup."Check Date/Time"::"Date against Departure") THEN
-                                                                        ERROR (STRSUBSTNO(Text008,TETravel."Travel No."));
-                                                                    IF (TETravel."Arrival Date" <> 0D) AND (TETravel."Arrival Date" > "Period Final Date") THEN
-                                                                      IF (TESetup."Check Date/Time" = TESetup."Check Date/Time"::Check) THEN
-                                                                        ERROR (STRSUBSTNO(Text008,TETravel."Travel No."));
-                                                                  UNTIL TETravel.NEXT = 0;
-                                                                //RK3.11.01 Fehlermeldung nur, wenn Endedatum gefÅllt
-                                                                IF ("Period Start Date" > "Period Final Date") AND ("Period Final Date" <> 0D) THEN
-                                                                  ERROR(Text009);
-                                                                IF "Period Final Date" <> 0D THEN
-                                                                  "Ende Reise" := "Period Final Date";
-
-                                                                AccountHooks.ErrorIfPeriodEndDateIsTooOld(Rec);
+                                                                AccountHooks.ValidatePeriodDate(Rec,FIELDNO("Period Start Date"));
                                                               END;
 
                                                    CaptionML=[DEU=Periode Startdatum;
                                                               ENU=Period Start Date] }
     { 51  ;   ;Period Final Date   ;Date          ;OnValidate=BEGIN
-                                                                TETravel.RESET;
-                                                                //CRK7.12.143.07
-                                                                TESetup.GET;
-                                                                //
-                                                                TETravel.SETRANGE(TETravel."Account No.","No.");
-                                                                IF TETravel.FIND('-') THEN
-                                                                  REPEAT
-                                                                    IF (TETravel."Arrival Date" <> 0D) AND (TETravel."Arrival Date" > "Period Final Date") THEN
-                                                                       ERROR (STRSUBSTNO(Text008,TETravel."Travel No."));
-                                                                  UNTIL TETravel.NEXT = 0;
-                                                                IF xRec."Period Final Date" = xRec."Account Date" THEN
-                                                                  "Account Date" := "Period Final Date";
-                                                                IF xRec."Period Final Date" = xRec."Posting Date" THEN BEGIN
-                                                                  "Posting Date" :=  "Period Final Date";
-                                                                  AccountHooks.CalculatePayDate(Rec);
-                                                                END;
-                                                                IF "Period Final Date" <> xRec."Period Final Date" THEN BEGIN
-                                                                  Description := STRSUBSTNO(Text015,FORMAT("Period Start Date"), FORMAT("Period Final Date"));
-                                                                END;
-                                                                IF "Period Start Date" > "Period Final Date" THEN
-                                                                  ERROR(Text009);
-                                                                IF STRPOS (FORMAT(Period),'M') <> 0 THEN BEGIN
-                                                                  Days :=  STRPOS (FORMAT(Period),'M');
-                                                                  IF Days > 1 THEN
-                                                                    IF EVALUATE(Days,COPYSTR(FORMAT(Period),1,Days-1)) THEN;
-                                                                  IF Days < 0 THEN
-                                                                    Days := Days * -1;
-                                                                  Testdate := CALCDATE('+1' + '<M>',"Period Start Date");
-                                                                  Testdate := CALCDATE('<-1D>',Testdate);
-                                                                  IF (COPYSTR(FORMAT("Period Start Date"),1,2) = '01') AND (Days = 1) AND (Testdate = "Period Final Date") THEN
-                                                                    Description := STRSUBSTNO(Text013,FORMAT("Period Start Date",0,'<Month Text> <Year4>'))
-                                                                  ELSE
-                                                                    Description := STRSUBSTNO(Text015,FORMAT("Period Start Date"), FORMAT("Period Final Date"));
-                                                                END;
-                                                                IF STRPOS (FORMAT(Period),'W') <> 0 THEN BEGIN
-                                                                  Days :=  STRPOS (FORMAT(Period),'W');
-                                                                  IF Days > 1 THEN
-                                                                    IF EVALUATE(Days,COPYSTR(FORMAT(Period),1,Days-1)) THEN;
-                                                                  IF Days < 0 THEN
-                                                                    Days := Days * -1;
-                                                                  Testdate := CALCDATE('<+1' + 'W>',"Period Start Date");
-                                                                  Testdate := CALCDATE('<-1D>',Testdate);
-                                                                  IF (FORMAT("Period Start Date",0,'<weekday>') = '1')  AND (Days = 1) AND (Testdate = "Period Final Date") THEN BEGIN
-                                                                    Description := STRSUBSTNO(Text013,FORMAT("Period Start Date",0,Text018));
-                                                                  END ELSE
-                                                                    Description := STRSUBSTNO(Text015,FORMAT("Period Start Date"), FORMAT("Period Final Date"));
-                                                                END;
-                                                                "Post Description" := AccountHooks.BuildPostDescription(Rec,STRSUBSTNO(Text042,Description,"Employee-No."));
-
-                                                                TESetup.GET;
-                                                                IF FORMAT(TESetup."Maximal Travel Time") <> '' THEN
-                                                                  IF CALCDATE(FORMAT(TESetup."Maximal Travel Time"),"Period Start Date") < "Period Final Date"  THEN
-                                                                    ERROR(Text010,FORMAT(TESetup."Maximal Travel Time"));
-                                                                IF "Period Final Date" <> 0D THEN
-                                                                  "Ende Reise" := "Period Final Date";
-
-                                                                AccountHooks.ErrorIfPeriodEndDateIsTooOld(Rec);
+                                                                AccountHooks.ValidatePeriodDate(Rec,FIELDNO("Period Final Date"));
                                                               END;
 
                                                    CaptionML=[DEU=Periode Enddatum;
@@ -753,7 +626,7 @@ OBJECT Table 5050254 CRK Account
                                                    OnValidate=VAR
                                                                 Testnumber@1000 : Integer;
                                                               BEGIN
-                                                                AccountHooks.DefaultPostDates(Rec,TRUE);
+                                                                AccountHooks.DefaultPostDates(Rec,TRUE,0);
                                                                 TETravel.SETCURRENTKEY("Account No.");
                                                                 TETravel.SETRANGE("Account No.","No.");
                                                                 IF TETravel.FIND('-') THEN
@@ -772,7 +645,7 @@ OBJECT Table 5050254 CRK Account
                                                                 Testsign@1001 : Text[30];
                                                                 counter@1002 : Integer;
                                                               BEGIN
-                                                                AccountHooks.DefaultPostDates(Rec,TRUE);
+                                                                AccountHooks.DefaultPostDates(Rec,TRUE,0);
                                                                 TETravel.SETCURRENTKEY("Account No.");
                                                                 TETravel.SETRANGE("Account No.","No.");
                                                                 IF TETravel.FIND('-') THEN
@@ -1436,6 +1309,9 @@ OBJECT Table 5050254 CRK Account
                                                               ENU=Invoice No.] }
     { 480 ;   ;Dimension Set ID    ;Integer       ;CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID] }
+    { 750 ;   ;PeriodendFormula    ;DateFormula   ;InitValue=1M;
+                                                   CaptionML=[DEU=Periodenende;
+                                                              ENU=Periodend] }
     { 1000;   ;Posting No. Series  ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Buchungsnr.-Serie;
                                                               ENU=Posting No. Series] }
@@ -1493,6 +1369,12 @@ OBJECT Table 5050254 CRK Account
     { 7000;   ;Vice Filter         ;Boolean       ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Stellvertreter Filter;
                                                               ENU=Vice Filter] }
+    { 95000;  ;Barcode             ;Text30        ;CaptionML=[DEU=Barcode;
+                                                              ENU=Bar Code];
+                                                   Editable=No }
+    { 95001;  ;Archived in ECM     ;Boolean       ;CaptionML=[DEU=Archiviert in ECM;
+                                                              ENU=Archived in ECM];
+                                                   Editable=No }
     { 5025853;;Work Package Code   ;Code20        ;TableRelation="Work Package";
                                                    OnValidate=BEGIN
                                                                 // START PSA001.STW
@@ -1531,9 +1413,6 @@ OBJECT Table 5050254 CRK Account
       Text002@1011 : TextConst 'DEU=%1 kann nicht umbenannt werden.;ENU=%1 cannot be renamed.';
       Text003@1012 : TextConst 'DEU=Zu dieser Abrechnung gibt es bereits zugeordnete Reisen. Die Zuordnung von einem neuen;ENU=This account has related travels. The relation of a new';
       Text004@1013 : TextConst 'DEU=Mitarbeiter ist nur mîglich, wenn die bisherigen Abrechnungen gelîscht werden...;ENU=employee is only possible, if the existing accounts are deleted.';
-      Text008@1017 : TextConst 'DEU=Reise %1 liegt au·erhalb der eingegebenen Start- und Enddaten.;ENU=Travel %1 is without defined dates.';
-      Text009@1113400010 : TextConst 'DEU=Periode Enddatum muss grî·er Periode Startdatum sein.;ENU=Period Finaldate has to be greater than Period Startdate';
-      Text010@1113400027 : TextConst 'DEU=PeriodenlÑnge darf nicht lÑnger als %1 sein;ENU=Periodlength may not expire %1';
       Text011@1113400007 : TextConst 'DEU=Es dÅrfen nur eigene Abrechnungen erstellt werden;ENU=According to your user-rights, you can only create your own accounts';
       Text012@1113400008 : TextConst 'DEU=Mitarbeiterberechtigung besteht fÅr ausgewÑhlte Nummer nicht;ENU=You have no user-right to create the selected account with the chosen employee';
       Text013@1022 : TextConst 'DEU=Abrechnung %1;ENU=Account %1';
@@ -1553,7 +1432,6 @@ OBJECT Table 5050254 CRK Account
       Text030@1113400020 : TextConst 'DEU=Beleg gelîscht;ENU=Document deleted';
       Text031@1113400021 : TextConst 'DEU=Die leere gebuchte Reisekostenabrechnung %1 wird erzeugt, um die LÅcke in der Nummernserie auszufÅllen.\\;ENU=An empty posted account will be created to fill the gap in the serial numbers.\\';
       Text032@1113400022 : TextConst 'DEU=Sollen énderungen in bestehende Zeilen Åbernommen werden?;ENU=Should changes inherited to existing lines?';
-      Text042@1051 : TextConst 'DEU=RK-%1,%2;ENU=TE-%1,%2';
       TEEmployee@1000 : Record 5050250;
       TEEmployee2@1113400005 : Record 5050250;
       TESetup@1001 : Record 5050253;
@@ -1574,10 +1452,16 @@ OBJECT Table 5050254 CRK Account
       ExchangeRate@1113400024 : Record 330;
       TERate@1113400033 : Record 5050252;
       Job@1113400059 : Record 167;
+      JobTask@1113400029 : Record 1001;
       Customer@1113400058 : Record 18;
       NoSerSetup@1005 : Codeunit 396;
-      Days@1006 : Integer;
+      WagePostingFacade@1113400012 : Codeunit 5050280;
       DimMgt@1113400002 : Codeunit 408;
+      AccountHooks@1113400028 : Codeunit 5050274;
+      ExaminationHooks@1113400006 : Codeunit 5050284;
+      CUTaxCalculation@1113400004 : Codeunit 5050293;
+      DocumentHooks@1113400001 : Codeunit 5050269;
+      Days@1113400026 : Integer;
       Testdate@1113400015 : Date;
       Text044@1113400017 : TextConst 'DEU=Beim Mitarbeiter eingerichtete Abrechnungsgruppe existiert nicht oder hat keine Mitarbeiterzuordnung.;ENU=The Accountgroup is not exsting or has no members.';
       Text045@1113400023 : TextConst 'DEU=Bei WÑhrungsberechnungen bitte Periode Startdatum eingeben;ENU=When using currencies please fill in period start date';
@@ -1588,14 +1472,8 @@ OBJECT Table 5050254 CRK Account
       Text053@1113400041 : TextConst 'DEU=Wollen Sie den Status auf Nachbearbeitung setzen?;ENU=Do you want to set Status of Proof to "Not Granted"?';
       Text064@1113400061 : TextConst 'DEU=Projekt nicht vorhanden;ENU=Job is not existing';
       Text065@1113400060 : TextConst 'DEU=Debitor nicht vorhanden;ENU=Customer not existing';
-      PayManagement@1113400046 : Codeunit 5050251;
-      PayManagementNapa@1113400051 : Codeunit 5050255;
-      JobTask@1113400062 : Record 1001;
-      AccountHooks@1113400045 : Codeunit 5050274;
-      ExaminationHooks@1113400001 : Codeunit 5050284;
-      CUTaxCalculation@1113400004 : Codeunit 5050285;
-      DocumentHooks@1113400006 : Codeunit 5050269;
       C_PSA_JobStatusQuoteMsg@5025850 : TextConst 'DEU=Projekt %1 ist noch in Status %2. In diesem Status darf aber (laut %3, %4) nicht gebucht werden. Sie dÅrfen den Wert erfassen, aber vor der Buchung muss der Status oder die Einrichtung geÑndert werden.;ENU=Job %1 is in status %2. In this status, a job must not be posted (%3, %4). You may enter this Job, but the status or the setup must be changed before posting.';
+      C_PSA001@50000 : TextConst 'DEU=Es konnte kein Barcode erzeugt werden, da die Einrichtung in %1 fehlt.;ENU=No barcode created. %1 is not configured.';
 
     PROCEDURE AssistEdit@1(OldAccount@1000 : Record 5050254) : Boolean;
     BEGIN
@@ -1633,9 +1511,11 @@ OBJECT Table 5050254 CRK Account
       "Voucher Type Boarding Dep."  := TEEmployee."Vouch Type Boarding Dep.";
       "Voucher Type Lodging Dep." := TEEmployee."Vouch Type Lodging Dep.";
       "Voucher Type Driving Dep." := TEEmployee."Vouch Type Trav. Dep.";
-      "Starting Day" := TEEmployee."Starting Day";
+      IF (DELCHR(FORMAT(TEEmployee.Period),'<>') <> '') OR (DELCHR(FORMAT(TEEmployee.PeriodendFormula),'<>') <> '') OR (TEEmployee.NoPeriodDefault) THEN BEGIN
+        Period := TEEmployee.Period;
+        PeriodendFormula := TEEmployee.PeriodendFormula;
+      END;
       "Sub Unit" := TEEmployee.Subunit;
-      Period := TEEmployee.Period;
       "Country Code" := TEEmployee."Country Code";
       "Shortcut Dimension 1 Code" := TEEmployee."Shortcut Dimension 1 Code";
       "Shortcut Dimension 2 Code" := TEEmployee."Shortcut Dimension 2 Code";
@@ -1651,8 +1531,9 @@ OBJECT Table 5050254 CRK Account
       "ISV Job Task Line No." := TEEmployee."ISV Job Task Line No.";
 
       "Expenses Group" := TEEmployee."Expenses Group";
+      "Travel-Type" := TESetup."Travel Type";
       IF TEEmployee."Travel-Type" <> '' THEN
-      "Travel-Type" := TEEmployee."Travel-Type";
+        "Travel-Type" := TEEmployee."Travel-Type";
       IF TEEmployee."Post Type" = TEEmployee."Post Type"::" " THEN BEGIN
         "Counter Balance Type" := TESetup."Post Type";
         CASE TESetup."Post Type" OF
@@ -1695,8 +1576,7 @@ OBJECT Table 5050254 CRK Account
       TETravel.SETCURRENTKEY("Account No.");
       TETravel.SETRANGE("Account No.","No.");
       IF TETravel.COUNT = 0 THEN
-        AccountHooks.DefaultPostDates(Rec,TRUE);
-      "Post Description" := AccountHooks.BuildPostDescription(Rec,STRSUBSTNO(Text042,Description,"Employee-No."));
+        AccountHooks.DefaultPostDates(Rec,TRUE,0);
       IF "Employee-No." <> xRec."Employee-No."  THEN BEGIN
         TEASplitting.RESET;
         TESplitting.RESET;
@@ -1935,6 +1815,7 @@ OBJECT Table 5050254 CRK Account
     VAR
       lPostAccount@1113400001 : Codeunit 5050250;
     BEGIN
+      AccountHooks.MessageIfNoPayRollTransfer(Rec);
       IF pPrint THEN
         lPostAccount.AccountPostAndPrint("No.")
       ELSE
@@ -1944,6 +1825,11 @@ OBJECT Table 5050254 CRK Account
     PROCEDURE DrillDownNoOfDocuments@1113400004();
     BEGIN
       DocumentHooks.DrillDownNoOfDocuments(Rec);
+    END;
+
+    PROCEDURE ShowEmailText@1113400011();
+    BEGIN
+      AccountHooks.ShowEmailText(Rec);
     END;
 
     LOCAL PROCEDURE "-- Event Publisher"@1113400016();
@@ -2019,6 +1905,40 @@ OBJECT Table 5050254 CRK Account
     [Integration]
     LOCAL PROCEDURE OnAfterFoundDim@5025856(VAR Acc@1113400003 : Record 5050254;VAR FieldNo@1113400002 : Integer;VAR TableID@1113400001 : ARRAY [12] OF Integer;No@1113400000 : ARRAY [12] OF Code[20]);
     BEGIN
+    END;
+
+    LOCAL PROCEDURE _ECMF_@50000();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CreateBarCode@50001();
+    VAR
+      _ECM_@50003 : Integer;
+      CreateNoSeriesBarcodeLoc@50002 : Boolean;
+      ECMBridgeSetupLoc@50001 : Record 5408911;
+      LicPermissionLoc@50000 : Record 2000000043;
+    BEGIN
+      // START KVS001.stw
+      CreateNoSeriesBarcodeLoc := TRUE;
+      LicPermissionLoc.GET(LicPermissionLoc."Object Type"::Codeunit,CODEUNIT::ECMBridge);
+      IF LicPermissionLoc."Execute Permission" = LicPermissionLoc."Execute Permission"::Yes THEN BEGIN
+        IF NOT ECMBridgeSetupLoc.GET OR ECMBridgeSetupLoc."Archiving Active" = FALSE THEN BEGIN
+          CreateNoSeriesBarcodeLoc := FALSE;
+        END ELSE BEGIN
+          IF ECMBridgeSetupLoc."Barcode Travel Document" = '' THEN BEGIN
+            MESSAGE(C_PSA001,ECMBridgeSetupLoc.TABLECAPTION);
+            CreateNoSeriesBarcodeLoc := FALSE;
+          END;
+        END;
+      END ELSE
+        CreateNoSeriesBarcodeLoc := FALSE;
+
+      IF CreateNoSeriesBarcodeLoc THEN BEGIN
+        Barcode := FORMAT(NoSerSetup.GetNextNo(ECMBridgeSetupLoc."Barcode Travel Document",TODAY,TRUE));
+      END ELSE BEGIN
+        Barcode := '';
+      END;
+      // STOP KVS001.stw
     END;
 
     BEGIN

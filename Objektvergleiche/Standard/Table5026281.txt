@@ -2,9 +2,9 @@ OBJECT Table 5026281 Invoice Ledger Entry
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA14.00.10;
+    Version List=PSA14.00.10,KVS14.00;
   }
   PROPERTIES
   {
@@ -362,6 +362,12 @@ OBJECT Table 5026281 Invoice Ledger Entry
     { 7004;No ;Dummy IC Line No.   ;Integer       ;CaptionML=[DEU=IC-Zeilennr.;
                                                               ENU=IC Line No.];
                                                    Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Invoice Ledger Entry"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025894;No;To-do Structuring 1 Code;Code20  ;CaptionML=[DEU=Aufgabengliederung 1 Code;
                                                               ENU=To-do Structuring 1 Code];
                                                    Description=Enable For Historical Reasons }
@@ -697,6 +703,13 @@ OBJECT Table 5026281 Invoice Ledger Entry
       045 2017-09-06  dm   1694         OMA Tool suggestions applied
       046 2018-04-10  dm   1932         Enlarged field "Posting No. Series" to Code20 - Adapt to NAV2018
       047 2018-08-31  stw  2016         Extended Posting Groups to 20
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

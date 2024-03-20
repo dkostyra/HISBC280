@@ -2,9 +2,9 @@ OBJECT Table 5050250 CRK Employee
 {
   OBJECT-PROPERTIES
   {
-    Date=06.09.21;
+    Date=29.09.22;
     Time=12:00:00;
-    Version List=CRK13.13.03.03,PSA13.00.10;
+    Version List=CRK13.13.04.00,PSA13.00.10;
   }
   PROPERTIES
   {
@@ -24,12 +24,10 @@ OBJECT Table 5050250 CRK Employee
                "Vouch Type Lodging Dep." := TESetup."Voucher Type Lodging Dep.";
                "Vouch Type Trav. Dep." := TESetup."Voucher Type Traveling Dep.";
                "Country Code" := TESetup."Country Code";
-               "Starting Day" := TESetup."Starting Day";
+               "Duration Calculation" := TESetup."Duration Calculation";
                "Base Calendar" := TESetup."Base Calendar";
-               Period := TESetup.Period;
-               DimAdmin.UpdateDefaultDim(
-                 5050250,"No.",
-                 "Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
+               "Permission by E-Mail" := TESetup."E-Mail Authorization";
+               DimAdmin.UpdateDefaultDim(5050250,"No.","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code");
              END;
 
     OnModify=BEGIN
@@ -174,12 +172,12 @@ OBJECT Table 5050250 CRK Employee
     { 31  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
                                                    CaptionML=[DEU=Kreditornr.;
                                                               ENU=Vendor No.] }
-    { 32  ;   ;Employee No. (Pay)  ;Code20        ;OnLookup=BEGIN
-                                                              TESetup.GET;
-                                                              IF TESetup."Payroll Version" = TESetup."Payroll Version"::Lessor THEN
-                                                                 PayManagement.LookupEmployee(Rec);
-                                                              IF TESetup."Payroll Version" = TESetup."Payroll Version"::Napa THEN
-                                                                 PayManagementNapa.LookupEmployee(Rec);
+    { 32  ;   ;Employee No. (Pay)  ;Code20        ;OnValidate=BEGIN
+                                                                WagePostingFacade.CheckEmployee(Rec);
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              WagePostingFacade.LookupEmployee(Rec);
                                                             END;
 
                                                    CaptionML=[DEU=Mitarbeiternr.(Lohn);
@@ -304,9 +302,8 @@ OBJECT Table 5050250 CRK Employee
 
                                                    CaptionML=[DEU=Starttag;
                                                               ENU=Starting Day] }
-    { 66  ;   ;Period              ;DateFormula   ;InitValue=-1M;
-                                                   CaptionML=[DEU=Periode;
-                                                              ENU=Period] }
+    { 66  ;   ;Period              ;DateFormula   ;CaptionML=[DEU=Formel Periodenstart;
+                                                              ENU=Formula Periodstart] }
     { 67  ;   ;Category Filter     ;Option        ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Kategorienfilter;
                                                               ENU=Category Filter];
@@ -482,7 +479,6 @@ OBJECT Table 5050250 CRK Employee
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
-                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer ID;
                                                               ENU=User ID];
                                                    Description=ValidateTableRelation = Nein wg. windows Anmeldung }
@@ -745,10 +741,17 @@ OBJECT Table 5050250 CRK Employee
     { 162 ;   ;Entfernung Arbeitsplatz;Decimal     }
     { 163 ;   ;Travel-Type Priority;Integer       ;CaptionML=[DEU=Reiseart PrioritÑt;
                                                               ENU=Travel-Type Priority] }
+    { 200 ;   ;no transfer to payroll;Boolean     ;CaptionML=[DEU=keine öbertragung an Lohn;
+                                                              ENU=no transfer to payroll] }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
+    { 750 ;   ;PeriodendFormula    ;DateFormula   ;CaptionML=[DEU=Formel Periodenende;
+                                                              ENU=Formula Periodend] }
+    { 751 ;   ;NoPeriodDefault     ;Boolean       ;CaptionML=[DEU=keine Perioden Vorgabe aus Einrichtung;
+                                                              ENU=no period defaults from setup];
+                                                   Description=damit werden trotz leerer Perioden-Felder im Mitarbeiter nicht die Periodenformeln aus der Einrichtung verwendet }
     { 1000;   ;Page Entry Account Lines;Integer   ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Page));
                                                    CaptionML=[DEU=Page Erf. AbrechnungsÅbersicht;
                                                               ENU=Page Entry Account Lines] }
@@ -813,11 +816,8 @@ OBJECT Table 5050250 CRK Employee
       TEComment@1113400001 : Record 5050270;
       NoSeriesMgt@1113400012 : Codeunit 396;
       DimAdmin@1113400000 : Codeunit 408;
-      Text014@1113400005 : TextConst 'DEU=Ihre USER ID %1 hat keine Berechtigung fÅr Dienstreisegenehmigung. Wenden Sie sich an Ihren Administrator.;ENU=Your User ID %1 has no right to authorize official journeys . Please contact your administrator.';
-      Text015@1113400006 : TextConst 'DEU=Ihre USER ID %1 hat keine Berechtigung fÅr sachliche PrÅfung von Dienstreisen. Wenden Sie sich an Ihren Administrator.;ENU=Your User ID %1 has no right to proof travel accounts. Please contact your administrator.';
       LoginMgt@1113400007 : Codeunit 418;
-      PayManagement@1113400008 : Codeunit 5050251;
-      PayManagementNapa@1140000 : Codeunit 5050255;
+      WagePostingFacade@1113400005 : Codeunit 5050280;
       DeleteLE@1113400010 : Codeunit 5050250;
       OtherTableHooks@1113400011 : Codeunit 5050283;
       County@1113400009 : Text[30];
@@ -875,6 +875,16 @@ OBJECT Table 5050250 CRK Employee
       lCommonHooks@1113400000 : Codeunit 5050277;
     BEGIN
       rEmployeeFound := lCommonHooks.GetEmployeeFromActiveUser(pTEEmployee);
+    END;
+
+    PROCEDURE GetPeriodStartCaption@1113400005() rCaption : Text;
+    BEGIN
+      rCaption := OtherTableHooks.GetEmployeePeriodStartDateCaption(Rec);
+    END;
+
+    PROCEDURE GetPeriodEndCaption@1113400004() rCaption : Text;
+    BEGIN
+      rCaption := OtherTableHooks.GetEmployeePeriodEndDateCaption(Rec);
     END;
 
     BEGIN

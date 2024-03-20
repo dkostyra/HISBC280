@@ -15,7 +15,7 @@ page 50203 "Incoming HR Cockpit Data Subf."
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = ListPart;
-    SourceTable = "Incoming HR Cockpit Data Line";
+    SourceTable = HISSAPIncomingHRCockpitDataLin;
 
     layout
     {

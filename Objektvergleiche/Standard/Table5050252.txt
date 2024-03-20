@@ -2,9 +2,9 @@ OBJECT Table 5050252 CRK Rate
 {
   OBJECT-PROPERTIES
   {
-    Date=10.05.21;
+    Date=29.09.22;
     Time=12:00:00;
-    Version List=CRK13.13.03.00,PSA13.00.10;
+    Version List=CRK13.13.03.07,PSA13.00.10;
   }
   PROPERTIES
   {
@@ -213,6 +213,13 @@ OBJECT Table 5050252 CRK Rate
             TERate.MODIFY;
           END;
         UNTIL TERate.NEXT = 0;
+    END;
+
+    PROCEDURE ShowSteps@1113400000();
+    VAR
+      lOtherTableHooks@1113400000 : Codeunit 5050283;
+    BEGIN
+      lOtherTableHooks.ShowStepsFromRate(Rec);
     END;
 
     BEGIN

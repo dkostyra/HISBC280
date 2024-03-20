@@ -1,16 +1,9 @@
 codeunit 50201 "HISSAP Single Instance Mgt"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-12-10  stw     131          Created
 
     SingleInstance = true;
 
     var
-        HideHRInsertConfirm: Boolean;
         HideIBANCheckDialog: Boolean;
 
     internal procedure SetHideDialogForIBANCheck(HideDialogPar: Boolean)
@@ -21,15 +14,5 @@ codeunit 50201 "HISSAP Single Instance Mgt"
     internal procedure GetHideDialogForIBANCheck(): Boolean
     begin
         exit(HideIBANCheckDialog);
-    end;
-
-    internal procedure SetHideHRCockpitInsertConfirm(HideConfirmDialogPar: Boolean)
-    begin
-        HideHRInsertConfirm := HideConfirmDialogPar;
-    end;
-
-    internal procedure GetHideHRCockpitInsertConfirm(): Boolean
-    begin
-        exit(HideHRInsertConfirm);
     end;
 }

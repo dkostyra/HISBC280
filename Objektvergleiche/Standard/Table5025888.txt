@@ -2,9 +2,9 @@ OBJECT Table 5025888 Resource Purch. Price
 {
   OBJECT-PROPERTIES
   {
-    Date=01.08.18;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA11.00.10;
+    Version List=PSA11.00.10,KVS14.00;
   }
   PROPERTIES
   {
@@ -13,8 +13,9 @@ OBJECT Table 5025888 Resource Purch. Price
                TESTFIELD("Resource No.");
              END;
 
-    CaptionML=[DEU=Ressourcen-EK-Preis;
-               ENU=Resource Cost];
+    CaptionML=[DEU=Ressourcen-EK-Preis PSA;
+               ENU=Resource Cost PSA];
+    Description=KVS Make Caption Unique;
     LookupPageID=Page5025901;
     DrillDownPageID=Page5025901;
   }
@@ -149,6 +150,13 @@ OBJECT Table 5025888 Resource Purch. Price
                                          new fct. CalcUOMandUnitCosts (used in form / Page) of Rec
       003 2017-09-05 dm    1694         OMA Tool suggestions applied
       004 2018-07-24 stw   QA           Delete Unused Variable
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-11  stw     709          Change Report Caption
     }
     END.
   }

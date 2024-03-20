@@ -2,9 +2,9 @@ OBJECT Table 5050253 CRK Setup
 {
   OBJECT-PROPERTIES
   {
-    Date=06.09.21;
-    Time=12:00:00;
-    Version List=CRK13.13.03.03,PSA13.00.10;
+    Date=17.04.23;
+    Time=11:56:50;
+    Version List=CRK13.13.04.03,PSA13.00.10,KVS14.28;
   }
   PROPERTIES
   {
@@ -250,9 +250,9 @@ OBJECT Table 5050253 CRK Setup
     { 65  ;   ;Starting Day        ;Code10        ;InitValue=1;
                                                    CaptionML=[DEU=Starttag;
                                                               ENU=Starting Day] }
-    { 66  ;   ;Period              ;DateFormula   ;InitValue=-1M;
-                                                   CaptionML=[DEU=Periode;
-                                                              ENU=Period] }
+    { 66  ;   ;Period              ;DateFormula   ;InitValue=-CM-1M;
+                                                   CaptionML=[DEU=Formel Periodenstart;
+                                                              ENU=Formula Periodstart] }
     { 67  ;   ;Register Connection YN;Boolean     ;InitValue=Yes;
                                                    CaptionML=[DEU=Journalanbindung;
                                                               ENU=Register Connection YN] }
@@ -521,9 +521,19 @@ OBJECT Table 5050253 CRK Setup
                                                                     ENU=Ignore,Message,Error,Error Reset Administrator];
                                                    OptionString=Ignore,Message,Error,Error Reset Administrator }
     { 140 ;   ;Gen. Journal Template Payroll;Code20;
+                                                   OnValidate=BEGIN
+                                                                WagePostingFacade.CheckTemplate("Gen. Journal Template Payroll");
+                                                                IF "Gen. Journal Template Payroll" <> xRec."Gen. Journal Template Payroll" THEN
+                                                                  "Gen. Reg. Journal Batch Payr." := '';
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              WagePostingFacade.LookupTemplate("Gen. Journal Template Payroll");
+                                                              VALIDATE("Gen. Journal Template Payroll");
+                                                            END;
+
                                                    CaptionML=[DEU=Buch-Blatt Vorlagenname Lohn;
-                                                              ENU=Gen. Journal Template Payroll];
-                                                   Editable=No }
+                                                              ENU=Gen. Journal Template Payroll] }
     { 141 ;   ;Change Payment in Advance;Option   ;CaptionML=[DEU=énderung Vorschu·;
                                                               ENU=Change Payment in Advance];
                                                    OptionCaptionML=[DEU=Erfassung abgeschlossen,Genehmigt;
@@ -705,14 +715,14 @@ OBJECT Table 5050253 CRK Setup
                                                    OptionString=Normal,Disabled,Invisible }
     { 186 ;   ;Detailfield Destination;Option     ;CaptionML=[DEU=Reisefeld Reiseziel;
                                                               ENU=Detailfield Destination];
-                                                   OptionCaptionML=[DEU=Normal,Pflichtfeld,schreibgeschÅtzt,Unsichtbar;
-                                                                    ENU=Normal,Mandatory,Disabled,Invisible];
-                                                   OptionString=Normal,Mandatory,Disabled,Invisible }
+                                                   OptionCaptionML=[DEU=Normal,Pflichtfeld,schreibgeschÅtzt,Unsichtbar,Pflichtfeld und schreibgeschÅtzt;
+                                                                    ENU=Normal,Mandatory,Disabled,Invisible,Mandatory and disabled];
+                                                   OptionString=Normal,Mandatory,Disabled,Invisible,Mandatory and disabled }
     { 187 ;   ;Detailfield Purpose ;Option        ;CaptionML=[DEU=Detailfeld Reisezweck;
                                                               ENU=Detailfield Purpose];
-                                                   OptionCaptionML=[DEU=Normal,Pflichtfeld,schreibgeschÅtzt,Unsichtbar;
-                                                                    ENU=Normal,Mandatory,Disabled,Invisible];
-                                                   OptionString=Normal,Mandatory,Disabled,Invisible }
+                                                   OptionCaptionML=[DEU=Normal,Pflichtfeld,schreibgeschÅtzt,Unsichtbar,Pflichtfeld und schreibgeschÅtzt;
+                                                                    ENU=Normal,Mandatory,Disabled,Invisible,Mandatory and disabled];
+                                                   OptionString=Normal,Mandatory,Disabled,Invisible,Mandatory and disabled }
     { 188 ;   ;Detailfield Job     ;Option        ;CaptionML=[DEU=Detailfeld Projekt;
                                                               ENU=Detailfield Job];
                                                    OptionCaptionML=[DEU=Normal,Pflichtfeld,schreibgeschÅtzt,Unsichtbar;
@@ -888,6 +898,11 @@ OBJECT Table 5050253 CRK Setup
     { 410 ;   ;DummyJobNo          ;Code20        ;CaptionML=[DEU=Dummy Projektnummer;
                                                               ENU=Dummy Job No.];
                                                    Description=Dummy Projektnummer fÅr Dienstreiseantrag falls Projekt ein Pflichtfeld im Dienstreiseantrag ist. Die hier angegebene Nummer wird dann automatisch eingetragen, wenn die Reise nicht auf ein Projekt erfolgen soll. }
+    { 420 ;   ;ReasonMandRejectTravelRequest;Boolean;
+                                                   CaptionML=[DEU=Grund notwendig bei Ablehnung Dienstreiseantrag;
+                                                              ENU=Reason mandatory if travel request is rejected] }
+    { 430 ;   ;ReasonMandRejectFactExam;Boolean   ;CaptionML=[DEU=Grund notwendig bei Ablehnung sachliche PrÅfung;
+                                                              ENU=Reason mandatory if factual examination is rejected] }
     { 499 ;   ;SMTPMailCopyToSender;Boolean       ;CaptionML=[DEU=Kopie an Absender (bei SMTP);
                                                               ENU=Copy to Sender (only SMTP)];
                                                    Description=fÅr Mail per SMTP }
@@ -959,7 +974,8 @@ OBJECT Table 5050253 CRK Setup
                                                                     ENU=None,Mail direct,Mail Outlook];
                                                    OptionString=Keine,Mail direkt,Mail Outlook }
     { 518 ;   ;Mailadress Travelcounter;Text250   ;CaptionML=[DEU=Mailadresse Reisekostenstelle;
-                                                              ENU=Mailadress Travelcounter] }
+                                                              ENU=Mailadress Travelcounter];
+                                                   Description=wird bei Dienstereiseantrag zusÑtzlich adressiert }
     { 519 ;   ;Activigence         ;Boolean       ;CaptionML=[DEU=Activigence;
                                                               ENU=Activigence] }
     { 520 ;   ;Job Posting         ;Option        ;CaptionML=[DEU=Projektbuchung;
@@ -986,9 +1002,10 @@ OBJECT Table 5050253 CRK Setup
                                                    OptionCaptionML=[DEU=" ,Reise,Abrechnung,Beides";
                                                                     ENU=" ,Travel,Account,Both"];
                                                    OptionString=[ ,Travel,Account,Both] }
-    { 527 ;   ;EMail Applier       ;Text150       ;CaptionML=[DEU=EMail Antragstelle;
-                                                              ENU=EMail Applier] }
-    { 528 ;   ;EMail Carpark       ;Text150       ;CaptionML=[DEU=EMail Fuhrpark;
+    { 527 ;   ;EMail Applier       ;Text150       ;CaptionML=[DEU=weitere EmpfÑnger Dienstreise;
+                                                              ENU=additional recipients official travel];
+                                                   Description=fÅr "Mail PrÅfung an weitere EmpfÑnger" }
+    { 528 ;No ;EMail Carpark       ;Text150       ;CaptionML=[DEU=EMail Fuhrpark;
                                                               ENU=EMail Carpark] }
     { 529 ;   ;Fast Entry          ;Option        ;CaptionML=[DEU=Schnellerfassung;
                                                               ENU=Fast Entry];
@@ -1048,24 +1065,20 @@ OBJECT Table 5050253 CRK Setup
                                                    OptionCaptionML=[DEU=deutsches Reisekostenrecht,bayerisches Landesreisekostenrecht;
                                                                     ENU=german travel expenses law,bavarian travel expenses county law];
                                                    OptionString=german travel expenses law,bavarian travel expenses county law }
+    { 750 ;   ;PeriodendFormula    ;DateFormula   ;InitValue=CM;
+                                                   CaptionML=[DEU=Formel Periodenende;
+                                                              ENU=Formula Periodend] }
     { 999 ;   ;ActualApplicationVersion;Text50    ;CaptionML=[DEU=aktuelle Version der Anwendung;
                                                               ENU=Actual Application Version];
                                                    Description=internal fÅr Upgrade-Szenarien }
     { 1000;   ;Cash Account        ;Code20        ;CaptionML=[DEU=Konto Kasse;
                                                               ENU=Cash Account] }
     { 1001;   ;Pay Type M          ;Code20        ;OnValidate=BEGIN
-                                                                //CALCFIELDS("Payroll Version");
-                                                                {IF "Payroll Version" = "Payroll Version"::Lessor THEN
-                                                                  PayLessor.CheckPayType("Pay Type M");
-                                                                IF "Payroll Version" = "Payroll Version"::Napa THEN
-                                                                  PayNapa.CheckPayType("Pay Type M");}
+                                                                WagePostingFacade.CheckPayType("Pay Type M");
                                                               END;
 
                                                    OnLookup=BEGIN
-                                                              {IF "Payroll Version" = "Payroll Version"::Lessor THEN
-                                                                PayLessor.LookupPayType("Pay Type M");
-                                                              IF "Payroll Version" = "Payroll Version"::Napa THEN
-                                                                PayNapa.LookupPayType("Pay Type M"); }
+                                                              WagePostingFacade.LookupPayType("Pay Type M");
                                                             END;
 
                                                    CaptionML=[DEU=Lohnart M Bescheinigung;
@@ -1120,6 +1133,12 @@ OBJECT Table 5050253 CRK Setup
 
                                                    CaptionML=[DEU=Lohnart Steuer Normal Storno;
                                                               ENU=Pay Type Tax Regular Reverse] }
+    { 1050;   ;DateForPayrollTransfer;Option      ;CaptionML=[DEU=Datum fÅr LohnÅbertragung;
+                                                              ENU=Date for Payroll Transfer];
+                                                   OptionCaptionML=[DEU=Abrechnungsdatum,Buchungsdatum;
+                                                                    ENU=Account Date,Posting Date];
+                                                   OptionString=Account Date,Posting Date;
+                                                   Description=Welches Datum soll fÅr die LohnÅbertragung verwendet werden }
     { 2000;   ;VAT Bus. Posting Group Vendor;Code20;
                                                    TableRelation="VAT Business Posting Group";
                                                    CaptionML=[DEU=MWST GeschÑftsbuchungsgruppe;
@@ -1159,6 +1178,9 @@ OBJECT Table 5050253 CRK Setup
                                                               ENU=Account Lines ignore] }
     { 3040;   ;Voucher Lines Unvisible;Boolean    ;CaptionML=[DEU=Belegzeilen ignorieren;
                                                               ENU=Document Lines ignore] }
+    { 3045;   ;ReCalcMealDeductionUnvisible;Boolean;
+                                                   CaptionML=[DEU=Neuberechnung MahlzeitenabzÅge ignorieren;
+                                                              ENU=Ignore recalculation meal deduction] }
     { 3050;   ;Comments Unvisible  ;Boolean       ;CaptionML=[DEU=Bemerkungen ignorieren;
                                                               ENU=Comments ignore] }
     { 3052;   ;Email Text Unvisible;Boolean       ;CaptionML=[DEU=E-Mail Text ignorieren;
@@ -1228,7 +1250,7 @@ OBJECT Table 5050253 CRK Setup
                                                    Editable=No }
     { 5040;   ;ObjectIDImportInterfaceData;Integer;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Codeunit));
                                                    OnValidate=BEGIN
-                                                                CALCFIELDS(ObjectIDImportInterfaceData);
+                                                                CALCFIELDS(ObjectNameImportInterfaceData);
                                                               END;
 
                                                    CaptionML=[DEU=Objekt-ID Import Schnittstellen-Daten;
@@ -1243,7 +1265,7 @@ OBJECT Table 5050253 CRK Setup
     { 5060;   ;ObjectIDProcessInterfaceData;Integer;
                                                    TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Codeunit));
                                                    OnValidate=BEGIN
-                                                                CALCFIELDS(ObjectIDProcessInterfaceData);
+                                                                CALCFIELDS(ObjectNameProcessInterfaceData);
                                                               END;
 
                                                    CaptionML=[DEU=Objekt-ID Verarbeitung Schnittstellen-Daten;
@@ -1255,6 +1277,52 @@ OBJECT Table 5050253 CRK Setup
                                                    CaptionML=[DEU=Objekt-Name Verarbeitung Schnittstellen-Daten;
                                                               ENU=Object-Name Process Interface-Data];
                                                    Editable=No }
+    { 50000;  ;Daily Total         ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Tagesgesamtwert (Anreise / Abreisetage);
+                                                              ENU=Daily Total (Arrival / departure days)];
+                                                   Description=KVS001.stw }
+    { 50001;  ;Voucher Type Lodging fix rate;Code20;
+                                                   TableRelation="CRK Voucher Type";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Belegart Verpflegung steuerfrei Freileitung (Anreise / Abreisetage);
+                                                              ENU=Voucher Type Lodging fix rate (Arrival / departure days)];
+                                                   Description=KVS001.stw }
+    { 50002;  ;Voucher Type Lodging taxable;Code20;TableRelation="CRK Voucher Type";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Belegart Verpflegung steuerpflichtig Freileitung (Anreise / Abreisetage);
+                                                              ENU=Voucher Type Lodging fix rate taxable Freileit (Arrival / departure days)];
+                                                   Description=KVS001.stw }
+    { 50003;  ;Voucher Type Lodging taxed;Code20  ;TableRelation="CRK Voucher Type";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Belegart Verpflegung pauschalversteuert Freileit (Anreise / Abreisetage);
+                                                              ENU=Voucher Type Lodging flat taxed Freileit (Arrival / departure days)];
+                                                   Description=KVS001.stw }
+    { 50004;  ;Travel-Type Freileitung;Code20     ;TableRelation="CRK Travel Type";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Reiseart Freileitung;
+                                                              ENU=Travel-Type Freileitung];
+                                                   Description=KVS001.stw }
+    { 50005;  ;Daily Total 2       ;Decimal       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Tagesgesamtwert (WÑhrend der Reise);
+                                                              ENU=Daily Total (during the travel)];
+                                                   Description=KVS002.YZH }
+    { 50006;  ;Vouch. Type Lodging fix rate 2;Code20;
+                                                   TableRelation="CRK Voucher Type";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Belegart Verpflegung steuerfrei Freileitung (WÑhrend der Reise);
+                                                              ENU=Voucher Type Lodging fix rate (during the travel)];
+                                                   Description=KVS002.YZH }
+    { 50007;  ;Voucher Type Lodging taxable 2;Code20;
+                                                   TableRelation="CRK Voucher Type";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Belegart Verpflegung steuerpflichtig Freileitung (WÑhrend der Reise);
+                                                              ENU=Voucher Type Lodging fix rate taxable Freileit (during the travel)];
+                                                   Description=KVS002.YZH }
+    { 50008;  ;Voucher Type Lodging taxed 2;Code20;TableRelation="CRK Voucher Type";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Belegart Verpflegung pauschalversteuert Freileit (WÑhrend der Reise);
+                                                              ENU=Voucher Type Lodging flat taxed Freileit (during the travel)];
+                                                   Description=KVS002.YZH }
     { 5025850;;Job Posting Date    ;Option        ;ObsoleteState=Removed;
                                                    ObsoleteReason=PSA Deleted a looong time ago;
                                                    CaptionML=[DEU=Projektbuchungsdatum;
@@ -1288,6 +1356,27 @@ OBJECT Table 5050253 CRK Setup
       PriceCalculationTypeChangedTxt@1113400003 : TextConst 'DEU=Berechnungsart geÑndert;ENU=Calculation Type changed';
       ConsiderToSetJobMandatoryTxt@1113400004 : TextConst 'DEU=Bitte ziehen Sie in Betracht das Feld "Projekt" als Pflichtfeld einzustellen.;ENU=Please consider to set field "Job" as mandatory.';
       WagePostingFacade@1113400005 : Codeunit 5050280;
+      OtherTableHooks@1113400006 : Codeunit 5050283;
+
+    PROCEDURE GetPeriodStartCaption@1113400001() rCaption : Text;
+    BEGIN
+      rCaption := OtherTableHooks.GetSetupPeriodStartDateCaption(Rec);
+    END;
+
+    PROCEDURE GetPeriodEndCaption@1113400000() rCaption : Text;
+    BEGIN
+      rCaption := OtherTableHooks.GetSetupPeriodEndDateCaption(Rec);
+    END;
+
+    PROCEDURE PayrollNeedPayTypes@1113400002() : Boolean;
+    BEGIN
+      EXIT(OtherTableHooks.PayrollNeedPayTypes());
+    END;
+
+    PROCEDURE PayrollNeedReversePayTypes@1113400003() : Boolean;
+    BEGIN
+      EXIT(OtherTableHooks.PayrollNeedReversePayTypes());
+    END;
 
     BEGIN
     {
@@ -1307,6 +1396,15 @@ OBJECT Table 5050253 CRK Setup
                                         - Field 70 Changed, OptionCaption Deleted
                                         - Field 71 Changed, Caption changed
                                         - New Field 5025850 (Already Obsolete)
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     0217         New Fields: 50000 - 50004
+      002 2023-04-17  YZH     HOER46-21    New Fields: 50005 - 50008
+                                           change captionML on field 50000 - 50003
     }
     END.
   }

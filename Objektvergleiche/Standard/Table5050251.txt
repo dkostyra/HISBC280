@@ -2,9 +2,9 @@ OBJECT Table 5050251 CRK Voucher Type
 {
   OBJECT-PROPERTIES
   {
-    Date=06.09.21;
+    Date=09.09.22;
     Time=12:00:00;
-    Version List=CRK13.13.03.03,PSA13.00.10;
+    Version List=CRK13.13.04.05,PSA13.00.10;
   }
   PROPERTIES
   {
@@ -24,6 +24,7 @@ OBJECT Table 5050251 CRK Voucher Type
              END;
 
     OnDelete=BEGIN
+               OtherTableHooks.ErrorIfStaffCarHasMileageOnDelete(Rec);
                TELedgerEntry.LOCKTABLE;
 
                TELedgerEntry.SETCURRENTKEY("TE-Voucher Type");
@@ -632,6 +633,18 @@ OBJECT Table 5050251 CRK Voucher Type
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
+    { 1000;   ;Acc. with Entertainment Rate;Boolean;
+                                                   CaptionML=[DEU=Verrechnung mit Verpflegungspauschale;
+                                                              ENU=Accounting with Entertainment Rate] }
+    { 1001;   ;No Payment          ;Boolean       ;CaptionML=[DEU=Keine Auszahlung;
+                                                              ENU=No payment] }
+    { 1010;   ;ShowAtDocumentEntry ;Boolean       ;OnValidate=BEGIN
+                                                                Lines.SETRANGE("Voucher Type","No.");
+                                                                Lines.MODIFYALL("Liable To Tax","Liable To Tax");
+                                                              END;
+
+                                                   CaptionML=[DEU=Anzeige fÅr Belegerfassung;
+                                                              ENU=Show at document entry] }
     { 3000;   ;ISV Job No.         ;Code20        ;CaptionML=[DEU=Projektnr.;
                                                               ENU=Job No.];
                                                    Description=fÅr Anbindung von Branchen-Projektlîsungen }
@@ -726,6 +739,25 @@ OBJECT Table 5050251 CRK Voucher Type
     PROCEDURE CopyFromVoucherType@1113400001() rCopied : Boolean;
     BEGIN
       rCopied := OtherTableHooks.CopyVoucherTypeFromVoucherType(Rec);
+    END;
+
+    PROCEDURE LegalVoucherTypeIsPaymentInKind@1113400002() : Boolean;
+    BEGIN
+      EXIT(OtherTableHooks.LegalVoucherTypeIsPaymentInKind(Rec));
+    END;
+
+    PROCEDURE GetLastMileageStaffCar@1113400003(pPartAccount@1113400000 : Record 5050255) rMileage : Decimal;
+    BEGIN
+      EXIT(OtherTableHooks.GetLastMileageStaffCar(Rec,pPartAccount));
+    END;
+
+    PROCEDURE VoucherTypeIsEntertainment@1113400004(pVoucherNo@1113400001 : Code[20]) : Boolean;
+    VAR
+      lVoucherType@1113400000 : Record 5050251;
+    BEGIN
+      IF NOT lVoucherType.GET(pVoucherNo) THEN
+        EXIT;
+      EXIT(lVoucherType.Category = lVoucherType.Category::Entertainment);
     END;
 
     BEGIN

@@ -16,7 +16,7 @@ page 50202 "Incoming HR Cockpit Data Card"
     ModifyAllowed = false;
     PageType = Document;
     PromotedActionCategories = 'New,Process,Reports,General';
-    SourceTable = "Incoming HR Cockpit Data Hdr.";
+    SourceTable = HISSAPIncomingHRCockpitDataHdr;
 
     layout
     {

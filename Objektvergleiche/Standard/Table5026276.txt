@@ -2,9 +2,9 @@ OBJECT Table 5026276 PSA Work-Hour Template
 {
   OBJECT-PROPERTIES
   {
-    Date=11.10.17;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA10.00.40;
+    Version List=PSA10.00.40,KVS14.00;
   }
   PROPERTIES
   {
@@ -88,6 +88,14 @@ OBJECT Table 5026276 PSA Work-Hour Template
                                                    Editable=No }
     { 20  ;   ;Default Break Time  ;Decimal       ;CaptionML=[DEU=Regelpause;
                                                               ENU=Default break time] }
+    { 50615;  ;Default Start Time ZDE;Time        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Vorgabe Startzeit ZDE;
+                                                              ENU=Default Start Time ZDE];
+                                                   Description=KVS001.stw }
+    { 50616;  ;Default End Time ZDE;Time          ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Vorgabe Endzeit ZDE;
+                                                              ENU=Default End Time ZDE];
+                                                   Description=KVS001.stw }
   }
   KEYS
   {
@@ -119,6 +127,13 @@ OBJECT Table 5026276 PSA Work-Hour Template
       No. Date        Dev  ToDo         Description
       ---------------------------------------------------------------
       000 2016-06-14  stw  1209         Recreated (License!)
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     85           New Fields: "Default Start Time ZDE", "Default End Time ZDE"
     }
     END.
   }

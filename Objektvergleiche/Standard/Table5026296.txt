@@ -2,9 +2,9 @@ OBJECT Table 5026296 Purch. Inv. Ledger Entry
 {
   OBJECT-PROPERTIES
   {
-    Date=10.07.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA14.00;
+    Version List=PSA14.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -193,6 +193,12 @@ OBJECT Table 5026296 Purch. Inv. Ledger Entry
     { 7004;No ;IC Line No.         ;Integer       ;CaptionML=[DEU=IC-Zeilennr.;
                                                               ENU=IC Line No.];
                                                    Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Purch. Inv. Ledger Entry"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025850;;Budget Line No.     ;Integer       ;CaptionML=[DEU=Budgetzeilennr.;
                                                               ENU=Budget Line No.];
                                                    Editable=No }
@@ -295,6 +301,13 @@ OBJECT Table 5026296 Purch. Inv. Ledger Entry
       003 2016-02-04  dde  1077         increase field length from Code10 to Code20 for field 5025880 "Work Package Code"
       004 2019-06-14  dm   2238         Increased field length for fields:
                                         - Description: Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

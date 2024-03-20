@@ -310,9 +310,6 @@ pageextension 50287 "HISCRK Setup" extends "CRK Setup"
         // UserIsTEAdmin := CommonHooks.ActiveUserIsTEAdmin();
         // TransferEnabled := UserIsTEAdmin;
         // ApprovalByJobManagerEnabled := Rec."Job Integration" <> Rec."Job Integration"::Customer;
-
-        PeriodStartCaption := Rec.GetPeriodStartCaption();
-        PeriodEndCaption := Rec.GetPeriodEndCaption();
     end;
 }
 

@@ -2,9 +2,9 @@ OBJECT Table 5025891 HR Cockpit
 {
   OBJECT-PROPERTIES
   {
-    Date=13.08.20;
-    Time=12:00:00;
-    Version List=PSA14.00.30;
+    Date=28.02.23;
+    Time=16:49:24;
+    Version List=PSA14.00.30,HIS14.01,KVS14.24;
   }
   PROPERTIES
   {
@@ -24,19 +24,35 @@ OBJECT Table 5025891 HR Cockpit
                GetSetups;
 
                IF "Employee No." = '' THEN BEGIN
-                 // START PSA003.stw
-                 IF CONFIRM(C_PSA_CreateUserQst,FALSE) THEN BEGIN
-                 // STOP PSA003.stw
-                   Type := Type::New;
-                   HRSetup.TESTFIELD("Employee Nos.");
-                   NoSeriesMgt.InitSeries(HRSetup."Employee Nos.",xRec."No. Series",0D,"Employee No.","No. Series");
-                   InitNewEmployee;
-                   InsertDimensionValueRecord;
-                 // START PSA003.stw
+                 // START KVS001.stw
+                 IF HideInsertConfirm THEN BEGIN
+                   InsertWithoutConfirm;
                  END ELSE BEGIN
-                   VALIDATE("Employee No.",ChooseEmployee);
+                   IF "Employee Type" = "Employee Type"::Internal THEN BEGIN  // HIS240.DAKO++
+                 // STOP KVS001.STW
+                     // START PSA003.stw
+                     IF CONFIRM(C_PSA_CreateUserQst,FALSE) THEN BEGIN
+                     // STOP PSA003.stw
+                       Type := Type::New;
+                       // START KVS001.STW
+                       CheckSAPInterfaceActive;
+                       // STOP KVS001.STW
+                       HRSetup.TESTFIELD("Employee Nos.");
+                       NoSeriesMgt.InitSeries(HRSetup."Employee Nos.",xRec."No. Series",0D,"Employee No.","No. Series");
+                       InitNewEmployee;
+                       InsertDimensionValueRecord;
+                       // START KVS001.stw
+                       CheckSAPInterfaceActive;
+                       // STOP KVS001.stw
+                     // START PSA003.stw
+                     END ELSE BEGIN
+                       VALIDATE("Employee No.",ChooseEmployee);
+                     END;
+                     // STOP PSA003.stw
+                 // START KVS001.stw
+                   END;
                  END;
-                 // STOP PSA003.stw
+                 // STOP KVS001.stw
                END;
 
                "Record Creation Date" := TODAY;
@@ -66,30 +82,61 @@ OBJECT Table 5025891 HR Cockpit
   }
   FIELDS
   {
-    { 1   ;   ;Employee No.        ;Code20        ;TableRelation=Employee;
+    { 1   ;   ;Employee No.        ;Code20        ;TableRelation=IF (Employee Type=CONST(Internal)) Employee
+                                                                 ELSE IF (Employee Type=CONST(External)) Resource;
                                                    OnValidate=VAR
                                                                 EmployeeLoc@5025850 : Record 5200;
+                                                                _KVSV_@50000 : Boolean;
+                                                                ResourceLoc@50001 : Record 156;
                                                               BEGIN
                                                                 GetSetups;
 
-                                                                IF EmployeeLoc.GET("Employee No.") THEN BEGIN
-                                                                  Type := Type::Update;
-                                                                  InitExistingEmployee;
-                                                                END ELSE BEGIN
-                                                                  Type := Type::New;
-                                                                  IF "Employee No." <> xRec."Employee No." THEN BEGIN
-                                                                    NoSeriesMgt.TestManual(HRSetup."Employee Nos.");
-                                                                    "No. Series" := '';
+                                                                // START KVS001.stw
+                                                                CASE "Employee Type" OF
+                                                                  "Employee Type"::Internal:
+                                                                    BEGIN
+                                                                // STOP KVs001.stw
+                                                                      IF EmployeeLoc.GET("Employee No.") THEN BEGIN
+                                                                        Type := Type::Update;
+                                                                        InitExistingEmployee;
+                                                                      END ELSE BEGIN
+                                                                        Type := Type::New;
+                                                                        IF "Employee No." <> xRec."Employee No." THEN BEGIN
+                                                                          NoSeriesMgt.TestManual(HRSetup."Employee Nos.");
+                                                                          "No. Series" := '';
+                                                                        END;
+                                                                        InitNewEmployee;
+                                                                        InsertDimensionValueRecord;
+                                                                      END;
+                                                                // START KVS001.stw
+                                                                    END;
+                                                                  "Employee Type"::External:
+                                                                    BEGIN
+                                                                      IF ResourceLoc.GET("Employee No.") THEN BEGIN
+                                                                        InitExistingEmployee;
+                                                                      END ELSE BEGIN
+                                                                        Type := Type::New;
+                                                                        CheckSAPInterfaceActive;
+                                                                        IF "Employee No." <> xRec."Employee No." THEN BEGIN
+                                                                          NoSeriesMgt.TestManual(HRSetup."Employee Nos.");
+                                                                          "No. Series" := '';
+                                                                        END;
+                                                                        InitNewEmployee;
+                                                                        InsertDimensionValueRecord;
+                                                                      END;
+                                                                    END;
+                                                                  ELSE BEGIN
+                                                                    FIELDERROR("Employee Type");
                                                                   END;
-                                                                  InitNewEmployee;
-                                                                  InsertDimensionValueRecord;
                                                                 END;
+                                                                // STOP KVS001.stw
                                                               END;
 
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Mitarbeiternr.;
-                                                              ENU=Employee No.] }
+                                                              ENU=Employee No.];
+                                                   Description=KVS: Changed Tablerelation }
     { 9   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
                                                               ENU=Type];
                                                    OptionCaptionML=[DEU=Neuanlage,énderung;
@@ -259,7 +306,13 @@ OBJECT Table 5025891 HR Cockpit
     { 90  ;   ;Create Resource     ;Boolean       ;InitValue=Yes;
                                                    OnValidate=BEGIN
                                                                 IF "Create Resource" THEN BEGIN
-                                                                  "Resource No." := '';
+                                                                  //HIS240.DAKO++
+                                                                  TESTFIELD("Employee Type","Employee Type"::Internal);
+                                                                  //HIS240.DAKO--
+                                                                  // START KVS001.stw
+                                                                  // "Resource No." := '';
+                                                                  "Resource No." := "Employee No.";
+                                                                  // STOP KVS001.stw
                                                                 END;
                                                               END;
 
@@ -466,14 +519,21 @@ OBJECT Table 5025891 HR Cockpit
     { 805 ;   ;Std. Vac. Entitlem. Days;Decimal   ;CaptionML=[DEU=Tarifurlaub Anspruch Tage;
                                                               ENU=Std. Vac. Entitlem. Days];
                                                    Description=TV }
-    { 806 ;   ;Vacation Expired Days;Decimal      ;CaptionML=[DEU=Urlaub verfallen Tage;
+    { 806 ;   ;Vacation Expired Days;Decimal      ;OnValidate=BEGIN
+                                                                // HIS.DAKO++
+                                                                IF "Vacation Expired Days" > 0 THEN
+                                                                  "Vacation Expired Days" := "Vacation Expired Days" * (-1);
+                                                                // HIS.DAKO--
+                                                              END;
+
+                                                   CaptionML=[DEU=Urlaub verfallen Tage;
                                                               ENU=Vacation Expired Days];
                                                    Description=TV }
-    { 810 ;   ;Organization Value from 1;Code30   ;TableRelation=Org-Form/T WHERE (Org-Form Type=CONST(Department));
+    { 810 ;   ;Organization Value from 1;Code30   ;TableRelation=Org-Form/T;
                                                    CaptionML=[DEU=Organisationswert von 1;
                                                               ENU=Organization Value from 1];
                                                    Description=TV }
-    { 811 ;   ;Organization Value to 1;Code30     ;TableRelation=Org-Form/T WHERE (Org-Form Type=CONST(Department));
+    { 811 ;   ;Organization Value to 1;Code30     ;TableRelation=Org-Form/T;
                                                    CaptionML=[DEU=Organisationswert bis 1;
                                                               ENU=Organization Value to 1];
                                                    Description=TV }
@@ -508,7 +568,8 @@ OBJECT Table 5025891 HR Cockpit
                                                    CaptionML=[DEU=Kreditorennr.;
                                                               ENU=Vendor No.];
                                                    Description=CRK }
-    { 1001;   ;Resource No.        ;Code20        ;TableRelation=Resource WHERE (Type=FILTER(Person));
+    { 1001;   ;Resource No.        ;Code20        ;TableRelation=IF (Employee Type=CONST(Internal)) Resource WHERE (Type=FILTER(Person))
+                                                                 ELSE IF (Employee Type=CONST(External)) Resource WHERE (Type=FILTER(Extern));
                                                    OnValidate=VAR
                                                                 ResLoc@5025850 : Record 156;
                                                               BEGIN
@@ -543,7 +604,8 @@ OBJECT Table 5025891 HR Cockpit
                                                               END;
 
                                                    CaptionML=[DEU=Ressourcennr.;
-                                                              ENU=Resource No.] }
+                                                              ENU=Resource No.];
+                                                   Description=KVS: Changed Tablerelation }
     { 1002;   ;TE Employee No.     ;Code20        ;TableRelation="CRK Employee";
                                                    OnValidate=VAR
                                                                 CRKEmployeeLoc@5025850 : Record 5050250;
@@ -565,6 +627,57 @@ OBJECT Table 5025891 HR Cockpit
                                                    CaptionML=[DEU=TempVision Mitarbeiter Nr.;
                                                               ENU=TempVision Employee No.];
                                                    Description=TV }
+    { 50000;  ;Create aWF Employee ;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=AgWkfl. Mitarbeiter errichten;
+                                                              ENU=Create aWF Employee];
+                                                   Description=KVS001.stw }
+    { 50001;  ;aWF Employee No.    ;Code50        ;TableRelation="aWF - Employee";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=AgWkfl. Mitarbeiternr.;
+                                                              ENU=aWF Employee No.];
+                                                   Description=KVS001.stw }
+    { 50002;  ;Company Location Code;Code20       ;TableRelation="Company Location";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Firmenstandortcode;
+                                                              ENU=Company Location Code];
+                                                   Description=KVS001.stw }
+    { 50010;  ;Vendor Background Release;Boolean  ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Kreditor freigeben;
+                                                              ENU=Vendor Background Release];
+                                                   Description=HIS011.DAKO }
+    { 50100;  ;Employee Type       ;Option        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Mitarbeiter Typ;
+                                                              ENU=Employee Type];
+                                                   OptionCaptionML=[DEU=Intern,Extern;
+                                                                    ENU=Internal,External];
+                                                   OptionString=Internal,External;
+                                                   Description=HIS240.DAKO }
+    { 50110;  ;Administration Project No.;Code20  ;TableRelation=Job.No.;
+                                                   OnValidate=VAR
+                                                                rJob@50000 : Record 167;
+                                                                rRespCenter@50001 : Record 5714;
+                                                              BEGIN
+                                                                // HIS.DAKO++
+                                                                IF rJob.GET("Administration Project No.") THEN
+                                                                  IF rRespCenter.GET(rJob."Responsibility Center") THEN BEGIN
+                                                                    ValidateShortcutDimCode(1,rRespCenter."Global Dimension 1 Code");
+                                                                  END;
+                                                                // HIS.DAKO--
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Verwaltungsprojekt Nr.;
+                                                              ENU=Administration Project No.];
+                                                   Description=HIS.DAKO }
+    { 50111;  ;E-Mail Purchaser/Salespers.;Text100;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=E-Mail Ein-/VerkÑufer;
+                                                              ENU=E-Mail Purchaser/Salespers.];
+                                                   Description=HIS.DAKO }
+    { 50610;  ;Effort Type Code    ;Code20        ;TableRelation="Effort Type";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Leistungsartencode;
+                                                              ENU=Effort Type Code];
+                                                   Description=KVS001.stw }
   }
   KEYS
   {
@@ -613,6 +726,8 @@ OBJECT Table 5025891 HR Cockpit
       C_PSA_CreateUserQst@5025893 : TextConst 'DEU=Wollen Sie einen neuen Mitarbeiter anlegen?;ENU=Do you want to create a new employee?';
       C_PSA_ChooseEmployee@5025906 : TextConst 'DEU=Bitte Mitarbeiter auswÑhlen.;ENU=Please choose Employee.';
       HasGotSetups@5025853 : Boolean;
+      _KVS_@50000 : Boolean;
+      C_KVS_NotAllowedToInsertRec@50001 : TextConst 'DEU=Sie dÅrfen keine neuen DatensÑtze angelegen, da die SAP Schnittstelle aktiv ist.;ENU=You cannot insert records because the SAP interface is active.';
 
     PROCEDURE AssistEdit@5025850(HRCockpitPar@5025850 : Record 5025891) : Boolean;
     VAR
@@ -621,13 +736,34 @@ OBJECT Table 5025891 HR Cockpit
       GetSetups;
       WITH HRCockpitLoc DO BEGIN
         HRCockpitLoc := Rec;
-        HRSetup.TESTFIELD("Employee Nos.");
-        IF NoSeriesMgt.SelectSeries(HRSetup."Employee Nos.",HRCockpitPar."No. Series","No. Series") THEN BEGIN
-          HRSetup.TESTFIELD("Employee Nos.");
-          NoSeriesMgt.SetSeries("Employee No.");
-          Rec := HRCockpitLoc;
-          EXIT(TRUE);
+        // START KVS001.stw
+        CASE "Employee Type" OF
+          "Employee Type"::Internal:
+            BEGIN
+        // STOP KVS001.stw
+              HRSetup.TESTFIELD("Employee Nos.");
+              IF NoSeriesMgt.SelectSeries(HRSetup."Employee Nos.",HRCockpitPar."No. Series","No. Series") THEN BEGIN
+                HRSetup.TESTFIELD("Employee Nos.");
+                NoSeriesMgt.SetSeries("Employee No.");
+                Rec := HRCockpitLoc;
+                EXIT(TRUE);
+              END;
+        // START KVS001.stw
+            END;
+          "Employee Type"::External:
+            BEGIN
+              ResSetup.TESTFIELD("Resource Nos.");
+              IF NoSeriesMgt.SelectSeries(ResSetup."Resource Nos.",ResSetup."Resource Nos.","No. Series") THEN BEGIN
+                NoSeriesMgt.SetSeries("Employee No.");
+                Rec := HRCockpitLoc;
+                EXIT(TRUE);
+              END;
+            END;
+          ELSE BEGIN
+            FIELDERROR("Employee Type");
+          END;
         END;
+        // STOP KVS001.stw
       END;
     END;
 
@@ -702,6 +838,7 @@ OBJECT Table 5025891 HR Cockpit
       UserSetupLoc@5025852 : Record 91;
       OldRecLoc@5025854 : Record 5025891;
       UserLoc@5025853 : Record 2000000120;
+      SalesPurchPersLoc@50000 : Record 13;
     BEGIN
       GetSetups;
 
@@ -722,11 +859,56 @@ OBJECT Table 5025891 HR Cockpit
       "Create Resource" := FALSE;
       "Create SalesPerson" := FALSE;
 
-      EmployeeLoc.GET("Employee No.");
-      Type := Type::Update;
+      // HIS240.DAKO++
+      "Employee Type" := OldRecLoc."Employee Type";
+
+      IF "Employee Type" = "Employee Type"::Internal THEN BEGIN
+      //HIS240.DAKO--
+        EmployeeLoc.GET("Employee No.");
+        Type := Type::Update;
+      //HIS240.DAKO++
+      // HIS.DAKO++
+        IF ResourceLoc.GET("Employee No.") THEN BEGIN
+          "Resource No." := ResourceLoc."No.";
+      // HIS.DAKO--
+          IF "Vendor No." = '' THEN
+            VALIDATE("Vendor No.", ResourceLoc."Vendor No.");
+        // HIS.DAKO++
+        END ELSE BEGIN
+          IF ResourceLoc.GET(EmployeeLoc."Resource No.") THEN
+            "Resource No." := EmployeeLoc."Resource No.";
+          IF "Vendor No." = '' THEN
+            VALIDATE("Vendor No.", ResourceLoc."Vendor No.");
+        END;
+        // HIS.DAKO--
+      END ELSE BEGIN
+        ResourceLoc.GET("Employee No.");
+        "Resource No." := ResourceLoc."No.";
+        IF ResourceLoc."Vendor No." <> '' THEN
+          VALIDATE("Vendor No.",ResourceLoc."Vendor No.");
+        IF "Vendor No." <> '' THEN
+          Type := Type::Update;
+      END;
+      // HIS240.DAKO--
 
       UserSetupLoc.RESET;
-      UserSetupLoc.SETRANGE("Employee No.","Employee No.");
+      // HIS240.DAKO++
+      CASE "Employee Type" OF
+        "Employee Type"::Internal:
+          BEGIN
+      // HIS240.DAKO--
+            UserSetupLoc.SETRANGE("Employee No.","Employee No.");
+      // HIS240.DAKO++
+          END;
+        "Employee Type"::External:
+          BEGIN
+            UserSetupLoc.SETRANGE("Resource No.","Employee No.");
+          END;
+        ELSE BEGIN
+          FIELDERROR("Employee Type");
+        END;
+      END;
+      // HIS240.DAKO--
       IF UserSetupLoc.COUNT <> 1 THEN BEGIN
         ERROR(C_PSA_UserSetupNotUniqueErr,UserSetupLoc.COUNT);
       END;
@@ -741,19 +923,43 @@ OBJECT Table 5025891 HR Cockpit
 
       // Which Master Data Records exist?
       // Resource
-      IF EmployeeLoc."Resource No." <> '' THEN BEGIN
-        ResourceLoc.GET(EmployeeLoc."Resource No.");
-        "Resource No." := ResourceLoc."No.";
-      END ELSE BEGIN
-        ResourceLoc.INIT;
-        "Resource No." := '';
+      {
+      // HIS240.DAKO++
+      CASE "Employee Type" OF
+        "Employee Type"::Internal:
+          BEGIN
+      // HIS240.DAKO--
+            IF EmployeeLoc."Resource No." <> '' THEN BEGIN
+              ResourceLoc.GET(EmployeeLoc."Resource No.");
+              "Resource No." := ResourceLoc."No.";
+            END ELSE BEGIN
+              ResourceLoc.INIT;
+              "Resource No." := '';
+            END;
+      // HIS240.DAKO++
+          END;
+        "Employee Type"::External:
+          BEGIN
+            ResourceLoc.GET("Employee No.");
+            "Resource No." := ResourceLoc."No.";
+          END;
+        ELSE BEGIN
+          FIELDERROR("Employee Type");
+        END;
       END;
-
+      // HIS240.DAKO--
+      }
       // Salesperson
       "Salesperson Code" := UserSetupLoc."Salespers./Purch. Code";
-      IF "Salesperson Code" = '' THEN BEGIN
-        "Salesperson Code" := EmployeeLoc."Salespers./Purch. Code";
-      END;
+      // HIS.DAKO++
+      IF SalesPurchPersLoc.GET("Salesperson Code") THEN
+        "E-Mail Purchaser/Salespers." := SalesPurchPersLoc."E-Mail";
+      // HIS240.DAKO++
+      IF "Employee Type" = "Employee Type"::Internal THEN
+      // HIS240.DAKO
+        IF "Salesperson Code" = '' THEN BEGIN
+          "Salesperson Code" := EmployeeLoc."Salespers./Purch. Code";
+        END;
 
       IF (ResourceLoc."No." <> '') AND
          (UserSetupLoc."Resource No." <> ResourceLoc."No.")
@@ -761,13 +967,23 @@ OBJECT Table 5025891 HR Cockpit
         ERROR(C_PSA_UserSetupResNotConsistentErr,UserSetupLoc."Resource No.");
       END;
 
-      FillFieldsFromEmployee;
+      // HIS240.DAKO++
+      IF "Employee Type" = "Employee Type"::Internal THEN
+      // HIS240.DAKO--
+        FillFieldsFromEmployee;
       FillFieldsFromResource(ResourceLoc);
 
       "Last Collect User" := USERID;
       "Last Collect Date" := TODAY;
 
-      CopyDefaultDim(DATABASE::Employee,"Employee No.",DATABASE::"HR Cockpit","Employee No.");
+      // HIS240.DAKO++
+      IF "Employee Type" = "Employee Type"::Internal THEN
+      // HIS240.DAKO
+        CopyDefaultDim(DATABASE::Employee,"Employee No.",DATABASE::"HR Cockpit","Employee No.")
+      // HIS240.DAKO++
+      ELSE
+        CopyDefaultDim(DATABASE::Resource,"Resource No.",DATABASE::"HR Cockpit","Employee No.");
+      // HIS240.DAKO
 
       "Project Manager" := ExistsJobJnlBatch;
 
@@ -1022,10 +1238,15 @@ OBJECT Table 5025891 HR Cockpit
       IF NOT (ContentPar IN ['','0']) THEN BEGIN
         EXIT;
       END;
-
-      IF NOT CONFIRM(STRSUBSTNO(C_PSA_FieldEmptyQst,FieldCaptionPar),FALSE) THEN BEGIN
-        ERROR(C_PSA_CancellationErr);
+      // START KVS001.stw
+      IF NOT HideInsertConfirm THEN BEGIN
+      // STOP KVS001.stw
+        IF NOT CONFIRM(STRSUBSTNO(C_PSA_FieldEmptyQst,FieldCaptionPar),FALSE) THEN BEGIN
+          ERROR(C_PSA_CancellationErr);
+        END;
+      // START KVS001.stw
       END;
+      // STOP KVS001.stw
     END;
 
     LOCAL PROCEDURE CheckNecessaryFields@5025873();
@@ -1040,9 +1261,15 @@ OBJECT Table 5025891 HR Cockpit
 
       // Register 1 General
       TESTFIELD("Employee No.");
-      TESTFIELD("User ID");
+      // HIS240.DAKO++
+      IF "Employee Type" = "Employee Type"::Internal THEN
+      // HIS240.DAKO--
+        TESTFIELD("User ID");
       TESTFIELD(Abbreviation);
-      TESTFIELD(Sex);
+      // HIS240.DAKO++
+      IF "Employee Type" = "Employee Type"::Internal THEN
+      // HIS240.DAKO--
+        TESTFIELD(Sex);
       TESTFIELD("First Name");
       TESTFIELD("Last Name");
       TESTFIELD(Address);
@@ -1051,15 +1278,33 @@ OBJECT Table 5025891 HR Cockpit
 
       // Register 2 Communication
       TESTFIELD("Phone No. Business");
-      CheckEmptyField(FORMAT("Phone No. Privat"),FIELDCAPTION("Phone No. Privat"));
+      // Entfernt aus DatenschutzgrÅnden
+      // HIS240.DAKO++
+      //IF "Employee Type" = "Employee Type"::Internal THEN BEGIN
+      // HIS240.DAKO--
+      //  CheckEmptyField(FORMAT("Phone No. Privat"),FIELDCAPTION("Phone No. Privat"));
+      // HIS240.DAKO++
+      //END;
+      // HIS240.DAKO--
       CheckEmptyField(FORMAT("Mobile Phone No."),FIELDCAPTION("Mobile Phone No."));
       TESTFIELD("E-Mail Business");
-      CheckEmptyField(FORMAT("E-Mail Privat"),FIELDCAPTION("E-Mail Privat"));
+      // HIS240.DAKO++
+      //IF "Employee Type" = "Employee Type"::Internal THEN BEGIN
+      // HIS240.DAKO--
+      //  CheckEmptyField(FORMAT("E-Mail Privat"),FIELDCAPTION("E-Mail Privat"));
+      // HIS240.DAKO++
+      //END;
+      // HIS240.DAKO--
 
       // Register 3 Employee
-      CheckEmptyField(FORMAT("Job Title"),FIELDCAPTION("Job Title"));
-      TESTFIELD("Employment Date");
-
+      // HIS240.DAKO++
+      IF "Employee Type" = "Employee Type"::Internal THEN BEGIN
+      // HIS240.DAKO--
+        CheckEmptyField(FORMAT("Job Title"),FIELDCAPTION("Job Title"));
+        TESTFIELD("Employment Date");
+      // HIS240.DAKO++
+      END;
+      // HIS240.DAKO--
       // Register 4 Administration
 
       // Register 5 Resource
@@ -1123,15 +1368,24 @@ OBJECT Table 5025891 HR Cockpit
       IF Type = Type::New THEN BEGIN
         CheckExistingEmployee;
       END ELSE BEGIN
-        IF NOT CONFIRM(STRSUBSTNO(C_PSA_StartUpdateQst),FALSE) THEN BEGIN
-          ERROR(C_PSA_CancellationErr);
+        // START KVS001.stw
+        IF NOT HideInsertConfirm THEN BEGIN
+        // STOP KVS001.stw
+          IF NOT CONFIRM(STRSUBSTNO(C_PSA_StartUpdateQst),FALSE) THEN BEGIN
+            ERROR(C_PSA_CancellationErr);
+          END;
+        // START KVS001.stw
         END;
+        // STOP KVS001.stw
         CLEAR(ShowWarningArr);
       END;
 
       UpsertSalesPerson;
       UpsertResource;
-      UpsertEmployee(EmployeeLoc);
+      // HIS240.DAKO++
+      IF "Employee Type" = "Employee Type"::Internal THEN
+      // HIS240.DAKO--
+        UpsertEmployee(EmployeeLoc);
       UpsertUserSetup;
 
       UpsertJobTimeJnlBatch;
@@ -1140,7 +1394,7 @@ OBJECT Table 5025891 HR Cockpit
       // START PSA026.stw
       OnUpsertData(Rec,EmployeeLoc);
       // STOP PSA026.stw
-
+      //UpsertResource;  // HIS.DAKO Moved
       IF Type = Type::New THEN BEGIN
         "Employee Creation Date" := TODAY;
         "Employee Creation UserID" := USERID;
@@ -1206,6 +1460,12 @@ OBJECT Table 5025891 HR Cockpit
       IF HandledLoc THEN BEGIN
         EXIT(ConfirmedLoc);
       END;
+
+      // START KVS001.stw
+      IF HideInsertConfirm THEN BEGIN
+        EXIT(TRUE);
+      END;
+      //Stop KVS008.LUDU
 
       EXIT(CONFIRM(C_PSA_DeleteRecordSuccessQst,FALSE,"Employee No.",GetFullName(0)));
       // STOP PSA031.stw
@@ -1444,13 +1704,30 @@ OBJECT Table 5025891 HR Cockpit
         ResSetup.TESTFIELD("Resource Nos.");
         ResSetup.TESTFIELD("Resources Base Unit of Measure");
 
-        IF "Resource No." = '' THEN BEGIN
-          NoSeriesMgt.InitSeries(ResSetup."Resource Nos.",ResourceLoc."No. Series",0D,"Resource No.",ResourceLoc."No. Series");
+        // START KVS001.stw
+        // HIS240.DAKO++
+        IF CreateHRSetup."Use No. from Employee/Res." OR
+           ("Employee Type" = "Employee Type"::External)
+        THEN BEGIN
+        // HIS240.DAKO--
+          "Resource No." := "Employee No.";
+        END ELSE BEGIN
+        // STOP KVS001.stw
+          IF "Resource No." = '' THEN BEGIN
+            NoSeriesMgt.InitSeries(ResSetup."Resource Nos.",ResourceLoc."No. Series",0D,"Resource No.",ResourceLoc."No. Series");
+          END;
+        // START KVS001.stw
         END;
+        // STOP KVS001.stw
         IF "Create Resource" THEN BEGIN
           ResourceLoc.INIT;
           ResourceLoc."No." := "Resource No.";
+          // HIS240.DAKO++
+          IF "Employee Type" = "Employee Type"::External THEN
+            ResourceLoc.Type := ResourceLoc.Type::Extern;
+          // HIS240.DAKO--
           ResourceLoc.INSERT(TRUE);  // incl. Base UnitofMeasure
+          "Resource No." := ResourceLoc."No.";  // HIS.DAKO++
         END ELSE BEGIN
           ResourceLoc.GET("Resource No.");
         END;
@@ -1478,10 +1755,16 @@ OBJECT Table 5025891 HR Cockpit
       ResourceLoc.VALIDATE("Product Comm. Grp. Code","Product Commission Code");
       ResourceLoc.VALIDATE("Working Hour Template","Working Hour Template");
       ResourceLoc.VALIDATE("Social Security No.","Social Security No.");
+      // START KVS001.stw
+      ResourceLoc.VALIDATE("Gen. Prod. Posting Group","Gen. Prod. Posting Group");
+      // STOP KVS001.stw
       ResourceLoc."Price/Profit Calculation" := ResourceLoc."Price/Profit Calculation"::"Profit=Price-Cost";
       ResourceLoc.VALIDATE("Direct Unit Cost","Direct Unit Cost");
       ResourceLoc.VALIDATE("Unit Price","Unit Price");
-      ResourceLoc.VALIDATE("Gen. Prod. Posting Group","Gen. Prod. Posting Group");
+      // START KVS001.stw
+      // Moved position
+      // ResourceLoc.VALIDATE("Gen. Prod. Posting Group","Gen. Prod. Posting Group");
+      // STOP KVS001.stw
       ResourceLoc.VALIDATE("Use Time Sheet",NOT Blocked);
       ResourceLoc.Blocked := Blocked;
       // START PSA025.stw
@@ -1668,6 +1951,43 @@ OBJECT Table 5025891 HR Cockpit
       // PSA31.stw
     END;
 
+    LOCAL PROCEDURE _KVSF_@50002();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE HideInsertConfirm@50000() : Boolean;
+    VAR
+      SAPSingleInstaceMgtLoc@50000 : Codeunit 50201;
+    BEGIN
+      // Start KVS008.LUDU
+      EXIT(SAPSingleInstaceMgtLoc.GetHideHRCockpitInsertConfirm);
+      // Stop KVS008.LUDU
+    END;
+
+    LOCAL PROCEDURE InsertWithoutConfirm@50001();
+    BEGIN
+      // Start KVS008.LUDU
+      HRSetup.TESTFIELD("Employee Nos.");
+      NoSeriesMgt.InitSeries(HRSetup."Employee Nos.",xRec."No. Series",0D,"Employee No.","No. Series");
+      InitNewEmployee;
+      InsertDimensionValueRecord;
+      // Stop KVS008.LUDU
+    END;
+
+    LOCAL PROCEDURE CheckSAPInterfaceActive@50004() : Boolean;
+    VAR
+      SAPInterfaceSetupLoc@50000 : Record 50200;
+    BEGIN
+      // Start KVS008.LUDU
+      IF NOT HideInsertConfirm THEN BEGIN
+        SAPInterfaceSetupLoc.GET;
+        IF SAPInterfaceSetupLoc."SAP Interface active" THEN BEGIN
+          ERROR(C_KVS_NotAllowedToInsertRec);
+        END;
+      END;
+      // Stop KVS008.LUDU
+    END;
+
     BEGIN
     {
       -------------------------------------------------------------------------------
@@ -1725,6 +2045,45 @@ OBJECT Table 5025891 HR Cockpit
       Handling TempVision Data: Codeunit 5026230
       Agiles: Codeunit 5026231
       Comsol Travel Costs: Codeunit 5026232
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-11  stw                  Extensions:
+                              59           Effort Type Inserted
+                              54           Moved Filling of Gen. Prod. Grp before Filling Direct Unit Cost
+                              Mail         Transfer Birthdate, Entry Date to TV
+                              131          Functions added:
+                                            - HideInsertConfirm
+                                            - InsertWithoutConfrim
+                                            - CheckSAPInterfaceActive
+                                            Code added in:
+                                            - OnInsert
+                                            - checkEmptyField
+                                            - upsertTables
+                                            - Employee No. - OnValidate()
+                              193          Fill both mail-address fields in TE-Employee
+                              208          create TV Employee
+                              529          new Fields:
+                                            - "Create aWF Employee"
+                                            - "aWF Employee No."
+                                            Code added to handle agiles workflow employee in base functionality
+                              711          Fill Shortcutdim. on upsert resource
+                              906          New Field: "Company Location Code"; upsert to user setup
+                              1400         Update Vendor Always, not only on creation
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS011  2019-10-04  DAKO                 New Field "Vendor Background Release"
+      002 HIS240  2021-04-22  DAKO    100060867    No TESTFIELD on Field "Superior No. 2"
+      003 HIS240  2021-04-22  DAKO    100061265    New prim. Key Field "Employee Type"
+      004 HIS     2022-11-16  DAKO                 Organization Values Table Relation Filter Removed
+      005 HIS     2022-11-16  DAKO                 New Fields "Administration Project No." + "E-Mail Purchaser/Salespers."
     }
     END.
   }

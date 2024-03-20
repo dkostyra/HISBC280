@@ -2,9 +2,9 @@ OBJECT Table 5026301 Resource-Job Planning
 {
   OBJECT-PROPERTIES
   {
-    Date=13.08.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA14.00.30;
+    Version List=PSA14.00.30,KVS14.00;
   }
   PROPERTIES
   {
@@ -344,6 +344,12 @@ OBJECT Table 5026301 Resource-Job Planning
                                                    Editable=No }
     { 204 ;   ;PSA Job Budget Line Link;Text70    ;CaptionML=[DEU=Verbindung zur PSA Projektbudgetzeile;
                                                               ENU=PSA Job Budget Line Link] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Resource-Job Planning"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -698,6 +704,13 @@ OBJECT Table 5026301 Resource-Job Planning
                                         - Work Package Description: Text80 -> Text100
       008 2020-02-19  stw  2553         Date-Calculation - adapt to Request. Close Own-User-Planning gap
       009 2020-03-30  stw  2606         Validate To-Do No.
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

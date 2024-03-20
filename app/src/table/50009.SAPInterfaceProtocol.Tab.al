@@ -31,17 +31,13 @@ table 50009 "HISSAP Interface Protocol"
         {
             Caption = 'Interface';
         }
-        field(6; Direction; Option)
+        field(6; Direction; enum HISSAPDirection)
         {
             Caption = 'Direction';
-            OptionCaption = 'Eingehend,Ausgehend';
-            OptionMembers = Incoming,Outgoing;
         }
-        field(7; Type; Option)
+        field(7; Type; Enum HISSAPActionType)
         {
             Caption = 'Type';
-            OptionCaption = 'Kommunikation,Verarbeitung';
-            OptionMembers = Communication,Processing;
         }
         field(8; Description; Text[250])
         {

@@ -2,9 +2,9 @@ OBJECT Table 5025889 Budget Line Task Link
 {
   OBJECT-PROPERTIES
   {
-    Date=10.07.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA14.00;
+    Version List=PSA14.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -147,6 +147,12 @@ OBJECT Table 5025889 Budget Line Task Link
                                                    OptionString=EB,BB,EE,BE }
     { 61  ;   ;Time Lag in Days    ;Integer       ;CaptionML=[DEU=Zeitabstand in Tagen;
                                                               ENU=Time Lag in Days] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Budget Line Task Link"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -197,6 +203,13 @@ OBJECT Table 5025889 Budget Line Task Link
       008 2019-06-14  dm   2238         Increased field length for fields:
                                         - Description (Link Source): Text50 -> Text100
                                         - Description (Link Target): Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-11  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

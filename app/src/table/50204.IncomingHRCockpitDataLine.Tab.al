@@ -1,4 +1,4 @@
-table 50204 "Incoming HR Cockpit Data Line"
+table 50204 HISSAPIncomingHRCockpitDataLin
 {
     // ---------------------------------------------------------------
     // KUMAVISION
@@ -16,7 +16,7 @@ table 50204 "Incoming HR Cockpit Data Line"
         {
             Caption = 'Incoming HR Data Header Entry No.';
             Editable = false;
-            TableRelation = "Incoming HR Cockpit Data Hdr.";
+            TableRelation = HISSAPIncomingHRCockpitDataHdr;
         }
         field(2; "Incoming Accounting Unit"; Code[10])
         {
@@ -48,16 +48,13 @@ table 50204 "Incoming HR Cockpit Data Line"
         {
             Caption = 'County';
             Editable = false;
-            // ToDo : SAP Region Code
-            //TableRelation = "KVSPSACalendar Code Setup"."SAP Region Code";
-            //ValidateTableRelation = false;
+            TableRelation = KVSPSATVCalendarCodeSetup."HISSAP Region Code";
+            ValidateTableRelation = false;
         }
-        field(14; Sex; Option)
+        field(14; Sex; Enum "Employee Gender")
         {
             Caption = 'Sex';
             Editable = false;
-            OptionCaption = ' ,Female,Male';
-            OptionMembers = " ",Female,Male;
         }
         field(15; "First Name"; Text[50])
         {

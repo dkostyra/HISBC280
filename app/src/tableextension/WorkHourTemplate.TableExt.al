@@ -6,13 +6,11 @@ tableextension 50028 HISWorkHourTemplate extends "Work-Hour Template"
         {
             Caption = 'Default Start Time ZDE';
             DataClassification = CustomerContent;
-
         }
         field(50616; "HISDefault End Time ZDE"; Time)
         {
             Caption = 'Default End Time ZDE';
             DataClassification = CustomerContent;
-
         }
     }
 }

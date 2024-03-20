@@ -2,9 +2,9 @@ OBJECT Table 5025887 Inv. Suggestion Message
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.12;
-    Time=01:00:00;
-    Version List=PSA7.00;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA7.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,12 @@ OBJECT Table 5025887 Inv. Suggestion Message
     { 10  ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description];
                                                    Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Inv. Suggestion Message"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -51,6 +57,13 @@ OBJECT Table 5025887 Inv. Suggestion Message
       Nr. Update Date     SS     Description
       ---------------------------------------
       00         02.12.09 mr     3249 created
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-11  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

@@ -2,9 +2,9 @@ OBJECT Table 5026302 Resource-Job Planning Archive
 {
   OBJECT-PROPERTIES
   {
-    Date=01.02.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA13.00;
+    Version List=PSA13.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -184,6 +184,12 @@ OBJECT Table 5026302 Resource-Job Planning Archive
     { 204 ;   ;PSA Job Budget Line Link;Text70    ;CaptionML=[DEU=Verbindung zur PSA Projektbudgetzeile;
                                                               ENU=PSA Job Budget Line Link];
                                                    Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Resource-Job Planning Archive"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -221,6 +227,13 @@ OBJECT Table 5026302 Resource-Job Planning Archive
                                         - "Last Modified by" -> "Modified By"
       003 2018-03-11  mz   1550         change field Work Package Code from 10 to 20
       004 2018-09-03  stw  2063         Extend with Resource Request, Code Cleanup
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

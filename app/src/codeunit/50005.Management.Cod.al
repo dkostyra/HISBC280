@@ -258,7 +258,7 @@ codeunit 50005 "HIS Management"
         exit(pPurchaser);
     end;
 
-    procedure InsertSAPProtocol(pInterfaceCode: Code[20]; pDirection: Option Incoming,Outgoing; pType: Option Transfer,Processing; pDescription: Text[250]; pTransactionNo: Integer)
+    procedure InsertSAPProtocol(pInterfaceCode: Code[20]; SAPDirection: enum HISSAPDirection; pType: enum HISSAPActionType; pDescription: Text[250]; pTransactionNo: Integer)
     var
         rSAPProtocol: Record "HISSAP Interface Protocol";
     begin
@@ -269,7 +269,7 @@ codeunit 50005 "HIS Management"
         rSAPProtocol.Time := Time;
         rSAPProtocol."User ID" := UserId;
         rSAPProtocol.Interface := pInterfaceCode;
-        rSAPProtocol.Direction := pDirection;
+        rSAPProtocol.Direction := SAPDirection;
         rSAPProtocol.Type := pType;
         rSAPProtocol.Description := pDescription;
         rSAPProtocol."Transaction No." := pTransactionNo;

@@ -2,9 +2,9 @@ OBJECT Table 5026298 Time Sheet Posting Log
 {
   OBJECT-PROPERTIES
   {
-    Date=11.10.17;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA10.00.40;
+    Version List=PSA10.00.40,KVS14.00;
   }
   PROPERTIES
   {
@@ -100,6 +100,12 @@ OBJECT Table 5026298 Time Sheet Posting Log
                                                    CaptionML=[DEU=Zeit-Menge;
                                                               ENU=Time Quantity];
                                                    Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Sheet Posting Log"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -161,6 +167,12 @@ OBJECT Table 5026298 Time Sheet Posting Log
                                          - 101 "Time Quantity"
       003 2017-09-20  dm   1624         Code on OnInsert Trigger to fill the Error Message in Time Sheet Line Table
 
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

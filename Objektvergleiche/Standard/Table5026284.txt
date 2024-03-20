@@ -2,9 +2,9 @@ OBJECT Table 5026284 Job Contact
 {
   OBJECT-PROPERTIES
   {
-    Date=10.07.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA14.00;
+    Version List=PSA14.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -54,6 +54,12 @@ OBJECT Table 5026284 Job Contact
                                                               ENU=Description] }
     { 31  ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
                                                               ENU=Description 2] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Job Contact"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -111,6 +117,13 @@ OBJECT Table 5026284 Job Contact
       007 2019-06-14  dm   2238         Increased field len`gth for fields:
                                         - Contact Name: Text50 -> Text100
                                         - Company Name: Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }
