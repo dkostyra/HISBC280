@@ -1,4 +1,4 @@
-permissionset 50000 AllHISObjects
+permissionset 50000 HISAllHISObjects
 {
     Assignable = true;
     Permissions = tabledata HISAddition = RIMD,
@@ -197,6 +197,7 @@ permissionset 50000 AllHISObjects
         report "HISSet Company Contact" = X,
         report "HISSet Job Status to Completed" = X,
         report HISSetRcptCompare = X,
+        report HISTransResPerffJobEntry = X,
         report "HISUpdate Addition" = X,
         report "HISUpdate Equipment Relations" = X,
         report "HISUpdate Job FC Detail Line" = X,
@@ -213,7 +214,6 @@ permissionset 50000 AllHISObjects
         report "Set Job Closing Invoice Date" = X,
         report "Set Salespers./Purch. blocked" = X,
         report "Split Budget Line Dir. U. Cost" = X,
-        report "Trans. Res. Perf. f. Job Entry" = X,
         report "Upd. Adv. Planning Entry Inv." = X,
         report "Update Blocked on finish. Jobs" = X,
         codeunit "Ext. JobEvaluationJnlPost Line" = X,

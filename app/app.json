@@ -193,6 +193,12 @@
       "name": "HIS_AddOn Agiles",
       "publisher": "Hörmann Informationssysteme",
       "version": "23.1.0.0"
+    },
+    {
+      "id": "32a8e514-216f-487a-82ea-23709b370af9",
+      "name": "Kostenrechnung 365 / Cost Accounting 365",
+      "publisher": "CKL Software GmbH",
+      "version": "6.1.15.0"
     }
     ],
   "idRanges": [
@@ -208,7 +214,7 @@
   "features": [
     "TranslationFile", 
     "NoImplicitWith"
-  ],
+    ],
   "resourceExposurePolicy": {"allowDebugging": true, "allowDownloadingSource": true, "includeSourceInSymbolFile": true},
   "runtime": "12.0",
   "target": "Cloud"
