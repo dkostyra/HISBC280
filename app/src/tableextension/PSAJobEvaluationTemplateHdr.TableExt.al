@@ -1,31 +1,11 @@
 tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationTemplateHdr
 {
-    // #1..13
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-15  stw     187          new fields:
-    //                                       50600 Job Description (Text100)
-    //                                       50601 - 50610 Value 1 - Value 10 (Decimal)
-    //                                       50611 - 50620 Value Type 1 - Value Type 10 (Code20)
-    //                         195          New Field 90000 "Job No. Filter" Code20
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS104  2020-07-31  DAKO    100057732    New Field "Responsibility Center"
     fields
     {
         field(50000; "HISResponsibility Center"; Code[10])
         {
             CalcFormula = lookup(Job."KVSPSAResponsibility Center" where("No." = field("Job No.")));
             Caption = 'Responsibility Center';
-            Description = 'HIS104.dako';
             Editable = false;
             FieldClass = FlowField;
             TableRelation = "Responsibility Center";
@@ -134,7 +114,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
             DataClassification = CustomerContent;
 
             Editable = false;
-            TableRelation = "KVSPSAG/L Integration Code".Code;
+            TableRelation = "KVSPSAG/L Integration Code";
         }
         field(50612; "HISValue Type 2"; Code[20])
         {
@@ -142,7 +122,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
             DataClassification = CustomerContent;
 
             Editable = false;
-            TableRelation = "KVSPSAG/L Integration Code".Code;
+            TableRelation = "KVSPSAG/L Integration Code";
         }
         field(50613; "HISValue Type 3"; Code[20])
         {
@@ -150,7 +130,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
             DataClassification = CustomerContent;
 
             Editable = false;
-            TableRelation = "KVSPSAG/L Integration Code".Code;
+            TableRelation = "KVSPSAG/L Integration Code";
         }
         field(50614; "HISValue Type 4"; Code[20])
         {
@@ -158,7 +138,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
             DataClassification = CustomerContent;
 
             Editable = false;
-            TableRelation = "KVSPSAG/L Integration Code".Code;
+            TableRelation = "KVSPSAG/L Integration Code";
         }
         field(50615; "HISValue Type 5"; Code[20])
         {
@@ -166,7 +146,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
             DataClassification = CustomerContent;
 
             Editable = false;
-            TableRelation = "KVSPSAG/L Integration Code".Code;
+            TableRelation = "KVSPSAG/L Integration Code";
         }
         field(50616; "HISValue Type 6"; Code[20])
         {
@@ -174,7 +154,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
             DataClassification = CustomerContent;
 
             Editable = false;
-            TableRelation = "KVSPSAG/L Integration Code".Code;
+            TableRelation = "KVSPSAG/L Integration Code";
         }
         field(50617; "HISValue Type 7"; Code[20])
         {
@@ -182,7 +162,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
             DataClassification = CustomerContent;
 
             Editable = false;
-            TableRelation = "KVSPSAG/L Integration Code".Code;
+            TableRelation = "KVSPSAG/L Integration Code";
         }
         field(50618; "HISValue Type 8"; Code[20])
         {
@@ -190,7 +170,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
             DataClassification = CustomerContent;
 
             Editable = false;
-            TableRelation = "KVSPSAG/L Integration Code".Code;
+            TableRelation = "KVSPSAG/L Integration Code";
         }
         field(50619; "HISValue Type 9"; Code[20])
         {
@@ -198,7 +178,7 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
             DataClassification = CustomerContent;
 
             Editable = false;
-            TableRelation = "KVSPSAG/L Integration Code".Code;
+            TableRelation = "KVSPSAG/L Integration Code";
         }
         field(50620; "HISValue Type 10"; Code[20])
         {
@@ -206,30 +186,24 @@ tableextension 50157 HISPSAJobEvaluationTemplateHdr extends KVSPSAJobEvaluationT
             DataClassification = CustomerContent;
 
             Editable = false;
-            TableRelation = "KVSPSAG/L Integration Code".Code;
+            TableRelation = "KVSPSAG/L Integration Code";
         }
 
     }
 
-    local procedure _KVSF_()
-    begin
-    end;
-
-    local procedure GetCaptionClass(FieldNoPar: Integer): Text
+    local procedure GetCaptionClass(ValueNumber: Integer): Text
     var
-        ValueCaption: Record "KVSPSAG/L Integration Code";
+        KVSPSAGLIntegrationCode: Record "KVSPSAG/L Integration Code";
         i: Integer;
     begin
-        // START KVS001.stw
         i := 0;
-        ValueCaption.SetRange("HISShow in Evaluation Template", true);
-        if not ValueCaption.FindSet(false) then
+        KVSPSAGLIntegrationCode.SetRange("HISShow in Evaluation Template", true);
+        if not KVSPSAGLIntegrationCode.FindSet(false) then
             exit;
-        if FieldNoPar = 1 then
-            exit(ValueCaption.Description);
-        i := ValueCaption.Next(FieldNoPar - 1);
+        if ValueNumber = 1 then
+            exit(KVSPSAGLIntegrationCode.Description);
+        i := KVSPSAGLIntegrationCode.Next(ValueNumber - 1);
         if i <> 0 then
-            exit(ValueCaption.Description);
-        // STOP KVS001.stw
+            exit(KVSPSAGLIntegrationCode.Description);
     end;
 }

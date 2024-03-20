@@ -252,7 +252,6 @@ permissionset 50000 HISAllHISObjects
         codeunit "HISExt. Item Jnl.-Post Batch" = X,
         codeunit "HISExt. Job" = X,
         codeunit "HISExt. Job Document Header" = X,
-        codeunit "HISExt. Job Document Line" = X,
         codeunit "HISExt. Job Forecast Line" = X,
         codeunit "HISExt. Job Jnl.-Check Line" = X,
         codeunit "HISExt. Job Journal Line" = X,

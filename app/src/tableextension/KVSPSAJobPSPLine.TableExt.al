@@ -721,6 +721,12 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
         }
     }
 
+    trigger OnAfterModify()
+    var
+        SingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
+    begin
+        SingleInstanceMgt.ResetAllowUserJobStatusBudgetChange();
+    end;
 
     procedure SetSkipBlockedTest(NewSkipBlockedCheck: Boolean)
     begin

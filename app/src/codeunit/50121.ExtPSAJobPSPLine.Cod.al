@@ -1,8 +1,5 @@
 codeunit 50121 HISExtPSAJobPSPLine
 {
-
-
-
     [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterTransferWorkPackageFieldToPSPLine, '', false, false)]
     local procedure TransferDifferBudgetCalculation(var JobPSPLine: Record KVSPSAJobPSPLine; WorkPackage: Record "KVSPSAWork Package")
     begin
@@ -74,7 +71,7 @@ codeunit 50121 HISExtPSAJobPSPLine
         rBudgetEntry: Record "KVSPSA Job Budget Entry";
         rBudgetLine: Record "KVSPSA Job Budget Line";
     begin
-        // HIS301.DAKO++
+        // TODO Umbau auf Query.
         pCostSum := 0;
         pPriceSum := 0;
         pDiscountSum := 0;
@@ -153,5 +150,41 @@ codeunit 50121 HISExtPSAJobPSPLine
             if not PSAJobPSPLineVar."Sales Budget Blocked" then
                 PSAJobPSPLineVar.Validate("Invoicing Quantity", 0);
         end;
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnBeforeBudgetIntoPSPLine, '', false, false)]
+    local procedure KVSPSAOnBeforeBudgetIntoPSPLine(var JobPSPLine: Record KVSPSAJobPSPLine; var CostSum: Decimal; var DiscountSum: Decimal; var DiscountSumFCY: Decimal; var PriceSum: Decimal; var PriceSumFCY: Decimal)
+    begin
+        IF JobPSPLine."WP-BOM in Usage" THEN
+            exit;
+        IF JobPSPLine."HISDiffer. Budget Calculation" THEN
+            DetailedBudgetIntoPSPLine(JobPSPLine, CostSum, PriceSum, DiscountSum, PriceSumFCY, DiscountSumFCY);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnBeforeTransferBudgetQty, '', false, false)]
+    local procedure CallOwnTransferImplementation(var JobPSPLine: Record KVSPSAJobPSPLine; var IsHandled: Boolean)
+    var
+        SingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
+    begin
+        SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+        IF JobPSPLine."HISDiffer. Budget Calculation" THEN begin
+            TransferDetailedBudgetQty(JobPSPLine);
+            ishandled := true;
+        end;
+        SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterFillSumLinesForPage, '', false, false)]
+    local procedure MyProcedure(var JobPSPLine: Record KVSPSAJobPSPLine)
+    begin
+        JobPSPLine."HISCommitment w OH Lvl 1 (LCY)" := jobpspline."HISSubtotalCommit w OH L1(LCY)";
+        JobPSPLine."HISCommitment w OH Lvl 2 (LCY)" := JobPSPLine."HISSubtotalCommit w OH L2(LCY)";
+
+        JobPSPLine."HISPSPTotalCost with Oh (LCY)" := JobPSPLine."HISSubtPSPTotal Cost w Oh(LCY)";
+        JobPSPLine."HISBudgetTotalCost w Oh (LCY)" := JobPSPLine."HISSubtBudgTotalCost w Oh(LCY)";
+        JobPSPLine."HISUsgTotal Cost with Oh (LCY)" := JobPSPLine."HISSubtUsgTotal Cost w Oh(LCY)";
+        JobPSPLine."HISFCTotal Cost with Oh. (LCY)" := jobpspline."HISSubtFCTotal Cost w Oh(LCY)";
+        JobPSPLine."HISQuantity FC" := JobPSPLine."HISSubtotal Quantity FC";
+        JobPSPLine."HISTotal Cost (LCY) FC" := JobPSPLine."HISSubtotalTotal Cost (LCY) FC";
     end;
 }

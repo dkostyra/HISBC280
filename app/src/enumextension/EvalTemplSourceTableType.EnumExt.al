@@ -1,26 +1,18 @@
 enumextension 50003 HISEvalTemplSourceTableType extends KVSPSAEvalTemplSourceTableType
 {
-    value(50000; HISAdvanceInvoice)
-    {
-        Caption = 'AdvanceInvoice';
-    }
-    value(50001; HISProgress)
-    {
-        Caption = 'Progress';
-    }
-    value(50002; HISForecast)
+    value(50000; HISForecast)
     {
         Caption = 'Forecast';
     }
-    value(50003; HISCommitment)
+    value(50001; HISCommitment)
     {
         Caption = 'Commitment';
     }
-    value(50004; HISReceivedNotInvoiced)
+    value(50002; HISReceivedNotInvoiced)
     {
         Caption = 'Received Not Invoiced';
     }
-    value(50005; HISNotInvoicedResource)
+    value(50003; HISNotInvoicedResource)
     {
         Caption = 'Not Invoiced Resource';
     }
