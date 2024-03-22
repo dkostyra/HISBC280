@@ -15,7 +15,7 @@ pageextension 50117 "HISPurchase List Archive" extends "Purchase List Archive"
             field("HISPosting Description"; Rec."Posting Description")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Visible = false;
             }
         }
@@ -24,7 +24,7 @@ pageextension 50117 "HISPurchase List Archive" extends "Purchase List Archive"
             field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Currency Code")

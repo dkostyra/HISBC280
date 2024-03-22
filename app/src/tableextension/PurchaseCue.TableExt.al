@@ -14,7 +14,7 @@ tableextension 50107 "HISPurchase Cue" extends "Purchase Cue"
             CalcFormula = count("Purchase Header" where("Document Type" = const(Quote),
                                                          "Responsibility Center" = field("Responsibility Center Filter")));
             Caption = 'Purchase Quotes';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }

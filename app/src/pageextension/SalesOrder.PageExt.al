@@ -27,7 +27,7 @@ pageextension 50021 "HISSales Order" extends "Sales Order"
             field("HISPost ClosingInvoice"; Rec."KVSADVPost ClosingInvoice")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 Visible = false;
             }
         }

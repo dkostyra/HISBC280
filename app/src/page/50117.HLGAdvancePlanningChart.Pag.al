@@ -196,7 +196,7 @@ Editable = "Source Account No.Editable";
 field(GetSourceAccountName; GetSourceAccountName)
 {
 Caption = 'Source Account Name';
-Description = 'KVS NEw';
+
 Editable = false;
 }
 field("HOAI Adv. Payment"; Rec."HOAI Adv. Payment")
@@ -212,7 +212,7 @@ ApplicationArea = KVSAZBase;
 }
 field("Customer Reference No."; Rec."Customer Reference No.")
 {
-Description = 'HIS New';
+
 }
 field("Date of Invoice"; Rec."Date of Invoice")
 {
@@ -267,7 +267,7 @@ ApplicationArea = KVSAZBase;
 }
 field("G/L Account No."; Rec."G/L Account No.")
 {
-Description = 'HIS New';
+
 }
 field(Description; Rec.Description)
 {
@@ -275,7 +275,7 @@ ApplicationArea = KVSAZBase;
 }
 field("Description 2"; Rec."Description 2")
 {
-Description = 'HIS New';
+
 }
 field("Cumulative Advance"; Rec."Cumulative Advance")
 {
@@ -299,12 +299,12 @@ ApplicationArea = KVSAZBase;
 }
 field("Posting Date"; Rec."Posting Date")
 {
-Description = 'HIS New';
+
 }
 field("Remaining Amount (LCY)"; CalcRemainingAmtLCY)
 {
 Caption = 'Remaining Amount (LCY)';
-Description = 'HIS New';
+
 
 trigger OnLookup(var Text: Text): Boolean
 var
@@ -318,7 +318,7 @@ end;
 field(CalcExpRcptDate; CalcExpRcptDate)
 {
 Caption = 'Expected Receipt of Payment';
-Description = 'HIS New';
+
 }
 field("Posted Closure Inv. No."; Rec."Posted Closure Inv. No.")
 {
@@ -335,7 +335,7 @@ Editable = "Job No.Editable";
 field(GetJobDescription; GetJobDescription)
 {
 Caption = 'Job Description';
-Description = 'HIS New';
+
 }
 field("Work Package Code"; Rec."KVSPSAADVWork Package Code")
 {
@@ -391,7 +391,7 @@ Visible = false;
 }
 FIELD("HISGuarantee Statement No."; Rec."Guarantee Statement No.")
 {
-Description = 'HIS New';
+
 
 trigger OnValidate()
 begin
@@ -409,15 +409,15 @@ end;
 }
 FIELD("HISGuarantee Statement Status"; Rec."Guarantee Statement Status")
 {
-Description = 'HIS New';
+
 }
 field("Milestone Date"; Rec."Milestone Date")
 {
-Description = 'HIS New';
+
 }
 field("Milestone UserID"; Rec."Milestone UserID")
 {
-Description = 'HIS New';
+
 }
 field("Advance Credit Memo No."; Rec."Advance Credit Memo No.") { }
 }
@@ -456,7 +456,7 @@ Visible = TotalBalanceVisible;
 field(TotalSalesAmount; TotalSalesAmount)
 {
 Caption = 'Job Proceeds';
-Description = 'HIS New';
+
 Editable = false;
 }
 field(RemainingAmount; RemainingAmount)
@@ -590,7 +590,7 @@ end;
 action(HIS_CreateSalesInvoice)
 {
 Caption = 'Create Sales Invoice';
-Description = 'HIS New';
+
 Image = Invoice;
 Promoted = true;
 PromotedCategory = Process;

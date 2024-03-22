@@ -1,4 +1,4 @@
-table 50203 "Incoming HR Cockpit Data Hdr."
+table 50203 HISSAPIncomingHRCockpitDataHdr
 {
     // ---------------------------------------------------------------
     // KUMAVISION
@@ -25,12 +25,10 @@ table 50203 "Incoming HR Cockpit Data Hdr."
         {
             Caption = 'Description';
         }
-        field(11; Status; Option)
+        field(11; Status; Enum HISSAPStatus)
         {
             Caption = 'Status';
             Editable = false;
-            OptionCaption = 'Imported,Error,Transferred,Ignored';
-            OptionMembers = Imported,Error,Transferred,Ignored;
         }
         field(12; "Qty. Errors"; Integer)
         {
@@ -56,7 +54,7 @@ table 50203 "Incoming HR Cockpit Data Hdr."
 
     trigger OnDelete()
     var
-        IncomingHRDataLineLoc: Record "Incoming HR Cockpit Data Line";
+        IncomingHRDataLineLoc: Record HISSAPIncomingHRCockpitDataLin;
     begin
         IncomingHRDataLineLoc.Reset();
         IncomingHRDataLineLoc.SetRange("Inc. G/L Data Header Entry No.", "Entry No.");

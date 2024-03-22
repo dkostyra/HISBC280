@@ -17,7 +17,7 @@ pageextension 50061 "HISPosted Purchase Receipts" extends "Posted Purchase Recei
             field("HISPosting Description"; Rec."Posting Description")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Shipment Method Code")
@@ -25,7 +25,7 @@ pageextension 50061 "HISPosted Purchase Receipts" extends "Posted Purchase Recei
             field("HISVendor Shipment No."; Rec."Vendor Shipment No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }

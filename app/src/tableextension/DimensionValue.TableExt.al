@@ -81,7 +81,7 @@ tableextension 50056 "HISDimension Value" extends "Dimension Value"
             CalcFormula = count("Dimension Set Entry" where("Dimension Code" = field("Dimension Code"),
                                                              "Dimension Value Code" = field(Code)));
             Caption = 'No. of Sets Used';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -89,7 +89,7 @@ tableextension 50056 "HISDimension Value" extends "Dimension Value"
         {
             Caption = 'Admin. Project Code';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
 
             trigger OnValidate()
             begin

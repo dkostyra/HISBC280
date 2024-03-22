@@ -12,7 +12,7 @@ tableextension 50117 HISKVSPSAJobAccountSetupNew extends KVSPSAJobAccountSetupNe
         {
             Caption = 'Dimension Code Responsibility Center';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             TableRelation = Dimension;
         }
     }

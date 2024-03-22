@@ -14,7 +14,7 @@ pageextension 50154 "HISJob Project Manager RC" extends "Job Project Manager RC"
             {
                 ApplicationArea = All;
                 Caption = 'Lost';
-                Description = 'KVS New';
+
                 RunObject = page "Job List";
                 // ToDo : Job Status Filter
                 //RunPageView = WHERE (Status = FILTER (Lost));

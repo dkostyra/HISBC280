@@ -16,12 +16,12 @@ pageextension 50648 "HISCDCPurchaseInvoiceArchive" extends "CDC Purchase Invoice
             field("HISaWF - Project No."; Rec."HISaWF - Project No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Interaction Exist")

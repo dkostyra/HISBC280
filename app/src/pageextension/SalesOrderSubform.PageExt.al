@@ -23,7 +23,7 @@ pageextension 50024 "HISSales Order Subform" extends "Sales Order Subform"
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Visible = false;
             }
         }

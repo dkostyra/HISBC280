@@ -15,7 +15,7 @@ pageextension 50006 "HISG/L Account List" extends "G/L Account List"
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 ApplicationArea = All;
-                Description = 'KVS NEw';
+
                 Visible = false;
             }
         }

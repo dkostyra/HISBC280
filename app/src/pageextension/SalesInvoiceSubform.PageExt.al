@@ -24,13 +24,13 @@ pageextension 50025 "HISSales Invoice Subform" extends "Sales Invoice Subform"
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Visible = false;
             }
             field("HISEntry No. Planning Entry"; Rec."KVSADVEntry No. Planning Entry")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Editable = false;
                 Visible = false;
             }

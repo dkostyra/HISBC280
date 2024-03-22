@@ -37,37 +37,37 @@ pageextension 50009 "HISCustomer List" extends "Customer List"
             field(HISAddress; Rec.Address)
             {
                 ApplicationArea = All;
-                Description = 'KVS NEw';
+
             }
             field("HISAddress 2"; Rec."Address 2")
             {
                 ApplicationArea = All;
-                Description = 'KVS NEw';
+
             }
             field("HISE-Mail"; Rec."E-Mail")
             {
                 ApplicationArea = All;
-                Description = 'KVS NEw';
+
             }
             field("HISName 2"; Rec."Name 2")
             {
                 ApplicationArea = All;
-                Description = 'KVS NEw';
+
             }
             field(HISCity; Rec.City)
             {
                 ApplicationArea = All;
-                Description = 'KVS NEw';
+
             }
             field(HISBalance; Rec.Balance)
             {
                 ApplicationArea = All;
-                Description = 'KVS NEw';
+
             }
             field("HISVAT Registration No."; Rec."VAT Registration No.")
             {
                 ApplicationArea = All;
-                Description = 'KVS NEw';
+
             }
         }
         // ToDo : ECM File Plan Integration

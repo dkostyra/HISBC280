@@ -18,7 +18,7 @@ pageextension 50143 "HISPostedPhysInvtOrderList" extends "Posted Phys. Invt. Ord
             field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 DrillDown = false;
             }
         }

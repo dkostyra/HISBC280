@@ -23,21 +23,21 @@ pageextension 50217 "HISKVSPSAPosted Job Shipment" extends "KVSPSAPosted Job Shi
             group(HISShippinginformation)
             {
                 Caption = 'Shippinginformation';
-                Description = 'KVS New';
+
                 field("HISPurchaser Code"; Rec."HISPurchaser Code")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISShipping Agent Code"; Rec."Shipping Agent Code")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISShipping Contact"; Rec."HISShipping Contact")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISShipment Date"; Rec."Shipment Date")
                 {
@@ -46,24 +46,24 @@ pageextension 50217 "HISKVSPSAPosted Job Shipment" extends "KVSPSAPosted Job Shi
                 field("HISYour order"; Rec."HISYour order")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISOrder No."; Rec."HISOrder No.")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISTotal Gross Weight"; Rec."HISTotal Gross Weight")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
             }
             part("Pallet allocation"; "Post. Job Shipment Pallet Line")
             {
                 ApplicationArea = All;
                 Caption = 'Pallet allocation';
-                Description = 'KVS New';
+
                 SubPageLink = "Document Type" = field("Document Type"),
                               "Document No." = field("No.");
             }
@@ -77,7 +77,7 @@ pageextension 50217 "HISKVSPSAPosted Job Shipment" extends "KVSPSAPosted Job Shi
             {
                 ApplicationArea = All;
                 Caption = 'Print Shipment';
-                Description = 'KVS New';
+
                 Ellipsis = true;
                 Image = Print;
                 Promoted = true;
@@ -96,7 +96,7 @@ pageextension 50217 "HISKVSPSAPosted Job Shipment" extends "KVSPSAPosted Job Shi
             {
                 ApplicationArea = All;
                 Caption = 'Print Finishing Message';
-                Description = 'KVS New';
+
                 Ellipsis = true;
                 Image = Print;
                 Promoted = true;

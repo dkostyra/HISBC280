@@ -57,7 +57,7 @@ pageextension 50208 "HISKVSPSAEvaluation Template" extends "KVSPSAEvaluation Tem
             field("HISAddition Type"; Rec."HISAddition Type")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
         addafter(Show)
@@ -65,7 +65,7 @@ pageextension 50208 "HISKVSPSAEvaluation Template" extends "KVSPSAEvaluation Tem
             field("HISShow in Job Evaluation"; Rec."HISShow in Job Evaluation")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }

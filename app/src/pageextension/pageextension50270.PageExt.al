@@ -45,51 +45,51 @@ pageextension 50270 HISpageextension50270 extends KVSKBADocumentTextTranslation
             field("HISFooter Text Left 5"; Rec."HISFooter Text Left 5")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISFooter Text Left 6"; Rec."HISFooter Text Left 6")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISFooter Text Left 7"; Rec."HISFooter Text Left 7")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
         addafter("Footer Text Center-Left 4")
         {
             // field("HISFooter Text Center 1"; Rec."HISFooter Text Center 1")
             // {
-            //     Description = 'KVS New';
+            //     
             // }
             // field("HISFooter Text Center 2"; Rec."HISFooter Text Center 2")
             // {
-            //     Description = 'KVS New';
+            //     
             // }
             // field("HISFooter Text Center 3"; Rec."HISFooter Text Center 3")
             // {
-            //     Description = 'KVS New';
+            //     
             // }
             // field("HISFooter Text Center 4"; Rec."HISFooter Text Center 4")
             // {
-            //     Description = 'KVS New';
+            //     
             // }
             field("HISFooter Text Center 5"; Rec."HISFooter Text Center 5")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISFooter Text Center 6"; Rec."HISFooter Text Center 6")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISFooter Text Center 7"; Rec."HISFooter Text Center 7")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
         addafter("Footer Text Right 4")
@@ -97,17 +97,17 @@ pageextension 50270 HISpageextension50270 extends KVSKBADocumentTextTranslation
             field("HISFooter Text Right 5"; Rec."HISFooter Text Right 5")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISFooter Text Right 6"; Rec."HISFooter Text Right 6")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISFooter Text Right 7"; Rec."HISFooter Text Right 7")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
     }

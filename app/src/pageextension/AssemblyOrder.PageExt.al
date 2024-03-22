@@ -22,7 +22,7 @@ pageextension 50100 "HISAssembly Order" extends "Assembly Order"
             field("HISDescription 2"; Rec."Description 2")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter(Status)
@@ -30,12 +30,12 @@ pageextension 50100 "HISAssembly Order" extends "Assembly Order"
             field("HISTotal Weight"; Rec."HISTotal Weight")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISTotal Cost Amount"; Rec."HISTotal Cost Amount")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
         addafter(Lines)
@@ -76,7 +76,7 @@ pageextension 50100 "HISAssembly Order" extends "Assembly Order"
             {
                 ApplicationArea = All;
                 Caption = 'Disposition List';
-                Description = 'KVS New';
+
                 Ellipsis = true;
                 Image = "Report";
 

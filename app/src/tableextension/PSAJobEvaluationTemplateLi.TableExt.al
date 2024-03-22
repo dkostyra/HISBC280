@@ -2,44 +2,38 @@ tableextension 50158 "HISPSAJobEvaluationTemplateLi" extends KVSPSAJobEvaluation
 {
     fields
     {
-        field(50610; "HISAddition Type"; Option)
+        field(50610; "HISAddition Type"; enum HISAdditionType)
         {
             Caption = 'Addition Type';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
-            OptionCaption = 'Normal,Level 1,Administration,Sales,Risk,Interest,Level 2,Total With Level 2';
-            OptionMembers = Normal,"Level 1",Administration,Sales,Risk,Interest,"Level 2","Total With Level 2";
         }
     }
 
-    procedure GetPrevInputAmt(): Decimal
+    internal procedure GetPrevInputAmt(): Decimal
     var
-        PostedJobEvalTemplLine: Record KVSPSAPostedJobEvalTemplateLi;
-
+        KVSPSAPostedJobEvalTemplateLi: Record KVSPSAPostedJobEvalTemplateLi;
     begin
-        PostedJobEvalTemplLine.SetRange("Job No.", "Job No.");
-        PostedJobEvalTemplLine.SetRange("Evaluation Book Code", "Evaluation Book Code");
-        PostedJobEvalTemplLine.SetFilter("Posting Period", '<%1', "Posting Period");
-        PostedJobEvalTemplLine.SetRange("Line No.", "Line No.");
-        PostedJobEvalTemplLine.SetRange("Row No.", "Row No.");
-        if PostedJobEvalTemplLine.FindLast() then
-            exit(PostedJobEvalTemplLine."Input Amount")
-        else
-            exit(0);
+        if FindLastInputLine(KVSPSAPostedJobEvalTemplateLi) then
+            exit(KVSPSAPostedJobEvalTemplateLi."Input Amount");
+        exit(0);
     end;
 
-    procedure GetPrevEvalAmount(): Decimal
+    internal procedure GetPrevEvalAmount(): Decimal
     var
-        PostedJobEvalTemplLine: Record KVSPSAPostedJobEvalTemplateLi;
+        KVSPSAPostedJobEvalTemplateLi: Record KVSPSAPostedJobEvalTemplateLi;
     begin
-        PostedJobEvalTemplLine.SetRange("Job No.", "Job No.");
-        PostedJobEvalTemplLine.SetRange("Evaluation Book Code", "Evaluation Book Code");
-        PostedJobEvalTemplLine.SetFilter("Posting Period", '<%1', "Posting Period");
-        PostedJobEvalTemplLine.SetRange("Line No.", "Line No.");
-        PostedJobEvalTemplLine.SetRange("Row No.", "Row No.");
-        if PostedJobEvalTemplLine.FindLast() then
-            exit(PostedJobEvalTemplLine."Evaluation Amount")
-        else
-            exit(0);
+        if FindLastInputLine(KVSPSAPostedJobEvalTemplateLi) then
+            exit(KVSPSAPostedJobEvalTemplateLi."Evaluation Amount");
+        exit(0);
+    end;
+
+    local procedure FindLastInputLine(var KVSPSAPostedJobEvalTemplateLi: Record KVSPSAPostedJobEvalTemplateLi): Boolean
+    begin
+        KVSPSAPostedJobEvalTemplateLi.SetRange("Job No.", Rec."Job No.");
+        KVSPSAPostedJobEvalTemplateLi.SetRange("Evaluation Book Code", Rec."Evaluation Book Code");
+        KVSPSAPostedJobEvalTemplateLi.SetFilter("Posting Period", '<%1', Rec."Posting Period");
+        KVSPSAPostedJobEvalTemplateLi.SetRange("Line No.", Rec."Line No.");
+        KVSPSAPostedJobEvalTemplateLi.SetRange("Row No.", Rec."Row No.");
+        exit(KVSPSAPostedJobEvalTemplateLi.FindLast());
     end;
 }

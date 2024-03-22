@@ -65,17 +65,13 @@ xmlport 50203 "HISExport Absence Data"
 
     trigger OnInitXmlPort()
     begin
-        //HIS028.dako++
-        HISMgt.InsertSAPProtocol('ABSDATA', 1, 0, 'Incoming Request', 0);  //dako++
+        HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing, enum::HISSAPActionType::Transfer, 'Incoming Request', 0);
         iTransNo := HISMgt.GetNextSAPTransNo('ABSDATA');
-        //HIS028.dako--
     end;
 
     trigger OnPostXmlPort()
     begin
-        //HIS028.dako++
-        HISMgt.InsertSAPProtocol('ABSDATA', 1, 0, StrSubstNo('%1 Records sent', iCounter), iTransNo);  //dako++
-        //HIS028.dako--
+        HISMgt.InsertSAPProtocol('ABSDATA', Enum::HISSAPDirection::Outgoing, enum::HISSAPActionType::Transfer, StrSubstNo('%1 Records sent', iCounter), iTransNo);
     end;
 
     var

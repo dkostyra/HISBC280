@@ -167,7 +167,7 @@ codeunit 50501 "HISAddition Mgt."
 
     local procedure CalculateAdditionsInPSAJobPSPLine(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine)
     var
-        ExtPSAJobPSPLineLoc: Codeunit "HISExt. PSA Job PSP Line";
+        ExtPSAJobPSPLineLoc: Codeunit HISExtPSAJobPSPLine;
     begin
         CalculateFields(
           PSAJobPSPLineVar."Job No.", ExtPSAJobPSPLineLoc.GetGenProductPostingGrp(PSAJobPSPLineVar), PSAJobPSPLineVar."Starting Date", PSAJobPSPLineVar."Total Cost (LCY)", 0,

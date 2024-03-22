@@ -37,42 +37,42 @@ pageextension 50085 "HISSales & Receivables Setup" extends "Sales & Receivables 
                 field("HISText Code for Sales Invoice"; Rec."HISText Code for Sales Invoice")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field(HISTextCodeforSalesCrMemo; Rec.HISTextCodeforSalesCrMemo)
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field(HISPrintPaymInfoonSalesInv; Rec.HISPrintPaymInfoonSalesInv)
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISPrint VAT Registration No."; Rec."HISPrint VAT Registration No.")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field(HISNoDocumentPostingwoJobNo; Rec.HISNoDocumentPostingwoJobNo)
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISPerformance Date Necessary"; Rec."HISPerformance Date Necessary")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field(HISAllownottoprintSalesLines; Rec.HISAllownottoprintSalesLines)
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISPrint Resp.-Center Addr."; Rec."HISPrint Resp.-Center Addr.")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISUse Job Commission Grp."; Rec."HISUse Job Commission Grp.")
                 {

@@ -1,57 +1,41 @@
 tableextension 50148 "HISKVSPSAJob Document Header" extends "KVSPSAJob Document Header"
 {
-    // #1..32
-    //
-    // 006 KVS024  2020-05-04  stw     1109         New Field Ship-to Contact No.
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-12  stw     195          New Field 90000 "Job No. Filter" Code20
-    //                         932          Insert new fields
-    //                                       50000 "Purchaser Code" (Code10)
-    //                                       50001 "Your order" (Text20)
-    //                                       50002 "Order No." (Text20)
-    //                                       50003 "Total Gross Weight" (Decimal)
-    //                                       50004 "Shipping Contact" (Text50)
-    //                         1109         New Field Ship-to Contact No.
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 KVS024  2020-05-04  stw     1109         New Field Ship-to Contact No.
     fields
     {
+        modify("Language Code")
+        {
+            trigger OnAfterValidate()
+            begin
+                GetTranslation();
+            end;
+        }
         field(50000; "HISPurchaser Code"; Code[20])
         {
             Caption = 'Purchaser Code';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             TableRelation = "Salesperson/Purchaser";
         }
         field(50001; "HISYour order"; Text[20])
         {
             Caption = 'Your order';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50002; "HISOrder No."; Text[20])
         {
             Caption = 'Order No.';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50003; "HISTotal Gross Weight"; Decimal)
         {
-            CalcFormula = sum("KVSPSAJob Document Line"."HISTotal Gross Weight" where("Document Type" = field("Document Type"),
-                                                                              "Document No." = field("No."),
-                                                                              Type = const(Item)));
+            CalcFormula = sum("KVSPSAJob Document Line"."HISTotal Gross Weight" where(
+                "Document Type" = field("Document Type"),
+                "Document No." = field("No."),
+                Type = const(Item)));
             Caption = 'Total Gross Weight';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -59,24 +43,21 @@ tableextension 50148 "HISKVSPSAJob Document Header" extends "KVSPSAJob Document 
         {
             Caption = 'Shipping Contact';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50010; "HISShip-to Contact No."; Code[20])
         {
             Caption = 'Ship-to Contact No.';
             DataClassification = CustomerContent;
-            Description = 'HIS068';
             TableRelation = Contact;
 
             trigger OnValidate()
             var
                 rContact: Record Contact;
             begin
-                // HIS068.DAKO++
                 if rContact.Get("HISShip-to Contact No.") then begin
                     "Ship-to Name" := rContact.Name;
                     "Ship-to Name 2" := rContact."Name 2";
-                    //"Ship-to Name 3" := rContact."Name 3";
                     "Ship-to Address" := rContact.Address;
                     "Ship-to Address 2" := rContact."Address 2";
                     "Ship-to City" := rContact.City;
@@ -85,43 +66,91 @@ tableextension 50148 "HISKVSPSAJob Document Header" extends "KVSPSAJob Document 
                     "Ship-to Post Code" := rContact."Post Code";
                     "Ship-to Code" := '';
                 end;
-                // HIS068.DAKO--
             end;
-        }
-        field(50011; "HISJobDescription"; Text[100])
-        {
-            FieldClass = FlowField;
-            Caption = 'Job Description';
-            CalcFormula = lookup(Job.Description where("No." = field("Job No.")));
-            Editable = false;
         }
     }
 
     trigger OnInsert()
     begin
-        //HIS376.DAKO++  // TODO: Frage, ob das noch nötig ist, war unsupported feature
-        Rec."No." := GetNoSeriesCode()
+        Rec."HISPurchaser Code" := GetSalesPersonCode();
     end;
-
-    procedure GetNoSeriesCode(): Code[20];
-    var
-
-    begin
-        //HIS376.DAKO++  // TODO: Frage, ob das noch nötig ist, war unsupported feature
-        if "No. Series" <> '' then
-            exit("No. Series");
-        //HIS376.DAKO--
-
-
-    end;
-
 
     local procedure _KVSF_()
     begin
     end;
 
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforePrint(var JobDocumentHeaderVar: Record "KVSPSAJob Document Header")
+    local procedure GetSalesPersonCode(): Code[20]
+    var
+        UserSetup: Record "User Setup";
     begin
+        if not UserSetup.Get(UserId) then
+            exit('');
+
+        if UserSetup."Salespers./Purch. Code" = '' then
+            exit('');
+
+        exit(UserSetup."Salespers./Purch. Code");
+    end;
+
+    local procedure GetTranslation()
+    var
+        ItemLoc: Record Item;
+        ItemTranslationLoc: Record "Item Translation";
+        JobDocumentLineLoc: Record "KVSPSAJob Document Line";
+        UoMLoc: Record "Unit of Measure";
+        UoMTranslationLoc: Record "Unit of Measure Translation";
+    begin
+        JobDocumentLineLoc.Reset();
+        JobDocumentLineLoc.SetRange("Document Type", Rec."Document Type");
+        JobDocumentLineLoc.SetRange("Document No.", Rec."No.");
+        JobDocumentLineLoc.SetFilter(Type, '%1|%2', JobDocumentLineLoc.Type::Item, JobDocumentLineLoc.Type::Resource);
+        if not JobDocumentLineLoc.FindSet() then
+            exit;
+
+        repeat
+            if JobDocumentLineLoc.Type = JobDocumentLineLoc.Type::Item then
+                if ItemTranslationLoc.Get(JobDocumentLineLoc."No.", JobDocumentLineLoc."Variant Code", Rec."Language Code") then begin
+                    JobDocumentLineLoc.Description := ItemTranslationLoc.Description;
+                    JobDocumentLineLoc."Description 2" := ItemTranslationLoc."Description 2";
+                end;
+            if UoMTranslationLoc.Get(JobDocumentLineLoc."Unit of Measure Code", Rec."Language Code") then
+                JobDocumentLineLoc."Unit of Measure" := UoMTranslationLoc.Description;
+            if Rec."Language Code" = '' then begin
+                if JobDocumentLineLoc.Type = JobDocumentLineLoc.Type::Item then
+                    if ItemLoc.Get(JobDocumentLineLoc."No.") then begin
+                        JobDocumentLineLoc.Description := ItemLoc.Description;
+                        JobDocumentLineLoc."Description 2" := ItemLoc."Description 2";
+                    end;
+                if UoMLoc.Get(JobDocumentLineLoc."Unit of Measure Code") then
+                    JobDocumentLineLoc."Unit of Measure" := UoMLoc.Description;
+            end;
+            JobDocumentLineLoc.Modify();
+        until JobDocumentLineLoc.Next() = 0;
+    end;
+
+    internal procedure UpdateUnitCostAndWeight(WithCommit: Boolean)
+    var
+        Item: Record Item;
+        JobsSetup: Record "Jobs Setup";
+        KVSPSAJobDocumentLine: Record "KVSPSAJob Document Line";
+    begin
+        JobsSetup.Get();
+        if not JobsSetup."HISUpdUnitCost for Job Shipmt." then
+            exit;
+        KVSPSAJobDocumentLine.SetRange("Document Type", Rec."Document Type");
+        KVSPSAJobDocumentLine.SetRange("Document No.", Rec."No.");
+        KVSPSAJobDocumentLine.SetRange(Type, KVSPSAJobDocumentLine.Type::Item);
+        if KVSPSAJobDocumentLine.FindSet(true) then begin
+            repeat
+                if Item.Get(KVSPSAJobDocumentLine."No.") then begin
+                    KVSPSAJobDocumentLine.Validate("Unit Cost (LCY)", Item."Unit Cost");
+                    KVSPSAJobDocumentLine.Validate("Net Weight", Item."Net Weight");
+                    KVSPSAJobDocumentLine.Validate("Gross Weight", Item."Gross Weight");
+                    KVSPSAJobDocumentLine.Modify();
+                end;
+            until KVSPSAJobDocumentLine.Next() = 0;
+            if WithCommit then
+                Commit();
+        end;
     end;
 }

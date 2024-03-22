@@ -16,7 +16,7 @@ pageextension 50001 "HISCompany Information" extends "Company Information"
             field("HISCertificate Picture"; Rec."HISCertificate Picture")
             {
                 ApplicationArea = All;
-                Description = 'KVS NEw';
+
             }
         }
     }

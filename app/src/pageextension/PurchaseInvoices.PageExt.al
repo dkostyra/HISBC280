@@ -35,7 +35,7 @@ pageextension 50163 "HISPurchase Invoices" extends "Purchase Invoices"
             field("HISPosting Description"; Rec."Posting Description")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Purchaser Code")
@@ -43,7 +43,7 @@ pageextension 50163 "HISPurchase Invoices" extends "Purchase Invoices"
             field("HISPurchase Order Type"; Rec.KVSKBAPurchaseOrderType)
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISCalc. Order No."; Rec."HISCalc. Order No.")
             {
@@ -55,7 +55,7 @@ pageextension 50163 "HISPurchase Invoices" extends "Purchase Invoices"
             field("HISaWF Status Name"; Rec."HISaWF Status Name")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Payment Discount %")
@@ -63,7 +63,7 @@ pageextension 50163 "HISPurchase Invoices" extends "Purchase Invoices"
             field("HISPmt. Discount Date"; Rec."Pmt. Discount Date")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter(Amount)
@@ -71,7 +71,7 @@ pageextension 50163 "HISPurchase Invoices" extends "Purchase Invoices"
             field("HISFinish Entry"; Rec.HISFinishEntry)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
         // ToDo : ECM File Plan Integration

@@ -16,7 +16,7 @@ pageextension 50206 "HISProject Manager Role Center" extends "Project Manager Ro
             {
                 ApplicationArea = All;
                 Caption = 'Lost';
-                Description = 'KVS New';
+
                 RunObject = page "Job List";
                 // ToDo : Job Status
                 //RunPageView = WHERE(Status = FILTER(Lost));

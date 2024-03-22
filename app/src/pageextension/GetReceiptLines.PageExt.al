@@ -14,7 +14,7 @@ pageextension 50128 "HISGet Receipt Lines" extends "Get Receipt Lines"
             field("HISOrder No."; Rec."Order No.")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 HideValue = OrderNoHideValue;
             }
         }

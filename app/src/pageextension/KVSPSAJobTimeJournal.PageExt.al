@@ -16,12 +16,12 @@ pageextension 50179 "HISKVSPSAJob-Time Journal" extends "KVSPSAJob-Time Journal"
             field("HISShortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISShortcut Dimension 2 Code"; Rec."Shortcut Dimension 2 Code")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }
@@ -33,7 +33,7 @@ pageextension 50179 "HISKVSPSAJob-Time Journal" extends "KVSPSAJob-Time Journal"
             {
                 ApplicationArea = All;
                 Caption = '&KWP Import';
-                Description = 'HIS NEw';
+
                 Image = Import;
 
                 trigger OnAction()

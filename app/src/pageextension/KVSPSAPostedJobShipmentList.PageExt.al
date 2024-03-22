@@ -1,25 +1,16 @@
 pageextension 50220 "HISKVSPSAPostedJobShipmentList" extends "KVSPSAPosted Job Shipment List"
 {
-    // #1..19
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-26  stw     174          Insert new action "PrintShipment","PrintFinishingMessage"
-    //                         932          Set action "Print" Visible=TRUE
-    //                         1053         Insert field "Job Description"
     layout
     {
         addafter("Job No.")
         {
 
-            field("HISJobDescription"; Rec."HISJobDescription")
-            {
-                ApplicationArea = All;
-                DrillDown = false;
-            }
+            // TODO Next PSA
+            // field("HISJobDescription"; Rec."Job Description")
+            // {
+            //     ApplicationArea = All;
+            //     DrillDown = false;
+            // }
         }
     }
     actions
@@ -30,7 +21,7 @@ pageextension 50220 "HISKVSPSAPostedJobShipmentList" extends "KVSPSAPosted Job S
             {
                 ApplicationArea = All;
                 Caption = 'Print Shipment';
-                Description = 'KVS New';
+
                 Ellipsis = true;
                 Image = Print;
                 Promoted = true;

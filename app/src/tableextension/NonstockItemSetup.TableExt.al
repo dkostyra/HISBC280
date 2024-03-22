@@ -6,7 +6,7 @@ tableextension 50095 "HISNonstock Item Setup" extends "Nonstock Item Setup"
         {
             Caption = 'Item Nos.';
             DataClassification = CustomerContent;
-            Description = 'HIS New';
+
             TableRelation = "No. Series";
         }
     }

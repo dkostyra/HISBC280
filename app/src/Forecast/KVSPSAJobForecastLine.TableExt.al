@@ -25,7 +25,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             Caption = 'Shortcut Dimension 1 Code';
             CaptionClass = '1,2,1';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(1));
         }
@@ -34,7 +34,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             Caption = 'Shortcut Dimension 2 Code';
             CaptionClass = '1,2,2';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(2));
         }
@@ -45,7 +45,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             BlankZero = true;
             Caption = 'Forecast Overhead Level 1 (LCY)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50501; "HISFC Overhead Level 2 (LCY)"; Decimal)
@@ -55,7 +55,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             BlankZero = true;
             Caption = 'Forecast Overhead Level 2 (LCY)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50502; "HISFC Administration Oh. (LCY)"; Decimal)
@@ -65,7 +65,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             BlankZero = true;
             Caption = 'Forecast Administration Overhead (LCY)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50503; "HISFC Sales Overhead (LCY)"; Decimal)
@@ -75,7 +75,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             BlankZero = true;
             Caption = 'Forecast Sales Overhead (LCY)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50504; "HISFC Risk Overhead (LCY)"; Decimal)
@@ -85,7 +85,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             BlankZero = true;
             Caption = 'Forecast Risk Overhead (LCY)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50505; "HISFC Interest Overhead (LCY)"; Decimal)
@@ -95,7 +95,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             BlankZero = true;
             Caption = 'Forecast Interest Overhead (LCY)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50509; "HISFCTotalCostwithOh(LCY)"; Decimal)
@@ -105,7 +105,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             BlankZero = true;
             Caption = 'Forecast Total Cost including Overhead (LCY)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50510; "HISFCDLOverheadLevel1(LCY)"; Decimal)
@@ -116,7 +116,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             CalcFormula = sum("HISJob Forecast Detail Line"."FC Overhead Level 1 (LCY)" where("Job Forecast No." = field("Job Forecast No."),
                                                                                             "Job Forecast Line No." = field("Line No.")));
             Caption = 'Forecast Detail Line Overhead Level 1 (LCY)';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -128,7 +128,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             CalcFormula = sum("HISJob Forecast Detail Line"."HISFC Overhead Level 2 (LCY)" where("Job Forecast No." = field("Job Forecast No."),
                                                                                             "Job Forecast Line No." = field("Line No.")));
             Caption = 'Forecast Detail Line Overhead Level 2 (LCY)';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -140,7 +140,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             CalcFormula = sum("HISJob Forecast Detail Line"."FC Administration Oh. (LCY)" where("Job Forecast No." = field("Job Forecast No."),
                                                                                               "Job Forecast Line No." = field("Line No.")));
             Caption = 'Forecast Detail Line Administration Overhead (LCY)';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -152,7 +152,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             CalcFormula = sum("HISJob Forecast Detail Line"."FC Sales Overhead (LCY)" where("Job Forecast No." = field("Job Forecast No."),
                                                                                           "Job Forecast Line No." = field("Line No.")));
             Caption = 'Forecast Detail Line Sales Overhead (LCY)';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -164,7 +164,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             CalcFormula = sum("HISJob Forecast Detail Line"."FC Risk Overhead (LCY)" where("Job Forecast No." = field("Job Forecast No."),
                                                                                          "Job Forecast Line No." = field("Line No.")));
             Caption = 'Forecast Detail Line Risk Overhead (LCY)';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -176,7 +176,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             CalcFormula = sum("HISJob Forecast Detail Line"."FC Interest Overhead (LCY)" where("Job Forecast No." = field("Job Forecast No."),
                                                                                              "Job Forecast Line No." = field("Line No.")));
             Caption = 'Forecast Detail Line Interest Overhead (LCY)';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -188,7 +188,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             CalcFormula = sum("HISJob Forecast Detail Line"."FC Total Cost with Oh. (LCY)" where("Job Forecast No." = field("Job Forecast No."),
                                                                                                "Job Forecast Line No." = field("Line No.")));
             Caption = 'Forecast Detail Line Total Cost including Overhead (LCY)';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -202,7 +202,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
                                                                               HISJobForecastDetailLineNo = const(0),
                                                                               "Table No." = const(169)));
             Caption = 'Usage Overhead Level 1 (LCY)';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -216,7 +216,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
                                                                               HISJobForecastDetailLineNo = const(0),
                                                                               "Table No." = const(169)));
             Caption = 'Usage Overhead Level 2 (LCY)';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -230,7 +230,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
                                                                                      HISJobForecastDetailLineNo = const(0),
                                                                                      "Table No." = const(169)));
             Caption = 'Usage Administration Overhead (LCY)';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -244,7 +244,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
                                                                             HISJobForecastDetailLineNo = const(0),
                                                                             "Table No." = const(169)));
             Caption = 'Usage Sales Overhead (LCY)';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -258,7 +258,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
                                                                            HISJobForecastDetailLineNo = const(0),
                                                                            "Table No." = const(169)));
             Caption = 'Usage Risk Overhead (LCY)';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -272,7 +272,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
                                                                                HISJobForecastDetailLineNo = const(0),
                                                                                "Table No." = const(169)));
             Caption = 'Usage Interest Overhead (LCY)';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -286,7 +286,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
                                                                                       HISJobForecastDetailLineNo = const(0),
                                                                                       "Table No." = const(169)));
             Caption = 'Usage Total Cost including Overhead (LCY)';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -294,7 +294,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
         {
             Caption = 'Job Account No.';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
             TableRelation = "KVSPSAJob Account";
         }
@@ -302,7 +302,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
         {
             Caption = 'Sales Job Account No.';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
             TableRelation = "KVSPSAJob Account";
         }
@@ -310,7 +310,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
         {
             Caption = 'Effort Range Code';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
             TableRelation = "HISEffort Range";
         }

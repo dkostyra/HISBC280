@@ -25,7 +25,7 @@ pageextension 50019 "HISGeneral Journal" extends "General Journal"
             {
                 ApplicationArea = All;
                 Caption = 'CSV Import';
-                Description = 'KVS New';
+
                 Image = Import;
                 //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                 //PromotedCategory = Process;

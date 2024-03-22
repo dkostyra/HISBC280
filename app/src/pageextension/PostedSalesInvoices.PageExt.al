@@ -17,13 +17,13 @@ pageextension 50060 "HISPosted Sales Invoices" extends "Posted Sales Invoices"
             field("HISPosting Description"; Rec."Posting Description")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Visible = false;
             }
             field("HISYour Reference"; Rec."Your Reference")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }
@@ -35,7 +35,7 @@ pageextension 50060 "HISPosted Sales Invoices" extends "Posted Sales Invoices"
             {
                 ApplicationArea = All;
                 Caption = 'New Audit';
-                Description = 'HIS New';
+
                 Image = Answers;
 
                 trigger OnAction()

@@ -22,13 +22,13 @@ pageextension 50182 "HISKVSPSAJob Account Schedule" extends "KVSPSAJob Account S
             field("HISAddition Type"; Rec."HISAddition Type")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
 
             field("HISInclude in Project Control"; Rec."HISInclude in Project Control")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }

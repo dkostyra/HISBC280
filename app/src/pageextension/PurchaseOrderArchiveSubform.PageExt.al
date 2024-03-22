@@ -16,7 +16,7 @@ pageextension 50119 "HISPurchaseOrderArchiveSubform" extends "Purchase Order Arc
             {
                 ApplicationArea = All;
                 Caption = 'Equipment Card';
-                Description = 'HIS New';
+
                 Image = MaintenanceRegistrations;
 
                 trigger OnAction()

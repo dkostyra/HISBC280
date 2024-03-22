@@ -26,7 +26,7 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
             field("HISNo. 2"; Rec."HISNo. 2")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("No.")
@@ -34,7 +34,7 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
             field("HISVendor Item No."; Rec."Vendor Item No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Visible = false;
             }
         }
@@ -52,7 +52,7 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
                 ApplicationArea = All;
                 AssistEdit = false;
                 BlankZero = true;
-                Description = 'HIS New';
+
                 DrillDown = false;
                 Editable = false;
                 Lookup = true;
@@ -88,30 +88,30 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
             field("HISGen. Prod. Posting Group"; Rec."Gen. Prod. Posting Group")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Editable = false;
                 Visible = false;
             }
             field("HISPurch. Account"; Rec."HISPurch. Account")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Visible = false;
             }
             field("HISCauser of Demand Name"; Rec."HISCauser of Demand Name")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISGuarantee Statement No."; Rec."HISGuarantee Statement No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISGuarantee Statement Status"; Rec."HISGuarantee Statement Status")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }
@@ -283,7 +283,7 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
             {
                 ApplicationArea = All;
                 Caption = 'Equipment Card';
-                Description = 'HIS New';
+
                 Image = MaintenanceRegistrations;
 
                 trigger OnAction()

@@ -23,7 +23,7 @@ pageextension 50192 "HISKVSPSAJob Statistics PSA" extends "KVSPSAJob Statistics 
                 ApplicationArea = All;
                 AutoFormatType = 1;
                 Caption = 'Forecast Total Cost (LCY)';
-                Description = 'KVS New';
+
                 Editable = false;
             }
         }
@@ -32,7 +32,7 @@ pageextension 50192 "HISKVSPSAJob Statistics PSA" extends "KVSPSAJob Statistics 
             field(HISControl50002; Text000)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 Visible = false;
             }
         }
@@ -41,7 +41,7 @@ pageextension 50192 "HISKVSPSAJob Statistics PSA" extends "KVSPSAJob Statistics 
             field(HISControl50001; Text000)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 Visible = false;
             }
         }
@@ -50,7 +50,7 @@ pageextension 50192 "HISKVSPSAJob Statistics PSA" extends "KVSPSAJob Statistics 
             field(HISControl50003; Text000)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 Visible = false;
             }
         }

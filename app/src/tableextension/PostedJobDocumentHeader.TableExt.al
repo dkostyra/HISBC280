@@ -43,12 +43,5 @@ tableextension 50150 HISPostedJobDocumentHeader extends KVSPSAPostedJobDocumentH
             Editable = false;
             TableRelation = Contact;
         }
-        field(50011; HISJobDescription; Text[100])
-        {
-            FieldClass = FlowField;
-            Caption = 'Job Description';
-            CalcFormula = lookup(Job.Description where("No." = field("Job No.")));
-            Editable = false;
-        }
     }
 }

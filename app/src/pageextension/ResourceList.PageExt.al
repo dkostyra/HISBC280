@@ -24,28 +24,28 @@ pageextension 50036 "HISResource List" extends "Resource List"
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISGlobal Dimension 1 Code"; Rec."Global Dimension 1 Code")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISGlobal Dimension 2 Code"; Rec."Global Dimension 2 Code")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 Visible = false;
             }
             field(HISBlocked; Rec.Blocked)
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISBlocked Since"; Rec."HISBlocked Since")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISResponsibility Center"; Rec."HISResponsibility Center")
             {

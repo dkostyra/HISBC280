@@ -1,75 +1,55 @@
 tableextension 50138 "HISKVSPSAJobBudgetLineTemplate" extends "KVSPSA Job BudgetLine Template"
 {
-    // #1..31
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-11  stw     55           No Automatic Creation of Sales Budget
-    //                         185          New Field 50610 Effort Type Code
-    //                         697          New Fields: Purchase by Vendor, Direct Unit Cost (LCY)
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS301  2021-09-01  DAKO    200053730    New Field "Budget Calculation"
     fields
     {
-        //Unsupported feature: Code Modification on "Quantity(Field 11).OnValidate".
+        modify("No.")
+        {
+            trigger OnAfterValidate()
+            begin
+                calcunitcost();
+            end;
+        }
 
-        //trigger OnValidate()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        //start psa04.ms
-        if Quantity <> 0 then
-          TestField("No.");
 
-        PSPLineTemplate.Get("Template No.","PSP Template Line No.");
-        if PSPLineTemplate."Invoicing Type" = PSPLineTemplate."Invoicing Type"::"without Calc." then
-          "Invoicing Quantity" := 0
-        else
-          "Invoicing Quantity" := CalcInvoicingQuantity(Quantity);
-        Validate("Invoicing Quantity");
-        //stop psa04.ms
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..4
-        // START KVS001.stw
-        // PSPLineTemplate.GET("Template No.","PSP Template Line No.");
-        // IF PSPLineTemplate."Invoicing Type" = PSPLineTemplate."Invoicing Type"::"without Calc." THEN
-        //  "Invoicing Quantity" := 0
-        // ELSE
-        //  "Invoicing Quantity" := CalcInvoicingQuantity(Quantity);
-        // VALIDATE("Invoicing Quantity");
-        // STOP KVS001.stw
-        //stop psa04.ms
-        */
-        //end;
+        modify(Quantity)
+        {
+            trigger OnBeforeValidate()
+            begin
+                OldInvoicingQuantity := Rec."Invoicing Quantity";
+            end;
+
+            trigger OnAfterValidate()
+            begin
+                Rec.validate("Invoicing Quantity", OldInvoicingQuantity);
+                if Rec.Type = Enum::KVSPSAJobBudgetLineType::Item then
+                    CalcUnitCost();
+            end;
+        }
+        modify("Work Type Code")
+        {
+            trigger OnAfterValidate()
+            begin
+                calcunitcost();
+            end;
+        }
+
         field(50000; "HISPurchase By Vendor"; Code[20])
         {
             Caption = 'Purchase By Vendor';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
             TableRelation = Vendor;
+
+            trigger OnValidate()
+            begin
+                calcunitcost();
+            end;
 
             trigger OnLookup()
             var
-                VendLoc: Record Vendor;
-                ExtPSAJobBudgetLineTemplLoc: Codeunit "Ext. PSA Job Budget Line Templ";
+                Vendor: Record Vendor;
             begin
-                // START KVS001.stw
-                if ExtPSAJobBudgetLineTemplLoc.LookupVendor(Rec, VendLoc) then
-                    Validate("HISPurchase By Vendor", VendLoc."No.");
-                // STOP KVS001.stw
+                if LookupVendor(Vendor) then
+                    Validate("HISPurchase By Vendor", Vendor."No.");
             end;
         }
         field(50001; "HISDirect Unit Cost (LCY)"; Decimal)
@@ -77,7 +57,7 @@ tableextension 50138 "HISKVSPSAJobBudgetLineTemplate" extends "KVSPSA Job Budget
             AutoFormatType = 2;
             Caption = 'Direct Unit Cost (LCY)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50050; "HISBudget Calculation"; Boolean)
         {
@@ -89,8 +69,76 @@ tableextension 50138 "HISKVSPSAJobBudgetLineTemplate" extends "KVSPSA Job Budget
         {
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             TableRelation = "HISEffort Type";
         }
     }
+    var
+        OldInvoicingQuantity: Decimal;
+
+    local procedure CalcUnitCost()
+    var
+        JobLoc: Record Job;
+        TempJobBudgetLineLoc: Record "KVSPSA Job Budget Line" temporary;
+        ResourceLoc: Record Resource;
+    begin
+        if not (Rec.Type in [Rec.Type::Item, Rec.Type::Resource]) then
+            exit;
+
+        // Find open job to insert dummy values to temp budget line
+        JobLoc.SetRange(Complete, false);
+        JobLoc.SetRange("KVSPSAClosing Invoice created", false);
+        JobLoc.SetRange(Status, JobLoc.Status::Planning, JobLoc.Status::Open);
+        JobLoc.SetFilter("KVSPSAActive Job Budget Name", '<>%1', '');
+        if JobLoc.FindFirst() then begin
+            JobLoc.CalcFields("KVSPSAActive Job Budget Name", "KVSPSAActive Version No.");
+            TempJobBudgetLineLoc.Init();
+            TempJobBudgetLineLoc."Job No." := JobLoc."No.";
+            TempJobBudgetLineLoc."Job Budget Name" := JobLoc."KVSPSAActive Job Budget Name";
+            TempJobBudgetLineLoc."Version No." := JobLoc."KVSPSAActive Version No.";
+            TempJobBudgetLineLoc."PSP Line No." := 1;//PSAJobBudgetEntryLoc."PSP Line No.";
+            TempJobBudgetLineLoc."Line No." := 1;
+            TempJobBudgetLineLoc."Starting Date" := Today;
+            TempJobBudgetLineLoc."Work Type Code" := Rec."Work Type Code";
+            TempJobBudgetLineLoc.Type := Rec.Type;
+            TempJobBudgetLineLoc."Purchase By Vendor" := Rec."HISPurchase By Vendor";
+            TempJobBudgetLineLoc.Validate("No.", Rec."No.");
+            if (Rec."Unit of Measure Code" = '') and (Rec.Type = Rec.Type::Resource) then begin
+                ResourceLoc.Get(Rec."No.");
+                TempJobBudgetLineLoc.Validate("Unit of Measure Code", ResourceLoc."Base Unit of Measure");
+            end else
+                TempJobBudgetLineLoc.Validate("Unit of Measure Code", Rec."Unit of Measure Code");
+            TempJobBudgetLineLoc.SetDontCalcQty(); // to avoid problem in function CalcEstimation
+            TempJobBudgetLineLoc.Quantity := Rec.Quantity;
+            TempJobBudgetLineLoc.Insert(false);
+            TempJobBudgetLineLoc.FindUnitCost(0);
+            Rec."HISDirect Unit Cost (LCY)" := TempJobBudgetLineLoc."Direct Unit Cost (LCY)";
+        end;
+    end;
+
+    local procedure LookupVendor(var VendorVar: Record Vendor): Boolean
+    var
+        ItemVendor: Record "Item Vendor";
+    begin
+        if (Rec.Type <> Enum::KVSPSAJobBudgetLineType::Item) or
+          not ItemVendor.ReadPermission
+        then begin
+            VendorVar."No." := Rec."HISPurchase By Vendor";
+            exit(Page.RunModal(0, VendorVar) = Action::LookupOK);
+        end;
+
+        ItemVendor.Init();
+        ItemVendor.SetRange("Item No.", Rec."No.");
+        ItemVendor.SetRange("Vendor No.", Rec."HISPurchase By Vendor");
+        if not ItemVendor.FindLast() then begin
+            ItemVendor."Item No." := Rec."No.";
+            ItemVendor."Vendor No." := Rec."HISPurchase By Vendor";
+        end;
+        ItemVendor.SetRange("Vendor No.");
+        if Page.RunModal(0, ItemVendor) = Action::LookupOK then begin
+            VendorVar.Get(ItemVendor."Vendor No.");
+            exit(true);
+        end;
+        exit(false);
+    end;
 }

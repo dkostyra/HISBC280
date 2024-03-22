@@ -18,23 +18,23 @@ pageextension 50127 "HISLocation Card" extends "Location Card"
             field("HISResponsible No."; Rec."HISResponsible No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISResponsible Name"; Rec."HISResponsible Name")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 DrillDown = false;
             }
             field("HISWhse. Clerk No."; Rec."HISWhse. Clerk No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISWhse. Clerk Name"; Rec."HISWhse. Clerk Name")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 DrillDown = false;
             }
         }

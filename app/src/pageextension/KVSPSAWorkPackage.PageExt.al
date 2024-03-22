@@ -31,27 +31,27 @@ pageextension 50258 "HISKVSPSAWork Package" extends "KVSPSAWork Package"
                 field("HISAdd. Order No. Text"; Rec."HISAdd. Order No. Text")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISDiffer. Budget Calculation"; Rec."HISDiffer. Budget Calculation")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISCheck Usage On Closing Invoice"; Rec."HISCheckUsageOnClosing Invoice")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISEffort Range Code"; Rec."HISEffort Range Code")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field(HISAddendum; Rec.HISAddendum)
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                 }
                 field("HISWork Status"; Rec."HISWork Status")
                 {

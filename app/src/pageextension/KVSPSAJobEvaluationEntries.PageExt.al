@@ -22,7 +22,7 @@ pageextension 50250 "HISKVSPSAJobEvaluationEntries" extends "KVSPSAJob Evaluatio
             field("HISG/L Integration"; Rec."G/L Integration")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
         addafter(JobNo)
@@ -30,7 +30,7 @@ pageextension 50250 "HISKVSPSAJobEvaluationEntries" extends "KVSPSAJob Evaluatio
             field("HISResponsibility Center"; Rec."HISResponsibility Center")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }

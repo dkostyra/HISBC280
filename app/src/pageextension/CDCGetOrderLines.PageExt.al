@@ -59,7 +59,7 @@ pageextension 50651 "HISCDC Get Order Lines" extends "CDC Get Order Lines"
             field("HISVendor Item No."; Rec."Vendor Item No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Editable = false;
             }
         }
@@ -68,7 +68,7 @@ pageextension 50651 "HISCDC Get Order Lines" extends "CDC Get Order Lines"
             field("HISDescription 2"; Rec."Description 2")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Editable = false;
             }
         }
@@ -77,7 +77,7 @@ pageextension 50651 "HISCDC Get Order Lines" extends "CDC Get Order Lines"
             field("HISActual Quantity"; Rec."HISActual Quantity")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
     }

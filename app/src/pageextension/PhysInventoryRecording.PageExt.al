@@ -24,7 +24,7 @@ pageextension 50140 "HISPhys. Inventory Recording" extends "Phys. Inventory Reco
             field("HISRecording Resource No."; Rec."HISRecording Resource No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
 
                 trigger OnValidate()
                 begin
@@ -36,7 +36,7 @@ pageextension 50140 "HISPhys. Inventory Recording" extends "Phys. Inventory Reco
             field("HISRecording Resource Name"; Rec."HISRecording Resource Name")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 DrillDown = false;
             }
         }
@@ -45,7 +45,7 @@ pageextension 50140 "HISPhys. Inventory Recording" extends "Phys. Inventory Reco
             field("HISResponsible Resource No."; Rec."HISResponsible Resource No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
 
                 trigger OnValidate()
                 begin
@@ -57,7 +57,7 @@ pageextension 50140 "HISPhys. Inventory Recording" extends "Phys. Inventory Reco
             field("HISResponsible Resource Name"; Rec."HISResponsible Resource Name")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 DrillDown = false;
             }
         }

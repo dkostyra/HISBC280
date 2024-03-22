@@ -22,7 +22,7 @@ pageextension 50050 "HISPostedSalesInvoiceSubform" extends "Posted Sales Invoice
             field("HISOrder No."; Rec."Order No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
                 Editable = false;
                 TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
                 Visible = false;
@@ -30,7 +30,7 @@ pageextension 50050 "HISPostedSalesInvoiceSubform" extends "Posted Sales Invoice
             field("HISOrder Line No."; Rec."Order Line No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
                 Editable = false;
                 Visible = false;
             }
@@ -40,12 +40,12 @@ pageextension 50050 "HISPostedSalesInvoiceSubform" extends "Posted Sales Invoice
             field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISVAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }
@@ -57,7 +57,7 @@ pageextension 50050 "HISPostedSalesInvoiceSubform" extends "Posted Sales Invoice
             {
                 ApplicationArea = All;
                 Caption = 'Open Order';
-                Description = 'HIS NEw';
+
                 Image = "Order";
 
                 trigger OnAction()

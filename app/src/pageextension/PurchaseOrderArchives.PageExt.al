@@ -24,7 +24,7 @@ pageextension 50169 "HISPurchase Order Archives" extends "Purchase Order Archive
             field("HISPosting Description"; Rec."Posting Description")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         // ToDo : ECM File Plan Integration

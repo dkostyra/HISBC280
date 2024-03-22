@@ -14,7 +14,7 @@ pageextension 50150 "HISBin List" extends "Bin List"
             {
                 ApplicationArea = All;
                 Caption = 'Filter on Avail. Items';
-                Description = 'His NEw';
+
                 Image = FilterLines;
                 Promoted = true;
 

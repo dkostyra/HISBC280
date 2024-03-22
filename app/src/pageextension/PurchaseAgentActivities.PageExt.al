@@ -13,11 +13,11 @@ pageextension 50155 "HISPurchase Agent Activities" extends "Purchase Agent Activ
             cuegroup("HISPurchase Quotes")
             {
                 Caption = 'Purchase Quotes';
-                Description = 'KVS New';
+
                 field(HISControl50000; Rec."HISPurchase Quotes")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS New';
+
                     DrillDownPageId = "Purchase Quotes";
                 }
 

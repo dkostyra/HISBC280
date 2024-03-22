@@ -51,7 +51,7 @@ pageextension 50008 "HISCustomer Card" extends "Customer Card"
             field("HISCredit Booking"; Rec."HISCredit Booking")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         // ToDo : ECM File Plan Integration

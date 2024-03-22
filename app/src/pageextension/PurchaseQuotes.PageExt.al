@@ -50,7 +50,7 @@ pageextension 50161 "HISPurchase Quotes" extends "Purchase Quotes"
             field("HISFinish Entry"; Rec.HISFinishEntry)
             {
                 ApplicationArea = All;
-                Description = 'KVS NEw';
+
             }
             field("HISaWF - Project No."; Rec."HISaWF - Project No.")
             {

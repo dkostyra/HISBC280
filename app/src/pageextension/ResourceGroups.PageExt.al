@@ -13,7 +13,7 @@ pageextension 50034 "HISResource Groups" extends "Resource Groups"
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 Visible = false;
             }
         }

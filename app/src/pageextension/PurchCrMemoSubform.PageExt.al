@@ -22,12 +22,12 @@ pageextension 50044 "HISPurch. Cr. Memo Subform" extends "Purch. Cr. Memo Subfor
         {
             // field("HISGen. Prod. Posting Group"; "Gen. Prod. Posting Group")
             // {
-            //     Description = 'HIS New';
+            //     
             // }
             field("HISPurch. Account"; Rec."HISPurch. Account")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
 
             field(HISAdvance; Rec.KVSADVAdvance)

@@ -25,7 +25,7 @@ pageextension 50246 "HISKVSPSAZDE-Card" extends "KVSPSAZDE-Card"
             {
                 ApplicationArea = All;
                 Caption = 'Time Card';
-                Description = 'KVS New';
+
                 Image = "Report";
                 Promoted = true;
                 PromotedCategory = "Report";
@@ -44,7 +44,7 @@ pageextension 50246 "HISKVSPSAZDE-Card" extends "KVSPSAZDE-Card"
             // action("HISJob Ledger Entries")
             // {
             //     Caption = 'Job Ledger Entries';
-            //     Description = 'KVS New';
+            //     
             //     Image = "Report";
             //     Promoted = true;
             //     PromotedCategory = "Report";
@@ -63,7 +63,7 @@ pageextension 50246 "HISKVSPSAZDE-Card" extends "KVSPSAZDE-Card"
             // action("HISJob Time Entries")
             // {
             //     Caption = 'Job Time Entries';
-            //     Description = 'KVS New';
+            //     
             //     Image = "Report";
             //     Promoted = true;
             //     PromotedCategory = "Report";

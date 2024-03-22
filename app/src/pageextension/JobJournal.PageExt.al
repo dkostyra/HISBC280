@@ -49,7 +49,7 @@ pageextension 50069 "HISJob Journal" extends "Job Journal"
             {
                 ApplicationArea = All;
                 Caption = 'Name/Description';
-                Description = 'KVS New';
+
             }
         }
         addafter(Description)
@@ -57,7 +57,7 @@ pageextension 50069 "HISJob Journal" extends "Job Journal"
             field("HISDescription 2"; Rec."Description 2")
             {
                 ApplicationArea = All;
-                Description = 'KVS NEw';
+
             }
         }
     }

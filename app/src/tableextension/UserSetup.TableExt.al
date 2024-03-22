@@ -53,13 +53,13 @@ tableextension 50020 "HISUser Setup" extends "User Setup"
         {
             Caption = 'Allow Job Status Change/Budgetmodification in Order';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50001; HISAllowJobPostingQuoteChange; Boolean)
         {
             Caption = 'Allow Job Posting Quote Change';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50002; "HISCompany Location Code"; Code[10])
         {
@@ -120,13 +120,13 @@ tableextension 50020 "HISUser Setup" extends "User Setup"
         {
             Caption = 'Allow Sales Posting without Job No.';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50011; "HISAllowPurchPostingwoJob No."; Boolean)
         {
             Caption = 'Allow Purchase Posting without Job No.';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50020; "HISAllow Purch. Order Release"; Boolean)
         {
@@ -168,37 +168,37 @@ tableextension 50020 "HISUser Setup" extends "User Setup"
         {
             Caption = 'SAP Interface Administrator';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50201; "HISCompliance Officer"; Boolean)
         {
             Caption = 'Compliance Officer';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50600; "HISEdit Job Closing"; Boolean)
         {
             Caption = 'Edit Job Closing';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50601; "HISEdit Job Sales Correction"; Boolean)
         {
             Caption = 'Edit Job Sales Correction';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50602; "HISSet Job Status to Completed"; Boolean)
         {
             Caption = 'Set Job Status to Completed';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50603; "HISUpdate Prices In Entries"; Boolean)
         {
             Caption = 'Update Prices In Entries';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
     }
 }

@@ -72,7 +72,7 @@ tableextension 50060 "HISAssembly Header" extends "Assembly Header"
             CalcFormula = sum("Assembly Line"."Cost Amount" where("Document Type" = field("Document Type"),
                                                                    "Document No." = field("No.")));
             Caption = 'Total Cost Amount';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -82,7 +82,7 @@ tableextension 50060 "HISAssembly Header" extends "Assembly Header"
                                                                     "Document No." = field("No.")));
             Caption = 'Total Weight';
             DecimalPlaces = 0 : 5;
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }

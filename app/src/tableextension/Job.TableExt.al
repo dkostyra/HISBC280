@@ -165,7 +165,7 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'Postings allowed until';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50001; "HISWarranty Begin Date"; Date)
         {
@@ -585,85 +585,85 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'Individual Field Caption 1';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50501; "HISIndividual Field Value 1"; Text[50])
         {
             Caption = 'Individual Field Value 1';
             CaptionClass = GetIndividualFieldCaption(1);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50502; "HISIndividual Field Caption 2"; Text[50])
         {
             Caption = 'Individual Field Caption 2';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50503; "HISIndividual Field Value 2"; Text[50])
         {
             Caption = 'Individual Field Value 2';
             CaptionClass = GetIndividualFieldCaption(2);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50504; "HISIndividual Field Caption 3"; Text[50])
         {
             Caption = 'Individual Field Caption 3';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50505; "HISIndividual Field Value 3"; Text[50])
         {
             Caption = 'Individual Field Value 3';
             CaptionClass = GetIndividualFieldCaption(3);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50506; "HISIndividual Field Caption 4"; Text[50])
         {
             Caption = 'Individual Field Caption 4';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50507; "HISIndividual Field Value 4"; Text[50])
         {
             Caption = 'Individual Field Value 4';
             CaptionClass = GetIndividualFieldCaption(4);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50508; "HISIndividual Field Caption 5"; Text[50])
         {
             Caption = 'Individual Field Caption 5';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50509; "HISIndividual Field Value 5"; Text[50])
         {
             Caption = 'Individual Field Value 5';
             CaptionClass = GetIndividualFieldCaption(5);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50510; "HISIndividual Field Caption 6"; Text[50])
         {
             Caption = 'Individual Field Caption 6';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50512; "HISIndividual Field Value 6"; Text[50])
         {
             Caption = 'Individual Field Value 6';
             CaptionClass = GetIndividualFieldCaption(6);
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50520; "HISJob Loss Reason Code"; Code[20])
         {
             Caption = 'Job Loss Reason Code';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
             TableRelation = "HISJob Loss Reason";
         }
@@ -672,7 +672,7 @@ tableextension 50038 HISJob extends Job
             AccessByPermission = tabledata "HISJob Loss Reason" = R;
             CalcFormula = lookup("HISJob Loss Reason".Description where(Code = field("HISJob Loss Reason Code")));
             Caption = 'Job Loss Reason Description';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }
@@ -680,7 +680,7 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'Final Invoice Created';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
 
             trigger OnValidate()
             begin
@@ -705,7 +705,7 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'Deactivated with Cl. Invoice';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             Editable = false;
         }
         field(50610; "HISQuote Value (LCY)"; Decimal)
@@ -714,7 +714,7 @@ tableextension 50038 HISJob extends Job
             AutoFormatType = 1;
             Caption = 'Quote Value (LCY)';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50611; "HISPurchLiability w OH.L1(LCY)"; Decimal)
         {

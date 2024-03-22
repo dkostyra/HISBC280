@@ -25,34 +25,34 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
             field("HISFC Description"; Rec."FC Description")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISJob Responsibility Center"; Rec."HISJob Responsibility Center")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISJob Person Responsible"; Rec."HISJob Person Responsible")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISJob Responsible Name"; Rec."HISJob Responsible Name")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 DrillDown = false;
                 Visible = false;
             }
             field(HISJobPersonResponsibleSubst; Rec.HISJobPersonResponsibleSubst)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISJob Responsible Subst. Name"; Rec."HISJob Responsible Subst. Name")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 DrillDown = false;
                 Visible = false;
             }
@@ -141,7 +141,7 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
             action(HISKVS_CreationBatch)
             {
                 Caption = 'Create Forecast Batch';
-                Description = 'KVS New';
+
                 Ellipsis = true;
                 Image = CreateLinesFromJob;
                 Promoted = true;
@@ -154,7 +154,7 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
             {
                 ApplicationArea = All;
                 Caption = 'Delete Open Forecasts';
-                Description = 'KVS New';
+
                 Ellipsis = true;
                 Image = Delete;
                 RunObject = report "HISDelete Job Forecasts";
@@ -163,7 +163,7 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
             action(HIS_Release)
             {
                 Caption = 'Release Status';
-                Description = 'HIS New';
+
                 Image = ReleaseDoc;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -189,7 +189,7 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
             action(HIS_Reopen)
             {
                 Caption = 'Reopen Status';
-                Description = 'HIS New';
+
                 Image = ReOpen;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -218,7 +218,7 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
             {
                 ApplicationArea = All;
                 Caption = 'Excel Export/Import';
-                Description = 'HIS new';
+
                 Image = Excel;
 
                 trigger OnAction()
@@ -245,7 +245,7 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                 {
                     ApplicationArea = All;
                     Caption = 'Job Reporting';
-                    Description = 'KVS New';
+
                     Image = "Report";
                     Promoted = true;
                     PromotedCategory = "Report";

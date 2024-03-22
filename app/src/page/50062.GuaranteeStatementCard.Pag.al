@@ -168,7 +168,7 @@ page 50062 "HISGuarantee Statement Card"
         if Rec.Type = Rec.Type::Vendor then
             Rec."Order No." := Rec.GetFilter("Order No.");
         if Rec.Type = Rec.Type::Customer then
-            Rec.Status := 1;
+            Rec.Status := Enum::HISGuaranteeStatementStatus::"Not yet applied";
     end;
     //ECMBridge: Codeunit ECMBridge;
     //GeneralLib: Codeunit "ECM Management";

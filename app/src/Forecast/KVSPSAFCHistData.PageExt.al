@@ -17,7 +17,7 @@ pageextension 50236 "HISKVSPSAFC Hist. Data" extends "KVSPSAFC Hist. Data"
             field("HISBudget Line No."; Rec."HISBudget Line No.")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
         addafter(AmountLCY)
@@ -25,37 +25,37 @@ pageextension 50236 "HISKVSPSAFC Hist. Data" extends "KVSPSAFC Hist. Data"
             field("HISOverhead Level 1 (LCY)"; Rec."HISOverhead Level 1 (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISOverhead Level 2 (LCY)"; Rec."HISOverhead Level 2 (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISAdministrationOverhead(LCY)"; Rec."HISAdministrationOverhead(LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISSales Overhead (LCY)"; Rec."HISSales Overhead (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISRisk Overhead (LCY)"; Rec."HISRisk Overhead (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISInterest Overhead (LCY)"; Rec."HISInterest Overhead (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISTotalCostwithOverhead (LCY)"; Rec."HISTotalCostwithOverhead (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
         addafter(Description2)
@@ -63,7 +63,7 @@ pageextension 50236 "HISKVSPSAFC Hist. Data" extends "KVSPSAFC Hist. Data"
             field("HISJob Forecast Line No."; Rec."Job Forecast Line No.")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 Visible = false;
             }
         }

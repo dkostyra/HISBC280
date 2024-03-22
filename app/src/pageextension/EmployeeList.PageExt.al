@@ -31,7 +31,7 @@ pageextension 50120 "HISEmployee List" extends "Employee List"
             field("HISCompany E-Mail"; Rec."Company E-Mail")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }

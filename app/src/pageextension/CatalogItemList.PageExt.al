@@ -19,7 +19,7 @@ pageextension 50132 "HISCatalog Item List" extends "Catalog Item List"
             field("HISVendor Name"; Rec."HISVendor Name")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter(Description)
@@ -27,7 +27,7 @@ pageextension 50132 "HISCatalog Item List" extends "Catalog Item List"
             field("HISDescription 2"; Rec."HISDescription 2")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Bar Code")
@@ -35,17 +35,17 @@ pageextension 50132 "HISCatalog Item List" extends "Catalog Item List"
             field(HISGTIN; Rec.HISGTIN)
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field(HISObsolete; Rec.HISObsolete)
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field(HISTreated; Rec.HISTreated)
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }
@@ -57,7 +57,7 @@ pageextension 50132 "HISCatalog Item List" extends "Catalog Item List"
             {
                 ApplicationArea = All;
                 Caption = 'Update Items';
-                Description = 'HIS New';
+
                 Image = UpdateDescription;
                 Promoted = true;
                 PromotedCategory = Process;
@@ -75,7 +75,7 @@ pageextension 50132 "HISCatalog Item List" extends "Catalog Item List"
             {
                 ApplicationArea = All;
                 Caption = 'Delete Obsolete Nonstock Items';
-                Description = 'HIS New';
+
                 Image = DeleteExpiredComponents;
 
                 trigger OnAction()
@@ -91,7 +91,7 @@ pageextension 50132 "HISCatalog Item List" extends "Catalog Item List"
             {
                 ApplicationArea = All;
                 Caption = 'Excel Import/Export';
-                Description = 'HIS New';
+
                 Image = Excel;
                 Promoted = true;
                 PromotedCategory = Process;

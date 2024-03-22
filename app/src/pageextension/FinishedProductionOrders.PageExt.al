@@ -13,7 +13,7 @@ pageextension 50168 "HISFinished Production Orders" extends "Finished Production
             field("HISDescription 2"; Rec."Description 2")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Visible = false;
             }
         }

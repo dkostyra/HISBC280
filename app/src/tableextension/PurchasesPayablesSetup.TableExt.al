@@ -77,7 +77,7 @@ tableextension 50053 "HISPurchasesPayablesSetup" extends "Purchases & Payables S
         {
             Caption = 'No Document Posting without Job No.';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50020; "HISCheck Min. Order Value"; Option)
         {
@@ -195,26 +195,26 @@ tableextension 50053 "HISPurchasesPayablesSetup" extends "Purchases & Payables S
         {
             Caption = 'Dummy Vendor No.';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
             TableRelation = Vendor;
         }
         field(50900; "HISShow Workflows Order"; Boolean)
         {
             Caption = 'Show Workflows Order';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50901; "HISShow Workflows Invoice"; Boolean)
         {
             Caption = 'Show Workflows Invoice';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50902; "HISShow Workflows Credit Memo"; Boolean)
         {
             Caption = 'Show Workflows Credit Memo';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
     }
 }

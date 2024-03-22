@@ -22,7 +22,7 @@ tableextension 50021 "HISGeneral Ledger Setup" extends "General Ledger Setup"
         {
             Caption = 'Don''t update Document Date automatically';
             DataClassification = CustomerContent;
-            Description = 'KVS001.stw';
+
         }
         field(50010; "HISGuarantee Statement Nos."; Code[20])
         {

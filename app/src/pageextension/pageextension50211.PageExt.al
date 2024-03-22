@@ -15,7 +15,7 @@ pageextension 50211 HISpageextension50211 extends KVSPSAPostedJobEvalTemplate
             field("HISResponsibility Center"; Rec."HISResponsibility Center")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }

@@ -17,12 +17,12 @@ pageextension 50003 "HISSalespersons/Purchasers" extends "Salespersons/Purchaser
             field("HISE-Mail"; Rec."E-Mail")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field(HISBlocked; Rec.Blocked)
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }

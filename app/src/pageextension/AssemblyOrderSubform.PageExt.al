@@ -13,12 +13,12 @@ pageextension 50101 "HISAssembly Order Subform" extends "Assembly Order Subform"
             field("HISNet Weight"; Rec."HISNet Weight")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISTotal Weight"; Rec."HISTotal Weight")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
     }

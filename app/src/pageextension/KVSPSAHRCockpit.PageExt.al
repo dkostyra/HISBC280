@@ -15,7 +15,7 @@ pageextension 50239 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 Visible = false;
             }
         }

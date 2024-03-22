@@ -15,12 +15,12 @@ pageextension 50096 "HISDimension Value List" extends "Dimension Value List"
             field(HISDescription; Rec.HISDescription)
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
             }
             field("HISJob No."; Rec."HISJob No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 DrillDown = false;
                 Style = Strong;
                 //StyleExpr = Emphasize;
@@ -28,29 +28,29 @@ pageextension 50096 "HISDimension Value List" extends "Dimension Value List"
             field("HISJob Description"; Rec."HISJob Description")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 DrillDown = false;
             }
             field("HISIdentification Code"; Rec."HISIdentification Code")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISResponsible Code"; Rec."HISResponsible Code")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISResponsible Name"; Rec."HISResponsible Name")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 DrillDown = false;
             }
             field("HISJob Cost center"; Rec."HISJob Cost center")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }

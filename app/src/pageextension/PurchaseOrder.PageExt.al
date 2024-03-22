@@ -117,7 +117,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
             field(HISControl50020; Rec.HISFinishEntry)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field(HISBarcode; Rec.HISBarcode)
             {
@@ -135,7 +135,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
             field("HISLanguage Code"; Rec."Language Code")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
             }
         }
         addafter("Prices Including VAT")
@@ -143,7 +143,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
             field("HISGen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Pmt. Discount Date")
@@ -151,7 +151,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
             field("HISRemainingPmt Disc. Possible"; Rec.HISRemainingPmtDiscPossible)
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Creditor No.")
@@ -159,7 +159,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Promised Receipt Date")
@@ -171,44 +171,44 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
             group(HISWorkflow)
             {
                 Caption = 'Workflow';
-                Description = 'HIS New';
+
                 Editable = bEntryNotFinished;
                 field("HISaWF - Project No."; Rec."HISaWF - Project No.")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                     Editable = false;
                 }
                 field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                     Editable = false;
                 }
                 field("HISaWF Amount"; Rec."HISaWF Amount")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISaWF Status Code"; Rec."HISaWF Status Code")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISaWF Status Name"; Rec."HISaWF Status Name")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
             }
         }
@@ -221,12 +221,12 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                 field("HISShip-to Vendor No."; Rec."HISShip-to Vendor No.")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISShip-to Vendor Address Code"; Rec."HISShip-to Vendor Address Code")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
             }
         }
@@ -235,13 +235,13 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
             field("HISShip-to Customer No."; Rec."HISShip-to Customer No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Visible = false;
             }
             field(HISShiptoCustomerAddressCode; Rec."HISShip-toCustomerAddress Code")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Visible = false;
             }
         }
@@ -251,7 +251,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
             {
                 ApplicationArea = All;
                 Caption = 'Workflow Tasks';
-                Description = 'KVS NEw';
+
                 Enabled = ToDoGrpEnabled;
                 SubPageLink = "Show Record" = const(true);
                 Visible = ToDoGrpEnabled;
@@ -269,7 +269,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
             {
                 ApplicationArea = All;
                 Caption = 'Workflow Notes';
-                Description = 'HIS New';
+
             }
         }
         // ToDo : ECM File Plan Integration, HitListByPart
@@ -299,7 +299,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
             {
                 ApplicationArea = All;
                 Caption = 'Guarantee Statements';
-                Description = 'HIS New';
+
                 RunObject = page "HISGuarantee Statement List";
             }
         }
@@ -420,7 +420,7 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
             {
                 ApplicationArea = All;
                 Caption = 'New Audit';
-                Description = 'HIS New';
+
                 Image = Answers;
 
                 trigger OnAction()

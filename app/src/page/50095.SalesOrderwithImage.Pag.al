@@ -561,7 +561,7 @@ page 50095 "HISSales Order with Image"
                 }
                 field("Post ClosingInvoice"; "Post ClosingInvoice")
                 {
-                    Description = 'KVS New';
+                    
                     Visible = false;
                 }
                 field("Payment Terms Code"; "Payment Terms Code")

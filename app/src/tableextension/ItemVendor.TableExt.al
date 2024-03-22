@@ -43,7 +43,7 @@ tableextension 50022 "HISItem Vendor" extends "Item Vendor"
         {
             CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
             Caption = 'Vendor Name';
-            Description = 'KVS NEw';
+
             Editable = false;
             FieldClass = FlowField;
         }

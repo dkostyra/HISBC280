@@ -15,12 +15,12 @@ pageextension 50054 "HISPostedPurchaseRcptSubform" extends "Posted Purchase Rcpt
             field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISVAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }

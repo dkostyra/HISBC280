@@ -13,7 +13,7 @@ pageextension 50134 "HISCatalog Item Setup" extends "Catalog Item Setup"
             field("HISItem Nos."; Rec."HISItem Nos.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }

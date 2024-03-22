@@ -1,30 +1,8 @@
 codeunit 50200 "SAP Incoming HR Cockpit Data"
-{// ToDo : Fix CUI SAP Incoming HR Cockpit Data
-    /*
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-12-10  stw     131          Created
-    //                         256          Code added for status ignored
-    //                                      Error Handling optimized
-    //                         1162         Post Code/City (HIS002)
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS022  2019-11-11  DAKO    Zerberus     SAP Protocol, several counters
-    // 002 HIS076  2020-04-30  DAKO    100052106    No Validation for Post Code and City
-
-    Permissions = TableData "Cust. Ledger Entry" = m,
-                  TableData "Reminder/Fin. Charge Entry" = i;
-
+{
     trigger OnRun()
     var
-        IncomingHRCockpitDataHdrLoc: Record "Incoming HR Cockpit Data Hdr.";
+        IncomingHRCockpitDataHdrLoc: Record HISSAPIncomingHRCockpitDataHdr;
     begin
         // Run Codeunit from Job Queue
         IncomingHRCockpitDataHdrLoc.SetRange(Status, IncomingHRCockpitDataHdrLoc.Status::Imported);
@@ -51,8 +29,8 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
 
     internal procedure TransferData(IncomingHRDataHeaderEntryNoPar: Integer)
     var
-        IncomingHRDataHeaderLoc: Record "Incoming HR Cockpit Data Hdr.";
-        IncomingHRDataLineLoc: Record "Incoming HR Cockpit Data Line";
+        IncomingHRDataHeaderLoc: Record HISSAPIncomingHRCockpitDataHdr;
+        IncomingHRDataLineLoc: Record HISSAPIncomingHRCockpitDataLin;
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
         UserSetupLoc: Record "User Setup";
     begin
@@ -61,7 +39,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         end;
         SAPInterfaceSetupLoc.Get;
         if not SAPInterfaceSetupLoc."SAP Interface active" then begin
-            HISMgt.InsertSAPProtocol('HRDATA', 0, 1, 'SAP Interface inactive', IncomingHRDataHeaderEntryNoPar);  //dako++
+            HISMgt.InsertSAPProtocol('HRDATA', Enum::HISSAPDirection::Incoming, enum::HISSAPActionType::Processing, 'SAP Interface inactive', IncomingHRDataHeaderEntryNoPar);
             exit;
         end;
 
@@ -74,7 +52,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         end;
 
         if not CheckHRData(IncomingHRDataHeaderEntryNoPar) then begin
-            HISMgt.InsertSAPProtocol('HRDATA', 0, 1, 'Check HR Data failed.', IncomingHRDataHeaderEntryNoPar);  //dako++
+            HISMgt.InsertSAPProtocol('HRDATA', Enum::HISSAPDirection::Incoming, enum::HISSAPActionType::Processing, 'Check HR Data failed.', IncomingHRDataHeaderEntryNoPar);
             exit;
         end;
         TransferHRDataToCockpit(IncomingHRDataHeaderEntryNoPar);
@@ -83,204 +61,191 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         IncomingHRDataHeaderLoc.Get(IncomingHRDataHeaderEntryNoPar);
         IncomingHRDataHeaderLoc.Status := IncomingHRDataHeaderLoc.Status::Transferred;
         IncomingHRDataHeaderLoc.Modify(false);
-        HISMgt.InsertSAPProtocol('HRDATA', 0, 1, StrSubstNo('%1 Records created, %2 Records modified, %3 Records with Error', iCountNew, iCountUpdate, iCountError), IncomingHRDataHeaderEntryNoPar);  //dako++
+        HISMgt.InsertSAPProtocol('HRDATA', Enum::HISSAPDirection::Incoming, enum::HISSAPActionType::Processing, StrSubstNo('%1 Records created, %2 Records modified, %3 Records with Error', iCountNew, iCountUpdate, iCountError), IncomingHRDataHeaderEntryNoPar);  //dako++
     end;
 
     local procedure TransferHRDataToCockpit(IncomingHRDataHeaderEntryNoPar: Integer)
     var
-        EmployeeLoc: Record Employee;
-        IncomingHRDataHeaderLoc: Record "Incoming HR Cockpit Data Hdr.";
-        IncomingHRDataLineLoc: Record "Incoming HR Cockpit Data Line";
-        CalendarCodeSetupLoc: Record "KVSPSACalendar Code Setup";
-        HRCockpitLoc: Record "KVSPSAHR Cockpit";
-        DefDimLoc: Record "Default Dimension";
-        GLSetupLoc: Record "General Ledger Setup";
+        Employee: Record Employee;
+        SAPIncomingHRCockpitDataHdr: Record HISSAPIncomingHRCockpitDataHdr;
+        SAPIncomingHRCockpitDataLine: Record HISSAPIncomingHRCockpitDataLin;
+        KVSPSATVCalendarCodeSetup: Record "KVSPSATVCalendarCodeSetup";
+        KVSPSAHRCockpit: Record "KVSPSAHR Cockpit";
+        DefaultDimnension: Record "Default Dimension";
+        GeneralLedgerSetup: Record "General Ledger Setup";
         UserLoc: Record User;
         SAPSingleInstaceMgtLoc: Codeunit "HISSAP Single Instance Mgt";
         C_InsertError: Label 'Cannot insert Employee %1 in HR Cockpit.';
         RecIDLoc: RecordID;
     begin
-        with IncomingHRDataLineLoc do begin
-            Reset;
-            SetRange("Inc. G/L Data Header Entry No.", IncomingHRDataHeaderEntryNoPar);
-            if IsEmpty then begin
-                HISMgt.InsertSAPProtocol('HRDATA', 0, 1, 'No incoming HR Data found', IncomingHRDataHeaderEntryNoPar);  //dako++
-                exit;
-            end else begin
-                FINDSET(FALSE);
-            end;
-            SAPSingleInstaceMgtLoc.SetHideDialogForIBANCheck(true);
-            repeat
-                // Employee already exist
-                if EmployeeLoc.Get("Employee No.") then begin
-                    if not HRCockpitLoc.Get("Employee No.") then begin
-                        HRCockpitLoc.Init;
-                        // HIS.DAKO++
-                        HRCockpitLoc."First Name" := "First Name";
-                        HRCockpitLoc."Last Name" := "Last Name";
-                        // HIS.DAKO--
-                        HRCockpitLoc.Validate("Employee No.", "Employee No.");
-                        if not HRCockpitLoc.Insert(false) then begin
-                            HRCockpitLoc.Get("Employee No.");
-                        end;
+        SAPIncomingHRCockpitDataLine.Reset;
+        SAPIncomingHRCockpitDataLine.SetRange("Inc. G/L Data Header Entry No.", IncomingHRDataHeaderEntryNoPar);
+        if SAPIncomingHRCockpitDataLine.IsEmpty then begin
+            HISMgt.InsertSAPProtocol('HRDATA', Enum::HISSAPDirection::Incoming, enum::HISSAPActionType::Processing, 'No incoming HR Data found', IncomingHRDataHeaderEntryNoPar);  //dako++
+            exit;
+        end else begin
+            SAPIncomingHRCockpitDataLine.FINDSET(FALSE);
+        end;
+        SAPSingleInstaceMgtLoc.SetHideDialogForIBANCheck(true);
+        repeat
+            // Employee already exist
+            if Employee.Get(SAPIncomingHRCockpitDataLine."Employee No.") then begin
+                if not KVSPSAHRCockpit.Get(SAPIncomingHRCockpitDataLine."Employee No.") then begin
+                    KVSPSAHRCockpit.Init;
+                    KVSPSAHRCockpit."First Name" := SAPIncomingHRCockpitDataLine."First Name";
+                    KVSPSAHRCockpit."Last Name" := SAPIncomingHRCockpitDataLine."Last Name";
+                    KVSPSAHRCockpit.Validate("Employee No.", SAPIncomingHRCockpitDataLine."Employee No.");
+                    if not KVSPSAHRCockpit.Insert(false) then begin
+                        KVSPSAHRCockpit.Get(SAPIncomingHRCockpitDataLine."Employee No.");
                     end;
-                    if Abbreviation <> '' then begin
-                        HRCockpitLoc.Validate(Abbreviation, Abbreviation);
-                    end;
-                    if Sex <> Sex::" " then begin
-                        HRCockpitLoc.Sex := Sex;
-                    end;
-                    if "First Name" <> '' then begin
-                        HRCockpitLoc.Validate("First Name", "First Name");
-                    end;
-                    if "Last Name" <> '' then begin
-                        HRCockpitLoc.Validate("Last Name", "Last Name");
-                    end;
-                    if Address <> '' then begin
-                        HRCockpitLoc.Address := Address;
-                    end;
-                    if "Address 2" <> '' then begin
-                        HRCockpitLoc."Address 2" := "Address 2";
-                    end;
-                    //HIS076.DAKO ++
-                    HRCockpitLoc."Post Code" := "Post Code";
-                    HRCockpitLoc.City := City;
-                    // HIS076.DAKO--
-                    if "Country/Region Code" <> '' then begin
-                        HRCockpitLoc."Country/Region Code" := "Country/Region Code";
-                    end;
-                    if County <> '' then begin
-                        CalendarCodeSetupLoc.SetRange("SAP Region Code", County);
-                        if CalendarCodeSetupLoc.FindFirst then begin
-                            if HRCockpitLoc."Base Calendar Code" <> CalendarCodeSetupLoc."Navision Calendar Code" then begin
-                                HRCockpitLoc."Base Calendar Code" := CalendarCodeSetupLoc."Navision Calendar Code";
-                            end;
-                            if HRCockpitLoc."State No." <> CalendarCodeSetupLoc."TempVision Calendar Code" then begin
-                                HRCockpitLoc."State No." := CalendarCodeSetupLoc."TempVision Calendar Code";
-                            end;
-                        end;
-                    end;
-                    if "Birth Date" <> 0D then begin
-                        HRCockpitLoc."Birth Date" := "Birth Date";
-                    end;
-                    if "Employment Date" <> 0D then begin
-                        HRCockpitLoc."Employment Date" := "Employment Date";
-                    end;
-                    if IBAN <> '' then begin
-                        HRCockpitLoc.Validate(IBAN, IBAN);
-                    end;
-                    if "Bank Name" <> '' then begin
-                        HRCockpitLoc."Bank Name" := "Bank Name";
-                    end;
-                    if "Inactive Date" <> 0D then begin
-                        HRCockpitLoc."Inactive Date" := "Inactive Date";
-                    end;
-                    if "Cost Center Code" <> '' then begin
-                        GLSetupLoc.Get;
-                        ValidateCostCenter(IncomingHRDataLineLoc, HRCockpitLoc);
-                    end;
-                    HRCockpitLoc.Type := HRCockpitLoc.Type::Update;
-                    HRCockpitLoc.Modify(true);
-                    iCountUpdate += 1;  //dako++
-                end else begin
-                    // New Employee
-                    HRCockpitLoc.Init;
-                    SAPSingleInstaceMgtLoc.SetHideHRCockpitInsertConfirm(true);
-                    HRCockpitLoc.Type := HRCockpitLoc.Type::New;
-                    // HIS.DAKO++
-                    HRCockpitLoc."First Name" := "First Name";
-                    HRCockpitLoc."Last Name" := "Last Name";
-                    // HIS.DAKO--
-                    HRCockpitLoc.Validate("Employee No.", "Employee No.");
-                    if not HRCockpitLoc.Insert(true) then begin
-                        if not HRCockpitLoc.Get("Employee No.") then begin
-                            RecIDLoc := "Record ID";
-                            SetErrorMessages(RecIDLoc, IncomingHRDataLineLoc, "Line No.", StrSubstNo(C_InsertError, "Employee No."));
-                            iCountError += 1;  //dako++
-                        end;
-                    end;
-                    if Abbreviation <> '' then begin
-                        HRCockpitLoc.Validate(Abbreviation, Abbreviation);
-                    end;
-                    if Sex <> Sex::" " then begin
-                        HRCockpitLoc.Sex := Sex;
-                    end;
-                    if "First Name" <> '' then begin
-                        HRCockpitLoc.Validate("First Name", "First Name");
-                    end;
-                    if "Last Name" <> '' then begin
-                        HRCockpitLoc.Validate("Last Name", "Last Name");
-                    end;
-                    if Address <> '' then begin
-                        HRCockpitLoc.Address := Address;
-                    end;
-                    if "Address 2" <> '' then begin
-                        HRCockpitLoc."Address 2" := "Address 2";
-                    end;
-                    //IF City <> '' THEN BEGIN
-                    //  HRCockpitLoc.VALIDATE(City,City);
-                    //END;
-                    if "Country/Region Code" <> '' then begin
-                        HRCockpitLoc.Validate("Country/Region Code", "Country/Region Code");
-                    end;
-                    //IF "Post Code" <> '' THEN BEGIN
-                    //  HRCockpitLoc.VALIDATE("Post Code","Post Code");
-                    //END;
-                    // HIS372.DAKO ++
-                    HRCockpitLoc."Post Code" := "Post Code";
-                    HRCockpitLoc.City := City;
-                    // HIS372.DAKO-
-                    if County <> '' then begin
-                        CalendarCodeSetupLoc.SetRange("SAP Region Code", County);
-                        if CalendarCodeSetupLoc.FindFirst then begin
-                            if HRCockpitLoc."Base Calendar Code" <> CalendarCodeSetupLoc."Navision Calendar Code" then begin
-                                HRCockpitLoc."Base Calendar Code" := CalendarCodeSetupLoc."Navision Calendar Code";
-                            end;
-                            if HRCockpitLoc."State No." <> CalendarCodeSetupLoc."TempVision Calendar Code" then begin
-                                HRCockpitLoc."State No." := CalendarCodeSetupLoc."TempVision Calendar Code";
-                            end;
-                        end;
-                    end;
-                    if "Birth Date" <> 0D then begin
-                        HRCockpitLoc."Birth Date" := "Birth Date";
-                    end;
-                    if "Employment Date" <> 0D then begin
-                        HRCockpitLoc."Employment Date" := "Employment Date";
-                    end;
-                    if IBAN <> '' then begin
-                        HRCockpitLoc.Validate(IBAN, IBAN);
-                    end;
-                    if "Bank Name" <> '' then begin
-                        HRCockpitLoc."Bank Name" := "Bank Name";
-                    end;
-                    if "Inactive Date" <> 0D then begin
-                        HRCockpitLoc."Inactive Date" := "Inactive Date";
-                    end;
-                    if "Cost Center Code" <> '' then begin
-                        ValidateCostCenter(IncomingHRDataLineLoc, HRCockpitLoc);
-                    end;
-                    if not HRCockpitLoc.Modify(true) then begin
-                        RecIDLoc := "Record ID";
-                        SetErrorMessages(RecIDLoc, IncomingHRDataLineLoc, "Line No.", StrSubstNo(C_InsertError, "Employee No."));
-                        iCountError += 1;  //dako++
-                    end else
-                        iCountNew += 1;  //dako++
                 end;
-            until Next = 0;
-            IncomingHRDataHeaderLoc.Get(IncomingHRDataHeaderEntryNoPar);
-            if IncomingHRDataHeaderLoc.Status <> IncomingHRDataHeaderLoc.Status::Error then begin
-                IncomingHRDataHeaderLoc.Status := IncomingHRDataHeaderLoc.Status::Transferred;
-                IncomingHRDataHeaderLoc.Modify(false);
+                if SAPIncomingHRCockpitDataLine.Abbreviation <> '' then begin
+                    KVSPSAHRCockpit.Validate(Abbreviation, SAPIncomingHRCockpitDataLine.Abbreviation);
+                end;
+                if SAPIncomingHRCockpitDataLine.Sex <> SAPIncomingHRCockpitDataLine.Sex::" " then begin
+                    KVSPSAHRCockpit.Gender := SAPIncomingHRCockpitDataLine.Sex;
+                end;
+                if SAPIncomingHRCockpitDataLine."First Name" <> '' then begin
+                    KVSPSAHRCockpit.Validate("First Name", SAPIncomingHRCockpitDataLine."First Name");
+                end;
+                if SAPIncomingHRCockpitDataLine."Last Name" <> '' then begin
+                    KVSPSAHRCockpit.Validate("Last Name", SAPIncomingHRCockpitDataLine."Last Name");
+                end;
+                if SAPIncomingHRCockpitDataLine.Address <> '' then begin
+                    KVSPSAHRCockpit.Address := SAPIncomingHRCockpitDataLine.Address;
+                end;
+                if SAPIncomingHRCockpitDataLine."Address 2" <> '' then begin
+                    KVSPSAHRCockpit."Address 2" := SAPIncomingHRCockpitDataLine."Address 2";
+                end;
+                KVSPSAHRCockpit."Post Code" := SAPIncomingHRCockpitDataLine."Post Code";
+                KVSPSAHRCockpit.City := SAPIncomingHRCockpitDataLine.City;
+                if SAPIncomingHRCockpitDataLine."Country/Region Code" <> '' then begin
+                    KVSPSAHRCockpit."Country/Region Code" := SAPIncomingHRCockpitDataLine."Country/Region Code";
+                end;
+                if SAPIncomingHRCockpitDataLine.County <> '' then begin
+                    KVSPSATVCalendarCodeSetup.SetRange("HISSAP Region Code", SAPIncomingHRCockpitDataLine.County);
+                    if KVSPSATVCalendarCodeSetup.FindFirst then begin
+                        if KVSPSAHRCockpit."Base Calendar Code" <> KVSPSATVCalendarCodeSetup."Navision Calendar Code" then begin
+                            KVSPSAHRCockpit."Base Calendar Code" := KVSPSATVCalendarCodeSetup."Navision Calendar Code";
+                        end;
+                        if KVSPSAHRCockpit."KVSPSATVStateNo." <> KVSPSATVCalendarCodeSetup."TempVision Calendar Code" then begin
+                            KVSPSAHRCockpit."KVSPSATVStateNo." := KVSPSATVCalendarCodeSetup."TempVision Calendar Code";
+                        end;
+                    end;
+                end;
+                if SAPIncomingHRCockpitDataLine."Birth Date" <> 0D then begin
+                    KVSPSAHRCockpit."Birth Date" := SAPIncomingHRCockpitDataLine."Birth Date";
+                end;
+                if SAPIncomingHRCockpitDataLine."Employment Date" <> 0D then begin
+                    KVSPSAHRCockpit."Employment Date" := SAPIncomingHRCockpitDataLine."Employment Date";
+                end;
+                if SAPIncomingHRCockpitDataLine.IBAN <> '' then begin
+                    KVSPSAHRCockpit.Validate("KVSPSATC IBAN", SAPIncomingHRCockpitDataLine.IBAN);
+                end;
+                if SAPIncomingHRCockpitDataLine."Bank Name" <> '' then begin
+                    KVSPSAHRCockpit."KVSPSATC Bank Name" := SAPIncomingHRCockpitDataLine."Bank Name";
+                end;
+                if SAPIncomingHRCockpitDataLine."Inactive Date" <> 0D then begin
+                    KVSPSAHRCockpit."Inactive Date" := SAPIncomingHRCockpitDataLine."Inactive Date";
+                end;
+                if SAPIncomingHRCockpitDataLine."Cost Center Code" <> '' then begin
+                    GeneralLedgerSetup.Get;
+                    ValidateCostCenter(SAPIncomingHRCockpitDataLine, KVSPSAHRCockpit);
+                end;
+                KVSPSAHRCockpit.Type := KVSPSAHRCockpit.Type::Update;
+                KVSPSAHRCockpit.Modify(true);
+                iCountUpdate += 1;
+            end else begin
+                // New Employee
+                KVSPSAHRCockpit.Init;
+
+                KVSPSAHRCockpit.SetInsertFromSAP(true);
+                KVSPSAHRCockpit.SetSkipConfirmationOnInsert(true);
+                KVSPSAHRCockpit.Type := KVSPSAHRCockpit.Type::New;
+
+                KVSPSAHRCockpit."First Name" := SAPIncomingHRCockpitDataLine."First Name";
+                KVSPSAHRCockpit."Last Name" := SAPIncomingHRCockpitDataLine."Last Name";
+                KVSPSAHRCockpit.Validate("Employee No.", SAPIncomingHRCockpitDataLine."Employee No.");
+                if not KVSPSAHRCockpit.Insert(true) then begin
+                    if not KVSPSAHRCockpit.Get(SAPIncomingHRCockpitDataLine."Employee No.") then begin
+                        RecIDLoc := SAPIncomingHRCockpitDataLine."Record ID";
+                        SetErrorMessages(RecIDLoc, SAPIncomingHRCockpitDataLine, SAPIncomingHRCockpitDataLine."Line No.", StrSubstNo(C_InsertError, SAPIncomingHRCockpitDataLine."Employee No."));
+                        iCountError += 1;
+                    end;
+                end;
+                if SAPIncomingHRCockpitDataLine.Abbreviation <> '' then begin
+                    KVSPSAHRCockpit.Validate(Abbreviation, SAPIncomingHRCockpitDataLine.Abbreviation);
+                end;
+                if SAPIncomingHRCockpitDataLine.Sex <> SAPIncomingHRCockpitDataLine.Sex::" " then begin
+                    KVSPSAHRCockpit.Gender := SAPIncomingHRCockpitDataLine.Sex;
+                end;
+                if SAPIncomingHRCockpitDataLine."First Name" <> '' then begin
+                    KVSPSAHRCockpit.Validate("First Name", SAPIncomingHRCockpitDataLine."First Name");
+                end;
+                if SAPIncomingHRCockpitDataLine."Last Name" <> '' then begin
+                    KVSPSAHRCockpit.Validate("Last Name", SAPIncomingHRCockpitDataLine."Last Name");
+                end;
+                if SAPIncomingHRCockpitDataLine.Address <> '' then begin
+                    KVSPSAHRCockpit.Address := SAPIncomingHRCockpitDataLine.Address;
+                end;
+                if SAPIncomingHRCockpitDataLine."Address 2" <> '' then begin
+                    KVSPSAHRCockpit."Address 2" := SAPIncomingHRCockpitDataLine."Address 2";
+                end;
+                if SAPIncomingHRCockpitDataLine."Country/Region Code" <> '' then begin
+                    KVSPSAHRCockpit.Validate("Country/Region Code", SAPIncomingHRCockpitDataLine."Country/Region Code");
+                end;
+                KVSPSAHRCockpit."Post Code" := SAPIncomingHRCockpitDataLine."Post Code";
+                KVSPSAHRCockpit.City := SAPIncomingHRCockpitDataLine.City;
+
+                if SAPIncomingHRCockpitDataLine.County <> '' then begin
+                    KVSPSATVCalendarCodeSetup.SetRange("HISSAP Region Code", SAPIncomingHRCockpitDataLine.County);
+                    if KVSPSATVCalendarCodeSetup.FindFirst then begin
+                        if KVSPSAHRCockpit."Base Calendar Code" <> KVSPSATVCalendarCodeSetup."Navision Calendar Code" then begin
+                            KVSPSAHRCockpit."Base Calendar Code" := KVSPSATVCalendarCodeSetup."Navision Calendar Code";
+                        end;
+                        if KVSPSAHRCockpit."KVSPSATVStateNo." <> KVSPSATVCalendarCodeSetup."TempVision Calendar Code" then begin
+                            KVSPSAHRCockpit."KVSPSATVStateNo." := KVSPSATVCalendarCodeSetup."TempVision Calendar Code";
+                        end;
+                    end;
+                end;
+                if SAPIncomingHRCockpitDataLine."Birth Date" <> 0D then begin
+                    KVSPSAHRCockpit."Birth Date" := SAPIncomingHRCockpitDataLine."Birth Date";
+                end;
+                if SAPIncomingHRCockpitDataLine."Employment Date" <> 0D then begin
+                    KVSPSAHRCockpit."Employment Date" := SAPIncomingHRCockpitDataLine."Employment Date";
+                end;
+                if SAPIncomingHRCockpitDataLine.IBAN <> '' then begin
+                    KVSPSAHRCockpit.Validate("KVSPSATC IBAN", SAPIncomingHRCockpitDataLine.IBAN);
+                end;
+                if SAPIncomingHRCockpitDataLine."Bank Name" <> '' then begin
+                    KVSPSAHRCockpit."KVSPSATC Bank Name" := SAPIncomingHRCockpitDataLine."Bank Name";
+                end;
+                if SAPIncomingHRCockpitDataLine."Inactive Date" <> 0D then begin
+                    KVSPSAHRCockpit."Inactive Date" := SAPIncomingHRCockpitDataLine."Inactive Date";
+                end;
+                if SAPIncomingHRCockpitDataLine."Cost Center Code" <> '' then begin
+                    ValidateCostCenter(SAPIncomingHRCockpitDataLine, KVSPSAHRCockpit);
+                end;
+                if not KVSPSAHRCockpit.Modify(true) then begin
+                    RecIDLoc := SAPIncomingHRCockpitDataLine."Record ID";
+                    SetErrorMessages(RecIDLoc, SAPIncomingHRCockpitDataLine, SAPIncomingHRCockpitDataLine."Line No.", StrSubstNo(C_InsertError, SAPIncomingHRCockpitDataLine."Employee No."));
+                    iCountError += 1;
+                end else
+                    iCountNew += 1;
             end;
+        until SAPIncomingHRCockpitDataLine.Next = 0;
+        SAPIncomingHRCockpitDataHdr.Get(IncomingHRDataHeaderEntryNoPar);
+        if SAPIncomingHRCockpitDataHdr.Status <> SAPIncomingHRCockpitDataHdr.Status::Error then begin
+            SAPIncomingHRCockpitDataHdr.Status := SAPIncomingHRCockpitDataHdr.Status::Transferred;
+            SAPIncomingHRCockpitDataHdr.Modify(false);
         end;
         SAPSingleInstaceMgtLoc.SetHideDialogForIBANCheck(false);
-        SAPSingleInstaceMgtLoc.SetHideHRCockpitInsertConfirm(false);
     end;
 
     internal procedure CheckHRData(IncomingHRDataHeaderEntryNoPar: Integer): Boolean
     var
-        IncomingHRDataHeaderLoc: Record "Incoming HR Cockpit Data Hdr.";
-        IncomingHRDataLineLoc: Record "Incoming HR Cockpit Data Line";
+        IncomingHRDataHeaderLoc: Record HISSAPIncomingHRCockpitDataHdr;
+        IncomingHRDataLineLoc: Record HISSAPIncomingHRCockpitDataLin;
         RecordIDLoc: RecordID;
     begin
         IncomingHRDataLineLoc.SetRange("Inc. G/L Data Header Entry No.", IncomingHRDataHeaderEntryNoPar);
@@ -313,9 +278,13 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
 
     local procedure CheckHRDataTableRel(IncomingHRDataHeaderEntryNoPar: Integer): Boolean
     var
-        IncomingHRDataLineLoc: Record "Incoming HR Cockpit Data Line";
+        IncomingHRDataLineLoc: Record HISSAPIncomingHRCockpitDataLin;
         GLSetupLoc: Record "General Ledger Setup";
-        PostCodeLoc: Record "Post Code";
+        PostCode: Record "Post Code";
+        KVSPSATVCalendarCodeSetup: Record KVSPSATVCalendarCodeSetup;
+        Employee: Record Employee;
+        CountryRegion: Record "Country/Region";
+        DimensionValue: Record "Dimension Value";
         RecordIDLoc: RecordID;
         RecordRefLoc: RecordRef;
         RecordRef2Loc: RecordRef;
@@ -341,29 +310,29 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
                                 10:
                                     begin
                                         RecordRefLoc.Open(DATABASE::Employee);
-                                        FieldRefLoc := RecordRefLoc.Field(1);
+                                        FieldRefLoc := RecordRefLoc.Field(Employee.fieldno("No."));
                                     end;
                                 13:
                                     begin
-                                        RecordRefLoc.Open(DATABASE::"Calendar Code Setup");
-                                        FieldRefLoc := RecordRefLoc.Field(50200);
+                                        RecordRefLoc.Open(DATABASE::"KVSPSATVCalendarCodeSetup");
+                                        FieldRefLoc := RecordRefLoc.Field(KVSPSATVCalendarCodeSetup.FieldNo("HISSAP Region Code"));
                                     end;
                                 18:
                                     begin
                                         RecordRefLoc.Open(DATABASE::"Post Code");
-                                        FieldRefLoc := RecordRefLoc.Field(1);
+                                        FieldRefLoc := RecordRefLoc.Field(PostCode.fieldno(code));
                                     end;
                                 21:
                                     begin
                                         RecordRefLoc.Open(DATABASE::"Country/Region");
-                                        FieldRefLoc := RecordRefLoc.Field(1);
+                                        FieldRefLoc := RecordRefLoc.Field(CountryRegion.fieldno(Code));
                                     end;
                                 29:
                                     begin
                                         RecordRefLoc.Open(DATABASE::"Dimension Value");
-                                        FieldRefLoc := RecordRefLoc.Field(1);
+                                        FieldRefLoc := RecordRefLoc.Field(DimensionValue.fieldno("Dimension Code"));
                                         FieldRefLoc.SetRange(GLSetupLoc."Global Dimension 1 Code");
-                                        FieldRefLoc := RecordRefLoc.Field(2);
+                                        FieldRefLoc := RecordRefLoc.Field(DimensionValue.fieldno(Code));
                                     end;
                                 else begin
                                 end;
@@ -398,22 +367,14 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
                     end;
                 end;
             end;
-            // Check Post Code
-            // if post code not exist create it
-            if not PostCodeLoc.Get(IncomingHRDataLineLoc."Post Code", IncomingHRDataLineLoc.City) then begin
-                PostCodeLoc.Init;
-                PostCodeLoc.Code := IncomingHRDataLineLoc."Post Code";
-                PostCodeLoc.Validate(City, IncomingHRDataLineLoc.City);
-                PostCodeLoc."Country/Region Code" := IncomingHRDataLineLoc."Country/Region Code";
-                PostCodeLoc.Insert(false);
-            end;
+            CreateNewPostCode(IncomingHRDataLineLoc);
         until IncomingHRDataLineLoc.Next = 0;
         exit(ReturnValueLoc);
     end;
 
     local procedure CheckEmptyFields(IncomingHRDataHeaderEntryNoPar: Integer): Boolean
     var
-        IncomingHRDataLineLoc: Record "Incoming HR Cockpit Data Line";
+        IncomingHRDataLineLoc: Record HISSAPIncomingHRCockpitDataLin;
         C_EmptyFieldError: Label 'The Field %1 cannot be empty.';
         RecIDLoc: RecordID;
         ReturnValueLoc: Boolean;
@@ -422,113 +383,112 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         ReturnValueLoc := true;
         IncomingHRDataLineLoc.SetRange("Inc. G/L Data Header Entry No.", IncomingHRDataHeaderEntryNoPar);
         IncomingHRDataLineLoc.FINDSET(FALSE);
-        with IncomingHRDataLineLoc do begin
-            repeat
-                RecIDLoc := "Record ID";
-                if "Employee No." = '' then begin
-                    SetErrorMessages(RecIDLoc,
-                      IncomingHRDataLineLoc,
-                      "Line No.",
-                      StrSubstNo(C_EmptyFieldError, FieldCaption("Employee No.")));
-                    ReturnValueLoc := false;
-                end;
-                if Sex = Sex::" " then begin
-                    SetErrorMessages(RecIDLoc,
-                      IncomingHRDataLineLoc,
-                      "Line No.",
-                      StrSubstNo(C_EmptyFieldError, FieldCaption(Sex)));
-                    ReturnValueLoc := false;
-                end;
-                if "First Name" = '' then begin
-                    SetErrorMessages(RecIDLoc,
-                      IncomingHRDataLineLoc,
-                      "Line No.",
-                      StrSubstNo(C_EmptyFieldError, FieldCaption("First Name")));
-                    ReturnValueLoc := false
-                end;
-                if "Last Name" = '' then begin
-                    SetErrorMessages(RecIDLoc,
-                      IncomingHRDataLineLoc,
-                      "Line No.",
-                      StrSubstNo(C_EmptyFieldError, FieldCaption("Last Name")));
-                    ReturnValueLoc := false;
-                end;
-                if Address = '' then begin
-                    SetErrorMessages(RecIDLoc,
-                      IncomingHRDataLineLoc,
-                      "Line No.",
-                      StrSubstNo(C_EmptyFieldError, FieldCaption(Address)));
-                    ReturnValueLoc := false;
-                end;
-                if "Post Code" = '' then begin
-                    SetErrorMessages(RecIDLoc,
-                      IncomingHRDataLineLoc,
-                      "Line No.",
-                      StrSubstNo(C_EmptyFieldError, FieldCaption("Post Code")));
-                    ReturnValueLoc := false;
-                end;
-                if "Country/Region Code" = '' then begin
-                    SetErrorMessages(RecIDLoc,
-                      IncomingHRDataLineLoc,
-                      "Line No.",
-                      StrSubstNo(C_EmptyFieldError, FieldCaption("Country/Region Code")));
-                    ReturnValueLoc := false;
-                end;
-                if County = '' then begin
-                    SetErrorMessages(RecIDLoc,
-                      IncomingHRDataLineLoc,
-                      "Line No.",
-                      StrSubstNo(C_EmptyFieldError, FieldCaption(County)));
-                    ReturnValueLoc := false;
-                end;
-                if "Birth Date" = 0D then begin
-                    SetErrorMessages(RecIDLoc,
-                      IncomingHRDataLineLoc,
-                      "Line No.",
-                      StrSubstNo(C_EmptyFieldError, FieldCaption("Birth Date")));
-                    ReturnValueLoc := false
-                end;
-                if "Employment Date" = 0D then begin
-                    SetErrorMessages(RecIDLoc,
-                      IncomingHRDataLineLoc,
-                      "Line No.",
-                      StrSubstNo(C_EmptyFieldError, FieldCaption("Employment Date")));
-                    ReturnValueLoc := false;
-                end;
-            until IncomingHRDataLineLoc.Next = 0;
-        end;
+        repeat
+            RecIDLoc := IncomingHRDataLineLoc."Record ID";
+            if IncomingHRDataLineLoc."Employee No." = '' then begin
+                SetErrorMessages(RecIDLoc,
+                  IncomingHRDataLineLoc,
+                  IncomingHRDataLineLoc."Line No.",
+                  StrSubstNo(C_EmptyFieldError, IncomingHRDataLineLoc.FieldCaption("Employee No.")));
+                ReturnValueLoc := false;
+            end;
+            if IncomingHRDataLineLoc.Sex = IncomingHRDataLineLoc.Sex::" " then begin
+                SetErrorMessages(RecIDLoc,
+                  IncomingHRDataLineLoc,
+                  IncomingHRDataLineLoc."Line No.",
+                  StrSubstNo(C_EmptyFieldError, IncomingHRDataLineLoc.FieldCaption(Sex)));
+                ReturnValueLoc := false;
+            end;
+            if IncomingHRDataLineLoc."First Name" = '' then begin
+                SetErrorMessages(RecIDLoc,
+                  IncomingHRDataLineLoc,
+                  IncomingHRDataLineLoc."Line No.",
+                  StrSubstNo(C_EmptyFieldError, IncomingHRDataLineLoc.FieldCaption("First Name")));
+                ReturnValueLoc := false
+            end;
+            if IncomingHRDataLineLoc."Last Name" = '' then begin
+                SetErrorMessages(RecIDLoc,
+                  IncomingHRDataLineLoc,
+                  IncomingHRDataLineLoc."Line No.",
+                  StrSubstNo(C_EmptyFieldError, IncomingHRDataLineLoc.FieldCaption("Last Name")));
+                ReturnValueLoc := false;
+            end;
+            if IncomingHRDataLineLoc.Address = '' then begin
+                SetErrorMessages(RecIDLoc,
+                  IncomingHRDataLineLoc,
+                  IncomingHRDataLineLoc."Line No.",
+                  StrSubstNo(C_EmptyFieldError, IncomingHRDataLineLoc.FieldCaption(Address)));
+                ReturnValueLoc := false;
+            end;
+            if IncomingHRDataLineLoc."Post Code" = '' then begin
+                SetErrorMessages(RecIDLoc,
+                  IncomingHRDataLineLoc,
+                  IncomingHRDataLineLoc."Line No.",
+                  StrSubstNo(C_EmptyFieldError, IncomingHRDataLineLoc.FieldCaption("Post Code")));
+                ReturnValueLoc := false;
+            end;
+            if IncomingHRDataLineLoc."Country/Region Code" = '' then begin
+                SetErrorMessages(RecIDLoc,
+                  IncomingHRDataLineLoc,
+                  IncomingHRDataLineLoc."Line No.",
+                  StrSubstNo(C_EmptyFieldError, IncomingHRDataLineLoc.FieldCaption("Country/Region Code")));
+                ReturnValueLoc := false;
+            end;
+            if IncomingHRDataLineLoc.County = '' then begin
+                SetErrorMessages(RecIDLoc,
+                  IncomingHRDataLineLoc,
+                  IncomingHRDataLineLoc."Line No.",
+                  StrSubstNo(C_EmptyFieldError, IncomingHRDataLineLoc.FieldCaption(County)));
+                ReturnValueLoc := false;
+            end;
+            if IncomingHRDataLineLoc."Birth Date" = 0D then begin
+                SetErrorMessages(RecIDLoc,
+                  IncomingHRDataLineLoc,
+                  IncomingHRDataLineLoc."Line No.",
+                  StrSubstNo(C_EmptyFieldError, IncomingHRDataLineLoc.FieldCaption("Birth Date")));
+                ReturnValueLoc := false
+            end;
+            if IncomingHRDataLineLoc."Employment Date" = 0D then begin
+                SetErrorMessages(RecIDLoc,
+                  IncomingHRDataLineLoc,
+                  IncomingHRDataLineLoc."Line No.",
+                  StrSubstNo(C_EmptyFieldError, IncomingHRDataLineLoc.FieldCaption("Employment Date")));
+                ReturnValueLoc := false;
+            end;
+        until IncomingHRDataLineLoc.Next = 0;
         exit(ReturnValueLoc);
     end;
 
     local procedure TransferHRDataToDatabase(IncomingHRDataHeaderEntryNoPar: Integer)
     var
-        HRCockpitLoc: Record "KVSPSAHR Cockpit";
-        IncomingHRCockpitDataLineLoc: Record "Incoming HR Cockpit Data Line";
-        SAPSingleInstaceMgtLoc: Codeunit "HISSAP Single Instance Mgt";
+        KVSPSAHRCockpit: Record "KVSPSAHR Cockpit";
+        SAPIncomingHRCockpitDataLin: Record HISSAPIncomingHRCockpitDataLin;
     begin
-        IncomingHRCockpitDataLineLoc.SetRange("Inc. G/L Data Header Entry No.", IncomingHRDataHeaderEntryNoPar);
-        IncomingHRCockpitDataLineLoc.SetRange("New Employee", false);
-        if IncomingHRCockpitDataLineLoc.IsEmpty then begin
+        SAPIncomingHRCockpitDataLin.SetRange("Inc. G/L Data Header Entry No.", IncomingHRDataHeaderEntryNoPar);
+        SAPIncomingHRCockpitDataLin.SetRange("New Employee", false);
+        if SAPIncomingHRCockpitDataLin.IsEmpty then begin
             exit;
         end else begin
-            IncomingHRCockpitDataLineLoc.FINDSET(FALSE);
-            SAPSingleInstaceMgtLoc.SetHideHRCockpitInsertConfirm(true);
+            SAPIncomingHRCockpitDataLin.FINDSET(FALSE);
             repeat
-                HRCockpitLoc.Get(IncomingHRCockpitDataLineLoc."Employee No.");
-                HRCockpitLoc.TransferData;
-            until IncomingHRCockpitDataLineLoc.Next = 0;
+                KVSPSAHRCockpit.SetInsertFromSAP(true);
+                KVSPSAHRCockpit.SetSkipConfirmationOnInsert(true);
+                KVSPSAHRCockpit.Get(SAPIncomingHRCockpitDataLin."Employee No.");
+                KVSPSAHRCockpit.TransferData;
+            until SAPIncomingHRCockpitDataLin.Next = 0;
         end;
-        SAPSingleInstaceMgtLoc.SetHideHRCockpitInsertConfirm(false);
     end;
 
     local procedure SetFieldNotoMapTransactionData()
+    var
+        SAPIncomingHRCockpitDataLin: Record HISSAPIncomingHRCockpitDataLin;
     begin
         MaxArrayNoMappingFieldNo := 0;
-        InsertFieldNotoMap(10); // Employee No.
-        InsertFieldNotoMap(13); // County
-        // InsertFieldNotoMap(18); // Post Code
-        InsertFieldNotoMap(21); // Country/Region Code
-        InsertFieldNotoMap(29); // Cost Center Code
+        InsertFieldNotoMap(SAPIncomingHRCockpitDataLin.fieldno("Employee No.")); // Employee No.
+        InsertFieldNotoMap(SAPIncomingHRCockpitDataLin.fieldno(County)); // County
+        // InsertFieldNotoMap(SAPIncomingHRCockpitDataLin.Fieldno("Post Code");
+        InsertFieldNotoMap(SAPIncomingHRCockpitDataLin.fieldno("Country/Region Code")); // Country/Region Code
+        InsertFieldNotoMap(SAPIncomingHRCockpitDataLin.fieldno("Cost Center Code")); // Cost Center Code
     end;
 
     local procedure InsertFieldNotoMap(InsertFiedlNoPar: Integer)
@@ -540,7 +500,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
     local procedure DeleteErrorMessages(RecordIDPar: RecordID; IncomingHRDataHeaderEntryNoPar: Integer)
     var
         IncomingHRDataErrorLoc: Record "HISIncoming HR Data Error Log";
-        IncomingHRDataLineLoc: Record "Incoming HR Cockpit Data Line";
+        IncomingHRDataLineLoc: Record HISSAPIncomingHRCockpitDataLin;
     begin
         IncomingHRDataLineLoc.SetRange("Inc. G/L Data Header Entry No.", IncomingHRDataHeaderEntryNoPar);
         if IncomingHRDataLineLoc.FindFirst then begin
@@ -556,7 +516,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         end;
     end;
 
-    local procedure SetErrorMessages(RecordIDPar: RecordID; IncomingHRDataLinePar: Record "Incoming HR Cockpit Data Line"; LineNoPar: Integer; ErrorTextPar: Text)
+    local procedure SetErrorMessages(RecordIDPar: RecordID; IncomingHRDataLinePar: Record HISSAPIncomingHRCockpitDataLin; LineNoPar: Integer; ErrorTextPar: Text)
     var
         IncomingHRDataErrorLoc: Record "HISIncoming HR Data Error Log";
     begin
@@ -571,7 +531,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         IncomingHRDataErrorLoc.Modify(false);
     end;
 
-    local procedure CheckAccoutingUnit(AccUnitPar: Code[10]; IncHRDataLinePar: Record "Incoming HR Cockpit Data Line"): Boolean
+    local procedure CheckAccoutingUnit(AccUnitPar: Code[10]; IncHRDataLinePar: Record HISSAPIncomingHRCockpitDataLin): Boolean
     var
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
     begin
@@ -586,7 +546,7 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         exit(true);
     end;
 
-    internal procedure IgnoreErrorLog(var HRCockpitDataHdrVar: Record "Incoming HR Cockpit Data Hdr.")
+    internal procedure IgnoreErrorLog(var HRCockpitDataHdrVar: Record HISSAPIncomingHRCockpitDataHdr)
     var
         HRDataErrorLogLoc: Record "HISIncoming HR Data Error Log";
     begin
@@ -602,23 +562,35 @@ codeunit 50200 "SAP Incoming HR Cockpit Data"
         end;
     end;
 
-    local procedure ValidateCostCenter(var HRCockpitDataLineVar: Record "Incoming HR Cockpit Data Line"; var HRCockpitVar: Record "KVSPSAHR Cockpit")
+    local procedure ValidateCostCenter(var HRCockpitDataLineVar: Record HISSAPIncomingHRCockpitDataLin; var HRCockpitVar: Record "KVSPSAHR Cockpit")
     var
-        HRCockpitLoc: Record "KVSPSAHR Cockpit";
-        DefDimLoc: Record "Default Dimension";
-        GLSetupLoc: Record "General Ledger Setup";
-        DimMgtLoc: Codeunit DimensionManagement;
+        KVSPSAHRCockpit: Record "KVSPSAHR Cockpit";
+        DefaultDimension: Record "Default Dimension";
+        GeneralLedgerSetup: Record "General Ledger Setup";
+        DimensionManagement: Codeunit DimensionManagement;
     begin
-        GLSetupLoc.Get;
-        if DefDimLoc.Get(DATABASE::"KVSPSAHR Cockpit", HRCockpitDataLineVar."Employee No.", GLSetupLoc."Global Dimension 1 Code") then begin
-            if DefDimLoc."Dimension Value Code" <> HRCockpitDataLineVar."Cost Center Code" then begin
-                DimMgtLoc.ValidateDimValueCode(1, HRCockpitDataLineVar."Cost Center Code");
-                DimMgtLoc.SaveDefaultDim(DATABASE::"KVSPSAHR Cockpit", HRCockpitLoc."Employee No.", 1, HRCockpitDataLineVar."Cost Center Code");
+        GeneralLedgerSetup.Get;
+        if DefaultDimension.Get(DATABASE::"KVSPSAHR Cockpit", HRCockpitDataLineVar."Employee No.", GeneralLedgerSetup."Global Dimension 1 Code") then begin
+            if DefaultDimension."Dimension Value Code" <> HRCockpitDataLineVar."Cost Center Code" then begin
+                DimensionManagement.ValidateDimValueCode(1, HRCockpitDataLineVar."Cost Center Code");
+                DimensionManagement.SaveDefaultDim(DATABASE::"KVSPSAHR Cockpit", KVSPSAHRCockpit."Employee No.", 1, HRCockpitDataLineVar."Cost Center Code");
             end;
         end else begin
-            DimMgtLoc.ValidateDimValueCode(1, HRCockpitDataLineVar."Cost Center Code");
-            DimMgtLoc.SaveDefaultDim(DATABASE::"KVSPSAHR Cockpit", HRCockpitLoc."Employee No.", 1, HRCockpitDataLineVar."Cost Center Code");
+            DimensionManagement.ValidateDimValueCode(1, HRCockpitDataLineVar."Cost Center Code");
+            DimensionManagement.SaveDefaultDim(DATABASE::"KVSPSAHR Cockpit", KVSPSAHRCockpit."Employee No.", 1, HRCockpitDataLineVar."Cost Center Code");
         end;
     end;
-    */
+
+    local procedure CreateNewPostCode(var SAPIncomingHRCockpitDataLine: Record HISSAPIncomingHRCockpitDataLin)
+    var
+        PostCode: Record "Post Code";
+    begin
+        if not PostCode.Get(SAPIncomingHRCockpitDataLine."Post Code", SAPIncomingHRCockpitDataLine.City) then begin
+            PostCode.Init;
+            PostCode.Code := SAPIncomingHRCockpitDataLine."Post Code";
+            PostCode.Validate(City, SAPIncomingHRCockpitDataLine.City);
+            PostCode."Country/Region Code" := SAPIncomingHRCockpitDataLine."Country/Region Code";
+            PostCode.Insert(false);
+        end;
+    end;
 }

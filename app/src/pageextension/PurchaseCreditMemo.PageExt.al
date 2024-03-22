@@ -64,7 +64,7 @@ pageextension 50029 "HISPurchase Credit Memo" extends "Purchase Credit Memo"
             field("HISFinish Entry"; Rec.HISFinishEntry)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field(HISBarcode; Rec.HISBarcode)
             {
@@ -81,41 +81,41 @@ pageextension 50029 "HISPurchase Credit Memo" extends "Purchase Credit Memo"
         {
             group(HISWorkflow)
             {
-                Description = 'HIS New';
+
                 field("HISaWF - Project No."; Rec."HISaWF - Project No.")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISaWF Amount"; Rec."HISaWF Amount")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISaWF Status Code"; Rec."HISaWF Status Code")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISaWF Status Name"; Rec."HISaWF Status Name")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
             }
         }
@@ -125,7 +125,7 @@ pageextension 50029 "HISPurchase Credit Memo" extends "Purchase Credit Memo"
             {
                 ApplicationArea = All;
                 Caption = 'Workflow Tasks';
-                Description = 'KVS New';
+
                 Enabled = ToDoGrpEnabled;
                 SubPageView = where("Show Record" = const(true));
                 Visible = ToDoGrpEnabled;

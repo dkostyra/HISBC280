@@ -13,7 +13,7 @@ pageextension 50122 "HISHuman Resources Setup" extends "Human Resources Setup"
             field("HISUse Agiles Workflow"; Rec."HISUse Agiles Workflow")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
     }

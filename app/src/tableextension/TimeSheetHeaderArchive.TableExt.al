@@ -14,7 +14,7 @@ tableextension 50065 "HISTime Sheet Header Archive" extends "Time Sheet Header A
         {
             CalcFormula = lookup("Time Sheet Header Archive"."No." where("No." = field("No.")));
             Caption = 'Job No. Filter (ES)';
-            Description = 'KVS001.stw';
+
             Editable = false;
             FieldClass = FlowField;
         }

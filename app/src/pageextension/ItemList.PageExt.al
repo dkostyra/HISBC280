@@ -35,7 +35,7 @@ pageextension 50015 "HISItem List" extends "Item List"
             field("HISNo. 2"; Rec."No. 2")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
             }
         }
         addafter(Description)
@@ -43,7 +43,7 @@ pageextension 50015 "HISItem List" extends "Item List"
             field("HISDescription 2"; Rec."Description 2")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Vendor Item No.")
@@ -51,14 +51,14 @@ pageextension 50015 "HISItem List" extends "Item List"
             field("HISVendor Name"; Rec."HISVendor Name")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
             }
             // ToDo : Calculate Qty. in Active Budget Lines
             // field(HISCalcJobBudgetOutstQty; CalcJobBudgetOutstQty)
             // {
             //     Caption = 'Qty. in Job Budget';
             //     DecimalPlaces = 0 : 5;
-            //     Description = 'HIS New';
+            //     
             //     Editable = false;
 
             //     trigger OnDrillDown()
@@ -74,7 +74,7 @@ pageextension 50015 "HISItem List" extends "Item List"
             field("HISQty. to Complete PSA Budget"; Rec."HISQty. to Complete PSA Budget")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
             }
         }
         addafter("Item Tracking Code")
@@ -120,7 +120,7 @@ pageextension 50015 "HISItem List" extends "Item List"
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 Visible = false;
             }
             field("HISLatest Direct Unit Cost"; Rec."HISLatest Direct Unit Cost")
@@ -144,7 +144,7 @@ pageextension 50015 "HISItem List" extends "Item List"
         //     part("Item Picture FactBox"; "HISItem Picture FactBox")
         //     {
         //         Caption = 'Item Picture FactBox';
-        //         Description = 'HIS New';
+        //         
         //         SubPageLink = "No." = FIELD("No.");
         //     }
         // }
@@ -166,7 +166,7 @@ pageextension 50015 "HISItem List" extends "Item List"
             {
                 ApplicationArea = All;
                 Caption = 'EPlan Import Worksheet';
-                Description = 'HIS New';
+
                 Image = Import;
                 RunObject = page "HISEPlan Item Im-/Export";
             }

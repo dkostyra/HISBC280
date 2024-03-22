@@ -16,7 +16,7 @@ page 50205 "Incoming HR Cockpit Data List"
     InsertAllowed = false;
     ModifyAllowed = false;
     PageType = List;
-    SourceTable = "Incoming HR Cockpit Data Hdr.";
+    SourceTable = HISSAPIncomingHRCockpitDataHdr;
 
     layout
     {

@@ -13,7 +13,7 @@ pageextension 50152 "HISBookkeeper Role Center" extends "Bookkeeper Role Center"
             part(Control50000; "aWF - To-do Activities")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
     }

@@ -160,6 +160,7 @@ codeunit 50026 "HISOrder Confirm. - Register"
         DCApprovalsBridge: Codeunit "CDC Approvals Bridge";
         PurchDocMgt: Codeunit "CDC Purch. Doc. - Management";
         ReleasePurchDoc: Codeunit "Release Purchase Document";
+        ArchiveDocumentManualSubcr: Codeunit HISArchiveDocumentManualSubcr;
         ReleaseDoc: Boolean;
         LatestReceiptDate: Date;
         AmountToMatch: Decimal;
@@ -285,8 +286,9 @@ codeunit 50026 "HISOrder Confirm. - Register"
         // Archive Purchase Order
         if Template."HISArch. Order on Register" then begin
             Commit();
-            //ArchiveManagement.SetHideDialog(true);
+            BindSubscription(ArchiveDocumentManualSubcr);
             ArchiveManagement.ArchivePurchDocument(PurchHeader);
+            UnbindSubscription(ArchiveDocumentManualSubcr);
         end;
     end;
 

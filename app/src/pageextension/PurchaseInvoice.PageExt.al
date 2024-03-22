@@ -73,7 +73,7 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter(Status)
@@ -81,7 +81,7 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
             field(HISControl50016; Rec.HISFinishEntry)
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 Enabled = bFinishEntry;
                 Visible = bFinishEntry;
             }
@@ -111,46 +111,46 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
         {
             group(HISWorkflow)
             {
-                Description = 'HIS New';
+
                 field("HISaWF - Project No."; Rec."HISaWF - Project No.")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISaWF - Responsibility Center"; Rec."HISaWF - Responsibility Center")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISaWF Amount"; Rec."HISaWF Amount")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISaWF Status Code"; Rec."HISaWF Status Code")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISaWF Status Name"; Rec."HISaWF Status Name")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISaWF Work Package Code"; Rec."HISaWF Work Package Code")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISaWF Part Project Leader"; Rec."HISaWF Part Project Leader")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                 }
                 field("HISAudit mandatory"; Rec."HISAudit mandatory")
                 {
                     ApplicationArea = All;
-                    Description = 'HIS New';
+
                     Importance = Additional;
                 }
             }
@@ -160,7 +160,7 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
             field("HISGen. Bus. Posting Group"; Rec."Gen. Bus. Posting Group")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Pmt. Discount Date")
@@ -168,7 +168,7 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
             field("HISRemainingPmt Disc. Possible"; Rec.HISRemainingPmtDiscPossible)
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("Foreign Trade")
@@ -334,7 +334,7 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
             {
                 ApplicationArea = All;
                 Caption = 'New Audit';
-                Description = 'HIS New';
+
                 Image = Answers;
 
                 trigger OnAction()

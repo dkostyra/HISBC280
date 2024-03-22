@@ -8,7 +8,7 @@ pageextension 50307 "HISCRK Entry Part Account List" extends "CRK Entry Part Acc
             {
                 ApplicationArea = All;
                 Caption = 'Travel Expense fixed rate Freileitung';
-                Description = 'KVS New';
+
                 Image = Travel;
 
                 trigger OnAction()

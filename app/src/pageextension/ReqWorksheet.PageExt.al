@@ -25,7 +25,7 @@ pageextension 50071 "HISReq. Worksheet" extends "Req. Worksheet"
             field("HISVendor Name"; Rec."HISVendor Name")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 DrillDown = false;
             }
         }
@@ -34,32 +34,32 @@ pageextension 50071 "HISReq. Worksheet" extends "Req. Worksheet"
             field("HISShip-to Vendor No."; Rec."HISShip-to Vendor No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISShip-to Vendor Address"; Rec."HISShip-to Vendor Address")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISShip-to Customer No."; Rec."HISShip-to Customer No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISShip-to Customer Address"; Rec."HISShip-to Customer Address")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
             field("HISShip-to Job Address"; Rec."HISShip-to Job Address")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
             }
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("ShortcutDimCode[8]")
@@ -67,13 +67,13 @@ pageextension 50071 "HISReq. Worksheet" extends "Req. Worksheet"
             field("HISTo-Do No."; Rec."KVSPSATo-Do No.")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
 
             field("HISCauser of Demand Name"; Rec."HISCauser of Demand Name")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
                 Visible = false;
             }
         }

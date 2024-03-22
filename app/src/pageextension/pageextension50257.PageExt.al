@@ -20,7 +20,7 @@ pageextension 50257 HISpageextension50257 extends KVSPSAJobPSPHeader
                 {
                     ApplicationArea = All;
                     Caption = 'Job Reporting';
-                    Description = 'KVS New';
+
                     Image = "Report";
                     Promoted = true;
                     PromotedCategory = "Report";

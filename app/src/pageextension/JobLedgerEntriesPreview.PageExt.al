@@ -20,37 +20,37 @@ pageextension 50040 "HISJob Ledger Entries Preview" extends "Job Ledger Entries 
             field("HISOverhead Level 1 (LCY)"; Rec."HISOverhead Level 1 (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISOverhead Level 2 (LCY)"; Rec."HISOverhead Level 2 (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISAdministrationOverhead(LCY)"; Rec."HISAdministrationOverhead(LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISSales Overhead (LCY)"; Rec."HISSales Overhead (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISRisk Overhead (LCY)"; Rec."HISRisk Overhead (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISInterest Overhead (LCY)"; Rec."HISInterest Overhead (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
             field("HISTotalCostwithOverhead (LCY)"; Rec."HISTotalCostwithOverhead (LCY)")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
             }
         }
     }

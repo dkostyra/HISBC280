@@ -748,7 +748,7 @@ end;
 }
 field("Commitment w. OH Lvl 1 (LCY)"; "Commitment w. OH Lvl 1 (LCY)")
 {
-Description = 'KVS';
+
 StyleExpr = MySumStyle;
 Visible = false;
 }

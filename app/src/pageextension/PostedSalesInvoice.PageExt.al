@@ -25,7 +25,7 @@ pageextension 50049 "HISPosted Sales Invoice" extends "Posted Sales Invoice"
             field("HISPosting Description"; Rec."Posting Description")
             {
                 ApplicationArea = All;
-                Description = 'HIS NEw';
+
                 Editable = false;
             }
 

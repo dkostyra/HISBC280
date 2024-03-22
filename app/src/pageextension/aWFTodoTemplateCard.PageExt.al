@@ -1,8 +1,8 @@
-pageextension 50619 "HISaWF - To-do Template Card" extends "aWF - To-do Template Card"
+pageextension 50619 "HISaWFToDoTemplateCard" extends "aWF - To-do Template Card"
 {
     layout
     {
-        addafter("Update Keywords Automatically")
+        addlast(Allgemein)
         {
             field("HISE-Mail Subject"; Rec."HISE-Mail Subject")
             {
@@ -33,8 +33,5 @@ pageextension 50619 "HISaWF - To-do Template Card" extends "aWF - To-do Template
             }
         }
     }
-
-    var
-
 }
 

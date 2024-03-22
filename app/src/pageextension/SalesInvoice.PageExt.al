@@ -41,7 +41,7 @@ pageextension 50022 "HISSales Invoice" extends "Sales Invoice"
             field("HISFinish Entry"; Rec."HISFinish Entry")
             {
                 ApplicationArea = All;
-                Description = 'HIS New';
+
             }
         }
         addafter("EU 3-Party Trade")

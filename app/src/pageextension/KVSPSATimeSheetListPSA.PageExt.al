@@ -17,7 +17,7 @@ pageextension 50196 "HISKVSPSATime Sheet List PSA" extends "KVSPSATime Sheet Lis
             field("HISResource Name"; Rec."Resource Name")
             {
                 ApplicationArea = All;
-                Description = 'KVS New';
+
                 DrillDown = false;
             }
         }
@@ -29,12 +29,12 @@ pageextension 50196 "HISKVSPSATime Sheet List PSA" extends "KVSPSATime Sheet Lis
             group("Hörmann")
             {
                 Caption = 'Hörmann';
-                Description = 'KVS New';
+
                 action(HISKVS_CreateTEAccount)
                 {
                     ApplicationArea = All;
                     Caption = 'Create Travel Account';
-                    Description = 'KVS New';
+
                     Image = Travel;
                     Promoted = true;
                     PromotedCategory = Process;

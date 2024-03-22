@@ -116,7 +116,7 @@ pageextension 50014 "HISItem Card" extends "Item Card"
                 field("HISEffort Type Code"; Rec."HISEffort Type Code")
                 {
                     ApplicationArea = All;
-                    Description = 'KVS NEw';
+
                 }
             }
         }
