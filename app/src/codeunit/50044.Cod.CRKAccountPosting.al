@@ -1,7 +1,7 @@
 codeunit 50044 HISCRKAccountPosting
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"CRK Account Posting", OnAfterPostAccount, '', false, false)]
-    local procedure MyProcedure(TEPostedAccount: Record "CRK Posted Account")
+    local procedure TransferPostedAccountToSAP(TEPostedAccount: Record "CRK Posted Account")
     var
         SAPPayrollDataManagement: Codeunit "HISSAP Payroll Data Management";
     begin
