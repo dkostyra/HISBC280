@@ -5,6 +5,12 @@ OBJECT Report 5050265 CRK Batch Posting
     Date=21.10.22;
     Time=12:00:00;
     Version List=CRK7.13.01.01,KVS14.00;
+    
+    STW: bei Comsol angefragt am 25.3. 
+    3 Varianten:
+    - Clear direkt in RK App
+    - Lösung über Event (-> Umsetzung in CU)
+    - Lösung als protected var -> Reportextension
   }
   PROPERTIES
   {
