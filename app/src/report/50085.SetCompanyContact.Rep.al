@@ -2,8 +2,7 @@ report 50085 "HISSet Company Contact"
 {
     ApplicationArea = All;
     Caption = 'Set Company Contact';
-    DefaultLayout = RDLC;
-    RDLCLayout = './src/layout/SetCompanyContact.rdlc';
+    ProcessingOnly = true;
     dataset
     {
         dataitem("Sales Header"; "Sales Header")
