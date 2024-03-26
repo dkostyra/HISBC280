@@ -128,7 +128,6 @@ codeunit 50615 "HISTime Check Mgt."
                 ZDELineLoc.Validate("ZDE No.", NoPar);
                 ZDELineLoc.Validate(Date, DatePar);
                 ZDELineLoc."Line No." := NextLineNoLoc;
-                ZDELineLoc.Validate("Res.-No.", NoPar);
                 ZDELineLoc.Validate("Job No.", TEMPZDELineLoc."Job No.");
                 ZDELineLoc."Work Package Code" := TEMPZDELineLoc."Work Package Code";
                 ZDELineLoc."Phase Code" := TEMPZDELineLoc."Phase Code";

@@ -13,28 +13,28 @@ codeunit 50001 "HISTravel Expenses Mgt."
 
     internal procedure TEFixRates(var CRKPartAccountVar: Record "CRK Part Account")
     var
-        TEFixRatesLoc: Page "HISTravel Expenses fix rate";
+        TravelExpensesFixRate: Page "HISTravel Expenses fix rate";
     begin
         if (CRKPartAccountVar."Departure Date" = 0D) or
            (CRKPartAccountVar."Arrival Date" = 0D)
         then
             exit;
 
-        Clear(TEFixRatesLoc);
-        TEFixRatesLoc.Parameter(CRKPartAccountVar."Departure Date",
+        Clear(TravelExpensesFixRate);
+        TravelExpensesFixRate.Parameter(CRKPartAccountVar."Departure Date",
                                 CRKPartAccountVar."Arrival Date",
                                 CRKPartAccountVar."Account No.",
                                 CRKPartAccountVar."Part Account No.",
                                 CRKPartAccountVar."Travel-Type");
-        TEFixRatesLoc.Berechnung(false);
+        TravelExpensesFixRate.Berechnung(false);
         Commit();
-        TEFixRatesLoc.RunModal();
-        TEFixRatesLoc.Parameter(CRKPartAccountVar."Departure Date",
+        TravelExpensesFixRate.RunModal();
+        TravelExpensesFixRate.Parameter(CRKPartAccountVar."Departure Date",
                                 CRKPartAccountVar."Arrival Date",
                                 CRKPartAccountVar."Account No.",
                                 CRKPartAccountVar."Part Account No.",
                                 CRKPartAccountVar."Travel-Type");
-        TEFixRatesLoc.Abspeichern();
-        Clear(TEFixRatesLoc);
+        TravelExpensesFixRate.Abspeichern();
+        Clear(TravelExpensesFixRate);
     end;
 }

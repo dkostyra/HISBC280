@@ -5,6 +5,13 @@ OBJECT Report 5050270 CRK Clarification
     Date=21.10.22;
     Time=12:00:00;
     Version List=CRK13.13.03.08,KVS14.00;
+    
+    Event für die STelle der Abfrage
+                                                 // START KVS001.stw
+                                             // IF TEVoucherType."Legal Voucher Type" = TEVoucherType."Legal Voucher Type"::Boarding THEN BEGIN
+                                             IF TEVoucherType.Certifiable THEN BEGIN
+                                             // STOP KVS001.stw
+    beantragt.
   }
   PROPERTIES
   {

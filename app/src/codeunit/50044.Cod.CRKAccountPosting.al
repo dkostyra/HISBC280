@@ -9,7 +9,10 @@ codeunit 50044 HISCRKAccountPosting
             TEPostedAccount."Account State"::Posted:
                 TransferPostedPartAccounts(TEPostedAccount);
             TEPostedAccount."Account State"::Reversed:
-                SAPPayrollDataManagement.FillPayrollDataBuffer(TEPostedAccount."account No.", 0, TRUE);
+                begin
+                    TEPostedAccount.testfield("Account No.");
+                    SAPPayrollDataManagement.FillPayrollDataBuffer(TEPostedAccount."account No.", 0, TRUE);
+                end;
         end;
     end;
 
