@@ -2,14 +2,15 @@ OBJECT Table 6085582 CDC Template Field Transl.
 {
   OBJECT-PROPERTIES
   {
-    Date=09.01.19;
-    Time=01:00:00;
-    Version List=DCW13.70.00.5.50;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW13.70.00.5.50,KVS14.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=FeldÅbersetzungen;
-               ENU=Field Translation];
+    CaptionML=[DEU=FeldÅbersetzungen (CDC);
+               ENU=Field Translation (CDC)];
+    Description=KVS Table Caption Unique;
   }
   FIELDS
   {
@@ -49,6 +50,14 @@ OBJECT Table 6085582 CDC Template Field Transl.
   {
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          Change Table Caption (Unique Captions)
+    }
     END.
   }
 }

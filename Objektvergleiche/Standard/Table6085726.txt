@@ -2,14 +2,14 @@ OBJECT Table 6085726 CDC Approval Flow Line
 {
   OBJECT-PROPERTIES
   {
-    Date=09.01.19;
-    Time=01:00:00;
-    Version List=DCW13.70.00.5.50;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW13.70.00.5.50,KVS14.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Genehmiger;
-               ENU=Approver];
+    CaptionML=[DEU=Genehmiger (CDC);
+               ENU=Approver (CDC)];
     LookupPageID=Page6085757;
     DrillDownPageID=Page6085757;
   }
@@ -38,6 +38,14 @@ OBJECT Table 6085726 CDC Approval Flow Line
   {
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-20  stw     1594         Make Caption Unique
+    }
     END.
   }
 }

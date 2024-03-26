@@ -2,9 +2,9 @@ OBJECT Table 6085579 CDC Template
 {
   OBJECT-PROPERTIES
   {
-    Date=20.08.21;
-    Time=01:00:00;
-    Version List=DCW13.70.00.8.00;
+    Date=06.10.23;
+    Time=16:24:25;
+    Version List=DCW13.70.00.8.00,KVS14.37;
   }
   PROPERTIES
   {
@@ -378,7 +378,7 @@ OBJECT Table 6085579 CDC Template
     { 105 ;   ;Purch. Inv. Reg. Step 2;Option     ;OnValidate=VAR
                                                                 CDCModuleLicense@6085573 : Codeunit 6086008;
                                                               BEGIN
-                                                                IF ("Purch. Inv. Reg. Step 2" IN ["Purch. Inv. Reg. Step 2"::Release,"Purch. Inv. Reg. Step 2"::Post]) THEN
+                                                                IF "Purch. Inv. Reg. Step 2" IN ["Purch. Inv. Reg. Step 2"::Release,"Purch. Inv. Reg. Step 2"::Post] THEN
                                                                   IF NOT "Purch. Auto App. within Var." THEN
                                                                     VALIDATE("Purch. Auto App. within Var.",TRUE);
 
@@ -448,7 +448,7 @@ OBJECT Table 6085579 CDC Template
     { 113 ;   ;Purch. Cr.Memo Reg. Step 2;Option  ;OnValidate=VAR
                                                                 CDCModuleLicense@6085573 : Codeunit 6086008;
                                                               BEGIN
-                                                                IF ("Purch. Cr.Memo Reg. Step 2" IN ["Purch. Cr.Memo Reg. Step 2"::Release,"Purch. Cr.Memo Reg. Step 2"::Post]) THEN
+                                                                IF "Purch. Cr.Memo Reg. Step 2" IN ["Purch. Cr.Memo Reg. Step 2"::Release,"Purch. Cr.Memo Reg. Step 2"::Post] THEN
                                                                   IF NOT "Purch. Auto App. within Var." THEN
                                                                     VALIDATE("Purch. Auto App. within Var.",TRUE);
 
@@ -500,11 +500,11 @@ OBJECT Table 6085579 CDC Template
     { 118 ;   ;Purch. Auto App. within Var.;Boolean;
                                                    OnValidate=BEGIN
                                                                 IF NOT "Purch. Auto App. within Var." THEN BEGIN
-                                                                  IF ("Purch. Inv. Reg. Step 2" IN ["Purch. Inv. Reg. Step 2"::Release,"Purch. Inv. Reg. Step 2"::Post]) THEN
+                                                                  IF "Purch. Inv. Reg. Step 2" IN ["Purch. Inv. Reg. Step 2"::Release,"Purch. Inv. Reg. Step 2"::Post] THEN
                                                                     ERROR(PurchAutoAppErr,FIELDCAPTION("Purch. Auto App. within Var."),NOT "Purch. Auto App. within Var.",
                                                                       FIELDCAPTION("Purch. Inv. Reg. Step 2"),"Purch. Inv. Reg. Step 2",TABLECAPTION,"No.");
 
-                                                                  IF ("Purch. Cr.Memo Reg. Step 2" IN ["Purch. Cr.Memo Reg. Step 2"::Release,"Purch. Cr.Memo Reg. Step 2"::Post]) THEN
+                                                                  IF "Purch. Cr.Memo Reg. Step 2" IN ["Purch. Cr.Memo Reg. Step 2"::Release,"Purch. Cr.Memo Reg. Step 2"::Post] THEN
                                                                     ERROR(PurchAutoAppErr,FIELDCAPTION("Purch. Auto App. within Var."),NOT "Purch. Auto App. within Var.",
                                                                       FIELDCAPTION("Purch. Cr.Memo Reg. Step 2"),"Purch. Cr.Memo Reg. Step 2",TABLECAPTION,"No.");
                                                                 END;
@@ -684,6 +684,77 @@ OBJECT Table 6085579 CDC Template
                                                               ENU=Split at XML Path] }
     { 425 ;   ;Split XML at XPath Cr. Memo;Text250;CaptionML=[DEU=Bei XML-Pfad teilen;
                                                               ENU=Split at XML Path] }
+    { 50000;  ;Arch. Order on Register;Boolean    ;OnValidate=BEGIN
+                                                                // Start KVS001.psc
+                                                                ModifyAllTemplates(FORMAT("Arch. Order on Register",0,9),FIELDNO("Arch. Order on Register"));
+                                                                // Stop KVS001.psc
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Archiviere Bestellung beim Registrieren;
+                                                              ENU=Archive Order on Register];
+                                                   Description=KVS001.psc }
+    { 50001;  ;Hint for unmatched order lines;Option;
+                                                   OnValidate=BEGIN
+                                                                // Start KVS001.psc
+                                                                ModifyAllTemplatesOptions("Hint for unmatched order lines",FIELDNO("Hint for unmatched order lines"));
+                                                                // Stop KVS001.psc
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Hinweis bei Bestellzeilen ohne zugeordnete AB-Zeile;
+                                                              ENU=Hint for Order lines without matched OC Line];
+                                                   OptionCaptionML=[DEU=Warnung,Fehler,Kein Hinweis;
+                                                                    ENU=Warning,Error,No Hint];
+                                                   OptionString=Warning,Error,No Hint;
+                                                   Description=KVS001.psc }
+    { 50002;  ;Update Order Lines on Reg.;Boolean ;OnValidate=BEGIN
+                                                                // Start KVS001.psc
+                                                                ModifyAllTemplates(FORMAT("Update Order Lines on Reg.",0,9),FIELDNO("Update Order Lines on Reg."));
+                                                                // Stop KVS001.psc
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Bestellzeilen beim Registrieren aktualisieren;
+                                                              ENU=Update Order Lines on Reg.];
+                                                   Description=KVS001.psc }
+    { 50003;  ;Transfer Prices to Order Lines;Boolean;
+                                                   InitValue=Yes;
+                                                   OnValidate=BEGIN
+                                                                // Start KVS001.psc
+                                                                ModifyAllTemplates(FORMAT("Transfer Prices to Order Lines",0,9),FIELDNO("Transfer Prices to Order Lines"));
+                                                                // Stop KVS001.psc
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Preise in Bestellung Åbernehmen;
+                                                              ENU=Transfer Prices to Order Lines];
+                                                   Description=KVS002.psc }
+    { 50004;  ;Transfer Qty. from Order Conf.;Boolean;
+                                                   CaptionML=[DEU=Mengen aus AB Åbernehmen;
+                                                              ENU=Transfer Qty. from Order Conf.];
+                                                   Description=KVS003.psc }
+    { 75770;  ;Update Adv. Plan on Register;Boolean;
+                                                   OnValidate=BEGIN
+                                                                // START KVS004.stw
+                                                                ModifyAllTemplates(FORMAT("Update Adv. Plan on Register"),FIELDNO("Update Adv. Plan on Register"));
+                                                                // STOP KVS004.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Anzahlungsplan beim Registrieren aktualisieren;
+                                                              ENU=Update Adv. Plan on Register];
+                                                   Description=KVS004.stw }
+    { 75771;  ;Allow Create Adv. Entry;Boolean    ;OnValidate=BEGIN
+                                                                // START KVS004.stw
+                                                                ModifyAllTemplates(FORMAT("Allow Create Adv. Entry"),FIELDNO("Allow Create Adv. Entry"));
+                                                                // STOP KVS004.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erlaube Erstellung neuer Anzahlungsplanzeilen;
+                                                              ENU=Allow create new Adv. Plan Entries];
+                                                   Description=KVS004.stw }
   }
   KEYS
   {
@@ -759,7 +830,7 @@ OBJECT Table 6085579 CDC Template
     BEGIN
       DocCat.GET(DocCatCode);
       IF DocCat."Source Table No." <> 0 THEN
-        IF (NewRecIDTreeID = 0) THEN
+        IF NewRecIDTreeID = 0 THEN
           ERROR(Text007);
 
       Template.SETCURRENTKEY("Category Code","Source Record ID Tree ID");
@@ -876,9 +947,10 @@ OBJECT Table 6085579 CDC Template
           TempTemplate.SETRANGE(Description,Desc);
           WHILE TempTemplate.FINDFIRST DO BEGIN
             i := i + 1;
-            Desc := CaptureMgt.ReplaceIllegalFilterCharacters(
-              Template.Description,FALSE,
-              MAXSTRLEN(Template.Description) - 3 - STRLEN(FORMAT(i))) + ' (' + FORMAT(i) + ')';
+            Desc :=
+               CaptureMgt.ReplaceIllegalFilterCharacters(
+                 Template.Description,FALSE,
+                 MAXSTRLEN(Template.Description) - 3 - STRLEN(FORMAT(i))) + ' (' + FORMAT(i) + ')';
             TempTemplate.SETRANGE(Description,Desc);
           END;
 
@@ -908,8 +980,8 @@ OBJECT Table 6085579 CDC Template
       ToTemplate."No." := ToTemplNo;
       ToTemplate.VALIDATE(Type,ToTemplateType);
       IF (FromTemplate."Category Code" = ToDocCatCode) AND
-        (FromTemplate.Type = FromTemplate.Type::Master) AND
-        (ToTemplateType = ToTemplateType::" ")
+          (FromTemplate.Type = FromTemplate.Type::Master) AND
+          (ToTemplateType = ToTemplateType::" ")
       THEN
         ToTemplate."Master Template No." := FromTemplate."No.";
       ToTemplate.INSERT(TRUE);
@@ -1081,7 +1153,7 @@ OBJECT Table 6085579 CDC Template
                   LastType := FORMAT(Field.Type);
                 END;
                 TempField.TRANSFERFIELDS(Field);
-                TempField."Field Name" := '     '  + Field."Field Name";
+                TempField."Field Name" := '     ' + Field."Field Name";
                 TempField.INSERT;
               END;
             UNTIL Field.NEXT = 0;
@@ -1214,13 +1286,14 @@ OBJECT Table 6085579 CDC Template
               NewFieldXmlPath := XmlLibrary.GetXmlPathToLastElement(XmlPath);
 
             IF (ReasonCode <> '') AND (ReasonText <> '') THEN
-              TempCreatedLogicalExpr := STRSUBSTNO('(%1=''%2'' and %3=''%4'')',ReasonCodeNodeName,ReasonCode,
-                ReasonTextNodeName,ReasonText);
+              TempCreatedLogicalExpr :=
+                 STRSUBSTNO('(%1=''%2'' and %3=''%4'')',ReasonCodeNodeName,ReasonCode,
+                   ReasonTextNodeName,ReasonText);
 
-            IF (ReasonCode <> '') THEN
+            IF ReasonCode <> '' THEN
               TempCreatedLogicalExpr := STRSUBSTNO('%1=''%2''',ReasonCodeNodeName,ReasonCode)
             ELSE
-              IF (ReasonText <> '') THEN
+              IF ReasonText <> '' THEN
                 TempCreatedLogicalExpr := STRSUBSTNO('%1=''%2''',ReasonTextNodeName,ReasonText);
 
             Field.RESET;
@@ -1353,7 +1426,7 @@ OBJECT Table 6085579 CDC Template
               TempField.TRANSFERFIELDS(Field);
               TempField."Sort Order" := 999;
               TempField."Template No." := 'ZZZHIDENFIELDS';
-              TempField."Field Name" := '     '  + Field."Field Name";
+              TempField."Field Name" := '     ' + Field."Field Name";
               TempField.INSERT;
             END;
           UNTIL Field.NEXT = 0;
@@ -1413,7 +1486,7 @@ OBJECT Table 6085579 CDC Template
             LastType := FORMAT(Field.Type);
           END;
           TempField.TRANSFERFIELDS(Field);
-          TempField."Field Name" := '     '  + Field."Field Name";
+          TempField."Field Name" := '     ' + Field."Field Name";
           TempField.INSERT;
         UNTIL Field.NEXT = 0;
       END;
@@ -1536,8 +1609,10 @@ OBJECT Table 6085579 CDC Template
       IF NOT ToRecRef.FINDSET(TRUE,FALSE) THEN
         EXIT;
 
-      IF NOT CONFIRM(STRSUBSTNO(UpdateTemplateQst,RecIDMgt.GetFieldCaption(DATABASE::"CDC Template",FieldNumber),FIELDCAPTION(
-        "Master Template No."),"No.","Category Code"))
+      IF NOT CONFIRM(
+         STRSUBSTNO(
+         UpdateTemplateQst,RecIDMgt.GetFieldCaption(DATABASE::"CDC Template",FieldNumber),FIELDCAPTION(
+          "Master Template No."),"No.","Category Code"))
       THEN
         EXIT;
 
@@ -1552,7 +1627,7 @@ OBJECT Table 6085579 CDC Template
         IF FORMAT(ToFieldRef.VALUE) <> FieldValue THEN BEGIN
           i += 1;
           Window.UPDATE(1,STRSUBSTNO(Text011,i,Total));
-          Window.UPDATE(2, (i / Total * 10000) DIV 1);
+          Window.UPDATE(2,(i / Total * 10000) DIV 1);
 
           COConfigMgt.AddFieldValue(ToFieldRef,Field,FieldValue,TRUE);
           ToRecRef.MODIFY;
@@ -1669,7 +1744,7 @@ OBJECT Table 6085579 CDC Template
               TemplateSearchText."Template No." := "No.";
               TemplateSearchText."Entry No." := EntryNo;
               TemplateSearchText.INSERT;
-            UNTIL TempTemplateSearchText.NEXT = 0
+            UNTIL TempTemplateSearchText.NEXT = 0;
           END;
       END;
     END;
@@ -1777,7 +1852,7 @@ OBJECT Table 6085579 CDC Template
       IF "XML Stylesheet File Extension" = 'zip' THEN BEGIN
         ZipMgt.SelectFileFromZipFile(TempFile,"XML Stylesheet Main Filename","XML Stylesheet Main Filename C");
 
-        IF ("XML Stylesheet Main Filename" = '') OR ( "XML Stylesheet Main Filename C" = '') THEN
+        IF ("XML Stylesheet Main Filename" = '') OR ("XML Stylesheet Main Filename C" = '') THEN
           ERROR('');
       END ELSE BEGIN
         "XML Stylesheet Main Filename" := TempFile.Name;
@@ -1902,6 +1977,17 @@ OBJECT Table 6085579 CDC Template
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2022-02-14  psc  HOER46-5     Fields added: 50000 - 50002
+      002 2022-05-23  psc  HOER46-5     Field added: 50003 "Transfer Prices to Order Lines"
+      003 2023-04-21  psc  HOER46-80    Field added: 50004 "Transfer Qty. from Order Conf."
+      004 2023-10-06  stw  HOER99-1763  New Fields for Advance Integration ("Update Adv. Plan on Register", "Allow Create Adv. Entry")
+    }
     END.
   }
 }

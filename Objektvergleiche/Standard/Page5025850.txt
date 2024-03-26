@@ -2,9 +2,9 @@ OBJECT Page 5025850 Job-Time Journal
 {
   OBJECT-PROPERTIES
   {
-    Date=13.08.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA14.00.30;
+    Version List=PSA14.00.30,HIS14.00;
   }
   PROPERTIES
   {
@@ -246,6 +246,18 @@ OBJECT Page 5025850 Job-Time Journal
                                  //start psa39.mr
                                  GetWP;
                                  //stop psa39.mr
+                               END;
+                                }
+      { 50000   ;2   ;Action    ;
+                      CaptionML=[DEU=&KWP Import;
+                                 ENU=&KWP Import];
+                      Description=HIS NEw;
+                      Image=Import;
+                      OnAction=VAR
+                                 xmlKWPImport@60000 : XMLport 50006;
+                               BEGIN
+                                 xmlKWPImport.SetJournal("Journal Template Name","Journal Batch Name");
+                                 xmlKWPImport.RUN;
                                END;
                                 }
       { 5025875 ;1   ;ActionGroup;
@@ -575,6 +587,16 @@ OBJECT Page 5025850 Job-Time Journal
                            END;
 
                 ImplicitType=BigText }
+
+    { 50001;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Shortcut Dimension 1 Code";
+                ImplicitType=Code20 }
+
+    { 50002;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Shortcut Dimension 2 Code";
+                ImplicitType=Code20 }
 
     { 5025908;2;Field     ;
                 ToolTipML=[DEU=Zeigt an, ob es zur Erfassungszeile weitere Bemerkungen (interne oder externe) gibt.;
@@ -1162,6 +1184,14 @@ OBJECT Page 5025850 Job-Time Journal
       090 2019-07-12  stw  2266         Use Standard Job Card
       091 2019-11-15  stw  2385         Save Record after JobNoLookupWithFilter
       092 2020-05-22  mr   2710         PSP-Line Info if this is the posting level
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS101  2020-07-29  DAKO    HWS1112      New Page Action "KWP Import"
+                                                   Add Shortcut Dimension 1/2 Code
     }
     END.
   }

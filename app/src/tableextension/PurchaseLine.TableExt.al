@@ -282,15 +282,13 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
                                                                "Job No." = field("Job No."),
                                                                "Order No." = field("Document No."));
         }
-        field(50021; "HISGuarantee Statement Status"; Option)
+        field(50021; "HISGuarantee Statement Status"; Enum HISGuaranteeStatementStatus)
         {
             CalcFormula = lookup("HISGuarantee Statement".Status where("No." = field("HISGuarantee Statement No.")));
             Caption = 'Guarantee Statement Status';
             Description = 'HIS317.DAKO';
             Editable = false;
             FieldClass = FlowField;
-            OptionCaption = ' ,not yet applied,requested,in the house (charged),Sent via courier,at the customer (charged),reclaimed,returned (discharged)';
-            OptionMembers = " ","not yet applied",requested,"in the house (charged)","Sent via courier","at the customer (charged)",reclaimed,"returned (discharged)";
         }
         field(50030; "HISCauser of Demand"; Code[50])
         {

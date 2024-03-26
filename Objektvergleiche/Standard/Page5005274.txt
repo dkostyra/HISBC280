@@ -50,7 +50,7 @@ OBJECT Page 5005274 Issued Delivery Reminder Sub
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Vendor Item No.";
                 Visible=FALSE;
-                ImplicitType=Text20 }
+                ImplicitType=Text30 }
 
     { 1140009;2;Field     ;
                 ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprÅnglichen Lieferanmahnung an.;

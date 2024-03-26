@@ -2,9 +2,9 @@ OBJECT Table 6085580 CDC Template Field
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.21;
-    Time=01:00:00;
-    Version List=DCW13.70.00.8.00;
+    Date=18.10.22;
+    Time=09:37:09;
+    Version List=DCW13.70.00.8.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -413,6 +413,221 @@ OBJECT Table 6085580 CDC Template Field
                                                    OptionCaptionML=[DEU=Nie,Wenn ein Wert existiert,Immer;
                                                                     ENU=Never,If it has a value,Always];
                                                    OptionString=Never,IfValue,Always }
+    { 50000;  ;Compare with Header Field No.;Integer;
+                                                   TableRelation=Field.No.;
+                                                   OnValidate=VAR
+                                                                Template@1160040001 : Record 6085579;
+                                                                Field@161024013 : Record 2000000041;
+                                                                DocCat@161024012 : Record 6085575;
+                                                                RecIDMgt@1160040000 : Codeunit 6085604;
+                                                              BEGIN
+                                                                // Start KVS002.psc
+                                                                // Code based on Validation of Field "Destination Header Field No."
+                                                                IF ("Compare with Header Field No." = xRec."Compare with Header Field No.") OR ("Compare with Header Field No." = 0) THEN
+                                                                  EXIT;
+
+                                                                Template.GET("Template No.");
+                                                                DocCat.GET(Template."Category Code");
+                                                                DocCat.TESTFIELD("Destination Header Table No.");
+
+                                                                Field.GET(DocCat."Destination Header Table No.","Compare with Header Field No.");
+                                                                Field.TESTFIELD(Enabled);
+                                                                Field.TESTFIELD(Class,Field.Class::Normal);
+                                                                // Stop KVS002.psc
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Vergleiche mit Feldnr.  Zielkopf;
+                                                              ENU=Compare with Header Field No.];
+                                                   BlankZero=Yes;
+                                                   Description=KVS002.psc }
+    { 50001;  ;Compare with Line Field No.;Integer;TableRelation=Field.No.;
+                                                   OnValidate=VAR
+                                                                Template@1160040001 : Record 6085579;
+                                                                Field@161024013 : Record 2000000041;
+                                                                DocCat@161024012 : Record 6085575;
+                                                                RecIDMgt@1160040000 : Codeunit 6085604;
+                                                              BEGIN
+                                                                // Start KVS002.psc
+                                                                // Code based on Validation of Field "Destination Line Field No."
+                                                                IF ("Compare with Line Field No." = xRec."Compare with Line Field No.") OR ("Compare with Line Field No." = 0) THEN
+                                                                  EXIT;
+
+                                                                TESTFIELD(Type,Type::Line);
+
+                                                                Template.GET("Template No.");
+                                                                DocCat.GET(Template."Category Code");
+                                                                DocCat.TESTFIELD("Destination Line Table No.");
+
+                                                                Field.GET(DocCat."Destination Line Table No.","Compare with Line Field No.");
+                                                                Field.TESTFIELD(Enabled);
+                                                                Field.TESTFIELD(Class,Field.Class::Normal);
+                                                                // Stop KVS002.psc
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Vergleiche mit Feldnr.  Zielzeile;
+                                                              ENU=Compare with Line Field No.];
+                                                   BlankZero=Yes;
+                                                   Description=KVS002.psc }
+    { 50002;  ;Tolerance allowed - Absolute;Decimal;
+                                                   OnValidate=BEGIN
+                                                                // Start KVS002.psc
+                                                                TESTFIELD("Data Type","Data Type"::Number);
+                                                                // Stop KVS002.psc
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erlaubte Toleranz - Absolutbetrag;
+                                                              ENU=Tolerance allowed - Absolute];
+                                                   MinValue=0;
+                                                   Description=KVS002.psc }
+    { 50003;  ;Tolerance allowed - Percentage;Decimal;
+                                                   OnValidate=BEGIN
+                                                                // Start KVS002.psc
+                                                                TESTFIELD("Data Type","Data Type"::Number);
+                                                                // Stop KVS002.psc
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erlaubte Toleranz - Prozentuale Abweichung;
+                                                              ENU=Tolerance allowed - Percentage Deviation];
+                                                   MinValue=0;
+                                                   Description=KVS002.psc }
+    { 50004;  ;Tolerance allowed - Date forw.;DateFormula;
+                                                   OnValidate=BEGIN
+                                                                // Start KVS002.psc
+                                                                TESTFIELD("Data Type","Data Type"::Date);
+                                                                // Stop KVS002.psc
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erlaubte Toleranz - VerspÑtetes Datum;
+                                                              ENU=Tolerance allowed - Late Date];
+                                                   Description=KVS002.psc }
+    { 50005;  ;Tolerance allowed - Date back.;DateFormula;
+                                                   OnValidate=BEGIN
+                                                                // Start KVS002.psc
+                                                                TESTFIELD("Data Type","Data Type"::Date);
+                                                                // Stop KVS002.psc
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erlaubte Toleranz - VerfrÅhtes Datum;
+                                                              ENU=Tolerance allowed - Early Date];
+                                                   Description=KVS002.psc }
+    { 50006;  ;Calendar Week Conversion;Option    ;OnValidate=VAR
+                                                                OrderConfConvCalWeekLoc@50000 : Codeunit 50028;
+                                                              BEGIN
+                                                                // Start KVS002.psc
+                                                                // This trigger contains an unused variable "OrderConfConvCalWeekLoc". When this codeunit gets renumbered the following piece of code where NAV auto-assigns this codeunit would fail.
+                                                                // Unfortunately the compilier wouldn't warn about it - that's where the variable comes handy as it ensures the compiler will give a warning if the codeunit doesn't exis with this ID anymore.
+                                                                IF "Calendar Week Conversion" = "Calendar Week Conversion"::" " THEN BEGIN
+                                                                  IF "Codeunit ID: Validate" = CODEUNIT::"Order Conf. - Conv. Cal.Week" THEN BEGIN
+                                                                    VALIDATE("Codeunit ID: Validate",0);
+                                                                  END;
+                                                                END ELSE BEGIN
+                                                                  TESTFIELD("Data Type","Data Type"::Date);
+                                                                  IF "Codeunit ID: Validate" <> CODEUNIT::"Order Conf. - Conv. Cal.Week" THEN BEGIN
+                                                                    VALIDATE("Codeunit ID: Validate",CODEUNIT::"Order Conf. - Conv. Cal.Week");
+                                                                  END;
+                                                                END;
+                                                                // Stop KVS002.psc
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Kalenderwochen-Umrechnung;
+                                                              ENU=Calendar Week Conversion];
+                                                   OptionCaptionML=[DEU=" ,Erster Wochentag,Erster Betriebstag,Letzer Wochentag,Letzter Betriebstag";
+                                                                    ENU=" ,First Weekday,First Workday,Last Weekday,Last Workday"];
+                                                   OptionString=[ ,First Weekday,First Workday,Last Weekday,Last Workday];
+                                                   Description=KVS002.psc }
+    { 50007;  ;Calendar Week Specification;Option ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Angabe Kalenderwoche;
+                                                              ENU=Calendar Week Specification];
+                                                   OptionCaptionML=[DEU=Erst KW dann Jahr,Erst Jahr dann KW;
+                                                                    ENU=First CW then Year,First Year then CW];
+                                                   OptionString=First CW then Year,First Year then CW;
+                                                   Description=KVS002.psc }
+    { 75000;  ;Multiline Field     ;Boolean       ;OnValidate=VAR
+                                                                MultilineRecognitionLibLoc@50000 : Codeunit 50012;
+                                                              BEGIN
+                                                                // Start KVS001.psc
+                                                                MultilineRecognitionLibLoc.UpdateFieldsForMultiLineField(Rec);
+                                                                MultilineRecognitionLibLoc.ShowVariableHeightWizardIfManuallyAssigned(Rec, xRec, CurrFieldNo);
+                                                                // Stop KVS001.psc
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mehrzeiliges Feld;
+                                                              ENU=Multiline Field];
+                                                   Description=KVS001.stw (KDC?) }
+    { 75001;  ;Multiline Reference Field;Code20   ;TableRelation="CDC Template Field".Code WHERE (Template No.=FIELD(Template No.),
+                                                                                                  Type=CONST(Line));
+                                                   OnValidate=VAR
+                                                                MultilineRecognitionLibLoc@50000 : Codeunit 50012;
+                                                              BEGIN
+                                                                // Start KVS001.psc
+                                                                MultilineRecognitionLibLoc.UpdateOffsetByReferenceField(Rec);
+                                                                // Stop KVS001.psc
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Referenzfeld;
+                                                              ENU=Reference Field];
+                                                   Description=KVS001.stw (KDC?) }
+    { 75002;  ;Multiline Offset Left;Integer      ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mehrzeiligkeit Offset Links;
+                                                              ENU=Multiline Offset Left];
+                                                   Description=KVS001.stw (KDC?) }
+    { 75003;  ;Multiline Offset Right;Integer     ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mehrzeiligkeit Offset Rechts;
+                                                              ENU=Multiline Offset Right];
+                                                   Description=KVS001.stw (KDC?) }
+    { 75004;  ;Multiline Offset Top;Integer       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mehrzeiligkeit Offset Oben;
+                                                              ENU=Multiline Offset Top];
+                                                   Description=KVS001.stw (KDC?) }
+    { 75005;  ;Multiline Offset Bottom;Integer    ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mehrzeiligkeit Offset Unten;
+                                                              ENU=Multiline Offset Bottom];
+                                                   Description=KVS001.stw (KDC?) }
+    { 75006;  ;Multiline Variable Height;Option   ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mehrzeiligkeit variable Hîhe;
+                                                              ENU=Multiline variable Height];
+                                                   OptionCaptionML=[DEU=" ,öber Hauptzeile,Unter Hauptzeile";
+                                                                    ENU=" ,Above Main Line,Below Main Line"];
+                                                   OptionString=[ ,Above Main Line,Below Main Line];
+                                                   Description=KVS001.stw (KDC?) }
+    { 75007;  ;Multiline across Positions;Boolean ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=PositionsÅbergreifend;
+                                                              ENU=Across Positions];
+                                                   Description=KVS001.stw (KDC?) }
+    { 75008;  ;Multiline has separate Caption;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Separate Caption;
+                                                              ENU=Has separate Caption];
+                                                   Description=KVS001.stw (KDC?) }
+    { 75009;  ;Multiline Caption Offset Left;Integer;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mehrzeiligkeit Caption Offset Links;
+                                                              ENU=Multiline Caption Offset Left];
+                                                   Description=KVS001.stw (KDC?) }
+    { 75010;  ;Multiline Caption Offset Right;Integer;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mehrzeiligkeit Caption Offset Rechts;
+                                                              ENU=Multiline Caption Offset Right];
+                                                   Description=KVS001.stw (KDC?) }
+    { 75011;  ;Multiline Caption Offset Top;Integer;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mehrzeiligkeit Caption Offset Oben;
+                                                              ENU=Multiline Caption Offset Top];
+                                                   Description=KVS001.stw (KDC?) }
+    { 75012;  ;Multiline Caption Offset Botm.;Integer;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mehrzeiligkeit Caption Offset Unten;
+                                                              ENU=Multiline CaptionOffset Bottom];
+                                                   Description=KVS001.stw (KDC?) }
   }
   KEYS
   {
@@ -883,6 +1098,16 @@ OBJECT Table 6085580 CDC Template Field
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw                  MultiLine Recognition:
+                                           Fields added: 75000 - 75008
+      002 2022-02-14  psc     HOER46-5     Fields added: 50000 - 50007
+    }
     END.
   }
 }

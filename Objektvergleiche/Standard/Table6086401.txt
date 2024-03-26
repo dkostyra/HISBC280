@@ -2,9 +2,9 @@ OBJECT Table 6086401 CEM Attachment Pages
 {
   OBJECT-PROPERTIES
   {
-    Date=11.09.20;
-    Time=01:00:00;
-    Version List=EMW16.00.10.7.00;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=EMW16.00.10.7.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -28,8 +28,8 @@ OBJECT Table 6086401 CEM Attachment Pages
                EMDocFileInterface.ClearPage(Rec,TRUE);
              END;
 
-    CaptionML=[DEU=Anhang;
-               ENU=Attachment Pages];
+    CaptionML=[DEU=Anhang Seite (CEM);
+               ENU=Attachment Pages (CEM)];
   }
   FIELDS
   {
@@ -115,6 +115,14 @@ OBJECT Table 6086401 CEM Attachment Pages
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-20  stw     1594         Make Caption Unique
+    }
     END.
   }
 }

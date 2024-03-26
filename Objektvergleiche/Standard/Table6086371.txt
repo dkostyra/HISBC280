@@ -2,14 +2,15 @@ OBJECT Table 6086371 CEM Comment Line
 {
   OBJECT-PROPERTIES
   {
-    Date=10.08.20;
-    Time=01:00:00;
-    Version List=EMW16.00.10.6.50;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=EMW16.00.10.6.50,KVS14.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Kommentarzeile;
-               ENU=Comment Line];
+    CaptionML=[DEU=Kommentarzeile (CEM);
+               ENU=Comment Line (CEM)];
+    Description=KVS TableCaption Unique;
     LookupPageID=Page125;
     DrillDownPageID=Page125;
   }
@@ -54,6 +55,14 @@ OBJECT Table 6086371 CEM Comment Line
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          Change Table Caption (Unique Captions)
+    }
     END.
   }
 }

@@ -2,9 +2,9 @@ OBJECT Table 6085575 CDC Document Category
 {
   OBJECT-PROPERTIES
   {
-    Date=05.08.21;
-    Time=01:00:00;
-    Version List=DCW13.70.00.8.00;
+    Date=18.10.22;
+    Time=09:31:20;
+    Version List=DCW13.70.00.8.00,KVSECM14.00;
   }
   PROPERTIES
   {
@@ -569,6 +569,18 @@ OBJECT Table 6085575 CDC Document Category
 
                                                    CaptionML=[DEU=PDF mit eingebetteten XML-Dateien verarbeiten;
                                                               ENU=Process PDF files with XML files] }
+    { 50000;  ;Document Type       ;Option        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Belegtyp;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Standard,AuftragsbestÑtigung;
+                                                                    ENU=Default,Order Confirmation];
+                                                   OptionString=Default,Order Confirmation;
+                                                   Description=KVS001.psc }
+    { 50001;  ;Fieldmapping for ECM;Integer       ;TableRelation="Fieldmapping Header"."Entry No.";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Fieldmapping fÅr ECM-Ablage;
+                                                              ENU=Fieldmapping for ECM];
+                                                   Description=KVS001.psc }
   }
   KEYS
   {
@@ -907,6 +919,14 @@ OBJECT Table 6085575 CDC Document Category
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Date        Dev  ToDo         Description
+      ---------------------------------------------------------------
+      001 2022-02-14  psc  HOER46-5     Fields added: 50000 - 50001
+    }
     END.
   }
 }

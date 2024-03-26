@@ -2,9 +2,9 @@ OBJECT Table 6086377 CEM Bank Acc. Statement Line
 {
   OBJECT-PROPERTIES
   {
-    Date=01.02.19;
-    Time=01:00:00;
-    Version List=EMW16.00.10.3.50;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=EMW16.00.10.3.50,KVS14.00;
   }
   PROPERTIES
   {
@@ -13,8 +13,9 @@ OBJECT Table 6086377 CEM Bank Acc. Statement Line
                ERROR(Text000,TABLECAPTION);
              END;
 
-    CaptionML=[DEU=Bankkontoauszugszeile;
-               ENU=Bank Account Statement Line];
+    CaptionML=[DEU=Bankkontoauszugszeile (CEM);
+               ENU=Bank Account Statement Line (CEM)];
+    Description=KVS TableCaption Unique;
   }
   FIELDS
   {
@@ -117,6 +118,14 @@ OBJECT Table 6086377 CEM Bank Acc. Statement Line
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          Change Table Caption (Unique Captions)
+    }
     END.
   }
 }

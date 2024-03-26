@@ -74,7 +74,7 @@ OBJECT Page 5005271 Delivery Reminder Sub.
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Vendor Item No.";
                 Visible=FALSE;
-                ImplicitType=Text20 }
+                ImplicitType=Text30 }
 
     { 1140009;2;Field     ;
                 ToolTipML=[DEU=Gibt entweder den Namen oder eine Beschreibung des Artikels bzw. Sachkontos an.;

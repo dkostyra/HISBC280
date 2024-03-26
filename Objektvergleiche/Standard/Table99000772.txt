@@ -2,9 +2,9 @@ OBJECT Table 99000772 Production BOM Line
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.03,KFW5.00;
+    Version List=NAVW114.03,KFW5.00,KVS14.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -248,6 +248,48 @@ OBJECT Table 99000772 Production BOM Line
                                                    CaptionML=[DEU=Komponentenmenge;
                                                               ENU=Quantity per];
                                                    DecimalPlaces=0:5 }
+    { 50000;  ;Unit Cost           ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Einstandspreis;
+                                                              ENU=Unit Cost];
+                                                   MinValue=0;
+                                                   Description=KVS001.stw;
+                                                   AutoFormatType=2 }
+    { 50001;  ;Cost Amount         ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Einstandsbetrag;
+                                                              ENU=Cost Amount];
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 50002;  ;Net Weight          ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Nettogewicht;
+                                                              ENU=Net Weight];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   Description=KVS001.stw }
+    { 50003;  ;Total Weight        ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Gesamt Nettogewicht;
+                                                              ENU=Total Weight];
+                                                   DecimalPlaces=0:5;
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50004;  ;Direct Unit Cost    ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item."Last Direct Cost" WHERE (No.=FIELD(No.)));
+                                                   CaptionML=[DEU=EK-Preis;
+                                                              ENU=Direct Unit Cost];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50005;  ;Gross Weight        ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Bruttogewicht;
+                                                              ENU=Gross Weight];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   Description=HIS.DAKO }
+    { 50006;  ;Total Gross Weight  ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Gesamt Bruttogewicht;
+                                                              ENU=Total Gross Weight];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   Description=HIS.DAKO }
     { 5048750;;Type Of Part Provided;Option       ;CaptionML=[DEU=Beistellart;
                                                               ENU=Type Of Part Provided];
                                                    OptionCaptionML=[DEU=" ,Auftragsbezogen,Neutral,Lieferant";
@@ -378,6 +420,25 @@ OBJECT Table 99000772 Production BOM Line
       ---------------------------------------------------------------
       01  2007-07-15  USC  44-0004      New fields
                                         - 5048750 "Type Of Part Provided"
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     917          Insert fields
+                                            50000 "Unit Cost" (Decimal)
+                                            50001 "Cost Amount" (Decimal)
+                                            50002 "Net Weight" (Decimal)
+                                            50003 "Total Weight" (Decimal)
+                              992          new Field: Direct Unit Cost
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS083  2020-05-14  DAKO    KVS917       New Fields "Gross Weight", "Total Gross Weight"
     }
     END.
   }

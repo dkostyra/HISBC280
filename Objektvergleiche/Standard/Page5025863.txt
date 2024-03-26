@@ -2,9 +2,9 @@ OBJECT Page 5025863 Job Account Schedule
 {
   OBJECT-PROPERTIES
   {
-    Date=13.08.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA14.00.30;
+    Version List=PSA14.00.30,KVS14.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -230,6 +230,11 @@ OBJECT Page 5025863 Job Account Schedule
                 SourceExpr="Schedule Type";
                 ImplicitType=Option }
 
+    { 50001;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Addition Type";
+                ImplicitType=Option }
+
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob Sollbetr„ge in Berichten als negative Betr„ge mit Minuszeichen und Habenbetr„ge als positive Betr„ge angezeigt werden.;
                            ENU=Specifies whether to show debits in reports as negative amounts with a minus sign and credits as positive amounts.];
@@ -328,6 +333,11 @@ OBJECT Page 5025863 Job Account Schedule
                 SourceExpr="New Page";
                 ImplicitType=Boolean }
 
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Include in Project Control";
+                ImplicitType=Boolean }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -399,6 +409,20 @@ OBJECT Page 5025863 Job Account Schedule
       001 2019-03-14  mr                missing "Schedule Type"
       002 2020-05-25  mr                missing Area
       003 2020-08-06  mr   2713         Field Area deleted again, because of calculaiton Errors. There will be a work Shop if this Area has to be used anymore
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-29  stw     54           New Field Addition Type
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS033  2020-01-02  DAKO                 New Field "Include in Project Control"
     }
     END.
   }

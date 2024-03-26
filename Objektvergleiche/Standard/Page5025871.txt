@@ -2,9 +2,9 @@ OBJECT Page 5025871 Purch. Inv. Led. Entries
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.19;
-    Time=12:00:00;
-    Version List=PSA14.00.10;
+    Date=17.04.23;
+    Time=09:33:33;
+    Version List=PSA14.00.10,KVS14.31;
   }
   PROPERTIES
   {
@@ -82,10 +82,22 @@ OBJECT Page 5025871 Purch. Inv. Led. Entries
                                  JobLedgerEntry.SETRANGE("Cust. / Vend Type",JobLedgerEntry."Cust. / Vend Type"::" "); //keine Posten aus EK-Rechnungen
                                  //stop psa006.mr
                                  JobLedgerEntry.FILTERGROUP(0);
-                                 JobLedgerEntry.SETRANGE("Work Package Code",PurchLine."Work Package Code");
-                                 JobLedgerEntry.SETRANGE("Phase Code",PurchLine."Phase Code");
-                                 JobLedgerEntry.SETRANGE("Task Code",PurchLine."Task Code");
-                                 JobLedgerEntry.SETRANGE("Step Code",PurchLine."Step Code");
+                                 // HIS.DAKO++
+                                 IF PurchLine."Work Package Code" <> '' THEN
+                                 // HIS.DAKO++
+                                   JobLedgerEntry.SETRANGE("Work Package Code",PurchLine."Work Package Code");
+                                 // HIS.DAKO++
+                                 IF PurchLine."Phase Code" <> '' THEN
+                                 // HIS.DAKO++
+                                   JobLedgerEntry.SETRANGE("Phase Code",PurchLine."Phase Code");
+                                 // HIS.DAKO++
+                                 IF PurchLine."Task Code" <> '' THEN
+                                 // HIS.DAKO++
+                                   JobLedgerEntry.SETRANGE("Task Code",PurchLine."Task Code");
+                                 // HIS.DAKO++
+                                 IF PurchLine."Step Code" <> '' THEN
+                                 // HIS.DAKO++
+                                   JobLedgerEntry.SETRANGE("Step Code",PurchLine."Step Code");
                                  IF PurchLine."To-Do No." <> '' THEN
                                    JobLedgerEntry.SETRANGE("To-Do No.",PurchLine."To-Do No.");
                                  //start psa006.mr

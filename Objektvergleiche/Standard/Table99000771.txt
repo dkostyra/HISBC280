@@ -2,9 +2,9 @@ OBJECT Table 99000771 Production BOM Header
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.04;
+    Version List=NAVW114.04,KVS14.00;
   }
   PROPERTIES
   {
@@ -137,6 +137,20 @@ OBJECT Table 99000771 Production BOM Header
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
+    { 50000;  ;Total Cost Amount   ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Production BOM Line"."Cost Amount" WHERE (Production BOM No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Gesamtwert;
+                                                              ENU=Total Cost Amount];
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 50001;  ;Total Weight        ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Production BOM Line"."Total Gross Weight" WHERE (Production BOM No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Gesamtgewicht;
+                                                              ENU=Total Weight];
+                                                   DecimalPlaces=0:5;
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -189,6 +203,16 @@ OBJECT Table 99000771 Production BOM Header
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw      917          Insert fields
+                                              50000 "Total Cost Amount" (Decimal)
+                                              50001 "Total Weight" (Decimal)
+    }
     END.
   }
 }

@@ -1,4 +1,4 @@
-codeunit 50028 "Order Conf. - Conv. Cal.Week"
+codeunit 50028 HISOrderConfConvCalWeek
 {
     // ---------------------------------------------------------------
     // KUMAVISION AG

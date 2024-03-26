@@ -2,15 +2,15 @@ OBJECT Table 5483762 QME - Comment Line
 {
   OBJECT-PROPERTIES
   {
-    Date=22.05.18;
-    Time=13:00:00;
-    Version List=QME1.06.12;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=QME1.06.12,KVS14.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Bemerkungszeile;
-               ENU=Comment Line;
-               DEA=Bemerkungszeile];
+    CaptionML=[DEU=Bemerkungszeile (QME);
+               ENU=Comment Line (QME);
+               DEA=Bemerkungszeile (QME)];
     LookupPageID=Page5483763;
     DrillDownPageID=Page5483763;
   }
@@ -71,6 +71,13 @@ OBJECT Table 5483762 QME - Comment Line
       QEF1.00.JK   2016-08-12         Åbernommen aus QIM. Offset: -5160000
       DQ1.00.08.TS 2017-01-27         Captions umbenannt
       DQ1.01       2017-02-15         Release 1.01
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-20  stw     1594         Make Caption Unique
     }
     END.
   }

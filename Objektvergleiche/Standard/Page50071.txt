@@ -1,15 +1,16 @@
-OBJECT Page 50071 My Object List
+OBJECT Page 50071 ECM-Sub Document Type
 {
   OBJECT-PROPERTIES
   {
-    Date=19.02.21;
-    Time=13:55:28;
-    Modified=Yes;
-    Version List=;
+    Date=08.04.22;
+    Time=12:00:00;
+    Version List=KVSECM14.00;
   }
   PROPERTIES
   {
-    SourceTable=Table50004;
+    CaptionML=[DEU=ECM-Sub Dokumenten-Typ;
+               ENU=ECM-Sub Document Type];
+    SourceTable=Table50041;
     PageType=List;
   }
   CONTROLS
@@ -22,86 +23,30 @@ OBJECT Page 50071 My Object List
                 GroupType=Repeater }
 
     { 50002;2  ;Field     ;
-                SourceExpr=Type;
-                ImplicitType=Integer }
-
-    { 50003;2  ;Field     ;
-                SourceExpr=ID;
-                ImplicitType=Integer }
-
-    { 50004;2  ;Field     ;
-                SourceExpr=Name;
-                ImplicitType=Text100 }
-
-    { 50005;2  ;Field     ;
-                SourceExpr=Modified;
-                ImplicitType=Boolean }
-
-    { 50006;2  ;Field     ;
-                SourceExpr="Version List";
-                ImplicitType=Text250 }
-
-    { 50007;2  ;Field     ;
-                SourceExpr=Date;
-                ImplicitType=Date }
-
-    { 50008;2  ;Field     ;
-                SourceExpr=Time;
-                ImplicitType=Time }
-
-    { 50009;2  ;Field     ;
-                SourceExpr=Compiled;
-                ImplicitType=Boolean }
-
-    { 50010;2  ;Field     ;
-                SourceExpr=Locked;
-                ImplicitType=Boolean }
-
-    { 50011;2  ;Field     ;
-                SourceExpr="Locked By";
+                SourceExpr="Document Type";
                 ImplicitType=Code20 }
 
-    { 50012;2  ;Field     ;
-                SourceExpr=Database;
-                ImplicitType=Code10 }
+    { 50003;2  ;Field     ;
+                SourceExpr="Document Subtype";
+                ImplicitType=Text30 }
 
-    { 50013;2  ;Field     ;
-                SourceExpr="No. of Versions";
-                ImplicitType=Integer }
-
-    { 50014;2  ;Field     ;
-                SourceExpr=Present;
-                ImplicitType=Boolean }
-
-    { 50015;2  ;Field     ;
-                SourceExpr="Same Version";
-                ImplicitType=Boolean }
-
-    { 50016;2  ;Field     ;
-                SourceExpr="Missing Version";
-                ImplicitType=Text250 }
-
-    { 50017;2  ;Field     ;
-                SourceExpr="Unknown Version";
-                ImplicitType=Text250 }
-
-    { 50018;2  ;Field     ;
-                SourceExpr="Known Version";
-                ImplicitType=Text250 }
-
-    { 50019;2  ;Field     ;
-                SourceExpr="Version Action";
-                ImplicitType=Option }
-
-    { 50020;2  ;Field     ;
-                SourceExpr=Licensed;
-                ImplicitType=Boolean }
+    { 50004;2  ;Field     ;
+                SourceExpr=Description;
+                ImplicitType=Text100 }
 
   }
   CODE
   {
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION AG  KVS
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001         2022-02-17  HHX24   1596       Page created
+    }
     END.
   }
 }

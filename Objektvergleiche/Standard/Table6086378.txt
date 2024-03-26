@@ -2,14 +2,15 @@ OBJECT Table 6086378 CEM Bank Stat. Matching Buffer
 {
   OBJECT-PROPERTIES
   {
-    Date=10.01.19;
-    Time=01:00:00;
-    Version List=EMW16.00.10.3.50;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=EMW16.00.10.3.50,KVS14.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Bankauszug Abstimmungspuffer;
-               ENU=Bank Statement Matching Buffer];
+    CaptionML=[DEU=Bankauszug Abstimmungspuffer (CEM);
+               ENU=Bank Statement Matching Buffer (CEM)];
+    Description=KVS Table Caption Unique;
     LookupPageID=Page6086419;
     DrillDownPageID=Page6086419;
   }
@@ -46,6 +47,14 @@ OBJECT Table 6086378 CEM Bank Stat. Matching Buffer
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          Change Table Caption (Unique Captions)
+    }
     END.
   }
 }

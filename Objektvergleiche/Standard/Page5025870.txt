@@ -2,9 +2,9 @@ OBJECT Page 5025870 PSP Lines
 {
   OBJECT-PROPERTIES
   {
-    Date=28.10.15;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA8.00.30;
+    Version List=PSA8.00.30,KVS14.00;
   }
   PROPERTIES
   {
@@ -80,6 +80,20 @@ OBJECT Page 5025870 PSP Lines
                 HideValue=IsNotWorkPackageLine;
                 ImplicitType=Decimal }
 
+    { 50001;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Outline Agreement Performance";
+                OnValidate=BEGIN
+                             CurrPage.SAVERECORD;
+                           END;
+
+                ImplicitType=Boolean }
+
+    { 50000;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Outline Agreement No.";
+                ImplicitType=Code20 }
+
     { 5025874;2;Field     ;
                 ApplicationArea=#KVSPSABasic;
                 SourceExpr="Work Type Code";
@@ -90,6 +104,41 @@ OBJECT Page 5025870 PSP Lines
                 SourceExpr="Qty. (Job Budget)";
                 Visible=FALSE;
                 HideValue=IsNotWorkPackageLine;
+                ImplicitType=Decimal }
+
+    { 50008;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50007;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50006;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Administr. Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50005;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50004;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50003;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Total Cost w. Oh. (LCY)";
                 ImplicitType=Decimal }
 
     { 5025871;2;Field     ;
@@ -120,10 +169,80 @@ OBJECT Page 5025870 PSP Lines
                 SourceExpr="Total Cost (LCY)";
                 ImplicitType=Decimal }
 
+    { 50015;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50014;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50013;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Administration Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50012;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50011;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50010;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50009;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="PSP Total Cost with Oh. (LCY)";
+                ImplicitType=Decimal }
+
     { 5025864;2;Field     ;
                 ApplicationArea=#KVSPSABasic;
                 SourceExpr="Usage Total Cost (LCY)";
                 Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50022;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50021;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50020;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Administration Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50018;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50019;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50017;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50016;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Total Cost with Oh. (LCY)";
                 ImplicitType=Decimal }
 
     { 5025866;2;Field     ;
@@ -180,6 +299,71 @@ OBJECT Page 5025870 PSP Lines
                 Visible=FALSE;
                 ImplicitType=Boolean }
 
+    { 50034;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr=Addendum;
+                Visible=FALSE;
+                ImplicitType=Boolean }
+
+    { 50033;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Effort Range Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50032;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Quantity FC";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50031;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Total Cost (LCY) FC";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50030;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Total Price (LCY) FC";
+                Visible=FALSE;
+                ImplicitType=Decimal }
+
+    { 50029;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50028;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50027;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Administration Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50026;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50025;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50024;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50023;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="FC Total Cost with Oh. (LCY)";
+                ImplicitType=Decimal }
+
   }
   CODE
   {
@@ -206,6 +390,16 @@ OBJECT Page 5025870 PSP Lines
                                         - "Fixed Starting Date"
                                         - "Fixed Ending date"
       003 2015-07-03  stw  811          Field "No Transfer To TempVision" (Visible No)
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-29  stw     39           Add "Outline Agreement No.", Outline Agreement Performance
+                              51           New Fields Addendum, Effort Range Code
+                              50           Show New Forecasts Fields Quantity FC, Total Cost (LCY) FC, Total Price (LCY) FC
+                              54           Add Several new Fields for Additions
     }
     END.
   }

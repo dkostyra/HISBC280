@@ -2,9 +2,9 @@ OBJECT Table 6085573 CDC Document Capture Setup
 {
   OBJECT-PROPERTIES
   {
-    Date=09.08.21;
-    Time=01:00:00;
-    Version List=DCW17.00.00.8.00;
+    Date=19.10.22;
+    Time=09:46:20;
+    Version List=DCW17.00.00.8.00,ECM14.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -690,6 +690,39 @@ OBJECT Table 6085573 CDC Document Capture Setup
     { 201 ;   ;Show Std. Purch. UI Elements;Boolean;
                                                    CaptionML=[DEU=Zeige Standard UI-Elemente fÅr den Einkauf an;
                                                               ENU=Show Standard Purchase UI Elements] }
+    { 50000;  ;Fieldmapping Guar. Cust.;Integer   ;TableRelation="Fieldmapping Header"."Entry No.";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Fieldmapping BÅrgschaft Debitor;
+                                                              ENU=Fieldmapping Guarantee Statement Customer];
+                                                   Description=KVS002.TEN }
+    { 50001;  ;Fieldmapping Guar. Vend.;Integer   ;TableRelation="Fieldmapping Header"."Entry No.";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Fieldmapping BÅrgschaft Kreditor;
+                                                              ENU=Fieldmapping Guarantee Statement Vendor];
+                                                   Description=KVS002.TEN }
+    { 75001;  ;Multi-Line Recognition Mode;Option ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mehrzeilige Erkennung Modus;
+                                                              ENU=Multi-Line Recognition Mode];
+                                                   OptionCaptionML=[DEU=" ,Manuell,Komfort";
+                                                                    ENU=" ,Manually,Comfort"];
+                                                   OptionString=[ ,Manually,Comfort];
+                                                   Description=KVS001.stw (KDC?) }
+    { 75010;  ;Multi-Line Wizard Example 1;BLOB   ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Assistent fÅr Mehrzeilige Erkennung: Beispiel 1;
+                                                              ENU=Multi-Line Wizard Example 1];
+                                                   Description=KVS001.stw (KDC?) }
+    { 75011;  ;Multi-Line Wizard Example 2;BLOB   ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Assistent fÅr Mehrzeilige Erkennung: Beispiel 2;
+                                                              ENU=Multi-Line Wizard Example 2];
+                                                   Description=KVS001.stw (KDC?) }
+    { 75012;  ;Multi-Line Wizard Example 3;BLOB   ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Assistent fÅr Mehrzeilige Erkennung: Beispiel 3;
+                                                              ENU=Multi-Line Wizard Example 3];
+                                                   Description=KVS001.stw (KDC?) }
+    { 75013;  ;Multi-Line Wizard Example 4;BLOB   ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Assistent fÅr Mehrzeilige Erkennung: Beispiel 4;
+                                                              ENU=Multi-Line Wizard Example 4];
+                                                   Description=KVS001.stw (KDC?) }
   }
   KEYS
   {
@@ -1178,6 +1211,23 @@ OBJECT Table 6085573 CDC Document Capture Setup
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw                  MultiLine Recognition:
+                                           Fields added:
+                                           - 75001 "Multi-Line Recognition Mode"
+                                           - 75010 "Multi-Line Wizard Example 1"
+                                           - 75011 "Multi-Line Wizard Example 2"
+                                           - 75012 "Multi-Line Wizard Example 3"
+                                           - 75013 "Multi-Line Wizard Example 4"
+      002 2022-02-21  TEN  1622         Fields added:
+                                        - 50000 "Fieldmapping Guar. Cust."
+                                        - 50001 "Fieldmapping Guar. Vend."
+    }
     END.
   }
 }

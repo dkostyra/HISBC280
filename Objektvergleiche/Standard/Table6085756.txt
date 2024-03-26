@@ -2,9 +2,9 @@ OBJECT Table 6085756 CDC Temp. Document
 {
   OBJECT-PROPERTIES
   {
-    Date=04.03.19;
-    Time=01:00:00;
-    Version List=DCW13.70.00.5.50;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW13.70.00.5.50,KVS14.00;
   }
   PROPERTIES
   {
@@ -12,8 +12,9 @@ OBJECT Table 6085756 CDC Temp. Document
                TESTFIELD("Is Group",FALSE);
              END;
 
-    CaptionML=[DEU=Dokument;
-               ENU=Document];
+    CaptionML=[DEU=Temp. Dokument (CDC);
+               ENU=Temp. Document (CDC)];
+    Description=KVS Table Caption Unique;
   }
   FIELDS
   {
@@ -85,6 +86,14 @@ OBJECT Table 6085756 CDC Temp. Document
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          Change Table Caption (Unique Captions)
+    }
     END.
   }
 }

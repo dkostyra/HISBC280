@@ -2,9 +2,9 @@ OBJECT Table 6086359 CEM Attachment
 {
   OBJECT-PROPERTIES
   {
-    Date=22.07.21;
-    Time=01:00:00;
-    Version List=EMW16.00.10.8.00;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=EMW16.00.10.8.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -41,8 +41,9 @@ OBJECT Table 6086359 CEM Attachment
                ClearPages;
              END;
 
-    CaptionML=[DEU=Anhang;
-               ENU=Attachment];
+    CaptionML=[DEU=Anhang (CEM);
+               ENU=Attachment (CEM)];
+    Description=KVS Table Caption Unique;
     LookupPageID=Page6086333;
     DrillDownPageID=Page6086333;
   }
@@ -391,6 +392,14 @@ OBJECT Table 6086359 CEM Attachment
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          Change Table Caption (Unique Captions)
+    }
     END.
   }
 }

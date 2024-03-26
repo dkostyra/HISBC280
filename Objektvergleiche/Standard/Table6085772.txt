@@ -2,9 +2,9 @@ OBJECT Table 6085772 CDC Temp. Display Document
 {
   OBJECT-PROPERTIES
   {
-    Date=06.08.21;
-    Time=01:00:00;
-    Version List=DCW13.70.00.8.00;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW13.70.00.8.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -65,8 +65,9 @@ OBJECT Table 6085772 CDC Temp. Display Document
                END;
              END;
 
-    CaptionML=[DEU=Dokument;
-               ENU=Document];
+    CaptionML=[DEU=Anzeige Dokument (CDC);
+               ENU=Display Document (CDC)];
+    Description=KVS Table Caption Unique;
   }
   FIELDS
   {
@@ -302,6 +303,14 @@ OBJECT Table 6085772 CDC Temp. Display Document
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          Change Table Caption (Unique Captions)
+    }
     END.
   }
 }

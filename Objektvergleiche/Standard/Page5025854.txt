@@ -2,9 +2,9 @@ OBJECT Page 5025854 Job-Time Ledger Entries
 {
   OBJECT-PROPERTIES
   {
-    Date=11.10.17;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA10.00.40;
+    Version List=PSA10.00.40,HIS14.00;
   }
   PROPERTIES
   {
@@ -284,6 +284,17 @@ OBJECT Page 5025854 Job-Time Ledger Entries
                 Editable=FALSE;
                 ImplicitType=Integer }
 
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Shortcut Dimension 1 Code";
+                ImplicitType=Code20 }
+
+    { 50001;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
   }
   CODE
   {
@@ -351,6 +362,13 @@ OBJECT Page 5025854 Job-Time Ledger Entries
       021 2014-02-27  stw  397          Delete Job To-Do.
       022 2014-07-21  stw  2014-07-21   Only Description/Description 2 Editable
       023 2014-12-14  dde  954          call "CheckModifyPermissions" in "OnModifyRecord Trigger
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS352  2021-11-04  DAKO    200054843    New Fields "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code"
     }
     END.
   }

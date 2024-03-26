@@ -2,9 +2,9 @@ OBJECT Table 6086376 CEM Bank Account Statement
 {
   OBJECT-PROPERTIES
   {
-    Date=01.02.19;
-    Time=01:00:00;
-    Version List=EMW16.00.10.3.50;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=EMW16.00.10.3.50,KVS14.00;
   }
   PROPERTIES
   {
@@ -20,8 +20,9 @@ OBJECT Table 6086376 CEM Bank Account Statement
                ERROR(Text000,TABLECAPTION);
              END;
 
-    CaptionML=[DEU=Bankkontoauszug;
-               ENU=Bank Account Statement];
+    CaptionML=[DEU=Bankkontoauszug (CEM);
+               ENU=Bank Account Statement (CEM)];
+    Description=KVS TableCaption Unique;
     LookupPageID=Page6086417;
   }
   FIELDS
@@ -74,6 +75,14 @@ OBJECT Table 6086376 CEM Bank Account Statement
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          Change Table Caption (Unique Captions)
+    }
     END.
   }
 }

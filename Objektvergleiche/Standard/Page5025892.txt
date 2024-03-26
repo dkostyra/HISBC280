@@ -2,9 +2,9 @@ OBJECT Page 5025892 Time Sheet PSA
 {
   OBJECT-PROPERTIES
   {
-    Date=26.02.20;
-    Time=12:00:00;
-    Version List=PSA14.00.20;
+    Date=06.11.23;
+    Time=14:31:04;
+    Version List=PSA14.00.20,ECM14.00,KVS14.38;
   }
   PROPERTIES
   {
@@ -39,6 +39,11 @@ OBJECT Page 5025892 Time Sheet PSA
                  // start psa020.dm
                  InitProgressFields;
                  // stop psa020.dm
+                 // Start KVS004 + KVS008.mfe
+                 IF CURRENTCLIENTTYPE = CLIENTTYPE::Windows THEN
+                   FilePlanActive := GeneralLib.ECMActive(DATABASE::"Time Sheet Line",2);
+                 // FilePlanActive := GeneralLib.ECMActive(DATABASE::"Time Sheet Line",2);
+                 // Stop KVS004 + KVS008.mfe
                END;
 
     OnAfterGetRecord=BEGIN
@@ -46,6 +51,12 @@ OBJECT Page 5025892 Time Sheet PSA
                        // Start psa01.dde
                        CALCFIELDS("Resource No.");
                        // Stop psa01.dde
+
+                       // Start KVS004
+                       IF FilePlanActive THEN BEGIN
+                         CurrPage."FilePlan Line".PAGE.InitECMBridge('Time Sheet Line','',0,0,TRUE,CurrPage.OBJECTID);
+                       END;
+                       // Stop KVS004
                      END;
 
     OnNewRecord=BEGIN
@@ -64,6 +75,17 @@ OBJECT Page 5025892 Time Sheet PSA
                   CLEAR(InternalTextData);
                   // STOP PSA004.stw + PSA017.stw
                 END;
+
+    OnDeleteRecord=BEGIN
+                     // Start KVS005
+                     // Start KVS008.mfe
+                     IF CURRENTCLIENTTYPE = CLIENTTYPE::Windows THEN
+                       EcmRemoveJobNoFromDocs("Job No.","Time Sheet No.");
+                     // EcmRemoveJobNoFromDocs("Job No.","Time Sheet No.");
+                     // Stop KVS008.mfe
+                     EXIT(TRUE);
+                     // Stop KVS005
+                   END;
 
     ActionList=ACTIONS
     {

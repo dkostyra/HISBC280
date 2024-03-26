@@ -2,14 +2,16 @@ OBJECT Table 6085702 CDC Purchase Line Relationship
 {
   OBJECT-PROPERTIES
   {
-    Date=24.01.19;
-    Time=01:00:00;
-    Version List=DCW13.70.00.5.50;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW13.70.00.5.50,HIS14.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Einkaufszeilenbeziehung;
                ENU=Purchase Line Relationship];
+    Description=KVSHIS: Add LookupPageID;
+    LookupPageID=Page50006;
   }
   FIELDS
   {
@@ -52,6 +54,7 @@ OBJECT Table 6085702 CDC Purchase Line Relationship
   }
   FIELDGROUPS
   {
+    { 1   ;DropDown            ;Document Type,Document No.,Related Document Type,Related Document No. }
   }
   CODE
   {
@@ -65,6 +68,15 @@ OBJECT Table 6085702 CDC Purchase Line Relationship
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS012  2019-10-04  DAKO                 Lookup Page defined.
+      002 HIS012  2019-10-07  DAKO                 Field Group defined.
+    }
     END.
   }
 }

@@ -2,10 +2,9 @@ OBJECT Page 50022 Excel Mapping List
 {
   OBJECT-PROPERTIES
   {
-    Date=18.10.21;
-    Time=12:15:49;
-    Modified=Yes;
-    Version List=HIS105,KVS027;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=HIS14.00;
   }
   PROPERTIES
   {

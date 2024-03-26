@@ -2,9 +2,9 @@ OBJECT Table 6086368 CEM Default Dimension
 {
   OBJECT-PROPERTIES
   {
-    Date=10.08.20;
-    Time=01:00:00;
-    Version List=EMW16.00.10.6.50;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=EMW16.00.10.6.50,KVS14.00;
   }
   PROPERTIES
   {
@@ -36,8 +36,9 @@ OBJECT Table 6086368 CEM Default Dimension
                ERROR(Text000,TABLECAPTION);
              END;
 
-    CaptionML=[DEU=Standard Dimension;
-               ENU=Default Dimension];
+    CaptionML=[DEU=Standard Dimension (CEM);
+               ENU=Default Dimension (CEM)];
+    Description=KVS TAble Caption Unique;
   }
   FIELDS
   {
@@ -171,6 +172,14 @@ OBJECT Table 6086368 CEM Default Dimension
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          Change Table Caption (Unique Captions)
+    }
     END.
   }
 }

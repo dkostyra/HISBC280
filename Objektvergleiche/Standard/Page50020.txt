@@ -2,10 +2,9 @@ OBJECT Page 50020 Excel Mapping Card
 {
   OBJECT-PROPERTIES
   {
-    Date=18.10.21;
-    Time=12:15:43;
-    Modified=Yes;
-    Version List=HIS105,KVS035;
+    Date=19.12.23;
+    Time=11:02:15;
+    Version List=HIS14.00,KVS14.39;
   }
   PROPERTIES
   {
@@ -177,14 +176,6 @@ OBJECT Page 50020 Excel Mapping Card
                 SourceExpr=Description;
                 ImplicitType=Text50 }
 
-    { 50004;2  ;Field     ;
-                SourceExpr="Import Only";
-                ImplicitType=Boolean }
-
-    { 50005;2  ;Field     ;
-                SourceExpr="Run Insert Trigger";
-                ImplicitType=Boolean }
-
     { 60004;2  ;Field     ;
                 SourceExpr="Main Table No.";
                 OnValidate=VAR
@@ -213,6 +204,10 @@ OBJECT Page 50020 Excel Mapping Card
                              "Main Field No." := 0;
                              "Main Field 2 No."  := 0;
                              "Main Field 3 No." := 0;
+                             "Main Field 4 No." := 0;
+                             "Main Field 5 No." := 0;
+                             "Main Field 6 No." := 0;
+                             "Main Field 7 No." := 0;
                              FOR j := 1 TO KeyRef.FIELDCOUNT DO BEGIN
                                CLEAR(FieldRef);
                                FieldRef := KeyRef.FIELDINDEX(j);
@@ -232,12 +227,31 @@ OBJECT Page 50020 Excel Mapping Card
                                  "Main Field 4 No." := FieldRef.NUMBER;
                                  ViewFormula := ViewFormula + STRSUBSTNO(',%1=CONST(',FieldRef.NAME) + '%4)';
                                END;
+                               IF j = 5 THEN BEGIN
+                                 "Main Field 5 No." := FieldRef.NUMBER;
+                                 ViewFormula := ViewFormula + STRSUBSTNO(',%1=CONST(',FieldRef.NAME) + '%5)';
+                               END;
+                               IF j = 6 THEN BEGIN
+                                 "Main Field 6 No." := FieldRef.NUMBER;
+                                 ViewFormula := ViewFormula + STRSUBSTNO(',%1=CONST(',FieldRef.NAME) + '%6)';
+                               END;
+                               IF j = 7 THEN BEGIN
+                                 "Main Field 7 No." := FieldRef.NUMBER;
+                                 ViewFormula := ViewFormula + STRSUBSTNO(',%1=CONST(',FieldRef.NAME) + '%7)';
+                               END;
                              END;
                              ViewFormula := ViewFormula + ')';
                              FOR j := 1 TO KeyRef.FIELDCOUNT DO BEGIN
                                CLEAR(FieldRef);
                                FieldRef := KeyRef.FIELDINDEX(j);
-
+                               ExMap.INIT;
+                               ExMap."Report No." := Rec."Nr.";
+                               ExMap.Position := j;
+                               ExMap.VALIDATE("Source Table No.",Rec."Main Table No.");
+                               ExMap."View Formula" := ViewFormula;
+                               ExMap.VALIDATE("Source Field No.",FieldRef.NUMBER);
+                               ExMap.INSERT(TRUE);
+                               {
                                IF j = 1 THEN BEGIN
                                  ExMap.INIT;
                                  ExMap."Report No." := Rec."Nr.";
@@ -274,6 +288,7 @@ OBJECT Page 50020 Excel Mapping Card
                                  ExMap.VALIDATE("Source Field No.",FieldRef.NUMBER);
                                  ExMap.INSERT(TRUE);
                                END;
+                               }
                              END;
                              CurrPage.UPDATE;
                            END;
@@ -292,7 +307,31 @@ OBJECT Page 50020 Excel Mapping Card
                 SourceExpr=Key;
                 ImplicitType=Text250 }
 
-    { 60021;2  ;Field     ;
+    { 60011;2  ;Field     ;
+                SourceExpr="View Formula";
+                ImplicitType=Text250 }
+
+    { 60033;2  ;Field     ;
+                SourceExpr="Detail Table No.";
+                ImplicitType=Integer }
+
+    { 60029;2  ;Field     ;
+                SourceExpr="New Tab per Record";
+                ImplicitType=Boolean }
+
+    { 60032;2  ;Field     ;
+                SourceExpr="New Tab Main Field Ref.";
+                ImplicitType=Integer }
+
+    { 60028;2  ;Field     ;
+                SourceExpr=Status;
+                ImplicitType=Option }
+
+    { 50004;1  ;Group     ;
+                Name=Filter and Integration;
+                GroupType=Group }
+
+    { 50017;2  ;Field     ;
                 Lookup=Yes;
                 SourceExpr="Parameter Field No.";
                 LookupPageID=Fields Lookup;
@@ -304,11 +343,11 @@ OBJECT Page 50020 Excel Mapping Card
 
                 ImplicitType=Integer }
 
-    { 60022;2  ;Field     ;
+    { 50016;2  ;Field     ;
                 SourceExpr="Parameter Field Name";
                 ImplicitType=Text100 }
 
-    { 60023;2  ;Field     ;
+    { 50015;2  ;Field     ;
                 ToolTipML=[DEU=%1 fÅr Kopfansichtsfilter;
                            ENU=%1 for Header View Filter];
                 SourceExpr="Parameter Field Value";
@@ -335,49 +374,65 @@ OBJECT Page 50020 Excel Mapping Card
 
                 ImplicitType=Text100 }
 
-    { 60011;2  ;Field     ;
-                SourceExpr="View Formula";
-                ImplicitType=Text250 }
-
-    { 60012;2  ;Field     ;
+    { 50014;2  ;Field     ;
                 ToolTipML=[DEU=%6 fÅr Kopfansichtsfilter, %6 fÅr Zeilenansichtsfilter;
                            ENU="%6 for Header View Filter, %6 for Line View Filter "];
                 SourceExpr="Date Filter";
                 ImplicitType=Text30 }
 
-    { 60034;2  ;Field     ;
+    { 50008;2  ;Field     ;
                 ToolTipML=[DEU=%7 fÅr Kopfansichtsfilter, %7 fÅr Zeilenansichtsfilter;
                            ENU=%7 for Header View Filter, %7 for Line View Filter];
                 SourceExpr="Period Filter";
                 ImplicitType=Option }
 
-    { 60029;2  ;Field     ;
-                SourceExpr="New Tab per Record";
-                ImplicitType=Boolean }
-
-    { 60032;2  ;Field     ;
-                SourceExpr="New Tab Main Field Ref.";
-                ImplicitType=Integer }
-
-    { 60033;2  ;Field     ;
-                SourceExpr="Detail Table No.";
-                ImplicitType=Integer }
-
-    { 50006;2  ;Field     ;
+    { 50007;2  ;Field     ;
                 SourceExpr="Pre-Processing Codeunit";
                 ImplicitType=Integer }
 
-    { 50007;2  ;Field     ;
+    { 50006;2  ;Field     ;
                 SourceExpr="Post-Processing Codeunit";
                 ImplicitType=Integer }
 
-    { 60028;2  ;Field     ;
-                SourceExpr=Status;
-                ImplicitType=Option }
-
-    { 60035;2  ;Field     ;
+    { 50005;2  ;Field     ;
                 SourceExpr="Page ID";
                 ImplicitType=Integer }
+
+    { 50025;2  ;Field     ;
+                SourceExpr=Company;
+                ImplicitType=Text50 }
+
+    { 50009;1  ;Group     ;
+                Name=Import;
+                GroupType=Group }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Import Only";
+                ImplicitType=Boolean }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Run Insert Trigger";
+                ImplicitType=Boolean }
+
+    { 50027;2  ;Field     ;
+                SourceExpr="Delayed Insert";
+                ImplicitType=Boolean }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="First Data Row";
+                ImplicitType=Integer }
+
+    { 50018;2  ;Field     ;
+                SourceExpr="No Header Info";
+                ImplicitType=Boolean }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Import Reference Column No.";
+                ImplicitType=Integer }
+
+    { 50026;2  ;Field     ;
+                SourceExpr="Import Sheet Name";
+                ImplicitType=Text30 }
 
     { 60018;1  ;Group     ;
                 Name=Main Fields;
@@ -431,6 +486,18 @@ OBJECT Page 50020 Excel Mapping Card
                 DrillDownPageID=Fields Lookup;
                 ImplicitType=Integer }
 
+    { 50019;2  ;Field     ;
+                SourceExpr="Main Field 5 No.";
+                ImplicitType=Integer }
+
+    { 50020;2  ;Field     ;
+                SourceExpr="Main Field 6 No.";
+                ImplicitType=Integer }
+
+    { 50021;2  ;Field     ;
+                SourceExpr="Main Field 7 No.";
+                ImplicitType=Integer }
+
     { 60024;2  ;Field     ;
                 Lookup=Yes;
                 SourceExpr="Date Filter Field No.";
@@ -458,6 +525,18 @@ OBJECT Page 50020 Excel Mapping Card
     { 60031;2  ;Field     ;
                 SourceExpr="Main Field 4 Name";
                 Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 50022;2  ;Field     ;
+                SourceExpr="Main Field 5 Name";
+                ImplicitType=Text100 }
+
+    { 50023;2  ;Field     ;
+                SourceExpr="Main Field 6 Name";
+                ImplicitType=Text100 }
+
+    { 50024;2  ;Field     ;
+                SourceExpr="Main Field 7 Name";
                 ImplicitType=Text100 }
 
     { 60025;2  ;Field     ;

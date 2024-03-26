@@ -2,9 +2,9 @@ OBJECT Table 6085599 CDC Temp. Document Page
 {
   OBJECT-PROPERTIES
   {
-    Date=27.11.19;
-    Time=01:00:00;
-    Version List=DCW13.70.00.6.00;
+    Date=18.11.22;
+    Time=09:38:54;
+    Version List=DCW13.70.00.6.00,HIS14.01,KVS14.09;
   }
   PROPERTIES
   {
@@ -28,6 +28,16 @@ OBJECT Table 6085599 CDC Temp. Document Page
                                                               ENU=Document Category Code] }
     { 7   ;   ;Display Document No.;Code20        ;CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.] }
+    { 50000;  ;E-Mail Date         ;DateTime      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CDC Document"."E-Mail Date" WHERE (No.=FIELD(Document No.)));
+                                                   CaptionML=[DEU=E-Mail Datum;
+                                                              ENU=Email Date];
+                                                   Editable=No }
+    { 50001;  ;E-Mail Subject      ;Text200       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("CDC Document"."E-Mail Subject" WHERE (No.=FIELD(Document No.)));
+                                                   CaptionML=[DEU=E-Mail Betreff;
+                                                              ENU=Email Subject];
+                                                   Editable=No }
   }
   KEYS
   {
@@ -75,6 +85,9 @@ OBJECT Table 6085599 CDC Temp. Document Page
     END;
 
     BEGIN
+    {
+      HIS.DAKO 2022-11-18  New Fields "E-Mail Date", "E-Mail Subject"
+    }
     END.
   }
 }

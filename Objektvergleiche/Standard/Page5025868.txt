@@ -106,7 +106,7 @@ OBJECT Page 5025868 Job Account Card
     { 1109600004;2;Field  ;
                 ApplicationArea=#KVSPSAJobAcc;
                 SourceExpr="Creation UserID";
-                ImplicitType=Code20 }
+                ImplicitType=Code50 }
 
     { 1904602201;1;Group  ;
                 CaptionML=[DEU=Konsolidierung;

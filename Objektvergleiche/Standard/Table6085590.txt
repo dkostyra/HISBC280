@@ -2,9 +2,9 @@ OBJECT Table 6085590 CDC Document
 {
   OBJECT-PROPERTIES
   {
-    Date=20.08.21;
-    Time=01:00:00;
-    Version List=DCW13.70.00.8.00;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW13.70.00.8.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -101,8 +101,9 @@ OBJECT Table 6085590 CDC Document
                ERROR(Text001,TABLECAPTION);
              END;
 
-    CaptionML=[DEU=Dokument;
-               ENU=Document];
+    CaptionML=[DEU=Dokument (CDC);
+               ENU=Document (CDC)];
+    Description=KVS: Table Caption Unique;
     LookupPageID=Page6085598;
     DrillDownPageID=Page6085598;
   }
@@ -1953,6 +1954,14 @@ OBJECT Table 6085590 CDC Document
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          Change Table Caption (Unique Captions)
+    }
     END.
   }
 }

@@ -2,9 +2,9 @@ OBJECT Page 5025869 Chart of Job Accounts
 {
   OBJECT-PROPERTIES
   {
-    Date=01.02.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA13.00;
+    Version List=PSA13.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -130,6 +130,11 @@ OBJECT Page 5025869 Chart of Job Accounts
                 SourceExpr="Commitment (LCY)";
                 ImplicitType=Decimal }
 
+    { 50000;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Amt. Rcd. Not Inv. (LCY)";
+                ImplicitType=Decimal }
+
     { 1109600014;2;Field  ;
                 ApplicationArea=#KVSPSAJobAcc;
                 SourceExpr="Time Commitment Cost (LCY)";
@@ -176,6 +181,13 @@ OBJECT Page 5025869 Chart of Job Accounts
       02  2005-03-07  mr                New Field "Commitment"
       03  2005-09-30  mr   ST7-0090     new Field "Time Commitment Cost"
       004 2014-02-25  stw  94           Delete Business Unit Filter
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-29  stw     74           new field: 50000 "Amt. Rcd. Not Inv. (LCY)"
     }
     END.
   }

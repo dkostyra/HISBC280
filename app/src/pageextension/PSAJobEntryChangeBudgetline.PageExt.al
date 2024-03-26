@@ -1,23 +1,8 @@
 pageextension 50188 HISPSAJobEntryChangeBudgetline extends KVSPSAJobEntryChangeBudgetline
 {
-    // #1..26
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-26  stw     54           Add New Fields:
-    //                                       - 50500 Overhead Level 1 (LCY) (Decimal)
-    //                                       - 50501 Overhead Level 2 (LCY) (Decimal)
-    //                                       - 50502 Administration Overhead (LCY) (Decimal)
-    //                                       - 50503 Sales Overhead (LCY) (Decimal)
-    //                                       - 50504 Risk Overhead (LCY) (Decimal)
-    //                                       - 50505 Interest Overhead (LCY) (Decimal)
-    //                                       - 50510 Total Cost with Overhead (LCY) (Decimal)
     layout
     {
-        addafter(TotalPriceLCY)
+        addafter(TotalCostLCY)
         {
             field("HISOverhead Level 1 (LCY)"; Rec."HISOverhead Level 1 (LCY)")
             {

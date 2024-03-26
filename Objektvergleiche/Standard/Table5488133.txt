@@ -2,9 +2,9 @@ OBJECT Table 5488133 Approval Flow Line BANF
 {
   OBJECT-PROPERTIES
   {
-    Date=26.07.18;
-    Time=01:00:00;
-    Version List=ZPE11.00.20;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=ZPE11.00.20,KVS14.00;
   }
   PROPERTIES
   {
@@ -14,8 +14,8 @@ OBJECT Table 5488133 Approval Flow Line BANF
                // Stop ZPE003.tme
              END;
 
-    CaptionML=[DEU=Genehmiger;
-               ENU=Approver];
+    CaptionML=[DEU=Genehmiger (BANF);
+               ENU=Approver (BANF)];
     LookupPageID=Page5488130;
     DrillDownPageID=Page5488130;
   }

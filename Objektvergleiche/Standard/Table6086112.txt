@@ -2,14 +2,14 @@ OBJECT Table 6086112 CDC UPG Approval Entry
 {
   OBJECT-PROPERTIES
   {
-    Date=11.02.20;
-    Time=01:00:00;
-    Version List=DCW13.70.00.6.50;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW13.70.00.6.50,KVS14.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Genehmigungsposten;
-               ENU=Approval Entry];
+    CaptionML=[DEU=Genehmigungsposten (CDC UPG);
+               ENU=Approval Entry (CDC UPG)];
   }
   FIELDS
   {
@@ -69,6 +69,14 @@ OBJECT Table 6086112 CDC UPG Approval Entry
   {
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-20  stw     1594         Make Caption Unique
+    }
     END.
   }
 }

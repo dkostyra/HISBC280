@@ -1,12 +1,5 @@
 table 50041 "HISECM-Sub Document Type"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION AG  KVS
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001         2022-02-09  HHX24   1596       Table created
-
     Caption = 'ECM-Sub Document Type';
     DataClassification = CustomerContent;
     Description = 'ECM-Sub Document Type';
@@ -17,10 +10,12 @@ table 50041 "HISECM-Sub Document Type"
         field(1; "Document Type"; Code[20])
         {
             Caption = 'Document Type';
+            NotBlank = true;
         }
         field(2; "Document Subtype"; Text[30])
         {
             Caption = 'Document Subtype';
+            NotBlank = true;
         }
         field(3; Description; Text[100])
         {

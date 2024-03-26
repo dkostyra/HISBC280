@@ -2,9 +2,9 @@ OBJECT Table 11102052 OM - C/AL History Object
 {
   OBJECT-PROPERTIES
   {
-    Date=16.04.21;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=OMA15.01;
+    Version List=OMA15.01,HIS14.00;
   }
   PROPERTIES
   {
@@ -362,7 +362,8 @@ OBJECT Table 11102052 OM - C/AL History Object
     VAR
       TmpProject@1000 : TEMPORARY Record 11102036;
     BEGIN
-      SetAssignedProjects(TmpProject);
+      IF "Added Date" <> 0D THEN  //DAKO++
+        SetAssignedProjects(TmpProject);
       IF TmpProject.FINDSET THEN
         REPEAT
           IF STRLEN(ExitValue + ', ' + TmpProject."No.") < 1024 THEN

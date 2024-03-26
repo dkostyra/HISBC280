@@ -2,9 +2,9 @@ OBJECT Page 50021 Excel Mapping Subpage
 {
   OBJECT-PROPERTIES
   {
-    Date=30.04.21;
-    Time=12:00:00;
-    Version List=HIS130,KVS034;
+    Date=21.07.23;
+    Time=13:42:27;
+    Version List=HIS14.00,KVS14.35;
   }
   PROPERTIES
   {
@@ -44,13 +44,21 @@ OBJECT Page 50021 Excel Mapping Subpage
                      IF "Source Table No." = ExHeader."Main Table No." THEN BEGIN
                        IF "View Formula" = '' THEN BEGIN
                          IF ExHeader."Main Field No." <> 0 THEN BEGIN
-                           ExHeader.CALCFIELDS("Main Field Name","Main Field 2 Name","Main Field 3 Name");
+                           ExHeader.CALCFIELDS("Main Field Name","Main Field 2 Name","Main Field 3 Name","Main Field 4 Name","Main Field 5 Name","Main Field 6 Name","Main Field 7 Name");
                            "View Formula" := STRSUBSTNO('WHERE(%1=CONST(',ExHeader."Main Field Name") + '%1)';
                          END;
                          IF ExHeader."Main Field 2 No." <> 0 THEN
                            "View Formula" := "View Formula" + STRSUBSTNO(',%1=CONST(',ExHeader."Main Field 2 Name") + '%2)';
                          IF ExHeader."Main Field 3 No." <> 0 THEN
                            "View Formula" := "View Formula" + STRSUBSTNO(',%1=CONST(',ExHeader."Main Field 3 Name") + '%3)';
+                         IF ExHeader."Main Field 4 No." <> 0 THEN
+                           "View Formula" := "View Formula" + STRSUBSTNO(',%1=CONST(',ExHeader."Main Field 4 Name") + '%4)';
+                         IF ExHeader."Main Field 5 No." <> 0 THEN
+                           "View Formula" := "View Formula" + STRSUBSTNO(',%1=CONST(',ExHeader."Main Field 5 Name") + '%5)';
+                         IF ExHeader."Main Field 6 No." <> 0 THEN
+                           "View Formula" := "View Formula" + STRSUBSTNO(',%1=CONST(',ExHeader."Main Field 6 Name") + '%6)';
+                         IF ExHeader."Main Field 7 No." <> 0 THEN
+                           "View Formula" := "View Formula" + STRSUBSTNO(',%1=CONST(',ExHeader."Main Field 7 Name") + '%7)';
                          "View Formula" := "View Formula" + ')';
                        END;
                      END ELSE BEGIN
@@ -178,6 +186,10 @@ OBJECT Page 50021 Excel Mapping Subpage
                 SourceExpr="Related to Position";
                 Style=Favorable;
                 StyleExpr=bRelatedStyle;
+                OnValidate=BEGIN
+                             "View Formula" := CalcViewFormula;
+                           END;
+
                 ImplicitType=Integer }
 
     { 60023;2  ;Field     ;
@@ -186,7 +198,16 @@ OBJECT Page 50021 Excel Mapping Subpage
                 SourceExpr="Related to Field No.";
                 Style=Favorable;
                 StyleExpr=bRelatedStyle;
+                OnValidate=BEGIN
+                             "View Formula" := CalcViewFormula;
+                           END;
+
                 ImplicitType=Integer }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Related Field Name";
+                Visible=FALSE;
+                ImplicitType=Text100 }
 
     { 60024;2  ;Field     ;
                 ToolTipML=[DEU=%2;
@@ -194,7 +215,16 @@ OBJECT Page 50021 Excel Mapping Subpage
                 SourceExpr="Related to Field No. 2";
                 Style=Favorable;
                 StyleExpr=bRelatedStyle;
+                OnValidate=BEGIN
+                             "View Formula" := CalcViewFormula;
+                           END;
+
                 ImplicitType=Integer }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Related Field 2 Name";
+                Visible=FALSE;
+                ImplicitType=Text100 }
 
     { 60025;2  ;Field     ;
                 ToolTipML=[DEU=%3;
@@ -202,7 +232,16 @@ OBJECT Page 50021 Excel Mapping Subpage
                 SourceExpr="Related to Field No. 3";
                 Style=Favorable;
                 StyleExpr=bRelatedStyle;
+                OnValidate=BEGIN
+                             "View Formula" := CalcViewFormula;
+                           END;
+
                 ImplicitType=Integer }
+
+    { 50010;2  ;Field     ;
+                SourceExpr="Related Field 3 Name";
+                Visible=FALSE;
+                ImplicitType=Text100 }
 
     { 60026;2  ;Field     ;
                 ToolTipML=[DEU=%4;
@@ -210,7 +249,16 @@ OBJECT Page 50021 Excel Mapping Subpage
                 SourceExpr="Related to Field No. 4";
                 Style=Favorable;
                 StyleExpr=bRelatedStyle;
+                OnValidate=BEGIN
+                             "View Formula" := CalcViewFormula;
+                           END;
+
                 ImplicitType=Integer }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Related Field 4 Name";
+                Visible=FALSE;
+                ImplicitType=Text100 }
 
     { 60028;2  ;Field     ;
                 ToolTipML=[DEU=%5;
@@ -218,7 +266,46 @@ OBJECT Page 50021 Excel Mapping Subpage
                 SourceExpr="Related to Field No. 5";
                 Style=Favorable;
                 StyleExpr=bRelatedStyle;
+                OnValidate=BEGIN
+                             "View Formula" := CalcViewFormula;
+                           END;
+
                 ImplicitType=Integer }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Related Field 5 Name";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 50006;2  ;Field     ;
+                ToolTipML=[DEU=%6;
+                           ENU=%6];
+                SourceExpr="Related to Field No. 6";
+                OnValidate=BEGIN
+                             "View Formula" := CalcViewFormula;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 50013;2  ;Field     ;
+                SourceExpr="Related Field 6 Name";
+                Visible=FALSE;
+                ImplicitType=Text100 }
+
+    { 50007;2  ;Field     ;
+                ToolTipML=[DEU=%7;
+                           ENU=%7];
+                SourceExpr="Related to Field No. 7";
+                OnValidate=BEGIN
+                             "View Formula" := CalcViewFormula;
+                           END;
+
+                ImplicitType=Integer }
+
+    { 50014;2  ;Field     ;
+                SourceExpr="Related Field 7 Name";
+                Visible=FALSE;
+                ImplicitType=Text100 }
 
     { 50000;2  ;Field     ;
                 SourceExpr="Detail Total";
@@ -230,6 +317,10 @@ OBJECT Page 50021 Excel Mapping Subpage
 
     { 50002;2  ;Field     ;
                 SourceExpr="Find last Record";
+                ImplicitType=Boolean }
+
+    { 50015;2  ;Field     ;
+                SourceExpr="Skip Record when empty";
                 ImplicitType=Boolean }
 
     { 50003;2  ;Field     ;
@@ -405,6 +496,60 @@ OBJECT Page 50021 Excel Mapping Subpage
         lExMap."Related to Position" := pNewPos;
         lExMap.MODIFY;
       UNTIL lExMap.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CalcViewFormula@50000() : Text[250];
+    VAR
+      FieldRef@50000 : FieldRef;
+      RecRef@50001 : RecordRef;
+      ViewFormula@50002 : Text[250];
+    BEGIN
+      IF "Related to Table No." = 0 THEN
+        EXIT('');
+
+      RecRef.OPEN("Source Table No.");
+      IF RecRef.FINDLAST THEN;
+      CLEAR(FieldRef);
+
+      IF "Related to Field No." <> 0 THEN BEGIN
+        CLEAR(FieldRef);
+        FieldRef := RecRef.FIELD("Related to Field No.");
+        ViewFormula := STRSUBSTNO('WHERE(%1=CONST(',FieldRef.NAME) + '%1)';
+      END;
+
+      IF "Related to Field No. 2" <> 0 THEN BEGIN
+        CLEAR(FieldRef);
+        FieldRef := RecRef.FIELD("Related to Field No. 2");
+        ViewFormula := ViewFormula + STRSUBSTNO(',%1=CONST(',FieldRef.NAME) + '%2)';
+      END;
+
+      IF "Related to Field No. 3" <> 0 THEN BEGIN
+        CLEAR(FieldRef);
+        FieldRef := RecRef.FIELD("Related to Field No. 3");
+        ViewFormula := ViewFormula + STRSUBSTNO(',%1=CONST(',FieldRef.NAME) + '%3)';
+      END;
+      IF "Related to Field No. 4" <> 0 THEN BEGIN
+        CLEAR(FieldRef);
+        FieldRef := RecRef.FIELD("Related to Field No. 4");
+        ViewFormula := ViewFormula + STRSUBSTNO(',%1=CONST(',FieldRef.NAME) + '%4)';
+      END;
+      IF "Related to Field No. 5" <> 0 THEN BEGIN
+        CLEAR(FieldRef);
+        FieldRef := RecRef.FIELD("Related to Field No. 5");
+        ViewFormula := ViewFormula + STRSUBSTNO(',%1=CONST(',FieldRef.NAME) + '%5)';
+      END;
+      IF "Related to Field No. 6" <> 0 THEN BEGIN
+        CLEAR(FieldRef);
+        FieldRef := RecRef.FIELD("Related to Field No. 6");
+        ViewFormula := ViewFormula + STRSUBSTNO(',%1=CONST(',FieldRef.NAME) + '%6)';
+      END;
+      IF "Related to Field No. 7" <> 0 THEN BEGIN
+        CLEAR(FieldRef);
+        FieldRef := RecRef.FIELD("Related to Field No. 7");
+        ViewFormula := ViewFormula + STRSUBSTNO(',%1=CONST(',FieldRef.NAME) + '%7)';
+      END;
+      ViewFormula := ViewFormula + ')';
+      EXIT(ViewFormula);
     END;
 
     BEGIN

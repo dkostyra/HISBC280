@@ -2,9 +2,9 @@ OBJECT Table 6085764 CDC Approval Sharing (Comp.)
 {
   OBJECT-PROPERTIES
   {
-    Date=09.01.19;
-    Time=01:00:00;
-    Version List=DCW13.70.00.5.50;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW13.70.00.5.50,KVS14.00;
   }
   PROPERTIES
   {
@@ -64,8 +64,9 @@ OBJECT Table 6085764 CDC Approval Sharing (Comp.)
                END;
              END;
 
-    CaptionML=[DEU=Geteilte Genehmigung;
-               ENU=Approval Sharing];
+    CaptionML=[DEU=Geteilte Genehmigung  (Comp.) (CDC);
+               ENU=Approval Sharing (Comp.) (CDC)];
+    Description=KVS: Table Caption Unique;
     LookupPageID=Page6086064;
     DrillDownPageID=Page6086064;
   }
@@ -178,6 +179,13 @@ OBJECT Table 6085764 CDC Approval Sharing (Comp.)
     {
       There is a bug in NAV 2009 RTC which prevent cross company lookup from working using CHANGECOMPANY on a record. This effect lookup
       from LookupUserID. For details see comment in Page 6086061 - Continia User Setup by Company.
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          Change Table Caption (Unique Captions)
     }
     END.
   }

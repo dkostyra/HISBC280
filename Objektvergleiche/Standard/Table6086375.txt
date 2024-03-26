@@ -2,9 +2,9 @@ OBJECT Table 6086375 CEM Bank Acc. Recon. Line
 {
   OBJECT-PROPERTIES
   {
-    Date=01.02.19;
-    Time=01:00:00;
-    Version List=EMW16.00.10.3.50;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=EMW16.00.10.3.50,KVS14.00;
   }
   PROPERTIES
   {
@@ -27,8 +27,9 @@ OBJECT Table 6086375 CEM Bank Acc. Recon. Line
                ERROR(Text000,TABLECAPTION);
              END;
 
-    CaptionML=[DEU=Bankkontoabstimmungszeile;
-               ENU=Bank Account Reconciliation Line];
+    CaptionML=[DEU=Bankkontoabstimmungszeile (CEM);
+               ENU=Bank Account Reconciliation Line (CEM)];
+    Description=KVS Table Caption Unique;
     PasteIsValid=No;
   }
   FIELDS
@@ -225,6 +226,14 @@ OBJECT Table 6086375 CEM Bank Acc. Recon. Line
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          Change Table Caption (Unique Captions)
+    }
     END.
   }
 }

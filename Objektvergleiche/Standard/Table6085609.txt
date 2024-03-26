@@ -2,15 +2,16 @@ OBJECT Table 6085609 CDC E-mail (UIC)
 {
   OBJECT-PROPERTIES
   {
-    Date=09.01.19;
-    Time=01:00:00;
-    Version List=DCW13.70.00.5.50;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW13.70.00.5.50,KVS14.00;
   }
   PROPERTIES
   {
     DataPerCompany=No;
-    CaptionML=[DEU=DC E-Mail;
-               ENU=DC Email];
+    CaptionML=[DEU=DC E-Mail (UIC);
+               ENU=DC Email (UIC)];
+    Description=KVS TAble Caption Unique;
   }
   FIELDS
   {
@@ -30,6 +31,14 @@ OBJECT Table 6085609 CDC E-mail (UIC)
   {
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          Change Table Caption (Unique Captions)
+    }
     END.
   }
 }

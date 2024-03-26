@@ -31,15 +31,13 @@ tableextension 50086 "HISPurchase Line Archive" extends "Purchase Line Archive"
             Description = 'HIS317.DAKO';
             TableRelation = "HISGuarantee Statement"."No.";
         }
-        field(50021; "HISGuarantee Statement Status"; Option)
+        field(50021; "HISGuarantee Statement Status"; Enum HISGuaranteeStatementStatus)
         {
             CalcFormula = lookup("HISGuarantee Statement".Status where("No." = field("HISGuarantee Statement No.")));
             Caption = 'Guarantee Statement Status';
             Description = 'HIS317.DAKO';
             Editable = false;
             FieldClass = FlowField;
-            OptionCaption = ' ,not yet applied,requested,in the house (charged),Sent via courier,at the customer (charged),reclaimed,returned (discharged)';
-            OptionMembers = " ","not yet applied",requested,"in the house (charged)","Sent via courier","at the customer (charged)",reclaimed,"returned (discharged)";
         }
 
     }

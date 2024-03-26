@@ -2,14 +2,14 @@ OBJECT Table 6086399 CEM Assisted Setup
 {
   OBJECT-PROPERTIES
   {
-    Date=16.06.21;
-    Time=01:00:00;
-    Version List=EMW111.00.00.8.00;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=EMW111.00.00.8.00,KVS14.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=UnterstÅtztes Setup;
-               ENU=Assisted Setup];
+    CaptionML=[DEU=UnterstÅtztes Setup (CEM);
+               ENU=Assisted Setup (CEM)];
   }
   FIELDS
   {
@@ -74,6 +74,14 @@ OBJECT Table 6086399 CEM Assisted Setup
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-20  stw     1594         Make Caption Unique
+    }
     END.
   }
 }

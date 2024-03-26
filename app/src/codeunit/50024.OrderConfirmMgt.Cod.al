@@ -41,7 +41,7 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
 
         // Update Document Type
         if IsOrderConfirmationLoc then
-            Rec."HISDocument Type" := Rec."HISDocument Type"::"Order Confirmation";
+            Rec."HISDocument Type" := Enum::HISCDCDocumentType::OrderConfirmation;
 
         // Update Line No. for manual matches
         if ManualPurchDocMatchLineNo = 0 then
@@ -169,16 +169,16 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
     begin
         if DCDocumentNo <> '' then begin
             if IsDocumentOrderConfirmation(DCDocumentNo) then
-                PurchDocMatch.SetRange("HISDocument Type", PurchDocMatch."HISDocument Type"::"Order Confirmation")
+                PurchDocMatch.SetRange("HISDocument Type", Enum::HISCDCDocumentType::OrderConfirmation)
             else
-                PurchDocMatch.SetRange("HISDocument Type", PurchDocMatch."HISDocument Type"::Default);
+                PurchDocMatch.SetRange("HISDocument Type", Enum::HISCDCDocumentType::Default);
             exit;
         end;
 
         if IsAutoMatchForOrderConfirmation then
-            PurchDocMatch.SetRange("HISDocument Type", PurchDocMatch."HISDocument Type"::"Order Confirmation")
+            PurchDocMatch.SetRange("HISDocument Type", Enum::HISCDCDocumentType::OrderConfirmation)
         else
-            PurchDocMatch.SetRange("HISDocument Type", PurchDocMatch."HISDocument Type"::Default);
+            PurchDocMatch.SetRange("HISDocument Type", Enum::HISCDCDocumentType::Default);
     end;
     // ToDo : Missing Event Parameter
     // [EventSubscriber(ObjectType::Codeunit, 6085705, 'OnBeforeValidateAmtAccounts', '', true, false)]
@@ -228,7 +228,7 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
             exit(false);
 
         LastDocNo := DocumentPar."No.";
-        LastDocIsOrderConfirmation := DCDocumentCategoryLoc."HISDocument Type" = DCDocumentCategoryLoc."HISDocument Type"::"Order Confirmation";
+        LastDocIsOrderConfirmation := DCDocumentCategoryLoc."HISDocument Type" = Enum::HISCDCDocumentType::"OrderConfirmation";
         exit(LastDocIsOrderConfirmation);
     end;
 

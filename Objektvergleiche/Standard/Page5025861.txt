@@ -2,9 +2,9 @@ OBJECT Page 5025861 Job Column Layout
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.18;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA11.00.20;
+    Version List=PSA11.00.20,HIS14.00;
   }
   PROPERTIES
   {
@@ -159,6 +159,11 @@ OBJECT Page 5025861 Job Column Layout
                 Visible=FALSE;
                 ImplicitType=Option }
 
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Include in Project Control";
+                ImplicitType=Boolean }
+
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Rundungsfaktor fÅr BetrÑge in dieser Spalte an.;
                            ENU=Specifies a rounding factor for amounts in the column.];
@@ -269,6 +274,13 @@ OBJECT Page 5025861 Job Column Layout
       001 2018-09-11  psc  1952         Global added: FAJobIntegrationActive
                                         Code added
                                         Field added: "Include FA Total Cost"
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS033  2020-01-02  DAKO                 New Field "Include in Project Control"
     }
     END.
   }

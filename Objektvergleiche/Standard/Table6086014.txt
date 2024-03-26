@@ -2,14 +2,15 @@ OBJECT Table 6086014 CDC Navigate Entry
 {
   OBJECT-PROPERTIES
   {
-    Date=09.01.19;
-    Time=01:00:00;
-    Version List=DCW13.70.00.5.50;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=DCW13.70.00.5.50,KVS14.00;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Eintrag;
-               ENU=Document Entry];
+    CaptionML=[DEU=Eintrag (CDC);
+               ENU=Document Entry (CDC)];
+    Description=KVS: Table Caption Unique;
   }
   FIELDS
   {
@@ -57,6 +58,14 @@ OBJECT Table 6086014 CDC Navigate Entry
   {
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-16  stw     709          Change Table Caption (Unique Captions)
+    }
     END.
   }
 }
