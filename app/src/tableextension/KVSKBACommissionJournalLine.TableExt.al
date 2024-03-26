@@ -1,10 +1,5 @@
 tableextension 50230 "HISKVSKBACommissionJournalLine" extends KVSKBACommissionJournalLine
 {
-    // #1..22
-    //
-    // HIS.DAKO  2023-05-05  New Fields  50000Job CommissionBoolean
-    //                                   50001Job No.Code20
-    //                                   50002Job Ledger Entry No.Integer
     fields
     {
         field(50000; "HISJob Commission"; Boolean)
@@ -18,14 +13,14 @@ tableextension 50230 "HISKVSKBACommissionJournalLine" extends KVSKBACommissionJo
             Caption = 'Job No.';
             DataClassification = CustomerContent;
             Editable = false;
-            TableRelation = Job."No.";
+            TableRelation = Job;
         }
         field(50002; "HISJob Ledger Entry No."; Integer)
         {
             Caption = 'Job Ledger Entry No.';
             DataClassification = CustomerContent;
             Editable = false;
-            TableRelation = "Job Ledger Entry"."Entry No.";
+            TableRelation = "Job Ledger Entry";
         }
         field(50003; "HISJob Postings Allowed Until"; Date)
         {
