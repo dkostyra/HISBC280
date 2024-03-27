@@ -111,6 +111,12 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
                 end;
             end;
         }
+        field(50009; HISShipmentMethodCode; Code[10])
+        {
+            Caption = 'Shipment Method Code';
+            Dataclassification = Customercontent;
+            TableRelation = "Shipment Method";
+        }
         field(50010; "HISVendor Item No."; Text[50])
         {
             Caption = 'Vendor Item No.';

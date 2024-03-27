@@ -1,4 +1,4 @@
-page 50401 "Post. Job Shipment Pallet Line"
+page 50401 HISPostJobShipmentPalletLine
 {
     ApplicationArea = All;
     // ---------------------------------------------------------------

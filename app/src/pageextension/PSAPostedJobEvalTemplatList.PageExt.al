@@ -1,20 +1,6 @@
 pageextension 50213 HISPSAPostedJobEvalTemplatList extends KVSPSAPostedJobEvalTemplatList
 {
-    // #1..18
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-26  stw     187          show fields "Job Description", "Value Type 1 - 10" and "Value 1 - 10"
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS104  2020-08-25  DAKO    100057732    New Field "Responsibility Center"
+
     layout
     {
         addafter(JobNo)

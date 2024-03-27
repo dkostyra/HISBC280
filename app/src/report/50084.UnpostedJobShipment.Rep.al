@@ -2,62 +2,12 @@ report 50084 "HIS Unposted Job - Shipment"
 
 {
     ApplicationArea = All;
-    Caption = ' Unposted Job - Shipment';
-    // ToDo : Check if Object still needed
-    /*
-    // ---------------------------------------------------------------
-    // KUMAVISION AG
-    // Module : KUMAVISION project (PSA)
-    // ---------------------------------------------------------------
-    // Job - Shipment
-    // ---------------------------------------------------------------
-    // Dev  Name
-    // ---------------------------------------------------------------
-    // dde  Daniel Detzel
-    // mr   Michael Romano
-    // rd
-    // stw  Stephan Weidmann
-    // tmi  Thomas Milz
-    // ---------------------------------------------------------------
-    // No. Date        Dev  ToDo         Description
-    // ---------------------------------------------------------------
-    // 00  2002-10-02  mr                created
-    // 01  2006-05-02  mr   ST7-0236     MultiLanguage for Codeunit
-    // 02  2008-11-18  mr                ReqFilterHeading changed in DataItem Internal JobOrderHeader
-    // 03  2008-10-14  rd   3144         removed unused variables.
-    // 03  2009-04-21  mr                New Type 3 (Comment Line),
-    //                                   Print Address Fields 9 + 10
-    // 04  2009-09-14  rd   3234         Positioning added in the report
-    // 05  2009-09-29  rd   3244         Printing Texts  Header + Fooetr
-    // 06  2010-11-15  mr                Adaption to KFW
-    // 07  2011-03-17  mr   3350         Item Tracking Information
-    // 08  2012-06-22  dde  44           RDLC created
-    // 009 2012-07-10  stw  49           Dimensionsmanagement of NAV2013 with DimensionSet
-    // 010 2012-09-18  TMI  PA0038758    Merged Nav7 Changes
-    //                                   - using new dimension handling
-    //                                   - removed duplicated and unused fields and captions
-    //                                   - synchronized overall Document Layout (Size and Margins)
-    //                                   - normalized HeaderInfo-Values to be able to use a general Header/Footer Section
-    //                                   - defined and integrated general Header/Footer Section
-    //                                   - changed/syncronized variable/label naming to improve traceability and reusability
-    // 011 2013-06-23  tmi  131          Performance improved by new date item for static elements (Logo)
-    // 012 2015-01-26  TMI  674          Use document texts from new table "Document Text Translation"
-    // 013 2015-08-19  stw  868          Delete Name4 Fields and Decrease Addr Array from 11 to 10
-    // 014 2016-06-16  stw  1122         Delete Obsolete IS-Service Tier Code
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION AG
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2018-09-13  nu      174          Layoutadaption
-    // 002 2020-06-09  stw     1222         HIS: All Fonts "Calibri", Footer left/right 5-7 added. In Layout, Center Foots deactivated, Layout Changed
     DefaultLayout = RDLC;
     RDLCLayout = './src/layout/HISUnpostedJobShipment.rdlc';
-
     Caption = 'Unposted Job - Shipment';
     PreviewMode = PrintLayout;
-
+    // TODO: Neuer Job Posted Bericht basiert auch auf dem Master Layout. 
+    // ggfs. angleichen oder zurück zum Standard.
     dataset
     {
         dataitem("Job Document Header"; "KVSPSAJob Document Header")
@@ -390,7 +340,7 @@ report 50084 "HIS Unposted Job - Shipment"
                     {
                         DataItemLink = "Document Type" = FIELD("Document Type"), "No." = FIELD("No.");
                         DataItemLinkReference = "Job Document Header";
-                        DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", Position, "Line No.") WHERE(Position = CONST("Beginning Text"), "Job Document" = CONST(true), "Document Line No." = CONST(0));
+                        DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", Position, "Line No.") WHERE(Position = CONST("Previous Text"), "Job Document" = CONST(true), "Document Line No." = CONST(0));
                         column(Headertext_Text; Text)
                         {
                         }
@@ -521,7 +471,7 @@ report 50084 "HIS Unposted Job - Shipment"
                         dataitem(Header2Text; "KVSPSAJob Document Text")
                         {
                             DataItemLink = "Document Type" = FIELD("Document Type"), "No." = FIELD("Document No."), "Document Line No." = FIELD("Line No.");
-                            DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", Position, "Line No.") WHERE(Position = CONST("Beginning Text"), "Job Document" = CONST(true));
+                            DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", Position, "Line No.") WHERE(Position = CONST("Previous Text"), "Job Document" = CONST(true));
                             column(Header2Text_Text; Text)
                             {
                             }
@@ -892,7 +842,7 @@ report 50084 "HIS Unposted Job - Shipment"
 
                             trigger OnAfterGetRecord()
                             begin
-                                if ("Job Document Line".Type <> 3) then  //Comment
+                                if ("Job Document Line".Type <> Enum::KVSPSAJobDocumentLineType::" ") then  //Comment
                                     CurrReport.Break;
 
                                 // Start psa08.dde, psa010.tmi
@@ -957,7 +907,7 @@ report 50084 "HIS Unposted Job - Shipment"
                         dataitem(FooterText; "KVSPSAJob Document Text")
                         {
                             DataItemLink = "Document Type" = FIELD("Document Type"), "No." = FIELD("Document No."), "Document Line No." = FIELD("Line No.");
-                            DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", Position, "Line No.") WHERE(Position = CONST("Ending Text"), "Job Document" = CONST(true));
+                            DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", Position, "Line No.") WHERE(Position = CONST("After Text"), "Job Document" = CONST(true));
                             column(FootText_Text; IndentStr + Text)
                             {
                             }
@@ -1101,7 +1051,7 @@ report 50084 "HIS Unposted Job - Shipment"
                     {
                         DataItemLink = "Document Type" = FIELD("Document Type"), "No." = FIELD("No.");
                         DataItemLinkReference = "Job Document Header";
-                        DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", Position, "Line No.") WHERE(Position = CONST("Ending Text"), "Job Document" = CONST(true), "Document Line No." = CONST(0));
+                        DataItemTableView = SORTING("Document Type", "No.", "Document Line No.", Position, "Line No.") WHERE(Position = CONST("After Text"), "Job Document" = CONST(true), "Document Line No." = CONST(0));
                         column(LineText_Text; Text)
                         {
                         }
@@ -1204,16 +1154,12 @@ report 50084 "HIS Unposted Job - Shipment"
 
                         trigger OnAfterGetRecord()
                         begin
-                            // Start psa08.dde, psa010.tmi
                             PrintUnderLine := true;
-                            // Stop psa08.dde, psa010.tmi
                         end;
 
                         trigger OnPreDataItem()
                         begin
-                            // Start psa08.dde, psa010.tmi
                             PrintUnderLine := false;
-                            // Stop psa08.dde, psa010.tmi
                         end;
                     }
                 }
@@ -1224,14 +1170,10 @@ report 50084 "HIS Unposted Job - Shipment"
                         CopyText := Text001;
                     CurrReport.PageNo := 1;
 
-                    //start kpl00.mb
                     FirstPage := true;
-                    //stop kpl00.mb
-                    // Start psa08.dde, psa010.tmi
                     if Number > 1 then begin
                         OutputNo += 1;
                     end;
-                    // Stop psa08.dde, psa010.tmi
                 end;
 
                 trigger OnPostDataItem()
@@ -1246,35 +1188,30 @@ report 50084 "HIS Unposted Job - Shipment"
                     CopyText := '';
                     SetRange(Number, 1, NoOfLoops);
 
-                    // Start psa08.dde, psa010.tmi
                     OutputNo := 1;
-                    // Stop psa08.dde, psa010.tmi
                 end;
             }
 
             trigger OnAfterGetRecord()
+            var
+                Language: Codeunit Language;
             begin
                 CurrReport.Language := Language.GetLanguageID("Language Code");
 
-                // start PSA012.tmi
                 DocTextTranslation.GetLanguage("Language Code");
-                // stop PSA012.tmi
-
-                // start psa010.tmi
-                //FormatAddr.Company(CompanyAddr,CompanyInfo);
 
                 if not PrintOnNotePaper then begin
-                    if SalesSetup."HISPrint Resp.-Center Addr." then begin  // DAKO++
+                    if SalesSetup."HISPrint Resp.-Center Addr." then begin
                         case SalesSetup."Logo Position on Documents" of
                             SalesSetup."Logo Position on Documents"::Left,
                             SalesSetup."Logo Position on Documents"::Center:
                                 begin
-                                    FormatAddr.Company(CompanyAddrRight, CompanyInfo);
+                                    FormatAddress.Company(CompanyAddrRight, CompanyInfo);
                                 end;
                             SalesSetup."Logo Position on Documents"::Right,
                             SalesSetup."Logo Position on Documents"::"No Logo":
                                 begin
-                                    FormatAddr.Company(CompanyAddrLeft, CompanyInfo);
+                                    FormatAddress.Company(CompanyAddrLeft, CompanyInfo);
                                 end;
                         end;
                     end;  // DAKO++
@@ -1299,9 +1236,9 @@ report 50084 "HIS Unposted Job - Shipment"
                     ReferenceText := ''
                 else
                     ReferenceText := FieldCaption("Your Reference");
-                FormatAddr.JobShptShipTo(ShipToAddr, "Job Document Header");
+                // TODO Function Accessible in Next PSA
+                // KVSPSAFormatAddress.JobShptShipTo(ShipToAddr, "Job Document Header");
 
-                // start kvs001.nu
                 if not Job.Get("Job No.") then begin
                     Job.Init;
                 end;
@@ -1316,14 +1253,10 @@ report 50084 "HIS Unposted Job - Shipment"
                 if "Ship-to City" <> '' then begin
                     PlaceOfPerformance := StrSubstNo('%1, %2 %3', PlaceOfPerformance, "Ship-to Post Code", "Ship-to City");
                 end;
-                // stop kvs001.nu
             end;
 
             trigger OnPreDataItem()
             begin
-                // start psa010.tmi
-                //CompanyInfo.GET;
-                // stop psa010.tmi
                 Info;
             end;
         }
@@ -1418,22 +1351,21 @@ report 50084 "HIS Unposted Job - Shipment"
 
     trigger OnPreReport()
     begin
-        // start kvs001.nu
+        evaluate(TypeOfPrint, "Job Document Header".GetFilter(HISPrintTypeFlowFilter));
         case TypeOfPrint of
-            TypeOfPrint::Lieferschein:
+            TypeOfPrint::Shipment:
                 begin
                     DocCaption := DocCaptionLbl;
                 end;
-            TypeOfPrint::Fertigmeldung:
+            TypeOfPrint::"Finishing Message":
                 begin
                     DocCaption := C_KVS_FinishingMessageCaptionLbl;
                 end;
-            TypeOfPrint::"Auftragsbestätigung":
+            TypeOfPrint::"Order Confirmation":
                 begin
                     DocCaption := C_KVS_OrderConfirmationCaptionLbl;
                 end;
         end;   // CASE
-        // stop kvs001.nu
     end;
 
     var
@@ -1446,9 +1378,9 @@ report 50084 "HIS Unposted Job - Shipment"
         CompanyInfoCenter: Record "Company Information";
         CompanyInfoRight: Record "Company Information";
         SalesSetup: Record "Sales & Receivables Setup";
-        Language: Record Language;
         DimensionSetEntry: Record "Dimension Set Entry";
-        FormatAddr: Codeunit "Format Address";
+        FormatAddress: Codeunit "Format Address";
+        KVSPSAFormatAddress: Codeunit KVSPSAFormatAddress;
         ShipToAddr: array[10] of Text[100];
         CompanyAddrLeft: array[10] of Text[50];
         CompanyAddrRight: array[10] of Text[50];
@@ -1521,7 +1453,7 @@ report 50084 "HIS Unposted Job - Shipment"
         CompanyAddr: array[3] of Text[150];
         PlaceOfPerformance: Text[250];
         C_KVS_PlaceOfPerformance_CaptionLbl: Label 'Place of Performance:';
-        TypeOfPrint: Option Lieferschein,Fertigmeldung,"Auftragsbestätigung";
+        TypeOfPrint: enum HISJobDocumentPrintingVariant;
         DocCaption: Text[20];
         C_KVS_FinishingMessageCaptionLbl: Label 'Finishing Message';
         C_KVS_OrderConfirmationCaptionLbl: Label 'Order Confirmation';
@@ -1543,16 +1475,4 @@ report 50084 "HIS Unposted Job - Shipment"
             end;
         end;
     end;
-
-    local procedure _KVSF_()
-    begin
-    end;
-
-    internal procedure SetTypeOfPrint(TypeOfPrintPar: Option Lieferschein,Fertigmeldung,"Auftragsbestätigung")
-    begin
-        // start kvs001.nu
-        TypeOfPrint := TypeOfPrintPar;
-        // stop kvs001.nu
-    end;
-*/
 }

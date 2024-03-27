@@ -1,15 +1,5 @@
 pageextension 50196 "HISKVSPSATime Sheet List PSA" extends "KVSPSATime Sheet List PSA"
 {
-    // #1..23
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-26  stw     157          Add Action "Create TE Account" (Used by Subscriber) in CU 50616
-    //                         189          New Field: "Resource Name"
-    //                         215          Action to Call Employee Planning
     layout
     {
         addafter(ResourceNo)
@@ -30,7 +20,7 @@ pageextension 50196 "HISKVSPSATime Sheet List PSA" extends "KVSPSATime Sheet Lis
             {
                 Caption = 'Hörmann';
 
-                action(HISKVS_CreateTEAccount)
+                action(HISCreateTEAccount)
                 {
                     ApplicationArea = All;
                     Caption = 'Create Travel Account';
@@ -39,8 +29,15 @@ pageextension 50196 "HISKVSPSATime Sheet List PSA" extends "KVSPSATime Sheet Lis
                     Promoted = true;
                     PromotedCategory = Process;
                     PromotedIsBig = true;
+
+                    trigger OnAction()
+                    var
+                        TimeSheetTravelExpensesMgt: codeunit HISTimeSheetTravelExpensesMgt;
+                    begin
+                        TimeSheetTravelExpensesMgt.CreateAndOpenTEAccount(Rec);
+                    end;
                 }
-                action(HISKVS_StartEmpPlanning)
+                action(HISStartEmpPlanning)
                 {
                     ApplicationArea = All;
                     Caption = 'Personal Planning';
@@ -51,9 +48,7 @@ pageextension 50196 "HISKVSPSATime Sheet List PSA" extends "KVSPSATime Sheet Lis
 
                     trigger OnAction()
                     begin
-                        // START KVS003.stw
                         Rec.StartPersPlanningT();
-                        // STOP KVS003.stw
                     end;
                 }
             }

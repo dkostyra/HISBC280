@@ -1,35 +1,5 @@
-pageextension 50224 HISpageextension50224 extends KVSPSAJobBudgetForPSPView
+pageextension 50224 HISKVSPSAJobBudgetForPSPView extends KVSPSAJobBudgetForPSPView
 {
-    // #1..54
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-26  stw     51           New Field Effort Type
-    //                         54           Add New Fields for Additions
-    //                         61           New Action "Split Lines by Amount"
-    //                         1045         Insert field "Qty. in unp. Job Shipment (B)", "Qty. in post. Job Shipment (B)"
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS111  2020-08-13  DAKO    100058373    New Field "Vendor Name"
-    // 002 HIS126  2020-10-13  DAKO    KT1296       New Field "HISCustomer Reference"
-    // 003 HIS135  2020-10-16  DAKO    HIS135       New Fields
-    //                                               - Ship-to Vendor No.
-    //                                               - Ship-to Vendor Address
-    //                                               - Ship-to Customer No.
-    //                                               - Ship-to Customer Address
-    // 004 HIS146  2020-10-28  DAKO    HIS146       New Field "Ship-to Job Address"
-    // 005 HIS150  2020-11-13  DAKO    200040995    New Field "Vendor Item No."
-    // 006 HIS217  2021-03-02  DAKO    200043639    New Field "Expected Rcpt. Date"
-    // 007 HIS259  2021-05-17  DAKO    200044608    New Field "Causer of Demand Name"
-    // 008 HIS301  2021-09-01  DAKO    200053730    New Field "Budget Calculation"
-    // 009 HIS     2023-12-12  DAKO                 New Field "Purch. Order No."
     layout
     {
         addafter(Priority)
@@ -70,6 +40,10 @@ pageextension 50224 HISpageextension50224 extends KVSPSAJobBudgetForPSPView
             {
                 ApplicationArea = All;
 
+            }
+            field(HISShipmentMethodcode; Rec."HISShipmentMethodCode")
+            {
+                ApplicationArea = All;
             }
         }
         addafter(PurchaseByVendor)
@@ -252,25 +226,13 @@ pageextension 50224 HISpageextension50224 extends KVSPSAJobBudgetForPSPView
 
                 trigger OnAction()
                 var
-                    ExtPSAJobBudgetLineLoc: Codeunit "HISExt. PSA Job Budget Line";
+                    ExtPSAJobBudgetLine: Codeunit "HISExt. PSA Job Budget Line";
                 begin
-                    // START KVS001.stw
-                    ExtPSAJobBudgetLineLoc.SplitLineByAmount(Rec);
+                    ExtPSAJobBudgetLine.SplitLineByAmount(Rec);
                     CurrPage.Update(false);
-                    // STOP KVS001.stw
                 end;
             }
         }
     }
-
-    //Unsupported feature: Code Insertion on "OnAfterGetRecord".
-
-    //trigger OnAfterGetRecord()
-    //var
-    //rVendor: Record Vendor;
-    //begin
-    /*
-    */
-    //end;
 }
 

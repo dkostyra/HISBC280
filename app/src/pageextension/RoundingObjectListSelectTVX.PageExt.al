@@ -1,4 +1,4 @@
-pageextension 50593 HISpageextension50593 extends RoundingObjectListSelectTVX
+pageextension 50593 HISRoundingObjectListSelectTVX extends RoundingObjectListSelectTVX
 {
     Caption = 'Rounding Object List';
 

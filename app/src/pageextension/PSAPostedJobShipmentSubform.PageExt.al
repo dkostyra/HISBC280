@@ -1,17 +1,8 @@
-pageextension 50218 HISpageextension50218 extends KVSPSAPostedJobShipmentSubform
+pageextension 50218 HISPSAPostedJobShipmentSubform extends KVSPSAPostedJobShipmentSubform
 {
-    // #1..31
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-26  stw     932          Insert fields "Net Weight","Gross Weight","Unit Cost (LCY)","Total Cost (LCY)","Direct Unit Cost (LCY)"
-    //                         1049         Insert field "Total Gross Weight"
     layout
     {
-        addafter("To-Do No.")
+        addlast(RepeaterControl)
         {
             field("HISNet Weight"; Rec."Net Weight")
             {

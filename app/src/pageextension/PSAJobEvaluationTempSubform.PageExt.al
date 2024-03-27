@@ -1,14 +1,10 @@
 pageextension 50210 HISPSAJobEvaluationTempSubform extends KVSPSAJobEvaluationTempSubform
 {
-    // #1..14
-    //
-    //
-    // HIS.DAKO  2023-03-28  New Fields "Prev. Input Amount", "Prev. Evaluation Amount"
     layout
     {
         addafter(InputAmount)
         {
-            field("HISPrev input"; Rec.GetPrevInputAmt())
+            field(HISPrevInput; Rec.GetPrevInputAmt())
             {
                 ApplicationArea = All;
                 BlankZero = true;

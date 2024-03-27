@@ -43,5 +43,21 @@ tableextension 50150 HISPostedJobDocumentHeader extends KVSPSAPostedJobDocumentH
             Editable = false;
             TableRelation = Contact;
         }
+        field(59949; HISPrintTypeFlowFilter; Enum HISJobDocumentPrintingVariant)
+        {
+            FieldClass = FlowFilter;
+            Caption = 'Print Type Flow filter';
+        }
     }
+
+    internal procedure PrintReportType(JobDocumentPrintingVariant: Enum HISJobDocumentPrintingVariant)
+    var
+        PostedJobDocumentHeaderLoc: Record KVSPSAPostedJobDocumentHeader;
+        PostedJobShipmentLoc: Report "KVSPSAPosted Job - Shipment";
+    begin
+        PostedJobDocumentHeaderLoc.SetRange("No.", Rec."No.");
+        PostedJobDocumentHeaderLoc.SetRange(HISPrintTypeFlowFilter, JobDocumentPrintingVariant);
+        PostedJobShipmentLoc.SetTableView(PostedJobDocumentHeaderLoc);
+        PostedJobShipmentLoc.RunModal();
+    end;
 }

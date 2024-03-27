@@ -1,13 +1,5 @@
 pageextension 50221 "HISKVSPSA Job Account Entries" extends "KVSPSA Job Account Entries"
 {
-    // #1..18
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-26  stw     54           Add New Fields for Addition
     layout
     {
         addafter("Total Price")
