@@ -2,9 +2,9 @@ pageextension 50307 "HISCRK Entry Part Account List" extends "CRK Entry Part Acc
 {
     actions
     {
-        addafter("Voucher Lines")
+        addbefore(Splitting)
         {
-            action(HISKVS_TravelExpenseFixRate_Freilei)
+            action(HISTravelExpenseFixRateFreilei)
             {
                 ApplicationArea = All;
                 Caption = 'Travel Expense fixed rate Freileitung';
@@ -13,21 +13,17 @@ pageextension 50307 "HISCRK Entry Part Account List" extends "CRK Entry Part Acc
 
                 trigger OnAction()
                 var
-                    CRKSetupLoc: Record "CRK Setup";
-                    TravelExpensesMgtLoc: Codeunit "HISTravel Expenses Mgt.";
+                    CRKSetup: Record "CRK Setup";
+                    TravelExpensesMgt: Codeunit "HISTravel Expenses Mgt.";
+                    OnlyTravelTypeErr: Label 'This function is only available for travel-type %1.';
                 begin
-                    // START KVS001.stw
-                    CRKSetupLoc.Get();
-                    if CRKSetupLoc."HISTravel-Type Freileitung" <> Rec."Travel-Type" then
-                        Error(C_KVS_TravelTypeErr, CRKSetupLoc."HISTravel-Type Freileitung")
-                    else
-                        TravelExpensesMgtLoc.TEFixRates(Rec);
-                    // STOP KVS001.stw
+                    CRKSetup.Get();
+                    if CRKSetup."HISTravel-Type Freileitung" <> Rec."Travel-Type" then
+                        Error(OnlyTravelTypeErr, CRKSetup."HISTravel-Type Freileitung");
+
+                    TravelExpensesMgt.TEFixRates(Rec);
                 end;
             }
         }
     }
-
-    var
-        C_KVS_TravelTypeErr: Label 'This function is only available for travel-type %1.';
 }

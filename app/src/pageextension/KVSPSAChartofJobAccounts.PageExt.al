@@ -1,21 +1,12 @@
-pageextension 50184 "HISKVSPSAChart of Job Accounts" extends "KVSPSAChart of Job Accounts"
+pageextension 50184 HISKVSPSAChartOfJobAccounts extends "KVSPSAChart of Job Accounts"
 {
-    // #1..15
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-29  stw     74           new field: 50000 "Amt. Rcd. Not Inv. (LCY)"
     layout
     {
-        addafter(BudgetedPriceLCY)
+        addafter(CommitmentLCY)
         {
-            field("HISAmt. Rcd. Not Inv. (LCY)"; Rec."HISAmt. Rcd. Not Inv. (LCY)")
+            field(HISAmtRcdNotInvLCY; Rec."HISAmt. Rcd. Not Inv. (LCY)")
             {
                 ApplicationArea = All;
-
             }
         }
     }

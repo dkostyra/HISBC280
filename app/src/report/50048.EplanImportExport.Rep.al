@@ -2,9 +2,8 @@ report 50048 "HISEplan Import Export"
 {
     ApplicationArea = All;
     Caption = 'Eplan Import Export';
-    // HIS
-    DefaultLayout = RDLC;
-    RDLCLayout = './src/layout/EplanImportExport.rdlc';
+    ProcessingOnly = true;
+
     dataset
     {
         dataitem("Integer"; "Integer")

@@ -199,38 +199,40 @@ codeunit 50036 HISJobAccSchedManagement
 
     local procedure GetInfosFromForecastEntries(var JobAccountVar: Record "KVSPSAJob Account"; var JobAccScheduleLineVar: Record "KVSPSAJob Acc. Schedule Line"; var JobColumnLayoutVar: Record "KVSPSAJob Column Layout"; AccSchedName: Record "KVSPSAJob Acc. Schedule Name"): Decimal;
     var
-        ForecastEntryLoc: Record "HISJob Forecast Entry";
+#pragma warning disable AL0432 // TODO: - replace with rolling planning
+        ForecastEntry: Record "HISJob Forecast Entry";
+#pragma warning restore AL0432 // TODO: - replace with rolling planning
         C_KVS_UnsupportedCombErr: Label 'Forecast can only be calculated by column layout %1 = %2.';
     begin
         if AccSchedName."Analysis View Name" <> '' then
             exit(0);
 
-        ForecastEntryLoc.SetRange("Latest Version", true);
+        ForecastEntry.SetRange("Latest Version", true);
         case JobAccScheduleLineVar."Schedule Type" of
             JobAccScheduleLineVar."Schedule Type"::"Total Cost":
 
                 if JobAccountVar.Totaling = '' then
-                    ForecastEntryLoc.SetRange("Job Account No.", JobAccountVar."No.")
+                    ForecastEntry.SetRange("Job Account No.", JobAccountVar."No.")
                 else
-                    ForecastEntryLoc.SetFilter("Job Account No.", JobAccountVar.Totaling);
+                    ForecastEntry.SetFilter("Job Account No.", JobAccountVar.Totaling);
             JobAccScheduleLineVar."Schedule Type"::"Total Price":
 
                 if JobAccountVar.Totaling = '' then
-                    ForecastEntryLoc.SetRange("Sales Job Account No.", JobAccountVar."No.")
+                    ForecastEntry.SetRange("Sales Job Account No.", JobAccountVar."No.")
                 else
-                    ForecastEntryLoc.SetFilter("Sales Job Account No.", JobAccountVar.Totaling);
+                    ForecastEntry.SetFilter("Sales Job Account No.", JobAccountVar.Totaling);
         end;
-        JobAccountVar.CopyFilter("Date Filter", ForecastEntryLoc.Date);
-        JobAccScheduleLineVar.CopyFilter("Job Filter", ForecastEntryLoc."Job No.");
-        JobAccScheduleLineVar.CopyFilter("Dimension 1 Filter", ForecastEntryLoc."Shortcut Dimension 1 Code");
-        JobAccScheduleLineVar.CopyFilter("Dimension 2 Filter", ForecastEntryLoc."Shortcut Dimension 2 Code");
-        ForecastEntryLoc.FilterGroup(2);
-        ForecastEntryLoc.SetFilter("Shortcut Dimension 1 Code", KVSPSAJobAccSchedManagement.GetDimTotalingFilter(1, JobAccScheduleLineVar."Dimension 1 Totaling"));
-        ForecastEntryLoc.SetFilter("Shortcut Dimension 2 Code", KVSPSAJobAccSchedManagement.GetDimTotalingFilter(2, JobAccScheduleLineVar."Dimension 2 Totaling"));
-        ForecastEntryLoc.FilterGroup(8);
-        ForecastEntryLoc.SetFilter("Shortcut Dimension 1 Code", KVSPSAJobAccSchedManagement.GetDimTotalingFilter(1, JobColumnLayoutVar."Dimension 1 Totaling"));
-        ForecastEntryLoc.SetFilter("Shortcut Dimension 2 Code", KVSPSAJobAccSchedManagement.GetDimTotalingFilter(2, JobColumnLayoutVar."Dimension 2 Totaling"));
-        ForecastEntryLoc.FilterGroup(0);
+        JobAccountVar.CopyFilter("Date Filter", ForecastEntry.Date);
+        JobAccScheduleLineVar.CopyFilter("Job Filter", ForecastEntry."Job No.");
+        JobAccScheduleLineVar.CopyFilter("Dimension 1 Filter", ForecastEntry."Shortcut Dimension 1 Code");
+        JobAccScheduleLineVar.CopyFilter("Dimension 2 Filter", ForecastEntry."Shortcut Dimension 2 Code");
+        ForecastEntry.FilterGroup(2);
+        ForecastEntry.SetFilter("Shortcut Dimension 1 Code", KVSPSAJobAccSchedManagement.GetDimTotalingFilter(1, JobAccScheduleLineVar."Dimension 1 Totaling"));
+        ForecastEntry.SetFilter("Shortcut Dimension 2 Code", KVSPSAJobAccSchedManagement.GetDimTotalingFilter(2, JobAccScheduleLineVar."Dimension 2 Totaling"));
+        ForecastEntry.FilterGroup(8);
+        ForecastEntry.SetFilter("Shortcut Dimension 1 Code", KVSPSAJobAccSchedManagement.GetDimTotalingFilter(1, JobColumnLayoutVar."Dimension 1 Totaling"));
+        ForecastEntry.SetFilter("Shortcut Dimension 2 Code", KVSPSAJobAccSchedManagement.GetDimTotalingFilter(2, JobColumnLayoutVar."Dimension 2 Totaling"));
+        ForecastEntry.FilterGroup(0);
         case JobColumnLayoutVar."Amount Type" of
             JobColumnLayoutVar."Amount Type"::Quantity:
                 begin
@@ -243,50 +245,50 @@ codeunit 50036 HISJobAccSchedManagement
                         case JobAccScheduleLineVar."HISAddition Type" of
                             JobAccScheduleLineVar."HISAddition Type"::Normal:
                                 begin
-                                    ForecastEntryLoc.CalcSums("Total EAC");
-                                    exit(ForecastEntryLoc."Total EAC");
+                                    ForecastEntry.CalcSums("Total EAC");
+                                    exit(ForecastEntry."Total EAC");
                                 end;
                             JobAccScheduleLineVar."HISAddition Type"::"Level 1":
                                 begin
-                                    ForecastEntryLoc.CalcSums("Overhead Level 1 (LCY)");
-                                    exit(ForecastEntryLoc."Overhead Level 1 (LCY)");
+                                    ForecastEntry.CalcSums("Overhead Level 1 (LCY)");
+                                    exit(ForecastEntry."Overhead Level 1 (LCY)");
                                 end;
                             JobAccScheduleLineVar."HISAddition Type"::Administration:
                                 begin
-                                    ForecastEntryLoc.CalcSums("Administration Overhead (LCY)");
-                                    exit(ForecastEntryLoc."Administration Overhead (LCY)");
+                                    ForecastEntry.CalcSums("Administration Overhead (LCY)");
+                                    exit(ForecastEntry."Administration Overhead (LCY)");
                                 end;
                             JobAccScheduleLineVar."HISAddition Type"::Sales:
                                 begin
-                                    ForecastEntryLoc.CalcSums("HISSales Overhead (LCY)");
-                                    exit(ForecastEntryLoc."HISSales Overhead (LCY)");
+                                    ForecastEntry.CalcSums("HISSales Overhead (LCY)");
+                                    exit(ForecastEntry."HISSales Overhead (LCY)");
                                 end;
                             JobAccScheduleLineVar."HISAddition Type"::Risk:
                                 begin
-                                    ForecastEntryLoc.CalcSums("Risk Overhead (LCY)");
-                                    exit(ForecastEntryLoc."Risk Overhead (LCY)");
+                                    ForecastEntry.CalcSums("Risk Overhead (LCY)");
+                                    exit(ForecastEntry."Risk Overhead (LCY)");
                                 end;
                             JobAccScheduleLineVar."HISAddition Type"::Interest:
                                 begin
-                                    ForecastEntryLoc.CalcSums("Interest Overhead (LCY)");
-                                    exit(ForecastEntryLoc."Interest Overhead (LCY)");
+                                    ForecastEntry.CalcSums("Interest Overhead (LCY)");
+                                    exit(ForecastEntry."Interest Overhead (LCY)");
                                 end;
                             JobAccScheduleLineVar."HISAddition Type"::"Level 2":
                                 begin
-                                    ForecastEntryLoc.CalcSums("Overhead Level 2 (LCY)");
-                                    exit(ForecastEntryLoc."Overhead Level 2 (LCY)");
+                                    ForecastEntry.CalcSums("Overhead Level 2 (LCY)");
+                                    exit(ForecastEntry."Overhead Level 2 (LCY)");
                                 end;
                             JobAccScheduleLineVar."HISAddition Type"::"Total With Level 2":
                                 begin
-                                    ForecastEntryLoc.CalcSums("Total Cost with Overhead (LCY)");
-                                    exit(ForecastEntryLoc."Total Cost with Overhead (LCY)");
+                                    ForecastEntry.CalcSums("Total Cost with Overhead (LCY)");
+                                    exit(ForecastEntry."Total Cost with Overhead (LCY)");
                                 end;
                             else
                                 JobAccScheduleLineVar.FieldError("HISAddition Type");
                         end;
                     if (JobAccScheduleLineVar."Schedule Type" = JobAccScheduleLineVar."Schedule Type"::"Total Price") then begin
-                        ForecastEntryLoc.CalcSums("Sales Profit EAC");
-                        exit(-ForecastEntryLoc."Sales Profit EAC");
+                        ForecastEntry.CalcSums("Sales Profit EAC");
+                        exit(-ForecastEntry."Sales Profit EAC");
                     end;
                 end;
         end;
@@ -357,7 +359,9 @@ codeunit 50036 HISJobAccSchedManagement
         AccSchedName: Record "KVSPSAJob Acc. Schedule Name";
     begin
         AccSchedName.Get(JobAccScheduleLine."Schedule Name");
+#pragma warning disable AL0432 // TODO: - replace with rolling planning
         if JobColumnLayout."Ledger Entry Type" = Enum::KVSPSAJobAccSchedColEntryType::HISJobForecastEntries then
+#pragma warning restore AL0432 // TODO: - replace with rolling planning
             ColValue := GetInfosFromForecastEntries(JobAccount, JobAccScheduleLine, JobColumnLayout, AccSchedName);
     end;
 }

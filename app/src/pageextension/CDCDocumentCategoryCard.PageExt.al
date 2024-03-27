@@ -15,11 +15,6 @@ pageextension 50637 "HISCDC Document Category Card" extends "CDC Document Catego
                 ApplicationArea = All;
 
             }
-            field("HISFieldmapping for ECM"; Rec."HISFieldmapping for ECM")
-            {
-                ApplicationArea = All;
-
-            }
         }
     }
 }

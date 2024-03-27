@@ -1,13 +1,10 @@
-pageextension 50289 "HISCRK Account List" extends "CRK Account List"
+pageextension 50289 "HISCRKAccountList" extends "CRK Account List"
 {
-    // HIS.DAKO  2022-05-03  New Field "Total Payed (LCY)"
-    // HIS.DAKO  2023-01-27  Get Employee OnAfterGetCurrentRecord
-    Caption = 'TE professional examination';
     layout
     {
         addafter(Description)
         {
-            field("HISTotal Payed (LCY)"; Rec."Total Payed (LCY)")
+            field(HISTotalPayedLCY; Rec."Total Payed (LCY)")
             {
                 ApplicationArea = All;
                 Description = 'HIS';
@@ -15,13 +12,4 @@ pageextension 50289 "HISCRK Account List" extends "CRK Account List"
             }
         }
     }
-
-    //Unsupported feature: Code Insertion on "OnAfterGetCurrRecord".
-
-    //trigger OnAfterGetCurrRecord()
-    //begin
-    /*
-    if Employee.Get("Employee-No.") then;
-    */
-    //end;
 }

@@ -14,27 +14,13 @@ pageextension 50283 "HISCRK Employee List" extends "CRK Employee List"
         }
     }
 
+    trigger OnAfterGetRecord()
+    begin
+        if Rec."Staff Car" <> '' then
+            if not TEVoucherType.Get(Rec."Staff Car") then
+                clear(TEVoucherType);
+    end;
+
     var
         TEVoucherType: Record "CRK Voucher Type";
-
-    //Unsupported feature: Code Modification on "OnAfterGetRecord".
-
-    //trigger OnAfterGetRecord()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    CalcFields("Employee Authorization");
-    CalcFields("Group Authorization");
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    CalcFields("Employee Authorization");
-    CalcFields("Group Authorization");
-    Clear(TEVoucherType);
-    if "Staff Car" <> '' then
-      if TEVoucherType.Get("Staff Car") then;
-    */
-    //end;
 }

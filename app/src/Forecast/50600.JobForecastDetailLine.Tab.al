@@ -705,6 +705,7 @@ table 50600 "HISJob Forecast Detail Line"
         {
             SumIndexFields = "H EAC", "Sales Profit EAC";
         }
+        key(key3; "Job No.") { }
     }
 
     trigger OnDelete()

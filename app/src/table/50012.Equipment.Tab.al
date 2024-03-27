@@ -1252,30 +1252,30 @@ table 50012 HISEquipment
 
     procedure UpdateReleations(pEqNo: Code[20])
     var
-        irEq: Record HISEquipment;
-        irPurchInvLine: Record "Purch. Inv. Line";
+        Equipment: Record HISEquipment;
+        PurchInvLine: Record "Purch. Inv. Line";
     begin
         if pEqNo <> '' then
-            irEq.SetRange("Equipment No.", pEqNo);
-        if irEq.FindSet(true) then
+            Equipment.SetRange("Equipment No.", pEqNo);
+        if Equipment.FindSet(true) then
             repeat
-                if (irEq."Order Line No." = 0) and (irEq."Posted Purch. Invoice Line No." <> 0) then
-                    if irPurchInvLine.Get(irEq."Posted Purchase Invoice No.", irEq."Posted Purch. Invoice Line No.") then
-                        if irPurchInvLine."Order No." <> '' then begin
-                            irEq.Validate("Order No.", irPurchInvLine."Order No.");
-                            irEq.Validate("Order Line No.", irPurchInvLine."Order Line No.");
-                            irEq.Modify();
+                if (Equipment."Order Line No." = 0) and (Equipment."Posted Purch. Invoice Line No." <> 0) then
+                    if PurchInvLine.Get(Equipment."Posted Purchase Invoice No.", Equipment."Posted Purch. Invoice Line No.") then
+                        if PurchInvLine."Order No." <> '' then begin
+                            Equipment.Validate("Order No.", PurchInvLine."Order No.");
+                            Equipment.Validate("Order Line No.", PurchInvLine."Order Line No.");
+                            Equipment.Modify();
                         end;
-                if (irEq."Order Line No." <> 0) and (irEq."Posted Purch. Invoice Line No." = 0) then begin
-                    irPurchInvLine.SetRange("Order No.", irEq."Order No.");
-                    irPurchInvLine.SetRange("Order Line No.", irEq."Order Line No.");
-                    if irPurchInvLine.FindLast() then begin
-                        irEq.Validate("Posted Purchase Invoice No.", irPurchInvLine."Document No.");
-                        irEq.Validate("Posted Purch. Invoice Line No.", irPurchInvLine."Line No.");
-                        irEq.Modify();
+                if (Equipment."Order Line No." <> 0) and (Equipment."Posted Purch. Invoice Line No." = 0) then begin
+                    PurchInvLine.SetRange("Order No.", Equipment."Order No.");
+                    PurchInvLine.SetRange("Order Line No.", Equipment."Order Line No.");
+                    if PurchInvLine.FindLast() then begin
+                        Equipment.Validate("Posted Purchase Invoice No.", PurchInvLine."Document No.");
+                        Equipment.Validate("Posted Purch. Invoice Line No.", PurchInvLine."Line No.");
+                        Equipment.Modify();
                     end;
                 end;
-            until irEq.Next() = 0;
+            until Equipment.Next() = 0;
     end;
 
     procedure AssistEdit(OldEq: Record HISEquipment): Boolean

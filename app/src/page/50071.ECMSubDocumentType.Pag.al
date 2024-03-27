@@ -1,13 +1,6 @@
 page 50071 "HISECM-Sub Document Type"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION AG  KVS
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001         2022-02-17  HHX24   1596       Page created
-
     Caption = 'ECM-Sub Document Type';
     PageType = List;
     SourceTable = "HISECM-Sub Document Type";

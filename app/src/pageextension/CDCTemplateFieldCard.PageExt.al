@@ -120,7 +120,7 @@ pageextension 50639 "HISCDC Template Field Card" extends "CDC Template Field Car
         CDCDocumentCategory.Get(CDCTemplate."Category Code");
         CompareHeaderField := RecIDMgt.GetFieldCaption(CDCDocumentCategory."Destination Header Table No.", Rec."HISComparewithHeaderFieldNo.");
         CompareLineField := RecIDMgt.GetFieldCaption(CDCDocumentCategory."Destination Line Table No.", Rec."HISCompare with Line Field No.");
-        IsOrderConfirmation := CDCDocumentCategory."HISDocument Type" = CDCDocumentCategory."HISDocument Type"::"Order Confirmation";
+        IsOrderConfirmation := CDCDocumentCategory."HISDocument Type" = Enum::HISCDCDocumentType::OrderConfirmation;
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)

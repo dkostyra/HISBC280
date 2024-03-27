@@ -15,10 +15,10 @@ codeunit 50119 "HISExt. ZDE-Header"
         EmployeeTLoc: Record EmployeeTVX;
         TimeCardTLoc: Report TimeCardTVX;
     begin
-        ZDEHeaderVar.TestField("Res.-No.");
+        ZDEHeaderVar.TestField("No.");
         ZDEHeaderVar.TestField(Date);
 
-        EmployeeTLoc.SetRange("Employee No. - Resource", ZDEHeaderVar."Res.-No.");
+        EmployeeTLoc.SetRange("Employee No. - Resource", ZDEHeaderVar."No.");
         EmployeeTLoc.FindFirst();
         // ToDo : Missing Functions in Report TimeCardT
         // TimeCardTLoc.SetEmployeeNo(EmployeeTLoc."No.");
@@ -62,10 +62,10 @@ codeunit 50119 "HISExt. ZDE-Header"
         if not TimeCheckSetupLoc."Warning On Days Without Cap." then
             exit;
 
-        ZDEHeaderVar.TestField("Res.-No.");
+        ZDEHeaderVar.TestField("No.");
 
         ResourceLoc.Reset();
-        ResourceLoc.Get(ZDEHeaderVar."Res.-No.");
+        ResourceLoc.Get(ZDEHeaderVar."No.");
         ResourceLoc.SetRange("Date Filter", ZDEHeaderVar.Date);
         ResourceLoc.CalcFields(Capacity, "KVSPSAAbsence Qty.");
         if ResourceLoc.Capacity - ResourceLoc."KVSPSAAbsence Qty." <= 0 then

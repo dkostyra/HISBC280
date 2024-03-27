@@ -2,14 +2,9 @@ report 50050 "HISJQ Pmt. Import"
 {
     Caption = 'JQ Pmt. Import';
     ApplicationArea = All;
-    // ToDo : Check if Object still needed    ApplicationArea = All;
+    // ToDo : FileHandling (all commented lines had been functional)
 
-    /*
-    // HIS
-    DefaultLayout = RDLC;
-    RDLCLayout = './src/layout/JQPmtImport.rdlc';
-
-    ProcessingOnly = false;
+    ProcessingOnly = true;
     UseRequestPage = false;
 
     dataset
@@ -20,10 +15,10 @@ report 50050 "HISJQ Pmt. Import"
 
             trigger OnAfterGetRecord()
             var
-                OPPOnPremisesTools: Codeunit "OPP On Premises Tools";
+            // OPPOnPremisesTools: Codeunit "OPP On Premises Tools";
             begin
                 ImportDirectories(true, 0);
-                OPPOnPremisesTools.ImportDirectories(true, 0);
+                // OPPOnPremisesTools.ImportDirectories(true, 0);
             end;
         }
     }
@@ -83,33 +78,32 @@ report 50050 "HISJQ Pmt. Import"
             if RecNo = -1 then begin
                 OPplusSetup.TestField("CAMT Import Path");
                 OPplusSetup.TestField("CAMT Backup Path");
-                if OPPTriggerMgt.IsGUIAllowed then begin
-                    if not FileMgt.ClientDirectoryExists(OPplusSetup."CAMT Import Path") then
-                        Error(Text001, OPplusSetup."CAMT Import Path");
-                    if not FileMgt.ClientDirectoryExists(OPplusSetup."CAMT Backup Path") then
-                        Error(Text001, OPplusSetup."CAMT Backup Path");
-                end else begin
-                    if not FileMgt.ServerDirectoryExists(OPplusSetup."CAMT Import Path") then
-                        exit;
-                    if not FileMgt.ServerDirectoryExists(OPplusSetup."CAMT Backup Path") then
-                        exit;
-                end;
+                // if OPPTriggerMgt.IsGUIAllowed then begin
+                //     if not FileMgt.ClientDirectoryExists(OPplusSetup."CAMT Import Path") then
+                //         Error(Text001, OPplusSetup."CAMT Import Path");
+                //     if not FileMgt.ClientDirectoryExists(OPplusSetup."CAMT Backup Path") then
+                //         Error(Text001, OPplusSetup."CAMT Backup Path");
+                // end else begin
+                //     if not FileMgt.ServerDirectoryExists(OPplusSetup."CAMT Import Path") then
+                //         exit;
+                //     if not FileMgt.ServerDirectoryExists(OPplusSetup."CAMT Backup Path") then
+                //         exit;
+                // end;
             end else begin
                 OPplusSetup.TestField("MT940 Import Path");
                 OPplusSetup.TestField("MT940 Backup Path");
-                if OPPTriggerMgt.IsGUIAllowed then begin
-                    if not FileMgt.ClientDirectoryExists(OPplusSetup."MT940 Import Path") then
-                        Error(Text001, OPplusSetup."MT940 Import Path");
-                    if not FileMgt.ClientDirectoryExists(OPplusSetup."MT940 Backup Path") then
-                        Error(Text001, OPplusSetup."MT940 Backup Path");
-                end else begin
-                    if not FileMgt.ServerDirectoryExists(OPplusSetup."MT940 Import Path") then
-                        Error(Text001, OPplusSetup."MT940 Import Path");
-                    if not FileMgt.ServerDirectoryExists(OPplusSetup."MT940 Backup Path") then
-                        Error(Text001, OPplusSetup."MT940 Backup Path");
-                end;
+                // if OPPTriggerMgt.IsGUIAllowed then begin
+                //     if not FileMgt.ClientDirectoryExists(OPplusSetup."MT940 Import Path") then
+                //         Error(Text001, OPplusSetup."MT940 Import Path");
+                //     if not FileMgt.ClientDirectoryExists(OPplusSetup."MT940 Backup Path") then
+                //         Error(Text001, OPplusSetup."MT940 Backup Path");
+                // end else begin
+                //     if not FileMgt.ServerDirectoryExists(OPplusSetup."MT940 Import Path") then
+                //         Error(Text001, OPplusSetup."MT940 Import Path");
+                //     if not FileMgt.ServerDirectoryExists(OPplusSetup."MT940 Backup Path") then
+                //         Error(Text001, OPplusSetup."MT940 Backup Path");
+                // end;
             end;
         end;
     end;
-    */
 }

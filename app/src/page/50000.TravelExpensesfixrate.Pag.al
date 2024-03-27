@@ -110,8 +110,6 @@ page 50000 "HISTravel Expenses fix rate"
 
                     trigger OnAction()
                     begin
-                        //This functionality was copied from page #5050290. Unsupported part was commented. Please check it.
-                        /*CurrPage.subformcontroltetravel.FORM.*/
                         Rec.ShowDimensions();
                     end;
                 }
@@ -121,27 +119,13 @@ page 50000 "HISTravel Expenses fix rate"
 
     trigger OnAfterGetRecord()
     begin
-        //c/szi/01.10.2018 Start
         SetfieldstoEditable();
-        //c/szi/01.10.2018 Stop
 
         Rec.ShowShortcutDimCode(Shortcutdimcode);
     end;
 
-    trigger OnClosePage()
-    begin
-        //Abspeichern;
-    end;
-
     trigger OnOpenPage()
     begin
-        //NoAlt := 0;
-        //Berechnung(FALSE);
-
-        //IF Rec.FINDFIRST THEN
-        //  Berechnung(FALSE);
-
-        //ChangeLog ID CRK6.12.140.17 -- START
         TESetup.Get();
         Clear(WithBreakTableLine);
         Clear(LunchTableLine);
@@ -161,7 +145,6 @@ page 50000 "HISTravel Expenses fix rate"
             MealTickmark := true
         else
             MealTickmark := false;
-        //ChangeLog ID CRK6.12.140.17 -- STOP
     end;
 
     var
@@ -545,7 +528,7 @@ page 50000 "HISTravel Expenses fix rate"
                 TEPartTravel.Reset();
                 TEPartTravel.SetCurrentKey
                    ("Table No.", "Account No.", "Part Account No.", "Line No.", "Date From", "Time From");
-                TEPartTravel.SetRange("Table No.", 5050275);
+                TEPartTravel.SetRange("Table No.", Database::"CRK Splitting");
                 TEPartTravel.SetRange("Account No.", TEDay."Account No");
                 TEPartTravel.SetRange("Part Account No.", TEDay."Part Account No");
                 TEPartTravel.SetRange("Line No.", 0);
@@ -625,7 +608,7 @@ page 50000 "HISTravel Expenses fix rate"
                 TEPartTravel.Reset();
                 TEPartTravel.SetCurrentKey
                    ("Table No.", "Account No.", "Part Account No.", "Line No.", "Date From", "Time From");
-                TEPartTravel.SetRange("Table No.", 5050275);
+                TEPartTravel.SetRange("Table No.", Database::"CRK Splitting");
                 TEPartTravel.SetRange("Account No.", Rec."Account No");
                 TEPartTravel.SetRange("Part Account No.", Rec."Part Account No");
                 TEPartTravel.SetRange("Line No.", 0);
@@ -661,7 +644,7 @@ page 50000 "HISTravel Expenses fix rate"
                 TEPartTravel.Reset();
                 TEPartTravel.SetCurrentKey
                    ("Table No.", "Account No.", "Part Account No.", "Line No.", "Date From", "Time From");
-                TEPartTravel.SetRange("Table No.", 5050275);
+                TEPartTravel.SetRange("Table No.", Database::"CRK Splitting");
                 TEPartTravel.SetRange("Account No.", Rec."Account No");
                 TEPartTravel.SetRange("Part Account No.", Rec."Part Account No");
                 TEPartTravel.SetRange("Line No.", 0);
@@ -724,7 +707,7 @@ page 50000 "HISTravel Expenses fix rate"
                 TEPartTravel.Reset();
                 TEPartTravel.SetCurrentKey
                    ("Table No.", "Account No.", "Part Account No.", "Line No.", "Date From", "Time From");
-                TEPartTravel.SetRange("Table No.", 5050275);
+                TEPartTravel.SetRange("Table No.", Database::"CRK Splitting");
                 TEPartTravel.SetRange("Account No.", Rec."Account No");
                 TEPartTravel.SetRange("Part Account No.", Rec."Part Account No");
                 TEPartTravel.SetRange("Line No.", 0);
@@ -769,7 +752,7 @@ page 50000 "HISTravel Expenses fix rate"
                 TEPartTravel.Reset();
                 TEPartTravel.SetCurrentKey
                    ("Table No.", "Account No.", "Part Account No.", "Line No.", "Date From", "Time From");
-                TEPartTravel.SetRange("Table No.", 5050275);
+                TEPartTravel.SetRange("Table No.", Database::"CRK Splitting");
                 TEPartTravel.SetRange("Account No.", Rec."Account No");
                 TEPartTravel.SetRange("Part Account No.", Rec."Part Account No");
                 TEPartTravel.SetRange("Line No.", 0);
@@ -887,7 +870,7 @@ page 50000 "HISTravel Expenses fix rate"
                 TEPartTravel.Reset();
                 TEPartTravel.SetCurrentKey
                    ("Table No.", "Account No.", "Part Account No.", "Line No.", "Date From", "Time From");
-                TEPartTravel.SetRange("Table No.", 5050275);
+                TEPartTravel.SetRange("Table No.", Database::"CRK Splitting");
                 TEPartTravel.SetRange("Account No.", Rec."Account No");
                 TEPartTravel.SetRange("Part Account No.", Rec."Part Account No");
                 TEPartTravel.SetRange("Line No.", 0);
