@@ -8,7 +8,7 @@ pageextension 50175 HISKVSPSAJobTimePostingRC extends "KVSPSAJob Time Activities
             action(HISChangeRepsonsibility)
             {
                 image = Responsibility;
-                Caption = 'Change Responsibility';
+                Caption = 'Change Responsibility Center';
                 ApplicationArea = All;
 
                 trigger OnAction()
