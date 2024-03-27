@@ -37,7 +37,7 @@ pageextension 50109 "HISContact Card" extends "Contact Card"
             }
             group("Hörmann")
             {
-                Caption = 'Hörmann';
+                Caption = 'Hörmann', Locked = true;
                 Description = 'HIS';
                 field("HISNo. of Arch. Purch. Quotes"; Rec."HISNo. of Arch. Purch. Quotes")
                 {

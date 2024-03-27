@@ -27,7 +27,7 @@ pageextension 50258 "HISKVSPSAWork Package" extends "KVSPSAWork Package"
 
             group("Hörmann")
             {
-                Caption = 'Hörmann';
+                Caption = 'Hörmann', Locked = true;
                 field("HISAdd. Order No. Text"; Rec."HISAdd. Order No. Text")
                 {
                     ApplicationArea = All;

@@ -20,7 +20,7 @@ pageextension 50195 HISKVSPSATimeSheetCard extends KVSPSATimeSheetCard
         {
             group("Hörmann")
             {
-                Caption = 'Hörmann';
+                Caption = 'Hörmann', Locked = true;
 
                 action(HISCreateTEAccount)
                 {

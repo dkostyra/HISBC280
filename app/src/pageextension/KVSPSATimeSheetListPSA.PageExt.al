@@ -18,7 +18,7 @@ pageextension 50196 "HISKVSPSATime Sheet List PSA" extends "KVSPSATime Sheet Lis
         {
             group("Hörmann")
             {
-                Caption = 'Hörmann';
+                Caption = 'Hörmann', Locked = true;
 
                 action(HISCreateTEAccount)
                 {

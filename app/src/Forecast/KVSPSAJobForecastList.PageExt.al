@@ -1,23 +1,7 @@
 #pragma warning disable AL0432 // TODO: - // ToDo : Forecast
 pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast List"
 {
-    // #1..16
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-26  stw     100          New Action to Print Job Report from Forecast
-    //                         154          Add Creation Batch, Add New Fields with Job Infos, Add Delete Forecast-Action
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSTECHNIK GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS225  2021-03-09  DAKO    HIS225       New Actions "Open"/"Release", "Excel Import/Export"
-    //                                              Styles for different status
+
     layout
     {
         addafter(JobDescription)
@@ -159,7 +143,6 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                 Image = Delete;
                 RunObject = report "HISDelete Job Forecasts";
             }
-            // ToDo : Release / Open Forecasts
             action(HIS_Release)
             {
                 Caption = 'Release Status';
@@ -175,15 +158,14 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                     JobForecastFunctionsLoc: Codeunit "kvspsaJob Forecast Functions";
                     rFC: Record "KVSPSAJob Forecast Header";
                 begin
-                    // HIS225.DAKO++
                     CurrPage.SetSelectionFilter(rFC);
                     if rFC.FindSet(true) then
                         repeat
                             Clear(JobForecastFunctionsLoc);
+                        // ToDo : Release / Open Forecasts
                         // JobForecastFunctionsLoc.ReleaseForecast(rFC);
                         until rFC.Next = 0;
                     CurrPage.Update(false);
-                    // HIS225.DAKO--
                 end;
             }
             action(HIS_Reopen)
@@ -200,15 +182,14 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
                     JobForecastFunctionsLoc: Codeunit "kvspsaJob Forecast Functions";
                     rFC: Record "KVSPSAJob Forecast Header";
                 begin
-                    // HIS225.DAKO++
                     CurrPage.SetSelectionFilter(rFC);
                     if rFC.FindSet(true) then
                         repeat
                             Clear(JobForecastFunctionsLoc);
+                        // TODO 
                         //JobForecastFunctionsLoc.ReopenForecast(rFC);
                         until rFC.Next = 0;
                     CurrPage.Update(false);
-                    // HIS225.DAKO--
                 end;
             }
         }
@@ -223,24 +204,14 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
 
                 trigger OnAction()
                 var
-                    irExcelMapHeader: Record "HISExcel Mapping Header";
-                    iExcelMapList: Page "HISExcel Mapping List";
+                    ExcelMappingHeader: Record "HISExcel Mapping Header";
                 begin
-                    // HIS105.DAKO++
-                    Rec.FilterGroup(0);
-                    irExcelMapHeader.SetRange("Page ID", Page::"KVSPSAJob Forecast Card");
-                    irExcelMapHeader.SetRange(Status, irExcelMapHeader.Status::Released);
-                    Rec.FilterGroup(2);
-                    if not irExcelMapHeader.FindFirst() then
-                        Error(TextErrExcelMap);
-                    iExcelMapList.SetTableView(irExcelMapHeader);
-                    iExcelMapList.RunModal();
-                    // HIS105.DAKO--
+                    ExcelMappingHeader.RunExcelDefinition(Page::"KVSPSAJob Forecast Card");
                 end;
             }
             group("Hörmann")
             {
-                Caption = 'Hörmann';
+                Caption = 'Hörmann', Locked = true;
                 action(HISJobReporting)
                 {
                     ApplicationArea = All;
@@ -265,17 +236,7 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
     }
 
     var
-        TextErrExcelMap: Label 'No Excel Mapping Definitions found.';
-
-        StyleAppointment: Text;
-
-        StyleBudget: Text;
-
-        StyleQuality: Text;
-
-        StyleResource: Text;
-
-        StyleRisk: Text;
+        StyleAppointment, StyleBudget, StyleQuality, StyleResource, StyleRisk : Text;
 
 
     trigger OnAfterGetRecord()
@@ -290,7 +251,6 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
 
     local procedure GetStyleText(pStatus: Integer): Text[50]
     begin
-        // HIS.DAKO++
         case pStatus of
             0:
                 exit('Favorable');
@@ -299,8 +259,6 @@ pageextension 50235 "HISKVSPSAJob Forecast List" extends "KVSPSAJob Forecast Lis
             2:
                 exit('Attention');
         end;
-        // HIS.DAKO--
     end;
 }
-
 #pragma warning restore AL0432

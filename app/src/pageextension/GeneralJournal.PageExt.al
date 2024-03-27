@@ -52,22 +52,12 @@ pageextension 50019 "HISGeneral Journal" extends "General Journal"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 
+
                 trigger OnAction()
                 var
-                    irExcelMapHeader: Record "HISExcel Mapping Header";
-                    iExcelMapList: Page "HISExcel Mapping List";
-                    TextErrExcelMap: Label 'No Excel Import/Export Definition found';
+                    ExcelMappingHeader: Record "HISExcel Mapping Header";
                 begin
-                    // HIS200.DAKO++
-                    irExcelMapHeader.FilterGroup(2);
-                    irExcelMapHeader.SetRange("Page ID", Page::"General Journal");
-                    irExcelMapHeader.SetRange(Status, irExcelMapHeader.Status::Released);
-                    irExcelMapHeader.FilterGroup(0);
-                    if not irExcelMapHeader.FindFirst() then
-                        Error(TextErrExcelMap);
-                    iExcelMapList.SetTableView(irExcelMapHeader);
-                    iExcelMapList.RunModal();
-                    // HIS200.DAKO--
+                    ExcelMappingHeader.RunExcelDefinition(Page::"General Journal");
                 end;
             }
             action("HISHR Works Import")

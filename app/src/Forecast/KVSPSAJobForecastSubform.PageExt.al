@@ -1,15 +1,6 @@
 #pragma warning disable AL0432 // TODO: - // ToDo : Forecast
 pageextension 50234 "HISKVSPSAJob Forecast Subform" extends "KVSPSAJob Forecast Subform"
 {
-    // #1..24
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-26  stw     51           Add Effort Range Code
-    //                         54           Add Addition Fields
     layout
     {
         addafter(Comment)

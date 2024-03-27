@@ -53,7 +53,7 @@ pageextension 50086 "HISPurchases & Payables Setup" extends "Purchases & Payable
 
             group("Hörmann")
             {
-                Caption = 'Hörmann';
+                Caption = 'Hörmann', Locked = true;
                 field("HISDummy Vendor No."; Rec."HISDummy Vendor No.")
                 {
                     ApplicationArea = All;

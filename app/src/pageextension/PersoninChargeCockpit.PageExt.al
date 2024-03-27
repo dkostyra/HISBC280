@@ -25,7 +25,7 @@ pageextension 50279 "HISPerson in Charge Cockpit" extends "Person in Charge Cock
             }
             group("Hörmann")
             {
-                Caption = 'Hörmann';
+                Caption = 'Hörmann', Locked = true;
                 field("HISNo. of Arch. Purch. Quotes"; "No. of Arch. Purch. Quotes") { }
                 field("HISNo. of Awards"; "No. of Awards") { }
                 field("HISLast Job No. Sales"; "Last Job No. Sales") { }

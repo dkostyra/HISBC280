@@ -296,6 +296,16 @@ pageextension 50223 HISKVSPSAPSPLineswithBudget extends "KVSPSAPSP Lines with Bu
                     Promoted = true;
                     PromotedCategory = "Report";
                     PromotedIsBig = true;
+
+                    trigger OnAction()
+                    var
+                        Job: REcord Job;
+                        JobReportingSubscribers: codeunit "HISJob Reporting Subscribers";
+                    begin
+                        Rec.TestField("Job No.");
+                        Job.Get(Rec."Job No.");
+                        JobReportingSubscribers.PrintJobReporting(Job);
+                    end;
                 }
                 action(HISJobCosts)
                 {

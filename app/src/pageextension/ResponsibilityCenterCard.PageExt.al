@@ -14,7 +14,7 @@ pageextension 50129 "HISResponsibility Center Card" extends "Responsibility Cent
         {
             group("Hörmann")
             {
-                Caption = 'Hörmann';
+                Caption = 'Hörmann', Locked = true;
 
                 action(HISJobAdditionRates)
                 {

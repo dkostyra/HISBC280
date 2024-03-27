@@ -510,7 +510,7 @@ pageextension 50038 "HISJob List" extends "Job List"
         {
             group("Hörmann")
             {
-                Caption = 'Hörmann';
+                Caption = 'Hörmann', Locked = true;
 
                 action(HIS_GuaranteeStatements)
                 {
@@ -574,7 +574,7 @@ pageextension 50038 "HISJob List" extends "Job List"
         {
             group(HISAction50016)
             {
-                Caption = 'Hörmann';
+                Caption = 'Hörmann', Locked = true;
 
                 action(HISPSPSales)
                 {
@@ -605,22 +605,14 @@ pageextension 50038 "HISJob List" extends "Job List"
 
                     Image = Excel;
 
+
                     trigger OnAction()
                     var
-                        irExcelMapHeader: Record "HISExcel Mapping Header";
-                        iExcelMapList: Page "HISExcel Mapping List";
+                        ExcelMappingHeader: Record "HISExcel Mapping Header";
                     begin
-                        // HIS105.DAKO++
-                        Rec.FilterGroup(0);
-                        irExcelMapHeader.SetRange("Page ID", Page::"Job Card");
-                        irExcelMapHeader.SetRange(Status, irExcelMapHeader.Status::Released);
-                        Rec.FilterGroup(2);
-                        if not irExcelMapHeader.FindFirst() then
-                            Error(TextErrExcelMap);
-                        iExcelMapList.SetTableView(irExcelMapHeader);
-                        iExcelMapList.RunModal();
-                        // HIS105.DAKO--
+                        ExcelMappingHeader.RunExcelDefinition(Page::"Job Card");
                     end;
+
                 }
                 // ToDo : ECM Bridge DMS Global Search
                 // action(HISDMSSearch)
@@ -674,7 +666,7 @@ pageextension 50038 "HISJob List" extends "Job List"
         {
             group(HISAction50012)
             {
-                Caption = 'Hörmann';
+                Caption = 'Hörmann', Locked = true;
                 action(HISJobReporting)
                 {
                     ApplicationArea = All;
@@ -685,6 +677,13 @@ pageextension 50038 "HISJob List" extends "Job List"
                     PromotedCategory = "Report";
                     PromotedIsBig = true;
                     RunPageOnRec = true;
+
+                    trigger OnAction()
+                    var
+                        JobReportingSubscribers: codeunit "HISJob Reporting Subscribers";
+                    begin
+                        JobReportingSubscribers.PrintJobReporting(Rec);
+                    end;
                 }
                 action(HISDirectoryContrMgt)
                 {

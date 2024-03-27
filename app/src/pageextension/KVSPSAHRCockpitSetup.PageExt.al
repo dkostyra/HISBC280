@@ -1,17 +1,8 @@
-pageextension 50237 "HISKVSPSAHR Cockpit Setup" extends "KVSPSAHR Cockpit Setup"
+pageextension 50237 HISKVSPSAHRCockpitSetup extends "KVSPSAHR Cockpit Setup"
 {
-    // #1..14
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-25  stw     59           Effort Type Inserted
-    //                         208          Add "Use No. from Employee" for Res/For Vendor
     layout
     {
-        addafter("No. Series Resource")
+        addlast(group)
         {
             field(HISUseNofromEmployeeVendor; Rec.HISUseNofromEmployeeVendor)
             {
@@ -23,9 +14,6 @@ pageextension 50237 "HISKVSPSAHR Cockpit Setup" extends "KVSPSAHR Cockpit Setup"
                 ApplicationArea = All;
 
             }
-        }
-        addafter(ResPricesMandatory)
-        {
             field("HISDefault Effort Type Code"; Rec."HISDefault Effort Type Code")
             {
                 ApplicationArea = All;

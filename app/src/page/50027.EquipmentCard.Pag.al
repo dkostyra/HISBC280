@@ -931,21 +931,10 @@ page 50027 "HISEquipment Card"
                     Image = Excel;
                     trigger OnAction()
                     var
-                        irExcelMapHeader: Record "HISExcel Mapping Header";
-                        iExcelMapList: Page "HISExcel Mapping List";
-                        TextErrExcelMap: Label 'No active Excel mapping found.';
+                        ExcelMappingHeader: Record "HISExcel Mapping Header";
                     begin
-                        // HIS105.DAKO++
-                        Rec.FilterGroup(0);
-                        irExcelMapHeader.SetRange("Page ID", Page::"HISEquipment Card");
-                        irExcelMapHeader.SetRange(Status, irExcelMapHeader.Status::Released);
-                        Rec.FilterGroup(2);
-                        if not irExcelMapHeader.FindFirst() then
-                            Error(TextErrExcelMap);
-                        iExcelMapList.SetTableView(irExcelMapHeader);
-                        iExcelMapList.RunModal();
-                        // HIS105.DAKO--
-                    end;
+                        ExcelMappingHeader.RunExcelDefinition(Page::"HISEquipment Card");
+                    end;                    
                 }
                 action("Document Import")
                 {
