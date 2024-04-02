@@ -9,104 +9,90 @@ codeunit 50034 HISAgilesReplacementMgt
             Rec."HISManually Changed" := true;
     end;
 
-    // TODO - bei Agiles beantragt
-    //    [EventSubscriber(ObjectType::Codeunit, Codeunit::"aWF - To-do Management", OnBeforeGetReplacement, '', false, false)]
-    local procedure GetRealReplacementfromAbsence(var Replacement: Code[50]; var TempAWFEmployee: Record "aWF - Employee" temporary)
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"aWF - To-do Management", OnBeforeGetReplacement, '', false, false)]
+    local procedure GetRealReplacementfromAbsence(var Replacement: Code[50]; var EmployeeTemp: Record "aWF - Employee" temporary)
     begin
-        GetReplacementFromTimeOfAbsence(Replacement, TempAWFEmployee)
+        GetReplacementFromTimeOfAbsence(Replacement, EmployeeTemp)
     end;
 
-    LOCAL PROCEDURE GetReplacementFromTimeOfAbsence(VAR ReplacementVar: Code[50]; aWFEmployeePar: Record 5128075);
-    VAR
-        aWFTimeofAbsenceLoc: Record 5128017;
-    BEGIN
-        aWFTimeofAbsenceLoc.RESET;
-        aWFTimeofAbsenceLoc.SETCURRENTKEY("Employee Code");
-        aWFTimeofAbsenceLoc.SETRANGE("Employee Code", aWFEmployeePar.Code);
-        aWFTimeofAbsenceLoc.SETRANGE("Absent From", TODAY);
-        IF aWFTimeofAbsenceLoc.FINDFIRST THEN BEGIN
-            IF aWFTimeofAbsenceLoc."HISReplacement by" <> '' THEN BEGIN
-                ReplacementVar := aWFTimeofAbsenceLoc."HISReplacement by";
-            END;
-        END;
-    END;
-
-    // TODO - bei Agiles beantragt
-    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"aWF - To-do Decision Mgt.", OnAfterGetCommentInOnlyLookupToDoDecision, '', false, false)]
-    local procedure CheckMandatoryComment(VAR DecisionOptionValue: Record 5128047; VAR CommentText: Text)
+    local procedure GetReplacementFromTimeOfAbsence(var ReplacementVar: Code[50]; aWFEmployeePar: Record "aWF - Employee");
     var
-        C_CommetIsRequiredErr: Label 'A comment must be entered for the %1 %2.';
+        AWFTimeofAbsence: Record "aWF - Time of Absence";
     begin
-        IF DecisionOptionValue."HISMandatory Comment" AND
+        AWFTimeofAbsence.Reset();
+        AWFTimeofAbsence.SetCurrentKey("Employee Code");
+        AWFTimeofAbsence.SetRange("Employee Code", aWFEmployeePar.Code);
+        AWFTimeofAbsence.SetRange("Absent From", Today);
+        if AWFTimeofAbsence.FindFirst() then
+            if AWFTimeofAbsence."HISReplacement by" <> '' then
+                ReplacementVar := AWFTimeofAbsence."HISReplacement by";
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"aWF - To-do Decision Mgt.", OnAfterGetCommentTextOnOnlyLookupToDoDecisionValue, '', false, false)]
+    local procedure CheckMandatoryComment(var DecisionOptionValue: Record "aWF - Decision Option Value"; var CommentText: Text)
+    var
+        CommentIsRequiredErr: Label 'A comment must be entered for the %1 %2.';
+    begin
+        if DecisionOptionValue."HISMandatory Comment" and
            (CommentText = '')
-        THEN BEGIN
-            ERROR(C_CommetIsRequiredErr, DecisionOptionValue.TABLECAPTION, DecisionOptionValue.Description);
-        END;
-        IF CommentText = '' THEN BEGIN
+        then
+            Error(CommentIsRequiredErr, DecisionOptionValue.TableCaption, DecisionOptionValue.Description);
+        if CommentText = '' then
             CommentText := ' ';
-        END;
     end;
 
-    // TODO - bei Agiles beantragt
-    // [EventSubscriber(ObjectType::Codeunit, Codeunit::"aWF - To-do Decision Mgt.", OnBeforeAddTextToAddToMyNoteInWriteNoteForPublicWorkflowComment, '', false, false)]
-    local procedure OnBeforeAddTextToAddToMyNoteInWriteNoteForPublicWorkflowComment(ToDo: record "aWF - To-do"; DecisionValueDescription: Text[250]; var TextToAdd: Text)
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"aWF - To-do Decision Mgt.", OnBeforeCreateNoteForPublicComment, '', false, false)]
+    local procedure OnBeforeAddTextToAddToMyNoteInWriteNoteForPublicWorkflowComment(ToDo: Record "aWF - To-do"; DecisionValueDescription: Text[250]; var MyNoteText: Text; var IsHandled: Boolean)
     var
-        UserLoc: Record 2000000120;
-        aWFTodoTemplateLoc: Record 5128004;
-        aWFWorkflowCommentLineLoc: Record 5128012;
-        CommentLineTxtLoc: Text;
-        PlaceholderTok: LAbel '-- %1 --', Locked = true;
-        DecisiotnCommentTxt: Label '-- Decision Comment --';
+        AWFTodoTemplate: Record "aWF - To-do Template";
+        AWFWorkflowCommentLine: Record "aWF - Workflow Comment Line";
+        User: Record User;
+        DecisionCommentTxt: Label '-- Decision Comment --';
         DecisionTok: Label '-- %1: %2: %3 --', Locked = true;
-        MyStringChar1: Text[1];
-        MyStringChar2: Text[1];
+        PlaceholderTok: Label '-- %1 --', Locked = true;
+        CommentLineTextBuilder: TextBuilder;
+        MyNoteTextBuilder: TextBuilder;
     begin
-        MyStringChar1[1] := 10;
-        MyStringChar2[1] := 13;
-        aWFTodoTemplateLoc.GET(ToDo."Reference Type No.", ToDo."Template Code");
-        CommentLineTxtLoc := '';
-        aWFWorkflowCommentLineLoc.SETRANGE(Type, aWFWorkflowCommentLineLoc.Type::"To-do Template");
-        aWFWorkflowCommentLineLoc.SETRANGE("Reference Type No.", ToDo."Reference Type No.");
-        aWFWorkflowCommentLineLoc.SETRANGE("Text Type", aWFWorkflowCommentLineLoc."Text Type"::Comment);
-        aWFWorkflowCommentLineLoc.SETRANGE(Code, ToDo."Template Code");
-        aWFWorkflowCommentLineLoc.SETRANGE("HISShow in Notes", TRUE);
-        IF aWFWorkflowCommentLineLoc.FINDSET(FALSE) THEN BEGIN
-            REPEAT
-                CommentLineTxtLoc := CommentLineTxtLoc + STRSUBSTNO(PlaceholderTok, aWFWorkflowCommentLineLoc.Text) + MyStringChar1;
-            UNTIL aWFWorkflowCommentLineLoc.NEXT = 0;
-        END;
-        UserLoc.SETRANGE("User Name", USERID);
-        UserLoc.FINDFIRST;
-        TextToAdd :=
-            STRSUBSTNO(PlaceholderTok, UserLoc."Full Name") + MyStringChar1 +
-            DecisiotnCommentTxt + MyStringChar1 +
-            STRSUBSTNO(DecisionTok, Todo."No.", Todo.Description, DecisionValueDescription) + MyStringChar1 +
-            CommentLineTxtLoc + MyStringChar2
-    end;
+        AWFTodoTemplate.Get(ToDo."Reference Type No.", ToDo."Template Code");
+        CommentLineTextBuilder.Clear();
+        AWFWorkflowCommentLine.SetRange(Type, AWFWorkflowCommentLine.Type::"To-do Template");
+        AWFWorkflowCommentLine.SetRange("Reference Type No.", ToDo."Reference Type No.");
+        AWFWorkflowCommentLine.SetRange("Text Type", AWFWorkflowCommentLine."Text Type"::Comment);
+        AWFWorkflowCommentLine.SetRange(Code, ToDo."Template Code");
+        AWFWorkflowCommentLine.SetRange("HISShow in Notes", true);
+        if AWFWorkflowCommentLine.FindSet(false) then
+            repeat
+                CommentLineTextBuilder.AppendLine(StrSubstNo(PlaceholderTok, AWFWorkflowCommentLine.Text));
+            until AWFWorkflowCommentLine.Next() = 0;
+        User.Get(UserSecurityId());
 
-    // TODO - bei Agiles beantragt
-    //[EventSubscriber(ObjectType::Codeunit, Codeunit::"aWF - Check Time of Absence", OnBeforeUpdateEmployeeAndEmployeeTemp, '', false, false)]
-    local procedure OnBeforeUpdateEmployeeAndEmployeeTemp(var SalesPersonPurchaser: Record "aWF - Employee"; VAR TimeofAbsence: Record "aWF - Time of Absence"; VAR SalespersonPurchaserTemp: Record "aWF - Employee" TEMPORARY; var IsHandled: Boolean)
-    begin
-        IF NOT SalespersonPurchaser.Absent OR
-            (SalespersonPurchaser."Replacement by" <> TimeofAbsence."HISReplacement by")
-        THEN BEGIN
-            SalespersonPurchaser.VALIDATE(Absent, TRUE);
-            SalespersonPurchaser."Replacement by" := TimeofAbsence."HISReplacement by";
-            SalespersonPurchaser.MODIFY(TRUE);
-        END;
-        IF NOT SalespersonPurchaserTemp.GET(TimeofAbsence."Employee Code") THEN BEGIN
-            SalespersonPurchaserTemp.INIT;
-            SalespersonPurchaserTemp.Code := TimeofAbsence."Employee Code";
-            SalespersonPurchaserTemp.INSERT(FALSE);
-        END;
+        MyNoteTextBuilder.Clear();
+        MyNoteTextBuilder.AppendLine(StrSubstNo(PlaceholderTok, User."Full Name"));
+        MyNoteTextBuilder.AppendLine(DecisionCommentTxt);
+        MyNoteTextBuilder.AppendLine(StrSubstNo(DecisionTok, ToDo."No.", ToDo.Description, DecisionValueDescription));
+        MyNoteTextBuilder.Append(CommentLineTextBuilder.ToText());
+        MyNoteText := MyNoteTextBuilder.ToText();
         IsHandled := true;
     end;
 
-    // TODO - bei Agiles beantragt
-    //[EventSubscriber(ObjectType::Codeunit, Codeunit::"aWF - Check Time of Absence", OnBeforeEmployeeModifyInRunUnsetTimeofAbsence, '', false, false)]
-    local procedure OnBeforeEmployeeModifyInRunUnsetTimeofAbsence(var SalesPersonPurchaser: Record "aWF - Employee")
+    [EventSubscriber(ObjectType::Table, Database::"aWF - Employee", OnAfterValidateEvent, Absent, false, false)]
+    local procedure MyProcedure(var Rec: Record "aWF - Employee"; var xRec: Record "aWF - Employee")
+    var
+        AWFTimeOfAbsence: Record "aWF - Time of Absence";
     begin
-        SalespersonPurchaser."Replacement by" := '';
+        if xRec.Absent = Rec.Absent then
+            exit;
+
+        if not Rec.Absent then
+            Rec."Replacement by" := ''
+        else begin
+            AWFTimeOfAbsence.Reset();
+            AWFTimeOfAbsence.SetRange("Employee Code", Rec.Code);
+            AWFTimeOfAbsence.SetFilter("Absent From", '..%1', Today);
+            AWFTimeOfAbsence.SetFilter("Absent To", '%1|%2..', 0D, Today);
+            AWFTimeOfAbsence.SetFilter("HISReplacement by", '<>%1', '');
+            if AWFTimeOfAbsence.FindFirst() then
+                Rec."Replacement by" := AWFTimeOfAbsence."HISReplacement by";
+        end;
     end;
 }
