@@ -1,15 +1,6 @@
 #pragma warning disable AL0432 // TODO: - // ToDo : Forecast
-pageextension 50236 "HISKVSPSAFC Hist. Data" extends "KVSPSAFC Hist. Data"
+pageextension 50236 "HISKVSPSAFCHistData" extends "KVSPSAFC Hist. Data"
 {
-    // #1..18
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-25  stw     50           Add Budget Line No, Detail Line No.
-    //                         54           Add Addition Fields
     layout
     {
         addafter(PSPVersionNo)
@@ -58,7 +49,7 @@ pageextension 50236 "HISKVSPSAFC Hist. Data" extends "KVSPSAFC Hist. Data"
 
             }
         }
-        addafter(Description2)
+        addlast(RepeaterControl)
         {
             field("HISJob Forecast Line No."; Rec."Job Forecast Line No.")
             {

@@ -1,4 +1,4 @@
-pageextension 50000 "HISPSA Work-Hour Templates" extends "Work-Hour Templates"
+pageextension 50000 HISWorkHourTemplates extends "Work-Hour Templates"
 {
     layout
     {
@@ -6,11 +6,11 @@ pageextension 50000 "HISPSA Work-Hour Templates" extends "Work-Hour Templates"
         {
             field("HISDefault Start Time ZDE"; Rec."HISDefault Start Time ZDE")
             {
-
+                ApplicationArea = All;
             }
             field("HISDefault End Time ZDE"; Rec."HISDefault End Time ZDE")
             {
-
+                ApplicationArea = All;
             }
         }
     }

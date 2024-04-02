@@ -36,7 +36,7 @@ pageextension 50088 "HISJobs Setup" extends "Jobs Setup"
             group("Hörmann")
 
             {
-                Caption = 'Hörmann';
+                Caption = 'Hörmann', Locked = true;
                 field("HISNo. Ser. Job Shipment from SO"; Rec."HISNoSerJob Shipment from SO")
                 {
                     ApplicationArea = All;

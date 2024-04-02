@@ -264,7 +264,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
         {
             group(HISControl50033)
             {
-                Caption = 'Hörmann';
+                Caption = 'Hörmann', Locked = true;
 
                 field("HISBusiness Area"; Rec."HISBusiness Area")
                 {
@@ -539,7 +539,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
         {
             group("Hörmann")
             {
-                Caption = 'Hörmann';
+                Caption = 'Hörmann', Locked = true;
                 action("HISGuarantee Statements")
                 {
                     ApplicationArea = All;
@@ -591,7 +591,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
         {
             group(HISAction50021)
             {
-                Caption = 'Hörmann';
+                Caption = 'Hörmann', Locked = true;
                 action(HISSetLoss)
                 {
                     ApplicationArea = All;
@@ -655,21 +655,12 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     Caption = 'Excel Export/Import';
                     Image = Excel;
 
+
                     trigger OnAction()
                     var
-                        irExcelMapHeader: Record "HISExcel Mapping Header";
-                        iExcelMapList: Page "HISExcel Mapping List";
+                        ExcelMappingHeader: Record "HISExcel Mapping Header";
                     begin
-                        // HIS105.DAKO++
-                        irExcelMapHeader.FilterGroup(2);
-                        irExcelMapHeader.SetRange("Page ID", Page::"Job Card");
-                        irExcelMapHeader.SetRange(Status, irExcelMapHeader.Status::Released);
-                        irExcelMapHeader.FilterGroup(0);
-                        if not irExcelMapHeader.FindFirst() then
-                            Error(TextErrExcelMap);
-                        iExcelMapList.SetTableView(irExcelMapHeader);
-                        iExcelMapList.RunModal();
-                        // HIS105.DAKO--
+                        ExcelMappingHeader.RunExcelDefinition(Page::"Job Card");
                     end;
                 }
                 // ToDo : ECM Bridge DMS Global Search
@@ -723,7 +714,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
             }
             group(HISAction50007)
             {
-                Caption = 'Hörmann';
+                Caption = 'Hörmann', Locked = true;
                 action(HISJobReporting)
                 {
                     ApplicationArea = All;
@@ -732,6 +723,13 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     Promoted = true;
                     PromotedCategory = "Report";
                     PromotedIsBig = true;
+
+                    trigger OnAction()
+                    var
+                        JobReportingSubscribers: codeunit "HISJob Reporting Subscribers";
+                    begin
+                        JobReportingSubscribers.PrintJobReporting(Rec);
+                    end;
                 }
                 action(HISDirectoryContrMgt)
                 {

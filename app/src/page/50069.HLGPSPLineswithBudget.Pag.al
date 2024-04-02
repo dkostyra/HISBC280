@@ -1471,7 +1471,7 @@ end;
 }
 group("Hörmann")
 {
-Caption = 'Hörmann';
+Caption = 'Hörmann', Locked = true;
 action(JobReporting)
 {
 Caption = 'Job Reporting';

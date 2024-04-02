@@ -286,4 +286,21 @@ table 50017 "HISExcel Mapping Header"
         EXMap.SetRange("Report No.", "Nr.");
         EXMap.DeleteAll();
     end;
+
+    internal procedure RunExcelDefinition(PageToExportID: Integer)
+    var
+        ExcelMappingList: Page "HISExcel Mapping List";
+        TextErrExcelMap: Label 'No Excel Import/Export Definition found for page %1.';
+    begin
+        Rec.FilterGroup(2);
+        Rec.SetRange("Page ID", PageToExportID);
+        Rec.SetRange(Status, Rec.Status::Released);
+        REc.FilterGroup(0);
+        if not Rec.FindFirst() then
+            Error(TextErrExcelMap, pagetoexportid);
+
+        ExcelMappingList.SetTableView(Rec);
+        ExcelMappingList.RunModal();
+    end;
+
 }

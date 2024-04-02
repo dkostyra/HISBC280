@@ -6,6 +6,7 @@ pageextension 50238 "HISKVSPSAHR Cockpit Card" extends "KVSPSAHR Cockpit Card"
         {
             Editable = (Rec.Type = Rec.Type::New) and not EditSAPFields;
         }
+
         modify(Gender)
         {
             Editable = EditSAPFields;
@@ -61,7 +62,6 @@ pageextension 50238 "HISKVSPSAHR Cockpit Card" extends "KVSPSAHR Cockpit Card"
             field("HISEmployee Type"; Rec."HISEmployee Type")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter("E-Mail Business")
@@ -157,23 +157,13 @@ pageextension 50238 "HISKVSPSAHR Cockpit Card" extends "KVSPSAHR Cockpit Card"
         EditSAPFields: Boolean;
         ShowAWFFields: Boolean;
 
-    trigger OnNewRecord(BelowxRec: Boolean)
-    var
-        CreateExternalUserQst: Label 'Do you want to create or modify an external employee?';
-    begin
-        if Confirm(CreateExternalUserQst) then
-            Rec."HISEmployee Type" := Rec."HISEmployee Type"::External;
-    end;
 
     local procedure CheckSAPInterfaceActive()
     var
         SAPInterfaceSetupLoc: Record "HISSAP Interface Setup";
     begin
         SAPInterfaceSetupLoc.Get();
-        if SAPInterfaceSetupLoc."SAP Interface active" then
-            EditSAPFields := false
-        else
-            EditSAPFields := true;
+        EditSAPFields := not SAPInterfaceSetupLoc."SAP Interface active";
         CurrPage.Update(true);
     end;
 }

@@ -10,48 +10,6 @@ codeunit 50119 "HISExt. ZDE-Header"
         CheckWarningIfNoCapForRes(Rec);
     end;
 
-    internal procedure PrintTVCard(var ZDEHeaderVar: Record "KVSPSAZDE-Header")
-    var
-        EmployeeTLoc: Record EmployeeTVX;
-        TimeCardTLoc: Report TimeCardTVX;
-    begin
-        ZDEHeaderVar.TestField("No.");
-        ZDEHeaderVar.TestField(Date);
-
-        EmployeeTLoc.SetRange("Employee No. - Resource", ZDEHeaderVar."No.");
-        EmployeeTLoc.FindFirst();
-        // ToDo : Missing Functions in Report TimeCardT
-        // TimeCardTLoc.SetEmployeeNo(EmployeeTLoc."No.");
-        // TimeCardTLoc.SetDate(ZDEHeaderVar.Date);
-        TimeCardTLoc.SetTableView(EmployeeTLoc);
-        TimeCardTLoc.RunModal();
-    end;
-    // ToDo : Missing Report "Job-Time Entr. per Employee/J."
-    // internal procedure PrintJobTimeEntryPerEmployee(var ZDEHeaderVar: Record "KVSPSAZDE-Header")
-    // var
-    //     JobTimeLedgerEntryLoc: Record KVSPSAJobTimeLedgerEntry;
-    // begin
-    //     ZDEHeaderVar.TestField("Res.-No.");
-    //     ZDEHeaderVar.TestField(Date);
-    //     JobTimeLedgerEntryLoc.Reset;
-    //     JobTimeLedgerEntryLoc.SetRange("Resource No.", ZDEHeaderVar."Res.-No.");
-    //     JobTimeLedgerEntryLoc.SetRange("Posting Date", CalcDate('<-CM>', ZDEHeaderVar.Date), CalcDate('<+CM>', ZDEHeaderVar.Date));
-    //     REPORT.Run(REPORT::"Job-Time Entr. per Employee/J.", true, true, JobTimeLedgerEntryLoc);
-    // end;
-    // ToDo : Missing Report "Job-Entries per Employee/J."
-    // internal procedure PrintJobEntryPerEmployee(var ZDEHeaderVar: Record "KVSPSAZDE-Header")
-    // var
-    //     JobLedgerEntryLoc: Record "Job Ledger Entry";
-    // begin
-    //     ZDEHeaderVar.TestField("Res.-No.");
-    //     ZDEHeaderVar.TestField(Date);
-    //     JobLedgerEntryLoc.Reset;
-    //     JobLedgerEntryLoc.SetRange(Type, JobLedgerEntryLoc.Type::Resource);
-    //     JobLedgerEntryLoc.SetRange("No.", ZDEHeaderVar."Res.-No.");
-    //     JobLedgerEntryLoc.SetRange("Posting Date", CalcDate('<-CM>', ZDEHeaderVar.Date), CalcDate('<+CM>', ZDEHeaderVar.Date));
-    //     JobLedgerEntryLoc.SetRange("Entry Type", JobLedgerEntryLoc."Entry Type"::Usage);
-    //     REPORT.Run(REPORT::"Job-Entries per Employee/J.", true, true, JobLedgerEntryLoc);
-    // end;
 
     local procedure CheckWarningIfNoCapForRes(var ZDEHeaderVar: Record "KVSPSAZDE-Header")
     var

@@ -1,27 +1,5 @@
 pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
 {
-    // #1..30
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-26  stw     174          Insert new action "PrintShipment","PrintFinishingMessage"
-    //                         932          Insert new Group "Shippinginformation", Insert field "Language Code", "Shipping Contact"
-    //                         1053         Insert field "Job Description"
-    //                         1051         Update CurrPage if change language code
-    //                         1109-1111    New Actions/Fields
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS067  2020-04-07  DAKO    KVS1111      New Field "Shipment Date"
-    // 002 HIS068  2020-04-07  DAKO    KVS1110      New Field "Ship-to Contact No."
-    // 003 HIS069  2020-04-07  DAKO    KVS1109      New Page Action "Update Unit Cost and Weight"
-    // 004 HIS257  2021-05-17  DAKO    200043574    New Page Action "Print Packing List", "Update Job PSP Lines"
     layout
     {
         addafter(JobNo)
@@ -29,16 +7,7 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
             field("HISJob Description"; Rec."Job Description")
             {
                 ApplicationArea = All;
-
                 DrillDown = false;
-            }
-        }
-        addafter(DocumentDate)
-        {
-            field("HISShipment Date"; Rec."Shipment Date")
-            {
-                ApplicationArea = All;
-
             }
         }
         addafter(Status)
@@ -47,12 +16,9 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
             {
                 ApplicationArea = All;
 
-
                 trigger OnValidate()
                 begin
-                    // START KVS001.stw
                     CurrPage.Update(true);
-                    // STOP KVS001.stw
                 end;
             }
         }
@@ -101,11 +67,10 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
 
                 }
             }
-            part("Pallet allocation"; "HISJob Shipment Pallet Line")
+            part("HISPalletallocation"; "HISJob Shipment Pallet Line")
             {
                 ApplicationArea = All;
                 Caption = 'Pallet allocation';
-
                 SubPageLink = "Document Type" = field("Document Type"),
                               "Document No." = field("No.");
             }
@@ -115,7 +80,7 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
     {
         addafter(CarryOutPositionNumbering)
         {
-            action("HISUpdate Unit Cost and Weight")
+            action("HISUpdateUnitCostandWeight")
             {
                 ApplicationArea = All;
                 Caption = 'Update Unit Cost and Weight';
@@ -128,25 +93,19 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
                     Rec.UpdateUnitCostAndWeight(false);
                 end;
             }
-            action("HISUpdate Job Budget Lines")
+            action("HISUpdateJobBudgetLines")
             {
                 ApplicationArea = All;
                 Caption = 'Update Job Budget Lines';
                 Image = UpdateShipment;
-                //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedCategory = Process;
 
                 trigger OnAction()
                 begin
-                    // HIS257.DAKO++
                     HISManagement.CheckBudgetLineForJobShipment(Rec);
-                    // HIS257.DAKO--
                 end;
             }
         }
-        addfirst(Reporting)
-        {
-        }
+        movefirst(Processing; Print)
         addafter(Print)
         {
             action(HISPrintPackingList)
@@ -180,12 +139,8 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
                 PromotedCategory = "Report";
 
                 trigger OnAction()
-                var
-                    TypeOfPrintLoc: Option Shipment,"Finishing Message","Order Confirmation";
                 begin
-                    // START KVS001.stw
-                    PrintUnpostedJobShipment(TypeOfPrintLoc::Shipment);
-                    // STOP KVS001.stw
+                    Rec.PrintUnpostedJobShipment(Enum::HISJobDocumentPrintingVariant::Shipment);
                 end;
             }
             action(HISPrintFinishingMessage)
@@ -198,12 +153,8 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
                 PromotedCategory = "Report";
 
                 trigger OnAction()
-                var
-                    TypeOfPrintLoc: Option Shipment,"Finishing Message","Order Confirmation";
                 begin
-                    // START KVS001.stw
-                    PrintUnpostedJobShipment(TypeOfPrintLoc::"Finishing Message");
-                    // STOP KVS001.stw
+                    Rec.PrintUnpostedJobShipment(Enum::HISJobDocumentPrintingVariant::"Finishing Message");
                 end;
             }
             action(HISPrintOrderConfirmation)
@@ -216,12 +167,8 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
                 PromotedCategory = "Report";
 
                 trigger OnAction()
-                var
-                    TypeOfPrintLoc: Option Shipment,"Finishing Message","Order Confirmation";
                 begin
-                    // START KVS001.stw
-                    PrintUnpostedJobShipment(TypeOfPrintLoc::"Order Confirmation");
-                    // STOP KVS001.stw
+                    Rec.PrintUnpostedJobShipment(Enum::HISJobDocumentPrintingVariant::"Order Confirmation");
                 end;
             }
         }
@@ -229,25 +176,4 @@ pageextension 50215 "HISKVSPSAJob Shipment" extends "KVSPSAJob Shipment"
 
     var
         HISManagement: Codeunit "HIS Management";
-
-    local procedure _KVSF_()
-    begin
-    end;
-
-    local procedure PrintUnpostedJobShipment(TypeOfPrintPar: Option Shipment,"Finishing Message","Order Confirmation")
-    var
-        JobDocumentHeaderLoc: Record "KVSPSAJob Document Header";
-        UnpostedJobShipmentLoc: Report "HIS Unposted Job - Shipment";
-        ExtJobDocumentHeaderLoc: Codeunit "HISExt. Job Document Header";
-    begin
-        // Report changed to 50084!
-        Rec.UpdateUnitCostAndWeight(true);
-        JobDocumentHeaderLoc.SetRange("No.", Rec."No.");
-        UnpostedJobShipmentLoc.SetTableView(JobDocumentHeaderLoc);
-        // ToDo : Missing Function Unposted Job Shipment : "SetTypeOfPrint"
-        //UnpostedJobShipmentLoc.SetTypeOfPrint(TypeOfPrintPar);
-        UnpostedJobShipmentLoc.RunModal();
-        CurrPage.Update(false);
-    end;
 }
-

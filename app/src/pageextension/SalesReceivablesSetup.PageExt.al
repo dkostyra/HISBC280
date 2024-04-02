@@ -32,7 +32,7 @@ pageextension 50085 "HISSales & Receivables Setup" extends "Sales & Receivables 
             }
             group("Hörmann")
             {
-                Caption = 'Hörmann';
+                Caption = 'Hörmann', Locked = true;
                 Description = 'kvs002.nu';
                 field("HISText Code for Sales Invoice"; Rec."HISText Code for Sales Invoice")
                 {

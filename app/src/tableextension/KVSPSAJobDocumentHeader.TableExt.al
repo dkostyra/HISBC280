@@ -68,6 +68,11 @@ tableextension 50148 "HISKVSPSAJob Document Header" extends "KVSPSAJob Document 
                 end;
             end;
         }
+        field(59949; HISPrintTypeFlowFilter; Enum HISJobDocumentPrintingVariant)
+        {
+            FieldClass = FlowFilter;
+            Caption = 'Print Type Flow filter';
+        }
     }
 
     trigger OnInsert()
@@ -153,4 +158,17 @@ tableextension 50148 "HISKVSPSAJob Document Header" extends "KVSPSAJob Document 
                 Commit();
         end;
     end;
+
+    internal procedure PrintUnpostedJobShipment(JobDocumentPrintingVariant: Enum HISJobDocumentPrintingVariant)
+    var
+        KVSPSAJobDocumentHeader: Record "KVSPSAJob Document Header";
+        HISUnpostedJobShipment: Report "HIS Unposted Job - Shipment";
+    begin
+        Rec.UpdateUnitCostAndWeight(true);
+        KVSPSAJobDocumentHeader.SetRange("No.", Rec."No.");
+        KVSPSAJobDocumentHeader.setrange(HISPrintTypeFlowFilter, JobDocumentPrintingVariant);
+        HISUnpostedJobShipment.SetTableView(KVSPSAJobDocumentHeader);
+        HISUnpostedJobShipment.RunModal();
+    end;
 }
+

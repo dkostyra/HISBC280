@@ -7,6 +7,8 @@ tableextension 50138 "HISKVSPSAJobBudgetLineTemplate" extends "KVSPSA Job Budget
             trigger OnAfterValidate()
             begin
                 calcunitcost();
+
+                FillEffortType();
             end;
         }
 
@@ -140,5 +142,41 @@ tableextension 50138 "HISKVSPSAJobBudgetLineTemplate" extends "KVSPSA Job Budget
             exit(true);
         end;
         exit(false);
+    end;
+
+    local procedure FillEffortType()
+    var
+        GLAccountLoc: Record "G/L Account";
+        ItemLoc: Record Item;
+        ResourceLoc: Record Resource;
+        ResourceGroupLoc: Record "Resource Group";
+    begin
+        if Rec."No." = '' then
+            exit;
+
+        case Rec.Type of
+            Rec.Type::"G/L Account":
+                begin
+                    GLAccountLoc.Get(Rec."No.");
+                    Rec."HISEffort Type Code" := GLAccountLoc."HISEffort Type Code";
+                end;
+            Rec.Type::"Group (Resource)":
+                begin
+                    ResourceGroupLoc.Get(Rec."No.");
+                    Rec."HISEffort Type Code" := ResourceGroupLoc."HISEffort Type Code";
+                end;
+            Rec.Type::Item:
+                begin
+                    ItemLoc.Get(Rec."No.");
+                    Rec."HISEffort Type Code" := ItemLoc."HISEffort Type Code";
+                end;
+            Rec.Type::Resource:
+                begin
+                    ResourceLoc.Get(Rec."No.");
+                    Rec."HISEffort Type Code" := ResourceLoc."HISEffort Type Code";
+                end;
+            else
+                Rec.FieldError(Rec.Type);
+        end;
     end;
 }

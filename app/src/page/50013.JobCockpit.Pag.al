@@ -1173,7 +1173,7 @@ RunPageLink = "Job No." = field("No.");
 }
 group("Hörmann")
 {
-Caption = 'Hörmann';
+Caption = 'Hörmann', Locked = true;
 Enabled = false;
 Visible = false;
 action(JobAdditionRates)
@@ -1471,7 +1471,7 @@ end;
 }
 group(Action60013)
 {
-Caption = 'Hörmann';
+Caption = 'Hörmann', Locked = true;
 action(DirectoryContrMgt)
 {
 Caption = 'Directory Folder Construction Management';

@@ -17,6 +17,20 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
                 end;
             end;
         }
+        modify("No.")
+        {
+            trigger onaftervalidate()
+            var
+                KVSPSAWorkPackage: Record "KVSPSAWork Package";
+            begin
+                if (Rec."No." = '') or
+                    (Rec.Type <> Rec.Type::"Work Package")
+                then
+                    exit;
+                KVSPSAWorkPackage.Get(Rec."No.");
+                Rec."HISEffort Range Code" := KVSPSAWorkPackage."HISEffort Range Code";
+            end;
+        }
         modify("Work status")
         {
             trigger onbeforevalidate()

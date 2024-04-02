@@ -1,20 +1,5 @@
 pageextension 50225 "HISKVSPSAApply Job Entries" extends "KVSPSAApply Job Entries"
 {
-    // #1..21
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-26  stw     54           Add New Fields:
-    //                                       - 50500 Overhead Level 1 (LCY) (Decimal)
-    //                                       - 50501 Overhead Level 2 (LCY) (Decimal)
-    //                                       - 50502 Administration Overhead (LCY) (Decimal)
-    //                                       - 50503 Sales Overhead (LCY) (Decimal)
-    //                                       - 50504 Risk Overhead (LCY) (Decimal)
-    //                                       - 50505 Interest Overhead (LCY) (Decimal)
-    //                                       - 50510 Total Cost with Overhead (LCY) (Decimal)
     layout
     {
         addafter(TotalCostLCY)
@@ -22,36 +7,43 @@ pageextension 50225 "HISKVSPSAApply Job Entries" extends "KVSPSAApply Job Entrie
             field("HISOverhead Level 1 (LCY)"; Rec."HISOverhead Level 1 (LCY)")
             {
                 ApplicationArea = All;
+                Visible = false;
 
             }
             field("HISOverhead Level 2 (LCY)"; Rec."HISOverhead Level 2 (LCY)")
             {
                 ApplicationArea = All;
+                Visible = false;
 
             }
             field("HISAdministrationOverhead(LCY)"; Rec."HISAdministrationOverhead(LCY)")
             {
                 ApplicationArea = All;
+                Visible = false;
 
             }
             field("HISSales Overhead (LCY)"; Rec."HISSales Overhead (LCY)")
             {
                 ApplicationArea = All;
+                Visible = false;
 
             }
             field("HISRisk Overhead (LCY)"; Rec."HISRisk Overhead (LCY)")
             {
                 ApplicationArea = All;
+                Visible = false;
 
             }
             field("HISInterest Overhead (LCY)"; Rec."HISInterest Overhead (LCY)")
             {
                 ApplicationArea = All;
+                Visible = false;
 
             }
             field("HISTotalCostwithOverhead (LCY)"; Rec."HISTotalCostwithOverhead (LCY)")
             {
                 ApplicationArea = All;
+                Visible = false;
 
             }
         }

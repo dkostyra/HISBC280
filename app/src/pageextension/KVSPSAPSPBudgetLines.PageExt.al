@@ -1,16 +1,5 @@
 pageextension 50202 "HISKVSPSAPSP Budget Lines" extends "KVSPSAPSP Budget Lines"
 {
-    // #1..28
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-26  stw     51           New Field Effort Type
-    //                         54           Add Several New Fields for Addition
-    //
-    // HIS: Add "Qty. in Purchase Order (Base)", "Vendor Item No."
     layout
     {
         addafter(No)
@@ -18,7 +7,7 @@ pageextension 50202 "HISKVSPSAPSP Budget Lines" extends "KVSPSAPSP Budget Lines"
             field("HISVendor Item No."; Rec."HISVendor Item No.")
             {
                 ApplicationArea = All;
-                Description = 'HIS';
+
             }
         }
         addafter(ActSalesQtyBase)
@@ -26,7 +15,6 @@ pageextension 50202 "HISKVSPSAPSP Budget Lines" extends "KVSPSAPSP Budget Lines"
             field("HISQty. in Purchase Order (Base)"; Rec."Qty. in Purchase Order (Base)")
             {
                 ApplicationArea = All;
-                Description = 'HIS';
             }
         }
         addafter(QtyunpTimeSheet)

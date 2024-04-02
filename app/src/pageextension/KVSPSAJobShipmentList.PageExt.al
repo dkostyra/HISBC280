@@ -1,15 +1,5 @@
-pageextension 50219 "HISKVSPSAJob Shipment List" extends "KVSPSAJob Shipment List"
+pageextension 50219 HISKVSPSAJobShipmentList extends "KVSPSAJob Shipment List"
 {
-    // #1..16
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-26  stw     174          Insert new action "PrintShipment","PrintFinishingMessage","PrintOrderConfirmation"
-    //                         932          Set action "Print" Visible=TRUE
-    //                         1053         Insert field "Job Description"
     layout
     {
         addafter(JobNo)
@@ -24,9 +14,7 @@ pageextension 50219 "HISKVSPSAJob Shipment List" extends "KVSPSAJob Shipment Lis
     }
     actions
     {
-        addfirst(Reporting)
-        {
-        }
+        movefirst(Reporting; Print)
         addafter(Print)
         {
             action(HISPrintShipment)
@@ -40,12 +28,9 @@ pageextension 50219 "HISKVSPSAJob Shipment List" extends "KVSPSAJob Shipment Lis
                 PromotedCategory = "Report";
 
                 trigger OnAction()
-                var
-                    TypeOfPrintLoc: Option Shipment,"Finishing Message","Order Confirmation";
                 begin
-                    // START KVS001.stw
-                    PrintUnpostedJobShipment(TypeOfPrintLoc::Shipment);
-                    // STOP KVS001.stw
+                    Rec.PrintUnpostedJobShipment(Enum::HISJobDocumentPrintingVariant::Shipment);
+                    CurrPage.Update(false);
                 end;
             }
             action(HISPrintFinishingMessage)
@@ -59,12 +44,10 @@ pageextension 50219 "HISKVSPSAJob Shipment List" extends "KVSPSAJob Shipment Lis
                 PromotedCategory = "Report";
 
                 trigger OnAction()
-                var
-                    TypeOfPrintLoc: Option Shipment,"Finishing Message","Order Confirmation";
+
                 begin
-                    // START KVS001.stw
-                    PrintUnpostedJobShipment(TypeOfPrintLoc::"Finishing Message");
-                    // STOP KVS001.stw
+                    Rec.PrintUnpostedJobShipment(Enum::HISJobDocumentPrintingVariant::"Finishing Message");
+                    CurrPage.Update(false);
                 end;
             }
             action(HISPrintOrderConfirmation)
@@ -78,35 +61,12 @@ pageextension 50219 "HISKVSPSAJob Shipment List" extends "KVSPSAJob Shipment Lis
                 PromotedCategory = "Report";
 
                 trigger OnAction()
-                var
-                    TypeOfPrintLoc: Option Shipment,"Finishing Message","Order Confirmation";
+
                 begin
-                    // START KVS001.stw
-                    PrintUnpostedJobShipment(TypeOfPrintLoc::"Order Confirmation");
-                    // STOP KVS001.stw
+                    Rec.PrintUnpostedJobShipment(Enum::HISJobDocumentPrintingVariant::"Order Confirmation");
+                    CurrPage.Update(false);
                 end;
             }
         }
     }
-
-    local procedure _KVSF_()
-    begin
-    end;
-
-    local procedure PrintUnpostedJobShipment(TypeOfPrintPar: Option Shipment,"Finishing Message","Order Confirmation")
-    var
-        JobDocumentHeaderLoc: Record "KVSPSAJob Document Header";
-        UnpostedJobShipmentLoc: Report "HIS Unposted Job - Shipment";
-    begin
-        // START KVS001.stw
-        // HIS.DAKO: Report changed to 50084!
-        JobDocumentHeaderLoc.SetRange("No.", Rec."No.");
-        UnpostedJobShipmentLoc.SetTableView(JobDocumentHeaderLoc);
-        // ToDo : Report UnpostedJobShipment Review, Missing Function Unposted Job Shipment : "SetTypeOfPrint"
-        //UnpostedJobShipmentLoc.SetTypeOfPrint(TypeOfPrintPar);
-        UnpostedJobShipmentLoc.RunModal();
-        CurrPage.Update(false);
-        // STOP KVS001stw
-    end;
 }
-

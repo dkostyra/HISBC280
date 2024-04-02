@@ -1,17 +1,5 @@
-pageextension 50228 "HISKVSPSAJob Template Card" extends "KVSPSAJob Template Card"
+pageextension 50228 HISKVSPSAJobTemplateCard extends "KVSPSAJob Template Card"
 {
-    // #1..51
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-26  stw     38           IndividualFields
-    //                         39           New Field "Outline Agreement No."
-    //                         1420         New field "Administration Job"
-    //
-    // HIS.DAKO New Field "Responsibility Center", Adv./Paym. Planning Level
     layout
     {
         addafter(Status)
@@ -21,9 +9,6 @@ pageextension 50228 "HISKVSPSAJob Template Card" extends "KVSPSAJob Template Car
                 ApplicationArea = All;
 
             }
-        }
-        addafter(PostingLevelforGenJournal)
-        {
             field("HISAdministration Job"; Rec."HISAdministration Job")
             {
                 ApplicationArea = All;
@@ -47,9 +32,7 @@ pageextension 50228 "HISKVSPSAJob Template Card" extends "KVSPSAJob Template Car
 
                 trigger OnValidate()
                 begin
-                    // START KVS001.stw
                     CurrPage.Update(true);
-                    // STOP KVS001.stw
                 end;
             }
             field("HISIndividual Field Value 1"; Rec."HISIndividual Field Value 1")
@@ -64,9 +47,7 @@ pageextension 50228 "HISKVSPSAJob Template Card" extends "KVSPSAJob Template Car
 
                 trigger OnValidate()
                 begin
-                    // START KVS001.stw
                     CurrPage.Update(true);
-                    // STOP KVS001.stw
                 end;
             }
             field("HISIndividual Field Value 2"; Rec."HISIndividual Field Value 2")
@@ -81,9 +62,7 @@ pageextension 50228 "HISKVSPSAJob Template Card" extends "KVSPSAJob Template Car
 
                 trigger OnValidate()
                 begin
-                    // START KVS001.stw
                     CurrPage.Update(true);
-                    // STOP KVS001.stw
                 end;
             }
             field("HISIndividual Field Value 3"; Rec."HISIndividual Field Value 3")
@@ -98,9 +77,7 @@ pageextension 50228 "HISKVSPSAJob Template Card" extends "KVSPSAJob Template Car
 
                 trigger OnValidate()
                 begin
-                    // START KVS001.stw
                     CurrPage.Update(true);
-                    // STOP KVS001.stw
                 end;
             }
             field("HISIndividual Field Value 4"; Rec."HISIndividual Field Value 4")
@@ -115,9 +92,7 @@ pageextension 50228 "HISKVSPSAJob Template Card" extends "KVSPSAJob Template Car
 
                 trigger OnValidate()
                 begin
-                    // START KVS001.stw
                     CurrPage.Update(true);
-                    // STOP KVS001.stw
                 end;
             }
             field("HISIndividual Field Value 5"; Rec."HISIndividual Field Value 5")
@@ -132,9 +107,7 @@ pageextension 50228 "HISKVSPSAJob Template Card" extends "KVSPSAJob Template Car
 
                 trigger OnValidate()
                 begin
-                    // START KVS001.stw
                     CurrPage.Update(true);
-                    // STOP KVS001.stw
                 end;
             }
             field("HISIndividual Field Value 6"; Rec."HISIndividual Field Value 6")

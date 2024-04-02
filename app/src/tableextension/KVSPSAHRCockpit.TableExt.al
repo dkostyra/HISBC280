@@ -39,6 +39,9 @@ tableextension 50143 "HISKVSPSAHR Cockpit" extends "KVSPSAHR Cockpit"
             DataClassification = CustomerContent;
             OptionCaption = 'Internal,External';
             OptionMembers = Internal,External;
+            ObsoleteState = Pending;
+            ObsoleteReason = 'New Logic for external resources needed.';
+            ObsoleteTag = '23.1';
         }
         field(50110; "HISAdministration Project No."; Code[20])
         {

@@ -15,7 +15,7 @@ pageextension 50257 HISpageextension50257 extends KVSPSAJobPSPHeader
         {
             group("Hörmann")
             {
-                Caption = 'Hörmann';
+                Caption = 'Hörmann', Locked = true;
                 action(HISJobReporting)
                 {
                     ApplicationArea = All;
@@ -25,6 +25,16 @@ pageextension 50257 HISpageextension50257 extends KVSPSAJobPSPHeader
                     Promoted = true;
                     PromotedCategory = "Report";
                     PromotedIsBig = true;
+
+                    trigger OnAction()
+                    var
+                        Job: REcord Job;
+                        JobReportingSubscribers: codeunit "HISJob Reporting Subscribers";
+                    begin
+                        Rec.TestField("Job No.");
+                        Job.Get(Rec."Job No.");
+                        JobReportingSubscribers.PrintJobReporting(Job);
+                    end;
                 }
             }
         }

@@ -97,22 +97,12 @@ pageextension 50132 "HISCatalog Item List" extends "Catalog Item List"
                 PromotedCategory = Process;
                 PromotedIsBig = true;
 
+
                 trigger OnAction()
                 var
-                    irExcelMapHeader: Record "HISExcel Mapping Header";
-                    iExcelMapList: Page "HISExcel Mapping List";
-                    TextErrExcelMap: Label 'No Excel Import/Export Definition found';
+                    ExcelMappingHeader: Record "HISExcel Mapping Header";
                 begin
-                    // HIS200.DAKO++
-                    irExcelMapHeader.FilterGroup(0);
-                    irExcelMapHeader.SetRange("Page ID", Page::"Catalog Item Card");
-                    irExcelMapHeader.SetRange(Status, irExcelMapHeader.Status::Released);
-                    irExcelMapHeader.FilterGroup(2);
-                    if not irExcelMapHeader.FindFirst() then
-                        Error(TextErrExcelMap);
-                    iExcelMapList.SetTableView(irExcelMapHeader);
-                    iExcelMapList.RunModal();
-                    // HIS200.DAKO--
+                    ExcelMappingHeader.RunExcelDefinition(Page::"Catalog Item Card");
                 end;
             }
         }

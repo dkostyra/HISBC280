@@ -33,7 +33,7 @@ pageextension 50280 HISpageextension50280 extends KVSKBAUserSetupCard
         {
             group("Hörmann")
             {
-                Caption = 'Hörmann';
+                Caption = 'Hörmann', Locked = true;
 
                 field("HISAllow Job Status Change"; Rec."HISAllow Job Status Change")
                 {

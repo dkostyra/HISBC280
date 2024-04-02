@@ -1,84 +1,55 @@
 pageextension 50246 "HISKVSPSAZDE-Card" extends "KVSPSAZDE-Card"
 {
-    // #1..49
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-25  stw     79           New Report-Printing Action
-    //                         85           Hide Reason Absence
-    layout
-    {
-        modify(ReasonAbsenceCode)
-        {
-            Description = 'KVS Visibilty FALSE';
-            Visible = false;
-        }
-    }
     actions
     {
         addfirst(Reporting)
         {
-            action("HISTime Card")
+            action(HISPrintTimeCard)
             {
                 ApplicationArea = All;
                 Caption = 'Time Card';
 
                 Image = "Report";
-                Promoted = true;
-                PromotedCategory = "Report";
-                PromotedIsBig = true;
-
                 trigger OnAction()
-                var
-                    ExtZDEHeaderLoc: Codeunit "HISExt. ZDE-Header";
                 begin
-                    // START KVS001.stw
-                    ExtZDEHeaderLoc.PrintTVCard(Rec);
-                    // STOP KVS001.stw
+                    Rec.PrintTVCard();
                 end;
             }
-            // ToDo : PrintJobEntryPerEmployee
-            // action("HISJob Ledger Entries")
-            // {
-            //     Caption = 'Job Ledger Entries';
-            //     
-            //     Image = "Report";
-            //     Promoted = true;
-            //     PromotedCategory = "Report";
-            //     PromotedIsBig = true;
+            action(HISPrintJobLedgerEntries)
+            {
+                ApplicationArea = All;
+                Caption = 'Job Ledger Entries';
 
-            //     trigger OnAction()
-            //     var
-            //         _KVSLoc_: Boolean;
-            //         ExtZDEHeaderLoc: Codeunit "HISExt. ZDE-Header";
-            //     begin
-            //         // START KVS001.stw
-            //         ExtZDEHeaderLoc.PrintJobEntryPerEmployee(Rec);
-            //         // STOP KVS001.stw
-            //     end;
-            // }
-            // action("HISJob Time Entries")
-            // {
-            //     Caption = 'Job Time Entries';
-            //     
-            //     Image = "Report";
-            //     Promoted = true;
-            //     PromotedCategory = "Report";
-            //     PromotedIsBig = true;
+                Image = "Report";
 
-            //     trigger OnAction()
-            //     var
-            //         _KVSLoc_: Boolean;
-            //         ExtZDEHeaderLoc: Codeunit "HISExt. ZDE-Header";
-            //     begin
-            //         // START KVS001.stw
-            //         ExtZDEHeaderLoc.PrintJobTimeEntryPerEmployee(Rec);
-            //         // STOP KVS001.stw
-            //     end;
-            // }
+                trigger OnAction()
+                begin
+                    Rec.PrintJobEntryPerEmployee();
+                end;
+            }
+            action(HISPrintJobTimeEntries)
+            {
+                ApplicationArea = All;
+                Caption = 'Job Time Entries';
+
+                Image = "Report";
+
+                trigger OnAction()
+                begin
+                    Rec.PrintJobTimeEntryPerEmployee();
+                end;
+            }
+        }
+        addlast(Promoted)
+        {
+            group(HISReports)
+            {
+                Caption = 'Reports';
+                actionref(HISPrintTimeCardPromoted; HISPrintTimeCard) { }
+                actionref(HISPrintJobLedgerEntriesPromoted; HISPrintJobLedgerEntries) { }
+                actionref(HISPrintJobTimeEntriesPromoted; HISPrintJobTimeEntries) { }
+            }
         }
     }
+
 }

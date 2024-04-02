@@ -1,14 +1,5 @@
-pageextension 50226 "HISKVSPSABudgetLineTo-DoCard" extends "KVSPSABudget Line To-Do Card"
+pageextension 50226 HISKVSPSABudgetLineToDoCard extends "KVSPSABudget Line To-Do Card"
 {
-    // #1..36
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-26  stw     51           New Field Effort Type
-    //                         54           Add New Fields for Additions
     layout
     {
         addafter(PSPLineGrp)

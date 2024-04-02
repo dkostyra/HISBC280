@@ -115,20 +115,9 @@ pageextension 50131 "HISCatalog Item Card" extends "Catalog Item Card"
 
                 trigger OnAction()
                 var
-                    irExcelMapHeader: Record "HISExcel Mapping Header";
-                    iExcelMapList: Page "HISExcel Mapping List";
-                    TextErrExcelMap: Label 'No Excel Import/Export Definition found';
+                    ExcelMappingHeader: Record "HISExcel Mapping Header";
                 begin
-                    // HIS200.DAKO++
-                    Rec.FilterGroup(0);
-                    irExcelMapHeader.SetRange("Page ID", Page::"Catalog Item Card");
-                    irExcelMapHeader.SetRange(Status, irExcelMapHeader.Status::Released);
-                    Rec.FilterGroup(2);
-                    if not irExcelMapHeader.FindFirst() then
-                        Error(TextErrExcelMap);
-                    iExcelMapList.SetTableView(irExcelMapHeader);
-                    iExcelMapList.RunModal();
-                    // HIS200.DAKO--
+                    ExcelMappingHeader.RunExcelDefinition(Page::"Catalog Item Card");
                 end;
             }
         }

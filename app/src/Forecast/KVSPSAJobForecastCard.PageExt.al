@@ -166,22 +166,14 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
 
                 trigger OnAction()
                 var
-                    irExcelMapHeader: Record "HISExcel Mapping Header";
-                    iExcelMapList: Page "HISExcel Mapping List";
+                    ExcelMappingHeader: Record "HISExcel Mapping Header";
                 begin
-                    irExcelMapHeader.FilterGroup(0);
-                    irExcelMapHeader.SetRange("Page ID", Page::"KVSPSAJob Forecast Card");
-                    irExcelMapHeader.SetRange(Status, irExcelMapHeader.Status::Released);
-                    irExcelMapHeader.FilterGroup(2);
-                    if not irExcelMapHeader.FindFirst() then
-                        Error(C_HIS_NoExcelMappingErr);
-                    iExcelMapList.SetTableView(irExcelMapHeader);
-                    iExcelMapList.RunModal();
+                    ExcelMappingHeader.RunExcelDefinition(Page::"KVSPSAJob Forecast Card");
                 end;
             }
-            group(HISHörmann)
+            group(HISHoermann)
             {
-                Caption = 'Hörmann';
+                Caption = 'Hörmann', Locked = true;
                 action(HISJobReporting)
                 {
                     ApplicationArea = All;
@@ -206,8 +198,6 @@ pageextension 50233 "HISKVSPSAJob Forecast Card" extends "KVSPSAJob Forecast Car
     }
 
     var
-        C_HIS_NoExcelMappingErr: Label 'No Excel Mapping Definitions found.';
-
         StyleAppointment, StyleBudget, StyleQuality, StyleResource, StyleRisk : Text;
 
     trigger OnAfterGetRecord()

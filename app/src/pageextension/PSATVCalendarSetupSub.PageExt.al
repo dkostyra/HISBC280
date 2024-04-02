@@ -1,4 +1,4 @@
-pageextension 50135 "HISPSATVCalendarSetupSub" extends KVSPSATVCalendarSetupSub
+pageextension 50135 HISPSATVCalendarSetupSub extends KVSPSATVCalendarSetupSub
 {
     layout
     {

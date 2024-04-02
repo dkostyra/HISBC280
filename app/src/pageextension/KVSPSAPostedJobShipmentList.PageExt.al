@@ -1,10 +1,9 @@
-pageextension 50220 "HISKVSPSAPostedJobShipmentList" extends "KVSPSAPosted Job Shipment List"
+pageextension 50220 HISKVSPSAPostedJobShipmentList extends "KVSPSAPosted Job Shipment List"
 {
     layout
     {
         addafter("Job No.")
         {
-
             // TODO Next PSA
             // field("HISJobDescription"; Rec."Job Description")
             // {
@@ -15,25 +14,19 @@ pageextension 50220 "HISKVSPSAPostedJobShipmentList" extends "KVSPSAPosted Job S
     }
     actions
     {
+        movefirst(Reporting; Print)
         addafter(Print)
         {
             action(HISPrintShipment)
             {
                 ApplicationArea = All;
                 Caption = 'Print Shipment';
-
                 Ellipsis = true;
                 Image = Print;
-                Promoted = true;
-                PromotedCategory = "Report";
-
                 trigger OnAction()
-                var
-                    ReportTypeLoc: Option Shipment,"Finishing Message";
                 begin
-                    // START KVS001.stw
-                    PrintReportType(ReportTypeLoc::Shipment);
-                    // STOP KVS001.stw
+                    Rec.PrintReportType(Enum::HISJobDocumentPrintingVariant::Shipment);
+                    CurrPage.update(false);
                 end;
             }
             action(HISPrintFinishingMessage)
@@ -42,36 +35,17 @@ pageextension 50220 "HISKVSPSAPostedJobShipmentList" extends "KVSPSAPosted Job S
                 Caption = 'Print Finishing Message';
                 Ellipsis = true;
                 Image = Print;
-                Promoted = true;
-                PromotedCategory = "Report";
-
                 trigger OnAction()
-                var
-                    ReportTypeLoc: Option Shipment,"Finishing Message";
                 begin
-                    // START KVS001.stw
-                    PrintReportType(ReportTypeLoc::"Finishing Message");
-                    // STOP KVS001.stw
+                    Rec.PrintReportType(Enum::HISJobDocumentPrintingVariant::"Finishing Message");
+                    CurrPage.update(false);
                 end;
             }
         }
+        addlast(Category_Report)
+        {
+            actionref(HISPrintShipmentPromoted; HISPrintShipment) { }
+            actionref(HISPrintFinishingMessagePromoted; HISPrintFinishingMessage) { }
+        }
     }
-
-    local procedure _KVSF_()
-    begin
-    end;
-
-    local procedure PrintReportType(ReportTypePar: Option Shipment,"Finishing Message")
-    var
-        PostedJobDocumentHeaderLoc: Record KVSPSAPostedJobDocumentHeader;
-        PostedJobShipmentLoc: Report "KVSPSAPosted Job - Shipment";
-    begin
-        // START KVS001.stw
-        PostedJobDocumentHeaderLoc.SetRange("No.", Rec."No.");
-        PostedJobShipmentLoc.SetTableView(PostedJobDocumentHeaderLoc);
-        // PostedJobShipmentLoc.SetTypeOfPrint(ReportTypePar);
-        PostedJobShipmentLoc.RunModal();
-        CurrPage.Update(false);
-        // STOP KVS001.stw
-    end;
 }

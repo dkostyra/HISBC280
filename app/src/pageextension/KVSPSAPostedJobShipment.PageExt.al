@@ -1,21 +1,5 @@
-pageextension 50217 "HISKVSPSAPosted Job Shipment" extends "KVSPSAPosted Job Shipment"
+pageextension 50217 HISKVSPSAPostedJobShipment extends "KVSPSAPosted Job Shipment"
 {
-    // #1..24
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-26  stw     174          Insert new action "PrintShipment","PrintFinishingMessage"
-    //                         932          Insert new Group "Shippinginformation", Insert field "Shipping Contact"
-    //
-    // ---------------------------------------------------------------
-    // Hörmann Informationssysteme GmbH
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2023-10-31  DAKO                 New Field "Shipment Date"
     layout
     {
         addafter(Shipment)
@@ -59,7 +43,7 @@ pageextension 50217 "HISKVSPSAPosted Job Shipment" extends "KVSPSAPosted Job Shi
 
                 }
             }
-            part("Pallet allocation"; "Post. Job Shipment Pallet Line")
+            part(HISPostJobShipmentPalletLine; HISPostJobShipmentPalletLine)
             {
                 ApplicationArea = All;
                 Caption = 'Pallet allocation';
@@ -71,6 +55,7 @@ pageextension 50217 "HISKVSPSAPosted Job Shipment" extends "KVSPSAPosted Job Shi
     }
     actions
     {
+        movefirst(Reporting; Print)
         addafter(Print)
         {
             action(HISPrintShipment)
@@ -84,12 +69,9 @@ pageextension 50217 "HISKVSPSAPosted Job Shipment" extends "KVSPSAPosted Job Shi
                 PromotedCategory = "Report";
 
                 trigger OnAction()
-                var
-                    ReportTypeLoc: Option Shipment,"Finishing Message";
                 begin
-                    // START KVS001.stw
-                    PrintReportType(ReportTypeLoc::Shipment);
-                    // STOP KVS001.stw
+                    Rec.PrintReportType(Enum::HISJobDocumentPrintingVariant::Shipment);
+                    CurrPage.Update(false);
                 end;
             }
             action(HISPrintFinishingMessage)
@@ -103,33 +85,12 @@ pageextension 50217 "HISKVSPSAPosted Job Shipment" extends "KVSPSAPosted Job Shi
                 PromotedCategory = "Report";
 
                 trigger OnAction()
-                var
-                    ReportTypeLoc: Option Shipment,"Finishing Message";
-
                 begin
-                    // START KVS001.stw
-                    PrintReportType(ReportTypeLoc::"Finishing Message");
-                    // STOP KVS001.stw
+                    Rec.PrintReportType(Enum::HISJobDocumentPrintingVariant::"Finishing Message");
+                    CurrPage.Update(false);
                 end;
             }
         }
     }
-    local procedure _KVSF_()
-    begin
-    end;
-
-    local procedure PrintReportType(ReportTypePar: Option Shipment,"Finishing Message")
-    var
-        PostedJobDocumentHeaderLoc: Record KVSPSAPostedJobDocumentHeader;
-        PostedJobShipmentLoc: Report "KVSPSAPosted Job - Shipment";
-    begin
-        // START KVS001.stw
-        PostedJobDocumentHeaderLoc.SetRange("No.", Rec."No.");
-        PostedJobShipmentLoc.SetTableView(PostedJobDocumentHeaderLoc);
-        //PostedJobShipmentLoc.SetTypeOfPrint(ReportTypePar);
-        PostedJobShipmentLoc.RunModal();
-        CurrPage.Update(false);
-        // STOP KVS001.stw
-    end;
 }
 

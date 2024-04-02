@@ -140,26 +140,15 @@ page 50033 "HISAudit Card"
             {
                 Caption = 'Excel Export/Import';
                 Image = Excel;
-                Promoted = false;
-                //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedCategory = "Report";
 
                 trigger OnAction()
                 var
-                    irExcelMapHeader: Record "HISExcel Mapping Header";
-                    iExcelMapList: Page "HISExcel Mapping List";
+                    ExcelMappingHeader: Record "HISExcel Mapping Header";
                 begin
-                    // HIS114.DAKO++
-                    Rec.FilterGroup(0);
-                    irExcelMapHeader.SetRange("Page ID", Page::"HISAudit Card");
-                    irExcelMapHeader.SetRange(Status, irExcelMapHeader.Status::Released);
-                    Rec.FilterGroup(2);
-                    if not irExcelMapHeader.FindFirst() then
-                        Error(TextErrExcelMap, CurrPage.ObjectId());
-                    iExcelMapList.SetTableView(irExcelMapHeader);
-                    iExcelMapList.RunModal();
-                    // HIS114.DAKO--
+                    ExcelMappingHeader.RunExcelDefinition(Page::"HISAudit Card");
                 end;
+
+
             }
             action(Release)
             {

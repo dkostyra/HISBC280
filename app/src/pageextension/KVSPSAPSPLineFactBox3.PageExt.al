@@ -1,13 +1,5 @@
-pageextension 50204 "HISKVSPSAPSP-Line FactBox 3" extends "KVSPSAPSP-Line FactBox 3"
+pageextension 50204 HISKVSPSAPSPLineFactBox3 extends "KVSPSAPSP-Line FactBox 3"
 {
-    // #1..7
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-26  stw     54           Add New Fields for Additions
     layout
     {
         addafter(UsageTotalCostLCY)

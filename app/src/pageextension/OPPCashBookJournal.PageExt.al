@@ -42,19 +42,9 @@ pageextension 50629 "HISOPP Cash Book Journal" extends "OPP Cash Book Journal"
 
                 trigger OnAction()
                 var
-                    irExcelMappingHeader: Record "HISExcel Mapping Header";
-                    iExcelMappingList: Page "HISExcel Mapping List";
+                    ExcelMappingHeader: Record "HISExcel Mapping Header";
                 begin
-                    // HIS200.DAKO++
-                    irExcelMappingHeader.FilterGroup(0);
-                    irExcelMappingHeader.SetRange("Page ID", Page::"General Journal");
-                    irExcelMappingHeader.SetRange(Status, irExcelMappingHeader.Status::Released);
-                    irExcelMappingHeader.FilterGroup(2);
-                    if not irExcelMappingHeader.FindFirst() then
-                        Error(C_HIS_NoExcelMapSetupFoundErr);
-                    iExcelMappingList.SetTableView(irExcelMappingHeader);
-                    iExcelMappingList.RunModal();
-                    // HIS200.DAKO--
+                    ExcelMappingHeader.RunExcelDefinition(Page::"General Journal");
                 end;
             }
         }

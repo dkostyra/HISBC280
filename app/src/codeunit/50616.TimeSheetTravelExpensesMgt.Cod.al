@@ -1,12 +1,12 @@
-codeunit 50616 "Time Sheet Travel Expenses Mgt"
+codeunit 50616 HISTimeSheetTravelExpensesMgt
 {
     var
-        TEAccount: Record "CRK Account";
         C_KVS_MultipleTEEmplFoundErr: Label 'There are multiple TE Employees with %1 = %2. This is not valid.';
         C_KVS_NoTEEmplFoundErr: Label 'No TE Employee with %1 %2 found.';
 
-    local procedure CreateAndOpenTEAccount(var TimeSheetHeaderVar: Record "Time Sheet Header")
+    internal procedure CreateAndOpenTEAccount(var TimeSheetHeaderVar: Record "Time Sheet Header")
     var
+        TEAccount: Record "CRK Account";
         TEEmployeeNoLoc: Code[20];
     begin
         // Call from Time Sheet Pages
@@ -18,12 +18,12 @@ codeunit 50616 "Time Sheet Travel Expenses Mgt"
 
         TEEmployeeNoLoc := GetTeEmployeeNoFromResNo(TimeSheetHeaderVar."Resource No.");
 
-        if not FindOpenTEAccount(TEEmployeeNoLoc, TimeSheetHeaderVar."Starting Date", TimeSheetHeaderVar."Ending Date") then begin
-            CreateTEAccount(TEEmployeeNoLoc, TimeSheetHeaderVar."Starting Date", TimeSheetHeaderVar."Ending Date");
+        if not FindOpenTEAccount(teaccount, TEEmployeeNoLoc, TimeSheetHeaderVar."Starting Date", TimeSheetHeaderVar."Ending Date") then begin
+            CreateTEAccount(TEEmployeeNoLoc, TimeSheetHeaderVar."Starting Date", TimeSheetHeaderVar."Ending Date", TEAccount);
             Commit();
         end;
 
-        OpenTEAccount();
+        OpenTEAccount(TEAccount);
     end;
 
     local procedure GetTeEmployeeNoFromResNo(ResNoPar: Code[20]): Code[20]
@@ -46,7 +46,8 @@ codeunit 50616 "Time Sheet Travel Expenses Mgt"
         end;
     end;
 
-    local procedure FindOpenTEAccount(TEEmployeeNoPar: Code[20]; StartingDatePar: Date; EndingDatePar: Date): Boolean
+
+    local procedure FindOpenTEAccount(var TEAccount: Record "CRK Account"; TEEmployeeNoPar: Code[20]; StartingDatePar: Date; EndingDatePar: Date): Boolean
     begin
         TEAccount.Reset();
         TEAccount.SetRange("Employee-No.", TEEmployeeNoPar);
@@ -55,35 +56,19 @@ codeunit 50616 "Time Sheet Travel Expenses Mgt"
         exit(TEAccount.FindFirst());
     end;
 
-    local procedure CreateTEAccount(TEEmployeeNoPar: Code[20]; StartingDatePar: Date; EndingDatePar: Date)
+    local procedure CreateTEAccount(TEEmployeeNoPar: Code[20]; StartingDatePar: Date; EndingDatePar: Date; var CRKAccount: Record "CRK Account")
     begin
-        TEAccount.Reset();
-        TEAccount.Init();
-        TEAccount.Validate("Employee-No.", TEEmployeeNoPar);
-        TEAccount.Validate("Period Start Date", StartingDatePar);
-        TEAccount.Validate("Period Final Date", EndingDatePar);
-        TEAccount.Insert(true);
+        CRKAccount.Reset();
+        CRKAccount.Init();
+        CRKAccount.Validate("Employee-No.", TEEmployeeNoPar);
+        CRKAccount.Validate("Period Start Date", StartingDatePar);
+        CRKAccount.Validate("Period Final Date", EndingDatePar);
+        CRKAccount.Insert(true);
     end;
 
-    local procedure OpenTEAccount()
+    local procedure OpenTEAccount(var CRKAccount: record "CRK Account")
     begin
-        TEAccount.TestField("No.");
-        Page.Run(Page::"CRK Entry Account Card", TEAccount);
+        CRKAccount.TestField("No.");
+        Page.Run(Page::"CRK Entry Account Card", CRKAccount);
     end;
-    // ToDo : Missing Event Object
-    // [EventSubscriber(ObjectType::Page, 5025893, 'OnAfterActionEvent', 'KVS_CreateTEAccount', false, false)]
-    // local procedure CreateTEACcountOnTimeSheetList(var Rec: Record "Time Sheet Header")
-    // begin
-    //     CreateAndOpenTEAccount(Rec);
-    // end;
-
-    // [EventSubscriber(ObjectType::Page, 5025892, 'OnAfterActionEvent', 'KVS_CreateTEAccount', false, false)]
-    // local procedure CreateTEACcountOnTimeSheet(var Rec: Record "Time Sheet Line")
-    // var
-    //     TimeSheetHeaderLoc: Record "Time Sheet Header";
-    // begin
-    //     Rec.TestField("Time Sheet No.");
-    //     TimeSheetHeaderLoc.Get(Rec."Time Sheet No.");
-    //     CreateAndOpenTEAccount(TimeSheetHeaderLoc);
-    // end;
 }

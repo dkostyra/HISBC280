@@ -3,7 +3,13 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
 {
     fields
     {
-
+        modify("No.")
+        {
+            trigger onafterValidate()
+            begin
+                FillEffortType();
+            end;
+        }
         modify("Usage Qty. (Base)")
         {
             Description = 'TODO: Früher gab es eine Erweiterung der Flowfieldformel um Auslösen auszufiltern. dies ist nicht mehr möglich.';
@@ -110,6 +116,12 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
                     "HISShip-to Customer Address" := '';
                 end;
             end;
+        }
+        field(50009; HISShipmentMethodCode; Code[10])
+        {
+            Caption = 'Shipment Method Code';
+            Dataclassification = Customercontent;
+            TableRelation = "Shipment Method";
         }
         field(50010; "HISVendor Item No."; Text[50])
         {
@@ -525,4 +537,40 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             FieldClass = FlowField;
         }
     }
+
+    local procedure FillEffortType()
+    var
+        GLAccount: Record "G/L Account";
+        Item: Record Item;
+        Resource: Record Resource;
+        ResourceGroup: Record "Resource Group";
+    begin
+        if Rec."No." = '' then
+            exit;
+
+        case Rec.Type of
+            Rec.Type::"G/L Account":
+                begin
+                    GLAccount.Get(Rec."No.");
+                    Rec."HISEffort Type Code" := GLAccount."HISEffort Type Code";
+                end;
+            Rec.Type::"Group (Resource)":
+                begin
+                    ResourceGroup.Get(Rec."No.");
+                    Rec."HISEffort Type Code" := ResourceGroup."HISEffort Type Code";
+                end;
+            Rec.Type::Item:
+                begin
+                    Item.Get(Rec."No.");
+                    Rec."HISEffort Type Code" := Item."HISEffort Type Code";
+                end;
+            Rec.Type::Resource:
+                begin
+                    Resource.Get(Rec."No.");
+                    Rec."HISEffort Type Code" := Resource."HISEffort Type Code";
+                end;
+            else
+                Rec.FieldError(Rec.Type);
+        end;
+    end;
 }

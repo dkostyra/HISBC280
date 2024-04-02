@@ -22,12 +22,8 @@ pageextension 50264 "HISKVSPSAZDE-Cards List" extends "KVSPSAZDE-Cards List"
                 PromotedIsBig = true;
 
                 trigger OnAction()
-                var
-                    ExtZDEHeaderLoc: Codeunit "HISExt. ZDE-Header";
                 begin
-                    // START KVS001.stw
-                    ExtZDEHeaderLoc.PrintTVCard(Rec);
-                    // STOP KVS001.stw
+                    rec.PrintTVCard();
                 end;
             }
             // ToDo : Print JobEntryPerEmployee
