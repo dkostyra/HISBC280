@@ -38,7 +38,6 @@ tableextension 50053 "HISPurchasesPayablesSetup" extends "Purchases & Payables S
         {
             Caption = 'No Document Posting without Job No.';
             DataClassification = CustomerContent;
-
         }
         field(50020; "HISCheck Min. Order Value"; Option)
         {

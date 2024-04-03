@@ -20,8 +20,8 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
             {
                 ApplicationArea = All;
 
-                Enabled = bFinishEntry;
-                Visible = bFinishEntry;
+                Enabled = GlobalUseFinishEntry;
+                Visible = GlobalUseFinishEntry;
             }
         }
         addafter("Job Queue Status")
@@ -102,9 +102,9 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
             {
                 ApplicationArea = All;
                 Caption = 'Workflow Tasks';
-                Enabled = ToDoGrpEnabled;
+                Enabled = GlobalToDoGrpEnabled;
                 SubPageView = where("Show Record" = const(true));
-                Visible = ToDoGrpEnabled;
+                Visible = GlobalToDoGrpEnabled;
             }
         }
         addafter(WorkflowStatus)
@@ -150,21 +150,21 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
             group(HISEditGroup)
             {
                 Caption = 'Edit';
-                Enabled = bFinishEntry;
-                Visible = bFinishEntry;
+                Enabled = GlobalUseFinishEntry;
+                Visible = GlobalUseFinishEntry;
                 action("HISFinish Entry")
                 {
                     ApplicationArea = All;
                     Caption = 'Finish Entry';
-                    Enabled = bFinishEntry;
+                    Enabled = GlobalUseFinishEntry;
                     Image = Register;
                     Promoted = true;
                     PromotedCategory = New;
-                    Visible = bFinishEntry;
+                    Visible = GlobalUseFinishEntry;
 
                     trigger OnAction()
                     begin
-                        if bFinishEntry then begin
+                        if GlobalUseFinishEntry then begin
                             Rec.Validate(HISFinishEntry, true);
                             Rec.Modify();
                         end;
@@ -174,14 +174,14 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
                 {
                     ApplicationArea = All;
                     Caption = 'Edit Document';
-                    Enabled = bFinishEntry;
+                    Enabled = GlobalUseFinishEntry;
                     Image = EditLines;
                     Promoted = true;
-                    Visible = bFinishEntry;
+                    Visible = GlobalUseFinishEntry;
 
                     trigger OnAction()
                     begin
-                        if bFinishEntry then begin
+                        if GlobalUseFinishEntry then begin
                             Rec.TestField(Status, Enum::"Purchase Document Status"::Open);
                             Rec.Validate(HISFinishEntry, false);
                             if not CurrPage.Editable then begin
@@ -254,8 +254,8 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
     begin
         VendorFilter.SetVendorFilter(Rec);
         PurchasesPayablesSetup.GET();
-        bFinishEntry := PurchasesPayablesSetup."HISUse Finish Entry";
-        ToDoGrpEnabled := PurchasesPayablesSetup."HISShow Workflows Invoice";
+        GlobalUseFinishEntry := PurchasesPayablesSetup."HISUse Finish Entry";
+        GlobalToDoGrpEnabled := PurchasesPayablesSetup."HISShow Workflows Invoice";
     end;
 
     trigger OnAfterGetRecord()
@@ -271,9 +271,8 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
 
     var
 
-        bFinishEntry: Boolean;
-        ToDoGrpEnabled: Boolean;
-        GlobalLastEntryNoBuffer: Integer;
+        GlobalUseFinishEntry, GlobalToDoGrpEnabled : Boolean;
+        GlobalLastEntryNo: Integer;
 
     local procedure LoadExpandedView()
     var
@@ -281,7 +280,7 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
         PurchaseHeaderRecordRef: RecordRef;
         EntryNo, TableID : Integer;
     begin
-        if not ToDoGrpEnabled then
+        if not GlobalToDoGrpEnabled then
             exit;
 
         TableID := 0;
@@ -293,10 +292,10 @@ pageextension 50028 "HISPurchase Invoice" extends "Purchase Invoice"
         end;
         PurchaseHeaderRecordRef.Close();
         if (EntryNo <> 0) or
-            (GlobalLastEntryNoBuffer <> EntryNo)
+            (GlobalLastEntryNo <> EntryNo)
         then begin
             CurrPage.HISTodoGrpExpandedViewSubf.Page.LoadRec(EntryNo, TableID, true, false);
-            GlobalLastEntryNoBuffer := EntryNo;
+            GlobalLastEntryNo := EntryNo;
         end;
         CurrPage.HISTodoGrpExpandedViewSubf.Page.DummyOnTimer();
     end;

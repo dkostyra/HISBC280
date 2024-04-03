@@ -342,7 +342,7 @@ permissionset 50000 HISAllHISObjects
         page "aWF Puchase Comments FactBox" = X,
         page "CashPool G/L Account Mapping" = X,
         page "Cost Center Responsibilities" = X,
-        page "HIS Fields" = X,
+        page "HISFields" = X,
         page "HISAddition Rates" = X,
         page "HISAddition Setup" = X,
         page HISAdditions = X,

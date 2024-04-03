@@ -3,7 +3,7 @@ codeunit 50051 HISVendorFilter
     internal procedure SetVendorFilter(var Vendor: Record Vendor)
     var
         rPurchSetup: Record "Purchases & Payables Setup";
-        rUserSetup: Record "User Setup";
+
     begin
         if UserSeesAll() then
             exit;
@@ -18,7 +18,6 @@ codeunit 50051 HISVendorFilter
     internal procedure SetVendorFilter(var Contact: Record Contact)
     var
         rPurchSetup: Record "Purchases & Payables Setup";
-        rUserSetup: Record "User Setup";
     begin
         if UserSeesAll() then
             exit;
@@ -33,7 +32,7 @@ codeunit 50051 HISVendorFilter
     internal procedure SetVendorFilter(var PurchaseHeaderArchive: Record "Purchase Header Archive")
     var
         rPurchSetup: Record "Purchases & Payables Setup";
-        rUserSetup: Record "User Setup";
+
     begin
         if UserSeesAll() then
             exit;
@@ -48,7 +47,7 @@ codeunit 50051 HISVendorFilter
     internal procedure SetVendorFilter(var PurchCrMemoHeader: Record "Purch. Cr. Memo Hdr.")
     var
         rPurchSetup: Record "Purchases & Payables Setup";
-        rUserSetup: Record "User Setup";
+
     begin
         if UserSeesAll() then
             exit;
@@ -60,10 +59,10 @@ codeunit 50051 HISVendorFilter
         end;
     end;
 
-    internal procedure SetVendorFilter(var PurchInvHeader: record "Purch. Inv. Header")
+    internal procedure SetVendorFilter(var PurchInvHeader: Record "Purch. Inv. Header")
     var
         rPurchSetup: Record "Purchases & Payables Setup";
-        rUserSetup: Record "User Setup";
+
     begin
         if UserSeesAll() then
             exit;
@@ -97,13 +96,12 @@ codeunit 50051 HISVendorFilter
         exit(UserSetup."HISAll Vendors visible");
     end;
 
-    internal procedure SetVendorFilter(var PurchaseHeader: Record "Purchase header")
+    internal procedure SetVendorFilter(var PurchaseHeader: Record "Purchase Header")
     var
         rPurchSetup: Record "Purchases & Payables Setup";
-        rUserSetup: Record "User Setup";
+
     begin
-        rUserSetup.Get(UserId);
-        if rUserSetup."HISAll Vendors visible" then
+        if UserSeesAll() then
             exit;
         rPurchSetup.Get();
         if rPurchSetup."HISVendor Filter" <> '' then begin
@@ -113,4 +111,18 @@ codeunit 50051 HISVendorFilter
         end;
     end;
 
+    internal procedure SetVendorFilter(var PurchaseLine: Record "Purchase Line")
+    var
+        rPurchSetup: Record "Purchases & Payables Setup";
+
+    begin
+        if UserSeesAll() then
+            exit;
+        rPurchSetup.Get();
+        if rPurchSetup."HISVendor Filter" <> '' then begin
+            PurchaseLine.FilterGroup(2);
+            PurchaseLine.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
+            PurchaseLine.FilterGroup(0);
+        end;
+    end;
 }
