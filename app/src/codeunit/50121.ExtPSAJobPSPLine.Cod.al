@@ -3,7 +3,7 @@ codeunit 50121 HISExtPSAJobPSPLine
     [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterTransferWorkPackageFieldToPSPLine, '', false, false)]
     local procedure TransferDifferBudgetCalculation(var JobPSPLine: Record KVSPSAJobPSPLine; WorkPackage: Record "KVSPSAWork Package")
     begin
-        jobpspline."HISDiffer. Budget Calculation" := workpackage."HISDiffer. Budget Calculation";
+        JobPSPLine."HISDiffer. Budget Calculation" := WorkPackage."HISDiffer. Budget Calculation";
         JobPSPLine."Work Status" := WorkPackage."HISWork Status";
 
         JobPSPLine.HISAddendum := WorkPackage.HISAddendum;
@@ -15,7 +15,7 @@ codeunit 50121 HISExtPSAJobPSPLine
     //[EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterInitNewRecord, '', false, false)]
     local procedure FillHISStartingDate(var JobPSPLine: Record KVSPSAJobPSPLine)
     var
-        EndingDate: DAte;
+        EndingDate: Date;
     begin
         EndingDate := JobPSPLine."Ending Date";
         JobPSPLine."Ending Date" := 0D;
@@ -64,7 +64,6 @@ codeunit 50121 HISExtPSAJobPSPLine
         JobLoc.Get(PSAJobPSPLineVar."Job No.");
         EndingDateRetValue := JobLoc."Ending Date";
     end;
-
 
     internal procedure DetailedBudgetIntoPSPLine(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine; var pCostSum: Decimal; var pPriceSum: Decimal; var pDiscountSum: Decimal; var pPriceSumFCY: Decimal; var pDiscountSumFCY: Decimal)
     var
@@ -155,9 +154,9 @@ codeunit 50121 HISExtPSAJobPSPLine
     [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnBeforeBudgetIntoPSPLine, '', false, false)]
     local procedure KVSPSAOnBeforeBudgetIntoPSPLine(var JobPSPLine: Record KVSPSAJobPSPLine; var CostSum: Decimal; var DiscountSum: Decimal; var DiscountSumFCY: Decimal; var PriceSum: Decimal; var PriceSumFCY: Decimal)
     begin
-        IF JobPSPLine."WP-BOM in Usage" THEN
+        if JobPSPLine."WP-BOM in Usage" then
             exit;
-        IF JobPSPLine."HISDiffer. Budget Calculation" THEN
+        if JobPSPLine."HISDiffer. Budget Calculation" then
             DetailedBudgetIntoPSPLine(JobPSPLine, CostSum, PriceSum, DiscountSum, PriceSumFCY, DiscountSumFCY);
     end;
 
@@ -166,24 +165,24 @@ codeunit 50121 HISExtPSAJobPSPLine
     var
         SingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
     begin
-        SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
-        IF JobPSPLine."HISDiffer. Budget Calculation" THEN begin
+        SingleInstanceMgt.SetAllowUserJobStatusBudgetChange();
+        if JobPSPLine."HISDiffer. Budget Calculation" then begin
             TransferDetailedBudgetQty(JobPSPLine);
-            ishandled := true;
+            IsHandled := true;
         end;
-        SingleInstanceMgt.SetAllowUserJobStatusBudgetChange;
+        SingleInstanceMgt.SetAllowUserJobStatusBudgetChange();
     end;
 
     [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, KVSPSAOnAfterFillSumLinesForPage, '', false, false)]
-    local procedure MyProcedure(var JobPSPLine: Record KVSPSAJobPSPLine)
+    local procedure AddHISFieldsOnAfterFillSumLinesForPage(var JobPSPLine: Record KVSPSAJobPSPLine)
     begin
-        JobPSPLine."HISCommitment w OH Lvl 1 (LCY)" := jobpspline."HISSubtotalCommit w OH L1(LCY)";
+        JobPSPLine."HISCommitment w OH Lvl 1 (LCY)" := JobPSPLine."HISSubtotalCommit w OH L1(LCY)";
         JobPSPLine."HISCommitment w OH Lvl 2 (LCY)" := JobPSPLine."HISSubtotalCommit w OH L2(LCY)";
 
         JobPSPLine."HISPSPTotalCost with Oh (LCY)" := JobPSPLine."HISSubtPSPTotal Cost w Oh(LCY)";
         JobPSPLine."HISBudgetTotalCost w Oh (LCY)" := JobPSPLine."HISSubtBudgTotalCost w Oh(LCY)";
         JobPSPLine."HISUsgTotal Cost with Oh (LCY)" := JobPSPLine."HISSubtUsgTotal Cost w Oh(LCY)";
-        JobPSPLine."HISFCTotal Cost with Oh. (LCY)" := jobpspline."HISSubtFCTotal Cost w Oh(LCY)";
+        JobPSPLine."HISFCTotal Cost with Oh. (LCY)" := JobPSPLine."HISSubtFCTotal Cost w Oh(LCY)";
         JobPSPLine."HISQuantity FC" := JobPSPLine."HISSubtotal Quantity FC";
         JobPSPLine."HISTotal Cost (LCY) FC" := JobPSPLine."HISSubtotalTotal Cost (LCY) FC";
     end;

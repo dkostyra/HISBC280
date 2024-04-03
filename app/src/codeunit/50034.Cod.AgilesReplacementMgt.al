@@ -76,7 +76,7 @@ codeunit 50034 HISAgilesReplacementMgt
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"aWF - Employee", OnAfterValidateEvent, Absent, false, false)]
-    local procedure MyProcedure(var Rec: Record "aWF - Employee"; var xRec: Record "aWF - Employee")
+    local procedure SetReplacementByAfterValidateAbsent(var Rec: Record "aWF - Employee"; var xRec: Record "aWF - Employee")
     var
         AWFTimeOfAbsence: Record "aWF - Time of Absence";
     begin
