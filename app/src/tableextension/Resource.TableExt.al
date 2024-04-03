@@ -1,39 +1,5 @@
 tableextension 50037 "HISResource" extends Resource
 {
-    // #1..57
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-05  stw     51           New Field Effort Type
-    //                         54           Some Fields Editable No to allow only entry in direct unit cost
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS091  2020-06-18  DAKO    100056228    New Fields "HISRelease Limit Code", "HISRelease Limit Amount"
-    // 002 HIS354  2021-11-04  DAKO    200060142    New Field "Blocked since"
-    // 003 HIS     2022-11-07  DAKO                 New Fields
-    //                                                         50500Agiles Substitute No.
-    //                                                         50501Agiles Substitute Name
-    //                                                         50502Responsibility Center
-    //                                                         50503Resp. Center Name
-    //                                                         50504User IDCode
-    //                                                         50505Salesperson/Purchaser Code
-    //                                                         50506User E-Mail
-    //                                                         50507Job No.
-    //                                                         50508Employee Job Title
-    //                                                         50509 E-Mail Salesperson/Purchaser
-    //
-    // 004 HIS   2023-04-28  DAKO                  New Fields
-    //                                                         Supervisor No.
-    //                                                         Supervisor Name
-    //                                                         Organizationally respons. Code
-    //                                                         Organizationally respons. Name
     fields
     {
         modify(Address)
@@ -115,36 +81,6 @@ tableextension 50037 "HISResource" extends Resource
             //Unsupported feature: Property Insertion (Editable) on ""Unit Cost"(Field 21)".
         }
 
-        //Unsupported feature: Code Modification on "Blocked(Field 38).OnValidate".
-
-        //trigger OnValidate()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        if not Blocked and "Privacy Blocked" then
-          if GuiAllowed then
-            if Confirm(ConfirmBlockedPrivacyBlockedQst) then
-              "Privacy Blocked" := false
-            else
-              Error('')
-          else
-            Error(CanNotChangeBlockedDueToPrivacyBlockedErr);
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..8
-
-        // HIS354.DAKO++
-        if Blocked then
-          "Blocked Since" := WorkDate
-        else
-          "Blocked Since" := 0D;
-        // HIS354.DAKO--
-        */
-        //end;
         field(50000; "HISRelease Limit Code"; Code[10])
         {
             Caption = 'Release Limit Code';
@@ -156,12 +92,11 @@ tableextension 50037 "HISResource" extends Resource
             var
                 rReleaseLimit: Record "HISRelease Limit";
             begin
-                // HIS091.dako++
+
                 if rReleaseLimit.Get("HISRelease Limit Code") then
                     "HISRelease Limit Amount" := rReleaseLimit.Limit
                 else
                     "HISRelease Limit Amount" := 0;
-                // HIS091.dako--
             end;
         }
         field(50001; "HISRelease Limit Amount"; Decimal)
@@ -179,12 +114,10 @@ tableextension 50037 "HISResource" extends Resource
             var
                 ApplyDeleteRessourceName: Report HISApplyDeleteRessourceName;
             begin
-                // HOER46-89
                 if "HISRetired Employee" then
                     ApplyDeleteRessourceName.DeleteRessourceName(Rec)
                 else
                     ApplyDeleteRessourceName.ApplyRessourceName(Rec);
-                // HOER46-89
             end;
         }
         field(50010; "HISBlocked Since"; Date)

@@ -1,39 +1,5 @@
 tableextension 50033 "HISPurch.Cr.Memo Hdr." extends "Purch. Cr. Memo Hdr."
 {
-    // #1..142
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ECMModule
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-20  stw     1594         Implemented ECM Back Again
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-05  stw                  Field "Document Archived" added
-    //                         195          New Field 90000 "Job No. Filter" Code20
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS006  2019-09-26  DAKO                 New Fields added:
-    //                                              - 50010 aWF - Project No.
-    //                                              - 50011 aWF - Responsibility Center
-    // 002 HIS058  2020-02-04  DAKO   100050264     New Fields "Origin E-Mail Date", "Origin E-Mail Subject"
-    // 003 HIS060  2020-03-17  DAKO   100050268     New Field "aWF Amount"
-    // 004 HIS     2022-09-09  DAKO                 New Fields
-    //                                               50013aWF Status CodeInteger
-    //                                               50014aWF Status NameText30
-    //                                               50015aWF Work Package CodeCode20
-    //                                               50016aWF Part Project LeaderCode20
-    //                                               50017aWF ArchiveBoolean
     fields
     {
         field(50010; "HISaWF - Project No."; Code[20])
@@ -118,10 +84,11 @@ tableextension 50033 "HISPurch.Cr.Memo Hdr." extends "Purch. Cr. Memo Hdr."
             DataClassification = CustomerContent;
         }
     }
-    // keys
-    // {
-    //     key(Key1; "Document Archived")
-    //     {
-    //     }
-    // }
+    keys
+    {
+        key(HISKey1; "HISDocument Archived")
+        {
+            // TODO : Check with Next Version
+        }
+    }
 }

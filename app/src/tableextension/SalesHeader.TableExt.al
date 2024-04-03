@@ -40,16 +40,15 @@ tableextension 50011 "HISSales Header" extends "Sales Header"
         }
         modify("KVSPSAJob No.")
         {
-            //      Status = FILTER(<> Completed & <> Lost));
-            Description = 'KVS: Do Not Allow Status Lost';
-            // ToDo : Job Status Filter
-            TableRelation = Job."No."; // WHERE(Blocked = FILTER(" " | Times),
+
+            TableRelation = Job."No." WHERE(Blocked = FILTER(" "),
+            Status = FILTER(<> Completed));
+
         }
         field(50000; "HISFinish Entry"; Boolean)
         {
             Caption = 'Finish Entry';
             DataClassification = CustomerContent;
-            Description = 'HIS182.DAKO';
         }
         field(50010; "HISCompany Contact No."; Code[20])
         {
@@ -60,14 +59,12 @@ tableextension 50011 "HISSales Header" extends "Sales Header"
         {
             Caption = 'Company Location Code';
             DataClassification = CustomerContent;
-            Description = 'HIS.DAKO';
             TableRelation = "HISCompany Location".Code;
         }
         field(95000; "HISUnpDocument to archive ECM"; Boolean)
         {
             Caption = 'Unp. Document to archive in ECM';
             DataClassification = CustomerContent;
-            Description = 'KVS For ECM - only for Printed Quote/Orders';
         }
     }
     // keys

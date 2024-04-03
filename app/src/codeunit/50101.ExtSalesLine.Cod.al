@@ -50,4 +50,34 @@ codeunit 50101 "HISExt. Sales Line"
               false, SalesLineVar."Dimension Set ID");
         DimensionManagement.UpdateGlobalDimFromDimSetID(SalesLineVar."Dimension Set ID", SalesLineVar."Shortcut Dimension 1 Code", SalesLineVar."Shortcut Dimension 2 Code");
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnAfterValidateEvent, "Job No.", false, false)]
+    local procedure ValidateProdCommGrpCodeOnAfterValidateJobNoInSalesLine(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
+    var
+        UserSetupLoc: Record "User Setup";
+        SalesSetup: Record "Sales & Receivables Setup";
+        Job: Record Job;
+    begin
+
+        SalesSetup.Get();
+        IF SalesSetup."HISUse Job Commission Grp." THEN
+            IF Rec."Job No." <> xRec."Job No." THEN begin
+                Job.GET(Rec."Job No.");
+                Rec.VALIDATE(KVSKBAProductCommGrpCode, Job."HISProduct Comm. Grp. Code");
+            end;
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnAfterValidateEvent, "KVSPSATo-Do No.", false, false)]
+    local procedure TrandferCustomerReferenceNoOnAfterValidateToDoNoInSalesLine(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
+    var
+        JobBudgetLine: Record "KVSPSA Job Budget Line";
+    begin
+        JobBudgetLine.SETCURRENTKEY("To-Do No.", Active);
+        JobBudgetLine.SETRANGE("Job No.", Rec."Job No.");
+        JobBudgetLine.SETRANGE("To-Do No.", Rec."KVSPSATo-Do No.");
+        JobBudgetLine.SETRANGE(Active, TRUE);
+
+        IF JobBudgetLine.FINDLAST then
+            Rec."HISCustomer Reference" := JobBudgetLine."HISCustomer Reference";
+    end;
 }

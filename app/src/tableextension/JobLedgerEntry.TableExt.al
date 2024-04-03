@@ -135,19 +135,19 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
         }
 
     }
-    // keys
-    // {
-    //     key(Key1; "Outline Agreement No.", "Entry Type")
-    //     {
-    //         SumIndexFields = "Total Price (LCY)";
-    //     }
-    //     key(Key2; "Outline Agreement No.", "Work Package Code", "Entry No.")
-    //     {
-    //         SumIndexFields = "Total Cost (LCY)";
-    //     }
-    //     key(Key3; "Job No.", "Entry Type", "Posting Date", "Work Package Code", "KVSPSAPhase Code", "Task Code", "Step Code", Advance, "Prepayment Received/Payed", "Prepayment Closing", "Clear unreal. Advance")
-    //     {
-    //         SumIndexFields = "Overhead Level 1 (LCY)", "Overhead Level 2 (LCY)", "Administration Overhead (LCY)", "HISSales Overhead (LCY)", "Risk Overhead (LCY)", "Interest Overhead (LCY)", "Total Cost with Overhead (LCY)";
-    //     }
-    // }
+    keys
+    {
+        key(HISKey1; "HISOutline Agreement No.")
+        {
+            //SumIndexFields = "Total Price (LCY)";
+        }
+        // key(Key2; "Outline Agreement No.", "Work Package Code", "Entry No.")
+        // {
+        //     SumIndexFields = "Total Cost (LCY)";
+        // }
+        // key(Key3; "Job No.", "Entry Type", "Posting Date", "Work Package Code", "KVSPSAPhase Code", "Task Code", "Step Code", Advance, "Prepayment Received/Payed", "Prepayment Closing", "Clear unreal. Advance")
+        // {
+        //     SumIndexFields = "Overhead Level 1 (LCY)", "Overhead Level 2 (LCY)", "Administration Overhead (LCY)", "HISSales Overhead (LCY)", "Risk Overhead (LCY)", "Interest Overhead (LCY)", "Total Cost with Overhead (LCY)";
+        // }
+    }
 }
