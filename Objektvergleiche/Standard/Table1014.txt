@@ -2,9 +2,9 @@ OBJECT Table 1014 Job G/L Account Price
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.00,PSA11.00;
+    Version List=NAVW114.00,PSA11.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -77,6 +77,12 @@ OBJECT Table 1014 Job G/L Account Price
                                                    CaptionML=[DEU=Beschreibung;
                                                               ENU=Description];
                                                    Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Job G/L Account Price"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -117,6 +123,13 @@ OBJECT Table 1014 Job G/L Account Price
       04  2012-07-12  mr                TabRelation in Field "G/L Account No." corrected: "Direct in Sales" = TRUE
       05  2012-10-24  stw  89           Merge 2013
       006 2018-02-26  dm   1885         Multiple lines of code moved to subscriber object (CU 5025972)
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

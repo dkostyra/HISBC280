@@ -2,9 +2,9 @@ OBJECT Table 131 Incoming Documents Setup
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
-    Time=12:00:00;
-    Version List=NAVW111.00;
+    Date=03.07.23;
+    Time=13:33:22;
+    Version List=NAVW111.00,KVS14.35;
   }
   PROPERTIES
   {
@@ -60,6 +60,11 @@ OBJECT Table 131 Incoming Documents Setup
                                                               ENU=Require Approval To Create] }
     { 6   ;   ;Require Approval To Post;Boolean   ;CaptionML=[DEU=Genehmigung zum Buchen anfordern;
                                                               ENU=Require Approval To Post] }
+    { 50000;  ;CSV Port KWP        ;Code20        ;TableRelation="OPP CSV Port".Code;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=CSV Port KWP;
+                                                              ENU=CSV Port KWP];
+                                                   Description=HIS.DAKO }
   }
   KEYS
   {

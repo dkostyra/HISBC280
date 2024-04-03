@@ -2,9 +2,9 @@ OBJECT Table 1013 Job Item Price
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -92,6 +92,12 @@ OBJECT Table 1013 Job Item Price
     { 12  ;   ;Apply Job Discount  ;Boolean       ;InitValue=Yes;
                                                    CaptionML=[DEU=Projektrabatt anwenden;
                                                               ENU=Apply Job Discount] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Job Item Price"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -115,6 +121,14 @@ OBJECT Table 1013 Job Item Price
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
+    }
     END.
   }
 }

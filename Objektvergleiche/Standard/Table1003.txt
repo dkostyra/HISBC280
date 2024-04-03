@@ -2,9 +2,9 @@ OBJECT Table 1003 Job Planning Line
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.04,KFW10.00.20;
+    Version List=NAVW114.04,KFW10.00.20,KVS14.00;
   }
   PROPERTIES
   {
@@ -657,9 +657,10 @@ OBJECT Table 1003 Job Planning Line
     { 1048;   ;Status              ;Option        ;InitValue=Order;
                                                    CaptionML=[DEU=Status;
                                                               ENU=Status];
-                                                   OptionCaptionML=[DEU=Planung,Angebot,Auftrag,Abgeschlossen;
-                                                                    ENU=Planning,Quote,Order,Completed];
-                                                   OptionString=Planning,Quote,Order,Completed;
+                                                   OptionCaptionML=[DEU=Planung,Angebot,Auftrag,Abgeschlossen,,,,,Verloren;
+                                                                    ENU=Planning,Quote,Order,Completed,,,,,Lost];
+                                                   OptionString=Planning,Quote,Order,Completed,,,,,Lost;
+                                                   Description=KVS Extend Option with Lost;
                                                    Editable=No }
     { 1050;   ;Ledger Entry Type   ;Option        ;CaptionML=[DEU=Art des Postens;
                                                               ENU=Ledger Entry Type];
@@ -922,6 +923,12 @@ OBJECT Table 1003 Job Planning Line
                                                               ENU=Planned Delivery Date] }
     { 5900;   ;Service Order No.   ;Code20        ;CaptionML=[DEU=Serviceauftragsnr.;
                                                               ENU=Service Order No.] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Job Planning Line"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -1958,6 +1965,14 @@ OBJECT Table 1003 Job Planning Line
       No. Date        Dev  ToDo         Description
       ---------------------------------------------------------------
       001 2017-03-16  wme  545          "Customer Price Group" depends on "Item Category Code".
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     153          Extend Status with Lost (Because it is filled from job-status)
+                              195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

@@ -2,9 +2,9 @@ OBJECT Table 249 VAT Registration Log
 {
   OBJECT-PROPERTIES
   {
-    Date=29.10.20;
-    Time=12:00:00;
-    Version List=NAVW114.19;
+    Date=17.11.22;
+    Time=10:37:54;
+    Version List=NAVW114.19,HIS14.01,KVS14.09;
   }
   PROPERTIES
   {
@@ -317,12 +317,13 @@ OBJECT Table 249 VAT Registration Log
 
       IF IsRequested THEN BEGIN
         VATRegistrationLogDetails.Requested := VATRegistrationLogDetails."Current Value";
-        IF CurrentValue <> ResponseValue THEN
+        //IF CurrentValue <> ResponseValue THEN      // HIS.DAKO-
+        IF CurrentValue <> ResponseValue THEN BEGIN  // HIS.DAKO+
           VATRegistrationLogDetails.Response := COPYSTR(ResponseValue,1,MAXSTRLEN(VATRegistrationLogDetails.Response));
-      END ELSE
-        IF ResponseValue <> '' THEN
-          VATRegistrationLogDetails.Response := COPYSTR(ResponseValue,1,MAXSTRLEN(VATRegistrationLogDetails.Response));
-
+        END ELSE
+          IF ResponseValue <> '' THEN
+            VATRegistrationLogDetails.Response := COPYSTR(ResponseValue,1,MAXSTRLEN(VATRegistrationLogDetails.Response));
+      END; // HIS.DAKO++
       IF IsMatched OR
          (VATRegistrationLogDetails."Current Value" = VATRegistrationLogDetails.Response) AND
          (VATRegistrationLogDetails.Response <> '')
@@ -354,6 +355,9 @@ OBJECT Table 249 VAT Registration Log
     END;
 
     BEGIN
+    {
+      HIS.DAKO: LogDetail IF THEN ELSE Logic changed
+    }
     END.
   }
 }

@@ -2,10 +2,9 @@ OBJECT Table 312 Purchases & Payables Setup
 {
   OBJECT-PROPERTIES
   {
-    Date=29.09.21;
-    Time=17:45:52;
-    Modified=Yes;
-    Version List=NAVW114.00,NAVDACH14.00,ZPE14.00.00,AZ11.00,PSA9.00.10,GL6.00.11;
+    Date=12.12.23;
+    Time=13:56:42;
+    Version List=NAVW114.00,NAVDACH14.00,ZPE14.00.00,AZ11.00,PSA9.00.10,GL6.00.11,HIS14.01,KVS14.39;
   }
   PROPERTIES
   {
@@ -250,6 +249,145 @@ OBJECT Table 312 Purchases & Payables Setup
     { 6602;   ;Exact Cost Reversing Mandatory;Boolean;
                                                    CaptionML=[DEU=Einst.-Pr.-RÅckverfolg. notw.;
                                                               ENU=Exact Cost Reversing Mandatory] }
+    { 50000;  ;Text Code for Purch. Spec.;Code20  ;TableRelation="Standard Text";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Text Code fÅr Einkaufsbedingungen;
+                                                              ENU=Text Code for Purch.Spec.] }
+    { 50001;  ;Archiving Purchase Invoice;Boolean ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Einkaufsrechnungen archivieren;
+                                                              ENU=Archiving Purchase Invoice] }
+    { 50005;  ;Set Purchaser in Purch. Doc.;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=EinkÑufer vorbelegen bei Beleg Neuanlage;
+                                                              ENU=Set Purchaser in Purch. Doc.];
+                                                   Description=HIS013.DAKO }
+    { 50006;  ;Initial Purchase Order Type;Code10 ;TableRelation="Purchase Order Type";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Initial Einkaufsbestellart;
+                                                              ENU=Initial Purchase Order Type];
+                                                   Description=HIS013.DAKO }
+    { 50007;  ;Interdict Del. of Released PO;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Freigegebene PO nicht lîschbar;
+                                                              ENU=Interdict Del. of Released PO];
+                                                   Description=HIS.DAKO }
+    { 50008;  ;Use Item Descr. for CrossRef;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Artikelbeschreibung bei Referenzen;
+                                                              ENU=Item Description for Cross References];
+                                                   Description=HIS141.DAKO }
+    { 50010;  ;No Document Posting wo Job No.;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Keine Belegbuchung ohne Projektnr.;
+                                                              ENU=No Document Posting without Job No.];
+                                                   Description=KVS001.stw }
+    { 50020;  ;Check Min. Order Value;Option      ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mindestbestellwert prÅfen;
+                                                              ENU=Check Min. Order Value];
+                                                   OptionCaptionML=[DEU=" ,Freigabe,Erfassung beenden";
+                                                                    ENU=" ,Release,Finish Entry"];
+                                                   OptionString=[ ,Release,Finish];
+                                                   Description=HIS220.DAKO }
+    { 50030;  ;Use Finish Entry    ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Belegerfassungen abschlie·en;
+                                                              ENU=Use Finish Entry for Documents];
+                                                   Description=HIS375.DAKO }
+    { 50031;  ;Always continue Workflow;Boolean   ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=WF immer mit Projektnr. weiterfÅhren;
+                                                              ENU=Always continue Workflow];
+                                                   Description=HIS.DAKO }
+    { 50040;  ;Mail Address Order Conf.;Text50    ;ExtendedDatatype=E-Mail;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Mailadresse AuftragsbestÑtigung;
+                                                              ENU=Mail Address Order Conf.];
+                                                   Description=HIS479.DAKO }
+    { 50050;  ;Post released Documents only;Boolean;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Nur freigegebene Belege buchen;
+                                                              ENU=Post released Documents only];
+                                                   Description=HIS.DAKO }
+    { 50060;  ;Vendor Filter       ;Text250       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Kreditorenfilter;
+                                                              ENU=Vendor Filter];
+                                                   Description=HIS.DAKO }
+    { 50061;  ;Skip VAT Reg.-No. Validation;Boolean;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Ust.-ID PrÅfung deaktivieren;
+                                                              ENU=Skip VAT Reg.-No. Validation];
+                                                   Description=HIS.DAKO }
+    { 50070;  ;Get Rcpt. Lines Order Compare;Boolean;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Lieferzeilen. holen Bestellungsabgleich;
+                                                              ENU=Get Rcpt. Lines Order Compare];
+                                                   Description=HIS.DAKO }
+    { 50080;  ;Check Dimension on Post;Code20     ;TableRelation=Dimension.Code;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=DimensionsprÅfung bei Buchung;
+                                                              ENU=Check Dimension on Post];
+                                                   Description=HIS.DAKO }
+    { 50081;  ;Check Dim. Gen. Post. G Filter;Text100;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Dim.-PrÅfung GeschÑftsbuchungsgrp. Filter;
+                                                              ENU=Check Dim. Gen. Post. Grp. Filter];
+                                                   Description=HIS.DAKO }
+    { 50090;  ;Archive Order on Release;Boolean   ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Bestellung bei Freigabe archivieren;
+                                                              ENU=Archive Order on Release];
+                                                   Description=HIS.DAKO }
+    { 50095;  ;Req. create Order per Job;Boolean  ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Best.-Vorschl. projektreine Bestellung;
+                                                              ENU=Req. create Order per Job];
+                                                   Description=HIS.DAKO }
+    { 50300;  ;Cr. Purch. Quo. Perm. RoleID;Code20;TableRelation="Permission Set";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Anlage Einkaufsanfrage Berechtigungssatzrollen-ID;
+                                                              ENU=Create Purchase Quote Permission Set Role ID];
+                                                   Description=KVS001.stw }
+    { 50301;  ;Cr. Purch. Ord. Perm. RoleID;Code20;TableRelation="Permission Set";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Anlage Einkaufsbestellung Berechtigungssatzrollen-ID;
+                                                              ENU=Create Purchase Order Permission Set Role ID];
+                                                   Description=KVS001.stw }
+    { 50302;  ;Cr. Purch. Inv. Perm. RoleID;Code20;TableRelation="Permission Set";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Anlage Einkaufsrechnung Berechtigungssatzrollen-ID;
+                                                              ENU=Create Purchase Invoice Permission Set Role ID];
+                                                   Description=KVS001.stw }
+    { 50303;  ;Cr. Purch. CrMe. Perm. RoleID;Code20;
+                                                   TableRelation="Permission Set";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Anlage Einkaufsgutschrift Berechtigungssatzrollen-ID;
+                                                              ENU=Create Purchase Credit Memo Permission Set Role ID];
+                                                   Description=KVS001.stw }
+    { 50304;  ;Cr. Purch. BlOrd. Perm. RoleID;Code20;
+                                                   TableRelation="Permission Set";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Anlage Einkaufsrahmenauftrag Berechtigungssatzrollen-ID;
+                                                              ENU=Create Purchase Blanket Order Permission Set Role ID];
+                                                   Description=KVS001.stw }
+    { 50305;  ;Cr. Purch. RetO. Perm. RoleID;Code20;
+                                                   TableRelation="Permission Set";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Anlage Einkaufsreklamation Berechtigungssatzrollen-ID;
+                                                              ENU=Create Purchase Return Order Permission Set Role ID];
+                                                   Description=KVS001.stw }
+    { 50400;  ;Dummy Vendor No.    ;Code20        ;TableRelation=Vendor;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Dummy Kreditorennr.;
+                                                              ENU=Dummy Vendor No.];
+                                                   Description=KVS001.stw }
+    { 50900;  ;Show Workflows Order;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zeige Workflow Aufgaben in Bestellung;
+                                                              ENU=Show Workflows Order];
+                                                   Description=KVS001.stw }
+    { 50901;  ;Show Workflows Invoice;Boolean     ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zeige Workflow Aufgaben in Rechnung;
+                                                              ENU=Show Workflows Invoice];
+                                                   Description=KVS001.stw }
+    { 50902;  ;Show Workflows Credit Memo;Boolean ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zeige Workflow Aufgaben in Gutschrift;
+                                                              ENU=Show Workflows Credit Memo];
+                                                   Description=KVS001.stw }
     { 67420;  ;Advance Invoice Nos.;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Anzahlungsrechnungsnummern;
                                                               ENU=Advance Invoice Nos.] }
@@ -741,6 +879,40 @@ OBJECT Table 312 Purchases & Payables Setup
       01         16.10.08 sk     new fields:
                                  - 71150 Invoice Receipt Nos. (Code10)
       02         12.06.12 JHO    Description "GL" for fields 71150
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     80           New Field 50300 "Cr. Purch. Ord. Perm. RoleID"
+                              83           new field 50000 "Text Code for Purch.Spec." (Code20)
+                              105          New Field 50400, Dummy Vendor No. (Code 20)
+                              284          new fields 50900-50902, Show Workflows Order/Invoice/Credit Memo
+                              283          New Field: No Document Posting wo. Job No.
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS013  2019-10-07  DAKO                 New Fields 50005 "Set Purchaser in Purch. Doc."
+                                                              50006 "Initial Purchase Order Type"
+      002 HIS073  2020-04-23  DAKO   100053484     New Field 50007 "Interdict Del. of Released PO"
+      003 HIS100  2020-07-28  DAKO   100057739     New Field Archiving Purchase Invoices
+      004 HIS141  2020-10-22  DAKO   HIS141        New Field "Use Item Decr. for CrossRef"
+      005 HIS220  2021-03-04  DAKO   200044362     New field "Check Min. Order Value"
+      006 HIS375  2022-01-14  DAKO   HIS375        New Field "Use Finish Entry"
+      007 HIS479  2022-06-22  DAKO   200075237     New Field "Mail Address Order Conf."
+      008 HIS     2022-10-05  DAKO                 New Field "Post released Documents only"
+      009 HIS     2022-10-18  DAKO                 New Field "Vendor Filter"
+      010 HIS     2023-02-28  DAKO                 New Field "Get Rcpt. Lines Order Compare"
+      011 HIS     2023-05-16  DAKO                 New Field "Check Dimension on Post"
+      012 HIS     2023-05-26  DAKO                 New Field "Archive Order on Release"
+      013 HIS     2023-06-13  DAKO                 New Field "Req. create Order per Job"
+      014 HIS     2023-07-06  DAKO                 New Fields "Check Dimension on Post", "Check Dim. Gen. Post. G Filter"
+      015 HIS     2023-07-11  DAKO                 New Field "Skip VAT Reg.-No. Validation"
+      016 HIS     2023-12-11  DAKO                 New Field "Always continue Workflow"
     }
     END.
   }

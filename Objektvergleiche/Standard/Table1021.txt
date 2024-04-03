@@ -2,9 +2,9 @@ OBJECT Table 1021 Job WIP Total
 {
   OBJECT-PROPERTIES
   {
-    Date=02.10.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.18;
+    Version List=NAVW114.18,KVS14.00;
   }
   PROPERTIES
   {
@@ -101,6 +101,12 @@ OBJECT Table 1021 Job WIP Total
                                                    BlankZero=Yes;
                                                    Editable=No;
                                                    AutoFormatType=2 }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Job WIP Total"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -126,6 +132,14 @@ OBJECT Table 1021 Job WIP Total
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
+    }
     END.
   }
 }

@@ -2,9 +2,9 @@ OBJECT Table 113 Sales Invoice Line
 {
   OBJECT-PROPERTIES
   {
-    Date=22.09.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.06,NAVDACH14.06,ZPE13.00.20,AZ5.01,PSA14.00;
+    Version List=NAVW114.06,NAVDACH14.06,ZPE13.00.20,AZ5.01,PSA14.00,KVS14.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -358,6 +358,11 @@ OBJECT Table 113 Sales Invoice Line
                                                               ENU=Customer Disc. Group] }
     { 7004;   ;Price description   ;Text80        ;CaptionML=[DEU=Preisbeschreibung;
                                                               ENU=Price description] }
+    { 50000;  ;Customer Reference  ;Code30        ;TableRelation="Customer Reference"."Customer Reference No.";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Kundenreferenz;
+                                                              ENU=Customer Reference];
+                                                   Description=HIS126.DAKO }
     { 67420;  ;Advance             ;Boolean       ;CaptionML=[DEU=Anzahlung;
                                                               ENU=Advance] }
     { 67421;  ;Advance Document Type;Option       ;CaptionML=[DEU=Anzahlung Belegart;
@@ -391,6 +396,12 @@ OBJECT Table 113 Sales Invoice Line
                                                               ENU=Ex.Rate Diff.Advance] }
     { 67429;  ;Cumulative Advance  ;Boolean       ;CaptionML=[DEU=Kumulative Anzahlungen;
                                                               ENU=Cumulative Advance] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales Invoice Line"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5005396;;Order No. (Old)     ;Code20        ;ObsoleteState=Removed;
                                                    ObsoleteReason=Merged to W1;
                                                    CaptionML=[DEU=Auftragsnr. (Alt);
@@ -1172,6 +1183,20 @@ OBJECT Table 113 Sales Invoice Line
       032 2018-12-28  stw  2119         Deleted Support Module (Fields 72000..72100 blocked!)
       033 2019-06-14  dm   2238         Increased field length for fields:
                                         - Job Description: Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-05  stw     195          New Field 90000 "Job No. Filter" Code20
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS126  2020-10-01  DAKO    HIS126_2     New Field "Customer Reference"
     }
     END.
   }

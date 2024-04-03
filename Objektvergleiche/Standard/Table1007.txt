@@ -2,9 +2,9 @@ OBJECT Table 1007 Job WIP Warning
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -30,6 +30,12 @@ OBJECT Table 1007 Job WIP Warning
                                                    Editable=No }
     { 5   ;   ;Warning Message     ;Text250       ;CaptionML=[DEU=Warnmeldung;
                                                               ENU=Warning Message];
+                                                   Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Job WIP Warning"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
                                                    Editable=No }
   }
   KEYS
@@ -98,6 +104,14 @@ OBJECT Table 1007 Job WIP Warning
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
+    }
     END.
   }
 }

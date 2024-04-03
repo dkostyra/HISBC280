@@ -2,9 +2,9 @@ OBJECT Table 121 Purch. Rcpt. Line
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.05,QME1.06.12,ZPE13.00.20,PSA14.00;
+    Version List=NAVW114.05,QME1.06.12,ZPE13.00.20,PSA14.00,KVS14.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -140,8 +140,9 @@ OBJECT Table 121 Purch. Rcpt. Line
     { 68  ;   ;Pay-to Vendor No.   ;Code20        ;TableRelation=Vendor;
                                                    CaptionML=[DEU=Zahlung an Kred.-Nr.;
                                                               ENU=Pay-to Vendor No.] }
-    { 70  ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.] }
+    { 70  ;   ;Vendor Item No.     ;Text30        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.];
+                                                   Description=HIS: Length increased }
     { 71  ;   ;Sales Order No.     ;Code20        ;CaptionML=[DEU=Verkaufsauftragsnr.;
                                                               ENU=Sales Order No.] }
     { 72  ;   ;Sales Order Line No.;Integer       ;CaptionML=[DEU=Verkaufsauftragszeilennr.;
@@ -404,6 +405,12 @@ OBJECT Table 121 Purch. Rcpt. Line
     { 6608;   ;Return Reason Code  ;Code10        ;TableRelation="Return Reason";
                                                    CaptionML=[DEU=Reklamationsgrundcode;
                                                               ENU=Return Reason Code] }
+    { 90000;  ;Job No. Filter      ;Code10        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Purch. Rcpt. Line"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025850;;Work Package Code   ;Code20        ;TableRelation="Work Package";
                                                    CaptionML=[DEU=Arbeitspaketcode;
                                                               ENU=Work Package Code] }
@@ -1324,6 +1331,20 @@ OBJECT Table 121 Purch. Rcpt. Line
                                           - Renamed to "Invoicing Type" (Caption "Abrechnungsart")
       031 2019-06-14  dm   2238         Increased field length for fields:
                                         - Job Description: Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-05  stw     195          New Field 90000 "Job No. Filter" Code20
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS216  2021-02-26  DAKO    200046442    Fieldlength of "Vendor Item No." = 30
     }
     END.
   }

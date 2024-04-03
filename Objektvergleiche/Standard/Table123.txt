@@ -2,9 +2,9 @@ OBJECT Table 123 Purch. Inv. Line
 {
   OBJECT-PROPERTIES
   {
-    Date=22.09.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.06,NAVDACH14.06,KFW10.00.20,ZPE11.00.00,AZ5.0.04,PSA14.00;
+    Version List=NAVW114.06,NAVDACH14.06,KFW10.00.20,ZPE11.00.00,AZ5.0.04,PSA14.00,KVS14.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -154,8 +154,9 @@ OBJECT Table 123 Purch. Inv. Line
                                                               ENU=Inv. Discount Amount];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr=GetCurrencyCode }
-    { 70  ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.] }
+    { 70  ;   ;Vendor Item No.     ;Text30        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.];
+                                                   Description=HIS: Length increased }
     { 74  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    CaptionML=[DEU=Gesch„ftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
@@ -403,6 +404,20 @@ OBJECT Table 123 Purch. Inv. Line
     { 6608;   ;Return Reason Code  ;Code10        ;TableRelation="Return Reason";
                                                    CaptionML=[DEU=Reklamationsgrundcode;
                                                               ENU=Return Reason Code] }
+    { 50020;  ;Guarantee Statement No.;Code20     ;TableRelation="Guarantee Statement".No.;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Brgschaftsnr.;
+                                                              ENU=Guarantee Statement No.];
+                                                   Description=HIS317.DAKO }
+    { 50021;  ;Guarantee Statement Status;Option  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Guarantee Statement".Status WHERE (No.=FIELD(Guarantee Statement No.)));
+                                                   CaptionML=[DEU=Brgschaftsstatus;
+                                                              ENU=Guarantee Statement Status];
+                                                   OptionCaptionML=[DEU=" ,noch nicht beantragt,beantragt,im Haus (belastet),versendet ber Kurier,beim Kunden (belastet),zurckgefordert,zurckgegeben (entlastet)";
+                                                                    ENU=" ,not yet applied,requested,in the house (charged),Sent via courier,at the customer (charged),reclaimed,returned (discharged)"];
+                                                   OptionString=[ ,not yet applied,requested,in the house (charged),Sent via courier,at the customer (charged),reclaimed,returned (discharged)];
+                                                   Description=HIS317.DAKO;
+                                                   Editable=No }
     { 67420;  ;Advance             ;Boolean       ;CaptionML=[DEU=Anzahlung;
                                                               ENU=Advance] }
     { 67421;  ;Advance Document Type;Option       ;CaptionML=[DEU=Anzahlung Belegart;
@@ -435,6 +450,12 @@ OBJECT Table 123 Purch. Inv. Line
                                                               ENU=Ex.Rate Diff.Advance] }
     { 67429;  ;Cumulative Advance  ;Boolean       ;CaptionML=[DEU=Kumulative Anzahlungen;
                                                               ENU=Cumulative Advance] }
+    { 90000;  ;Job No. Filter      ;Code10        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Purch. Inv. Line"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5005396;;Order No. (Old)     ;Code20        ;ObsoleteState=Removed;
                                                    ObsoleteReason=Merged to W1;
                                                    CaptionML=[DEU=Bestellnr. (Alt);
@@ -533,7 +554,7 @@ OBJECT Table 123 Purch. Inv. Line
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Leistender Einheitencode;
                                                               ENU=Efficiency Unit of Meas. Code] }
-    { 5026213;;Efficiency Resource Name;Text50    ;CaptionML=[DEU=Leistende Ressource Name;
+    { 5026213;;Efficiency Resource Name;Text100   ;CaptionML=[DEU=Leistende Ressource Name;
                                                               ENU=Efficiency Resource Name] }
     { 5048751;;Direct Unit Cost (Price Unit);Decimal;
                                                    CaptionML=[DEU=EK-Preis (Preiseinheit);
@@ -1144,6 +1165,22 @@ OBJECT Table 123 Purch. Inv. Line
       029 2018-10-30  stw  1851         Set ShowPurchInvLedger to External
       030 2019-06-14  dm   2238         Increased field length for fields:
                                         - Job Description: Text50 -> Text100
+
+
+      ---------------------------------------------------------------
+      KUMAVISION AG
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-05  stw     195          New Field 90000 "Job No. Filter" Code20
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS216  2021-02-26  DAKO    200046442    Fieldlength of "Vendor Item No."
+      002 HIS317  2021-09-02  DAKO    00053195     New Fields "Guarantee Statement No.", "Guarantee Statement Status"
     }
     END.
   }

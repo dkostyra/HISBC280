@@ -2,9 +2,9 @@ OBJECT Table 251 Gen. Product Posting Group
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -99,6 +99,42 @@ OBJECT Table 251 Gen. Product Posting Group
     { 4   ;   ;Auto Insert Default ;Boolean       ;InitValue=Yes;
                                                    CaptionML=[DEU=Autom. als Standard einfÅgen;
                                                               ENU=Auto Insert Default] }
+    { 50500;  ;Use Indirect Cost % ;Boolean       ;OnValidate=VAR
+                                                                AdditionRateLoc@50000 : Record 50502;
+                                                                ItemLoc@50001 : Record 27;
+                                                                Item2Loc@50002 : Record 27;
+                                                              BEGIN
+                                                                // START KVS001.stw
+                                                                IF "Use Indirect Cost %" THEN BEGIN
+                                                                  AdditionRateLoc.SETRANGE("Gen. Product Posting Group",Code);
+                                                                  IF NOT AdditionRateLoc.ISEMPTY THEN BEGIN
+                                                                    IF NOT CONFIRM(KVS_RatesExistQst,FALSE,TABLECAPTION,Code) THEN BEGIN
+                                                                      ERROR('');
+                                                                    END;
+                                                                  END;
+                                                                END ELSE BEGIN
+                                                                  ItemLoc.RESET;
+                                                                  ItemLoc.SETRANGE("Gen. Prod. Posting Group",Code);
+                                                                  ItemLoc.SETFILTER("Indirect Cost %",'<>0');
+                                                                  IF ItemLoc.FINDSET(FALSE,FALSE) THEN BEGIN
+                                                                    IF NOT CONFIRM(KVS_UpdateItemsQst,FALSE,TABLECAPTION,Code) THEN BEGIN
+                                                                      ERROR('');
+                                                                    END;
+                                                                    ItemLoc.LOCKTABLE;
+                                                                    REPEAT
+                                                                      Item2Loc := ItemLoc;
+                                                                      Item2Loc.VALIDATE("Indirect Cost %",0);
+                                                                      Item2Loc.MODIFY(TRUE);
+                                                                    UNTIL ItemLoc.NEXT = 0;
+                                                                  END;
+                                                                END;
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Verwende Indirekte Kosten %;
+                                                              ENU=Use Indirect Cost %];
+                                                   Description=KVS001.stw }
   }
   KEYS
   {
@@ -120,6 +156,8 @@ OBJECT Table 251 Gen. Product Posting Group
       Res2@1006 : Record 156;
       ItemCharge@1007 : Record 5800;
       ItemCharge2@1008 : Record 5800;
+      KVS_RatesExistQst@50000 : TextConst 'DEU=FÅr %1 %2 existieren ZuschlagssÑtze. Wenn Sie fortfahren, werden mîglicherweise mehrere ZuschlÑge berechnet. Wollen Sie fortfahren?;ENU=Addition Rates for %1 %2 exists. If you continue, an addition might be calculated twice. Do you want to continue?';
+      KVS_UpdateItemsQst@50001 : TextConst 'DEU=Es existieren bereits Artikel mit Indirekten Kosten %. Wenn Sie fortfahren, wird dieser Wert in allen Artikeln mit dieser %1 %2 auf 0 gesetzt. Wollen Sie fortfahren?;ENU=There exists items with Indirect Cost %. If you continue, this value will be reset to zero in all items with %1 %2. Do you want to continue?';
 
     [External]
     PROCEDURE ValidateVatProdPostingGroup@2(VAR GenProdPostingGrp@1000 : Record 251;EnteredGenProdPostingGroup@1001 : Code[20]) : Boolean;
@@ -132,6 +170,14 @@ OBJECT Table 251 Gen. Product Posting Group
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     957          New Field "Use Indirect Cost %"
+    }
     END.
   }
 }

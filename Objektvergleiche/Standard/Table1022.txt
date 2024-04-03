@@ -2,9 +2,9 @@ OBJECT Table 1022 Job Planning Line Invoice
 {
   OBJECT-PROPERTIES
   {
-    Date=31.01.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.10;
+    Version List=NAVW114.10,KVS14.00;
   }
   PROPERTIES
   {
@@ -59,6 +59,12 @@ OBJECT Table 1022 Job Planning Line Invoice
                                                               ENU=Job Ledger Entry No.];
                                                    BlankZero=Yes;
                                                    Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Job Planning Line Invoice"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -101,6 +107,14 @@ OBJECT Table 1022 Job Planning Line Invoice
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
+    }
     END.
   }
 }

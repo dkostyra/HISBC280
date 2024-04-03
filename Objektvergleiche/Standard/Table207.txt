@@ -2,9 +2,9 @@ OBJECT Table 207 Res. Journal Line
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.03,KFW10.10.00,PSA10.00.50;
+    Version List=NAVW114.03,KFW10.10.00,PSA10.00.50,KVS14.00;
   }
   PROPERTIES
   {
@@ -289,6 +289,12 @@ OBJECT Table 207 Res. Journal Line
                                                               ENU=Time Sheet Date] }
     { 959 ;   ;System-Created Entry;Boolean       ;CaptionML=[DEU=Systembuchung;
                                                               ENU=System-Created Entry];
+                                                   Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Res. Journal Line"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
                                                    Editable=No }
     { 5048750;;Applies-to Entry    ;Integer       ;OnValidate=VAR
                                                                 ResLedgEntryLoc@5048750 : Record 203;
@@ -772,6 +778,13 @@ OBJECT Table 207 Res. Journal Line
       No. Date        Dev  ToDo         Description
       ---------------------------------------------------------------
       001 2017-08-28  mr   1690         Starting Date for ResCost
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-08  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

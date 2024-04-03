@@ -2,9 +2,9 @@ OBJECT Table 313 Inventory Setup
 {
   OBJECT-PROPERTIES
   {
-    Date=29.01.21;
-    Time=12:00:00;
-    Version List=NAVW114.22,NAVDACH14.22,KFW9.00.10,ZPE11.00.00;
+    Date=12.05.23;
+    Time=09:36:58;
+    Version List=NAVW114.22,NAVDACH14.22,KFW9.00.10,ZPE11.00.00,HIS14.00,KVS14.32;
   }
   PROPERTIES
   {
@@ -189,6 +189,27 @@ OBJECT Table 313 Inventory Setup
                                                    AccessByPermission=TableData 7331=R;
                                                    CaptionML=[DEU=Interne Umlagerungsnummern;
                                                               ENU=Internal Movement Nos.] }
+    { 50000;  ;Update Shelf No.    ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Regalnr. aktualisieren;
+                                                              ENU=Update Shelf No.];
+                                                   Description=HIS.DAKO }
+    { 50001;  ;Location Filter Shelf Update;Text30;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Lagerortfilter Regalnr. Aktual.;
+                                                              ENU=Location Filter Shelf Update];
+                                                   Description=HIS.DAKO }
+    { 50002;  ;Auto-create Item Barcode;Boolean   ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Artikel Barcode automatisch erstellen;
+                                                              ENU=Auto-create Item Barcode];
+                                                   Description=HIS088.dako }
+    { 50003;  ;Calculate No.2      ;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Anlage Artikel Nr.2 berechnen;
+                                                              ENU=Calculate No.2];
+                                                   Description=HIS.DAKO }
+    { 50004;  ;Post Inv. Adjmt. with Changes;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Lagerregulierung mit BV buchen;
+                                                              ENU=Post Inv. Adjmt. with Changes];
+                                                   Description=KVS001 }
     { 5005350;;Phys. Inv. Order Nos.;Code20       ;TableRelation="No. Series";
                                                    ObsoleteState=Pending;
                                                    ObsoleteReason=Merged to W1;
@@ -304,6 +325,22 @@ OBJECT Table 313 Inventory Setup
       001 2016-03-09  wme  943          Update items with "Maintenance" = "In Progress" when field
                                         "Check Mandatory Fields Item" is validated.
       002 2016-08-01  dde  1233         Mandatory field check transferred from TRD to KFW
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS066  2020-04-02  DAKO    100052905    New Fields "Update Shelf No", "Location Filter Shelf Upd"
+      002 HIS088  2020-06-15  DAKO    100056093    New Field "Auto-create Item Barcode"
+      003 HIS     2022-10-13  DAKO                 New Field "Calculate No.2"
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2023-05-12  stw     HOER46-95    Implement Inventory Change Posting (New Field 50004)
     }
     END.
   }

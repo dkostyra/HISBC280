@@ -2,9 +2,9 @@ OBJECT Table 114 Sales Cr.Memo Header
 {
   OBJECT-PROPERTIES
   {
-    Date=05.07.21;
-    Time=12:00:00;
-    Version List=NAVW114.18,ZPE14.00.00,OPP365.17.00,INS,AZ11.00,PSA14.00.40;
+    Date=07.11.23;
+    Time=15:20:31;
+    Version List=NAVW114.18,ZPE14.00.00,OPP365.17.00,INS,AZ11.00,PSA14.00.40,ECM14.00,HIS14.00,KVS14.38;
   }
   PROPERTIES
   {
@@ -407,6 +407,15 @@ OBJECT Table 114 Sales Cr.Memo Header
                                                               ENU=Get Return Receipt Used] }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
                                                               ENU=Id] }
+    { 50010;  ;Company Contact No. ;Code20        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Firmenkontaktnr.;
+                                                              ENU=Company Contact No.];
+                                                   Description=HIS468 }
+    { 50011;  ;Company Location Code;Code20       ;TableRelation="Company Location".Code;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Firmenstandortcode;
+                                                              ENU=Company Location Code];
+                                                   Description=HIS.DAKO }
     { 67420;  ;Advance             ;Boolean       ;CaptionML=[DEU=Anzahlung;
                                                               ENU=Advance] }
     { 67421;  ;Advance Document Type;Option       ;CaptionML=[DEU=Anzahlung Belegart;
@@ -447,6 +456,16 @@ OBJECT Table 114 Sales Cr.Memo Header
     { 67430;  ;Clos.CM Currency Code;Code10       ;TableRelation=Currency;
                                                    CaptionML=[DEU=Schlussguts.W„hrungscode;
                                                               ENU=Clos. CM Currency Code] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales Cr.Memo Header"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 95001;  ;Document Archived   ;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Beleg archiviert;
+                                                              ENU=Document Archived];
+                                                   Description=ECM }
     { 5025851;;Bill-to Code        ;Code10        ;TableRelation="Bill-to Address".Code WHERE (Customer No.=FIELD(Bill-to Customer No.));
                                                    CaptionML=[DEU=Rech. an Code;
                                                               ENU=Bill-to Code];
@@ -616,6 +635,7 @@ OBJECT Table 114 Sales Cr.Memo Header
     {    ;Adv. Source Type,Adv. Source No.        ;KeyGroups=AZ }
     {    ;Applies-to Doc. No.,Applies-to Doc. Type,Advance Document Type;
                                                    KeyGroups=AZ }
+    {    ;Document Archived                        }
   }
   FIELDGROUPS
   {
@@ -1159,6 +1179,30 @@ OBJECT Table 114 Sales Cr.Memo Header
       020 2019-06-14  dm   2238         Increased field length for fields:
                                         - Job Description: Text50 -> Text100
       021 2021-06-30  dm   3301         Upgrade to BC14 CU24
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-20  stw     1594         Implemented ECM Back Again
+                                           field and key Document Archived
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-05  stw     195          New Field 90000 "Job No. Filter" Code20
+
+      ---------------------------------------------------------------
+      H”rmann Informationssysteme GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS468  2022-09-03  DAKO    HIS468       New Field "Company Contact No."
+      002 HIS     2023-11-07  DAKO                 New Field "Company Location Code"
     }
     END.
   }

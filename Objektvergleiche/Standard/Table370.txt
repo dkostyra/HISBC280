@@ -2,10 +2,9 @@ OBJECT Table 370 Excel Buffer
 {
   OBJECT-PROPERTIES
   {
-    Date=18.10.21;
-    Time=12:06:52;
-    Modified=Yes;
-    Version List=NAVW114.22;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=NAVW114.22,HIS14.00;
   }
   PROPERTIES
   {

@@ -2,9 +2,9 @@ OBJECT Table 274 Bank Acc. Reconciliation Line
 {
   OBJECT-PROPERTIES
   {
-    Date=24.04.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.13,PSA9.00.50;
+    Version List=NAVW114.13,PSA9.00.50,KVS14.00;
   }
   PROPERTIES
   {
@@ -228,6 +228,12 @@ OBJECT Table 274 Bank Acc. Reconciliation Line
 
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
+                                                   Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Bank Acc. Reconciliation Line"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
                                                    Editable=No }
     { 5025850;;Phase Code          ;Code10        ;TableRelation=Phase;
                                                    CaptionML=[DEU=Hauptaktivit„tscode;
@@ -1262,6 +1268,13 @@ OBJECT Table 274 Bank Acc. Reconciliation Line
       02  2009-09-01  mr                CLR Update
       03  2012-10-24  stw  89           Merge 2013
       004 2016-02-04  dde  1077         increase field length from Code10 to Code20 for field 5025853 "Work Package Code"
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }
