@@ -20,16 +20,11 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
     // 003 HIS     2023-03-02  DAKO                 Take Job."Product Comm. Grp. Code" in account
     fields
     {
-        // modify("Job No.")
-        // {
-        //     TableRelation = Job."No." WHERE (Blocked = FILTER (" " | Times),
-        //                                      Status = FILTER (<> Completed & <> Lost));
-        //     Description = 'KVS Extend TableRelation';
-        // }
-        // modify("Entry No. Planning Entry")
-        // {
-        //     Description = 'Nr. des Planposten HIS: Lookup instead of Tablerelation';
-        // }
+        modify("Job No.")
+        {
+            TableRelation = Job."No." WHERE(Blocked = FILTER(" "),
+                                             Status = FILTER(<> Completed));
+        }
 
         //Unsupported feature: Code Modification on ""Job No."(Field 45).OnValidate".
 
@@ -176,7 +171,6 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
                 rJob: Record Job;
                 fCustRef: Page "HISCustomer References";
             begin
-                // HIS126.DAKO++
                 rJob.Get("Job No.");
                 rCustRef.SetRange("Customer No.", rJob."Bill-to Customer No.");
                 rCustRef.SetRange("Job No.", "Job No.");
@@ -187,7 +181,6 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
                     fCustRef.GetRecord(rCustRef);
                     "HISCustomer Reference" := rCustRef."Customer Reference No.";
                 end;
-                // HIS126.DAKO--
             end;
         }
 

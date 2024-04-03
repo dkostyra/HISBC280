@@ -1,11 +1,5 @@
 tableextension 50047 "HISGen.Product Posting Group" extends "Gen. Product Posting Group"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-09  stw     957          New Field "Use Indirect Cost %"
     fields
     {
         field(50500; "HISUse Indirect Cost %"; Boolean)
@@ -20,7 +14,6 @@ tableextension 50047 "HISGen.Product Posting Group" extends "Gen. Product Postin
                 Item2Loc: Record Item;
                 ItemLoc: Record Item;
             begin
-                // START KVS001.stw
                 if "HISUse Indirect Cost %" then begin
                     AdditionRateLoc.SetRange("Gen. Product Posting Group", Code);
                     if not AdditionRateLoc.IsEmpty then
@@ -41,7 +34,6 @@ tableextension 50047 "HISGen.Product Posting Group" extends "Gen. Product Postin
                         until ItemLoc.Next() = 0;
                     end;
                 end;
-                // STOP KVS001.stw
             end;
         }
     }

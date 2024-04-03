@@ -1,23 +1,5 @@
 tableextension 50056 "HISDimension Value" extends "Dimension Value"
 {
-    // #1..13
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-09  stw     1015         new field: 50100 Admin. Project Code (Boolean)
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS052  2020-03-25  DAKO    HIS052       New FlowFields "Job No.", "Responsible Name"
-    // 002 HIS052  2020-05-25  DAKO    HIS052       New FlowFields "Job Cost Center", "Job Description",
-    //                                              "Responsible Code", "Identification Code"
-    // 003 HIS382  2022-01-20  DAKO    200061469    New Fields in FieldGroup "Job No.", "Responsible Code", "Identification Code"
     fields
     {
         field(50000; HISDescription; Text[50])
@@ -93,15 +75,12 @@ tableextension 50056 "HISDimension Value" extends "Dimension Value"
 
             trigger OnValidate()
             begin
-                // START KVS001.stw
                 if "Global Dimension No." <> 2 then
                     Error(AdminProjCodeErr, FieldCaption("HISAdmin. Project Code"));
-                // STOP KVS001.stw
             end;
         }
     }
 
-    //Unsupported feature: Property Modification (Fields) on "DropDown(FieldGroup 1)".
 
     var
         AdminProjCodeErr: Label '%1 can only be set for Global Dimension 2.';

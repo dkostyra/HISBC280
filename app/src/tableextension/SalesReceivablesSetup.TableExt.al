@@ -1,29 +1,5 @@
 tableextension 50052 "HISSales & Receivables Setup" extends "Sales & Receivables Setup"
 {
-    // #1..146
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-09  stw     251          Insert fields: 50000 "Text Code for Sales Invoice" (Code20)
-    //                                       50001 "Text Code for Sales Cr. Memo" (Code20)
-    //                                       50002 "Print Paym. Info on Sales Inv." (Boolean)
-    //                         283          New Field: No Document Posting wo. Job No.
-    //                         537          New Field "Performance Date necessary On"
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS103  2020-07-31  DAKO    100057685    New Field "Print Resp.-Center Addr."
-    // 002 HIS110  2020-08-13  DAKO    KT1281       New Field "Allow not to print Sales Lines"
-    // 003 HIS165  2020-12-16  DAKO    200042794    New Field "Print VAT Registration No."
-    // 004 HIS     2022-09-29  DAKO                 New Field Advance Entry mandator"
-    // 005 HIS     2023-03-02  DAKO                 New Field "Use Job Commission Grp."
-    // 006 HIS     2023-11-07  DAKO                 New Option "Both" in Field "Print VAT Reg. No."
     fields
     {
         field(50000; "HISText Code for Sales Invoice"; Code[20])
