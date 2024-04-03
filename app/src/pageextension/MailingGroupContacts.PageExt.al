@@ -1,9 +1,8 @@
-pageextension 50111 "HISMailing Group Contacts" extends "Mailing Group Contacts"
+pageextension 50111 HISMailingGroupContacts extends "Mailing Group Contacts"
 {
-    // HIS.DAKO  2023-09-26  New FlowFields inserted.
     layout
     {
-        addfirst(Control1)
+        addafter("Contact No.")
         {
             field("HISMailing Group Code"; Rec."Mailing Group Code")
             {
@@ -16,91 +15,115 @@ pageextension 50111 "HISMailing Group Contacts" extends "Mailing Group Contacts"
             field("HISSalesperson Name"; Rec."HISSalesperson Name")
             {
                 ApplicationArea = All;
+                DrillDown = false;
             }
             field("HISMailing Group Description"; Rec."Mailing Group Description")
             {
                 ApplicationArea = All;
+                DrillDown = false;
             }
             field("HISE-Mail"; Rec."HISE-Mail")
             {
                 ApplicationArea = All;
+                DrillDown = false;
             }
             field("HISResource blocked"; Rec."HISResource blocked")
             {
                 ApplicationArea = All;
+                DrillDown = false;
             }
             field(HISAddress; Rec.HISAddress)
             {
                 ApplicationArea = All;
                 Visible = false;
+                DrillDown = false;
             }
             field("HISAddress 2"; Rec."HISAddress 2")
             {
                 ApplicationArea = All;
                 Visible = false;
+                DrillDown = false;
             }
             field("HISPost Code"; Rec."HISPost Code")
             {
                 ApplicationArea = All;
+                DrillDown = false;
             }
             field("HISCountry/Region Code"; Rec."HISCountry/Region Code")
             {
                 ApplicationArea = All;
                 Visible = false;
+                DrillDown = false;
             }
             field(HISCity; Rec.HISCity)
             {
                 ApplicationArea = All;
+                DrillDown = false;
             }
             field("HISFirst Name"; Rec."HISFirst Name")
             {
                 ApplicationArea = All;
                 Visible = false;
+                DrillDown = false;
             }
             field(HISSurname; Rec.HISSurname)
             {
                 ApplicationArea = All;
                 Visible = false;
+                DrillDown = false;
             }
             field("HISJob Title"; Rec."HISJob Title")
             {
                 ApplicationArea = All;
                 Visible = false;
+                DrillDown = false;
             }
             field("HISPhone No."; Rec."HISPhone No.")
             {
                 ApplicationArea = All;
+                DrillDown = false;
             }
             field("HISMobile Phone No."; Rec."HISMobile Phone No.")
             {
                 ApplicationArea = All;
                 Visible = false;
+                DrillDown = false;
             }
             field("HISLanguage Code"; Rec."HISLanguage Code")
             {
                 ApplicationArea = All;
                 Visible = false;
+                DrillDown = false;
             }
             field("HISSalesperson Code"; Rec."HISSalesperson Code")
             {
                 ApplicationArea = All;
+                DrillDown = false;
             }
         }
     }
     actions
     {
-        addfirst(Creation)
+        addfirst(Processing)
         {
-            action("HISAdd Contacts")
+            action(HISAddContacts)
             {
                 ApplicationArea = All;
-                Caption = 'Add Contacts...';
+                Caption = 'Add Contacts';
+                Ellipsis = true;
                 Image = AddAction;
-                //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedCategory = Process;
-                //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedIsBig = true;
+                trigger OnAction()
+                VAR
+                    AddContactsToMailingGroup: Report "HISAddContactsToMailingGroup";
+                BEGIN
+                    AddContactsToMailingGroup.SetMailingList(Rec.GETFILTER("Mailing Group Code"));
+                    AddContactsToMailingGroup.RUNMODAL;
+                END;
             }
+        }
+        addfirst(Promoted)
+        {
+            actionref(HISAddContactsPromoted; HISAddContacts) { }
         }
     }
 }

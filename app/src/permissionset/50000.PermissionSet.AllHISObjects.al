@@ -152,7 +152,7 @@ permissionset 50000 HISAllHISObjects
         table "Post. Job Shipment Pallet Line" = X,
         table "SAP Payroll Data Exp. Buffer" = X,
         report "Abgleich Rueckstellungen Neu" = X,
-        report "Add Contacts to Mailing Group" = X,
+        report "HISAddContactsToMailingGroup" = X,
         report "Aut. Create P.Ord. Conf. Rem." = X,
         report "Build up Individual Commission" = X,
         report "Compl. Jobs/Create Clsg Inv." = X,

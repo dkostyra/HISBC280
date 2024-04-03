@@ -1,11 +1,5 @@
-tableextension 50059 "HISJob Queue Category" extends "Job Queue Category"
+tableextension 50059 "HISJobQueueCategory" extends "Job Queue Category"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS124  2020-09-11  DAKO    HIS124       New Fields "Monitoring", "Send Alert to E-Mail"
     fields
     {
         field(50000; HISMonitoring; Boolean)
@@ -17,6 +11,15 @@ tableextension 50059 "HISJob Queue Category" extends "Job Queue Category"
         {
             Caption = 'Send Alert to E-Mail';
             DataClassification = CustomerContent;
+            ExtendedDatatype = EMail;
+
+            trigger OnValidate()
+            var
+                MailManagement: Codeunit "Mail Management";
+            begin
+                if Rec."HISSend Alert to E-Mail" <> '' then
+                    MailManagement.CheckValidEmailAddresses(Rec."HISSend Alert to E-Mail");
+            end;
         }
     }
 }

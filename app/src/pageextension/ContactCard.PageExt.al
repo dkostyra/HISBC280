@@ -77,10 +77,8 @@ pageextension 50109 "HISContact Card" extends "Contact Card"
             part("HISContactIndustryGroupSub"; "HISContact Industry Group Sub")
             {
                 ApplicationArea = All;
-                Caption = 'Industry Groups';
-                Enabled = Rec.Type = Enum::"Contact Type"::company;
-                Visible = Rec.Type = Enum::"Contact Type"::company;
-                SubPageLink = "Contact No." = field("No.");
+                Caption = 'Industry Groups of Company';
+                SubPageLink = "Contact No." = field("Company No.");
             }
         }
     }
