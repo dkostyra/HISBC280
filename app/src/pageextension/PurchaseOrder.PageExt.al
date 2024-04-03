@@ -356,47 +356,6 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                 }
                 separator(Action50028) { }
             }
-            group(HISDMS)
-            {
-                Caption = 'DMS';
-                // ToDo : ECM Barcode
-                // action(HISCreateBarcode)
-                // {
-                //     ApplicationArea = All;
-                //     Caption = 'Assign Invoice';
-                //     Image = ExecuteBatch;
-                //     Promoted = true;
-                //     PromotedCategory = New;
-                //     PromotedIsBig = true;
-                //     ShortcutKey = 'Ctrl+Y';
-
-                //     trigger OnAction()
-                //     var
-                //         ExtPurchaseHeaderLoc: Codeunit "HISExt. Purchase Header";
-                //     begin
-                //         // START ECM001.stw
-                //         ExtPurchaseHeaderLoc.BarCodeArchive(Rec);
-                //         // STOP ECM001.stw
-                //     end;
-                // }
-                action(HISRemoveBarcode)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Remove barcode';
-                    Image = Reuse;
-                    Promoted = true;
-                    PromotedCategory = Process;
-
-                    trigger OnAction()
-                    var
-                        ExtPurchaseHeaderLoc: Codeunit "HISExt. Purchase Header";
-                    begin
-                        // START ECM001.stw
-                        ExtPurchaseHeaderLoc.RemoveBarcode(Rec);
-                        // STOP ECM001.stw
-                    end;
-                }
-            }
         }
         addafter(MoveNegativeLines)
         {
@@ -428,10 +387,10 @@ pageextension 50027 "HISPurchase Order" extends "Purchase Order"
                     AuditMgt: Codeunit "HISNew Audit Management";
                 begin
                     // HIS140.DAKO++
-                    //HisMgt.CreateAudit(1 {Vendor},"Buy-from Vendor No.",2 {Purchase Invoice},"No.");
+                    //HisMgt.CreateAudit(enum::HISAuditTypes::Vendor {Vendor},"Buy-from Vendor No.",2 {Purchase Invoice},"No.");
                     if Rec."HISaWF - Project No." = '' then
                         Rec."HISaWF - Project No." := Rec."KVSPSAJob No.";
-                    AuditMgt.CreateAudit(1, Rec."Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Purchase Order", Rec."No.", '', Rec."Document Date", Rec."HISaWF - Project No.")
+                    AuditMgt.CreateAudit(enum::HISAuditTypes::Vendor, Rec."Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Purchase Order", Rec."No.", '', Rec."Document Date", Rec."HISaWF - Project No.")
                     // HIS140.DAKO--
                 end;
             }

@@ -1,21 +1,5 @@
 pageextension 50110 "HISContact List" extends "Contact List"
 {
-    // #1..48
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ECMModule
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    //
-    // HIS.DAKO:
-    // 001 HIS483  2022-07-05  DAKO   200075803     New Fields "Creation Date", "Created by"
-    //                                              Add multiple other fields (starting with blocked)
-    // 003 HIS     2022-10-20  DAKO                 New Fct. "SetVendorFilter"
-    // 004 HIS     2023-10-13  DAKO                 New Fuctions LastJob and Fields
-    // 005 HIS     2023-10-31  DAKO                 New Field "E-Mail Allowed"
     layout
     {
         addafter("Parental Consent Received")
@@ -34,10 +18,10 @@ pageextension 50110 "HISContact List" extends "Contact List"
             {
                 ApplicationArea = All;
             }
-            // ToDo : HLG Contact E-Mail Allowed
-            // field("HISE-Mail Allowed"; "HISE-Mail Allowed")
-            // {
-            // }
+            field(KVSKBAEMailAllowed; Rec.KVSKBAEMailAllowed)
+            {
+                ApplicationArea = All;
+            }
             field("HISNo. of Job Responsibilities"; Rec."No. of Job Responsibilities")
             {
                 ApplicationArea = All;
@@ -63,9 +47,10 @@ pageextension 50110 "HISContact List" extends "Contact List"
                 ApplicationArea = All;
                 Visible = false;
             }
-            // field("HISNo. of Purchase Quotes"; "No. of Purchase Quotes")
-            // {
-            // }
+            field(KVSKBANoofPurchaseQuotes; Rec.KVSKBANoofPurchaseQuotes)
+            {
+                ApplicationArea = All;
+            }
             field("HISNo. of Arch. Purch. Quotes"; Rec."HISNo. of Arch. Purch. Quotes")
             {
                 ApplicationArea = All;
@@ -83,14 +68,14 @@ pageextension 50110 "HISContact List" extends "Contact List"
             {
                 ApplicationArea = All;
             }
-            field("HISLast Job No. Purchase"; LastJobNo)
+            field("HISLast Job No. Purchase"; GlobalLastJobNo)
             {
                 ApplicationArea = All;
                 Caption = 'Last Job No. Purchase';
                 Editable = false;
-                TableRelation = Job."No.";
+                TableRelation = Job;
             }
-            field("HISLast Job Descr. Purchase"; LastJobDescription)
+            field("HISLast Job Descr. Purchase"; GlobalLastJobDescription)
             {
                 ApplicationArea = All;
                 Caption = 'Last Job Descr. Purchase';
@@ -117,15 +102,7 @@ pageextension 50110 "HISContact List" extends "Contact List"
                 Visible = false;
             }
         }
-        // ToDo : ECM File Plan integration
-        // addafter(Control1905767507)
-        // {
-        //     part(FilePlan; HISFilePlan)
-        //     {
-        //         Caption = 'File Plan';
-        //         Visible = false;
-        //     }
-        // }
+
     }
     actions
     {
@@ -136,144 +113,60 @@ pageextension 50110 "HISContact List" extends "Contact List"
                 ApplicationArea = All;
                 Caption = 'New Audit';
                 Image = Answers;
-                //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedCategory = Process;
 
                 trigger OnAction()
                 var
-                    AuditMgt: Codeunit "HISNew Audit Management";
+                    NewAuditManagment: Codeunit "HISNew Audit Management";
                 begin
-                    // HIS140.DAKO++
-                    AuditMgt.CreateAudit(4 /*Contact*/, Rec."No.", Enum::HISAuditDocumentTypes::Empty /**/, '', '', 0D, '');
-                    // HIS140.DAKO--
+                    NewAuditManagment.CreateAudit(enum::HISAuditTypes::Contact, Rec."No.", Enum::HISAuditDocumentTypes::Empty /**/, '', '', 0D, '');
                 end;
             }
         }
     }
-    //ECMManagementLoc: Codeunit "ECM Management";
+
+    trigger OnOpenPage()
+    var
+        VendorFilter: Codeunit HISVendorFilter;
+    begin
+        VendorFilter.SetVendorFilter(Rec);
+    end;
 
     var
-        LastJobNo: Code[20];
-        LastJobDescription: Text[100];
+        GlobalLastJobNo: Code[20];
+        GlobalLastJobDescription: Text[100];
         UserManagement: Codeunit HISUserManagement;
 
-    //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
-
-    //trigger OnAfterGetCurrRecord()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    EnableFields;
-    if CRMIntegrationEnabled then
-      CRMIsCoupledToRecord := CRMCouplingManagement.IsRecordCoupledToCRM(RecordId);
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..3
-
-    // START ECM001.stw
-    if FilePlanActive then begin
-      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-    end;
-    // STOP ECM001.stw
-    */
-    //end;
-
-    //Unsupported feature: Code Modification on "OnAfterGetRecord".
-
-    //trigger OnAfterGetRecord()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    StyleIsStrong := Type = Type::Company;
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    StyleIsStrong := Type = Type::Company;
-    CalcFields("Last Purchase Invoice No.");
-    // HIS.DAKO++
-    LastJobNo := GetLastJobNoPurch;
-    LastJobDescription := GetJobDescription;
-
-    // HIS.DAKO--
-    */
-    //end;
-
-    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
-
-    //trigger (Variable: _ECMLoc_)()
-    //Parameters and return type have not been exported.
-    //begin
-    /*
-    */
-    //end;
-
-    //Unsupported feature: Code Modification on "OnOpenPage".
-
-    //trigger OnOpenPage()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
-
-    // start zpe-001.mkl
-    CallsVisible := ModuleMgtZPE.CallsVisible;
-    // stop zpe-001.mkl
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..5
-
-    // START ECM001.stw
-    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Contact,2);
-    // STOP ECM001.stw
-    */
-    //end;
-
-    local procedure _HIS_()
+    trigger OnAfterGetRecord()
     begin
-    end;
-
-    local procedure SetVendorFilter()
-    var
-        rPurchSetup: Record "Purchases & Payables Setup";
-        rUserSetup: Record "User Setup";
-    begin
-        rUserSetup.Get(UserId);
-        if rUserSetup."HISAll Vendors visible" then
-            exit;
-        rPurchSetup.Get();
-        if rPurchSetup."HISVendor Filter" <> '' then begin
-            Rec.FilterGroup(2);
-            Rec.SetRange("KVSKBA Internal", false);
-            Rec.FilterGroup(0);
-        end;
+        Rec.Calcfields("HISLast Purchase Invoice No.");
+        GlobalLastJobNo := GetLastJobNoPurch();
+        GlobalLastJobDescription := GetJobDescription();
     end;
 
     local procedure GetLastJobNoPurch(): Code[20]
+    var
+        PurchaseInvoice: Record "Purch. Inv. Header";
     begin
-        // ToDo : Last Purchase Invoice No.
-        // if PurchInv.Get(Rec."Last Purchase Invoice No.") then
-        //     exit(PurchInv."KVSPSAJob No.")
-        // else
-        //     exit('');
+        if Rec."HISLast Purchase Invoice No." = '' then
+            exit('');
+
+        if not PurchaseInvoice.Get(Rec."HISLast Purchase Invoice No.") then
+            exit('');
+
+        exit(PurchaseInvoice."KVSPSAJob No.")
     end;
 
     local procedure GetJobDescription(): Text[100]
     var
         Job: Record Job;
     begin
-        if Job.Get(GetLastJobNoPurch()) then
-            exit(Job.Description)
-        else
+        if GlobalLastJobNo = '' then
             exit('');
+
+        if not Job.Get(GlobalLastJobNo) then
+            exit('');
+
+        exit(Job.Description)
     end;
 }
 

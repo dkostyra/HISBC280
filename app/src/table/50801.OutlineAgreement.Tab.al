@@ -133,14 +133,12 @@ table 50801 "HISOutline Agreement"
         field(50000; "Agreement Partner Type"; Option)
         {
             Caption = 'Agreement Partner Type';
-            Description = 'HIS.DAKO';
             OptionCaption = 'Customer,Vendor';
             OptionMembers = Customer,Vendor;
         }
         field(50001; "Ending Date"; Date)
         {
             Caption = 'Ending Date';
-            Description = 'HIS.DAKO';
         }
     }
 

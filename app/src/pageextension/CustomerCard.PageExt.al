@@ -89,7 +89,7 @@ pageextension 50008 "HISCustomer Card" extends "Customer Card"
                 var
                     AuditMgt: Codeunit "HISNew Audit Management";
                 begin
-                    AuditMgt.CreateAudit(2, Rec."No.", Enum::HISAuditDocumentTypes::Empty, '', '', WorkDate(), '');
+                    AuditMgt.CreateAudit(enum::HISAuditTypes::Customer, Rec."No.", Enum::HISAuditDocumentTypes::Empty, '', '', WorkDate(), '');
                 end;
             }
         }

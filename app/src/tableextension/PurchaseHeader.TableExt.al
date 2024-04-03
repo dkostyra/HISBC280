@@ -212,7 +212,6 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
                                                                  "Document No." = field("No."),
                                                                  "Order No." = filter(<> '')));
             Caption = 'Calc. Order No.';
-            Description = 'HIS.DAKO';
             Editable = false;
             FieldClass = FlowField;
         }

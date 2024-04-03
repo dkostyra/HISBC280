@@ -82,11 +82,9 @@ pageextension 50022 "HISSales Invoice" extends "Sales Invoice"
 
                 trigger OnAction()
                 var
-                    HisMgt: Codeunit "HIS Management";
+                    NewAuditManagement: Codeunit "HISNew Audit Management";
                 begin
-                    // HIS140.DAKO++
-                    HisMgt.CreateAudit(2 /*Customer*/, Rec."Sell-to Customer No.", 4 /*Sales Invoice*/, Rec."No.", '');
-                    // HIS140.DAKO--
+                    NewAuditManagement.CreateAudit(Enum::HISAuditTypes::Customer, Rec."Sell-to Customer No.", enum::HISAuditdocumenttypes::"Sales Invoice", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
                 end;
             }
         }

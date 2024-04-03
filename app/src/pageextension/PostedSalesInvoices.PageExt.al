@@ -40,11 +40,9 @@ pageextension 50060 "HISPosted Sales Invoices" extends "Posted Sales Invoices"
 
                 trigger OnAction()
                 var
-                    HisMgt: Codeunit "HIS Management";
+                    NewAuditManagement: Codeunit "HISNew Audit Management";
                 begin
-                    // HIS140.DAKO++
-                    HisMgt.CreateAudit(2 /*Customer*/, Rec."Sell-to Customer No.", 6 /*Posted Sales Invoice*/, Rec."No.", '');
-                    // HIS140.DAKO--
+                    NewAuditManagement.CreateAudit(Enum::HISAuditTypes::Customer, Rec."Sell-to Customer No.", enum::HISAuditdocumenttypes::"Posted Sales Invoice", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
                 end;
             }
         }

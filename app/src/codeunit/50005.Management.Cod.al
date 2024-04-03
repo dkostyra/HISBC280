@@ -501,89 +501,6 @@ codeunit 50005 "HIS Management"
         // HIS126.DAKO--
     end;
 
-    procedure CreateAudit(pAuditType: Option " ",Vendor,Customer,Job,Contact; pAuditReference: Code[20]; pDocumentType: Option " ","Purchase Rcpt.","Purchase Invoice","Sales Shipment","Sales Invoice","Posted Purch. Invoice","Posted Sales Invoice"; pDocumentNo: Code[20]; pAuditTypeCode: Code[20])
-    var
-        AuditHeader: Record "HISAudit Header";
-        AuditType: Record "HISAudit Type";
-        rJob: Record Job;
-        AuditCard: Page "HISAudit Card";
-        AuditTypes: Page "HISAudit Types";
-        txtAuditDescription: Label 'Audit %1 for %2 %3 %4';
-        txtNoStdAuditType: Label 'No Standard Audit Type found for Type %1.';
-    begin
-        // HIS140.DAKO++
-        if pAuditTypeCode <> '' then
-            AuditType.Get(pAuditTypeCode)
-        else begin
-            AuditType.SetRange(Type, pAuditType);
-            AuditType.SetRange(Standard, true);
-            if not AuditType.FindFirst() then begin
-                AuditType.SetRange(Standard);
-                if not AuditType.FindFirst() then
-                    Error(txtNoStdAuditType, Format(pAuditType))
-                else
-                    if AuditType.Count > 1 then begin
-                        AuditTypes.LookupMode(true);
-                        AuditTypes.SetTableView(AuditType);
-                        if AuditTypes.RunModal() = Action::LookupOK then
-                            AuditTypes.GetRecord(AuditType);
-                    end;
-            end;
-        end;
-
-        AuditHeader.SetRange("Audit Type Code", AuditType.Code);
-        AuditHeader.SetRange("Audit Reference", pAuditReference);
-        //IF (pAuditType <> pAuditType::Job) AND (pAuditType <> pAuditType::Contact) THEN BEGIN
-        if AuditType.Optional then begin
-            AuditHeader.SetRange(Optional, true);
-            AuditHeader.SetRange(Status, AuditHeader.Status::Open);
-        end else
-            if pDocumentType <> 0 then begin
-                AuditHeader.SetRange("User ID", UserId);
-                AuditHeader.SetRange("Document Type", pDocumentType);
-                AuditHeader.SetRange("Document No.", pDocumentNo);
-            end else begin
-                rJob.Get(pDocumentNo);
-                if AuditType."Job Audit" then begin
-                    AuditHeader.SetRange("Job No.", rJob."No.");
-                    if not AuditHeader.IgnoreJobStatus then
-                        AuditHeader.SetRange("Job Status", rJob.Status);
-                end else
-                    AuditHeader.SetRange("Job No.", rJob."No.");
-            end;
-
-        if not AuditHeader.FindFirst() then begin
-            AuditHeader.Init();
-            AuditHeader.Insert(true);
-            AuditHeader.Validate("Audit Type Code", AuditType.Code);
-            AuditHeader.Validate("Audit Reference", pAuditReference);
-            //IF (pAuditType <> pAuditType::Job) AND (pAuditType <> pAuditType::Contact) THEN BEGIN
-            if (pDocumentType <> 0) and (pDocumentNo <> '') then begin
-                AuditHeader.Validate("Document Type", pDocumentType);
-                AuditHeader.Validate("Document No.", pDocumentNo);
-            end;
-            if (pDocumentType = 0) and (pDocumentNo <> '') then
-                if rJob.Get(pDocumentNo) then
-                    AuditHeader.Validate("Job No.", rJob."No.");
-            AuditHeader.Description := CopyStr(StrSubstNo(txtAuditDescription,
-                                                  AuditHeader."No.",
-                                                  Format(AuditHeader."Audit Type"),
-                                                  AuditHeader."Audit Reference",
-                                                  AuditHeader."Reference Name"), 1, 250);
-            AuditHeader.Modify(true);
-        end;
-        if GuiAllowed then begin
-            Commit();
-            AuditHeader.FilterGroup(2);
-            AuditHeader.SetRange("No.", AuditHeader."No.");
-            AuditHeader.FilterGroup(0);
-            AuditCard.SetRecord(AuditHeader);
-            AuditCard.SetTableView(AuditHeader);
-            AuditCard.RunModal();
-        end;
-        // HIS140.DAKO--
-    end;
-
     procedure CheckMandatoryAuditPurchase(pPurchHeader: Record "Purchase Header")
     var
         AuditType: Record "HISAudit Type";
@@ -596,7 +513,7 @@ codeunit 50005 "HIS Management"
                 if AuditType."Purchase Order Type" <> '' then
                     if pPurchHeader.KVSKBAPurchaseOrderType <> AuditType."Purchase Order Type" then
                         exit;
-                NewAuditMgt.CreateAudit(1, pPurchHeader."Buy-from Vendor No.", enum::HISAuditDocumentTypes::"Purchase Order", pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
+                NewAuditMgt.CreateAudit(enum::HISAuditTypes::Vendor, pPurchHeader."Buy-from Vendor No.", enum::HISAuditDocumentTypes::"Purchase Order", pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
             end;
         end;
 
@@ -607,7 +524,7 @@ codeunit 50005 "HIS Management"
                 if AuditType."Purchase Order Type" <> '' then
                     if pPurchHeader.KVSKBAPurchaseOrderType <> AuditType."Purchase Order Type" then
                         exit;
-                NewAuditMgt.CreateAudit(1, pPurchHeader."Buy-from Vendor No.", enum::HISAuditDocumentTypes::"Purchase Invoice", pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
+                NewAuditMgt.CreateAudit(enum::HISAuditTypes::Vendor, pPurchHeader."Buy-from Vendor No.", enum::HISAuditDocumentTypes::"Purchase Invoice", pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
             end;
         end;
 

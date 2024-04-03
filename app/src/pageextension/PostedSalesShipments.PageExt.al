@@ -21,11 +21,9 @@ pageextension 50059 "HISPosted Sales Shipments" extends "Posted Sales Shipments"
 
                 trigger OnAction()
                 var
-                    HisMgt: Codeunit "HIS Management";
+                    NewAuditManagement: Codeunit "HISNew Audit Management";
                 begin
-                    // HIS140.DAKO++
-                    HisMgt.CreateAudit(2 /*Customer*/, Rec."Sell-to Customer No.", 3 /*Posted Sales Shipment*/, Rec."No.", '');
-                    // HIS140.DAKO--
+                    NewAuditManagement.CreateAudit(Enum::HISAuditTypes::Customer, Rec."Sell-to Customer No.", enum::HISAuditdocumenttypes::"Sales Shipment", Rec."No.", '', Rec."Document Date", Rec."KVSPSAJob No.");
                 end;
             }
         }

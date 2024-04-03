@@ -155,53 +155,6 @@ pageextension 50029 "HISPurchase Credit Memo" extends "Purchase Credit Memo"
         //     }
         // }
     }
-    actions
-    {
-        addafter(Action9)
-        {
-            group(HISDMS)
-            {
-                Caption = 'DMS';
-                // ToDo : ECM Barcode
-                // action(HISCreateBarcode)
-                // {
-                //     ApplicationArea = All;
-                //     Caption = 'Assign Invoice';
-                //     Image = ExecuteBatch;
-                //     Promoted = true;
-                //     PromotedCategory = New;
-                //     PromotedIsBig = true;
-                //     ShortcutKey = 'Ctrl+Y';
-
-                //     trigger OnAction()
-                //     var
-                //         ExtPurchaseHeaderLoc: Codeunit "HISExt. Purchase Header";
-                //     begin
-                //         // START ECM001.stw
-                //         ExtPurchaseHeaderLoc.BarCodeArchive(Rec);
-                //         // STOP ECM001.stw
-                //     end;
-                // }
-                action(HISRemoveBarcode)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Remove barcode';
-                    Image = Reuse;
-                    Promoted = true;
-                    PromotedCategory = Process;
-
-                    trigger OnAction()
-                    var
-                        ExtPurchaseHeaderLoc: Codeunit "HISExt. Purchase Header";
-                    begin
-                        // START ECM001.stw
-                        ExtPurchaseHeaderLoc.RemoveBarcode(Rec);
-                        // STOP ECM001.stw
-                    end;
-                }
-            }
-        }
-    }
 
     var
 

@@ -1,30 +1,6 @@
 page 50024 "HISPurchase Invoice Archives"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ECMModule
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-13  stw     1594         Implemented ECM Back Again
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-30  stw     774          Added FilePlan
-    //                         956          Correct FilePlan-Trigger
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS117  2020-08-31  DAKO    HIS117       Notes Visible = TRUE
-    // 002 HIS     2022-10-20  DAKO                 New Fct. "SetVendorFilter"
-
     Caption = 'Purchase Invoice Archives';
     CardPageId = "CDC Purchase Invoice Archive";
     Editable = false;
@@ -156,20 +132,14 @@ page 50024 "HISPurchase Invoice Archives"
         }
         area(FactBoxes)
         {
-            systempart(Control1900383207; Links)
+            systempart(HISLinks; Links)
             {
                 Visible = false;
             }
-            systempart(Control1905767507; Notes)
+            systempart(HISNotes; Notes)
             {
                 Visible = true;
             }
-            // ToDo : ECM File Plan for Purchase Invoice Archive
-            // part(FilePlan; HISFilePlan)
-            // {
-            //     Caption = 'File Plan';
-            //     Description = 'ECM';
-            // }
         }
     }
 
@@ -177,25 +147,25 @@ page 50024 "HISPurchase Invoice Archives"
     {
         area(Navigation)
         {
-            group("Ver&sion")
+            group("Version")
             {
-                Caption = 'Ver&sion';
+                Caption = 'Version';
                 Image = Versions;
                 action(Dimensions)
                 {
                     AccessByPermission = tabledata Dimension = R;
                     Caption = 'Dimensions';
                     Image = Dimensions;
-                    ShortcutKey = 'Shift+Ctrl+D';
+                    ShortCutKey = 'Alt+D';
 
                     trigger OnAction()
                     begin
                         Rec.ShowDimensions();
                     end;
                 }
-                action("Co&mments")
+                action("Comments")
                 {
-                    Caption = 'Co&mments';
+                    Caption = 'Comments';
                     Image = ViewComments;
                     RunObject = page "Purch. Archive Comment Sheet";
                     RunPageLink = "Document Type" = field("Document Type"),
@@ -208,48 +178,12 @@ page 50024 "HISPurchase Invoice Archives"
         }
     }
 
-    // trigger OnAfterGetCurrRecord()
-    // begin
-    //     // START ECM001.stw
-    //     if FilePlanActive then begin
-    //         CurrPage.FilePlan.PAGE.InitECMBridge(TableName, GetPosition(false), 0, 0, true, CurrPage.ObjectId);
-    //         CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-    //     end;
-    //     // STOP ECM001.stw
-    // end;
-
     trigger OnOpenPage()
     var
-    //ECMManagementLoc: Codeunit "ECM Management";
+        VendorFilter: Codeunit HISVendorFilter;
     begin
         Rec.SetSecurityFilterOnRespCenter();
-        // ToDo : ECM File Plan Integration
-        // START ECM001.stw
-        //FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purchase Header Archive", 2);
-        // STOP ECM001.stw
-        // HIS.DAKO++
-        SetVendorFilter();
-        // HIS.DAKO--
-    end;
-
-    local procedure _HISFct_()
-    begin
-    end;
-
-    local procedure SetVendorFilter()
-    var
-        rPurchSetup: Record "Purchases & Payables Setup";
-        rUserSetup: Record "User Setup";
-    begin
-        rUserSetup.Get(UserId);
-        if rUserSetup."HISAll Vendors visible" then
-            exit;
-        rPurchSetup.Get();
-        if rPurchSetup."HISVendor Filter" <> '' then begin
-            Rec.FilterGroup(2);
-            Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
-            Rec.FilterGroup(0);
-        end;
+        VendorFilter.SetVendorFilter(Rec);
     end;
 }
 

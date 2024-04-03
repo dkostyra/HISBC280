@@ -1,35 +1,9 @@
 pageextension 50017 "HISVendor Lookup" extends "Vendor Lookup"
 {
-    // HIS.DAKO  2022-10-26  SetVendorFilter
-
-    //Unsupported feature: Code Insertion on "OnOpenPage".
-
-    //trigger OnOpenPage()
-    //begin
-    /*
-    // HIS.DAKO++
-    SetVendorFilter;
-    // HIS.DAKO--
-    */
-    //end;
-
-    local procedure _HIS_()
-    begin
-    end;
-
-    local procedure SetVendorFilter()
+    trigger OnOpenPage()
     var
-        rPurchSetup: Record "Purchases & Payables Setup";
-        rUserSetup: Record "User Setup";
+        HISVendorFilter: Codeunit HISVendorFilter;
     begin
-        rUserSetup.Get(UserId);
-        if rUserSetup."HISAll Vendors visible" then
-            exit;
-        rPurchSetup.Get();
-        if rPurchSetup."HISVendor Filter" <> '' then begin
-            Rec.FilterGroup(2);
-            Rec.SetFilter("No.", rPurchSetup."HISVendor Filter");
-            Rec.FilterGroup(0);
-        end;
+        HISVendorFilter.SetVendorFilter(Rec)
     end;
 }

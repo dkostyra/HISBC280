@@ -2,83 +2,29 @@ tableextension 50037 "HISResource" extends Resource
 {
     fields
     {
-        modify(Address)
+        modify(Blocked)
         {
-            //Unsupported feature: Property Insertion (AccessByPermission) on "Address(Field 6)".
-
-            Description = 'KVS: Add AccessByPermission';
-        }
-        modify("Address 2")
-        {
-            //Unsupported feature: Property Insertion (AccessByPermission) on ""Address 2"(Field 7)".
-
-            Description = 'KVS: Add AccessByPermission';
-        }
-        modify(City)
-        {
-            //Unsupported feature: Property Insertion (AccessByPermission) on "City(Field 8)".
-
-            Description = 'KVS: Add AccessByPermission';
-        }
-        modify("Contract Class")
-        {
-            //Unsupported feature: Property Insertion (AccessByPermission) on ""Contract Class"(Field 12)".
-
-            Description = 'KVS: Add AccessByPermission';
-        }
-        modify(Education)
-        {
-            //Unsupported feature: Property Insertion (AccessByPermission) on "Education(Field 11)".
-
-            Description = 'KVS: Add AccessByPermission';
-        }
-        modify("Employment Date")
-        {
-            //Unsupported feature: Property Insertion (AccessByPermission) on ""Employment Date"(Field 13)".
-
-            Description = 'KVS: Add AccessByPermission';
-        }
-        modify(Image)
-        {
-            //Unsupported feature: Property Insertion (AccessByPermission) on "Image(Field 140)".
-
-            Description = 'KVS: Add AccessByPermission';
+            trigger OnAfterValidate()
+            begin
+                if Rec.blocked then
+                    Rec."HISBlocked Since" := WorkDate()
+                else
+                    Rec."HISBlocked Since" := 0D;
+            end;
         }
         modify("Indirect Cost %")
         {
-            Description = 'KVS Editable no';
-
-            //Unsupported feature: Property Insertion (Editable) on ""Indirect Cost %"(Field 20)".
+            trigger OnBeforeValidate()
+            begin
+                Rec.Testfield("Indirect Cost %", 0); // prevent double addition 1
+            end;
         }
-        modify("Job Title")
+        modify("Resource Group No.")
         {
-            //Unsupported feature: Property Insertion (AccessByPermission) on ""Job Title"(Field 10)".
-
-            Description = 'KVS: Add AccessByPermission';
-        }
-        // modify(Picture)
-        // {
-        //     //Unsupported feature: Property Insertion (AccessByPermission) on "Picture(Field 52)".
-
-        //     Description = 'KVS: Add AccessByPermission';
-        // }
-        modify("Post Code")
-        {
-            //Unsupported feature: Property Insertion (AccessByPermission) on ""Post Code"(Field 53)".
-
-            Description = 'KVS: Add AccessByPermission';
-        }
-        modify("Social Security No.")
-        {
-            //Unsupported feature: Property Insertion (AccessByPermission) on ""Social Security No."(Field 9)".
-
-            Description = 'KVS: Add AccessByPermission';
-        }
-        modify("Unit Cost")
-        {
-            Description = 'KVS Editable no';
-
-            //Unsupported feature: Property Insertion (Editable) on ""Unit Cost"(Field 21)".
+            trigger OnAfterValidate()
+            begin
+                CheckEffortTypeCombination(CurrFieldNo);
+            end;
         }
 
         field(50000; "HISRelease Limit Code"; Code[10])
@@ -233,36 +179,33 @@ tableextension 50037 "HISResource" extends Resource
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
             TableRelation = "HISEffort Type";
+
+            trigger OnValidate()
+            begin
+                CheckEffortTypeCombination(CurrFieldNo);
+            end;
         }
     }
 
-    //Unsupported feature: Property Deletion (Local) on "ExistUnprocessedTimeSheets(PROCEDURE 9)".
-
-    //Unsupported feature: Code Modification on "ExistUnprocessedTimeSheets(PROCEDURE 9)".
-
-    //procedure ExistUnprocessedTimeSheets();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    TimeSheetHeader.SetCurrentKey("Resource No.");
-    TimeSheetHeader.SetRange("Resource No.","No.");
-    if TimeSheetHeader.FindSet then
-    #4..8
-      until TimeSheetHeader.Next = 0;
-
-    exit(false);
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    // KVS: Set Global
-    #1..11
-    */
-    //end;
-
-
-
+    local procedure CheckEffortTypeCombination(CurrFieldNoPar: Integer)
+    var
+        ResourceGroup: Record "Resource Group";
+        EffortTypesDifferingMsg: Label 'In %1 %2 %3 %4 is entered, this differs from %3 %5 from %6 %7.';
+    begin
+        if Rec."Resource Group No." = '' then
+            exit;
+        ResourceGroup.Get(Rec."Resource Group No.");
+        if ResourceGroup."HISEffort Type Code" = '' then
+            exit;
+        if Rec."HISEffort Type Code" = '' then
+            Rec."HISEffort Type Code" := ResourceGroup."HISEffort Type Code"
+        else
+            if Rec."HISEffort Type Code" <> ResourceGroup."HISEffort Type Code" then
+                if CurrFieldNoPar in [Rec.FieldNo("Resource Group No."), Rec.FieldNo("HISEffort Type Code")] then
+                    Message(EffortTypesDifferingMsg,
+                      ResourceGroup.TableCaption, ResourceGroup."No.",
+                      ResourceGroup.FieldCaption("HISEffort Type Code"), ResourceGroup."HISEffort Type Code",
+                      Rec."HISEffort Type Code", Rec.TableCaption, Rec."No.");
+    end;
 
 }
