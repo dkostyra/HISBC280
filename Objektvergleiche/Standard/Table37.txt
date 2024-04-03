@@ -1420,7 +1420,7 @@ OBJECT Table 37 Sales Line
                                                               ENU=Customer Price Group];
                                                    Editable=No }
     { 45  ;   ;Job No.             ;Code20        ;TableRelation=Job.No. WHERE (Blocked=FILTER(' '|Times),
-                                                                                Status=FILTER(<>Completed));
+                                                                                Status=FILTER(<>Completed&<>Lost));
                                                    OnValidate=BEGIN
                                                                 // START PSA91.stw
                                                                 IF "Special Order" AND
@@ -1437,6 +1437,14 @@ OBJECT Table 37 Sales Line
                                                                      (Job."Invoice Currency Code" <> '')
                                                                   THEN
                                                                     ERROR(C_PSA010,Job."Invoice Currency Code","Currency Code");
+
+                                                                  // HIS.DAKO++
+                                                                  GetSalesSetup;
+                                                                  IF Job."Product Comm. Grp. Code" <> '' THEN
+                                                                    IF SalesSetup."Use Job Commission Grp." THEN
+                                                                      IF "Job No." <> xRec."Job No." THEN
+                                                                        VALIDATE("Product Comm. Grp. Code",Job."Product Comm. Grp. Code");
+                                                                  // HIS.DAKO--
                                                                 END;
 
                                                                 IF "Job No." <> xRec."Job No." THEN BEGIN
@@ -3317,6 +3325,30 @@ OBJECT Table 37 Sales Line
                                                    CaptionML=[DEU=Anzahl der angeh„ngten Belege;
                                                               ENU=Attached Doc Count];
                                                    BlankNumbers=DontBlank }
+    { 50000;  ;Customer Reference  ;Code30        ;TableRelation="Customer Reference"."Customer Reference No.";
+                                                   OnLookup=VAR
+                                                              rJob@50002 : Record 167;
+                                                              rCustRef@50001 : Record 50002;
+                                                              fCustRef@50000 : Page 50016;
+                                                            BEGIN
+                                                              // HIS126.DAKO++
+                                                              rJob.GET("Job No.");
+                                                              rCustRef.SETRANGE("Customer No.",rJob."Bill-to Customer No.");
+                                                              rCustRef.SETRANGE("Job No.","Job No.");
+                                                              rCustRef.SETRANGE(Treated,FALSE);
+                                                              fCustRef.LOOKUPMODE(TRUE);
+                                                              fCustRef.SETTABLEVIEW(rCustRef);
+                                                              IF fCustRef.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                                                fCustRef.GETRECORD(rCustRef);
+                                                                "Customer Reference" := rCustRef."Customer Reference No.";
+                                                              END;
+                                                              // HIS126.DAKO--
+                                                            END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Kundenreferenz;
+                                                              ENU=Customer Reference];
+                                                   Description=HIS126.DAKO }
     { 67420;  ;Advance             ;Boolean       ;CaptionML=[DEU=Anzahlung;
                                                               ENU=Advance] }
     { 67421;  ;Advance Document Type;Option       ;CaptionML=[DEU=Anzahlung Belegart;
@@ -3650,6 +3682,9 @@ OBJECT Table 37 Sales Line
                                                                 //start psa144.mr
                                                                 "To-Do No." := JobBudgetLineLoc."To-Do No.";
                                                                 //stop psa144.mr
+                                                                // HIS126.DAKO++
+                                                                "Customer Reference" := JobBudgetLineLoc."Customer Reference";
+                                                                // HIS126.DAKO--
 
                                                                 IF (Type = Type::Resource) AND
                                                                    ("Work Type Code" <> JobBudgetLineLoc."Work Type Code")

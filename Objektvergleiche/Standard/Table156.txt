@@ -307,6 +307,13 @@ OBJECT Table 156 Resource
                                                                       ERROR('')
                                                                   ELSE
                                                                     ERROR(CanNotChangeBlockedDueToPrivacyBlockedErr);
+
+                                                                // HIS354.DAKO++
+                                                                IF Blocked THEN
+                                                                  "Blocked Since" := WORKDATE
+                                                                ELSE
+                                                                  "Blocked Since" := 0D;
+                                                                // HIS354.DAKO--
                                                               END;
 
                                                    CaptionML=[DEU=Gesperrt;
@@ -534,6 +541,124 @@ OBJECT Table 156 Resource
                                                    CaptionML=[DEU=Im Gebiet des Debitors;
                                                               ENU=In Customer Zone];
                                                    Editable=No }
+    { 50000;  ;Release Limit Code  ;Code10        ;TableRelation="Release Limit".Code;
+                                                   OnValidate=VAR
+                                                                rReleaseLimit@60000 : Record 50010;
+                                                              BEGIN
+                                                                // HIS091.dako++
+                                                                IF rReleaseLimit.GET("Release Limit Code") THEN
+                                                                  "Release Limit Amount" := rReleaseLimit.Limit
+                                                                ELSE
+                                                                  "Release Limit Amount" := 0;
+                                                                // HIS091.dako--
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Freigabelimit Code;
+                                                              ENU=Release Limit Code];
+                                                   Description=HIS091.dako }
+    { 50001;  ;Release Limit Amount;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Freigabelimit Betrag;
+                                                              ENU=Release Limit Amount];
+                                                   Description=HIS091.dako }
+    { 50002;  ;Retired Employee    ;Boolean       ;OnValidate=VAR
+                                                                ApplyDeleteRessourceName@50000 : Report 50099;
+                                                              BEGIN
+                                                                // HOER46-89
+                                                                IF "Retired Employee" THEN BEGIN
+                                                                  ApplyDeleteRessourceName.DeleteRessourceName(Rec);
+                                                                END ELSE BEGIN
+                                                                  ApplyDeleteRessourceName.ApplyRessourceName(Rec);
+                                                                END;
+                                                                // HOER46-89
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Ausgeschiedener Mitarbeiter;
+                                                              ENU=Retired Employee] }
+    { 50010;  ;Blocked Since       ;Date          ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Gesperrt Seit;
+                                                              ENU=Blocked Since];
+                                                   Description=HIS354.dako }
+    { 50038;  ;Supervisor No.      ;Code20        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Vorgesetzer Res. Nr.;
+                                                              ENU=Supervisor No.] }
+    { 50039;  ;Supervisor Name     ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource.Name WHERE (No.=FIELD(Supervisor No.)));
+                                                   CaptionML=[DEU=Vorgesetzter Res. Name;
+                                                              ENU=Supervisor Name];
+                                                   Editable=No }
+    { 50040;  ;Organizationally respons. Code;Code20;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Orga Verantwortlich Res. Nr.;
+                                                              ENU=Organizationally respons. No.] }
+    { 50041;  ;Organizationally respons. Name;Text100;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource.Name WHERE (No.=FIELD(Organizationally respons. Code)));
+                                                   CaptionML=[DEU=Orga Verantwortlich Name;
+                                                              ENU=Organizationally respons. Name];
+                                                   Editable=No }
+    { 50500;  ;Agiles Substitute No.;Code50       ;TableRelation="aWF - Employee".Code;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Agiles Vertreter Nr.;
+                                                              ENU=Agiles Superior No.];
+                                                   Description=HIS.DAKO }
+    { 50501;  ;Agiles Substitute Name;Text90      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("aWF - Employee".Name WHERE (Code=FIELD(Agiles Substitute No.)));
+                                                   CaptionML=[DEU=Agiles Vertreter Name;
+                                                              ENU=Agiles Substitute Name];
+                                                   Description=HIS.DAKO;
+                                                   Editable=No }
+    { 50502;  ;Responsibility Center;Code10       ;TableRelation="Responsibility Center".Code;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Abteilung;
+                                                              ENU=Responsibility Center];
+                                                   Description=HIS.DAKO }
+    { 50503;  ;Resp. Center Name   ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Responsibility Center"."Name 2" WHERE (Code=FIELD(Responsibility Center)));
+                                                   CaptionML=[DEU=Abteilungsbeszeichnung;
+                                                              ENU=Resp. Center Name];
+                                                   Description=HIS.DAKO;
+                                                   Editable=No }
+    { 50504;  ;User ID             ;Code50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("User Setup"."User ID" WHERE (Resource No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Benutzer ID;
+                                                              ENU=User ID];
+                                                   Description=HIS.DAKO;
+                                                   Editable=No }
+    { 50505;  ;Salesperson/Purchaser Code;Code20  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("User Setup"."Salespers./Purch. Code" WHERE (Resource No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Verk„ufer/Eink„ufer Code;
+                                                              ENU=Salesperson/Purchaser Code];
+                                                   Description=HIS.DAKO;
+                                                   Editable=No }
+    { 50506;  ;User E-Mail         ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("User Setup".E-Mail WHERE (Resource No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Benutzer E-Mail;
+                                                              ENU=User E-Mail];
+                                                   Description=HIS.DAKO;
+                                                   Editable=No }
+    { 50507;  ;Job No.             ;Code20        ;FieldClass=Normal;
+                                                   TableRelation=Job.No.;
+                                                   CaptionML=[DEU=Verwaltungsprojekt;
+                                                              ENU=Job No.];
+                                                   Description=HIS.DAKO }
+    { 50508;  ;Employee Job Title  ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Employee."Job Title" WHERE (Resource No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Funktion;
+                                                              ENU=Employee Job Title];
+                                                   Description=HIS.DAKO;
+                                                   Editable=No }
+    { 50509;  ;E-Mail Salesperson/Purchaser;Text100;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Salesperson/Purchaser.E-Mail WHERE (Code=FIELD(Salesperson/Purchaser Code)));
+                                                   CaptionML=[DEU=E-Mail Ein-/Verk„ufer;
+                                                              ENU=E-Mail Salesperson/Purchaser];
+                                                   Description=HIS.DAKO }
+    { 50610;  ;Effort Type Code    ;Code20        ;TableRelation="Effort Type";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Leistungsartencode;
+                                                              ENU=Effort Type Code] }
     { 5025850;;Time Qty.           ;Decimal       ;FieldClass=FlowField;
                                                    CalcFormula=Sum("Job-Time Ledger Entry"."Quantity (Base)" WHERE (Resource No.=FIELD(No.),
                                                                                                                     Job No.=FIELD(Job Filter),

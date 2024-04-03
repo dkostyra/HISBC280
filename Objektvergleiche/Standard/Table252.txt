@@ -2,9 +2,9 @@ OBJECT Table 252 General Posting Setup
 {
   OBJECT-PROPERTIES
   {
-    Date=07.06.21;
-    Time=12:00:00;
-    Version List=NAVW114.25,OPP365.17.00,INS,PSA7.00;
+    Date=12.05.23;
+    Time=10:46:14;
+    Version List=NAVW114.25,OPP365.17.00,INS,PSA7.00,KVS14.32;
   }
   PROPERTIES
   {
@@ -332,6 +332,47 @@ OBJECT Table 252 General Posting Setup
 
                                                    CaptionML=[DEU=Lagerverbrauchskonto (Interim);
                                                               ENU=COGS Account (Interim)] }
+    { 50000;  ;Direct Cost Capacity Account;Code20;TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                // START KVS001.stw
+                                                                CheckGLAcc("Direct Cost Capacity Account");
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Direkte Kosten Fertigung Konto;
+                                                              ENU=Direct Cost Capacity Account] }
+    { 50001;  ;Overhead Capacity Account;Code20   ;TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                // START KVS001.stw
+                                                                CheckGLAcc("Overhead Capacity Account");
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Gemeinkosten Fertigung Konto;
+                                                              ENU=Overhead Capacity Account] }
+    { 50002;  ;Revaluation Inv. Adjmt. Acc.;Code20;TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                // START KVS001.stw
+                                                                CheckGLAcc("Revaluation Inv. Adjmt. Acc.");
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Neubewertung Lagerkorrekturkonto;
+                                                              ENU=Revaluation Inv. Adjmt. Acc.] }
+    { 50003;  ;Phys. Inventory Adjmt. Account;Code20;
+                                                   TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                // START KVS001.stw
+                                                                CheckGLAcc("Phys. Inventory Adjmt. Account");
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Inventur Lagerkorrekturkonto;
+                                                              ENU=Phys. Inventory Adjmt. Account] }
     { 5025850;;Job Sales Adjmt. Account;Code20    ;TableRelation="G/L Account";
                                                    OnValidate=BEGIN
                                                                 CheckGLAcc("Job Sales Adjmt. Account");
@@ -828,6 +869,13 @@ OBJECT Table 252 General Posting Setup
       INS  01.11.08   Installment
                       - Object created
       -----------------------------------------------------
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2023-05-12  stw     HOER46-95    Implement Inventory Change Posting (New Fields 50000-50003)
     }
     END.
   }

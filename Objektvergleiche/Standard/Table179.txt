@@ -2,9 +2,9 @@ OBJECT Table 179 Reversal Entry
 {
   OBJECT-PROPERTIES
   {
-    Date=23.08.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.04,PSA13.00;
+    Version List=NAVW114.04,PSA13.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -1476,7 +1476,10 @@ OBJECT Table 179 Reversal Entry
       JobLoc.GET(JobLedgEntry."Job No.");
       CheckPostingDate(
         JobLedgEntry."Posting Date",JobLedgEntry.TABLECAPTION,JobLedgEntry."Entry No.");
-      IF JobLoc.Status = JobLoc.Status::Completed THEN
+      // START KVS001.stw
+      // IF JobLoc.Status = JobLoc.Status::Completed THEN
+      IF JobLoc.Status IN [JobLoc.Status::Completed,JobLoc.Status::Lost] THEN
+      // STOP KVS001.stw
         ERROR(TextPSA003,JobLoc."No.");
       // Start psa04.dde
       IF (JobLoc.Blocked > 0) AND
@@ -1556,6 +1559,13 @@ OBJECT Table 179 Reversal Entry
       04  2012-03-14  dde  28           changes in function CheckJob
       05  2012-10-24  stw  89           Merge 2013
       006 2018-12-07  dm                Merge 2018 BC OnPrem
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-08  stw     153          Extend Status with Lost
     }
     END.
   }

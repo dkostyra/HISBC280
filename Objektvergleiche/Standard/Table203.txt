@@ -2,9 +2,9 @@ OBJECT Table 203 Res. Ledger Entry
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.00,KFW9.00.10,PSA7.00;
+    Version List=NAVW114.00,KFW9.00.10,PSA7.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -133,6 +133,12 @@ OBJECT Table 203 Res. Ledger Entry
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Res. Ledger Entry"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5048750;;Applies-to Entry    ;Integer       ;CaptionML=[DEU=Ausgleich mit Lfd. Nr.;
                                                               ENU=Applies-to Entry] }
   }
@@ -237,6 +243,13 @@ OBJECT Table 203 Res. Ledger Entry
       ---------------------------------------------------------------
       01  2012-01-31  ms   2            new key added: Resource Group No.,Posting Date
       02  2012-10-24  stw  89           Merge 2013
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-08  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

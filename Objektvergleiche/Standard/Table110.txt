@@ -2,9 +2,9 @@ OBJECT Table 110 Sales Shipment Header
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.20;
-    Time=12:00:00;
-    Version List=NAVW114.18,ZPE13.00.20,OPP365.17.00,PSA14.00;
+    Date=07.11.23;
+    Time=13:49:13;
+    Version List=NAVW114.18,ZPE13.00.20,OPP365.17.00,PSA14.00,ECM14.00,KVS14.38;
   }
   PROPERTIES
   {
@@ -364,6 +364,22 @@ OBJECT Table 110 Sales Shipment Header
                                                               ENU=Shipping Agent Service Code] }
     { 7001;   ;Allow Line Disc.    ;Boolean       ;CaptionML=[DEU=Zeilenrabatt zulassen;
                                                               ENU=Allow Line Disc.] }
+    { 50011;  ;Company Location Code;Code20       ;TableRelation="Company Location".Code;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Firmenstandortcode;
+                                                              ENU=Company Location Code];
+                                                   Description=HIS.DAKO }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales Shipment Header"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 95001;  ;Document Archived   ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Beleg archiviert;
+                                                              ENU=Document Archived];
+                                                   Description=ECM;
+                                                   Editable=No }
     { 5025850;;Shipment Correction ;Code20        ;TableRelation="Sales Shipment Header";
                                                    CaptionML=[DEU=Korrektur von Lieferschein;
                                                               ENU=Shipment Correction] }
@@ -503,6 +519,7 @@ OBJECT Table 110 Sales Shipment Header
     {    ;Posting Date                             }
     {    ;Location Code                            }
     {    ;Job No.                                 ;KeyGroups=PSA }
+    {    ;Document Archived                        }
   }
   FIELDGROUPS
   {
@@ -851,6 +868,28 @@ OBJECT Table 110 Sales Shipment Header
       018 2018-12-28  stw  2119         Removed SUPS Module -> Extension (Field 72000-72100 blocked!)
       019 2019-06-14  dm   2238         Increased field length for fields:
                                         - Job Description: Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-20  stw     1594         Implemented ECM Back Again
+                                           field and key Document Archived
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-05  stw     195          New Field 90000 "Job No. Filter" Code20
+
+
+      ---------------------------------------------------------------
+      H”rmann Informationssysteme GmbH
+      ---------------------------------------------------------------
+      001 2023-11-07  DAKO                 New Field "Company Location Code"
     }
     END.
   }

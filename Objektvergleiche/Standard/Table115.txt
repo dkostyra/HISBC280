@@ -2,9 +2,9 @@ OBJECT Table 115 Sales Cr.Memo Line
 {
   OBJECT-PROPERTIES
   {
-    Date=22.09.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.06,NAVDACH14.06,ZPE13.00.20,AZ5.00.04,PSA14.00;
+    Version List=NAVW114.06,NAVDACH14.06,ZPE13.00.20,AZ5.00.04,PSA14.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -390,6 +390,12 @@ OBJECT Table 115 Sales Cr.Memo Line
                                                               ENU=Ex.Rate Diff.Advance] }
     { 67429;  ;Cumulative Advance  ;Boolean       ;CaptionML=[DEU=Kumulative Anzahlungen;
                                                               ENU=Cumulative Advance] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales Cr.Memo Line"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5005396;;Order No. (Old)     ;Code20        ;ObsoleteState=Removed;
                                                    ObsoleteReason=Merged to W1;
                                                    CaptionML=[DEU=Auftragsnr. (Alt);
@@ -1104,6 +1110,13 @@ OBJECT Table 115 Sales Cr.Memo Line
       029 2018-12-28  stw  2119         Removed Support Module (Fields 72000-72100 Blocked!)
       030 2019-06-14  dm   2238         Increased field length for fields:
                                         - Job Description: Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-05  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

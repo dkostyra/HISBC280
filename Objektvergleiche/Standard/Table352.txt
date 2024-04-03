@@ -2,12 +2,13 @@ OBJECT Table 352 Default Dimension
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,KVS14.00;
   }
   PROPERTIES
   {
+    Permissions=TableData 15=m;
     OnInsert=BEGIN
                GLSetup.GET;
                IF "Dimension Code" = GLSetup."Global Dimension 1 Code" THEN
@@ -43,6 +44,7 @@ OBJECT Table 352 Default Dimension
 
     CaptionML=[DEU=Vorgabedimension;
                ENU=Default Dimension];
+    Description=KVS Added Permission to T15;
   }
   FIELDS
   {
@@ -684,6 +686,14 @@ OBJECT Table 352 Default Dimension
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     109          set permission to GLAcc to Modify
+    }
     END.
   }
 }

@@ -2,9 +2,9 @@ OBJECT Table 202 Resource Cost
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW16.00,PSA11.00.20;
+    Version List=NAVW16.00,PSA11.00.20,KVS14.00;
   }
   PROPERTIES
   {
@@ -40,13 +40,20 @@ OBJECT Table 202 Resource Cost
                                                    OptionCaptionML=[DEU=Festpreis,Prozentzuschlag,MW-Zuschlag;
                                                                     ENU=Fixed,% Extra,LCY Extra];
                                                    OptionString=Fixed,% Extra,LCY Extra }
-    { 5   ;   ;Direct Unit Cost    ;Decimal       ;CaptionML=[DEU=EK-Preis (Basis);
+    { 5   ;   ;Direct Unit Cost    ;Decimal       ;OnValidate=BEGIN
+                                                                // START KVS001.stw
+                                                                VALIDATE("Indirect Cost %");
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   CaptionML=[DEU=EK-Preis (Basis);
                                                               ENU=Direct Unit Cost (Base)];
                                                    Description=PSA009: Caption changed;
                                                    AutoFormatType=2 }
     { 6   ;   ;Unit Cost           ;Decimal       ;CaptionML=[DEU=Einstandspreis (Basis);
                                                               ENU=Unit Cost (Base)];
-                                                   Description=PSA009: Caption changed;
+                                                   Description=PSA009: Caption changed, KVS Editable No;
+                                                   Editable=No;
                                                    AutoFormatType=2 }
     { 5025985;;Personal Cost Rate  ;Decimal       ;OnValidate=VAR
                                                                 GLSetupLoc@5025850 : Record 98;
@@ -92,7 +99,9 @@ OBJECT Table 202 Resource Cost
 
                                                    CaptionML=[DEU=Indirekte Kosten %;
                                                               ENU=Indirect Cost %];
-                                                   DecimalPlaces=2:2 }
+                                                   DecimalPlaces=2:2;
+                                                   Description=KVS Editable FALSE;
+                                                   Editable=No }
     { 5025990;;Starting Date       ;Date          ;OnValidate=BEGIN
                                                                 // START PSA004.mr
                                                                 IF ("Starting Date" > "Ending Date") AND ("Ending Date" <> 0D) THEN
@@ -156,6 +165,13 @@ OBJECT Table 202 Resource Cost
       009 2018-09-13  mr                "Direct Unit Cost (Base)" + "Unit Cost (Base)" renamed back to Standard (without Base)
                                         Only CaptionML changed
       010 2018-10-30  stw  1851         Set Function To External
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-08  stw     54           Some Fields Editable No
     }
     END.
   }

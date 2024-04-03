@@ -2,9 +2,9 @@ OBJECT Table 152 Resource Group
 {
   OBJECT-PROPERTIES
   {
-    Date=02.12.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.08,PSA11.00.20;
+    Version List=NAVW114.08,PSA11.00.20,KVS14.00;
   }
   PROPERTIES
   {
@@ -177,6 +177,10 @@ OBJECT Table 152 Resource Group
                                                    CaptionML=[DEU=Menge in Serviceauftrag;
                                                               ENU=Qty. on Service Order];
                                                    DecimalPlaces=0:5 }
+    { 50610;  ;Effort Type Code    ;Code20        ;TableRelation="Effort Type";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Leistungsartencode;
+                                                              ENU=Effort Type Code] }
     { 5025853;;Gen. Product Posting Group;Code20  ;TableRelation="Gen. Product Posting Group";
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Product Posting Group];
@@ -270,6 +274,13 @@ OBJECT Table 152 Resource Group
       015 2018-04-04  stw  1851         Extend Field Posting Grp to Code20 - Adapt to NAV2018
       016 2018-09-04  stw  2063         New Field 5026300 "Use in Resource Planning" (Boolean)
                                         Set old fields to removed
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-05  stw     51           New Field Effort Type
     }
     END.
   }

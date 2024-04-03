@@ -2,9 +2,9 @@ OBJECT Table 349 Dimension Value
 {
   OBJECT-PROPERTIES
   {
-    Date=15.10.18;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW113.00,CO13.00,PSA9.00;
+    Version List=NAVW113.00,CO13.00,PSA9.00,KVS14.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -155,6 +155,67 @@ OBJECT Table 349 Dimension Value
                                                               ENU=Id] }
     { 8001;   ;Last Modified Date Time;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit der letzten énderung;
                                                               ENU=Last Modified Date Time] }
+    { 50000;  ;Description         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Dimension Mapping".Description WHERE (Dimension Code=FIELD(Dimension Code),
+                                                                                                             Dimension Value Code=FIELD(Code)));
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 50001;  ;Job No.             ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Dimension Mapping"."Job No." WHERE (Dimension Code=FIELD(Dimension Code),
+                                                                                                           Dimension Value Code=FIELD(Code)));
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   Editable=No }
+    { 50002;  ;Responsible Name    ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Dimension Mapping"."Responsible Name" WHERE (Dimension Code=FIELD(Dimension Code),
+                                                                                                                    Dimension Value Code=FIELD(Code)));
+                                                   CaptionML=[DEU=Verantwortlicher Name;
+                                                              ENU=Responsible Name];
+                                                   Editable=No }
+    { 50003;  ;Job Cost center     ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Dimension Mapping"."Job Cost Center" WHERE (Dimension Code=FIELD(Dimension Code),
+                                                                                                                   Dimension Value Code=FIELD(Code)));
+                                                   CaptionML=[DEU=Projekt Kostenstelle;
+                                                              ENU=Job Cost center];
+                                                   Editable=No }
+    { 50004;  ;Job Description     ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Dimension Mapping"."Job Description" WHERE (Dimension Code=FIELD(Dimension Code),
+                                                                                                                   Dimension Value Code=FIELD(Code)));
+                                                   CaptionML=[DEU=Projekt Beschreibung;
+                                                              ENU=Job Description];
+                                                   Editable=No }
+    { 50005;  ;Responsible Code    ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Dimension Mapping"."Responsible Code" WHERE (Dimension Code=FIELD(Dimension Code),
+                                                                                                                    Dimension Value Code=FIELD(Code)));
+                                                   CaptionML=[DEU=Verantwortlich Code;
+                                                              ENU=Responsible Code];
+                                                   Editable=No }
+    { 50006;  ;Identification Code ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Dimension Mapping".Number WHERE (Dimension Code=FIELD(Dimension Code),
+                                                                                                        Dimension Value Code=FIELD(Code)));
+                                                   CaptionML=[DEU=Kennzeichen;
+                                                              ENU=Identification Code];
+                                                   Editable=No }
+    { 50010;  ;No. of Sets Used    ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Dimension Set Entry" WHERE (Dimension Code=FIELD(Dimension Code),
+                                                                                                  Dimension Value Code=FIELD(Code)));
+                                                   CaptionML=[DEU=Anzahl Verwendungen in Sets;
+                                                              ENU=No. of Sets Used];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50100;  ;Admin. Project Code ;Boolean       ;OnValidate=BEGIN
+                                                                // START KVS001.stw
+                                                                IF "Global Dimension No." <> 2 THEN BEGIN
+                                                                  ERROR(AdminProjCodeErr,FIELDCAPTION("Admin. Project Code"));
+                                                                END;
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=VerwaltungskostentrÑger;
+                                                              ENU=Admin. Project Code];
+                                                   Description=KVS001.stw }
     { 5000000;;Default Cost Account Schedule;Code10;
                                                    TableRelation="Cost Account Schedule Name";
                                                    AccessByPermission=TableData 5000087=R;
@@ -185,7 +246,7 @@ OBJECT Table 349 Dimension Value
   }
   FIELDGROUPS
   {
-    { 1   ;DropDown            ;Code,Name                                }
+    { 1   ;DropDown            ;Code,Dimension Code,Name,Job No.,Responsible Code,Identification Code }
   }
   CODE
   {
@@ -203,6 +264,7 @@ OBJECT Table 349 Dimension Value
       CostAccSetup@1008 : Record 1108;
       CostAccMgt@1007 : Codeunit 1100;
       Text006@1006 : TextConst 'DEU=Der Wert von ''%1'' kann nicht geÑndert werden.;ENU=You cannot change the value of %1.';
+      AdminProjCodeErr@50000 : TextConst 'DEU=%1 kann nur fÅr die Globale Dimension 2 gesetzt werden.;ENU=%1 can only be set for Global Dimension 2.';
 
     [External]
     PROCEDURE CheckIfDimValueUsed@1() : Boolean;
@@ -681,6 +743,23 @@ OBJECT Table 349 Dimension Value
       01  2007-01-30  mr                Rename JobAnalyseViewEntries, new Function RenameJobAnalysisViewEntryDim
       02  2012-10-24  stw  89           Merge 2013
       003 2018-02-22  dm   1885         Multiple lines of code moved to subscriber object (CU 5025972)
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     1015         new field: 50100 Admin. Project Code (Boolean)
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS052  2020-03-25  DAKO    HIS052       New FlowFields "Job No.", "Responsible Name"
+      002 HIS052  2020-05-25  DAKO    HIS052       New FlowFields "Job Cost Center", "Job Description",
+                                                   "Responsible Code", "Identification Code"
+      003 HIS382  2022-01-20  DAKO    200061469    New Fields in FieldGroup "Job No.", "Responsible Code", "Identification Code"
     }
     END.
   }

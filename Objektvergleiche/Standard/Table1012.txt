@@ -2,9 +2,9 @@ OBJECT Table 1012 Job Resource Price
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.00,PSA11.00.20;
+    Version List=NAVW114.00,PSA11.00.20,KVS14.00;
   }
   PROPERTIES
   {
@@ -129,6 +129,12 @@ OBJECT Table 1012 Job Resource Price
     { 12  ;   ;Apply Job Discount  ;Boolean       ;InitValue=Yes;
                                                    CaptionML=[DEU=Projektrabatt anwenden;
                                                               ENU=Apply Job Discount] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Job Resource Price"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025850;;Price Description   ;Text50        ;CaptionML=[DEU=Preisbeschreibung;
                                                               ENU=Price Description] }
     { 5025851;;Starting Date       ;Date          ;OnValidate=BEGIN
@@ -285,6 +291,13 @@ OBJECT Table 1012 Job Resource Price
       010 2018-02-22  dm   1885         Multiple lines of code moved to subscriber object (CU 5025972)
       011 2018-04-11  stw  1851         Move More Functions to CU 5025972
       012 2018-11-08  stw               Set CalcUOMandUnitPrice To External; Reversed Field Name Field 6 to standard
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

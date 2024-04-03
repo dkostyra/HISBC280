@@ -2,9 +2,9 @@ OBJECT Table 1004 Job WIP Entry
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW113.00;
+    Version List=NAVW113.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -74,6 +74,12 @@ OBJECT Table 1004 Job WIP Entry
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Job WIP Entry"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -107,6 +113,14 @@ OBJECT Table 1004 Job WIP Entry
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
+    }
     END.
   }
 }

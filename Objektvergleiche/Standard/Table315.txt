@@ -2,9 +2,9 @@ OBJECT Table 315 Jobs Setup
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
-    Time=12:00:00;
-    Version List=NAVW111.00,PSA13.00;
+    Date=17.10.23;
+    Time=08:55:31;
+    Version List=NAVW111.00,PSA13.00,HIS14.02,KVS14.37;
   }
   PROPERTIES
   {
@@ -48,11 +48,94 @@ OBJECT Table 315 Jobs Setup
                                                    AccessByPermission=TableData 27=R;
                                                    CaptionML=[DEU=Automatische Aktualisierung der Projektartikelpreise;
                                                               ENU=Automatic Update Job Item Cost] }
+    { 50000;  ;Item No. for Job Shipment;Code20   ;TableRelation=Item;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Artikelnr. fÅr Projektlieferung;
+                                                              ENU=Item No. for Job Shipment];
+                                                   Description=KVS001.stw }
+    { 50001;  ;Conf. Release Close Job Card;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Nachfrage Freigabe bei Schliessung Projektkarte;
+                                                              ENU=Confirm Release On Close Job Card];
+                                                   Description=KVS001.stw }
+    { 50002;  ;Allow Neg. Values in Forecast;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Negative Werte im Forecast zulassen;
+                                                              ENU=Allow Negative Values in Forecast];
+                                                   Description=KVS001.stw }
+    { 50003;  ;Absence repl. from last abs.;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Abwesenheitsvertreter aus letzter Abwesenheit;
+                                                              ENU=Absence replacement from last absence];
+                                                   Description=KVS014.LUDU }
+    { 50010;  ;Overhead Surcharge %;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Gemeinkostenzuschlag %;
+                                                              ENU=Overhead Surcharge %];
+                                                   Description=KVS001.stw }
+    { 50020;  ;Upd. Unit Cost for Job Shipmt.;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Einstandspreis in Proj.-Lief. aktual.;
+                                                              ENU=Upd. Unit Cost for Job Shipmt.];
+                                                   Description=HIS069 }
+    { 50050;  ;GoldEd Job Template Code;Code20    ;TableRelation="Job Template".Code;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=GoldEd Projekt Vorlagencode;
+                                                              ENU=GoldEd Job Template Code];
+                                                   Description=HIS }
+    { 50060;  ;Adv. Payment Term from Job;Boolean ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Anz. Zahlungsbedingung aus Projekt;
+                                                              ENU=Adv. Payment Term from Job];
+                                                   Description=HIS }
+    { 50070;  ;No Quote Check Job finish;Boolean  ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Anfragen nicht prÅfen bei Proj.-Abschluss;
+                                                              ENU=No Quote Check Job finish];
+                                                   Description=HIS }
+    { 50100;  ;Default Vendor Job Budget;Code20   ;TableRelation=Vendor;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Vogabe Kreditor Projektbudget;
+                                                              ENU=Default Vendor Job Budget];
+                                                   Description=HIS336 }
+    { 50101;  ;Default Ship-to Job Address;Boolean;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Vorgabe An Proj. Adr. liefern Projektbudget;
+                                                              ENU=Default Ship-to Job Address];
+                                                   Description=HIS336 }
+    { 50110;  ;No. Ser. Job Shipment from SO;Code20;
+                                                   TableRelation="No. Series";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Nummernserie Proj. Lief. aus Auftrag;
+                                                              ENU=No. Series for Job Shmpt. from Order];
+                                                   Description=HIS376 }
+    { 50111;  ;Fixed Budget on new PSP;Boolean    ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Budget fixiert bei PSP Neuanlage;
+                                                              ENU=Fixed Budget on New PSP];
+                                                   Description=HIS378 }
+    { 50112;  ;Use HLG Job Fields  ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=ZusÑtzliche HLG Projektfelder anzeigen;
+                                                              ENU=Use HLG Job Fields];
+                                                   Description=HIS391 }
+    { 50500;  ;Ignore No. Series Job Template;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Ignoriere Nummernserie aus Projektvorlage;
+                                                              ENU=Ignore No. Series Job Template];
+                                                   Description=KVS001.stw }
+    { 50501;  ;Budget Block in Order;Boolean      ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Budgetsperre in Auftrag;
+                                                              ENU=Budget Block in Order];
+                                                   Description=KVS001.stw }
+    { 50600;  ;Def. Job Value Forecast Filter;Decimal;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Vorgabe Projektauftragswert Forecast Filter;
+                                                              ENU=Default Job Order Value Forecast Filter];
+                                                   MinValue=0;
+                                                   Description=KVS006;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
     { 5025850;;Main Job Nos.       ;Code20        ;TableRelation="No. Series";
                                                    CaptionML=[DEU=Hauptprojektnummern;
                                                               ENU=Main Job Nos.] }
-    { 5025851;;Job Posting in Quote;Boolean       ;CaptionML=[DEU=Projektbuchung im Status Angebot;
-                                                              ENU=Job Posting in Status Quote] }
+    { 5025851;;Job Posting in Quote;Boolean       ;CaptionML=[DEU=Vorgabe Projektbuchung im Status Angebot;
+                                                              ENU=Default Job Posting in Status Quote];
+                                                   Description=KVS001: Changed Caption and Logic }
     { 5025852;;Dummy Resource for Job Budget;Code20;
                                                    TableRelation=Resource;
                                                    ObsoleteState=Removed;
@@ -623,6 +706,35 @@ OBJECT Table 315 Jobs Setup
                                         Fields added: 5026320 - 5026331
       080 2018-06-18  mr                ObsolateState::Removed in disabled fields
       081 2018-09-05  stw               Set Classifcation in Field 5026331
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     70           New Field "Ignore No. Series Job Template"
+                              86           New Field Check Job Status Change
+                              102          Changed Caption For Job Posting in Quote
+                              154          New Field 50600 Def. Job Value Forecast Filter
+                              174          New field 50000 "Item No. fo±r Job Shipment" (Code20)
+                              601          New Field: "Conf. rel. on close Job Card"
+                              653          New Field "Allow Neg. Values in Forecast"
+                              932          New field 50010 "Overhead surcharge %" (Decimal)
+      014 2022-05-12  LUDU    1698         added Field "Absence repl. from last abs." ( (Inserted by DAKO)
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS069  2020-XX-XX  DAKO    KVS1109      New Field "Upd. Unit Cost for Job Shipment"
+      002 HIS336  2021-10-05  DAKO    HIS336       New Fields "Default Vendor Job Budget", "Default Ship-to Job Address"
+      003 HIS376  2022-01-17  DAKO    HIS376       New Field "No. Ser. Job Shipment from SO"
+      004 HIS378  2022-01-18  DAKO    HIS378       New Field "Fixed Budget on new PSP"
+      005 HIS394  2022-03-25  DAKO    HIS394       New Field "Use HLG Job Fields"
+      006 HIS     2023-01-05  DAKO                 New Field "GoldEd Job Template Code"
+      007 HIS     2023-01-17  DAKO                 New Field "Adv. Payment Term from Job"
+      008 HIS     2023-10-17  DAKO                 New Field "No Quote Check Job finish"
     }
     END.
   }

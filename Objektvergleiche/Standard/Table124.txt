@@ -2,9 +2,9 @@ OBJECT Table 124 Purch. Cr. Memo Hdr.
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.04,NAVDACH14.04,ZPE14.00.00,OPP365.17.00,INS,AZ11.00,PSA14.00,GL6.00.11;
+    Version List=NAVW114.04,NAVDACH14.04,ZPE14.00.00,OPP365.17.00,INS,AZ11.00,PSA14.00,GL6.00.11,KVS14.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -376,6 +376,56 @@ OBJECT Table 124 Purch. Cr. Memo Hdr.
                                                               ENU=Return Order No. Series] }
     { 11000;  ;Registration No.    ;Text20        ;CaptionML=[DEU=Steuernummer;
                                                               ENU=Registration No.] }
+    { 50010;  ;aWF - Project No.   ;Code20        ;TableRelation=Job;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF - Projekt Nr.;
+                                                              ENU=aWF - Project No.];
+                                                   Description=HIS006 }
+    { 50011;  ;aWF - Responsibility Center;Code10 ;TableRelation="Responsibility Center";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF - Zust„ndigkeitseinheit;
+                                                              ENU=aWF - Responsibility Center];
+                                                   Description=HIS006 }
+    { 50012;  ;aWF Amount          ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF - Betrag;
+                                                              ENU=aWF Amount];
+                                                   Description=HIS060;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 50013;  ;aWF Status Code     ;Integer       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF Status Code;
+                                                              ENU=aWF Status Code];
+                                                   Description=HIS145;
+                                                   Editable=No }
+    { 50014;  ;aWF Status Name     ;Text30        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF Status Name;
+                                                              ENU=aWF Status Name];
+                                                   Description=HIS145;
+                                                   Editable=No }
+    { 50015;  ;aWF Work Package Code;Code20       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF Arbeitspaketcode;
+                                                              ENU=aWF Work Package Code];
+                                                   Description=HIS145;
+                                                   Editable=No }
+    { 50016;  ;aWF Part Project Leader;Code20     ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF Teilprojektleiter;
+                                                              ENU=aWF Part Project Leader];
+                                                   Description=HIS145;
+                                                   Editable=No }
+    { 50017;  ;aWF Archive         ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF Archivierung;
+                                                              ENU=aWF Archive];
+                                                   Description=HIS196 }
+    { 50100;  ;Origin E-Mail Date  ;DateTime      ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Herkunft E-Mail Datum;
+                                                              ENU=Origin E-Mail Date];
+                                                   Description=HIS058;
+                                                   Editable=No }
+    { 50101;  ;Origin E-Mail Subject;Text50       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Herkunft E-Mail Betreff;
+                                                              ENU=Origin E-Mail Subject];
+                                                   Description=HIS058;
+                                                   Editable=No }
     { 67420;  ;Advance             ;Boolean       ;CaptionML=[DEU=Anzahlung;
                                                               ENU=Advance] }
     { 67421;  ;Advance Document Type;Option       ;CaptionML=[DEU=Anzahlung Belegart;
@@ -406,6 +456,18 @@ OBJECT Table 124 Purch. Cr. Memo Hdr.
     { 71151;  ;Invoice Amount      ;Decimal       ;CaptionML=[DEU=Rechnungsbetrag;
                                                               ENU=Invoice Amount];
                                                    Description=GL }
+    { 90000;  ;Job No. Filter      ;Code10        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Purch. Cr. Memo Hdr."."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 95001;  ;Document Archived   ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Beleg archiviert;
+                                                              ENU=Document Archived];
+                                                   Description=ECM }
+    { 95002;  ;Barcode             ;Text30        ;CaptionML=[DEU=Barcode;
+                                                              ENU=Bar Code] }
     { 5025852;;Job Description     ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Job.Description WHERE (No.=FIELD(Job No.)));
                                                    AccessByPermission=TableData 167=R;
@@ -508,6 +570,7 @@ OBJECT Table 124 Purch. Cr. Memo Hdr.
     {    ;Adv. Source Type,Adv. Source No.        ;KeyGroups=AZ }
     {    ;Applies-to Doc. No.,Applies-to Doc. Type,Advance Document Type;
                                                    KeyGroups=AZ }
+    {    ;Document Archived                        }
   }
   FIELDGROUPS
   {
@@ -809,6 +872,39 @@ OBJECT Table 124 Purch. Cr. Memo Hdr.
                                  - 71150 Invoice Receipt No. (Code20)
                                  - 71151 Invoice Amount
       02         12.06.12 JHO    Description "GL" for fields 71150, 71151
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-20  stw     1594         Implemented ECM Back Again
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-05  stw                  Field "Document Archived" added
+                              195          New Field 90000 "Job No. Filter" Code20
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS006  2019-09-26  DAKO                 New Fields added:
+                                                   - 50010 aWF - Project No.
+                                                   - 50011 aWF - Responsibility Center
+      002 HIS058  2020-02-04  DAKO   100050264     New Fields "Origin E-Mail Date", "Origin E-Mail Subject"
+      003 HIS060  2020-03-17  DAKO   100050268     New Field "aWF Amount"
+      004 HIS     2022-09-09  DAKO                 New Fields
+                                                    50013aWF Status CodeInteger
+                                                    50014aWF Status NameText30
+                                                    50015aWF Work Package CodeCode20
+                                                    50016aWF Part Project LeaderCode20
+                                                    50017aWF ArchiveBoolean
     }
     END.
   }

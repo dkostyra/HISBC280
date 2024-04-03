@@ -2,9 +2,9 @@ OBJECT Table 32 Item Ledger Entry
 {
   OBJECT-PROPERTIES
   {
-    Date=29.01.21;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.22,QME1.06.12,ZPE13.00.00,PSA11.00.20;
+    Version List=NAVW114.22,QME1.06.12,ZPE13.00.00,PSA11.00.20,KVS14.00;
   }
   PROPERTIES
   {
@@ -292,6 +292,12 @@ OBJECT Table 32 Item Ledger Entry
     { 6602;   ;Return Reason Code  ;Code10        ;TableRelation="Return Reason";
                                                    CaptionML=[DEU=Reklamationsgrundcode;
                                                               ENU=Return Reason Code] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Item Ledger Entry"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025850;;Work Package Code   ;Code20        ;TableRelation="Work Package";
                                                    CaptionML=[DEU=Arbeitspaketcode;
                                                               ENU=Work Package Code];
@@ -860,6 +866,13 @@ OBJECT Table 32 Item Ledger Entry
       09  11.09.13    mr   298          DeleteJobRef: Use Codeunit
       010 2016-02-04  dde  1077         increase field length from Code10 to Code20 for field 5025850 "Work Package Code"
       011 2016-10-04  stw  QA           Permissions inserted with 06 but not deleted with 09 - finally deleted
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-04  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

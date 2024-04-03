@@ -2,9 +2,9 @@ OBJECT Table 293 Reminder Level
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
-    Version List=NAVW114.00,KFW10.10.00;
+    Date=14.04.23;
+    Time=14:46:58;
+    Version List=NAVW114.00,KFW10.10.00,KVS14.30;
   }
   PROPERTIES
   {
@@ -82,6 +82,13 @@ OBJECT Table 293 Reminder Level
                                                    OptionCaptionML=[DEU=Fixiert,Einzeln dynamisch,Kumuliert dynamisch;
                                                                     ENU=Fixed,Single Dynamic,Accumulated Dynamic];
                                                    OptionString=Fixed,Single Dynamic,Accumulated Dynamic }
+    { 50000;  ;Alternative Headline;Text50        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Alternative šberschrift;
+                                                              ENU=Alternative Headline] }
+    { 50001;  ;Alternative Salesperson;Code20     ;TableRelation=Salesperson/Purchaser.Code;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Alternativer Verk„ufer;
+                                                              ENU=Alternative Contact] }
     { 5048750;;Print Orig. Inv. with Reminder;Boolean;
                                                    CaptionML=[DEU=Originalbelege mit Mahnung ausdrucken;
                                                               ENU=Print Orig. Inv. with Reminder] }
@@ -177,6 +184,8 @@ OBJECT Table 293 Reminder Level
       ---------------------------------------------------------------
       001 2017-11-14  DM   50200        Extraction of KFW from TRD
                                         - new field: Print Orig. Inv. with Reminder
+
+      002 2023-04-14 DAKO  HIS         New Fields "Alternative Headline", "Alternative Contact"
     }
     END.
   }
