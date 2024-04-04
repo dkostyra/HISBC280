@@ -1,14 +1,5 @@
-pageextension 50030 "HISPurchase List" extends "Purchase List"
+pageextension 50030 HISPurchaseList extends "Purchase List"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS181  2020-01-19  DAKO    200044295    aWF Fields inserted.
-    // 002 HIS207  2021-02-12  DAKO    200045674    New Field "Posting Description"
-    // 003 HIS     2022-10-20  DAKO                 New Fct. "SetVendorFilter"
-    // 004 HIS     2023-12-07  DAKO                 New Field "Calc. Order No."
     layout
     {
         addafter("Posting Date")
@@ -69,43 +60,11 @@ pageextension 50030 "HISPurchase List" extends "Purchase List"
         }
     }
 
-    //Unsupported feature: Code Modification on "OnOpenPage".
-
-    //trigger OnOpenPage()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    CopyBuyFromVendorFilter;
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    CopyBuyFromVendorFilter;
-    // HIS.DAKO++
-    SetVendorFilter;
-    // HIS.DAKO--
-    */
-    //end;
-
-    local procedure _HISFct_()
-    begin
-    end;
-
-    local procedure SetVendorFilter()
+    trigger OnOpenPage()
     var
-        rPurchSetup: Record "Purchases & Payables Setup";
-        rUserSetup: Record "User Setup";
+        VendorFilter: Codeunit HISVendorFilter;
     begin
-        rUserSetup.Get(UserId);
-        if rUserSetup."HISAll Vendors visible" then
-            exit;
-        rPurchSetup.Get();
-        if rPurchSetup."HISVendor Filter" <> '' then begin
-            Rec.FilterGroup(2);
-            Rec.SetFilter("Buy-from Vendor No.", rPurchSetup."HISVendor Filter");
-            Rec.FilterGroup(0);
-        end;
+        VendorFilter.SetVendorFilter(Rec);
     end;
 }
 

@@ -44,13 +44,13 @@ report 50051 "HISSet Audit Mandatory"
                         if Amount >= AuditSeq."Min. Net Amount" then begin
                             Validate("HISAudit mandatory", true);
                             Modify();
-                            HISMgt.CreateAudit(1, "Buy-from Vendor No.", 2, "No.", AuditSeq."Audit Type Code");
+                            NewAuditManagement.CreateAudit(enum::HISAuditTypes::Vendor, "Buy-from Vendor No.", enum::HISAuditDocumentTypes::"Purchase Invoice", "No.", AuditSeq."Audit Type Code", dDateBegin, "HISaWF - Project No.");
                         end;
                 end else
                     if Amount >= AuditSeq."Min. Net Amount" then begin
                         Validate("HISAudit mandatory", true);
                         Modify();
-                        HISMgt.CreateAudit(1, "Buy-from Vendor No.", 2, "No.", AuditSeq."Audit Type Code");
+                        NewAuditManagement.CreateAudit(enum::HISAuditTypes::Vendor, "Buy-from Vendor No.", enum::HISAuditDocumentTypes::"Purchase Invoice", "No.", AuditSeq."Audit Type Code", dDateBegin, "HISaWF - Project No.");
                     end;
             end;
 
@@ -68,7 +68,7 @@ report 50051 "HISSet Audit Mandatory"
     var
         AuditHeader: Record "HISAudit Header";
         AuditSeq: Record "HISAudit Sequence Setup";
-        HISMgt: Codeunit "HIS Management";
+        NewAuditManagement: Codeunit "HISNew Audit Management";
 
     local procedure CalculateBeginDate(prAuditSeq: Record "HISAudit Sequence Setup"): Date
     var

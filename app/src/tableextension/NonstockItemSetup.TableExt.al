@@ -1,4 +1,4 @@
-tableextension 50095 "HISNonstock Item Setup" extends "Nonstock Item Setup"
+tableextension 50095 HISNonstockItemSetup extends "Nonstock Item Setup"
 {
     fields
     {
@@ -6,7 +6,6 @@ tableextension 50095 "HISNonstock Item Setup" extends "Nonstock Item Setup"
         {
             Caption = 'Item Nos.';
             DataClassification = CustomerContent;
-
             TableRelation = "No. Series";
         }
     }

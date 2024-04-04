@@ -1,9 +1,9 @@
 codeunit 50046 HISJobEvaluationMgt
 {
-    [EventSubscriber(ObjectType::page, Page::"KVSPSAEvaluation Template", KVSPSAOnAfterLookupTotalingCaseElse, '', false, false)]
-    local procedure MyProcedure(EvaluationTemplate: Record "KVSPSAEvaluation Template"; var Text: Text; var IsHandled: Boolean; var ReturnValue: Boolean)
+    [EventSubscriber(ObjectType::Page, Page::"KVSPSAEvaluation Template", KVSPSAOnAfterLookupTotalingCaseElse, '', false, false)]
+    local procedure LookupHISCasesTotalingEvaluationTemplate(EvaluationTemplate: Record "KVSPSAEvaluation Template"; var Text: Text; var IsHandled: Boolean; var ReturnValue: Boolean)
     var
-        JobAccList: page 5025867;
+        JobAccountList: Page "KVSPSAJob Account List";
     begin
         if EvaluationTemplate.TotalingType <> Enum::KVSPSAJobEvalTotalingType::Account then
             exit;
@@ -16,12 +16,12 @@ codeunit 50046 HISJobEvaluationMgt
 
         IsHandled := true;
 
-        JobAccList.LOOKUPMODE(TRUE);
-        IF NOT (JobAccList.RUNMODAL = ACTION::LookupOK) THEN begin
+        JobAccountList.LookupMode(true);
+        if not (JobAccountList.RunModal() = Action::LookupOK) then begin
             ReturnValue := false;
             exit;
-        end ELSE
-            Text := JobAccList.GetSelectionFilter;
+        end else
+            Text := JobAccountList.GetSelectionFilter();
         ReturnValue := true;
     end;
 }

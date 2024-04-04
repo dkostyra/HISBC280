@@ -803,6 +803,10 @@ table 50012 HISEquipment
         key(Key2; ID)
         {
         }
+        key(Key3; "Order No.", "Order Line No.")
+        {
+
+        }
     }
 
     trigger OnDelete()

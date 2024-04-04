@@ -1,6 +1,7 @@
-page 50115 "HIS Fields"
+page 50115 HISFields
 {
     ApplicationArea = All;
+    AdditionalSearchTerms = 'Development';
     Caption = ' Fields';
     PageType = List;
     SourceTable = "Field";

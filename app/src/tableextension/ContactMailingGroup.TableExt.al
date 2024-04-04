@@ -1,6 +1,5 @@
 tableextension 50080 "HISContact Mailing Group" extends "Contact Mailing Group"
 {
-    // HIS.DAKO  2023-09-26  New Fields 50000..50014
     fields
     {
         field(50000; "HISE-Mail"; Text[100])
@@ -94,11 +93,12 @@ tableextension 50080 "HISContact Mailing Group" extends "Contact Mailing Group"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50013; "HISSalesperson Name"; Text[80])
+        field(50013; "HISSalesperson Name"; Text[50])
         {
             Caption = 'Salesperson Name';
-            DataClassification = CustomerContent;
             Editable = false;
+            FieldClass = FlowField;
+            CalcFormula = lookup("Salesperson/Purchaser".name where(code = field("HISSalesperson Code")));
         }
         field(50014; "HISResource blocked"; Boolean)
         {

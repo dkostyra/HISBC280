@@ -134,20 +134,6 @@ codeunit 50102 "HISExt. Purchase Header"
         // HIS218.DAKO--
     end;
 
-    procedure RemoveBarcode(var PurchaseHeaderVar: Record "Purchase Header")
-    var
-        C_ECM_DeleteDocInECMMsg: Label 'Attention: The wrong achrchived Dokument has to be deleted out of the ECM.';
-        C_ECMDeleteBarcodeQst: Label 'Document has been archived already. With a wrong Bar code the reference to the archive is lost. Do you really want to delete the Bar code?';
-    begin
-        // START ECM001.stw
-        if PurchaseHeaderVar."HISArchived ECM" then
-            if Confirm(C_ECMDeleteBarcodeQst, true) then begin
-                PurchaseHeaderVar.HISBarcode := '';
-                PurchaseHeaderVar."HISArchived ECM" := false;
-                Message(C_ECM_DeleteDocInECMMsg);
-            end;
-        // STOP ECM001.stw
-    end;
     // ToDo : ECM Integration
     // procedure BarCodeArchive(var PurchaseHeaderVar: Record "Purchase Header")
     // var

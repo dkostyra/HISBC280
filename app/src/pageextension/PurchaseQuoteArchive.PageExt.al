@@ -4,7 +4,7 @@ pageextension 50116 "HISPurchase Quote Archive" extends "Purchase Quote Archive"
     {
         addafter("Interaction Exist")
         {
-            field(HISSystemCreatedBy; UserManagement.GetUserByID(Rec.SystemCreatedBy))
+            field(HISSystemCreatedBy; GlobalUserManagement.GetUserByID(Rec.SystemCreatedBy))
             {
                 ApplicationArea = All;
                 Caption = 'Created By';
@@ -14,7 +14,7 @@ pageextension 50116 "HISPurchase Quote Archive" extends "Purchase Quote Archive"
                 Caption = 'Created On';
                 ApplicationArea = All;
             }
-            field(HISSystemModifiedBy; UserManagement.GetUserByID(Rec.SystemModifiedBy))
+            field(HISSystemModifiedBy; GlobalUserManagement.GetUserByID(Rec.SystemModifiedBy))
             {
                 Caption = 'Last Modification By';
                 ApplicationArea = All;
@@ -28,27 +28,13 @@ pageextension 50116 "HISPurchase Quote Archive" extends "Purchase Quote Archive"
     }
 
     trigger OnOpenPage()
+    var
+        VendorFilter: Codeunit HISVendorFilter;
     begin
-        SetVendorFilter;
+        VendorFilter.SetVendorFilter(Rec);
     end;
 
     var
-        UserManagement: Codeunit HISUserManagement;
-
-    local procedure SetVendorFilter()
-    var
-        PurchasesPayablesSetup: Record "Purchases & Payables Setup";
-        UserSetup: Record "User Setup";
-    begin
-        UserSetup.Get(UserId);
-        if UserSetup."HISAll Vendors visible" then
-            exit;
-        PurchasesPayablesSetup.Get();
-        if PurchasesPayablesSetup."HISVendor Filter" <> '' then begin
-            Rec.FilterGroup(2);
-            Rec.SetFilter("Buy-from Vendor No.", PurchasesPayablesSetup."HISVendor Filter");
-            Rec.FilterGroup(0);
-        end;
-    end;
+        GlobalUserManagement: Codeunit HISUserManagement;
 }
 

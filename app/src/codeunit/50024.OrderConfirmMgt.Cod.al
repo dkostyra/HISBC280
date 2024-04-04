@@ -63,7 +63,7 @@ codeunit 50024 "HISOrder Confirm. - Mgt"
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"CDC Purch. Doc. - Management", OnAfterSetPurchLineFilters, '', true, false)]
-    local procedure AllowMatchForReceivedPurchLinesPurchDocMgtOnAfterSetPurchLineFilters(Document: Record "CDC Document"; var PurchLine: Record "Purchase Line"; PurchDocType: Option Receipt,"Return Shipment","Order","Return Order")
+    local procedure AllowMatchForReceivedPurchLinesPurchDocMgtOnAfterSetPurchLineFilters(Document: Record "CDC Document"; var PurchLine: Record "Purchase Line")
     begin
         IsAutoMatchForOrderConfirmation := false;
         if not IsDocumentOrderConfirmation(Document."No.") then

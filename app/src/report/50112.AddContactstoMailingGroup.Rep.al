@@ -1,4 +1,4 @@
-report 50112 "Add Contacts to Mailing Group"
+report 50112 "HISAddContactsToMailingGroup"
 {
     ApplicationArea = All;
     Caption = 'Add Contacts to Mailing Group';

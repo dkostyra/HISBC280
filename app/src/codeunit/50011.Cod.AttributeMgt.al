@@ -23,4 +23,38 @@ codeunit 50011 HISAttributeMgt
         pAssAttributes.SetTableView(rAssAttribute);
         pAssAttributes.RunModal();
     end;
+
+    internal procedure GetAttributes(Vendor: Record Vendor) pAttribs: Text
+    var
+        AssignedAttributeLoc: Record "HISAssigned Attribute";
+    begin
+        exit(GetAttributes(Database::Vendor, Vendor."No.", 0));
+    end;
+
+    internal procedure GetAttributes(Item: Record Item) pAttribs: Text
+    var
+        AssignedAttributeLoc: Record "HISAssigned Attribute";
+    begin
+        exit(GetAttributes(Database::Item, Item."No.", 0));
+    end;
+
+    local procedure GetAttributes(TableID: Integer; Number: Code[20]; SubReference: Integer): Text
+    var
+        AssignedAttribute: Record "HISAssigned Attribute";
+        AttributesTextBuilder: TextBuilder;
+    begin
+        AssignedAttribute.SetRange("Table No.", TableID);
+        AssignedAttribute.SetRange(Reference, Number);
+        AssignedAttribute.SetRange("Sub Reference", SubReference);
+        if not AssignedAttribute.FindSet(false) then
+            exit;
+
+        repeat
+            if AttributesTextBuilder.Length > 0 then
+                AttributesTextBuilder.Append(',');
+            AttributesTextBuilder.Append(AssignedAttribute.Code)
+        until AssignedAttribute.Next() = 0;
+
+        exit(AttributesTextBuilder.ToText());
+    end;
 }

@@ -2,9 +2,9 @@ OBJECT Page 138 Posted Purchase Invoice
 {
   OBJECT-PROPERTIES
   {
-    Date=25.05.21;
-    Time=12:00:00;
-    Version List=NAVW114.22,ZPE11.00.30,OPP365.17.00,INS,AZ6.00,DC114.00.00.8.00;
+    Date=12.12.23;
+    Time=13:51:13;
+    Version List=NAVW114.22,ZPE11.00.30,OPP365.17.00,INS,AZ6.00,DC114.00.00.8.00,HIS14.00,KVS14.39;
   }
   PROPERTIES
   {
@@ -18,6 +18,8 @@ OBJECT Page 138 Posted Purchase Invoice
                                 ENU=New,Process,Report,Correct,Invoice,Print/Send,Navigate];
     OnOpenPage=VAR
                  OfficeMgt@1000 : Codeunit 1630;
+                 _ECMLoc_@50000 : Boolean;
+                 ECMManagementLoc@50001 : Codeunit 50052;
                BEGIN
                  SetSecurityFilterOnRespCenter;
                  IsOfficeAddin := OfficeMgt.IsAvailable;
@@ -31,7 +33,40 @@ OBJECT Page 138 Posted Purchase Invoice
                  SETRANGE("Advance Document Type","Advance Document Type"::" ");
                  FILTERGROUP(0);
                  // stop az01.mz
+
+                 // START ECM001.stw
+                 FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Purch. Inv. Header",2);
+                 QueryActive := ECMManagementLoc.ECMActive(DATABASE::"Purch. Inv. Header",1);
+                 // STOP ECM001.stw
+
+                 // HIS.DAKO++
+                 SetVendorFilter;
+                 // HIS.DAKO--
                END;
+
+    OnNextRecord=BEGIN
+                   // START ECM001.stw
+                   NEXT(Steps);
+                   IF FilePlanActive THEN BEGIN
+                     CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,0,TRUE,CurrPage.OBJECTID);
+                     CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+                   END;
+                   IF QueryActive THEN BEGIN
+                     CurrPage.QueryPart.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,CurrPage.OBJECTID);
+                     CurrPage.QueryPart.PAGE.QueryAction();
+                   END;
+                   EXIT(Steps);
+                   // STOP ECM001.stw
+                 END;
+
+    OnAfterGetRecord=BEGIN
+                       // START ECM001.stw
+                       IF FilePlanActive THEN
+                         CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,0,FALSE,CurrPage.OBJECTID);
+                       IF QueryActive THEN
+                         CurrPage.QueryPart.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE), 0,CurrPage.OBJECTID);
+                       // STOP ECM001.stw
+                     END;
 
     OnAfterGetCurrRecord=VAR
                            IncomingDocument@1000 : Record 130;
@@ -138,6 +173,48 @@ OBJECT Page 138 Posted Purchase Invoice
                                   WHERE(Source Table=CONST(25));
                       RunPageLink=Document No.=FIELD(No.);
                       Image=Allocate }
+      { 50008   ;2   ;Action    ;
+                      Name=New Audit;
+                      CaptionML=[DEU=Neue Audit Bewertung;
+                                 ENU=New Audit];
+                      Description=HIS New;
+                      Image=Answers;
+                      OnAction=VAR
+                                 AuditMgt@50000 : Codeunit 50054;
+                                 NewAuditMgt@50001 : Codeunit 50055;
+                               BEGIN
+                                 // HIS140.DAKO++
+                                 //AuditMgt.CreateAudit(1 {Vendor},"Buy-from Vendor No.",5 {Posted Purchase Invoice},"No.",'',"Document Date");
+                                 NewAuditMgt.CreateAudit(1,"Buy-from Vendor No.",5,"No.",'',"Document Date","Job No.");
+                                 // HIS140.DAKO--
+                               END;
+                                }
+      { 50022   ;2   ;Action    ;
+                      Name=Equipment;
+                      CaptionML=[DEU=Inventar;
+                                 ENU=Equipment];
+                      Image=MaintenanceRegistrations;
+                      OnAction=VAR
+                                 irEq@50000 : Record 50012;
+                                 ifEq@50001 : Page 50030;
+                                 irPurchLine@50002 : Record 123;
+                               BEGIN
+                                 // HIS390.DAKO++
+                                 irPurchLine.SETRANGE("Document No.","No.");
+                                 IF irPurchLine.FINDSET THEN REPEAT
+                                   irEq.SETRANGE("Posted Purchase Invoice No.",irPurchLine."Document No.");
+                                   irEq.SETRANGE("Posted Purch. Invoice Line No.",irPurchLine."Line No.");
+                                   IF irEq.FINDSET THEN REPEAT
+                                     irEq.MARK(TRUE);
+                                   UNTIL irEq.NEXT = 0;
+                                 UNTIL irPurchLine.NEXT = 0;
+                                 irEq.SETRANGE("Order Line No.");
+                                 irEq.MARKEDONLY(TRUE);
+                                 ifEq.SETTABLEVIEW(irEq);
+                                 ifEq.RUNMODAL;
+                                 // HIS390.DAKO--
+                               END;
+                                }
       { 5048751 ;2   ;ActionGroup;
                       CaptionML=[DEU=Belegtexte;
                                  ENU=Document Texts];
@@ -569,12 +646,24 @@ OBJECT Page 138 Posted Purchase Invoice
                 Editable=FALSE;
                 ImplicitType=Date }
 
+    { 50011;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Order Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
     { 71  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Einkaufsbeleg erstellt wurde.;
                            ENU=Specifies the date on which the purchase document was created.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Document Date";
                 Importance=Additional;
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 50012;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="OPP Invoice Entrance Date";
                 Editable=FALSE;
                 ImplicitType=Date }
 
@@ -604,6 +693,10 @@ OBJECT Page 138 Posted Purchase Invoice
                 Editable=FALSE;
                 ImplicitType=Code20 }
 
+    { 50004;2  ;Field     ;
+                SourceExpr="Order No. Calculated";
+                ImplicitType=Code20 }
+
     { 14  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die eigene Rechnungsnummer des Kreditors an.;
                            ENU=Specifies the vendor's own invoice number.];
@@ -621,6 +714,12 @@ OBJECT Page 138 Posted Purchase Invoice
                 Importance=Additional;
                 Editable=FALSE;
                 ImplicitType=Code35 }
+
+    { 50013;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Customer Reference";
+                Editable=FALSE;
+                ImplicitType=Code30 }
 
     { 83  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Einkaufsbelegs an, fÅr den die gebuchte Rechnung erstellt wurde.;
@@ -679,6 +778,12 @@ OBJECT Page 138 Posted Purchase Invoice
                 SourceExpr="Purchase Order Type";
                 Editable=FALSE;
                 ImplicitType=Code10 }
+
+    { 50014;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Campaign No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
 
     { 92  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code fÅr die ZustÑndigkeitseinheit an, die fÅr den Kreditor in diesem Einkaufsbeleg verantwortlich ist.;
@@ -769,6 +874,48 @@ OBJECT Page 138 Posted Purchase Invoice
                 SubPageLink=Document No.=FIELD(No.);
                 PagePartID=Page139 }
 
+    { 50030;1  ;Group     ;
+                CaptionML=ENU=Workflow;
+                Description=HIS;
+                GroupType=Group }
+
+    { 50029;2  ;Field     ;
+                Description=HIS;
+                SourceExpr="aWF - Project No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50028;2  ;Field     ;
+                Description=HIS;
+                SourceExpr="aWF - Responsibility Center";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 50027;2  ;Field     ;
+                Description=HIS;
+                SourceExpr="aWF Amount";
+                ImplicitType=Decimal }
+
+    { 50026;2  ;Field     ;
+                Description=HIS;
+                SourceExpr="aWF Status Code";
+                ImplicitType=Integer }
+
+    { 50025;2  ;Field     ;
+                Description=HIS;
+                SourceExpr="aWF Status Name";
+                ImplicitType=Text30 }
+
+    { 50024;2  ;Field     ;
+                Description=HIS;
+                SourceExpr="aWF Work Package Code";
+                ImplicitType=Code20 }
+
+    { 50023;2  ;Field     ;
+                Description=HIS;
+                SourceExpr="aWF Part Project Leader";
+                ImplicitType=Code20 }
+
     { 1905885101;1;Group  ;
                 CaptionML=[DEU=Rechnungsdetails;
                            ENU=Invoice Details];
@@ -811,6 +958,18 @@ OBJECT Page 138 Posted Purchase Invoice
                 Importance=Promoted;
                 Editable=FALSE;
                 ImplicitType=Code10 }
+
+    { 50015;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="OPP Payment Bank Code";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50016;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="OPP Mandate ID";
+                Editable=FALSE;
+                ImplicitType=Code35 }
 
     { 84  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ZahlungsmodalitÑt fÅr Kreditoren an. Der Code wird aus dem Feld "Zahlungsformcode" des Einkaufskopfs Åbernommen.;
@@ -889,6 +1048,66 @@ OBJECT Page 138 Posted Purchase Invoice
                 Importance=Additional;
                 Editable=FALSE;
                 ImplicitType=Code20 }
+
+    { 50017;2  ;Field     ;
+                Description=HIS NEw;
+                SourceExpr="Prices Including VAT";
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 50001;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="VAT Bus. Posting Group";
+                Editable=FALSe;
+                ImplicitType=Code20 }
+
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Posting Description";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
+    { 50003;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Origin E-Mail Date";
+                Importance=Additional;
+                ImplicitType=DateTime }
+
+    { 50002;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Origin E-Mail Subject";
+                Importance=Additional;
+                ImplicitType=Text50 }
+
+    { 50018;2  ;Field     ;
+                Description=HIS NEw;
+                SourceExpr="Transaction Type";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 50007;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Transaction Specification";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 50019;2  ;Field     ;
+                Description=HIS NEw;
+                SourceExpr="Transport Method";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 50020;2  ;Field     ;
+                Description=HIS NEw;
+                SourceExpr="Entry Point";
+                Editable=FALSE;
+                ImplicitType=Code10 }
+
+    { 50021;2  ;Field     ;
+                Description=HIS NEw;
+                SourceExpr=Area;
+                Editable=FALSE;
+                ImplicitType=Code10 }
 
     { 41  ;1   ;Group     ;
                 CaptionML=[DEU=Lieferung und Zahlung;
@@ -1102,6 +1321,14 @@ OBJECT Page 138 Posted Purchase Invoice
                 Editable=FALSE;
                 ImplicitType=Text100 }
 
+    { 50010;1  ;Part      ;
+                Name=QueryPart;
+                CaptionML=[DEU=DMS-Dokumente;
+                           ENU=DMS-Documents];
+                PagePartID=Page5408926;
+                Visible=FALSE;
+                PartType=Page }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -1155,6 +1382,14 @@ OBJECT Page 138 Posted Purchase Invoice
                 PartType=System;
                 SystemPartID=Notes }
 
+    { 50009;1  ;Part      ;
+                Name=FilePlan;
+                CaptionML=[DEU=Aktenplan;
+                           ENU=File Plan];
+                Description=ECM;
+                PagePartID=Page5408929;
+                PartType=Page }
+
   }
   CODE
   {
@@ -1179,6 +1414,9 @@ OBJECT Page 138 Posted Purchase Invoice
       DCApprovalMgt@6085578 : Codeunit 6085722;
       NoOfDocuments@6085579 : Text[1024];
       "</DC>"@6085999 : Boolean;
+      _ECM_@50000 : Boolean;
+      FilePlanActive@50002 : Boolean INDATASET;
+      QueryActive@50001 : Boolean INDATASET;
 
     LOCAL PROCEDURE _KFWF_@5048750();
     BEGIN
@@ -1196,6 +1434,26 @@ OBJECT Page 138 Posted Purchase Invoice
       IsBuyFromCountyVisible := FormatAddress.UseCounty("Buy-from Country/Region Code");
       IsPayToCountyVisible := FormatAddress.UseCounty("Pay-to Country/Region Code");
       IsShipToCountyVisible := FormatAddress.UseCounty("Ship-to Country/Region Code");
+    END;
+
+    LOCAL PROCEDURE _HISFct_@50001();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetVendorFilter@50000();
+    VAR
+      rUserSetup@50001 : Record 91;
+      rPurchSetup@50000 : Record 312;
+    BEGIN
+      rUserSetup.GET(USERID);
+      IF rUserSetup."All Vendors visible" THEN
+        EXIT;
+      rPurchSetup.GET;
+      IF rPurchSetup."Vendor Filter" <> '' THEN BEGIN
+        FILTERGROUP(2);
+        SETFILTER("Buy-from Vendor No.",rPurchSetup."Vendor Filter");
+        FILTERGROUP(0);
+      END;
     END;
 
     BEGIN

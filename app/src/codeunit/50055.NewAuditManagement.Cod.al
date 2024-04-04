@@ -1508,7 +1508,7 @@ codeunit 50055 "HISNew Audit Management"
             AuditHeader.SetRange("Document No.", pPurchHeader."No.");
             if AuditHeader.FindFirst() then begin
                 if AuditHeader.Status = AuditHeader.Status::Released then
-                    CreateAudit(1, pPurchHeader."Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Purchase Invoice", pPurchHeader."No.", '', pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.")
+                    CreateAudit(enum::HISAuditTypes::Vendor, pPurchHeader."Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Purchase Invoice", pPurchHeader."No.", '', pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.")
                 else
                     AuditHeader.SetResponsible(pPurchHeader."KVSPSAJob No.");
             end else
@@ -1881,8 +1881,9 @@ codeunit 50055 "HISNew Audit Management"
             until rAuditType.Next() = 0;
     end;
 
-    internal procedure CreateAudit(pAuditType: Option " ",Vendor,Customer,Job,Contact; pAuditReference: Code[20]; pDocumentType: Enum HISAuditDocumentTypes; pDocumentNo: Code[20]; pAuditTypeCode: Code[20]; pDate: Date; pJobNo: Code[20])
+    internal procedure CreateAudit(HISAuditType: Enum HISAuditTypes; pAuditReference: Code[20]; pDocumentType: Enum HISAuditDocumentTypes; pDocumentNo: Code[20]; pAuditTypeCode: Code[20]; pDate: Date; pJobNo: Code[20])
     var
+
         AuditSeq: Record "HISAudit Sequence Setup";
         AuditType: Record "HISAudit Type";
         rJob: Record Job;
@@ -1898,7 +1899,7 @@ codeunit 50055 "HISNew Audit Management"
             AuditType.Get(pAuditTypeCode);
             bAuditTypeSelected := true;
         end else begin
-            AuditType.SetRange(Type, pAuditType);
+            AuditType.SetRange(Type, HISAuditType);
             if pDocumentType <> Enum::HISAuditDocumentTypes::Empty then
                 AuditType.SetRange("Document Type", pDocumentType)
             else
@@ -1906,7 +1907,7 @@ codeunit 50055 "HISNew Audit Management"
             AuditType.SetRange(Standard, true);
             if not AuditType.FindFirst() then begin
                 AuditType.Reset();
-                if pAuditType = pAuditType::Customer then begin
+                if HISAuditType = HISAuditType::Customer then begin
                     AuditType.SetFilter(Type, '<>%1', AuditType.Type::Vendor);
                     //AuditType.SETFILTER(Area,'<>%1',AuditType.Area::Purchase);
                     if pJobNo = '' then
@@ -1919,7 +1920,7 @@ codeunit 50055 "HISNew Audit Management"
                         AuditType."Document No. Filter" := pDocumentNo;
                     end;
                 end;
-                if pAuditType = pAuditType::Vendor then begin
+                if HISAuditType = HISAuditType::Vendor then begin
                     AuditType.SetFilter(Type, '<>%1', AuditType.Type::Customer);
                     //AuditType.SETFILTER(Area,'<>%1',AuditType.Area::Sales);
                     if pJobNo = '' then
@@ -1933,7 +1934,7 @@ codeunit 50055 "HISNew Audit Management"
                     end;
                 end;
 
-                if pAuditType = pAuditType::Contact then begin
+                if HISAuditType = HISAuditType::Contact then begin
                     AuditType.SetRange(Type, AuditType.Type::Contact);
                     if pDocumentType <> Enum::HISAuditDocumentTypes::Empty then begin
                         if pDocumentType in [pDocumentType::"Posted Purch. Invoice", pDocumentType::"Purchase Invoice", pDocumentType::"Purchase Rcpt."] then
@@ -1949,7 +1950,7 @@ codeunit 50055 "HISNew Audit Management"
                             AuditType.SetRange(Area, 0);
                 end;
 
-                if pAuditType = pAuditType::Job then begin
+                if HISAuditType = HISAuditType::Job then begin
                     AuditType.SetRange(Type, AuditType.Type::Job);
                     if pDocumentNo = '' then begin
                         AuditType.SetFilter(Area, '%1|%2', AuditType.Area::Job, AuditType.area::" ");
@@ -1978,11 +1979,11 @@ codeunit 50055 "HISNew Audit Management"
         case AuditType.Type of
             AuditType.Type::Contact:
                 begin
-                    if pAuditType = pAuditType::Customer then
+                    if HISAuditType = HISAuditType::Customer then
                         pAuditReference := FindContactByBusinessRelation(1, pAuditReference);
-                    if pAuditType = pAuditType::Vendor then
+                    if HISAuditType = HISAuditType::Vendor then
                         pAuditReference := FindContactByBusinessRelation(2, pAuditReference);
-                    if pAuditType = pAuditType::Job then
+                    if HISAuditType = HISAuditType::Job then
                         pAuditReference := pJobNo;
                 end;
             AuditType.Type::Customer:
@@ -2091,15 +2092,15 @@ codeunit 50055 "HISNew Audit Management"
         */
     end;
 
-    internal procedure CreateSequence(pAuditType: Option " ",Vendor,Customer,Job,Contact; pReference: Code[20])
+    internal procedure CreateSequence(HISAuditType: Enum HISAuditTypes; pReference: Code[20])
     var
         AuditType: Record "HISAudit Type";
         AuditTypes: Page "HISAudit Types";
         txtErrNoAuditType: Label 'No Audit Type found for Type %1.';
     begin
-        AuditType.SetRange(Type, pAuditType);
+        AuditType.SetRange(Type, HISAuditType);
         if not AuditType.FindFirst() then
-            Error(txtErrNoAuditType, pAuditType);
+            Error(txtErrNoAuditType, HISAuditType);
         AuditTypes.SetTableView(AuditType);
         AuditTypes.RunModal();
     end;
