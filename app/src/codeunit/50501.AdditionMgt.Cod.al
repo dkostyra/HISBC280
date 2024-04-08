@@ -106,7 +106,7 @@ codeunit 50501 "HISAddition Mgt."
             until AdditionRateLoc.Next() = 0;
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Job Ledger Entry", OnBeforeInsertEvent, '', false, false)]
+    [EventSubscriber(ObjectType::Table, Database::"Job Ledger Entry", OnAfterInsertEvent, '', false, false)]
     local procedure CalculateAdditionsBeforeInsertJobLedgerEntry(var Rec: Record "Job Ledger Entry"; RunTrigger: Boolean)
     begin
         if Rec.IsTemporary then
@@ -130,16 +130,22 @@ codeunit 50501 "HISAddition Mgt."
 
     local procedure CalculateAdditionsInJobLedgerEntry(var JobLedgerEntryVar: Record "Job Ledger Entry")
     var
-        ItemLoc: Record Item;
+        Item: Record Item;
+        JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
     begin
-        if (JobLedgerEntryVar.Type = JobLedgerEntryVar.Type::Item) and
+        if (JobLedgerEntryVar.Type = Enum::"Job Journal Line Type"::Item) and
             (JobLedgerEntryVar."No." <> '')
         then
-            ItemLoc.Get(JobLedgerEntryVar."No.");
+            Item.Get(JobLedgerEntryVar."No.");
+
+        JobLedgerEntryVar.GetAdditionEntry(JobLedgerEntryAdd);
+
         CalculateFields(
-          JobLedgerEntryVar."Job No.", JobLedgerEntryVar."Gen. Prod. Posting Group", JobLedgerEntryVar."Posting Date", JobLedgerEntryVar."Total Cost (LCY)", ItemLoc."Indirect Cost %",
-          JobLedgerEntryVar."HISOverhead Level 1 (LCY)", JobLedgerEntryVar."HISOverhead Level 2 (LCY)", JobLedgerEntryVar."HISTotalCostwithOverhead (LCY)",
-          JobLedgerEntryVar."HISSales Overhead (LCY)", JobLedgerEntryVar."HISAdministrationOverhead(LCY)", JobLedgerEntryVar."HISRisk Overhead (LCY)", JobLedgerEntryVar."HISInterest Overhead (LCY)");
+          JobLedgerEntryVar."Job No.", JobLedgerEntryVar."Gen. Prod. Posting Group", JobLedgerEntryVar."Posting Date", JobLedgerEntryVar."Total Cost (LCY)", Item."Indirect Cost %",
+          JobLedgerEntryAdd."Overhead Level 1 (LCY)", JobLedgerEntryAdd."Overhead Level 2 (LCY)", JobLedgerEntryAdd."HISTotalCostwithOverhead (LCY)",
+          JobLedgerEntryAdd."HISSales Overhead (LCY)", JobLedgerEntryAdd."HISAdministrationOverhead(LCY)", JobLedgerEntryAdd."HISRisk Overhead (LCY)", JobLedgerEntryAdd."HISInterest Overhead (LCY)");
+
+        JobLedgerEntryAdd.modify(false);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeInsertEvent, '', false, false)]

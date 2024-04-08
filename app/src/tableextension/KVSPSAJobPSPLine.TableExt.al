@@ -370,7 +370,7 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("Job Ledger Entry"."HISOverhead Level 1 (LCY)" where(
+            CalcFormula = sum(HISJobLedgerEntryAdd."Overhead Level 1 (LCY)" where(
                 "Job No." = field("Job No."),
                   "Entry Type" = const(Usage),
                   "Posting Date" = field("Date Filter"),
@@ -389,15 +389,15 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("Job Ledger Entry"."HISOverhead Level 2 (LCY)" where(
+            CalcFormula = sum(HISJobLedgerEntryAdd."Overhead Level 2 (LCY)" where(
                 "Job No." = field("Job No."),
-                  "Entry Type" = const(Usage),
-                  "Posting Date" = field("Date Filter"),
-                  "KVSPSAWork Package Code" = field("No."),
-                  "KVSPSAPhase Code" = field("Phase Code"),
-                  "KVSPSATask Code" = field("Task Code"),
-                  "KVSPSAStep Code" = field("Step Code"),
-                  "KVSADVDeposit Code" = const('')));
+                "Entry Type" = const(Usage),
+                "Posting Date" = field("Date Filter"),
+                "KVSPSAWork Package Code" = field("No."),
+                "KVSPSAPhase Code" = field("Phase Code"),
+                "KVSPSATask Code" = field("Task Code"),
+                "KVSPSAStep Code" = field("Step Code"),
+                "KVSADVDeposit Code" = const('')));
             Caption = 'Usage Overhead Level 2 (LCY)';
 
             Editable = false;
@@ -408,7 +408,7 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("Job Ledger Entry"."HISAdministrationOverhead(LCY)" where(
+            CalcFormula = sum(HISJobLedgerEntryAdd."HISAdministrationOverhead(LCY)" where(
                 "Job No." = field("Job No."),
                          "Entry Type" = const(Usage),
                          "Posting Date" = field("Date Filter"),
@@ -427,7 +427,7 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("Job Ledger Entry"."HISSales Overhead (LCY)" where(
+            CalcFormula = sum(HISJobLedgerEntryAdd."HISSales Overhead (LCY)" where(
                 "Job No." = field("Job No."),
                 "Entry Type" = const(Usage),
                 "Posting Date" = field("Date Filter"),
@@ -446,7 +446,7 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("Job Ledger Entry"."HISRisk Overhead (LCY)" where(
+            CalcFormula = sum(HISJobLedgerEntryAdd."HISRisk Overhead (LCY)" where(
                 "Job No." = field("Job No."),
                 "Entry Type" = const(Usage),
                 "Posting Date" = field("Date Filter"),
@@ -465,7 +465,7 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("Job Ledger Entry"."HISInterest Overhead (LCY)" where(
+            CalcFormula = sum(HISJobLedgerEntryAdd."HISInterest Overhead (LCY)" where(
                 "Job No." = field("Job No."),
                    "Entry Type" = const(Usage),
                    "Posting Date" = field("Date Filter"),
@@ -484,15 +484,15 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("Job Ledger Entry"."HISTotalCostwithOverhead (LCY)" where(
+            CalcFormula = sum(HISJobLedgerEntryAdd."HISTotalCostwithOverhead (LCY)" where(
                 "Job No." = field("Job No."),
-                          "Entry Type" = const(Usage),
-                          "Posting Date" = field("Date Filter"),
-                          "KVSPSAWork Package Code" = field("No."),
-                          "KVSPSAPhase Code" = field("Phase Code"),
-                          "KVSPSATask Code" = field("Task Code"),
-                          "KVSPSAStep Code" = field("Step Code"),
-                          "KVSADVDeposit Code" = const('')));
+                "Entry Type" = const(Usage),
+                "Posting Date" = field("Date Filter"),
+                "KVSPSAWork Package Code" = field("No."),
+                "KVSPSAPhase Code" = field("Phase Code"),
+                "KVSPSATask Code" = field("Task Code"),
+                "KVSPSAStep Code" = field("Step Code"),
+                "KVSADVDeposit Code" = const('')));
             Caption = 'Usage Total Cost including Overhead (LCY)';
 
             Editable = false;
