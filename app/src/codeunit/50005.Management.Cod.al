@@ -1,35 +1,5 @@
 codeunit 50005 "HIS Management"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HISXXX  2019-10-04  DAKO                 Created.
-    // 002 HIS012  2019-10-04  DAKO                 New Function "SetJobNoPurch".
-    // 003 HIS012  2019-10-09  DAKO                 GetJobNo with max UnitCost
-    // 004 HIS029  2019-11-14  DAKO                 Ask for WF Project No to continue WF
-    // 005 HIS032  2019-11-25  DAKO                 Do not validate empty Job No.
-    // 006 HIS034  2019-12-05  DAKO                 Check if aWF project No is used in WF
-    // 007 HIS042  2020-01-20  DAKO                 New Fct. Open Purch. Order or Archive linked to Invoice Line or Posted Invoice Line
-    // 008 HIS048  2020-01-21  DAKO  100049042      New Fct. CopyNotefromPurchOrderToPurchInvoice
-    // 008 HIS055  2020-01-31  DAKO  100050138      Transfer Dimension Set ID from Temp Record
-    // 009 HIS060  2020-02-06  DAKO  100050268      Fill aWF Amount
-    // 010 HIS073  2020-04-23  DAKO  100053484      New Function "CheckPurchOrderStatusOnDelete"
-    // 011 HIS075  2020-04-29  DAKO  100052240      New Function "CheckFinishEntryOnModifyPurchOrder"
-    // 012 HIS100  2020-08-03  DAKO  100057739      New Function "CopyNotefromPurchInvToPurchInvArch"
-    // 013 HIS110  2020-08-13  DAKO  KT1281         New Function "CheckSalesLinePrinting"
-    // 014 HIS139  2020-10-19  DAKO  HIS139         New Function "CopyLinkfromAdvToSalesInvoice"
-    // 015 HIS139  2020-10-20  DAKO  HIS139         New Function "ECMArchivePurchaseOrder"
-    // 016 HIS140  2020-11-27  DAKO  HIS140         New Function "CreateAudit"
-    // 017 HIS166  2021-01-07  DAKO  HIS166         New Function "CheckMandatoryAuditPurchase"
-    // 018 HIS195  2021-02-01  DAKO  HIS195         New Function "CopyNotefromPurchInvToPayment"
-    // 019 HIS195  2021-02-03  DAKO  HIS195         Correction: Remove Filter from Temp. Record in Fct. GetWorkPackage
-    // 020 HIS201  2021-02-05  DAKO  HIS201         Correction: Add Filter on Job No. to Customer References
-    // 021 HIS253  2021-05-10  DAKO  200047176      New Function "UpdateDocsFromJob" to Update Dimensions in open Documents
-    // 022 HIS     2021-06-18  DAKO                 New Function CheckBudgetLineForJobShipment
-    // 023 HIS446  2022-06-13  DAKO  200073650      New Function SetResponsibilityCenter
-    // 024 HIS     2023-08-04  DAKO                 SetJobNoPurch only for Receipt No. = ''
 
     Permissions = tabledata "User Setup" = rm;
 
@@ -53,31 +23,23 @@ codeunit 50005 "HIS Management"
         lMultiple: Boolean;
         lJobNo: Code[20];
     begin
-        // HIS060.dako++
         prPurchHeader.CalcFields(Amount);
         prPurchHeader."HISaWF Amount" := prPurchHeader.Amount;
-        // HIS145.dako++
         prPurchHeader.Validate("HISaWF Work Package Code", GetWorkPackage(prPurchHeader));
-        // HIS145.dako--
         prPurchHeader.Modify();
-        // HIS060.dako--
 
-        //HIS034.dako++
         if not IsaWFProjectNoActive() then begin
-            Commit();  // HIS060.dako++
+            Commit();
             exit;
         end;
-        //HIS034.dako--
         lJobNo := GetJobNo(prPurchHeader, lMultiple);
 
         if (lJobNo = '') and (prPurchHeader."HISaWF - Project No." = '') then begin
             Commit();
             exit;
         end;
-        // HIS.DAKO++
         PurchSetup.Get();
         if not PurchSetup."HISAlways continue Workflow" then
-            //HIS029.dako++
             if GuiAllowed then
                 if not Confirm(ConfirmWorkflowQst, true) then begin
                     prPurchHeader."HISaWF - Project No." := '';
@@ -86,7 +48,6 @@ codeunit 50005 "HIS Management"
                     Commit();
                     exit;
                 end;
-        //HIS029.dako--
 
         if lJobNo = '' then begin
             Commit();
@@ -110,7 +71,7 @@ codeunit 50005 "HIS Management"
             lPurchLine.Reset();
             lPurchLine.SetRange("Document Type", prPurchHeader."Document Type");
             lPurchLine.SetRange("Document No.", prPurchHeader."No.");
-            lPurchLine.SetRange(lPurchLine."Receipt No.", '');  // HIS.DAKO++
+            lPurchLine.SetRange(lPurchLine."Receipt No.", '');
             Clear(lTempPurchLine);
             if lPurchLine.FindSet() then
                 repeat
@@ -135,13 +96,12 @@ codeunit 50005 "HIS Management"
                             lPurchLineRel.Modify();
                         until lPurchLineRel.Next() = 0;
                 until lPurchLine.Next() = 0;
-            //prPurchHeader.VALIDATE("Job No.",'');   //HIS032.dako-d
-            prPurchHeader."KVSPSAJob No." := '';            //HIS032.dako-i
+            prPurchHeader."KVSPSAJob No." := '';
             prPurchHeader."HISaWF - Project No." := lJobNo;
             prPurchHeader."HISaWF - Responsibility Center" := GetResponsibilityCenter(lJobNo);
             prPurchHeader.Modify();
             lPurchLine.Reset();
-            lTempPurchLine.SetRange("Qty. Received (Base)", 0);       //HIS032.dako-i
+            lTempPurchLine.SetRange("Qty. Received (Base)", 0);
             if lTempPurchLine.FindSet(false) then
                 repeat
                     lPurchLine.Get(lTempPurchLine."Document Type", lTempPurchLine."Document No.", lTempPurchLine."Line No.");
@@ -151,7 +111,7 @@ codeunit 50005 "HIS Management"
                     lPurchLine.Validate("Unit Cost", lTempPurchLine."Unit Cost");
                     lPurchLine.Validate("KVSPSAWork Package Code", lTempPurchLine."KVSPSAWork Package Code");
                     lPurchLine.Validate("Responsibility Center", lTempPurchLine."Responsibility Center");
-                    lPurchLine.Validate("Dimension Set ID", lTempPurchLine."Dimension Set ID");  // HIS055.dako++
+                    lPurchLine.Validate("Dimension Set ID", lTempPurchLine."Dimension Set ID");
                     DimensionManagement.UpdateGlobalDimFromDimSetID(lPurchLine."Dimension Set ID", lPurchLine."Shortcut Dimension 1 Code", lPurchLine."Shortcut Dimension 2 Code");
                     lPurchLine.Modify(true);
                     lTempPurchLineRel.SetRange("Document Type", lPurchLine."Document Type");
@@ -179,7 +139,6 @@ codeunit 50005 "HIS Management"
         lWorkPackage: Code[20];
         lAmount: Decimal;
     begin
-        // HIS145.dako++
         PurchLine.SetCurrentKey("KVSPSAWork Package Code");
         PurchLine.SetRange("Document Type", pPurchHeader."Document Type");
         PurchLine.SetRange("Document No.", pPurchHeader."No.");
@@ -201,7 +160,7 @@ codeunit 50005 "HIS Management"
                 end;
             until PurchLine.Next() = 0;
         lAmount := 0;
-        TempPurchLine.Reset();  //DAKO;
+        TempPurchLine.Reset();
         if TempPurchLine.FindSet() then
             repeat
                 if lAmount < TempPurchLine.Amount then begin
@@ -210,7 +169,6 @@ codeunit 50005 "HIS Management"
                 end;
             until TempPurchLine.Next() = 0;
         exit(lWorkPackage);
-        // HIS145.dako--
     end;
 
     local procedure GetJobNo(pPurchHeader: Record "Purchase Header"; var pMultiple: Boolean) cJobNo: Code[20]
@@ -309,7 +267,6 @@ codeunit 50005 "HIS Management"
         PurchaseOrder: Page "Purchase Order";
         PurchOrderArchive: Page "Purchase Order Archive";
     begin
-        // HIS042.dako++
         if pOrderNo <> '' then
             if PurchHeader.Get(PurchHeader."Document Type"::Order, pOrderNo) then begin
                 PurchaseOrder.SetRecord(PurchHeader);
@@ -349,7 +306,6 @@ codeunit 50005 "HIS Management"
                 end;
         end;
         Message(NoOrderFoundMsg, pDocNo, pLineNo);
-        // HIS042.dako--
     end;
 
     procedure CopyNotefromPurchInvToPayment(PurchInvHeader: Record "Purch. Inv. Header"; PaymentProposal: Record "OPP Payment Proposal Line")
@@ -358,7 +314,6 @@ codeunit 50005 "HIS Management"
         RecordLink: Record "Record Link";
         DestRecRef: RecordRef;
     begin
-        // HIS195.dako++
         RecordLink.SetRange("Record ID", PurchInvHeader.RecordId);
         RecordLink.SetRange(Company, CompanyName);
         RecordLink.SetAutoCalcFields(Note);
@@ -379,7 +334,6 @@ codeunit 50005 "HIS Management"
                     DestRecordLink.Insert();
                 end;
             until RecordLink.Next() = 0;
-        // HIS195.dako
     end;
 
     procedure CopyLinkfromAdvToSalesInvoice(AdvPlan: Record "KVSADVAdvance Planning Entry"; SalesHeader: Record "Sales Header")
@@ -388,7 +342,6 @@ codeunit 50005 "HIS Management"
         RecordLink: Record "Record Link";
         DestRecRef: RecordRef;
     begin
-        // HIS139.dako++
         RecordLink.SetRange("Record ID", AdvPlan.RecordId);
         RecordLink.SetRange(Company, CompanyName);
         RecordLink.SetRange(Type, RecordLink.Type::Link);
@@ -410,7 +363,6 @@ codeunit 50005 "HIS Management"
                 DestRecordLink.Notify := false;
                 DestRecordLink.Insert();
             until RecordLink.Next() = 0;
-        // HIS139.dako--
     end;
 
     procedure CheckPurchOrderStatusOnDelete(pPurchHeader: Record "Purchase Header"): Boolean
@@ -418,7 +370,6 @@ codeunit 50005 "HIS Management"
         lrPurchLine: Record "Purchase Line";
         lrPurchSetup: Record "Purchases & Payables Setup";
     begin
-        // HIS073.DAKO++
         if pPurchHeader.Status <> pPurchHeader.Status::Released then
             exit(true);
         lrPurchSetup.Get();
@@ -428,7 +379,6 @@ codeunit 50005 "HIS Management"
         lrPurchLine.SetFilter(Type, '<>%1', lrPurchLine.Type::" ");
         lrPurchLine.SetFilter("Qty. Received (Base)", '<>%1', 0);
         exit(lrPurchLine.IsEmpty);
-        // HIS073.DAKO--
     end;
 
     procedure CheckSalesLinePrinting(pSalesHeader: Record "Sales Header")
@@ -436,7 +386,6 @@ codeunit 50005 "HIS Management"
         rSalesLine: Record "Sales Line";
         TotalAmt: Decimal;
     begin
-        // HIS110.DAKO++
         if pSalesHeader."Document Type" <> pSalesHeader."Document Type"::Invoice then
             exit;
         rSalesLine.SetRange("Document Type", pSalesHeader."Document Type");
@@ -461,7 +410,6 @@ codeunit 50005 "HIS Management"
         pSalesHeader.CalcFields("Amount Including VAT");
         if TotalAmt <> pSalesHeader."Amount Including VAT" then
             Error(ErrPrintLine2, TotalAmt);
-        // HIS110.DAKO--
     end;
 
     procedure CheckCustomerReference(var pSalesHeader: Record "Sales Header")
@@ -473,7 +421,6 @@ codeunit 50005 "HIS Management"
         ErrCustRef: Label 'Field Customer Reference must be equal for each Sales Line of the Document (%1 <> %2).';
         ErrNoCustRefFound: Label 'Active Customer Reference %1 was not found.';
     begin
-        // HIS126.DAKO++
         rSalesLine.SetRange("Document Type", pSalesHeader."Document Type");
         rSalesLine.SetRange("Document No.", pSalesHeader."No.");
         rSalesLine.SetFilter("HISCustomer Reference", '<>%1', '');
@@ -481,7 +428,7 @@ codeunit 50005 "HIS Management"
             exit
         else begin
             CustRef := rSalesLine."HISCustomer Reference";
-            JobNo := rSalesLine."Job No.";  // HIS201.DAKO++
+            JobNo := rSalesLine."Job No.";
             repeat
                 if rSalesLine."HISCustomer Reference" <> CustRef then
                     Error(ErrCustRef, CustRef, rSalesLine."HISCustomer Reference");
@@ -489,16 +436,15 @@ codeunit 50005 "HIS Management"
         end;
 
         rCustRef.SetRange("Customer Reference No.", CustRef);
-        rCustRef.SetRange("Job No.", JobNo);  // HIS201.DAKO++
+        rCustRef.SetRange("Job No.", JobNo);
         rCustRef.SetRange(Treated, false);
         if not rCustRef.FindFirst() then
-            Error(ErrNoCustRefFound, CustRef, JobNo); // HIS201.DAKO-e
+            Error(ErrNoCustRefFound, CustRef, JobNo);
 
         if pSalesHeader."Bill-to Customer No." <> rCustRef."Customer No." then
             pSalesHeader.Validate("Sell-to Customer No.", rCustRef."Customer No.");
         pSalesHeader."Your Reference" := CustRef;
         pSalesHeader.Modify(true);
-        // HIS126.DAKO--
     end;
 
     procedure CheckMandatoryAuditPurchase(pPurchHeader: Record "Purchase Header")
@@ -528,22 +474,6 @@ codeunit 50005 "HIS Management"
             end;
         end;
 
-        /*
-        IF pPurchHeader."HISAudit mandatory" = FALSE THEN
-          EXIT;
-        IF  pPurchHeader."Document Type" = pPurchHeader."Document Type"::Invoice THEN BEGIN
-          AuditHeader.SETRANGE("Document Type",AuditHeader."Document Type"::"Purchase Invoice");
-          AuditHeader.SETRANGE("Document No.",pPurchHeader."No.");
-          IF AuditHeader.FINDFIRST THEN BEGIN
-            IF AuditHeader.Status = AuditHeader.Status::Released THEN
-              CreateAudit(1,pPurchHeader."Buy-from Vendor No.",2,pPurchHeader."No.",'')
-            ELSE
-              AuditHeader.SetResponsible(pPurchHeader."HISaWF - Project No.");
-          END ELSE
-            //CreateAudit(1,pPurchHeader."Buy-from Vendor No.",2,pPurchHeader."No.");
-            ERROR(ErrAuditMandatory);
-        END;
-        */
     end;
 
     procedure CheckMinOrderValue(pPurchHeader: Record "Purchase Header")
@@ -552,7 +482,6 @@ codeunit 50005 "HIS Management"
         rVendor: Record Vendor;
         ConfTextMinOrdVal: Label 'The order Value %1 is less than Min. Order Value %2. Do you want to continue?';
     begin
-        // HIS220.DAKO++
         rPurchSetup.Get();
         if rPurchSetup."HISCheck Min. Order Value" <> 0 then begin
             pPurchHeader.CalcFields(Amount);
@@ -564,7 +493,6 @@ codeunit 50005 "HIS Management"
                     if not Confirm(ConfTextMinOrdVal, false, pPurchHeader.Amount, rVendor."HISMin. Order Value") then
                         Error('');
         end;
-        // HIS220.DAKO
     end;
 
     procedure UpdateDocsFromJob(JobPar: Record Job; FromDeletePar: Boolean; DefDimPar: Record "Default Dimension"; UserQuestionPar: Boolean)
@@ -752,7 +680,6 @@ codeunit 50005 "HIS Management"
             JobBudgetEntryLoc."Unit of Measure Code" := pJobDocLine."Unit of Measure Code";
             JobBudgetEntryLoc.Validate(Quantity, pJobDocLine.Quantity);
             JobBudgetEntryLoc.Insert(true);
-            // stop psa06.mr
 
             rNewJobBudgetLine.Validate("Progress %");
             rNewJobBudgetLine.Modify();
@@ -823,7 +750,6 @@ codeunit 50005 "HIS Management"
         lJobDocHeader."Ship-to Post Code" := pSalesOrderHeader."Ship-to Post Code";
         lJobDocHeader."Ship-to County" := pSalesOrderHeader."Ship-to County";
         lJobDocHeader."Ship-to Country/Region Code" := pSalesOrderHeader."Ship-to Country/Region Code";
-        //lJobDocHeader."Ship-to Name 3" := pSalesOrderHeader."Ship-to Name 3";
         lJobDocHeader."HISShip-to Contact No." := pSalesOrderHeader.KVSKBAShiptoContactNo;
 
         lJobDocHeader.Modify(true);
@@ -931,9 +857,7 @@ codeunit 50005 "HIS Management"
     var
         PurchSetup: Record "Purchases & Payables Setup";
     begin
-        // HIS.DAKO++
         PurchSetup.Get();
         IsHandled := PurchSetup.HISSkipVATRegNoValidation;
-        // HIS.DAKO--
     end;
 }
