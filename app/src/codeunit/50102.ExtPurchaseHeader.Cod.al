@@ -3,29 +3,24 @@ codeunit 50102 "HISExt. Purchase Header"
     var
         HISManagement: Codeunit "HIS Management";
         C_HISNoDeletionReleasedPurchOrderErr: Label 'It is not allowed to delete released Purchase Orders.';
+        C_HISNoDeleteAllowedOnRespCenterErr: Label 'Yore not allowed to delete this record because  %1 is out of your Responsibility';
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnBeforeDeleteEvent, '', false, false)]
     local procedure CheckPurchOrderStatusBeforeDeletePurchaseHeader(var Rec: Record "Purchase Header"; RunTrigger: Boolean)
+    var
+        UserSetupMgt: Codeunit "User Setup Management";
+
     begin
         if not RunTrigger then
             exit;
-
-        // HIS073.DAKO++
         if Rec."Document Type" = Rec."Document Type"::Order then
             if not HISManagement.CheckPurchOrderStatusOnDelete(Rec) then
                 Error(C_HISNoDeletionReleasedPurchOrderErr);
-        // HIS073.DAKO--
+        if not UserSetupMgt.CheckRespCenter(1, Rec."Responsibility Center") then
+            Error(
+                C_HISNoDeleteAllowedOnRespCenterErr,
+                Rec."Responsibility Center");
     end;
-    // ToDo : ECM Integration
-    // [EventSubscriber(ObjectType::Table, 38, 'OnAfterValidateEvent', 'Buy-from Vendor No.', false, false)]
-    // local procedure ReindexECMDocAfterValidateBuyFromVendorNoInPurchaseHeader(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
-    // begin
-    //     if xRec."Buy-from Vendor No." <> '' then begin
-    //         if xRec."Buy-from Vendor No." <> Rec."Buy-from Vendor No." then begin
-    //             ReIndexEcmDocs(Rec, xRec);
-    //         end;
-    //     end;
-    // end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "Pay-to Vendor No.", false, false)]
     local procedure GetPurchaserAfterValidatePayToVendorNoInPurchaseHeader(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
@@ -48,9 +43,7 @@ codeunit 50102 "HISExt. Purchase Header"
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterValidateEvent, "Requested Receipt Date", false, false)]
     local procedure FillReceiptNotLaterThanAfterValidateRequestedReceiptDate(var Rec: Record "Purchase Header"; var xRec: Record "Purchase Header"; CurrFieldNo: Integer)
     begin
-        // HIS399.DAKO++
         Rec.Validate("HISReceipt not later than", Rec."Requested Receipt Date");
-        // HIS399.DAKO--
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterInitRecord, '', false, false)]
@@ -78,32 +71,22 @@ codeunit 50102 "HISExt. Purchase Header"
         DestinationPurchaseLine."KVSPSAJob Account No." := SourcePurchaseLine."KVSPSAJob Account No.";
     end;
 
-    // ToDo : ECM Integration
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterTransferSavedFields, '', false, false)]
+    local procedure TransferHISFieldsAfterTransferSavedFields(var DestinationPurchaseLine: Record "Purchase Line"; SourcePurchaseLine: Record "Purchase Line")
+    begin
+        DestinationPurchaseLine."Requested Receipt Date" := SourcePurchaseLine."Requested Receipt Date";
+        DestinationPurchaseLine."Promised Receipt Date" := SourcePurchaseLine."Promised Receipt Date";
+        DestinationPurchaseLine."Expected Receipt Date" := SourcePurchaseLine."Expected Receipt Date";
+        DestinationPurchaseLine."Planned Receipt Date" := SourcePurchaseLine."Planned Receipt Date";
+        DestinationPurchaseLine."HISReceipt not later than" := SourcePurchaseLine."HISReceipt not later than";
+        DestinationPurchaseLine."Order No." := SourcePurchaseLine."Order No.";
+        DestinationPurchaseLine."Order Line No." := SourcePurchaseLine."Order Line No.";
+        DestinationPurchaseLine."Receipt No." := SourcePurchaseLine."Receipt No.";
+        DestinationPurchaseLine."Receipt Line No." := SourcePurchaseLine."Receipt Line No.";
 
-    // local procedure ReIndexEcmDocs(PurchaseHeader: Record "Purchase Header"; xRec: Record "Purchase Header")
-    // var
-    //     QtyLoc: Integer;
-    //     AnswerLoc: Boolean;
-    //     OldVendorNoLoc: Code[20];
-    //     NewVendorNoLoc: Code[20];
-    //     DocumentNoLoc: Code[20];
-    //     exBelegNoLoc: Code[35];
-    //     countDocsChanged: Integer;
-    //     categoryLoc: Text;
-    //     ArchPostedDocperNASLoc: Codeunit "Arch. Posted Doc. per NAS";
-    // begin
-    //     OldVendorNoLoc := xRec."Buy-from Vendor No.";
-    //     NewVendorNoLoc := PurchaseHeader."Buy-from Vendor No.";
-    //     DocumentNoLoc := PurchaseHeader."No.";
-
-    //     if not Confirm(ChangeVendorInDMSQst, false, OldVendorNoLoc, NewVendorNoLoc, DocumentNoLoc) then begin
-    //         exit;
-    //     end;
-
-    //     ArchPostedDocperNASLoc.ReIndexEcmDocs(xRec, PurchaseHeader, countDocsChanged, QtyLoc, OldVendorNoLoc, NewVendorNoLoc);
-
-    //     Message(SuccessDocChangesMsg, countDocsChanged, QtyLoc);
-    // end;
+        IF SourcePurchaseLine."VAT Prod. Posting Group" <> DestinationPurchaseLine."VAT Prod. Posting Group" THEN
+            DestinationPurchaseLine.VALIDATE("VAT Prod. Posting Group", SourcePurchaseLine."VAT Prod. Posting Group");
+    end;
 
     procedure CheckPostingGroupsForInvoice(pPurchHeader: Record "Purchase Header")
     var
@@ -112,7 +95,6 @@ codeunit 50102 "HISExt. Purchase Header"
         InvoiceLine: Record "Purchase Line";
         OrderLine: Record "Purchase Line";
     begin
-        // HIS218.DAKO++
         if pPurchHeader."Document Type" <> pPurchHeader."Document Type"::Invoice then
             exit;
 
@@ -131,25 +113,9 @@ codeunit 50102 "HISExt. Purchase Header"
                         end;
                     end;
             until InvoiceLine.Next() = 0;
-        // HIS218.DAKO--
+
     end;
 
-    // ToDo : ECM Integration
-    // procedure BarCodeArchive(var PurchaseHeaderVar: Record "Purchase Header")
-    // var
-    //     ECMBridgeSetupLoc: Record "ECMBridge Setup";
-    //     ECMManagementLoc: Codeunit "HISECM Management";
-    // begin
-    //     // START ECM001.stw
-    //     ECMBridgeSetupLoc.Get;
-    //     if PurchaseHeaderVar."Document Type" = PurchaseHeaderVar."Document Type"::"Credit Memo" then
-    //         ECMManagementLoc.CreateBarcodeFlagIncDoc(PurchaseHeaderVar.HISBarcode, PurchaseHeaderVar.TableName, PurchaseHeaderVar.GetPosition(false), ECMBridgeSetupLoc.FieldMapCrMemoIncDoc)
-    //     else
-    //         ECMManagementLoc.CreateBarcodeFlagIncDoc(PurchaseHeaderVar.HISBarcode, PurchaseHeaderVar.TableName, PurchaseHeaderVar.GetPosition(false), ECMBridgeSetupLoc.FieldMapInvIncDoc);
-    //     PurchaseHeaderVar."HISArchived ECM" := true;
-    //     PurchaseHeaderVar.Modify(false);
-    //     // STOP ECM001.stw
-    // end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnBeforeManualReleasePurchaseDoc, '', false, false)]
     local procedure ArchivePurchDocOnBeforeManualRelease(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean)
@@ -158,12 +124,11 @@ codeunit 50102 "HISExt. Purchase Header"
         ArchiveManagement: Codeunit ArchiveManagement;
         LogInteraction: Boolean;
     begin
-        // HIS.DAKO++
         if PreviewMode then
             exit;
         PurchSetup.Get();
         if PurchSetup."HISArchive Order on Release" then
             ArchiveManagement.StorePurchDocument(PurchaseHeader, LogInteraction);
-        // HIS.DAKO--
     end;
+
 }
