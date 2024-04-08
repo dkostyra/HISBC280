@@ -10,7 +10,7 @@ page 50023 "HISRelease Limits"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Code"; Rec.Code) { }
                 field(Limit; Rec.Limit) { }

@@ -18,7 +18,7 @@ page 50034 "HISAudit Types"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Code"; Rec.Code) { }
                 field(Description; Rec.Description) { }

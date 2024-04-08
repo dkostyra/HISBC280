@@ -12,7 +12,7 @@ page 50024 "HISPurchase Invoice Archives"
     {
         area(Content)
         {
-            repeater(Control1)
+            repeater(RepeaterCtrl)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.") { }

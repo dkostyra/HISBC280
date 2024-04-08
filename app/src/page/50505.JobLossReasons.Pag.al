@@ -1,22 +1,16 @@
-page 50505 "HISJob Loss Reasons"
+page 50505 HISJobLossReasons
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-29  stw     153          Created
-
     Caption = 'Job Loss Reasons';
     PageType = List;
-    SourceTable = "HISJob Loss Reason";
+    SourceTable = HISJobLossReason;
+    UsageCategory = Administration;
 
     layout
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Code"; Rec.Code) { }
                 field(Description; Rec.Description) { }
@@ -24,12 +18,8 @@ page 50505 "HISJob Loss Reasons"
         }
         area(FactBoxes)
         {
-            systempart(Control50005; Links)
-            {
-            }
-            systempart(Control50006; Notes)
-            {
-            }
+            systempart(Links; Links) { }
+            systempart(Notes; Notes) { }
         }
     }
 }

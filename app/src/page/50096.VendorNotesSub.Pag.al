@@ -9,7 +9,7 @@ page 50096 "HISVendor Notes Sub"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field(BlobText; BlobText) { }
                 field(Created; Rec.Created) { }

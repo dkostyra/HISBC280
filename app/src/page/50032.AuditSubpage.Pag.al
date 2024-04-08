@@ -18,7 +18,7 @@ page 50032 "HISAudit Subpage"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Audit No."; Rec."Audit No.")
                 {

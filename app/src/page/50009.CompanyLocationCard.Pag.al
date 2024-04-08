@@ -89,11 +89,11 @@ page 50009 "HISCompany Location Card"
         }
         area(FactBoxes)
         {
-            systempart(Control50007; Links)
+            systempart(Links; Links)
             {
                 Visible = false;
             }
-            systempart(Control50006; Notes)
+            systempart(Notes; Notes)
             {
                 Visible = false;
             }

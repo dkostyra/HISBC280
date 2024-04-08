@@ -16,7 +16,7 @@ page 50210 "HISSanction Data Protocol"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Transaction No."; Rec."Transaction No.") { }
                 field("Date/Time"; Rec."Date/Time")

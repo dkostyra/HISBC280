@@ -9,7 +9,7 @@ page 50015 "HISSAP Interface Protocol"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Entry No."; Rec."Entry No.") { }
                 field("Date"; Rec.Date) { }

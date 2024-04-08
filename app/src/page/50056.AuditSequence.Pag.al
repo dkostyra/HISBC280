@@ -9,7 +9,7 @@ page 50056 "HISAudit Sequence"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Audit Type"; Rec."Audit Type")
                 {

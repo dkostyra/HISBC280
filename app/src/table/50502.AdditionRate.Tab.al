@@ -1,28 +1,16 @@
-table 50502 "HISAddition Rate"
+table 50502 HISAdditionRate
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-11  stw     54,112,156   created
-    //                         195          New Field 90000 "Job No. Filter" Code20
-    //                         957          Check Use Indirect Cost % in Product Group.
-    //                         #
-    //
-    // HIS.DAKO  2022-12-07  Field "Gen. Product Posting Group" Field Length from 10 to 20
-
     Caption = 'Addition Rate';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Addition Code"; Code[10])
+        field(1; AdditionCode; Code[10])
         {
             Caption = 'Addition Code';
             TableRelation = HISAddition;
         }
-        field(2; "Gen. Product Posting Group"; Code[20])
+        field(2; GeneralProductPostingGroup; Code[20])
         {
             Caption = 'Gen. Product Posting Group';
             NotBlank = true;
@@ -30,17 +18,18 @@ table 50502 "HISAddition Rate"
 
             trigger OnValidate()
             var
-                GenProductPostingGroupLoc: Record "Gen. Product Posting Group";
+                GenProductPostingGroup: Record "Gen. Product Posting Group";
+                DoubleRateSetupQst: Label 'In %1 %2, %3 is activated. If you add this value to %4, additions might be calculated twice. Do you want to continue?';
             begin
-                if "Gen. Product Posting Group" <> '' then begin
-                    GenProductPostingGroupLoc.Get("Gen. Product Posting Group");
-                    if GenProductPostingGroupLoc."HISUse Indirect Cost %" then
-                        if not Confirm(KVS_DoubleRateSetupQst, false, GenProductPostingGroupLoc.TableCaption, "Gen. Product Posting Group", GenProductPostingGroupLoc.FieldCaption("HISUse Indirect Cost %")) then
+                if Rec.GeneralProductPostingGroup <> '' then begin
+                    GenProductPostingGroup.Get(Rec.GeneralProductPostingGroup);
+                    if GenProductPostingGroup."HISUseIndirectCost%" then
+                        if not Confirm(DoubleRateSetupQst, false, GenProductPostingGroup.TableCaption, GenProductPostingGroup, GenProductPostingGroup.FieldCaption("HISUseIndirectCost%")) then
                             Error('');
                 end;
             end;
         }
-        field(3; "Starting Date"; Date)
+        field(3; StartingDate; Date)
         {
             Caption = 'Starting Date';
             NotBlank = true;
@@ -50,31 +39,30 @@ table 50502 "HISAddition Rate"
                 CheckDate();
             end;
         }
-        field(4; "Job No."; Code[20])
+        field(4; JobNo; Code[20])
         {
             Caption = 'Job No.';
-            Description = 'Empty Values allowed';
             NotBlank = false;
+            tablerelation = Job;
 
             trigger OnValidate()
             var
-                JobLoc: Record Job;
+                Job: Record Job;
             begin
-                if "Job No." <> '' then begin
-                    JobLoc.Get("Job No.");
-                    "Responsibility Center" := JobLoc."KVSPSAResponsibility Center";
+                if Rec.JobNo <> '' then begin
+                    Job.Get(JobNo);
+                    Rec.ResponsibilityCenter := Job."KVSPSAResponsibility Center";
                 end else
-                    "Responsibility Center" := '';
+                    Rec.ResponsibilityCenter := '';
             end;
         }
-        field(5; "Responsibility Center"; Code[10])
+        field(5; ResponsibilityCenter; Code[10])
         {
             Caption = 'Responsibility Center';
-            Description = 'Empty Values allowed';
             NotBlank = false;
             TableRelation = "Responsibility Center";
         }
-        field(10; "Ending Date"; Date)
+        field(10; "EndingDate"; Date)
         {
             Caption = 'Ending Date';
             Editable = false;
@@ -84,28 +72,21 @@ table 50502 "HISAddition Rate"
                 CheckDate();
             end;
         }
-        field(11; "Addition %"; Decimal)
+        field(11; "AdditionPercentage"; Decimal)
         {
             Caption = 'Addition %';
             DecimalPlaces = 2 : 5;
         }
-        field(12; "Default Addition %"; Decimal)
+        field(12; "DefaultAdditionPercentage"; Decimal)
         {
             Caption = 'Default Addition %';
             Editable = false;
-        }
-        field(90000; "Job No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("HISAddition Rate"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Editable = false;
-            FieldClass = FlowField;
         }
     }
 
     keys
     {
-        key(Key1; "Responsibility Center", "Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date")
+        key(Key1; ResponsibilityCenter, JobNo, AdditionCode, GeneralProductPostingGroup, StartingDate)
         {
             Clustered = true;
         }
@@ -122,75 +103,75 @@ table 50502 "HISAddition Rate"
     end;
 
     trigger OnRename()
+    var
+        RenameNotAllowedErr: Label '%1 cannot be renamed.';
     begin
-        Error(C_KVS_RenameNotAllowedErr, TableCaption);
+        Error(RenameNotAllowedErr, TableCaption);
     end;
 
     var
-        C_KVS_RenameNotAllowedErr: Label '%1 cannot be renamed.';
-        C_KVS_StartingDateAfterEndingDateErr: Label 'Starting Date must not be after Ending Date.';
-        KVS_DoubleRateSetupQst: Label 'In %1 %2, %3 is activated. If you add this value to %4, additions might be calculated twice. Do you want to continue?';
 
     local procedure CheckDate()
+    var
+        StartingDateAfterEndingDateErr: Label 'Starting Date must not be after Ending Date.';
     begin
-        if ("Starting Date" = 0D) or
-           ("Ending Date" = 0D)
+        if (Rec.StartingDate = 0D) or
+           (Rec."EndingDate" = 0D)
         then
             exit;
-        if "Starting Date" > "Ending Date" then
-            Error(C_KVS_StartingDateAfterEndingDateErr);
+        if Rec.StartingDate > Rec."EndingDate" then
+            Error(StartingDateAfterEndingDateErr);
     end;
 
-    local procedure AdaptOtherLines(FromInsertPar: Boolean)
+    local procedure AdaptOtherLines(FromInsertTrigger: Boolean)
     var
-        AdditionRate2Loc: Record "HISAddition Rate";
-        AdditionRateLoc: Record "HISAddition Rate";
+        FutureAdditionRate, OldAdditionRate : Record HISAdditionRate;
     begin
         // Find Line Before
-        AdditionRateLoc.Reset();
-        AdditionRateLoc.SetRange("Addition Code", "Addition Code");
-        AdditionRateLoc.SetRange("Gen. Product Posting Group", "Gen. Product Posting Group");
-        AdditionRateLoc.SetRange("Responsibility Center", "Responsibility Center");
-        AdditionRateLoc.SetRange("Job No.", "Job No.");
-        AdditionRateLoc.SetFilter("Starting Date", '<%1', "Starting Date");
-        if AdditionRateLoc.FindLast() then
-            if FromInsertPar then begin
-                AdditionRateLoc."Ending Date" := "Starting Date" - 1;
-                AdditionRateLoc.Modify(false);
+        OldAdditionRate.Reset();
+        OldAdditionRate.SetRange(AdditionCode, Rec.AdditionCode);
+        OldAdditionRate.SetRange(GeneralProductPostingGroup, Rec.GeneralProductPostingGroup);
+        OldAdditionRate.SetRange(ResponsibilityCenter, Rec.ResponsibilityCenter);
+        OldAdditionRate.SetRange(JobNo, Rec.JobNo);
+        OldAdditionRate.SetFilter(StartingDate, '<%1', Rec.StartingDate);
+        if OldAdditionRate.FindLast() then
+            if FromInsertTrigger then begin
+                OldAdditionRate."EndingDate" := Rec.StartingDate - 1;
+                OldAdditionRate.Modify(false);
             end;
 
         // Find Line After
-        AdditionRate2Loc.Reset();
-        AdditionRate2Loc.SetRange("Addition Code", "Addition Code");
-        AdditionRate2Loc.SetRange("Gen. Product Posting Group", "Gen. Product Posting Group");
-        AdditionRate2Loc.SetRange("Responsibility Center", "Responsibility Center");
-        AdditionRate2Loc.SetRange("Job No.", "Job No.");
-        AdditionRate2Loc.SetFilter("Starting Date", '>%1', "Starting Date");
-        if AdditionRate2Loc.FindFirst() then begin
-            if FromInsertPar then
-                "Ending Date" := AdditionRate2Loc."Starting Date" - 1
+        FutureAdditionRate.Reset();
+        FutureAdditionRate.SetRange(AdditionCode, Rec.AdditionCode);
+        FutureAdditionRate.SetRange(GeneralProductPostingGroup, Rec.GeneralProductPostingGroup);
+        FutureAdditionRate.SetRange(ResponsibilityCenter, Rec.ResponsibilityCenter);
+        FutureAdditionRate.SetRange(JobNo, Rec.JobNo);
+        FutureAdditionRate.SetFilter(StartingDate, '>%1', Rec.StartingDate);
+        if FutureAdditionRate.FindFirst() then begin
+            if FromInsertTrigger then
+                Rec."EndingDate" := FutureAdditionRate.StartingDate - 1
             else
-                if AdditionRateLoc."Starting Date" <> 0D then begin
-                    AdditionRateLoc."Ending Date" := AdditionRate2Loc."Starting Date" - 1;
-                    AdditionRateLoc.Modify(false);
+                if OldAdditionRate.StartingDate <> 0D then begin
+                    OldAdditionRate."EndingDate" := FutureAdditionRate.StartingDate - 1;
+                    OldAdditionRate.Modify(false);
                 end;
         end else
-            if not FromInsertPar then
-                if AdditionRateLoc."Starting Date" <> 0D then begin
-                    AdditionRateLoc."Ending Date" := 0D;
-                    AdditionRateLoc.Modify(false);
+            if not FromInsertTrigger then
+                if OldAdditionRate.StartingDate <> 0D then begin
+                    OldAdditionRate."EndingDate" := 0D;
+                    OldAdditionRate.Modify(false);
                 end;
     end;
 
     internal procedure UpdateDefaultRate()
     var
-        AdditionRateLoc: Record "HISAddition Rate";
+        AdditionRate: Record HISAdditionRate;
     begin
-        if "Responsibility Center" <> '' then begin
-            if not AdditionRateLoc.Get("Responsibility Center", '', "Addition Code", "Gen. Product Posting Group", "Starting Date") then
-                if AdditionRateLoc.Get('', '', "Addition Code", "Gen. Product Posting Group", "Starting Date") then;
+        if Rec.ResponsibilityCenter <> '' then begin
+            if not AdditionRate.Get(Rec.ResponsibilityCenter, '', Rec.AdditionCode, Rec.GeneralProductPostingGroup, Rec.StartingDate) then
+                if AdditionRate.Get('', '', Rec.AdditionCode, Rec.GeneralProductPostingGroup, Rec.StartingDate) then;
         end else
-            if AdditionRateLoc.Get('', '', "Addition Code", "Gen. Product Posting Group", "Starting Date") then;
-        "Default Addition %" := AdditionRateLoc."Addition %";
+            if AdditionRate.Get('', '', Rec.AdditionCode, Rec.GeneralProductPostingGroup, Rec.StartingDate) then;
+        Rec."DefaultAdditionPercentage" := AdditionRate."AdditionPercentage";
     end;
 }

@@ -1,4 +1,4 @@
-pageextension 50280 HISpageextension50280 extends KVSKBAUserSetupCard
+pageextension 50280 HISKVSKBAUserSetupCard extends KVSKBAUserSetupCard
 {
     // #1..27
     //

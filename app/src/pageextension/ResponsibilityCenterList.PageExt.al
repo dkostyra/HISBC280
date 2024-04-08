@@ -58,9 +58,9 @@ pageextension 50130 "HISResponsibility Center List" extends "Responsibility Cent
                     Image = LineDiscount;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;
-                    RunObject = page "HISAddition Rates";
-                    RunPageLink = "Responsibility Center" = field(Code);
-                    RunPageView = sorting("Responsibility Center", "Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date");
+                    RunObject = page HISAdditionRates;
+                    RunPageLink = ResponsibilityCenter = field(Code);
+                    RunPageView = sorting(ResponsibilityCenter, JobNo, AdditionCode, GeneralProductPostingGroup, StartingDate);
                 }
             }
         }

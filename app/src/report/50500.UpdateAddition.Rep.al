@@ -1,4 +1,4 @@
-report 50500 "HISUpdate Addition"
+report 50500 HISUpdateAddition
 {
     ApplicationArea = All;
     Caption = 'Update Addition';
@@ -11,6 +11,7 @@ report 50500 "HISUpdate Addition"
                   TableData KVSPSAJobPSPLine = rm,
                   TableData "KVSPSA Job Account Entry" = rm;
     ProcessingOnly = true;
+    UsageCategory = Tasks;
 
     dataset
     {
@@ -156,7 +157,9 @@ report 50500 "HISUpdate Addition"
 #pragma warning restore AL0432 // TODO: - Forecast Redesign on Rolling Planning
             {
                 DataItemLink = "Job No." = FIELD("No.");
+#pragma warning disable AL0254 // TODO: - Rolling Planning
                 DataItemTableView = SORTING("Job No.");
+#pragma warning restore AL0254 // TODO: - Rolling Planning
 
                 trigger OnAfterGetRecord()
                 begin

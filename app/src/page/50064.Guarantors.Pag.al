@@ -14,7 +14,7 @@ page 50064 HISGuarantors
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("No."; Rec."No.") { }
                 field(Name; Rec.Name) { }
@@ -27,19 +27,19 @@ page 50064 HISGuarantors
                 field("Online Url"; Rec."Online Url") { }
             }
         }
-        // ToDo : ECM File Plan Integration
-        // area(factboxes)
-        // {
-        //     part(FilePlan; HISFilePlan)
-        //     {
-        //         Caption = 'File Plan';
-        //         Description = 'KVS Visible TRUE';
-        //         Visible = FilePlanActive;
-        //     }
-        //     systempart(Control50012; Notes)
-        //     {
-        //     }
-        // }
+        area(factboxes)
+        {
+            // ToDo : ECM File Plan Integration
+            // part(FilePlan; HISFilePlan)
+            // {
+            //     Caption = 'File Plan';
+            //     Description = 'KVS Visible TRUE';
+            //     Visible = FilePlanActive;
+            // }
+            systempart(Notes; Notes)
+            {
+            }
+        }
     }
 
     // trigger OnAfterGetCurrRecord()

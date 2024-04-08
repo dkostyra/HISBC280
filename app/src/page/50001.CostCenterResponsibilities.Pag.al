@@ -21,7 +21,7 @@ page 50001 "Cost Center Responsibilities"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Dimension Code"; Rec."Dimension Code") { }
                 field("Global Dimension 1 Code"; Rec."Global Dimension 1 Code") { }

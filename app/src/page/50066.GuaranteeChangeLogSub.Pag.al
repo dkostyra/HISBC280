@@ -19,7 +19,7 @@ page 50066 "HISGuarantee ChangeLog Sub"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Date and Time"; Rec."Date and Time") { }
                 field("User ID"; Rec."User ID") { }

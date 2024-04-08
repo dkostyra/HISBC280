@@ -12,7 +12,7 @@ page 50004 HISReportMetadata
     {
         area(content)
         {
-            repeater(General)
+            repeater(RepeaterCtrl)
             {
                 field(ID; Rec.ID) { }
                 field(Name; Rec.Name) { }

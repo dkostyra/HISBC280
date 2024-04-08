@@ -13,7 +13,7 @@ page 50082 "HISAssembly Packing"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field(Position; Rec.Position) { }
                 field(Quantity; Rec.Quantity) { }

@@ -12,7 +12,7 @@ page 50063 "HISGuarantee Statement List"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("No."; Rec."No.") { }
                 field(Type; Rec.Type) { }
@@ -52,7 +52,7 @@ page 50063 "HISGuarantee Statement List"
             //     Description = 'KVS Visible TRUE';
             //     Visible = true;
             // }
-            systempart(Control50028; Notes)
+            systempart(Notes; Notes)
             {
             }
         }

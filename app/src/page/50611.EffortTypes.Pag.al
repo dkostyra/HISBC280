@@ -18,7 +18,7 @@ page 50611 "HISEffort Types"
     {
         area(Content)
         {
-            repeater(Control50001)
+            repeater(RepeaterCtrl)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code) { }
@@ -34,10 +34,10 @@ page 50611 "HISEffort Types"
         }
         area(FactBoxes)
         {
-            systempart(Control50008; Links)
+            systempart(Links; Links)
             {
             }
-            systempart(Control50007; Notes)
+            systempart(Notes; Notes)
             {
             }
         }

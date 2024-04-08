@@ -17,7 +17,7 @@ page 50038 "HISAudit Help Texts"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field(Question; Rec.Question) { }
                 field("Help Text"; Rec."Help Text") { }

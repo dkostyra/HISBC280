@@ -16,7 +16,7 @@ page 50026 "HISLocation Document Texts"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Company Location Code"; Rec."Company Location Code") { }
                 field("Language Code"; Rec."Language Code") { }

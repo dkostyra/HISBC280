@@ -9,7 +9,7 @@ page 50115 HISFields
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field(TableNo; Rec.TableNo) { }
                 field("No."; Rec."No.") { }

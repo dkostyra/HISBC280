@@ -17,7 +17,7 @@ page 50616 "HISTime Check Stages Subform"
     {
         area(Content)
         {
-            repeater(Control50001)
+            repeater(RepeaterCtrl)
             {
                 ShowCaption = false;
                 field("From Minimum Working Time (H.)"; Rec."From Minimum Working Time (H.)") { }

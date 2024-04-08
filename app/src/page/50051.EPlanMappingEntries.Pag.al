@@ -15,7 +15,7 @@ page 50051 "HISEPlan Mapping Entries"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Entry No."; Rec."Entry No.")
                 {

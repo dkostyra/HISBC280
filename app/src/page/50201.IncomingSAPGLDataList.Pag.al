@@ -20,7 +20,7 @@ page 50201 "HISIncoming SAP G/L Data List"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Transaction No."; Rec."Transaction No.") { }
                 field("Line No."; Rec."Line No.")

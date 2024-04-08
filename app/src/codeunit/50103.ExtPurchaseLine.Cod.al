@@ -1,7 +1,7 @@
 codeunit 50103 "HISExt. Purchase Line"
 {
     var
-        AdditionMgt: Codeunit "HISAddition Mgt.";
+        AdditionMgt: Codeunit HISAdditionManagement;
         DCConnectionQst: Label 'Line %1  is related to a Document Capture process. Do you want to keep original Description of the Line?';
         KeepDescrAnswerQst: Label 'Do you want to keep your decision for further Document Lines? You will not be asked again until you restart BC.';
         goDescrDecision: Option " ","Keep Description","Overwrite Description";
@@ -33,9 +33,7 @@ codeunit 50103 "HISExt. Purchase Line"
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterAssignHeaderValues, '', false, false)]
     local procedure FillReceiptNotLasterThanAfterAssignHeaderValues(var PurchLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header")
     begin
-        // HIS399.DAKO++
         PurchLine."HISReceipt not later than" := PurchHeader."HISReceipt not later than";
-        // HIS399.DAKO--
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterAssignGLAccountValues, '', false, false)]
@@ -47,7 +45,7 @@ codeunit 50103 "HISExt. Purchase Line"
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterAssignItemValues, '', false, false)]
     local procedure FillIndirectCostAfterAssignItemValues(var PurchLine: Record "Purchase Line"; Item: Record Item)
     var
-        AdditionMgt: Codeunit "HISAddition Mgt.";
+        AdditionMgt: Codeunit HISAdditionManagement;
     begin
         PurchLine."Indirect Cost %" := Item."Indirect Cost %" + AdditionMgt.GetAdditionLevel1(PurchLine."Job No.", Item."Gen. Prod. Posting Group", PurchLine.GetDate(), false);
         PurchLine."HISNo. 2" := Item."No. 2";

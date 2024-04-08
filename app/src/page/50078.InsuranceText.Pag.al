@@ -12,7 +12,7 @@ page 50078 "HISInsurance Text"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Text"; Rec.Text) { }
             }

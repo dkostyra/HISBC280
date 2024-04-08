@@ -1,4 +1,4 @@
-pageextension 50263 HISpageextension50263 extends KVSPSAJobBudgetList
+pageextension 50263 HISKVSPSAJobBudgetList extends KVSPSAJobBudgetList
 {
     // #1..43
     //

@@ -204,7 +204,7 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             Caption = 'Supplement Number';
             DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
-            TableRelation = "HISSupplement Number".Code;
+            TableRelation = HISSupplementNumber.Code;
         }
         field(50100; "HISCalc. Unit Cost"; Decimal)
         {

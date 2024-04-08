@@ -553,9 +553,9 @@ pageextension 50038 "HISJob List" extends "Job List"
                     Image = LineDiscount;
                     //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
                     //PromotedCategory = Process;
-                    RunObject = page "HISJob Addition Rates";
-                    RunPageLink = "Job No." = field("No.");
-                    RunPageView = sorting("Responsibility Center", "Job No.", "Addition Code", "Gen. Product Posting Group", "Starting Date");
+                    RunObject = page HISJobAdditionRates;
+                    RunPageLink = JobNo = field("No.");
+                    RunPageView = sorting(ResponsibilityCenter, JobNo, AdditionCode, GeneralProductPostingGroup, StartingDate);
                     Visible = false;
                 }
             }

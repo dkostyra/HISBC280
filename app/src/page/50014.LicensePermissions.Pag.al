@@ -17,7 +17,7 @@ page 50014 "HISLicense Permissions"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Object Type"; Rec."Object Type") { }
                 field("Object Number"; Rec."Object Number") { }

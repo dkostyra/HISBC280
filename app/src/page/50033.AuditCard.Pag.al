@@ -118,18 +118,19 @@ page 50033 "HISAudit Card"
                 }
             }
         }
-        // ToDo : ECM File Plan for Audit
-        // area(factboxes)
-        // {
-        //     systempart(Control50020; Notes)
-        //     {
-        //     }
-        //     // part(FilePlan; HISFilePlan)
-        //     // {
-        //     //     Caption = 'File Plan';
-        //     //     Description = 'ECM';
-        //     // }
-        // }
+        area(factboxes)
+        {
+            systempart(Notes; Notes)
+            {
+            }
+            // ToDo : ECM File Plan for Audit
+
+            //     // part(FilePlan; HISFilePlan)
+            //     // {
+            //     //     Caption = 'File Plan';
+            //     //     Description = 'ECM';
+            //     // }
+        }
     }
 
     actions

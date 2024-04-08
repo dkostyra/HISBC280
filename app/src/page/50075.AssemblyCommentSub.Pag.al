@@ -11,7 +11,7 @@ page 50075 "HISAssembly Comment Sub"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Line No."; Rec."Line No.")
                 {

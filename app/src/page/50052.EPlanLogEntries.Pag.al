@@ -9,7 +9,7 @@ page 50052 "HISEPlan Log Entries"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("EPlan No."; Rec."EPlan No.") { }
                 field("Log Date"; Rec."Log Date") { }

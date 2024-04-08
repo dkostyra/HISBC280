@@ -21,7 +21,7 @@ page 50601 "HISJob Forecast Entries"
     {
         area(Content)
         {
-            repeater(Control50001)
+            repeater(RepeaterCtrl)
             {
                 ShowCaption = false;
                 field("Job Forecast No."; Rec."Job Forecast No.")
@@ -69,11 +69,11 @@ page 50601 "HISJob Forecast Entries"
         }
         area(FactBoxes)
         {
-            systempart(Control50025; Links)
+            systempart(Links; Links)
             {
                 Visible = false;
             }
-            systempart(Control50002; Notes)
+            systempart(Notes; Notes)
             {
                 Visible = false;
             }

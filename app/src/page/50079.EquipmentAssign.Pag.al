@@ -12,7 +12,7 @@ page 50079 "HISEquipment Assign"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Equipment No."; Rec."Equipment No.") { }
                 field(Type; Rec.Type) { }

@@ -1,12 +1,5 @@
 table 50501 HISAddition
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-11  stw     54, 156      created
-
     Caption = 'Addition';
     DataClassification = CustomerContent;
     DrillDownPageId = HISAdditions;
@@ -14,7 +7,7 @@ table 50501 HISAddition
 
     fields
     {
-        field(1; "Code"; Code[10])
+        field(1; Code; Code[10])
         {
             Caption = 'Code';
             NotBlank = true;
@@ -23,11 +16,9 @@ table 50501 HISAddition
         {
             Caption = 'Description';
         }
-        field(11; Level; Option)
+        field(11; Level; Enum HISAdditionLevel)
         {
             Caption = 'Level';
-            OptionCaption = 'Level 1,Level 2';
-            OptionMembers = "Level 1","Level 2";
         }
     }
 
@@ -48,23 +39,24 @@ table 50501 HISAddition
 
     trigger OnDelete()
     var
-        AdditionRateLoc: Record "HISAddition Rate";
+        AdditionRate: Record HISAdditionRate;
+        RecordInUseErr: Label '%1 %2 is been used in Setup and must not be deleted.';
     begin
         AdditionSetup.Get();
         if Code in
-           [AdditionSetup."HISSales Overhead Addition",
-            AdditionSetup."Administr. Overhead Addition",
-            AdditionSetup."Risk Overhead Addition",
-            AdditionSetup."Interest Overhead Addition"]
+           [AdditionSetup.SalesOverheadAddition,
+            AdditionSetup.AdministrOverheadAddition,
+            AdditionSetup.RiskOverheadAddition,
+            AdditionSetup.InterestOverheadAddition]
         then
-            Error(C_KVS_RecordInUseErr, TableCaption, Code);
+            Error(RecordInUseErr, TableCaption, Code);
 
-        AdditionRateLoc.Reset();
-        AdditionRateLoc.SetRange("Addition Code", Code);
-        AdditionRateLoc.DeleteAll(true);
+        AdditionRate.Reset();
+        AdditionRate.SetRange(AdditionCode, Code);
+        AdditionRate.DeleteAll(true);
     end;
 
     var
-        AdditionSetup: Record "HISAddition Setup";
-        C_KVS_RecordInUseErr: Label '%1 %2 is been used in Setup and must not be deleted.';
+        AdditionSetup: Record HISAdditionSetup;
+
 }

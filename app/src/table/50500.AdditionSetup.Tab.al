@@ -1,65 +1,73 @@
-table 50500 "HISAddition Setup"
+table 50500 HISAdditionSetup
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-11  stw     54           created
-
     Caption = 'Addition Setup';
     DataClassification = CustomerContent;
 
     fields
     {
-        field(1; "Primary Key"; Code[10])
+        field(1; PrimaryKey; Code[10])
         {
             Caption = 'Primary Key';
+            NotBlank = false;
         }
-        field(20; "HISSales Overhead Addition"; Code[10])
+        field(20; SalesOverheadAddition; Code[10])
         {
             Caption = 'Sales Overhead Addition Code';
             TableRelation = HISAddition;
         }
-        field(21; "Administr. Overhead Addition"; Code[10])
+        field(21; AdministrOverheadAddition; Code[10])
         {
             Caption = 'Administration Overhead Addition Code';
             TableRelation = HISAddition;
         }
-        field(30; "Risk Overhead Addition"; Code[10])
+        field(30; RiskOverheadAddition; Code[10])
         {
             Caption = 'Risk Overhead Addition Code';
             TableRelation = HISAddition;
         }
-        field(31; "Interest Overhead Addition"; Code[10])
+        field(31; InterestOverheadAddition; Code[10])
         {
             Caption = 'Interest Overhead Addition Code';
             TableRelation = HISAddition;
         }
-        field(40; "Ovrhd Level 1 Not in Unit Cost"; Boolean)
+        field(40; OverheadLevel1NotInUnitCost; Boolean)
         {
             Caption = 'Overhead Level 1 Not in Unit Cost';
+            InitValue = true;
 
             trigger OnValidate()
+            var
+                UnsupportedErr: Label '%1 %2 must be false since business central.';
+                ConfirmOverheadQst: Label 'Do you really want to change the calculation method for additions?';
+                RunUpdateAdditionsMsg: Label 'You should run report "Update Additions" now without a filter.';
             begin
-                if "Ovrhd Level 1 Not in Unit Cost" <> xRec."Ovrhd Level 1 Not in Unit Cost" then begin
-                    if not Confirm(C_ConfirmOverheadQst, false) then
+                if OverheadLevel1NotInUnitCost <> xRec.OverheadLevel1NotInUnitCost then begin
+                    if not Confirm(ConfirmOverheadQst, false) then
                         Error('');
-                    Message(C_RunUpdateAdditionsMsg);
+                    Message(RunUpdateAdditionsMsg);
                 end;
+                if not Rec.OverheadLevel1NotInUnitCost then
+                    Error(UnsupportedErr, Rec.FieldCaption(OverheadLevel1NotInUnitCost), Rec.OverheadLevel1NotInUnitCost);
             end;
         }
     }
 
     keys
     {
-        key(Key1; "Primary Key")
+        key(Key1; PrimaryKey)
         {
             Clustered = true;
         }
     }
 
     var
-        C_ConfirmOverheadQst: Label 'Do you really want to change the calculation method for additions?';
-        C_RunUpdateAdditionsMsg: Label 'You should run report "Update Additions" now without a filter.';
+        GlobalRecordHasBeenRead: boolean;
+
+    internal procedure GetRecordOnce()
+    begin
+        if GlobalRecordHasBeenRead then
+            exit;
+        Rec.Get();
+        GlobalRecordHasBeenRead := true;
+    end;
 }

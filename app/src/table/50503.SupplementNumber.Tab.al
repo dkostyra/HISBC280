@@ -1,15 +1,16 @@
-table 50503 "HISSupplement Number"
+table 50503 HISSupplementNumber
 {
     Caption = 'Supplement Number';
     DataClassification = CustomerContent;
-    DrillDownPageId = "HISSupplement Numbers";
-    LookupPageId = "HISSupplement Numbers";
+    DrillDownPageId = HISSupplementNumbers;
+    LookupPageId = HISSupplementNumbers;
 
     fields
     {
         field(1; "Code"; Code[20])
         {
             Caption = 'Code';
+            notblank = true;
         }
         field(2; Description; Text[100])
         {

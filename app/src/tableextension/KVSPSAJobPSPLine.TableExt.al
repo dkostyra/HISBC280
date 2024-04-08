@@ -166,7 +166,7 @@ tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
             Caption = 'Supplement Number';
             DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
-            TableRelation = "HISSupplement Number".Code;
+            TableRelation = HISSupplementNumber.Code;
         }
         field(50100; "HISCalc. Amount"; Decimal)
         {

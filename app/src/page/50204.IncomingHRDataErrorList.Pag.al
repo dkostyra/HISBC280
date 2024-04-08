@@ -21,7 +21,7 @@ page 50204 "HISIncoming HR Data Error List"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field(GetErrorMessage; Rec.GetErrorMessage())
                 {

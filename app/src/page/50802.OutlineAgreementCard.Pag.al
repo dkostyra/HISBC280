@@ -75,11 +75,11 @@ page 50802 "HISOutline Agreement Card"
         }
         area(FactBoxes)
         {
-            systempart(Control50014; Links)
+            systempart(Links; Links)
             {
                 Visible = false;
             }
-            systempart(Control50013; Notes)
+            systempart(Notes; Notes)
             {
             }
         }

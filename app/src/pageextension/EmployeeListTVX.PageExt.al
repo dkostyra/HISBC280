@@ -1,4 +1,4 @@
-pageextension 50342 HISpageextension50342 extends EmployeeListTVX
+pageextension 50342 HISEmployeeListTVX extends EmployeeListTVX
 {
     // ---------------------------------------------------------------
     // KUMAVISION AG
