@@ -10,7 +10,7 @@ page 50113 "HISItem Barcode Print"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field(Barcode; Rec.Barcode)
                 {

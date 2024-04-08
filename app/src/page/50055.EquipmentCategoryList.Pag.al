@@ -9,7 +9,7 @@ page 50055 "HISEquipment Category List"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Code"; Rec."Code") { }
                 field(Description; Rec.Description) { }

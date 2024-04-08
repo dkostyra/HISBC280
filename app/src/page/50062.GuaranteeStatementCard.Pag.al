@@ -121,12 +121,12 @@ page 50062 "HISGuarantee Statement Card"
             //     Caption = 'File Plan';
             //     Description = 'ECM';
             // }
-            systempart(Control50036; Notes)
-            {
-            }
-            systempart(Control50037; Links)
+            systempart(Links; Links)
             {
                 Visible = false;
+            }
+            systempart(Notes; Notes)
+            {
             }
         }
     }

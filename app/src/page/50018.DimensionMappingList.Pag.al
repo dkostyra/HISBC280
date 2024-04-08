@@ -11,7 +11,7 @@ page 50018 "HISDimension Mapping List"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Dimension Code"; Rec."Dimension Code") { }
                 field("Dimension Value Code"; Rec."Dimension Value Code") { }

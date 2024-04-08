@@ -1,4 +1,4 @@
-pageextension 50257 HISpageextension50257 extends KVSPSAJobPSPHeader
+pageextension 50257 HISKVSPSAJobHeader extends KVSPSAJobPSPHeader
 {
     // #1..28
     //

@@ -1,43 +1,31 @@
-page 50502 "HISAddition Rates"
+page 50502 HISAdditionRates
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-29  stw     54           created
-    //                         112          Add Job No.
-    //                         156          Replace Job No. by Responsibility Center (Job No. is filtered..)
-
     Caption = 'Addition Rates';
     PageType = List;
-    SourceTable = "HISAddition Rate";
-    SourceTableView = where("Job No." = filter(''));
+    SourceTable = HISAdditionRate;
+    SourceTableView = where(JobNo = filter(''));
+    UsageCategory = None;
 
     layout
     {
         area(Content)
         {
-            repeater(Control50001)
+            repeater(RepeaterCtrl)
             {
                 ShowCaption = false;
-                field("Responsibility Center"; Rec."Responsibility Center") { }
-                field("Addition Code"; Rec."Addition Code") { }
-                field("Gen. Product Posting Group"; Rec."Gen. Product Posting Group") { }
-                field("Starting Date"; Rec."Starting Date") { }
-                field("Ending Date"; Rec."Ending Date") { }
-                field("Addition %"; Rec."Addition %") { }
+                field(ResponsibilityCenter; Rec.ResponsibilityCenter) { }
+                field(AdditionCode; Rec.AdditionCode) { }
+                field(GeneralProductPostingGroup; Rec.GeneralProductPostingGroup) { }
+                field(StartingDate; Rec.StartingDate) { }
+                field(EndingDate; Rec."EndingDate") { }
+                field(AdditionPercentage; Rec."AdditionPercentage") { }
             }
         }
         area(FactBoxes)
         {
-            systempart(Control50008; Links)
-            {
-            }
-            systempart(Control50009; Notes)
-            {
-            }
+            systempart(Links; Links) { }
+            systempart(Notes; Notes) { }
         }
     }
 
@@ -51,7 +39,7 @@ page 50502 "HISAddition Rates"
                 Image = ExecuteBatch;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = report "HISUpdate Addition";
+                RunObject = report HISUpdateAddition;
             }
         }
     }

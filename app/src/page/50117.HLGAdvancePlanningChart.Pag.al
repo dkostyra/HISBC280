@@ -132,7 +132,7 @@ SourceLineNoC42OnAfterValidate;
 end;
 }
 }
-repeater(Control67430)
+repeater(RepeaterCtrl)
 {
 ShowCaption = false;
 field("Entry No."; Rec."Entry No.")

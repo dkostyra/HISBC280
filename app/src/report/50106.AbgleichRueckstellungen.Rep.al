@@ -173,7 +173,7 @@ report 50106 "HISAbgleich Rueckstellungen"
                         TempLedgerEntryMatchBuffer."Entry No." := NextEntryNo;
                         NextEntryNo += 1;
                         TempLedgerEntryMatchBuffer."Bal. Account No." := GLIntegration.Code;
-                        TempLedgerEntryMatchBuffer."Account Type" := ENum::"Matching Ledger Account Type"::vendor;
+                        TempLedgerEntryMatchBuffer."Account Type" := Enum::"Matching Ledger Account Type"::Vendor;
                         TempLedgerEntryMatchBuffer."Document No." := JobNo;
                         if DeActAmt > 0 then
                             TempLedgerEntryMatchBuffer."Account No." := GLIntegration."Debit Account Deactivation"
@@ -209,18 +209,20 @@ report 50106 "HISAbgleich Rueckstellungen"
 
     local procedure CalcAmtResource(JobNo: Code[20]): Decimal
     var
-        JobLEntry: Record "Job Ledger Entry";
-        rRes: Record Resource;
+        JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
+        JobLedgerEntry: Record "Job Ledger Entry";
+        Resource: Record Resource;
     begin
-        JobLEntry.SetRange("Job No.", JobNo);
-        JobLEntry.SetRange(Type, JobLEntry.Type::Resource);
+        JobLedgerEntry.SetRange("Job No.", JobNo);
+        JobLedgerEntry.SetRange(Type, JobLedgerEntry.Type::Resource);
         //JobLEntry.SETFILTER("Document No.",'%1','');
-        JobLEntry.SetRange(JobLEntry.KVSPSAPostPurchInvLedgEntry, 0);
-        if JobLEntry.FindSet() then
+        JobLedgerEntry.SetRange(JobLedgerEntry.KVSPSAPostPurchInvLedgEntry, 0);
+        if JobLedgerEntry.FindSet() then
             repeat
-                rRes.Get(JobLEntry."No.");
-                if rRes."KVSPSAUse Purch. Inv. Ledger" then
-                    TotalResAmt += JobLEntry."Total Cost (LCY)" - JobLEntry."HISOverhead Level 1 (LCY)";
-            until JobLEntry.Next() = 0;
+                JobLedgerEntry.GetAdditionEntry(JobLedgerEntryAdd);
+                Resource.Get(JobLedgerEntry."No.");
+                if Resource."KVSPSAUse Purch. Inv. Ledger" then
+                    TotalResAmt += JobLedgerEntry."Total Cost (LCY)" - JobLedgerEntryAdd.OverheadLevel1LCY;
+            until JobLedgerEntry.Next() = 0;
     end;
 }

@@ -14,7 +14,7 @@ page 50114 "HISEquipment Missing Resources"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("No."; Rec."No.") { }
                 field(Type; Rec.Type) { }

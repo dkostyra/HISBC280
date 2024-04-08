@@ -16,7 +16,7 @@ page 50099 "HISTable Information"
     {
         area(content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Company Name"; "Company Name") { }
                 field("Table No."; "Table No.") { }

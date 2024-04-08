@@ -1,4 +1,4 @@
-pageextension 50278 HISpageextension50278 extends KVSKBACommissionJournal
+pageextension 50278 HISKVSKBACommissionJournal extends KVSKBACommissionJournal
 {
     layout
     {

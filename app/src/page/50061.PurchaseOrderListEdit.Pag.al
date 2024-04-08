@@ -29,7 +29,7 @@ page 50061 "HISPurchase Order List Edit"
     {
         area(Content)
         {
-            repeater(Control1)
+            repeater(RepeaterCtrl)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.") { }
@@ -190,11 +190,11 @@ page 50061 "HISPurchase Order List Edit"
                               "Date Filter" = field("Date Filter");
                 Visible = true;
             }
-            systempart(Control1900383207; Links)
+            systempart(Links; Links)
             {
                 Visible = false;
             }
-            systempart(Control1905767507; Notes)
+            systempart(Notes; Notes)
             {
                 Visible = true;
             }

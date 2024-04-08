@@ -48,11 +48,11 @@ page 50800 "HISOutline Agreement Setup"
         }
         area(FactBoxes)
         {
-            systempart(Control50001; Links)
+            systempart(Links; Links)
             {
                 Visible = false;
             }
-            systempart(Control50000; Notes)
+            systempart(Notes; Notes)
             {
                 Visible = false;
             }

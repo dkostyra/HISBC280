@@ -12,7 +12,7 @@ page 50080 "HISAssembly Spare Parts"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Item No."; Rec."Item No.")
                 {

@@ -9,7 +9,7 @@ page 50091 "HISAudit Type Sequence  Sub"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Starting Date"; Rec."Starting Date") { }
                 field("Ending Date"; Rec."Ending Date") { }

@@ -9,7 +9,7 @@ page 50118 "Add Contacts to Mailing Group"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Contact No."; Rec."Contact No.") { }
                 field("Mailing Group Code"; Rec."Mailing Group Code") { }

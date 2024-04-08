@@ -73,6 +73,28 @@ tableextension 50038 HISJob extends Job
                         Error(C_KVS_NoAllowancetoChangeStatusErr, UserSetupLoc.FieldCaption("HISAllow Job Status Change"));
             end;
         }
+        modify("KVSPSAResponsibility Center")
+        {
+            trigger OnAfterValidate()
+            var
+                NewAdditionRate, ExistingAdditionRate : Record HISAdditionRate;
+            begin
+                ExistingAdditionRate.Reset();
+                ExistingAdditionRate.SetRange(JobNo, Rec."No.");
+                if ExistingAdditionRate.FindSet(true) then
+                    repeat
+                        if not NewAdditionRate.Get(
+                          Rec."KVSPSAResponsibility Center", ExistingAdditionRate.JobNo, ExistingAdditionRate.AdditionCode, ExistingAdditionRate.GeneralProductPostingGroup, ExistingAdditionRate.StartingDate)
+                        then begin
+                            NewAdditionRate := ExistingAdditionRate;
+                            NewAdditionRate.ResponsibilityCenter := Rec."KVSPSAResponsibility Center";
+                            NewAdditionRate.UpdateDefaultRate();
+                            NewAdditionRate.Insert();
+                            ExistingAdditionRate.Delete(false);
+                        end;
+                    until ExistingAdditionRate.Next() = 0;
+            end;
+        }
         // ToDo : Job Status
         // modify(Status)
         // {
@@ -665,12 +687,12 @@ tableextension 50038 HISJob extends Job
             DataClassification = CustomerContent;
 
             Editable = false;
-            TableRelation = "HISJob Loss Reason";
+            TableRelation = HISJobLossReason;
         }
         field(50521; "HISJob Loss Reason Description"; Text[50])
         {
-            AccessByPermission = tabledata "HISJob Loss Reason" = R;
-            CalcFormula = lookup("HISJob Loss Reason".Description where(Code = field("HISJob Loss Reason Code")));
+            AccessByPermission = tabledata HISJobLossReason = R;
+            CalcFormula = lookup(HISJobLossReason.Description where(Code = field("HISJob Loss Reason Code")));
             Caption = 'Job Loss Reason Description';
 
             Editable = false;
@@ -753,6 +775,21 @@ tableextension 50038 HISJob extends Job
     {
         key(HISKey1; HISLost) { }
     }
+
+    trigger OnBeforeRename()
+    var
+        NewAdditionRate, ExistingAdditionRate : Record HISAdditionRate;
+    begin
+        ExistingAdditionRate.SetRange(JobNo, xRec."No.");
+        if not ExistingAdditionRate.FindSet(true) then
+            exit;
+        repeat
+            NewAdditionRate := ExistingAdditionRate;
+            NewAdditionRate.JobNo := Rec."No.";
+            NewAdditionRate.Insert(false);
+        until ExistingAdditionRate.Next() = 0;
+        ExistingAdditionRate.DeleteAll(false);
+    end;
 
     //Unsupported feature: Property Deletion (Local) on "JobLedgEntryExist(PROCEDURE 5)".
 
@@ -1120,9 +1157,6 @@ tableextension 50038 HISJob extends Job
     begin
     end;
 
-    local procedure _HIS_()
-    begin
-    end;
 
     procedure ShowPSPWithBudgetSales(OnlyOpenPSPLinesPar: Boolean)
     var

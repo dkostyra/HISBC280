@@ -32,7 +32,7 @@ page 50600 "HISJob Forecast Detail Subform"
     {
         area(Content)
         {
-            repeater(Control50060)
+            repeater(RepeaterCtrl)
             {
                 IndentationControls = Description;
                 ShowCaption = false;

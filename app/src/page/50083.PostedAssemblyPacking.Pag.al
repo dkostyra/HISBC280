@@ -15,7 +15,7 @@ page 50083 "HISPosted Assembly Packing"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field(Position; Rec.Position) { }
                 field(Quantity; Rec.Quantity) { }

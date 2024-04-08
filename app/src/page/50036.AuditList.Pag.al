@@ -19,7 +19,7 @@ page 50036 "HISAudit List"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("No."; Rec."No.") { }
                 field(Description; Rec.Description) { }

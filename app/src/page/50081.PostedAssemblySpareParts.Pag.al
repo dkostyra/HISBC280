@@ -16,7 +16,7 @@ page 50081 "HISPosted Assembly Spare Parts"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Item No."; Rec."Item No.") { }
                 field("Bin Code"; Rec."Bin Code") { }

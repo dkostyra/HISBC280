@@ -43,11 +43,11 @@ page 50067 "HISGuarantor Card"
             //     Description = 'KVS Visible TRUE';
             //     Visible = true;
             // }
-            systempart(Control50014; Links)
+            systempart(Links; Links)
             {
                 Visible = false;
             }
-            systempart(Control50013; Notes)
+            systempart(Notes; Notes)
             {
             }
         }

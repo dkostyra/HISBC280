@@ -81,11 +81,11 @@ page 50610 "HISJob Reporting Setup"
         }
         area(FactBoxes)
         {
-            systempart(Control50008; Links)
+            systempart(Links; Links)
             {
                 Visible = false;
             }
-            systempart(Control50009; Notes)
+            systempart(Notes; Notes)
             {
                 Visible = false;
             }

@@ -17,7 +17,7 @@ page 50006 "HISPurchase Line Relationships"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Document Type"; Rec."Document Type")
                 {

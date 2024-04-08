@@ -9,7 +9,7 @@ page 50054 "HISEquipment Spare Parts Sub"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Code"; Rec.Code) { }
                 field(Description; Rec.Description) { }

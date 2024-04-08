@@ -12,7 +12,7 @@ page 50087 "HISEquipment Assign Inv"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Equipment No."; Rec."Equipment No.") { }
                 field(Type; Rec.Type) { }

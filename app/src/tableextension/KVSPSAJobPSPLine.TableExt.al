@@ -1,25 +1,18 @@
-tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
+tableextension 50205 HISKVSPSAJobPSPLine extends KVSPSAJobPSPLine
 {
     DataCaptionFields = "Job No.", "Version No.", "Line No.";
     fields
     {
-        modify(type)
+        modify("Job Progress %")
         {
-            trigger onaftervalidate()
-            var
-                ExtPSAJobPSPLine: codeunit HISExtPSAJobPSPLine;
+            trigger OnBeforeValidate()
             begin
-                if (Rec.Type = Rec.Type::"Work Package") and
-                    (Rec."Line No." <> 0)
-                then begin
-                    Rec."Starting Date" := ExtPSAJobPSPLine.GetStartingDate(rec);
-                    Rec."Ending Date" := ExtPSAJobPSPLine.GetEndingDAte(rec);
-                end;
+                Rec."Job Progress %" := Round(Rec."Job Progress %", 0.01);
             end;
         }
         modify("No.")
         {
-            trigger onaftervalidate()
+            trigger OnAfterValidate()
             var
                 KVSPSAWorkPackage: Record "KVSPSAWork Package";
             begin
@@ -31,62 +24,67 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
                 Rec."HISEffort Range Code" := KVSPSAWorkPackage."HISEffort Range Code";
             end;
         }
-        modify("Work status")
+        modify(PSPStatus)
         {
-            trigger onbeforevalidate()
-            begin
-                CheckWorkStatus();
-            end;
-
-            trigger onaftervalidate()
+            trigger OnAfterValidate()
             var
-                ExtPSAJobPSPLine: codeunit HISExtPSAJobPSPLine;
-                LineStatusQuoteErr: Label 'Line %1 %2 %3 is still on Quote.', Comment = '%1 = PositionNo,%2 =No ,%3 = Description';
-            begin
-                IF NOT ExtPSAJobPSPLine.IsPostingInQuoteAllowed(Rec) AND
-                   (Rec."Work Status" in [Enum::KVSPSAWorkStatusType::"in progress", Enum::KVSPSAWorkStatusType::open]) AND
-                   (Rec.PSPStatus = Enum::"Job Status"::Quote)
-                THEN
-                    ERROR(LineStatusQuoteErr, "Position No.", "No.", Description);
-            end;
-        }
-        modify(PSPstatus)
-        {
-            Trigger onafterValidate()
-            var
-                ExtPSAJobPSPLine: codeunit HISExtPSAJobPSPLine;
+                ExtPSAJobPSPLine: Codeunit HISExtPSAJobPSPLine;
                 StatusChangeWithEntriesErr: Label 'Job ledger entries exist for WBS line %1 %2, %3. You can no longer select the Quote status.', Comment = '%1 = ,%2 = ,%3 = ';
             begin
-                IF NOT ExtPSAJobPSPLine.IsPostingInQuoteAllowed(Rec) AND
-                   (Rec."Work Status" = Enum::KVSPSAWorkStatusType::"in progress") AND
-                   (Rec.PSPstatus = Enum::"Job Status"::Quote)
-                THEN
-                    REc."Work Status" := REc."Work Status"::open;
-
-                IF NOT ExtPSAJobPSPLine.IsPostingInQuoteAllowed(Rec) AND
+                if not ExtPSAJobPSPLine.IsPostingInQuoteAllowed(Rec) and
+                   (Rec."Work Status" = Enum::KVSPSAWorkStatusType::"in progress") and
                    (Rec.PSPStatus = Enum::"Job Status"::Quote)
-                THEN BEGIN
-                    Rec.CALCFIELDS("Usage Quantity (Base)", "Sale Quantity (Base)");
-                    IF (Rec."Sale Quantity (Base)" <> 0) OR
+                then
+                    Rec."Work Status" := Rec."Work Status"::open;
+
+                if not ExtPSAJobPSPLine.IsPostingInQuoteAllowed(Rec) and
+                   (Rec.PSPStatus = Enum::"Job Status"::Quote)
+                then begin
+                    Rec.CalcFields("Usage Quantity (Base)", "Sale Quantity (Base)");
+                    if (Rec."Sale Quantity (Base)" <> 0) or
                         (Rec."Usage Quantity (Base)" <> 0)
-                    THEN
+                    then
                         Error(StatusChangeWithEntriesErr, Rec.FieldCaption("Job No."), Rec."Job No.", GetLineNoAndUniquePos());
-                END;
+                end;
             end;
         }
-        modify("Job Progress %")
+        modify(Type)
         {
-            trigger onBeforevalidate()
+            trigger OnAfterValidate()
+            var
+                ExtPSAJobPSPLine: Codeunit HISExtPSAJobPSPLine;
             begin
-                Rec."Job Progress %" := Round(Rec."Job Progress %", 0.01);
+                if (Rec.Type = Rec.Type::"Work Package") and
+                    (Rec."Line No." <> 0)
+                then begin
+                    Rec."Starting Date" := ExtPSAJobPSPLine.GetStartingDate(Rec);
+                    Rec."Ending Date" := ExtPSAJobPSPLine.GetEndingDate(Rec);
+                end;
             end;
         }
         modify("Unit Cost (LCY)")
         {
             Description = 'KVS Editable no';
-
         }
+        modify("Work Status")
+        {
+            trigger OnBeforeValidate()
+            begin
+                CheckWorkStatus();
+            end;
 
+            trigger OnAfterValidate()
+            var
+                ExtPSAJobPSPLine: Codeunit HISExtPSAJobPSPLine;
+                LineStatusQuoteErr: Label 'Line %1 %2 %3 is still on Quote.', Comment = '%1 = PositionNo,%2 =No ,%3 = Description';
+            begin
+                if not ExtPSAJobPSPLine.IsPostingInQuoteAllowed(Rec) and
+                   (Rec."Work Status" in [Enum::KVSPSAWorkStatusType::"in progress", Enum::KVSPSAWorkStatusType::open]) and
+                   (Rec.PSPStatus = Enum::"Job Status"::Quote)
+                then
+                    Error(LineStatusQuoteErr, "Position No.", "No.", Description);
+            end;
+        }
         field(50000; "HISCustomer Reference"; Code[30])
         {
             Caption = 'Customer Reference';
@@ -168,7 +166,7 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             Caption = 'Supplement Number';
             DataClassification = CustomerContent;
             Description = 'HIS.DAKO';
-            TableRelation = "HISSupplement Number".Code;
+            TableRelation = HISSupplementNumber.Code;
         }
         field(50100; "HISCalc. Amount"; Decimal)
         {
@@ -190,7 +188,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'PSP Overhead Level 1 (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50501; "HISPSP Overhead Level 2 (LCY)"; Decimal)
@@ -200,7 +197,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'PSP Overhead Level 2 (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50502; "HISPSPAdministration Oh. (LCY)"; Decimal)
@@ -210,7 +206,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'PSP Administration Overhead (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50503; "HISPSP Sales Overhead (LCY)"; Decimal)
@@ -220,7 +215,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'PSP Sales Overhead (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50504; "HISPSP Risk Overhead (LCY)"; Decimal)
@@ -230,7 +224,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'PSP Risk Overhead (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50505; "HISPSP Interest Overhead (LCY)"; Decimal)
@@ -240,7 +233,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'PSP Interest Overhead (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50509; "HISPSPTotalCost with Oh (LCY)"; Decimal)
@@ -250,7 +242,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'PSP Total Cost including Overhead (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50510; "HISBudgetOverheadLevel 1 (LCY)"; Decimal)
@@ -265,7 +256,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
                       "PSP Line No." = field("Line No."),
                       "Sales Budget" = const(false)));
             Caption = 'Budget Overhead Level 1 (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -281,7 +271,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
                       "PSP Line No." = field("Line No."),
                       "Sales Budget" = const(false)));
             Caption = 'Budget Overhead Level 2 (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -297,7 +286,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
                              "PSP Line No." = field("Line No."),
                              "Sales Budget" = const(false)));
             Caption = 'Budget Administration Overhead (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -313,7 +301,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
                     "PSP Line No." = field("Line No."),
                     "Sales Budget" = const(false)));
             Caption = 'Budget Sales Overhead (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -329,7 +316,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
                    "PSP Line No." = field("Line No."),
                    "Sales Budget" = const(false)));
             Caption = 'Budget Risk Overhead (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -345,7 +331,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
                        "PSP Line No." = field("Line No."),
                        "Sales Budget" = const(false)));
             Caption = 'Budget Interest Overhead (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -361,7 +346,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
                               "PSP Line No." = field("Line No."),
                               "Sales Budget" = const(false)));
             Caption = 'Budget Total Cost including Overhead (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -370,17 +354,16 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("Job Ledger Entry"."HISOverhead Level 1 (LCY)" where(
-                "Job No." = field("Job No."),
-                  "Entry Type" = const(Usage),
-                  "Posting Date" = field("Date Filter"),
-                  "KVSPSAWork Package Code" = field("No."),
-                  "KVSPSAPhase Code" = field("Phase Code"),
-                  "KVSPSATask Code" = field("Task Code"),
-                  "KVSPSAStep Code" = field("Step Code"),
-                  "KVSADVDeposit Code" = const('')));
+            CalcFormula = sum(HISJobLedgerEntryAdd.OverheadLevel1LCY where(
+                JobNo = field("Job No."),
+                EntryType = const(Usage),
+                PostingDate = field("Date Filter"),
+                WorkPackageCode = field("No."),
+                PhaseCode = field("Phase Code"),
+                TaskCode = field("Task Code"),
+                StepCode = field("Step Code"),
+                ADVDepositCode = const('')));
             Caption = 'Usage Overhead Level 1 (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -389,17 +372,16 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("Job Ledger Entry"."HISOverhead Level 2 (LCY)" where(
-                "Job No." = field("Job No."),
-                  "Entry Type" = const(Usage),
-                  "Posting Date" = field("Date Filter"),
-                  "KVSPSAWork Package Code" = field("No."),
-                  "KVSPSAPhase Code" = field("Phase Code"),
-                  "KVSPSATask Code" = field("Task Code"),
-                  "KVSPSAStep Code" = field("Step Code"),
-                  "KVSADVDeposit Code" = const('')));
+            CalcFormula = sum(HISJobLedgerEntryAdd.OverheadLevel2LCY where(
+                JobNo = field("Job No."),
+                EntryType = const(Usage),
+                PostingDate = field("Date Filter"),
+                WorkPackageCode = field("No."),
+                PhaseCode = field("Phase Code"),
+                TaskCode = field("Task Code"),
+                StepCode = field("Step Code"),
+                ADVDepositCode = const('')));
             Caption = 'Usage Overhead Level 2 (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -408,17 +390,16 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("Job Ledger Entry"."HISAdministrationOverhead(LCY)" where(
-                "Job No." = field("Job No."),
-                         "Entry Type" = const(Usage),
-                         "Posting Date" = field("Date Filter"),
-                         "KVSPSAWork Package Code" = field("No."),
-                         "KVSPSAPhase Code" = field("Phase Code"),
-                         "KVSPSATask Code" = field("Task Code"),
-                         "KVSPSAStep Code" = field("Step Code"),
-                         "KVSADVDeposit Code" = const('')));
+            CalcFormula = sum(HISJobLedgerEntryAdd.AdministrationOverheadLCY where(
+                JobNo = field("Job No."),
+                EntryType = const(Usage),
+                PostingDate = field("Date Filter"),
+                WorkPackageCode = field("No."),
+                PhaseCode = field("Phase Code"),
+                TaskCode = field("Task Code"),
+                StepCode = field("Step Code"),
+                ADVDepositCode = const('')));
             Caption = 'Usage Administration Overhead (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -427,17 +408,16 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("Job Ledger Entry"."HISSales Overhead (LCY)" where(
-                "Job No." = field("Job No."),
-                "Entry Type" = const(Usage),
-                "Posting Date" = field("Date Filter"),
-                "KVSPSAWork Package Code" = field("No."),
-                "KVSPSAPhase Code" = field("Phase Code"),
-                "KVSPSATask Code" = field("Task Code"),
-                "KVSPSAStep Code" = field("Step Code"),
-                "KVSADVDeposit Code" = const('')));
+            CalcFormula = sum(HISJobLedgerEntryAdd.SalesOverheadLCY where(
+                JobNo = field("Job No."),
+                EntryType = const(Usage),
+                PostingDate = field("Date Filter"),
+                WorkPackageCode = field("No."),
+                PhaseCode = field("Phase Code"),
+                TaskCode = field("Task Code"),
+                StepCode = field("Step Code"),
+                ADVDepositCode = const('')));
             Caption = 'Usage Sales Overhead (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -446,17 +426,16 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("Job Ledger Entry"."HISRisk Overhead (LCY)" where(
-                "Job No." = field("Job No."),
-                "Entry Type" = const(Usage),
-                "Posting Date" = field("Date Filter"),
-                "KVSPSAWork Package Code" = field("No."),
-                "KVSPSAPhase Code" = field("Phase Code"),
-                "KVSPSATask Code" = field("Task Code"),
-                "KVSPSAStep Code" = field("Step Code"),
-                "KVSADVDeposit Code" = const('')));
+            CalcFormula = sum(HISJobLedgerEntryAdd.RiskOverheadLCY where(
+                JobNo = field("Job No."),
+                EntryType = const(Usage),
+                PostingDate = field("Date Filter"),
+                WorkPackageCode = field("No."),
+                PhaseCode = field("Phase Code"),
+                TaskCode = field("Task Code"),
+                StepCode = field("Step Code"),
+                ADVDepositCode = const('')));
             Caption = 'Usage Risk Overhead (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -465,17 +444,16 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("Job Ledger Entry"."HISInterest Overhead (LCY)" where(
-                "Job No." = field("Job No."),
-                   "Entry Type" = const(Usage),
-                   "Posting Date" = field("Date Filter"),
-                   "KVSPSAWork Package Code" = field("No."),
-                   "KVSPSAPhase Code" = field("Phase Code"),
-                   "KVSPSATask Code" = field("Task Code"),
-                   "KVSPSAStep Code" = field("Step Code"),
-                   "KVSADVDeposit Code" = const('')));
+            CalcFormula = sum(HISJobLedgerEntryAdd.InterestOverheadLCY where(
+                JobNo = field("Job No."),
+                EntryType = const(Usage),
+                PostingDate = field("Date Filter"),
+                WorkPackageCode = field("No."),
+                PhaseCode = field("Phase Code"),
+                TaskCode = field("Task Code"),
+                StepCode = field("Step Code"),
+                ADVDepositCode = const('')));
             Caption = 'Usage Interest Overhead (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -484,17 +462,16 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("Job Ledger Entry"."HISTotalCostwithOverhead (LCY)" where(
-                "Job No." = field("Job No."),
-                          "Entry Type" = const(Usage),
-                          "Posting Date" = field("Date Filter"),
-                          "KVSPSAWork Package Code" = field("No."),
-                          "KVSPSAPhase Code" = field("Phase Code"),
-                          "KVSPSATask Code" = field("Task Code"),
-                          "KVSPSAStep Code" = field("Step Code"),
-                          "KVSADVDeposit Code" = const('')));
+            CalcFormula = sum(HISJobLedgerEntryAdd.TotalCostwithOverheadLCY where(
+                JobNo = field("Job No."),
+                EntryType = const(Usage),
+                PostingDate = field("Date Filter"),
+                WorkPackageCode = field("No."),
+                PhaseCode = field("Phase Code"),
+                TaskCode = field("Task Code"),
+                StepCode = field("Step Code"),
+                ADVDepositCode = const('')));
             Caption = 'Usage Total Cost including Overhead (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -505,7 +482,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'Forecast Overhead Level 1 (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50531; "HISFC Overhead Level 2 (LCY)"; Decimal)
@@ -515,7 +491,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'Forecast Overhead Level 2 (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50532; "HISFC Administration Oh. (LCY)"; Decimal)
@@ -525,7 +500,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'Forecast Administration Overhead (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50533; "HISFC Sales Overhead (LCY)"; Decimal)
@@ -535,7 +509,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'Forecast Sales Overhead (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50534; "HISFC Risk Overhead (LCY)"; Decimal)
@@ -545,7 +518,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'Forecast Risk Overhead (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50535; "HISFC Interest Overhead (LCY)"; Decimal)
@@ -555,7 +527,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'Forecast Interest Overhead (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50539; "HISFCTotal Cost with Oh. (LCY)"; Decimal)
@@ -565,7 +536,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'Forecast Total Cost including Overhead (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50590; "HISSubtPSPTotal Cost w Oh(LCY)"; Decimal)
@@ -575,7 +545,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'Subtotal PSP Total Cost including Overhead (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50591; "HISSubtBudgTotalCost w Oh(LCY)"; Decimal)
@@ -585,7 +554,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'Subtotal Budget Total Cost including Overhead (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50592; "HISSubtUsgTotal Cost w Oh(LCY)"; Decimal)
@@ -595,7 +563,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'Subtotal Usage Total Cost including Overhead (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50593; "HISSubtFCTotal Cost w Oh(LCY)"; Decimal)
@@ -605,7 +572,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'Subtotal Forecast Total Cost including Overhead (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50600; "HISQuantity FC"; Decimal)
@@ -614,7 +580,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             Caption = 'Forecast Quantity';
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
-
             Editable = false;
         }
         field(50601; "HISTotal Cost (LCY) FC"; Decimal)
@@ -624,7 +589,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'Forecast Total Cost (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50602; "HISTotal Price (LCY) FC"; Decimal)
@@ -634,7 +598,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'Forecast Total Price (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50605; "HISSubtotal Quantity FC"; Decimal)
@@ -643,7 +606,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             Caption = 'Subtotal Forecast Quantity';
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
-
             Editable = false;
         }
         field(50606; "HISSubtotalTotal Cost (LCY) FC"; Decimal)
@@ -652,20 +614,17 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             AutoFormatType = 2;
             Caption = 'Subtotal Forecast Total Cost (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50610; HISAddendum; Boolean)
         {
             Caption = 'Addendum';
             DataClassification = CustomerContent;
-
         }
         field(50611; "HISEffort Range Code"; Code[20])
         {
             Caption = 'Effort Range Code';
             DataClassification = CustomerContent;
-
             TableRelation = "HISEffort Range";
         }
         field(50615; "HISCommitment w OH Lvl 1 (LCY)"; Decimal)
@@ -678,7 +637,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
                       "KVSPSATask Code" = field("Task Code"),
                       "KVSPSAStep Code" = field("Step Code")));
             Caption = 'Commitment with Overhead Level 1 (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -687,7 +645,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'Subtotal Commitment with Overhead Level 1 (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50617; "HISCommitment w OH Lvl 2 (LCY)"; Decimal)
@@ -700,7 +657,6 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
                       "KVSPSATask Code" = field("Task Code"),
                       "KVSPSAStep Code" = field("Step Code")));
             Caption = 'Commitment with Overhead Level 2 (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -709,24 +665,20 @@ tableextension 50205 "HISKVSPSAJobPSPLine" extends KVSPSAJobPSPLine
             BlankZero = true;
             Caption = 'Subtotal Commitment with Overhead Level 2 (LCY)';
             DataClassification = CustomerContent;
-
             Editable = false;
         }
         field(50800; HISOutlineAgreementPerformance; Boolean)
         {
             Caption = 'Outline Agreement Performance';
             DataClassification = CustomerContent;
-
         }
         field(50801; "HISOutline Agreement No."; Code[20])
         {
             Caption = 'Outline Agreement No.';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = "HISOutline Agreement";
         }
-
     }
     keys
     {

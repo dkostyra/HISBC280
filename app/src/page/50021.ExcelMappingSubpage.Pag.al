@@ -17,7 +17,7 @@ page 50021 "HISExcel Mapping Subpage"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Report No."; Rec."Report No.")
                 {

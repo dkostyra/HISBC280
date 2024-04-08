@@ -18,7 +18,7 @@ page 50207 "HISPayroll Data Buffer List"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Line No."; Rec."Line No.") { }
                 field("Pay Type"; Rec."Pay Type") { }

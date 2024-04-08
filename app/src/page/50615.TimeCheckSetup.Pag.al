@@ -35,11 +35,11 @@ page 50615 "HISTime Check Setup"
         }
         area(FactBoxes)
         {
-            systempart(LinksCtrl; Links)
+            systempart(Links; Links)
             {
                 Visible = false;
             }
-            systempart(NotesCtrl; Notes)
+            systempart(Notes; Notes)
             {
                 Visible = false;
             }

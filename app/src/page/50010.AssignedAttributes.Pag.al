@@ -18,7 +18,7 @@ page 50010 "HISAssigned Attributes"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field(Reference; Rec.Reference) { }
                 field(Name; GetName())

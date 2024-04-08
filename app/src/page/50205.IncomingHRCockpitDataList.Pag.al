@@ -22,7 +22,7 @@ page 50205 "Incoming HR Cockpit Data List"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Entry No."; Rec."Entry No.") { }
                 field(Description; Rec.Description) { }

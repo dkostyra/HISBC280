@@ -1,17 +1,11 @@
-page 50500 "HISAddition Setup"
+page 50500 HISAdditionSetup
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-29  stw     54           created
-
     Caption = 'Addition Setup';
     DeleteAllowed = false;
     InsertAllowed = false;
-    SourceTable = "HISAddition Setup";
+    SourceTable = HISAdditionSetup;
+    UsageCategory = Administration;
 
     layout
     {
@@ -20,19 +14,19 @@ page 50500 "HISAddition Setup"
             group(General)
             {
                 Caption = 'General';
-                field("HISSales Overhead Addition"; Rec."HISSales Overhead Addition") { }
-                field("Administr. Overhead Addition"; Rec."Administr. Overhead Addition") { }
-                field("Risk Overhead Addition"; Rec."Risk Overhead Addition") { }
-                field("Interest Overhead Addition"; Rec."Interest Overhead Addition") { }
-                field("Ovrhd Level 1 Not in Unit Cost"; Rec."Ovrhd Level 1 Not in Unit Cost") { }
+                field(SalesOverheadAddition; Rec.SalesOverheadAddition) { }
+                field(AdministrOverheadAddition; Rec.AdministrOverheadAddition) { }
+                field(RiskOverheadAddition; Rec.RiskOverheadAddition) { }
+                field(InterestOverheadAddition; Rec.InterestOverheadAddition) { }
+                field(OverheadLevel1NotInUnitCost; Rec.OverheadLevel1NotInUnitCost) { }
             }
         }
         area(FactBoxes)
         {
-            systempart(Control50001; Links)
+            systempart(Links; Links)
             {
             }
-            systempart(Control50000; Notes)
+            systempart(Notes; Notes)
             {
             }
         }
@@ -42,17 +36,13 @@ page 50500 "HISAddition Setup"
     {
         area(Reporting)
         {
-            action("Update Additions")
+            action("UpdateAdditions")
             {
                 Caption = 'Update Additions';
                 Image = ExecuteBatch;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = report "HISUpdate Addition";
-            }
-            action(Action50011)
-            {
-                Caption = 'Action50011';
+                RunObject = report HISUpdateAddition;
             }
         }
     }

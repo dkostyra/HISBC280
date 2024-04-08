@@ -9,7 +9,7 @@ page 50086 "HISUser Responsibilities"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("User ID"; Rec."User ID")
                 {

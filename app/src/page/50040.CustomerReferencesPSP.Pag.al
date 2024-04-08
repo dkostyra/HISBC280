@@ -16,7 +16,7 @@ page 50040 "HISCustomer References PSP"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Customer Reference No."; Rec."Customer Reference No.") { }
                 field("Customer No."; Rec."Customer No.") { }

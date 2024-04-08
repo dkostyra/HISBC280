@@ -1,4 +1,4 @@
-pageextension 50472 HISpageextension50472 extends CreateAbsencesApplTVX
+pageextension 50472 HISCreateAbsencesApplTVX extends CreateAbsencesApplTVX
 {
     // DS01 30.10.2020 Anpassungen bzgl. Agiles Vertreter
     // DS02 16.11.2020 Neues Feld im Zeitkonto bzgl. Abfrage Heiligabend/Silvester

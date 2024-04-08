@@ -11,7 +11,7 @@ page 50028 "HISEquipment Entry SubPage"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Equipment No."; Rec."Equipment No.") { }
                 field("Entry No."; Rec."Entry No.")

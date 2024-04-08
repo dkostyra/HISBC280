@@ -41,7 +41,7 @@ pageextension 50039 "HISJob Ledger Entries" extends "Job Ledger Entries"
             field("HISJob Account No."; Rec."KVSPSAJob Account No.")
             {
                 ApplicationArea = All;
-
+                Editable = false;
             }
         }
         addafter("Job Posting Group")
@@ -49,45 +49,45 @@ pageextension 50039 "HISJob Ledger Entries" extends "Job Ledger Entries"
             field("HISOutline Agreement No."; Rec."HISOutline Agreement No.")
             {
                 ApplicationArea = All;
-
+                Editable = false;
             }
         }
         addafter("Total Cost (LCY)")
         {
-            field("HISOverhead Level 1 (LCY)"; Rec."HISOverhead Level 1 (LCY)")
+            field("HISOverhead Level 1 (LCY)"; JobLedgerEntryAdd.OverheadLevel1LCY)
             {
                 ApplicationArea = All;
-
+                Editable = false;
             }
-            field("HISOverhead Level 2 (LCY)"; Rec."HISOverhead Level 2 (LCY)")
+            field("HISOverhead Level 2 (LCY)"; JobLedgerEntryAdd.OverheadLevel2LCY)
             {
                 ApplicationArea = All;
-
+                Editable = false;
             }
-            field("HISAdministrationOverhead(LCY)"; Rec."HISAdministrationOverhead(LCY)")
+            field("HISAdministrationOverhead(LCY)"; JobLedgerEntryAdd.AdministrationOverheadLCY)
             {
                 ApplicationArea = All;
-
+                Editable = false;
             }
-            field("HISSales Overhead (LCY)"; Rec."HISSales Overhead (LCY)")
+            field("HISSales Overhead (LCY)"; JobLedgerEntryAdd.SalesOverheadLCY)
             {
                 ApplicationArea = All;
-
+                Editable = false;
             }
-            field("HISRisk Overhead (LCY)"; Rec."HISRisk Overhead (LCY)")
+            field("HISRisk Overhead (LCY)"; JobLedgerEntryAdd.RiskOverheadLCY)
             {
                 ApplicationArea = All;
-
+                Editable = false;
             }
-            field("HISInterest Overhead (LCY)"; Rec."HISInterest Overhead (LCY)")
+            field("HISInterest Overhead (LCY)"; JobLedgerEntryAdd.InterestOverheadLCY)
             {
                 ApplicationArea = All;
-
+                Editable = false;
             }
-            field("HISTotalCostwithOverhead (LCY)"; Rec."HISTotalCostwithOverhead (LCY)")
+            field("HISTotalCostwithOverhead (LCY)"; JobLedgerEntryAdd.TotalCostwithOverheadLCY)
             {
                 ApplicationArea = All;
-
+                Editable = false;
             }
         }
         addafter("Ledger Entry No.")
@@ -95,7 +95,6 @@ pageextension 50039 "HISJob Ledger Entries" extends "Job Ledger Entries"
             field("HISPrice Source Document No."; Rec."HISPrice Source Document No.")
             {
                 ApplicationArea = All;
-
             }
         }
     }
@@ -118,5 +117,12 @@ pageextension 50039 "HISJob Ledger Entries" extends "Job Ledger Entries"
             }
         }
     }
-}
 
+    trigger OnAfterGetRecord()
+    begin
+        Rec.GetAdditionEntry(JobLedgerEntryAdd);
+    end;
+
+    var
+        JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
+}

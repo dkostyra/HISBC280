@@ -640,6 +640,7 @@ codeunit 50601 "Job Forecast Functions Detail"
 
     local procedure CreateHistJobLedger(var JobForecastDetailLineVar: Record "HISJob Forecast Detail Line")
     var
+        JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
         JobLedgerEntryLoc: Record "Job Ledger Entry";
         FCHistDataLoc: Record "KVSPSAFC Hist. Data";
         NextNoLoc: Integer;
@@ -692,13 +693,14 @@ codeunit 50601 "Job Forecast Functions Detail"
             FCHistDataLoc."Description 2" := JobLedgerEntryLoc."Description 2";
             // ToDo : Advance
             //FCHistDataLoc."Pre Payment" := Advance;
-            FCHistDataLoc."HISOverhead Level 1 (LCY)" := JobLedgerEntryLoc."HISOverhead Level 1 (LCY)";
-            FCHistDataLoc."HISOverhead Level 2 (LCY)" := JobLedgerEntryLoc."HISOverhead Level 2 (LCY)";
-            FCHistDataLoc."HISAdministrationOverhead(LCY)" := JobLedgerEntryLoc."HISAdministrationOverhead(LCY)";
-            FCHistDataLoc."HISSales Overhead (LCY)" := JobLedgerEntryLoc."HISSales Overhead (LCY)";
-            FCHistDataLoc."HISRisk Overhead (LCY)" := JobLedgerEntryLoc."HISRisk Overhead (LCY)";
-            FCHistDataLoc."HISInterest Overhead (LCY)" := JobLedgerEntryLoc."HISInterest Overhead (LCY)";
-            FCHistDataLoc."HISTotalCostwithOverhead (LCY)" := JobLedgerEntryLoc."HISTotalCostwithOverhead (LCY)";
+            JobLedgerEntryLoc.GetAdditionEntry(JobLedgerEntryAdd);
+            FCHistDataLoc."HISOverhead Level 1 (LCY)" := JobLedgerEntryAdd.OverheadLevel1LCY;
+            FCHistDataLoc."HISOverhead Level 2 (LCY)" := JobLedgerEntryAdd.OverheadLevel2LCY;
+            FCHistDataLoc."HISAdministrationOverhead(LCY)" := JobLedgerEntryAdd.AdministrationOverheadLCY;
+            FCHistDataLoc."HISSales Overhead (LCY)" := JobLedgerEntryAdd.SalesOverheadLCY;
+            FCHistDataLoc."HISRisk Overhead (LCY)" := JobLedgerEntryAdd.RiskOverheadLCY;
+            FCHistDataLoc."HISInterest Overhead (LCY)" := JobLedgerEntryAdd.InterestOverheadLCY;
+            FCHistDataLoc."HISTotalCostwithOverhead (LCY)" := JobLedgerEntryAdd.TotalCostwithOverheadLCY;
             FCHistDataLoc.Insert();
             NextNoLoc := NextNoLoc + 1;
         until JobLedgerEntryLoc.Next() = 0;

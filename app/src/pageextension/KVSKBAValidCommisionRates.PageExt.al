@@ -1,4 +1,4 @@
-pageextension 50276 HISpageextension50276 extends KVSKBAValidCommisionRates
+pageextension 50276 HISKVSKBAValidCommisionRates extends KVSKBAValidCommisionRates
 {
     layout
     {
