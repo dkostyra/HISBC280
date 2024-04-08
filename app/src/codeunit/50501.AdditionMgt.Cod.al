@@ -130,8 +130,8 @@ codeunit 50501 "HISAddition Mgt."
 
     local procedure CalculateAdditionsInJobLedgerEntry(var JobLedgerEntryVar: Record "Job Ledger Entry")
     var
-        Item: Record Item;
         JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
+        Item: Record Item;
     begin
         if (JobLedgerEntryVar.Type = Enum::"Job Journal Line Type"::Item) and
             (JobLedgerEntryVar."No." <> '')
@@ -142,10 +142,10 @@ codeunit 50501 "HISAddition Mgt."
 
         CalculateFields(
           JobLedgerEntryVar."Job No.", JobLedgerEntryVar."Gen. Prod. Posting Group", JobLedgerEntryVar."Posting Date", JobLedgerEntryVar."Total Cost (LCY)", Item."Indirect Cost %",
-          JobLedgerEntryAdd."Overhead Level 1 (LCY)", JobLedgerEntryAdd."Overhead Level 2 (LCY)", JobLedgerEntryAdd."HISTotalCostwithOverhead (LCY)",
-          JobLedgerEntryAdd."HISSales Overhead (LCY)", JobLedgerEntryAdd."HISAdministrationOverhead(LCY)", JobLedgerEntryAdd."HISRisk Overhead (LCY)", JobLedgerEntryAdd."HISInterest Overhead (LCY)");
+          JobLedgerEntryAdd.OverheadLevel1LCY, JobLedgerEntryAdd.OverheadLevel2LCY, JobLedgerEntryAdd.TotalCostwithOverheadLCY,
+          JobLedgerEntryAdd.SalesOverheadLCY, JobLedgerEntryAdd.AdministrationOverheadLCY, JobLedgerEntryAdd.RiskOverheadLCY, JobLedgerEntryAdd.InterestOverheadLCY);
 
-        JobLedgerEntryAdd.modify(false);
+        JobLedgerEntryAdd.Modify(false);
     end;
 
     [EventSubscriber(ObjectType::Table, Database::KVSPSAJobPSPLine, OnBeforeInsertEvent, '', false, false)]

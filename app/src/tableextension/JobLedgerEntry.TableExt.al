@@ -55,99 +55,13 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50500; "HISOverhead Level 1 (LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Overhead Level 1 (LCY)';
-            DataClassification = CustomerContent;
-            ObsoleteReason = 'Moved To HISJobLedgerEntryAdd';
-            ObsoleteState = Pending;
-            ObsoleteTag = '23.1';
-            Editable = false;
-        }
-        field(50501; "HISOverhead Level 2 (LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Overhead Level 2 (LCY)';
-            DataClassification = CustomerContent;
-            ObsoleteReason = 'Moved To HISJobLedgerEntryAdd';
-            ObsoleteState = Pending;
-            ObsoleteTag = '23.1';
-            Editable = false;
-        }
-        field(50502; "HISAdministrationOverhead(LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Administration Overhead (LCY)';
-            DataClassification = CustomerContent;
-            ObsoleteReason = 'Moved To HISJobLedgerEntryAdd';
-            ObsoleteState = Pending;
-            ObsoleteTag = '23.1';
-            Editable = false;
-        }
-        field(50503; "HISSales Overhead (LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Sales Overhead (LCY)';
-            DataClassification = CustomerContent;
-            ObsoleteReason = 'Moved To HISJobLedgerEntryAdd';
-            ObsoleteState = Pending;
-            ObsoleteTag = '23.1';
-            Editable = false;
-        }
-        field(50504; "HISRisk Overhead (LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Risk Overhead (LCY)';
-            DataClassification = CustomerContent;
-            ObsoleteReason = 'Moved To HISJobLedgerEntryAdd';
-            ObsoleteState = Pending;
-            ObsoleteTag = '23.1';
-            Editable = false;
-        }
-        field(50505; "HISInterest Overhead (LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Interest Overhead (LCY)';
-            DataClassification = CustomerContent;
-            ObsoleteReason = 'Moved To HISJobLedgerEntryAdd';
-            ObsoleteState = Pending;
-            ObsoleteTag = '23.1';
-            Editable = false;
-        }
-        field(50509; "HISTotalCostwithOverhead (LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Total Cost including Overhead (LCY)';
-            DataClassification = CustomerContent;
-            ObsoleteReason = 'Moved To HISJobLedgerEntryAdd';
-            ObsoleteState = Pending;
-            ObsoleteTag = '23.1';
-            Editable = false;
-        }
         field(50800; "HISOutline Agreement No."; Code[20])
         {
             Caption = 'Outline Agreement No.';
             DataClassification = CustomerContent;
-
             Editable = false;
             TableRelation = "HISOutline Agreement";
         }
-
     }
     keys
     {
@@ -159,21 +73,20 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
         // {
         //     SumIndexFields = "Total Cost (LCY)";
         // }
-
     }
-    [InherentPermissions(PermissionObjectType::TableData, database::HISJobLedgerEntryAdd, 'I')]
+    [InherentPermissions(PermissionObjectType::TableData, Database::HISJobLedgerEntryAdd, 'I')]
     internal procedure GetAdditionEntry(var JobLedgerEntryAdd: Record HISJobLedgerEntryAdd);
     begin
         if JobLedgerEntryAdd.Get(Rec."Entry No.") then
             exit;
         JobLedgerEntryAdd.Init();
-        JobLedgerEntryAdd."Entry No." := Rec."Entry No.";
-        JobLedgerEntryAdd."Entry Type" := Rec."Entry Type";
-        JobLedgerEntryAdd."Global Dimension 1 Code" := rec."Global Dimension 1 Code";
-        JobLedgerEntryAdd."Global Dimension 2 Code" := rec."Global Dimension 2 Code";
-        JobLedgerEntryAdd."Job No." := rec."Job No.";
-        jobledgerentryadd."KVSADVDeposit Code" := rec."KVSADVDeposit Code";
-        jobledgerentryadd."KVSPSABudget Line No." := Rec."KVSPSABudget Line No.";
+        JobLedgerEntryAdd.EntryNo := Rec."Entry No.";
+        JobLedgerEntryAdd.EntryType := Rec."Entry Type";
+        JobLedgerEntryAdd.GlobalDimension1Code := Rec."Global Dimension 1 Code";
+        JobLedgerEntryAdd.GlobalDimension2Code := Rec."Global Dimension 2 Code";
+        JobLedgerEntryAdd.JobNo := Rec."Job No.";
+        JobLedgerEntryAdd.ADVDepositCode := Rec."KVSADVDeposit Code";
+        JobLedgerEntryAdd.BudgetLineNo := Rec."KVSPSABudget Line No.";
         JobLedgerEntryAdd.Insert(false);
     end;
 }

@@ -173,7 +173,7 @@ report 50106 "HISAbgleich Rueckstellungen"
                         TempLedgerEntryMatchBuffer."Entry No." := NextEntryNo;
                         NextEntryNo += 1;
                         TempLedgerEntryMatchBuffer."Bal. Account No." := GLIntegration.Code;
-                        TempLedgerEntryMatchBuffer."Account Type" := ENum::"Matching Ledger Account Type"::vendor;
+                        TempLedgerEntryMatchBuffer."Account Type" := Enum::"Matching Ledger Account Type"::Vendor;
                         TempLedgerEntryMatchBuffer."Document No." := JobNo;
                         if DeActAmt > 0 then
                             TempLedgerEntryMatchBuffer."Account No." := GLIntegration."Debit Account Deactivation"
@@ -209,8 +209,8 @@ report 50106 "HISAbgleich Rueckstellungen"
 
     local procedure CalcAmtResource(JobNo: Code[20]): Decimal
     var
+        JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
         JobLedgerEntry: Record "Job Ledger Entry";
-        JobLedgerEntryAdd: record HISJobLedgerEntryAdd;
         Resource: Record Resource;
     begin
         JobLedgerEntry.SetRange("Job No.", JobNo);
@@ -222,7 +222,7 @@ report 50106 "HISAbgleich Rueckstellungen"
                 JobLedgerEntry.GetAdditionEntry(JobLedgerEntryAdd);
                 Resource.Get(JobLedgerEntry."No.");
                 if Resource."KVSPSAUse Purch. Inv. Ledger" then
-                    TotalResAmt += JobLedgerEntry."Total Cost (LCY)" - JobLedgerEntryAdd."Overhead Level 1 (LCY)";
+                    TotalResAmt += JobLedgerEntry."Total Cost (LCY)" - JobLedgerEntryAdd.OverheadLevel1LCY;
             until JobLedgerEntry.Next() = 0;
     end;
 }

@@ -4,40 +4,40 @@ pageextension 50188 HISPSAJobEntryChangeBudgetline extends KVSPSAJobEntryChangeB
     {
         addafter(TotalCostLCY)
         {
-            field("HISOverhead Level 1 (LCY)"; JobLedgerEntryAdd."Overhead Level 1 (LCY)")
+            field("HISOverhead Level 1 (LCY)"; JobLedgerEntryAdd.OverheadLevel1LCY)
             {
                 ApplicationArea = All;
-
+                Editable = false;
             }
-            field("HISOverhead Level 2 (LCY)"; JobLedgerEntryAdd."Overhead Level 2 (LCY)")
+            field("HISOverhead Level 2 (LCY)"; JobLedgerEntryAdd.OverheadLevel2LCY)
             {
                 ApplicationArea = All;
-
+                Editable = false;
             }
-            field("HISAdministrationOverhead(LCY)"; JobLedgerEntryAdd."HISAdministrationOverhead(LCY)")
+            field("HISAdministrationOverhead(LCY)"; JobLedgerEntryAdd.AdministrationOverheadLCY)
             {
                 ApplicationArea = All;
-
+                Editable = false;
             }
-            field("HISSales Overhead (LCY)"; JobLedgerEntryAdd."HISSales Overhead (LCY)")
+            field("HISSales Overhead (LCY)"; JobLedgerEntryAdd.SalesOverheadLCY)
             {
                 ApplicationArea = All;
-
+                Editable = false;
             }
-            field("HISRisk Overhead (LCY)"; JobLedgerEntryAdd."HISRisk Overhead (LCY)")
+            field("HISRisk Overhead (LCY)"; JobLedgerEntryAdd.RiskOverheadLCY)
             {
                 ApplicationArea = All;
-
+                Editable = false;
             }
-            field("HISInterest Overhead (LCY)"; JobLedgerEntryAdd."HISInterest Overhead (LCY)")
+            field("HISInterest Overhead (LCY)"; JobLedgerEntryAdd.InterestOverheadLCY)
             {
                 ApplicationArea = All;
-
+                Editable = false;
             }
-            field("HISTotalCostwithOverhead (LCY)"; JobLedgerEntryAdd."HISTotalCostwithOverhead (LCY)")
+            field("HISTotalCostwithOverhead (LCY)"; JobLedgerEntryAdd.TotalCostwithOverheadLCY)
             {
                 ApplicationArea = All;
-
+                Editable = false;
             }
         }
     }
@@ -50,4 +50,3 @@ pageextension 50188 HISPSAJobEntryChangeBudgetline extends KVSPSAJobEntryChangeB
     var
         JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
 }
-

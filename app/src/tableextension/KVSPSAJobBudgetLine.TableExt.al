@@ -1,11 +1,10 @@
-
 tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line"
 {
     fields
     {
         modify("No.")
         {
-            trigger onafterValidate()
+            trigger OnAfterValidate()
             begin
                 FillEffortType();
             end;
@@ -14,7 +13,6 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         {
             Description = 'TODO: Früher gab es eine Erweiterung der Flowfieldformel um Auslösen auszufiltern. dies ist nicht mehr möglich.';
         }
-
         field(50000; "HISCustomer Reference"; Code[30])
         {
             Caption = 'Customer Reference';
@@ -120,7 +118,7 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         field(50009; HISShipmentMethodCode; Code[10])
         {
             Caption = 'Shipment Method Code';
-            Dataclassification = Customercontent;
+            DataClassification = CustomerContent;
             TableRelation = "Shipment Method";
         }
         field(50010; "HISVendor Item No."; Text[50])
@@ -132,7 +130,6 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         {
             CalcFormula = lookup(Vendor.Name where("No." = field("Purchase By Vendor")));
             Caption = 'Purchase By Vendor';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -254,7 +251,6 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
                 "Line No." = field("Line No."),
                 "Sales Budget" = const(false)));
             Caption = 'Budget Overhead Level 1 (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -271,7 +267,6 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
                 "Line No." = field("Line No."),
                 "Sales Budget" = const(false)));
             Caption = 'Budget Overhead Level 2 (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -288,7 +283,6 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
                 "Line No." = field("Line No."),
                 "Sales Budget" = const(false)));
             Caption = 'Budget Administration Overhead (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -305,7 +299,6 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
                 "Line No." = field("Line No."),
                 "Sales Budget" = const(false)));
             Caption = 'Budget Sales Overhead (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -322,7 +315,6 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
                                                                                   "Line No." = field("Line No."),
                                                                                   "Sales Budget" = const(false)));
             Caption = 'Budget Risk Overhead (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -339,7 +331,6 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
                    "Line No." = field("Line No."),
                    "Sales Budget" = const(false)));
             Caption = 'Budget Interest Overhead (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -356,7 +347,6 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
                           "Line No." = field("Line No."),
                           "Sales Budget" = const(false)));
             Caption = 'Budget Total Cost including Overhead (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -365,17 +355,16 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum(HISJobLedgerEntryAdd."Overhead Level 1 (LCY)" where(
-                "Job No." = field("Job No."),
-                                                                                 "Entry Type" = const(Usage),
-                                                                                 "Posting Date" = field("Date Filter"),
-                                                                                 "KVSPSAWork Package Code" = field("Work Package Code"),
-                                                                                 "KVSPSAPhase Code" = field("Phase Code"),
-                                                                                 "KVSPSATask Code" = field("Task Code"),
-                                                                                 "KVSPSAStep Code" = field("Step Code"),
-                                                                                 "KVSPSABudget Line No." = field("Line No.")));
+            CalcFormula = sum(HISJobLedgerEntryAdd.OverheadLevel1LCY where(
+                JobNo = field("Job No."),
+                EntryType = const(Usage),
+                PostingDate = field("Date Filter"),
+                WorkPackageCode = field("Work Package Code"),
+                PhaseCode = field("Phase Code"),
+                TaskCode = field("Task Code"),
+                StepCode = field("Step Code"),
+                BudgetLineNo = field("Line No.")));
             Caption = 'Usage Overhead Level 1 (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -384,17 +373,16 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum(HISJobLedgerEntryAdd."Overhead Level 2 (LCY)" where(
-                "Job No." = field("Job No."),
-                "Entry Type" = const(Usage),
-                "Posting Date" = field("Date Filter"),
-                "KVSPSAWork Package Code" = field("Work Package Code"),
-                "KVSPSAPhase Code" = field("Phase Code"),
-                "KVSPSATask Code" = field("Task Code"),
-                "KVSPSAStep Code" = field("Step Code"),
-                "KVSPSABudget Line No." = field("Line No.")));
+            CalcFormula = sum(HISJobLedgerEntryAdd.OverheadLevel2LCY where(
+                JobNo = field("Job No."),
+                EntryType = const(Usage),
+                PostingDate = field("Date Filter"),
+                WorkPackageCode = field("Work Package Code"),
+                PhaseCode = field("Phase Code"),
+                TaskCode = field("Task Code"),
+                StepCode = field("Step Code"),
+                BudgetLineNo = field("Line No.")));
             Caption = 'Usage Overhead Level 2 (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -403,17 +391,16 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum(HISJobLedgerEntryAdd."HISAdministrationOverhead(LCY)" where(
-                "Job No." = field("Job No."),
-                     "Entry Type" = const(Usage),
-                     "Posting Date" = field("Date Filter"),
-                     "KVSPSAWork Package Code" = field("Work Package Code"),
-                     "KVSPSAPhase Code" = field("Phase Code"),
-                     "KVSPSATask Code" = field("Task Code"),
-                     "KVSPSAStep Code" = field("Step Code"),
-                     "KVSPSABudget Line No." = field("Line No.")));
+            CalcFormula = sum(HISJobLedgerEntryAdd.AdministrationOverheadLCY where(
+                JobNo = field("Job No."),
+                EntryType = const(Usage),
+                PostingDate = field("Date Filter"),
+                WorkPackageCode = field("Work Package Code"),
+                PhaseCode = field("Phase Code"),
+                TaskCode = field("Task Code"),
+                StepCode = field("Step Code"),
+                BudgetLineNo = field("Line No.")));
             Caption = 'Usage Administration Overhead (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -422,17 +409,16 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum(HISJobLedgerEntryAdd."HISSales Overhead (LCY)" where(
-                "Job No." = field("Job No."),
-                "Entry Type" = const(Usage),
-                "Posting Date" = field("Date Filter"),
-                "KVSPSAWork Package Code" = field("Work Package Code"),
-                "KVSPSAPhase Code" = field("Phase Code"),
-                "KVSPSATask Code" = field("Task Code"),
-                "KVSPSAStep Code" = field("Step Code"),
-                "KVSPSABudget Line No." = field("Line No.")));
+            CalcFormula = sum(HISJobLedgerEntryAdd.SalesOverheadLCY where(
+                JobNo = field("Job No."),
+                EntryType = const(Usage),
+                PostingDate = field("Date Filter"),
+                WorkPackageCode = field("Work Package Code"),
+                PhaseCode = field("Phase Code"),
+                TaskCode = field("Task Code"),
+                StepCode = field("Step Code"),
+                BudgetLineNo = field("Line No.")));
             Caption = 'Usage Sales Overhead (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -441,17 +427,16 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum(HISJobLedgerEntryAdd."HISRisk Overhead (LCY)" where(
-                "Job No." = field("Job No."),
-                "Entry Type" = const(Usage),
-                "Posting Date" = field("Date Filter"),
-                "KVSPSAWork Package Code" = field("Work Package Code"),
-                "KVSPSAPhase Code" = field("Phase Code"),
-                "KVSPSATask Code" = field("Task Code"),
-                "KVSPSAStep Code" = field("Step Code"),
-                "KVSPSABudget Line No." = field("Line No.")));
+            CalcFormula = sum(HISJobLedgerEntryAdd.RiskOverheadLCY where(
+                JobNo = field("Job No."),
+                EntryType = const(Usage),
+                PostingDate = field("Date Filter"),
+                WorkPackageCode = field("Work Package Code"),
+                PhaseCode = field("Phase Code"),
+                TaskCode = field("Task Code"),
+                StepCode = field("Step Code"),
+                BudgetLineNo = field("Line No.")));
             Caption = 'Usage Risk Overhead (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -460,17 +445,16 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum(HISJobLedgerEntryAdd."HISInterest Overhead (LCY)" where(
-                "Job No." = field("Job No."),
-                "Entry Type" = const(Usage),
-                "Posting Date" = field("Date Filter"),
-                "KVSPSAWork Package Code" = field("Work Package Code"),
-                "KVSPSAPhase Code" = field("Phase Code"),
-                "KVSPSATask Code" = field("Task Code"),
-                "KVSPSAStep Code" = field("Step Code"),
-                "KVSPSABudget Line No." = field("Line No.")));
+            CalcFormula = sum(HISJobLedgerEntryAdd.InterestOverheadLCY where(
+                JobNo = field("Job No."),
+                EntryType = const(Usage),
+                PostingDate = field("Date Filter"),
+                WorkPackageCode = field("Work Package Code"),
+                PhaseCode = field("Phase Code"),
+                TaskCode = field("Task Code"),
+                StepCode = field("Step Code"),
+                BudgetLineNo = field("Line No.")));
             Caption = 'Usage Interest Overhead (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -479,17 +463,16 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum(HISJobLedgerEntryAdd."HISTotalCostwithOverhead (LCY)" where(
-                "Job No." = field("Job No."),
-                "Entry Type" = const(Usage),
-                "Posting Date" = field("Date Filter"),
-                "KVSPSAWork Package Code" = field("Work Package Code"),
-                "KVSPSAPhase Code" = field("Phase Code"),
-                "KVSPSATask Code" = field("Task Code"),
-                "KVSPSAStep Code" = field("Step Code"),
-                "KVSPSABudget Line No." = field("Line No.")));
+            CalcFormula = sum(HISJobLedgerEntryAdd.TotalCostwithOverheadLCY where(
+                JobNo = field("Job No."),
+                EntryType = const(Usage),
+                PostingDate = field("Date Filter"),
+                WorkPackageCode = field("Work Package Code"),
+                PhaseCode = field("Phase Code"),
+                TaskCode = field("Task Code"),
+                StepCode = field("Step Code"),
+                BudgetLineNo = field("Line No.")));
             Caption = 'Usage Total Cost including Overhead (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }
@@ -497,7 +480,6 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
         {
             Caption = 'Effort Type Code';
             DataClassification = CustomerContent;
-
             TableRelation = "HISEffort Type";
         }
         field(50615; "HISCommitment w OH Lvl 1 (LCY)"; Decimal)
@@ -511,7 +493,6 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
                   "KVSPSAStep Code" = field("Step Code"),
                   "KVSPSABudget Line No." = field("Line No.")));
             Caption = 'Commitment with Overhead Level 1 (LCY)';
-
             Editable = false;
             FieldClass = FlowField;
         }

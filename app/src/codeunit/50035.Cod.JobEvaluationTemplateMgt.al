@@ -146,10 +146,10 @@ codeunit 50035 HISJobEvaluationTemplateMgt
 
     local procedure CopyFiltersFromJobLedgerEntryToJobLEdgerEntryAdd(var JobLedgerEntry: Record "Job Ledger Entry"; var JobLedgerEntryAdd: Record HISJobLedgerEntryAdd)
     begin
-        JobLedgerEntry.CopyFilter("Job No.", JobLedgerEntryAdd."Job No.");
-        JobLedgerEntry.CopyFilter("Entry Type", JobLedgerEntryAdd."Entry Type");
-        JobLedgerEntry.CopyFilter("KVSPSAJob No.", JobLedgerEntryAdd."Job No.");
-        JobLedgerEntry.CopyFilter("Posting Date", JobLedgerEntryAdd."Posting Date");
+        JobLedgerEntry.CopyFilter("Job No.", JobLedgerEntryAdd.JobNo);
+        JobLedgerEntry.CopyFilter("Entry Type", JobLedgerEntryAdd.EntryType);
+        JobLedgerEntry.CopyFilter("KVSPSAJob No.", JobLedgerEntryAdd.JobNo);
+        JobLedgerEntry.CopyFilter("Posting Date", JobLedgerEntryAdd.PostingDate);
     end;
 
     local procedure GetTotalCostWithAdditionTypeJobLedgerEntry(var JobEvalETemplLineVar: Record KVSPSAJobEvaluationTemplateLi; var JobLedgerEntryVar: Record "Job Ledger Entry"): Decimal;
@@ -168,38 +168,38 @@ codeunit 50035 HISJobEvaluationTemplateMgt
                 end;
             JobEvalETemplLineVar."HISAddition Type"::"Level 1":
                 begin
-                    JobLedgerEntryAdd.CalcSums("Overhead Level 1 (LCY)");
-                    exit(JobLedgerEntryAdd."Overhead Level 1 (LCY)");
+                    JobLedgerEntryAdd.CalcSums(OverheadLevel1LCY);
+                    exit(JobLedgerEntryAdd.OverheadLevel1LCY);
                 end;
             JobEvalETemplLineVar."HISAddition Type"::Administration:
                 begin
-                    JobLedgerEntryAdd.CalcSums("HISAdministrationOverhead(LCY)");
-                    exit(JobLedgerEntryAdd."HISAdministrationOverhead(LCY)");
+                    JobLedgerEntryAdd.CalcSums(AdministrationOverheadLCY);
+                    exit(JobLedgerEntryAdd.AdministrationOverheadLCY);
                 end;
             JobEvalETemplLineVar."HISAddition Type"::Sales:
                 begin
-                    JobLedgerEntryAdd.CalcSums("HISSales Overhead (LCY)");
-                    exit(JobLedgerEntryAdd."HISSales Overhead (LCY)");
+                    JobLedgerEntryAdd.CalcSums(SalesOverheadLCY);
+                    exit(JobLedgerEntryAdd.SalesOverheadLCY);
                 end;
             JobEvalETemplLineVar."HISAddition Type"::Risk:
                 begin
-                    JobLedgerEntryAdd.CalcSums("HISRisk Overhead (LCY)");
-                    exit(JobLedgerEntryAdd."HISRisk Overhead (LCY)");
+                    JobLedgerEntryAdd.CalcSums(RiskOverheadLCY);
+                    exit(JobLedgerEntryAdd.RiskOverheadLCY);
                 end;
             JobEvalETemplLineVar."HISAddition Type"::Interest:
                 begin
-                    JobLedgerEntryAdd.CalcSums("HISInterest Overhead (LCY)");
-                    exit(JobLedgerEntryAdd."HISInterest Overhead (LCY)");
+                    JobLedgerEntryAdd.CalcSums(InterestOverheadLCY);
+                    exit(JobLedgerEntryAdd.InterestOverheadLCY);
                 end;
             JobEvalETemplLineVar."HISAddition Type"::"Level 2":
                 begin
-                    JobLedgerEntryAdd.CalcSums("Overhead Level 2 (LCY)");
-                    exit(JobLedgerEntryAdd."Overhead Level 2 (LCY)");
+                    JobLedgerEntryAdd.CalcSums(OverheadLevel2LCY);
+                    exit(JobLedgerEntryAdd.OverheadLevel2LCY);
                 end;
             JobEvalETemplLineVar."HISAddition Type"::"Total With Level 2":
                 begin
-                    JobLedgerEntryAdd.CalcSums("HISTotalCostwithOverhead (LCY)");
-                    exit(JobLedgerEntryAdd."HISTotalCostwithOverhead (LCY)");
+                    JobLedgerEntryAdd.CalcSums(TotalCostwithOverheadLCY);
+                    exit(JobLedgerEntryAdd.TotalCostwithOverheadLCY);
                 end;
             else
                 JobEvalETemplLineVar.FieldError("HISAddition Type");
@@ -271,38 +271,38 @@ codeunit 50035 HISJobEvaluationTemplateMgt
                 end;
             JobEvalETemplLineVar."HISAddition Type"::"Level 1":
                 begin
-                    JobLedgerEntryAdd.CalcSums("Overhead Level 1 (LCY)");
-                    exit(JobLedgerEntryAdd."Overhead Level 1 (LCY)");
+                    JobLedgerEntryAdd.CalcSums(OverheadLevel1LCY);
+                    exit(JobLedgerEntryAdd.OverheadLevel1LCY);
                 end;
             JobEvalETemplLineVar."HISAddition Type"::Administration:
                 begin
-                    JobLedgerEntryAdd.CalcSums("HISAdministrationOverhead(LCY)");
-                    exit(JobLedgerEntryAdd."HISAdministrationOverhead(LCY)");
+                    JobLedgerEntryAdd.CalcSums(AdministrationOverheadLCY);
+                    exit(JobLedgerEntryAdd.AdministrationOverheadLCY);
                 end;
             JobEvalETemplLineVar."HISAddition Type"::Sales:
                 begin
-                    JobLedgerEntryAdd.CalcSums("HISSales Overhead (LCY)");
-                    exit(JobLedgerEntryAdd."HISSales Overhead (LCY)");
+                    JobLedgerEntryAdd.CalcSums(SalesOverheadLCY);
+                    exit(JobLedgerEntryAdd.SalesOverheadLCY);
                 end;
             JobEvalETemplLineVar."HISAddition Type"::Risk:
                 begin
-                    JobLedgerEntryAdd.CalcSums("HISRisk Overhead (LCY)");
-                    exit(JobLedgerEntryAdd."HISRisk Overhead (LCY)");
+                    JobLedgerEntryAdd.CalcSums(RiskOverheadLCY);
+                    exit(JobLedgerEntryAdd.RiskOverheadLCY);
                 end;
             JobEvalETemplLineVar."HISAddition Type"::Interest:
                 begin
-                    JobLedgerEntryAdd.CalcSums("HISInterest Overhead (LCY)");
-                    exit(JobLedgerEntryAdd."HISInterest Overhead (LCY)");
+                    JobLedgerEntryAdd.CalcSums(InterestOverheadLCY);
+                    exit(JobLedgerEntryAdd.InterestOverheadLCY);
                 end;
             JobEvalETemplLineVar."HISAddition Type"::"Level 2":
                 begin
-                    JobLedgerEntryAdd.CalcSums("Overhead Level 2 (LCY)");
-                    exit(JobLedgerEntryAdd."Overhead Level 2 (LCY)");
+                    JobLedgerEntryAdd.CalcSums(OverheadLevel2LCY);
+                    exit(JobLedgerEntryAdd.OverheadLevel2LCY);
                 end;
             JobEvalETemplLineVar."HISAddition Type"::"Total With Level 2":
                 begin
-                    JobLedgerEntryAdd.CalcSums("HISTotalCostwithOverhead (LCY)");
-                    exit(JobLedgerEntryAdd."HISTotalCostwithOverhead (LCY)");
+                    JobLedgerEntryAdd.CalcSums(TotalCostwithOverheadLCY);
+                    exit(JobLedgerEntryAdd.TotalCostwithOverheadLCY);
                 end;
             else
                 JobEvalETemplLineVar.FieldError("HISAddition Type");
