@@ -2,10 +2,9 @@ OBJECT Table 38 Purchase Header
 {
   OBJECT-PROPERTIES
   {
-    Date=29.09.21;
-    Time=14:53:40;
-    Modified=Yes;
-    Version List=NAVW114.24,NAVDACH14.24,ZPE14.00.30,OPP365.17.00,CH,INS,AZ11.00,PSA14.00.10,GL6.00.11;
+    Date=07.12.23;
+    Time=14:59:41;
+    Version List=NAVW114.24,NAVDACH14.24,ZPE14.00.30,OPP365.17.00,CH,INS,AZ11.00,PSA14.00.10,GL6.00.11,HIS14.00,KVS14.39;
   }
   PROPERTIES
   {
@@ -38,6 +37,12 @@ OBJECT Table 38 Purchase Header
                  ERROR(
                    Text023,
                    RespCenter.TABLECAPTION,UserSetupMgt.GetPurchasesFilter);
+
+               // HIS073.DAKO++
+               IF "Document Type" = "Document Type"::Order THEN
+                 IF NOT HISMgt.CheckPurchOrderStatusOnDelete(Rec) THEN
+                   ERROR(C_HISNoDeletionReleasedPurchOrderErr);
+               // HIS073.DAKO--
 
                ArchiveManagement.AutoArchivePurchDocument(Rec);
                PostPurchDelete.DeleteHeader(
@@ -541,6 +546,8 @@ OBJECT Table 38 Purchase Header
                                                               ENU=Order Date] }
     { 20  ;   ;Posting Date        ;Date          ;OnValidate=VAR
                                                                 SkipJobCurrFactorUpdate@1000 : Boolean;
+                                                                _KVSLoc_@50000 : Boolean;
+                                                                GeneralLedgerSetupLoc@50001 : Record 98;
                                                               BEGIN
                                                                 TESTFIELD("Posting Date");
                                                                 TestNoSeriesDate(
@@ -553,7 +560,18 @@ OBJECT Table 38 Purchase Header
                                                                   "Prepmt. Cr. Memo No.","Prepmt. Cr. Memo No. Series",
                                                                   FIELDCAPTION("Prepmt. Cr. Memo No."),FIELDCAPTION("Prepmt. Cr. Memo No. Series"));
 
-                                                                IF "Incoming Document Entry No." = 0 THEN
+                                                                // START KVS001.stw
+                                                                // IF "Incoming Document Entry No." = 0 THEN
+                                                                GeneralLedgerSetupLoc.GET;
+                                                                IF (GeneralLedgerSetupLoc."Don't Update Doc. Date Auto." AND
+                                                                    NOT ("Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"]) AND
+                                                                    ("Incoming Document Entry No." = 0) AND
+                                                                    ((CurrFieldNo = FIELDNO("Posting Date")) OR
+                                                                      ("Document Date" = 0D))) OR
+                                                                    (NOT GeneralLedgerSetupLoc."Don't Update Doc. Date Auto." AND
+                                                                     ("Incoming Document Entry No." = 0))
+                                                                THEN
+                                                                // STOP KVS001.stw
                                                                   VALIDATE("Document Date","Posting Date");
 
                                                                 IF ("Document Type" IN ["Document Type"::Invoice,"Document Type"::"Credit Memo"]) AND
@@ -1955,6 +1973,12 @@ OBJECT Table 38 Purchase Header
                                                                   IF ContBusinessRelation.FindByRelation(ContBusinessRelation."Link to Table"::Vendor,"Buy-from Vendor No.") THEN
                                                                     IF ContBusinessRelation."Contact No." <> Cont."Company No." THEN
                                                                       ERROR(Text038,Cont."No.",Cont.Name,"Buy-from Vendor No.");
+                                                                  // HIS468.DAKO++
+                                                                  IF Cont.Type = Cont.Type::Company THEN
+                                                                    "Company Contact No." := Cont."No."
+                                                                  ELSE
+                                                                    "Company Contact No." := Cont."Company No.";
+                                                                  // HIS468.DAKO--
                                                                 END;
 
                                                                 UpdateBuyFromVend("Buy-from Contact No.");
@@ -2199,6 +2223,329 @@ OBJECT Table 38 Purchase Header
                                                               ENU=Pending Approvals] }
     { 11000;  ;Registration No.    ;Text20        ;CaptionML=[DEU=Steuernummer;
                                                               ENU=Registration No.] }
+    { 50000;  ;Finish Entry        ;Boolean       ;OnValidate=VAR
+                                                                PurchaseProcLoc@50000 : Codeunit 5048880;
+                                                                ReleasePurchaseDocumentLoc@50001 : Codeunit 415;
+                                                                MandFieldsLibLoc@50002 : Codeunit 5048783;
+                                                              BEGIN
+                                                                // START KVS001.stw
+                                                                IF "Finish Entry" THEN BEGIN
+                                                                  // HIS375.DAKO++
+                                                                  "Finish Entry" := FALSE;
+                                                                  // HIS375.DAKO--
+                                                                  //HISMgt.CheckMandatoryAuditPurchase(Rec);
+                                                                  IF Status = Status::Released THEN BEGIN
+                                                                    ReleasePurchaseDocumentLoc.Reopen(Rec);
+                                                                    EvaluateJobNoPurch(Rec);
+                                                                    ReleasePurchaseDocumentLoc.PerformManualCheckAndRelease(Rec);
+                                                                  END ELSE BEGIN
+                                                                    IF NOT MandFieldsLibLoc.CheckMandatoryFieldsPurchDoc(Rec,TRUE) THEN BEGIN
+                                                                      //"Finish Entry" := FALSE;              // HIS375.DAKO-
+                                                                      "Finish Entry" := xRec."Finish Entry";  // HIS375.DAKO+
+                                                                      //EXIT;    // Warum Exit?
+                                                                    END;
+                                                                    EvaluateJobNoPurch(Rec);
+                                                                    PurchSetup.GET();
+                                                                    IF PurchSetup."Check Min. Order Value" = PurchSetup."Check Min. Order Value"::Finish THEN
+                                                                      HISMgt.CheckMinOrderValue(Rec);
+                                                                  END;
+                                                                  HISMgt.CheckMandatoryAuditPurchase(Rec);
+                                                                  // HIS220.DAKO++
+                                                                  "Finish Entry" := TRUE;
+                                                                  // HIS220.DAKO--
+                                                                END;
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erfassung abgeschlossen;
+                                                              ENU=Finish Entry];
+                                                   Description=KVS001.stw }
+    { 50005;  ;Calc. Order No.     ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Max("Purchase Line"."Order No." WHERE (Document Type=FIELD(Document Type),
+                                                                                                      Document No.=FIELD(No.),
+                                                                                                      Order No.=FILTER(<>'')));
+                                                   CaptionML=[DEU=Kalk. Bestellnr.;
+                                                              ENU=Calc. Order No.];
+                                                   Description=HIS.DAKO }
+    { 50010;  ;aWF - Project No.   ;Code20        ;TableRelation=Job;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF - Projekt Nr.;
+                                                              ENU=aWF - Project No.];
+                                                   Description=HIS006 }
+    { 50011;  ;aWF - Responsibility Center;Code10 ;TableRelation="Responsibility Center";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF - ZustÑndigkeitseinheit;
+                                                              ENU=aWF - Responsibility Center];
+                                                   Description=HIS006 }
+    { 50012;  ;aWF Amount          ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF Betrag;
+                                                              ENU=aWF Amount];
+                                                   Description=HIS060;
+                                                   Editable=No }
+    { 50013;  ;aWF Status Code     ;Integer       ;OnValidate=VAR
+                                                                aWFStatus@50000 : Record 5128015;
+                                                                GlobalFunctions@50001 : Codeunit 5128404;
+                                                                aWFTextTranslationMgt@50002 : Codeunit 5128048;
+                                                                WorkflowStatusLevel@50003 : Record 5128015;
+                                                              BEGIN
+                                                                // HIS145.dako++
+                                                                IF "aWF Status Code" = 0 THEN
+                                                                  "aWF Status Name" := ''
+                                                                ELSE
+                                                                  IF aWFStatus.GET("aWF Status Code") THEN
+                                                                    "aWF Status Name" := aWFTextTranslationMgt.GetTextFieldTranslationDescription(DATABASE::"aWF - Status Level", WorkflowStatusLevel.FIELDNO(Name), 0, '', "aWF Status Code", FALSE, FALSE)
+                                                                  ELSE
+                                                                    "aWF Status Name" := '';
+
+                                                                // HIS145.dako--
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF Status Code;
+                                                              ENU=aWF Status Code];
+                                                   Description=HIS145;
+                                                   Editable=No }
+    { 50014;  ;aWF Status Name     ;Text30        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF Status Name;
+                                                              ENU=aWF Status Name];
+                                                   Description=HIS145;
+                                                   Editable=No }
+    { 50015;  ;aWF Work Package Code;Code20       ;OnValidate=VAR
+                                                                PSPLine@50000 : Record 5026264;
+                                                              BEGIN
+                                                                IF ("Job No." <> '') AND ("aWF Work Package Code" <> '') THEN BEGIN
+                                                                  PSPLine.SETRANGE("Job No.","Job No.");
+                                                                  PSPLine.SETRANGE(Type,PSPLine.Type::"Work Package");
+                                                                  PSPLine.SETRANGE("No.","aWF Work Package Code");
+                                                                  PSPLine.SETRANGE(Active,TRUE);
+                                                                  IF PSPLine.FINDFIRST THEN
+                                                                    "aWF Part Project Leader" := PSPLine."Subproject Manager";
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF Arbeitspaketcode;
+                                                              ENU=aWF Work Package Code];
+                                                   Description=HIS145;
+                                                   Editable=No }
+    { 50016;  ;aWF Part Project Leader;Code20     ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF Teilprojektleiter;
+                                                              ENU=aWF Part Project Leader];
+                                                   Description=HIS145;
+                                                   Editable=No }
+    { 50017;  ;aWF Archive         ;Boolean       ;OnValidate=VAR
+                                                                ArchiveManagement@50000 : Codeunit 5063;
+                                                              BEGIN
+                                                                // HIS196.DAKO++
+                                                                IF "aWF Archive" THEN BEGIN
+                                                                  //ArchiveManagement.SetDisableChecksOnStorePurchDoc;
+                                                                  ArchiveManagement.AutoArchivePurchDocument(Rec);
+                                                                  "aWF Archive" := FALSE;
+                                                                END;
+                                                                // HIS196.DAKO--
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF Archivierung;
+                                                              ENU=aWF Archive];
+                                                   Description=HIS196 }
+    { 50060;  ;Ship-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   OnValidate=VAR
+                                                                rCustomer@50000 : Record 18;
+                                                              BEGIN
+                                                                IF rCustomer.GET("Ship-to Customer No.") THEN BEGIN
+                                                                  "Ship-to Name" := rCustomer.Name;
+                                                                  "Ship-to Name 2" := rCustomer."Name 2";
+                                                                  "Ship-to Name 3" := rCustomer."Name 3";
+                                                                  "Ship-to Address" := rCustomer.Address;
+                                                                  "Ship-to Address 2" := rCustomer."Address 2";
+                                                                  "Ship-to City" := rCustomer.City;
+                                                                  "Ship-to Contact" := rCustomer.Contact;
+                                                                  "Ship-to Post Code" := rCustomer."Post Code";
+                                                                  "Ship-to County" := rCustomer.County;
+                                                                  "Ship-to Country/Region Code" := rCustomer."Country/Region Code";
+
+                                                                  "Ship-to Vendor No." := '';
+                                                                  "Ship-to Vendor Address Code" := '';
+                                                                  "Ship-to Customer Address Code" := '';
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Lief.-an Debitornr.;
+                                                              ENU=Ship-to Customer No.];
+                                                   Description=HIS135 }
+    { 50061;  ;Ship-to Customer Address Code;Code10;
+                                                   TableRelation="Ship-to Address".Code WHERE (Customer No.=FIELD(Ship-to Customer No.));
+                                                   OnValidate=VAR
+                                                                rShipToAddress@50000 : Record 222;
+                                                              BEGIN
+                                                                IF rShipToAddress.GET("Ship-to Customer No.","Ship-to Customer Address Code") THEN BEGIN
+                                                                  "Ship-to Name" := rShipToAddress.Name;
+                                                                  "Ship-to Name 2" := rShipToAddress."Name 2";
+                                                                  "Ship-to Name 3" := rShipToAddress."Name 3";
+                                                                  "Ship-to Address" := rShipToAddress.Address;
+                                                                  "Ship-to Address 2" := rShipToAddress."Address 2";
+                                                                  "Ship-to City" := rShipToAddress.City;
+                                                                  "Ship-to Contact" := rShipToAddress.Contact;
+                                                                  "Ship-to Post Code" := rShipToAddress."Post Code";
+                                                                  "Ship-to County" := rShipToAddress.County;
+                                                                  "Ship-to Country/Region Code" := rShipToAddress."Country/Region Code";
+
+                                                                  "Ship-to Vendor No." := '';
+                                                                  "Ship-to Vendor Address Code" := '';
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Lief.-an Debitor Adresscode;
+                                                              ENU=Ship-to Customer Address Code];
+                                                   Description=HIS135 }
+    { 50062;  ;Ship-to Vendor No.  ;Code20        ;TableRelation=Vendor;
+                                                   OnValidate=VAR
+                                                                rVendor@50000 : Record 23;
+                                                              BEGIN
+                                                                IF rVendor.GET("Ship-to Vendor No.") THEN BEGIN
+                                                                  "Ship-to Name" := rVendor.Name;
+                                                                  "Ship-to Name 2" := rVendor."Name 2";
+                                                                  "Ship-to Name 3" := rVendor."Name 3";
+                                                                  "Ship-to Address" := rVendor.Address;
+                                                                  "Ship-to Address 2" := rVendor."Address 2";
+                                                                  "Ship-to City" := rVendor.City;
+                                                                  "Ship-to Contact" := rVendor.Contact;
+                                                                  "Ship-to Post Code" := rVendor."Post Code";
+                                                                  "Ship-to County" := rVendor.County;
+                                                                  "Ship-to Country/Region Code" := rVendor."Country/Region Code";
+
+                                                                  "Ship-to Customer No." := '';
+                                                                  "Ship-to Customer Address Code" := '';
+                                                                  "Ship-to Vendor Address Code" := '';
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Lief.-an Kreditornr.;
+                                                              ENU=Ship-to Vendor No.];
+                                                   Description=HIS135 }
+    { 50063;  ;Ship-to Vendor Address Code;Code10 ;TableRelation="Order Address".Code WHERE (Vendor No.=FIELD(Ship-to Vendor No.));
+                                                   OnValidate=VAR
+                                                                rVendorOrderAddress@50000 : Record 224;
+                                                              BEGIN
+                                                                IF rVendorOrderAddress.GET("Ship-to Vendor No.","Ship-to Vendor Address Code") THEN BEGIN
+                                                                  "Ship-to Name" := rVendorOrderAddress.Name;
+                                                                  "Ship-to Name 2" := rVendorOrderAddress."Name 2";
+                                                                  "Ship-to Name 3" := rVendorOrderAddress."Name 3";
+                                                                  "Ship-to Address" := rVendorOrderAddress.Address;
+                                                                  "Ship-to Address 2" := rVendorOrderAddress."Address 2";
+                                                                  "Ship-to City" := rVendorOrderAddress.City;
+                                                                  "Ship-to Contact" := rVendorOrderAddress.Contact;
+                                                                  "Ship-to Post Code" := rVendorOrderAddress."Post Code";
+                                                                  "Ship-to County" := rVendorOrderAddress.County;
+                                                                  "Ship-to Country/Region Code" := rVendorOrderAddress."Country/Region Code";
+
+                                                                  "Ship-to Customer No." := '';
+                                                                  "Ship-to Customer Address Code" := '';
+                                                                END;
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Lief.-an Kreditor Adresscode;
+                                                              ENU=Ship-to Vendor Address Code];
+                                                   Description=HIS135 }
+    { 50064;  ;Customer Reference  ;Code30        ;TableRelation="Customer Reference"."Customer Reference No.";
+                                                   OnLookup=VAR
+                                                              rJob@50002 : Record 167;
+                                                              rCustRef@50001 : Record 50002;
+                                                              fCustRef@50000 : Page 50016;
+                                                            BEGIN
+                                                              // HIS126.DAKO++
+                                                              rJob.GET("Job No.");
+                                                              rCustRef.FILTERGROUP(2);
+                                                              rCustRef.SETRANGE("Job No.","Job No.");
+                                                              rCustRef.FILTERGROUP(0);
+                                                              rCustRef.SETRANGE(Treated,FALSE);
+                                                              fCustRef.LOOKUPMODE(TRUE);
+                                                              fCustRef.SETTABLEVIEW(rCustRef);
+                                                              IF fCustRef.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                                                fCustRef.GETRECORD(rCustRef);
+                                                                "Customer Reference" := rCustRef."Customer Reference No.";
+                                                              END;
+                                                              // HIS126.DAKO--
+                                                            END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Kundenreferenz;
+                                                              ENU=Customer Reference];
+                                                   Description=HIS146 }
+    { 50065;  ;Receipt not later than;Date        ;OnValidate=BEGIN
+                                                                // HIS399.DAKO++
+                                                                IF "Receipt not later than" <> xRec."Receipt not later than" THEN
+                                                                  UpdatePurchLinesByFieldNo(FIELDNO("Receipt not later than"),CurrFieldNo <> 0);
+                                                                // HIS399.DAKO--
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Lieferung bis spÑtestens;
+                                                              ENU=Receipt not later than];
+                                                   Description=HIS399 }
+    { 50077;  ;Audit mandatory     ;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Auditpflicht;
+                                                              ENU=Audit mandatory];
+                                                   Description=HIS166 }
+    { 50078;  ;Company Contact No. ;Code20        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Unternehmenskontaktnr.;
+                                                              ENU=Company Contact No.];
+                                                   Description=HIS468 }
+    { 50079;  ;Bid Deadline        ;Date          ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Angebotsabgabefrist;
+                                                              ENU=Bid Deadline];
+                                                   Description=HIS }
+    { 50080;  ;Vendor Quote No.    ;Text30        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Kred.-Angebotsnr.;
+                                                              ENU=Vendor Quote No.];
+                                                   Description=HIS }
+    { 50100;  ;Origin E-Mail Date  ;DateTime      ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Herkunft E-Mail Datum;
+                                                              ENU=Origin E-Mail Date];
+                                                   Description=HIS058 }
+    { 50101;  ;Origin E-Mail Subject;Text50       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Herkunft E-Mail Betreff;
+                                                              ENU=Origin E-Mail Subject];
+                                                   Description=HIS058 }
+    { 50105;  ;Remaining Pmt. Disc. Possible;Decimal;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Restskonto mîglich;
+                                                              ENU=Remaining Pmt. Disc. Possible];
+                                                   Description=HIS087;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 50600;  ;Outst. Amt. w. OH Lvl 1 (LCY);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Purchase Line"."Outst. Amt. w. OH Lvl 1 (LCY)" WHERE (Document Type=FIELD(Document Type),
+                                                                                                                          Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Restbestellbetrag (MW) o. Steuer mit GK Stufe 1;
+                                                              ENU=Outstanding Amount (LCY) excl. VAT With Overhead Level 1];
+                                                   Description=KVS: With GK;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 50601;  ;Outst. Amt. w. OH Lvl 2 (LCY);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Purchase Line"."Outst. Amt. w. OH Lvl 2 (LCY)" WHERE (Document Type=FIELD(Document Type),
+                                                                                                                          Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Restbestellbetrag (MW) o. Steuer mit GK Stufe 2;
+                                                              ENU=Outstanding Amount (LCY) excl. VAT With Overhead Level 2];
+                                                   Description=KVS with GK 1 + 2;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 50602;  ;Outst. Amt. (LCY)   ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Purchase Line"."Outstanding Amt. Ex. VAT (LCY)" WHERE (Document Type=FIELD(Document Type),
+                                                                                                                           Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Restbestellbetrag (MW) o. Steuer;
+                                                              ENU=Outstanding Amount (LCY) excl. VAT];
+                                                   Description=KVS without GK;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
     { 67420;  ;Advance             ;Boolean       ;CaptionML=[DEU=Anzahlung;
                                                               ENU=Advance] }
     { 67421;  ;Advance Document Type;Option       ;CaptionML=[DEU=Anzahlung Belegart;
@@ -2556,6 +2903,23 @@ OBJECT Table 38 Purchase Header
                                                    CaptionML=[DEU=Eingangsdatum;
                                                               ENU=Receipt Date];
                                                    Description=GL }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Purchase Header"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Editable=No }
+    { 95000;  ;Unp. Document to archive ECM;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Ung. Beleg zu archivieren in ECM;
+                                                              ENU=Unp. Document to archive in ECM];
+                                                   Description=KVS For ECM - Only for printed Quote/Orders }
+    { 95002;  ;Barcode             ;Text30        ;CaptionML=[DEU=Barcode;
+                                                              ENU=Bar Code];
+                                                   Description=Also in Posted inv/crMe }
+    { 95003;  ;Archived ECM        ;Boolean       ;CaptionML=[DEU=Archiviert in ECM;
+                                                              ENU=Archived in ECM];
+                                                   Description=Only in unposted Document;
+                                                   Editable=No }
     { 5025852;;Job Description     ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Job.Description WHERE (No.=FIELD(Job No.)));
                                                    AccessByPermission=TableData 167=R;
@@ -2564,7 +2928,7 @@ OBJECT Table 38 Purchase Header
                                                    Description=PSA024.stw;
                                                    Editable=No }
     { 5025856;;Job No.             ;Code20        ;TableRelation=Job.No. WHERE (Blocked=FILTER(' '|Times),
-                                                                                Status=FILTER(<>Completed));
+                                                                                Status=FILTER(<>Completed&<>Lost));
                                                    OnValidate=VAR
                                                                 _PSALoc_@5025850 : Boolean;
                                                                 JobLoc@5025851 : Record 167;
@@ -2584,7 +2948,10 @@ OBJECT Table 38 Purchase Header
                                                                 // START PSA022.stw + PSA042.stw
                                                                 GetVend("Buy-from Vendor No.");
                                                                 PurchaseHeaderLoc := Rec;
-                                                                VALIDATE("Responsibility Center",UserSetupMgt.GetJobRespCenter(1,JobLoc."Responsibility Center",Vend."Responsibility Center"));
+                                                                // HIS.DAKO++
+                                                                IF "Responsibility Center" <> UserSetupMgt.GetJobRespCenter(1,JobLoc."Responsibility Center",Vend."Responsibility Center") THEN
+                                                                // HIS.DAKO--
+                                                                  VALIDATE("Responsibility Center",UserSetupMgt.GetJobRespCenter(1,JobLoc."Responsibility Center",Vend."Responsibility Center"));
                                                                 // STOP PSA022.stw
 
                                                                 IF PurchaseHeaderLoc."Responsibility Center" = "Responsibility Center" THEN BEGIN
@@ -2604,7 +2971,8 @@ OBJECT Table 38 Purchase Header
                                                               END;
 
                                                    CaptionML=[DEU=Projektnr.;
-                                                              ENU=Job No.] }
+                                                              ENU=Job No.];
+                                                   Description=KVS Extend TableRelation }
     { 5025857;;Created By          ;Code50        ;CaptionML=[DEU=Erstellt von;
                                                               ENU=Created By];
                                                    Editable=No }
@@ -2753,6 +3121,7 @@ OBJECT Table 38 Purchase Header
     {    ;Document Date                            }
     {    ;Status,Expected Receipt Date,Location Code,Responsibility Center }
     {    ;Assigned User ID                         }
+    {    ;Unp. Document to archive ECM             }
   }
   FIELDGROUPS
   {
@@ -2881,6 +3250,12 @@ OBJECT Table 38 Purchase Header
       AutoPostingCI@67454 : Boolean;
       AutoApplofVendLedgEntryNo@67455 : Integer;
       C_AZ06@5487185 : TextConst 'DEU=Sie mÅssen die vorhandenen Einkaufszeilen lîschen, bevor Sie das Feld %1 Ñndern kînnen.;ENU=You must delete the existing purchase lines before you can change %1.';
+      _KVSV_@50002 : Boolean;
+      HISMgt@50001 : Codeunit 50005;
+      C_HISConfTranslat@50000 : TextConst 'DEU=Mîchten Sie die Artikelzeilen Åbersetzen?;ENU=Do you want to translate Item Lines?';
+      C_HISNoDeletionReleasedPurchOrderErr@50004 : TextConst 'DEU=Eine freigegebene Bestellung darf nicht gelîscht werden.;ENU=It is not allowed to delete released Purchase Orders.';
+      C_KVS_ResetDescriptionQst@50003 : TextConst 'DEU=Wollen Sie die Beschreibung auf die Standardwerte zurÅcksetzen?;ENU=Do you want to reset the descriptions to the default values?';
+      KeepDescription@50005 : Boolean;
 
     [External]
     PROCEDURE InitInsert@41();
@@ -3277,6 +3652,12 @@ OBJECT Table 38 Purchase Header
       IsHandled@1010 : Boolean;
       _KFWLoc_@5048750 : Boolean;
       PurchPriceCalcLibLoc@5048751 : Codeunit 5048888;
+      _KVSLoc_@50003 : Integer;
+      SingleInstanceMgtLoc@50005 : Codeunit 50503;
+      KeepDescriptionLoc@50004 : Boolean;
+      _HIS_@50000 : Integer;
+      PurchLineRelTmp@50002 : TEMPORARY Record 6085702;
+      PurchLineRel@50001 : Record 6085702;
     BEGIN
       IF NOT PurchLinesExist THEN
         EXIT;
@@ -3295,6 +3676,13 @@ OBJECT Table 38 Purchase Header
         END;
 
       IF Confirmed THEN BEGIN
+
+        // START KVS001.stw
+        KeepDescriptionLoc := NOT CONFIRM(C_KVS_ResetDescriptionQst,FALSE);
+        // STOP KVS001.stw
+        // HIS.DAKO++
+        KeepDescription := KeepDescriptionLoc;
+        // HIS.DAKO--
         PurchLine.LOCKTABLE;
         ItemChargeAssgntPurch.LOCKTABLE;
         MODIFY;
@@ -3310,7 +3698,10 @@ OBJECT Table 38 Purchase Header
             PurchLine.TESTFIELD("Return Qty. Shipped",0);
             PurchLine.CALCFIELDS("Reserved Qty. (Base)");
             PurchLine.TESTFIELD("Reserved Qty. (Base)",0);
-            PurchLine.TESTFIELD("Receipt No.",'');
+            // HIS.DAKO++
+            IF PurchLine."Document Type" <> PurchLine."Document Type"::Invoice THEN
+            // HIS.DAKO--
+              PurchLine.TESTFIELD("Receipt No.",'');
             PurchLine.TESTFIELD("Return Shipment No.",'');
             PurchLine.TESTFIELD("Blanket Order No.",'');
             IF PurchLine."Drop Shipment" OR PurchLine."Special Order" THEN BEGIN
@@ -3332,18 +3723,41 @@ OBJECT Table 38 Purchase Header
             END;
             OnRecreatePurchLinesOnBeforeTempPurchLineInsert(TempPurchLine,PurchLine);
             TempPurchLine.INSERT;
+
+            // HIS210.DAKO++
+            IF PurchLineRel.GET(PurchLine."Document Type",PurchLine."Document No.",PurchLine."Line No.") THEN BEGIN
+              PurchLineRelTmp := PurchLineRel;
+              PurchLineRelTmp.INSERT;
+            END;
+            // HIS210.DAKO--
           UNTIL PurchLine.NEXT = 0;
 
           TransferItemChargeAssgntPurchToTemp(ItemChargeAssgntPurch,TempItemChargeAssgntPurch);
 
-          // Start KFW11.she
+          // START KVS001.stw
+          // // Start TKFW11.she
+          // IF NOT PurchLine.ISEMPTY THEN BEGIN
+          // // Stop TKFW11.she
+          //   PurchLine.DELETEALL(TRUE);
+          // // Start TKFW11.she
+          // END;
+          // // Stop TKFW11.she
           IF NOT PurchLine.ISEMPTY THEN BEGIN
-          // Stop KFW11.she
-            PurchLine.DELETEALL(TRUE);
-          // Start KFW11.she
+            PurchLine.FINDSET(FALSE,TRUE);
+            REPEAT
+              IF PurchLine."Document Type" = PurchLine."Document Type"::Order THEN
+                SingleInstanceMgtLoc.SetSkipDCRecreationPurchLines(TRUE);
+              PurchLine.DELETE(TRUE);
+              IF PurchLine."Document Type" = PurchLine."Document Type"::Order THEN
+                SingleInstanceMgtLoc.SetSkipDCRecreationPurchLines(FALSE);
+              PurchLineRel.RESET;
+              PurchLineRel.SETRANGE("Document Type",PurchLine."Document Type");
+              PurchLineRel.SETRANGE("Document No.",PurchLine."Document No.");
+              PurchLineRel.SETRANGE("Document Line No.",PurchLine."Line No.");
+              PurchLineRel.DELETEALL;
+            UNTIL PurchLine.NEXT = 0;
           END;
-          // Stop KFW11.she
-
+          // STOP KVS001.stw
 
           PurchLine.INIT;
           PurchLine."Line No." := 0;
@@ -3360,6 +3774,12 @@ OBJECT Table 38 Purchase Header
               PurchLine."Adv. Source Type" := TempPurchLine."Adv. Source Type";
               PurchLine."Adv. Source No." := TempPurchLine."Adv. Source No.";
               // stop az16.mz
+              // START KVS001.stw
+              PurchLine."Price Origin" := TempPurchLine."Price Origin";
+              IF PurchLine."Document Type" IN [PurchLine."Document Type"::Order,PurchLine."Document Type"::Invoice] THEN BEGIN
+                SingleInstanceMgtLoc.SetSkipDCRecreationPurchLines(TRUE);
+              END;
+              // STOP KVS001.stw
               OnRecreatePurchLinesOnAfterValidateType(PurchLine,TempPurchLine);
               IF TempPurchLine."No." = '' THEN BEGIN
                 PurchLine.VALIDATE(Description,TempPurchLine.Description);
@@ -3377,12 +3797,27 @@ OBJECT Table 38 Purchase Header
                   END;
               END;
 
+              // START KVS001.stw
+              IF KeepDescriptionLoc THEN BEGIN
+                PurchLine.Description := TempPurchLine.Description;
+                PurchLine."Description 2" := TempPurchLine."Description 2";
+              END;
+              // STOP KVS001.stw
+
               OnRecreatePurchLinesOnBeforeInsertPurchLine(PurchLine,TempPurchLine);
               PurchLine.INSERT;
               ExtendedTextAdded := FALSE;
 
               OnAfterRecreatePurchLine(PurchLine,TempPurchLine);
-
+              // HIS.DAKO++
+              IF PurchLineRelTmp.GET(TempPurchLine."Document Type",TempPurchLine."Document No.",TempPurchLine."Line No.") THEN BEGIN
+                PurchLineRel := PurchLineRelTmp;
+                PurchLineRel."Document Type" := PurchLine."Document Type";
+                PurchLineRel."Document No." := PurchLine."Document No.";
+                PurchLineRel."Document Line No." := PurchLine."Line No.";
+                PurchLineRel.INSERT;
+              END;
+              // HIS.DAKO--
               IF PurchLine.Type = PurchLine.Type::Item THEN
                 RecreatePurchLinesFillItemChargeAssignment(PurchLine,TempPurchLine,TempItemChargeAssgntPurch);
 
@@ -3399,6 +3834,11 @@ OBJECT Table 38 Purchase Header
                 PurchLine.FINDLAST;
                 ExtendedTextAdded := TRUE;
               END;
+            // START KVS001.stw
+            IF PurchLine."Document Type" IN [PurchLine."Document Type"::Order,PurchLine."Document Type"::Invoice] THEN BEGIN
+              SingleInstanceMgtLoc.SetSkipDCRecreationPurchLines(FALSE);
+            END;
+            // STOP KVS001.stw
           UNTIL TempPurchLine.NEXT = 0;
 
           RecreateItemChargeAssgntPurch(TempItemChargeAssgntPurch,TempPurchLine,TempInteger);
@@ -3477,6 +3917,9 @@ OBJECT Table 38 Purchase Header
     END;
 
     LOCAL PROCEDURE TransferSavedFields@72(VAR DestinationPurchaseLine@1000 : Record 39;VAR SourcePurchaseLine@1001 : Record 39);
+    VAR
+      PurchLineRelTmp@50001 : TEMPORARY Record 6085702;
+      PurchLineRel@50000 : Record 6085702;
     BEGIN
       DestinationPurchaseLine.VALIDATE("Unit of Measure Code",SourcePurchaseLine."Unit of Measure Code");
       DestinationPurchaseLine.VALIDATE("Variant Code",SourcePurchaseLine."Variant Code");
@@ -3508,7 +3951,34 @@ OBJECT Table 38 Purchase Header
       DestinationPurchaseLine."Work Center No." := SourcePurchaseLine."Work Center No.";
       DestinationPurchaseLine."Prod. Order Line No." := SourcePurchaseLine."Prod. Order Line No.";
       DestinationPurchaseLine."Overhead Rate" := SourcePurchaseLine."Overhead Rate";
-
+      // HIS210.DAKO++
+      IF SourcePurchaseLine."VAT Prod. Posting Group" <> DestinationPurchaseLine."VAT Prod. Posting Group" THEN
+        DestinationPurchaseLine.VALIDATE("VAT Prod. Posting Group",SourcePurchaseLine."VAT Prod. Posting Group");
+      DestinationPurchaseLine."Order No." := SourcePurchaseLine."Order No.";
+      DestinationPurchaseLine."Order Line No." := SourcePurchaseLine."Order Line No.";
+      DestinationPurchaseLine."Receipt No." := SourcePurchaseLine."Receipt No.";
+      DestinationPurchaseLine."Receipt Line No." := SourcePurchaseLine."Receipt Line No.";
+      IF PurchLineRelTmp.GET(SourcePurchaseLine."Document Type",SourcePurchaseLine."Document No.",SourcePurchaseLine."Line No.") THEN BEGIN
+        PurchLineRel := PurchLineRelTmp;
+        PurchLineRel."Document Type" := DestinationPurchaseLine."Document Type";
+        PurchLineRel."Document No." := DestinationPurchaseLine."Document No.";
+        PurchLineRel."Document Line No." := DestinationPurchaseLine."Line No.";
+        PurchLineRel.INSERT;
+      END;
+      // HIS210.DAKO--
+      // HIS415.DAKO++
+      DestinationPurchaseLine."Requested Receipt Date" := SourcePurchaseLine."Requested Receipt Date";
+      DestinationPurchaseLine."Promised Receipt Date" := SourcePurchaseLine."Promised Receipt Date";
+      DestinationPurchaseLine."Expected Receipt Date" := SourcePurchaseLine."Expected Receipt Date";
+      DestinationPurchaseLine."Planned Receipt Date" := SourcePurchaseLine."Planned Receipt Date";
+      DestinationPurchaseLine."Receipt not later than" := SourcePurchaseLine."Receipt not later than";
+      // HIS415.DAKO--
+      // HIS438.DAKO++
+      IF KeepDescription THEN BEGIN
+        DestinationPurchaseLine.VALIDATE("Direct Unit Cost",SourcePurchaseLine."Direct Unit Cost");
+        DestinationPurchaseLine."Vendor Item No." := SourcePurchaseLine."Vendor Item No.";
+      END;
+      // HIS438.DAKO--
       OnAfterTransferSavedFields(DestinationPurchaseLine,SourcePurchaseLine);
     END;
 
@@ -3764,8 +4234,15 @@ OBJECT Table 38 Purchase Header
             FIELDNO("Transaction Specification"):
               PurchLine.VALIDATE("Transaction Specification","Transaction Specification");
             FIELDNO("Requested Receipt Date"):
-              IF PurchLine."No." <> '' THEN
-                PurchLine.VALIDATE("Requested Receipt Date","Requested Receipt Date");
+              BEGIN // HIS399.Dako++
+                IF PurchLine."No." <> '' THEN
+                  PurchLine.VALIDATE("Requested Receipt Date","Requested Receipt Date");
+              // HIS399.DAKO++
+                IF PurchLine."No." <> '' THEN
+                  IF "Receipt not later than" = 0D THEN
+                    PurchLine.VALIDATE("Receipt not later than","Receipt not later than");
+              END;
+              // HIS399.DAKO--
             FIELDNO("Prepayment %"):
               IF PurchLine."No." <> '' THEN
                 PurchLine.VALIDATE("Prepayment %","Prepayment %");
@@ -3786,6 +4263,11 @@ OBJECT Table 38 Purchase Header
               IF (PurchLine."No." <> '') THEN
                 PurchLine.VALIDATE("Posting Code", "Posting Code");
             // stop kfw07.MS
+            // HIS399.DAKO++
+            FIELDNO("Receipt not later than"):
+              IF PurchLine."No." <> '' THEN
+                PurchLine.VALIDATE("Receipt not later than", "Receipt not later than");
+            // HIS.DAKO--
             ELSE
               OnUpdatePurchLinesByChangedFieldName(Rec,PurchLine,Field.FieldName,ChangedFieldNo);
           END;
@@ -6379,6 +6861,18 @@ OBJECT Table 38 Purchase Header
       // stop KFW14.MS
     END;
 
+    LOCAL PROCEDURE _HIS_@60000();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE EvaluateJobNoPurch@60001(VAR prPurchHeader@60001 : Record 38);
+    VAR
+      irPurchLine@60002 : Record 39;
+      HISMgt@60000 : Codeunit 50005;
+    BEGIN
+      HISMgt.SetJobNoPurch(prPurchHeader);  //HIS012.DAKO
+    END;
+
     BEGIN
     {
       ---------------------------------------------------------------
@@ -6593,6 +7087,50 @@ OBJECT Table 38 Purchase Header
                                  - 71152 Receipt Date (Date)
                                  change Due Date Calculation
       04         12.06.12 JHO    Description "GL" for fields 71150, 71151, 71153
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-04  stw     51           New Field "Outst. Amt. w. OH (LCY)"
+                              105          New Qst. on RecreatePurchLines
+                              153          Do not Allow Status Lost in Job Tablerelation
+                              239/255/619  New Field "Finish Entry"
+                              195          New Field added: 90000 "Job No. Filter" Code20
+                              712          Code changed in Posting Date - OnValidate
+                              1160         No Deletion of Released Orders
+                              1523         Keep Price Origin in RecreatePurchLines
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSTECHNIK GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS008  2019-09-29  DAKO                 Finish Entry - OnValidate: Job Validation
+      002 HIS013  2019-10-07  DAKO                 Set Purchase Order Type and Purchaser Code from Setup
+      003 HIS038  2019-12-16  DAKO                 GetPurchaserFromUserID only when Purchaser is empty
+      004 HIS058  2020-02-04  DAKO   100050264     New Fields "Origin E-Mail Date", "Origin E-Mail Subject" --> !!Only 50 long instead 200!!
+      005 HIS060  2020-02-06  DAKO   100050268     New Field "aWF Amount"
+      006 HIS073  2020-04-29  DAKO   x
+      007 HIS087  2020-05-27  DAKO   100054960     New Field "Remaining Pmt. Disc. possible"
+      008 HIS135  2020-10-13  DAKO   KT1298        New Field "Ship-to Job Code"
+      009 HIS145  2020-10-27  DAKO   100054357     New Fields "aWF Status Code", "aWF Status Name", "aWF Work Package Code", "aWF Part Project Leader"
+      010 HIS146  2020-10-29  DAKO   HIS146        New Field "Customer Reference"
+      011 HIS166  2020-12-17  DAKO   HIS166        New Field "Audit mandatory", Finish Entry - OnValidate Call Mandatory Audit Check
+      012 HIS196  2021-02-02  DAKO   200043958     New Field "aWF Archive"
+      013 HIS210  2021-02-24  DAKO   HIS210        Recreate Purch.Lines: Keep Order Info
+      014 HIS218  2021-03-02  DAKO   200046582     New Function "CheckPostingGroupsForInvoice"
+      015 HIS220  2021-03-04  DAKO   200044362     Finish Entry - On Validate: Check Min. Order Value
+      016 HIS375  2022-01-12  DAKO   HIS375        Finish Entry take new Buttons on Puch. Order / Inv in account
+      017 HIS399  2022-02-23  DAKO   200067400     New Field "Receipt not later than"
+      018 HIS415  2022-03-25  DAKO   HIS415        Recreate Purch.Lines: Keep Date Info's
+      019 HIS438  2022-05-04  DAKO   200072313     Recreate Purch.Lines: Keep Price and Vendor Item No.
+      020 HIS468  2022-08-02  DAKO   200077808     New Field "Company Contact No."
+      021 HIS470  2022-08-29  DAKO   HIS470        GetPurchaserFromUserID also for Quotes
+      022 HIS     2023-02-10  DAKO                 No Filter Parameter on Language fpr awf Status Name
+      023 HIS     2023-02-16  DAKO                 New Field "Bid Deadline", "Vendor Quote No."
+      024 HIS     2023-12-07  DAKO                 New Field "Calc. Order No."
     }
     END.
   }
