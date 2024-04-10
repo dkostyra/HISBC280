@@ -1,15 +1,5 @@
 codeunit 50503 "HISSingle Instance Mgt"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-12-10  stw     93           created
-    //                         1306         Add SetSkipJobChecksForAdditionCalculation, GetSkipJobChecksForAdditionCalculation
-    //                         1523         Add SetSkipDCRecreationPurchLines, GetSkipDCRecreationPurchLines
-    // 001 2023-04-27  sk      HOER46-76    new functions: SetCheckAdvOnRecreateSalesLines, GetCheckAdvOnRecreateSalesLines
-
     SingleInstance = true;
 
     var
@@ -81,15 +71,11 @@ codeunit 50503 "HISSingle Instance Mgt"
 
     internal procedure SetCheckAdvOnRecreateSalesLines(CheckAdvOnRecreateSalesLineToSet: Boolean)
     begin
-        // Start kvs001.sk
         CheckAdvOnRecreateSalesLines := CheckAdvOnRecreateSalesLineToSet;
-        // Stop kvs001.sk
     end;
 
     internal procedure GetCheckAdvOnRecreateSalesLines(): Boolean
     begin
-        // Start kvs001.sk
         exit(CheckAdvOnRecreateSalesLines);
-        // Stop kvs001.sk
     end;
 }

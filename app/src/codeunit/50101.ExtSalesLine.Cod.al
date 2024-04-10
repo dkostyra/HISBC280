@@ -25,7 +25,7 @@ codeunit 50101 "HISExt. Sales Line"
     local procedure KeepAdvanceEntryNoOnValidateTypeOnCopyFromTempSalesLine(var SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
     begin
         // HIS445.DAKO++
-        // ToDo : Advance
+        // TODO : KUMA Advance
         // SalesLine."Entry No. Advance Entry" := TempSalesLine."Entry No. Advance Entry";
         // SalesLine."Entry No. Planning Entry" := TempSalesLine."Entry No. Planning Entry";
         // HIS445.DAKO--
@@ -34,7 +34,7 @@ codeunit 50101 "HISExt. Sales Line"
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnValidateNoOnCopyFromTempSalesLine, '', false, false)]
     local procedure KeepAdvanceEntryNoOnValidateNoOnCopyFromTempSalesLine(var SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
     begin
-        // ToDo : Advance
+        // TODO : KUMA Advance
         // HIS445.DAKO++
         // SalesLine."Entry No. Advance Entry" := TempSalesLine."Entry No. Advance Entry";
         // SalesLine."Entry No. Planning Entry" := TempSalesLine."Entry No. Planning Entry";
@@ -54,10 +54,12 @@ codeunit 50101 "HISExt. Sales Line"
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnAfterValidateEvent, "Job No.", false, false)]
     local procedure ValidateProdCommGrpCodeOnAfterValidateJobNoInSalesLine(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
-        UserSetupLoc: Record "User Setup";
+        UserSetup: Record "User Setup";
         SalesSetup: Record "Sales & Receivables Setup";
         Job: Record Job;
     begin
+        if Rec.IsTemporary then
+            exit;
 
         SalesSetup.Get();
         IF SalesSetup."HISUse Job Commission Grp." THEN
@@ -68,16 +70,30 @@ codeunit 50101 "HISExt. Sales Line"
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Line", OnAfterValidateEvent, "KVSPSATo-Do No.", false, false)]
-    local procedure TrandferCustomerReferenceNoOnAfterValidateToDoNoInSalesLine(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
+    local procedure TransferCustomerReferenceNoOnAfterValidateToDoNoInSalesLine(var Rec: Record "Sales Line"; var xRec: Record "Sales Line"; CurrFieldNo: Integer)
     var
         JobBudgetLine: Record "KVSPSA Job Budget Line";
     begin
+        if Rec.IsTemporary then
+            exit;
+
         JobBudgetLine.SETCURRENTKEY("To-Do No.", Active);
         JobBudgetLine.SETRANGE("Job No.", Rec."Job No.");
         JobBudgetLine.SETRANGE("To-Do No.", Rec."KVSPSATo-Do No.");
         JobBudgetLine.SETRANGE(Active, TRUE);
-
-        IF JobBudgetLine.FINDLAST then
+        JobBudgetLine.SetLoadFields("HISCustomer Reference");
+        IF JobBudgetLine.FindLast then
             Rec."HISCustomer Reference" := JobBudgetLine."HISCustomer Reference";
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSKBASalesLib, OnBeforeCheckPrintLineInTabSalesLine, '', false, false)]
+    local procedure SkipPrintLineCheckOnBeforeCheckPrintLineInTabSalesLine(var IsHandled: Boolean)
+    var
+        SalesSetup: Record "Sales & Receivables Setup";
+    begin
+        SalesSetup.SetLoadFields(HISAllownottoprintSalesLines);
+        SalesSetup.Get();
+        if SalesSetup.HISAllownottoprintSalesLines then
+            IsHandled := true;
     end;
 }

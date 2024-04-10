@@ -46,6 +46,17 @@ codeunit 50102 "HISExt. Purchase Header"
         Rec.Validate("HISReceipt not later than", Rec."Requested Receipt Date");
     end;
 
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnUpdatePurchLinesByChangedFieldName, '', false, false)]
+    local procedure FillReceiptNotLaterThanOnUpdatePurchLinesByChangedFieldName(ChangedFieldNo: Integer; var PurchLine: Record "Purchase Line"; PurchHeader: Record "Purchase Header")
+    begin
+        case ChangedFieldNo of
+            PurchHeader.FieldNo("HISReceipt not later than"):
+                IF PurchLine."No." <> '' THEN
+                    PurchLine.Validate("HISReceipt not later than", PurchHeader."HISReceipt not later than");
+        end;
+    end;
+
     [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterInitRecord, '', false, false)]
     local procedure GetDefaultPurchaseOrderTypeAfterInitRecordInPurchaseHeader(var PurchHeader: Record "Purchase Header")
     var
@@ -69,23 +80,58 @@ codeunit 50102 "HISExt. Purchase Header"
         DestinationPurchaseLine."KVSPSAInvoicing Type" := SourcePurchaseLine."KVSPSAInvoicing Type";
         DestinationPurchaseLine."KVSPSAJob Invoicing Qty." := SourcePurchaseLine."KVSPSAJob Invoicing Qty.";
         DestinationPurchaseLine."KVSPSAJob Account No." := SourcePurchaseLine."KVSPSAJob Account No.";
-    end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterTransferSavedFields, '', false, false)]
-    local procedure TransferHISFieldsAfterTransferSavedFields(var DestinationPurchaseLine: Record "Purchase Line"; SourcePurchaseLine: Record "Purchase Line")
-    begin
         DestinationPurchaseLine."Requested Receipt Date" := SourcePurchaseLine."Requested Receipt Date";
         DestinationPurchaseLine."Promised Receipt Date" := SourcePurchaseLine."Promised Receipt Date";
         DestinationPurchaseLine."Expected Receipt Date" := SourcePurchaseLine."Expected Receipt Date";
         DestinationPurchaseLine."Planned Receipt Date" := SourcePurchaseLine."Planned Receipt Date";
         DestinationPurchaseLine."HISReceipt not later than" := SourcePurchaseLine."HISReceipt not later than";
+
+        IF SourcePurchaseLine."VAT Prod. Posting Group" <> DestinationPurchaseLine."VAT Prod. Posting Group" THEN
+            DestinationPurchaseLine.VALIDATE("VAT Prod. Posting Group", SourcePurchaseLine."VAT Prod. Posting Group");
         DestinationPurchaseLine."Order No." := SourcePurchaseLine."Order No.";
         DestinationPurchaseLine."Order Line No." := SourcePurchaseLine."Order Line No.";
         DestinationPurchaseLine."Receipt No." := SourcePurchaseLine."Receipt No.";
         DestinationPurchaseLine."Receipt Line No." := SourcePurchaseLine."Receipt Line No.";
+    end;
 
-        IF SourcePurchaseLine."VAT Prod. Posting Group" <> DestinationPurchaseLine."VAT Prod. Posting Group" THEN
-            DestinationPurchaseLine.VALIDATE("VAT Prod. Posting Group", SourcePurchaseLine."VAT Prod. Posting Group");
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnRecreatePurchLinesOnBeforeConfirm, '', false, false)]
+    local procedure SetKeepDescriptionOnRecreatePurchLinesOnBeforeConfirm(var PurchaseHeader: Record "Purchase Header"; HideValidationDialog: Boolean)
+    var
+        ResetDescriptionQst: Label 'Do you want to reset the descriptions to the default values?', Comment = 'Wollen Sie die Beschreibung auf die Standardwerte zurücksetzen?';
+    begin
+        if PurchaseHeader.IsTemporary then
+            exit;
+        // Need to be done before standard confirm as no other event is available
+        if HideValidationDialog then
+            PurchaseHeader.SetKeepDescription(false)
+        else
+            PurchaseHeader.SetKeepDescription(not Confirm(ResetDescriptionQst, false));
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterRecreatePurchLines, '', false, false)]
+    local procedure ResetKeepDescriptionOnAfterRecreatePurchLines(var PurchaseHeader: Record "Purchase Header")
+    begin
+        PurchaseHeader.SetKeepDescription(false);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnAfterRecreatePurchLine, '', false, false)]
+    local procedure ResetDescriptionOnAfterRecreatePurchLine(var PurchLine: Record "Purchase Line"; var TempPurchLine: Record "Purchase Line" temporary; var PurchaseHeader: Record "Purchase Header")
+    begin
+        // Need to be done on after insert of PurchLine as no event with PurchHeader is available before
+        if PurchaseHeader.GetKeepDescription() then begin
+            PurchLine.Description := TempPurchLine.Description;
+            PurchLine."Description 2" := TempPurchLine."Description 2";
+            PurchLine.Validate("Direct Unit Cost", TempPurchLine."Direct Unit Cost");
+            PurchLine."Vendor Item No." := TempPurchLine."Vendor Item No.";
+            PurchLine.Modify();
+        end;
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Header", OnRecreatePurchLinesOnAfterValidateType, '', false, false)]
+    local procedure ResetPriceOriginOnRecreatePurchLinesOnAfterValidateType(var PurchaseLine: Record "Purchase Line"; TempPurchaseLine: Record "Purchase Line" temporary)
+    begin
+        PurchaseLine.KVSKBAPriceOrigin := TempPurchaseLine.KVSKBAPriceOrigin;
     end;
 
     procedure CheckPostingGroupsForInvoice(pPurchHeader: Record "Purchase Header")
@@ -115,7 +161,6 @@ codeunit 50102 "HISExt. Purchase Header"
             until InvoiceLine.Next() = 0;
 
     end;
-
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Release Purchase Document", OnBeforeManualReleasePurchaseDoc, '', false, false)]
     local procedure ArchivePurchDocOnBeforeManualRelease(var PurchaseHeader: Record "Purchase Header"; PreviewMode: Boolean)
