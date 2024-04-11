@@ -31,6 +31,7 @@ report 50500 HISUpdateAddition
                         CurrReport.Skip;
                     end;
 
+                    // TODO: HIS Indirect Unit Cost not updated does not consider addition anymore. Report still necessary?
                     ExtPurchaseLineLoc.UpdateIndirectUnitCost("Purchase Line", true);
                 end;
 

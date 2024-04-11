@@ -124,8 +124,15 @@ codeunit 50048 "HISSanction Check Mgt."
     end;
 
     local procedure HISCheckSanctionBlockOnVendor(Vendor: Record Vendor)
+    var
+        SAPInterfaceSetup: Record "HISSAP Interface Setup";
     begin
         Vendor.TestField(HISSanctionBlocked, false);
+
+        if not SAPInterfaceSetup.Get() then
+            exit;
+        if not SAPInterfaceSetup."Sanction check active" then
+            exit;
         if Vendor."HISSanction Check Status" in [Enum::HISSanctionStatus::Failed, Enum::HISSanctionStatus::Pending] then
             Vendor.FieldError("HISSanction Check Status");
     end;

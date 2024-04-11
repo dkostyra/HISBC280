@@ -13,6 +13,14 @@ pageextension 50043 "HISPurchase Quote Subform" extends "Purchase Quote Subform"
     // 004 HIS     2022-11-30  DAKO                 New Field "Description 2"
     layout
     {
+        modify("Unit Price (LCY)")
+        {
+            Editable = false;
+        }
+        modify("Indirect Cost %")
+        {
+            Editable = false;
+        }
         // modify("Lead Time Calculation")
         // {
         //     Visible = false;

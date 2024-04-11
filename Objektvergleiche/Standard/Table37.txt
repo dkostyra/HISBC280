@@ -2,10 +2,9 @@ OBJECT Table 37 Sales Line
 {
   OBJECT-PROPERTIES
   {
-    Date=28.09.21;
-    Time=17:05:02;
-    Modified=Yes;
-    Version List=NAVW114.22,ZPE14.00.30,OPP365.17.00,AZ6.00,PSA14.00.30;
+    Date=02.03.23;
+    Time=11:02:55;
+    Version List=NAVW114.22,ZPE14.00.30,OPP365.17.00,AZ6.00,PSA14.00.30,HIS14.00,KVS14.24;
   }
   PROPERTIES
   {
@@ -1500,7 +1499,8 @@ OBJECT Table 37 Sales Line
                                                               END;
 
                                                    CaptionML=[DEU=Projektnr.;
-                                                              ENU=Job No.] }
+                                                              ENU=Job No.];
+                                                   Description=KVS Extend TableRelation }
     { 52  ;   ;Work Type Code      ;Code10        ;TableRelation="Work Type";
                                                    OnValidate=VAR
                                                                 WorkType@1000 : Record 200;
@@ -3434,9 +3434,39 @@ OBJECT Table 37 Sales Line
                                                                 // stop AZ01.mf
                                                               END;
 
+                                                   OnLookup=VAR
+                                                              _HISLoc_@50002 : Boolean;
+                                                              rAdvPlanEntry@50001 : Record 67420;
+                                                              pAdvPlanEntries@50000 : Page 67427;
+                                                            BEGIN
+                                                              //HIS025.dako++
+                                                              //Table Relation:
+                                                              //IF (Adv. Source Type=CONST(Job)) "Advance Planning Entry"."Entry No." WHERE (Source Type=CONST(Job),Source No.=FIELD(Adv. Source No.),Planing Type=CONST(Advance)) ELSE IF (Adv. Source Type=CONST(Sales)) "Advance Planning Entry"."Entry No." WHERE
+                                                              GetSalesHeader();
+                                                              IF "Adv. Source Type" = "Adv. Source Type"::Job THEN BEGIN
+                                                                rAdvPlanEntry.SETRANGE("Source Type",rAdvPlanEntry."Source Type"::Job);
+                                                                rAdvPlanEntry.SETRANGE("Source No.","Adv. Source No.");
+                                                                rAdvPlanEntry.SETRANGE("Planing Type",rAdvPlanEntry."Planing Type"::Advance);
+                                                              END;
+                                                              IF "Adv. Source Type" = "Adv. Source Type"::Sales THEN BEGIN
+                                                                rAdvPlanEntry.SETRANGE("Source Type",rAdvPlanEntry."Source Type"::Sales);
+                                                                rAdvPlanEntry.SETRANGE("Source No.","Adv. Source No.");
+                                                                rAdvPlanEntry.SETRANGE("Planing Type",rAdvPlanEntry."Planing Type"::Advance);
+                                                              END;
+                                                              pAdvPlanEntries.LOOKUPMODE(TRUE);
+                                                              pAdvPlanEntries.IgnoreLookUpOK();
+                                                              pAdvPlanEntries.DefSalesHeader(SalesHeader);
+                                                              pAdvPlanEntries.SETTABLEVIEW(rAdvPlanEntry);
+                                                              IF pAdvPlanEntries.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                                                pAdvPlanEntries.GETRECORD(rAdvPlanEntry);
+                                                                VALIDATE("Entry No. Planning Entry",rAdvPlanEntry."Entry No.");
+                                                              END;
+                                                              //HIS025.dako--
+                                                            END;
+
                                                    CaptionML=[DEU=Lfd. Nr. Planposten;
                                                               ENU=Entry No. Planning Entry];
-                                                   Description=Nr. des Planposten }
+                                                   Description=Nr. des Planposten HIS: Lookup instead of Tablerelation }
     { 67425;  ;Entry No. Advance Entry;Integer    ;TableRelation="Cust. Ledger Entry";
                                                    CaptionML=[DEU=Lfd. Nr. AZPosten;
                                                               ENU=Entry No. Advance Entry];
@@ -3463,6 +3493,11 @@ OBJECT Table 37 Sales Line
     { 67430;  ;Adv.Invoice Line No.;Integer       ;CaptionML=[DEU=Anz.Rechnung Zeilennr.;
                                                               ENU=Adv.Invoice Line No.];
                                                    Description=Bezug zur Geb.AZRechn.Zeile;
+                                                   Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales Line"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
                                                    Editable=No }
     { 5025850;;Factor              ;Decimal       ;OnValidate=VAR
                                                                 Curr2Loc@5025850 : Record 4;
@@ -4035,9 +4070,13 @@ OBJECT Table 37 Sales Line
                                                               ENU=Totaling] }
     { 5048790;;Print Line          ;Boolean       ;InitValue=Yes;
                                                    OnValidate=BEGIN
-                                                                // start kfw07.ms
-                                                                SalesLib.CheckPrintLineInTab37(Rec);
-                                                                // stop kfw07.ms
+                                                                // HIS110.DAKO++
+                                                                SalesSetup.GET;
+                                                                IF NOT SalesSetup."Allow not to print Sales Lines" THEN
+                                                                // HIS110.DAKO--
+                                                                  // start kfw07.ms
+                                                                  SalesLib.CheckPrintLineInTab37(Rec);
+                                                                  // stop kfw07.ms
                                                               END;
 
                                                    CaptionML=[DEU=Zeile drucken;
@@ -9397,6 +9436,9 @@ OBJECT Table 37 Sales Line
     BEGIN
       // START PSA117.stw
       WITH SalesLineLoc DO BEGIN
+        // HIS.DAKO++
+        Rec.TESTFIELD("Line No.");
+        // HIS.DAKO--
         SalesLineLoc := Rec;  //new
         GetActivityLoc.GetActForSalesLine(SalesLineLoc);
         CreateDim(
@@ -9947,6 +9989,23 @@ OBJECT Table 37 Sales Line
                                         - Job Description: Text50 -> Text100
       149 2019-10-14  mr   2326         MergeBug missing code
       150 2020-04-16  dm   2650         Fixed Item sales price finding
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-04  stw     153          Do not Allow Status Lost in Job No. Tablerelation
+                              195          New Field 90000 "Job No. Filter" Code20
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS126  2020-10-01  DAKO    HIS126_2     New Field "Customer Reference"
+      002 HIS     2023-01-25  DAKO                 Funct. GetActivitySingleLine: Rec.TESTFIELD("Line No.");
+      003 HIS     2023-03-02  DAKO                 Take Job."Product Comm. Grp. Code" in account
     }
     END.
   }

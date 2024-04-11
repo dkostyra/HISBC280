@@ -5,7 +5,6 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
     {
 
         modify("Posting Date")
-
         {
             trigger OnAfterValidate()
             var
@@ -31,7 +30,7 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
                 Contact: Record Contact;
 
             begin
-                IF Contact.GET("Buy-from Contact No.") then
+                IF Contact.Get("Buy-from Contact No.") then
                     if Contact.Type = enum::"Contact Type"::Company then
                         Rec."HISCompany Contact No." := Contact."No."
                     else
@@ -39,7 +38,21 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
             end;
         }
 
-
+        // TODO: HIS Check if still necessary
+        /*
+            { 5025856;;Job No.             ;Code20        ;TableRelation=Job.No. WHERE (Blocked=FILTER(' '|Times),
+                                                                                Status=FILTER(<>Completed&<>Lost));
+            ...
+                                                                // START PSA022.stw + PSA042.stw
+                                                                GetVend("Buy-from Vendor No.");
+                                                                PurchaseHeaderLoc := Rec;
+                                                                // HIS.DAKO++
+                                                                IF "Responsibility Center" <> UserSetupMgt.GetJobRespCenter(1,JobLoc."Responsibility Center",Vend."Responsibility Center") THEN
+                                                                // HIS.DAKO--
+                                                                  VALIDATE("Responsibility Center",UserSetupMgt.GetJobRespCenter(1,JobLoc."Responsibility Center",Vend."Responsibility Center"));
+                                                                // STOP PSA022.stw
+            ...
+        */
 
         field(50000; HISFinishEntry; Boolean)
         {
@@ -429,6 +442,143 @@ tableextension 50013 "HISPurchase Header" extends "Purchase Header"
         HISMgt.SetJobNoPurch(prPurchHeader);
     end;
 
+    internal procedure SetKeepDescription(NewValue: Boolean)
+    begin
+        KeepDescription := NewValue;
+    end;
+
+    internal procedure GetKeepDescription(): Boolean
+    begin
+        exit(KeepDescription);
+    end;
+
+    // TODO: HIS Solution not possible anymore. Has to be redesigned if necessary: HIS.DAKO++
+    /*
+    PROCEDURE RecreatePurchLines@4(ChangedFieldName@1000 : Text[100]);
+    ...
+        OnBeforeRecreatePurchLines(Rec);
+
+        PurchLine.RESET;
+        PurchLine.SETRANGE("Document Type","Document Type");
+        PurchLine.SETRANGE("Document No.","No.");
+        IF PurchLine.FINDSET THEN BEGIN
+          REPEAT
+            PurchLine.TESTFIELD("Quantity Received",0);
+            PurchLine.TESTFIELD("Quantity Invoiced",0);
+            PurchLine.TESTFIELD("Return Qty. Shipped",0);
+            PurchLine.CALCFIELDS("Reserved Qty. (Base)");
+            PurchLine.TESTFIELD("Reserved Qty. (Base)",0);
+            // HIS.DAKO++
+            IF PurchLine."Document Type" <> PurchLine."Document Type"::Invoice THEN
+            // HIS.DAKO--
+              PurchLine.TESTFIELD("Receipt No.",'');
+            PurchLine.TESTFIELD("Return Shipment No.",'');
+    ...
+    */
+
+    // TODO: HIS Check if this code regarding Purchase Line Relation (DC) is still necessary, what was the problem these changes is done for.
+    // Changes: ***MODIFICATION***: HIS210.DAKO++, KVS001.stw, HIS.DAKO
+    /* 
+    PROCEDURE RecreatePurchLines@4(ChangedFieldName@1000 : Text[100]);
+        ...
+            OnRecreatePurchLinesOnBeforeTempPurchLineInsert(TempPurchLine,PurchLine);
+            TempPurchLine.INSERT;
+
+            //***MODIFICATION***
+            // HIS210.DAKO++
+            IF PurchLineRel.GET(PurchLine."Document Type",PurchLine."Document No.",PurchLine."Line No.") THEN BEGIN
+              PurchLineRelTmp := PurchLineRel;
+              PurchLineRelTmp.INSERT;
+            END;
+            // HIS210.DAKO--
+          UNTIL PurchLine.NEXT = 0;
+
+          TransferItemChargeAssgntPurchToTemp(ItemChargeAssgntPurch,TempItemChargeAssgntPurch);
+
+          //***MODIFICATION***
+          // START KVS001.stw
+          // // Start TKFW11.she
+          // IF NOT PurchLine.ISEMPTY THEN BEGIN
+          // // Stop TKFW11.she
+          //   PurchLine.DELETEALL(TRUE);
+          // // Start TKFW11.she
+          // END;
+          // // Stop TKFW11.she
+          IF NOT PurchLine.ISEMPTY THEN BEGIN
+            PurchLine.FINDSET(FALSE,TRUE);
+            REPEAT
+              IF PurchLine."Document Type" = PurchLine."Document Type"::Order THEN
+                SingleInstanceMgtLoc.SetSkipDCRecreationPurchLines(TRUE);
+              PurchLine.DELETE(TRUE);
+              IF PurchLine."Document Type" = PurchLine."Document Type"::Order THEN
+                SingleInstanceMgtLoc.SetSkipDCRecreationPurchLines(FALSE);
+              PurchLineRel.RESET;
+              PurchLineRel.SETRANGE("Document Type",PurchLine."Document Type");
+              PurchLineRel.SETRANGE("Document No.",PurchLine."Document No.");
+              PurchLineRel.SETRANGE("Document Line No.",PurchLine."Line No.");
+              PurchLineRel.DELETEALL;
+            UNTIL PurchLine.NEXT = 0;
+          END;
+          // STOP KVS001.stw
+          ...
+           REPEAT
+            IF TempPurchLine."Attached to Line No." = 0 THEN BEGIN
+              PurchLine.INIT;
+              PurchLine."Line No." := PurchLine."Line No." + 10000;
+              PurchLine.VALIDATE(Type,TempPurchLine.Type);
+              // start az16.mz
+              PurchLine.Advance := TempPurchLine.Advance;
+              PurchLine."Advance Document Type" := TempPurchLine."Advance Document Type";
+              PurchLine."Adv. Source Type" := TempPurchLine."Adv. Source Type";
+              PurchLine."Adv. Source No." := TempPurchLine."Adv. Source No.";
+              // stop az16.mz
+              // START KVS001.stw
+              PurchLine."Price Origin" := TempPurchLine."Price Origin";  //already implemented in BC23
+              //***MODIFICATION***
+              IF PurchLine."Document Type" IN [PurchLine."Document Type"::Order,PurchLine."Document Type"::Invoice] THEN BEGIN
+                SingleInstanceMgtLoc.SetSkipDCRecreationPurchLines(TRUE);
+              END;
+              // STOP KVS001.stw
+              OnRecreatePurchLinesOnAfterValidateType(PurchLine,TempPurchLine);
+            ...
+            
+              OnAfterRecreatePurchLine(PurchLine,TempPurchLine);
+              //***MODIFICATION***
+              // HIS.DAKO++
+              IF PurchLineRelTmp.GET(TempPurchLine."Document Type",TempPurchLine."Document No.",TempPurchLine."Line No.") THEN BEGIN
+                PurchLineRel := PurchLineRelTmp;
+                PurchLineRel."Document Type" := PurchLine."Document Type";
+                PurchLineRel."Document No." := PurchLine."Document No.";
+                PurchLineRel."Document Line No." := PurchLine."Line No.";
+                PurchLineRel.INSERT;
+              END;
+              // HIS.DAKO--
+              IF PurchLine.Type = PurchLine.Type::Item THEN
+                RecreatePurchLinesFillItemChargeAssignment(PurchLine,TempPurchLine,TempItemChargeAssgntPurch);
+
+              IF PurchLine.Type = PurchLine.Type::"Charge (Item)" THEN BEGIN
+                TempInteger.INIT;
+                TempInteger.Number := PurchLine."Line No.";
+                TempInteger.INSERT;
+              END;
+            END ELSE
+              IF NOT ExtendedTextAdded THEN BEGIN
+                TransferExtendedText.PurchCheckIfAnyExtText(PurchLine,TRUE);
+                TransferExtendedText.InsertPurchExtText(PurchLine);
+                OnAfterTransferExtendedTextForPurchaseLineRecreation(PurchLine,TempPurchLine);
+                PurchLine.FINDLAST;
+                ExtendedTextAdded := TRUE;
+              END;
+            //***MODIFICATION***
+            // START KVS001.stw
+            IF PurchLine."Document Type" IN [PurchLine."Document Type"::Order,PurchLine."Document Type"::Invoice] THEN BEGIN
+              SingleInstanceMgtLoc.SetSkipDCRecreationPurchLines(FALSE);
+            END;
+            // STOP KVS001.stw
+          UNTIL TempPurchLine.NEXT = 0;
+    */
+
     var
         HISMgt: Codeunit "HIS Management";
+        KeepDescription: Boolean;
 }

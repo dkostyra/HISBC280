@@ -1,26 +1,27 @@
 codeunit 50099 "HISExt. Sales Header"
 {
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterUpdateSellToCust, '', false, false)]
-    local procedure OnUpdateSellToCust(var SalesHeader: Record "Sales Header"; Contact: Record Contact)
+    local procedure SetHISCompanyContactNoOnAfterUpdateSellToCust(var SalesHeader: Record "Sales Header"; Contact: Record Contact)
     begin
-        // HIS468.DAKO++
+        if SalesHeader.IsTemporary then
+            exit;
         if Contact.Type = Contact.Type::Company then
             SalesHeader."HISCompany Contact No." := Contact."No."
         else
             SalesHeader."HISCompany Contact No." := Contact."Company No.";
-        // HIS468.DAKO--
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnBeforeSalesLineInsert, '', false, false)]
-    local procedure OnCreateSalesLine(var SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
+    local procedure SetAdditionalFieldsOnBeforeSalesLineInsert(var SalesLine: Record "Sales Line"; var TempSalesLine: Record "Sales Line" temporary)
     begin
+        if SalesLine.IsTemporary then
+            exit;
         if SalesLine.Type = SalesLine.Type::" " then
             exit;
-        // HIS146.DAKO++
         SalesLine."HISCustomer Reference" := TempSalesLine."HISCustomer Reference";
-        // HIS146.DAKO--
+
         // HIS445.DAKO++
-        // ToDo : Advance
+        // TODO : Kuma Advance
         // SalesLine."Entry No. Advance Entry" := TempSalesLine."Entry No. Advance Entry";
         // SalesLine."Entry No. Planning Entry" := TempSalesLine."Entry No. Planning Entry";
         // if (SalesLine."Entry No. Planning Entry" <> 0) or (SalesLine."Entry No. Advance Entry" <> 0) then begin
@@ -29,4 +30,26 @@ codeunit 50099 "HISExt. Sales Header"
         // end;
         // HIS445.DAKO--
     end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnRecreateSalesLinesOnBeforeConfirm, '', false, false)]
+    local procedure HISSetCheckAdvOnRecreateSalesLinesOnBeforeConfirm(var SalesHeader: Record "Sales Header")
+    var
+        HISSingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
+    begin
+        if SalesHeader.IsTemporary then
+            exit;
+        HISSingleInstanceMgt.SetCheckAdvOnRecreateSalesLines(true);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", OnAfterRecreateSalesLines, '', false, false)]
+    local procedure HISSetCheckAdvOnAfterRecreateSalesLines(var SalesHeader: Record "Sales Header")
+    var
+        HISSingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
+    begin
+        if SalesHeader.IsTemporary then
+            exit;
+        HISSingleInstanceMgt.SetCheckAdvOnRecreateSalesLines(false);
+    end;
+
+
 }

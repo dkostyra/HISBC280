@@ -36,35 +36,16 @@ codeunit 50103 "HISExt. Purchase Line"
         PurchLine."HISReceipt not later than" := PurchHeader."HISReceipt not later than";
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterAssignGLAccountValues, '', false, false)]
-    local procedure FillIndirectCostAfterAssignGLAccountValues(var PurchLine: Record "Purchase Line"; GLAccount: Record "G/L Account")
-    begin
-        PurchLine."Indirect Cost %" := AdditionMgt.GetAdditionLevel1(PurchLine."Job No.", GLAccount."Gen. Prod. Posting Group", PurchLine.GetDate(), false);
-    end;
-
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterAssignItemValues, '', false, false)]
-    local procedure FillIndirectCostAfterAssignItemValues(var PurchLine: Record "Purchase Line"; Item: Record Item)
-    var
-        AdditionMgt: Codeunit HISAdditionManagement;
+    local procedure FillNo2OnAfterAssignItemValues(var PurchLine: Record "Purchase Line"; Item: Record Item)
     begin
-        PurchLine."Indirect Cost %" := Item."Indirect Cost %" + AdditionMgt.GetAdditionLevel1(PurchLine."Job No.", Item."Gen. Prod. Posting Group", PurchLine.GetDate(), false);
         PurchLine."HISNo. 2" := Item."No. 2";
     end;
-
-    // ToDo : Addition
-
-    // [EventSubscriber(ObjectType::Codeunit, 5025971, 'OnAfterAssignFieldsForNoT39BeforeUpdatingCost', '', false, false)]
-    // local procedure FillindirectCostAfterAssignFieldsForNoT39BeforeUpdatingCost(var PurchaseLineVar: Record "Purchase Line"; Resource: Record Resource)
-    // begin
-    //     PurchaseLineVar."Indirect Cost %" := AdditionMgt.GetAdditionLevel1(PurchaseLineVar."Job No.", Resource."Gen. Prod. Posting Group", PurchaseLineVar.GetDate, false);
-    // end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeValidateEvent, "Job No.", false, false)]
     local procedure TestStatusBeforeValidateJobNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
     begin
-        // HIS375.DAKO++
         Rec.TestStatusOpen();
-        // HIS375.DAKO--
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, "Unit Cost (LCY)", false, false)]
@@ -73,10 +54,25 @@ codeunit 50103 "HISExt. Purchase Line"
         Rec.InitOutstandingAmount();
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateEvent, "Job No.", false, false)]
-    local procedure UpdateIndirectUnitCostAfterValidateJobNo(var Rec: Record "Purchase Line"; var xRec: Record "Purchase Line"; CurrFieldNo: Integer)
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeUpdateUOMQtyPerStockQty, '', false, false)]
+    local procedure SetInitOutstandingAmountOnBeforeUpdateUOMQtyPerStockQty(var PurchaseLine: Record "Purchase Line")
     begin
-        UpdateIndirectUnitCost(Rec, false);
+        PurchaseLine.SetInitOutstandingAmounts(true);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterUpdateDirectUnitCost, '', false, false)]
+    local procedure InitOutstandingAmountOnAfterUpdateDirectUnitCost(var PurchLine: Record "Purchase Line")
+    begin
+        if PurchLine.GetInitOutstandingAmounts() then begin
+            PurchLine.InitOutstandingAmount();
+            PurchLine.SetInitOutstandingAmounts(false);
+        end;
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterUpdateUnitCost, '', false, false)]
+    local procedure InitOutstandingAmountOnAfterUpdateUnitCost(var PurchLine: Record "Purchase Line")
+    begin
+        PurchLine.InitOutstandingAmount();
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterInitOutstandingAmount, '', false, false)]
@@ -87,12 +83,19 @@ codeunit 50103 "HISExt. Purchase Line"
             PurchLine."HISOutstAmt w. OH Lvl 2 (LCY)" := 0;
         end else begin
             PurchLine."HISOutstAmt w. OH Lvl 1 (LCY)" := Round(PurchLine."Outstanding Quantity" * PurchLine."Unit Cost (LCY)");
-            // BAse Value:
+            // Base Value:
             PurchLine."HISOutstAmt w. OH Lvl 2 (LCY)" :=
               PurchLine."HISOutstAmt w. OH Lvl 1 (LCY)" * (1 + AdditionMgt.GetAdditionLevel2(PurchLine."Job No.", PurchLine."Gen. Prod. Posting Group", PurchLine.GetDate()) / 100);
         end;
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterValidateShortcutDimCode, '', false, false)]
+    local procedure ValidateJobNoToPurchLineOnAfterValidateShortcutDimCode(var PurchaseLine: Record "Purchase Line"; FieldNumber: Integer; var ShortcutDimCode: Code[20])
+    begin
+        PurchaseLine.ValidateJobNoToPurchLine(FieldNumber, ShortcutDimCode);
+    end;
+
+    // TODO: HIS Indirect Unit Cost not updated does not consider addition anymore. Is this function still necessary? Already removed in all events etc.
     internal procedure UpdateIndirectUnitCost(var PurchaseLineVar: Record "Purchase Line"; WithModifyPar: Boolean)
     var
         GLAccountLoc: Record "G/L Account";
@@ -160,10 +163,8 @@ codeunit 50103 "HISExt. Purchase Line"
         PurchDocMgt: Codeunit "CDC Purch. Doc. - Management";
         PurchSI: Codeunit "HISPurchase Order SI";
     begin
-        // HIS426.DAKO++
         if not GuiAllowed then
             exit;
-        // HIS.DAKO++
         PurchSetup.Get();
 
         if Rec.Description <> xRec.Description then begin
@@ -171,10 +172,8 @@ codeunit 50103 "HISExt. Purchase Line"
             if PurchDocMgt.GetPurchaseDocument(PurchHeader, DmyDoc) then begin
                 if not PurchSetup."HISAlways continue Workflow" then
                     goDescrDecision := PurchSI.GetDecision()
-                // HIS.DAKO++
                 else
                     goDescrDecision := goDescrDecision::"Keep Description";
-                // HIS.DAKO--
                 if goDescrDecision = goDescrDecision::" " then begin
                     if Confirm(DCConnectionQst, true, Rec."Line No.") then begin  // if it does not work (subscribers are always active on a fresh instance, save godescdecision in a single instance cu) -
                         Rec.Description := xRec.Description;                       // and delete it, on closing the pages (or by a timer?), maybe per document no. (also saved in single instance)
@@ -197,25 +196,23 @@ codeunit 50103 "HISExt. Purchase Line"
                     end;
             end;
         end;
-        // HIS426.DAKO--
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnBeforeTestStatusOpen, '', false, false)]
     local procedure TestFinishEntry(var PurchaseLine: Record "Purchase Line"; PurchaseHeader: Record "Purchase Header")
     var
-        PurchasesPayablesSetupLoc: Record "Purchases & Payables Setup";
+        PurchasesPayablesSetup: Record "Purchases & Payables Setup";
     begin
-        // HIS375.DAKO++
         if PurchaseLine."System-Created Entry" then
             exit;
         if PurchaseLine.Type = PurchaseLine.Type::" " then
             exit;
 
         PurchaseHeader.TestField(Status, PurchaseHeader.Status::Open);
-        PurchasesPayablesSetupLoc.Get();
-        if PurchasesPayablesSetupLoc."HISUse Finish Entry" then
+        PurchasesPayablesSetup.SetLoadFields("HISUse Finish Entry");
+        PurchasesPayablesSetup.Get();
+        if PurchasesPayablesSetup."HISUse Finish Entry" then
             PurchaseHeader.TestField(HISFinishEntry, false);
-        // HIS375.DAKO--
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purchase Line", OnAfterModifyEvent, '', false, false)]

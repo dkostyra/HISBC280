@@ -1,204 +1,46 @@
 tableextension 50014 "HISPurchase Line" extends "Purchase Line"
 {
-    // #1..302
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-05  stw     51           New Field "Outst. Amt. w. OH (LCY)"
-    //                         96           New Field Outst. Amt. W. OH Lvl 2 (LCY)
-    //                         112          Job Specific Addition Rates (some fields non editable)
-    //                         153          Extend Job No. Tablerelation,
-    //                         195          New Field 90000 "Job No. Filter" Code20
-    //                         682          New Field "Actual Quantity"
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS012  2019-10-04  DAKO                 New Field 50001 "Order Line Relationship" (FlowField - Integer)
-    //                                              New Field 50002 "Invoice Line Relationship (FlowField - Integer)
-    // 002 HIS026  2019-11-14  DAKO    946          Field Job Purchase w. Inventory editable TRUE - Deactivated
-    // 003 HIS146  2020-10-29  DAKO    HIS146       New Field "HISCustomer Reference"
-    // 004 HIS180  2021-01-18  DAKO    200042731    BudgetLine Starting date as Expected rcpt. Date
-    // 005 HIS216  2021-02-26  DAKO    200046442    Fieldlength of "Vendor Item No." and "IC Reference No." = 30
-    // 006 HIS226  2021-03-09  DAKO    HIS226       New FlowField "Purch. Account"
-    // 007 HIS259  2021-05-17  DAKO    200044608    New Fields "Causer of Demand", "Causer of Demand Name"
-    // 008 HIS317  2021-09-02  DAKO    200053195    New Fields "Guarantee Statement No.", "Guarantee Statement Status"
-    // 009 HIS375  2022-01-12  DAKO    HIS375       TestStatusOpen - test Finish Entry, too
-    // 010 HIS399  2022-02-23  DAKO   200067400     New Field "Receipt not later than"
-    // 011 HIS     2023-05-24  DAKO                 Keep Job Info when No. changes of Type G/L Acc
     fields
     {
-        // ToDo : Job Status enum
-        // modify("Job No.")
-        // {
-        //     TableRelation = Job."No." WHERE(Blocked = FILTER(" " | Times),
-        //                                      Status = FILTER(<> Completed & <> Lost));
-        //     Description = 'KVS Extend Table Relation';
-        // }
-        modify("Indirect Cost %")
-        {
-            Description = 'KVS Editable No';
-
-            //Unsupported feature: Property Insertion (Editable) on ""Indirect Cost %"(Field 54)".
-        }
+        // TODO: HIS MinValue cannot be changed anymore. User has to modify the unit cost instead
+        /*
         //Unsupported feature: Property Modification (MinValue) on ""Line Discount %"(Field 27)".
+           { 27  ;   ;Line Discount %     ;Decimal       ;OnValidate=VAR
+        ...
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=-100;
+                                                   MaxValue=100 }
+        ...
+        */
 
-        modify("Unit Price (LCY)")
+        modify("Requested Receipt Date")
         {
-            Description = 'KVS Editable No';
-
-            //Unsupported feature: Property Insertion (Editable) on ""Unit Price (LCY)"(Field 31)".
+            trigger OnAfterValidate()
+            begin
+                if "Requested Receipt Date" <> 0D then
+                    Validate("HISReceipt not later than", "Requested Receipt Date");
+            end;
         }
 
-        //Unsupported feature: Property Modification (Data type) on ""Vendor Item No."(Field 70)".
+        modify("KVSPSABudget Line No.")
+        {
+            trigger OnAfterValidate()
+            var
+                KVSPSAJobBudgetLine: Record "KVSPSA Job Budget Line";
+                KVSPSAFindPSPAndBudgetLine: Codeunit KVSPSAFindPSPAndBudgetLine;
+                HISEnumMapping: Codeunit HISEnumMapping;
+                ErrorText: Text;
+            begin
+                if Rec."KVSPSABudget Line No." <> 0 then
+                    if KVSPSAFindPSPAndBudgetLine.TestConnectedBudget(Rec."Job No.", Rec."KVSPSAWork Package Code", Rec."KVSPSAPhase Code", Rec."KVSPSATask Code", Rec."KVSPSAStep Code",
+                                Rec."KVSPSABudget Line No.", Format(Rec.Type), HISEnumMapping.PurchaseLineTypeToJobBudgetLineType(Rec.Type), Rec."No.", Rec."Variant Code",
+                                KVSPSAJobBudgetLine, ErrorText)
+                    then
+                        Rec.Validate("Expected Receipt Date", KVSPSAJobBudgetLine."Starting Date");
 
-        //Unsupported feature: Code Modification on ""No."(Field 6).OnValidate".
+            end;
+        }
 
-        //trigger "(Field 6)()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        GetPurchSetup;
-
-        "No." := FindOrCreateRecordByNo("No.");
-        #4..67
-        // stop az12.mz
-
-        // start psa45.mr + psa117.mr //to be checked xRec and Rec
-        if xRec."No." = Rec."No." then begin
-          "Job No." := TempPurchLine."Job No.";
-          "Work Package Code" := TempPurchLine."Work Package Code";
-          //"Invoicing Type" := TempPurchLine."Invoicing Type";
-        #75..205
-          UpdateJobPrices;
-          UpdateDimensionsFromJobTask;
-        end;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..70
-        // HIS.DAKO++
-        //IF xRec."No." = Rec."No." THEN BEGIN
-        if (xRec."No." = Rec."No.") or (Rec.Type = Rec.Type::"G/L Account")  then begin
-        // HIS.DAKO--
-        #72..208
-        */
-        //end;
-
-        //Unsupported feature: Code Modification on ""Requested Receipt Date"(Field 5790).OnValidate".
-
-        //trigger OnValidate()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        // Start KFW30.MS
-        CalculateCurrFieldNo(currFieldNoLoc);
-        // Stop KFW30.MS
-        #4..15
-            FieldCaption("Requested Receipt Date"),
-            FieldCaption("Promised Receipt Date"));
-
-        if "Requested Receipt Date" <> 0D then
-          Validate("Order Date",
-            CalendarMgmt.CalcDateBOC2(AdjustDateFormula("Lead Time Calculation"),"Requested Receipt Date",
-              CalChange."Source Type"::Vendor,"Buy-from Vendor No.",'',
-              CalChange."Source Type"::Location,"Location Code",'',true))
-        else
-          if "Requested Receipt Date" <> xRec."Requested Receipt Date" then
-            GetUpdateBasicDates;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..18
-        if "Requested Receipt Date" <> 0D then begin
-        #20..22
-              CalChange."Source Type"::Location,"Location Code",'',true));
-          // HIS399.DAKO++
-          Validate("Receipt not later than","Requested Receipt Date");
-          // HIS399.DAKO--
-        end else
-          if "Requested Receipt Date" <> xRec."Requested Receipt Date" then
-            GetUpdateBasicDates;
-        */
-        //end;
-
-        //Unsupported feature: Code Modification on ""Planned Receipt Date"(Field 5794).OnValidate".
-
-        //trigger OnValidate()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        // Start KFW30.MS
-        CalculateCurrFieldNo(currFieldNoLoc);
-        // Stop KFW30.MS
-
-        TestStatusOpen;
-        if "Promised Receipt Date" <> 0D then begin
-          if "Planned Receipt Date" <> 0D then
-            "Expected Receipt Date" :=
-        #9..28
-          // CheckDateConflict.PurchLineCheck(Rec,CurrFieldNo <> 0);
-          CheckDateConflict.PurchLineCheck(Rec,currFieldNoLoc <> 0);
-          // Stop KFW30.MS
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..4
-        // HIS.DAKO++
-        if CurrFieldNo <> 5791 then
-        // HIS.DAKO--
-          TestStatusOpen;
-        #6..31
-        */
-        //end;
-
-        //Unsupported feature: Code Modification on ""Budget Line No."(Field 5025864).OnValidate".
-
-        //trigger "(Field 5025864)()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        // start psa31.ms
-        if "Budget Line No." <> 0 then begin
-          if not FindPSPAndBudgetLine.TestConnectedBudget(
-        #4..10
-            ErrorText)
-          then
-            Error(ErrorText);
-        // start psa58.mr
-          if (Type = Type::Resource) and
-             ("Work Type Code" <> PSAJobBudgLine."Work Type Code")
-        #17..52
-            PurchLineJobSplitLine.Modify;
-          until PurchLineJobSplitLine.Next = 0;
-        // stop psa81.ms
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..13
-           // HIS180.DAKO++
-           Validate("Expected Receipt Date",PSAJobBudgLine."Starting Date");
-           // HIS180.DAKO--
-        #14..55
-        */
-        //end;
         field(50000; "HISActual Quantity"; Decimal)
         {
             Caption = 'Actual Quantity';
@@ -210,10 +52,8 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
             var
                 Text039: Label 'cannot be more than %1.';
             begin
-                // START KVS001.stw
                 if "HISActual Quantity" > xRec."HISActual Quantity" then
                     Error('%1 ' + StrSubstNo(Text039, xRec."HISActual Quantity"), FieldCaption("HISActual Quantity"));
-                // STOP KVS001.stw
             end;
         }
         field(50001; "HISOrder Line Relationship"; Integer)
@@ -321,7 +161,6 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
                 rJob: Record Job;
                 fCustRef: Page "HISCustomer References";
             begin
-                // HIS126.DAKO++
                 rJob.Get("Job No.");
                 rCustRef.FilterGroup(2);
                 rCustRef.SetRange("Job No.", "Job No.");
@@ -333,7 +172,6 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
                     fCustRef.GetRecord(rCustRef);
                     "HISCustomer Reference" := rCustRef."Customer Reference No.";
                 end;
-                // HIS126.DAKO--
             end;
         }
         field(50065; "HISReceipt not later than"; Date)
@@ -360,200 +198,34 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
 
     }
 
-    //Unsupported feature: Code Modification on "UpdateUnitCost(PROCEDURE 5)".
-
-    //procedure UpdateUnitCost();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    IsHandled := false;
-    OnBeforeUpdateUnitCost(Rec,xRec,CurrFieldNo,IsHandled);
-    if IsHandled then
-    #4..65
-    PurchaseSubscribers.CalcJobCorr(Rec);
-    // stop psa125.dm
-    // stop psa60.mr
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..68
-
-    // START KVS001.stw
-    InitOutstandingAmount;
-    // STOP KVS001.stw
-    */
-    //end;
-
-    //Unsupported feature: Code Modification on "UpdateUOMQtyPerStockQty(PROCEDURE 9)".
-
-    //procedure UpdateUOMQtyPerStockQty();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    GetItem(Item);
-    "Unit Cost (LCY)" := Item."Unit Cost" * "Qty. per Unit of Measure";
-    "Unit Price (LCY)" := Item."Unit Price" * "Qty. per Unit of Measure";
-    #4..9
-    else
-      "Unit Cost" := "Unit Cost (LCY)";
-    UpdateDirectUnitCost(FieldNo("Unit of Measure Code"));
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..12
-
-    // START KVS001.stw
-    InitOutstandingAmount;
-    // STOP KVS001.stw
-    */
-    //end;
-
-    //Unsupported feature: Code Modification on "ValidateShortcutDimCode(PROCEDURE 29)".
-
-    //procedure ValidateShortcutDimCode();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
-    VerifyItemLineDim;
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
-    VerifyItemLineDim;
-    // HIS.DAKO++
-    ValidateJobNoToPurchLine(FieldNumber,ShortcutDimCode);
-    // HIS.DAKO--
-    */
-    //end;
-
-    //Unsupported feature: Code Modification on "TestStatusOpen(PROCEDURE 37)".
-
-    //procedure TestStatusOpen();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    if StatusCheckSuspended then
-      exit;
-
-    GetPurchHeader;
-    OnBeforeTestStatusOpen(Rec,PurchHeader);
-
-    if not "System-Created Entry" then
-      if HasTypeToFillMandatoryFields then
-        PurchHeader.TestField(Status,PurchHeader.Status::Open);
-
-    // start KFW28.MS
-    case Type of
-      Type::"G/L Account":
-    #14..27
-    // stop KFW28.MS
-
-    OnAfterTestStatusOpen(Rec,PurchHeader);
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..5
-    #7..9
-    #11..30
-    */
-    //end;
-
-    //Unsupported feature: Variable Insertion (Variable: PurchInvLedEntry) (VariableCollection) on "ShowPurchInvLederEntries(PROCEDURE 5025850)".
-
-    //Unsupported feature: Code Modification on "ShowPurchInvLederEntries(PROCEDURE 5025850)".
-
-    //procedure ShowPurchInvLederEntries();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    if (Type <> Type::Resource) or
-       ("Job No." = '')
-    then
-    #4..9
-    PurchInvLedForm.DefPurchLine(Rec);
-    PurchInvLedForm.SetTableView(PurchInvLedLoc);
-    PurchInvLedForm.LookupMode(true);
-    PurchInvLedForm.RunModal;
-
-    CalcFields("Purch. Inv. Led. Entries");
-    if "Purch. Inv. Led. Entries" then
-    #17..19
-      "Corr. Job Amount (LCY)" := 0;
-      "Corr. Job Manual" := false;
-    end;
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..12
-    // HIS.DAKO++
-    //PurchInvLedForm.RUNMODAL;
-    if PurchInvLedForm.RunModal = ACTION::LookupOK then begin
-      if "Work Package Code" = '' then begin
-        PurchInvLedEntry.SetRange("Purch. Doc. Type","Document Type");
-        PurchInvLedEntry.SetRange("Purch. Doc. No.","Document No.");
-        PurchInvLedEntry.SetRange("Purch. Doc. Line No.","Line No.");
-        PurchInvLedEntry.SetRange("Job No.","Job No.");
-
-        if PurchInvLedEntry.FindFirst then begin
-          Validate("Work Package Code",PurchInvLedEntry."Work Package Code");
-          if Quantity = 0 then begin
-            PurchInvLedEntry.CalcSums("Quantity (Base)");
-            Validate("Quantity (Base)",(PurchInvLedEntry."Quantity (Base)" * (-1)));
-          end;
-          Modify;
-        end;
-      end;
-    end;
-    // HIS.DAKO--
-    #14..22
-    */
-    //end;
-
-    //Unsupported feature: Code Modification on "SetGetTempJobJnlLine(PROCEDURE 5025855)".
-
-    //procedure SetGetTempJobJnlLine();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    // start kvsxxx.mz
-    if SetPar then
-      TempJobJnlLine := TempJobJnlLineVar
-    else
-      TempJobJnlLineVar := TempJobJnlLine;
-
-    // stop kvsxxx.mz
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..5
-    // stop kvsxxx.mz
-    */
-    //end;
-
-    local procedure onaftervalidateshortcutdim(FieldNumber: Integer; ShortcutDimCode: Code[20])
+    internal procedure UpdateQtyBaseAndWorkPackageCodeFromPurchInvLedgerEntry()
+    VAR
+        KVSPSAPurchInvLedgerEntry: Record "KVSPSAPurch. Inv. Ledger Entry";
+        PurchInvLedgerEntry: Record "KVSPSAPurch. Inv. Ledger Entry";
+        PurchInvLedEntries: Page "KVSPSAPurch. Inv. Led. Entries";
+        InvLedgerEntryContextErr: Label 'You can only use invoice entries for resources related to a project.';
     begin
-        ValidateJobNoToPurchLine(FieldNumber, ShortcutDimCode);
-    end;
+        if (Type <> Type::Resource) or
+            ("Job No." = '')
+        then
+            Error(InvLedgerEntryContextErr);
 
+        Rec.TestField("KVSPSAWork Package Code", '');
+
+        PurchInvLedgerEntry.SetCurrentKey("Purch. Doc. Type", "Purch. Doc. No.", "Purch. Doc. Line No.");
+        PurchInvLedgerEntry.SetRange("Purch. Doc. Type", "Document Type");
+        PurchInvLedgerEntry.SetRange("Purch. Doc. No.", "Document No.");
+        PurchInvLedgerEntry.SetRange("Purch. Doc. Line No.", "Line No.");
+        PurchInvLedgerEntry.SetRange("Job No.", "Job No.");
+        PurchInvLedgerEntry.FindFirst();
+
+        Rec.Validate("KVSPSAWork Package Code", PurchInvLedgerEntry."Work Package Code");
+        if Rec.Quantity = 0 then begin
+            PurchInvLedgerEntry.CALCSUMS("Quantity (Base)");
+            Rec.Validate("Quantity (Base)", (PurchInvLedgerEntry."Quantity (Base)" * (-1)));
+        end;
+        Rec.Modify();
+    end;
 
     internal PROCEDURE ValidateJobNoToPurchLine(FieldNumber: Integer; ShortcutDimCode: Code[20]);
     VAR
@@ -569,4 +241,16 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
         Rec.MODIFY;
     END;
 
+    internal procedure SetInitOutstandingAmounts(NewValue: Boolean)
+    begin
+        InitOutstandingAmounts := NewValue;
+    end;
+
+    internal procedure GetInitOutstandingAmounts(): Boolean
+    begin
+        exit(InitOutstandingAmounts);
+    end;
+
+    var
+        InitOutstandingAmounts: Boolean;
 }

@@ -2,9 +2,9 @@ OBJECT Table 39 Purchase Line
 {
   OBJECT-PROPERTIES
   {
-    Date=23.06.21;
-    Time=12:00:00;
-    Version List=NAVW114.25,NAVDACH14.25,QME1.06.12,ZPE14.00.30,OPP365.17.00,AZ10.00,PSA14.00;
+    Date=24.05.23;
+    Time=11:19:25;
+    Version List=NAVW114.25,NAVDACH14.25,QME1.06.12,ZPE14.00.30,OPP365.17.00,AZ10.00,PSA14.00,HIS14.00,KVS14.31;
   }
   PROPERTIES
   {
@@ -421,7 +421,10 @@ OBJECT Table 39 Purchase Line
                                                                 // stop az12.mz
 
                                                                 // start psa45.mr + psa117.mr //to be checked xRec and Rec
-                                                                IF xRec."No." = Rec."No." THEN BEGIN
+                                                                // HIS.DAKO++
+                                                                //IF xRec."No." = Rec."No." THEN BEGIN
+                                                                IF (xRec."No." = Rec."No.") OR (Rec.Type = Rec.Type::"G/L Account")  THEN BEGIN
+                                                                // HIS.DAKO--
                                                                   "Job No." := TempPurchLine."Job No.";
                                                                   "Work Package Code" := TempPurchLine."Work Package Code";
                                                                   //"Invoicing Type" := TempPurchLine."Invoicing Type";
@@ -1168,7 +1171,7 @@ OBJECT Table 39 Purchase Line
                                                    CaptionML=[DEU=Zeilenrabatt %;
                                                               ENU=Line Discount %];
                                                    DecimalPlaces=0:5;
-                                                   MinValue=0;
+                                                   MinValue=-100;
                                                    MaxValue=100 }
     { 28  ;   ;Line Discount Amount;Decimal       ;OnValidate=VAR
                                                                 _KFWLoc_@5048750 : Boolean;
@@ -1339,6 +1342,8 @@ OBJECT Table 39 Purchase Line
 
                                                    CaptionML=[DEU=VK-Preis (MW);
                                                               ENU=Unit Price (LCY)];
+                                                   Description=KVS Editable No;
+                                                   Editable=No;
                                                    AutoFormatType=2 }
     { 32  ;   ;Allow Invoice Disc. ;Boolean       ;InitValue=Yes;
                                                    OnValidate=BEGIN
@@ -1401,7 +1406,7 @@ OBJECT Table 39 Purchase Line
                                                               ENU=Shortcut Dimension 2 Code];
                                                    CaptionClass='1,2,2' }
     { 45  ;   ;Job No.             ;Code20        ;TableRelation=Job.No. WHERE (Blocked=FILTER(' '|Times),
-                                                                                Status=FILTER(<>Completed));
+                                                                                Status=FILTER(<>Completed&<>Lost));
                                                    OnValidate=VAR
                                                                 Job@1000 : Record 167;
                                                                 _PSALoc_@5025850 : Boolean;
@@ -1490,7 +1495,8 @@ OBJECT Table 39 Purchase Line
                                                               END;
 
                                                    CaptionML=[DEU=Projektnr.;
-                                                              ENU=Job No.] }
+                                                              ENU=Job No.];
+                                                   Description=KVS Extend Table Relation }
     { 54  ;   ;Indirect Cost %     ;Decimal       ;OnValidate=VAR
                                                                 Item@1000 : Record 27;
                                                               BEGIN
@@ -1514,7 +1520,9 @@ OBJECT Table 39 Purchase Line
                                                    CaptionML=[DEU=Indirekte Kosten %;
                                                               ENU=Indirect Cost %];
                                                    DecimalPlaces=0:5;
-                                                   MinValue=0 }
+                                                   MinValue=0;
+                                                   Description=KVS Editable No;
+                                                   Editable=No }
     { 56  ;   ;Recalculate Invoice Disc.;Boolean  ;CaptionML=[DEU=Rechnungsrabatt neu berechnen;
                                                               ENU=Recalculate Invoice Disc.];
                                                    Editable=No }
@@ -1610,7 +1618,7 @@ OBJECT Table 39 Purchase Line
                                                    Editable=No;
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
-    { 70  ;   ;Vendor Item No.     ;Text20        ;OnValidate=BEGIN
+    { 70  ;   ;Vendor Item No.     ;Text30        ;OnValidate=BEGIN
                                                                 IF PurchHeader."Send IC Document" AND
                                                                    ("IC Partner Ref. Type" = "IC Partner Ref. Type"::"Vendor Item No.")
                                                                 THEN
@@ -3031,12 +3039,15 @@ OBJECT Table 39 Purchase Line
                                                                     FIELDCAPTION("Requested Receipt Date"),
                                                                     FIELDCAPTION("Promised Receipt Date"));
 
-                                                                IF "Requested Receipt Date" <> 0D THEN
+                                                                IF "Requested Receipt Date" <> 0D THEN BEGIN
                                                                   VALIDATE("Order Date",
                                                                     CalendarMgmt.CalcDateBOC2(AdjustDateFormula("Lead Time Calculation"),"Requested Receipt Date",
                                                                       CalChange."Source Type"::Vendor,"Buy-from Vendor No.",'',
-                                                                      CalChange."Source Type"::Location,"Location Code",'',TRUE))
-                                                                ELSE
+                                                                      CalChange."Source Type"::Location,"Location Code",'',TRUE));
+                                                                  // HIS399.DAKO++
+                                                                  VALIDATE("Receipt not later than","Requested Receipt Date");
+                                                                  // HIS399.DAKO--
+                                                                END ELSE
                                                                   IF "Requested Receipt Date" <> xRec."Requested Receipt Date" THEN
                                                                     GetUpdateBasicDates;
                                                               END;
@@ -3102,7 +3113,10 @@ OBJECT Table 39 Purchase Line
                                                                 CalculateCurrFieldNo(currFieldNoLoc);
                                                                 // Stop KFW30.MS
 
-                                                                TestStatusOpen;
+                                                                // HIS.DAKO++
+                                                                IF CurrFieldNo <> 5791 THEN
+                                                                // HIS.DAKO--
+                                                                  TestStatusOpen;
                                                                 IF "Promised Receipt Date" <> 0D THEN BEGIN
                                                                   IF "Planned Receipt Date" <> 0D THEN
                                                                     "Expected Receipt Date" :=
@@ -3345,6 +3359,137 @@ OBJECT Table 39 Purchase Line
                                                    CaptionML=[DEU=Anzahl der angehÑngten Belege;
                                                               ENU=Attached Doc Count];
                                                    BlankNumbers=DontBlank }
+    { 50000;  ;Actual Quantity     ;Decimal       ;OnValidate=BEGIN
+                                                                // START KVS001.stw
+                                                                IF "Actual Quantity" > xRec."Actual Quantity" THEN BEGIN
+                                                                  ERROR('%1 ' + STRSUBSTNO(Text039,xRec."Actual Quantity"),FIELDCAPTION("Actual Quantity"));
+                                                                END;
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=TatsÑchliche Menge;
+                                                              ENU=Actual Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   Description=KVS001.stw }
+    { 50001;  ;Order Line Relationship;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("CDC Purchase Line Relationship" WHERE (Related Document Type=FIELD(Document Type),
+                                                                                                             Related Document No.=FIELD(Document No.),
+                                                                                                             Related Line No.=FIELD(Line No.)));
+                                                   TableRelation="CDC Purchase Line Relationship" WHERE (Related Document Type=FIELD(Document Type),
+                                                                                                         Related Document No.=FIELD(Document No.),
+                                                                                                         Related Line No.=FIELD(Line No.));
+                                                   CaptionML=[DEU=Zug. Belegzeilen;
+                                                              ENU=Related Document Lines];
+                                                   Description=HIS012.DAKO;
+                                                   Editable=No }
+    { 50002;  ;Invoice Line Relationship;Integer  ;FieldClass=FlowField;
+                                                   CalcFormula=Count("CDC Purchase Line Relationship" WHERE (Document Type=FIELD(Document Type),
+                                                                                                             Document No.=FIELD(Document No.),
+                                                                                                             Document Line No.=FIELD(Line No.)));
+                                                   TableRelation="CDC Purchase Line Relationship" WHERE (Document Type=FIELD(Document Type),
+                                                                                                         Document No.=FIELD(Document No.),
+                                                                                                         Document Line No.=FIELD(Line No.));
+                                                   CaptionML=[DEU=Zug. Belegzeilen;
+                                                              ENU=Related Document Lines];
+                                                   Description=HIS012.DAKO;
+                                                   Editable=No }
+    { 50005;  ;Purch. Account      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("General Posting Setup"."Purch. Account" WHERE (Gen. Bus. Posting Group=FIELD(Gen. Bus. Posting Group),
+                                                                                                                      Gen. Prod. Posting Group=FIELD(Gen. Prod. Posting Group)));
+                                                   CaptionML=[DEU=Wareneinkaufskonto;
+                                                              ENU=Purch. Account];
+                                                   Description=HIS226.DAKO;
+                                                   Editable=No }
+    { 50006;  ;No. 2               ;Code20        ;TableRelation=Item."No. 2";
+                                                   OnValidate=VAR
+                                                                rItem@60000 : Record 27;
+                                                              BEGIN
+                                                                IF "No. 2" <> '' THEN BEGIN
+                                                                  rItem.SETRANGE("No. 2","No. 2");
+                                                                  IF rItem.FINDFIRST THEN
+                                                                    VALIDATE("No.",rItem."No.");
+                                                                END;
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Nr. 2;
+                                                              ENU=No. 2];
+                                                   Description=HIS.DAKO }
+    { 50020;  ;Guarantee Statement No.;Code20     ;TableRelation="Guarantee Statement".No. WHERE (Type=CONST(Vendor),
+                                                                                                  Cust. Vend. No.=FIELD(Buy-from Vendor No.),
+                                                                                                  Job No.=FIELD(Job No.),
+                                                                                                  Order No.=FIELD(Document No.));
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=BÅrgschaftsnr.;
+                                                              ENU=Guarantee Statement No.];
+                                                   Description=HIS317.DAKO }
+    { 50021;  ;Guarantee Statement Status;Option  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Guarantee Statement".Status WHERE (No.=FIELD(Guarantee Statement No.)));
+                                                   CaptionML=[DEU=BÅrgschaftsstatus;
+                                                              ENU=Guarantee Statement Status];
+                                                   OptionCaptionML=[DEU=" ,noch nicht beantragt,beantragt,im Haus (belastet),versendet Åber Kurier,beim Kunden (belastet),zurÅckgefordert,zurÅckgegeben (entlastet)";
+                                                                    ENU=" ,not yet applied,requested,in the house (charged),Sent via courier,at the customer (charged),reclaimed,returned (discharged)"];
+                                                   OptionString=[ ,not yet applied,requested,in the house (charged),Sent via courier,at the customer (charged),reclaimed,returned (discharged)];
+                                                   Description=HIS317.DAKO;
+                                                   Editable=No }
+    { 50030;  ;Causer of Demand    ;Code50        ;TableRelation="User Setup";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Bedarfsverursacher Code;
+                                                              ENU=Causer of Demand Code];
+                                                   Description=HIS259.DAKO }
+    { 50031;  ;Causer of Demand Name;Text80       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(User."Full Name" WHERE (User Name=FIELD(Causer of Demand)));
+                                                   CaptionML=[DEU=Bedarfsverursacher Name;
+                                                              ENU=Causer of Demand Name];
+                                                   Description=HIS259.DAKO;
+                                                   Editable=No }
+    { 50064;  ;Customer Reference  ;Code30        ;TableRelation="Customer Reference"."Customer Reference No.";
+                                                   OnLookup=VAR
+                                                              rJob@50002 : Record 167;
+                                                              rCustRef@50001 : Record 50002;
+                                                              fCustRef@50000 : Page 50016;
+                                                            BEGIN
+                                                              // HIS126.DAKO++
+                                                              rJob.GET("Job No.");
+                                                              rCustRef.FILTERGROUP(2);
+                                                              rCustRef.SETRANGE("Job No.","Job No.");
+                                                              rCustRef.FILTERGROUP(0);
+                                                              rCustRef.SETRANGE(Treated,FALSE);
+                                                              fCustRef.LOOKUPMODE(TRUE);
+                                                              fCustRef.SETTABLEVIEW(rCustRef);
+                                                              IF fCustRef.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                                                fCustRef.GETRECORD(rCustRef);
+                                                                "Customer Reference" := rCustRef."Customer Reference No.";
+                                                              END;
+                                                              // HIS126.DAKO--
+                                                            END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Kundenreferenz;
+                                                              ENU=Customer Reference];
+                                                   Description=HIS146 }
+    { 50065;  ;Receipt not later than;Date        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Lieferung bis spÑtestens;
+                                                              ENU=Receipt not later than];
+                                                   Description=HIS399 }
+    { 50600;  ;Outst. Amt. w. OH Lvl 1 (LCY);Decimal;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Restbestellbetrag (MW) o. Steuer mit Overhead GK Stufe 1;
+                                                              ENU=Outstanding Amount (LCY) excl. VAT With Overhead Level 1];
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 50601;  ;Outst. Amt. w. OH Lvl 2 (LCY);Decimal;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Restbestellbetrag (MW) o. Steuer mit Overhead GK Stufe 2;
+                                                              ENU=Outstanding Amount (LCY) excl. VAT With Overhead Level 2];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
     { 67420;  ;Advance             ;Boolean       ;CaptionML=[DEU=Anzahlung;
                                                               ENU=Advance] }
     { 67421;  ;Advance Document Type;Option       ;CaptionML=[DEU=Anzahlung Belegart;
@@ -3463,6 +3608,12 @@ OBJECT Table 39 Purchase Line
                                                               ENU=Adv.Invoice Line No.];
                                                    Description=Bezug zur Geb.AZRechn.Zeile;
                                                    Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Purchase Line"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5005396;;Order No. (Old)     ;Code20        ;ObsoleteState=Pending;
                                                    ObsoleteReason=Merged to W1;
                                                    CaptionML=[DEU=Bestellnr. (Alt);
@@ -3565,6 +3716,9 @@ OBJECT Table 39 Purchase Line
                                                                     ErrorText)
                                                                   THEN
                                                                     ERROR(ErrorText);
+                                                                   // HIS180.DAKO++
+                                                                   VALIDATE("Expected Receipt Date",PSAJobBudgLine."Starting Date");
+                                                                   // HIS180.DAKO--
                                                                 // start psa58.mr
                                                                   IF (Type = Type::Resource) AND
                                                                      ("Work Type Code" <> PSAJobBudgLine."Work Type Code")
@@ -5145,6 +5299,10 @@ OBJECT Table 39 Purchase Line
       PurchaseSubscribers.CalcJobCorr(Rec);
       // stop psa125.dm
       // stop psa60.mr
+
+      // START KVS001.stw
+      InitOutstandingAmount;
+      // STOP KVS001.stw
     END;
 
     [External]
@@ -5507,6 +5665,10 @@ OBJECT Table 39 Purchase Line
       ELSE
         "Unit Cost" := "Unit Cost (LCY)";
       UpdateDirectUnitCost(FIELDNO("Unit of Measure Code"));
+
+      // START KVS001.stw
+      InitOutstandingAmount;
+      // STOP KVS001.stw
     END;
 
     [External]
@@ -5770,6 +5932,9 @@ OBJECT Table 39 Purchase Line
     BEGIN
       DimMgt.ValidateShortcutDimValues(FieldNumber,ShortcutDimCode,"Dimension Set ID");
       VerifyItemLineDim;
+      // HIS.DAKO++
+      DimMgt.ValidateJobNoToPurchLine(Rec,FieldNumber,ShortcutDimCode);
+      // HIS.DAKO--
     END;
 
     [External]
@@ -6008,11 +6173,9 @@ OBJECT Table 39 Purchase Line
 
       GetPurchHeader;
       OnBeforeTestStatusOpen(Rec,PurchHeader);
-
       IF NOT "System-Created Entry" THEN
         IF HasTypeToFillMandatoryFields THEN
           PurchHeader.TESTFIELD(Status,PurchHeader.Status::Open);
-
       // start KFW28.MS
       CASE Type OF
         Type::"G/L Account":
@@ -8794,6 +8957,7 @@ OBJECT Table 39 Purchase Line
       PurchInvLedLoc@5025850 : Record 5026296;
       C_PSA001Loc@5025852 : TextConst 'DEU=Abrechnungsposten sind nur fÅr Ressourcen mit ProjektverknÅpfung mîglich.;ENU=Inv. Ledger Entries are for resource with Job No. only.';
       PurchInvLedForm@5025907 : Page 5025871;
+      PurchInvLedEntry@50000 : Record 5026296;
     BEGIN
       IF (Type <> Type::Resource) OR
          ("Job No." = '')
@@ -8807,7 +8971,26 @@ OBJECT Table 39 Purchase Line
       PurchInvLedForm.DefPurchLine(Rec);
       PurchInvLedForm.SETTABLEVIEW(PurchInvLedLoc);
       PurchInvLedForm.LOOKUPMODE(TRUE);
-      PurchInvLedForm.RUNMODAL;
+      // HIS.DAKO++
+      //PurchInvLedForm.RUNMODAL;
+      IF PurchInvLedForm.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        IF "Work Package Code" = '' THEN BEGIN
+          PurchInvLedEntry.SETRANGE("Purch. Doc. Type","Document Type");
+          PurchInvLedEntry.SETRANGE("Purch. Doc. No.","Document No.");
+          PurchInvLedEntry.SETRANGE("Purch. Doc. Line No.","Line No.");
+          PurchInvLedEntry.SETRANGE("Job No.","Job No.");
+
+          IF PurchInvLedEntry.FINDFIRST THEN BEGIN
+            VALIDATE("Work Package Code",PurchInvLedEntry."Work Package Code");
+            IF Quantity = 0 THEN BEGIN
+              PurchInvLedEntry.CALCSUMS("Quantity (Base)");
+              VALIDATE("Quantity (Base)",(PurchInvLedEntry."Quantity (Base)" * (-1)));
+            END;
+            MODIFY;
+          END;
+        END;
+      END;
+      // HIS.DAKO--
 
       CALCFIELDS("Purch. Inv. Led. Entries");
       IF "Purch. Inv. Led. Entries" THEN
@@ -8851,7 +9034,6 @@ OBJECT Table 39 Purchase Line
         TempJobJnlLine := TempJobJnlLineVar
       ELSE
         TempJobJnlLineVar := TempJobJnlLine;
-
       // stop kvsxxx.mz
     END;
 
@@ -9159,6 +9341,36 @@ OBJECT Table 39 Purchase Line
                                         - Job Description: Text50 -> Text100
                                         - Efficiency Resource Name: Text50 -> Text100
       139 2019-06-25  stw  2239         Intercompany for Resource
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-05  stw     51           New Field "Outst. Amt. w. OH (LCY)"
+                              96           New Field Outst. Amt. W. OH Lvl 2 (LCY)
+                              112          Job Specific Addition Rates (some fields non editable)
+                              153          Extend Job No. Tablerelation,
+                              195          New Field 90000 "Job No. Filter" Code20
+                              682          New Field "Actual Quantity"
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS012  2019-10-04  DAKO                 New Field 50001 "Order Line Relationship" (FlowField - Integer)
+                                                   New Field 50002 "Invoice Line Relationship (FlowField - Integer)
+      002 HIS026  2019-11-14  DAKO    946          Field Job Purchase w. Inventory editable TRUE - Deactivated
+      003 HIS146  2020-10-29  DAKO    HIS146       New Field "Customer Reference"
+      004 HIS180  2021-01-18  DAKO    200042731    BudgetLine Starting date as Expected rcpt. Date
+      005 HIS216  2021-02-26  DAKO    200046442    Fieldlength of "Vendor Item No." and "IC Reference No." = 30
+      006 HIS226  2021-03-09  DAKO    HIS226       New FlowField "Purch. Account"
+      007 HIS259  2021-05-17  DAKO    200044608    New Fields "Causer of Demand", "Causer of Demand Name"
+      008 HIS317  2021-09-02  DAKO    200053195    New Fields "Guarantee Statement No.", "Guarantee Statement Status"
+      009 HIS375  2022-01-12  DAKO    HIS375       TestStatusOpen - test Finish Entry, too
+      010 HIS399  2022-02-23  DAKO   200067400     New Field "Receipt not later than"
+      011 HIS     2023-05-24  DAKO                 Keep Job Info when No. changes of Type G/L Acc
     }
     END.
   }
