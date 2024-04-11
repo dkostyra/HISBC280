@@ -21,6 +21,16 @@ codeunit 50107 "HISExt. Job Journal Line"
         Rec.Validate("Unit Cost (LCY)", AdditionMgt.CalculateUnitCostFromDirectCostWithAddition(Rec."Direct Unit Cost (LCY)", ItemLoc."Indirect Cost %", Rec."Job No.", Rec."Gen. Prod. Posting Group", Rec."Posting Date"));
     end;
 
+    [EventSubscriber(ObjectType::Table, Database::"Job Journal Line", OnAfterAssignResourceValues, '', false, false)]
+    local procedure SetGenProdPostingGroupAfterAssignResourceValue(var JobJournalLine: Record "Job Journal Line")
+    var
+        WorkPackage: Record "KVSPSAWork Package";
+    begin
+        IF WorkPackage.GET(JobJournalLine."KVSPSAWork Package Code") THEN
+            IF WorkPackage."HISGen. Prod. Posting Group" <> '' THEN
+                JobJournalLine."Gen. Prod. Posting Group" := WorkPackage."HISGen. Prod. Posting Group";
+    end;
+
     internal procedure UpdateUnitCostWithAdditionRates(var JobJournalLineVar: Record "Job Journal Line"; WithModifyPar: Boolean)
     begin
         JobJournalLineVar.Validate("Direct Unit Cost (LCY)");
