@@ -2,9 +2,9 @@ OBJECT Table 79 Company Information
 {
   OBJECT-PROPERTIES
   {
-    Date=21.10.22;
-    Time=12:00:00;
-    Version List=NAVW114.25,NAVDACH14.25,ZPE14.00.30,KVS14.00;
+    Date=23.06.21;
+    Time=01:00:00;
+    Version List=NAVW114.25,NAVDACH14.25,ZPE14.00.30;
   }
   PROPERTIES
   {
@@ -444,10 +444,6 @@ OBJECT Table 79 Company Information
     { 11103;  ;Tax Office Number   ;Code4         ;CaptionML=[DEU=Finanzamtsnr.;
                                                               ENU=Tax Office Number];
                                                    Numeric=Yes }
-    { 50000;  ;Certificate Picture ;BLOB          ;DataClassification=CustomerContent;
-                                                   CaptionML=[DEU=Zertifikat Bild;
-                                                              ENU=Certificate Picture];
-                                                   SubType=Bitmap }
     { 5048751;;Letter Short Address;Text80        ;CaptionML=[DEU=Brieffensteradresse;
                                                               ENU=Letter Short Address] }
     { 5048754;;Doc. Text Length (Header);Integer  ;CaptionML=[DEU=Belegtextl„nge (Kopf);
@@ -615,17 +611,9 @@ OBJECT Table 79 Company Information
     LOCAL PROCEDURE IBANError@12();
     VAR
       ConfirmManagement@1000 : Codeunit 27;
-      _KVS_@50000 : Boolean;
-      SAPSingleInstaceMgtLoc@50001 : Codeunit 50201;
     BEGIN
-      // START KVS001.stw
-      IF NOT SAPSingleInstaceMgtLoc.GetHideDialogForIBANCheck THEN BEGIN
-      // STOP KVS001.stw
-        IF NOT ConfirmManagement.ConfirmProcess(Text000,TRUE) THEN
-          ERROR('');
-      // START KVS001.stw
-      END;
-      // STOP KVS001.stw
+      IF NOT ConfirmManagement.ConfirmProcess(Text000,TRUE) THEN
+        ERROR('');
     END;
 
     [External]
@@ -936,14 +924,6 @@ OBJECT Table 79 Company Information
       001 2018-07-24  tme 0434  Fields 5048777 "Use Click Once" and 5048778 "Database Name f. Click Once" deleted
       002 2018-09-17  stw 0465  Fields 5048764 Print Barcode (Boolean) and 5048776 Use Component Helper (Boolean) deleted
       003 2021-03-03  tme 1009  new Field "EORI Number" - Standard Field of future hotfix
-
-      ---------------------------------------------------------------
-      KUMAVISION
-      ---------------------------------------------------------------
-      No. Date        Dev     ToDo         Description
-      ---------------------------------------------------------------
-      000 2021-11-05  stw     0131         Code added in: IBANError
-                              251          new field 50000 "Certificate Picture" (BLOB)
     }
     END.
   }

@@ -2,9 +2,10 @@ OBJECT Table 246 Requisition Line
 {
   OBJECT-PROPERTIES
   {
-    Date=23.06.21;
-    Time=01:00:00;
-    Version List=NAVW114.16,ZPE14.00.30,PSA11.00.20;
+    Date=22.02.24;
+    Time=09:58:26;
+    Modified=Yes;
+    Version List=NAVW114.16,ZPE14.00.30,PSA11.00.20,HIS14.00,KVS14.34;
   }
   PROPERTIES
   {
@@ -329,6 +330,10 @@ OBJECT Table 246 Requisition Line
                                                                   BANFPurchPriceCalcMgt.FindReqLinePricePseudoItem(Rec,FIELDNO("No."));
                                                                 END;
                                                                 //stop zpe-003.mmi
+
+                                                                // START KVS001.stw
+                                                                CALCFIELDS("Vendor Name");
+                                                                // STOP KVS001.stw
                                                               END;
 
                                                    OnLookup=VAR
@@ -516,8 +521,9 @@ OBJECT Table 246 Requisition Line
 
                                                    CaptionML=[DEU=Bestelldatum;
                                                               ENU=Order Date] }
-    { 22  ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.] }
+    { 22  ;   ;Vendor Item No.     ;Text30        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.];
+                                                   Description=HIS: Length extended }
     { 23  ;   ;Sales Order No.     ;Code20        ;TableRelation="Sales Header".No. WHERE (Document Type=CONST(Order));
                                                    OnValidate=BEGIN
                                                                 ReserveReqLine.VerifyChange(Rec,xRec);
@@ -924,6 +930,152 @@ OBJECT Table 246 Requisition Line
                                                    Editable=No }
     { 7110;   ;Custom Sorting Order;Code50        ;CaptionML=[DEU=Benutzerdefinierte Sortierreihenfolge;
                                                               ENU=Custom Sorting Order] }
+    { 50000;  ;Customer Reference  ;Code30        ;TableRelation="Customer Reference"."Customer Reference No.";
+                                                   OnLookup=VAR
+                                                              rJob@50002 : Record 167;
+                                                              rCustRef@50001 : Record 50002;
+                                                              fCustRef@50000 : Page 50016;
+                                                            BEGIN
+                                                              // HIS126.DAKO++
+                                                              rJob.GET("Job No.");
+                                                              FILTERGROUP(2);
+                                                              rCustRef.SETRANGE("Job No.",rJob."No.");
+                                                              FILTERGROUP(0);
+                                                              rCustRef.SETRANGE(Treated,FALSE);
+                                                              fCustRef.LOOKUPMODE := TRUE;
+                                                              fCustRef.SETTABLEVIEW(rCustRef);
+                                                              IF fCustRef.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                                                fCustRef.GETRECORD(rCustRef);
+                                                                "Customer Reference" := rCustRef."Customer Reference No.";
+                                                              END;
+                                                              // HIS126.DAKO--
+                                                            END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Kundenreferenz;
+                                                              ENU=Customer Reference];
+                                                   Description=HIS146.DAKO }
+    { 50001;  ;Ship-to Vendor No.  ;Code20        ;TableRelation=Vendor;
+                                                   OnValidate=BEGIN
+                                                                // HIS135.dako++
+                                                                "Ship-to Customer No." := '';
+                                                                "Ship-to Customer Address" := '';
+                                                                IF "Ship-to Vendor No." = '' THEN
+                                                                  "Ship-to Vendor Address" := '';
+                                                                // HIS135.dako--
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Lief.-an Kreditornr.;
+                                                              ENU=Ship-to Vendor No.];
+                                                   Description=HIS146.DAKO }
+    { 50002;  ;Ship-to Vendor Address;Code10      ;TableRelation="Order Address".Code WHERE (Vendor No.=FIELD(Ship-to Vendor No.));
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Lief.-an Kreditoradresse.;
+                                                              ENU=Ship-to Vendor Address];
+                                                   Description=HIS146.DAKO }
+    { 50003;  ;Ship-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   OnValidate=BEGIN
+                                                                // HIS135.dako++
+                                                                "Ship-to Vendor No." := '';
+                                                                "Ship-to Vendor Address" := '';
+                                                                IF "Ship-to Customer No." = '' THEN
+                                                                  "Ship-to Customer Address" := '';
+                                                                // HIS135.dako--
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Lief.-an Debitornr.;
+                                                              ENU=Ship-to Customer No.];
+                                                   Description=HIS146.DAKO }
+    { 50004;  ;Ship-to Customer Address;Code10    ;TableRelation="Ship-to Address".Code WHERE (Customer No.=FIELD(Ship-to Customer No.));
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Lief.-an Debitoradresse;
+                                                              ENU=Ship-to Customer Address];
+                                                   Description=HIS146.DAKO }
+    { 50005;  ;Ship-to Job Address ;Boolean       ;OnValidate=VAR
+                                                                lrJob@50000 : Record 167;
+                                                              BEGIN
+                                                                // HIS146.dako++
+                                                                IF "Ship-to Job Address" THEN BEGIN
+                                                                  TESTFIELD("Job No.");
+                                                                  lrJob.GET("Job No.");
+                                                                  VALIDATE("Ship-to Customer No.",lrJob."Sell-to Customer No.");
+                                                                  IF lrJob."Ship-to Code" <> '' THEN
+                                                                    VALIDATE("Ship-to Customer Address",lrJob."Ship-to Code");
+                                                                END ELSE
+                                                                  VALIDATE("Ship-to Customer No.",'');
+                                                                // HIS146.dako--
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=An Projektadresse liefern;
+                                                              ENU=Ship-to Job Address];
+                                                   Description=HIS146.DAKO }
+    { 50006;  ;To-Do No.           ;Code10        ;OnValidate=VAR
+                                                                JobBudgetLineLoc@5025850 : Record 5026261;
+                                                                ResourceLoc@5025851 : Record 156;
+                                                                oldWorkTypeCodeLoc@5025852 : Code[20];
+                                                              BEGIN
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              JobBudgetLineLoc@5025850 : Record 5026261;
+                                                              JobBudgetLinePageLoc@5025851 : Page 5026287;
+                                                            BEGIN
+                                                              TESTFIELD("Job No.");
+                                                              JobBudgetLinePageLoc.LOOKUPMODE(TRUE);
+
+                                                              JobBudgetLineLoc.SETCURRENTKEY("Job No.",Active,"To-Do No.");
+                                                              JobBudgetLineLoc.SETRANGE("Job No.","Job No.");
+                                                              JobBudgetLineLoc.SETRANGE(Active,TRUE);
+                                                              JobBudgetLinePageLoc.SETTABLEVIEW(JobBudgetLineLoc);
+                                                              IF "To-Do No." <> '' THEN BEGIN
+                                                                JobBudgetLineLoc.SETRANGE("To-Do No.","To-Do No.");
+                                                                IF JobBudgetLineLoc.FINDFIRST THEN
+                                                                  JobBudgetLinePageLoc.SETRECORD(JobBudgetLineLoc);
+                                                                JobBudgetLineLoc.SETRANGE("To-Do No.");
+                                                              END;
+
+                                                              IF JobBudgetLinePageLoc.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                                                JobBudgetLinePageLoc.GETRECORD(JobBudgetLineLoc);
+                                                                VALIDATE("To-Do No.", JobBudgetLineLoc."To-Do No.");
+                                                              END;
+                                                            END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Aufgabennr.;
+                                                              ENU=To-Do No.];
+                                                   Description=HIS146.DAKO;
+                                                   Editable=Yes }
+    { 50007;  ;Vendor Name         ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor No.)));
+                                                   CaptionML=[DEU=Kreditorenname;
+                                                              ENU=Vendor Name];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50009;  ;Shipment Method Code;Code10        ;TableRelation="Shipment Method";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Lieferbedingungscode;
+                                                              ENU=Shipment Method Code];
+                                                   Description=HIS.DAKO }
+    { 50030;  ;Causer of Demand    ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Bedarfsverursacher Code;
+                                                              ENU=Causer of Demand Code];
+                                                   Description=HIS259.DAKO }
+    { 50031;  ;Causer of Demand Name;Text80       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(User."Full Name" WHERE (User Name=FIELD(Causer of Demand)));
+                                                   CaptionML=[DEU=Bedarfsverursacher Name;
+                                                              ENU=Causer of Demand Name];
+                                                   Description=HIS259.DAKO;
+                                                   Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Requisition Line"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5026200;;Job No.             ;Code20        ;TableRelation=Job;
                                                    OnValidate=BEGIN
                                                                 // START PSA029.stw
@@ -1705,6 +1857,10 @@ OBJECT Table 246 Requisition Line
     {    ;Job No.,Work Package Code,Phase Code,Task Code,Step Code,Budget Line No.;
                                                    SumIndexFields=Net Quantity (Base);
                                                    KeyGroups=PSA }
+    {    ;Worksheet Template Name,Journal Batch Name,Vendor No.,Sell-to Customer No.,Ship-to Code,Order Address Code,Ship-to Vendor No.,Ship-to Vendor Address,Ship-to Customer No.,Ship-to Customer Address,Currency Code,Ref. Order Type,Ref. Order Status,Ref. Order No.,Location Code,Transfer-from Code }
+    {    ;Worksheet Template Name,Journal Batch Name,Vendor No.,Sell-to Customer No.,Ship-to Code,Order Address Code,Ship-to Vendor No.,Ship-to Vendor Address,Ship-to Customer No.,Ship-to Customer Address,Currency Code,Location Code,Transfer-from Code,Blanket Order No.,Blanket Order Line No. }
+    {    ;Worksheet Template Name,Journal Batch Name,Job No.,Vendor No.,Sell-to Customer No.,Ship-to Code,Order Address Code,Ship-to Vendor No.,Ship-to Vendor Address,Ship-to Customer No.,Ship-to Customer Address,Currency Code,Ref. Order Type,Ref. Order Status,Ref. Order No.,Location Code,Transfer-from Code }
+    {    ;Worksheet Template Name,Journal Batch Name,Job No.,Vendor No.,Sell-to Customer No.,Ship-to Code,Order Address Code,Ship-to Vendor No.,Ship-to Vendor Address,Ship-to Customer No.,Ship-to Customer Address,Currency Code,Location Code,Transfer-from Code,Blanket Order No.,Blanket Order Line No. }
   }
   FIELDGROUPS
   {
@@ -3827,6 +3983,27 @@ OBJECT Table 246 Requisition Line
       028 2018-02-22  dm   1885         Multiple lines of code moved to subscriber object (CU 5025970)
       029 2018-09-25  stw  2079         Delete CreateDim-Paramters using Events
       030 2018-11-02  stw  1851         Set GetActivity To External
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20, Vendor NAme
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS146  2020-10-29  DAKO    HIS146       New Fields "Ship-to Vendor No.", "Ship-to Vendor Address", "Ship-to Customer No.", "Ship-to Vendor Address", "Ship-to Job Address"
+                                                   New Key Worksheet Template Name,Journal Batch Name,Vendor No.,Sell-to Customer No.,Ship-to Code,Order Address Code,
+                                                           Ship-to Vendor No.,Ship-to Vendor Address,Ship-to Customer No.,Ship-to Customer Address,Currency Code,Ref. Order Type,Ref. Order Status,Ref. Order No.,Location Code,Transfer-from Code
+                                                   New Key Worksheet Template Name,Journal Batch Name,Vendor No.,Sell-to Customer No.,Ship-to Code,Order Address Code,
+                                                           Ship-to Vendor No.,Ship-to Vendor Address,Ship-to Customer No.,Ship-to Customer Address,Currency Code,Location Code,Transfer-from Code,Blanket Order No.,Blanket Order Line No.
+      002 HIS216  2021-02-26  DAKO    200046442    Fieldlength of "Vendor Item No."  = 30
+      003 HIS259  2021-05-17  DAKO    200044608    New Fields "Causer of Demand", "Causer of Demand Name"
+      011 HIS     2024-02-22  DAKO                 New Field "Shipment Method Code"
     }
     END.
   }
