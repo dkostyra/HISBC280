@@ -1,11 +1,5 @@
 tableextension 50107 "HISPurchase Cue" extends "Purchase Cue"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-10  stw     92           New field 50000 "Purchase Quotes" (Integer)
     fields
     {
         field(50000; "HISPurchase Quotes"; Integer)

@@ -2,9 +2,9 @@ OBJECT Table 5407 Prod. Order Component
 {
   OBJECT-PROPERTIES
   {
-    Date=02.12.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.08,ZPE14.00.20;
+    Version List=NAVW114.08,ZPE14.00.20,KVS14.00;
   }
   PROPERTIES
   {
@@ -801,6 +801,11 @@ OBJECT Table 5407 Prod. Order Component
                                                    CaptionML=[DEU=Menge fÅr Kommiss. (Basis);
                                                               ENU=Pick Qty. (Base)];
                                                    DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 50000;  ;Total Net Weight    ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Gesamtnettogewicht;
+                                                              ENU=Total Net Weight];
+                                                   Description=KVS001.stw;
                                                    Editable=No }
     { 5048750;;Type Of Part Provided;Option       ;OnValidate=BEGIN
                                                                 // start kfw02.usc + KFW006.dm
@@ -2032,6 +2037,13 @@ OBJECT Table 5407 Prod. Order Component
                                 because this fields will be used only for POComponents without a connected POLine (see CU5232911, 5232907)
       005 2019-03-01  tme  0568 Definition at Flowfield "Qty. On Subcontractor (Base)" changed
       006 2019-09-24  RHE  0661 function Caption: removed length of return value to avoid overflow
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-10  stw    923          Insert new field 50000 "Total Weight" (Decimal)
     }
     END.
   }

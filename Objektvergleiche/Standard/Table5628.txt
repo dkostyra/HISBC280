@@ -2,9 +2,9 @@ OBJECT Table 5628 Insurance
 {
   OBJECT-PROPERTIES
   {
-    Date=02.12.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.08;
+    Version List=NAVW114.08,HIS14.00;
   }
   PROPERTIES
   {
@@ -143,6 +143,67 @@ OBJECT Table 5628 Insurance
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
+    { 50000;  ;Scope of Coverage Code;Code20      ;TableRelation="Insurance Scope of Coverage".Code;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Deckungsumfang Code;
+                                                              ENU=Scope of Coverage Code] }
+    { 50001;  ;Period of Notice    ;DateFormula   ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=KÅndigungsfrist;
+                                                              ENU=Period of Notice] }
+    { 50002;  ;Scope of Coverage Description;Text250;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Deckungs-Beschreibung;
+                                                              ENU=Scope of Coverage Description] }
+    { 50003;  ;Insurance Broker Contact No.;Code20;TableRelation=Contact.No.;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Versicherungsmakler Nr.;
+                                                              ENU=Insurance Broker Contact No.] }
+    { 50004;  ;Insurance Broker Name;Text100      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Contact.Name WHERE (No.=FIELD(Insurance Broker Contact No.)));
+                                                   CaptionML=[DEU=Versicherungsmakler Name;
+                                                              ENU=Insurance Broker Name];
+                                                   Editable=No }
+    { 50005;  ;Transaction No. Broker;Text100     ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Vorgangsnr. des Maklers;
+                                                              ENU=Transaction No. of the Broker] }
+    { 50006;  ;Necessary Messages  ;Text250       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Notwendige Meldungen;
+                                                              ENU=Necessary Messages] }
+    { 50007;  ;Responsible Resource No.;Code20    ;TableRelation=Resource.No.;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Verantwortliche Ressource;
+                                                              ENU=Responsible Resource No.] }
+    { 50008;  ;Insurance Vendor Name;Text100      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Insurance Vendor No.)));
+                                                   CaptionML=[DEU=Versicherungs Kred.-Name;
+                                                              ENU=Insurance Vendor Name];
+                                                   Editable=No }
+    { 50009;  ;Responsible Resource Name;Text100  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource.Name WHERE (No.=FIELD(Responsible Resource No.)));
+                                                   CaptionML=[DEU=Verantw. Ressourcenname;
+                                                              ENU=Responsible Resource Name];
+                                                   Editable=No }
+    { 50010;  ;Time of Message     ;Date          ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zeitpunkt der Meldung;
+                                                              ENU=Time of Message] }
+    { 50011;  ;Status              ;Option        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=aktiv,inaktiv,gekÅndigt zum Ablaufdatum;
+                                                                    ENU=active,inactive,canceled on expiry date];
+                                                   OptionString=active,inactive,canceled on expiry date }
+    { 50012;  ;Policyholder        ;Code20        ;TableRelation=Contact.No.;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Versicherungsnehmer;
+                                                              ENU=Policyholder] }
+    { 50013;  ;Policyholder Name   ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Contact.Name WHERE (No.=FIELD(Policyholder)));
+                                                   CaptionML=[DEU=Verischerungsnehmer Name;
+                                                              ENU=Policyholder Name];
+                                                   Editable=No }
+    { 50014;  ;Time of Message Text;Text80        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zeitpunkt der Meldung;
+                                                              ENU=Time of Message Text] }
   }
   KEYS
   {
@@ -189,6 +250,24 @@ OBJECT Table 5628 Insurance
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS370  2021-12-16  DAKO    200062997    New Fields
+                                                   - 50000Scope of Coverage Code
+                                                   - 50001Period of Notice
+                                                   - 50002Scope of Coverage Description
+                                                   - 50003Insurance Broker Contact No.
+                                                   - 50004Insurance Broker Name
+                                                   - 50005Transaction No. Broker
+                                                   - 50006Necessary Messages
+                                                   - 50007Responsible Resource No.
+                                                   - 50008  Insurance Vendor Name
+      002 HIS     2022-05-12  DAKO    Merge        New Fields 50009..50014
+    }
     END.
   }
 }

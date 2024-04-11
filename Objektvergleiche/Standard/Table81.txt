@@ -2,10 +2,9 @@ OBJECT Table 81 Gen. Journal Line
 {
   OBJECT-PROPERTIES
   {
-    Date=29.09.21;
-    Time=15:22:15;
-    Modified=Yes;
-    Version List=NAVW114.25,NAVDACH14.25,DTV110.1.19846.0,OPP365.17.00,CH,INS,AZ10.02,PSA14.00.10,GL11.00;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=NAVW114.25,NAVDACH14.25,DTV110.1.19846.0,OPP365.17.00,CH,INS,AZ10.02,PSA14.00.10,GL11.00,KVS14.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -2498,6 +2497,97 @@ OBJECT Table 81 Gen. Journal Line
 
                                                    CaptionML=[DEU=Zahlungsformkennung;
                                                               ENU=Payment Method Id] }
+    { 50000;  ;Shortcut Dimension 3 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
+                                                                                               Blocked=CONST(No));
+                                                   OnValidate=BEGIN
+                                                                // START KVS001.stw
+                                                                ValidateShortcutDimCode(3,"Shortcut Dimension 3 Code");
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Shortcutdimensionscode 3;
+                                                              ENU=Shortcut Dimension 3 Code];
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   CaptionClass='1,2,3' }
+    { 50001;  ;Shortcut Dimension 4 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
+                                                                                               Blocked=CONST(No));
+                                                   OnValidate=BEGIN
+                                                                // START KVS001.stw
+                                                                ValidateShortcutDimCode(4,"Shortcut Dimension 4 Code");
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Shortcutdimensionscode 4;
+                                                              ENU=Shortcut Dimension 4 Code];
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   CaptionClass='1,2,4' }
+    { 50002;  ;Shortcut Dimension 5 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
+                                                                                               Blocked=CONST(No));
+                                                   OnValidate=BEGIN
+                                                                // START KVS001.stw
+                                                                ValidateShortcutDimCode(5,"Shortcut Dimension 5 Code");
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Shortcutdimensionscode 5;
+                                                              ENU=Shortcut Dimension 5 Code];
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   CaptionClass='1,2,5' }
+    { 50003;  ;Shortcut Dimension 6 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
+                                                                                               Blocked=CONST(No));
+                                                   OnValidate=BEGIN
+                                                                // START KVS001.stw
+                                                                ValidateShortcutDimCode(6,"Shortcut Dimension 6 Code");
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Shortcutdimensionscode 6;
+                                                              ENU=Shortcut Dimension 6 Code];
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   CaptionClass='1,2,6' }
+    { 50004;  ;Shortcut Dimension 7 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
+                                                                                               Blocked=CONST(No));
+                                                   OnValidate=BEGIN
+                                                                // START KVS001.stw
+                                                                ValidateShortcutDimCode(7,"Shortcut Dimension 7 Code");
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Shortcutdimensionscode 7;
+                                                              ENU=Shortcut Dimension 7 Code];
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   CaptionClass='1,2,7' }
+    { 50005;  ;Shortcut Dimension 8 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
+                                                                                               Blocked=CONST(No));
+                                                   OnValidate=BEGIN
+                                                                // START KVS001.stw
+                                                                ValidateShortcutDimCode(8,"Shortcut Dimension 8 Code");
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Shortcutdimensionscode 8;
+                                                              ENU=Shortcut Dimension 8 Code];
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   CaptionClass='1,2,8' }
+    { 50100;  ;Remaining Pmt. Disc. Possible;Decimal;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Restskonto m”glich;
+                                                              ENU=Remaining Pmt. Disc. Possible];
+                                                   Description=HIS.DAKO;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
     { 67420;  ;Advance             ;Boolean       ;CaptionML=[DEU=Anzahlung;
                                                               ENU=Advance];
                                                    Editable=No }
@@ -2577,6 +2667,12 @@ OBJECT Table 81 Gen. Journal Line
                                                    CaptionML=[DEU=Eingangsdatum;
                                                               ENU=Receipt Date];
                                                    Description=GL }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Gen. Journal Line"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025850;;Phase Code          ;Code10        ;TableRelation=Phase;
                                                    CaptionML=[DEU=Hauptaktivit„tscode;
                                                               ENU=Phase Code];
@@ -7438,6 +7534,21 @@ OBJECT Table 81 Gen. Journal Line
       07        27.05.14 sk      Update NAV2013 R2
       08        19.02.15 sk      IDs renumbered
       09        25.06.18 dde     Update to NAV2018
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-05  stw     195          New Field added: 90000 "Job No. Filter" Code20
+                              526          New Fields: "Shortcut Dimension 3 Code" to "Shortcut Dimension 8 Code"
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS087  2020-05-27  DAKO    100054960    New Field "Remaining Pmt. Discount possible"
     }
     END.
   }

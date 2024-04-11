@@ -2,9 +2,9 @@ OBJECT Table 6661 Return Receipt Line
 {
   OBJECT-PROPERTIES
   {
-    Date=22.09.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.06,ZPE13.00.20,PSA14.00;
+    Version List=NAVW114.06,ZPE13.00.20,PSA14.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -303,6 +303,12 @@ OBJECT Table 6661 Return Receipt Line
     { 7002;   ;Customer Disc. Group;Code20        ;TableRelation="Customer Discount Group";
                                                    CaptionML=[DEU=Debitorenrabattgruppe;
                                                               ENU=Customer Disc. Group] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Return Receipt Line"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025852;;Job Description     ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Job.Description WHERE (No.=FIELD(Job No.)));
                                                    CaptionML=[DEU=Projekt Beschreibung;
@@ -1032,6 +1038,13 @@ OBJECT Table 6661 Return Receipt Line
       020 2018-08-17  stw  2016         Incr. Position No. (ZPE BF)
       021 2019-06-14  dm   2238         Increased field length for fields:
                                         - Job Description: Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-10  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

@@ -2,9 +2,9 @@ OBJECT Table 5088 Profile Questionnaire Line
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
-    Time=12:00:00;
-    Version List=NAVW113.00;
+    Date=07.12.22;
+    Time=12:04:00;
+    Version List=NAVW113.00,HIS14.01,KVS14.15;
   }
   PROPERTIES
   {
@@ -318,6 +318,9 @@ OBJECT Table 5088 Profile Questionnaire Line
                                                    CaptionML=[DEU=Anfangszeilennummer fÅr Assistenten;
                                                               ENU=Wizard From Line No.];
                                                    BlankZero=Yes }
+    { 50000;  ;Audit mandatory     ;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Auditpflicht;
+                                                              ENU=Audit mandatory] }
   }
   KEYS
   {
@@ -685,6 +688,9 @@ OBJECT Table 5088 Profile Questionnaire Line
     END;
 
     BEGIN
+    {
+      HIS.DAKO  2022-12-07  New Field "Audit mandatory"
+    }
     END.
   }
 }

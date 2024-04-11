@@ -2,9 +2,9 @@ OBJECT Table 956 Time Sheet Detail Archive
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW111.00,PSA8.00.20;
+    Version List=NAVW111.00,PSA8.00.20,KVS14.00;
   }
   PROPERTIES
   {
@@ -64,6 +64,12 @@ OBJECT Table 956 Time Sheet Detail Archive
                                                               ENU=Document No.] }
     { 25  ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
                                                               ENU=Posting Date] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Sheet Detail Archive"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025875;;Job-Time Ledger Entry created;Boolean;
                                                    CaptionML=[DEU=Projekt Zeitposten erstellt;
                                                               ENU=Job-Time Ledger Entry created];
@@ -123,6 +129,13 @@ OBJECT Table 956 Time Sheet Detail Archive
       002  2014-08-01 stw  533          Compare Table Normal/Archive
       003 2014-08-27  dde               New field:
                                          - 5025880 "To-Do No."
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

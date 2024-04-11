@@ -2,9 +2,9 @@ OBJECT Table 952 Time Sheet Detail
 {
   OBJECT-PROPERTIES
   {
-    Date=04.09.19;
-    Time=12:00:00;
-    Version List=NAVW114.05,PSA13.00.10;
+    Date=20.03.23;
+    Time=16:27:48;
+    Version List=NAVW114.05,PSA13.00.10,KVS14.26;
   }
   PROPERTIES
   {
@@ -83,6 +83,26 @@ OBJECT Table 952 Time Sheet Detail
                                                               ENU=Last Modified DateTime] }
     { 8002;   ;Job Id              ;GUID          ;CaptionML=[DEU=Einzelvorgangs-ID;
                                                               ENU=Job Id] }
+    { 50000;  ;Work Package Code   ;Code20        ;TableRelation="Work Package";
+                                                   OnValidate=VAR
+                                                                WorkPackageLoc@5025850 : Record 5026269;
+                                                              BEGIN
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Arbeitspaketcode;
+                                                              ENU=Work Package Code] }
+    { 50001;  ;Expenses            ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Work Package" WHERE (Code=FIELD(Work Package Code),
+                                                                                           Gen. Prod. Posting Group=FILTER(<>'')));
+                                                   CaptionML=[DEU=Spesen;
+                                                              ENU=Expenses] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Sheet Detail"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025875;;Job-Time Ledger Entry Created;Boolean;
                                                    CaptionML=[DEU=Projektzeitposten erstellt;
                                                               ENU=Job-Time Ledger Entry Created];
@@ -245,6 +265,13 @@ OBJECT Table 952 Time Sheet Detail
       007 2015-12-30  mr                German Caption changed of some fields
       008 2016-11-15  stw  1355         Drilldown with Filter on Own Resource
       009 2019-03-20  dm   2203         Multiple lines of code moved to subscriber cu 5025952
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

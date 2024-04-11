@@ -2,9 +2,9 @@ OBJECT Table 5813 Inventory Posting Setup
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
-    Time=12:00:00;
-    Version List=NAVW114.00,ZPE11.00.00;
+    Date=12.05.23;
+    Time=09:37:20;
+    Version List=NAVW114.00,ZPE11.00.00,KVS14.32;
   }
   PROPERTIES
   {
@@ -70,6 +70,48 @@ OBJECT Table 5813 Inventory Posting Setup
 
                                                    CaptionML=[DEU=Lagerkonto (Interim);
                                                               ENU=Inventory Account (Interim)] }
+    { 50000;  ;Consumption Account No.;Code20     ;TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                // START KVS001.stw
+                                                                GLAccountCategoryMgt.CheckGLAccountWithoutCategory("Consumption Account No.",FALSE,FALSE);
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Wareneinsatzkontonr.;
+                                                              ENU=Consumption Account No.] }
+    { 50001;  ;AccNo Change f. Semifin. Goods;Code20;
+                                                   TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                // START KVS001.stw
+                                                                GLAccountCategoryMgt.CheckGLAccountWithoutCategory("AccNo Change f. Semifin. Goods",FALSE,FALSE);
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=BV-Kontonr. unfertige Erzeugnisse;
+                                                              ENU=Acc. No. Change for Semifin. Goods] }
+    { 50002;  ;AccNo Change f. Finished Goods;Code20;
+                                                   TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                // START KVS001.stw
+                                                                GLAccountCategoryMgt.CheckGLAccountWithoutCategory("AccNo Change f. Finished Goods",FALSE,FALSE);
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=BV-Kontonr. fertige Erzeugnisse;
+                                                              ENU=Acc. No. Change for Finished Goods] }
+    { 50003;  ;Mfg. Overhead Account No.;Code20   ;TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                // START KVS001.stw
+                                                                GLAccountCategoryMgt.CheckGLAccountWithoutCategory("Mfg. Overhead Account No.",FALSE,FALSE);
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Prod.-Gemeinkosten Kontonr.;
+                                                              ENU=Mfg. Overhead Account No.] }
     { 5232900;;Mat. Overhead Variance Account;Code20;
                                                    TableRelation="G/L Account";
                                                    CaptionML=[DEU=Mat.-Gemeinkostenabw.-Konto;
@@ -259,13 +301,19 @@ OBJECT Table 5813 Inventory Posting Setup
 
     BEGIN
     {
-
       ---------------------------------------------------------------
       KUMAVISION ZPE
       ---------------------------------------------------------------
       No.  Date        Dev ToDo  Description
       ---------------------------------------------------------------
       001  2011-09-06  SFR 0253  Add new fields "Mat. Overhead Variance Account", "Sub. Overhead Variance Account"
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2023-05-12  stw     HOER46-95    Implement Inventory Change Posting (New Fields 50000-50004)
     }
     END.
   }

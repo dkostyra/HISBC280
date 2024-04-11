@@ -2,9 +2,9 @@ OBJECT Table 9057 Job Cue
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.00,PSA14.00;
+    Version List=NAVW114.00,PSA14.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -21,10 +21,11 @@ OBJECT Table 9057 Job Cue
                                                               ENU=Jobs w/o Resource];
                                                    Editable=No }
     { 3   ;   ;Upcoming Invoices   ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count(Job WHERE (Status=FILTER(<>Completed),
+                                                   CalcFormula=Count(Job WHERE (Status=FILTER(<>Completed&<>Lost),
                                                                                 Next Invoice Date=FIELD(Date Filter)));
                                                    CaptionML=[DEU=Anstehende Rechnungen;
                                                               ENU=Upcoming Invoices];
+                                                   Description=KVS extend Status with Lost;
                                                    Editable=No }
     { 4   ;   ;Invoices Due - Not Created;Integer ;FieldClass=FlowField;
                                                    CalcFormula=Count(Job WHERE (Status=CONST(Open),
@@ -39,11 +40,12 @@ OBJECT Table 9057 Job Cue
                                                    Editable=No }
     { 6   ;   ;Completed - WIP Not Calculated;Integer;
                                                    FieldClass=FlowField;
-                                                   CalcFormula=Count(Job WHERE (Status=FILTER(Completed),
+                                                   CalcFormula=Count(Job WHERE (Status=FILTER(Completed|Lost),
                                                                                 WIP Completion Calculated=CONST(No),
                                                                                 WIP Completion Posted=CONST(No)));
                                                    CaptionML=[DEU=Abgeschlossen - WIP nicht berechnet;
                                                               ENU=Completed - WIP Not Calculated];
+                                                   Description=KVS Extend Filter with Lost;
                                                    Editable=No }
     { 7   ;   ;Available Resources ;Integer       ;FieldClass=FlowField;
                                                    CalcFormula=Count(Resource WHERE (Qty. on Order (Job)=FILTER(0),
@@ -74,6 +76,22 @@ OBJECT Table 9057 Job Cue
     { 22  ;   ;User ID Filter      ;Code50        ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Benutzer-ID-Filter;
                                                               ENU=User ID Filter] }
+    { 50500;  ;Lost Jobs as PM     ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Job WHERE (Status=CONST(Lost),
+                                                                                Person Responsible=FIELD(Resource Filter)));
+                                                   AccessByPermission=TableData 167=R;
+                                                   CaptionML=[DEU=Verlorene Projekte als PL;
+                                                              ENU=Lost Jobs as PM];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50600;  ;Open Forecasts      ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Job Forecast Header" WHERE (Forecast Status=CONST(Open),
+                                                                                                  Job Person Responsible=FIELD(Resource Filter)));
+                                                   AccessByPermission=TableData 5026100=R;
+                                                   CaptionML=[DEU=Offene Forecasts;
+                                                              ENU=Open Forecasts];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025850;;Planned Jobs as PM  ;Integer       ;FieldClass=FlowField;
                                                    CalcFormula=Count(Job WHERE (Status=CONST(Planning),
                                                                                 Person Responsible=FIELD(Resource Filter)));
@@ -325,6 +343,13 @@ OBJECT Table 9057 Job Cue
       012 2018-04-03  stw  1910         Delete LOP-Fields
       013 2019-07-03  fab  2264         Adding flow-fields
                                         - 5025884'Orders Released For Invoicing'
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-10  stw     153          New field to count lost jobs, Changed TR of several other fields, Open Forecasts
     }
     END.
   }

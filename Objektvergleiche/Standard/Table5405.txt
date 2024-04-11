@@ -2,9 +2,9 @@ OBJECT Table 5405 Production Order
 {
   OBJECT-PROPERTIES
   {
-    Date=02.12.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.08,ZPE14.00.20;
+    Version List=NAVW114.08,ZPE14.00.20,KVS14.00;
   }
   PROPERTIES
   {
@@ -517,6 +517,13 @@ OBJECT Table 5405 Production Order
                                                    DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Zugewiesene Benutzer-ID;
                                                               ENU=Assigned User ID] }
+    { 50000;  ;Net Weight          ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Prod. Order Component"."Total Net Weight" WHERE (Status=FIELD(Status),
+                                                                                                                     Prod. Order No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Nettogewicht;
+                                                              ENU=Net Weight];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5048750;;Prod. Order Type    ;Code10        ;TableRelation="Prod. Order Type";
                                                    CaptionML=[DEU=Fertigungsauftragsart;
                                                               ENU=Prod. Order Type] }
@@ -1318,6 +1325,13 @@ OBJECT Table 5405 Production Order
       003 2017-08-21  CJ    61  new field "Canceled"
       004 2018-11-08  kha 0496  Reset kfw002 CreateDim to Standard
       005 2019-09-24  tme 0667  delete Field "Production Cost Posting to G/L", because unused and wrong Number Range
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     923          Insert new field "Weight"
     }
     END.
   }

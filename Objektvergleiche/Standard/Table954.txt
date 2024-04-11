@@ -2,9 +2,9 @@ OBJECT Table 954 Time Sheet Header Archive
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW113.00,PSA8.00.20;
+    Version List=NAVW113.00,PSA8.00.20,KVS14.00;
   }
   PROPERTIES
   {
@@ -82,6 +82,12 @@ OBJECT Table 954 Time Sheet Header Archive
                                                    OptionCaptionML=[DEU=" ,Ressource,Projekt,Service,Abwesenheit,Montageauftrag";
                                                                     ENU=" ,Resource,Job,Service,Absence,Assembly Order"];
                                                    OptionString=[ ,Resource,Job,Service,Absence,Assembly Order] }
+    { 90000;  ;Job No. Filter2     ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Sheet Header Archive".No. WHERE (No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter (ES);
+                                                              ENU=Job No. Filter (ES)];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025850;;Status              ;Option        ;FieldClass=FlowField;
                                                    CalcFormula=Min("Time Sheet Line Archive".Status WHERE (Time Sheet No.=FIELD(No.)));
                                                    CaptionML=[DEU=Status;
@@ -136,6 +142,13 @@ OBJECT Table 954 Time Sheet Header Archive
       ---------------------------------------------------------------
       001 2014-08-01  stw  533          New Field:
                                          - 5025850 "Status"
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

@@ -2,9 +2,9 @@ OBJECT Table 91 User Setup
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.00,KFW11.00.00,ZPE11.00.10,PSA14.00.30;
+    Version List=NAVW114.00,KFW11.00.00,ZPE11.00.10,PSA14.00.30,KVS14.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -214,6 +214,113 @@ OBJECT Table 91 User Setup
     { 5900;   ;Service Resp. Ctr. Filter;Code10   ;TableRelation="Responsibility Center";
                                                    CaptionML=[DEU=Serv.-Zust„ndigk.-Einh. Filter;
                                                               ENU=Service Resp. Ctr. Filter] }
+    { 50000;  ;Allow Job Status Change;Boolean    ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erlaubnis Projektstatuswechsel/Budget„nderung in Auftrag;
+                                                              ENU=Allow Job Status Change/Budgetmodification in Order];
+                                                   Description=KVS001.stw }
+    { 50001;  ;Allow Job Posting Quote Change;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erlaube Projektbuchung Angebot-Žnderung;
+                                                              ENU=Allow Job Posting Quote Change];
+                                                   Description=KVS001.stw }
+    { 50002;  ;Company Location Code;Code10       ;TableRelation="Company Location";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Firmenstandortcode;
+                                                              ENU=Company Location Code];
+                                                   Description=HIS }
+    { 50005;  ;User Full Name      ;Text80        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(User."Full Name" WHERE (User Name=FIELD(User ID)));
+                                                   CaptionML=[DEU=Benutzername;
+                                                              ENU=User Name];
+                                                   Description=HIS113.DAKO;
+                                                   Editable=No }
+    { 50007;  ;Equipment Admin     ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Inventar Admin;
+                                                              ENU=Equipment Admin];
+                                                   Description=HIS.DAKO }
+    { 50008;  ;Cost Center Filter ZDE;Text50      ;OnValidate=BEGIN
+                                                                // HIS318.DAKO++
+                                                                TESTFIELD("Other Resources",TRUE);
+                                                                // HIS318.DAKO--
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Kostenstellenfilter ZDE;
+                                                              ENU=Cost Center Filter ZDE];
+                                                   Description=HIS318.DAKO }
+    { 50009;  ;Responsibility Center Filter;Text100;
+                                                   OnLookup=VAR
+                                                              rRespCenter@50000 : Record 5714;
+                                                              fRespCenterList@50001 : Page 5715;
+                                                              UserSetup@50002 : Record 91;
+                                                            BEGIN
+                                                              fRespCenterList.LOOKUPMODE(TRUE);
+                                                              IF fRespCenterList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                                                fRespCenterList.GETRECORD(rRespCenter);
+                                                                IF "Responsibility Center Filter" = '' THEN
+                                                                  "Responsibility Center Filter" := rRespCenter.Code
+                                                                ELSE
+                                                                  "Responsibility Center Filter" := "Responsibility Center Filter" + '|' + rRespCenter.Code;
+                                                              END;
+                                                            END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zust„ndigkeitseinheit Filter;
+                                                              ENU=Responsibility Center Filter];
+                                                   Description=HIS446.DAKO }
+    { 50010;  ;Allow Sales Posting wo Job No.;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erlaube Verkaufsbuchung ohne Projektnr.;
+                                                              ENU=Allow Sales Posting without Job No.];
+                                                   Description=KVS001.stw }
+    { 50011;  ;Allow Purch Posting wo Job No.;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erlaube Einkaufsbuchung ohne Projektnr.;
+                                                              ENU=Allow Purchase Posting without Job No.];
+                                                   Description=KVS001.stw }
+    { 50020;  ;Allow Purch. Order Release;Boolean ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Erlaube Freigabe Bestellung;
+                                                              ENU=Allow Purch. Order Release];
+                                                   Description=HIS017.dko }
+    { 50021;  ;Allow Purch. Invoice Release;Boolean;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Erlaube Freigabe Rechnung;
+                                                              ENU=Allow Purch. Invoice Release];
+                                                   Description=HIS017.dko }
+    { 50025;  ;Allow aWF To-Do deletion;Boolean   ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Erlaube L”schung aWF Aufgabe;
+                                                              ENU=Allow aWF To-Do deletion];
+                                                   Description=HIS194.dako }
+    { 50026;  ;Allow Equipment License;Boolean    ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erlaube Inventar Lizenzen;
+                                                              ENU=Allow Equipment License];
+                                                   Description=HIS432.dako }
+    { 50027;  ;Allow Equipment OccSafety;Boolean  ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erlaube Inventar ASI;
+                                                              ENU=Allow Equipment OccSafety];
+                                                   Description=HIS434.dako }
+    { 50030;  ;All Vendors visible ;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Alle Keditoren sichtbar;
+                                                              ENU=All Vendors visible];
+                                                   Description=HIS.DAKO }
+    { 50200;  ;SAP Interface Administrator;Boolean;CaptionML=[DEU=SAP Schnittstellen Administrator;
+                                                              ENU=SAP Interface Administrator];
+                                                   Description=KVS001.stw }
+    { 50201;  ;Compliance Officer  ;Boolean       ;CaptionML=[DEU=Compliance Beauftragter;
+                                                              ENU=Compliance Officer];
+                                                   Description=KVS001.stw }
+    { 50600;  ;Edit Job Closing    ;Boolean       ;CaptionML=[DEU=Projektabschluss bearbeiten;
+                                                              ENU=Edit Job Closing];
+                                                   Description=KVS001.stw }
+    { 50601;  ;Edit Job Sales Correction;Boolean  ;CaptionML=[DEU=Projekt Umsatzkorrektur bearb.;
+                                                              ENU=Edit Job Sales Correction];
+                                                   Description=KVS001.stw }
+    { 50602;  ;Set Job Status to Completed;Boolean;CaptionML=[DEU=Projektstatus auf Abgeschlossen setzen;
+                                                              ENU=Set Job Status to Completed];
+                                                   Description=KVS001.stw }
+    { 50603;  ;Update Prices In Entries;Boolean   ;CaptionML=[DEU=Aktualisierung Preise in Posten;
+                                                              ENU=Update Prices In Entries];
+                                                   Description=KVS001.stw }
     { 5025850;;Employee No.        ;Code20        ;TableRelation=Employee;
                                                    OnValidate=BEGIN
                                                                 // Start psa03.mr
@@ -224,7 +331,15 @@ OBJECT Table 91 User Setup
 
                                                    CaptionML=[DEU=Mitarbeiternr.;
                                                               ENU=Employee No.] }
-    { 5025851;;Other Resources     ;Boolean       ;CaptionML=[DEU=Andere Ressourcen in Zeiterfassung;
+    { 5025851;;Other Resources     ;Boolean       ;OnValidate=BEGIN
+                                                                // HIS318.DAKO++
+                                                                IF NOT "Other Resources" THEN BEGIN
+                                                                  "Cost Center Filter ZDE" := '';
+                                                                END;
+                                                                // HIS318.DAKO--
+                                                              END;
+
+                                                   CaptionML=[DEU=Andere Ressourcen in Zeiterfassung;
                                                               ENU=Other resources in time accounting] }
     { 5025854;;Cockpit Create Job  ;Boolean       ;ObsoleteState=Removed;
                                                    ObsoleteReason=PSA Unused Field;
@@ -623,6 +738,39 @@ OBJECT Table 91 User Setup
                                         5025884 Team Filter for Res. Request
       028 2019-04-17  mr                "Resource Planning Planer", Renamed to "Resource Planer"
       029 2020-04-24  stw  2659         New Field 5025885 Planning Department Filter
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-05  stw     86           New Field Allow Job Status Change
+                              102          New Field Allow Job Posting Quote Change
+                              131          New Field "SAP Interface Administrator"
+                              283          New Fields: "Allow Sales Posting wo Job No.","Allow Purch Posting wo Job No."
+                              209          New Field: "Compliance Officer"
+                              906          New Field: "Company Location Code"
+                              922          new fields:
+                                            - 50600 Edit Job Closing (Boolean)
+                                            - 50601 Edit Job Sales Correction (Boolean)
+                              922          new field: 50602 Set Job Status to Completed (Boolean)
+                              1306         New Field "Update Prices in Entries"
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS017  2019-11-06  DAKO    100044966    New Field "Allow Purch. Order Release"
+                                                    New Field "Allow Purch Inv. Release"
+      002 HSI113  2020-08-18  DAKO    100058505    New Field "User Full Name"
+      003 HIS194  2021-02-01  DAKO    200044074    New Field "Allow aWF To-Do deletion"
+      004 HIS308  2021-07-29  DAKO    200054345    New Field "Equipment Admin"
+      005 HIS318  2021-08-04  DAKO    KT1508       New Field "Cost Center Filter ZDE"
+      006 HIS432  2022-04-27  DAKO    200071870    New Field "Allow Equipment License"
+      007 HIS434  2022-04-29  DAKO    200071870+   New Field "Allow Equipment OccSafety"
+      008 HIS446  2022-06-13  DAKO    200073650    New Field "Responsibility Center Filter"
+      009 HIS     2022-10-19  DAKO                 New Field "All Vendors visible"
     }
     END.
   }

@@ -2,9 +2,9 @@ OBJECT Table 5718 Nonstock Item
 {
   OBJECT-PROPERTIES
   {
-    Date=26.02.21;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.23;
+    Version List=NAVW114.23,HIS14.00;
   }
   PROPERTIES
   {
@@ -243,6 +243,37 @@ OBJECT Table 5718 Nonstock Item
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
+    { 50000;  ;Description 2       ;Text50        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2];
+                                                   Description=HIS }
+    { 50001;  ;Vendor Name         ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor No.)));
+                                                   CaptionML=[DEU=Kreditor Name;
+                                                              ENU=Vendor Name];
+                                                   Description=HIS;
+                                                   Editable=No }
+    { 50002;  ;GTIN                ;Text20        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=GTIN;
+                                                              ENU=GTIN];
+                                                   Description=HIS }
+    { 50003;  ;Obsolete            ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Veraltet;
+                                                              ENU=Obsolete];
+                                                   Description=HIS }
+    { 50004;  ;Treated             ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Verarbeitet;
+                                                              ENU=Treated];
+                                                   Description=HIS }
+    { 50010;  ;Creation DateTime   ;DateTime      ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erstellungszeitpunkt;
+                                                              ENU=Creation DateTime];
+                                                   Description=HIS;
+                                                   Editable=No }
+    { 50020;  ;Qty. per Unit of Measure;Decimal   ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Menge pro Einheit;
+                                                              ENU=Qty. per Unit of Measure];
+                                                   Description=HIS }
   }
   KEYS
   {
@@ -250,6 +281,7 @@ OBJECT Table 5718 Nonstock Item
     {    ;Vendor Item No.,Manufacturer Code        }
     {    ;Item No.                                 }
     {    ;Vendor No.,Vendor Item No.               }
+    {    ;Creation DateTime,Treated                }
   }
   FIELDGROUPS
   {
@@ -298,6 +330,21 @@ OBJECT Table 5718 Nonstock Item
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSTECHNIK GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS263  2021-05-18  DAKO    200050702    New Fields
+                                                  - "Description 2"
+                                                  - "Vendor Name"
+                                                  - "GTIN"
+                                                  - "Obsolete"
+                                                  - "Import Date"
+                                                  - "Treated"
+                                                  New Key Created DateTime,"Treated"
+    }
     END.
   }
 }

@@ -1,18 +1,5 @@
 tableextension 50094 "HISNonstock Item" extends "Nonstock Item"
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSTECHNIK GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS263  2021-05-18  DAKO    200050702    New Fields
-    //                                             - "Description 2"
-    //                                             - "Vendor Name"
-    //                                             - "GTIN"
-    //                                             - "Obsolete"
-    //                                             - "Import Date"
-    //                                             - "Treated"
-    //                                             New Key Created DateTime,"Treated"
     fields
     {
         field(50000; "HISDescription 2"; Text[50])
@@ -61,10 +48,4 @@ tableextension 50094 "HISNonstock Item" extends "Nonstock Item"
             Description = 'HIS';
         }
     }
-    // keys
-    // {
-    //     key(Key1; "Creation DateTime", Treated)
-    //     {
-    //     }
-    // }
 }

@@ -2,9 +2,9 @@ OBJECT Table 6651 Return Shipment Line
 {
   OBJECT-PROPERTIES
   {
-    Date=22.09.19;
-    Time=12:00:00;
-    Version List=NAVW114.06,ZPE13.00.20,PSA14.00;
+    Date=18.10.22;
+    Time=15:02:33;
+    Version List=NAVW114.06,ZPE13.00.20,PSA14.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -126,8 +126,9 @@ OBJECT Table 6651 Return Shipment Line
                                                    CaptionML=[DEU=Zahlung an Kred.-Nr.;
                                                               ENU=Pay-to Vendor No.];
                                                    Editable=No }
-    { 70  ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.] }
+    { 70  ;   ;Vendor Item No.     ;Text30        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.];
+                                                   Description=HIS: Extend to 30 }
     { 74  ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
                                                    CaptionML=[DEU=Gesch„ftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
@@ -321,6 +322,12 @@ OBJECT Table 6651 Return Shipment Line
     { 6608;   ;Return Reason Code  ;Code10        ;TableRelation="Return Reason";
                                                    CaptionML=[DEU=Reklamationsgrundcode;
                                                               ENU=Return Reason Code] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Return Shipment Line"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025850;;Work Package Code   ;Code20        ;TableRelation="Work Package";
                                                    CaptionML=[DEU=Arbeitspaket Nr.;
                                                               ENU=Work Package Code] }
@@ -962,6 +969,14 @@ OBJECT Table 6651 Return Shipment Line
       017 2016-03-31  stw  981          New Function to Search For To-Do No., New Field To-Do No, New Key "To-do no."
       018 2019-06-14  dm   2238         Increased field length for fields:
                                         - Job Description: Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-10  stw     195          New Field 90000 "Job No. Filter" Code20
+                                           Vendor Item No. Length 30
     }
     END.
   }

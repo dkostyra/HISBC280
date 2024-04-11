@@ -2,9 +2,9 @@ OBJECT Table 83 Item Journal Line
 {
   OBJECT-PROPERTIES
   {
-    Date=23.06.21;
-    Time=01:00:00;
-    Version List=NAVW114.24,QME1.06.12,ZPE14.00.30,PSA10.00;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=NAVW114.24,QME1.06.12,ZPE14.00.30,PSA10.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -1896,6 +1896,12 @@ OBJECT Table 83 Item Journal Line
                                                    OptionCaptionML=[DEU=" ,Artikel,Lagerhaltungsdaten";
                                                                     ENU=" ,Item,SKU"];
                                                    OptionString=[ ,Item,SKU];
+                                                   Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Item Journal Line"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
                                                    Editable=No }
     { 5025850;;Work Package Code   ;Code20        ;TableRelation="Work Package";
                                                    CaptionML=[DEU=Arbeitspaketcode;
@@ -4394,6 +4400,13 @@ OBJECT Table 83 Item Journal Line
       016 2016-02-04  dde  1077         increase field length from Code10 to Code20 for field 5025850 "Work Package Code"
       017 2016-12-14  mr                upgrade to NAV2017
       018 2018-02-19  dm   1885         Multiple lines of code moved to subscriber objects CU 5025970, 5025972
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-05  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

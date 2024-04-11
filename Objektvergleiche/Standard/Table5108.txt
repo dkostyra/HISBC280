@@ -2,9 +2,9 @@ OBJECT Table 5108 Sales Line Archive
 {
   OBJECT-PROPERTIES
   {
-    Date=29.01.21;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.22,NAVDACH14.22,ZPE11.00.30,PSA14.00;
+    Version List=NAVW114.22,NAVDACH14.22,ZPE11.00.30,PSA14.00,KVS14.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -612,6 +612,17 @@ OBJECT Table 5108 Sales Line Archive
     { 7002;   ;Customer Disc. Group;Code20        ;TableRelation="Customer Discount Group";
                                                    CaptionML=[DEU=Debitorenrabattgruppe;
                                                               ENU=Customer Disc. Group] }
+    { 50000;  ;Customer Reference  ;Code30        ;TableRelation="Customer Reference"."Customer Reference No.";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Kundenreferenz;
+                                                              ENU=Customer Reference];
+                                                   Description=HIS126.DAKO }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales Line Archive"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025850;;Factor              ;Decimal       ;CaptionML=[DEU=Faktor;
                                                               ENU=Factor];
                                                    AutoFormatType=1 }
@@ -1248,6 +1259,20 @@ OBJECT Table 5108 Sales Line Archive
       023 2018-12-28  stw  2119         Removed Support Module (To Extension)
       024 2019-06-14  dm   2238         Increased field length for fields:
                                         - Job Description: Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS126  2020-10-01  DAKO    HIS126_2     New Field "Customer Reference"
     }
     END.
   }
