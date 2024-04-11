@@ -2,22 +2,28 @@ OBJECT Page 5026284 Create Purchase Doc. from PSP
 {
   OBJECT-PROPERTIES
   {
-    Date=26.02.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA14.00.20;
+    Version List=PSA14.00.20,KVS14.00,HIS14.00;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Einkaufsbeleg aus PSP erstellen;
                ENU=Create Purchase Doc. from PSP];
+    Description=KVS Added SourceTableView Filter WHERE(No.=FILTER(<>''));
     InsertAllowed=No;
     DeleteAllowed=No;
     SourceTable=Table5026261;
+    SourceTableView=WHERE(No.=FILTER(<>''));
     DataCaptionFields=Job No.,Job Budget Name,Version No.;
     PageType=Worksheet;
     OnInit=BEGIN
              ReqWkshNameEditable := TRUE;
              ReqWkshTemplateEditable := TRUE;
+
+             // HIS178.DAKO++
+             SelectDocType := SelectDocType::"2";
+             // HIS178.DAKO--
            END;
 
     OnOpenPage=BEGIN
@@ -68,6 +74,10 @@ OBJECT Page 5026284 Create Purchase Doc. from PSP
                            OutstQtyInOtherJobBudgets := 0;
                        END;
                        // Stop psa20.mr
+
+                       // START KVS001.stw
+                       PurchaseByVendor := "Purchase By Vendor";
+                       // STOP KVS001.stw
                      END;
 
     ActionList=ACTIONS
@@ -264,7 +274,9 @@ OBJECT Page 5026284 Create Purchase Doc. from PSP
                 CaptionML=[DEU=An &Projektadresse liefern;
                            ENU=&Ship-to Job Adress];
                 ApplicationArea=#KVSPSABasic;
+                Description=KVS/HIS: Visible FALSE;
                 SourceExpr=ShipToJobAdress;
+                Visible=FALSE;
                 ImplicitType=Boolean }
 
     { 5025867;1;Group     ;
@@ -346,6 +358,21 @@ OBJECT Page 5026284 Create Purchase Doc. from PSP
                 Editable=FALSE;
                 ImplicitType=Code20 }
 
+    { 50005;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Variant Code";
+                ImplicitType=Code10 }
+
+    { 50006;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Vendor Item No.";
+                ImplicitType=Text30 }
+
+    { 50024;2  ;Field     ;
+                Description=HIS;
+                SourceExpr="Customer Reference";
+                ImplicitType=Code30 }
+
     { 5025870;2;Field     ;
                 ApplicationArea=#KVSPSABasic;
                 SourceExpr="Starting Date";
@@ -375,14 +402,62 @@ OBJECT Page 5026284 Create Purchase Doc. from PSP
 
     { 5025882;2;Field     ;
                 ApplicationArea=#KVSPSABasic;
+                Description=KVS Enabled, visible, Editable FALSE, hide value true;
                 SourceExpr="Purchase By Vendor";
+                Visible=FALSE;
+                Enabled=FALSE;
+                Editable=FALSE;
+                HideValue=TRUE;
                 ImplicitType=Code20 }
+
+    { 50008;2  ;Field     ;
+                CaptionML=[DEU=Einkauf bei Kreditor;
+                           ENU=Purchase By Vendor];
+                SourceExpr=PurchaseByVendor;
+                TableRelation=Vendor;
+                OnValidate=BEGIN
+                             // START KVS001.stw
+                             VALIDATE("Purchase By Vendor",PurchaseByVendor);
+                             // STOP KVS001.stw
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 50004;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Ship-to Vendor No.";
+                ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Ship-to Vendor Address";
+                ImplicitType=Code10 }
+
+    { 50002;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Ship-to Customer No.";
+                ImplicitType=Code20 }
+
+    { 50001;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Ship-to Customer Address";
+                ImplicitType=Code10 }
+
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Ship-to Job Address";
+                ImplicitType=Boolean }
 
     { 5025871;2;Field     ;
                 ApplicationArea=#KVSPSABasic;
                 SourceExpr=Description;
                 Editable=FALSE;
                 ImplicitType=Text100 }
+
+    { 50007;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Description 2";
+                ImplicitType=Text50 }
 
     { 5025909;2;Field     ;
                 ApplicationArea=#KVSPSABasic;
@@ -524,6 +599,76 @@ OBJECT Page 5026284 Create Purchase Doc. from PSP
                 Editable=FALSE;
                 ImplicitType=Decimal }
 
+    { 50022;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50021;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50020;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Administr. Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50019;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50018;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50017;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50015;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Total Cost w. Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50016;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50013;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50014;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Administration Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50011;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50012;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50009;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50010;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Total Cost with Oh. (LCY)";
+                ImplicitType=Decimal }
+
     { 5025876;2;Field     ;
                 ApplicationArea=#KVSPSABasic;
                 SourceExpr="Unit Price (LCY)";
@@ -544,6 +689,12 @@ OBJECT Page 5026284 Create Purchase Doc. from PSP
                 Visible=FALSE;
                 Editable=FALSE;
                 ImplicitType=Boolean }
+
+    { 50023;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Effort Type Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
 
     { 5025886;1;Group      }
 
@@ -575,6 +726,8 @@ OBJECT Page 5026284 Create Purchase Doc. from PSP
       ReqWkshNameEditable@5025856 : Boolean INDATASET;
       OutstQtyInOtherJobBudgets@5025851 : Decimal;
       OutStQty@5025850 : Decimal;
+      _KVSV_@50000 : Boolean;
+      PurchaseByVendor@50001 : Code[20];
 
     PROCEDURE GetDef@5025850(VAR DefJobNo@5025852 : Code[20];VAR DefDocType@5025853 : '0,1';VAR DefJobAdress@5025854 : Boolean;VAR ReqWhseTemplate@5025851 : Code[10];VAR ReqWhseName@5025850 : Code[10]);
     BEGIN
@@ -656,6 +809,28 @@ OBJECT Page 5026284 Create Purchase Doc. from PSP
       025 2017-09-12  dm   1694         OMA Tool suggestions applied
       026 2018-12-08  dm                Merge to 2018 BC OnPrem
       027 2020-01-17  stw  2494         Fix Variable Name and Length
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-23  stw     51           New Field Effort Type
+                              56           Do Not validate changed Vendor No.
+                              54           Add New Fields for Additions
+                              90           Set TableFilter "<> ''" on No.
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS146  2020-10-29  DAKO    HIS146       New Ship-to Fields added, ShipToJobAdress Visible = FALSE
+      002 HIS158  2020-12-07  DAKO    HIS158       New Field "Variant Code"
+      003 HIS176  2021-01-06  DAKO    200043513    New Field "Description 2"
+      004 HIS178  2021-01-18  DAKO    200044087    OnOpenPage - Set SelectDocType = 2
+      005 HIS229  2021-03-16  DAKO    200047301    New Field "Vendor Item No."
+      006 HIS396  2022-02-23  DAKO    200066592    New Field "Customer Reference"
     }
     END.
   }

@@ -1,33 +1,14 @@
 pageextension 50253 "HISKVSPSA JobBudgetActivity" extends "KVSPSA JobBudgetActivity"
 {
-    // #1..34
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-25  stw     51           New Field Effort Type
-    //                         54           Add New Fields for Additions
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS177  2021-01-14  DAKO    200043651    New Field "Description 2"
-    // 002 HIS     2023-07-18  DAKO                 New Fields "Quantity", "Usage Quantity (Base)", "Qty. Time Obligo (Base)", "Qty. to Complete"
-    // 002 HIS     2023-10-31  DAKO                 New Field "Supplement Number"
     layout
     {
         addafter(Description)
         {
-            field("HISDescription 2"; Rec."Description 2")
+            field(HISDescription2; Rec."Description 2")
             {
                 ApplicationArea = All;
-
             }
-            field("HISSupplement Number"; Rec."HISSupplement Number")
+            field(HISSupplementNumber; Rec."HISSupplement Number")
             {
                 ApplicationArea = All;
                 Editable = false;

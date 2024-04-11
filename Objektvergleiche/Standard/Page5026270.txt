@@ -2,9 +2,9 @@ OBJECT Page 5026270 PSA Job PSP-Header
 {
   OBJECT-PROPERTIES
   {
-    Date=01.02.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA13.00;
+    Version List=PSA13.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -140,6 +140,15 @@ OBJECT Page 5026270 PSA Job PSP-Header
                       RunPageLink=Job No.=FIELD(Job No.),
                                   Job Budget Name=FIELD(Job Budget Name),
                                   Version No.=FIELD(Version No.);
+                      Image=Entries }
+      { 50002   ;1   ;Action    ;
+                      Name=KVS_ForecastEntries;
+                      CaptionML=[DEU=Projektforecastposten;
+                                 ENU=Job Forecast Entries];
+                      Description=KVS New;
+                      RunObject=Page 50601;
+                      RunPageView=SORTING(Job No.);
+                      RunPageLink=Job No.=FIELD(Job No.);
                       Image=Entries }
       { 5025909 ;1   ;Action    ;
                       CaptionML=[DEU=Budgetierte Ressourcen;
@@ -476,6 +485,18 @@ OBJECT Page 5026270 PSA Job PSP-Header
                                  // STOP PSA077.stw
                                END;
                                 }
+      { 50000   ;1   ;ActionGroup;
+                      CaptionML=[DEU=H”rmann;
+                                 ENU=H”rmann] }
+      { 50001   ;2   ;Action    ;
+                      Name=JobReporting;
+                      CaptionML=[DEU=Projektauswertung;
+                                 ENU=Job Reporting];
+                      Description=KVS New;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
     }
   }
   CONTROLS
@@ -714,6 +735,14 @@ OBJECT Page 5026270 PSA Job PSP-Header
       086 2017-07-19  stw  1579         Update of (Advance) Payment Planning Lines
       087 2018-01-18  mr   1752         New VJS Version in PageAction "Graphical Job Planning"
       088 2018-08-16  stw  2016         Add Tooltips
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-25  stw     51           Add Print Job Reporting
+                              54           Forecast Entries - new Action
     }
     END.
   }

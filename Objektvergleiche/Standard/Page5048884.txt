@@ -2,9 +2,9 @@ OBJECT Page 5048884 Commission Entries
 {
   OBJECT-PROPERTIES
   {
-    Date=14.11.18;
-    Time=01:00:00;
-    Version List=ZPE13.00.00;
+    Date=06.06.23;
+    Time=11:49:10;
+    Version List=ZPE13.00.00,KVS14.34;
   }
   PROPERTIES
   {
@@ -58,6 +58,25 @@ OBJECT Page 5048884 Commission Entries
                 ApplicationArea=#KVSComm;
                 SourceExpr="Salesperson Code";
                 ImplicitType=Code20 }
+
+    { 60000;2  ;Field     ;
+                SourceExpr="Job Commission";
+                Editable=FALSE;
+                ImplicitType=Boolean }
+
+    { 60001;2  ;Field     ;
+                SourceExpr="Job No.";
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 60002;2  ;Field     ;
+                SourceExpr="Job Ledger Entry No.";
+                Editable=FALSE;
+                ImplicitType=Integer }
+
+    { 60003;2  ;Field     ;
+                SourceExpr="Job Postings Allowed Until";
+                ImplicitType=Date }
 
     { 5048783;2;Field     ;
                 ApplicationArea=#KVSComm;
