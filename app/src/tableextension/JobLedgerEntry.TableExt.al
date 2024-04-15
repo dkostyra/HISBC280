@@ -43,12 +43,19 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
             exit;
         JobLedgerEntryAdd.Init();
         JobLedgerEntryAdd.EntryNo := Rec."Entry No.";
-        JobLedgerEntryAdd.EntryType := Rec."Entry Type";
+        JobLedgerEntryAdd.JobNo := Rec."Job No.";
+        JobLedgerEntryAdd.PostingDate := Rec."Posting Date";
         JobLedgerEntryAdd.GlobalDimension1Code := Rec."Global Dimension 1 Code";
         JobLedgerEntryAdd.GlobalDimension2Code := Rec."Global Dimension 2 Code";
-        JobLedgerEntryAdd.JobNo := Rec."Job No.";
-        JobLedgerEntryAdd.ADVDepositCode := Rec."KVSADVDeposit Code";
+        JobLedgerEntryAdd.EntryType := Rec."Entry Type";
         JobLedgerEntryAdd.BudgetLineNo := Rec."KVSPSABudget Line No.";
+        JobLedgerEntryAdd.ADVDepositCode := Rec."KVSADVDeposit Code";
+        JobLedgerEntryAdd.JobAccountNo := Rec."KVSPSAJob Account No.";
+        JobLedgerEntryAdd.WorkPackageCode := rec."KVSPSAWork Package Code";
+        JobLedgerEntryAdd.PhaseCode := Rec."KVSPSAPhase Code";
+        JobLedgerEntryAdd.TaskCode := Rec."KVSPSATask Code";
+        JobLedgerEntryAdd.StepCode := Rec."KVSPSAStep Code";
+        JobLedgerEntryAdd.ADVDepositCode := Rec."KVSADVDeposit Code";
         JobLedgerEntryAdd.Insert(false);
     end;
 }
