@@ -1,6 +1,5 @@
 codeunit 50005 "HIS Management"
 {
-
     Permissions = tabledata "User Setup" = rm;
 
     var
@@ -216,7 +215,7 @@ codeunit 50005 "HIS Management"
         exit(pPurchaser);
     end;
 
-    procedure InsertSAPProtocol(pInterfaceCode: Code[20]; SAPDirection: enum HISSAPDirection; pType: enum HISSAPActionType; pDescription: Text[250]; pTransactionNo: Integer)
+    procedure InsertSAPProtocol(pInterfaceCode: Code[20]; SAPDirection: Enum HISSAPDirection; pType: Enum HISSAPActionType; pDescription: Text[250]; pTransactionNo: Integer)
     var
         rSAPProtocol: Record "HISSAP Interface Protocol";
     begin
@@ -459,7 +458,7 @@ codeunit 50005 "HIS Management"
                 if AuditType."Purchase Order Type" <> '' then
                     if pPurchHeader.KVSKBAPurchaseOrderType <> AuditType."Purchase Order Type" then
                         exit;
-                NewAuditMgt.CreateAudit(enum::HISAuditTypes::Vendor, pPurchHeader."Buy-from Vendor No.", enum::HISAuditDocumentTypes::"Purchase Order", pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
+                NewAuditMgt.CreateAudit(Enum::HISAuditTypes::Vendor, pPurchHeader."Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Purchase Order", pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
             end;
         end;
 
@@ -470,10 +469,9 @@ codeunit 50005 "HIS Management"
                 if AuditType."Purchase Order Type" <> '' then
                     if pPurchHeader.KVSKBAPurchaseOrderType <> AuditType."Purchase Order Type" then
                         exit;
-                NewAuditMgt.CreateAudit(enum::HISAuditTypes::Vendor, pPurchHeader."Buy-from Vendor No.", enum::HISAuditDocumentTypes::"Purchase Invoice", pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
+                NewAuditMgt.CreateAudit(Enum::HISAuditTypes::Vendor, pPurchHeader."Buy-from Vendor No.", Enum::HISAuditDocumentTypes::"Purchase Invoice", pPurchHeader."No.", AuditType.Code, pPurchHeader."Document Date", pPurchHeader."HISaWF - Project No.");
             end;
         end;
-
     end;
 
     procedure CheckMinOrderValue(pPurchHeader: Record "Purchase Header")

@@ -2,6 +2,9 @@ table 50003 HISJobLedgerEntryAdd
 {
     Caption = 'JobLedgerEntryAdd';
     DataClassification = CustomerContent;
+    DrillDownPageId = HISJobLedgerEntryAdd;
+    LookupPageId = HISJobLedgerEntryAdd;
+
     fields
     {
         field(1; EntryNo; Integer)

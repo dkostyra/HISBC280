@@ -1,4 +1,4 @@
-codeunit 50002 HISREportUsageExtension
+codeunit 50002 HISReportUsageExtension
 {
     [EventSubscriber(ObjectType::Page, Page::"Report Selection - Sales", OnInitUsageFilterOnElseCase, '', false, false)]
     local procedure ExtendWithMyValuesOnInitUsageFilterOnElseCase(ReportUsage: Enum "Report Selection Usage"; var ReportUsage2: Enum "Report Selection Usage Sales")
@@ -12,7 +12,7 @@ codeunit 50002 HISREportUsageExtension
     [EventSubscriber(ObjectType::Page, Page::"Report Selection - Sales", OnSetUsageFilterOnAfterSetFiltersByReportUsage, '', false, false)]
     local procedure ExtendWithMyValuesOnSetUsageFilterOnAfterSetFiltersByReportUsage(ReportUsage2: Option; var Rec: Record "Report Selections")
     var
-        ReportSelectionUsageSales: enum "Report Selection Usage Sales";
+        ReportSelectionUsageSales: Enum "Report Selection Usage Sales";
     begin
         ReportSelectionUsageSales := Enum::"Report Selection Usage Sales"::HISProFormaCreditMemo;
         case ReportUsage2 of

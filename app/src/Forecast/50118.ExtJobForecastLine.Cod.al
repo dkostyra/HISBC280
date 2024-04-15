@@ -15,15 +15,14 @@ codeunit 50118 "HISExt. Job Forecast Line"
 
     internal procedure GetGenProductPostingGrp(var JobForecastLineVar: Record "KVSPSAJob Forecast Line"): Code[10]
     var
-        WorkPackageLoc: Record "KVSPSAWork Package";
-        ExtWorkPackageLoc: Codeunit "HISExt. Work Package";
+        WorkPackage: Record "KVSPSAWork Package";
     begin
         if (JobForecastLineVar.Type <> JobForecastLineVar.Type::"Work Package") or
            (JobForecastLineVar."Work Package Code" = '')
         then
             exit('');
-        WorkPackageLoc.Get(JobForecastLineVar."Work Package Code");
-        exit(ExtWorkPackageLoc.GetProductPostingGrp(WorkPackageLoc));
+        WorkPackage.Get(JobForecastLineVar."Work Package Code");
+        exit(WorkPackage.GetProductPostingGrp());
     end;
 
     local procedure FillJobAccountSetup(var JobForecastLineVar: Record "KVSPSAJob Forecast Line")

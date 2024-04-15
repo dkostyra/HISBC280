@@ -36,7 +36,7 @@ codeunit 50035 HISJobEvaluationTemplateMgt
     end;
 
     // TODO - NEXT PSA
-    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobEvaluationTemplateMgt, KVSPSAOnAfterCalculatedColValueBeforeTraceCalculationInCalcJobAcc, '', false, false)]
+    //  [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAJobEvaluationTemplateMgt, KVSPSAOnAfterCalculatedColValueBeforeTraceCalculationInCalcJobAcc, '', false, false)]
     local procedure CalcWithAdditionOnCalcJobAcc(var JobEvaluationTemplateLine: Record KVSPSAJobEvaluationTemplateLi; var JobAccountEntry: Record "KVSPSA Job Account Entry"; EvaluationBook: Record "KVSPSAEvaluation Book"; var AmountFieldNo: Integer; var ColValue: Decimal)
     begin
         if JobEvaluationTemplateLine."Use Unit Costs" then
@@ -152,209 +152,222 @@ codeunit 50035 HISJobEvaluationTemplateMgt
         JobLedgerEntry.CopyFilter("Posting Date", JobLedgerEntryAdd.PostingDate);
     end;
 
-    local procedure GetTotalCostWithAdditionTypeJobLedgerEntry(var JobEvalETemplLineVar: Record KVSPSAJobEvaluationTemplateLi; var JobLedgerEntryVar: Record "Job Ledger Entry"): Decimal;
+    local procedure CopyFiltersFromJobAccountEntryToJobAccountEntryAdd(var KVSPSAJobAccountEntry: Record "KVSPSA Job Account Entry"; var JobAccountEntryAdd: Record HISJobAccountEntryAdd)
+    begin
+        KVSPSAJobAccountEntry.CopyFilter(Active, JobAccountEntryAdd.Active);
+        KVSPSAJobAccountEntry.CopyFilter("Job Account No.", JobAccountEntryAdd."Job Account No.");
+        KVSPSAJobAccountEntry.CopyFilter("Sales Job Account No.", JobAccountEntryAdd."Sales Job Account No.");
+        KVSPSAJobAccountEntry.CopyFilter(Date, JobAccountEntryAdd.Date);
+        KVSPSAJobAccountEntry.CopyFilter("Job No.", JobAccountEntryAdd."Job No.");
+    end;
+
+    local procedure GetTotalCostWithAdditionTypeJobLedgerEntry(var KVSPSAJobEvaluationTemplateLine: Record KVSPSAJobEvaluationTemplateLi; var JobLedgerEntry: Record "Job Ledger Entry"): Decimal;
     var
         JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
     begin
-        JobLedgerEntryVar.SetRange("Entry Type", Enum::"Job Journal Line Entry Type"::Usage);
+        JobLedgerEntry.SetRange("Entry Type", Enum::"Job Journal Line Entry Type"::Usage);
 
-        CopyFiltersFromJobLedgerEntryToJobLEdgerEntryAdd(JobLedgerEntryVar, JobLedgerEntryAdd);
+        CopyFiltersFromJobLedgerEntryToJobLEdgerEntryAdd(JobLedgerEntry, JobLedgerEntryAdd);
 
-        case JobEvalETemplLineVar."HISAddition Type" of
-            JobEvalETemplLineVar."HISAddition Type"::Normal:
+        case KVSPSAJobEvaluationTemplateLine."HISAddition Type" of
+            Enum::HISAdditionType::Normal:
                 begin
-                    JobLedgerEntryVar.CalcSums("Total Cost (LCY)");
-                    exit(JobLedgerEntryVar."Total Cost (LCY)");
+                    JobLedgerEntry.CalcSums("Total Cost (LCY)");
+                    exit(JobLedgerEntry."Total Cost (LCY)");
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::"Level 1":
+            Enum::HISAdditionType::"Level 1":
                 begin
                     JobLedgerEntryAdd.CalcSums(OverheadLevel1LCY);
                     exit(JobLedgerEntryAdd.OverheadLevel1LCY);
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::Administration:
+            Enum::HISAdditionType::Administration:
                 begin
                     JobLedgerEntryAdd.CalcSums(AdministrationOverheadLCY);
                     exit(JobLedgerEntryAdd.AdministrationOverheadLCY);
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::Sales:
+            Enum::HISAdditionType::Sales:
                 begin
                     JobLedgerEntryAdd.CalcSums(SalesOverheadLCY);
                     exit(JobLedgerEntryAdd.SalesOverheadLCY);
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::Risk:
+            Enum::HISAdditionType::Risk:
                 begin
                     JobLedgerEntryAdd.CalcSums(RiskOverheadLCY);
                     exit(JobLedgerEntryAdd.RiskOverheadLCY);
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::Interest:
+            Enum::HISAdditionType::Interest:
                 begin
                     JobLedgerEntryAdd.CalcSums(InterestOverheadLCY);
                     exit(JobLedgerEntryAdd.InterestOverheadLCY);
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::"Level 2":
+            Enum::HISAdditionType::"Level 2":
                 begin
                     JobLedgerEntryAdd.CalcSums(OverheadLevel2LCY);
                     exit(JobLedgerEntryAdd.OverheadLevel2LCY);
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::"Total With Level 2":
+            Enum::HISAdditionType::"Total With Level 2":
                 begin
                     JobLedgerEntryAdd.CalcSums(TotalCostwithOverheadLCY);
                     exit(JobLedgerEntryAdd.TotalCostwithOverheadLCY);
                 end;
             else
-                JobEvalETemplLineVar.FieldError("HISAddition Type");
+                KVSPSAJobEvaluationTemplateLine.FieldError("HISAddition Type");
         end;
     end;
 
-    local procedure GetTotalCostWithAdditionTypeJobAccountEntry(var JobEvalETemplLineVar: Record KVSPSAJobEvaluationTemplateLi; var PSAJobAccountEntryVar: Record "KVSPSA Job Account Entry"): Decimal;
+    local procedure GetTotalCostWithAdditionTypeJobAccountEntry(var JobEvaluationTemplateLi: Record KVSPSAJobEvaluationTemplateLi; var KVSPSAJobAccountEntry: Record "KVSPSA Job Account Entry"): Decimal;
+    var
+        JobAccountEntryAdd: Record HISJobAccountEntryAdd;
     begin
-
-        case JobEvalETemplLineVar."HISAddition Type" of
-            JobEvalETemplLineVar."HISAddition Type"::Normal:
+        CopyFiltersFromJobAccountEntryToJobAccountEntryAdd(KVSPSAJobAccountEntry, JobAccountEntryAdd);
+        case JobEvaluationTemplateLi."HISAddition Type" of
+            Enum::HISAdditionType::Normal:
                 begin
-                    PSAJobAccountEntryVar.CalcSums("Total Cost (LCY)");
-                    exit(PSAJobAccountEntryVar."Total Cost (LCY)");
+                    KVSPSAJobAccountEntry.CalcSums("Total Cost (LCY)");
+                    exit(KVSPSAJobAccountEntry."Total Cost (LCY)");
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::"Level 1":
+            Enum::HISAdditionType::"Level 1":
                 begin
-                    PSAJobAccountEntryVar.CalcSums("HISOverhead Level 1 (LCY)");
-                    exit(PSAJobAccountEntryVar."HISOverhead Level 1 (LCY)");
+                    JobAccountEntryAdd.CalcSums("HISOverhead Level 1 (LCY)");
+                    exit(JobAccountEntryAdd."HISOverhead Level 1 (LCY)");
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::Administration:
+            Enum::HISAdditionType::Administration:
                 begin
-                    PSAJobAccountEntryVar.CalcSums("HISAdministrationOverhead(LCY)");
-                    exit(PSAJobAccountEntryVar."HISAdministrationOverhead(LCY)");
+                    JobAccountEntryAdd.CalcSums("HISAdministrationOverhead(LCY)");
+                    exit(JobAccountEntryAdd."HISAdministrationOverhead(LCY)");
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::Sales:
+            Enum::HISAdditionType::Sales:
                 begin
-                    PSAJobAccountEntryVar.CalcSums("HISSales Overhead (LCY)");
-                    exit(PSAJobAccountEntryVar."HISSales Overhead (LCY)");
+                    JobAccountEntryAdd.CalcSums("HISSales Overhead (LCY)");
+                    exit(JobAccountEntryAdd."HISSales Overhead (LCY)");
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::Risk:
+            Enum::HISAdditionType::Risk:
                 begin
-                    PSAJobAccountEntryVar.CalcSums("HISRisk Overhead (LCY)");
-                    exit(PSAJobAccountEntryVar."HISRisk Overhead (LCY)");
+                    JobAccountEntryAdd.CalcSums("HISRisk Overhead (LCY)");
+                    exit(JobAccountEntryAdd."HISRisk Overhead (LCY)");
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::Interest:
+            Enum::HISAdditionType::Interest:
                 begin
-                    PSAJobAccountEntryVar.CalcSums("HISInterest Overhead (LCY)");
-                    exit(PSAJobAccountEntryVar."HISInterest Overhead (LCY)");
+                    JobAccountEntryAdd.CalcSums("HISInterest Overhead (LCY)");
+                    exit(JobAccountEntryAdd."HISInterest Overhead (LCY)");
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::"Level 2":
+            Enum::HISAdditionType::"Level 2":
                 begin
-                    PSAJobAccountEntryVar.CalcSums("HISOverhead Level 2 (LCY)");
-                    exit(PSAJobAccountEntryVar."HISOverhead Level 2 (LCY)");
+                    JobAccountEntryAdd.CalcSums("HISOverhead Level 2 (LCY)");
+                    exit(JobAccountEntryAdd."HISOverhead Level 2 (LCY)");
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::"Total With Level 2":
+            Enum::HISAdditionType::"Total With Level 2":
                 begin
-                    PSAJobAccountEntryVar.CalcSums("HISTotalCostwithOverhead (LCY)");
-                    exit(PSAJobAccountEntryVar."HISTotalCostwithOverhead (LCY)");
+                    JobAccountEntryAdd.CalcSums("HISTotalCostwithOverhead (LCY)");
+                    exit(JobAccountEntryAdd."HISTotalCostwithOverhead (LCY)");
                 end;
             else
-                JobEvalETemplLineVar.FieldError("HISAddition Type");
+                JobEvaluationTemplateLi.FieldError("HISAddition Type");
         end;
     end;
 
-    local procedure GetTotalPriceWithAdditionTypeJobLedgerEntry(var JobEvalETemplLineVar: Record KVSPSAJobEvaluationTemplateLi; var JobLedgerEntryVar: Record "Job Ledger Entry"): Decimal;
+    local procedure GetTotalPriceWithAdditionTypeJobLedgerEntry(var KVSPSAJobEvaluationTemplateLi: Record KVSPSAJobEvaluationTemplateLi; var JobLedgerEntry: Record "Job Ledger Entry"): Decimal;
     var
         JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
     begin
-        JobLedgerEntryVar.SetRange("Entry Type", JobLedgerEntryVar."Entry Type"::Sale);
+        JobLedgerEntry.SetRange("Entry Type", JobLedgerEntry."Entry Type"::Sale);
 
-        CopyFiltersFromJobLedgerEntryToJobLEdgerEntryAdd(JobLedgerEntryVar, JobLedgerEntryAdd);
+        CopyFiltersFromJobLedgerEntryToJobLEdgerEntryAdd(JobLedgerEntry, JobLedgerEntryAdd);
 
-        case JobEvalETemplLineVar."HISAddition Type" of
-            JobEvalETemplLineVar."HISAddition Type"::Normal:
+        case KVSPSAJobEvaluationTemplateLi."HISAddition Type" of
+            Enum::HISAdditionType::Normal:
                 begin
-                    JobLedgerEntryVar.CalcSums("Line Amount (LCY)");
-                    exit(JobLedgerEntryVar."Line Amount (LCY)");
+                    JobLedgerEntry.CalcSums("Line Amount (LCY)");
+                    exit(JobLedgerEntry."Line Amount (LCY)");
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::"Level 1":
+            Enum::HISAdditionType::"Level 1":
                 begin
                     JobLedgerEntryAdd.CalcSums(OverheadLevel1LCY);
                     exit(JobLedgerEntryAdd.OverheadLevel1LCY);
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::Administration:
+            Enum::HISAdditionType::Administration:
                 begin
                     JobLedgerEntryAdd.CalcSums(AdministrationOverheadLCY);
                     exit(JobLedgerEntryAdd.AdministrationOverheadLCY);
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::Sales:
+            Enum::HISAdditionType::Sales:
                 begin
                     JobLedgerEntryAdd.CalcSums(SalesOverheadLCY);
                     exit(JobLedgerEntryAdd.SalesOverheadLCY);
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::Risk:
+            Enum::HISAdditionType::Risk:
                 begin
                     JobLedgerEntryAdd.CalcSums(RiskOverheadLCY);
                     exit(JobLedgerEntryAdd.RiskOverheadLCY);
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::Interest:
+            Enum::HISAdditionType::Interest:
                 begin
                     JobLedgerEntryAdd.CalcSums(InterestOverheadLCY);
                     exit(JobLedgerEntryAdd.InterestOverheadLCY);
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::"Level 2":
+            Enum::HISAdditionType::"Level 2":
                 begin
                     JobLedgerEntryAdd.CalcSums(OverheadLevel2LCY);
                     exit(JobLedgerEntryAdd.OverheadLevel2LCY);
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::"Total With Level 2":
+            Enum::HISAdditionType::"Total With Level 2":
                 begin
                     JobLedgerEntryAdd.CalcSums(TotalCostwithOverheadLCY);
                     exit(JobLedgerEntryAdd.TotalCostwithOverheadLCY);
                 end;
             else
-                JobEvalETemplLineVar.FieldError("HISAddition Type");
+                KVSPSAJobEvaluationTemplateLi.FieldError("HISAddition Type");
         end;
     end;
 
-    local procedure GetTotalPriceWithAdditionTypeJobAccountEntry(var JobEvalETemplLineVar: Record KVSPSAJobEvaluationTemplateLi; var PSAJobAccountEntryVar: Record "KVSPSA Job Account Entry"): Decimal;
+    local procedure GetTotalPriceWithAdditionTypeJobAccountEntry(var JobEvalationTemplateLi: Record KVSPSAJobEvaluationTemplateLi; var KVSPSAJobAccountEntry: Record "KVSPSA Job Account Entry"): Decimal;
+    var
+        JobAccountEntryAdd: Record HISJobAccountEntryAdd;
     begin
-
-        case JobEvalETemplLineVar."HISAddition Type" of
-            JobEvalETemplLineVar."HISAddition Type"::Normal:
+        CopyFiltersFromJobAccountEntryToJobAccountEntryAdd(KVSPSAJobAccountEntry, JobAccountEntryAdd);
+        case JobEvalationTemplateLi."HISAddition Type" of
+            Enum::HISAdditionType::Normal:
                 begin
-                    PSAJobAccountEntryVar.CalcSums("Total Price (LCY)");
-                    exit(PSAJobAccountEntryVar."Total Price (LCY)");
+                    KVSPSAJobAccountEntry.CalcSums("Total Price (LCY)");
+                    exit(KVSPSAJobAccountEntry."Total Price (LCY)");
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::"Level 1":
+            Enum::HISAdditionType::"Level 1":
                 begin
-                    PSAJobAccountEntryVar.CalcSums("HISOverhead Level 1 (LCY)");
-                    exit(PSAJobAccountEntryVar."HISOverhead Level 1 (LCY)");
+                    JobAccountEntryAdd.CalcSums("HISOverhead Level 1 (LCY)");
+                    exit(JobAccountEntryAdd."HISOverhead Level 1 (LCY)");
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::Administration:
+            Enum::HISAdditionType::Administration:
                 begin
-                    PSAJobAccountEntryVar.CalcSums("HISAdministrationOverhead(LCY)");
-                    exit(PSAJobAccountEntryVar."HISAdministrationOverhead(LCY)");
+                    JobAccountEntryAdd.CalcSums("HISAdministrationOverhead(LCY)");
+                    exit(JobAccountEntryAdd."HISAdministrationOverhead(LCY)");
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::Sales:
+            Enum::HISAdditionType::Sales:
                 begin
-                    PSAJobAccountEntryVar.CalcSums("HISSales Overhead (LCY)");
-                    exit(PSAJobAccountEntryVar."HISSales Overhead (LCY)");
+                    JobAccountEntryAdd.CalcSums("HISSales Overhead (LCY)");
+                    exit(JobAccountEntryAdd."HISSales Overhead (LCY)");
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::Risk:
+            Enum::HISAdditionType::Risk:
                 begin
-                    PSAJobAccountEntryVar.CalcSums("HISRisk Overhead (LCY)");
-                    exit(PSAJobAccountEntryVar."HISRisk Overhead (LCY)");
+                    JobAccountEntryAdd.CalcSums("HISRisk Overhead (LCY)");
+                    exit(JobAccountEntryAdd."HISRisk Overhead (LCY)");
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::Interest:
+            Enum::HISAdditionType::Interest:
                 begin
-                    PSAJobAccountEntryVar.CalcSums("HISInterest Overhead (LCY)");
-                    exit(PSAJobAccountEntryVar."HISInterest Overhead (LCY)");
+                    JobAccountEntryAdd.CalcSums("HISInterest Overhead (LCY)");
+                    exit(JobAccountEntryAdd."HISInterest Overhead (LCY)");
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::"Level 2":
+            Enum::HISAdditionType::"Level 2":
                 begin
-                    PSAJobAccountEntryVar.CalcSums("HISOverhead Level 2 (LCY)");
-                    exit(PSAJobAccountEntryVar."HISOverhead Level 2 (LCY)");
+                    JobAccountEntryAdd.CalcSums("HISOverhead Level 2 (LCY)");
+                    exit(JobAccountEntryAdd."HISOverhead Level 2 (LCY)");
                 end;
-            JobEvalETemplLineVar."HISAddition Type"::"Total With Level 2":
+            Enum::HISAdditionType::"Total With Level 2":
                 begin
-                    PSAJobAccountEntryVar.CalcSums("HISTotalCostwithOverhead (LCY)");
-                    exit(PSAJobAccountEntryVar."HISTotalCostwithOverhead (LCY)");
+                    JobAccountEntryAdd.CalcSums("HISTotalCostwithOverhead (LCY)");
+                    exit(JobAccountEntryAdd."HISTotalCostwithOverhead (LCY)");
                 end;
             else
-                JobEvalETemplLineVar.FieldError("HISAddition Type");
+                JobEvalationTemplateLi.FieldError("HISAddition Type");
         end;
     end;
 }

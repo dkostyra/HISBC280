@@ -33,16 +33,16 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
     {
         key(HISKey1; "HISOutline Agreement No.")
         {
-
         }
     }
-    [InherentPermissions(PermissionObjectType::TableData, Database::HISJobLedgerEntryAdd, 'I')]
+    [InherentPermissions(PermissionObjectType::TableData, Database::HISJobLedgerEntryAdd, 'IM')]
     internal procedure GetAdditionEntry(var JobLedgerEntryAdd: Record HISJobLedgerEntryAdd);
     begin
-        if JobLedgerEntryAdd.Get(Rec."Entry No.") then
-            exit;
-        JobLedgerEntryAdd.Init();
-        JobLedgerEntryAdd.EntryNo := Rec."Entry No.";
+        if not JobLedgerEntryAdd.Get(Rec."Entry No.") then begin
+            JobLedgerEntryAdd.Init();
+            JobLedgerEntryAdd.EntryNo := Rec."Entry No.";
+            JobLedgerEntryAdd.Insert(false);
+        end;
         JobLedgerEntryAdd.JobNo := Rec."Job No.";
         JobLedgerEntryAdd.PostingDate := Rec."Posting Date";
         JobLedgerEntryAdd.GlobalDimension1Code := Rec."Global Dimension 1 Code";
@@ -51,11 +51,11 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
         JobLedgerEntryAdd.BudgetLineNo := Rec."KVSPSABudget Line No.";
         JobLedgerEntryAdd.ADVDepositCode := Rec."KVSADVDeposit Code";
         JobLedgerEntryAdd.JobAccountNo := Rec."KVSPSAJob Account No.";
-        JobLedgerEntryAdd.WorkPackageCode := rec."KVSPSAWork Package Code";
+        JobLedgerEntryAdd.WorkPackageCode := Rec."KVSPSAWork Package Code";
         JobLedgerEntryAdd.PhaseCode := Rec."KVSPSAPhase Code";
         JobLedgerEntryAdd.TaskCode := Rec."KVSPSATask Code";
         JobLedgerEntryAdd.StepCode := Rec."KVSPSAStep Code";
         JobLedgerEntryAdd.ADVDepositCode := Rec."KVSADVDeposit Code";
-        JobLedgerEntryAdd.Insert(false);
+        JobLedgerEntryAdd.Modify(false);
     end;
 }

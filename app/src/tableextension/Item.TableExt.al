@@ -2,6 +2,19 @@ tableextension 50009 HISItem extends Item
 {
     fields
     {
+        modify("Indirect Cost %")
+        {
+            trigger OnBeforeValidate()
+            var
+                GenProductPostingGroup: Record "Gen. Product Posting Group";
+            begin
+                if Rec."Indirect Cost %" <> 0 then begin
+                    Rec.TestField("Gen. Prod. Posting Group");
+                    GenProductPostingGroup.Get(Rec."Gen. Prod. Posting Group");
+                    GenProductPostingGroup.TestField("HISUseIndirectCost%", true);
+                end;
+            end;
+        }
         modify("Item Category Code")
         {
             trigger OnAfterValidate()
@@ -26,7 +39,7 @@ tableextension 50009 HISItem extends Item
         }
         field(50004; "HISNo. of Attributes"; Integer)
         {
-            CalcFormula = count("HISAssigned Attribute" where("Table No." = const(database::Item),
+            CalcFormula = count("HISAssigned Attribute" where("Table No." = const(Database::Item),
                                                             Reference = field("No.")));
             Caption = 'No. of Attributes';
             Editable = false;
@@ -304,8 +317,7 @@ tableextension 50009 HISItem extends Item
             exit;
 
         MyNo2 := CopyStr(Rec."Item Category Code", 2, 1) + CopyStr(Rec."Item Category Code", 1, 1);
-        if StrLen(MyNo2) = 2 then begin
+        if StrLen(MyNo2) = 2 then
             Rec."No. 2" := CopyStr(MyNo2 + Rec."No.", 1, 20);
-        end;
     end;
 }
