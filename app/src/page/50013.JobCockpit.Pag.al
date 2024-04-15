@@ -38,7 +38,7 @@ CurrPage.Update();
 end;
 }
 }
-repeater(Group)
+repeater(RepeaterCtrl)
 {
 Editable = false;
 field("No."; Rec."No.")

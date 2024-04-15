@@ -11,7 +11,7 @@ page 50077 "HISInsurance Scope of Cov. Sub"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field(Description; Rec.Description) { }
                 field(Sum; Rec.Sum) { }

@@ -31,7 +31,7 @@ page 50037 "HISAdvance Planning List"
     {
         area(content)
         {
-            repeater(Control1)
+            repeater(RepeaterCtrl)
             {
                 ShowCaption = false;
                 field("Entry No."; "Entry No.")

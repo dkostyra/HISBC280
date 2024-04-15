@@ -9,7 +9,7 @@ page 50057 "HISBusiness Areas"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Code"; Rec.Code) { }
                 field(Description; Rec.Description) { }

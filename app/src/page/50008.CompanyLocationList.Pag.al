@@ -11,7 +11,7 @@ page 50008 "HISCompany Location List"
     {
         area(Content)
         {
-            repeater(Control50005)
+            repeater(RepeaterCtrl)
             {
                 ShowCaption = false;
                 field("Code"; Rec.Code) { }
@@ -32,11 +32,11 @@ page 50008 "HISCompany Location List"
         }
         area(FactBoxes)
         {
-            systempart(Control50001; Links)
+            systempart(Links; Links)
             {
                 Visible = false;
             }
-            systempart(Control50000; Notes)
+            systempart(Notes; Notes)
             {
                 Visible = false;
             }

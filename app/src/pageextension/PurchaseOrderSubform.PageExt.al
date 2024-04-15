@@ -21,6 +21,14 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
     // 013 HIS     2022-09-20  DAKO                 New Field "Description 2"
     layout
     {
+        modify("Unit Price (LCY)")
+        {
+            Editable = false;
+        }
+        modify("Indirect Cost %")
+        {
+            Editable = false;
+        }
         addafter("No.")
         {
             field("HISNo. 2"; Rec."HISNo. 2")
@@ -310,6 +318,23 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
                     pEqAss.SetSourceDocument(0, Rec."Document No.");
                     pEqAss.RunModal();
                     // HIS410.DAKO--
+                end;
+            }
+        }
+        addlast("F&unctions")
+        {
+            // TODO: HIS This function substitutes the modification on Field "KVSPSAPurch. Inv. Led. Entries" OnDrillDown (function KVSPSAShowPurchInvLederEntries) 
+            // where the update of Work Package and Qty. (Base) is done before
+            // The function returns an error if update is not possible
+            action(HISUpdateWorkPackageAndQtyFromPurchInvLedgerEntry)
+            {
+                ApplicationArea = All;
+                Caption = 'Update Work Package and Qty. from Purch. Inv. Ledger Entry';
+                Image = RefreshLines;
+
+                trigger OnAction()
+                begin
+                    Rec.UpdateQtyBaseAndWorkPackageCodeFromPurchInvLedgerEntry();
                 end;
             }
         }

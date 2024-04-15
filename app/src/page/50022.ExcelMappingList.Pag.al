@@ -21,7 +21,7 @@ page 50022 "HISExcel Mapping List"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Nr."; Rec."Nr.")
                 {

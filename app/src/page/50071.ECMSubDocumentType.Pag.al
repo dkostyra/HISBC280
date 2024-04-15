@@ -9,7 +9,7 @@ page 50071 "HISECM-Sub Document Type"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Document Type"; Rec."Document Type") { }
                 field("Document Subtype"; Rec."Document Subtype") { }

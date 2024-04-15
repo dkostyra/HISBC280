@@ -62,7 +62,7 @@ page 50076 "HISPurch. Order Lines HLG"
                     end;
                 }
             }
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Buy-from Vendor No."; Rec."Buy-from Vendor No.") { }
                 field("Buy-from Vendor Name"; VendorName)

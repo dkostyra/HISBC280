@@ -2,9 +2,9 @@ OBJECT Table 36 Sales Header
 {
   OBJECT-PROPERTIES
   {
-    Date=26.03.21;
-    Time=12:00:00;
-    Version List=NAVW114.24,NAVDACH14.24,ZPE14.00.10,OPP365.17.00,INS,AZ11.00,PSA14.00.20;
+    Date=07.11.23;
+    Time=13:33:36;
+    Version List=NAVW114.24,NAVDACH14.24,ZPE14.00.10,OPP365.17.00,INS,AZ11.00,PSA14.00.20,HIS14.00,KVS14.38;
   }
   PROPERTIES
   {
@@ -2530,6 +2530,18 @@ OBJECT Table 36 Sales Header
                                                    DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Zugewiesene Benutzer-ID;
                                                               ENU=Assigned User ID] }
+    { 50000;  ;Finish Entry        ;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Erfassung abgeschlossen;
+                                                              ENU=Finish Entry];
+                                                   Description=HIS182.DAKO }
+    { 50010;  ;Company Contact No. ;Code20        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Unternehmenskontaktnr.;
+                                                              ENU=Company Contact No.] }
+    { 50011;  ;Company Location Code;Code20       ;TableRelation="Company Location".Code;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Firmenstandortcode;
+                                                              ENU=Company Location Code];
+                                                   Description=HIS.DAKO }
     { 67420;  ;Advance             ;Boolean       ;CaptionML=[DEU=Anzahlung;
                                                               ENU=Advance] }
     { 67421;  ;Advance Document Type;Option       ;CaptionML=[DEU=Anzahlung Belegart;
@@ -2964,6 +2976,15 @@ OBJECT Table 36 Sales Header
                                                    CaptionML=[DEU=Schlussguts.W„hrungscode;
                                                               ENU=Clos. CM Currency Code];
                                                    Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales Header"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Editable=No }
+    { 95000;  ;Unp. Document to archive ECM;Boolean;
+                                                   CaptionML=[DEU=Ung. Beleg zu archivieren in ECM;
+                                                              ENU=Unp. Document to archive in ECM];
+                                                   Description=KVS For ECM - only for Printed Quote/Orders }
     { 5025850;;Quote No. PSA       ;Code20        ;CaptionML=[DEU=Angebotsnummer PSA;
                                                               ENU=Quote No. PSA];
                                                    Editable=No }
@@ -3030,7 +3051,7 @@ OBJECT Table 36 Sales Header
                                                    Description=PSA041.stw;
                                                    Editable=No }
     { 5025856;;Job No.             ;Code20        ;TableRelation=Job.No. WHERE (Blocked=FILTER(' '|Times),
-                                                                                Status=FILTER(<>Completed));
+                                                                                Status=FILTER(<>Completed&<>Lost));
                                                    OnValidate=VAR
                                                                 SalesLineJob@5025853 : Record 37;
                                                                 _PSALoc_@5025850 : Boolean;
@@ -3219,7 +3240,8 @@ OBJECT Table 36 Sales Header
                                                               END;
 
                                                    CaptionML=[DEU=Projektnr.;
-                                                              ENU=Job No.] }
+                                                              ENU=Job No.];
+                                                   Description=KVS: Do Not Allow Status Lost }
     { 5025857;;Created By          ;Code50        ;CaptionML=[DEU=Erstellt von;
                                                               ENU=Created By];
                                                    Editable=No }
@@ -3259,7 +3281,7 @@ OBJECT Table 36 Sales Header
                                                                     ENU=" ,Resource,Resource/ToDo,ToDo,ToDo/Resource"];
                                                    OptionString=[ ,Resource,Resource/ToDo,ToDo,ToDo/Resource];
                                                    Description=PSA055 }
-    { 5025880;;Efficiency Period   ;Text30        ;CaptionML=[DEU=Leistungszeitraum;
+    { 5025880;;Efficiency Period   ;Text30        ;CaptionML=[DEU=Liefer- / Leistungsdatum;
                                                               ENU=Efficiency Period] }
     { 5025881;;Latest Efficiency Date;Date        ;FieldClass=FlowField;
                                                    CalcFormula=Max("Invoice Ledger Entry"."Efficiency Date" WHERE (Sales Document Type=FIELD(Document Type),
@@ -3513,6 +3535,7 @@ OBJECT Table 36 Sales Header
     {    ;Incoming Document Entry No.              }
     {    ;Document Date                            }
     {    ;Shipment Date,Status,Location Code,Responsibility Center }
+    {    ;Unp. Document to archive ECM             }
   }
   FIELDGROUPS
   {
@@ -4110,6 +4133,8 @@ OBJECT Table 36 Sales Header
       _PSALoc_@5025850 : Boolean;
       TempInvoiceEntryLoc@5025851 : TEMPORARY Record 5026281;
       InvoiceEntryLoc@5025852 : Record 5026281;
+      _KVSLoc_@50000 : Integer;
+      SingleInstanceMgt@50001 : Codeunit 50503;
     BEGIN
       IF NOT SalesLinesExist THEN
         EXIT;
@@ -4132,6 +4157,9 @@ OBJECT Table 36 Sales Header
           Confirmed := CONFIRM(ConfirmText,FALSE,ChangedFieldName);
         END;
 
+      // Start kvs002.sk
+      SingleInstanceMgt.SetCheckAdvOnRecreateSalesLines(TRUE);
+      // Stop kvs002.sk
       IF Confirmed THEN BEGIN
         SalesLine.LOCKTABLE;
         ItemChargeAssgntSales.LOCKTABLE;
@@ -4266,6 +4294,10 @@ OBJECT Table 36 Sales Header
         ERROR(STRSUBSTNO(RecreateSalesLinesCancelErr,ChangedFieldName));
 
       SalesLine.BlockDynamicTracking(FALSE);
+
+      // Start kvs002.sk
+      SingleInstanceMgt.SetCheckAdvOnRecreateSalesLines(FALSE);
+      // Stop kvs002.sk
     END;
 
     LOCAL PROCEDURE RecreateSalesLinesFillItemChargeAssignment@216(SalesLine@1000 : Record 37;TempSalesLine@1001 : TEMPORARY Record 37;VAR TempItemChargeAssgntSales@1002 : TEMPORARY Record 5809);
@@ -4877,7 +4909,6 @@ OBJECT Table 36 Sales Header
         EXIT;
       END;
       "Sell-to Contact No." := Cont."No.";
-
       IF Cont.Type = Cont.Type::Person THEN
         ContactBusinessRelationFound := ContBusinessRelation.FindByContact(ContBusinessRelation."Link to Table"::Customer,Cont."No.");
       IF NOT ContactBusinessRelationFound THEN
@@ -6064,6 +6095,7 @@ OBJECT Table 36 Sales Header
           SalesLine."Purchase Order No." := TempSalesLine."Purchase Order No.";
           SalesLine."Purch. Order Line No." := TempSalesLine."Purch. Order Line No.";
           SalesLine."Drop Shipment" := SalesLine."Purch. Order Line No." <> 0;
+
           // Start psa27.mr
           IF TempSalesLine."Job No." <> '' THEN BEGIN
             SalesLine.VALIDATE("Job No.", TempSalesLine."Job No.");
@@ -8520,6 +8552,37 @@ OBJECT Table 36 Sales Header
       078 2019-07-19  stw  2273         Validate Resp. Center, so that Lines could be recreated
       079 2019-10-22  stw  2333         Delete DrilldownPage, Correct Dataclassification
       080 2020-02-04  stw  2527         Delete Temporary Variable
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-20  stw     1594         Implemented ECM Back Again
+                                           (Field Unp. Document to Archive ECM, Key)
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-04  stw     153          Extend TableRelation "Job" with Status Lost
+                              195          New Field 90000 "Job No. Filter" Code20
+      002 2023-04-27  sk      HOER46-76    RecalculateSalesLines: SetCheckAdvOnRecreateSalesLines, GetCheckAdvOnRecreateSalesLines for Adv.Cr.Memo
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS146  2020-11-03  DAKO    HIS146       Transfer Customer Reference when recreating SalesLine
+      002 HIS182  2021-01-19  DAKO    200043817    New Field "Finish Entry"
+      006 HIS445  2022-06-02  DAKO    HIS445       Keep Entry No. Planning ENtry Info's on RecreateSalesLine
+      007 HIS468  2022-09-08  DAKO    HIS468       New Field "Company Contact No.".
+      008 HIS     2023-07-25  DAKO                 HIS468 moved to CU "Ext. Sales Header"
+      009 HIS     2023-07-25  DAKO                 HIS146 and HIS445 moved to CU "Ext. Sales Header"
+      010 HIS     2023-11-07  DAKO                 New Field "Company Location Code"
     }
     END.
   }

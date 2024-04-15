@@ -10,7 +10,7 @@ page 50084 "HISAll Fields for Devs"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field(TableNo; Rec.TableNo) { }
                 field("No."; Rec."No.") { }

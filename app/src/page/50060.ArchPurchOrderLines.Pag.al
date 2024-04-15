@@ -19,7 +19,7 @@ page 50060 "HISArch. Purch. Order Lines"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Document Type"; Rec."Document Type") { }
                 field("Buy-from Vendor No."; Rec."Buy-from Vendor No.") { }

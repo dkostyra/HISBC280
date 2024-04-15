@@ -16,7 +16,7 @@ page 50108 "HISRef. Unit Posting Setup"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Reference Unit Code"; Rec."Reference Unit Code")
                 {

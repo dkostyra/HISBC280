@@ -8,7 +8,7 @@ page 50070 "Insurance Scopes of Coverage"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Code"; Rec.Code) { }
                 field(Description; Rec.Description) { }

@@ -22,6 +22,14 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
     // 001 2023-10-06  stw  HOER99-1763  Add Advance Field (this subpage page is also used in CDC Document with image)
     layout
     {
+        modify("Unit Price (LCY)")
+        {
+            Editable = false;
+        }
+        modify("Indirect Cost %")
+        {
+            Editable = false;
+        }
         addafter(Description)
         {
             field("HISDescription 2"; Rec."Description 2")
@@ -176,6 +184,23 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
                         // HIS.DAKO--
                     end;
                 }
+            }
+        }
+        addlast("F&unctions")
+        {
+            // TODO: HIS This function substitutes the modification on Field "KVSPSAPurch. Inv. Led. Entries" OnDrillDown (function KVSPSAShowPurchInvLederEntries) 
+            // where the update of Work Package and Qty. (Base) is done before
+            // The function returns an error if update is not possible
+            action(HISUpdateWorkPackageAndQtyFromPurchInvLedgerEntry)
+            {
+                ApplicationArea = All;
+                Caption = 'Update Work Package and Qty. from Purch. Inv. Ledger Entry';
+                Image = RefreshLines;
+
+                trigger OnAction()
+                begin
+                    Rec.UpdateQtyBaseAndWorkPackageCodeFromPurchInvLedgerEntry();
+                end;
             }
         }
     }

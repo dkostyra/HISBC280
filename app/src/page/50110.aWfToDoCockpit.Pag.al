@@ -9,7 +9,7 @@ page 50110 "HISaWf To-Do Cockpit"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("No."; Rec."No.") { }
                 field("Date"; Rec.Date) { }

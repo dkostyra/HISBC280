@@ -1,4 +1,4 @@
-pageextension 50591 HISpageextension50591 extends TimeGridListSelectTVX
+pageextension 50591 HISTimeGridListSelectTVX extends TimeGridListSelectTVX
 {
     Caption = 'Time Grid List';
 

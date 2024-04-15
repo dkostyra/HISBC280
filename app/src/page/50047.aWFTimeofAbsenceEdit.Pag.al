@@ -18,7 +18,7 @@ page 50047 "HISaWF - Time of Absence Edit"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Absent From"; Rec."Absent From")
                 {

@@ -21,7 +21,7 @@ page 50000 "HISTravel Expenses fix rate"
     {
         area(Content)
         {
-            repeater(Control1)
+            repeater(RepeaterCtrl)
             {
                 ShowCaption = false;
                 field(Day; Rec.Day)

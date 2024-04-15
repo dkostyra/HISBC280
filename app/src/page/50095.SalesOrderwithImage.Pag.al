@@ -1300,12 +1300,12 @@ page 50095 "HISSales Order with Image"
                 ApplicationArea = KVSCMP;
                 Visible = IsComplianceActive;
             }
-            systempart(Control1900383207; Links)
+            systempart(Links; Links)
             {
                 ApplicationArea = RecordLinks;
                 Visible = false;
             }
-            systempart(Control1905767507; Notes)
+            systempart(Notes; Notes)
             {
                 ApplicationArea = Notes;
             }

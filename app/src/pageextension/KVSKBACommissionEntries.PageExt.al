@@ -1,4 +1,4 @@
-pageextension 50277 HISpageextension50277 extends KVSKBACommissionEntries
+pageextension 50277 HISKVSKBACommissionEntries extends KVSKBACommissionEntries
 {
     layout
     {

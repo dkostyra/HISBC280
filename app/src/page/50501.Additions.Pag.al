@@ -1,24 +1,17 @@
 page 50501 HISAdditions
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-29  stw     54           created
-
     Caption = 'Additions';
     PageType = List;
     SourceTable = HISAddition;
+    UsageCategory = Administration;
 
     layout
     {
         area(Content)
         {
-            repeater(Control50001)
+            repeater(RepeaterCtrl)
             {
-                ShowCaption = false;
                 field("Code"; Rec.Code) { }
                 field(Description; Rec.Description) { }
                 field(Level; Rec.Level) { }
@@ -26,12 +19,8 @@ page 50501 HISAdditions
         }
         area(FactBoxes)
         {
-            systempart(Control50006; Links)
-            {
-            }
-            systempart(Control50007; Notes)
-            {
-            }
+            systempart(Links; Links) { }
+            systempart(Notes; Notes) { }
         }
     }
 
@@ -45,9 +34,9 @@ page 50501 HISAdditions
                 Image = SetupLines;
                 Promoted = true;
                 PromotedIsBig = true;
-                RunObject = page "HISAddition Rates";
-                RunPageLink = "Addition Code" = field(Code);
-                RunPageView = sorting("Addition Code", "Gen. Product Posting Group", "Starting Date");
+                RunObject = page HISAdditionRates;
+                RunPageLink = AdditionCode = field(Code);
+                RunPageView = sorting(AdditionCode, GeneralProductPostingGroup, StartingDate);
             }
         }
         area(Processing)
@@ -58,7 +47,7 @@ page 50501 HISAdditions
                 Image = ExecuteBatch;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = report "HISUpdate Addition";
+                RunObject = report HISUpdateAddition;
             }
         }
     }

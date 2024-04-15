@@ -17,7 +17,7 @@ page 50112 "CashPool G/L Account Mapping"
                     Caption = 'Date Filter';
                 }
             }
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("G/L Account Request"; Rec."G/L Account Request") { }
                 field("G/L Account Request Name"; Rec."G/L Account Request Name") { }

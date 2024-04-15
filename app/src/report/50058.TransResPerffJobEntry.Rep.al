@@ -25,6 +25,8 @@ tabledata "Res. Ledger Entry" = r;
                     Window.Update(2, Round(Pointer / NoOfData * 10000, 1));
                 end;
 
+                "Job Ledger Entry".GetAdditionEntry(JobLedgerEntryAdd);
+
                 ProjAccLedgEntry.Reset();
                 ProjAccLedgEntry.SetCurrentKey("Performance Source Type", ProjAccLedgEntry."Entry No. Performance Source");
                 // TODO - Activatenext line with COA
@@ -61,10 +63,6 @@ tabledata "Res. Ledger Entry" = r;
     requestpage
     {
         SaveValues = true;
-
-        actions
-        {
-        }
     }
 
     labels
@@ -89,6 +87,7 @@ tabledata "Res. Ledger Entry" = r;
 
     var
         CostRatePerfSource: Record "Cost Rate Performance Src. COA";
+        JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
         RefUnitPostingSetup: Record "HISRef. Unit Posting Setup";
         ProjAccJnlTemplate2: Record "Project Acc. Jnl. Template COA";
         ProjAccLedgEntry: Record "Project Acc. Ledger Entry COA";
@@ -140,7 +139,7 @@ tabledata "Res. Ledger Entry" = r;
         SystCreatedEntry := true;
     end;
 
-    internal procedure InsertProjJournalLine(var SourceType: Option " ",Resource,"Machine Centers","Work Centers",,,,,,,,,,"Performance Type","Job Ledger Entry")
+    local procedure InsertProjJournalLine(var SourceType: Option " ",Resource,"Machine Centers","Work Centers",,,,,,,,,,"Performance Type","Job Ledger Entry")
     var
         WorkTypeCOA: Record "Work Type COA";
     begin
@@ -227,13 +226,13 @@ tabledata "Res. Ledger Entry" = r;
         end;
     end;
 
-    internal procedure InsertPerformanceSourceValues()
+    local procedure InsertPerformanceSourceValues()
     begin
         if (CostRatePerfSource."Ref. Unit Type" <> CostRatePerfSource."Ref. Unit Type"::"Reference Unit") or
-   (CostRatePerfSource."Reference Unit Code" <> ProjAccJnlLine."Reference Unit Code") or
-   (CostRatePerfSource.Type <> CostRatePerfSource.Type::"Work Type") or
-   (CostRatePerfSource.Code <> "Job Ledger Entry"."No.")
-then
+            (CostRatePerfSource."Reference Unit Code" <> ProjAccJnlLine."Reference Unit Code") or
+            (CostRatePerfSource.Type <> CostRatePerfSource.Type::"Work Type") or
+            (CostRatePerfSource.Code <> "Job Ledger Entry"."No.")
+        then
             if not CostRatePerfSource.GetCostRatePerformanceSource(
               ProjAccJnlLine."Posting Date",
               CostRatePerfSource."Ref. Unit Type"::"Reference Unit",
@@ -287,23 +286,19 @@ then
                 ProjAccJnlLine.Validate("Project Account No.");
             end;
 
-            // Start KVS001.job
             ProjAccJnlLine.Quantity := 1;
-            // Stop KVS001.job
             ProjAccJnlLine.Validate("Cost Rate Fix", 0);
             ProjAccJnlLine.Validate("Cost Rate Var", 0);
 
             case CostRatePerfSource."Cost Type Overhead Cost" of
                 CostRatePerfSource."Cost Type Direct Cost"::Fix:
-                    ProjAccJnlLine.Validate("Cost Rate Fix", "Job Ledger Entry"."HISOverhead Level 1 (LCY)");
+                    ProjAccJnlLine.Validate("Cost Rate Fix", JobLedgerEntryAdd.OverheadLevel1LCY);
                 CostRatePerfSource."Cost Type Overhead Cost"::Variable:
-                    ProjAccJnlLine.Validate("Cost Rate Var", "Job Ledger Entry"."HISOverhead Level 1 (LCY)");
+                    ProjAccJnlLine.Validate("Cost Rate Var", JobLedgerEntryAdd.OverheadLevel1LCY);
                 CostRatePerfSource."Cost Type Overhead Cost"::"Mixed %":
                     begin
-                        ProjAccJnlLine.Validate("Cost Rate Fix", Round(
-                          ("Job Ledger Entry"."HISOverhead Level 1 (LCY)") * CostRatePerfSource."Fix % Direct Cost" / 100));
-                        ProjAccJnlLine.Validate("Cost Rate Var",
-                          "Job Ledger Entry"."HISOverhead Level 1 (LCY)" - ProjAccJnlLine."Cost Rate Fix");
+                        ProjAccJnlLine.Validate("Cost Rate Fix", Round((JobLedgerEntryAdd.OverheadLevel1LCY) * CostRatePerfSource."Fix % Direct Cost" / 100));
+                        ProjAccJnlLine.Validate("Cost Rate Var", JobLedgerEntryAdd.OverheadLevel1LCY - ProjAccJnlLine."Cost Rate Fix");
                     end;
             end;
         end else begin
@@ -333,13 +328,13 @@ then
     local procedure InsertPerformanceRefUnitPostSetup(): Boolean
     begin
         if not RefUnitPostingSetup.GetRefUnitPostingSetup(
-    ProjAccJnlLine."Reference Unit Code",
-    ProjAccJnlLine."Posting Date",
-    "Job Ledger Entry"."Resource Group No.",
-    ProjAccJnlLine."Shortcut Dimension 1 Code",
-    ProjAccJnlLine."Shortcut Dimension 2 Code",
-    RefUnitPostingSetup)
-then
+            ProjAccJnlLine."Reference Unit Code",
+            ProjAccJnlLine."Posting Date",
+            "Job Ledger Entry"."Resource Group No.",
+            ProjAccJnlLine."Shortcut Dimension 1 Code",
+            ProjAccJnlLine."Shortcut Dimension 2 Code",
+            RefUnitPostingSetup)
+        then
             exit(false);
 
         ProjAccJnlLine.Validate("Cost Rate Fix", 0);
@@ -393,15 +388,13 @@ then
 
             case RefUnitPostingSetup."Cost Type Overhead Cost" of
                 RefUnitPostingSetup."Cost Type Overhead Cost"::Fix:
-                    ProjAccJnlLine.Validate("Cost Rate Fix", "Job Ledger Entry"."HISOverhead Level 1 (LCY)");
+                    ProjAccJnlLine.Validate("Cost Rate Fix", JobLedgerEntryAdd.OverheadLevel1LCY);
                 RefUnitPostingSetup."Cost Type Overhead Cost"::Variable:
-                    ProjAccJnlLine.Validate("Cost Rate Var", "Job Ledger Entry"."HISOverhead Level 1 (LCY)");
+                    ProjAccJnlLine.Validate("Cost Rate Var", JobLedgerEntryAdd.OverheadLevel1LCY);
                 RefUnitPostingSetup."Cost Type Overhead Cost"::"Mixed %":
                     begin
-                        ProjAccJnlLine.Validate("Cost Rate Fix", Round(
-                          ("Job Ledger Entry"."HISOverhead Level 1 (LCY)") * RefUnitPostingSetup."Fix % Overhead Cost" / 100));
-                        ProjAccJnlLine.Validate("Cost Rate Var",
-                          "Job Ledger Entry"."HISOverhead Level 1 (LCY)" - ProjAccJnlLine."Cost Rate Fix");
+                        ProjAccJnlLine.Validate("Cost Rate Fix", Round((JobLedgerEntryAdd.OverheadLevel1LCY) * RefUnitPostingSetup."Fix % Overhead Cost" / 100));
+                        ProjAccJnlLine.Validate("Cost Rate Var", JobLedgerEntryAdd.OverheadLevel1LCY - ProjAccJnlLine."Cost Rate Fix");
                     end;
             end;
         end else begin

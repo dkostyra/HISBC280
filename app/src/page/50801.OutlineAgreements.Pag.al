@@ -18,7 +18,7 @@ page 50801 "HISOutline Agreements"
     {
         area(Content)
         {
-            repeater(Control50001)
+            repeater(RepeaterCtrl)
             {
                 ShowCaption = false;
                 field("No."; Rec."No.") { }
@@ -40,11 +40,11 @@ page 50801 "HISOutline Agreements"
         }
         area(FactBoxes)
         {
-            systempart(Control50008; Links)
+            systempart(Links; Links)
             {
                 Visible = false;
             }
-            systempart(Control50002; Notes)
+            systempart(Notes; Notes)
             {
             }
         }

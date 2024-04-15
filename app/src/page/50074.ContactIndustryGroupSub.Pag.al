@@ -10,7 +10,7 @@ page 50074 "HISContact Industry Group Sub"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Industry Group Code"; Rec."Industry Group Code") { }
                 field("Industry Group Description"; Rec."Industry Group Description") { }

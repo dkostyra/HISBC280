@@ -467,14 +467,14 @@ page 50027 "HISEquipment Card"
             //     ApplicationArea = KVSBasic;
             //     Description = 'KFW';
             // }
-            systempart(Control50059; Links)
+            systempart(Links; Links)
             {
                 Visible = false;
             }
+            systempart(Notes; Notes)
+            {
+            }
             // ToDo : Equipment Picture FactBox
-            // systempart(Notes; Notes)
-            // {
-            // }
             // part(PictureFactBox; "HISEquipment  Picture FactBox")
             // {
             //     ShowFilter = false;
@@ -934,7 +934,7 @@ page 50027 "HISEquipment Card"
                         ExcelMappingHeader: Record "HISExcel Mapping Header";
                     begin
                         ExcelMappingHeader.RunExcelDefinition(Page::"HISEquipment Card");
-                    end;                    
+                    end;
                 }
                 action("Document Import")
                 {

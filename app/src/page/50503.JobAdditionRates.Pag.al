@@ -1,51 +1,40 @@
-page 50503 "HISJob Addition Rates"
+page 50503 HISJobAdditionRates
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-29  stw     112          created
-    //                         156          Add Resp. Center
-
     Caption = 'Job Addition Rates';
     PageType = List;
-    SourceTable = "HISAddition Rate";
-    SourceTableView = where("Job No." = filter(<> ''));
+    SourceTable = HISAdditionRate;
+    SourceTableView = where(JobNo = filter(<> ''));
+    UsageCategory = None;
 
     layout
     {
         area(Content)
         {
-            repeater(Control50001)
+            repeater(RepeaterCtrl)
             {
                 ShowCaption = false;
-                field("Job No."; Rec."Job No.")
+                field(JobNo; Rec.JobNo)
                 {
                     Editable = false;
                 }
-                field("Responsibility Center"; Rec."Responsibility Center")
+                field(ResponsibilityCenter; Rec.ResponsibilityCenter)
                 {
                     Editable = false;
                     Visible = false;
                 }
-                field("Addition Code"; Rec."Addition Code") { }
-                field("Gen. Product Posting Group"; Rec."Gen. Product Posting Group") { }
-                field("Starting Date"; Rec."Starting Date") { }
-                field("Ending Date"; Rec."Ending Date") { }
-                field("Addition %"; Rec."Addition %") { }
-                field("Default Addition %"; Rec."Default Addition %") { }
+                field(AdditionCode; Rec.AdditionCode) { }
+                field(GeneralProductPostingGroup; Rec.GeneralProductPostingGroup) { }
+                field(StartingDate; Rec.StartingDate) { }
+                field(EndingDate; Rec."EndingDate") { }
+                field(AdditionPercentage; Rec."AdditionPercentage") { }
+                field(DefaultAdditionPercentage; Rec."DefaultAdditionPercentage") { }
             }
         }
         area(FactBoxes)
         {
-            systempart(Control50008; Links)
-            {
-            }
-            systempart(Control50009; Notes)
-            {
-            }
+            systempart(Links; Links) { }
+            systempart(Notes; Notes) { }
         }
     }
 
@@ -63,31 +52,31 @@ page 50503 "HISJob Addition Rates"
 
                 trigger OnAction()
                 begin
-                    AdditionMgt.InsertJobSpecificRates(Rec."Job No.");
+                    AdditionManagement.InsertJobSpecificRates(Rec.JobNo);
                 end;
             }
-            action("Update Additions")
+            action(UpdateAdditions)
             {
                 Caption = 'Update Additions';
                 Image = ExecuteBatch;
                 Promoted = true;
                 PromotedCategory = Process;
-                RunObject = report "HISUpdate Addition";
+                RunObject = report HISUpdateAddition;
             }
         }
     }
 
     trigger OnOpenPage()
     var
-        JobNoCodeLoc: Text;
+        JobNoCodeFilter: Text;
     begin
-        JobNoCodeLoc := Rec.GetFilter("Job No.");
+        JobNoCodeFilter := Rec.GetFilter(JobNo);
         Rec.FilterGroup(2);
-        Rec.SetFilter("Job No.", JobNoCodeLoc);
+        Rec.SetFilter(JobNo, JobNoCodeFilter);
         Rec.FilterGroup(0);
     end;
 
     var
-        AdditionMgt: Codeunit "HISAddition Mgt.";
+        AdditionManagement: Codeunit HISAdditionManagement;
 }
 

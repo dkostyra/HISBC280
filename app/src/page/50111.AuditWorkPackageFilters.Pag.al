@@ -9,7 +9,7 @@ page 50111 "HISAudit Work Package Filters"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Audit Code"; Rec."Audit Code")
                 {

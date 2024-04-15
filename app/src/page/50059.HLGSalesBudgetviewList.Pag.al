@@ -8,7 +8,7 @@ page 50059 "HISHLG Sales Budget view List"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Job No."; Rec."Job No.") { }
                 field(Type; Rec.Type) { }

@@ -13,7 +13,7 @@ page 50031 "HISEquipment Entry List"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field(ID; Rec.ID)
                 {

@@ -8,7 +8,7 @@ page 50048 "HISHLG Budget View"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Job No."; Rec."Job No.") { }
                 field(Type; Rec.Type) { }

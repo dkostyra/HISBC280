@@ -10,7 +10,7 @@ page 50012 "Job Automatic Dimension Mappin"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Dimension Code"; Rec."Dimension Code") { ToolTip = ' ', Locked = true; }
                 field("Shortcut Dimension"; Rec."Shortcut Dimension") { }

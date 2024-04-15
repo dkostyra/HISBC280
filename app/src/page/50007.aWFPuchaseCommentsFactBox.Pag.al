@@ -18,7 +18,7 @@ page 50007 "aWF Puchase Comments FactBox"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Date"; Rec.Date) { }
                 field("Workflow Code"; Rec."Workflow Code") { }

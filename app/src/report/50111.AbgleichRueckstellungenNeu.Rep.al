@@ -198,7 +198,7 @@ report 50111 "Abgleich Rueckstellungen Neu"
             dataitem("Job Ledger Entry"; "Job Ledger Entry")
             {
                 DataItemTableView = sorting("Job No.", "Job Task No.", "Entry Type", "Posting Date") where(Type = const(Resource), "Entry Type" = const(Usage), KVSPSAPostPurchInvLedgEntry = const(0), "Document No." = const(''));
-                column(JobEntry_Amount; "Job Ledger Entry"."Total Cost (LCY)" - "Job Ledger Entry"."HISOverhead Level 1 (LCY)") { }
+                column(JobEntry_Amount; "Job Ledger Entry"."Total Cost (LCY)" - GlobalJobLedgerEntryAdd.OverheadLevel1LCY) { }
                 column(JobEntry_Description; "Job Ledger Entry".Description) { }
                 column(JobEntry_EntryNo; "Job Ledger Entry"."Entry No.") { }
                 column(JobEntry_JobNo; "Job Ledger Entry"."Job No.") { }
@@ -211,6 +211,7 @@ report 50111 "Abgleich Rueckstellungen Neu"
                 var
                     rResource: Record Resource;
                 begin
+                    "Job Ledger Entry".GetAdditionEntry(GlobalJobLedgerEntryAdd);
 
                     rResource.Get("Job Ledger Entry"."No.");
                     if not rResource."KVSPSAUse Purch. Inv. Ledger" then
@@ -269,6 +270,7 @@ report 50111 "Abgleich Rueckstellungen Neu"
     end;
 
     var
+        GlobalJobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
         GLAN: Code[20];
         GLEK: Code[20];
         IntCodeAN: Code[20];
@@ -349,6 +351,7 @@ report 50111 "Abgleich Rueckstellungen Neu"
 
     local procedure CalcAmtResource(JobNo: Code[20]): Decimal
     var
+        JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
         JobLEntry: Record "Job Ledger Entry";
         rRes: Record Resource;
     begin
@@ -358,9 +361,10 @@ report 50111 "Abgleich Rueckstellungen Neu"
         JobLEntry.SetRange(JobLEntry.KVSPSAPostPurchInvLedgEntry, 0);
         if JobLEntry.FindSet() then
             repeat
+                JobLEntry.GetAdditionEntry(JobLedgerEntryAdd);
                 rRes.Get(JobLEntry."No.");
                 if rRes."KVSPSAUse Purch. Inv. Ledger" then
-                    TotalResAmt += JobLEntry."Total Cost (LCY)" - JobLEntry."HISOverhead Level 1 (LCY)";
+                    TotalResAmt += JobLEntry."Total Cost (LCY)" - JobLedgerEntryAdd.OverheadLevel1LCY;
             until JobLEntry.Next() = 0;
     end;
 }

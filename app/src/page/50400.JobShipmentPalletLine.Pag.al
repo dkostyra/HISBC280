@@ -20,7 +20,7 @@ page 50400 "HISJob Shipment Pallet Line"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field(Position; Rec.Position) { }
                 field(Quantity; Rec.Quantity) { }

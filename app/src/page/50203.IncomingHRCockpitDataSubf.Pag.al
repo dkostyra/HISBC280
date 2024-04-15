@@ -21,7 +21,7 @@ page 50203 "Incoming HR Cockpit Data Subf."
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Line No."; Rec."Line No.") { }
                 field("Employee No."; Rec."Employee No.") { }

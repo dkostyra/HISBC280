@@ -18,7 +18,7 @@ page 50030 "HISEquipment List"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Equipment No."; Rec."Equipment No.") { }
                 field(Type; Rec.Type) { }

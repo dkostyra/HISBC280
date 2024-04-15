@@ -1,23 +1,5 @@
 tableextension 50012 "HISSales Line" extends "Sales Line"
 {
-    // #1..331
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-04  stw     153          Do not Allow Status Lost in Job No. Tablerelation
-    //                         195          New Field 90000 "Job No. Filter" Code20
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS126  2020-10-01  DAKO    HIS126_2     New Field "HISCustomer Reference"
-    // 002 HIS     2023-01-25  DAKO                 Funct. GetActivitySingleLine: Rec.TESTFIELD("Line No.");
-    // 003 HIS     2023-03-02  DAKO                 Take Job."Product Comm. Grp. Code" in account
     fields
     {
         modify("Job No.")
@@ -26,45 +8,7 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
                                              Status = FILTER(<> Completed));
         }
 
-        //Unsupported feature: Code Modification on ""Job No."(Field 45).OnValidate".
-
-        //trigger "(Field 45)()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        // START PSA91.stw
-        if "Special Order" and
-           ("Job No." <> '')
-        #4..12
-             (Job."Invoice Currency Code" <> '')
-          then
-            Error(C_PSA010,Job."Invoice Currency Code","Currency Code");
-        end;
-
-        if "Job No." <> xRec."Job No." then begin
-        #19..64
-        // START PSA109.stw
-        CalcFields("Job Description");
-        // STOP PSA109.stw
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..15
-
-          // HIS.DAKO++
-          GetSalesSetup;
-          if Job."Product Comm. Grp. Code" <> '' then
-            if SalesSetup."Use Job Commission Grp." then
-              if "Job No." <> xRec."Job No." then
-                Validate("Product Comm. Grp. Code",Job."Product Comm. Grp. Code");
-          // HIS.DAKO--
-        #16..67
-        */
-        //end;
-
+        // TODO: HIS Check if still necessary HIS025.dako
         //Unsupported feature: Code Insertion on ""Entry No. Planning Entry"(Field 67424)".
 
         //trigger OnLookup(var Text: Text): Boolean
@@ -98,66 +42,8 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
         end;
         //HIS025.dako--
         */
-        //end;
+        //end;        
 
-        //Unsupported feature: Code Modification on ""To-Do No."(Field 5025865).OnValidate".
-
-        //trigger "(Field 5025865)()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        // Start psa118.dde
-        //start psa143.mr
-        //TESTFIELD(Type,Type::Resource);
-        #4..54
-        //start psa144.mr
-        "To-Do No." := JobBudgetLineLoc."To-Do No.";
-        //stop psa144.mr
-
-        if (Type = Type::Resource) and
-           ("Work Type Code" <> JobBudgetLineLoc."Work Type Code")
-        #61..73
-          DATABASE::"Responsibility Center","Responsibility Center",
-          DATABASE::"Advance Planning Entry",Format("Entry No. Planning Entry"));
-        // Stop psa118.dde
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        #1..57
-        // HIS126.DAKO++
-        "HISCustomer Reference" := JobBudgetLineLoc."HISCustomer Reference";
-        // HIS126.DAKO--
-        #58..76
-        */
-        //end;
-
-        //Unsupported feature: Code Modification on ""Print Line"(Field 5048790).OnValidate".
-
-        //trigger OnValidate()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        // start kfw07.ms
-        SalesLib.CheckPrintLineInTab37(Rec);
-        // stop kfw07.ms
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        // HIS110.DAKO++
-        SalesSetup.Get;
-        if not SalesSetup."Allow not to print Sales Lines" then
-        // HIS110.DAKO--
-          // start kfw07.ms
-          SalesLib.CheckPrintLineInTab37(Rec);
-          // stop kfw07.ms
-        */
-        //end;
         field(50000; "HISCustomer Reference"; Code[30])
         {
             Caption = 'Customer Reference';
@@ -186,6 +72,7 @@ tableextension 50012 "HISSales Line" extends "Sales Line"
 
     }
 
+    // TODO: HIS Check if Rec.TestField("Line No."); still necessary (HIS.DAKO)
     //Unsupported feature: Code Modification on "GetActivitySingleLine(PROCEDURE 5025852)".
 
     //procedure GetActivitySingleLine();

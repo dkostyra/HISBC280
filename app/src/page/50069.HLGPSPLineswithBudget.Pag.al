@@ -31,7 +31,7 @@ area(content)
 group(Control5026020)
 {
 ShowCaption = false;
-repeater(MainControl)
+repeater(RepeaterCtrl)
 {
 FreezeColumn = Description;
 IndentationColumn = DescriptionIndent;
@@ -895,7 +895,7 @@ SubPageLink = "Table Name" = CONST("PSA Job Budgetline"),
 "Budget Line No." = FIELD("Line No.");
 Visible = true;
 }
-systempart(Control5025887; Links)
+systempart(Links; Links)
 {
 }
 }

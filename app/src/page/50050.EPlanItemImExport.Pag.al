@@ -9,7 +9,7 @@ page 50050 "HISEPlan Item Im-/Export"
     {
         area(Content)
         {
-            repeater(Group)
+            repeater(RepeaterCtrl)
             {
                 field("Entry No."; Rec."Entry No.")
                 {

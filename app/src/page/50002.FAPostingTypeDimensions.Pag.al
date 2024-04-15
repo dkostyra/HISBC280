@@ -16,7 +16,7 @@ page 50002 "HISFA Posting Type Dimensions"
     {
         area(Content)
         {
-            repeater(Control1119300000)
+            repeater(RepeaterCtrl)
             {
                 ShowCaption = false;
                 field("Dimension Code"; Rec."Dimension Code") { }
