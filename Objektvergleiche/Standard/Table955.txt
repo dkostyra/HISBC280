@@ -2,9 +2,9 @@ OBJECT Table 955 Time Sheet Line Archive
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.00,PSA14.00;
+    Version List=NAVW114.00,PSA14.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -99,6 +99,12 @@ OBJECT Table 955 Time Sheet Line Archive
                                                                                                       Time Sheet Line No.=FIELD(Line No.)));
                                                    CaptionML=[DEU=Bemerkung;
                                                               ENU=Comment];
+                                                   Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Time Sheet Line Archive"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
                                                    Editable=No }
     { 5025850;;Phase Code          ;Code10        ;TableRelation=Phase;
                                                    CaptionML=[DEU=Hauptaktivit„tscode;
@@ -249,6 +255,13 @@ OBJECT Table 955 Time Sheet Line Archive
       007 2018-09-28  stw  2075         Capital Field Names, Add AccessByPermission
       008 2019-06-14  dm   2238         Increased field length for fields:
                                         - Job Description: Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

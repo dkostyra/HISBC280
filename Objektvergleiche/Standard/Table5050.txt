@@ -2,9 +2,9 @@ OBJECT Table 5050 Contact
 {
   OBJECT-PROPERTIES
   {
-    Date=04.12.20;
-    Time=12:00:00;
-    Version List=NAVW114.20,ZPE14.00.20,PSA14.00.10;
+    Date=13.10.23;
+    Time=10:50:20;
+    Version List=NAVW114.20,ZPE14.00.20,PSA14.00.10,HIS14.01,KVS14.37;
   }
   PROPERTIES
   {
@@ -54,6 +54,11 @@ OBJECT Table 5050 Contact
 
                TypeChange;
                SetLastDateTimeModified;
+
+               // HIS453.DAKO++
+               "Created by" := USERID;
+               "Creation Date" := TODAY;
+               // HIS453.DAKO--
              END;
 
     OnModify=BEGIN
@@ -780,6 +785,117 @@ OBJECT Table 5050 Contact
                                                               ENU=Email 2] }
     { 8050;   ;Xrm Id              ;GUID          ;CaptionML=[DEU=Xrm Id;
                                                               ENU=Xrm Id];
+                                                   Editable=No }
+    { 50010;  ;Creation Date       ;Date          ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erstellt am;
+                                                              ENU=Creation Date];
+                                                   Editable=No }
+    { 50011;  ;Created by          ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Erstellt von;
+                                                              ENU=Created by];
+                                                   Editable=No }
+    { 50012;  ;Blocked             ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Gesperrt;
+                                                              ENU=Blocked];
+                                                   Description=HIS468 }
+    { 50013;  ;No. of Arch. Purch. Quotes;Integer ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Purchase Header Archive" WHERE (Company Contact No.=FIELD(No.),
+                                                                                                      Version No.=CONST(1),
+                                                                                                      Document Type=CONST(Quote)));
+                                                   CaptionML=[DEU=Anzahl archivierter Anfragen;
+                                                              ENU=No. of Arch. Purch. Quotes];
+                                                   Description=HIS468;
+                                                   Editable=No }
+    { 50014;  ;No. of Awards       ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Purchase Header Archive" WHERE (Company Contact No.=FIELD(No.),
+                                                                                                      Version No.=CONST(1),
+                                                                                                      Document Type=CONST(Order)));
+                                                   CaptionML=[DEU=Anzahl Vergaben;
+                                                              ENU=No. of Awards];
+                                                   Description=HIS468;
+                                                   Editable=No }
+    { 50015;  ;Last Job No. Sales  ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Max(Job.No. WHERE (Sell-to Contact No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Letzte Beauftragung Projektnr.;
+                                                              ENU=Last Job No. Sales];
+                                                   Description=HIS468;
+                                                   Editable=No }
+    { 50016;  ;Last Job Name Sales ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Job.Description WHERE (No.=FIELD(Last Job No. Sales)));
+                                                   CaptionML=[DEU=Letzte Beauftragung Projektname;
+                                                              ENU=Last Job Name Sales];
+                                                   Description=HIS468;
+                                                   Editable=No }
+    { 50017;  ;No. of Arch. Sales Quotes;Integer  ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Header Archive" WHERE (Document Type=CONST(Quote),
+                                                                                                   Version No.=CONST(1),
+                                                                                                   Company Contact No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Anzahl archivierter Angebote;
+                                                              ENU=No. of Arch. Sales Quotes];
+                                                   Description=HIS468;
+                                                   Editable=No }
+    { 50018;  ;Audit Result        ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Average("Audit Header".Rating WHERE (Audit Type=CONST(Contact),
+                                                                                                    Audit Reference=FIELD(No.),
+                                                                                                    Relevant to Assessment=CONST(Yes),
+                                                                                                    Date=FIELD(Date Filter),
+                                                                                                    Optional=CONST(No),
+                                                                                                    Status=CONST(Released)));
+                                                   CaptionML=[DEU=Audit Ergebnis;
+                                                              ENU=Audit Result];
+                                                   Description=HIS468;
+                                                   Editable=No }
+    { 50019;  ;Optional Audit Result;Decimal      ;FieldClass=FlowField;
+                                                   CalcFormula=Average("Audit Header".Rating WHERE (Audit Type=CONST(Contact),
+                                                                                                    Audit Reference=FIELD(No.),
+                                                                                                    Relevant to Assessment=CONST(Yes),
+                                                                                                    Date=FIELD(Date Filter),
+                                                                                                    Optional=CONST(Yes),
+                                                                                                    Status=CONST(Released)));
+                                                   CaptionML=[DEU=CR Audit Ergebnis;
+                                                              ENU=Optional Audit Result];
+                                                   Description=HIS }
+    { 50020;  ;Last Job Date Purchase;Date        ;FieldClass=FlowField;
+                                                   CalcFormula=Max("Purch. Inv. Header"."Posting Date" WHERE (Job No.=FILTER(<>''),
+                                                                                                              Buy-from Contact No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Letzter Projekteinkauf.;
+                                                              ENU=Last Job Purchase Date];
+                                                   Description=HIS468;
+                                                   Editable=No }
+    { 50021;  ;Last Date Purchase  ;Date          ;FieldClass=FlowField;
+                                                   CalcFormula=Max("Purch. Inv. Header"."Posting Date" WHERE (Buy-from Contact No.=FIELD(No.))) }
+    { 50022;  ;Last opt. Audit No. ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Max("Audit Header".No. WHERE (Audit Type=CONST(Contact),
+                                                                                             Audit Reference=FIELD(No.),
+                                                                                             Relevant to Assessment=CONST(Yes),
+                                                                                             Date=FIELD(Date Filter),
+                                                                                             Optional=CONST(Yes),
+                                                                                             Status=CONST(Released)));
+                                                   CaptionML=[DEU=Letzes CR Audit;
+                                                              ENU=Last opt. Audit No.];
+                                                   Description=HIS;
+                                                   Editable=No }
+    { 50023;  ;Last opt. Audit Result;Decimal     ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Audit Header".Rating WHERE (No.=FIELD(Last opt. Audit No.)));
+                                                   CaptionML=[DEU=Letzes CR Audit Ergebnis;
+                                                              ENU=Last opt. Audit Result];
+                                                   Editable=No }
+    { 50025;  ;Last Purchase Invoice No.;Code20   ;FieldClass=FlowField;
+                                                   CalcFormula=Max("Purch. Inv. Header".No. WHERE (Job No.=FILTER(<>''),
+                                                                                                   Buy-from Contact No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Letzte Einkaufsrechnungsnr.;
+                                                              ENU=Last Purchase Invoice No.];
+                                                   Description=HIS468;
+                                                   Editable=No }
+    { 90000;  ;Vendor No. Filter   ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Contact Business Relation".No. WHERE (Contact No.=FIELD(No.),
+                                                                                                             Link to Table=CONST(Vendor)));
+                                                   CaptionML=[DEU=Kreditorennr. Filter;
+                                                              ENU=Vendor No. Filter];
+                                                   Description=KVS001.stw;
                                                    Editable=No }
     { 5025850;;No. of Jobs         ;Integer       ;FieldClass=FlowField;
                                                    CalcFormula=Count(Job WHERE (Bill-to Contact No.=FIELD(No.)));
@@ -2931,6 +3047,23 @@ OBJECT Table 5050 Contact
       // STOP PSA016.stw
     END;
 
+    LOCAL PROCEDURE _HIS_@50000();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetLatestJobNoPurch@50001() : Code[20];
+    VAR
+      PurchInvHeader@50000 : Record 122;
+    BEGIN
+      PurchInvHeader.SETCURRENTKEY("Posting Date");
+      PurchInvHeader.SETRANGE("Buy-from Contact No.","No.");
+      PurchInvHeader.SETFILTER("Job No.",'<>%1','');
+      IF PurchInvHeader.FINDLAST THEN
+        EXIT(PurchInvHeader."Job No.")
+      ELSE
+        EXIT('');
+    END;
+
     BEGIN
     {
       ---------------------------------------------------------------
@@ -3048,6 +3181,28 @@ OBJECT Table 5050 Contact
       016 2017-05-26  stw  QA           Some Line Breaks, Names for TextConstants
       017 2018-02-26  dm   1885         Multiple lines of code moved to subscriber object (CU 5025972)
       018 2019-07-12  stw  2266         Replace Job Card with Standard
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     519          New Field added  50000 Vendor No. Filter
+                                           Call Job Creation without No. Series from here
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GMBH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS453  2022-07-05  DAKO   200075803     New Fields "Creation Date", "Created by"
+      002 HIS468  2022-08-03  DAKO                 New Fields - "Blocked"
+                                                              - "No. of Arch. Purch. Quotes"
+                                                              - "No. of Awards"
+                                                              - "Last Assignment Job No."
+                                                              - "Last Assignment Job Name"
+                                                              - "No. of Arch. Sales Quotes"
+                                                              - "Audit Result"
     }
     END.
   }

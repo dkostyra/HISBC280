@@ -2,9 +2,9 @@ OBJECT Table 210 Job Journal Line
 {
   OBJECT-PROPERTIES
   {
-    Date=29.01.21;
-    Time=12:00:00;
-    Version List=NAVW114.22,KFW11.00.10,AZ7.00,PSA14.00.10;
+    Date=24.03.23;
+    Time=16:04:36;
+    Version List=NAVW114.22,KFW11.00.10,AZ7.00,PSA14.00.10,KVS14.26;
   }
   PROPERTIES
   {
@@ -943,6 +943,12 @@ OBJECT Table 210 Job Journal Line
     { 67420;  ;Advance             ;Boolean       ;CaptionML=[DEU=Anzahlung;
                                                               ENU=Advance];
                                                    Editable=No }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Job Journal Line"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025850;;Responsibility Center;Code10       ;TableRelation="Responsibility Center";
                                                    CaptionML=[DEU=ZustÑndigkeitseinheitencode;
                                                               ENU=Responsibility Center];
@@ -1107,9 +1113,25 @@ OBJECT Table 210 Job Journal Line
                                                                    (WorkPackage.GET("Work Package Code"))
                                                                 THEN
                                                                   IF "No." <> '' THEN
-                                                                    VALIDATE("Work Type Code",WorkPackage."Work Type Code")
+                                                                    // HIS.DAKO++
+                                                                    BEGIN
+                                                                      // HIS.DAKO--
+                                                                      VALIDATE("Work Type Code",WorkPackage."Work Type Code");
+                                                                      // HIS.DAKO++
+                                                                      IF WorkPackage."Gen. Prod. Posting Group" <> '' THEN
+                                                                        VALIDATE("Gen. Prod. Posting Group",WorkPackage."Gen. Prod. Posting Group");
+                                                                    END
+                                                                    // HIS.DAKO--
                                                                   ELSE
-                                                                    "Work Type Code" := WorkPackage."Work Type Code";
+                                                                    // HIS.DAKO++
+                                                                    BEGIN
+                                                                      IF WorkPackage."Gen. Prod. Posting Group" <> '' THEN
+                                                                        VALIDATE("Gen. Prod. Posting Group",WorkPackage."Gen. Prod. Posting Group");
+                                                                    // HIS.DAKO--
+                                                                      "Work Type Code" := WorkPackage."Work Type Code";
+                                                                    // HIS.DAKO++
+                                                                    END;
+                                                                    // HIS.DAKO--
                                                                 // stop psa30.mr
                                                                 // start psa16.mr + PSA134.stw
                                                                 CreateDim(
@@ -1632,6 +1654,8 @@ OBJECT Table 210 Job Journal Line
       PSA004@5025860 : TextConst 'DEU=Bei Abrechnungsart "ohne Berechnung" darf keine Abrechnungsmenge eingetragen werden.;ENU=No deduction Qty. on without calculation.';
       PSA005@5025861 : TextConst 'DEU=Bei Stornobuchungen dÅrfen Menge und abrechnungsrelevante Werte nicht geÑndert werden.;ENU=No changing of Qty. and invoicing fields by correction postings.';
       HasGotJobSetup@5025863 : Boolean;
+      _KVSV_@50000 : Boolean;
+      SingleInstanceMgt@50001 : Codeunit 50503;
 
     LOCAL PROCEDURE CalcQtyFromBaseQty@20(BaseQty@1000 : Decimal) : Decimal;
     BEGIN
@@ -1642,14 +1666,31 @@ OBJECT Table 210 Job Journal Line
     LOCAL PROCEDURE CopyFromResource@27();
     VAR
       Resource@1000 : Record 156;
+      OldGenPrdPosGrp@60000 : Code[20];
     BEGIN
       Resource.GET("No.");
       Resource.CheckResourcePrivacyBlocked(FALSE);
-      Resource.TESTFIELD(Blocked,FALSE);
+      // START KVS001.stw
+      IF NOT SingleInstanceMgt.GetSkipJobChecksForAdditionCalculation THEN BEGIN
+      // STOP KVS001.stw
+        Resource.TESTFIELD(Blocked,FALSE);
+      // START KVS001.stw
+      END;
+      // STOP KVS001.stw
       Description := Resource.Name;
       "Description 2" := Resource."Name 2";
       "Resource Group No." := Resource."Resource Group No.";
+      // HIS.DAKO++
+      OldGenPrdPosGrp := "Gen. Prod. Posting Group";
+      // HIS.DAKO--
       "Gen. Prod. Posting Group" := Resource."Gen. Prod. Posting Group";
+      // HIS.DAKO++
+      IF OldGenPrdPosGrp <> '' THEN
+        IF WorkPackage.GET("Work Package Code") THEN
+          IF WorkPackage."Gen. Prod. Posting Group" = OldGenPrdPosGrp THEN
+            "Gen. Prod. Posting Group" := OldGenPrdPosGrp;
+      // HIS.DAKO--
+
       VALIDATE("Unit of Measure Code",Resource."Base Unit of Measure");
 
       // start psa101.mr
@@ -1685,7 +1726,13 @@ OBJECT Table 210 Job Journal Line
     LOCAL PROCEDURE CopyFromItem@30();
     BEGIN
       GetItem;
-      Item.TESTFIELD(Blocked,FALSE);
+      // START KVS001.stw
+      IF NOT SingleInstanceMgt.GetSkipJobChecksForAdditionCalculation THEN BEGIN
+      // STOP KVS001.stw
+        Item.TESTFIELD(Blocked,FALSE);
+      // START KVS001.stw
+      END;
+      // STOP KVS001.stw
       Description := Item.Description;
       "Description 2" := Item."Description 2";
       GetJob;
@@ -2068,48 +2115,52 @@ OBJECT Table 210 Job Journal Line
                 Text000,
                 FIELDCAPTION("Unit Cost"),Item.FIELDCAPTION("Costing Method"),Item."Costing Method");
           END;
-          IF RetrieveCostPrice THEN BEGIN
-            IF GetSKU THEN
-              "Unit Cost (LCY)" := ROUND(SKU."Unit Cost" * "Qty. per Unit of Measure",UnitAmountRoundingPrecision)
-            ELSE
-              "Unit Cost (LCY)" := ROUND(Item."Unit Cost" * "Qty. per Unit of Measure",UnitAmountRoundingPrecision);
-            "Unit Cost" := ROUND(
-                CurrExchRate.ExchangeAmtLCYToFCY(
-                  "Posting Date","Currency Code",
-                  "Unit Cost (LCY)","Currency Factor"),
-                UnitAmountRoundingPrecisionFCY);
-          END ELSE BEGIN
-            IF "Unit Cost" <> xRec."Unit Cost" THEN
-              "Unit Cost (LCY)" := ROUND(
-                  CurrExchRate.ExchangeAmtFCYToLCY(
-                    "Posting Date","Currency Code",
-                    "Unit Cost","Currency Factor"),
-                  UnitAmountRoundingPrecision)
-            ELSE
-              "Unit Cost" := ROUND(
-                  CurrExchRate.ExchangeAmtLCYToFCY(
-                    "Posting Date","Currency Code",
-                    "Unit Cost (LCY)","Currency Factor"),
-                  UnitAmountRoundingPrecisionFCY);
-          END;
+          // START KVS001.stw
+          // IF RetrieveCostPrice THEN BEGIN
+          //  IF GetSKU THEN
+          //    "Unit Cost (LCY)" := ROUND(SKU."Unit Cost" * "Qty. per Unit of Measure",UnitAmountRoundingPrecision)
+          //  ELSE
+          //    "Unit Cost (LCY)" := ROUND(Item."Unit Cost" * "Qty. per Unit of Measure",UnitAmountRoundingPrecision);
+          //  "Unit Cost" := ROUND(
+          //      CurrExchRate.ExchangeAmtLCYToFCY(
+          //        "Posting Date","Currency Code",
+          //        "Unit Cost (LCY)","Currency Factor"),
+          //      UnitAmountRoundingPrecisionFCY);
+          // END ELSE BEGIN
+          //  IF "Unit Cost" <> xRec."Unit Cost" THEN
+          //    "Unit Cost (LCY)" := ROUND(
+          //        CurrExchRate.ExchangeAmtFCYToLCY(
+          //          "Posting Date","Currency Code",
+          //          "Unit Cost","Currency Factor"),
+          //        UnitAmountRoundingPrecision)
+          //  ELSE
+          //    "Unit Cost" := ROUND(
+          //        CurrExchRate.ExchangeAmtLCYToFCY(
+          //          "Posting Date","Currency Code",
+          //          "Unit Cost (LCY)","Currency Factor"),
+          //        UnitAmountRoundingPrecisionFCY);
+          // END;
+          // STOP KVS001.stw
         END ELSE BEGIN
-          IF RetrieveCostPrice THEN BEGIN
-            IF GetSKU THEN
-              RetrievedCost := SKU."Unit Cost" * "Qty. per Unit of Measure"
-            ELSE
-              RetrievedCost := Item."Unit Cost" * "Qty. per Unit of Measure";
-            "Unit Cost" := ROUND(
-                CurrExchRate.ExchangeAmtLCYToFCY(
-                  "Posting Date","Currency Code",
-                  RetrievedCost,"Currency Factor"),
-                UnitAmountRoundingPrecisionFCY);
-            "Unit Cost (LCY)" := ROUND(RetrievedCost,UnitAmountRoundingPrecision);
-          END ELSE
-            "Unit Cost (LCY)" := ROUND(
-                CurrExchRate.ExchangeAmtFCYToLCY(
-                  "Posting Date","Currency Code",
-                  "Unit Cost","Currency Factor"),
-                UnitAmountRoundingPrecision);
+          // START KVS001.stw
+          // IF RetrieveCostPrice THEN BEGIN
+          //  IF GetSKU THEN
+          //    RetrievedCost := SKU."Unit Cost" * "Qty. per Unit of Measure"
+          //  ELSE
+          //    RetrievedCost := Item."Unit Cost" * "Qty. per Unit of Measure";
+          //  "Unit Cost" := ROUND(
+          //      CurrExchRate.ExchangeAmtLCYToFCY(
+          //        "Posting Date","Currency Code",
+          //        RetrievedCost,"Currency Factor"),
+          //      UnitAmountRoundingPrecisionFCY);
+          //  "Unit Cost (LCY)" := ROUND(RetrievedCost,UnitAmountRoundingPrecision);
+          // END ELSE
+          //  "Unit Cost (LCY)" := ROUND(
+          //      CurrExchRate.ExchangeAmtFCYToLCY(
+          //        "Posting Date","Currency Code",
+          //        "Unit Cost","Currency Factor"),
+          //      UnitAmountRoundingPrecision);
+          // STOP KVS001.stw
         END;
       END ELSE
         IF (Type = Type::Resource) AND Res.GET("No.") THEN BEGIN
@@ -2829,6 +2880,43 @@ OBJECT Table 210 Job Journal Line
       // PSA0134.stw: New Event
     END;
 
+    LOCAL PROCEDURE _KVSF_@50001();
+    BEGIN
+    END;
+
+    PROCEDURE GetObjectName@50002() : Text;
+    VAR
+      GLAccountLoc@50000 : Record 15;
+      ItemLoc@50001 : Record 27;
+      ResourceLoc@50002 : Record 156;
+    BEGIN
+      // START KVS001.stw
+      IF "No." = '' THEN BEGIN
+        EXIT;
+      END;
+      CASE Type OF
+        Type::"G/L Account":
+          BEGIN
+            IF GLAccountLoc.GET("No.") THEN BEGIN
+              EXIT(GLAccountLoc.Name);
+            END;
+          END;
+        Type::Resource:
+          BEGIN
+            IF ResourceLoc.GET("No.") THEN BEGIN
+              EXIT(ResourceLoc.Name);
+            END;
+          END;
+        Type::Item:
+          BEGIN
+            IF ItemLoc.GET("No.") THEN BEGIN
+              EXIT(ItemLoc.Description);
+            END;
+          END;
+      END;
+      // STOP KVS001.stw
+    END;
+
     BEGIN
     {
       ----------------------------------------------
@@ -2906,6 +2994,19 @@ OBJECT Table 210 Job Journal Line
                                         - Customer Name / Vendor Name: Text50 -> Text100
                                         - Efficiency Resource Name: Text50 -> Text100
       137 2019-07-17  stw  2266         Set Functions to External, new Function "ShowComments"
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-08  stw     195          New Field 90000 "Job No. Filter" Code20
+                              1306         Skip Blocked-Checks for Addition update
+                              54           Find Direct Unit Cost Only and Calculate Unit Cost
+                              Tel          Anzeige des Namen des gebuchten Objekts
+
+
+      HIS.DAKO  2023-03-20  Get Gen. Prod Posting Group from Work Package
     }
     END.
   }

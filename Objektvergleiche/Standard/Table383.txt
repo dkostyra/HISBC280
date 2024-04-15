@@ -2,10 +2,9 @@ OBJECT Table 383 Detailed CV Ledg. Entry Buffer
 {
   OBJECT-PROPERTIES
   {
-    Date=28.09.21;
-    Time=16:58:52;
-    Modified=Yes;
-    Version List=NAVW114.03,OPP365.17.00,AZ7.01,PSA11.00;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=NAVW114.03,OPP365.17.00,AZ7.01,PSA11.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -653,6 +652,13 @@ OBJECT Table 383 Detailed CV Ledg. Entry Buffer
       No. Date        Dev  ToDo         Description
       ---------------------------------------------------------------
       001 2018-04-30  mr                upgrade to NAV2018CU4: AZ-Fields set to SystemMetadata
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      000 2021-11-11  stw     1593         Merge new OPPlusversion
     }
     END.
   }

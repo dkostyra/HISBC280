@@ -1,13 +1,5 @@
 tableextension 50098 "HISInventory Posting Setup" extends "Inventory Posting Setup"
 {
-    // #2..7
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2023-05-12  stw     HOER46-95    Implement Inventory Change Posting (New Fields 50000-50004)
     fields
     {
         field(50000; "HISConsumption Account No."; Code[20])
@@ -18,9 +10,7 @@ tableextension 50098 "HISInventory Posting Setup" extends "Inventory Posting Set
 
             trigger OnValidate()
             begin
-                // START KVS001.stw
                 GLAccountCategoryMgt.CheckGLAccountWithoutCategory("HISConsumption Account No.", false, false);
-                // STOP KVS001.stw
             end;
         }
         field(50001; HISAccNoChangefSemifinGoods; Code[20])
@@ -31,9 +21,7 @@ tableextension 50098 "HISInventory Posting Setup" extends "Inventory Posting Set
 
             trigger OnValidate()
             begin
-                // START KVS001.stw
                 GLAccountCategoryMgt.CheckGLAccountWithoutCategory(HISAccNoChangefSemifinGoods, false, false);
-                // STOP KVS001.stw
             end;
         }
         field(50002; HISAccNoChangefFinishedGoods; Code[20])
@@ -44,9 +32,7 @@ tableextension 50098 "HISInventory Posting Setup" extends "Inventory Posting Set
 
             trigger OnValidate()
             begin
-                // START KVS001.stw
                 GLAccountCategoryMgt.CheckGLAccountWithoutCategory(HISAccNoChangefFinishedGoods, false, false);
-                // STOP KVS001.stw
             end;
         }
         field(50003; "HISMfg. Overhead Account No."; Code[20])
@@ -57,9 +43,7 @@ tableextension 50098 "HISInventory Posting Setup" extends "Inventory Posting Set
 
             trigger OnValidate()
             begin
-                // START KVS001.stw
                 GLAccountCategoryMgt.CheckGLAccountWithoutCategory("HISMfg. Overhead Account No.", false, false);
-                // STOP KVS001.stw
             end;
         }
     }

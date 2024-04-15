@@ -1,13 +1,5 @@
 tableextension 50088 "HISProduction Order" extends "Production Order"
 {
-    // #1..47
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-09  stw     923          Insert new field "Weight"
     fields
     {
         field(50000; "HISNet Weight"; Decimal)

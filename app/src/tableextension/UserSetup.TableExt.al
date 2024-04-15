@@ -49,6 +49,14 @@ tableextension 50020 "HISUser Setup" extends "User Setup"
         // HIS318.DAKO--
         */
         //end;
+        modify("KVSPSAOther Resources")
+        {
+            trigger OnAfterValidate()
+            begin
+                IF NOT "KVSPSAOther Resources" then
+                    Rec."HISCost Center Filter ZDE" := '';
+            end;
+        }
         field(50000; "HISAllow Job Status Change"; Boolean)
         {
             Caption = 'Allow Job Status Change/Budgetmodification in Order';
@@ -90,9 +98,7 @@ tableextension 50020 "HISUser Setup" extends "User Setup"
 
             trigger OnValidate()
             begin
-                // HIS318.DAKO++
                 TestField(Rec."KVSPSAOther Resources", true);
-                // HIS318.DAKO--
             end;
         }
         field(50009; HISResponsibilityCenterFilter; Text[100])

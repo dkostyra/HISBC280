@@ -2,9 +2,9 @@ OBJECT Table 901 Assembly Line
 {
   OBJECT-PROPERTIES
   {
-    Date=23.07.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.03;
+    Version List=NAVW114.03,KVS14.00;
   }
   PROPERTIES
   {
@@ -547,6 +547,18 @@ OBJECT Table 901 Assembly Line
     { 7304;   ;Qty. Picked (Base)  ;Decimal       ;CaptionML=[DEU=Menge kommissioniert (Basis);
                                                               ENU=Qty. Picked (Base)];
                                                    DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 50000;  ;Net Weight          ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Nettogewicht;
+                                                              ENU=Net Weight];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   Description=KVS001.stw }
+    { 50001;  ;Total Weight        ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Gesamtgewicht;
+                                                              ENU=Total Weight];
+                                                   DecimalPlaces=0:5;
+                                                   Description=KVS001.stw;
                                                    Editable=No }
   }
   KEYS
@@ -1555,6 +1567,14 @@ OBJECT Table 901 Assembly Line
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     920          New Fields 50000 + 50001 Net Weight, Total Weight
+    }
     END.
   }
 }

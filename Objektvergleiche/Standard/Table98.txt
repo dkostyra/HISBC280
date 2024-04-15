@@ -2,9 +2,9 @@ OBJECT Table 98 General Ledger Setup
 {
   OBJECT-PROPERTIES
   {
-    Date=26.03.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.12,NAVDACH14.12,PSA8.00.30;
+    Version List=NAVW114.12,NAVDACH14.12,PSA8.00.30,KVS14.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -480,6 +480,26 @@ OBJECT Table 98 General Ledger Setup
                                                    ObsoleteReason=Moved to Elster extension, new field Sales VAT Adv. Notif. Nos.;
                                                    CaptionML=[DEU=USt.-Voranmeldungsnummern;
                                                               ENU=Sales VAT Advance Notif. Nos.] }
+    { 50000;  ;Don't Update Doc. Date Auto.;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Belegdatum nicht automatisch aktualisieren;
+                                                              ENU=Don't update Document Date automatically];
+                                                   Description=KVS001.stw }
+    { 50010;  ;Guarantee Statement Nos.;Code20    ;TableRelation="No. Series";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=BÅrgschaftsnummernserie;
+                                                              ENU=Guarantee Statement Nos.];
+                                                   Description=HIS317.DAKO }
+    { 50011;  ;Guarantor Nos.      ;Code20        ;TableRelation="No. Series";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=BÅrge Nummernserie;
+                                                              ENU=Guarantor Nos.];
+                                                   Description=HIS317.DAKO }
+    { 50012;  ;Equipment Nos.      ;Code10        ;TableRelation="No. Series";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Inventar Nummernserie;
+                                                              ENU=Equipment No. Series];
+                                                   Description=HIS.DAKO }
     { 5025850;;Diff. Time Posting Range;Boolean   ;OnValidate=BEGIN
                                                                 IF "Diff. Time Posting Range" = FALSE THEN BEGIN
                                                                   "Allow Time Posting From" := 0D;
@@ -776,6 +796,21 @@ OBJECT Table 98 General Ledger Setup
                                           5025850 Diff. Time Posting Range
                                           5025851 Allow Time Posting From
                                           5025852 Allow Time Posting To
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-05  stw     712          new Field "Don't Update Doc. Date Auto."
+
+      ---------------------------------------------------------------
+      HôRMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS317  21-09-08    DAKO    200053195    New Fields "Guarantee Statement Nos.", "Guarantor Nos."
+      002 HIS     22-03-11    DAKO                 New Field "Equipment Nos."
     }
     END.
   }

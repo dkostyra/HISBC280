@@ -2,9 +2,9 @@ OBJECT Table 169 Job Ledger Entry
 {
   OBJECT-PROPERTIES
   {
-    Date=29.01.21;
-    Time=12:00:00;
-    Version List=NAVW114.22,AZ3.60,PSA14.00.10;
+    Date=06.11.23;
+    Time=10:26:14;
+    Version List=NAVW114.22,AZ3.60,PSA14.00.10,HIS14.00,KVS14.39;
   }
   PROPERTIES
   {
@@ -286,8 +286,92 @@ OBJECT Table 169 Job Ledger Entry
                                                               ENU=Service Order No.] }
     { 5901;   ;Posted Service Shipment No.;Code20 ;CaptionML=[DEU=Gebuchte Servicelieferungsnr.;
                                                               ENU=Posted Service Shipment No.] }
+    { 50000;  ;Price Source Document No.;Code20   ;TableRelation="Purch. Inv. Header";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Preisherkunft Belegnr.;
+                                                              ENU=Price Source Document No.];
+                                                   Description=HIS219.DAKO }
+    { 50001;  ;Commission Posted   ;Boolean       ;DataClassification=ToBeClassified;
+                                                   Description=HIS.DAKO }
+    { 50002;  ;Posted Purch. Inv. No.;Code20      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Purch. Inv. Ledger Entry"."Document No." WHERE (Entry No.=FIELD(Purch. Inv. Ledg. Entry)));
+                                                   CaptionML=[DEU=Geb. Einkaufsrechnungsnr.;
+                                                              ENU=Posted Purch. Inv. No.];
+                                                   Description=HIS.DAKO }
+    { 50500;  ;Overhead Level 1 (LCY);Decimal     ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Gemeinkosten Stufe 1 (MW);
+                                                              ENU=Overhead Level 1 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50501;  ;Overhead Level 2 (LCY);Decimal     ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Gemeinkosten Stufe 2 (MW);
+                                                              ENU=Overhead Level 2 (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50502;  ;Administration Overhead (LCY);Decimal;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Verwaltungsgemeinkostenzuschlag (MW);
+                                                              ENU=Administration Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50503;  ;Sales Overhead (LCY);Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Vertriebsgemeinkostenzuschlag (MW);
+                                                              ENU=Sales Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50504;  ;Risk Overhead (LCY) ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Risikogemeinkostenzuschlag (MW);
+                                                              ENU=Risk Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50505;  ;Interest Overhead (LCY);Decimal    ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Zinsgemeinkostenzuschlag (MW);
+                                                              ENU=Interest Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50509;  ;Total Cost with Overhead (LCY);Decimal;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Gesamtkosten inkl. GK (MW);
+                                                              ENU=Total Cost including Overhead (LCY)];
+                                                   BlankZero=Yes;
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50800;  ;Outline Agreement No.;Code20       ;TableRelation="Outline Agreement";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Rahmenvertragsnr.;
+                                                              ENU=Outline Agreement No.];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 67420;  ;Advance             ;Boolean       ;CaptionML=[DEU=Anzahlung;
                                                               ENU=Advance] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Job Ledger Entry"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025850;;Budget Line No.     ;Integer       ;CaptionML=[DEU=Budgetzeilennr.;
                                                               ENU=Budget Line No.];
                                                    Editable=No }
@@ -703,6 +787,11 @@ OBJECT Table 169 Job Ledger Entry
     {    ;Entry Type,Invoicing Type,Chargeable,Invoiced,Job No.,Posting Date }
     {    ;Entry Type,Invoicing Type,Person Responsible,Chargeable,Invoiced,Job No.,Posting Date }
     {    ;To-Do No.                                }
+    {    ;Outline Agreement No.,Entry Type        ;SumIndexFields=Total Price (LCY) }
+    {    ;Outline Agreement No.,Work Package Code,Entry No.;
+                                                   SumIndexFields=Total Cost (LCY) }
+    {    ;Job No.,Entry Type,Posting Date,Work Package Code,Phase Code,Task Code,Step Code,Advance,Prepayment Received/Payed,Prepayment Closing,Clear unreal. Advance;
+                                                   SumIndexFields=Overhead Level 1 (LCY),Overhead Level 2 (LCY),Administration Overhead (LCY),Sales Overhead (LCY),Risk Overhead (LCY),Interest Overhead (LCY),Total Cost with Overhead (LCY) }
   }
   FIELDGROUPS
   {
@@ -986,6 +1075,34 @@ OBJECT Table 169 Job Ledger Entry
       105 2019-06-14  dm   2238         Increased field length for fields:
                                         - Customer Name / Vendor Name: Text50 -> Text100
       106 2019-07-12  stw  2266         Restore Drilldown/LookupPage to Standard
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-05  stw     39           Add "Outline Agreement No."
+                              54           Add New Fields:
+                                            - 50500 Overhead Level 1 (LCY) (Decimal)
+                                            - 50501 Overhead Level 2 (LCY) (Decimal)
+                                            - 50502 Administration Overhead (LCY) (Decimal)
+                                            - 50503 Sales Overhead (LCY) (Decimal)
+                                            - 50504 Risk Overhead (LCY) (Decimal)
+                                            - 50505 Interest Overhead (LCY) (Decimal)
+                                            - 50510 Total Cost with Overhead (LCY) (Decimal)
+                                            (Also added for SIFT-Fields) in KEy: Job No.,Entry Type,Posting Date,Work Package Code,Phase Code,Task Code,Step Code,Budget Line No.
+                              195          New Field 90000 "Job No. Filter" Code20
+                              1108/Mails   New Keys:
+                                            - Outline Agreement No, Entry Type
+                                            - Outline Agreement No, Work PAckage Code, Entry Type
+                                            - Job No.,Entry Type,Posting Date,Work Package Code,Phase Code,Task Code,Step Code,Advance,Prepayment Received/Payed,Prepayment Closing,Clear unreal. Advance
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSTECHNIK GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS219  2021-03-02  DAKO    200046106    New Field "Price Source Document No."
     }
     END.
   }

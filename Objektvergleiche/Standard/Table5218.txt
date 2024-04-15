@@ -2,9 +2,9 @@ OBJECT Table 5218 Human Resources Setup
 {
   OBJECT-PROPERTIES
   {
-    Date=29.01.21;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.22,PSA11.00.20;
+    Version List=NAVW114.22,PSA11.00.20,KVS14.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,18 @@ OBJECT Table 5218 Human Resources Setup
     { 4   ;   ;Automatically Create Resource;Boolean;
                                                    CaptionML=[DEU=Ressource automatisch erstellen;
                                                               ENU=Automatically Create Resource] }
+    { 50000;  ;Use Agiles Workflow ;Boolean       ;OnValidate=BEGIN
+                                                                // START KVS001.stw
+                                                                IF "Use Agiles Workflow" THEN BEGIN
+                                                                  CheckAWFSetup;
+                                                                END;
+                                                                // STOP KVS001.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Agiles Workflow verwenden;
+                                                              ENU=Use Agiles Workflow];
+                                                   Description=KVS001.stw }
     { 5025850;;Use Tempvision      ;Boolean       ;CaptionML=[DEU=Tempvision verwenden;
                                                               ENU=Use Tempvision] }
     { 5025851;;Use Comsol TP       ;Boolean       ;CaptionML=[DEU=Comsol Reisekosten verwenden;
@@ -60,6 +72,36 @@ OBJECT Table 5218 Human Resources Setup
   {
     VAR
       Text001@1002 : TextConst 'DEU=Sie kînnen %1 nicht Ñndern, weil %2 vorhanden sind.;ENU=You cannot change %1 because there are %2.';
+
+    LOCAL PROCEDURE _KVSF_@50000();
+    BEGIN
+    END;
+
+    PROCEDURE CheckAWFSetup@50001();
+    VAR
+      WorkflowSetupLoc@50000 : Record 5128001;
+      C_WflIsActivErr@50001 : TextConst 'DEU=Die Felder im Register "Mitarbeiter aktualisieren" der Tabelle %1 dÅrfen nicht gesetzt sein, wenn das Feld %2 in %3 gleich %4 ist.;ENU=The fields on the Update Employees tab of the %1 table cannot be set if the %2 in %3 field equals %4.';
+    BEGIN
+      // START KVS001.stw
+      // called also in table hr cockpit
+      WorkflowSetupLoc.GET;
+      IF  WorkflowSetupLoc."Update on Insert of Table 13" OR
+        WorkflowSetupLoc."Update on Modify of Table 13"   OR
+        WorkflowSetupLoc."Update on Delete of Table 13"   OR
+        WorkflowSetupLoc."Update on Rename of Table 13"   OR
+        WorkflowSetupLoc."Update on Insert of Table 5200" OR
+        WorkflowSetupLoc."Update on Modify of Table 5200" OR
+        WorkflowSetupLoc."Update on Delete of Table 5200" OR
+        WorkflowSetupLoc."Update on Rename of Table 5200" OR
+        WorkflowSetupLoc."Update on Insert of Table 91"   OR
+        WorkflowSetupLoc."Update on Modify of Table 91"   OR
+        WorkflowSetupLoc."Update on Delete of Table 91"   OR
+        WorkflowSetupLoc."Update on Rename of Table 91"
+      THEN BEGIN
+        ERROR(C_WflIsActivErr,WorkflowSetupLoc.TABLECAPTION,Rec.FIELDCAPTION("Use Agiles Workflow"),Rec.TABLECAPTION,Rec."Use Agiles Workflow");
+      END;
+      // STOP KVS001.stw
+    END;
 
     BEGIN
     {
@@ -96,6 +138,14 @@ OBJECT Table 5218 Human Resources Setup
       02  2017-05-09  tm   1556         New field:
                                           5025861 "Maintain Workflow Employee" (Boolean)
       003 2018-02-26  dm   1885         Multiple lines of code moved to subscriber object (CU 5025972)
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     529          new Field "Use Agiles Workflow"
+                                           New Function added
     }
     END.
   }

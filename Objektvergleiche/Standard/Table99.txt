@@ -2,9 +2,9 @@ OBJECT Table 99 Item Vendor
 {
   OBJECT-PROPERTIES
   {
-    Date=26.03.21;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.24;
+    Version List=NAVW114.24,HIS14.00;
   }
   PROPERTIES
   {
@@ -38,6 +38,10 @@ OBJECT Table 99 Item Vendor
                                                    OnValidate=BEGIN
                                                                 Vend.GET("Vendor No.");
                                                                 "Lead Time Calculation" := Vend."Lead Time Calculation";
+
+                                                                // START KVS001.stw
+                                                                CALCFIELDS("Vendor Name");
+                                                                // STOP KVS001.stw
                                                               END;
 
                                                    CaptionML=[DEU=Kreditorennr.;
@@ -49,11 +53,17 @@ OBJECT Table 99 Item Vendor
 
                                                    CaptionML=[DEU=Beschaffungszeit;
                                                               ENU=Lead Time Calculation] }
-    { 7   ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
+    { 7   ;   ;Vendor Item No.     ;Text30        ;CaptionML=[DEU=Kred.-Artikelnr.;
                                                               ENU=Vendor Item No.] }
     { 5700;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
                                                    CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code] }
+    { 50000;  ;Vendor Name         ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor No.)));
+                                                   CaptionML=[DEU=Kreditorname;
+                                                              ENU=Vendor Name];
+                                                   Description=KVS NEw;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -97,6 +107,21 @@ OBJECT Table 99 Item Vendor
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-06  stw     1594         New Field Vendor NAme
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      002 HIS216  2021-02-26  DAKO    200046442    Fieldlength of "Vendor Item No." = 30
+    }
     END.
   }
 }

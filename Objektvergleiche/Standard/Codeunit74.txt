@@ -2,9 +2,9 @@ OBJECT Codeunit 74 Purch.-Get Receipt
 {
   OBJECT-PROPERTIES
   {
-    Date=02.10.20;
-    Time=12:00:00;
-    Version List=NAVW114.18;
+    Date=25.07.23;
+    Time=15:54:11;
+    Version List=NAVW114.18,HIS14.00,KVS14.35;
   }
   PROPERTIES
   {
@@ -85,6 +85,9 @@ OBJECT Codeunit 74 Purch.-Get Receipt
               PurchRcptLine.TESTFIELD("VAT Bus. Posting Group",PurchHeader."VAT Bus. Posting Group");
               PurchRcptLine.InsertInvLineFromRcptLine(PurchLine);
               CalcUpdatePrepmtAmtToDeductRounding(PurchRcptLine,PurchLine,PrepmtAmtToDeductRounding);
+              // HIS359.DAKO++
+              HIS_CreateInvLines(PurchRcptHeader,PurchHeader);
+              // HIS359.DAKO--
               IF Type = Type::"Charge (Item)" THEN
                 GetItemChargeAssgnt(PurchRcptLine2,PurchLine."Qty. to Invoice");
             END;
@@ -305,7 +308,55 @@ OBJECT Codeunit 74 Purch.-Get Receipt
     BEGIN
     END;
 
+    LOCAL PROCEDURE _HIS_Fct_@50000();
     BEGIN
+    END;
+
+    LOCAL PROCEDURE HIS_CreateInvLines@50001(pPurchRcptHeader@50000 : Record 120;VAR pPurchHeader@50001 : Record 38);
+    VAR
+      PurchHeaderOrder@50003 : Record 38;
+      PurchSetup@50002 : Record 312;
+      TextHIS01@50004 : TextConst 'DEU=Das Feld %1 %2 der Bestellung ist unterschiedlich zum existierenden Wert %3. M”chten Sie den Rechnungskopf aktualisieren?;ENU=The Order Field %1 %2 is different to existing Value %3. Do you want to update Invoice Header?';
+    BEGIN
+      //HIS359.DAKO++
+      PurchSetup.GET;
+      IF PurchSetup."Get Rcpt. Lines Order Compare" THEN BEGIN
+        IF PurchHeaderOrder.GET(PurchHeaderOrder."Document Type"::Order,pPurchRcptHeader."Order No.") THEN BEGIN
+          // Purchase Order Type
+          IF pPurchHeader."Purchase Order Type" = '' THEN BEGIN
+            pPurchHeader."Purchase Order Type" := PurchHeaderOrder."Purchase Order Type";
+          END ELSE
+            IF PurchHeaderOrder."Purchase Order Type" <> pPurchHeader."Purchase Order Type" THEN
+              IF CONFIRM(TextHIS01,TRUE,PurchHeaderOrder.FIELDCAPTION("Purchase Order Type"),PurchHeaderOrder."Purchase Order Type",pPurchHeader."Purchase Order Type") THEN
+                pPurchHeader."Purchase Order Type" := PurchHeaderOrder."Purchase Order Type";
+          // Location Code
+          IF pPurchHeader."Location Code" = '' THEN BEGIN
+            pPurchHeader."Location Code" := PurchHeaderOrder."Location Code";
+          END ELSE
+            IF PurchHeaderOrder."Location Code" <> pPurchHeader."Location Code" THEN
+              IF CONFIRM(TextHIS01,TRUE,PurchHeaderOrder.FIELDCAPTION("Location Code"),PurchHeaderOrder."Location Code",pPurchHeader."Location Code") THEN
+                pPurchHeader."Location Code" := PurchHeaderOrder."Location Code";
+          // Purchaser Code
+          IF pPurchHeader."Purchaser Code" = '' THEN BEGIN
+            pPurchHeader."Purchaser Code" := PurchHeaderOrder."Purchaser Code";
+          END ELSE
+            IF PurchHeaderOrder."Purchaser Code" <> pPurchHeader."Purchaser Code" THEN
+              IF CONFIRM(TextHIS01,TRUE,PurchHeaderOrder.FIELDCAPTION("Purchaser Code"),PurchHeaderOrder."Purchaser Code",pPurchHeader."Purchaser Code") THEN
+                pPurchHeader."Purchaser Code" := PurchHeaderOrder."Purchaser Code";
+
+          pPurchHeader.MODIFY;
+        END;
+      END;
+      //HIS359.DAKO--
+    END;
+
+    BEGIN
+    {
+      001 HIS282  2021-06-15  DAKO  200052119  Transfer "Purchase Order Type"
+      002 HIS359  2021-11-15  DAKO  200061357  Transfer "Location Code", "Purchaser Code"
+      003 HIS     2023-02-28  DAKO             Order Comparison depends on Purch Setup
+      004 HIS     2023-07-25  DAKO             Move modifications to Function
+    }
     END.
   }
 }

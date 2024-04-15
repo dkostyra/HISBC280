@@ -1,13 +1,5 @@
 tableextension 50064 "HISTime Sheet Detail" extends "Time Sheet Detail"
 {
-    // #1..28
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
     fields
     {
         field(50000; "HISWork Package Code"; Code[20])

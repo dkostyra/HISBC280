@@ -2,9 +2,9 @@ OBJECT Table 5600 Fixed Asset
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.20;
-    Time=12:00:00;
-    Version List=NAVW114.18,NAVDACH14.18,KFW10.00.20,OPP365.17.00,PSA11.00.20;
+    Date=08.12.22;
+    Time=09:04:02;
+    Version List=NAVW114.18,NAVDACH14.18,KFW10.00.20,OPP365.17.00,PSA11.00.20,KVS14.12;
   }
   PROPERTIES
   {
@@ -268,6 +268,14 @@ OBJECT Table 5600 Fixed Asset
     { 11103;  ;Prem. Depr. Amount  ;Decimal       ;CaptionML=[DEU=Vorz.-Abschr.-Betrag;
                                                               ENU=Prem. Depr. Amount];
                                                    Editable=No }
+    { 71151;  ;Start Group         ;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Startgruppe;
+                                                              ENU=Start Group];
+                                                   Description=GL }
+    { 71152;  ;End Group           ;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Endgruppe;
+                                                              ENU=End Group];
+                                                   Description=GL }
     { 5025867;;Job No.             ;Code20        ;TableRelation=Job WHERE (Status=CONST(Open));
                                                    CaptionML=[DEU=Projektnr.;
                                                               ENU=Job No.];

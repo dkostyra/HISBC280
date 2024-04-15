@@ -2,9 +2,9 @@ OBJECT Table 9055 Purchase Cue
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -77,6 +77,14 @@ OBJECT Table 9055 Purchase Cue
     { 22  ;   ;User ID Filter      ;Code50        ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Benutzer-ID-Filter;
                                                               ENU=User ID Filter] }
+    { 50000;  ;Purchase Quotes     ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Purchase Header" WHERE (Document Type=CONST(Quote),
+                                                                                              Responsibility Center=FIELD(Responsibility Center Filter)));
+                                                   AccessByPermission=TableData 38=R;
+                                                   CaptionML=[DEU=Anfragen;
+                                                              ENU=Purchase Quotes];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -170,6 +178,14 @@ OBJECT Table 9055 Purchase Cue
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-10  stw     92           New field 50000 "Purchase Quotes" (Integer)
+    }
     END.
   }
 }

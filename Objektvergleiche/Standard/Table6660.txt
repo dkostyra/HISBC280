@@ -2,9 +2,9 @@ OBJECT Table 6660 Return Receipt Header
 {
   OBJECT-PROPERTIES
   {
-    Date=02.10.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.18,ZPE11.00.30,PSA14.00;
+    Version List=NAVW114.18,ZPE11.00.30,PSA14.00,ECM14.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -373,6 +373,16 @@ OBJECT Table 6660 Return Receipt Header
                                                               ENU=Return Order No. Series] }
     { 7001;   ;Allow Line Disc.    ;Boolean       ;CaptionML=[DEU=Zeilenrabatt zulassen;
                                                               ENU=Allow Line Disc.] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Return Receipt Header"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 95001;  ;Document Archived   ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Beleg archiviert;
+                                                              ENU=Document Archived];
+                                                   Description=ECM }
     { 5025851;;Bill-to Code        ;Code10        ;TableRelation="Bill-to Address".Code WHERE (Customer No.=FIELD(Bill-to Customer No.));
                                                    CaptionML=[DEU=Rech. an Code;
                                                               ENU=Bill-to Code];
@@ -488,6 +498,7 @@ OBJECT Table 6660 Return Receipt Header
     {    ;Bill-to Customer No.                     }
     {    ;Posting Date                             }
     {    ;Job No.                                 ;KeyGroups=PSA }
+    {    ;Document Archived                        }
   }
   FIELDGROUPS
   {
@@ -695,6 +706,21 @@ OBJECT Table 6660 Return Receipt Header
       013 2018-12-28  stw  2119         Removed Support Module (Fields 72000..72100 blocked)
       014 2019-06-14  dm   2238         Increased field length for fields:
                                         - Job Description: Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ECMModule
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-20  stw     1594         Implemented ECM Back Again
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-10  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

@@ -2,9 +2,9 @@ OBJECT Table 5601 FA Ledger Entry
 {
   OBJECT-PROPERTIES
   {
-    Date=12.04.21;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.20,OPP365.18.00,PSA11.00.20;
+    Version List=NAVW114.20,OPP365.18.00,PSA11.00.20,KVS14.00;
   }
   PROPERTIES
   {
@@ -254,6 +254,10 @@ OBJECT Table 5601 FA Ledger Entry
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
+    { 50000;  ;FA Posting Type Dim. Value;Code20  ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Anlagenbuchungsart Dimensionswert;
+                                                              ENU=FA Posting Type Dim. Value];
+                                                   Description=KVS001.stw }
     { 5025867;;Job No.             ;Code20        ;TableRelation=Job;
                                                    CaptionML=[DEU=Projektnr.;
                                                               ENU=Job No.];
@@ -459,6 +463,13 @@ OBJECT Table 5601 FA Ledger Entry
       No. Date        DEV  ToDo         Description
       ---------------------------------------------------------------
       001 2018-09-10  psc  1952         Field added: 5025867 "Job No."
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-10  stw     272          new field: 50000 FA Posting Type Dim. Value (Code20)
     }
     END.
   }

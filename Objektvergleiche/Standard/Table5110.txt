@@ -2,9 +2,9 @@ OBJECT Table 5110 Purchase Line Archive
 {
   OBJECT-PROPERTIES
   {
-    Date=28.08.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.17,NAVDACH14.17,ZPE13.00.10,PSA14.00;
+    Version List=NAVW114.17,NAVDACH14.17,ZPE13.00.10,PSA14.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -187,8 +187,9 @@ OBJECT Table 5110 Purchase Line Archive
                                                               ENU=Inv. Discount Amount];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
-    { 70  ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.] }
+    { 70  ;   ;Vendor Item No.     ;Text30        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.];
+                                                   Description=HIS Length increased }
     { 71  ;   ;Sales Order No.     ;Code20        ;TableRelation=IF (Drop Shipment=CONST(Yes)) "Sales Header".No. WHERE (Document Type=CONST(Order));
                                                    CaptionML=[DEU=Verkaufsauftragsnr.;
                                                               ENU=Sales Order No.] }
@@ -571,6 +572,25 @@ OBJECT Table 5110 Purchase Line Archive
     { 6608;   ;Return Reason Code  ;Code10        ;TableRelation="Return Reason";
                                                    CaptionML=[DEU=Reklamationsgrundcode;
                                                               ENU=Return Reason Code] }
+    { 50020;  ;Guarantee Statement No.;Code20     ;TableRelation="Guarantee Statement".No.;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Brgschaftsnr.;
+                                                              ENU=Guarantee Statement No.];
+                                                   Description=HIS317.DAKO }
+    { 50021;  ;Guarantee Statement Status;Option  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Guarantee Statement".Status WHERE (No.=FIELD(Guarantee Statement No.)));
+                                                   CaptionML=[DEU=Brgschaftsstatus;
+                                                              ENU=Guarantee Statement Status];
+                                                   OptionCaptionML=[DEU=" ,noch nicht beantragt,beantragt,im Haus (belastet),versendet ber Kurier,beim Kunden (belastet),zurckgefordert,zurckgegeben (entlastet)";
+                                                                    ENU=" ,not yet applied,requested,in the house (charged),Sent via courier,at the customer (charged),reclaimed,returned (discharged)"];
+                                                   OptionString=[ ,not yet applied,requested,in the house (charged),Sent via courier,at the customer (charged),reclaimed,returned (discharged)];
+                                                   Description=HIS317.DAKO }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Purchase Line Archive"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025850;;Work Package Code   ;Code20        ;TableRelation="Work Package";
                                                    CaptionML=[DEU=Arbeitspaketcode;
                                                               ENU=Work Package Code] }
@@ -1055,6 +1075,21 @@ OBJECT Table 5110 Purchase Line Archive
       020 2016-03-31  stw  981          New Function to Search For To-Do No., New Field To-Do No,New Key "To-do no."
       021 2019-06-14  dm   2238         Increased field length for fields:
                                         - Job Description: Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSTECHNIK GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS244  2021-04-29  DAKO   HIS244       Fieldlength Vendor Item No. from 20->30
+      002 HIS317  2021-09-02  DAKO   200053195    New Fields "Guarantee Statement No.", "Guarantee Statement Status"
     }
     END.
   }

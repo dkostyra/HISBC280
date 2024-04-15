@@ -30,13 +30,7 @@ tableextension 50060 "HISAssembly Header" extends "Assembly Header"
         //end;
         //>>>> MODIFIED CODE:
         //begin
-        /*
-        #1..18
-        // HIS.DAKO++
-        if CurrFieldNo = FieldNo(Quantity) then
-          InitSparePartQuantity;
-        // HIS.DAKO--
-        */
+
         //end;
 
         //Unsupported feature: Code Modification on ""Quantity to Assemble"(Field 46).OnValidate".
@@ -66,6 +60,22 @@ tableextension 50060 "HISAssembly Header" extends "Assembly Header"
         // HIS.DAKO--
         */
         //end;
+        modify(Quantity)
+        {
+            trigger OnAfterValidate()
+
+            begin
+                InitSparePartQuantity;
+            end;
+        }
+        modify("Quantity to Assemble")
+        {
+            trigger OnAfterValidate()
+
+            begin
+                InitSparePartQuantity;
+            end;
+        }
         field(50000; "HISTotal Cost Amount"; Decimal)
         {
             AutoFormatType = 1;
@@ -88,46 +98,10 @@ tableextension 50060 "HISAssembly Header" extends "Assembly Header"
         }
     }
 
-    //Unsupported feature: Code Insertion (VariableCollection) on "OnDelete".
-
-    //trigger (Variable: _HIS_)()
-    //Parameters and return type have not been exported.
-    //begin
-    /*
-    */
-    //end;
-
-    //Unsupported feature: Code Modification on "OnDelete".
-
-    //trigger OnDelete()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    CheckIsNotAsmToOrder;
-
-    AssemblyHeaderReserve.DeleteLine(Rec);
-    CalcFields("Reserved Qty. (Base)");
-    TestField("Reserved Qty. (Base)",0);
-
-    DeleteAssemblyLines;
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..7
-    // HIS.DAKO++
-    AssSparePart.SetRange("No.","No.");
-    AssSparePart.DeleteAll;
-    // HIS.DAKO--
-    */
-    //end;
-
     local procedure InitSparePartQuantity()
     var
         AssemblySparePart: Record "HISAssembly Spare Part";
     begin
-        // HIS.DAKO++
         AssemblySparePart.SetRange("No.", "No.");
         AssemblySparePart.SetRange(Type, AssemblySparePart.Type::"Spare Part");
         if AssemblySparePart.FindSet(true) then
@@ -135,6 +109,5 @@ tableextension 50060 "HISAssembly Header" extends "Assembly Header"
                 AssemblySparePart."Total Quantity" := "Quantity to Assemble (Base)" * AssemblySparePart.Quantity;
                 AssemblySparePart.Modify();
             until AssemblySparePart.Next() = 0;
-        // HIS.DAKO--
     end;
 }

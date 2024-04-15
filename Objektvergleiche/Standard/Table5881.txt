@@ -2,9 +2,9 @@ OBJECT Table 5881 Pstd. Phys. Invt. Record Hdr
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -77,6 +77,38 @@ OBJECT Table 5881 Pstd. Phys. Invt. Record Hdr
     { 111 ;   ;Bin Code            ;Code20        ;TableRelation=Bin.Code WHERE (Location Code=FIELD(Location Code));
                                                    CaptionML=[DEU=Lagerplatzcode;
                                                               ENU=Bin Code] }
+    { 50002;  ;Responsible Resource No.;Code20    ;TableRelation=Resource.No.;
+                                                   OnValidate=BEGIN
+                                                                CALCFIELDS("Responsible Resource Name");
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Verantwortlich Ressourcennr.;
+                                                              ENU=Responsible Resource No.];
+                                                   Description=HIS;
+                                                   Editable=No }
+    { 50003;  ;Responsible Resource Name;Text100  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource.Name WHERE (No.=FIELD(Responsible Resource No.)));
+                                                   CaptionML=[DEU=Verantwortlich Name;
+                                                              ENU=Responsible Name];
+                                                   Description=HIS;
+                                                   Editable=No }
+    { 50004;  ;Recording Resource No.;Code20      ;TableRelation=Resource.No.;
+                                                   OnValidate=BEGIN
+                                                                CALCFIELDS("Recording Resource Name");
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Erfasst von Ressourcennr.;
+                                                              ENU=Recording Resource No.];
+                                                   Description=HIS;
+                                                   Editable=No }
+    { 50005;  ;Recording Resource Name;Text100    ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource.Name WHERE (No.=FIELD(Recording Resource No.)));
+                                                   CaptionML=[DEU=Erfasst von Ressourcenname;
+                                                              ENU=Recording Resource Name];
+                                                   Description=HIS;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -89,6 +121,14 @@ OBJECT Table 5881 Pstd. Phys. Invt. Record Hdr
   {
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS098  2020-08-19  DAKO    100056876    New Fields "Responsible Resource No.", "Responsible Resource Name", Recording Resource No.", "Recorded Resource Name"
+    }
     END.
   }
 }

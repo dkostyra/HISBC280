@@ -2,9 +2,9 @@ OBJECT Table 48 Invt. Posting Buffer
 {
   OBJECT-PROPERTIES
   {
-    Date=19.09.18;
-    Time=12:00:00;
-    Version List=NAVW113.00,ZPE13.00.00,PSA11.00.20;
+    Date=12.05.23;
+    Time=11:19:16;
+    Version List=NAVW113.00,ZPE13.00.00,PSA11.00.20,KVS14.32;
   }
   PROPERTIES
   {
@@ -94,11 +94,18 @@ OBJECT Table 48 Invt. Posting Buffer
          "Account Type"::"Capacity Variance",
          "Account Type"::"Subcontracted Variance",
          "Account Type"::"Cap. Overhead Variance",
-         // start zpe-001.SFR
+        // start zpe-001.SFR
          "Account Type"::"Mat. Overhead Variance",
          "Account Type"::"Sub. Overhead Variance",
-         // stop zpe-001.SFR
-         "Account Type"::"Mfg. Overhead Variance"]);
+        // stop zpe-001.SFR
+        // START KVS001.stw
+        // "Account Type"::"Mfg. Overhead Variance"]);
+         "Account Type"::"Mfg. Overhead Variance",
+         "Account Type"::Consumption,
+         "Account Type"::"Change Semifinished",
+         "Account Type"::"Change Finished",
+         "Account Type"::"Mfg. Overhead"]);
+        // STOP KVS001.stw
     END;
 
     BEGIN
@@ -128,6 +135,13 @@ OBJECT Table 48 Invt. Posting Buffer
       No. Date        Dev  ToDo         Description
       ---------------------------------------------------------------
       001 2018-08-31  stw               Correct Balance Account No. - Caption for all Options
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2023-05-12  stw     HOER46-95    Implement Inventory Change Posting
     }
     END.
   }

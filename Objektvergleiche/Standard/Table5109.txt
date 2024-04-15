@@ -2,9 +2,9 @@ OBJECT Table 5109 Purchase Header Archive
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.20;
-    Time=12:00:00;
-    Version List=NAVW114.01,NAVDACH14.01,ZPE14.00.00,OPP365.17.00,PSA14.00;
+    Date=16.02.23;
+    Time=16:17:45;
+    Version List=NAVW114.01,NAVDACH14.01,ZPE14.00.00,OPP365.17.00,PSA14.00,HIS14.00,KVS14.19;
   }
   PROPERTIES
   {
@@ -502,6 +502,146 @@ OBJECT Table 5109 Purchase Header Archive
                                                               ENU=Assigned User ID] }
     { 11000;  ;Registration No.    ;Text20        ;CaptionML=[DEU=Steuernummer;
                                                               ENU=Registration No.] }
+    { 50010;  ;aWF - Project No.   ;Code20        ;TableRelation=Job;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF - Projekt Nr.;
+                                                              ENU=aWF - Project No.];
+                                                   Description=HIS006 }
+    { 50011;  ;aWF - Responsibility Center;Code10 ;TableRelation="Responsibility Center";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF - Zust„ndigkeitseinheit;
+                                                              ENU=aWF - Responsibility Center];
+                                                   Description=HIS006 }
+    { 50012;  ;aWF Amount          ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF - Betrag;
+                                                              ENU=aWF - Amount];
+                                                   Description=HIS060;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 50013;  ;aWF Status Code     ;Integer       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF Status Code;
+                                                              ENU=aWF Status Code];
+                                                   Description=HIS145;
+                                                   Editable=No }
+    { 50014;  ;aWF Status Name     ;Text30        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF Status Name;
+                                                              ENU=aWF Status Name];
+                                                   Description=HIS145;
+                                                   Editable=No }
+    { 50015;  ;aWF Work Package Code;Code20       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF Arbeitspaketcode;
+                                                              ENU=aWF Work Package Code];
+                                                   Description=HIS145;
+                                                   Editable=No }
+    { 50016;  ;aWF Part Project Leader;Code20     ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF Teilprojektleiter;
+                                                              ENU=aWF Part Project Leader];
+                                                   Description=HIS145;
+                                                   Editable=No }
+    { 50017;  ;aWF Archive         ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=aWF Archivierung;
+                                                              ENU=aWF Archive];
+                                                   Description=HIS196 }
+    { 50020;  ;Invoice Deleted By  ;Option        ;CaptionML=[DEU=Rechnung gel”scht von;
+                                                              ENU=Invoice Deleted By];
+                                                   OptionCaptionML=[DEU=" ,L”schung,Buchung";
+                                                                    ENU=" ,Deletion,Posting"];
+                                                   OptionString=[ ,Deletion,Posting];
+                                                   Description=HIS118 }
+    { 50060;  ;Ship-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   OnValidate=VAR
+                                                                rCustomer@50000 : Record 18;
+                                                              BEGIN
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Lief.-an Debitornr.;
+                                                              ENU=Ship-to Customer No.];
+                                                   Description=HIS135 }
+    { 50061;  ;Ship-to Customer Address Code;Code10;
+                                                   TableRelation="Ship-to Address".Code WHERE (Customer No.=FIELD(Ship-to Customer No.));
+                                                   OnValidate=VAR
+                                                                rShipToAddress@50000 : Record 222;
+                                                              BEGIN
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Lief.-an Debitor Adresscode;
+                                                              ENU=Ship-to Customer Address Code];
+                                                   Description=HIS135 }
+    { 50062;  ;Ship-to Vendor No.  ;Code20        ;TableRelation=Vendor;
+                                                   OnValidate=VAR
+                                                                rVendor@50000 : Record 23;
+                                                              BEGIN
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Lief.-an Kreditornr.;
+                                                              ENU=Ship-to Vendor No.];
+                                                   Description=HIS135 }
+    { 50063;  ;Ship-to Vendor Address Code;Code10 ;TableRelation="Order Address".Code WHERE (Vendor No.=FIELD(Ship-to Vendor No.));
+                                                   OnValidate=VAR
+                                                                rVendorOrderAddress@50000 : Record 224;
+                                                              BEGIN
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Lief.-an Kreditor Adresscode;
+                                                              ENU=Ship-to Vendor Address Code];
+                                                   Description=HIS135 }
+    { 50064;  ;Customer Reference  ;Code30        ;TableRelation="Customer Reference"."Customer Reference No.";
+                                                   OnLookup=VAR
+                                                              rJob@50002 : Record 167;
+                                                              rCustRef@50001 : Record 50002;
+                                                              fCustRef@50000 : Page 50016;
+                                                            BEGIN
+                                                            END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Kundenreferenz;
+                                                              ENU=Customer Reference];
+                                                   Description=HIS146 }
+    { 50065;  ;Receipt not later than;Date        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Lieferung bis sp„testens;
+                                                              ENU=Receipt not later than];
+                                                   Description=HIS399 }
+    { 50077;  ;Audit mandatory     ;Boolean       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Auditpflicht;
+                                                              ENU=Audit mandatory];
+                                                   Description=HIS166 }
+    { 50078;  ;Company Contact No. ;Code20        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Unternehmenskontaktnr.;
+                                                              ENU=Company Contact No.];
+                                                   Description=HIS468 }
+    { 50079;  ;Bid Deadline        ;Date          ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Angebotsabgabefrist;
+                                                              ENU=Bid Deadline];
+                                                   Description=HIS }
+    { 50080;  ;Vendor Quote No.    ;Text30        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Kred.-Angebotsnr.;
+                                                              ENU=Vendor Quote No.];
+                                                   Description=HIS }
+    { 50100;  ;Origin E-Mail Date  ;DateTime      ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Herkunft E-Mail Datum;
+                                                              ENU=Origin E-Mail Date];
+                                                   Description=HIS058 }
+    { 50101;  ;Origin E-Mail Subject;Text50       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Herkunft E-Mail Betreff;
+                                                              ENU=Origin E-Mail Subject];
+                                                   Description=HIS058 }
+    { 50105;  ;Remaining Pmt. Disc. Possible;Decimal;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Restskonto m”glich;
+                                                              ENU=Remaining Pmt. Disc. Possible];
+                                                   Description=HIS087;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Purchase Header Archive"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025852;;Job Description     ;Text100       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Job.Description WHERE (No.=FIELD(Job No.)));
                                                    AccessByPermission=TableData 167=R;
@@ -512,6 +652,32 @@ OBJECT Table 5109 Purchase Header Archive
     { 5025856;;Job No.             ;Code20        ;TableRelation=Job;
                                                    CaptionML=[DEU=Projektnr.;
                                                               ENU=Job No.] }
+    { 5025857;;Created by          ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Erstellt von;
+                                                              ENU=Created by];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 5025858;;Created on          ;Date          ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Erstellt am;
+                                                              ENU=Created on];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 5025859;;Changed by          ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Ge„ndert von;
+                                                              ENU=Changed by];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 5025860;;Changed on          ;Date          ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Ge„ndert am;
+                                                              ENU=Changed by];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5048750;;Pay-to Name 3       ;Text50        ;CaptionML=[DEU=Zahlung an Name 3;
                                                               ENU=Pay-to Name 3] }
     { 5048752;;Ship-to Name 3      ;Text50        ;CaptionML=[DEU=Lief. an Name 3;
@@ -707,6 +873,30 @@ OBJECT Table 5109 Purchase Header Archive
       007 2018-08-28  stw  2016         Access By Permission for job description fields to prevent error messages in lists
       008 2019-06-14  dm   2238         Increased field length for fields:
                                         - Job Description: Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
+                              1530         Add new Fields (for transferfields)
+                                            -5025857 Created by
+                                            -5025858 Created on
+                                            -5025859 Changed by
+                                            -5025860 Changed on
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS006  2019-09-26  DAKO                 New Fields added:
+                                                   - 50010 aWF - Project No.
+                                                   - 50011 aWF - Responsibility Center
+      002 HIS060  2020-03-17  DAKO    100050268    New Field "aWF Amount"
+      003 HIS118  2020-09-01  DAKO    100059060    New Field "Invoice deleted by"
+      003 HIS468  2022-08-02  DAKO    200077808    New Field "Company Contact No."
     }
     END.
   }

@@ -1,14 +1,6 @@
 tableextension 50087 "HISHuman Resources Setup" extends "Human Resources Setup"
 {
-    // #1..33
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-09  stw     529          new Field "Use Agiles Workflow"
-    //                                      New Function added
+
     fields
     {
         field(50000; "HISUse Agiles Workflow"; Boolean)
@@ -19,10 +11,8 @@ tableextension 50087 "HISHuman Resources Setup" extends "Human Resources Setup"
 
             trigger OnValidate()
             begin
-                // START KVS001.stw
                 if "HISUse Agiles Workflow" then
                     CheckAWFSetup();
-                // STOP KVS001.stw
             end;
         }
     }
@@ -36,8 +26,7 @@ tableextension 50087 "HISHuman Resources Setup" extends "Human Resources Setup"
         WorkflowSetupLoc: Record "aWF - Workflow Setup";
         C_WflIsActivErr: Label 'The fields on the Update Employees tab of the %1 table cannot be set if the %2 in %3 field equals %4.';
     begin
-        // START KVS001.stw
-        // called also in table hr cockpit
+
         WorkflowSetupLoc.Get();
         if WorkflowSetupLoc."Update on Insert of Table 13" or
           WorkflowSetupLoc."Update on Modify of Table 13" or
@@ -53,6 +42,5 @@ tableextension 50087 "HISHuman Resources Setup" extends "Human Resources Setup"
           WorkflowSetupLoc."Update on Rename of Table 91"
         then
             Error(C_WflIsActivErr, WorkflowSetupLoc.TableCaption, Rec.FieldCaption("HISUse Agiles Workflow"), Rec.TableCaption, Rec."HISUse Agiles Workflow");
-        // STOP KVS001.stw
     end;
 }

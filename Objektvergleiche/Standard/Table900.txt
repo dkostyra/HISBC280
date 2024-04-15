@@ -2,9 +2,9 @@ OBJECT Table 900 Assembly Header
 {
   OBJECT-PROPERTIES
   {
-    Date=22.09.19;
-    Time=12:00:00;
-    Version List=NAVW114.06;
+    Date=17.10.22;
+    Time=16:10:00;
+    Version List=NAVW114.06,KVS14.00;
   }
   PROPERTIES
   {
@@ -40,7 +40,10 @@ OBJECT Table 900 Assembly Header
                AssemblyHeaderReserve.VerifyChange(Rec,xRec);
              END;
 
-    OnDelete=BEGIN
+    OnDelete=VAR
+               _HIS_@50001 : Boolean;
+               AssSparePart@50000 : Record 50042;
+             BEGIN
                CheckIsNotAsmToOrder;
 
                AssemblyHeaderReserve.DeleteLine(Rec);
@@ -48,6 +51,10 @@ OBJECT Table 900 Assembly Header
                TESTFIELD("Reserved Qty. (Base)",0);
 
                DeleteAssemblyLines;
+               // HIS.DAKO++
+               AssSparePart.SETRANGE("No.","No.");
+               AssSparePart.DELETEALL;
+               // HIS.DAKO--
              END;
 
     OnRename=BEGIN
@@ -284,6 +291,10 @@ OBJECT Table 900 Assembly Header
                                                                 AssemblyHeaderReserve.VerifyQuantity(Rec,xRec);
 
                                                                 ClearCurrentFieldNum(FIELDNO(Quantity));
+                                                                // HIS.DAKO++
+                                                                IF CurrFieldNo = FIELDNO(Quantity) THEN
+                                                                  InitSparePartQuantity;
+                                                                // HIS.DAKO--
                                                               END;
 
                                                    CaptionML=[DEU=Menge;
@@ -331,6 +342,11 @@ OBJECT Table 900 Assembly Header
                                                                 VALIDATE("Quantity to Assemble (Base)",CalcBaseQty("Quantity to Assemble"));
                                                                 AssemblyLineMgt.UpdateAssemblyLines(Rec,xRec,FIELDNO("Quantity to Assemble"),FALSE,CurrFieldNo,CurrentFieldNum);
                                                                 ClearCurrentFieldNum(FIELDNO("Quantity to Assemble"));
+
+                                                                // HIS.DAKO++
+                                                                IF CurrFieldNo = FIELDNO("Quantity to Assemble") THEN
+                                                                  InitSparePartQuantity;
+                                                                // HIS.DAKO--
                                                               END;
 
                                                    CaptionML=[DEU=Menge fÅr Montage;
@@ -519,6 +535,22 @@ OBJECT Table 900 Assembly Header
                                                    DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Zugewiesene Benutzer-ID;
                                                               ENU=Assigned User ID] }
+    { 50000;  ;Total Cost Amount   ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Assembly Line"."Cost Amount" WHERE (Document Type=FIELD(Document Type),
+                                                                                                        Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Gesamtwert;
+                                                              ENU=Total Cost Amount];
+                                                   Description=KVS001.stw;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 50001;  ;Total Weight        ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Assembly Line"."Total Weight" WHERE (Document Type=FIELD(Document Type),
+                                                                                                         Document No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Gesamtgewicht;
+                                                              ENU=Total Weight];
+                                                   DecimalPlaces=0:5;
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -1527,7 +1559,34 @@ OBJECT Table 900 Assembly Header
     BEGIN
     END;
 
+    LOCAL PROCEDURE InitSparePartQuantity@50000();
+    VAR
+      AssemblySparePart@50000 : Record 50042;
     BEGIN
+      // HIS.DAKO++
+      AssemblySparePart.SETRANGE("No.","No.");
+      AssemblySparePart.SETRANGE(Type,AssemblySparePart.Type::"Spare Part");
+      IF AssemblySparePart.FINDSET(TRUE,FALSE) THEN
+        REPEAT
+          AssemblySparePart."Total Quantity" := "Quantity to Assemble (Base)" * AssemblySparePart.Quantity;
+          AssemblySparePart.MODIFY;
+        UNTIL AssemblySparePart.NEXT = 0;
+      // HIS.DAKO--
+    END;
+
+    BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     920          Insert new fields
+                                            50000 "Total Cost Amount" (Decimal)
+                                            50001 "Total Weight" (Decimal)
+
+      Hîrmann: InitSparePartQuantity, Extend OnDelete
+    }
     END.
   }
 }

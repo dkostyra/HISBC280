@@ -2,9 +2,9 @@ OBJECT Table 5879 Pstd. Phys. Invt. Order Hdr
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.00;
+    Version List=NAVW114.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -112,6 +112,21 @@ OBJECT Table 5879 Pstd. Phys. Invt. Order Hdr
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
+    { 50002;  ;Responsible Resource No.;Code20    ;TableRelation=Resource.No.;
+                                                   OnValidate=BEGIN
+                                                                CALCFIELDS("Responsible Resource Name");
+                                                              END;
+
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Verantwortlich Ressourcennr.;
+                                                              ENU=Responsible Resource No.];
+                                                   Description=HIS }
+    { 50003;  ;Responsible Resource Name;Text100  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource.Name WHERE (No.=FIELD(Responsible Resource No.)));
+                                                   CaptionML=[DEU=Verantwortlich Name;
+                                                              ENU=Responsible Name];
+                                                   Description=HIS;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -142,6 +157,14 @@ OBJECT Table 5879 Pstd. Phys. Invt. Order Hdr
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS098  2020-08-19  DAKO    100056876Cor New Fields "Responsible Resource No.", "Responsible Resource Name"
+    }
     END.
   }
 }

@@ -6,13 +6,11 @@ tableextension 50090 "HISFixed Asset" extends "Fixed Asset"
         {
             Caption = 'Start Group';
             DataClassification = CustomerContent;
-            Description = 'GL';
         }
         field(71152; "HISEnd Group"; Boolean)
         {
             Caption = 'End Group';
             DataClassification = CustomerContent;
-            Description = 'GL';
         }
     }
 }

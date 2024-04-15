@@ -1,21 +1,5 @@
 tableextension 50092 "HISInsurance" extends Insurance
 {
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS370  2021-12-16  DAKO    200062997    New Fields
-    //                                              - 50000Scope of Coverage Code
-    //                                              - 50001Period of Notice
-    //                                              - 50002Scope of Coverage Description
-    //                                              - 50003Insurance Broker Contact No.
-    //                                              - 50004Insurance Broker Name
-    //                                              - 50005Transaction No. Broker
-    //                                              - 50006Necessary Messages
-    //                                              - 50007Responsible Resource No.
-    //                                              - 50008  Insurance Vendor Name
-    // 002 HIS     2022-05-12  DAKO    Merge        New Fields 50009..50014
     fields
     {
         field(50000; "HISScope of Coverage Code"; Code[20])

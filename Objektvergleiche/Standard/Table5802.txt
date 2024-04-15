@@ -2,9 +2,9 @@ OBJECT Table 5802 Value Entry
 {
   OBJECT-PROPERTIES
   {
-    Date=23.06.21;
-    Time=01:00:00;
-    Version List=NAVW114.22,NAVDACH14.22,ZPE14.00.30,PSA9.00;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=NAVW114.22,NAVDACH14.22,ZPE14.00.30,PSA9.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -261,6 +261,12 @@ OBJECT Table 5802 Value Entry
     { 6602;   ;Return Reason Code  ;Code10        ;TableRelation="Return Reason";
                                                    CaptionML=[DEU=Reklamationsgrundcode;
                                                               ENU=Return Reason Code] }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Value Entry"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025850;;Work Package Code   ;Code20        ;TableRelation="Work Package";
                                                    CaptionML=[DEU=Arbeitspaketcode;
                                                               ENU=Work Package Code];
@@ -837,6 +843,13 @@ OBJECT Table 5802 Value Entry
                                           (used in report 1095)
       04  24.10.12    stw  89           Merge auf 2013
       005 2016-02-04  dde  1077         increase field length from Code10 to Code20 for field 5025850 "Work Package Code"
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-10  stw     195          New Field 90000 "Job No. Filter" Code20
     }
     END.
   }

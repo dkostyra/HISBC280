@@ -2,9 +2,9 @@ OBJECT Table 5107 Sales Header Archive
 {
   OBJECT-PROPERTIES
   {
-    Date=23.11.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.03,ZPE14.00.00,OPP365.17.00,PSA14.00;
+    Version List=NAVW114.03,ZPE14.00.00,OPP365.17.00,PSA14.00,KVS14.00,HIS14.00;
   }
   PROPERTIES
   {
@@ -571,6 +571,16 @@ OBJECT Table 5107 Sales Header Archive
                                                    DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Zugewiesene Benutzer-ID;
                                                               ENU=Assigned User ID] }
+    { 50010;  ;Company Contact No. ;Code20        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Firmenkontaktnr.;
+                                                              ENU=Company Contact No.];
+                                                   Description=HIS468 }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales Header Archive"."Job No." WHERE (Job No.=FIELD(Job No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025851;;Bill-to Code        ;Code10        ;TableRelation="Bill-to Address".Code WHERE (Customer No.=FIELD(Bill-to Customer No.));
                                                    CaptionML=[DEU=Rech. an Code;
                                                               ENU=Bill-to Code];
@@ -870,6 +880,20 @@ OBJECT Table 5107 Sales Header Archive
       012 2018-12-28  stw  2119         Removed Support Module
       013 2019-06-14  dm   2238         Increased field length for fields:
                                         - Job Description: Text50 -> Text100
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-09  stw     195          New Field 90000 "Job No. Filter" Code20
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS468  2022-08-02  DAKO   200077808     New Field "Company Contact No."
     }
     END.
   }
