@@ -147,18 +147,20 @@ codeunit 50035 HISJobEvaluationTemplateMgt
     local procedure CopyFiltersFromJobLedgerEntryToJobLEdgerEntryAdd(var JobLedgerEntry: Record "Job Ledger Entry"; var JobLedgerEntryAdd: Record HISJobLedgerEntryAdd)
     begin
         JobLedgerEntry.CopyFilter("Job No.", JobLedgerEntryAdd.JobNo);
-        JobLedgerEntry.CopyFilter("Entry Type", JobLedgerEntryAdd.EntryType);
+        JobLedgerEntryadd.FilterGroup := 2;
         JobLedgerEntry.CopyFilter("KVSPSAJob No.", JobLedgerEntryAdd.JobNo);
+        JobLedgerEntryadd.FilterGroup := 0;
+        JobLedgerEntry.CopyFilter("Entry Type", JobLedgerEntryAdd.EntryType);
         JobLedgerEntry.CopyFilter("Posting Date", JobLedgerEntryAdd.PostingDate);
     end;
 
     local procedure CopyFiltersFromJobAccountEntryToJobAccountEntryAdd(var KVSPSAJobAccountEntry: Record "KVSPSA Job Account Entry"; var JobAccountEntryAdd: Record HISJobAccountEntryAdd)
     begin
         KVSPSAJobAccountEntry.CopyFilter(Active, JobAccountEntryAdd.Active);
-        KVSPSAJobAccountEntry.CopyFilter("Job Account No.", JobAccountEntryAdd."Job Account No.");
-        KVSPSAJobAccountEntry.CopyFilter("Sales Job Account No.", JobAccountEntryAdd."Sales Job Account No.");
+        KVSPSAJobAccountEntry.CopyFilter("Job Account No.", JobAccountEntryAdd.JobAccountNo);
+        KVSPSAJobAccountEntry.CopyFilter("Sales Job Account No.", JobAccountEntryAdd.SalesJobAccountNo);
         KVSPSAJobAccountEntry.CopyFilter(Date, JobAccountEntryAdd.Date);
-        KVSPSAJobAccountEntry.CopyFilter("Job No.", JobAccountEntryAdd."Job No.");
+        KVSPSAJobAccountEntry.CopyFilter("Job No.", JobAccountEntryAdd.JobNo);
     end;
 
     local procedure GetTotalCostWithAdditionTypeJobLedgerEntry(var KVSPSAJobEvaluationTemplateLine: Record KVSPSAJobEvaluationTemplateLi; var JobLedgerEntry: Record "Job Ledger Entry"): Decimal;
@@ -228,38 +230,38 @@ codeunit 50035 HISJobEvaluationTemplateMgt
                 end;
             Enum::HISAdditionType::"Level 1":
                 begin
-                    JobAccountEntryAdd.CalcSums("HISOverhead Level 1 (LCY)");
-                    exit(JobAccountEntryAdd."HISOverhead Level 1 (LCY)");
+                    JobAccountEntryAdd.CalcSums(HISOverheadLevel1LCY);
+                    exit(JobAccountEntryAdd.HISOverheadLevel1LCY);
                 end;
             Enum::HISAdditionType::Administration:
                 begin
-                    JobAccountEntryAdd.CalcSums("HISAdministrationOverhead(LCY)");
-                    exit(JobAccountEntryAdd."HISAdministrationOverhead(LCY)");
+                    JobAccountEntryAdd.CalcSums(HISAdministrationOverheadLCY);
+                    exit(JobAccountEntryAdd.HISAdministrationOverheadLCY);
                 end;
             Enum::HISAdditionType::Sales:
                 begin
-                    JobAccountEntryAdd.CalcSums("HISSales Overhead (LCY)");
-                    exit(JobAccountEntryAdd."HISSales Overhead (LCY)");
+                    JobAccountEntryAdd.CalcSums(HISSalesOverheadLCY);
+                    exit(JobAccountEntryAdd.HISSalesOverheadLCY);
                 end;
             Enum::HISAdditionType::Risk:
                 begin
-                    JobAccountEntryAdd.CalcSums("HISRisk Overhead (LCY)");
-                    exit(JobAccountEntryAdd."HISRisk Overhead (LCY)");
+                    JobAccountEntryAdd.CalcSums(HISRiskOverheadLCY);
+                    exit(JobAccountEntryAdd.HISRiskOverheadLCY);
                 end;
             Enum::HISAdditionType::Interest:
                 begin
-                    JobAccountEntryAdd.CalcSums("HISInterest Overhead (LCY)");
-                    exit(JobAccountEntryAdd."HISInterest Overhead (LCY)");
+                    JobAccountEntryAdd.CalcSums(HISInterestOverheadLCY);
+                    exit(JobAccountEntryAdd.HISInterestOverheadLCY);
                 end;
             Enum::HISAdditionType::"Level 2":
                 begin
-                    JobAccountEntryAdd.CalcSums("HISOverhead Level 2 (LCY)");
-                    exit(JobAccountEntryAdd."HISOverhead Level 2 (LCY)");
+                    JobAccountEntryAdd.CalcSums(HISOverheadLevel2LCY);
+                    exit(JobAccountEntryAdd.HISOverheadLevel2LCY);
                 end;
             Enum::HISAdditionType::"Total With Level 2":
                 begin
-                    JobAccountEntryAdd.CalcSums("HISTotalCostwithOverhead (LCY)");
-                    exit(JobAccountEntryAdd."HISTotalCostwithOverhead (LCY)");
+                    JobAccountEntryAdd.CalcSums(HISTotalCostWithOverheadLCY);
+                    exit(JobAccountEntryAdd.HISTotalCostWithOverheadLCY);
                 end;
             else
                 JobEvaluationTemplateLi.FieldError("HISAddition Type");
@@ -333,38 +335,38 @@ codeunit 50035 HISJobEvaluationTemplateMgt
                 end;
             Enum::HISAdditionType::"Level 1":
                 begin
-                    JobAccountEntryAdd.CalcSums("HISOverhead Level 1 (LCY)");
-                    exit(JobAccountEntryAdd."HISOverhead Level 1 (LCY)");
+                    JobAccountEntryAdd.CalcSums(HISOverheadLevel1LCY);
+                    exit(JobAccountEntryAdd.HISOverheadLevel1LCY);
                 end;
             Enum::HISAdditionType::Administration:
                 begin
-                    JobAccountEntryAdd.CalcSums("HISAdministrationOverhead(LCY)");
-                    exit(JobAccountEntryAdd."HISAdministrationOverhead(LCY)");
+                    JobAccountEntryAdd.CalcSums(HISAdministrationOverheadLCY);
+                    exit(JobAccountEntryAdd.HISAdministrationOverheadLCY);
                 end;
             Enum::HISAdditionType::Sales:
                 begin
-                    JobAccountEntryAdd.CalcSums("HISSales Overhead (LCY)");
-                    exit(JobAccountEntryAdd."HISSales Overhead (LCY)");
+                    JobAccountEntryAdd.CalcSums(HISSalesOverheadLCY);
+                    exit(JobAccountEntryAdd.HISSalesOverheadLCY);
                 end;
             Enum::HISAdditionType::Risk:
                 begin
-                    JobAccountEntryAdd.CalcSums("HISRisk Overhead (LCY)");
-                    exit(JobAccountEntryAdd."HISRisk Overhead (LCY)");
+                    JobAccountEntryAdd.CalcSums(HISRiskOverheadLCY);
+                    exit(JobAccountEntryAdd.HISRiskOverheadLCY);
                 end;
             Enum::HISAdditionType::Interest:
                 begin
-                    JobAccountEntryAdd.CalcSums("HISInterest Overhead (LCY)");
-                    exit(JobAccountEntryAdd."HISInterest Overhead (LCY)");
+                    JobAccountEntryAdd.CalcSums(HISInterestOverheadLCY);
+                    exit(JobAccountEntryAdd.HISInterestOverheadLCY);
                 end;
             Enum::HISAdditionType::"Level 2":
                 begin
-                    JobAccountEntryAdd.CalcSums("HISOverhead Level 2 (LCY)");
-                    exit(JobAccountEntryAdd."HISOverhead Level 2 (LCY)");
+                    JobAccountEntryAdd.CalcSums(HISOverheadLevel2LCY);
+                    exit(JobAccountEntryAdd.HISOverheadLevel2LCY);
                 end;
             Enum::HISAdditionType::"Total With Level 2":
                 begin
-                    JobAccountEntryAdd.CalcSums("HISTotalCostwithOverhead (LCY)");
-                    exit(JobAccountEntryAdd."HISTotalCostwithOverhead (LCY)");
+                    JobAccountEntryAdd.CalcSums(HISTotalCostWithOverheadLCY);
+                    exit(JobAccountEntryAdd.HISTotalCostWithOverheadLCY);
                 end;
             else
                 JobEvalationTemplateLi.FieldError("HISAddition Type");

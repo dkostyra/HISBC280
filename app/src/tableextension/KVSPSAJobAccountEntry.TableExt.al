@@ -5,17 +5,17 @@ tableextension 50208 "HISKVSPSA Job Account Entry" extends "KVSPSA Job Account E
     begin
         if not JobAccountEntryAdd.Get(Rec."Entry No.") then begin
             JobAccountEntryAdd.Init();
-            JobAccountEntryAdd."Entry No." := Rec."Entry No.";
+            JobAccountEntryAdd.EntryNo := Rec."Entry No.";
             JobAccountEntryAdd.Insert(false);
         end;
-        JobAccountEntryAdd."Job No." := Rec."Job No.";
+        JobAccountEntryAdd.JobNo := Rec."Job No.";
         JobAccountEntryAdd.Date := Rec.Date;
-        JobAccountEntryAdd."Job Budget Name" := Rec."Job Budget Name";
+        JobAccountEntryAdd.JobBudgetName := Rec."Job Budget Name";
         JobAccountEntryAdd.Active := Rec.Active;
-        JobAccountEntryAdd."Job Account No." := Rec."Job Account No.";
-        JobAccountEntryAdd."Sales Job Account No." := Rec."Sales Job Account No.";
-        JobAccountEntryAdd."Global Dimension 1 Code" := Rec."Global Dimension 1 Code";
-        JobAccountEntryAdd."Global Dimension 2 Code" := Rec."Global Dimension 2 Code";
+        JobAccountEntryAdd.JobAccountNo := Rec."Job Account No.";
+        JobAccountEntryAdd.SalesJobAccountNo := Rec."Sales Job Account No.";
+        JobAccountEntryAdd.GlobalDimension1Code := Rec."Global Dimension 1 Code";
+        JobAccountEntryAdd.GlobalDimension2Code := Rec."Global Dimension 2 Code";
         JobAccountEntryAdd.Modify(false);
     end;
 

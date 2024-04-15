@@ -148,9 +148,22 @@ table 50003 HISJobLedgerEntryAdd
         {
             Clustered = true;
         }
-        key(Key2; JobNo, EntryType, PostingDate, WorkPackageCode, PhaseCode, TaskCode, StepCode)
+        key(key2; JobNo, EntryType, PostingDate)
         {
             SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostwithOverheadLCY;
+            Description = 'used in JobEvaluationTemplate Mgt';
+        }
+        key(Key3; JobNo, EntryType, PostingDate, WorkPackageCode, PhaseCode, TaskCode, StepCode, BudgetLineNo)
+        {
+            SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostwithOverheadLCY;
+            Description = 'Used for flowfield in JobBudgetline';
+            MaintainSqlIndex = false;
+        }
+        key(key4; JobNo, JobAccountNo, PostingDate, EntryType, GlobalDimension1Code, GlobalDimension2Code)
+        {
+            SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostwithOverheadLCY;
+            Description = 'used in JobAccScheduleManagement Mgt';
+            MaintainSqlIndex = false;
         }
     }
 }

@@ -489,8 +489,8 @@ codeunit 50501 HISAdditionManagement
 
         CalculateFields(
             KVSPSAJobAccountEntry."Job No.", KVSPSAJobAccountEntry.GetGenProdPostingGrp(), KVSPSAJobAccountEntry.Date, KVSPSAJobAccountEntry."Total Cost (LCY)", Item."Indirect Cost %",
-            KVSPSAJobAccountEntryAdd."HISOverhead Level 1 (LCY)", KVSPSAJobAccountEntryAdd."HISOverhead Level 2 (LCY)", KVSPSAJobAccountEntryAdd."HISTotalCostwithOverhead (LCY)",
-            KVSPSAJobAccountEntryAdd."HISSales Overhead (LCY)", KVSPSAJobAccountEntryAdd."HISAdministrationOverhead(LCY)", KVSPSAJobAccountEntryAdd."HISRisk Overhead (LCY)", KVSPSAJobAccountEntryAdd."HISInterest Overhead (LCY)");
+            KVSPSAJobAccountEntryAdd.HISOverheadLevel1LCY, KVSPSAJobAccountEntryAdd.HISOverheadLevel2LCY, KVSPSAJobAccountEntryAdd.HISTotalCostWithOverheadLCY,
+            KVSPSAJobAccountEntryAdd.HISSalesOverheadLCY, KVSPSAJobAccountEntryAdd.HISAdministrationOverheadLCY, KVSPSAJobAccountEntryAdd.HISRiskOverheadLCY, KVSPSAJobAccountEntryAdd.HISInterestOverheadLCY);
 
         KVSPSAJobAccountEntryAdd.Modify(false);
     end;

@@ -1,11 +1,11 @@
 page 50005 HISJobLedgerEntryAdd
 {
     ApplicationArea = All;
-    Caption = 'JobLedgerEntryAdd';
+    Caption = 'Job Ledger Addition Entries';
     Editable = false;
     PageType = List;
     SourceTable = HISJobLedgerEntryAdd;
-    UsageCategory = Administration;
+    UsageCategory = History;
 
     layout
     {
