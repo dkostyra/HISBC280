@@ -46,7 +46,6 @@ codeunit 50063 "HISExt. Purch.-Get Receipt"
                         PurchaseHeader."Purchaser Code" := OrderPurchaseHeaderLoc."Purchaser Code";
 
         PurchaseHeader.Modify(false);
-        //HIS359.DAKO--
     end;
 
     [EventSubscriber(ObjectType::Table, Database::"Purch. Rcpt. Line", OnAfterCopyFromPurchRcptLine, '', false, false)]
@@ -55,7 +54,6 @@ codeunit 50063 "HISExt. Purch.-Get Receipt"
         CDCPurchaseLineRelationshipLoc: Record "CDC Purchase Line Relationship";
         HISConvertEnum: Codeunit HISConvertEnum;
     begin
-        //HIS359.DAKO++
         if PurchaseLine."Document Type" <> PurchaseLine."Document Type"::Invoice then begin
             CDCPurchaseLineRelationshipLoc.Init();
             CDCPurchaseLineRelationshipLoc."Document Type" := HISConvertEnum.ConvertFromPurchDocTypeToDocCAptDocTypeOption(PurchaseLine."Document Type");
@@ -66,6 +64,6 @@ codeunit 50063 "HISExt. Purch.-Get Receipt"
             CDCPurchaseLineRelationshipLoc."Related Line No." := PurchRcptLine."Order Line No.";
             CDCPurchaseLineRelationshipLoc.Insert();
         end;
-        //HIS359.DAKO--
     end;
+
 }
