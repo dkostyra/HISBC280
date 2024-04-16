@@ -1,4 +1,4 @@
-tableextension 50207 "HISKVSPSAWorkPackage" extends "KVSPSAWork Package"
+tableextension 50207 HISKVSPSAWorkPackage extends "KVSPSAWork Package"
 {
     fields
     {
@@ -42,7 +42,6 @@ tableextension 50207 "HISKVSPSAWorkPackage" extends "KVSPSAWork Package"
         {
             Caption = 'Check Usage On Set Closing Invoice';
             DataClassification = CustomerContent;
-
         }
         field(50610; "HISEffort Range Code"; Code[20])
         {
@@ -62,4 +61,34 @@ tableextension 50207 "HISKVSPSAWorkPackage" extends "KVSPSAWork Package"
         {
         }
     }
+
+    internal procedure GetProductPostingGrp(): Code[20]
+    var
+        GLAccount: Record "G/L Account";
+        Item: Record Item;
+        Resource: Record Resource;
+    begin
+        if (Rec."Invoice Type" = Rec."Invoice Type"::" ") or
+           (Rec."Invoice No." = '')
+        then
+            exit('');
+
+        case Rec."Invoice Type" of
+            Rec."Invoice Type"::Item:
+                begin
+                    Item.Get(Rec."Invoice No.");
+                    exit(Item."Gen. Prod. Posting Group");
+                end;
+            Rec."Invoice Type"::Resource:
+                begin
+                    Resource.Get(Rec."Invoice No.");
+                    exit(Resource."Gen. Prod. Posting Group");
+                end;
+            Rec."Invoice Type"::"Account (GL)":
+                begin
+                    GLAccount.Get(Rec."Invoice No.");
+                    exit(GLAccount."Gen. Prod. Posting Group");
+                end;
+        end;
+    end;
 }

@@ -25,15 +25,14 @@ codeunit 50121 HISExtPSAJobPSPLine
 
     internal procedure GetGenProductPostingGrp(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine): Code[10]
     var
-        WorkPackageLoc: Record "KVSPSAWork Package";
-        ExtWorkPackageLoc: Codeunit "HISExt. Work Package";
+        WorkPackage: Record "KVSPSAWork Package";
     begin
         if (PSAJobPSPLineVar.Type <> PSAJobPSPLineVar.Type::"Work Package") or
            (PSAJobPSPLineVar."No." = '')
         then
             exit('');
-        WorkPackageLoc.Get(PSAJobPSPLineVar."No.");
-        exit(ExtWorkPackageLoc.GetProductPostingGrp(WorkPackageLoc));
+        WorkPackage.Get(PSAJobPSPLineVar."No.");
+        exit(WorkPackage.GetProductPostingGrp());
     end;
 
     internal procedure IsPostingInQuoteAllowed(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine): Boolean

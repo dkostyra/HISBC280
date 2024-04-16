@@ -44,7 +44,7 @@ table 50601 "HISJob Forecast Entry"
             Editable = false;
             TableRelation = Job;
         }
-        field(20; Type; enum HISForecastEntryType)
+        field(20; Type; Enum HISForecastEntryType)
         {
             Caption = 'Type';
             Editable = false;
@@ -61,7 +61,7 @@ table 50601 "HISJob Forecast Entry"
             else
             if (Type = const("Group (Resource)")) "Resource Group"
             else
-            if (Type = const("WorkPackage")) "KVSPSAWork Package";
+            if (Type = const(WorkPackage)) "KVSPSAWork Package";
         }
         field(25; "Date"; Date)
         {
@@ -199,13 +199,6 @@ table 50601 "HISJob Forecast Entry"
             Caption = 'Latest Version';
             Editable = false;
         }
-        field(90000; "Job No. Filter"; Code[20])
-        {
-            CalcFormula = lookup("HISJob Forecast Entry"."Job No." where("Job No." = field("Job No.")));
-            Caption = 'Job No. Filter';
-            Editable = false;
-            FieldClass = FlowField;
-        }
     }
 
     keys
@@ -239,44 +232,43 @@ table 50601 "HISJob Forecast Entry"
 
     procedure GetGenProdPostingGrp(): Code[10]
     var
-        GLAccountLoc: Record "G/L Account";
-        ItemLoc: Record Item;
-        WorkPackageLoc: Record "KVSPSAWork Package";
-        ResourceLoc: Record Resource;
-        ResourceGroupLoc: Record "Resource Group";
-        ExtWorkPackageLoc: Codeunit "HISExt. Work Package";
+        GLAccount: Record "G/L Account";
+        Item: Record Item;
+        WorkPackage: Record "KVSPSAWork Package";
+        Resource: Record Resource;
+        ResourceGroup: Record "Resource Group";
     begin
         if "No." = '' then
             exit;
         case Type of
             Enum::HISForecastEntryType::"G/L Account":
                 begin
-                    GLAccountLoc.Get("No.");
-                    GLAccountLoc.TestField("Gen. Prod. Posting Group");
-                    exit(GLAccountLoc."Gen. Prod. Posting Group");
+                    GLAccount.Get("No.");
+                    GLAccount.TestField("Gen. Prod. Posting Group");
+                    exit(GLAccount."Gen. Prod. Posting Group");
                 end;
             Enum::HISForecastEntryType::"Group (Resource)":
                 begin
-                    ResourceGroupLoc.Get("No.");
-                    ResourceGroupLoc.TestField(KVSPSAGenProductPostingGroup);
-                    exit(ResourceGroupLoc.KVSPSAGenProductPostingGroup);
+                    ResourceGroup.Get("No.");
+                    ResourceGroup.TestField(KVSPSAGenProductPostingGroup);
+                    exit(ResourceGroup.KVSPSAGenProductPostingGroup);
                 end;
-            enum::HISForecastEntryType::Resource:
+            Enum::HISForecastEntryType::Resource:
                 begin
-                    ResourceLoc.Get("No.");
-                    ResourceLoc.TestField("Gen. Prod. Posting Group");
-                    exit(ResourceLoc."Gen. Prod. Posting Group");
+                    Resource.Get("No.");
+                    Resource.TestField("Gen. Prod. Posting Group");
+                    exit(Resource."Gen. Prod. Posting Group");
                 end;
             Enum::HISForecastEntryType::Item:
                 begin
-                    ItemLoc.Get("No.");
-                    ItemLoc.TestField("Gen. Prod. Posting Group");
-                    exit(ItemLoc."Gen. Prod. Posting Group");
+                    Item.Get("No.");
+                    Item.TestField("Gen. Prod. Posting Group");
+                    exit(Item."Gen. Prod. Posting Group");
                 end;
             Enum::HISForecastEntryType::WorkPackage:
                 begin
-                    WorkPackageLoc.Get("No.");
-                    exit(ExtWorkPackageLoc.GetProductPostingGrp(WorkPackageLoc));
+                    WorkPackage.Get("No.");
+                    exit(WorkPackage.GetProductPostingGrp());
                 end;
             else
                 FieldError(Type);

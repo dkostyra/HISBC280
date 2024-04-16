@@ -1,52 +1,17 @@
 pageextension 50193 HISKVSPSAAppliedJobEntries extends "KVSPSAApplied Job Entries"
 {
-    layout
+    actions
     {
-        addafter(TotalPrice)
+        addlast(Processing)
         {
-            field("HISOverhead Level 1 (LCY)"; JobLedgerEntryAdd.OverheadLevel1LCY)
+            action(HISJobLedgerEntryAdd)
             {
                 ApplicationArea = All;
-                Editable = false;
-            }
-            field("HISOverhead Level 2 (LCY)"; JobLedgerEntryAdd.OverheadLevel2LCY)
-            {
-                ApplicationArea = All;
-                Editable = false;
-            }
-            field("HISAdministrationOverhead(LCY)"; JobLedgerEntryAdd.AdministrationOverheadLCY)
-            {
-                ApplicationArea = All;
-                Editable = false;
-            }
-            field("HISSales Overhead (LCY)"; JobLedgerEntryAdd.SalesOverheadLCY)
-            {
-                ApplicationArea = All;
-                Editable = false;
-            }
-            field("HISRisk Overhead (LCY)"; JobLedgerEntryAdd.RiskOverheadLCY)
-            {
-                ApplicationArea = All;
-                Editable = false;
-            }
-            field("HISInterest Overhead (LCY)"; JobLedgerEntryAdd.InterestOverheadLCY)
-            {
-                ApplicationArea = All;
-                Editable = false;
-            }
-            field("HISTotalCostwithOverhead (LCY)"; JobLedgerEntryAdd.TotalCostwithOverheadLCY)
-            {
-                ApplicationArea = All;
-                Editable = false;
+                Caption = 'Job Ledger Addition Entry';
+                Image = AdjustEntries;
+                RunObject = page HISJobLedgerEntryAdd;
+                RunPageLink = EntryNo = field("Entry No.");
             }
         }
     }
-
-    trigger OnAfterGetRecord()
-    begin
-        Rec.GetAdditionEntry(JobLedgerEntryAdd);
-    end;
-
-    var
-        JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
 }

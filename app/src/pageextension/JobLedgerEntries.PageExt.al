@@ -52,44 +52,6 @@ pageextension 50039 "HISJob Ledger Entries" extends "Job Ledger Entries"
                 Editable = false;
             }
         }
-        addafter("Total Cost (LCY)")
-        {
-            field("HISOverhead Level 1 (LCY)"; JobLedgerEntryAdd.OverheadLevel1LCY)
-            {
-                ApplicationArea = All;
-                Editable = false;
-            }
-            field("HISOverhead Level 2 (LCY)"; JobLedgerEntryAdd.OverheadLevel2LCY)
-            {
-                ApplicationArea = All;
-                Editable = false;
-            }
-            field("HISAdministrationOverhead(LCY)"; JobLedgerEntryAdd.AdministrationOverheadLCY)
-            {
-                ApplicationArea = All;
-                Editable = false;
-            }
-            field("HISSales Overhead (LCY)"; JobLedgerEntryAdd.SalesOverheadLCY)
-            {
-                ApplicationArea = All;
-                Editable = false;
-            }
-            field("HISRisk Overhead (LCY)"; JobLedgerEntryAdd.RiskOverheadLCY)
-            {
-                ApplicationArea = All;
-                Editable = false;
-            }
-            field("HISInterest Overhead (LCY)"; JobLedgerEntryAdd.InterestOverheadLCY)
-            {
-                ApplicationArea = All;
-                Editable = false;
-            }
-            field("HISTotalCostwithOverhead (LCY)"; JobLedgerEntryAdd.TotalCostwithOverheadLCY)
-            {
-                ApplicationArea = All;
-                Editable = false;
-            }
-        }
         addafter("Ledger Entry No.")
         {
             field("HISPrice Source Document No."; Rec."HISPrice Source Document No.")
@@ -102,6 +64,14 @@ pageextension 50039 "HISJob Ledger Entries" extends "Job Ledger Entries"
     {
         addafter("&Navigate")
         {
+            action(HISJobLedgerEntryAdd)
+            {
+                ApplicationArea = All;
+                Caption = 'Job Ledger Addition Entry';
+                Image = AdjustEntries;
+                RunObject = page HISJobLedgerEntryAdd;
+                RunPageLink = EntryNo = field("Entry No.");
+            }
             action("HISRecord Count")
             {
                 ApplicationArea = All;
@@ -117,12 +87,4 @@ pageextension 50039 "HISJob Ledger Entries" extends "Job Ledger Entries"
             }
         }
     }
-
-    trigger OnAfterGetRecord()
-    begin
-        Rec.GetAdditionEntry(JobLedgerEntryAdd);
-    end;
-
-    var
-        JobLedgerEntryAdd: Record HISJobLedgerEntryAdd;
 }

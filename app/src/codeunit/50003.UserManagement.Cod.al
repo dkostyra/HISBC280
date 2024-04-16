@@ -6,6 +6,6 @@ codeunit 50003 HISUserManagement
     begin
         if not User.Get(UserGuid) then
             exit('');
-        exit(user."Full Name");
+        exit(User."Full Name");
     end;
 }
