@@ -34,7 +34,6 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
             field("HISNo. 2"; Rec."HISNo. 2")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter("No.")
@@ -42,7 +41,6 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
             field("HISVendor Item No."; Rec."Vendor Item No.")
             {
                 ApplicationArea = All;
-
                 Visible = false;
             }
         }
@@ -60,7 +58,6 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
                 ApplicationArea = All;
                 AssistEdit = false;
                 BlankZero = true;
-
                 DrillDown = false;
                 Editable = false;
                 Lookup = true;
@@ -125,130 +122,6 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
     }
     actions
     {
-        //Unsupported feature: Code Modification on "SetDefaultKey(Action 5487188).OnAction".
-
-        //trigger OnAction()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        SetCurrentKey("Document Type", "Document No.","Line No.");
-        CurrPage.Update;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        SetCurrentKey("Document Type","Document No.","Line No.");
-        CurrPage.Update;
-        */
-        //end;
-
-        //Unsupported feature: Code Modification on "Event(Action 5).OnAction".
-
-        //trigger OnAction()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec,ItemAvailFormsMgt.ByEvent)
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec,ItemAvailFormsMgt.ByEvent);
-        */
-        //end;
-
-        //Unsupported feature: Code Modification on "Period(Action 1902027204).OnAction".
-
-        //trigger OnAction()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec,ItemAvailFormsMgt.ByPeriod)
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec,ItemAvailFormsMgt.ByPeriod);
-        */
-        //end;
-
-        //Unsupported feature: Code Modification on "Variant(Action 1901633104).OnAction".
-
-        //trigger OnAction()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec,ItemAvailFormsMgt.ByVariant)
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec,ItemAvailFormsMgt.ByVariant);
-        */
-        //end;
-
-        //Unsupported feature: Code Modification on "Location(Action 1902479904).OnAction".
-
-        //trigger OnAction()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec,ItemAvailFormsMgt.ByLocation)
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec,ItemAvailFormsMgt.ByLocation);
-        */
-        //end;
-
-        //Unsupported feature: Code Modification on ""BOM Level"(Action 3).OnAction".
-
-        //trigger OnAction()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec,ItemAvailFormsMgt.ByBOM)
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        ItemAvailFormsMgt.ShowItemAvailFromPurchLine(Rec,ItemAvailFormsMgt.ByBOM);
-        */
-        //end;
-
-        //Unsupported feature: Code Modification on ""Order C&onfirmations"(Action 5487189).OnAction".
-
-        //trigger OnAction()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        // start KFW14.MS
-        ShowPurchOrderConfirmations()
-        // stop KFW14.MS
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        // start KFW14.MS
-        ShowPurchOrderConfirmations;
-        // stop KFW14.MS
-        */
-        //end;
 
         //Unsupported feature: Code Insertion (VariableCollection) on "BlanketOrder(Action 29).OnAction".
 
@@ -298,9 +171,7 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
                 var
                     EquipmentLoc: Record HISEquipment;
                 begin
-                    // HIS215.DAKO++
                     EquipmentLoc.InsertFromPurchOrder(Rec);
-                    // HIS215.DAKO--
                 end;
             }
             action("HISEquipment Group")
@@ -313,11 +184,9 @@ pageextension 50031 "HISPurchase Order Subform" extends "Purchase Order Subform"
                 var
                     pEqAss: Page "HISEquipment Assign";
                 begin
-                    // HIS410.DAKO++
                     pEqAss.LookupMode(true);
                     pEqAss.SetSourceDocument(0, Rec."Document No.");
                     pEqAss.RunModal();
-                    // HIS410.DAKO--
                 end;
             }
         }

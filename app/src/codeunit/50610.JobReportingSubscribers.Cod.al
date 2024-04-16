@@ -30,7 +30,7 @@ codeunit 50610 "HISJob Reporting Subscribers"
         PrintProjectLblConstrFolder(Rec);
     end;
 
-    local procedure PrintProjectLblConstrFolder(var JobVar: Record Job)
+    procedure PrintProjectLblConstrFolder(var JobVar: Record Job)
     var
         JobLoc: Record Job;
     begin

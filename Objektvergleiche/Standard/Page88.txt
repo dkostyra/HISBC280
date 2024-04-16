@@ -19,10 +19,70 @@ OBJECT Page 88 Job Card
              JobSimplificationAvailable := IsJobSimplificationAvailable;
            END;
 
-    OnOpenPage=BEGIN
+    OnOpenPage=VAR
+                 _ECMLoc_@50000 : Boolean;
+                 ECMManagementLoc@50001 : Codeunit 50052;
+               BEGIN
                  SetNoFieldVisible;
                  IsCountyVisible := FormatAddress.UseCounty("Bill-to Country/Region Code");
+
+                 // START ECM001.stw
+                 FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Job,2);
+                 QueryActive := ECMManagementLoc.ECMActive(DATABASE::Job,1);
+                 // STOP ECM001.stw
+                 // HIS.DAKO++
+                 SetHLGFieldsVisible;
+                 // HIS.DAKO--
                END;
+
+    OnNextRecord=BEGIN
+                   // START ECM001.stw
+                   NEXT(Steps);
+                   IF FilePlanActive THEN BEGIN
+                     CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,0,TRUE,CurrPage.OBJECTID);
+                     CurrPage.FilePlan.PAGE.ArchiveActionFileplan;
+                   END;
+                   IF QueryActive THEN BEGIN
+                     CurrPage.QueryPart.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,CurrPage.OBJECTID);
+                     CurrPage.QueryPart.PAGE.QueryAction;
+                   END;
+                   EXIT(Steps);
+                   // STOP ECM001.stw
+                 END;
+
+    OnAfterGetRecord=BEGIN
+                       // START ECM001.stw
+                       IF FilePlanActive THEN
+                         CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,0,FALSE,CurrPage.OBJECTID);
+                       IF QueryActive THEN
+                         CurrPage.QueryPart.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE), 0,CurrPage.OBJECTID);
+                       // STOP ECM001.stw
+                     END;
+
+    OnModifyRecord=BEGIN
+                     // START ECM001.stw
+                     IF QueryActive THEN BEGIN
+                       CurrPage.QueryPart.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE), 0,CurrPage.OBJECTID);
+                       CurrPage.QueryPart.PAGE.QueryAction;
+                     END;
+                     // STOP ECM001.stw
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     // START KVS001.stw
+                     SkipPageClosingConfirm := TRUE;
+                     // STOP KVS001.stw
+                   END;
+
+    OnQueryClosePage=VAR
+                       _KVSLoc_@50001 : Boolean;
+                       CloseActionLoc@50000 : Action;
+                     BEGIN
+                       // START KVS001.stw
+                       CloseActionLoc := CloseAction;
+                       EXIT(HandleUserInteractionOnClosePage(CloseActionLoc));
+                       // STOP KVS001.stw
+                     END;
 
     ActionList=ACTIONS
     {
@@ -245,6 +305,48 @@ OBJECT Page 88 Job Card
                       PromotedIsBig=Yes;
                       Image=JobLedger;
                       PromotedCategory=Category7 }
+      { 50020   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Hîrmann;
+                                 ENU=Hîrmann] }
+      { 50019   ;2   ;Action    ;
+                      Name=Guarantee Statements;
+                      CaptionML=[DEU=BÅrgschaften;
+                                 ENU=Guarantee Statements];
+                      Description=HIS New;
+                      RunObject=Page 50063;
+                      RunPageLink=Job No.=FIELD(FILTER(No.));
+                      Image=InsuranceRegisters }
+      { 50003   ;2   ;Action    ;
+                      Name=LinkedJobs;
+                      CaptionML=[DEU=VerknÅpfte Projekte;
+                                 ENU=Linked Jobs];
+                      Image=Job;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 rJob@60000 : Record 167;
+                               BEGIN
+                                 // HIS044.dako++
+                                 rJob.SETRANGE("Ext. Job No.","No.");
+                                 IF NOT rJob.FINDSET(FALSE) THEN BEGIN
+                                   MESSAGE(TextSubJobExists,"No.");
+                                   EXIT;
+                                 END;
+                                 PAGE.RUNMODAL(PAGE::"Job List",rJob);
+                                 // HIS044.dako--
+                               END;
+                                }
+      { 50002   ;2   ;Action    ;
+                      Name=KVS_JobAdditionRates;
+                      CaptionML=[DEU=ProjektzuschlagssÑtze;
+                                 ENU=Job Addition Rates];
+                      Description=KVS New;
+                      RunObject=Page 50503;
+                      RunPageView=SORTING(Responsibility Center,Job No.,Addition Code,Gen. Product Posting Group,Starting Date);
+                      RunPageLink=Job No.=FIELD(No.);
+                      Visible=FALSE;
+                      Enabled=FALSE;
+                      Image=LineDiscount;
+                      PromotedCategory=Process }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
       { 33      ;1   ;ActionGroup;
@@ -335,6 +437,93 @@ OBJECT Page 88 Job Card
                                  REPORT.RUNMODAL(REPORT::"Job Post WIP to G/L",TRUE,FALSE,Job);
                                END;
                                 }
+      { 50021   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Hîrmann;
+                                 ENU=Hîrmann] }
+      { 50022   ;2   ;Action    ;
+                      Name=SetLoss;
+                      CaptionML=[DEU=Projektverlust eintragen;
+                                 ENU=Enter Job Loss];
+                      Description=KVS New;
+                      Image=CloseDocument }
+      { 50023   ;2   ;Action    ;
+                      Name=CopyJob;
+                      CaptionML=[DEU=Projekt kopieren;
+                                 ENU=Copy Job];
+                      Image=Copy;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 JobLoc@50001 : Record 167;
+                                 CopyJobLoc@50000 : Report 50014;
+                               BEGIN
+                                 // START KVS001.stw
+                                 JobLoc.SETRANGE("No.",Rec."No.");
+                                 CopyJobLoc.SETTABLEVIEW(JobLoc);
+                                 CopyJobLoc.RUNMODAL;
+                                 // STOP KVS001.stw
+                               END;
+                                }
+      { 50088   ;2   ;Action    ;
+                      Name=Copy Jobs;
+                      CaptionML=[DEU=Mehrere Projekte kopieren;
+                                 ENU=Copy multiple Jobs];
+                      RunObject=Report 50108;
+                      Image=Process }
+      { 50024   ;2   ;Action    ;
+                      Name=New Audit;
+                      CaptionML=[DEU=Neue Audit Bewertung;
+                                 ENU=New Audit];
+                      Description=HIS New;
+                      Image=Answers;
+                      OnAction=VAR
+                                 AuditMgt@50000 : Codeunit 50054;
+                               BEGIN
+                                 // HIS140.DAKO++
+                                 AuditMgt.CreateAudit(3 {Job},"No.",0 {Nothing},'','',"Starting Date");
+                                 // HIS140.DAKO--
+                               END;
+                                }
+      { 50001   ;2   ;Action    ;
+                      Name=Excel Export/Import;
+                      CaptionML=[DEU=Excel Export/Import;
+                                 ENU=Excel Export/Import];
+                      Image=Excel;
+                      OnAction=VAR
+                                 irExcelMapHeader@50000 : Record 50017;
+                                 iExcelMapList@50001 : Page 50022;
+                               BEGIN
+                                 // HIS105.DAKO++
+                                 irExcelMapHeader.FILTERGROUP(2);
+                                 irExcelMapHeader.SETRANGE("Page ID",PAGE::"Job Card");
+                                 irExcelMapHeader.SETRANGE(Status,irExcelMapHeader.Status::Released);
+                                 irExcelMapHeader.FILTERGROUP(0);
+                                 IF NOT irExcelMapHeader.FINDFIRST THEN
+                                   ERROR(TextErrExcelMap);
+                                 iExcelMapList.SETTABLEVIEW(irExcelMapHeader);
+                                 iExcelMapList.RUNMODAL;
+                                 // HIS105.DAKO--
+                               END;
+                                }
+      { 50077   ;2   ;Action    ;
+                      Name=DMSSearch;
+                      CaptionML=[DEU=DMS globale Suche;
+                                 ENU=DMS global search];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ViewDocumentLine;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 HitlistByButtonLoc@50000 : Page 5408930;
+                                 ECMBridgeSetupLoc@50001 : Record 5408911;
+                               BEGIN
+                                 // Start KVS012.hhx24
+                                 CLEAR(HitlistByButtonLoc);
+                                 ECMBridgeSetupLoc.GET;
+                                 HitlistByButtonLoc.InitECMBridge(TABLENAME,GETPOSITION(FALSE),ECMBridgeSetupLoc.FieldMapGlobalSearch);
+                                 HitlistByButtonLoc.RUN;
+                                 // Stop KVS012.hhx24
+                               END;
+                                }
       { 1900000006;0 ;ActionContainer;
                       ActionContainerType=Reports }
       { 1903776506;1 ;Action    ;
@@ -409,6 +598,87 @@ OBJECT Page 88 Job Card
                                  CODEUNIT.RUN(CODEUNIT::"Jobs-Send",Rec);
                                END;
                                 }
+      { 50051   ;1   ;Action    ;
+                      Name=Job Costs;
+                      CaptionML=[DEU=Projektkosten;
+                                 ENU=Job Costs];
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 PSAJobPSPHeader@50000 : Record 5026266;
+                                 RP50075@50001 : Report 50075;
+                               BEGIN
+                                 PSAJobPSPHeader.SETRANGE("Job No.","No.");
+                                 IF PSAJobPSPHeader.FINDLAST THEN BEGIN
+                                   PSAJobPSPHeader.SETRECFILTER;
+                                   PSAJobPSPHeader.SETFILTER("Date Filter",'Q');
+                                   RP50075.SETTABLEVIEW(PSAJobPSPHeader);
+                                   RP50075.RUNMODAL;
+                                 END ELSE
+                                   MESSAGE(HISText001,"No.");
+                               END;
+                                }
+      { 50007   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Hîrmann;
+                                 ENU=Hîrmann] }
+      { 50030   ;2   ;Action    ;
+                      Name=JobReporting;
+                      CaptionML=[DEU=Projektauswertung;
+                                 ENU=Job Reporting];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 50029   ;2   ;Action    ;
+                      Name=DirectoryContrMgt;
+                      CaptionML=[DEU=Inhaltsverzeichnis Ordner Bauleitung;
+                                 ENU=Directory Folder Construction Management];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 50028   ;2   ;Action    ;
+                      Name=ProjectLabelConstr;
+                      CaptionML=[DEU=Projekt-Etikett Baumappe;
+                                 ENU=Project label construction folder];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 50027   ;2   ;Action    ;
+                      Name=OrderOpening;
+                      CaptionML=[DEU=Auftragserîffnung;
+                                 ENU=Order opening];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 JobLoc@50000 : Record 167;
+                               BEGIN
+                                 // START KVS001.stw
+                                 TESTFIELD("No.");
+                                 JobLoc := Rec;
+                                 JobLoc.SETRECFILTER;
+                                 REPORT.RUNMODAL(REPORT::"Order Opening",TRUE,FALSE,JobLoc);
+                                 // STOP KVS001.stw
+                               END;
+                                }
+      { 50026   ;2   ;Action    ;
+                      Name=CreateJobShipment;
+                      CaptionML=[DEU=Projektlieferschein erstellen;
+                                 ENU=Create Job Shipment];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CreateDocument;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 // START KVS001.stw
+                                 CreateJobShipment(Rec);
+                                 // STOP KVS001.stw
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -421,15 +691,22 @@ OBJECT Page 88 Job Card
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
+                AssistEdit=Yes;
                 ToolTipML=[DEU=Gibt die Nummer des beteiligten Postens oder Datensatz entsprechend der festgelegten Nummernserie an.;
                            ENU=Specifies the number of the involved entry or record, according to the specified number series.];
                 ApplicationArea=#All;
+                Description=KVS AssistEdit True;
                 SourceExpr="No.";
                 Importance=Standard;
                 Visible=NoFieldVisible;
                 OnAssistEdit=BEGIN
-                               IF AssistEdit(xRec) THEN
-                                 CurrPage.UPDATE;
+                               // START KVS001.stw
+                               IF AssistEditWithoutWriting(xRec) THEN BEGIN
+                                 CurrPage.UPDATE(TRUE);
+                               END;
+                               // IF AssistEdit(xRec) THEN
+                               //   CurrPage.UPDATE;
+                               // STOP KVS001.stw
                              END;
 
                 ImplicitType=Code20 }
@@ -558,6 +835,26 @@ OBJECT Page 88 Job Card
                 Importance=Additional;
                 ImplicitType=Code100 }
 
+    { 50090;2  ;Field     ;
+                SourceExpr="PL AT";
+                Visible=HLGFieldVisible;
+                ImplicitType=Code20 }
+
+    { 50092;2  ;Field     ;
+                SourceExpr="PL AT Name";
+                Visible=HLGFieldVisible;
+                ImplicitType=Text100 }
+
+    { 50091;2  ;Field     ;
+                SourceExpr="PL IT";
+                Visible=HLGFieldVisible;
+                ImplicitType=Code20 }
+
+    { 50093;2  ;Field     ;
+                SourceExpr="PL IT Name";
+                Visible=HLGFieldVisible;
+                ImplicitType=Text100 }
+
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Person in Ihrem Unternehmen an, die fÅr den Auftrag verantwortlich ist.;
                            ENU=Specifies the person at your company who is responsible for the job.];
@@ -588,6 +885,114 @@ OBJECT Page 88 Job Card
                 Visible=JobSimplificationAvailable;
                 ImplicitType=Code50 }
 
+    { 50045;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Caption 1";
+                OnValidate=BEGIN
+                             // START KVS001.stw
+                             IF "Individual Field Caption 1" <> xRec."Individual Field Caption 1" THEN BEGIN
+                               CurrPage.UPDATE(TRUE);
+                             END;
+                             // STOP KVS001.stw
+                           END;
+
+                ImplicitType=Text50 }
+
+    { 50046;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Value 1";
+                ImplicitType=Text50 }
+
+    { 50043;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Caption 2";
+                OnValidate=BEGIN
+                             // START KVS001.stw
+                             IF "Individual Field Caption 2" <> xRec."Individual Field Caption 2" THEN BEGIN
+                               CurrPage.UPDATE(TRUE);
+                             END;
+                             // STOP KVS001.stw
+                           END;
+
+                ImplicitType=Text50 }
+
+    { 50044;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Value 2";
+                ImplicitType=Text50 }
+
+    { 50041;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Caption 3";
+                OnValidate=BEGIN
+                             // START KVS001.stw
+                             IF "Individual Field Caption 3" <> xRec."Individual Field Caption 3" THEN BEGIN
+                               CurrPage.UPDATE(TRUE);
+                             END;
+                             // STOP KVS001.stw
+                           END;
+
+                ImplicitType=Text50 }
+
+    { 50042;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Value 3";
+                ImplicitType=Text50 }
+
+    { 50039;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Caption 4";
+                OnValidate=BEGIN
+                             // START KVS001.stw
+                             IF "Individual Field Caption 4" <> xRec."Individual Field Caption 4" THEN BEGIN
+                               CurrPage.UPDATE(TRUE);
+                             END;
+                             // STOP KVS001.stw
+                           END;
+
+                ImplicitType=Text50 }
+
+    { 50040;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Value 4";
+                ImplicitType=Text50 }
+
+    { 50037;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Caption 5";
+                OnValidate=BEGIN
+                             // START KVS001.stw
+                             IF "Individual Field Caption 5" <> xRec."Individual Field Caption 5" THEN BEGIN
+                               CurrPage.UPDATE(TRUE);
+                             END;
+                             // STOP KVS001.stw
+                           END;
+
+                ImplicitType=Text50 }
+
+    { 50038;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Value 5";
+                ImplicitType=Text50 }
+
+    { 50035;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Caption 6";
+                OnValidate=BEGIN
+                             // START KVS001.stw
+                             IF "Individual Field Caption 6" <> xRec."Individual Field Caption 6" THEN BEGIN
+                               CurrPage.UPDATE(TRUE);
+                             END;
+                             // STOP KVS001.stw
+                           END;
+
+                ImplicitType=Text50 }
+
+    { 50036;2  ;Field     ;
+                Description=KVS;
+                SourceExpr="Individual Field Value 6";
+                ImplicitType=Text50 }
+
     { 50  ;1   ;Part      ;
                 Name=JobTaskLines;
                 CaptionML=[DEU=Aufgaben;
@@ -617,6 +1022,27 @@ OBJECT Page 88 Job Card
                            END;
 
                 ImplicitType=Option }
+
+    { 50000;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Job Loss Reason Code";
+                ImplicitType=Code20 }
+
+    { 50025;2  ;Field     ;
+                DrillDown=No;
+                Description=KVS New;
+                SourceExpr="Job Loss Reason Description";
+                ImplicitType=Text50 }
+
+    { 50031;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Final Invoice Created";
+                ImplicitType=Boolean }
+
+    { 50032;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Deactivated with Cl. Invoice";
+                ImplicitType=Boolean }
 
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Buchungsgruppe an, die fÅr das Projekt durchgefÅhrte Transaktionen entsprechend der Buchungsmatrix-Einrichtung mit den passenden Sachkonten verknÅpft.;
@@ -949,6 +1375,282 @@ OBJECT Page 88 Job Card
                 Visible=FALSE;
                 ImplicitType=Decimal }
 
+    { 50033;2  ;Group     ;
+                CaptionML=[DEU=Hîrmann;
+                           ENU=Hîrmann];
+                Description=KVS New;
+                GroupType=Group }
+
+    { 50034;3  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Business Area";
+                ImplicitType=Code20 }
+
+    { 50047;3  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Outline Agreement No.";
+                OnValidate=BEGIN
+                             // START KVS001.stw
+                             CurrPage.SAVERECORD;
+                             // STOP KVS001.stw
+                           END;
+
+                ImplicitType=Code20 }
+
+    { 50048;3  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Job Posting in Quote";
+                ImplicitType=Boolean }
+
+    { 50049;3  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Credit Booking";
+                ImplicitType=Boolean }
+
+    { 50050;3  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Postings Allowed Until";
+                Editable=NOT "CLosing invoice created";
+                ImplicitType=Date }
+
+    { 50015;3  ;Field     ;
+                SourceExpr="Request Date";
+                ImplicitType=Date }
+
+    { 50013;3  ;Field     ;
+                SourceExpr="Offer Date";
+                ImplicitType=Date }
+
+    { 50014;3  ;Field     ;
+                SourceExpr="Order Date";
+                ImplicitType=Date }
+
+    { 50011;3  ;Field     ;
+                SourceExpr="Shipping Date";
+                ImplicitType=Date }
+
+    { 50012;3  ;Field     ;
+                SourceExpr="Planned Ending Date";
+                ImplicitType=Date }
+
+    { 50009;3  ;Field     ;
+                SourceExpr="Planned Warranty Begin Date";
+                ImplicitType=Date }
+
+    { 50010;3  ;Field     ;
+                SourceExpr="Warranty Begin Date";
+                ImplicitType=Date }
+
+    { 50006;3  ;Field     ;
+                SourceExpr="Warranty Duration";
+                ImplicitType=DateFormula }
+
+    { 50008;3  ;Field     ;
+                SourceExpr="Warranty End Date";
+                ImplicitType=Date }
+
+    { 50004;3  ;Field     ;
+                SourceExpr="Order Estimation";
+                ImplicitType=Integer }
+
+    { 50005;3  ;Field     ;
+                SourceExpr=Priority;
+                ImplicitType=Option }
+
+    { 50052;3  ;Field     ;
+                SourceExpr="Post. Sales Inv. Amount Adv.";
+                ImplicitType=Decimal }
+
+    { 50055;3  ;Field     ;
+                CaptionML=[DEU=Geb. AZ VK Gutschriften Betrag;
+                           ENU=Post. Sales CrM. Amount Adv.];
+                SourceExpr="Post. Sales CrM. Amount Adv.";
+                ImplicitType=Decimal }
+
+    { 50056;3  ;Field     ;
+                SourceExpr="No. of archived Purch. Orders";
+                ImplicitType=Integer }
+
+    { 50053;3  ;Field     ;
+                SourceExpr="Job Proceeds";
+                ImplicitType=Decimal }
+
+    { 50078;3  ;Field     ;
+                SourceExpr="Product Comm. Grp. Code";
+                ImplicitType=Code10 }
+
+    { 50079;3  ;Field     ;
+                SourceExpr="Commission Posted (SP)";
+                ImplicitType=Boolean }
+
+    { 50080;3  ;Field     ;
+                SourceExpr="Commission Posted (SP2)";
+                ImplicitType=Boolean }
+
+    { 50086;3  ;Field     ;
+                SourceExpr="Audit Result";
+                ImplicitType=Decimal }
+
+    { 50087;3  ;Field     ;
+                SourceExpr="Optional Audit Result";
+                ImplicitType=Decimal }
+
+    { 50016;2  ;Group     ;
+                CaptionML=[DEU=Hîrmann Logistik;
+                           ENU=Hîrmann Logistik];
+                Visible=HLGFieldVisible;
+                GroupType=Group }
+
+    { 50057;3  ;Field     ;
+                SourceExpr="No. of Sub Jobs";
+                Visible=HLGFieldVisible;
+                ImplicitType=Integer }
+
+    { 60001;3  ;Group     ;
+                GroupType=Group }
+
+    { 60000;4  ;Group     ;
+                GroupType=GridLayout;
+                Layout=Columns }
+
+    { 60002;5  ;Group     ;
+                GroupType=Group }
+
+    { 50060;6  ;Field     ;
+                SourceExpr=Strategy;
+                Visible=HLGFieldVisible;
+                MultiLine=Yes;
+                ImplicitType=Text250 }
+
+    { 50058;6  ;Field     ;
+                SourceExpr="Job Content";
+                Visible=HLGFieldVisible;
+                MultiLine=Yes;
+                ImplicitType=Text250 }
+
+    { 50059;3  ;Field     ;
+                SourceExpr="Job Phase";
+                Visible=HLGFieldVisible;
+                ImplicitType=Code20 }
+
+    { 50061;3  ;Field     ;
+                SourceExpr=PM;
+                Visible=HLGFieldVisible;
+                ImplicitType=Boolean }
+
+    { 50064;3  ;Field     ;
+                SourceExpr="AT FT";
+                Visible=HLGFieldVisible;
+                ImplicitType=Boolean }
+
+    { 50065;3  ;Field     ;
+                SourceExpr="AT RGB";
+                Visible=HLGFieldVisible;
+                ImplicitType=Boolean }
+
+    { 50066;3  ;Field     ;
+                SourceExpr="HiLIS WMS";
+                Visible=HLGFieldVisible;
+                ImplicitType=Boolean }
+
+    { 50067;3  ;Field     ;
+                SourceExpr="No. of FT-Drives";
+                Visible=HLGFieldVisible;
+                ImplicitType=Decimal }
+
+    { 50068;3  ;Field     ;
+                SourceExpr="Storage Type";
+                Visible=HLGFieldVisible;
+                ImplicitType=Option }
+
+    { 50069;3  ;Field     ;
+                SourceExpr="No. of Pitches";
+                Visible=HLGFieldVisible;
+                ImplicitType=Decimal }
+
+    { 50070;3  ;Field     ;
+                SourceExpr="No. of Robots";
+                Visible=HLGFieldVisible;
+                ImplicitType=Decimal }
+
+    { 50071;3  ;Field     ;
+                SourceExpr=Penalized;
+                Visible=HLGFieldVisible;
+                ImplicitType=Boolean }
+
+    { 50072;3  ;Field     ;
+                SourceExpr="Start of Assembly";
+                Visible=HLGFieldVisible;
+                ImplicitType=Date }
+
+    { 50073;3  ;Field     ;
+                SourceExpr=SOP;
+                Visible=HLGFieldVisible;
+                ImplicitType=Date }
+
+    { 50074;3  ;Field     ;
+                SourceExpr=DB1;
+                Visible=HLGFieldVisible;
+                ImplicitType=Decimal }
+
+    { 50075;3  ;Field     ;
+                SourceExpr=DB2;
+                Visible=HLGFieldVisible;
+                ImplicitType=Decimal }
+
+    { 50076;3  ;Field     ;
+                SourceExpr="No. of RBG";
+                Visible=HLGFieldVisible;
+                ImplicitType=Decimal }
+
+    { 50054;3  ;Field     ;
+                SourceExpr="VT Job No.";
+                Visible=HLGFieldVisible;
+                ImplicitType=Code20 }
+
+    { 50081;3  ;Field     ;
+                SourceExpr="No. of Ports";
+                ImplicitType=Decimal }
+
+    { 50082;3  ;Field     ;
+                SourceExpr="Bin Size";
+                ImplicitType=Option }
+
+    { 50083;3  ;Field     ;
+                SourceExpr="ERP System Customer";
+                ImplicitType=Text50 }
+
+    { 50084;3  ;Field     ;
+                SourceExpr="Goods in /h";
+                ImplicitType=Decimal }
+
+    { 50085;3  ;Field     ;
+                SourceExpr="Picks /h";
+                ImplicitType=Decimal }
+
+    { 50089;3  ;Field     ;
+                SourceExpr="Job Classification";
+                ImplicitType=Option }
+
+    { 50062;2  ;Group     ;
+                CaptionML=[DEU=Projektauswertung;
+                           ENU=Job Reporting];
+                Description=KVS New;
+                GroupType=Group }
+
+    { 50063;3  ;Field     ;
+                SourceExpr="Quote Value (LCY)";
+                ImplicitType=Decimal }
+
+    { 50018;1  ;Part      ;
+                Name=QueryPart;
+                CaptionML=[DEU=DMS-Dokumente;
+                           ENU=DMS-Documents];
+                Description=ECM;
+                PagePartID=Page5408926;
+                Visible=FALSE;
+                PartType=Page }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -1012,6 +1714,15 @@ OBJECT Page 88 Job Card
                 PartType=System;
                 SystemPartID=Notes }
 
+    { 50017;1  ;Part      ;
+                Name=FilePlan;
+                CaptionML=[DEU=Aktenplan;
+                           ENU=File Plan];
+                Description=ECM;
+                PagePartID=Page5408929;
+                Visible=FALSE;
+                PartType=Page }
+
   }
   CODE
   {
@@ -1022,6 +1733,16 @@ OBJECT Page 88 Job Card
       _KFW_@5487186 : Integer;
       ChangeLogLib@5487185 : Codeunit 5048751;
       IsCountyVisible@1002 : Boolean;
+      TextSubJobExists@50001 : TextConst 'DEU=Es sind keine Projekte mit %1 verknÅpft.;ENU=No Jobs are linked to %1.';
+      TextErrExcelMap@50000 : TextConst 'DEU=Es wurden keine Excel - Mappings gefunden.;ENU=No Excel Mapping Definitions found.';
+      _ECM_@50002 : Boolean;
+      FilePlanActive@50004 : Boolean INDATASET;
+      QueryActive@50003 : Boolean INDATASET;
+      _KVS_@50006 : Boolean;
+      SkipPageClosingConfirm@50007 : Boolean;
+      HISText001@50005 : TextConst 'DEU=Es konnte kein Projektstrukturplan fÅr Projekt %1 gefunden werden;ENU=No PSP Header exists for Job %1';
+      _HISV_@50008 : Boolean;
+      HLGFieldVisible@50009 : Boolean;
 
     LOCAL PROCEDURE BilltoCustomerNoOnAfterValidat@19044114();
     BEGIN
@@ -1033,6 +1754,24 @@ OBJECT Page 88 Job Card
       DocumentNoVisibility@1000 : Codeunit 1400;
     BEGIN
       NoFieldVisible := DocumentNoVisibility.JobNoIsVisible;
+    END;
+
+    LOCAL PROCEDURE _KVSF_@50001();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE _HIS_@50000();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetHLGFieldsVisible@50002();
+    VAR
+      JobSetup@50000 : Record 315;
+    BEGIN
+      // HIS.DAKO++
+      JobSetup.GET;
+      HLGFieldVisible := JobSetup."Use HLG Job Fields";
+      // HIS.DAKO--
     END;
 
     BEGIN

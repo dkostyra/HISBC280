@@ -1,11 +1,5 @@
 pageextension 50034 "HISResource Groups" extends "Resource Groups"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-06  stw     51           New Field Effort Type
     layout
     {
         addafter(Name)
@@ -13,7 +7,6 @@ pageextension 50034 "HISResource Groups" extends "Resource Groups"
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 ApplicationArea = All;
-
                 Visible = false;
             }
         }

@@ -1,11 +1,5 @@
 pageextension 50018 "HISAssembly BOM" extends "Assembly BOM"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-08  stw     1042         Insert field Item."Description 2"
     layout
     {
         addafter(Description)
@@ -22,19 +16,13 @@ pageextension 50018 "HISAssembly BOM" extends "Assembly BOM"
     var
         Item: Record Item;
 
-    local procedure _KVSF_()
-    begin
-    end;
-
     local procedure GetItem()
     begin
-        // START KVS001.stw
         if Rec.Type = Rec.Type::Item then begin
             if not Item.Get(Rec."No.") then
                 Item.Init();
         end else
             Item.Init();
-        // STOP KVS001.stw
     end;
 }
 

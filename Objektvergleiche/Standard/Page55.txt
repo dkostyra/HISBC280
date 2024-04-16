@@ -2,9 +2,10 @@ OBJECT Page 55 Purch. Invoice Subform
 {
   OBJECT-PROPERTIES
   {
-    Date=23.06.21;
-    Time=12:00:00;
-    Version List=NAVW114.22,ZPE14.00.30,OPP365.17.00;
+    Date=09.01.24;
+    Time=13:59:56;
+    Modified=Yes;
+    Version List=NAVW114.22,ZPE14.00.30,OPP365.17.00,HIS14.04,KVS14.37;
   }
   PROPERTIES
   {
@@ -325,6 +326,46 @@ OBJECT Page 55 Purch. Invoice Subform
                                  NavigateDocProcID;
                                END;
                                 }
+      { 50005   ;3   ;Action    ;
+                      Name=HISShowPurchOrder;
+                      CaptionML=[DEU=Bestellung anzeigen;
+                                 ENU=Show Purchase Order];
+                      Image=Order;
+                      OnAction=BEGIN
+                                 //dako++
+                                 HISManagement.OpenRelatedPurchOrder(0,"Document No.","Line No.","Order No.","Order Line No.");
+                                 //dako--
+                               END;
+                                }
+      { 50003   ;3   ;Action    ;
+                      Name=Equipment Card;
+                      CaptionML=[DEU=Inventarkarte;
+                                 ENU=Equipment Card];
+                      Image=MaintenanceRegistrations;
+                      OnAction=VAR
+                                 rEq@50000 : Record 50012;
+                                 txtConfEqNew@50002 : TextConst 'DEU=Mîchten Sie eine neue Ausstattungskarte erstellen fÅr %1 %2?;ENU=Do you want to create a new Equipment Card for %1 %2?';
+                               BEGIN
+                                 // HIS390.DAKO++
+                                 rEq.InsertFromPurchOrder(Rec);
+                                 // HIS390.DAKO--
+                               END;
+                                }
+      { 50007   ;3   ;Action    ;
+                      Name=Equipment Group;
+                      CaptionML=[DEU=Inventargruppe erstellen...;
+                                 ENU=Equipment Group];
+                      Image=MaintenanceRegistrations;
+                      OnAction=VAR
+                                 pEqAss@50000 : Page 50079;
+                               BEGIN
+                                 // HIS410.DAKO++
+                                 pEqAss.LOOKUPMODE(TRUE);
+                                 pEqAss.SetSourceDocument(1,"Document No.");
+                                 pEqAss.RUNMODAL;
+                                 // HIS410.DAKO--
+                               END;
+                                }
       { 5487187 ;2   ;ActionGroup;
                       CaptionML=[DEU=Belegtexte;
                                  ENU=Document Texts];
@@ -422,6 +463,29 @@ OBJECT Page 55 Purch. Invoice Subform
                       Promoted=Yes;
                       PromotedIsBig=Yes;
                       Image=FixedAssets }
+      { 50009   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Beschreibung...;
+                                 ENU=Description..] }
+      { 50010   ;2   ;Action    ;
+                      Name=Keep Description;
+                      CaptionML=[DEU=Beschreibung beibehalten;
+                                 ENU=Keep Description];
+                      OnAction=BEGIN
+                                 // HIS.DAKO++
+                                 PurchSI.SetDecision(goDescrDecision::"Keep Description");
+                                 // HIS.DAKO--
+                               END;
+                                }
+      { 50011   ;2   ;Action    ;
+                      Name=Overwrite Description;
+                      CaptionML=[DEU=Beschreibung Åberschreiben;
+                                 ENU=Overwrite Description];
+                      OnAction=BEGIN
+                                 // HIS.DAKO++
+                                 PurchSI.SetDecision(goDescrDecision::"Overwrite Description");
+                                 // HIS.DAKO--
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -632,6 +696,10 @@ OBJECT Page 55 Purch. Invoice Subform
 
                 ShowMandatory=Type <> Type::" ";
                 ImplicitType=Text100 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Description 2";
+                ImplicitType=Text50 }
 
     { 78  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code an, der erklÑrt, warum der Artikel zurÅckgesendet wurde.;
@@ -1027,6 +1095,16 @@ OBJECT Page 55 Purch. Invoice Subform
                 SourceExpr="Document Process ID";
                 ImplicitType=Code20 }
 
+    { 50002;2  ;Field     ;
+                Lookup=Yes;
+                DrillDown=No;
+                AssistEdit=No;
+                BlankZero=Yes;
+                Description=HIS New;
+                SourceExpr="Invoice Line Relationship";
+                LookupPageID=Purchase Line Relationships;
+                ImplicitType=Integer }
+
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des zugehîrigen Fertigungsauftrags an.;
                            ENU=Specifies the number of the related production order.];
@@ -1166,6 +1244,18 @@ OBJECT Page 55 Purch. Invoice Subform
 
                 ImplicitType=Code10 }
 
+    { 50001;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Guarantee Statement No.";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Guarantee Statement Status";
+                Visible=FALSE;
+                ImplicitType=Option }
+
     { 62  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code fÅr Shortcutdimension 1 an (einer der zwei globalen Dimensionscodes, die Sie im Fenster "Finanzbuchhaltung Einrichtung" eingerichtet haben).;
                            ENU=Specifies the code for Shortcut Dimension 1, which is one of two global dimension codes that you set up in the General Ledger Setup window.];
@@ -1278,6 +1368,18 @@ OBJECT Page 55 Purch. Invoice Subform
                            END;
                             }
 
+    { 50006;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Gen. Prod. Posting Group";
+                Visible=FALSE;
+                Editable=FALSE;
+                ImplicitType=Code20 }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Purch. Account";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Belegnummer an.;
                            ENU=Specifies the document number.];
@@ -1321,6 +1423,7 @@ OBJECT Page 55 Purch. Invoice Subform
                            END;
 
                 ImplicitType=Boolean }
+
 
     { 39  ;1   ;Group     ;
                 GroupType=Group }
@@ -1459,6 +1562,10 @@ OBJECT Page 55 Purch. Invoice Subform
       _KFW_@5487187 : Boolean;
       PurchaseLib@5487186 : Codeunit 5048883;
       PurchPriceLib@5487185 : Codeunit 5048889;
+      _HISV_@50000 : Boolean;
+      HISManagement@50001 : Codeunit 50005;
+      PurchSI@50002 : Codeunit 50029;
+      goDescrDecision@50003 : ' ,Keep Description,Overwrite Description';
 
     [External]
     PROCEDURE ApproveCalcInvDisc@7();

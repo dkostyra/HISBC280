@@ -30,6 +30,8 @@ OBJECT Page 31 Item List
                  SocialListeningSetup@1002 : Record 870;
                  CRMIntegrationManagement@1000 : Codeunit 5330;
                  ClientTypeManagement@1001 : Codeunit 4030;
+                 _ECMLoc_@50000 : Boolean;
+                 ECMManagementLoc@50001 : Codeunit 50052;
                BEGIN
                  CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
                  WITH SocialListeningSetup DO
@@ -37,6 +39,11 @@ OBJECT Page 31 Item List
                  IsFoundationEnabled := ApplicationAreaMgmtFacade.IsFoundationEnabled;
                  SetWorkflowManagementEnabledState;
                  IsOnPhone := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
+
+                 // START ECM001.stw
+                 FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Item,2);
+                 QueryActive := ECMManagementLoc.ECMActive(DATABASE::Item,1);
+                 // STOP ECM001.stw
                END;
 
     OnFindRecord=VAR
@@ -69,6 +76,7 @@ OBJECT Page 31 Item List
                        EnableControls;
                        IF IsNonInventoriable THEN
                          Inventory := 0;
+                       NoOfDuplicates := CalcDuplicates;
                      END;
 
     OnAfterGetCurrRecord=VAR
@@ -93,6 +101,15 @@ OBJECT Page 31 Item List
 
                            // Contextual Power BI FactBox: send data to filter the report in the FactBox
                            CurrPage."Power BI Report FactBox".PAGE.SetCurrentListSelection("No.",FALSE,PowerBIVisible);
+
+                           // START ECM001.stw
+                           IF FilePlanActive THEN BEGIN
+                             CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,0,TRUE,CurrPage.OBJECTID);
+                             CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+                           END;
+                           IF QueryActive THEN
+                             CurrPage.QueryPart.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE), 0,CurrPage.OBJECTID);
+                           // STOP ECM001.stw
                          END;
 
     ActionList=ACTIONS
@@ -691,6 +708,13 @@ OBJECT Page 31 Item List
                                  ItemTemplate.UpdateItemsFromTemplate(Item);
                                END;
                                 }
+      { 50000   ;1   ;Action    ;
+                      Name=EPlan Import Worksheet;
+                      CaptionML=[DEU=EPlan Import;
+                                 ENU=EPlan Import Worksheet];
+                      Description=HIS New;
+                      RunObject=Page 50050;
+                      Image=Import }
       { 142     ;1   ;ActionGroup;
                       CaptionML=[DEU=Bildschirm;
                                  ENU=Display] }
@@ -1689,6 +1713,21 @@ OBJECT Page 31 Item List
                       RunPageView=SORTING(Item No.);
                       RunPageLink=Item No.=FIELD(No.);
                       Image=SKU }
+      { 50013   ;2   ;Action    ;
+                      Name=Barcode Print;
+                      CaptionML=[DEU=Barcode Druck...;
+                                 ENU=Barcode Print...];
+                      OnAction=VAR
+                                 rItem@50000 : Record 27;
+                                 pPrint@50001 : Page 50113;
+                               BEGIN
+                                 // HIS.DAKO++
+                                 CurrPage.SETSELECTIONFILTER(rItem);
+                                 pPrint.SetItems(rItem);
+                                 pPrint.RUNMODAL;
+                                 // HIS.DAKO--
+                               END;
+                                }
       { 60      ;1   ;ActionGroup;
                       CaptionML=[DEU=Service;
                                  ENU=Service];
@@ -1821,12 +1860,22 @@ OBJECT Page 31 Item List
                 SourceExpr="No.";
                 ImplicitType=Code20 }
 
+    { 50001;2  ;Field     ;
+                Description=HIS NEw;
+                SourceExpr="No. 2";
+                ImplicitType=Code20 }
+
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Artikels an.;
                            ENU=Specifies a description of the item.];
                 ApplicationArea=#All;
                 SourceExpr=Description;
                 ImplicitType=Text100 }
+
+    { 50002;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Description 2";
+                ImplicitType=Text50 }
 
     { 106 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Artikelkarte eine physische Lagereinheit (Bestand) repr„sentiert, eine Arbeitszeiteinheit (Service) oder eine physische Einheit, die nicht im Lagerbestand (ein Bestand) verfolgt wird.;
@@ -2026,6 +2075,15 @@ OBJECT Page 31 Item List
                 Visible=FALSE;
                 ImplicitType=Text20 }
 
+    { 50003;2  ;Field     ;
+                Description=HIS NEw;
+                SourceExpr="Vendor Name";
+                ImplicitType=Text100 }
+    { 50004;2  ;Field     ;
+                Description=HIS NEw;
+                SourceExpr="Qty. to Complete PSA Budget";
+                ImplicitType=Decimal }
+
     { 1140003;2;Field     ;
                 ApplicationArea=#KVSBasic;
                 SourceExpr="Sales Blocked";
@@ -2169,6 +2227,40 @@ OBJECT Page 31 Item List
                 Visible=FALSE;
                 ImplicitType=Code10 }
 
+    { 50010;2  ;Field     ;
+                Name=NoOfDuplicates;
+                CaptionML=[DEU=Anzahl Duplikate;
+                           ENU=No. of Duplicates];
+                SourceExpr=NoOfDuplicates;
+                OnLookup=VAR
+                           rItem@50001 : Record 27;
+                           ItemList@50002 : Page 31;
+                         BEGIN
+                           rItem.SETFILTER("No.",'<>%1',Rec."No.");
+                           IF Rec.Description <> '' THEN BEGIN
+                             rItem.SETRANGE(Description,Rec.Description);
+                             IF rItem.FINDSET THEN REPEAT
+                               rItem.MARK(TRUE);
+                             UNTIL rItem.NEXT = 0;
+                             rItem.SETRANGE(Description);
+                           END;
+                           IF Rec."Vendor Item No." <> '' THEN BEGIN
+                             rItem.SETRANGE("Vendor Item No.",Rec."Vendor Item No.");
+                             IF rItem.FINDSET THEN REPEAT
+                               rItem.MARK(TRUE);
+                             UNTIL rItem.NEXT = 0;
+                             rItem.SETRANGE("Vendor Item No.");
+                           END;
+                           rItem.MARKEDONLY(TRUE);
+                           IF rItem.FINDSET THEN BEGIN
+                             ItemList.SETRECORD(rItem);
+                             ItemList.SETTABLEVIEW(rItem);
+                             ItemList.RUNMODAL;
+                           END;
+                         END;
+
+                ImplicitType=Integer }
+
     { 31  ;2   ;Field     ;
                 CaptionML=[DEU=Standard-Abgrenzungsvorlage;
                            ENU=Default Deferral Template];
@@ -2178,6 +2270,29 @@ OBJECT Page 31 Item List
                 SourceExpr="Default Deferral Template Code";
                 Importance=Additional;
                 ImplicitType=Code10 }
+
+    { 50008;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Effort Type Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50011;2  ;Field     ;
+                SourceExpr="Latest Direct Unit Cost";
+                ImplicitType=Decimal }
+
+    { 50012;2  ;Field     ;
+                SourceExpr="Latest Unit Price";
+                ImplicitType=Decimal }
+
+    { 50009;2  ;Part      ;
+                Name=QueryPart;
+                CaptionML=[DEU=DMS-Documents;
+                           ENU=DMS-Dokumente];
+                Description=ECM;
+                PagePartID=Page5408926;
+                Visible=FALSE;
+                PartType=Page }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -2286,6 +2401,14 @@ OBJECT Page 31 Item List
                 PartType=System;
                 SystemPartID=Notes }
 
+    { 50007;1  ;Part      ;
+                Name=FilePlan;
+                CaptionML=[DEU=Aktenplan;
+                           ENU=File Plan];
+                Description=ECM;
+                PagePartID=Page5408929;
+                PartType=Page }
+
   }
   CODE
   {
@@ -2319,6 +2442,10 @@ OBJECT Page 31 Item List
       IsNonInventoriable@1006 : Boolean INDATASET;
       IsInventoriable@1005 : Boolean INDATASET;
       RunOnPickItem@1026 : Boolean;
+      _ECM_@50003 : Integer;
+      FilePlanActive@50002 : Boolean INDATASET;
+      QueryActive@50001 : Boolean INDATASET;
+      NoOfDuplicates@50000 : Integer;
 
     [External]
     PROCEDURE SelectActiveItems@180() : Text;

@@ -1,22 +1,5 @@
 pageextension 50036 "HISResource List" extends "Resource List"
 {
-    // #1..6
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-06  stw     51           New Field Effort Type
-    //                                      Fields "Global Dimension 1/2 Code" added
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS354  2021-11-04  DAKO    200060142    New Fields "Blocked", "Blocked since"
-    // 002 HIS389  2022-02-07  DAKO    200065501    New page Actions "Equipment Responsibilities","Equipment Card"
     layout
     {
         addafter("Default Deferral Template Code")
@@ -24,28 +7,23 @@ pageextension 50036 "HISResource List" extends "Resource List"
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 ApplicationArea = All;
-
             }
             field("HISGlobal Dimension 1 Code"; Rec."Global Dimension 1 Code")
             {
                 ApplicationArea = All;
-
             }
             field("HISGlobal Dimension 2 Code"; Rec."Global Dimension 2 Code")
             {
                 ApplicationArea = All;
-
                 Visible = false;
             }
             field(HISBlocked; Rec.Blocked)
             {
                 ApplicationArea = All;
-
             }
             field("HISBlocked Since"; Rec."HISBlocked Since")
             {
                 ApplicationArea = All;
-
             }
             field("HISResponsibility Center"; Rec."HISResponsibility Center")
             {
@@ -128,7 +106,6 @@ pageextension 50036 "HISResource List" extends "Resource List"
                     fEq: Page "HISEquipment Card";
                     txtConfEqNew: Label 'Do you want to create a new Equipment Card for %1 %2?';
                 begin
-                    // HIS215.DAKO++
                     rEq.SetRange(Type, rEq.Type::Resource);
                     rEq.SetRange("No.", Rec."No.");
                     if not rEq.FindFirst() then begin
@@ -138,7 +115,6 @@ pageextension 50036 "HISResource List" extends "Resource List"
                         fEq.SetTableView(rEq);
                         fEq.RunModal();
                     end;
-                    // HIS215.DAKO--
                 end;
             }
             action("HISEquipment Responsibility")

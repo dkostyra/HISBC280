@@ -1,22 +1,5 @@
 pageextension 50019 "HISGeneral Journal" extends "General Journal"
 {
-    // #1..42
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-08  stw     207          Action added: HR Works
-    //                         1304         Action added: CSV Import
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS153  2020-11-19  DAKO    HIS153       New Action for HRWorks Import HLG
-    // 002 HIS200  2021-02-04  DAKO    HIS200       New Action for X2Excel Import/Export
     actions
     {
         addafter("Insert Conv. LCY Rndg. Lines")
@@ -25,19 +8,16 @@ pageextension 50019 "HISGeneral Journal" extends "General Journal"
             {
                 ApplicationArea = All;
                 Caption = 'CSV Import';
-
                 Image = Import;
-                //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedCategory = Process;
+                Promoted = true;
+                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
                     OPPCSVPortLoc: Record "OPP CSV Port";
                 begin
-                    // START KVS001.stw
                     OPPCSVPortLoc.SetRange("Table Caption", Rec.TableCaption);
                     Page.Run(Page::"OPP CSV Port List", OPPCSVPortLoc);
-                    // STOP KVS001.stw
                 end;
             }
         }
@@ -51,7 +31,6 @@ pageextension 50019 "HISGeneral Journal" extends "General Journal"
                 Promoted = true;
                 PromotedCategory = Process;
                 PromotedIsBig = true;
-
 
                 trigger OnAction()
                 var
@@ -70,10 +49,8 @@ pageextension 50019 "HISGeneral Journal" extends "General Journal"
                 var
                     ImportTEAccountingLoc: XmlPort "HISImport TE Accounting";
                 begin
-                    // START KVS001.stw
                     ImportTEAccountingLoc.SetGenJnlLineInfo(Rec."Journal Template Name", Rec."Journal Batch Name");
                     ImportTEAccountingLoc.Run();
-                    // STOP KVS001.stw
                 end;
             }
             action("HISHR Works Import HLG")
@@ -86,10 +63,8 @@ pageextension 50019 "HISGeneral Journal" extends "General Journal"
                 var
                     ImportTEAccountingHLGLoc: XmlPort "HISImport TE Accounting HLG";
                 begin
-                    // HIS153.DAKO++
                     ImportTEAccountingHLGLoc.SetGenJnlLineInfo(Rec."Journal Template Name", Rec."Journal Batch Name");
                     ImportTEAccountingHLGLoc.Run();
-                    // HIS153.DAKO--
                 end;
             }
         }
@@ -123,4 +98,3 @@ pageextension 50019 "HISGeneral Journal" extends "General Journal"
         }
     }
 }
-

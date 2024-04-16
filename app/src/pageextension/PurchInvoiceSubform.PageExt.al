@@ -19,7 +19,7 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
     // ---------------------------------------------------------------
     // No. Date        Dev  ToDo         Description
     // ---------------------------------------------------------------
-    // 001 2023-10-06  stw  HOER99-1763  Add Advance Field (this subpage page is also used in CDC Document with image)
+    // 001 2023-10-06  stw  HOER99-1763  Add Advance Field (this subpage page is also used in CDC Documnt with image)e
     layout
     {
         modify("Unit Price (LCY)")
@@ -44,7 +44,6 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
                 ApplicationArea = All;
                 AssistEdit = false;
                 BlankZero = true;
-
                 DrillDown = false;
                 Lookup = true;
                 LookupPageId = "HISPurchase Line Relationships";
@@ -82,27 +81,27 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
         }
         addafter(ShortcutDimCode8)
         {
-            //     field("HISAdvance Document Type"; "Advance Document Type")
-            //     {
-            //         Editable = false;
-            //         Visible = false;
-            //     }
-            //     field("HISAdv. Source Type"; "Adv. Source Type")
-            //     {
-            //         Editable = false;
-            //         Visible = false;
-            //     }
-            //     field("HISAdv. Source No."; "Adv. Source No.")
-            //     {
-            //         Editable = false;
-            //         Visible = false;
-            //     }
-            field("HISEntry No. Planning Entry"; Rec."KVSADVEntry No. Planning Entry")
-            {
-                ApplicationArea = All;
-                Editable = false;
-                Visible = false;
-            }
+            // field("HISAdvance Document Type"; Rec."KVSADVAdvance Document Type")
+            // {
+            //     Editable = false;
+            //     Visible = false;
+            // }
+            // field("HISAdv. Source Type"; "Adv. Source Type")
+            // {
+            //     Editable = false;
+            //     Visible = false;
+            // }
+            // field("HISAdv. Source No."; "Adv. Source No.")
+            // {
+            //     Editable = false;
+            //     Visible = false;
+            // }
+            // field("HISEntry No. Planning Entry"; Rec."KVSADVEntry No. Planning Entry")
+            // {
+            //     ApplicationArea = All;
+            //     Editable = false;
+            //     Visible = false;
+            // }
         }
     }
     actions
@@ -117,9 +116,7 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
 
                 trigger OnAction()
                 begin
-                    //dako++
                     HISManagement.OpenRelatedPurchOrder(0, Rec."Document No.", Rec."Line No.", Rec."Order No.", Rec."Order Line No.");
-                    //dako--
                 end;
             }
             action("HISEquipment Card")
@@ -132,9 +129,7 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
                 var
                     rEq: Record HISEquipment;
                 begin
-                    // HIS390.DAKO++
                     rEq.InsertFromPurchOrder(Rec);
-                    // HIS390.DAKO--
                 end;
             }
             action("HISEquipment Group")
@@ -147,11 +142,9 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
                 var
                     pEqAss: Page "HISEquipment Assign";
                 begin
-                    // HIS410.DAKO++
                     pEqAss.LookupMode(true);
                     pEqAss.SetSourceDocument(1, Rec."Document No.");
                     pEqAss.RunModal();
-                    // HIS410.DAKO--
                 end;
             }
         }
@@ -167,9 +160,7 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
 
                     trigger OnAction()
                     begin
-                        // HIS.DAKO++
                         PurchSI.SetDecision(goDescrDecision::"Keep Description");
-                        // HIS.DAKO--
                     end;
                 }
                 action("HISOverwrite Description")
@@ -179,9 +170,7 @@ pageextension 50032 "HISPurch. Invoice Subform" extends "Purch. Invoice Subform"
 
                     trigger OnAction()
                     begin
-                        // HIS.DAKO++
                         PurchSI.SetDecision(goDescrDecision::"Overwrite Description");
-                        // HIS.DAKO--
                     end;
                 }
             }

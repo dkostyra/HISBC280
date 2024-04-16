@@ -63,31 +63,13 @@ pageextension 50037 "HISJob Card" extends "Job Card"
         {
             AssistEdit = true;
             Description = 'KVS AssistEdit True';
+
+            trigger OnAssistEdit()
+            begin
+                if Rec.AssistEditWithoutWriting(xRec) then
+                    CurrPage.Update();
+            end;
         }
-
-        //Unsupported feature: Code Modification on ""No."(Control 2).OnAssistEdit".
-
-        //trigger "(Control 2)()
-        //Parameters and return type have not been exported.
-        //>>>> ORIGINAL CODE:
-        //begin
-        /*
-        if AssistEdit(xRec) then
-          CurrPage.Update;
-        */
-        //end;
-        //>>>> MODIFIED CODE:
-        //begin
-        /*
-        // START KVS001.stw
-        if AssistEditWithoutWriting(xRec) then begin
-          CurrPage.Update(true);
-        end;
-        // IF AssistEdit(xRec) THEN
-        //   CurrPage.UPDATE;
-        // STOP KVS001.stw
-        */
-        //end;
         addafter(status)
         {
             field(HISLost; Rec.HISLost)
@@ -131,109 +113,85 @@ pageextension 50037 "HISJob Card" extends "Job Card"
             {
                 ApplicationArea = All;
 
-
                 trigger OnValidate()
                 begin
-                    // START KVS001.stw
                     if Rec."HISIndividual Field Caption 1" <> xRec."HISIndividual Field Caption 1" then
                         CurrPage.Update(true);
-                    // STOP KVS001.stw
                 end;
             }
             field("HISIndividual Field Value 1"; Rec."HISIndividual Field Value 1")
             {
                 ApplicationArea = All;
-
             }
             field("HISIndividual Field Caption 2"; Rec."HISIndividual Field Caption 2")
             {
                 ApplicationArea = All;
 
-
                 trigger OnValidate()
                 begin
-                    // START KVS001.stw
                     if Rec."HISIndividual Field Caption 2" <> xRec."HISIndividual Field Caption 2" then
                         CurrPage.Update(true);
-                    // STOP KVS001.stw
                 end;
             }
             field("HISIndividual Field Value 2"; Rec."HISIndividual Field Value 2")
             {
                 ApplicationArea = All;
-
             }
             field("HISIndividual Field Caption 3"; Rec."HISIndividual Field Caption 3")
             {
                 ApplicationArea = All;
 
-
                 trigger OnValidate()
                 begin
-                    // START KVS001.stw
                     if Rec."HISIndividual Field Caption 3" <> xRec."HISIndividual Field Caption 3" then
                         CurrPage.Update(true);
-                    // STOP KVS001.stw
                 end;
             }
             field("HISIndividual Field Value 3"; Rec."HISIndividual Field Value 3")
             {
                 ApplicationArea = All;
-
             }
             field("HISIndividual Field Caption 4"; Rec."HISIndividual Field Caption 4")
             {
                 ApplicationArea = All;
 
-
                 trigger OnValidate()
                 begin
-                    // START KVS001.stw
                     if Rec."HISIndividual Field Caption 4" <> xRec."HISIndividual Field Caption 4" then
                         CurrPage.Update(true);
-                    // STOP KVS001.stw
                 end;
             }
             field("HISIndividual Field Value 4"; Rec."HISIndividual Field Value 4")
             {
                 ApplicationArea = All;
-
             }
             field("HISIndividual Field Caption 5"; Rec."HISIndividual Field Caption 5")
             {
                 ApplicationArea = All;
 
-
                 trigger OnValidate()
                 begin
-                    // START KVS001.stw
                     if Rec."HISIndividual Field Caption 5" <> xRec."HISIndividual Field Caption 5" then
                         CurrPage.Update(true);
-                    // STOP KVS001.stw
                 end;
             }
             field("HISIndividual Field Value 5"; Rec."HISIndividual Field Value 5")
             {
                 ApplicationArea = All;
-
             }
             field("HISIndividual Field Caption 6"; Rec."HISIndividual Field Caption 6")
             {
                 ApplicationArea = All;
 
-
                 trigger OnValidate()
                 begin
-                    // START KVS001.stw
                     if Rec."HISIndividual Field Caption 6" <> xRec."HISIndividual Field Caption 6" then
                         CurrPage.Update(true);
-                    // STOP KVS001.stw
                 end;
             }
             field("HISIndividual Field Value 6"; Rec."HISIndividual Field Value 6")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter(Status)
@@ -241,24 +199,20 @@ pageextension 50037 "HISJob Card" extends "Job Card"
             field("HISJob Loss Reason Code"; Rec."HISJob Loss Reason Code")
             {
                 ApplicationArea = All;
-
             }
             field("HISJob Loss Reason Description"; Rec."HISJob Loss Reason Description")
             {
                 ApplicationArea = All;
-
                 DrillDown = false;
             }
             field("HISFinal Invoice Created"; Rec."HISFinal Invoice Created")
             {
                 ApplicationArea = All;
-
             }
-            // ToDo : Advance payment
-            // field("HISDeactivated with Cl. Invoice"; Rec."Deactivated with Cl. Invoice")
-            // {
-            //     
-            // }
+            field("HISDeactivated with Cl. Invoice"; Rec."HISDeactivated with Cl Invoice")
+            {
+                ApplicationArea = All;
+            }
         }
         addafter(Posted)
         {
@@ -269,34 +223,27 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 field("HISBusiness Area"; Rec."HISBusiness Area")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISOutline Agreement No."; Rec."HISOutline Agreement No.")
                 {
                     ApplicationArea = All;
 
-
                     trigger OnValidate()
                     begin
-                        // START KVS001.stw
                         CurrPage.SaveRecord();
-                        // STOP KVS001.stw
                     end;
                 }
                 field("HISJob Posting in Quote"; Rec."HISJob Posting in Quote")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISCredit Booking"; Rec."HISCredit Booking")
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISPostings Allowed Until"; Rec."HISPostings Allowed Until")
                 {
                     ApplicationArea = All;
-
                     Editable = not Rec."KVSPSAClosing Invoice created";
                 }
                 field("HISRequest Date"; Rec."HISRequest Date")
@@ -344,11 +291,14 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     ApplicationArea = All;
                 }
                 // ToDo : Advance Payment
-                // field("HISPost. Sales Inv. Amount Adv."; Rec. "Post. Sales Inv. Amount Adv.") { }
-                // field("HISPost. Sales CrM. Amount Adv."; Rec."Post. Sales CrM. Amount Adv.")
-                // {
-                //     Caption = 'Post. Sales CrM. Amount Adv.';
-                // }
+                field("HISPost. Sales Inv. Amount Adv."; Rec.HISPostSalesInvAmountAdv)
+                {
+                    ApplicationArea = All;
+                }
+                field("HISPost. Sales CrM. Amount Adv."; Rec.HISPostSalesCrMAmountAdv)
+                {
+                    ApplicationArea = All;
+                }
                 field("HISNo. of archived Purch. Orders"; Rec.HISNoOfArchivedPurchOrders)
                 {
                     ApplicationArea = All;
@@ -501,10 +451,22 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     ApplicationArea = All;
                 }
                 // ToDo : New Fields For HLG Job Information
-                // field("HISERP System Customer"; "RP System Customer") { }
-                // field("HISGoods in /h"; "Goods in /h") { }
-                // field("HISPicks /h"; "Picks /h") { }
-                // field("HISJob Classification"; "Job Classification") { }
+                field("HISERP System Customer"; Rec."HISERP System Customer")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISGoods in /h"; Rec."HISGoods in /h")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISPicks /h"; Rec."HISPicks /h")
+                {
+                    ApplicationArea = All;
+                }
+                field("HISJob Classification"; Rec."HISJob Classification")
+                {
+                    ApplicationArea = All;
+                }
             }
             group("HISJob Reporting")
             {
@@ -515,23 +477,7 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     ApplicationArea = All;
                 }
             }
-            // ToDo : ECM Integration
-            // part(QueryPart; HISHitlistByPart)
-            // {
-            //     Caption = 'DMS-Documents';
-            //     Description = 'ECM';
-            //     Visible = false;
-            // }
         }
-        // addafter(Control1905767507)
-        // {
-        //     part(FilePlan; HISFilePlan)
-        //     {
-        //         Caption = 'File Plan';
-        //         Description = 'ECM';
-        //         Visible = false;
-        //     }
-        // }
     }
     actions
     {
@@ -554,21 +500,19 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     ApplicationArea = All;
                     Caption = 'Linked Jobs';
                     Image = Job;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Process;
+                    Promoted = true;
+                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
                         rJob: Record Job;
                     begin
-                        // HIS044.dako++
                         rJob.SetRange("KVSPSAExt. Job No.", Rec."No.");
                         if not rJob.FindSet(false) then begin
                             Message(TextSubJobExists, Rec."No.");
                             exit;
                         end;
                         Page.RunModal(Page::"Job List", rJob);
-                        // HIS044.dako--
                     end;
                 }
                 action(HISKVS_JobAdditionRates)
@@ -578,8 +522,8 @@ pageextension 50037 "HISJob Card" extends "Job Card"
 
                     Enabled = false;
                     Image = LineDiscount;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Process;
+                    Promoted = true;
+                    PromotedCategory = Process;
                     RunObject = page HISJobAdditionRates;
                     RunPageLink = JobNo = field("No.");
                     RunPageView = sorting(ResponsibilityCenter, JobNo, AdditionCode, GeneralProductPostingGroup, StartingDate);
@@ -596,7 +540,6 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 {
                     ApplicationArea = All;
                     Caption = 'Enter Job Loss';
-
                     Image = CloseDocument;
 
                     trigger OnAction()
@@ -611,19 +554,17 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     ApplicationArea = All;
                     Caption = 'Copy Job';
                     Image = Copy;
-                    //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                    //PromotedCategory = Process;
+                    Promoted = true;
+                    PromotedCategory = Process;
 
                     trigger OnAction()
                     var
                         JobLoc: Record Job;
                         CopyJobLoc: Report "HISCopy Job";
                     begin
-                        // START KVS001.stw
                         JobLoc.SetRange("No.", Rec."No.");
                         CopyJobLoc.SetTableView(JobLoc);
                         CopyJobLoc.RunModal();
-                        // STOP KVS001.stw
                     end;
                 }
                 action("HISCopy Jobs")
@@ -653,7 +594,6 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     Caption = 'Excel Export/Import';
                     Image = Excel;
 
-
                     trigger OnAction()
                     var
                         ExcelMappingHeader: Record "HISExcel Mapping Header";
@@ -661,28 +601,6 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                         ExcelMappingHeader.RunExcelDefinition(Page::"Job Card");
                     end;
                 }
-                // ToDo : ECM Bridge DMS Global Search
-                // action(HISDMSSearch)
-                // {
-                //     Caption = 'DMS global search';
-                //     Image = ViewDocumentLine;
-                //     Promoted = true;
-                //     PromotedCategory = Process;
-                //     PromotedIsBig = true;
-
-                //     trigger OnAction()
-                //     var
-                //         HitlistByButtonLoc: Page HISHitlistByButton;
-                //         ECMBridgeSetupLoc: Record "ECMBridge Setup";
-                //     begin
-                //         // Start KVS012.hhx24
-                //         Clear(HitlistByButtonLoc);
-                //         ECMBridgeSetupLoc.Get;
-                //         HitlistByButtonLoc.InitECMBridge(Rec.TableName, Rec.GetPosition(false), ECMBridgeSetupLoc.FieldMapGlobalSearch);
-                //         HitlistByButtonLoc.Run;
-                //         // Stop KVS012.hhx24
-                //     end;
-                // }
             }
         }
         addafter("Send Job Quote")
@@ -698,14 +616,14 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                 trigger OnAction()
                 var
                     PSAJobPSPHeader: Record KVSPSAJobPSPHeader;
-                    RP50075: Report "HISHBP PSA Job PSP Costs";
+                    RepJobPSPCosts: Report "HISHBP PSA Job PSP Costs";
                 begin
                     PSAJobPSPHeader.SetRange("Job No.", Rec."No.");
                     if PSAJobPSPHeader.FindLast() then begin
                         PSAJobPSPHeader.SetRecFilter();
                         PSAJobPSPHeader.SetFilter("Date Filter", 'Q');
-                        RP50075.SetTableView(PSAJobPSPHeader);
-                        RP50075.RunModal();
+                        RepJobPSPCosts.SetTableView(PSAJobPSPHeader);
+                        RepJobPSPCosts.RunModal();
                     end else
                         Message(HISText001, Rec."No.");
                 end;
@@ -753,6 +671,13 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     Promoted = true;
                     PromotedCategory = "Report";
                     PromotedIsBig = true;
+
+                    trigger OnAction()
+                    var
+                        HISJobReportingSub: Codeunit "HISJob Reporting Subscribers";
+                    begin
+                        HISJobReportingSub.PrintProjectLblConstrFolder(Rec);
+                    end;
                 }
                 action(HISOrderOpening)
                 {
@@ -767,12 +692,10 @@ pageextension 50037 "HISJob Card" extends "Job Card"
                     var
                         JobLoc: Record Job;
                     begin
-                        // START KVS001.stw
                         Rec.TestField("No.");
                         JobLoc := Rec;
                         JobLoc.SetRecFilter();
                         Report.RunModal(Report::"HISOrder Opening", true, false, JobLoc);
-                        // STOP KVS001.stw
                     end;
                 }
                 action(HISCreateJobShipment)
@@ -786,15 +709,29 @@ pageextension 50037 "HISJob Card" extends "Job Card"
 
                     trigger OnAction()
                     begin
-                        // START KVS001.stw
                         Rec.CreateJobShipment(Rec);
-                        // STOP KVS001.stw
                     end;
                 }
             }
         }
     }
-    //ECMManagementLoc: Codeunit "ECM Management";
+    trigger OnOpenPage()
+    begin
+        SetHLGFieldsVisible();
+    end;
+
+    trigger OnDeleteRecord(): Boolean
+    begin
+        SkipPageClosingConfirm := true;
+    end;
+
+    trigger OnQueryClosePage(CloseAction: Action): Boolean
+    var
+        CloseActionLoc: Action;
+    begin
+        CloseActionLoc := CloseAction;
+        exit(HandleUserInteractionOnClosePage(CloseActionLoc));
+    end;
 
     var
         HLGFieldVisible: Boolean;
@@ -802,120 +739,6 @@ pageextension 50037 "HISJob Card" extends "Job Card"
         HISText001: Label 'No PSP Header exists for Job %1';
         TextErrExcelMap: Label 'No Excel Mapping Definitions found.';
         TextSubJobExists: Label 'No Jobs are linked to %1.';
-
-    //Unsupported feature: Code Insertion on "OnAfterGetRecord".
-
-    //trigger OnAfterGetRecord()
-    //begin
-    /*
-    // START ECM001.stw
-    if FilePlanActive then
-      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,false,CurrPage.ObjectId);
-    if QueryActive then
-      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-    // STOP ECM001.stw
-    */
-    //end;
-
-    //Unsupported feature: Code Insertion on "OnDeleteRecord".
-
-    //trigger OnDeleteRecord(): Boolean
-    //begin
-    /*
-    // START KVS001.stw
-    SkipPageClosingConfirm := true;
-    // STOP KVS001.stw
-    */
-    //end;
-
-    //Unsupported feature: Code Insertion on "OnModifyRecord".
-
-    //trigger OnModifyRecord(): Boolean
-    //begin
-    /*
-    // START ECM001.stw
-    if QueryActive then begin
-      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-      CurrPage.QueryPart.PAGE.QueryAction;
-    end;
-    // STOP ECM001.stw
-    */
-    //end;
-
-    //Unsupported feature: Code Insertion on "OnNextRecord".
-
-    //trigger OnNextRecord()
-    //Parameters and return type have not been exported.
-    //begin
-    /*
-    // START ECM001.stw
-    Next(Steps);
-    if FilePlanActive then begin
-      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-      CurrPage.FilePlan.PAGE.ArchiveActionFileplan;
-    end;
-    if QueryActive then begin
-      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false),0,CurrPage.ObjectId);
-      CurrPage.QueryPart.PAGE.QueryAction;
-    end;
-    exit(Steps);
-    // STOP ECM001.stw
-    */
-    //end;
-
-    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
-
-    //trigger (Variable: _ECMLoc_)()
-    //Parameters and return type have not been exported.
-    //begin
-    /*
-    */
-    //end;
-
-    //Unsupported feature: Code Modification on "OnOpenPage".
-
-    //trigger OnOpenPage()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    SetNoFieldVisible;
-    IsCountyVisible := FormatAddress.UseCounty("Bill-to Country/Region Code");
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    SetNoFieldVisible;
-    IsCountyVisible := FormatAddress.UseCounty("Bill-to Country/Region Code");
-
-    // START ECM001.stw
-    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Job,2);
-    QueryActive := ECMManagementLoc.ECMActive(DATABASE::Job,1);
-    // STOP ECM001.stw
-    // HIS.DAKO++
-    SetHLGFieldsVisible;
-    // HIS.DAKO--
-    */
-    //end;
-
-    //Unsupported feature: Code Insertion on "OnQueryClosePage".
-
-    //trigger OnQueryClosePage(CloseAction: Action): Boolean
-    //var
-    //_KVSLoc_: Boolean;
-    //CloseActionLoc: Action;
-    //begin
-    /*
-    // START KVS001.stw
-    CloseActionLoc := CloseAction;
-    exit(HandleUserInteractionOnClosePage(CloseActionLoc));
-    // STOP KVS001.stw
-    */
-    //end;
-
-    local procedure _KVSF_()
-    begin
-    end;
 
     local procedure HandleUserInteractionOnClosePage(var CloseActionVar: Action): Boolean
     var
@@ -932,7 +755,6 @@ pageextension 50037 "HISJob Card" extends "Job Card"
         if (CloseActionVar <> Action::OK) or
            not JobSetupLoc."HISConfRelease Close Job Card"
         then
-            //EXIT;
             exit(true);  // HIS.DAKO
         //ToDo : Sanction Check Maintenance
         if Rec.KVSPSAMaintenance <> Rec.KVSPSAMaintenance::"In Progress" then
@@ -952,18 +774,12 @@ pageextension 50037 "HISJob Card" extends "Job Card"
         // STOP KVS001.stw
     end;
 
-    local procedure _HIS_()
-    begin
-    end;
-
     local procedure SetHLGFieldsVisible()
     var
         JobSetup: Record "Jobs Setup";
     begin
-        // HIS.DAKO++
         JobSetup.Get();
         HLGFieldVisible := JobSetup."HISUse HLG Job Fields";
-        // HIS.DAKO--
     end;
 }
 
