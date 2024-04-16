@@ -101,7 +101,7 @@ table 50601 "HISJob Forecast Entry"
             Caption = 'Estimated Sales Profit\Sales Profit EAC';
             Editable = false;
         }
-        field(60; "Overhead Level 1 (LCY)"; Decimal)
+        field(60; OverheadLevel1LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -109,7 +109,7 @@ table 50601 "HISJob Forecast Entry"
             Caption = 'Overhead Level 1 (LCY)';
             Editable = false;
         }
-        field(61; "Overhead Level 2 (LCY)"; Decimal)
+        field(61; OverheadLevel2LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -117,7 +117,7 @@ table 50601 "HISJob Forecast Entry"
             Caption = 'Overhead Level 2 (LCY)';
             Editable = false;
         }
-        field(62; "Administration Overhead (LCY)"; Decimal)
+        field(62; AdministrationOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -125,7 +125,7 @@ table 50601 "HISJob Forecast Entry"
             Caption = 'Administration Overhead (LCY)';
             Editable = false;
         }
-        field(63; "HISSales Overhead (LCY)"; Decimal)
+        field(63; SalesOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -133,7 +133,7 @@ table 50601 "HISJob Forecast Entry"
             Caption = 'Sales Overhead (LCY)';
             Editable = false;
         }
-        field(64; "Risk Overhead (LCY)"; Decimal)
+        field(64; RiskOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -141,7 +141,7 @@ table 50601 "HISJob Forecast Entry"
             Caption = 'Risk Overhead (LCY)';
             Editable = false;
         }
-        field(65; "Interest Overhead (LCY)"; Decimal)
+        field(65; InterestOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -149,7 +149,7 @@ table 50601 "HISJob Forecast Entry"
             Caption = 'Interest Overhead (LCY)';
             Editable = false;
         }
-        field(69; "Total Cost with Overhead (LCY)"; Decimal)
+        field(69; TotalCostWithOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -207,10 +207,10 @@ table 50601 "HISJob Forecast Entry"
         {
             Clustered = true;
         }
-        key(Key2; "Job No.", "Job Account No.", "Latest Version")
+        key(Key2; "Job No.", "Job Account No.", "Latest Version", "Shortcut Dimension 1 Code", "Shortcut Dimension 2 Code")
         {
             MaintainSqlIndex = false;
-            SumIndexFields = "Total EAC", "Overhead Level 1 (LCY)", "Overhead Level 2 (LCY)", "Administration Overhead (LCY)", "HISSales Overhead (LCY)", "Risk Overhead (LCY)", "Interest Overhead (LCY)", "Total Cost with Overhead (LCY)";
+            SumIndexFields = "Total EAC", OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostWithOverheadLCY;
         }
         key(Key3; "Job No.", "Sales Job Account No.", "Latest Version")
         {
@@ -219,7 +219,6 @@ table 50601 "HISJob Forecast Entry"
         }
         key(Key4; "Job No.")
         {
-            MaintainSiftIndex = false;
         }
     }
 
