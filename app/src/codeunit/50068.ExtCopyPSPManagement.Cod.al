@@ -11,16 +11,16 @@ codeunit 50068 "HISExt. Copy PSP Management"
         ToJobPSPLine.TestField("Job No.");
 
         if FromJobPSPLine."Job No." <> ToJobPSPLine."Job No." then begin
-            ToJobPSPLine."HISFC Overhead Level 1 (LCY)" := 0;
-            ToJobPSPLine."HISFC Overhead Level 2 (LCY)" := 0;
-            ToJobPSPLine."HISFC Administration Oh. (LCY)" := 0;
-            ToJobPSPLine."HISFC Sales Overhead (LCY)" := 0;
-            ToJobPSPLine."HISFC Risk Overhead (LCY)" := 0;
-            ToJobPSPLine."HISFC Interest Overhead (LCY)" := 0;
-            ToJobPSPLine."HISFCTotal Cost with Oh. (LCY)" := 0;
-            ToJobPSPLine."HISQuantity FC" := 0;
-            ToJobPSPLine."HISTotal Cost (LCY) FC" := 0;
-            ToJobPSPLine."HISTotal Price (LCY) FC" := 0;
+            ToJobPSPLine.HISFCOverheadLevel1LCY := 0;
+            ToJobPSPLine.HISFCOverheadLevel2LCY := 0;
+            ToJobPSPLine.HISFCAdministrationOhLCY := 0;
+            ToJobPSPLine.HISFCSalesOverheadLCY := 0;
+            ToJobPSPLine.HISFCRiskOverheadLCY := 0;
+            ToJobPSPLine.HISFCInterestOverheadLCY := 0;
+            ToJobPSPLine.HISFCTotalCostWithOverheadLCY := 0;
+            ToJobPSPLine.HISQuantityFC := 0;
+            ToJobPSPLine.HISTotalCostLCYFC := 0;
+            ToJobPSPLine.HISTotalPriceLCYFC := 0;
         end;
 
         FromJobLoc.Get(FromJobPSPLine."Job No.");

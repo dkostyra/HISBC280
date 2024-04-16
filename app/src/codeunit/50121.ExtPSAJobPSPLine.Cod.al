@@ -178,11 +178,11 @@ codeunit 50121 HISExtPSAJobPSPLine
         JobPSPLine."HISCommitment w OH Lvl 1 (LCY)" := JobPSPLine."HISSubtotalCommit w OH L1(LCY)";
         JobPSPLine."HISCommitment w OH Lvl 2 (LCY)" := JobPSPLine."HISSubtotalCommit w OH L2(LCY)";
 
-        JobPSPLine."HISPSPTotalCost with Oh (LCY)" := JobPSPLine."HISSubtPSPTotal Cost w Oh(LCY)";
-        JobPSPLine."HISBudgetTotalCost w Oh (LCY)" := JobPSPLine."HISSubtBudgTotalCost w Oh(LCY)";
-        JobPSPLine."HISUsgTotal Cost with Oh (LCY)" := JobPSPLine."HISSubtUsgTotal Cost w Oh(LCY)";
-        JobPSPLine."HISFCTotal Cost with Oh. (LCY)" := JobPSPLine."HISSubtFCTotal Cost w Oh(LCY)";
-        JobPSPLine."HISQuantity FC" := JobPSPLine."HISSubtotal Quantity FC";
-        JobPSPLine."HISTotal Cost (LCY) FC" := JobPSPLine."HISSubtotalTotal Cost (LCY) FC";
+        JobPSPLine."HISPSPTotalCost with Oh (LCY)" := JobPSPLine.HISSubtPSPTotalCostwOhLCY;
+        JobPSPLine."HISBudgetTotalCost w Oh (LCY)" := JobPSPLine.HISSubtBudgTotalCostwOhLCY;
+        JobPSPLine."HISUsgTotal Cost with Oh (LCY)" := JobPSPLine.HISSubtUsgTotalCostwOhLCY;
+        JobPSPLine.HISFCTotalCostWithOverheadLCY := JobPSPLine.HISSubtFCTotalCostwOhLCY;
+        JobPSPLine.HISQuantityFC := JobPSPLine.HISSubtotalQuantityFC;
+        JobPSPLine.HISTotalCostLCYFC := JobPSPLine.HISSubtotalTotalCostLCYFC;
     end;
 }

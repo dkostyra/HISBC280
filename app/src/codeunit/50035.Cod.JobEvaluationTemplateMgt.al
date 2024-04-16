@@ -57,11 +57,11 @@ codeunit 50035 HISJobEvaluationTemplateMgt
         PSPLine.SetRange("Job No.", JobEvaluationTemplateLi."Job No.");
         PSPLine.SetRange(Active, true);
         PSPLine.SetRange(Type, PSPLine.Type::"Work Package");
-        PSPLine.CalcSums("HISTotal Cost (LCY) FC", "HISTotal Price (LCY) FC");
+        PSPLine.CalcSums(HISTotalCostLCYFC, HISTotalPriceLCYFC);
         if not JobEvaluationTemplateLi.Costline then
-            FCAmount := PSPLine."HISTotal Price (LCY) FC"
+            FCAmount := PSPLine.HISTotalPriceLCYFC
         else
-            FCAmount := PSPLine."HISTotal Cost (LCY) FC";
+            FCAmount := PSPLine.HISTotalCostLCYFC;
 
         ColValue := FCAmount;
     end;
