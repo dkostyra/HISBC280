@@ -2,9 +2,9 @@ OBJECT Codeunit 5025876 Entry Changing Management
 {
   OBJECT-PROPERTIES
   {
-    Date=26.02.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA14.00.20;
+    Version List=PSA14.00.20,KVS14.00;
   }
   PROPERTIES
   {
@@ -348,27 +348,48 @@ OBJECT Codeunit 5025876 Entry Changing Management
         IF Job.GET("Job No.") THEN;
         CASE Job.Status OF
           Job.Status::Planning:
-            PSAJobBudgetEntry.MODIFYALL("PSP Status",PSAJobBudgetEntry."PSP Status"::Planing,TRUE);
+            // START KVS001.stw
+            // PSAJobBudgetEntry.MODIFYALL("PSP Status",PSAJobBudgetEntry."PSP Status"::Planing,TRUE);
+            PSAJobBudgetEntry.MODIFYALL("PSP Status",PSAJobBudgetEntry."PSP Status"::Planing,FALSE);
+            // STOP KVS001.stw
           Job.Status::Quote:
-            PSAJobBudgetEntry.MODIFYALL("PSP Status",PSAJobBudgetEntry."PSP Status"::Quote,TRUE);
+            // START KVS001.stw
+            // PSAJobBudgetEntry.MODIFYALL("PSP Status",PSAJobBudgetEntry."PSP Status"::Quote,TRUE);
+            PSAJobBudgetEntry.MODIFYALL("PSP Status",PSAJobBudgetEntry."PSP Status"::Quote,FALSE);
+            // STOP KVS001.stw
           Job.Status::Open:
             CASE Status OF
               Status::Quote:
-                PSAJobBudgetEntry.MODIFYALL("PSP Status",PSAJobBudgetEntry."PSP Status"::Quote,TRUE);
+                // START KVS001.stw
+                // PSAJobBudgetEntry.MODIFYALL("PSP Status",PSAJobBudgetEntry."PSP Status"::Quote,TRUE);
+                PSAJobBudgetEntry.MODIFYALL("PSP Status",PSAJobBudgetEntry."PSP Status"::Quote,FALSE);
+                // STOP KVS001.stw
               Status::Order:
-                PSAJobBudgetEntry.MODIFYALL("PSP Status",PSAJobBudgetEntry."PSP Status"::Order,TRUE);
+                // START KVS001.stw
+                // PSAJobBudgetEntry.MODIFYALL("PSP Status",PSAJobBudgetEntry."PSP Status"::Order,TRUE);
+                PSAJobBudgetEntry.MODIFYALL("PSP Status",PSAJobBudgetEntry."PSP Status"::Order,FALSE);
+                // STOP KVS001.stw
             END;
           Job.Status::Completed:
       // start psa01.mr + psa01.kvo
             BEGIN
-              IF PSAJobBudgetEntry.FINDSET(TRUE,FALSE) THEN BEGIN
-                REPEAT
-                  PSAJobBudgetEntry.SetSkipCheckClosingInvoice;
-                  PSAJobBudgetEntry.VALIDATE("PSP Status",PSAJobBudgetEntry."PSP Status"::Completed);
-                  PSAJobBudgetEntry.MODIFY(TRUE);
-                UNTIL PSAJobBudgetEntry.NEXT = 0;
-              END;
+              // START KVS001.stw
+              //IF PSAJobBudgetEntry.FINDSET(TRUE,FALSE) THEN BEGIN
+              //  REPEAT
+              //    PSAJobBudgetEntry.SetSkipCheckClosingInvoice;
+              //    PSAJobBudgetEntry.VALIDATE("PSP Status",PSAJobBudgetEntry."PSP Status"::Completed);
+              //    PSAJobBudgetEntry.MODIFY(TRUE);
+              //  UNTIL PSAJobBudgetEntry.NEXT = 0;
+              // END;
+              PSAJobBudgetEntry.MODIFYALL("PSP Status",PSAJobBudgetEntry."PSP Status"::Completed,FALSE);
+              // STOP KVS001.stw
             END;
+          // START KVS001.stw
+          Job.Status::Lost:
+            BEGIN
+              PSAJobBudgetEntry.MODIFYALL("PSP Status",PSAJobBudgetEntry."PSP Status"::Lost,FALSE);
+            END;
+          // STOP KVS001.stw
       // stop psa01.mr + psa01.kvo
         END;
 
@@ -549,6 +570,15 @@ OBJECT Codeunit 5025876 Entry Changing Management
           FindPSPAndBudgetLine.OnAfterConnectJobLedgerEntryWithBudgetLine(JobLedgEntryPar,FALSE,EmptyPSAJobBudgetLineLoc);
         END;
         // STOP PSA029.stw
+
+        // START KVS001.stw
+        IF JobPSPLinePar."Outline Agreement Performance" THEN BEGIN
+          "Outline Agreement No." := JobLoc."Outline Agreement No.";
+        END ELSE BEGIN
+          "Outline Agreement No." := '';
+        END;
+        // STOP KVS001.stw
+
 
         // Update Job Ledger Entry Dimensions
         JobLedgerEntryCreateDim(JobLedgEntryPar);
@@ -1422,6 +1452,15 @@ OBJECT Codeunit 5025876 Entry Changing Management
       031 2019-07-16  stw  2266         use standard objects
       032 2019-09-02  stw  2287         New Publisher
       033 2019-11-13  dm   2389         New function FillToDoNoJobLedgerEntry
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-10  stw     39           Fill Outline Agreement No. after Change of WP
+                              153          Extend Job.status with Lost
+                                           No ModifyTrigger on Change Status
     }
     END.
   }

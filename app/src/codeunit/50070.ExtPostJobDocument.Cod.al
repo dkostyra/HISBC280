@@ -1,12 +1,5 @@
 codeunit 50070 "HISExt. Post Job Document"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-12-10  stw     932          Transfer pallet lines to posted document
-
     Permissions = tabledata "Post. Job Shipment Pallet Line" = ri;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAPost Job Document", KVSPSAOnAfterInsertedPostedLines, '', false, false)]
@@ -24,14 +17,14 @@ codeunit 50070 "HISExt. Post Job Document"
         JobShipmentPalletLine.Reset();
         JobShipmentPalletLine.SetRange("Document Type", JobDocumentHeaderVar."Document Type");
         JobShipmentPalletLine.SetRange("Document No.", JobDocumentHeaderVar."No.");
-        if not JobShipmentPalletLine.FindSet() then
+        if not JobShipmentPalletLine.FindSet(false) then
             exit;
 
         repeat
             PostJobShipmentPalletLine.Init();
             PostJobShipmentPalletLine.TransferFields(JobShipmentPalletLine);
             PostJobShipmentPalletLine."Document No." := PostedJobDocumentHeaderVar."No.";
-            PostJobShipmentPalletLine.Insert(false);
+            PostJobShipmentPalletLine.Insert();
         until JobShipmentPalletLine.Next() = 0;
 
         if PerformAllPar then

@@ -2,10 +2,9 @@ OBJECT Codeunit 5025917 PSA CRK Integration Mgt.
 {
   OBJECT-PROPERTIES
   {
-    Date=27.09.21;
-    Time=14:19:10;
-    Modified=Yes;
-    Version List=PSA14.00.30;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=PSA14.00.30,KVS14.00;
   }
   PROPERTIES
   {
@@ -63,7 +62,7 @@ OBJECT Codeunit 5025917 PSA CRK Integration Mgt.
       END;
     END;
 
-    [EventSubscriber(Table,5050255,OnUpdateTravelLines)]
+    [EventSubscriber(Codeunit,5050273,OnUpdatePartAccountLine)]
     LOCAL PROCEDURE CreateDimensionsAfterUpdateJobInPartAccLinesFromPartAccount@5025855(CRKPartAccountOld@50000 : Record 5050255;CRKPartAccount@50001 : Record 5050255;VAR CRKPartAccountLine@50002 : Record 5050256;ChangedFieldName@50003 : Text[30]);
     VAR
       CRKSetupLoc@5025855 : Record 5050253;
@@ -300,6 +299,7 @@ OBJECT Codeunit 5025917 PSA CRK Integration Mgt.
       No. Date        Dev     ToDo         Description
       ---------------------------------------------------------------
       001 2021-09-27  stw     1593         Handle CRK Merge Errors
+      002 2022-09-29  stw     HOER99-1760  Change Subscriber to new publisher
     }
     END.
   }

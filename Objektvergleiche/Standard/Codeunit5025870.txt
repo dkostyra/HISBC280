@@ -2,9 +2,9 @@ OBJECT Codeunit 5025870 PSA Time Management
 {
   OBJECT-PROPERTIES
   {
-    Date=26.02.20;
-    Time=12:00:00;
-    Version List=PSA14.00.20;
+    Date=13.04.23;
+    Time=09:55:52;
+    Version List=PSA14.00.20,KVS14.26;
   }
   PROPERTIES
   {
@@ -72,7 +72,10 @@ OBJECT Codeunit 5025870 PSA Time Management
           FILTERGROUP := 2;
         END;
         SetSecurityFilterOnRespCenter;
-        IF NOT JobSetup."Job Posting in Quote" THEN BEGIN
+        // START KVS001.stw
+        // IF NOT JobSetup."Job Posting in Quote" THEN BEGIN
+        IF NOT "Job Posting in Quote" THEN BEGIN // From JOB!
+        // STOP KVS001.stw
           SETRANGE(Status,Status::Open);
         END ELSE BEGIN
           SETRANGE(Status,Status::Quote,Status::Open);
@@ -258,9 +261,15 @@ OBJECT Codeunit 5025870 PSA Time Management
         "To-Do Invoicing %" := JobBudgetLineLoc."Invoicing Qty. %";
         "To-Do Chargeable" := JobBudgetLineLoc.Chargeable;
         Chargeable := JobBudgetLineLoc.Chargeable;
+        // START KVS002.stw
+        SetSkipTestTimeBudget(TRUE);
+        // STOP KVS002.stw
         // start psa019.mr
         VALIDATE(Quantity); // Qty. may be invoiced earlier bei change of job no., if
         // stop psa019.mr
+        // START KVS002.stw
+        SetSkipTestTimeBudget(FALSE);
+        // STOP KVS002.stw
         CreateDim(
           DATABASE::Job,"Job No.",
           DATABASE::Resource,"Resource No.",
@@ -719,8 +728,12 @@ OBJECT Codeunit 5025870 PSA Time Management
     LOCAL PROCEDURE TestJobStatus@5025885();
     BEGIN
       // START PSA014.stw
-      IF (JobSetup."Job Posting in Quote" AND NOT (Job.Status IN [Job.Status::Quote,Job.Status::Open])) OR
-         (NOT JobSetup."Job Posting in Quote" AND NOT (Job.Status IN [Job.Status::Open]))
+      // START KVS001.stw
+      // IF (JobSetup."Job Posting in Quote" AND NOT (Job.Status IN [Job.Status::Quote,Job.Status::Open])) OR
+      //   (NOT JobSetup."Job Posting in Quote" AND NOT (Job.Status IN [Job.Status::Open]))
+      IF (Job."Job Posting in Quote" AND NOT (Job.Status IN [Job.Status::Quote,Job.Status::Open])) OR
+          (NOT Job."Job Posting in Quote" AND NOT (Job.Status IN [Job.Status::Open]))
+      // STOP KVS001.stw
       THEN BEGIN
         ERROR(C_PSA_JobStatusInvalidErr,Job."No.",Job.Status);
       END;
@@ -791,10 +804,13 @@ OBJECT Codeunit 5025870 PSA Time Management
         RESET;
         SETRANGE("Resource No.",ResNoPar);
         SETRANGE("Time Posting",TRUE);
-        IF NOT JobSetup."Job Posting in Quote" THEN BEGIN
-          SETRANGE("Job Status","Job Status"::Order);
+        // START KVS001.stw
+        // IF NOT JobSetup."Job Posting in Quote" THEN BEGIN
+        IF NOT JobVar."Job Posting in Quote" THEN BEGIN
+        // STOP KVS001.stw
+          SETRANGE("Job Status","Job Status"::Open);
         END ELSE BEGIN
-          SETRANGE("Job Status","Job Status"::Quote,"Job Status"::Order);
+          SETRANGE("Job Status","Job Status"::Quote,"Job Status"::Open);
         END;
         SETRANGE("Job Blocked","Job Blocked"::" ");
         // Note: Responsibility Center Filter "Job" is not checked here, but I think it's okay, because User is in Job Team...?!?
@@ -1159,6 +1175,11 @@ OBJECT Codeunit 5025870 PSA Time Management
         EXIT;
       END;
       UserSetupLoc.GET(USERID);
+
+      // START KVS001.stw
+      CheckOtherResourceDimFilter(UserSetupLoc,ResNoPar);
+      // STOP KVS001.stw
+
       IF UserSetupLoc."Other Resources" OR
          (ResNoPar = UserSetupLoc."Resource No.")
       THEN BEGIN
@@ -1364,6 +1385,27 @@ OBJECT Codeunit 5025870 PSA Time Management
     BEGIN
     END;
 
+    LOCAL PROCEDURE _KVSF_@50000();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CheckOtherResourceDimFilter@50001(UserSetupPar@50003 : Record 91;ResNoPar@50002 : Code[20]);
+    VAR
+      ResourceLoc@50001 : Record 156;
+    BEGIN
+      // KVS001.stw
+      IF NOT UserSetupPar."Other Resources" OR
+         (UserSetupPar."Cost Center Filter ZDE" = '')
+      THEN BEGIN
+        EXIT;
+      END;
+      ResourceLoc.SETRANGE("No.",ResNoPar);
+      ResourceLoc.SETFILTER("Global Dimension 1 Code",UserSetupPar."Cost Center Filter ZDE");
+      IF NOT ResourceLoc.FINDFIRST THEN
+        ERROR(C_PSA_NoTimeEntryErr,ResNoPar);
+      // KVS001.stw
+    END;
+
     BEGIN
     {
       ---------------------------------------------------------------
@@ -1404,6 +1446,18 @@ OBJECT Codeunit 5025870 PSA Time Management
       021 2018-09-06  stw  QA           Do Not allow Budgetlines with empty No. by entering To-do
       022 2018-09-25  stw  2079         Delete Parameters in Create Dim (Line deleted without comment)
       023 2020-01-16  stw  2495         Fill To-Do Chargeable
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-10  stw     1508         Check "Cost Center Filter ZDE"
+                              102          Setup "Posting in Quote per Job"
+      002 2023-02-08  stw     BF           Skip BudgetOverrunCheck
+
+
+      HIS.DAKO  2023-03-20  Skip Work Packages with Gen. Prod. Posting Group from validating against 24h (Expenses)
     }
     END.
   }
