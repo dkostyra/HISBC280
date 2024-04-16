@@ -19,7 +19,7 @@ tableextension 50208 "HISKVSPSA Job Account Entry" extends "KVSPSA Job Account E
         JobAccountEntryAdd.Modify(false);
     end;
 
-    internal procedure GetGenProdPostingGrp(): Code[20]
+    internal procedure GetGeneralProductPostingGroup(): Code[20]
     var
         GLAccount: Record "G/L Account";
         Item: Record Item;
@@ -57,7 +57,7 @@ tableextension 50208 "HISKVSPSA Job Account Entry" extends "KVSPSA Job Account E
             Enum::KVSPSAJobAccountEntryType::"Work Package":
                 begin
                     KVSPSAWorkPackage.Get(Rec."No.");
-                    exit(KVSPSAWorkPackage.GetProductPostingGrp());
+                    exit(KVSPSAWorkPackage.GetGeneralProductPostingGroup());
                 end;
             else
                 Rec.FieldError(Type);

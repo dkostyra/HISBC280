@@ -3,7 +3,7 @@ report 50500 HISUpdateAddition
     ApplicationArea = All;
     Caption = 'Update Addition';
     Permissions = TableData "Job Ledger Entry" = rm,
-                  TableData "HISJob Forecast Detail Line" = rm,
+                  TableData HISJobForecastDetailLine = rm,
 #pragma warning disable AL0432 // TODO: - Replace with Rolling Planning
                   TableData "KVSPSAJob Forecast Line" = rm,
 #pragma warning restore AL0432 // TODO: - Replace with Rolling Planning
@@ -172,7 +172,7 @@ report 50500 HISUpdateAddition
                     LockTable;
                 end;
             }
-            dataitem("Job Forecast Detail Line"; "HISJob Forecast Detail Line")
+            dataitem("Job Forecast Detail Line"; HISJobForecastDetailLine)
             {
                 DataItemLink = "Job No." = FIELD("No.");
                 DataItemTableView = SORTING("Job No.");

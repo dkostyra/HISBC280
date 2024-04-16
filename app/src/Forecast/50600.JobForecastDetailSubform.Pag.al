@@ -26,7 +26,7 @@ page 50600 "HISJob Forecast Detail Subform"
     DeleteAllowed = false;
     InsertAllowed = false;
     PageType = ListPart;
-    SourceTable = "HISJob Forecast Detail Line";
+    SourceTable = HISJobForecastDetailLine;
 
     layout
     {
@@ -304,20 +304,20 @@ page 50600 "HISJob Forecast Detail Subform"
                         CurrPage.Update(false);
                     end;
                 }
-                field("FC Overhead Level 1 (LCY)"; Rec."FC Overhead Level 1 (LCY)") { }
-                field("HISFC Overhead Level 2 (LCY)"; Rec."HISFC Overhead Level 2 (LCY)") { }
-                field("FC Administration Oh. (LCY)"; Rec."FC Administration Oh. (LCY)") { }
-                field("FC Sales Overhead (LCY)"; Rec."FC Sales Overhead (LCY)") { }
-                field("FC Risk Overhead (LCY)"; Rec."FC Risk Overhead (LCY)") { }
-                field("FC Interest Overhead (LCY)"; Rec."FC Interest Overhead (LCY)") { }
-                field("FC Total Cost with Oh. (LCY)"; Rec."FC Total Cost with Oh. (LCY)") { }
-                field("Usg. Overhead Level 1 (LCY)"; Rec."Usg. Overhead Level 1 (LCY)") { }
-                field("Usg. Overhead Level 2 (LCY)"; Rec."Usg. Overhead Level 2 (LCY)") { }
-                field("Usg. Administration Oh. (LCY)"; Rec."Usg. Administration Oh. (LCY)") { }
-                field("Usg. Sales Overhead (LCY)"; Rec."Usg. Sales Overhead (LCY)") { }
-                field("Usg. Risk Overhead (LCY)"; Rec."Usg. Risk Overhead (LCY)") { }
-                field("Usg. Interest Overhead (LCY)"; Rec."Usg. Interest Overhead (LCY)") { }
-                field("Usg. Total Cost with Oh. (LCY)"; Rec."Usg. Total Cost with Oh. (LCY)") { }
+                field(FCOverheadLevel1LCY; Rec.FCOverheadLevel1LCY) { }
+                field(HISFCOverheadLevel2LCY; Rec.HISFCOverheadLevel2LCY) { }
+                field(FCAdministrationOhLCY; Rec.FCAdministrationOhLCY) { }
+                field(FCSalesOverheadLCY; Rec.FCSalesOverheadLCY) { }
+                field(FCRiskOverheadLCY; Rec.FCRiskOverheadLCY) { }
+                field(FCInterestOverheadLCY; Rec.FCInterestOverheadLCY) { }
+                field(FCTotalCostWithOhLCY; Rec.FCTotalCostWithOhLCY) { }
+                field(UsgOverheadLevel1LCY; Rec.UsgOverheadLevel1LCY) { }
+                field(UsgOverheadLevel2LCY; Rec.UsgOverheadLevel2LCY) { }
+                field(UsgAdministrationOhLCY; Rec.UsgAdministrationOhLCY) { }
+                field(UsgSalesOverheadLCY; Rec.UsgSalesOverheadLCY) { }
+                field(UsgRiskOverheadLCY; Rec.UsgRiskOverheadLCY) { }
+                field(UsageInterestOverheadLCY; Rec.UsageInterestOverheadLCY) { }
+                field(UsageTotalCostWithOhLCY; Rec.UsageTotalCostWithOhLCY) { }
                 field("Usg. Total Cost wo. Oh"; UsgTotalCostwoOh)
                 {
                     BlankZero = true;

@@ -48,8 +48,8 @@ codeunit 50036 HISJobAccSchedManagement
                 end;
             Enum::HISAdditionType::"Total With Level 2":
                 begin
-                    JobLedgerEntryAdd.CalcSums(TotalCostwithOverheadLCY);
-                    exit(JobLedgerEntryAdd.TotalCostwithOverheadLCY);
+                    JobLedgerEntryAdd.CalcSums(TotalCostWithOverheadLCY);
+                    exit(JobLedgerEntryAdd.TotalCostWithOverheadLCY);
                 end;
             else
                 KVSPSAJobAccScheduleLine.FieldError("HISAddition Type");
@@ -153,8 +153,8 @@ codeunit 50036 HISJobAccSchedManagement
                 end;
             Enum::HISAdditionType::"Total With Level 2":
                 begin
-                    JobLedgerEntryAdd.CalcSums(TotalCostwithOverheadLCY);
-                    exit(JobLedgerEntryAdd.TotalCostwithOverheadLCY);
+                    JobLedgerEntryAdd.CalcSums(TotalCostWithOverheadLCY);
+                    exit(JobLedgerEntryAdd.TotalCostWithOverheadLCY);
                 end;
             else
                 KVSPSAJobAccScheduleLine.FieldError("HISAddition Type");
@@ -265,38 +265,38 @@ codeunit 50036 HISJobAccSchedManagement
                                 end;
                             Enum::HISAdditionType::"Level 1":
                                 begin
-                                    ForecastEntry.CalcSums("Overhead Level 1 (LCY)");
-                                    exit(ForecastEntry."Overhead Level 1 (LCY)");
+                                    ForecastEntry.CalcSums(OverheadLevel1LCY);
+                                    exit(ForecastEntry.OverheadLevel1LCY);
                                 end;
                             Enum::HISAdditionType::Administration:
                                 begin
-                                    ForecastEntry.CalcSums("Administration Overhead (LCY)");
-                                    exit(ForecastEntry."Administration Overhead (LCY)");
+                                    ForecastEntry.CalcSums(AdministrationOverheadLCY);
+                                    exit(ForecastEntry.AdministrationOverheadLCY);
                                 end;
                             Enum::HISAdditionType::Sales:
                                 begin
-                                    ForecastEntry.CalcSums("HISSales Overhead (LCY)");
-                                    exit(ForecastEntry."HISSales Overhead (LCY)");
+                                    ForecastEntry.CalcSums(SalesOverheadLCY);
+                                    exit(ForecastEntry.SalesOverheadLCY);
                                 end;
                             Enum::HISAdditionType::Risk:
                                 begin
-                                    ForecastEntry.CalcSums("Risk Overhead (LCY)");
-                                    exit(ForecastEntry."Risk Overhead (LCY)");
+                                    ForecastEntry.CalcSums(RiskOverheadLCY);
+                                    exit(ForecastEntry.RiskOverheadLCY);
                                 end;
                             Enum::HISAdditionType::Interest:
                                 begin
-                                    ForecastEntry.CalcSums("Interest Overhead (LCY)");
-                                    exit(ForecastEntry."Interest Overhead (LCY)");
+                                    ForecastEntry.CalcSums(InterestOverheadLCY);
+                                    exit(ForecastEntry.InterestOverheadLCY);
                                 end;
                             Enum::HISAdditionType::"Level 2":
                                 begin
-                                    ForecastEntry.CalcSums("Overhead Level 2 (LCY)");
-                                    exit(ForecastEntry."Overhead Level 2 (LCY)");
+                                    ForecastEntry.CalcSums(OverheadLevel2LCY);
+                                    exit(ForecastEntry.OverheadLevel2LCY);
                                 end;
                             Enum::HISAdditionType::"Total With Level 2":
                                 begin
-                                    ForecastEntry.CalcSums("Total Cost with Overhead (LCY)");
-                                    exit(ForecastEntry."Total Cost with Overhead (LCY)");
+                                    ForecastEntry.CalcSums(TotalCostWithOverheadLCY);
+                                    exit(ForecastEntry.TotalCostWithOverheadLCY);
                                 end;
                             else
                                 JobAccScheduleLineVar.FieldError("HISAddition Type");

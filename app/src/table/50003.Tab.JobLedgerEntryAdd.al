@@ -91,7 +91,7 @@ table 50003 HISJobLedgerEntryAdd
             Caption = 'Interest Overhead (LCY)';
             Editable = false;
         }
-        field(50509; TotalCostwithOverheadLCY; Decimal)
+        field(50509; TotalCostWithOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -150,18 +150,18 @@ table 50003 HISJobLedgerEntryAdd
         }
         key(key2; JobNo, EntryType, PostingDate)
         {
-            SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostwithOverheadLCY;
+            SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostWithOverheadLCY;
             Description = 'used in JobEvaluationTemplate Mgt';
         }
         key(Key3; JobNo, EntryType, PostingDate, WorkPackageCode, PhaseCode, TaskCode, StepCode, BudgetLineNo)
         {
-            SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostwithOverheadLCY;
+            SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostWithOverheadLCY;
             Description = 'Used for flowfield in JobBudgetline';
             MaintainSqlIndex = false;
         }
         key(key4; JobNo, JobAccountNo, PostingDate, EntryType, GlobalDimension1Code, GlobalDimension2Code)
         {
-            SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostwithOverheadLCY;
+            SumIndexFields = OverheadLevel1LCY, OverheadLevel2LCY, AdministrationOverheadLCY, SalesOverheadLCY, RiskOverheadLCY, InterestOverheadLCY, TotalCostWithOverheadLCY;
             Description = 'used in JobAccScheduleManagement Mgt';
             MaintainSqlIndex = false;
         }

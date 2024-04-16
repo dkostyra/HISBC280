@@ -124,7 +124,7 @@ pageextension 50198 "HISKVSPSAPSP Scheduling" extends "KVSPSAPSP Scheduling"
                 Visible = false;
 
             }
-            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
+            field("HISUsgTotalCostWithOh(LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
             {
                 ApplicationArea = All;
                 Visible = false;

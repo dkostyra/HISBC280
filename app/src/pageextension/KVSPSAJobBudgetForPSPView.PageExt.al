@@ -161,7 +161,7 @@ pageextension 50224 HISKVSPSAJobBudgetForPSPView extends KVSPSAJobBudgetForPSPVi
                 ApplicationArea = All;
 
             }
-            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
+            field("HISUsgTotalCostWithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
             {
                 ApplicationArea = All;
 

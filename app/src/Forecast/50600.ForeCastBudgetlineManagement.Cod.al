@@ -10,7 +10,7 @@ codeunit 50600 "ForeCast Budgetline Management"
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Header", OnAfterDeleteEvent, '', false, false)]
     local procedure DeleteJobForecastDetailLinesAfterDeleteJobForecastHeader(var Rec: Record "KVSPSAJob Forecast Header"; RunTrigger: Boolean)
     var
-        JobForecastDetailLineLoc: Record "HISJob Forecast Detail Line";
+        JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
     begin
         if Rec.IsTemporary or
            not RunTrigger
@@ -25,7 +25,7 @@ codeunit 50600 "ForeCast Budgetline Management"
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", OnAfterDeleteEvent, '', false, false)]
     local procedure DeleteJobForecastDetailLinesAfterDeleteJobForecastLine(var Rec: Record "KVSPSAJob Forecast Line"; RunTrigger: Boolean)
     var
-        JobForecastDetailLineLoc: Record "HISJob Forecast Detail Line";
+        JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
     begin
         if Rec.IsTemporary then
             exit;
@@ -39,7 +39,7 @@ codeunit 50600 "ForeCast Budgetline Management"
     [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Line", OnBeforeDeleteEvent, '', false, false)]
     local procedure CheckExistingJobForecastDetailLinesBeforeDeleteBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; RunTrigger: Boolean)
     var
-        JobForecastDetailLineLoc: Record "HISJob Forecast Detail Line";
+        JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
     begin
         if RunTrigger then begin
             JobForecastDetailLineLoc.Reset();
@@ -74,7 +74,7 @@ codeunit 50600 "ForeCast Budgetline Management"
     local procedure CheckLevelOfCalculationInJobForecastLine(var JobForecastLineVar: Record "KVSPSAJob Forecast Line"; CurrFieldNoPar: Integer)
     var
         FieldLoc: Record "Field";
-        JobForecastDetailLineLoc: Record "HISJob Forecast Detail Line";
+        JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
     begin
         if CurrFieldNoPar = 0 then
             exit;
@@ -114,102 +114,102 @@ codeunit 50600 "ForeCast Budgetline Management"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnAfterReOpenedForecast, '', false, false)]
     local procedure UpdateLastVersionPSPLinesOnReopen(var JobForecastHeader: Record "KVSPSAJob Forecast Header")
     var
-        LastReleasedVersionJobForecastHeaderLoc: Record "KVSPSAJob Forecast Header";
-        JobForecastLineLoc: Record "KVSPSAJob Forecast Line";
-        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
+        LastReleasedVersionKVSPSAJobForecastHeader: Record "KVSPSAJob Forecast Header";
+        KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line";
+        KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
     begin
         if not ExistsActiveJobPSP(JobForecastHeader."Job No.") then begin
             Message(C_KVS_NoActivePSPMsg, JobForecastHeader."Job No.");
             exit;
         end;
 
-        LastReleasedVersionJobForecastHeaderLoc.Reset();
-        LastReleasedVersionJobForecastHeaderLoc.SetCurrentKey("Job No.", "Forecast Status", "Release Date");
-        LastReleasedVersionJobForecastHeaderLoc.SetRange("Job No.", JobForecastHeader."Job No.");
-        LastReleasedVersionJobForecastHeaderLoc.SetRange("Forecast Status", LastReleasedVersionJobForecastHeaderLoc."Forecast Status"::Released);
-        if LastReleasedVersionJobForecastHeaderLoc.FindLast() then begin
-            JobForecastLineLoc.Reset();
-            JobForecastLineLoc.SetRange("Job Forecast No.", LastReleasedVersionJobForecastHeaderLoc."No.");
-            JobForecastLineLoc.SetRange(Type, JobForecastLineLoc.Type::"Work Package");
-            if not JobForecastLineLoc.FindSet(false) then
+        LastReleasedVersionKVSPSAJobForecastHeader.Reset();
+        LastReleasedVersionKVSPSAJobForecastHeader.SetCurrentKey("Job No.", "Forecast Status", "Release Date");
+        LastReleasedVersionKVSPSAJobForecastHeader.SetRange("Job No.", JobForecastHeader."Job No.");
+        LastReleasedVersionKVSPSAJobForecastHeader.SetRange("Forecast Status", LastReleasedVersionKVSPSAJobForecastHeader."Forecast Status"::Released);
+        if LastReleasedVersionKVSPSAJobForecastHeader.FindLast() then begin
+            KVSPSAJobForecastLine.Reset();
+            KVSPSAJobForecastLine.SetRange("Job Forecast No.", LastReleasedVersionKVSPSAJobForecastHeader."No.");
+            KVSPSAJobForecastLine.SetRange(Type, KVSPSAJobForecastLine.Type::"Work Package");
+            if not KVSPSAJobForecastLine.FindSet(false) then
                 exit;
 
             repeat
-                UpdatePSPLineFromReleasedForecastLine(JobForecastLineLoc);
-            until JobForecastLineLoc.Next() = 0;
+                UpdatePSPLineFromReleasedForecastLine(KVSPSAJobForecastLine);
+            until KVSPSAJobForecastLine.Next() = 0;
         end else begin
-            PSAJobPSPLineLoc.Reset();
-            PSAJobPSPLineLoc.SetRange("Job No.", JobForecastHeader."Job No.");
-            PSAJobPSPLineLoc.SetRange(Active, true);
-            if PSAJobPSPLineLoc.FindSet(false) then
+            KVSPSAJobPSPLine.Reset();
+            KVSPSAJobPSPLine.SetRange("Job No.", JobForecastHeader."Job No.");
+            KVSPSAJobPSPLine.SetRange(Active, true);
+            if KVSPSAJobPSPLine.FindSet(false) then
                 repeat
-                    PSAJobPSPLineLoc."HISQuantity FC" := 0;
-                    PSAJobPSPLineLoc."HISTotal Cost (LCY) FC" := 0;
-                    PSAJobPSPLineLoc."HISTotal Price (LCY) FC" := 0;
-                    PSAJobPSPLineLoc."Job Progress %" := 0;
-                    PSAJobPSPLineLoc."HISFC Overhead Level 1 (LCY)" := 0;
-                    PSAJobPSPLineLoc."HISFC Overhead Level 2 (LCY)" := 0;
-                    PSAJobPSPLineLoc."HISFC Administration Oh. (LCY)" := 0;
-                    PSAJobPSPLineLoc."HISFC Sales Overhead (LCY)" := 0;
-                    PSAJobPSPLineLoc."HISFC Risk Overhead (LCY)" := 0;
-                    PSAJobPSPLineLoc."HISFC Interest Overhead (LCY)" := 0;
-                    PSAJobPSPLineLoc."HISFCTotal Cost with Oh. (LCY)" := 0;
-                    PSAJobPSPLineLoc.Modify(false);
-                until PSAJobPSPLineLoc.Next() = 0;
+                    KVSPSAJobPSPLine.HISQuantityFC := 0;
+                    KVSPSAJobPSPLine.HISTotalCostLCYFC := 0;
+                    KVSPSAJobPSPLine.HISTotalPriceLCYFC := 0;
+                    KVSPSAJobPSPLine."Job Progress %" := 0;
+                    KVSPSAJobPSPLine.HISFCOverheadLevel1LCY := 0;
+                    KVSPSAJobPSPLine.HISFCOverheadLevel2LCY := 0;
+                    KVSPSAJobPSPLine.HISFCAdministrationOhLCY := 0;
+                    KVSPSAJobPSPLine.HISFCSalesOverheadLCY := 0;
+                    KVSPSAJobPSPLine.HISFCRiskOverheadLCY := 0;
+                    KVSPSAJobPSPLine.HISFCInterestOverheadLCY := 0;
+                    KVSPSAJobPSPLine.HISFCTotalCostWithOverheadLCY := 0;
+                    KVSPSAJobPSPLine.Modify(false);
+                until KVSPSAJobPSPLine.Next() = 0;
         end;
     end;
 
-    local procedure UpdatePSPLineFromReleasedForecastLine(JobForecastLinePar: Record "KVSPSAJob Forecast Line")
+    local procedure UpdatePSPLineFromReleasedForecastLine(KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line")
     var
-        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
+        KVSPSAJobPSPLine: Record KVSPSAJobPSPLine;
     begin
-        if not FindPSPLineForForeCastLine(JobForecastLinePar, PSAJobPSPLineLoc) then begin
-            Message(C_KVS_NoPSPLineFoundMsg, JobForecastLinePar."Work Package Code", JobForecastLinePar."Phase Code", JobForecastLinePar."Task Code", JobForecastLinePar."Step Code");
+        if not FindPSPLineForForeCastLine(KVSPSAJobForecastLine, KVSPSAJobPSPLine) then begin
+            Message(C_KVS_NoPSPLineFoundMsg, KVSPSAJobForecastLine."Work Package Code", KVSPSAJobForecastLine."Phase Code", KVSPSAJobForecastLine."Task Code", KVSPSAJobForecastLine."Step Code");
             exit;
         end;
 
-        PSAJobPSPLineLoc."HISQuantity FC" := JobForecastLinePar."H EAC";
-        PSAJobPSPLineLoc."HISTotal Cost (LCY) FC" := JobForecastLinePar."Total EAC";
-        PSAJobPSPLineLoc."HISTotal Price (LCY) FC" := JobForecastLinePar."Sales Profit EAC";
-        if PSAJobPSPLineLoc."HISTotal Cost (LCY) FC" = 0 then
-            PSAJobPSPLineLoc."Job Progress %" := 0
+        KVSPSAJobPSPLine.HISQuantityFC := KVSPSAJobForecastLine."H EAC";
+        KVSPSAJobPSPLine.HISTotalCostLCYFC := KVSPSAJobForecastLine."Total EAC";
+        KVSPSAJobPSPLine.HISTotalPriceLCYFC := KVSPSAJobForecastLine."Sales Profit EAC";
+        if KVSPSAJobPSPLine.HISTotalCostLCYFC = 0 then
+            KVSPSAJobPSPLine."Job Progress %" := 0
         else
-            PSAJobPSPLineLoc."Job Progress %" := Round(PSAJobPSPLineLoc."Usage Total Cost (LCY)" / PSAJobPSPLineLoc."HISTotal Cost (LCY) FC" * 100, 0.01);
-        PSAJobPSPLineLoc."HISFC Overhead Level 1 (LCY)" := JobForecastLinePar."HISFC Overhead Level 1 (LCY)";
-        PSAJobPSPLineLoc."HISFC Overhead Level 2 (LCY)" := JobForecastLinePar."HISFC Overhead Level 2 (LCY)";
-        PSAJobPSPLineLoc."HISFC Administration Oh. (LCY)" := JobForecastLinePar."HISFC Administration Oh. (LCY)";
-        PSAJobPSPLineLoc."HISFC Sales Overhead (LCY)" := JobForecastLinePar."HISFC Sales Overhead (LCY)";
-        PSAJobPSPLineLoc."HISFC Risk Overhead (LCY)" := JobForecastLinePar."HISFC Risk Overhead (LCY)";
-        PSAJobPSPLineLoc."HISFC Interest Overhead (LCY)" := JobForecastLinePar."HISFC Interest Overhead (LCY)";
-        PSAJobPSPLineLoc."HISFCTotal Cost with Oh. (LCY)" := JobForecastLinePar."HISFCTotalCostwithOh(LCY)";
+            KVSPSAJobPSPLine."Job Progress %" := Round(KVSPSAJobPSPLine."Usage Total Cost (LCY)" / KVSPSAJobPSPLine.HISTotalCostLCYFC * 100, 0.01);
+        KVSPSAJobPSPLine.HISFCOverheadLevel1LCY := KVSPSAJobForecastLine.HISFCOverheadLevel1LCY;
+        KVSPSAJobPSPLine.HISFCOverheadLevel2LCY := KVSPSAJobForecastLine.HISFCOverheadLevel2LCY;
+        KVSPSAJobPSPLine.HISFCAdministrationOhLCY := KVSPSAJobForecastLine.HISFCAdministrationOhLCY;
+        KVSPSAJobPSPLine.HISFCSalesOverheadLCY := KVSPSAJobForecastLine.HISFCSalesOverheadLCY;
+        KVSPSAJobPSPLine.HISFCRiskOverheadLCY := KVSPSAJobForecastLine.HISFCRiskOverheadLCY;
+        KVSPSAJobPSPLine.HISFCInterestOverheadLCY := KVSPSAJobForecastLine.HISFCInterestOverheadLCY;
+        KVSPSAJobPSPLine.HISFCTotalCostWithOverheadLCY := KVSPSAJobForecastLine.HISFCTotalCostWithOhLCY;
 
-        PSAJobPSPLineLoc.Modify(false);
+        KVSPSAJobPSPLine.Modify(false);
     end;
 
-    local procedure ExistsActiveJobPSP(JobNoPar: Code[20]): Boolean
+    local procedure ExistsActiveJobPSP(JobNo: Code[20]): Boolean
     var
-        PSAJobPSPHeaderLoc: Record KVSPSAJobPSPHeader;
+        KVSPSAJobPSPHeader: Record KVSPSAJobPSPHeader;
     begin
-        if JobNoPar = '' then
+        if JobNo = '' then
             exit(false);
-        PSAJobPSPHeaderLoc.Reset();
-        PSAJobPSPHeaderLoc.SetRange("Job No.", JobNoPar);
-        PSAJobPSPHeaderLoc.SetRange(Active, true);
-        exit(not PSAJobPSPHeaderLoc.IsEmpty);
+        KVSPSAJobPSPHeader.Reset();
+        KVSPSAJobPSPHeader.SetRange("Job No.", JobNo);
+        KVSPSAJobPSPHeader.SetRange(Active, true);
+        exit(not KVSPSAJobPSPHeader.IsEmpty);
     end;
 
-    local procedure FindPSPLineForForeCastLine(JobForecastLinePar: Record "KVSPSAJob Forecast Line"; var PSAJobPSPLineVar: Record KVSPSAJobPSPLine): Boolean
+    local procedure FindPSPLineForForeCastLine(KVSPSAJobForecastLine: Record "KVSPSAJob Forecast Line"; var KVSPSAJobPSPLine: Record KVSPSAJobPSPLine): Boolean
     begin
-        PSAJobPSPLineVar.Reset();
-        PSAJobPSPLineVar.SetAutoCalcFields(PSAJobPSPLineVar."Usage Total Cost (LCY)");
-        PSAJobPSPLineVar.SetRange("Job No.", JobForecastLinePar."Job No.");
-        PSAJobPSPLineVar.SetRange(Active, true);
-        PSAJobPSPLineVar.SetRange(Type, PSAJobPSPLineVar.Type::"Work Package");
-        PSAJobPSPLineVar.SetRange("No.", JobForecastLinePar."Work Package Code");
-        PSAJobPSPLineVar.SetRange("Phase Code", JobForecastLinePar."Phase Code");
-        PSAJobPSPLineVar.SetRange("Task Code", JobForecastLinePar."Task Code");
-        PSAJobPSPLineVar.SetRange("Step Code", JobForecastLinePar."Step Code");
-        exit(PSAJobPSPLineVar.FindFirst());
+        KVSPSAJobPSPLine.Reset();
+        KVSPSAJobPSPLine.SetAutoCalcFields(KVSPSAJobPSPLine."Usage Total Cost (LCY)");
+        KVSPSAJobPSPLine.SetRange("Job No.", KVSPSAJobForecastLine."Job No.");
+        KVSPSAJobPSPLine.SetRange(Active, true);
+        KVSPSAJobPSPLine.SetRange(Type, KVSPSAJobPSPLine.Type::"Work Package");
+        KVSPSAJobPSPLine.SetRange("No.", KVSPSAJobForecastLine."Work Package Code");
+        KVSPSAJobPSPLine.SetRange("Phase Code", KVSPSAJobForecastLine."Phase Code");
+        KVSPSAJobPSPLine.SetRange("Task Code", KVSPSAJobForecastLine."Task Code");
+        KVSPSAJobPSPLine.SetRange("Step Code", KVSPSAJobForecastLine."Step Code");
+        exit(KVSPSAJobPSPLine.FindFirst());
     end;
 
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob Forecast Functions", KVSPSAOnBeforeInsertJobForecastLineFromPSPLine, '', false, false)]
@@ -237,8 +237,8 @@ codeunit 50600 "ForeCast Budgetline Management"
         Rec.CalcFields(Rec."HISJob Responsible Name", Rec."HISJob Responsible Subst. Name");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"HISJob Forecast Detail Line", OnBeforeValidateEvent, "Sales Profit Forecast", false, false)]
-    local procedure CheckNegValueOnBeforeValidateSalesProfitForecast(var Rec: Record "HISJob Forecast Detail Line"; var xRec: Record "HISJob Forecast Detail Line"; CurrFieldNo: Integer)
+    [EventSubscriber(ObjectType::Table, Database::HISJobForecastDetailLine, OnBeforeValidateEvent, "Sales Profit Forecast", false, false)]
+    local procedure CheckNegValueOnBeforeValidateSalesProfitForecast(var Rec: Record HISJobForecastDetailLine; var xRec: Record HISJobForecastDetailLine; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary then
             exit;
@@ -246,8 +246,8 @@ codeunit 50600 "ForeCast Budgetline Management"
             CheckNegativeValue();
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"HISJob Forecast Detail Line", OnBeforeValidateEvent, "MC Forecast", false, false)]
-    local procedure CheckNegValueOnBeforeValidateMCForecast(var Rec: Record "HISJob Forecast Detail Line"; var xRec: Record "HISJob Forecast Detail Line"; CurrFieldNo: Integer)
+    [EventSubscriber(ObjectType::Table, Database::HISJobForecastDetailLine, OnBeforeValidateEvent, "MC Forecast", false, false)]
+    local procedure CheckNegValueOnBeforeValidateMCForecast(var Rec: Record HISJobForecastDetailLine; var xRec: Record HISJobForecastDetailLine; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary then
             exit;
@@ -255,8 +255,8 @@ codeunit 50600 "ForeCast Budgetline Management"
             CheckNegativeValue();
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"HISJob Forecast Detail Line", OnBeforeValidateEvent, "H Forecast", false, false)]
-    local procedure CheckNegValueOnBeforeValidateHForecast(var Rec: Record "HISJob Forecast Detail Line"; var xRec: Record "HISJob Forecast Detail Line"; CurrFieldNo: Integer)
+    [EventSubscriber(ObjectType::Table, Database::HISJobForecastDetailLine, OnBeforeValidateEvent, "H Forecast", false, false)]
+    local procedure CheckNegValueOnBeforeValidateHForecast(var Rec: Record HISJobForecastDetailLine; var xRec: Record HISJobForecastDetailLine; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary then
             exit;
@@ -266,10 +266,10 @@ codeunit 50600 "ForeCast Budgetline Management"
 
     local procedure CheckNegativeValue()
     var
-        JobSetupLoc: Record "Jobs Setup";
+        JobsSetup: Record "Jobs Setup";
     begin
-        JobSetupLoc.Get();
-        JobSetupLoc.TestField("HISAllowNegValues in Forecast", true);
+        JobsSetup.Get();
+        JobsSetup.TestField("HISAllowNegValues in Forecast", true);
     end;
 }
 #pragma warning restore AL0432

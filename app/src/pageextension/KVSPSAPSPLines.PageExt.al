@@ -106,7 +106,7 @@ pageextension 50185 HISKVSPSAPSPLines extends "KVSPSAPSP Lines"
             {
                 ApplicationArea = All;
             }
-            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
+            field("HISUsgTotalCostWithOh(LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
             {
                 ApplicationArea = All;
             }
@@ -123,46 +123,46 @@ pageextension 50185 HISKVSPSAPSPLines extends "KVSPSAPSP Lines"
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISQuantity FC"; Rec."HISQuantity FC")
+            field(HISQuantityFC; Rec.HISQuantityFC)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISTotal Cost (LCY) FC"; Rec."HISTotal Cost (LCY) FC")
+            field(HISTotalCostLCYFC; Rec.HISTotalCostLCYFC)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISTotal Price (LCY) FC"; Rec."HISTotal Price (LCY) FC")
+            field(HISTotalPriceLCYFC; Rec.HISTotalPriceLCYFC)
             {
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISFC Overhead Level 1 (LCY)"; Rec."HISFC Overhead Level 1 (LCY)")
+            field(HISFCOverheadLevel1LCY; Rec.HISFCOverheadLevel1LCY)
             {
                 ApplicationArea = All;
             }
-            field("HISFC Overhead Level 2 (LCY)"; Rec."HISFC Overhead Level 2 (LCY)")
+            field(HISFCOverheadLevel2LCY; Rec.HISFCOverheadLevel2LCY)
             {
                 ApplicationArea = All;
             }
-            field("HISFC Administration Oh. (LCY)"; Rec."HISFC Administration Oh. (LCY)")
+            field(HISFCAdministrationOhLCY; Rec.HISFCAdministrationOhLCY)
             {
                 ApplicationArea = All;
             }
-            field("HISFC Sales Overhead (LCY)"; Rec."HISFC Sales Overhead (LCY)")
+            field(HISFCSalesOverheadLCY; Rec.HISFCSalesOverheadLCY)
             {
                 ApplicationArea = All;
             }
-            field("HISFC Risk Overhead (LCY)"; Rec."HISFC Risk Overhead (LCY)")
+            field(HISFCRiskOverheadLCY; Rec.HISFCRiskOverheadLCY)
             {
                 ApplicationArea = All;
             }
-            field("HISFC Interest Overhead (LCY)"; Rec."HISFC Interest Overhead (LCY)")
+            field(HISFCInterestOverheadLCY; Rec.HISFCInterestOverheadLCY)
             {
                 ApplicationArea = All;
             }
-            field("HISFCTotalCostwithOh(LCY)"; Rec."HISFCTotal Cost with Oh. (LCY)")
+            field("HISFCTotalCostWithOh(LCY)"; Rec.HISFCTotalCostWithOverheadLCY)
             {
                 ApplicationArea = All;
             }

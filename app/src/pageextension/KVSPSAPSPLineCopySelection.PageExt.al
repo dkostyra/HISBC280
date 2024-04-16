@@ -37,61 +37,61 @@ pageextension 50231 "HISKVSPSAPSPLineCopySelection" extends "KVSPSAPSP-Line Copy
 
                 Visible = false;
             }
-            field("HISQuantity FC"; Rec."HISQuantity FC")
+            field(HISQuantityFC; Rec.HISQuantityFC)
             {
                 ApplicationArea = All;
 
                 Visible = false;
             }
-            field("HISTotal Cost (LCY) FC"; Rec."HISTotal Cost (LCY) FC")
+            field(HISTotalCostLCYFC; Rec.HISTotalCostLCYFC)
             {
                 ApplicationArea = All;
 
                 Visible = false;
             }
-            field("HISTotal Price (LCY) FC"; Rec."HISTotal Price (LCY) FC")
+            field(HISTotalPriceLCYFC; Rec.HISTotalPriceLCYFC)
             {
                 ApplicationArea = All;
 
                 Visible = false;
             }
-            field("HISFC Overhead Level 1 (LCY)"; Rec."HISFC Overhead Level 1 (LCY)")
+            field(HISFCOverheadLevel1LCY; Rec.HISFCOverheadLevel1LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
 
             }
-            field("HISFC Overhead Level 2 (LCY)"; Rec."HISFC Overhead Level 2 (LCY)")
+            field(HISFCOverheadLevel2LCY; Rec.HISFCOverheadLevel2LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
 
             }
-            field("HISFC Administration Oh. (LCY)"; Rec."HISFC Administration Oh. (LCY)")
+            field(HISFCAdministrationOhLCY; Rec.HISFCAdministrationOhLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
 
             }
-            field("HISFC Sales Overhead (LCY)"; Rec."HISFC Sales Overhead (LCY)")
+            field(HISFCSalesOverheadLCY; Rec.HISFCSalesOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
 
             }
-            field("HISFC Risk Overhead (LCY)"; Rec."HISFC Risk Overhead (LCY)")
+            field(HISFCRiskOverheadLCY; Rec.HISFCRiskOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
 
             }
-            field("HISFC Interest Overhead (LCY)"; Rec."HISFC Interest Overhead (LCY)")
+            field(HISFCInterestOverheadLCY; Rec.HISFCInterestOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
 
             }
-            field("HISFCTotalCostwithOh(LCY)"; Rec."HISFCTotal Cost with Oh. (LCY)")
+            field("HISFCTotalCostWithOh(LCY)"; Rec.HISFCTotalCostWithOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
@@ -212,7 +212,7 @@ pageextension 50231 "HISKVSPSAPSPLineCopySelection" extends "KVSPSAPSP-Line Copy
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
+            field("HISUsgTotalCostWithOh(LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
             {
                 ApplicationArea = All;
                 Visible = false;

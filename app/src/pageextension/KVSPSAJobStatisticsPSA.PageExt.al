@@ -59,8 +59,8 @@ pageextension 50192 "HISKVSPSAJob Statistics PSA" extends "KVSPSAJob Statistics 
         KVSPSAJobPSPLine.SetRange("Job No.", Rec."No.");
         KVSPSAJobPSPLine.SetRange(Active, true);
         KVSPSAJobPSPLine.SetRange(Type, KVSPSAJobPSPLine.Type::"Work Package");
-        KVSPSAJobPSPLine.CalcSums("HISTotal Cost (LCY) FC");
-        HISForecastTotalCostLCY := KVSPSAJobPSPLine."HISTotal Cost (LCY) FC";
+        KVSPSAJobPSPLine.CalcSums(HISTotalCostLCYFC);
+        HISForecastTotalCostLCY := KVSPSAJobPSPLine.HISTotalCostLCYFC;
         if HISForecastTotalCostLCY = 0 then begin
             exit(0);
         end;

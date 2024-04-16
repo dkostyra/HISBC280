@@ -38,7 +38,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             Editable = false;
             TableRelation = "Dimension Value".Code where("Global Dimension No." = const(2));
         }
-        field(50500; "HISFC Overhead Level 1 (LCY)"; Decimal)
+        field(50500; HISFCOverheadLevel1LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -48,7 +48,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
 
             Editable = false;
         }
-        field(50501; "HISFC Overhead Level 2 (LCY)"; Decimal)
+        field(50501; HISFCOverheadLevel2LCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -58,7 +58,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
 
             Editable = false;
         }
-        field(50502; "HISFC Administration Oh. (LCY)"; Decimal)
+        field(50502; HISFCAdministrationOhLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -68,7 +68,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
 
             Editable = false;
         }
-        field(50503; "HISFC Sales Overhead (LCY)"; Decimal)
+        field(50503; HISFCSalesOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -78,7 +78,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
 
             Editable = false;
         }
-        field(50504; "HISFC Risk Overhead (LCY)"; Decimal)
+        field(50504; HISFCRiskOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -88,7 +88,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
 
             Editable = false;
         }
-        field(50505; "HISFC Interest Overhead (LCY)"; Decimal)
+        field(50505; HISFCInterestOverheadLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -98,7 +98,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
 
             Editable = false;
         }
-        field(50509; "HISFCTotalCostwithOh(LCY)"; Decimal)
+        field(50509; HISFCTotalCostWithOhLCY; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
@@ -113,7 +113,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("HISJob Forecast Detail Line"."FC Overhead Level 1 (LCY)" where("Job Forecast No." = field("Job Forecast No."),
+            CalcFormula = sum(HISJobForecastDetailLine.FCOverheadLevel1LCY where("Job Forecast No." = field("Job Forecast No."),
                                                                                             "Job Forecast Line No." = field("Line No.")));
             Caption = 'Forecast Detail Line Overhead Level 1 (LCY)';
 
@@ -125,7 +125,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("HISJob Forecast Detail Line"."HISFC Overhead Level 2 (LCY)" where("Job Forecast No." = field("Job Forecast No."),
+            CalcFormula = sum(HISJobForecastDetailLine.HISFCOverheadLevel2LCY where("Job Forecast No." = field("Job Forecast No."),
                                                                                             "Job Forecast Line No." = field("Line No.")));
             Caption = 'Forecast Detail Line Overhead Level 2 (LCY)';
 
@@ -137,7 +137,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("HISJob Forecast Detail Line"."FC Administration Oh. (LCY)" where("Job Forecast No." = field("Job Forecast No."),
+            CalcFormula = sum(HISJobForecastDetailLine.FCAdministrationOhLCY where("Job Forecast No." = field("Job Forecast No."),
                                                                                               "Job Forecast Line No." = field("Line No.")));
             Caption = 'Forecast Detail Line Administration Overhead (LCY)';
 
@@ -149,7 +149,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("HISJob Forecast Detail Line"."FC Sales Overhead (LCY)" where("Job Forecast No." = field("Job Forecast No."),
+            CalcFormula = sum(HISJobForecastDetailLine.FCSalesOverheadLCY where("Job Forecast No." = field("Job Forecast No."),
                                                                                           "Job Forecast Line No." = field("Line No.")));
             Caption = 'Forecast Detail Line Sales Overhead (LCY)';
 
@@ -161,7 +161,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("HISJob Forecast Detail Line"."FC Risk Overhead (LCY)" where("Job Forecast No." = field("Job Forecast No."),
+            CalcFormula = sum(HISJobForecastDetailLine.FCRiskOverheadLCY where("Job Forecast No." = field("Job Forecast No."),
                                                                                          "Job Forecast Line No." = field("Line No.")));
             Caption = 'Forecast Detail Line Risk Overhead (LCY)';
 
@@ -173,7 +173,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("HISJob Forecast Detail Line"."FC Interest Overhead (LCY)" where("Job Forecast No." = field("Job Forecast No."),
+            CalcFormula = sum(HISJobForecastDetailLine.FCInterestOverheadLCY where("Job Forecast No." = field("Job Forecast No."),
                                                                                              "Job Forecast Line No." = field("Line No.")));
             Caption = 'Forecast Detail Line Interest Overhead (LCY)';
 
@@ -185,7 +185,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("HISJob Forecast Detail Line"."FC Total Cost with Oh. (LCY)" where("Job Forecast No." = field("Job Forecast No."),
+            CalcFormula = sum(HISJobForecastDetailLine.FCTotalCostWithOhLCY where("Job Forecast No." = field("Job Forecast No."),
                                                                                                "Job Forecast Line No." = field("Line No.")));
             Caption = 'Forecast Detail Line Total Cost including Overhead (LCY)';
 
@@ -197,10 +197,11 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("KVSPSAFC Hist. Data"."HISOverhead Level 1 (LCY)" where("Job Forecast No." = field("Job Forecast No."),
-                                                                              "Job Forecast Line No." = field("Line No."),
-                                                                              HISJobForecastDetailLineNo = const(0),
-                                                                              "Table No." = const(169)));
+            CalcFormula = sum("KVSPSAFC Hist. Data"."HISOverhead Level 1 (LCY)" where(
+                "Job Forecast No." = field("Job Forecast No."),
+                "Job Forecast Line No." = field("Line No."),
+                HISJobForecastDetailLineNo = const(0),
+                "Table No." = const(Database::"Job Ledger Entry")));
             Caption = 'Usage Overhead Level 1 (LCY)';
 
             Editable = false;
@@ -211,10 +212,11 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("KVSPSAFC Hist. Data"."HISOverhead Level 2 (LCY)" where("Job Forecast No." = field("Job Forecast No."),
-                                                                              "Job Forecast Line No." = field("Line No."),
-                                                                              HISJobForecastDetailLineNo = const(0),
-                                                                              "Table No." = const(169)));
+            CalcFormula = sum("KVSPSAFC Hist. Data"."HISOverhead Level 2 (LCY)" where(
+                "Job Forecast No." = field("Job Forecast No."),
+                "Job Forecast Line No." = field("Line No."),
+                HISJobForecastDetailLineNo = const(0),
+                "Table No." = const(Database::"Job Ledger Entry")));
             Caption = 'Usage Overhead Level 2 (LCY)';
 
             Editable = false;
@@ -228,7 +230,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             CalcFormula = sum("KVSPSAFC Hist. Data"."HISAdministrationOverhead(LCY)" where("Job Forecast No." = field("Job Forecast No."),
                                                                                      "Job Forecast Line No." = field("Line No."),
                                                                                      HISJobForecastDetailLineNo = const(0),
-                                                                                     "Table No." = const(169)));
+                                                                                     "Table No." = const(Database::"Job Ledger Entry")));
             Caption = 'Usage Administration Overhead (LCY)';
 
             Editable = false;
@@ -242,7 +244,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             CalcFormula = sum("KVSPSAFC Hist. Data"."HISSales Overhead (LCY)" where("Job Forecast No." = field("Job Forecast No."),
                                                                             "Job Forecast Line No." = field("Line No."),
                                                                             HISJobForecastDetailLineNo = const(0),
-                                                                            "Table No." = const(169)));
+                                                                            "Table No." = const(Database::"Job Ledger Entry")));
             Caption = 'Usage Sales Overhead (LCY)';
 
             Editable = false;
@@ -256,7 +258,7 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             CalcFormula = sum("KVSPSAFC Hist. Data"."HISRisk Overhead (LCY)" where("Job Forecast No." = field("Job Forecast No."),
                                                                            "Job Forecast Line No." = field("Line No."),
                                                                            HISJobForecastDetailLineNo = const(0),
-                                                                           "Table No." = const(169)));
+                                                                           "Table No." = const(Database::"Job Ledger Entry")));
             Caption = 'Usage Risk Overhead (LCY)';
 
             Editable = false;
@@ -270,21 +272,21 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
             CalcFormula = sum("KVSPSAFC Hist. Data"."HISInterest Overhead (LCY)" where("Job Forecast No." = field("Job Forecast No."),
                                                                                "Job Forecast Line No." = field("Line No."),
                                                                                HISJobForecastDetailLineNo = const(0),
-                                                                               "Table No." = const(169)));
+                                                                               "Table No." = const(Database::"Job Ledger Entry")));
             Caption = 'Usage Interest Overhead (LCY)';
 
             Editable = false;
             FieldClass = FlowField;
         }
-        field(50529; "HISUsgTotalCostwithOh(LCY)"; Decimal)
+        field(50529; "HISUsgTotalCostWithOh(LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("KVSPSAFC Hist. Data"."HISTotalCostwithOverhead (LCY)" where("Job Forecast No." = field("Job Forecast No."),
+            CalcFormula = sum("KVSPSAFC Hist. Data"."HISTotalCostWithOverhead (LCY)" where("Job Forecast No." = field("Job Forecast No."),
                                                                                       "Job Forecast Line No." = field("Line No."),
                                                                                       HISJobForecastDetailLineNo = const(0),
-                                                                                      "Table No." = const(169)));
+                                                                                      "Table No." = const(Database::"Job Ledger Entry")));
             Caption = 'Usage Total Cost including Overhead (LCY)';
 
             Editable = false;
@@ -316,6 +318,19 @@ tableextension 50165 "HISKVSPSAJob Forecast Line" extends "KVSPSAJob Forecast Li
         }
 
     }
+
+    internal procedure GetGeneralProductPostingGroup(): Code[20]
+    var
+        WorkPackage: Record "KVSPSAWork Package";
+    begin
+        if (Rec.Type <> Rec.Type::"Work Package") or
+           (Rec."Work Package Code" = '')
+        then
+            exit('');
+        WorkPackage.Get(Rec."Work Package Code");
+        exit(WorkPackage.GetGeneralProductPostingGroup());
+    end;
+
 
     //Unsupported feature: Code Modification on "OnDelete".
 

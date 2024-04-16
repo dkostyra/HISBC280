@@ -49,7 +49,7 @@ page 50005 HISJobLedgerEntryAdd
                 field(InterestOverheadLCY; Rec.InterestOverheadLCY)
                 {
                 }
-                field(TotalCostwithOverheadLCY; Rec.TotalCostwithOverheadLCY)
+                field(TotalCostWithOverheadLCY; Rec.TotalCostWithOverheadLCY)
                 {
                 }
                 field(BudgetLineNo; Rec.BudgetLineNo)

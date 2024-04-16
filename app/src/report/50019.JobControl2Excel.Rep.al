@@ -739,8 +739,8 @@ report 50019 "HISJob Control 2 Excel"
             SetRange("Job Forecast No.", JobForecastHeader."No.");
             SetRange(Type, Type::"Work Package");
             SetFilter("Starting Date", DateFilterWoStartingDate);
-            CalcSums("FC Total Cost with Oh. (LCY)");
-            exit("FC Total Cost with Oh. (LCY)");
+            CalcSums(FCTotalCostWithOhLCY);
+            exit(FCTotalCostWithOhLCY);
         end;
     end;
 
@@ -760,17 +760,17 @@ report 50019 "HISJob Control 2 Excel"
             SetRange("Job Forecast No.", JobForecastHeader."No.");
             SetRange("Effort Range Code", EffortRangePar.Code);
             SetFilter("Starting Date", DateFilterWoStartingDate);
-            CalcSums("H EAC", "FC Total Cost with Oh. (LCY)");
+            CalcSums("H EAC", FCTotalCostWithOhLCY);
 
             QtyVar := "H EAC";
-            TotalCostVar := "FC Total Cost with Oh. (LCY)";
+            TotalCostVar := FCTotalCostWithOhLCY;
             CalcPriceByQtyTotal(QtyVar, TotalCostVar, UnitCostVar);
         end;
     end;
 
     local procedure CalcForeCastByEffortType(EffortTypePar: Record "Effort Type"; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
     var
-        JobForecastDetailLineLoc: Record "HISJob Forecast Detail Line";
+        JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
     begin
         QtyVar := 0;
         UnitCostVar := 0;
@@ -784,9 +784,9 @@ report 50019 "HISJob Control 2 Excel"
             SetRange("Job Forecast No.", JobForecastHeader."No.");
             SetRange("Effort Type Code", EffortTypePar.Code);
             SetFilter("Starting Date", DateFilterWoStartingDate);
-            CalcSums("H EAC", "FC Total Cost with Oh. (LCY)");
+            CalcSums("H EAC", FCTotalCostWithOhLCY);
             QtyVar := "H EAC";
-            TotalCostVar := "FC Total Cost with Oh. (LCY)";
+            TotalCostVar := FCTotalCostWithOhLCY;
             CalcPriceByQtyTotal(QtyVar, TotalCostVar, UnitCostVar);
         end;
     end;
@@ -810,11 +810,11 @@ report 50019 "HISJob Control 2 Excel"
                 SetRange(Active, true);
                 SetRange("Effort Type Code", EffortTypeLoc.Code);
                 SetFilter("Starting Date", DateFilterWoStartingDate);
-                SetAutoCalcFields("Budget Total Cost w. Oh. (LCY)", "Usg. Total Cost with Oh. (LCY)", "Commitment w. OH Lvl 2 (LCY)");
+                SetAutoCalcFields("Budget Total Cost w. Oh. (LCY)", UsageTotalCostWithOhLCY, "Commitment w. OH Lvl 2 (LCY)");
                 if FINDSET(FALSE) then begin
                     repeat
                         PlannedAmtLoc :=
-                           "Budget Total Cost w. Oh. (LCY)" - "Usg. Total Cost with Oh. (LCY)" - "Commitment w. OH Lvl 2 (LCY)";
+                           "Budget Total Cost w. Oh. (LCY)" - UsageTotalCostWithOhLCY - "Commitment w. OH Lvl 2 (LCY)";
                         if PlannedAmtLoc > 0 then begin
                             PlannedCommitRetVal := PlannedCommitRetVal + PlannedAmtLoc;
                         end;

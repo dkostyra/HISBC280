@@ -41,13 +41,13 @@ page 50601 "HISJob Forecast Entries"
                 field("Job Account No."; Rec."Job Account No.") { }
                 field("Total EAC"; Rec."Total EAC") { }
                 field("Sales Profit EAC"; Rec."Sales Profit EAC") { }
-                field("Overhead Level 1 (LCY)"; Rec."Overhead Level 1 (LCY)") { }
-                field("Overhead Level 2 (LCY)"; Rec."Overhead Level 2 (LCY)") { }
-                field("Administration Overhead (LCY)"; Rec."Administration Overhead (LCY)") { }
-                field("HISSales Overhead (LCY)"; Rec."HISSales Overhead (LCY)") { }
-                field("Risk Overhead (LCY)"; Rec."Risk Overhead (LCY)") { }
-                field("Interest Overhead (LCY)"; Rec."Interest Overhead (LCY)") { }
-                field("Total Cost with Overhead (LCY)"; Rec."Total Cost with Overhead (LCY)") { }
+                field("Overhead Level 1 (LCY)"; Rec.OverheadLevel1LCY) { }
+                field("Overhead Level 2 (LCY)"; Rec.OverheadLevel2LCY) { }
+                field("Administration Overhead (LCY)"; Rec.AdministrationOverheadLCY) { }
+                field("HISSales Overhead (LCY)"; Rec.SalesOverheadLCY) { }
+                field("Risk Overhead (LCY)"; Rec.RiskOverheadLCY) { }
+                field("Interest Overhead (LCY)"; Rec.InterestOverheadLCY) { }
+                field("Total Cost with Overhead (LCY)"; Rec.TotalCostWithOverheadLCY) { }
                 field("Shortcut Dimension 1 Code"; Rec."Shortcut Dimension 1 Code")
                 {
                     Visible = false;

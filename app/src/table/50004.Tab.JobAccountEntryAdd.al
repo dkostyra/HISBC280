@@ -13,15 +13,18 @@ table 50004 HISJobAccountEntryAdd
         {
             Caption = 'Job No.';
             TableRelation = Job;
+            Editable = false;
         }
         field(9; "Date"; Date)
         {
             Caption = 'Date';
+            Editable = false;
         }
         field(27; JobBudgetName; Code[10])
         {
             Caption = 'Job Budget Name';
             TableRelation = "KVSPSA Job Budget Name";
+            Editable = false;
         }
         field(32; Active; Boolean)
         {
@@ -46,6 +49,7 @@ table 50004 HISJobAccountEntryAdd
             CaptionClass = '1,2,1';
             TableRelation = "Dimension Value".Code where(
                 "Global Dimension No." = const(1));
+            Editable = false;
         }
         field(44; GlobalDimension2Code; Code[20])
         {
@@ -53,6 +57,7 @@ table 50004 HISJobAccountEntryAdd
             CaptionClass = '1,2,2';
             TableRelation = "Dimension Value".Code where(
                 "Global Dimension No." = const(2));
+            Editable = false;
         }
         field(50500; HISOverheadLevel1LCY; Decimal)
         {
@@ -114,15 +119,31 @@ table 50004 HISJobAccountEntryAdd
     keys
     {
         key(PK; EntryNo) { }
-        key(Key1; JobAccountNo, Active, Date)
+        key(JobNo; JobNo) { }
+        key(Key1; JobAccountNo, JobNo, Date, Active, JobBudgetName, GlobalDimension1Code, GlobalDimension2Code)
         {
+            Description = 'Usage in JobAccSchedMgt';
             MaintainSqlIndex = false;
             SumIndexFields = HISAdministrationOverheadLCY, HISInterestOverheadLCY, HISOverheadLevel1LCY, HISOverheadLevel2LCY, HISRiskOverheadLCY, HISSalesOverheadLCY, HISTotalCostWithOverheadLCY;
         }
-        key(Key2; SalesJobAccountNo, Active, Date)
+        key(Key2; SalesJobAccountNo, JobNo, Date, Active, JobBudgetName, GlobalDimension1Code, GlobalDimension2Code)
         {
+            Description = 'Usage in JobAccSchedMgt';
+            MaintainSqlIndex = false;
+            SumIndexFields = HISAdministrationOverheadLCY, HISInterestOverheadLCY, HISOverheadLevel1LCY, HISOverheadLevel2LCY, HISRiskOverheadLCY, HISSalesOverheadLCY, HISTotalCostWithOverheadLCY;
+        }
+        key(Key3; Jobno, JobAccountNo, Date, active)
+        {
+            Description = 'Use in JobEvaluationTemplateMgt.';
+            MaintainSqlIndex = false;
+            SumIndexFields = HISAdministrationOverheadLCY, HISInterestOverheadLCY, HISOverheadLevel1LCY, HISOverheadLevel2LCY, HISRiskOverheadLCY, HISSalesOverheadLCY, HISTotalCostWithOverheadLCY;
+        }
+        key(Key4; Jobno, SalesJobAccountNo, Date, active)
+        {
+            Description = 'Use in JobEvaluationTemplateMgt.';
             MaintainSqlIndex = false;
             SumIndexFields = HISAdministrationOverheadLCY, HISInterestOverheadLCY, HISOverheadLevel1LCY, HISOverheadLevel2LCY, HISRiskOverheadLCY, HISSalesOverheadLCY, HISTotalCostWithOverheadLCY;
         }
     }
+
 }

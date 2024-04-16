@@ -145,7 +145,7 @@ pageextension 50249 HISCreateJobShipmentFromPSP extends KVSPSACreateJobShipmentF
                 Visible = false;
 
             }
-            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
+            field("HISUsgTotalCostWithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
             {
                 ApplicationArea = All;
                 Visible = false;

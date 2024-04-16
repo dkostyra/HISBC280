@@ -11,37 +11,37 @@ pageextension 50234 "HISKVSPSAJob Forecast Subform" extends "KVSPSAJob Forecast 
 
                 Visible = false;
             }
-            field("HISFC Overhead Level 1 (LCY)"; Rec."HISFC Overhead Level 1 (LCY)")
+            field(HISFCOverheadLevel1LCY; Rec.HISFCOverheadLevel1LCY)
             {
                 ApplicationArea = All;
 
             }
-            field("HISFC Overhead Level 2 (LCY)"; Rec."HISFC Overhead Level 2 (LCY)")
+            field(HISFCOverheadLevel2LCY; Rec.HISFCOverheadLevel2LCY)
             {
                 ApplicationArea = All;
 
             }
-            field("HISFC Administration Oh. (LCY)"; Rec."HISFC Administration Oh. (LCY)")
+            field(HISFCAdministrationOhLCY; Rec.HISFCAdministrationOhLCY)
             {
                 ApplicationArea = All;
 
             }
-            field("HISFC Sales Overhead (LCY)"; Rec."HISFC Sales Overhead (LCY)")
+            field(HISFCSalesOverheadLCY; Rec.HISFCSalesOverheadLCY)
             {
                 ApplicationArea = All;
 
             }
-            field("HISFC Risk Overhead (LCY)"; Rec."HISFC Risk Overhead (LCY)")
+            field(HISFCRiskOverheadLCY; Rec.HISFCRiskOverheadLCY)
             {
                 ApplicationArea = All;
 
             }
-            field("HISFC Interest Overhead (LCY)"; Rec."HISFC Interest Overhead (LCY)")
+            field(HISFCInterestOverheadLCY; Rec.HISFCInterestOverheadLCY)
             {
                 ApplicationArea = All;
 
             }
-            field("HISFCTotalCostwithOh(LCY)"; Rec."HISFCTotalCostwithOh(LCY)")
+            field("HISFCTotalCostWithOh(LCY)"; Rec.HISFCTotalCostWithOhLCY)
             {
                 ApplicationArea = All;
 
@@ -118,7 +118,7 @@ pageextension 50234 "HISKVSPSAJob Forecast Subform" extends "KVSPSAJob Forecast 
                 ApplicationArea = All;
 
             }
-            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotalCostwithOh(LCY)")
+            field("HISUsgTotalCostWithOh(LCY)"; Rec."HISUsgTotalCostWithOh(LCY)")
             {
                 ApplicationArea = All;
 

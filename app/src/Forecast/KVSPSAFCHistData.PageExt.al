@@ -43,7 +43,7 @@ pageextension 50236 "HISKVSPSAFCHistData" extends "KVSPSAFC Hist. Data"
                 ApplicationArea = All;
 
             }
-            field("HISTotalCostwithOverhead (LCY)"; Rec."HISTotalCostwithOverhead (LCY)")
+            field("HISTotalCostWithOverhead (LCY)"; Rec."HISTotalCostWithOverhead (LCY)")
             {
                 ApplicationArea = All;
 
