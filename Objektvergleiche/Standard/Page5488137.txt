@@ -211,7 +211,7 @@ OBJECT Page 5488137 Order Quote Line
     { 50018;2  ;Field     ;
                 ApplicationArea=#KVSBANF;
                 SourceExpr="Vendor Item No.";
-                ImplicitType=Text20 }
+                ImplicitType=Text30 }
 
     { 50016;2  ;Field     ;
                 ApplicationArea=#KVSBANF;

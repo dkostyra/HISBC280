@@ -2,9 +2,9 @@ OBJECT Page 5026265 PSA Job Budget Entries
 {
   OBJECT-PROPERTIES
   {
-    Date=12.02.16;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA9.00;
+    Version List=PSA9.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -159,6 +159,41 @@ OBJECT Page 5026265 PSA Job Budget Entries
                 SourceExpr="Total Cost (LCY)";
                 ImplicitType=Decimal }
 
+    { 50006;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50005;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50003;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Administration Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50004;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50001;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50000;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Total Cost with Overhead (LCY)";
+                ImplicitType=Decimal }
+
     { 5025850;2;Field     ;
                 ApplicationArea=#KVSPSABasic;
                 SourceExpr="Total Price (ICY)";
@@ -239,6 +274,20 @@ OBJECT Page 5026265 PSA Job Budget Entries
       009 2014-02-28  stw  397          Delete Job To-Do.
       010 2014-05-15  stw  464          Delete "Show in Res. Capacity Plan"
       011 2015-12-29  stw  QA           IDs Corrected Budget Entry
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-25  stw     54           Add New Fields:
+                                           - 50500 Overhead Level 1 (LCY) (Decimal)
+                                           - 50501 Overhead Level 2 (LCY) (Decimal)
+                                           - 50502 Administration Overhead (LCY) (Decimal)
+                                           - 50503 Sales Overhead (LCY) (Decimal)
+                                           - 50504 Risk Overhead (LCY) (Decimal)
+                                           - 50505 Interest Overhead (LCY) (Decimal)
+                                           - 50510 Total Cost with Overhead (LCY) (Decimal)
     }
     END.
   }

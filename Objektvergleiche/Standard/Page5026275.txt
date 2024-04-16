@@ -2,9 +2,9 @@ OBJECT Page 5026275 Work Packages
 {
   OBJECT-PROPERTIES
   {
-    Date=01.02.19;
-    Time=12:00:00;
-    Version List=PSA13.00;
+    Date=07.12.23;
+    Time=14:38:09;
+    Version List=PSA13.00,HIS14.00,KVS14.39;
   }
   PROPERTIES
   {
@@ -195,6 +195,11 @@ OBJECT Page 5026275 Work Packages
                 SourceExpr="Work Type Code";
                 ImplicitType=Code10 }
 
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Work Status";
+                ImplicitType=Option }
+
     { 5025875;2;Field     ;
                 ToolTipML=[DEU=Gibt die Einheit an, in der das Arbeitspaket in der PSP Zeile geplant wird.;
                            ENU=Specifies the unit of measure, which will be used in the psp line for planning.];
@@ -280,6 +285,11 @@ OBJECT Page 5026275 Work Packages
                 Visible=FALSE;
                 ImplicitType=Code10 }
 
+    { 50001;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Add. Order No. Text";
+                ImplicitType=Text20 }
+
     { 5025871;2;Field     ;
                 ToolTipML=[DEU=Gibt an, ob ein Benutzer bei der Zeiterfassung seinen Aufgabenfortschritt angeben muss, wenn auf dieses Arbeitspaket gebucht wird.;
                            ENU=Specifies, if a user has to enter a to-do progress on entering the times, if posting to this work package.];
@@ -357,6 +367,16 @@ OBJECT Page 5026275 Work Packages
                 SourceExpr="Budget Allowed";
                 ImplicitType=Boolean }
 
+    { 50002;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Differ. Budget Calculation";
+                ImplicitType=Boolean }
+
+    { 50006;2  ;Field     ;
+                Description=HIS;
+                SourceExpr="Sales Budget Blocked";
+                ImplicitType=Boolean }
+
     { 5026001;2;Field     ;
                 ApplicationArea=#KVSPSAEVA;
                 SourceExpr="Ignore for EVA";
@@ -380,6 +400,29 @@ OBJECT Page 5026275 Work Packages
                 Visible=ShowHOAI;
                 Enabled=ShowHOAI;
                 ImplicitType=Code20 }
+
+    { 50003;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Effort Range Code";
+                ImplicitType=Code20 }
+
+    { 50004;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr=Addendum;
+                ImplicitType=Boolean }
+
+    { 50005;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Check Usage On Closing Invoice";
+                ImplicitType=Boolean }
+
+    { 50007;2  ;Field     ;
+                SourceExpr="Hierarchy 1";
+                ImplicitType=Text50 }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Hierarchy 2";
+                ImplicitType=Text50 }
 
   }
   CODE
@@ -445,6 +488,26 @@ OBJECT Page 5026275 Work Packages
                                         Global added: ShowHOAI
       027 2018-08-16  stw  2016         Add tooltips
       028 2018-09-05  stw  2063         Add Field "Use in Resource Planning"
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-25  stw     51           New Field Effort Range
+                              139          New Field Addendum
+                              250          New Field Check Usage On Closing Invoice
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS168  2020-01-11  DAKO    100060217    New Field "Work Status"
+      002 HIS310  2021-08-02  DAKO    200053731    New Field "Add. Order No. Text"
+      003 HIS301  2021-09-01  DAKO    200053730    New Field "Differ. Budget Calculation"
+      004 HIS397  2022-02-23  DAKO    200066082    New Field "Sales Budget Blocked"
+      005 HIS     2023-11-21  DAKO    200111686    New Fields "Hierarchy 1", "Hierarchy 2"
     }
     END.
   }

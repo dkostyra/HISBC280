@@ -1,24 +1,5 @@
 pageextension 50254 "HISKVSPSA PSP-Line (Activity)" extends "KVSPSA PSP-Line (Activity)"
 {
-    // #1..32
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-25  stw     39           Add "Outline Agreement No.", Outline Agreement Performance
-    //                         51           New Fields Addendum, Effort Range Code
-    //                         50           Show New Forecasts Fields Quantity FC, Total Cost (LCY) FC, Total Price (LCY) FC
-    //                         54           Add New Fields for Additions
-    //                         39           Add Job No.
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS146  2020-10-30  DAKO    HIS146       New Field "HISCustomer Reference"
     layout
     {
         addbefore(Description)

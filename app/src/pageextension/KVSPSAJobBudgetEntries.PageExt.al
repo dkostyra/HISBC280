@@ -1,20 +1,5 @@
 pageextension 50255 "HISKVSPSA Job Budget Entries" extends "KVSPSA Job Budget Entries"
 {
-    // #1..32
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-25  stw     54           Add New Fields:
-    //                                      - 50500 Overhead Level 1 (LCY) (Decimal)
-    //                                      - 50501 Overhead Level 2 (LCY) (Decimal)
-    //                                      - 50502 Administration Overhead (LCY) (Decimal)
-    //                                      - 50503 Sales Overhead (LCY) (Decimal)
-    //                                      - 50504 Risk Overhead (LCY) (Decimal)
-    //                                      - 50505 Interest Overhead (LCY) (Decimal)
-    //                                      - 50510 Total Cost with Overhead (LCY) (Decimal)
     layout
     {
         addafter(TotalCost)

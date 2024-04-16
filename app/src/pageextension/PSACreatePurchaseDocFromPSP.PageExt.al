@@ -1,47 +1,24 @@
 pageextension 50262 HISPSACreatePurchaseDocFromPSP extends KVSPSACreatePurchaseDocFromPSP
 {
-    // #1..58
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-23  stw     51           New Field Effort Type
-    //                         56           Do Not validate changed Vendor No.
-    //                         54           Add New Fields for Additions
-    //                         90           Set TableFilter "<> ''" on No.
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS146  2020-10-29  DAKO    HIS146       New Ship-to Fields added, ShipToJobAdress Visible = FALSE
-    // 002 HIS158  2020-12-07  DAKO    HIS158       New Field "Variant Code"
-    // 003 HIS176  2021-01-06  DAKO    200043513    New Field "Description 2"
-    // 004 HIS178  2021-01-18  DAKO    200044087    OnOpenPage - Set SelectDocType = 2
-    // 005 HIS229  2021-03-16  DAKO    200047301    New Field "Vendor Item No."
-    // 006 HIS396  2022-02-23  DAKO    200066592    New Field "HISCustomer Reference"
     Description = 'KVS Added SourceTableView Filter WHERE(No.=FILTER(<>''''))';
 
     //Unsupported feature: Property Insertion (SourceTableView) on ""Create Purchase Doc. from PSP"(Page 5026284)".
 
     layout
     {
-        // modify(ShipToJobAdress)
-        // {
-        //     Description = 'KVS/HIS: Visible FALSE';
-        //     Visible = false;
-        // }
-        // modify("Purchase By Vendor")
-        // {
-        //     Description = 'KVS Enabled, visible, Editable FALSE, hide value true';
-        //     Visible = false;
-        //     Enabled = false;
-        //     Editable = false;
-        //     HideValue = true;
-        // }
+        modify(ShipToJobAdressCtrl)
+        {
+            Description = 'KVS/HIS: Visible FALSE';
+            Visible = false;
+        }
+        modify(PurchaseByVendor)
+        {
+            Description = 'KVS Enabled, visible, Editable FALSE, hide value true';
+            Visible = false;
+            Enabled = false;
+            Editable = false;
+            HideValue = true;
+        }
         addafter(No)
         {
             field("HISVariant Code"; Rec."Variant Code")
@@ -70,35 +47,28 @@ pageextension 50262 HISPSACreatePurchaseDocFromPSP extends KVSPSACreatePurchaseD
 
                 trigger OnValidate()
                 begin
-                    // START KVS001.stw
                     Rec.Validate("Purchase By Vendor", PurchaseByVendor);
-                    // STOP KVS001.stw
                 end;
             }
             field("HISShip-to Vendor No."; Rec."HISShip-to Vendor No.")
             {
                 ApplicationArea = All;
-
             }
             field("HISShip-to Vendor Address"; Rec."HISShip-to Vendor Address")
             {
                 ApplicationArea = All;
-
             }
             field("HISShip-to Customer No."; Rec."HISShip-to Customer No.")
             {
                 ApplicationArea = All;
-
             }
             field("HISShip-to Customer Address"; Rec."HISShip-to Customer Address")
             {
                 ApplicationArea = All;
-
             }
             field("HISShip-to Job Address"; Rec."HISShip-to Job Address")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter(Description)
@@ -106,7 +76,6 @@ pageextension 50262 HISPSACreatePurchaseDocFromPSP extends KVSPSACreatePurchaseD
             field("HISDescription 2"; Rec."Description 2")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter(TotalCostLCY)
@@ -192,57 +161,17 @@ pageextension 50262 HISPSACreatePurchaseDocFromPSP extends KVSPSACreatePurchaseD
             }
         }
     }
+    trigger OnAfterGetRecord()
+    begin
+        PurchaseByVendor := Rec."Purchase By Vendor";
+    end;
+
+    trigger OnOpenPage()
+    begin
+        Rec.SetFilter("No.", '<>%1', '');
+    end;
 
     var
         PurchaseByVendor: Code[20];
-
-    //Unsupported feature: Code Modification on "OnAfterGetRecord".
-
-    //trigger OnAfterGetRecord()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    if "Work Package Code" <> xRec."Work Package Code" then
-      if WP.Get("Work Package Code") then
-        WPDescription := WP.Description;
-    #4..18
-        OutstQtyInOtherJobBudgets := 0;
-    end;
-    // Stop psa20.mr
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..21
-
-    // START KVS001.stw
-    PurchaseByVendor := "Purchase By Vendor";
-    // STOP KVS001.stw
-    */
-    //end;
-
-    //Unsupported feature: Code Modification on "OnInit".
-
-    //trigger OnInit()
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    ReqWkshNameEditable := true;
-    ReqWkshTemplateEditable := true;
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    ReqWkshNameEditable := true;
-    ReqWkshTemplateEditable := true;
-
-    // HIS178.DAKO++
-    SelectDocType := SelectDocType::"2";
-    // HIS178.DAKO--
-    */
-    //end;
 }
 

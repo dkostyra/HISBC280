@@ -2,9 +2,9 @@ OBJECT Page 5026274 Work Package
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.18;
-    Time=12:00:00;
-    Version List=PSA11.00.20;
+    Date=31.10.23;
+    Time=15:05:06;
+    Version List=PSA11.00.20,KVS14.38;
   }
   PROPERTIES
   {
@@ -407,6 +407,10 @@ OBJECT Page 5026274 Work Package
                 SourceExpr="No Transfer To TempVision";
                 ImplicitType=Boolean }
 
+    { 50007;2  ;Field     ;
+                SourceExpr="Gen. Prod. Posting Group";
+                ImplicitType=Code20 }
+
     { 5026320;1;Group     ;
                 Name=HOAI;
                 CaptionML=[DEU=HOAI;
@@ -421,6 +425,48 @@ OBJECT Page 5026274 Work Package
                 ApplicationArea=#KVSPSAHOAI;
                 SourceExpr="HOAI Resource Group No.";
                 ImplicitType=Code20 }
+
+    { 50000;1  ;Group     ;
+                CaptionML=[DEU=H”rmann;
+                           ENU=H”rmann];
+                GroupType=Group }
+
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Add. Order No. Text";
+                ImplicitType=Text20 }
+
+    { 50003;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Differ. Budget Calculation";
+                ImplicitType=Boolean }
+
+    { 50004;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Check Usage On Closing Invoice";
+                ImplicitType=Boolean }
+
+    { 50005;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Effort Range Code";
+                ImplicitType=Code20 }
+
+    { 50006;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr=Addendum;
+                ImplicitType=Boolean }
+
+    { 50001;2  ;Field     ;
+                SourceExpr="Work Status";
+                ImplicitType=Option }
+
+    { 50008;2  ;Field     ;
+                SourceExpr="Hierarchy 1";
+                ImplicitType=Text50 }
+
+    { 50009;2  ;Field     ;
+                SourceExpr="Hierarchy 2";
+                ImplicitType=Text50 }
 
   }
   CODE
@@ -447,6 +493,21 @@ OBJECT Page 5026274 Work Package
                                         Code added in OnOpenPage
                                         Global added: ShowHOAI
       002 2018-09-05  stw  2063         Add Field "Use in Resource Planning"
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-25  stw     51           New Field Effort Range
+                              139          New Field Addendum
+                              250          New Field Check Usage On Closing Invoice
+                              1594         Add HIS Fields Work Status, Add. Order No. Text, Differ Budget Calculation
+      002 2022-11-07  stw                  Add Work Status
+
+
+      HIS.DAKO  2023-03-20  New Field "Gen. Prod Posting Group"
+      HIS.DAKO  2023-10-31  New Fields Hierarchy 1/2
     }
     END.
   }

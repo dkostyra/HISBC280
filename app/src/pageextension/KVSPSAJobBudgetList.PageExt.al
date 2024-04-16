@@ -1,18 +1,5 @@
 pageextension 50263 HISKVSPSAJobBudgetList extends KVSPSAJobBudgetList
 {
-    // #1..43
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-23  stw     51           New Field Effort Type
-    //                         54           Add New Fields for Additions
-    //                                      New Fields Promised Delivery Date, Date Shipped
-    //
-    // HIS.DAKO  2023-01-11  Several Fields added
-    // HIS.DAKO  2023-10-31  New Field "Supplement Number"
     layout
     {
         addafter(VariantCode)
@@ -46,7 +33,6 @@ pageextension 50263 HISKVSPSAJobBudgetList extends KVSPSAJobBudgetList
             field("HISPromised Delivery Date"; Rec."HISPromised Delivery Date")
             {
                 ApplicationArea = All;
-
                 Editable = false;
             }
             field("HISShip-to Job Address"; Rec."HISShip-to Job Address")
@@ -76,7 +62,6 @@ pageextension 50263 HISKVSPSAJobBudgetList extends KVSPSAJobBudgetList
             field("HISDate Shipped"; Rec."HISDate Shipped")
             {
                 ApplicationArea = All;
-
                 Editable = false;
             }
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
@@ -170,7 +155,6 @@ pageextension 50263 HISKVSPSAJobBudgetList extends KVSPSAJobBudgetList
             field("HISEffort Type Code"; Rec."HISEffort Type Code")
             {
                 ApplicationArea = All;
-
                 Visible = false;
             }
             field("HISSupplement Number"; Rec."HISSupplement Number")

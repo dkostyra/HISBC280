@@ -2,9 +2,9 @@ OBJECT Page 5026287 PSA Job Budget List
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.18;
-    Time=12:00:00;
-    Version List=PSA11.00.20;
+    Date=31.10.23;
+    Time=15:12:24;
+    Version List=PSA11.00.20,KVS14.38;
   }
   PROPERTIES
   {
@@ -149,6 +149,10 @@ OBJECT Page 5026287 PSA Job Budget List
                 Visible=FALSE;
                 ImplicitType=Code10 }
 
+    { 50018;2  ;Field     ;
+                SourceExpr="Vendor Item No.";
+                ImplicitType=Text30 }
+
     { 5026321;2;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Budgetzeile aus einem HOAI-Leistungsbild erzeugt wurde. Bei derartigen Budgetzeilen k”nnen bestimmte Felder wie der Verkaufspreis nicht direkt ver„ndert werden, da sie von den HOAI-Leistungsbildern vorbelegt sind.;
                            ENU=Specifies if the budget line was created out of a HOAI service scope. For these budget lines certain fields like the sales price cannot be changed directly since they are defined by the HOAI service scopes.];
@@ -224,6 +228,10 @@ OBJECT Page 5026287 PSA Job Budget List
                 ApplicationArea=#KVSPSABasic;
                 SourceExpr=Description;
                 ImplicitType=Text100 }
+
+    { 50017;2  ;Field     ;
+                SourceExpr="Description 2";
+                ImplicitType=Text50 }
 
     { 5025856;2;Field     ;
                 ApplicationArea=#KVSPSABasic;
@@ -315,6 +323,66 @@ OBJECT Page 5026287 PSA Job Budget List
                 SourceExpr="Estimated Qty. to Complete";
                 ImplicitType=Decimal }
 
+    { 50023;2  ;Field     ;
+                SourceExpr="Qty. in Requ.-Lines (Base)";
+                ImplicitType=Decimal }
+
+    { 50024;2  ;Field     ;
+                SourceExpr="Qty. on Purch. Order";
+                ImplicitType=Decimal }
+
+    { 50025;2  ;Field     ;
+                SourceExpr="Qty. Delivered in Purchase (B)";
+                ImplicitType=Decimal }
+
+    { 50000;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Promised Delivery Date";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 50026;2  ;Field     ;
+                SourceExpr="Ship-to Job Address";
+                ImplicitType=Boolean }
+
+    { 50027;2  ;Field     ;
+                SourceExpr="Ship-to Vendor No.";
+                ImplicitType=Code20 }
+
+    { 50028;2  ;Field     ;
+                SourceExpr="Ship-to Vendor Address";
+                ImplicitType=Code10 }
+
+    { 50029;2  ;Field     ;
+                SourceExpr="Ship-to Customer No.";
+                ImplicitType=Code20 }
+
+    { 50030;2  ;Field     ;
+                SourceExpr="Ship-to Customer Address";
+                ImplicitType=Code10 }
+
+    { 50019;2  ;Field     ;
+                SourceExpr="Expected Rcpt. Date";
+                ImplicitType=Date }
+
+    { 50001;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Date Shipped";
+                Editable=FALSE;
+                ImplicitType=Date }
+
+    { 50020;2  ;Field     ;
+                SourceExpr="Customer Reference";
+                ImplicitType=Code30 }
+
+    { 50021;2  ;Field     ;
+                SourceExpr="Purchase By Vendor";
+                ImplicitType=Code20 }
+
+    { 50022;2  ;Field     ;
+                SourceExpr="Purchase By Vendor Name";
+                ImplicitType=Text100 }
+
     { 5025888;2;Field     ;
                 ApplicationArea=#KVSPSABasic;
                 SourceExpr="Shortcut Dimension 1 Code";
@@ -345,6 +413,76 @@ OBJECT Page 5026287 PSA Job Budget List
     { 5025882;2;Field     ;
                 ApplicationArea=#KVSPSABasic;
                 SourceExpr="Total Cost (LCY)";
+                ImplicitType=Decimal }
+
+    { 50015;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50014;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50013;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Administr. Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50012;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50011;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50010;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50009;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Total Cost w. Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50008;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50007;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50006;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Administration Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50005;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50004;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50003;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Total Cost with Oh. (LCY)";
                 ImplicitType=Decimal }
 
     { 5025855;2;Field     ;
@@ -393,6 +531,16 @@ OBJECT Page 5026287 PSA Job Budget List
                 ApplicationArea=#KVSPSABasic;
                 SourceExpr="In Resource Planing";
                 ImplicitType=Boolean }
+
+    { 50016;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Effort Type Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50031;2  ;Field     ;
+                SourceExpr="Supplement Number";
+                ImplicitType=Code20 }
 
   }
   CODE
@@ -453,6 +601,18 @@ OBJECT Page 5026287 PSA Job Budget List
                                         Fields added: HOAI Line, HOAI Service Type, HOAI Service Code, HOAI Service Scope Code
                                         Code added in OnOpenPage
                                         Global added: ShowHOAI
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-23  stw     51           New Field Effort Type
+                              54           Add New Fields for Additions
+                                           New Fields Promised Delivery Date, Date Shipped
+
+      HIS.DAKO  2023-01-11  Several Fields added
+      HIS.DAKO  2023-10-31  New Field "Supplement Number"
     }
     END.
   }

@@ -2,9 +2,9 @@ OBJECT Page 5026260 PSA Job Budget (Activity)
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.18;
-    Time=12:00:00;
-    Version List=PSA11.00.20;
+    Date=31.10.23;
+    Time=14:58:09;
+    Version List=PSA11.00.20,HIS14.00,KVS14.38;
   }
   PROPERTIES
   {
@@ -117,6 +117,16 @@ OBJECT Page 5026260 PSA Job Budget (Activity)
                 SourceExpr=Description;
                 Editable=FALSE;
                 ImplicitType=Text100 }
+
+    { 50000;2  ;Field     ;
+                Description=HIS New;
+                SourceExpr="Description 2";
+                ImplicitType=Text50 }
+
+    { 50016;2  ;Field     ;
+                SourceExpr="Supplement Number";
+                Editable=FALSE;
+                ImplicitType=Code20 }
 
     { 5025864;2;Field     ;
                 Lookup=No;
@@ -242,6 +252,98 @@ OBJECT Page 5026260 PSA Job Budget (Activity)
                 SourceExpr="Progress %";
                 ImplicitType=Integer }
 
+    { 60000;2  ;Field     ;
+                SourceExpr=Quantity;
+                ImplicitType=Decimal }
+
+    { 60001;2  ;Field     ;
+                SourceExpr="Usage Qty. (Base)";
+                ImplicitType=Decimal }
+
+    { 60002;2  ;Field     ;
+                SourceExpr="Qty. Time Obligo (Base)";
+                ImplicitType=Decimal }
+
+    { 60003;2  ;Field     ;
+                SourceExpr="Qty. to Complete";
+                ImplicitType=Decimal }
+
+    { 50015;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Effort Type Code";
+                Visible=FALSE;
+                ImplicitType=Code20 }
+
+    { 50014;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50013;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50012;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Administr. Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50011;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50010;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50009;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50008;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Budget Total Cost w. Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50007;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Overhead Level 1 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50006;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Overhead Level 2 (LCY)";
+                ImplicitType=Decimal }
+
+    { 50005;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Administration Oh. (LCY)";
+                ImplicitType=Decimal }
+
+    { 50004;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Sales Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50003;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Risk Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50002;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Interest Overhead (LCY)";
+                ImplicitType=Decimal }
+
+    { 50001;2  ;Field     ;
+                Description=KVS New;
+                SourceExpr="Usg. Total Cost with Oh. (LCY)";
+                ImplicitType=Decimal }
+
   }
   CODE
   {
@@ -285,6 +387,23 @@ OBJECT Page 5026260 PSA Job Budget (Activity)
                                         Fields added: HOAI Line, HOAI Service Type, HOAI Service Code, HOAI Service Scope Code, HOAI Construction Section
                                         Code added in OnOpenPage
                                         Global added: ShowHOAI
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-11-25  stw     51           New Field Effort Type
+                              54           Add New Fields for Additions
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSSYSTEME GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS177  2021-01-14  DAKO    200043651    New Field "Description 2"
+      002 HIS     2023-07-18  DAKO                 New Fields "Quantity", "Usage Quantity (Base)", "Qty. Time Obligo (Base)", "Qty. to Complete"
+      002 HIS     2023-10-31  DAKO                 New Field "Supplement Number"
     }
     END.
   }

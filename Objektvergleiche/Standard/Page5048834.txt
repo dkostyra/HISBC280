@@ -42,7 +42,7 @@ OBJECT Page 5048834 Issued P.Ord. Conf. Rem. Sub
                 ApplicationArea=#KVSBasic;
                 SourceExpr="Vendor Item No.";
                 Visible=FALSE;
-                ImplicitType=Text20 }
+                ImplicitType=Text30 }
 
     { 5048759;2;Field     ;
                 ApplicationArea=#KVSBasic;
