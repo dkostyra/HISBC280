@@ -1981,8 +1981,8 @@ JobForecastLineLoc.SetRange(Type, JobForecastLineLoc.Type::"Work Package");
 // START KVS014.stw
 JobForecastLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
 // STOP KVS014.stw
-JobForecastLineLoc.CalcSums("FC Total Cost with Oh. (LCY)");
-exit("FC Total Cost with Oh. (LCY)");
+JobForecastLineLoc.CalcSums(FCTotalCostWithOhLCY);
+exit(FCTotalCostWithOhLCY);
 // STOP KVS007.stw
 end;
 
@@ -2003,17 +2003,17 @@ JobForecastLineLoc.SetRange("Effort Range Code", EffortRangePar.Code);
 JobForecastLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
 // STOP KVS014.stw
 // START KVS007.stw
-JobForecastLineLoc.CalcSums("H EAC", "FC Total Cost with Oh. (LCY)");
+JobForecastLineLoc.CalcSums("H EAC", FCTotalCostWithOhLCY);
 
 QtyVar := JobForecastLineLoc."H EAC";
-TotalCostVar := "FC Total Cost with Oh. (LCY)";
+TotalCostVar := FCTotalCostWithOhLCY;
 // STOP KVS007.stw
 CalcPriceByQtyTotal(QtyVar, TotalCostVar, UnitCostVar);
 end;
 
 local procedure CalcForeCastByEffortType(EffortTypePar: Record "Effort Type"; var QtyVar: Decimal; var UnitCostVar: Decimal; var TotalCostVar: Decimal)
 var
-JobForecastDetailLineLoc: Record "HISJob Forecast Detail Line";
+JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
 begin
 QtyVar := 0;
 UnitCostVar := 0;
@@ -2028,9 +2028,9 @@ JobForecastDetailLineLoc.SetRange("Effort Type Code", EffortTypePar.Code);
 JobForecastDetailLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
 // STOP KVS014.stw
 // START KVS007.stw
-JobForecastDetailLineLoc.CalcSums("H EAC", "FC Total Cost with Oh. (LCY)");
+JobForecastDetailLineLoc.CalcSums("H EAC", FCTotalCostWithOhLCY);
 QtyVar := JobForecastDetailLineLoc."H EAC";
-TotalCostVar := JobForecastDetailLineLoc."FC Total Cost with Oh. (LCY)";
+TotalCostVar := JobForecastDetailLineLoc.FCTotalCostWithOhLCY;
 // STOP KVS007.stw
 CalcPriceByQtyTotal(QtyVar, TotalCostVar, UnitCostVar);
 end;
@@ -2055,11 +2055,11 @@ PSAJobBudgetLineLoc.SetRange("Effort Type Code", EffortTypeLoc.Code);
 PSAJobBudgetLineLoc.SetFilter("Starting Date", DateFilterWoStartingDate);
 // STOP KVS014.stw
 // START KVS005.stw + KVS007.stw
-PSAJobBudgetLineLoc.SetAutoCalcFields("Budget Total Cost w. Oh. (LCY)", "Usg. Total Cost with Oh. (LCY)", "Commitment w. OH Lvl 2 (LCY)");
+PSAJobBudgetLineLoc.SetAutoCalcFields("Budget Total Cost w. Oh. (LCY)", UsageTotalCostWithOhLCY, "Commitment w. OH Lvl 2 (LCY)");
 if PSAJobBudgetLineLoc.FindSet(false) then
 repeat
 PlannedAmtLoc :=
-"Budget Total Cost w. Oh. (LCY)" - "Usg. Total Cost with Oh. (LCY)"
+"Budget Total Cost w. Oh. (LCY)" - UsageTotalCostWithOhLCY
 // START KVS005.stw
 - "Commitment w. OH Lvl 2 (LCY)";
 // - PSAJobBudgetLineLoc."Qty. in Purchase Order (Base)" * PSAJobBudgetLineLoc."Unit Cost (LCY)";

@@ -90,7 +90,7 @@ pageextension 50202 "HISKVSPSAPSP Budget Lines" extends "KVSPSAPSP Budget Lines"
                 ApplicationArea = All;
 
             }
-            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
+            field("HISUsgTotalCostWithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
             {
                 ApplicationArea = All;
 

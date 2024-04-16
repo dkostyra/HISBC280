@@ -1,69 +1,19 @@
 tableextension 50204 "HISKVSPSA Job Budget Entry" extends "KVSPSA Job Budget Entry"
 {
-    fields
-    {
-        field(50500; "HISOverhead Level 1 (LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Overhead Level 1 (LCY)';
-            DataClassification = CustomerContent;
-            Editable = false;
-        }
-        field(50501; "HISOverhead Level 2 (LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Overhead Level 2 (LCY)';
-            DataClassification = CustomerContent;
-            Editable = false;
-        }
-        field(50502; "HISAdministrationOverhead(LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Administration Overhead (LCY)';
-            DataClassification = CustomerContent;
-            Editable = false;
-        }
-        field(50503; "HISSales Overhead (LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Sales Overhead (LCY)';
-            DataClassification = CustomerContent;
-            Editable = false;
-        }
-        field(50504; "HISRisk Overhead (LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Risk Overhead (LCY)';
-            DataClassification = CustomerContent;
-            Editable = false;
-        }
-        field(50505; "HISInterest Overhead (LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Interest Overhead (LCY)';
-            DataClassification = CustomerContent;
-            Editable = false;
-        }
-        field(50509; "HISTotalCostwithOverhead (LCY)"; Decimal)
-        {
-            AutoFormatExpression = '';
-            AutoFormatType = 1;
-            BlankZero = true;
-            Caption = 'Total Cost including Overhead (LCY)';
-            DataClassification = CustomerContent;
-            Editable = false;
-        }
-    }
+    [InherentPermissions(PermissionObjectType::TableData, Database::HISJobBudgetEntryAdd, 'IM')]
+    internal procedure GetAdditionEntry(var JobBudgetEntryAdd: Record HISJobBudgetEntryAdd);
+    begin
+        if not JobBudgetEntryAdd.Get(Rec."Entry No.") then begin
+            JobBudgetEntryAdd.Init();
+            JobBudgetEntryAdd.EntryNo := Rec."Entry No.";
+            JobBudgetEntryAdd.Insert(false);
+        end;
+        JobBudgetEntryAdd.JobNo := Rec."Job No.";
+        JobBudgetEntryAdd.JobBudgetName := Rec."Job Budget Name";
+        JobBudgetEntryAdd.VersionNo := Rec."Version No.";
+        JobBudgetEntryAdd.PSPLineNo := Rec."PSP Line No.";
+        JobBudgetEntryAdd.LineNo := rec."Line No.";
+        JobBudgetEntryAdd.SalesBudget := Rec."Sales Budget";
+        JobBudgetEntryAdd.Modify(false);
+    end;
 }

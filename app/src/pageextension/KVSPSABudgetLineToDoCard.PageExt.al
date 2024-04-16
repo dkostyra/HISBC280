@@ -63,7 +63,7 @@ pageextension 50226 HISKVSPSABudgetLineToDoCard extends "KVSPSABudget Line To-Do
                 {
                     ApplicationArea = All;
                 }
-                field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
+                field("HISUsgTotalCostWithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
                 {
                     ApplicationArea = All;
                 }

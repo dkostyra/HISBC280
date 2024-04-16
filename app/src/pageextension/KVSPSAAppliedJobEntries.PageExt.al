@@ -2,7 +2,7 @@ pageextension 50193 HISKVSPSAAppliedJobEntries extends "KVSPSAApplied Job Entrie
 {
     actions
     {
-        addlast(Processing)
+        addlast(Navigation)
         {
             action(HISJobLedgerEntryAdd)
             {

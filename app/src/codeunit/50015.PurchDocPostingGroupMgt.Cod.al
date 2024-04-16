@@ -28,7 +28,7 @@ codeunit 50015 "Purch. Doc. Posting Group Mgt."
     local procedure CopyGenBusPostGroup(SourcePurchHeaderPar: Record "Purchase Header")
     var
         PurchLineRelLoc: Record "CDC Purchase Line Relationship";
-        GenBusPostingGrp: Record "Gen. Business Posting Group";
+        GenBusinessPostingGroup: Record "Gen. Business Posting Group";
         DestPurchHeaderLoc: Record "Purchase Header";
         RelPurchDocLoc: Codeunit "Release Purchase Document";
         OldPurchaseDocumentstatus: Enum "Purchase Document Status";
@@ -46,8 +46,8 @@ codeunit 50015 "Purch. Doc. Posting Group Mgt."
 
             // Run validation code
             DestPurchHeaderLoc."Gen. Bus. Posting Group" := SourcePurchHeaderPar."Gen. Bus. Posting Group";
-            if GenBusPostingGrp.ValidateVatBusPostingGroup(GenBusPostingGrp, DestPurchHeaderLoc."Gen. Bus. Posting Group") then
-                DestPurchHeaderLoc."VAT Bus. Posting Group" := GenBusPostingGrp."Def. VAT Bus. Posting Group";
+            if GenBusinessPostingGroup.ValidateVatBusPostingGroup(GenBusinessPostingGroup, DestPurchHeaderLoc."Gen. Bus. Posting Group") then
+                DestPurchHeaderLoc."VAT Bus. Posting Group" := GenBusinessPostingGroup."Def. VAT Bus. Posting Group";
             if Confirm(Text016 + Text004, false,
                         DestPurchHeaderLoc.FieldCaption("Gen. Bus. Posting Group"),
                         DestPurchHeaderLoc."Document Type",

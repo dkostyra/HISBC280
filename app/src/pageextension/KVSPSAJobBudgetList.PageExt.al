@@ -144,7 +144,7 @@ pageextension 50263 HISKVSPSAJobBudgetList extends KVSPSAJobBudgetList
                 ApplicationArea = All;
 
             }
-            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
+            field("HISUsgTotalCostWithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
             {
                 ApplicationArea = All;
 

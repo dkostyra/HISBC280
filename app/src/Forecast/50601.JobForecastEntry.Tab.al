@@ -267,7 +267,7 @@ table 50601 "HISJob Forecast Entry"
             Enum::HISForecastEntryType::WorkPackage:
                 begin
                     WorkPackage.Get("No.");
-                    exit(WorkPackage.GetProductPostingGrp());
+                    exit(WorkPackage.GetGeneralProductPostingGroup());
                 end;
             else
                 FieldError(Type);

@@ -55,43 +55,43 @@ pageextension 50231 "HISKVSPSAPSPLineCopySelection" extends "KVSPSAPSP-Line Copy
 
                 Visible = false;
             }
-            field("HISFC Overhead Level 1 (LCY)"; Rec.HISFCOverheadLevel1LCY)
+            field(HISFCOverheadLevel1LCY; Rec.HISFCOverheadLevel1LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
 
             }
-            field("HISFC Overhead Level 2 (LCY)"; Rec.HISFCOverheadLevel2LCY)
+            field(HISFCOverheadLevel2LCY; Rec.HISFCOverheadLevel2LCY)
             {
                 ApplicationArea = All;
                 Visible = false;
 
             }
-            field("HISFC Administration Oh. (LCY)"; Rec.HISFCAdministrationOhLCY)
+            field(HISFCAdministrationOhLCY; Rec.HISFCAdministrationOhLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
 
             }
-            field("HISFC Sales Overhead (LCY)"; Rec.HISFCSalesOverheadLCY)
+            field(HISFCSalesOverheadLCY; Rec.HISFCSalesOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
 
             }
-            field("HISFC Risk Overhead (LCY)"; Rec.HISFCRiskOverheadLCY)
+            field(HISFCRiskOverheadLCY; Rec.HISFCRiskOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
 
             }
-            field("HISFC Interest Overhead (LCY)"; Rec.HISFCInterestOverheadLCY)
+            field(HISFCInterestOverheadLCY; Rec.HISFCInterestOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
 
             }
-            field("HISFCTotalCostwithOh(LCY)"; Rec.HISFCTotalCostWithOverheadLCY)
+            field("HISFCTotalCostWithOh(LCY)"; Rec.HISFCTotalCostWithOverheadLCY)
             {
                 ApplicationArea = All;
                 Visible = false;
@@ -212,7 +212,7 @@ pageextension 50231 "HISKVSPSAPSPLineCopySelection" extends "KVSPSAPSP-Line Copy
                 ApplicationArea = All;
                 Visible = false;
             }
-            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
+            field("HISUsgTotalCostWithOh(LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
             {
                 ApplicationArea = All;
                 Visible = false;

@@ -34,7 +34,7 @@ pageextension 50204 HISKVSPSAPSPLineFactBox3 extends "KVSPSAPSP-Line FactBox 3"
                 ApplicationArea = All;
 
             }
-            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
+            field("HISUsgTotalCostWithOh(LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
             {
                 ApplicationArea = All;
 

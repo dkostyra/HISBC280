@@ -52,44 +52,6 @@ codeunit 50120 "HISExt. PSA Job Budget Line"
         exit(ItemStockLiabilityLoc);
     end;
 
-    internal procedure GetGenProdPostingGrp(var PSAJobBudgetLineVar: Record "KVSPSA Job Budget Line"): Code[20]
-    var
-        GLAccountLoc: Record "G/L Account";
-        ItemLoc: Record Item;
-        ResourceLoc: Record Resource;
-        ResourceGroupLoc: Record "Resource Group";
-    begin
-        if PSAJobBudgetLineVar."No." = '' then
-            exit;
-        case PSAJobBudgetLineVar.Type of
-            PSAJobBudgetLineVar.Type::"G/L Account":
-                begin
-                    GLAccountLoc.Get(PSAJobBudgetLineVar."No.");
-                    GLAccountLoc.TestField("Gen. Prod. Posting Group");
-                    exit(GLAccountLoc."Gen. Prod. Posting Group");
-                end;
-            PSAJobBudgetLineVar.Type::"Group (Resource)":
-                begin
-                    ResourceGroupLoc.Get(PSAJobBudgetLineVar."No.");
-                    ResourceGroupLoc.TestField(KVSPSAGenProductPostingGroup);
-                    exit(ResourceGroupLoc.KVSPSAGenProductPostingGroup);
-                end;
-            PSAJobBudgetLineVar.Type::Resource:
-                begin
-                    ResourceLoc.Get(PSAJobBudgetLineVar."No.");
-                    ResourceLoc.TestField("Gen. Prod. Posting Group");
-                    exit(ResourceLoc."Gen. Prod. Posting Group");
-                end;
-            PSAJobBudgetLineVar.Type::Item:
-                begin
-                    ItemLoc.Get(PSAJobBudgetLineVar."No.");
-                    ItemLoc.TestField("Gen. Prod. Posting Group");
-                    exit(ItemLoc."Gen. Prod. Posting Group");
-                end;
-            else
-                PSAJobBudgetLineVar.FieldError(Type);
-        end;
-    end;
 
     internal procedure SplitLineByAmount(var PSAJobBudgetLineVar: Record "KVSPSA Job Budget Line")
     var

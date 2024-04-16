@@ -10,7 +10,7 @@ codeunit 50600 "ForeCast Budgetline Management"
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Header", OnAfterDeleteEvent, '', false, false)]
     local procedure DeleteJobForecastDetailLinesAfterDeleteJobForecastHeader(var Rec: Record "KVSPSAJob Forecast Header"; RunTrigger: Boolean)
     var
-        JobForecastDetailLineLoc: Record "HISJob Forecast Detail Line";
+        JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
     begin
         if Rec.IsTemporary or
            not RunTrigger
@@ -25,7 +25,7 @@ codeunit 50600 "ForeCast Budgetline Management"
     [EventSubscriber(ObjectType::Table, Database::"KVSPSAJob Forecast Line", OnAfterDeleteEvent, '', false, false)]
     local procedure DeleteJobForecastDetailLinesAfterDeleteJobForecastLine(var Rec: Record "KVSPSAJob Forecast Line"; RunTrigger: Boolean)
     var
-        JobForecastDetailLineLoc: Record "HISJob Forecast Detail Line";
+        JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
     begin
         if Rec.IsTemporary then
             exit;
@@ -39,7 +39,7 @@ codeunit 50600 "ForeCast Budgetline Management"
     [EventSubscriber(ObjectType::Table, Database::"KVSPSA Job Budget Line", OnBeforeDeleteEvent, '', false, false)]
     local procedure CheckExistingJobForecastDetailLinesBeforeDeleteBudgetLine(var Rec: Record "KVSPSA Job Budget Line"; RunTrigger: Boolean)
     var
-        JobForecastDetailLineLoc: Record "HISJob Forecast Detail Line";
+        JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
     begin
         if RunTrigger then begin
             JobForecastDetailLineLoc.Reset();
@@ -74,7 +74,7 @@ codeunit 50600 "ForeCast Budgetline Management"
     local procedure CheckLevelOfCalculationInJobForecastLine(var JobForecastLineVar: Record "KVSPSAJob Forecast Line"; CurrFieldNoPar: Integer)
     var
         FieldLoc: Record "Field";
-        JobForecastDetailLineLoc: Record "HISJob Forecast Detail Line";
+        JobForecastDetailLineLoc: Record HISJobForecastDetailLine;
     begin
         if CurrFieldNoPar = 0 then
             exit;
@@ -175,13 +175,13 @@ codeunit 50600 "ForeCast Budgetline Management"
             KVSPSAJobPSPLine."Job Progress %" := 0
         else
             KVSPSAJobPSPLine."Job Progress %" := Round(KVSPSAJobPSPLine."Usage Total Cost (LCY)" / KVSPSAJobPSPLine.HISTotalCostLCYFC * 100, 0.01);
-        KVSPSAJobPSPLine.HISFCOverheadLevel1LCY := KVSPSAJobForecastLine."HISFC Overhead Level 1 (LCY)";
-        KVSPSAJobPSPLine.HISFCOverheadLevel2LCY := KVSPSAJobForecastLine."HISFC Overhead Level 2 (LCY)";
-        KVSPSAJobPSPLine.HISFCAdministrationOhLCY := KVSPSAJobForecastLine."HISFC Administration Oh. (LCY)";
-        KVSPSAJobPSPLine.HISFCSalesOverheadLCY := KVSPSAJobForecastLine."HISFC Sales Overhead (LCY)";
-        KVSPSAJobPSPLine.HISFCRiskOverheadLCY := KVSPSAJobForecastLine."HISFC Risk Overhead (LCY)";
-        KVSPSAJobPSPLine.HISFCInterestOverheadLCY := KVSPSAJobForecastLine."HISFC Interest Overhead (LCY)";
-        KVSPSAJobPSPLine.HISFCTotalCostWithOverheadLCY := KVSPSAJobForecastLine."HISFCTotalCostwithOh(LCY)";
+        KVSPSAJobPSPLine.HISFCOverheadLevel1LCY := KVSPSAJobForecastLine.HISFCOverheadLevel1LCY;
+        KVSPSAJobPSPLine.HISFCOverheadLevel2LCY := KVSPSAJobForecastLine.HISFCOverheadLevel2LCY;
+        KVSPSAJobPSPLine.HISFCAdministrationOhLCY := KVSPSAJobForecastLine.HISFCAdministrationOhLCY;
+        KVSPSAJobPSPLine.HISFCSalesOverheadLCY := KVSPSAJobForecastLine.HISFCSalesOverheadLCY;
+        KVSPSAJobPSPLine.HISFCRiskOverheadLCY := KVSPSAJobForecastLine.HISFCRiskOverheadLCY;
+        KVSPSAJobPSPLine.HISFCInterestOverheadLCY := KVSPSAJobForecastLine.HISFCInterestOverheadLCY;
+        KVSPSAJobPSPLine.HISFCTotalCostWithOverheadLCY := KVSPSAJobForecastLine.HISFCTotalCostWithOhLCY;
 
         KVSPSAJobPSPLine.Modify(false);
     end;
@@ -237,8 +237,8 @@ codeunit 50600 "ForeCast Budgetline Management"
         Rec.CalcFields(Rec."HISJob Responsible Name", Rec."HISJob Responsible Subst. Name");
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"HISJob Forecast Detail Line", OnBeforeValidateEvent, "Sales Profit Forecast", false, false)]
-    local procedure CheckNegValueOnBeforeValidateSalesProfitForecast(var Rec: Record "HISJob Forecast Detail Line"; var xRec: Record "HISJob Forecast Detail Line"; CurrFieldNo: Integer)
+    [EventSubscriber(ObjectType::Table, Database::HISJobForecastDetailLine, OnBeforeValidateEvent, "Sales Profit Forecast", false, false)]
+    local procedure CheckNegValueOnBeforeValidateSalesProfitForecast(var Rec: Record HISJobForecastDetailLine; var xRec: Record HISJobForecastDetailLine; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary then
             exit;
@@ -246,8 +246,8 @@ codeunit 50600 "ForeCast Budgetline Management"
             CheckNegativeValue();
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"HISJob Forecast Detail Line", OnBeforeValidateEvent, "MC Forecast", false, false)]
-    local procedure CheckNegValueOnBeforeValidateMCForecast(var Rec: Record "HISJob Forecast Detail Line"; var xRec: Record "HISJob Forecast Detail Line"; CurrFieldNo: Integer)
+    [EventSubscriber(ObjectType::Table, Database::HISJobForecastDetailLine, OnBeforeValidateEvent, "MC Forecast", false, false)]
+    local procedure CheckNegValueOnBeforeValidateMCForecast(var Rec: Record HISJobForecastDetailLine; var xRec: Record HISJobForecastDetailLine; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary then
             exit;
@@ -255,8 +255,8 @@ codeunit 50600 "ForeCast Budgetline Management"
             CheckNegativeValue();
     end;
 
-    [EventSubscriber(ObjectType::Table, Database::"HISJob Forecast Detail Line", OnBeforeValidateEvent, "H Forecast", false, false)]
-    local procedure CheckNegValueOnBeforeValidateHForecast(var Rec: Record "HISJob Forecast Detail Line"; var xRec: Record "HISJob Forecast Detail Line"; CurrFieldNo: Integer)
+    [EventSubscriber(ObjectType::Table, Database::HISJobForecastDetailLine, OnBeforeValidateEvent, "H Forecast", false, false)]
+    local procedure CheckNegValueOnBeforeValidateHForecast(var Rec: Record HISJobForecastDetailLine; var xRec: Record HISJobForecastDetailLine; CurrFieldNo: Integer)
     begin
         if Rec.IsTemporary then
             exit;

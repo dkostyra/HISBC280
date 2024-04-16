@@ -209,8 +209,8 @@ codeunit 50035 HISJobEvaluationTemplateMgt
                 end;
             Enum::HISAdditionType::"Total With Level 2":
                 begin
-                    JobLedgerEntryAdd.CalcSums(TotalCostwithOverheadLCY);
-                    exit(JobLedgerEntryAdd.TotalCostwithOverheadLCY);
+                    JobLedgerEntryAdd.CalcSums(TotalCostWithOverheadLCY);
+                    exit(JobLedgerEntryAdd.TotalCostWithOverheadLCY);
                 end;
             else
                 KVSPSAJobEvaluationTemplateLine.FieldError("HISAddition Type");
@@ -314,8 +314,8 @@ codeunit 50035 HISJobEvaluationTemplateMgt
                 end;
             Enum::HISAdditionType::"Total With Level 2":
                 begin
-                    JobLedgerEntryAdd.CalcSums(TotalCostwithOverheadLCY);
-                    exit(JobLedgerEntryAdd.TotalCostwithOverheadLCY);
+                    JobLedgerEntryAdd.CalcSums(TotalCostWithOverheadLCY);
+                    exit(JobLedgerEntryAdd.TotalCostWithOverheadLCY);
                 end;
             else
                 KVSPSAJobEvaluationTemplateLi.FieldError("HISAddition Type");

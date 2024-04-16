@@ -62,7 +62,7 @@ tableextension 50207 HISKVSPSAWorkPackage extends "KVSPSAWork Package"
         }
     }
 
-    internal procedure GetProductPostingGrp(): Code[20]
+    internal procedure GetGeneralProductPostingGroup(): Code[20]
     var
         GLAccount: Record "G/L Account";
         Item: Record Item;

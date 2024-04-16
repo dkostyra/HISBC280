@@ -435,25 +435,25 @@ field("Usage Total Cost (LCY)"; Rec."Usage Total Cost (LCY)")
 {
 StyleExpr = MySumStyle;
 }
-field("Usg. Overhead Level 1 (LCY)"; "Usg. Overhead Level 1 (LCY)")
+field(UsgOverheadLevel1LCY UsgOverheadLevel1LCY)
 {
 }
-field("Usg. Overhead Level 2 (LCY)"; "Usg. Overhead Level 2 (LCY)")
+field(UsgOverheadLevel2LCY; UsgOverheadLevel2LCY)
 {
 }
-field("Usg. Administration Oh. (LCY)"; "Usg. Administration Oh. (LCY)")
+field(UsgAdministrationOhLCY; UsgAdministrationOhLCY)
 {
 }
-field("Usg. Sales Overhead (LCY)"; "Usg. Sales Overhead (LCY)")
+field(UsgSalesOverheadLCY; UsgSalesOverheadLCY)
 {
 }
-field("Usg. Risk Overhead (LCY)"; "Usg. Risk Overhead (LCY)")
+field(UsgRiskOverheadLCY; UsgRiskOverheadLCY)
 {
 }
-field("Usg. Interest Overhead (LCY)"; "Usg. Interest Overhead (LCY)")
+field(UsageInterestOverheadLCY; UsageInterestOverheadLCY)
 {
 }
-field("Usg. Total Cost with Oh. (LCY)"; "Usg. Total Cost with Oh. (LCY)")
+field(UsageTotalCostWithOhLCY; UsageTotalCostWithOhLCY)
 {
 StyleExpr = MySumStyle;
 }
@@ -808,25 +808,25 @@ field("Total Price (LCY) FC"; "Total Price (LCY) FC")
 {
 Visible = false;
 }
-field("FC Overhead Level 1 (LCY)"; "FC Overhead Level 1 (LCY)")
+field(FCOverheadLevel1LCY; FCOverheadLevel1LCY)
 {
 }
-field("HISFC Overhead Level 2 (LCY)"; Rec."HISFC Overhead Level 2 (LCY)")
+field(HISFCOverheadLevel2LCY; Rec.HISFCOverheadLevel2LCY)
 {
 }
-field("FC Administration Oh. (LCY)"; "FC Administration Oh. (LCY)")
+field(FCAdministrationOhLCY; FCAdministrationOhLCY)
 {
 }
-field("FC Sales Overhead (LCY)"; "FC Sales Overhead (LCY)")
+field(FCSalesOverheadLCY; FCSalesOverheadLCY)
 {
 }
-field("FC Risk Overhead (LCY)"; "FC Risk Overhead (LCY)")
+field(FCRiskOverheadLCY; FCRiskOverheadLCY)
 {
 }
-field("FC Interest Overhead (LCY)"; "FC Interest Overhead (LCY)")
+field(FCInterestOverheadLCY; FCInterestOverheadLCY)
 {
 }
-field("FC Total Cost with Oh. (LCY)"; "FC Total Cost with Oh. (LCY)")
+field(FCTotalCostWithOhLCY; FCTotalCostWithOhLCY)
 {
 StyleExpr = MySumStyle;
 }

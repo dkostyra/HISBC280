@@ -103,37 +103,37 @@ pageextension 50254 "HISKVSPSA PSP-Line (Activity)" extends "KVSPSA PSP-Line (Ac
 
                 Visible = false;
             }
-            field("HISFC Overhead Level 1 (LCY)"; Rec.HISFCOverheadLevel1LCY)
+            field(HISFCOverheadLevel1LCY; Rec.HISFCOverheadLevel1LCY)
             {
                 ApplicationArea = All;
 
             }
-            field("HISFC Overhead Level 2 (LCY)"; Rec.HISFCOverheadLevel2LCY)
+            field(HISFCOverheadLevel2LCY; Rec.HISFCOverheadLevel2LCY)
             {
                 ApplicationArea = All;
 
             }
-            field("HISFC Administration Oh. (LCY)"; Rec.HISFCAdministrationOhLCY)
+            field(HISFCAdministrationOhLCY; Rec.HISFCAdministrationOhLCY)
             {
                 ApplicationArea = All;
 
             }
-            field("HISFC Sales Overhead (LCY)"; Rec.HISFCSalesOverheadLCY)
+            field(HISFCSalesOverheadLCY; Rec.HISFCSalesOverheadLCY)
             {
                 ApplicationArea = All;
 
             }
-            field("HISFC Risk Overhead (LCY)"; Rec.HISFCRiskOverheadLCY)
+            field(HISFCRiskOverheadLCY; Rec.HISFCRiskOverheadLCY)
             {
                 ApplicationArea = All;
 
             }
-            field("HISFC Interest Overhead (LCY)"; Rec.HISFCInterestOverheadLCY)
+            field(HISFCInterestOverheadLCY; Rec.HISFCInterestOverheadLCY)
             {
                 ApplicationArea = All;
 
             }
-            field("HISFCTotalCostwithOh(LCY)"; Rec.HISFCTotalCostWithOverheadLCY)
+            field("HISFCTotalCostWithOh(LCY)"; Rec.HISFCTotalCostWithOverheadLCY)
             {
                 ApplicationArea = All;
 
@@ -203,7 +203,7 @@ pageextension 50254 "HISKVSPSA PSP-Line (Activity)" extends "KVSPSA PSP-Line (Ac
                 ApplicationArea = All;
 
             }
-            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
+            field("HISUsgTotalCostWithOh(LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
             {
                 ApplicationArea = All;
 

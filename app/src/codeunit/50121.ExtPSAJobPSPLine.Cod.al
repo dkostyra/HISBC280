@@ -23,18 +23,6 @@ codeunit 50121 HISExtPSAJobPSPLine
         JobPSPLine.Validate("Ending Date", EndingDate);
     end;
 
-    internal procedure GetGenProductPostingGrp(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine): Code[10]
-    var
-        WorkPackage: Record "KVSPSAWork Package";
-    begin
-        if (PSAJobPSPLineVar.Type <> PSAJobPSPLineVar.Type::"Work Package") or
-           (PSAJobPSPLineVar."No." = '')
-        then
-            exit('');
-        WorkPackage.Get(PSAJobPSPLineVar."No.");
-        exit(WorkPackage.GetProductPostingGrp());
-    end;
-
     internal procedure IsPostingInQuoteAllowed(var PSAJobPSPLineVar: Record KVSPSAJobPSPLine): Boolean
     var
         JobLoc: Record Job;

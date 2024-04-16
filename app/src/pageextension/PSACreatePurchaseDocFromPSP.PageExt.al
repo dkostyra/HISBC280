@@ -145,7 +145,7 @@ pageextension 50262 HISPSACreatePurchaseDocFromPSP extends KVSPSACreatePurchaseD
                 ApplicationArea = All;
 
             }
-            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
+            field("HISUsgTotalCostWithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
             {
                 ApplicationArea = All;
 

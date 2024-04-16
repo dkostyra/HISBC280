@@ -59,7 +59,7 @@ pageextension 50256 "HISKVSPSA Job Budget" extends "KVSPSA Job Budget"
             {
                 ApplicationArea = All;
             }
-            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
+            field("HISUsgTotalCostWithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
             {
                 ApplicationArea = All;
             }

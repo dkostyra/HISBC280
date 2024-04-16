@@ -88,7 +88,7 @@ pageextension 50199 "HISKVSPSAPSP Scheduling Budget" extends "KVSPSAPSP Scheduli
                 Visible = false;
 
             }
-            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
+            field("HISUsgTotalCostWithOh(LCY)"; Rec."HISUsgTotalCost with Oh. (LCY)")
             {
                 ApplicationArea = All;
                 Visible = false;

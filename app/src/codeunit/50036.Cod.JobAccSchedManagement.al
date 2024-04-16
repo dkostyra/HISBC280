@@ -48,8 +48,8 @@ codeunit 50036 HISJobAccSchedManagement
                 end;
             Enum::HISAdditionType::"Total With Level 2":
                 begin
-                    JobLedgerEntryAdd.CalcSums(TotalCostwithOverheadLCY);
-                    exit(JobLedgerEntryAdd.TotalCostwithOverheadLCY);
+                    JobLedgerEntryAdd.CalcSums(TotalCostWithOverheadLCY);
+                    exit(JobLedgerEntryAdd.TotalCostWithOverheadLCY);
                 end;
             else
                 KVSPSAJobAccScheduleLine.FieldError("HISAddition Type");
@@ -153,8 +153,8 @@ codeunit 50036 HISJobAccSchedManagement
                 end;
             Enum::HISAdditionType::"Total With Level 2":
                 begin
-                    JobLedgerEntryAdd.CalcSums(TotalCostwithOverheadLCY);
-                    exit(JobLedgerEntryAdd.TotalCostwithOverheadLCY);
+                    JobLedgerEntryAdd.CalcSums(TotalCostWithOverheadLCY);
+                    exit(JobLedgerEntryAdd.TotalCostWithOverheadLCY);
                 end;
             else
                 KVSPSAJobAccScheduleLine.FieldError("HISAddition Type");

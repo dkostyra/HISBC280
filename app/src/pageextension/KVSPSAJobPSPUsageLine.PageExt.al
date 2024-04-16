@@ -141,7 +141,7 @@ pageextension 50261 "HISKVSPSA Job PSP Usage Line" extends "KVSPSA Job PSP Usage
                 ApplicationArea = All;
 
             }
-            field("HISUsgTotalCostwithOh(LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
+            field("HISUsgTotalCostWithOh(LCY)"; Rec."HISUsgTotal Cost with Oh (LCY)")
             {
                 ApplicationArea = All;
 
@@ -196,37 +196,37 @@ pageextension 50261 "HISKVSPSA Job PSP Usage Line" extends "KVSPSA Job PSP Usage
 
                 Visible = false;
             }
-            field("HISFC Overhead Level 1 (LCY)"; Rec.HISFCOverheadLevel1LCY)
+            field(HISFCOverheadLevel1LCY; Rec.HISFCOverheadLevel1LCY)
             {
                 ApplicationArea = All;
 
             }
-            field("HISFC Overhead Level 2 (LCY)"; Rec.HISFCOverheadLevel2LCY)
+            field(HISFCOverheadLevel2LCY; Rec.HISFCOverheadLevel2LCY)
             {
                 ApplicationArea = All;
 
             }
-            field("HISFC Administration Oh. (LCY)"; Rec.HISFCAdministrationOhLCY)
+            field(HISFCAdministrationOhLCY; Rec.HISFCAdministrationOhLCY)
             {
                 ApplicationArea = All;
 
             }
-            field("HISFC Sales Overhead (LCY)"; Rec.HISFCSalesOverheadLCY)
+            field(HISFCSalesOverheadLCY; Rec.HISFCSalesOverheadLCY)
             {
                 ApplicationArea = All;
 
             }
-            field("HISFC Risk Overhead (LCY)"; Rec.HISFCRiskOverheadLCY)
+            field(HISFCRiskOverheadLCY; Rec.HISFCRiskOverheadLCY)
             {
                 ApplicationArea = All;
 
             }
-            field("HISFC Interest Overhead (LCY)"; Rec.HISFCInterestOverheadLCY)
+            field(HISFCInterestOverheadLCY; Rec.HISFCInterestOverheadLCY)
             {
                 ApplicationArea = All;
 
             }
-            field("HISFCTotalCostwithOh(LCY)"; Rec.HISFCTotalCostWithOverheadLCY)
+            field("HISFCTotalCostWithOh(LCY)"; Rec.HISFCTotalCostWithOverheadLCY)
             {
                 ApplicationArea = All;
 
@@ -263,8 +263,8 @@ pageextension 50261 "HISKVSPSA Job PSP Usage Line" extends "KVSPSA Job PSP Usage
       "Commitment w. OH Lvl 1 (LCY)" := "Subtotal Commit w. OH L1 (LCY)";
       "PSP Total Cost with Oh. (LCY)" := "Subt.PSP Total Cost w.Oh.(LCY)";
       "Budget Total Cost w. Oh. (LCY)" := "SubtBudg. TotalCost w.Oh.(LCY)";
-      "Usg. Total Cost with Oh. (LCY)" := "Subt.Usg.Total Cost w.Oh.(LCY)";
-      "FC Total Cost with Oh. (LCY)" := "Subt.FC Total Cost w.Oh.(LCY)";
+      UsageTotalCostWithOhLCY := "Subt.Usg.Total Cost w.Oh.(LCY)";
+      FCTotalCostWithOhLCY := "Subt.FC Total Cost w.Oh.(LCY)";
       "Quantity FC" := "Subtotal Quantity FC";
       "Total Cost (LCY) FC" := "Subtotal Total Cost (LCY) FC";
       // STOP KVS001.stw

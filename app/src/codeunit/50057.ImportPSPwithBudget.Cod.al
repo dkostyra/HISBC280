@@ -203,43 +203,43 @@ codeunit 50057 "HISImport PSP with Budget"
 
     local procedure InsertBudgetLine()
     var
-        BudgetEntry: Record "KVSPSA Job Budget Entry";
-        BudgetLine: Record "KVSPSA Job Budget Line";
+        KVSPSAJobBudgetEntry: Record "KVSPSA Job Budget Entry";
+        KVSPSAJobBudgetLine: Record "KVSPSA Job Budget Line";
 #pragma warning disable AL0432
-        ResCost: Record "Resource Cost"; // TODO NewPriceLogic
+        ResourceCost: Record "Resource Cost"; // TODO NewPriceLogic
 #pragma warning restore AL0432
-        ResGrp: Record "Resource Group";
+        ResourceGroup: Record "Resource Group";
     begin
         if PSPLine."No." = 'ERLÖSE' then begin
             // Budget Line for Erlöse
-            BudgetLine.Reset();
-            BudgetLine.SetRange("Job No.", Imp.Projektnummer);
-            BudgetLine.SetRange("Job Budget Name", PSPLine."Job Budget Name");
-            BudgetLine.SetRange("Version No.", PSPHeader."Version No.");
-            BudgetLine.SetRange("PSP Line No.", PSPLine."Line No.");
-            BudgetLine.SetRange("Work Package Code", PSPLine."No.");
+            KVSPSAJobBudgetLine.Reset();
+            KVSPSAJobBudgetLine.SetRange("Job No.", Imp.Projektnummer);
+            KVSPSAJobBudgetLine.SetRange("Job Budget Name", PSPLine."Job Budget Name");
+            KVSPSAJobBudgetLine.SetRange("Version No.", PSPHeader."Version No.");
+            KVSPSAJobBudgetLine.SetRange("PSP Line No.", PSPLine."Line No.");
+            KVSPSAJobBudgetLine.SetRange("Work Package Code", PSPLine."No.");
             //BudgetLine.SETRANGE(Type,GetBudgetLineType);
-            BudgetLine.SetRange(Type, Imp.Budgetart);
-            BudgetLine.SetRange("No.", Imp.Budgetzeile);
-            if not BudgetLine.FindFirst() then begin
-                BudgetLine.Init();
-                BudgetLine.Validate("Job No.", Imp.Projektnummer);
-                BudgetLine."Job Budget Name" := PSPLine."Job Budget Name";
-                BudgetLine."Version No." := PSPHeader."Version No.";
-                BudgetLine."PSP Line No." := PSPLine."Line No.";
-                BudgetLine.Validate(Type, Imp.Budgetart);
-                BudgetLine.Validate("No.", Imp.Budgetzeile);
-                BudgetLine."Line No." := GetNextBudgetLineNo();
-                BudgetLine.Insert(true);
-                BudgetLine.Validate("Work Package Code", PSPLine."No.");
+            KVSPSAJobBudgetLine.SetRange(Type, Imp.Budgetart);
+            KVSPSAJobBudgetLine.SetRange("No.", Imp.Budgetzeile);
+            if not KVSPSAJobBudgetLine.FindFirst() then begin
+                KVSPSAJobBudgetLine.Init();
+                KVSPSAJobBudgetLine.Validate("Job No.", Imp.Projektnummer);
+                KVSPSAJobBudgetLine."Job Budget Name" := PSPLine."Job Budget Name";
+                KVSPSAJobBudgetLine."Version No." := PSPHeader."Version No.";
+                KVSPSAJobBudgetLine."PSP Line No." := PSPLine."Line No.";
+                KVSPSAJobBudgetLine.Validate(Type, Imp.Budgetart);
+                KVSPSAJobBudgetLine.Validate("No.", Imp.Budgetzeile);
+                KVSPSAJobBudgetLine."Line No." := GetNextBudgetLineNo();
+                KVSPSAJobBudgetLine.Insert(true);
+                KVSPSAJobBudgetLine.Validate("Work Package Code", PSPLine."No.");
                 //NextBudgetLineNo += 10000;
                 if Imp.Startdatum = 0D then
-                    BudgetLine."Starting Date" := WorkDate()
+                    KVSPSAJobBudgetLine."Starting Date" := WorkDate()
                 else
-                    BudgetLine."Starting Date" := Imp.Startdatum;
-                BudgetLine.Description := CopyStr(Imp.Beschreibung, 1, MaxStrLen(BudgetLine.Description));
-                BudgetLine.Validate("HISBudget Calculation", WorkPackage."HISDiffer. Budget Calculation");
-                BudgetLine.Modify();
+                    KVSPSAJobBudgetLine."Starting Date" := Imp.Startdatum;
+                KVSPSAJobBudgetLine.Description := CopyStr(Imp.Beschreibung, 1, MaxStrLen(KVSPSAJobBudgetLine.Description));
+                KVSPSAJobBudgetLine.Validate("HISBudget Calculation", WorkPackage."HISDiffer. Budget Calculation");
+                KVSPSAJobBudgetLine.Modify();
             end;
             //PSPLine.SetForceCalcUnitPriceFCY(true);
             PSPLine.Validate("Unit Price (LCY)", PSPLine."Unit Price (LCY)" + Imp."Verkaufsbetrag adjust");
@@ -248,111 +248,111 @@ codeunit 50057 "HISImport PSP with Budget"
 
         end else begin
             // Budget Line for <> Erlöse
-            BudgetLine.Init();
-            BudgetLine."Job No." := Imp.Projektnummer;
-            BudgetLine."Job Budget Name" := PSPLine."Job Budget Name";
-            BudgetLine."Version No." := PSPHeader."Version No.";
-            BudgetLine."PSP Line No." := PSPLine."Line No.";
-            BudgetLine.Validate(Type, Imp.Budgetart);
+            KVSPSAJobBudgetLine.Init();
+            KVSPSAJobBudgetLine."Job No." := Imp.Projektnummer;
+            KVSPSAJobBudgetLine."Job Budget Name" := PSPLine."Job Budget Name";
+            KVSPSAJobBudgetLine."Version No." := PSPHeader."Version No.";
+            KVSPSAJobBudgetLine."PSP Line No." := PSPLine."Line No.";
+            KVSPSAJobBudgetLine.Validate(Type, Imp.Budgetart);
             //BudgetLine.SetCurrentFieldNo(BudgetLine.FieldNo("No."));
-            BudgetLine.Validate("No.", Imp.Budgetzeile);
-            BudgetLine."Line No." := GetNextBudgetLineNo();
-            BudgetLine.Insert(true);
-            BudgetLine.Validate("Work Package Code", PSPLine."No.");
+            KVSPSAJobBudgetLine.Validate("No.", Imp.Budgetzeile);
+            KVSPSAJobBudgetLine."Line No." := GetNextBudgetLineNo();
+            KVSPSAJobBudgetLine.Insert(true);
+            KVSPSAJobBudgetLine.Validate("Work Package Code", PSPLine."No.");
             //NextBudgetLineNo += 10000;
             if Imp.Startdatum = 0D then
-                BudgetLine."Starting Date" := WorkDate()
+                KVSPSAJobBudgetLine."Starting Date" := WorkDate()
             else
-                BudgetLine."Starting Date" := Imp.Startdatum;
+                KVSPSAJobBudgetLine."Starting Date" := Imp.Startdatum;
 
             //BudgetEntry."No." := Imp.Budgetzeile;
-            BudgetLine.Description := CopyStr(Imp.Beschreibung, 1, MaxStrLen(BudgetLine.Description));
-            BudgetLine.Validate("HISBudget Calculation", WorkPackage."HISDiffer. Budget Calculation");
+            KVSPSAJobBudgetLine.Description := CopyStr(Imp.Beschreibung, 1, MaxStrLen(KVSPSAJobBudgetLine.Description));
+            KVSPSAJobBudgetLine.Validate("HISBudget Calculation", WorkPackage."HISDiffer. Budget Calculation");
 
-            BudgetLine.Validate("Job No.");
-            BudgetLine.Modify();
+            KVSPSAJobBudgetLine.Validate("Job No.");
+            KVSPSAJobBudgetLine.Modify();
         end;
         //
         IF PSPLine."No." = 'ERLÖSE' THEN BEGIN
             // Budget Entry for Erlöse
-            BudgetEntry.SETRANGE("Job No.", BudgetLine."Job No.");
-            BudgetEntry.SETRANGE("Work Package Code", BudgetLine."Work Package Code");
-            BudgetEntry.SETRANGE(Type, BudgetLine.Type);
-            BudgetEntry.SETRANGE("No.", BudgetLine."No.");
-            BudgetEntry.SETRANGE("Job Budget Name", BudgetLine."Job Budget Name");
-            BudgetEntry.SETRANGE("Version No.", BudgetLine."Version No.");
-            BudgetEntry.SETRANGE("PSP Line No.", PSPLine."Line No.");
-            BudgetEntry.SETRANGE("Line No.", BudgetLine."Line No.");
-            IF BudgetEntry.FINDFIRST THEN BEGIN
-                BudgetEntry.VALIDATE("Total Price (LCY)", BudgetEntry."Total Price (LCY)" + Imp."Verkaufsbetrag adjust");
-                BudgetEntry.VALIDATE(Quantity, 1);
-                BudgetEntry.MODIFY(TRUE);
+            KVSPSAJobBudgetEntry.SETRANGE("Job No.", KVSPSAJobBudgetLine."Job No.");
+            KVSPSAJobBudgetEntry.SETRANGE("Work Package Code", KVSPSAJobBudgetLine."Work Package Code");
+            KVSPSAJobBudgetEntry.SETRANGE(Type, KVSPSAJobBudgetLine.Type);
+            KVSPSAJobBudgetEntry.SETRANGE("No.", KVSPSAJobBudgetLine."No.");
+            KVSPSAJobBudgetEntry.SETRANGE("Job Budget Name", KVSPSAJobBudgetLine."Job Budget Name");
+            KVSPSAJobBudgetEntry.SETRANGE("Version No.", KVSPSAJobBudgetLine."Version No.");
+            KVSPSAJobBudgetEntry.SETRANGE("PSP Line No.", PSPLine."Line No.");
+            KVSPSAJobBudgetEntry.SETRANGE("Line No.", KVSPSAJobBudgetLine."Line No.");
+            IF KVSPSAJobBudgetEntry.FINDFIRST THEN BEGIN
+                KVSPSAJobBudgetEntry.VALIDATE("Total Price (LCY)", KVSPSAJobBudgetEntry."Total Price (LCY)" + Imp."Verkaufsbetrag adjust");
+                KVSPSAJobBudgetEntry.VALIDATE(Quantity, 1);
+                KVSPSAJobBudgetEntry.MODIFY(TRUE);
 
-                BudgetLine.VALIDATE("Unit Price (LCY)", BudgetLine."Unit Price (LCY)" + Imp."Verkaufsbetrag adjust");
-                BudgetLine.VALIDATE(Quantity, 1);
-                BudgetLine.MODIFY(TRUE);
+                KVSPSAJobBudgetLine.VALIDATE("Unit Price (LCY)", KVSPSAJobBudgetLine."Unit Price (LCY)" + Imp."Verkaufsbetrag adjust");
+                KVSPSAJobBudgetLine.VALIDATE(Quantity, 1);
+                KVSPSAJobBudgetLine.MODIFY(TRUE);
             END ELSE BEGIN
-                BudgetEntry.RESET;
-                BudgetEntry.FINDLAST;
-                NextBudgetEntryNo := BudgetEntry."Entry No." + 1;
-                BudgetEntry.INIT;
-                BudgetEntry."Entry No." := NextBudgetEntryNo;
+                KVSPSAJobBudgetEntry.RESET;
+                KVSPSAJobBudgetEntry.FINDLAST;
+                NextBudgetEntryNo := KVSPSAJobBudgetEntry."Entry No." + 1;
+                KVSPSAJobBudgetEntry.INIT;
+                KVSPSAJobBudgetEntry."Entry No." := NextBudgetEntryNo;
                 NextBudgetEntryLineNo += 10000;
-                BudgetEntry."Job No." := BudgetLine."Job No.";
-                BudgetEntry.VALIDATE("Work Package Code", BudgetLine."Work Package Code");
-                BudgetEntry.Type := BudgetLine.Type;
-                BudgetEntry."No." := BudgetLine."No.";
-                BudgetEntry."Job Budget Name" := BudgetLine."Job Budget Name";
-                BudgetEntry."Version No." := BudgetLine."Version No.";
-                BudgetEntry."PSP Line No." := PSPLine."Line No.";
-                BudgetEntry."Line No." := BudgetLine."Line No.";
-                BudgetEntry."Sales Budget" := TRUE;
-                BudgetEntry.INSERT(TRUE);
-                BudgetEntry.VALIDATE("Job No.");
-                BudgetEntry.VALIDATE("Total Price (LCY)", Imp."Verkaufsbetrag adjust");
-                BudgetEntry.VALIDATE(Quantity, 1);
-                BudgetEntry.MODIFY(TRUE);
-                BudgetLine.VALIDATE("Unit Price (LCY)", BudgetLine."Unit Price (LCY)" + Imp."Verkaufsbetrag adjust");
-                BudgetLine.VALIDATE(Quantity, 1);
-                BudgetLine.MODIFY(TRUE);
+                KVSPSAJobBudgetEntry."Job No." := KVSPSAJobBudgetLine."Job No.";
+                KVSPSAJobBudgetEntry.VALIDATE("Work Package Code", KVSPSAJobBudgetLine."Work Package Code");
+                KVSPSAJobBudgetEntry.Type := KVSPSAJobBudgetLine.Type;
+                KVSPSAJobBudgetEntry."No." := KVSPSAJobBudgetLine."No.";
+                KVSPSAJobBudgetEntry."Job Budget Name" := KVSPSAJobBudgetLine."Job Budget Name";
+                KVSPSAJobBudgetEntry."Version No." := KVSPSAJobBudgetLine."Version No.";
+                KVSPSAJobBudgetEntry."PSP Line No." := PSPLine."Line No.";
+                KVSPSAJobBudgetEntry."Line No." := KVSPSAJobBudgetLine."Line No.";
+                KVSPSAJobBudgetEntry."Sales Budget" := TRUE;
+                KVSPSAJobBudgetEntry.INSERT(TRUE);
+                KVSPSAJobBudgetEntry.VALIDATE("Job No.");
+                KVSPSAJobBudgetEntry.VALIDATE("Total Price (LCY)", Imp."Verkaufsbetrag adjust");
+                KVSPSAJobBudgetEntry.VALIDATE(Quantity, 1);
+                KVSPSAJobBudgetEntry.MODIFY(TRUE);
+                KVSPSAJobBudgetLine.VALIDATE("Unit Price (LCY)", KVSPSAJobBudgetLine."Unit Price (LCY)" + Imp."Verkaufsbetrag adjust");
+                KVSPSAJobBudgetLine.VALIDATE(Quantity, 1);
+                KVSPSAJobBudgetLine.MODIFY(TRUE);
             END;
         END ELSE BEGIN
 
             if PSPLine."No." <> 'ERLÖSE' then begin
-                BudgetEntry.Reset();
-                BudgetEntry.FindLast();
-                NextBudgetEntryNo := BudgetEntry."Entry No." + 1;
-                BudgetEntry.Init();
-                BudgetEntry."Entry No." := NextBudgetEntryNo;
+                KVSPSAJobBudgetEntry.Reset();
+                KVSPSAJobBudgetEntry.FindLast();
+                NextBudgetEntryNo := KVSPSAJobBudgetEntry."Entry No." + 1;
+                KVSPSAJobBudgetEntry.Init();
+                KVSPSAJobBudgetEntry."Entry No." := NextBudgetEntryNo;
                 NextBudgetEntryLineNo += 10000;
 
-                BudgetEntry."Job No." := BudgetLine."Job No.";
-                BudgetEntry.Validate("Work Package Code", BudgetLine."Work Package Code");
-                BudgetEntry.Type := BudgetLine.Type;
-                BudgetEntry."No." := BudgetLine."No.";
-                BudgetEntry."Job Budget Name" := BudgetLine."Job Budget Name";
-                BudgetEntry."Version No." := BudgetLine."Version No.";
-                BudgetEntry."PSP Line No." := PSPLine."Line No.";
-                BudgetEntry."Line No." := BudgetLine."Line No.";
-                BudgetEntry.Insert(true);
-                BudgetEntry.Validate("Job No.");
-                BudgetEntry.Validate("Total Cost (LCY)", Imp.Einstandspreis);
+                KVSPSAJobBudgetEntry."Job No." := KVSPSAJobBudgetLine."Job No.";
+                KVSPSAJobBudgetEntry.Validate("Work Package Code", KVSPSAJobBudgetLine."Work Package Code");
+                KVSPSAJobBudgetEntry.Type := KVSPSAJobBudgetLine.Type;
+                KVSPSAJobBudgetEntry."No." := KVSPSAJobBudgetLine."No.";
+                KVSPSAJobBudgetEntry."Job Budget Name" := KVSPSAJobBudgetLine."Job Budget Name";
+                KVSPSAJobBudgetEntry."Version No." := KVSPSAJobBudgetLine."Version No.";
+                KVSPSAJobBudgetEntry."PSP Line No." := PSPLine."Line No.";
+                KVSPSAJobBudgetEntry."Line No." := KVSPSAJobBudgetLine."Line No.";
+                KVSPSAJobBudgetEntry.Insert(true);
+                KVSPSAJobBudgetEntry.Validate("Job No.");
+                KVSPSAJobBudgetEntry.Validate("Total Cost (LCY)", Imp.Einstandspreis);
 
-                BudgetEntry.Validate(Quantity, Imp.Menge);
+                KVSPSAJobBudgetEntry.Validate(Quantity, Imp.Menge);
                 if PSPLine."Unit of Measure Code" = 'STD' then
-                    BudgetEntry.Validate(Quantity, Round(BudgetEntry.Quantity, 1));
-                BudgetEntry.Modify(true);
-                BudgetLine.Validate("Direct Unit Cost (LCY)", Imp.Einstandspreis);
-                BudgetLine.Modify(true);
-                if BudgetLine.Type = BudgetLine.Type::"Group (Resource)" then
-                    if ResGrp.Get(BudgetLine."No.") then begin
-                        ResCost.SetRange(Type, ResCost.Type::"Group(Resource)");
-                        ResCost.SetRange(Code, ResGrp."No.");
-                        if ResCost.FindLast() then begin
-                            BudgetEntry.Validate("Total Cost (LCY)", ResCost."Direct Unit Cost");
-                            BudgetLine.Modify();
-                            BudgetLine.Validate("Direct Unit Cost (LCY)", ResCost."Direct Unit Cost");
-                            BudgetLine.Modify(true);
+                    KVSPSAJobBudgetEntry.Validate(Quantity, Round(KVSPSAJobBudgetEntry.Quantity, 1));
+                KVSPSAJobBudgetEntry.Modify(true);
+                KVSPSAJobBudgetLine.Validate("Direct Unit Cost (LCY)", Imp.Einstandspreis);
+                KVSPSAJobBudgetLine.Modify(true);
+                if KVSPSAJobBudgetLine.Type = KVSPSAJobBudgetLine.Type::"Group (Resource)" then
+                    if ResourceGroup.Get(KVSPSAJobBudgetLine."No.") then begin
+                        ResourceCost.SetRange(Type, ResourceCost.Type::"Group(Resource)");
+                        ResourceCost.SetRange(Code, ResourceGroup."No.");
+                        if ResourceCost.FindLast() then begin
+                            KVSPSAJobBudgetEntry.Validate("Total Cost (LCY)", ResourceCost."Direct Unit Cost");
+                            KVSPSAJobBudgetLine.Modify();
+                            KVSPSAJobBudgetLine.Validate("Direct Unit Cost (LCY)", ResourceCost."Direct Unit Cost");
+                            KVSPSAJobBudgetLine.Modify(true);
                         end;
                     end;
             end;

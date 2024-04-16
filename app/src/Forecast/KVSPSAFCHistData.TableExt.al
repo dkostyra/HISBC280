@@ -58,7 +58,7 @@ tableextension 50166 "HISKVSPSAFC Hist. Data" extends "KVSPSAFC Hist. Data"
             DataClassification = CustomerContent;
             Editable = false;
         }
-        field(50509; "HISTotalCostwithOverhead (LCY)"; Decimal)
+        field(50509; "HISTotalCostWithOverhead (LCY)"; Decimal)
         {
             AutoFormatExpression = '';
             AutoFormatType = 1;

@@ -243,13 +243,13 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("KVSPSA Job Budget Entry"."HISOverhead Level 1 (LCY)" where(
-                "Job No." = field("Job No."),
-                "Job Budget Name" = field("Job Budget Name"),
-                "Version No." = field("Version No."),
-                "PSP Line No." = field("PSP Line No."),
-                "Line No." = field("Line No."),
-                "Sales Budget" = const(false)));
+            CalcFormula = sum(HISJobBudgetEntryAdd.OverheadLevel1LCY where(
+                JobNo = field("Job No."),
+                JobBudgetName = field("Job Budget Name"),
+                VersionNo = field("Version No."),
+                PSPLineNo = field("PSP Line No."),
+                LineNo = field("Line No."),
+                SalesBudget = const(false)));
             Caption = 'Budget Overhead Level 1 (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -259,13 +259,13 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("KVSPSA Job Budget Entry"."HISOverhead Level 2 (LCY)" where(
-                "Job No." = field("Job No."),
-                "Job Budget Name" = field("Job Budget Name"),
-                "Version No." = field("Version No."),
-                "PSP Line No." = field("PSP Line No."),
-                "Line No." = field("Line No."),
-                "Sales Budget" = const(false)));
+            CalcFormula = sum(HISJobBudgetEntryAdd.OverheadLevel2LCY where(
+                JobNo = field("Job No."),
+                JobBudgetName = field("Job Budget Name"),
+                VersionNo = field("Version No."),
+                PSPLineNo = field("PSP Line No."),
+                LineNo = field("Line No."),
+                SalesBudget = const(false)));
             Caption = 'Budget Overhead Level 2 (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -275,13 +275,13 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("KVSPSA Job Budget Entry"."HISAdministrationOverhead(LCY)" where(
-                "Job No." = field("Job No."),
-                "Job Budget Name" = field("Job Budget Name"),
-                "Version No." = field("Version No."),
-                "PSP Line No." = field("PSP Line No."),
-                "Line No." = field("Line No."),
-                "Sales Budget" = const(false)));
+            CalcFormula = sum(HISJobBudgetEntryAdd.AdministrationOverheadLCY where(
+                JobNo = field("Job No."),
+                JobBudgetName = field("Job Budget Name"),
+                VersionNo = field("Version No."),
+                PSPLineNo = field("PSP Line No."),
+                LineNo = field("Line No."),
+                SalesBudget = const(false)));
             Caption = 'Budget Administration Overhead (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -291,13 +291,13 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("KVSPSA Job Budget Entry"."HISSales Overhead (LCY)" where(
-                "Job No." = field("Job No."),
-                "Job Budget Name" = field("Job Budget Name"),
-                "Version No." = field("Version No."),
-                "PSP Line No." = field("PSP Line No."),
-                "Line No." = field("Line No."),
-                "Sales Budget" = const(false)));
+            CalcFormula = sum(HISJobBudgetEntryAdd.SalesOverheadLCY where(
+                JobNo = field("Job No."),
+                JobBudgetName = field("Job Budget Name"),
+                VersionNo = field("Version No."),
+                PSPLineNo = field("PSP Line No."),
+                LineNo = field("Line No."),
+                SalesBudget = const(false)));
             Caption = 'Budget Sales Overhead (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -307,13 +307,13 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("KVSPSA Job Budget Entry"."HISRisk Overhead (LCY)" where(
-                "Job No." = field("Job No."),
-                                                                                  "Job Budget Name" = field("Job Budget Name"),
-                                                                                  "Version No." = field("Version No."),
-                                                                                  "PSP Line No." = field("PSP Line No."),
-                                                                                  "Line No." = field("Line No."),
-                                                                                  "Sales Budget" = const(false)));
+            CalcFormula = sum(HISJobBudgetEntryAdd.RiskOverheadLCY where(
+                JobNo = field("Job No."),
+                                                                                  JobBudgetName = field("Job Budget Name"),
+                                                                                  VersionNo = field("Version No."),
+                                                                                  PSPLineNo = field("PSP Line No."),
+                                                                                  LineNo = field("Line No."),
+                                                                                  SalesBudget = const(false)));
             Caption = 'Budget Risk Overhead (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -323,13 +323,13 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("KVSPSA Job Budget Entry"."HISInterest Overhead (LCY)" where(
-                "Job No." = field("Job No."),
-                   "Job Budget Name" = field("Job Budget Name"),
-                   "Version No." = field("Version No."),
-                   "PSP Line No." = field("PSP Line No."),
-                   "Line No." = field("Line No."),
-                   "Sales Budget" = const(false)));
+            CalcFormula = sum(HISJobBudgetEntryAdd.InterestOverheadLCY where(
+                JobNo = field("Job No."),
+                   JobBudgetName = field("Job Budget Name"),
+                   VersionNo = field("Version No."),
+                   PSPLineNo = field("PSP Line No."),
+                   LineNo = field("Line No."),
+                   SalesBudget = const(false)));
             Caption = 'Budget Interest Overhead (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -339,13 +339,13 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum("KVSPSA Job Budget Entry"."HISTotalCostwithOverhead (LCY)" where(
-                "Job No." = field("Job No."),
-                          "Job Budget Name" = field("Job Budget Name"),
-                          "Version No." = field("Version No."),
-                          "PSP Line No." = field("PSP Line No."),
-                          "Line No." = field("Line No."),
-                          "Sales Budget" = const(false)));
+            CalcFormula = sum(HISJobBudgetEntryAdd.TotalCostWithOverheadLCY where(
+                JobNo = field("Job No."),
+                          JobBudgetName = field("Job Budget Name"),
+                          VersionNo = field("Version No."),
+                          PSPLineNo = field("PSP Line No."),
+                          LineNo = field("Line No."),
+                          SalesBudget = const(false)));
             Caption = 'Budget Total Cost including Overhead (LCY)';
             Editable = false;
             FieldClass = FlowField;
@@ -463,7 +463,7 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
             AutoFormatExpression = '';
             AutoFormatType = 1;
             BlankZero = true;
-            CalcFormula = sum(HISJobLedgerEntryAdd.TotalCostwithOverheadLCY where(
+            CalcFormula = sum(HISJobLedgerEntryAdd.TotalCostWithOverheadLCY where(
                 JobNo = field("Job No."),
                 EntryType = const(Usage),
                 PostingDate = field("Date Filter"),
@@ -545,6 +545,45 @@ tableextension 50203 "HISKVSPSA Job Budget Line" extends "KVSPSA Job Budget Line
                 end;
             else
                 Rec.FieldError(Rec.Type);
+        end;
+    end;
+
+    internal procedure GetGeneralProductPostingGroup(): Code[20]
+    var
+        GLAccount: Record "G/L Account";
+        Item: Record Item;
+        Resource: Record Resource;
+        ResourceGroup: Record "Resource Group";
+    begin
+        if Rec."No." = '' then
+            exit;
+        case Rec.Type of
+            Enum::KVSPSAJobBudgetLineType::"G/L Account":
+                begin
+                    GLAccount.Get(Rec."No.");
+                    GLAccount.TestField("Gen. Prod. Posting Group");
+                    exit(GLAccount."Gen. Prod. Posting Group");
+                end;
+            Enum::KVSPSAJobBudgetLineType::"Group (Resource)":
+                begin
+                    ResourceGroup.Get(Rec."No.");
+                    ResourceGroup.TestField(KVSPSAGenProductPostingGroup);
+                    exit(ResourceGroup.KVSPSAGenProductPostingGroup);
+                end;
+            Enum::KVSPSAJobBudgetLineType::Resource:
+                begin
+                    Resource.Get(Rec."No.");
+                    Resource.TestField("Gen. Prod. Posting Group");
+                    exit(Resource."Gen. Prod. Posting Group");
+                end;
+            Enum::KVSPSAJobBudgetLineType::Item:
+                begin
+                    Item.Get(Rec."No.");
+                    Item.TestField("Gen. Prod. Posting Group");
+                    exit(Item."Gen. Prod. Posting Group");
+                end;
+            else
+                Rec.FieldError(Type);
         end;
     end;
 }
