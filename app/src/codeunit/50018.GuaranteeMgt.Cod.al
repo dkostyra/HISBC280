@@ -31,11 +31,11 @@ codeunit 50018 "HISGuarantee Mgt."
         IsVendor := Template."Source Record Table ID" = Database::Vendor;
         if IsVendor then begin
             GuaranteeOrderNo := GetGuaranteeOrderNo(Document);
-            GuaranteeStatement.SetRange(Type, GuaranteeStatement.Type::Vendor);
+            GuaranteeStatement.SetRange(Type, Enum::HISPartnerType::Vendor);
             if GuaranteeOrderNo <> '' then
                 GuaranteeStatement.SetRange("Order No.", GuaranteeOrderNo);
         end else
-            GuaranteeStatement.SetRange(Type, GuaranteeStatement.Type::Customer);
+            GuaranteeStatement.SetRange(Type, Enum::HISPartnerType::Customer);
         SourceNo := Document.GetSourceID();
         GuaranteeStatement.SetRange("Cust. Vend. No.", SourceNo);
         GuaranteeType := GetGuaranteeType(Document);
