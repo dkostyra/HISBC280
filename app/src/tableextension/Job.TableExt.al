@@ -95,23 +95,28 @@ tableextension 50038 HISJob extends Job
                     until ExistingAdditionRate.Next() = 0;
             end;
         }
-        // ToDo : Job Status
-        // modify(Status)
-        // {
-        //     OptionCaption = 'Planning,Quote,Open,Completed,,,,,Lost';
-
-        //     //Unsupported feature: Property Modification (OptionString) on "Status(Field 19)".
-
-        //     Description = 'KVS Extend Status with Lost';
-        // }
-        modify("KVSPSAExt. Job No.")
+        modify("Sell-to Customer No.")
         {
-            //Unsupported feature: Property Insertion (ValidateTableRelation) on ""Ext. Job No."(Field 5025983)".
+            trigger OnAfterValidate()
+            var
+                UserSetupMgt: Codeunit "User Setup Management";
+                Customer: Record Customer;
+            begin
+                IF Customer.GET(rec."Sell-to Customer No.") then
+                    IF rec."KVSPSAResponsibility Center" = '' then
+                        rec."KVSPSAResponsibility Center" := UserSetupMgt.GetRespCenter(6, Customer."Responsibility Center")
+            end;
+        }
+        modify("Bill-to Customer No.")
+        {
+            trigger OnAfterValidate()
+            var
 
-            //Unsupported feature: Property Insertion (TestTableRelation) on ""Ext. Job No."(Field 5025983)".
-
-            Description = 'KVS TableRelation without Validation';
-            TableRelation = Job;
+                Customer: Record Customer;
+            begin
+                IF Customer.GET(rec."Bill-to Customer No.") then
+                    rec."HISCredit Booking" := Customer."HISCredit Booking";
+            end;
         }
 
         //Unsupported feature: Code Modification on "Status(Field 19).OnValidate".
@@ -193,11 +198,9 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'Warranty Begin Date';
             DataClassification = CustomerContent;
-            Description = 'HIS102.DKO';
 
             trigger OnValidate()
             begin
-                // HIS102.DAKO++
                 if "HISWarranty End Date" <> 0D then
                     if "HISWarranty End Date" < "HISWarranty Begin Date" then
                         Error(C_HIS_CheckWarrantyDate2Err, FieldCaption("HISWarranty Begin Date"), FieldCaption("HISWarranty End Date"));
@@ -205,63 +208,52 @@ tableextension 50038 HISJob extends Job
                 if "HISWarranty Duration" <> ZeroDateFormula then
                     if "HISWarranty Begin Date" <> 0D then
                         "HISWarranty End Date" := CalcDate("HISWarranty Duration", "HISWarranty Begin Date");
-                // HIS102.DAKO--
             end;
         }
         field(50002; "HISWarranty End Date"; Date)
         {
             Caption = 'Warranty End Date';
             DataClassification = CustomerContent;
-            Description = 'HIS102.DKO';
 
             trigger OnValidate()
             begin
-                // HIS102.DAKO++
                 if ("HISWarranty Begin Date" <> 0D) and ("HISWarranty End Date" <> 0D) then
                     if "HISWarranty Begin Date" > "HISWarranty End Date" then
                         Error(C_HIS_CheckWarrantyDate1Err, FieldCaption("HISWarranty End Date"), FieldCaption("HISWarranty Begin Date"));
-                // HIS102.DAKO--
             end;
         }
         field(50003; "HISWarranty Duration"; DateFormula)
         {
             Caption = 'Warranty Duration';
             DataClassification = CustomerContent;
-            Description = 'HIS102.DKO';
 
             trigger OnValidate()
             begin
-                // HIS102.DAKO++
                 if "HISWarranty Duration" <> ZeroDateFormula then
                     if "HISWarranty Begin Date" <> 0D then
                         "HISWarranty End Date" := CalcDate("HISWarranty Duration", "HISWarranty Begin Date")
                     else
                         if "HISPlanned Warranty Begin Date" <> 0D then
                             "HISWarranty End Date" := CalcDate("HISWarranty Duration", "HISPlanned Warranty Begin Date");
-                // HIS102.DAKO--
             end;
         }
         field(50004; "HISPlanned Warranty Begin Date"; Date)
         {
             Caption = 'Planned Warranty Begin Date';
             DataClassification = CustomerContent;
-            Description = 'HIS102.DKO';
 
             trigger OnValidate()
             begin
-                // HIS102.DAKO++
                 if "HISWarranty Begin Date" = 0D then
                     if "HISWarranty Duration" <> ZeroDateFormula then
                         if "HISPlanned Warranty Begin Date" <> 0D then
                             "HISWarranty End Date" := CalcDate("HISWarranty Duration", "HISPlanned Warranty Begin Date");
-                // HIS102.DAKO--
             end;
         }
         field(50008; HISPriority; Option)
         {
             Caption = 'Priority';
             DataClassification = CustomerContent;
-            Description = 'HIS102.DKO';
             OptionCaption = ' ,A,B,C,D,E,F,G';
             OptionMembers = " ",A,B,C,D,E,F,G;
         }
@@ -269,7 +261,6 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'Order Estimation';
             DataClassification = CustomerContent;
-            Description = 'HIS102.DKO';
             MaxValue = 100;
             MinValue = 0;
         }
@@ -278,7 +269,6 @@ tableextension 50038 HISJob extends Job
             CalcFormula = sum("Sales Invoice Line".Amount where("Job No." = field("No."),
                                                                  "Prepayment Line" = const(true)));
             Caption = 'Post. Sales Inv. Amount Adv.';
-            Description = 'HIS009.DKO';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -288,7 +278,6 @@ tableextension 50038 HISJob extends Job
                                                                             "Job No." = field("No."),
                                                                             Active = const(true)));
             Caption = 'Job Proceeds';
-            Description = 'HIS009.DKO';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -296,20 +285,17 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'Request Date';
             DataClassification = CustomerContent;
-            Description = 'HIS108.DKO';
         }
         field(50013; "HISOffer Date"; Date)
         {
             Caption = 'Offer Date';
             DataClassification = CustomerContent;
-            Description = 'HIS108.DKO';
         }
         field(50014; HISPostSalesCrMAmountAdv; Decimal)
         {
             CalcFormula = sum("Sales Cr.Memo Line".Amount where("Job No." = field("No."),
                                                                  "Prepayment Line" = const(true)));
             Caption = 'Post. Sales CrM. Amount Adv.';
-            Description = 'HIS121.DAKO';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -318,7 +304,6 @@ tableextension 50038 HISJob extends Job
             CalcFormula = count("Purchase Header Archive" where("Document Type" = const(Order),
                                                                  "KVSPSAJob No." = field("No.")));
             Caption = 'No. of archived Purch. Orders';
-            Description = 'HIS122.DAKO';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -326,13 +311,11 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'Credit Booking';
             DataClassification = CustomerContent;
-            Description = 'HIS284.DAKO';
         }
         field(50020; "HISNo. of Sub Jobs"; Integer)
         {
             CalcFormula = count(Job where("KVSPSAExt. Job No." = field("No.")));
             Caption = 'No. of Sub Jobs';
-            Description = 'HIS.DAKO';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -340,81 +323,68 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'Order Date';
             DataClassification = CustomerContent;
-            Description = 'HIS206.DAKO';
         }
         field(50031; "HISShipping Date"; Date)
         {
             Caption = 'Shipping Date';
             DataClassification = CustomerContent;
-            Description = 'HIS206.DAKO';
         }
         field(50032; "HISPlanned Ending Date"; Date)
         {
             Caption = 'Planned Ending Date';
             DataClassification = CustomerContent;
-            Description = 'HIS206.DAKO';
         }
         field(50040; "HISBusiness Area"; Code[20])
         {
             Caption = 'Business Area';
             DataClassification = CustomerContent;
-            Description = 'HIS273.DAKO';
             TableRelation = "HISBusiness Area";
         }
         field(50050; "HISJob Content"; Text[250])
         {
             Caption = 'Job Content';
             DataClassification = CustomerContent;
-            Description = 'HIS416.DAKO';
         }
         field(50051; "HISJob Phase"; Code[20])
         {
             Caption = 'Job Phase';
             DataClassification = CustomerContent;
-            Description = 'HIS416.DAKO';
             TableRelation = HISAttribute.Code where("Table No." = const(167));
         }
         field(50052; HISStrategy; Text[250])
         {
             Caption = 'Strategy';
             DataClassification = CustomerContent;
-            Description = 'HIS416.DAKO';
         }
         field(50053; HISPM; Boolean)
         {
             Caption = 'PM';
             DataClassification = CustomerContent;
-            Description = 'HIS416.DAKO';
         }
         field(50054; "HISAT FT"; Boolean)
         {
             Caption = 'AT FT';
             DataClassification = CustomerContent;
-            Description = 'HIS416.DAKO';
         }
         field(50055; "HISAT RGB"; Boolean)
         {
             Caption = 'AT RBG';
             DataClassification = CustomerContent;
-            Description = 'HIS416.DAKO';
         }
         field(50056; "HISHiLIS WMS"; Boolean)
         {
             Caption = 'HiLIS WMS';
             DataClassification = CustomerContent;
-            Description = 'HIS416.DAKO';
         }
         field(50057; "HISNo. of FT-Drives"; Decimal)
         {
             Caption = 'No. of FT-Drives';
             DataClassification = CustomerContent;
-            Description = 'HIS416.DAKO';
         }
         field(50058; "HISStorage Type"; Option)
         {
             Caption = 'Storage Type';
             DataClassification = CustomerContent;
-            Description = 'HIS416.DAKO';
             OptionCaption = 'built-in,silo';
             OptionMembers = "built-in",silo;
         }
@@ -422,25 +392,21 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'No. of Pitches';
             DataClassification = CustomerContent;
-            Description = 'HIS416.DAKO';
         }
         field(50060; "HISNo. of Robots"; Decimal)
         {
             Caption = 'No. of Robots';
             DataClassification = CustomerContent;
-            Description = 'HIS416.DAKO';
         }
         field(50061; HISPenalized; Boolean)
         {
             Caption = 'Penalized';
             DataClassification = CustomerContent;
-            Description = 'HIS416.DAKO';
         }
         field(50062; "HISBranch of Contact"; Code[10])
         {
             CalcFormula = max("Contact Industry Group"."Industry Group Code" where("Contact No." = field("Sell-to Contact No.")));
             Caption = 'Branch of Contact';
-            Description = 'HIS416.DAKO';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -448,31 +414,26 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'Start of Assembly';
             DataClassification = CustomerContent;
-            Description = 'HIS416.DAKO';
         }
         field(50064; HISSOP; Date)
         {
             Caption = 'SOP';
             DataClassification = CustomerContent;
-            Description = 'HIS416.DAKO';
         }
         field(50065; HISDB1; Decimal)
         {
             Caption = 'DB1';
             DataClassification = CustomerContent;
-            Description = 'HIS416.DAKO';
         }
         field(50066; HISDB2; Decimal)
         {
             Caption = 'DB2';
             DataClassification = CustomerContent;
-            Description = 'HIS416.DAKO';
         }
         field(50067; "HISBranch Description"; Text[100])
         {
             CalcFormula = lookup("Industry Group".Description where(Code = field("HISBranch of Contact")));
             Caption = 'Branch Description';
-            Description = 'HIS416.DAKO';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -481,20 +442,17 @@ tableextension 50038 HISJob extends Job
             Caption = 'No. of RBG';
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 0;
-            Description = 'HIS416.DAKO';
         }
         field(50070; "HISVT Job No."; Code[20])
         {
             Caption = 'VT Job No.';
             DataClassification = CustomerContent;
-            Description = 'HIS.DAKO';
             TableRelation = Job."No.";
         }
         field(50071; "HISJob Classification"; Option)
         {
             Caption = 'Job Classification';
             DataClassification = CustomerContent;
-            Description = 'HIS.DAKO';
             OptionCaption = ' ,A,B,C';
             OptionMembers = " ",A,B,C;
         }
@@ -502,14 +460,12 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'Product Comm. Grp. Code';
             DataClassification = CustomerContent;
-            Description = 'HIS.DAKO';
             TableRelation = KVSKBAProductCommissionGroup;
         }
         field(50080; "HISNo. of Ports"; Decimal)
         {
             Caption = 'No. of Ports';
             DataClassification = CustomerContent;
-            Description = 'HIS.DAKO';
         }
         field(50081; "HISBin Size"; Option)
         {
@@ -537,14 +493,12 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'PL AT';
             DataClassification = CustomerContent;
-            Description = 'HIS.DAKO';
             TableRelation = Resource."No.";
         }
         field(50086; "HISPL AT Name"; Text[100])
         {
             CalcFormula = lookup(Resource.Name where("No." = field("HISPL AT")));
             Caption = 'PL AT Name';
-            Description = 'HIS.DAKO';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -552,14 +506,12 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'PL IT';
             DataClassification = CustomerContent;
-            Description = 'HIS.DAKO';
             TableRelation = Resource."No.";
         }
         field(50088; "HISPL IT Name"; Text[100])
         {
             CalcFormula = lookup(Resource.Name where("No." = field("HISPL IT")));
             Caption = 'PL IT Name';
-            Description = 'HIS.DAKO';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -572,7 +524,6 @@ tableextension 50038 HISJob extends Job
                                                                Optional = const(false),
                                                                Status = const(Released)));
             Caption = 'Audit Result';
-            Description = 'HIS468';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -585,7 +536,6 @@ tableextension 50038 HISJob extends Job
                                                                Optional = const(true),
                                                                Status = const(Released)));
             Caption = 'Optional Audit Result';
-            Description = 'HIS';
             Editable = false;
             FieldClass = FlowField;
         }
@@ -593,14 +543,12 @@ tableextension 50038 HISJob extends Job
         {
             Caption = 'Commission Posted (SP2)';
             DataClassification = CustomerContent;
-            Description = 'HIS.DAKO';
             Editable = false;
         }
         field(50100; "HISCommission Posted (SP)"; Boolean)
         {
             Caption = 'Commission Posted (SP)';
             DataClassification = CustomerContent;
-            Description = 'HIS.DAKO';
             Editable = false;
         }
         field(50500; "HISIndividual Field Caption 1"; Text[50])
@@ -837,20 +785,7 @@ tableextension 50038 HISJob extends Job
     #68..130
     // Stop psa96.mr
 
-    OnAfterUpdateBillToCust(Rec);
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..64
-        // KT1559.DAKO++
-      "Credit Booking" := Cust."Credit Booking";
-      // KT1559.DAKO--
-    #65..133
-    */
-    //end;
-
+ 
     //Unsupported feature: Variable Insertion (Variable: _KVSLoc_) (VariableCollection) on "TestBlocked(PROCEDURE 6)".
 
     //Unsupported feature: Variable Insertion (Variable: UserSetupLoc) (VariableCollection) on "TestBlocked(PROCEDURE 6)".
