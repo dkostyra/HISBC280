@@ -1125,25 +1125,6 @@ tableextension 50038 HISJob extends Job
         // DAKO--
     end;
 
-    procedure ShowPSPSales()
-    var
-        PSPHeaderLoc: Record KVSPSAJobPSPHeader;
-        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
-    begin
-        // DAKO++
-        CalcFields("KVSPSAActive Job Budget Name", "KVSPSAActive Version No.");
-        if PSPHeaderLoc.Get("No.", "KVSPSAActive Job Budget Name", "KVSPSAActive Version No.") then begin
-            PSAJobPSPLineLoc.Reset();
-            PSAJobPSPLineLoc.FilterGroup(2);
-            PSAJobPSPLineLoc.SetRange("Job No.", "No.");
-            PSAJobPSPLineLoc.SetRange("Job Budget Name", PSPHeaderLoc."Job Budget Name");
-            PSAJobPSPLineLoc.SetRange("Version No.", PSPHeaderLoc."Version No.");
-            PSAJobPSPLineLoc.FilterGroup(0);
-            Page.Run(Page::"HISHLG PSP Lines with Budget", PSAJobPSPLineLoc);
-        end;
-        // DAKO--
-    end;
-
     //Unsupported feature: Property Modification (Fields) on "DropDown(FieldGroup 1)".
 
     var
