@@ -2,7 +2,6 @@ pageextension 50055 "HISPosted Purchase Invoice" extends "Posted Purchase Invoic
 {
     layout
     {
-
         addafter("Posting Date")
         {
             field("HISOrder Date"; Rec."Order Date")

@@ -23,6 +23,8 @@ OBJECT Page 132 Posted Sales Invoice
     OnOpenPage=VAR
                  PaymentServiceSetup@1000 : Record 1060;
                  OfficeMgt@1001 : Codeunit 1630;
+                 _ECMLoc_@50000 : Boolean;
+                 ECMManagementLoc@50001 : Codeunit 50052;
                BEGIN
                  SetSecurityFilterOnRespCenter;
                  CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
@@ -39,10 +41,37 @@ OBJECT Page 132 Posted Sales Invoice
                  SETRANGE("Advance Document Type","Advance Document Type"::" ");
                  FILTERGROUP(0);
                  // stop az01.mz
+
+                 // START ECM001.stw
+                 FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::"Sales Invoice Header",2);
+                 QueryActive := ECMManagementLoc.ECMActive(DATABASE::"Sales Invoice Header",1);
+                 // STOP ECM001.stw
                END;
+
+    OnNextRecord=BEGIN
+                   // START ECM001.stw
+                   NEXT(Steps);
+                   IF FilePlanActive THEN BEGIN
+                     CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,0,TRUE,CurrPage.OBJECTID);
+                     CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
+                   END;
+                   IF QueryActive THEN BEGIN
+                     CurrPage.QueryPart.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,CurrPage.OBJECTID);
+                     CurrPage.QueryPart.PAGE.QueryAction();
+                   END;
+                   EXIT(Steps);
+                   // STOP ECM001.stw
+                 END;
 
     OnAfterGetRecord=BEGIN
                        DocExchStatusStyle := GetDocExchStatusStyle;
+
+                       // START ECM001.stw
+                       IF FilePlanActive THEN
+                         CurrPage.FilePlan.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE),0,0,FALSE,CurrPage.OBJECTID);
+                       IF QueryActive THEN
+                         CurrPage.QueryPart.PAGE.InitECMBridge(TABLENAME,GETPOSITION(FALSE), 0,CurrPage.OBJECTID);
+                       // STOP ECM001.stw
                      END;
 
     OnAfterGetCurrRecord=VAR
@@ -205,6 +234,23 @@ OBJECT Page 132 Posted Sales Invoice
                                   WHERE(Document Type=CONST("Invoice (Sales)"));
                       RunPageLink=Document No.=FIELD(No.);
                       Image=CostEntries }
+      { 50004   ;2   ;Action    ;
+                      Name=New Audit;
+                      CaptionML=[DEU=Neue Audit Bewertung;
+                                 ENU=New Audit];
+                      Image=Answers;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 HisMgt@50000 : Codeunit 50005;
+                                 AuditMgt@50001 : Codeunit 50054;
+                                 NewAuditMgt@50002 : Codeunit 50055;
+                               BEGIN
+                                 // HIS140.DAKO++
+                                 //AuditMgt.CreateAudit(2 {Customer},"Sell-to Customer No.",6 {Posted Sales Invoice},"No.",'',"Document Date");
+                                 NewAuditMgt.CreateAudit(2,"Sell-to Customer No.",6,"No.",'',"Document Date","Job No.");
+                                 // HIS140.DAKO--
+                               END;
+                                }
       { 5048752 ;2   ;ActionGroup;
                       CaptionML=[DEU=Belegtexte;
                                  ENU=Document Texts];
@@ -368,6 +414,23 @@ OBJECT Page 132 Posted Sales Invoice
                       Image=Log;
                       OnAction=BEGIN
                                  ShowActivityLog;
+                               END;
+                                }
+      { 50003   ;1   ;Action    ;
+                      Name=EMailWithAttachment;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=E-Mail mit Anhang;
+                                 ENU=E-Mail with Attachments];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SendAsPDF;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 SalesInvHeader@1000 : Record 112;
+                               BEGIN
+                                 //Start kvs003.kha
+                                 CreateEmailWithAttachments();
+                                 //Stop kvs003.kha
                                END;
                                 }
       { 23      ;1   ;ActionGroup;
@@ -904,6 +967,12 @@ OBJECT Page 132 Posted Sales Invoice
                 Editable=FALSE;
                 ImplicitType=Code10 }
 
+    { 50000;2  ;Field     ;
+                Description=HIS NEw;
+                SourceExpr="Posting Description";
+                Editable=FALSE;
+                ImplicitType=Text100 }
+
     { 15  ;2   ;Group     ;
                 Visible=PaymentServiceVisible;
                 GroupType=Group }
@@ -1359,6 +1428,14 @@ OBJECT Page 132 Posted Sales Invoice
                 Editable=FALSE;
                 ImplicitType=Option }
 
+    { 50001;1  ;Part      ;
+                Name=QueryPart;
+                CaptionML=[DEU=DMS-Dokumente;
+                           ENU=DMS-Documents];
+                PagePartID=Page5408926;
+                Visible=FALSE;
+                PartType=Page }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -1398,6 +1475,14 @@ OBJECT Page 132 Posted Sales Invoice
                 PartType=System;
                 SystemPartID=Notes }
 
+    { 50002;1  ;Part      ;
+                Name=FilePlan;
+                CaptionML=[DEU=Aktenplan;
+                           ENU=File Plan];
+                Description=ECM;
+                PagePartID=Page5408929;
+                PartType=Page }
+
   }
   CODE
   {
@@ -1419,6 +1504,9 @@ OBJECT Page 132 Posted Sales Invoice
       IsBillToCountyVisible@1015 : Boolean;
       IsSellToCountyVisible@1014 : Boolean;
       IsShipToCountyVisible@1013 : Boolean;
+      _ECMGlobal_@50000 : Boolean;
+      FilePlanActive@50002 : Boolean INDATASET;
+      QueryActive@50001 : Boolean INDATASET;
 
     LOCAL PROCEDURE ActivateFields@11();
     BEGIN

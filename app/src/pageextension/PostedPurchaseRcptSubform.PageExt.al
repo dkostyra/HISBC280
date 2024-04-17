@@ -1,13 +1,5 @@
 pageextension 50054 "HISPostedPurchaseRcptSubform" extends "Posted Purchase Rcpt. Subform"
 {
-    // #1..59
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS094  2020-07-01  DAKO    100056590    New Fields "VAT Bus. Posting Group", "VAT Prod. Posting Group"
     layout
     {
         addafter("Lead Time Calculation")
@@ -15,12 +7,10 @@ pageextension 50054 "HISPostedPurchaseRcptSubform" extends "Posted Purchase Rcpt
             field("HISVAT Bus. Posting Group"; Rec."VAT Bus. Posting Group")
             {
                 ApplicationArea = All;
-
             }
             field("HISVAT Prod. Posting Group"; Rec."VAT Prod. Posting Group")
             {
                 ApplicationArea = All;
-
             }
         }
     }
