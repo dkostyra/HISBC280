@@ -782,9 +782,9 @@ OBJECT Codeunit 80 Sales-Post
               CreatePostedDeferralScheduleFromSalesDoc(xSalesLine,SalesInvLine.GetDocumentType,
                 SalesInvHeader."No.",SalesInvLine."Line No.",SalesInvHeader."Posting Date");
 
-            // START PSA058.stw
-            UpdateInvoiceLedgerEntry(SalesInvLine,SalesCrMemoLine,FALSE,xSalesLine,JobJnlLine."Posted Job Ledger Entry No");
-            // STOP PSA058.stw
+              // START PSA058.stw
+              UpdateInvoiceLedgerEntry(SalesInvLine,SalesCrMemoLine,FALSE,xSalesLine,JobJnlLine."Posted Job Ledger Entry No");
+              // STOP PSA058.stw
 
               // Start KFW006.ms
               SalesLib.CopyAddedTablesTab37ToTab113(SalesLine,SalesInvLine);
@@ -8837,6 +8837,9 @@ OBJECT Codeunit 80 Sales-Post
       IF (SalesLinePar."Job No." <> '') AND (SalesLinePar."Qty. to Invoice" <> 0) AND
           ((SalesHeaderPar."Advance Document Type" = SalesHeaderPar."Advance Document Type"::" ") OR (SalesSetup."Job Posting on Prepayment"))
       THEN BEGIN
+        // START KVS001.stw
+        CheckJobClosingInvoiceUserAllowance(SalesLinePar);
+        // STOP KVS001.stw
         // Post job entry
         JobJnlLine.INIT;
         JobJnlLine."Posting Date" := SalesHeaderPar."Posting Date";
@@ -8875,6 +8878,9 @@ OBJECT Codeunit 80 Sales-Post
         JobJnlLine."Transaction Specification" := SalesLinePar."Transaction Specification";
         JobJnlLine."Document No." := GenJnlLineDocNo;
         JobJnlLine."External Document No." := GenJnlLineExtDocNo;
+        // START KVS001.stw
+        JobJnlLine."Bin Code" := SalesLinePar."Bin Code";
+        // STOP KVS001.stw
         JobJnlLine."Customer No. / Vendor No." := SalesHeaderPar."Bill-to Customer No.";
         JobJnlLine."Cust. / Vend Type" := JobJnlLine."Cust. / Vend Type"::Customer;
         IF CustomerLoc.GET(SalesHeaderPar."Bill-to Customer No.") THEN
@@ -9094,6 +9100,25 @@ OBJECT Codeunit 80 Sales-Post
       //Stop PSA058.psc
     END;
 
+    LOCAL PROCEDURE _KVSF_@50000();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CheckJobClosingInvoiceUserAllowance@50001(SalesLinePar@50000 : Record 37);
+    VAR
+      JobLoc@50001 : Record 167;
+      UserSetupLoc@50002 : Record 91;
+    BEGIN
+      // START KVS001.stw
+      IF JobLoc.GET(SalesLinePar."Job No.") AND
+         JobLoc."Closing Invoice created"
+      THEN BEGIN
+        UserSetupLoc.GET(USERID);
+        UserSetupLoc.TESTFIELD("Edit Job Sales Correction",TRUE);
+      END;
+      // Stop kvs003.sk
+    END;
+
     BEGIN
     {
       -----------------------------------------------------------------------------------------------------
@@ -9233,6 +9258,17 @@ OBJECT Codeunit 80 Sales-Post
       066 2019-06-06  mz                PostJobJnl: no ABS for negativ saleslines
       067 2019-07-02  mr   2268         CheckPaymentPlanAmt bugFix for CreditMemos
       068 2019-10-25  mr   2341         BugFix: post. Inv.-Ledger for CM: neg. QTY + Amounts
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     922          change Blocked: Check User "Edit Job Sales correction"
+                              HIS146       Open Posted Sales Invoices for Sales Invoices
+                              1590         Transfer Bin Code
+                              HIS478       Support Credit Memos on Advance Plannings
+      002 2022-10-25  stw     GoLive       Do not check Amount of Advance Planning Entry
     }
     END.
   }

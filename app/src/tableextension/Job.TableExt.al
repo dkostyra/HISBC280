@@ -724,6 +724,14 @@ tableextension 50038 HISJob extends Job
         key(HISKey1; HISLost) { }
     }
 
+    trigger OnInsert()
+    var
+        JobsSetup: Record "Jobs Setup";
+    begin
+        JobsSetup.Get();
+        Rec."HISJob Posting in Quote" := JobsSetup."KVSPSAJob Posting in Quote";
+    end;
+
     trigger OnBeforeRename()
     var
         NewAdditionRate, ExistingAdditionRate : Record HISAdditionRate;

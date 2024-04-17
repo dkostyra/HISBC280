@@ -80,8 +80,23 @@ codeunit 50129 "HISExt. Sales-Post"
     var
         HisMgt: Codeunit "HIS Management";
     begin
-        // HIS.DAKO++
         HisMgt.CheckSalesAmtwithPSP(SalesHeader);
-        // HIS.DAKO--
+    end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSASalesPost, KVSPSAOnBeforePostJobJnlForSalesLine, '', false, false)]
+    local procedure CheckJobClosingInvoiceUserAllowance(SalesLine: Record "Sales Line")
+    var
+        Job: Record Job;
+        UserSetup: Record "User Setup";
+    begin
+        if SalesLine."Job No." = '' then
+            exit;
+
+        Job.GET(SalesLine."Job No.");
+        if not Job."KVSPSAClosing Invoice created" then
+            exit;
+
+        UserSetup.GET(USERID());
+        UserSetup.TESTFIELD("HISEdit Job Sales Correction", TRUE);
     end;
 }

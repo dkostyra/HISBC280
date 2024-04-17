@@ -37,4 +37,32 @@ codeunit 50107 "HISExt. Job Journal Line"
         if WithModifyPar then
             JobJournalLineVar.Modify(true);
     end;
+
+    [EventSubscriber(ObjectType::Table, DAtabase::"Job Journal Line", OnBeforeCopyFromResource, '', false, false)]
+    local procedure HandleTravelCostWorkPAckageBeforeCopyFromResource(var JobJournalLine: Record "Job Journal Line")
+    var
+        HISSingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
+    begin
+        HISSingleInstanceMgt.SetGeneralProductPostingGroupFromJobJournal(JobJournalLine."Gen. Prod. Posting Group");
+    end;
+
+    [EventSubscriber(ObjectType::Table, DAtabase::"Job Journal Line", OnAfterAssignResourceValues, '', false, false)]
+    local procedure HandleTravelCostWorkPAckageAfterAssignResourceValues(var JobJournalLine: Record "Job Journal Line")
+    var
+        KVSPSAWorkPackage: Record "KVSPSAWork Package";
+        HISSingleInstanceMgt: Codeunit "HISSingle Instance Mgt";
+        OldGeneralProductPostingGroup: Code[20];
+    begin
+        OldGeneralProductPostingGroup := HISSingleInstanceMgt.GetGeneralProductPostingGroupFromJobJournal();
+        HISSingleInstanceMgt.SetGeneralProductPostingGroupFromJobJournal('');
+        if OldGeneralProductPostingGroup = '' then
+            exit;
+
+        if not KVSPSAWorkPackage.Get(JobJournalLine."KVSPSAWork Package Code") then
+            exit;
+
+        if KVSPSAWorkPackage."HISGen. Prod. Posting Group" = OldGeneralProductPostingGroup then
+            JobJournalLine."Gen. Prod. Posting Group" := OldGeneralProductPostingGroup;
+    end;
+
 }

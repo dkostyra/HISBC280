@@ -10,6 +10,7 @@ codeunit 50503 "HISSingle Instance Mgt"
         JobNoSeries: Code[20];
         AllowUserJobStatusBudgetChangeOn: DateTime;
         SkipJobChecksForAdditionCalculationDateTime: DateTime;
+        GlobalGeneralProductPostingGroup: Code[20];
 
     internal procedure SetAllowUserJobStatusBudgetChange()
     begin
@@ -77,5 +78,15 @@ codeunit 50503 "HISSingle Instance Mgt"
     internal procedure GetCheckAdvOnRecreateSalesLines(): Boolean
     begin
         exit(CheckAdvOnRecreateSalesLines);
+    end;
+
+    internal procedure SetGeneralProductPostingGroupFromJobJournal(GeneralProductPostingGroup: Code[20])
+    begin
+        GlobalGeneralProductPostingGroup := GeneralProductPostingGroup;
+    end;
+
+    internal procedure GetGeneralProductPostingGroupFromJobJournal(): Code[20]
+    begin
+        exit(GlobalGeneralProductPostingGroup);
     end;
 }

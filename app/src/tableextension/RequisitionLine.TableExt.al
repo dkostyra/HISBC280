@@ -96,37 +96,6 @@ tableextension 50045 "HISRequisition Line" extends "Requisition Line"
                     Validate("HISShip-to Customer No.", '');
             end;
         }
-        field(50006; "HISTo-Do No."; Code[10])
-        {
-            Caption = 'To-Do No.';
-            DataClassification = CustomerContent;
-            Editable = true;
-
-            trigger OnLookup()
-            var
-                JobBudgetLineLoc: Record "KVSPSA Job Budget Line";
-                JobBudgetLinePageLoc: Page KVSPSAJobBudgetList;
-            begin
-                TestField("KVSPSAJob No.");
-                JobBudgetLinePageLoc.LookupMode(true);
-
-                JobBudgetLineLoc.SetCurrentKey("Job No.", Active, "To-Do No.");
-                JobBudgetLineLoc.SetRange("Job No.", "KVSPSAJob No.");
-                JobBudgetLineLoc.SetRange(Active, true);
-                JobBudgetLinePageLoc.SetTableView(JobBudgetLineLoc);
-                if "KVSPSATo-Do No." <> '' then begin
-                    JobBudgetLineLoc.SetRange("To-Do No.", "KVSPSATo-Do No.");
-                    if JobBudgetLineLoc.FindFirst() then
-                        JobBudgetLinePageLoc.SetRecord(JobBudgetLineLoc);
-                    JobBudgetLineLoc.SetRange("To-Do No.");
-                end;
-
-                if JobBudgetLinePageLoc.RunModal() = Action::LookupOK then begin
-                    JobBudgetLinePageLoc.GetRecord(JobBudgetLineLoc);
-                    Validate("KVSPSATo-Do No.", JobBudgetLineLoc."To-Do No.");
-                end;
-            end;
-        }
         field(50007; "HISVendor Name"; Text[100])
         {
             CalcFormula = lookup(Vendor.Name where("No." = field("Vendor No.")));
@@ -134,6 +103,12 @@ tableextension 50045 "HISRequisition Line" extends "Requisition Line"
 
             Editable = false;
             FieldClass = FlowField;
+        }
+        field(50009; "HISShipment Method Code"; Code[10])
+        {
+            Caption = 'Shipment Method';
+            DataClassification = CustomerContent;
+            TableRelation = "Shipment Method";
         }
         field(50030; "HISCauser of Demand"; Code[50])
         {
@@ -155,6 +130,5 @@ tableextension 50045 "HISRequisition Line" extends "Requisition Line"
         key(HISKey1; "HISShip-to Vendor No.", "HISShip-to Vendor Address", "HISShip-to Customer No.", "HISShip-to Customer Address")
         {
         }
-
     }
 }
