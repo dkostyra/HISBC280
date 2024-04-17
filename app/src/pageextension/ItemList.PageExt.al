@@ -58,7 +58,7 @@ pageextension 50015 "HISItem List" extends "Item List"
             // {
             //     Caption = 'Qty. in Job Budget';
             //     DecimalPlaces = 0 : 5;
-            //     
+
             //     Editable = false;
 
             //     trigger OnDrillDown()
@@ -131,30 +131,14 @@ pageextension 50015 "HISItem List" extends "Item List"
             {
                 ApplicationArea = All;
             }
-            // ToDo : HitListByPart
-            // part(QueryPart; HISHitlistByPart)
-            // {
-            //     Caption = 'DMS-Dokumente';
-            //     Description = 'ECM';
-            //     Visible = false;
-            // }
         }
         // addfirst(FactBoxes)
         // {
         //     part("Item Picture FactBox"; "HISItem Picture FactBox")
         //     {
         //         Caption = 'Item Picture FactBox';
-        //         
+
         //         SubPageLink = "No." = FIELD("No.");
-        //     }
-        // }
-        // ToDo : ECM File Plan Integration
-        // addafter(Control1905767507)
-        // {
-        //     part(FilePlan; HISFilePlan)
-        //     {
-        //         Caption = 'File Plan';
-        //         Description = 'ECM';
         //     }
         // }
     }
@@ -183,103 +167,20 @@ pageextension 50015 "HISItem List" extends "Item List"
                     rItem: Record Item;
                     pPrint: Page "HISItem Barcode Print";
                 begin
-                    // HIS.DAKO++
                     CurrPage.SetSelectionFilter(rItem);
                     pPrint.SetItems(rItem);
                     pPrint.RunModal();
-                    // HIS.DAKO--
                 end;
             }
         }
     }
-    //ECMManagementLoc: Codeunit "ECM Management";
+
+    trigger OnAfterGetRecord()
+    begin
+        NoOfDuplicates := Rec.CalcDuplicates();
+    end;
 
     var
         NoOfDuplicates: Integer;
-
-    //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
-
-    //trigger OnAfterGetCurrRecord()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    if SocialListeningSetupVisible then
-      SocialListeningMgt.GetItemFactboxVisibility(Rec,SocialListeningSetupVisible,SocialListeningVisible);
-
-    #4..14
-
-    // Contextual Power BI FactBox: send data to filter the report in the FactBox
-    CurrPage."Power BI Report FactBox".PAGE.SetCurrentListSelection("No.",false,PowerBIVisible);
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..17
-
-    // START ECM001.stw
-    if FilePlanActive then begin
-      CurrPage.FilePlan.PAGE.InitECMBridge(TableName,GetPosition(false),0,0,true,CurrPage.ObjectId);
-      CurrPage.FilePlan.PAGE.ArchiveActionFileplan();
-    end;
-    if QueryActive then
-      CurrPage.QueryPart.PAGE.InitECMBridge(TableName,GetPosition(false), 0,CurrPage.ObjectId);
-    // STOP ECM001.stw
-    */
-    //end;
-
-    //Unsupported feature: Code Modification on "OnAfterGetRecord".
-
-    //trigger OnAfterGetRecord()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    EnableControls;
-    if IsNonInventoriable then
-      Inventory := 0;
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..3
-    NoOfDuplicates := CalcDuplicates;
-    */
-    //end;
-
-    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
-
-    //trigger (Variable: _ECMLoc_)()
-    //Parameters and return type have not been exported.
-    //begin
-    /*
-    */
-    //end;
-
-    //Unsupported feature: Code Modification on "OnOpenPage".
-
-    //trigger OnOpenPage()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
-    with SocialListeningSetup do
-      SocialListeningSetupVisible := Get and "Show on Customers" and "Accept License Agreement" and ("Solution ID" <> '');
-    IsFoundationEnabled := ApplicationAreaMgmtFacade.IsFoundationEnabled;
-    SetWorkflowManagementEnabledState;
-    IsOnPhone := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..6
-
-    // START ECM001.stw
-    FilePlanActive := ECMManagementLoc.ECMActive(DATABASE::Item,2);
-    QueryActive := ECMManagementLoc.ECMActive(DATABASE::Item,1);
-    // STOP ECM001.stw
-    */
-    //end;
 }
 

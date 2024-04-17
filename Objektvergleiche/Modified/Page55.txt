@@ -5,7 +5,7 @@ OBJECT Page 55 Purch. Invoice Subform
     Date=09.01.24;
     Time=13:59:56;
     Modified=Yes;
-    Version List=NAVW114.22,ZPE14.00.30,OPP365.17.00,HIS14.04,KVS14.37;
+    Version List=NAVW114.22,ZPE14.00.30,OPP365.17.00,HIS14.04,KVS14.37,AZ;
   }
   PROPERTIES
   {

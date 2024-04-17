@@ -1,25 +1,5 @@
 pageextension 50035 "HISResource Card" extends "Resource Card"
 {
-    // #1..26
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-06  stw     51           New Field Effort Type
-    //                         107          Register Personal Data deleted
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS091  2020-06-18  DAKO    100056228    New Fields "HISRelease Limit Code", "HISRelease Limit Amount"
-    // 002 HIS215  2021-02-25  DAKO    200045601    New Page Action "Equipment Card"
-    // 003 HIS354  2021-11-04  DAKO    200060142    New Field "Blocked since"
-    // 004 HIS389  2022-02-07  DAKO    200065501    NEW Page Action "Equipment Responsibility"
-    // 005 HIS     2023-04-28  DAKO                 New Fields regarding Supervisor and Orga Responsibility
     layout
     {
         modify("Personal Data")
@@ -33,7 +13,6 @@ pageextension 50035 "HISResource Card" extends "Resource Card"
             field("HISBlocked Since"; Rec."HISBlocked Since")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter("Time Sheet Approver User ID")
@@ -102,27 +81,22 @@ pageextension 50035 "HISResource Card" extends "Resource Card"
             {
                 ApplicationArea = All;
             }
-
             field("HISGlobal Dimension 1 Code"; Rec."Global Dimension 1 Code")
             {
                 ApplicationArea = All;
-
             }
             field("HISGlobal Dimension 2 Code"; Rec."Global Dimension 2 Code")
             {
                 ApplicationArea = All;
-
                 Visible = false;
             }
             field("HISRelease Limit Code"; Rec."HISRelease Limit Code")
             {
                 ApplicationArea = All;
-
             }
             field("HISRelease Limit Amount"; Rec."HISRelease Limit Amount")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter("Personal Data")
@@ -130,11 +104,9 @@ pageextension 50035 "HISResource Card" extends "Resource Card"
             group("HISJob Reporting")
             {
                 Caption = 'Job Reporting';
-
                 field("HISEffort Type Code"; Rec."HISEffort Type Code")
                 {
                     ApplicationArea = All;
-
                 }
             }
         }
@@ -158,7 +130,6 @@ pageextension 50035 "HISResource Card" extends "Resource Card"
                     fEq: Page "HISEquipment Card";
                     txtConfEqNew: Label 'Do you want to create a new Equipment Card for %1 %2?';
                 begin
-                    // HIS215.DAKO++
                     rEq.SetRange(Type, rEq.Type::Resource);
                     rEq.SetRange("No.", Rec."No.");
                     if not rEq.FindFirst() then begin
@@ -168,7 +139,6 @@ pageextension 50035 "HISResource Card" extends "Resource Card"
                         fEq.SetTableView(rEq);
                         fEq.RunModal();
                     end;
-                    // HIS215.DAKO--
                 end;
             }
             action("HISEquipment Responsibility")

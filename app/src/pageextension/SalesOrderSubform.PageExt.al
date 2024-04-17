@@ -1,14 +1,5 @@
 pageextension 50024 "HISSales Order Subform" extends "Sales Order Subform"
 {
-    // #1..105
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS126  2020-10-13  DAKO    KT1296       New Field "HISCustomer Reference"
-    // 002 HIS     2022-11-03  DAKO                 New Field "Description 2"
     layout
     {
         addafter(Description)
@@ -23,7 +14,6 @@ pageextension 50024 "HISSales Order Subform" extends "Sales Order Subform"
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 ApplicationArea = All;
-
                 Visible = false;
             }
         }

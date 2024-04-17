@@ -1,15 +1,5 @@
 pageextension 50013 "HISVendor Ledger Entries" extends "Vendor Ledger Entries"
 {
-    // #1..27
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-08  stw     101          Field added: - Document Date
-    //
-    // 001 HIS420  2022-03-28  DAKO   HIS420        Field added: Purchase (LCY), Vendor Posting Group
     layout
     {
         addafter("Bal. Account No.")
@@ -48,33 +38,15 @@ pageextension 50013 "HISVendor Ledger Entries" extends "Vendor Ledger Entries"
         }
     }
 
+    trigger OnAfterGetCurrRecord()
+    begin
+        CurrPage.VendorNotesSub.Page.SetVendor(Rec."Vendor No.");
+    end;
+
     var
         C_GL001: Label 'C:';
         C_GL002: Label 'V:';
         C_GL003: Label 'B:';
-
-    //Unsupported feature: Code Modification on "OnAfterGetCurrRecord".
-
-    //trigger OnAfterGetCurrRecord()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    HasIncomingDocument := IncomingDocument.PostedDocExists("Document No.","Posting Date");
-    CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
-    HasDocumentAttachment := HasPostedDocAttachment;
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..3
-    CurrPage.VendorNotesSub.PAGE.SetVendor("Vendor No.");
-    */
-    //end;
-
-    procedure _GL_()
-    begin
-    end;
 
     procedure BalAcc(MaxLength: Integer; SubLedgerEntries: Boolean; OnlyRealBalAcc: Boolean; Print: Boolean): Text[250]
     var
@@ -93,7 +65,6 @@ pageextension 50013 "HISVendor Ledger Entries" extends "Vendor Ledger Entries"
         SumAmount: Decimal;
         BalAccText: Text[250];
     begin
-        // Start gl01.sk
         if MaxLength < MaxStrLen(Rec."Vendor No.") then
             MaxLength := MaxStrLen(Rec."Vendor No.");
         if MaxLength > MaxStrLen(BalAccText) then
@@ -234,12 +205,10 @@ pageextension 50013 "HISVendor Ledger Entries" extends "Vendor Ledger Entries"
         end;
 
         exit(BalAccText);
-        // Stop gl01.sk
     end;
 
     procedure BalAccTextAdd(var TextTotal: Text[250]; TextNew: Text[250]; TextMaxLength: Integer; Print: Boolean)
     begin
-        // Start gl01.sk
         if (TextTotal <> '') and (TextMaxLength >= (StrLen(TextTotal) + 2)) then
             if Print then begin
                 if StrPos(TextTotal, '...') = 0 then
@@ -257,7 +226,6 @@ pageextension 50013 "HISVendor Ledger Entries" extends "Vendor Ledger Entries"
                     TextTotal := TextTotal + '...';
             end else
                 TextTotal := Format(TextNew);
-        // Stop gl01.sk
     end;
 }
 
