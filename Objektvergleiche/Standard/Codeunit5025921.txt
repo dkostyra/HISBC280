@@ -2,9 +2,9 @@ OBJECT Codeunit 5025921 Post Job Document
 {
   OBJECT-PROPERTIES
   {
-    Date=13.08.20;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA14.00.30;
+    Version List=PSA14.00.30,KVS14.00;
   }
   PROPERTIES
   {
@@ -228,6 +228,10 @@ OBJECT Codeunit 5025921 Post Job Document
                 JobDocumentLine.MODIFY;
             END;
           UNTIL JobDocumentLine.NEXT = 0;
+
+        // START KVS001.stw
+        OnAfterInsertedPostedLines(JobDocumentHeader,PostedJobDocumentHeader,PerformAll);
+        // STOP KVS001.stw
 
         JobShipRelease.Release(JobDocumentHeader);
 
@@ -532,6 +536,15 @@ OBJECT Codeunit 5025921 Post Job Document
     BEGIN
     END;
 
+    LOCAL PROCEDURE _KVSV_@50000();
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterInsertedPostedLines@50001(VAR JobDocumentHeaderVar@50000 : Record 5025920;VAR PostedJobDocumentHeaderVar@50001 : Record 5025923;PerformAllPar@50002 : Boolean);
+    BEGIN
+    END;
+
     BEGIN
     {
       ---------------------------------------------------------------
@@ -603,6 +616,13 @@ OBJECT Codeunit 5025921 Post Job Document
       038 2018-08-20  stw  2016         Corrected ID in related Object
       039 2019-06-14  stw  2249         Moved Function to PSA DimMgt.
       040 2020-05-05  dm   2675         Transfer Rem Qty to posted document
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-10  stw     932          Created Publisher OnAfterInsertedPostedLines
     }
     END.
   }

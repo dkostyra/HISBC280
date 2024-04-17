@@ -198,7 +198,7 @@ OBJECT Codeunit 5025916 PSA Company-Initialize
       // START PSA009.stw
       // Needed on a Upgrade from PSA BC13 or earlier, or the first BC14 version of PSA
       JobJournalTemplateLoc.RESET;
-      JobJournalTemplateLoc.SETRANGE("Page ID",PAGE::P5025885); // Was Job Journal PSA
+      JobJournalTemplateLoc.SETRANGE("Page ID",PAGE::Page5025885); // Was Job Journal PSA
       IF NOT JobJournalTemplateLoc.ISEMPTY THEN BEGIN
         JobJournalTemplateLoc.MODIFYALL("Page ID",PAGE::"Job Journal");
       END;

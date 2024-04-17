@@ -2,9 +2,9 @@ OBJECT Codeunit 5025947 PSA Dimension Mgt.
 {
   OBJECT-PROPERTIES
   {
-    Date=10.07.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=PSA14.00;
+    Version List=PSA14.00,KVS14.00;
   }
   PROPERTIES
   {
@@ -409,7 +409,7 @@ OBJECT Codeunit 5025947 PSA Dimension Mgt.
     END;
 
     [EventSubscriber(Table,246,OnAfterCreateDimTableIDs)]
-    LOCAL PROCEDURE AddJobAndWorkPackageAndPlanDimensionsAfterCreateDimTableIDsInRequisitionLine@5025865(VAR RequisitionLine@5025850 : Record 246;FieldNo@5025851 : Integer;TableID@5025852 : ARRAY [10] OF Integer;No@5025853 : ARRAY [10] OF Code[20]);
+    LOCAL PROCEDURE AddJobAndWorkPackageAndPlanDimensionsAfterCreateDimTableIDsInRequisitionLine@5025865(VAR RequisitionLine@5025850 : Record 246;FieldNo@5025851 : Integer;VAR TableID@5025852 : ARRAY [10] OF Integer;VAR No@5025853 : ARRAY [10] OF Code[20]);
     BEGIN
       AddTableToDimTableArray(TableID,No,DATABASE::Job,RequisitionLine."Job No.");
       AddTableToDimTableArray(TableID,No,DATABASE::"Work Package",RequisitionLine."Work Package Code");
@@ -1202,6 +1202,13 @@ OBJECT Codeunit 5025947 PSA Dimension Mgt.
                                         - HandleJobPlanDimensions12
                                         - DeleteSavedDimensions
       002 2019-06-14  stw  2249        Use Events for new Codeunit CheckDim, Moved Some Functions from PSA Sales Subscribers or Purchase Subscribers
+
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2022-09-29  stw     Fix          in AddJobAndWorkPackageAndPlanDimensionsAfterCreateDimTableIDsInRequisitionLine, the VAR checks for Table/No have been missing.
     }
     END.
   }
