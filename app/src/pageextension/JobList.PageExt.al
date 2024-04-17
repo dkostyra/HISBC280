@@ -576,26 +576,13 @@ pageextension 50038 "HISJob List" extends "Job List"
             {
                 Caption = 'Hörmann', Locked = true;
 
-                action(HISPSPSales)
-                {
-                    ApplicationArea = All;
-                    Caption = 'PSP Sales';
-                    Image = Sales;
-
-                    trigger OnAction()
-                    begin
-                        // START KVS001.stw
-                        Rec.ShowPSPSales();
-                        // STOP KVS001.stw
-                    end;
-                }
                 action(HISKVS_CloseJobs)
                 {
                     ApplicationArea = All;
                     Caption = 'Complete Jobs/Create Closing Invoice';
 
                     Image = ChangeStatus;
-                    RunObject = report "Compl. Jobs/Create Clsg Inv.";
+                    RunObject = report HISCompleteJobsCreateClsgInv;
                     RunPageOnRec = true;
                 }
                 action("HISExcel Export/Import")

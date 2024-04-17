@@ -52,18 +52,22 @@ pageextension 50270 HISKBADocumentTextTranslation extends KVSKBADocumentTextTran
             }
             field("HISFooterTextCenter1"; Rec."HISFooter Text Center 1")
             {
+                ApplicationArea = All;
 
             }
             field("HISFooterTextCenter2"; Rec."HISFooter Text Center 2")
             {
+                ApplicationArea = All;
 
             }
             field("HISFooterTextCenter3"; Rec."HISFooter Text Center 3")
             {
+                ApplicationArea = All;
 
             }
             field("HISFooterTextCenter4"; Rec."HISFooter Text Center 4")
             {
+                ApplicationArea = All;
 
             }
             field("HISFooterTextCenter5"; Rec."HISFooter Text Center 5")

@@ -9,6 +9,7 @@ pageextension 50621 "HISaWFTodoTemplCmntSubf" extends "aWF - To-do Templ Cmnt. S
             {
 
                 ToolTip = 'If this check box is set, this comment will be transferred to the linked purchasing document when a task is completed.';
+                ApplicationArea = All;
             }
         }
     }

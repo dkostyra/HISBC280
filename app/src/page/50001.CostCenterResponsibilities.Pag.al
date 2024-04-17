@@ -1,4 +1,4 @@
-page 50001 "Cost Center Responsibilities"
+page 50001 HISCostCenterResponsibilities
 {
     ApplicationArea = All;
     // ---------------------------------------------------------------

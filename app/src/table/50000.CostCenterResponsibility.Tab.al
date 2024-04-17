@@ -1,25 +1,9 @@
 table 50000 "HISCost Center Responsibility"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-10  stw     260          Created
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS091  2020-06-18  DAKO    100056228    New Fields "HISRelease Limit Code", "HISRelease Limit Amount"
-    // 002 HIS     2022-05-12  DAKO    Merge        New Field "Purchase Order Type"
-    // 003 HIS     2023-02-28  DAKO                 New Field "Dimension Name"
-
     Caption = 'Cost Center Responsibility';
     DataClassification = CustomerContent;
-    DrillDownPageId = "Cost Center Responsibilities";
-    LookupPageId = "Cost Center Responsibilities";
+    DrillDownPageId = HISCostCenterResponsibilities;
+    LookupPageId = HISCostCenterResponsibilities;
 
     fields
     {
@@ -39,7 +23,7 @@ table 50000 "HISCost Center Responsibility"
 
             trigger OnValidate()
             begin
-                CalcFields("Responsible Name");
+                Rec.CalcFields("Responsible Name");
             end;
         }
         field(3; "Responsible Name"; Text[100])
@@ -58,7 +42,7 @@ table 50000 "HISCost Center Responsibility"
 
             trigger OnValidate()
             begin
-                CalcFields("Responsible Substitute Name");
+                Rec.CalcFields("Responsible Substitute Name");
             end;
         }
         field(5; "Responsible Substitute Name"; Text[100])
@@ -82,38 +66,33 @@ table 50000 "HISCost Center Responsibility"
         field(50000; "HISRelease Limit Code"; Code[10])
         {
             Caption = 'Release Limit Code';
-            Description = 'HIS091.dako';
             TableRelation = "HISRelease Limit";
 
             trigger OnValidate()
             var
-                rReleaseLimit: Record "HISRelease Limit";
-                rRes: Record Resource;
+                ReleaseLimit: Record "HISRelease Limit";
+                Resource: Record Resource;
             begin
-                // HIS091.dako++
-                if rReleaseLimit.Get("HISRelease Limit Code") then begin
-                    "HISRelease Limit Amount" := rReleaseLimit.Limit;
-                    if rRes.Get("Person Responsible") then begin
-                        rRes.Validate("HISRelease Limit Code", "HISRelease Limit Code");
-                        rRes.Modify();
+                if ReleaseLimit.Get("HISRelease Limit Code") then begin
+                    Rec."HISRelease Limit Amount" := ReleaseLimit.Limit;
+                    if Resource.Get("Person Responsible") then begin
+                        Resource.Validate("HISRelease Limit Code", Rec."HISRelease Limit Code");
+                        Resource.Modify();
                     end;
                 end else
                     "HISRelease Limit Amount" := 0;
-                // HIS091.dako--
             end;
         }
         field(50001; "HISRelease Limit Amount"; Decimal)
         {
             AutoFormatType = 1;
             Caption = 'Release Limit Amount';
-            Description = 'HIS091.dako';
         }
         field(50002; "Global Dimension Name"; Text[50])
         {
             CalcFormula = lookup("Dimension Value".Name where(Code = field("Global Dimension 1 Code"),
                                                                "Dimension Code" = field("Dimension Code")));
             Caption = 'Name';
-            Description = 'HIS.dako';
             Editable = false;
             FieldClass = FlowField;
         }

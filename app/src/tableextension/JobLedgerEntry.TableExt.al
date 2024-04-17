@@ -55,7 +55,6 @@ tableextension 50039 "HISJob Ledger Entry" extends "Job Ledger Entry"
         JobLedgerEntryAdd.PhaseCode := Rec."KVSPSAPhase Code";
         JobLedgerEntryAdd.TaskCode := Rec."KVSPSATask Code";
         JobLedgerEntryAdd.StepCode := Rec."KVSPSAStep Code";
-        JobLedgerEntryAdd.ADVDepositCode := Rec."KVSADVDeposit Code";
         JobLedgerEntryAdd.Modify(false);
     end;
 }

@@ -73,21 +73,6 @@ page 50005 HISJobLedgerEntryAdd
                 field(ADVDepositCode; Rec.ADVDepositCode)
                 {
                 }
-                field(SystemCreatedAt; Rec.SystemCreatedAt)
-                {
-                }
-                field(SystemCreatedBy; Rec.SystemCreatedBy)
-                {
-                }
-                field(SystemId; Rec.SystemId)
-                {
-                }
-                field(SystemModifiedAt; Rec.SystemModifiedAt)
-                {
-                }
-                field(SystemModifiedBy; Rec.SystemModifiedBy)
-                {
-                }
             }
         }
     }

@@ -1,18 +1,6 @@
-report 50512 "Compl. Jobs/Create Clsg Inv."
+report 50512 HISCompleteJobsCreateClsgInv
 {
     ApplicationArea = All;
-    Caption = 'Compl. Jobs/Create Clsg Inv.';
-    // ToDo : Check if Object still needed
-    /*
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-18  stw     540          Created
-    //                         T100043894   Modified (KT 791)
-    //                         0922         do not set Status = completed
-
     Caption = 'Complete Jobs/Create Closing Invoice';
     ProcessingOnly = true;
 
@@ -20,8 +8,15 @@ report 50512 "Compl. Jobs/Create Clsg Inv."
     {
         dataitem(Job; Job)
         {
-            DataItemTableView = SORTING("No.") WHERE("KVSPSABlocked (User)" = CONST(All));
+            DataItemTableView = sorting("No.") where("KVSPSABlocked (User)" = const(All));
             RequestFilterFields = "No.";
+
+            trigger OnPreDataItem()
+            begin
+                SetFilter("HISPostings Allowed Until", '<>%1', 0D);
+                if Count > 0 then
+                    Factor := Round(9999 / Count, 1);
+            end;
 
             trigger OnAfterGetRecord()
             begin
@@ -29,42 +24,19 @@ report 50512 "Compl. Jobs/Create Clsg Inv."
                 Window.Update(2, "No.");
                 Window.Update(3, (Counter * Factor) div 1);
 
-                if "HISPostings Allowed Until" < Today then begin
-                    if not Job.OpenEvalEntriesExisting then begin
-                        "KVSPSAClosing Invoice created" := true;
-                        Modify(false);
-                    end;
-                end;
+                if "HISPostings Allowed Until" < Today then;
+                // TODO: KVSPSAOpenEvalEntriesEisting is available in PSA24.1 ff
+                // if not Job.KVSPSAOpenEvaluationEntriesExisting()  then begin
+                //     "KVSPSAClosing Invoice created" := true;
+                //     Modify(false);
+                // end;
             end;
 
             trigger OnPostDataItem()
             begin
-                Window.Close;
-            end;
-
-            trigger OnPreDataItem()
-            begin
-                SetFilter("HISPostings Allowed Until", '<>%1', 0D);
-                if Count > 0 then begin
-                    Factor := Round(9999 / Count, 1);
-                end;
+                Window.Close();
             end;
         }
-    }
-
-    requestpage
-    {
-        layout
-        {
-        }
-
-        actions
-        {
-        }
-    }
-
-    labels
-    {
     }
 
     trigger OnPreReport()
@@ -79,5 +51,4 @@ report 50512 "Compl. Jobs/Create Clsg Inv."
         Factor: Integer;
         ProgessBarDlg: Label '#1#################################\\Job  #2###### @3@@@@@@@@';
         ProgessBarUpdateTxt: Label 'Jobs will be checked. Please wait!';
-        */
 }

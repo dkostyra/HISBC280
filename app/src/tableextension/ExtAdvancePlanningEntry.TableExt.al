@@ -113,13 +113,13 @@ tableextension 50000 HISExtAdvancePlanningEntry extends "KVSADVAdvance Planning 
 
             TableRelation = IF ("Source Account Type" = CONST(Customer)) "HISGuarantee Statement"
                 WHERE(
-                    Type = CONST(Customer),
+                    Type = CONST(HISPartnerType::Customer),
                     "Cust. Vend. No." = FIELD("Source Account No."),
                     "Job No." = FIELD("Job No."))
             ELSE
             IF ("Source Account Type" = CONST(Vendor)) "HISGuarantee Statement"
                     WHERE(
-                        Type = CONST(Vendor),
+                        Type = CONST(HISPartnerType::Vendor),
                         "Cust. Vend. No." = FIELD("Source Account No."),
                         "Job No." = FIELD("Job No."));
 

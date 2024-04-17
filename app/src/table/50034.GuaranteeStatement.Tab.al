@@ -27,9 +27,9 @@ table 50034 "HISGuarantee Statement"
         field(3; "Cust. Vend. No."; Code[20])
         {
             Caption = 'Cust./Vend. No.';
-            TableRelation = if (Type = const(Customer)) Customer."No."
+            TableRelation = if (Type = const(HISPartnerType::Customer)) Customer."No."
             else
-            if (Type = const(Vendor)) Vendor."No.";
+            if (Type = const(HISPartnerType::Vendor)) Vendor."No.";
 
             trigger OnValidate()
             var
@@ -39,7 +39,7 @@ table 50034 "HISGuarantee Statement"
                 if "Cust. Vend. No." = '' then
                     "Cust. Vend. Name" := ''
                 else
-                    if Type = Type::Customer then begin
+                    if Type = Enum::HISPartnerType::Customer then begin
                         rCust.Get("Cust. Vend. No.");
                         "Cust. Vend. Name" := rCust.Name;
                     end else begin
@@ -153,18 +153,16 @@ table 50034 "HISGuarantee Statement"
         {
             Caption = 'Courier Tracking Number';
         }
-        field(40; Type; Option)
+        field(40; Type; Enum HISPartnerType)
         {
             Caption = 'Type';
-            OptionCaption = 'Customer,Vendor';
-            OptionMembers = Customer,Vendor;
 
             trigger OnValidate()
             begin
                 if Type <> xRec.Type then begin
                     "Cust. Vend. No." := '';
                     "Cust. Vend. Name" := '';
-                    if Type = Type::Customer then
+                    if Type = Enum::HISPartnerType::Customer then
                         Status := Enum::HISGuaranteeStatementStatus::"Not yet applied"
                     else
                         Status := Enum::HISGuaranteeStatementStatus::" ";

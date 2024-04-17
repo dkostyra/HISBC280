@@ -229,7 +229,7 @@ table 50601 "HISJob Forecast Entry"
         DimMgt.ShowDimensionSet("Dimension Set ID", StrSubstNo('%1 %2', TableCaption, "Entry No."));
     end;
 
-    procedure GetGenProdPostingGrp(): Code[10]
+    procedure GetGenProdPostingGrp(): Code[20]
     var
         GLAccount: Record "G/L Account";
         Item: Record Item;

@@ -1,12 +1,5 @@
 table 50801 "HISOutline Agreement"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-11  stw     39           created
-
     Caption = 'Outline Agreement';
     DataCaptionFields = "No.", "Customer Name";
     DataClassification = CustomerContent;
@@ -31,9 +24,9 @@ table 50801 "HISOutline Agreement"
         field(10; "Customer No."; Code[20])
         {
             Caption = 'Partner No.';
-            TableRelation = if ("Agreement Partner Type" = const(Customer)) Customer
+            TableRelation = if ("Agreement Partner Type" = const(HISPartnerType::Customer)) Customer
             else
-            if ("Agreement Partner Type" = const(Vendor)) Vendor;
+            if ("Agreement Partner Type" = const(HISPartnerType::Vendor)) Vendor;
 
             trigger OnValidate()
             var
@@ -48,17 +41,13 @@ table 50801 "HISOutline Agreement"
                     "Customer Name" := '';
                     exit;
                 end;
-                // HIS.DAKO++
-                if "Agreement Partner Type" = "Agreement Partner Type"::Customer then begin
-                    // HIS.DAKO--
+                if "Agreement Partner Type" = Enum::HISPartnerType::Customer then begin
                     CustomerLoc.Get("Customer No.");
                     "Customer Name" := CustomerLoc.Name;
-                    // HIS.DAKO++
                 end else begin
                     VendorLoc.Get("Customer No.");
                     "Customer Name" := VendorLoc.Name;
                 end;
-                // HIS.DAKO--
             end;
         }
         field(11; "Customer Name"; Text[50])
@@ -130,11 +119,9 @@ table 50801 "HISOutline Agreement"
             Caption = 'Work Package Filter';
             FieldClass = FlowFilter;
         }
-        field(50000; "Agreement Partner Type"; Option)
+        field(50000; "Agreement Partner Type"; Enum HISPartnerType)
         {
             Caption = 'Agreement Partner Type';
-            OptionCaption = 'Customer,Vendor';
-            OptionMembers = Customer,Vendor;
         }
         field(50001; "Ending Date"; Date)
         {
@@ -166,11 +153,6 @@ table 50801 "HISOutline Agreement"
         }
     }
 
-    trigger OnDelete()
-    begin
-        if CheckIfUsed() then
-            Error(C_KVS_UsedDeleteErr, TableCaption, "No.");
-    end;
 
     trigger OnInsert()
     begin
@@ -179,6 +161,12 @@ table 50801 "HISOutline Agreement"
             OutlineAgreementSetup.TestField("Outline Agreement Nos.");
             NoSeriesMgt.InitSeries(OutlineAgreementSetup."Outline Agreement Nos.", xRec."No. Series", 0D, "No.", "No. Series");
         end;
+    end;
+
+    trigger OnDelete()
+    begin
+        if CheckIfUsed() then
+            Error(C_KVS_UsedDeleteErr, TableCaption, "No.");
     end;
 
     var
