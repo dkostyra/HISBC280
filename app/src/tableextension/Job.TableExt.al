@@ -739,246 +739,10 @@ tableextension 50038 HISJob extends Job
         ExistingAdditionRate.DeleteAll(false);
     end;
 
-    //Unsupported feature: Property Deletion (Local) on "JobLedgEntryExist(PROCEDURE 5)".
-
-    //Unsupported feature: Code Modification on "JobLedgEntryExist(PROCEDURE 5)".
-
-    //procedure JobLedgEntryExist();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    Clear(JobLedgEntry);
-    JobLedgEntry.SetCurrentKey("Job No.");
-    JobLedgEntry.SetRange("Job No.","No.");
-    #4..15
-    // Stop psa119.mr
-
-    exit(JobLedgEntry.FindFirst);
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    // START KVS: Set Global
-    #1..18
-    */
-    //end;
-
-    //Unsupported feature: Code Modification on "UpdateCust(PROCEDURE 4)".
-
-    //procedure UpdateCust();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    if "Bill-to Customer No." <> '' then begin
-      Cust.Get("Bill-to Customer No.");
-      // Start psa01.mr
-    #4..61
-      // START PSA208.stw
-      "Salesperson Code" := Cust."Salesperson Code";
-      // STOP PSA208.stw
-      UpdateBillToCont("Bill-to Customer No.");
-      CopyDefaultDimensionsFromCustomer;
-    end else begin
-    #68..130
-    // Stop psa96.mr
-
- 
-    //Unsupported feature: Variable Insertion (Variable: _KVSLoc_) (VariableCollection) on "TestBlocked(PROCEDURE 6)".
-
-    //Unsupported feature: Variable Insertion (Variable: UserSetupLoc) (VariableCollection) on "TestBlocked(PROCEDURE 6)".
-
-    //Unsupported feature: Variable Insertion (Variable: SingleInstanceMgt) (VariableCollection) on "TestBlocked(PROCEDURE 6)".
-
-    //Unsupported feature: Code Modification on "TestBlocked(PROCEDURE 6)".
-
-    //procedure TestBlocked();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    OnBeforeTestBlocked(Rec);
-
-    // Start psa113.mr
-    if (Status = Status::Completed) or
-       "Closing Invoice created"
-    then
-      Error(C_PSA067,"No.");
-    // Stop psa113.mr
-    #9..14
-    // Stop psa150.dde
-      exit;
-    Error(TestBlockedErr,TableCaption,"No.",Blocked);
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    OnBeforeTestBlocked(Rec);
-
-    // START KVS001.stw
-    if SingleInstanceMgt.GetSkipJobChecksForAdditionCalculation then begin
-      exit;
-    end;
-    UserSetupLoc.Get(UserId);
-    // STOP KVS001.stw
-    #2..4
-       // START KVS001.stw
-       // "Closing Invoice created"
-       ("Closing Invoice created" and not UserSetupLoc."Edit Job Closing")
-       // STOP KVS001.stw
-    #6..17
-    */
-    //end;
-
-    //Unsupported feature: Variable Insertion (Variable: HISMgt) (VariableCollection) on "UpdateDimIntoPSP(PROCEDURE 5025903)".
-
-    //Unsupported feature: Code Modification on "UpdateDimIntoPSP(PROCEDURE 5025903)".
-
-    //procedure UpdateDimIntoPSP();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    // START PSA153.stw
-    EntryChangingFunction.UpdatePSPLineFromJob(Rec,FromDeletePar,DefDimPar,UserQuestionPar);
-    // STOP PSA153.stw
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..3
-    // HIS253.DAKO++
-    HISMgt.UpdateDocsFromJob(Rec,FromDeletePar,DefDimPar,UserQuestionPar);
-    // HIS253.DAKO--
-    */
-    //end;
-
-    //Unsupported feature: Code Modification on "CalcBudgetIndicators(PROCEDURE 5025862)".
-
-    //procedure CalcBudgetIndicators();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    // Start psa115.mr + START PSA172.stw
-    // Use Global instead of local variables
-    GetJobSetup;
-    #4..6
-      exit;
-    SetFilter("PSP Job-Version Filter","Active Version No.");
-    SetFilter("PSP Job-Budgetfilter","PSP Job-Version Filter");
-    CalcFields("Budgeted Cost PSP","Usage Cost (LCY)","Time Liability (LCY)","Purchase Liability (LCY)");
-    StockLiabilityLoc := CalcStockLiability;
-
-    if "Budgeted Cost PSP" = 0 then
-      exit;
-
-    TotalUsageLoc :=  "Usage Cost (LCY)" + "Time Liability (LCY)" + "Purchase Liability (LCY)" + StockLiabilityLoc;
-    UsageIndicatorLoc := TotalUsageLoc * 100 / "Budgeted Cost PSP";
-    "Budget Usage percentage" := UsageIndicatorLoc;
-    //start psa232.mr
-    #20..31
-    "Budget Indicator" := CompanyInfo."Red Signal Light";
-    //start psa232.mr
-    // Stop psa115.mr + PSA172.stw
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..9
-    // START KVS001.stw
-    // CALCFIELDS("Budgeted Cost PSP","Usage Cost (LCY)","Time Liability (LCY)","Purchase Liability (LCY)");
-    CalcFields("Budgeted Cost PSP","Usage Cost (LCY)","Time Liability (LCY)","Purch. Liability w. OH.L1(LCY)");
-    // STOP KVS001.stw
-    #11..15
-    // START KVS001.stw
-    // TotalUsageLoc :=  "Usage Cost (LCY)" + "Time Liability (LCY)" + "Purchase Liability (LCY)" + StockLiabilityLoc;
-    TotalUsageLoc :=  "Usage Cost (LCY)" + "Time Liability (LCY)" + "Purch. Liability w. OH.L1(LCY)" + StockLiabilityLoc;
-    // STOP KVS001.stw
-    #17..34
-    */
-    //end;
-
-    //Unsupported feature: Property Deletion (Local) on "OpenEvalEntriesExisting(PROCEDURE 5025867)".
-
-    //Unsupported feature: Code Modification on "OpenEvalEntriesExisting(PROCEDURE 5025867)".
-
-    //procedure OpenEvalEntriesExisting();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    jobEvalEntriesLoc.Reset;
-    jobEvalEntriesLoc.SetCurrentKey("Job No.","Evaluation Book Code","G/L Integration","Posting Date");
-    jobEvalEntriesLoc.SetRange("Job No.","No.");
-    #4..11
-        end;
-      until jobEvalEntriesLoc.Next = 0;
-    end;
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    // KVS: Global!
-    #1..14
-    */
-    //end;
-
-    //Unsupported feature: Code Modification on "CheckToFinish(PROCEDURE 5025851)".
-
-    //procedure CheckToFinish();
-    //Parameters and return type have not been exported.
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    // start psa229.tl
-    ResultLoc := true;
-    PurchCountLoc := 0;
-    SalesCountLoc := 0;
-
-    LastDocumentTypeLoc := 0;
-    LastDocumentNoLoc := '';
-    PurchaseLineLoc.Reset;
-    PurchaseLineLoc.SetCurrentKey("Document Type","Job No.","Document No.");
-    PurchaseLineLoc.SetRange("Job No.","No.");
-    if (PurchaseLineLoc.FindSet) then begin
-      repeat
-    #13..42
-    end;
-    exit (ResultLoc);
-    // stop psa229.tl
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    #1..4
-    LastDocumentTypeLoc := 0;
-    LastDocumentNoLoc := '';
-    // HIS.DAKO++
-    GetJobSetup;
-    // HIS.DAKO--
-    PurchaseLineLoc.Reset;
-    PurchaseLineLoc.SetCurrentKey("Document Type","Job No.","Document No.");
-    // HIS.DAKO++
-    if JobsSetup."No Quote Check Job finish" then
-      PurchaseLineLoc.SetFilter("Document Type",'<>%1',PurchaseLineLoc."Document Type"::Quote);
-    // HIS.DAKO--
-    #10..45
-    */
-    //end;
-
     local procedure GetIndividualFieldCaption(FieldNoPar: Integer): Text
     begin
-        // START KVS001.stw
         if not (FieldNoPar in [1 .. 6]) then
-            Error(C_KVS_InternalErrorErr);
+            Error(InternalErrorErr);
         case FieldNoPar of
             1:
                 exit("HISIndividual Field Caption 1");
@@ -993,16 +757,13 @@ tableextension 50038 HISJob extends Job
             6:
                 exit("HISIndividual Field Caption 6");
         end;
-        // STOP KVS001.stw
     end;
 
-    procedure GetIndividualFieldCaption2(FieldNoPar: Integer): Text
+    procedure GetIndividualFieldCaption2(IndividualFieldNumber: Integer): Text
     begin
-        // START KVS001.stw
-        if not (FieldNoPar in [1 .. 6]) then
-            Error(C_KVS_InternalErrorErr);
-        exit(StrSubstNo(C_KVS_IndFieldCaptionTxt, FieldNoPar));
-        // STOP KVS001.stw
+        if not (IndividualFieldNumber in [1 .. 6]) then
+            Error(InternalErrorErr);
+        exit(StrSubstNo(C_KVS_IndFieldCaptionTxt, IndividualFieldNumber));
     end;
 
     procedure AssistEditWithoutWriting(JobVar: Record Job): Boolean
@@ -1011,8 +772,6 @@ tableextension 50038 HISJob extends Job
         SingleInstanceMgtLoc: Codeunit "HISSingle Instance Mgt";
         SelectedLoc: Boolean;
     begin
-        // START KVS001.stw
-        //GetJobSetup;
         JobsSetup.Get();
         JobsSetup.TestField("Job Nos.");
         SelectedLoc := NoSeriesMgt.SelectSeries(JobsSetup."Job Nos.", JobVar."No. Series", "No. Series");
@@ -1021,7 +780,6 @@ tableextension 50038 HISJob extends Job
         else
             SingleInstanceMgtLoc.SetJobNoSeries('');
         exit(SelectedLoc);
-        // STOP KVS001.stw
     end;
 
     procedure CreateJobShipment(JobPar: Record Job)
@@ -1032,8 +790,6 @@ tableextension 50038 HISJob extends Job
         JobShipmentLine: Record "KVSPSAJob Document Line";
         JobShipmentPage: Page "KVSPSAJob Shipment";
     begin
-        // START KVS001.stw
-        //GetJobSetup;
         JobsSetup.Get();
         JobShipmentHeader.Init();
         JobShipmentHeader."Document Type" := JobShipmentHeader."Document Type"::"Job Shipment";
@@ -1065,67 +821,21 @@ tableextension 50038 HISJob extends Job
             JobShipmentPage.SetTableView(JobShipment);
             JobShipmentPage.RunModal();
         end;
-        // STOP KVS001.stw
     end;
 
     local procedure CheckOpenPurchaseOrders()
     var
         PurchaseLineLoc: Record "Purchase Line";
         HandledLoc: Boolean;
+        PurchOrdersExistMsg: Label 'There exists purchase orders which still have to be shipped.';
     begin
-        // START KVS001.stw
-        OnBeforeCheckOpenPurchaseOrders(Rec, HandledLoc);
-        if HandledLoc then
-            exit;
-
         PurchaseLineLoc.Reset();
         PurchaseLineLoc.SetRange("Job No.", "No.");
         PurchaseLineLoc.SetRange("Document Type", PurchaseLineLoc."Document Type"::Order);
         PurchaseLineLoc.SetFilter("Outstanding Quantity", '<>0');
         if not PurchaseLineLoc.IsEmpty then
-            Message(C_KVS_PurchOrdersExistMsg);
-        // STOP KVS001.stw
+            Message(PurchOrdersExistMsg);
     end;
-
-    [IntegrationEvent(false, false)]
-    local procedure OnBeforeCheckOpenPurchaseOrders(var JobVar: Record Job; var HandledVar: Boolean)
-    begin
-    end;
-
-
-    procedure ShowPSPWithBudgetSales(OnlyOpenPSPLinesPar: Boolean)
-    var
-        PSPHeaderLoc: Record KVSPSAJobPSPHeader;
-        PSAJobPSPLineLoc: Record KVSPSAJobPSPLine;
-    begin
-        // DAKO++
-        CalcFields("KVSPSAActive Job Budget Name", "KVSPSAActive Version No.");
-        if "KVSPSAActive Version No." = '' then begin
-            PSPHeaderLoc.SetRange("Job No.", "No.");
-            if not PSPHeaderLoc.FindLast() then begin
-                PSPHeaderLoc.Init();
-                PSPHeaderLoc."Job No." := "No.";
-                PSPHeaderLoc."Job Budget Name" := PSPHeaderLoc.FindStandardBudget();
-                PSPHeaderLoc.CreateNew();  //Version No.
-                PSPHeaderLoc.Active := true;
-                PSPHeaderLoc.Insert(true);
-                Commit();
-            end;
-        end else
-            PSPHeaderLoc.Get("No.", "KVSPSAActive Job Budget Name", "KVSPSAActive Version No.");
-        PSAJobPSPLineLoc.Reset();
-        PSAJobPSPLineLoc.FilterGroup(2);
-        PSAJobPSPLineLoc.SetRange("Job No.", "No.");
-        PSAJobPSPLineLoc.SetRange("Job Budget Name", PSPHeaderLoc."Job Budget Name");
-        PSAJobPSPLineLoc.SetRange("Version No.", PSPHeaderLoc."Version No.");
-        PSAJobPSPLineLoc.FilterGroup(0);
-        if OnlyOpenPSPLinesPar then
-            PSAJobPSPLineLoc.SetRange("Work Status", PSAJobPSPLineLoc."Work Status"::open, PSAJobPSPLineLoc."Work Status"::"in progress");
-        Page.Run(Page::"HISJob Budget Change Log List", PSAJobPSPLineLoc);
-        // DAKO--
-    end;
-
-    //Unsupported feature: Property Modification (Fields) on "DropDown(FieldGroup 1)".
 
     var
         ZeroDateFormula: DateFormula;
@@ -1133,8 +843,8 @@ tableextension 50038 HISJob extends Job
         C_HIS_CheckWarrantyDate2Err: Label '%1 is not allowed to be after %2.';
         C_KVS_ConfirmJobShipmentCreated: Label 'Job Shipment %1 created, do you want to modify the document?';
         C_KVS_IndFieldCaptionTxt: Label 'Individual Field %1';
-        C_KVS_InternalErrorErr: Label 'Internal Error. Parameter is not valid.';
-        C_KVS_PurchOrdersExistMsg: Label 'There exists purchase orders which still have to be shipped.';
+        InternalErrorErr: Label 'Internal Error. Parameter is not valid.';
+
 
     local procedure CheckUserPermissionJobStatus()
     var

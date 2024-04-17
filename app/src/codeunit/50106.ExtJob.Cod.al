@@ -75,4 +75,35 @@ codeunit 50106 "HISExt. Job"
             until PSAJobPSPHeaderLoc.Next() = 0;
     end;
 
+    // TODO new PSA
+    // [EventSubscriber(ObjectType::Table, Database::"Jobs Setup", KVSPSAOnGetEnableStateChangeAfterClosingInvoice, '', false, false)]
+    local procedure HandleUserSpecificEditJobsWithClosingInvoices(var EnableStateChangeAfterClosingInvoice: Boolean)
+    var
+        UserSetup: Record "User Setup";
+    begin
+        UserSetup.Get(UserID());
+        EnableStateChangeAfterClosingInvoice := usersetup."HISEdit Job Closing";
+        // TODO - Ggfs. Projekt einrichtung mit abfragen? JobsSetup Parameter hinzufügen :)
+    end;
+
+    // TODO new PSA
+    // [EventSubscriber(ObjectType::Codeunit, Codeunit::KVSPSAEntryChangingManagement, KVSPSAOnAfterUpdatePSPLineFromJob, '', false, false)]
+    local procedure UpdateDocsAfterUpdatePSPLineFromJob(Job: Record Job; FromDelete: Boolean; DefaultDimension: Record "Default Dimension"; UserQuestion: Boolean; ExistingData: Boolean; ChangePSPDim: Boolean)
+    var
+        HISManagement: Codeunit "HIS Management";
+    begin
+        HISManagement.UpdateDocsFromJob(Job, FromDelete, DefaultDimension, UserQuestion);
+    end;
+
+    // TODO new PSA
+    //  [EventSubscriber(ObjectType::Table, Database::Job, KVSPSAOnAfterSetFilterPurchaseLineInCheckToFinish, '', false, false)]
+    local procedure MyProcedure(Job: Record Job; var PurchaseLine: Record "Purchase Line")
+    var
+        JobsSetup: Record "Jobs Setup";
+    begin
+        JobsSetup.Get();
+        IF JobsSetup."HISNo Quote Check Job finish" THEN
+            PurchaseLine.SETFILTER("Document Type", '<>%1', Enum::"Purchase Document Type"::Quote);
+    end;
+
 }

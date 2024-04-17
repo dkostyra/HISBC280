@@ -582,7 +582,7 @@ pageextension 50038 "HISJob List" extends "Job List"
                     Caption = 'Complete Jobs/Create Closing Invoice';
 
                     Image = ChangeStatus;
-                    RunObject = report "Compl. Jobs/Create Clsg Inv.";
+                    RunObject = report HISCompleteJobsCreateClsgInv;
                     RunPageOnRec = true;
                 }
                 action("HISExcel Export/Import")
