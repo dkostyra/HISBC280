@@ -29,11 +29,6 @@ page 50017 HISJobAccountEntryAdd
                 field(HISRiskOverheadLCY; Rec.HISRiskOverheadLCY) { }
                 field(HISInterestOverheadLCY; Rec.HISInterestOverheadLCY) { }
                 field(HISTotalCostWithOverheadLCY; Rec.HISTotalCostWithOverheadLCY) { }
-                field(SystemCreatedAt; Rec.SystemCreatedAt) { }
-                field(SystemCreatedBy; Rec.SystemCreatedBy) { }
-                field(SystemId; Rec.SystemId) { }
-                field(SystemModifiedAt; Rec.SystemModifiedAt) { }
-                field(SystemModifiedBy; Rec.SystemModifiedBy) { }
             }
         }
     }

@@ -40,6 +40,7 @@ pageextension 50241 "HISKVSPSAZDE Time Recording" extends "KVSPSAZDE Time Record
                     Caption = 'Initialize from last ZDE-Card';
                     Enabled = HISGlobalIsOpenZDE;
                     Image = CopyWorksheet;
+                    ApplicationArea = All;
 
                     trigger OnAction()
                     var

@@ -1286,14 +1286,17 @@ report 50084 "HIS Unposted Job - Shipment"
                     field(NoOfCopies; NoOfCopies)
                     {
                         Caption = 'No. of Copies';
+                        ApplicationArea = All;
                     }
                     field(PrintOnNotePaper; PrintOnNotePaper)
                     {
                         Caption = 'Print on Notepaper';
+                        ApplicationArea = All;
                     }
                     field(PrintAs; TypeOfPrint)
                     {
                         Caption = 'Print as';
+                        ApplicationArea = All;
                     }
                 }
             }
