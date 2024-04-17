@@ -22,13 +22,13 @@ codeunit 50023 "HISGuarantee - Lookup"
         GuaranteeStatement.SetRange("Cust. Vend. No.", SourceNo);
         IsVendor := Template."Source Record Table ID" = Database::Vendor;
         if IsVendor then begin
-            GuaranteeStatement.SetRange(Type, GuaranteeStatement.Type::Vendor);
+            GuaranteeStatement.SetRange(Type, Enum::HISPartnerType::Vendor);
             GuaranteeStatement.FilterGroup(0);
             GuaranteeOrderNo := GuaranteeMgnt.GetGuaranteeOrderNo(Document);
             if GuaranteeOrderNo <> '' then
                 GuaranteeStatement.SetRange("Order No.", GuaranteeOrderNo);
         end else begin
-            GuaranteeStatement.SetRange(Type, GuaranteeStatement.Type::Customer);
+            GuaranteeStatement.SetRange(Type, Enum::HISPartnerType::Customer);
             GuaranteeStatement.FilterGroup(0);
         end;
         GuaranteeType := GuaranteeMgnt.GetGuaranteeType(Document);

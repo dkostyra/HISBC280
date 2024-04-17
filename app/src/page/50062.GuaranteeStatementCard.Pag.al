@@ -160,14 +160,17 @@ page 50062 "HISGuarantee Statement Card"
     // end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
+    var
+        PartnerType: enum HISPartnerType;
     begin
-        if Rec.GetFilter(Type) in ['Vendor', 'Kreditor'] then
-            Rec.Type := Rec.Type::Vendor;
+        if evaluate(PartnerType, Rec.GetFilter(Type)) then
+            Rec.Type := PartnerType;
+
         Rec.Validate("Cust. Vend. No.", Rec.GetFilter("Cust. Vend. No."));
         Rec."Job No." := Rec.GetFilter("Job No.");
-        if Rec.Type = Rec.Type::Vendor then
+        if Rec.Type = Enum::HISPartnerType::Vendor then
             Rec."Order No." := Rec.GetFilter("Order No.");
-        if Rec.Type = Rec.Type::Customer then
+        if Rec.Type = Enum::HISPartnerType::Customer then
             Rec.Status := Enum::HISGuaranteeStatementStatus::"Not yet applied";
     end;
     //ECMBridge: Codeunit ECMBridge;

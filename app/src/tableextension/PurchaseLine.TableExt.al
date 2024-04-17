@@ -117,10 +117,11 @@ tableextension 50014 "HISPurchase Line" extends "Purchase Line"
             Caption = 'Guarantee Statement No.';
             DataClassification = CustomerContent;
             Description = 'HIS317.DAKO';
-            TableRelation = "HISGuarantee Statement"."No." where(Type = const(Vendor),
-                                                               "Cust. Vend. No." = field("Buy-from Vendor No."),
-                                                               "Job No." = field("Job No."),
-                                                               "Order No." = field("Document No."));
+            TableRelation = "HISGuarantee Statement"."No." where(
+                Type = const(HISPartnerType::Vendor),
+                "Cust. Vend. No." = field("Buy-from Vendor No."),
+                "Job No." = field("Job No."),
+                "Order No." = field("Document No."));
         }
         field(50021; "HISGuarantee Statement Status"; Enum HISGuaranteeStatementStatus)
         {

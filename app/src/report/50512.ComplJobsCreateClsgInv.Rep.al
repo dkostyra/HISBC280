@@ -26,7 +26,7 @@ report 50512 HISCompleteJobsCreateClsgInv
 
                 if "HISPostings Allowed Until" < Today then;
                 // TODO: KVSPSAOpenEvalEntriesEisting is available in PSA24.1 ff
-                // if not Job.KVSPSAOpenEvalEntriesExisting()  then begin
+                // if not Job.KVSPSAOpenEvaluationEntriesExisting()  then begin
                 //     "KVSPSAClosing Invoice created" := true;
                 //     Modify(false);
                 // end;

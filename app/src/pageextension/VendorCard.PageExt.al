@@ -39,7 +39,7 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
                     rOutlAgree: Record "HISOutline Agreement";
                     pOutlAgree: Page "HISOutline Agreements";
                 begin
-                    rOutlAgree.SetRange("Agreement Partner Type", rOutlAgree."Agreement Partner Type"::Vendor);
+                    rOutlAgree.SetRange("Agreement Partner Type", enum::HISPartnerType::Vendor);
                     rOutlAgree.SetRange("Customer No.", Rec."No.");
                     rOutlAgree.SetFilter("Ending Date", '>%1|%2', WorkDate(), 0D);
                     pOutlAgree.SetTableView(rOutlAgree);
@@ -106,7 +106,7 @@ pageextension 50011 "HISVendor Card" extends "Vendor Card"
     var
         OutlineAgreement: Record "HISOutline Agreement";
     begin
-        OutlineAgreement.SetRange("Agreement Partner Type", OutlineAgreement."Agreement Partner Type"::Vendor);
+        OutlineAgreement.SetRange("Agreement Partner Type", enum::HISPartnerType::Vendor);
         OutlineAgreement.SetRange("Customer No.", Rec."No.");
         OutlineAgreement.SetFilter("Ending Date", '>%1|%2', WorkDate(), 0D);
         exit(OutlineAgreement.Count);
