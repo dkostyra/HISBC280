@@ -14,4 +14,10 @@ codeunit 50037 HISTimeSheetManagement
         then
             IsHandled := true;
     end;
+
+    [EventSubscriber(ObjectType::Codeunit, Codeunit::"KVSPSAJob-Time Transfer Line", KVSPSAOnAfterCopyFieldsFromTimeSheetToJobTimeJournalLine, '', false, false)]
+    local procedure OnCopyFieldsFromTimeSheetLineToJobTimeJournalLine(TimeSheetLine: Record "Time Sheet Line"; TimeSheetDetail: Record "Time Sheet Detail"; var JobTimeJournalLine: Record KVSPSAJobTimeJournalLine)
+    begin
+        JobTimeJournalLine.VALIDATE("Work Package Code", TimeSheetLine."KVSPSAWork Package Code");
+    end;
 }

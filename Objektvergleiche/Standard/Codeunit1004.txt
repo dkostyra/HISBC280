@@ -2,9 +2,9 @@ OBJECT Codeunit 1004 Job Transfer Line
 {
   OBJECT-PROPERTIES
   {
-    Date=29.05.20;
-    Time=12:00:00;
-    Version List=NAVW114.14,AZ5.00,PSA14.00.20;
+    Date=24.03.23;
+    Time=15:56:50;
+    Version List=NAVW114.14,AZ5.00,PSA14.00.20,KVS14.26;
   }
   PROPERTIES
   {
@@ -1613,6 +1613,9 @@ OBJECT Codeunit 1004 Job Transfer Line
         "Source Currency Code" := '';
         VALIDATE("Job No.",TimeSheetLinePar."Job No.");
         VALIDATE(Type,Type::Resource);
+        // HIS.DAKO++
+        VALIDATE("Work Package Code",TimeSheetLinePar."Work Package Code");
+        // HIS.DAKO--
         VALIDATE("No.",TimeSheetLinePar."Resource No.");
         "Location Code" := '';
 

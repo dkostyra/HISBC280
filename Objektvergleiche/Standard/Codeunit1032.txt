@@ -2,9 +2,9 @@ OBJECT Codeunit 1032 Job Planning Line-Reserve
 {
   OBJECT-PROPERTIES
   {
-    Date=29.01.21;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.22;
+    Version List=NAVW114.22,KVS14.00;
   }
   PROPERTIES
   {
@@ -137,6 +137,9 @@ OBJECT Codeunit 1032 Job Planning Line-Reserve
         JobPlanningLine.Status::Planning,
         JobPlanningLine.Status::Quote,
         JobPlanningLine.Status::Order,
+        // START KVS001.stw
+        JobPlanningLine.Status::Lost,
+        // STOP KVS001.stw
         JobPlanningLine.Status::Completed:
           BEGIN
             QtyToReserve := JobPlanningLine."Remaining Qty.";
@@ -457,6 +460,14 @@ OBJECT Codeunit 1032 Job Planning Line-Reserve
     END;
 
     BEGIN
+    {
+      ---------------------------------------------------------------
+      KUMAVISION
+      ---------------------------------------------------------------
+      No. Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 2021-12-13  stw     153          Extend Status with Lost
+    }
     END.
   }
 }

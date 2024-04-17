@@ -333,9 +333,15 @@ OBJECT Table 167 Job
                                                                 JobPlanningLineReserve@1001 : Codeunit 1032;
                                                               BEGIN
                                                                 IF xRec.Status <> Status THEN BEGIN
-                                                                  IF Status = Status::Completed THEN
+                                                                  // START KVS001.stw
+                                                                  // IF Status = Status::Completed THEN
+                                                                  IF Status IN [Status::Completed,Status::Lost] THEN
+                                                                  // STOP KVS001.stw
                                                                     VALIDATE(Complete,TRUE);
-                                                                  IF xRec.Status = xRec.Status::Completed THEN
+                                                                  // START KVS001.stw
+                                                                  // IF xRec.Status = xRec.Status::Completed THEN
+                                                                  IF xRec.Status IN [xRec.Status::Completed,xRec.Status::Lost] THEN
+                                                                  // STOP KVS001.stw
                                                                     IF DIALOG.CONFIRM(StatusChangeQst) THEN
                                                                       VALIDATE(Complete,FALSE)
                                                                     ELSE
@@ -356,9 +362,10 @@ OBJECT Table 167 Job
 
                                                    CaptionML=[DEU=Status;
                                                               ENU=Status];
-                                                   OptionCaptionML=[DEU=Planung,Angebot,Offen,Abgeschlossen;
-                                                                    ENU=Planning,Quote,Open,Completed];
-                                                   OptionString=Planning,Quote,Open,Completed }
+                                                   OptionCaptionML=[DEU=Planung,Angebot,Offen,Abgeschlossen,,,,,Verloren;
+                                                                    ENU=Planning,Quote,Open,Completed,,,,,Lost];
+                                                   OptionString=Planning,Quote,Open,Completed,,,,,Lost;
+                                                   Description=KVS Extend Status with Lost }
     { 20  ;   ;Person Responsible  ;Code20        ;TableRelation=Resource WHERE (Blocked=CONST(No),
                                                                                  Type=FILTER(Person|Extern),
                                                                                  Billing Resource=CONST(No));
@@ -883,6 +890,443 @@ OBJECT Table 167 Job
                                                    Editable=No }
     { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=Id;
                                                               ENU=Id] }
+    { 50000;  ;Postings Allowed Until;Date        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Schlussrechnungsdatum;
+                                                              ENU=Postings allowed until];
+                                                   Description=KVS001.stw }
+    { 50001;  ;Warranty Begin Date ;Date          ;OnValidate=BEGIN
+                                                                // HIS102.DAKO++
+                                                                IF "Warranty End Date" <> 0D THEN
+                                                                  IF "Warranty End Date" < "Warranty Begin Date" THEN
+                                                                    ERROR(C_HIS_CheckWarrantyDate2Err,FIELDCAPTION("Warranty Begin Date"),FIELDCAPTION("Warranty End Date"));
+
+                                                                IF "Warranty Duration" <> ZeroDateFormula THEN
+                                                                  IF "Warranty Begin Date" <> 0D THEN
+                                                                    "Warranty End Date" := CALCDATE("Warranty Duration","Warranty Begin Date");
+                                                                // HIS102.DAKO--
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=GewÑhrleistungsbeginn;
+                                                              ENU=Warranty Begin Date];
+                                                   Description=HIS102.DKO }
+    { 50002;  ;Warranty End Date   ;Date          ;OnValidate=BEGIN
+                                                                // HIS102.DAKO++
+                                                                IF ("Warranty Begin Date" <> 0D) AND ("Warranty End Date" <> 0D) THEN
+                                                                  IF "Warranty Begin Date" > "Warranty End Date" THEN
+                                                                    ERROR(C_HIS_CheckWarrantyDate1Err,FIELDCAPTION("Warranty End Date"),FIELDCAPTION("Warranty Begin Date"));
+                                                                // HIS102.DAKO--
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=GewÑhrleistungsende;
+                                                              ENU=Warranty End Date];
+                                                   Description=HIS102.DKO }
+    { 50003;  ;Warranty Duration   ;DateFormula   ;OnValidate=BEGIN
+                                                                // HIS102.DAKO++
+                                                                IF "Warranty Duration" <> ZeroDateFormula THEN BEGIN
+                                                                  IF "Warranty Begin Date" <> 0D THEN
+                                                                    "Warranty End Date" := CALCDATE("Warranty Duration","Warranty Begin Date")
+                                                                  ELSE
+                                                                    IF "Planned Warranty Begin Date" <> 0D THEN
+                                                                      "Warranty End Date" := CALCDATE("Warranty Duration","Planned Warranty Begin Date");
+                                                                END;
+                                                                // HIS102.DAKO--
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=GewÑhrleistungsdauer;
+                                                              ENU=Warranty Duration];
+                                                   Description=HIS102.DKO }
+    { 50004;  ;Planned Warranty Begin Date;Date   ;OnValidate=BEGIN
+                                                                // HIS102.DAKO++
+                                                                IF "Warranty Begin Date" = 0D THEN
+                                                                  IF "Warranty Duration" <> ZeroDateFormula THEN BEGIN
+                                                                    IF "Planned Warranty Begin Date" <> 0D THEN
+                                                                      "Warranty End Date" := CALCDATE("Warranty Duration","Planned Warranty Begin Date");
+                                                                  END;
+                                                                // HIS102.DAKO--
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Geplanter GewÑhrleistungsbeginn;
+                                                              ENU=Planned Warranty Begin Date];
+                                                   Description=HIS102.DKO }
+    { 50008;  ;Priority            ;Option        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=PrioritÑt;
+                                                              ENU=Priority];
+                                                   OptionCaptionML=[DEU=" ,A,B,C,D,E,F,G";
+                                                                    ENU=" ,A,B,C,D,E,F,G"];
+                                                   OptionString=[ ,A,B,C,D,E,F,G];
+                                                   Description=HIS102.DKO }
+    { 50009;  ;Order Estimation    ;Integer       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Auftragswahrscheinlichkeit;
+                                                              ENU=Order Estimation];
+                                                   MinValue=0;
+                                                   MaxValue=100;
+                                                   Description=HIS102.DKO }
+    { 50010;  ;Post. Sales Inv. Amount Adv.;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Sales Invoice Line".Amount WHERE (Job No.=FIELD(No.),
+                                                                                                      Advance=CONST(Yes)));
+                                                   CaptionML=[DEU=Geb. AZ VK Rechnungen Betrag;
+                                                              ENU=Post. Sales Inv. Amount Adv.];
+                                                   Description=HIS009.DKO;
+                                                   Editable=No }
+    { 50011;  ;Job Proceeds        ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("PSA Job PSP Line"."Total Price (ICY)" WHERE (Type=CONST(Work Package),
+                                                                                                                 Job No.=FIELD(No.),
+                                                                                                                 Active=CONST(Yes)));
+                                                   CaptionML=[DEU=Projekt Erlîs;
+                                                              ENU=Job Proceeds];
+                                                   Description=HIS009.DKO;
+                                                   Editable=No }
+    { 50012;  ;Request Date        ;Date          ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Anfragedatum;
+                                                              ENU=Request Date];
+                                                   Description=HIS108.DKO }
+    { 50013;  ;Offer Date          ;Date          ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Angebotsdatum;
+                                                              ENU=Offer Date];
+                                                   Description=HIS108.DKO }
+    { 50014;  ;Post. Sales CrM. Amount Adv.;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Sales Cr.Memo Line".Amount WHERE (Job No.=FIELD(No.),
+                                                                                                      Advance=CONST(Yes)));
+                                                   CaptionML=[DEU=Geb. AZ VK Rechnungen Betrag;
+                                                              ENU=Post. Sales CrM. Amount Adv.];
+                                                   Description=HIS121.DAKO;
+                                                   Editable=No }
+    { 50015;  ;No. of archived Purch. Orders;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Purchase Header Archive" WHERE (Document Type=CONST(Order),
+                                                                                                      Job No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Anz. archivierter Einkaufsbestellungen;
+                                                              ENU=No. of archived Purch. Orders];
+                                                   Description=HIS122.DAKO;
+                                                   Editable=No }
+    { 50017;  ;Credit Booking      ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Gutschriftsverfahren;
+                                                              ENU=Credit Booking];
+                                                   Description=HIS284.DAKO }
+    { 50020;  ;No. of Sub Jobs     ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Job WHERE (Ext. Job No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Anzahl Unterprojekte;
+                                                              ENU=No. of Sub Jobs];
+                                                   Description=HIS.DAKO;
+                                                   Editable=No }
+    { 50030;  ;Order Date          ;Date          ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Auftragsdatum;
+                                                              ENU=Order Date];
+                                                   Description=HIS206.DAKO }
+    { 50031;  ;Shipping Date       ;Date          ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Lieferdatum;
+                                                              ENU=Shipping Date];
+                                                   Description=HIS206.DAKO }
+    { 50032;  ;Planned Ending Date ;Date          ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Geplantes Enddatum;
+                                                              ENU=Planned Ending Date];
+                                                   Description=HIS206.DAKO }
+    { 50040;  ;Business Area       ;Code20        ;TableRelation="Business Area";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=GeschÑftsbereich;
+                                                              ENU=Business Area];
+                                                   Description=HIS273.DAKO }
+    { 50050;  ;Job Content         ;Text250       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Projektinhalt;
+                                                              ENU=Job Content];
+                                                   Description=HIS416.DAKO }
+    { 50051;  ;Job Phase           ;Code20        ;TableRelation=Attribute.Code WHERE (Table No.=CONST(167));
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Projektphase;
+                                                              ENU=Job Phase];
+                                                   Description=HIS416.DAKO }
+    { 50052;  ;Strategy            ;Text250       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Strategie;
+                                                              ENU=Strategy];
+                                                   Description=HIS416.DAKO }
+    { 50053;  ;PM                  ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=PM;
+                                                              ENU=PM];
+                                                   Description=HIS416.DAKO }
+    { 50054;  ;AT FT               ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=AT FT;
+                                                              ENU=AT FT];
+                                                   Description=HIS416.DAKO }
+    { 50055;  ;AT RGB              ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=AT RBG;
+                                                              ENU=AT RBG];
+                                                   Description=HIS416.DAKO }
+    { 50056;  ;HiLIS WMS           ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=HiLIS WMS;
+                                                              ENU=HiLIS WMS];
+                                                   Description=HIS416.DAKO }
+    { 50057;  ;No. of FT-Drives    ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Anzahl FT-Antriebe;
+                                                              ENU=No. of FT-Drives];
+                                                   Description=HIS416.DAKO }
+    { 50058;  ;Storage Type        ;Option        ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Lagertyp;
+                                                              ENU=Storage Type];
+                                                   OptionCaptionML=[DEU=Einbau,Silo;
+                                                                    ENU=built-in,silo];
+                                                   OptionString=built-in,silo;
+                                                   Description=HIS416.DAKO }
+    { 50059;  ;No. of Pitches      ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Anzahl StellplÑtze;
+                                                              ENU=No. of Pitches];
+                                                   Description=HIS416.DAKO }
+    { 50060;  ;No. of Robots       ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Anzahl Roboter;
+                                                              ENU=No. of Robots];
+                                                   Description=HIS416.DAKO }
+    { 50061;  ;Penalized           ;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Pînalisiert;
+                                                              ENU=Penalized];
+                                                   Description=HIS416.DAKO }
+    { 50062;  ;Branch of Contact   ;Code10        ;FieldClass=FlowField;
+                                                   CalcFormula=Max("Contact Industry Group"."Industry Group Code" WHERE (Contact No.=FIELD("Sell-to Contact No. (Cust.)")));
+                                                   CaptionML=[DEU=Branche des Kontakts;
+                                                              ENU=Branch of Contact];
+                                                   Description=HIS416.DAKO;
+                                                   Editable=No }
+    { 50063;  ;Start of Assembly   ;Date          ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Montagebeginn;
+                                                              ENU=Start of Assembly];
+                                                   Description=HIS416.DAKO }
+    { 50064;  ;SOP                 ;Date          ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=SOP;
+                                                              ENU=SOP];
+                                                   Description=HIS416.DAKO }
+    { 50065;  ;DB1                 ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=DB1;
+                                                              ENU=DB1];
+                                                   Description=HIS416.DAKO }
+    { 50066;  ;DB2                 ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=DB2;
+                                                              ENU=DB2];
+                                                   Description=HIS416.DAKO }
+    { 50067;  ;Branch Description  ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Industry Group".Description WHERE (Code=FIELD(Branch of Contact)));
+                                                   CaptionML=[DEU=Branchenbeschreibung;
+                                                              ENU=Branch Description];
+                                                   Description=HIS416.DAKO;
+                                                   Editable=No }
+    { 50068;  ;No. of RBG          ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Anzahl RBG;
+                                                              ENU=No. of RBG];
+                                                   DecimalPlaces=0:0;
+                                                   Description=HIS416.DAKO }
+    { 50070;  ;VT Job No.          ;Code20        ;TableRelation=Job.No.;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=VT verknÅpftes Projekt;
+                                                              ENU=VT Job No.];
+                                                   Description=HIS.DAKO }
+    { 50071;  ;Job Classification  ;Option        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Projektklassifizierung;
+                                                              ENU=Job Classification];
+                                                   OptionCaptionML=[DEU=" ,A,B,C";
+                                                                    ENU=" ,A,B,C"];
+                                                   OptionString=[ ,A,B,C];
+                                                   Description=HIS.DAKO }
+    { 50075;  ;Product Comm. Grp. Code;Code10     ;TableRelation="Product Commission Group";
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Produktprovisionsgruppencode;
+                                                              ENU=Product Comm. Grp. Code];
+                                                   Description=HIS.DAKO }
+    { 50080;  ;No. of Ports        ;Decimal       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Anzahl Ports;
+                                                              ENU=No. of Ports];
+                                                   Description=HIS.DAKO }
+    { 50081;  ;Bin Size            ;Option        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Bin Grî·e;
+                                                              ENU=Bin Size];
+                                                   OptionCaptionML=[DEU=" ,220mm,330mm,425mm";
+                                                                    ENU=" ,220mm,330mm,425mm"];
+                                                   OptionString=[ ,220mm,330mm,425mm] }
+    { 50082;  ;ERP System Customer ;Text50        ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=ERP Kundensystem;
+                                                              ENU=ERP System Customer] }
+    { 50083;  ;Goods in /h         ;Decimal       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Goods in /h;
+                                                              ENU=Goods in /h] }
+    { 50084;  ;Picks /h            ;Decimal       ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Picks /h;
+                                                              ENU=Picks /h] }
+    { 50085;  ;PL AT               ;Code20        ;TableRelation=Resource.No.;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=PL AT;
+                                                              ENU=PL AT];
+                                                   Description=HIS.DAKO }
+    { 50086;  ;PL AT Name          ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource.Name WHERE (No.=FIELD(PL AT)));
+                                                   CaptionML=[DEU=PL AT Name;
+                                                              ENU=PL AT Name];
+                                                   Description=HIS.DAKO;
+                                                   Editable=No }
+    { 50087;  ;PL IT               ;Code20        ;TableRelation=Resource.No.;
+                                                   DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=PL IT;
+                                                              ENU=PL IT];
+                                                   Description=HIS.DAKO }
+    { 50088;  ;PL IT Name          ;Text100       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Resource.Name WHERE (No.=FIELD(PL IT)));
+                                                   CaptionML=[DEU=PL IT Name;
+                                                              ENU=PL IT Name];
+                                                   Description=HIS.DAKO;
+                                                   Editable=No }
+    { 50090;  ;Audit Result        ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Average("Audit Header".Rating WHERE (Audit Type=CONST(Job),
+                                                                                                    Audit Reference=FIELD(No.),
+                                                                                                    Relevant to Assessment=CONST(Yes),
+                                                                                                    Date=FIELD(Posting Date Filter),
+                                                                                                    Optional=CONST(No),
+                                                                                                    Status=CONST(Released)));
+                                                   CaptionML=[DEU=Audit Ergebnis;
+                                                              ENU=Audit Result];
+                                                   Description=HIS468;
+                                                   Editable=No }
+    { 50091;  ;Optional Audit Result;Decimal      ;FieldClass=FlowField;
+                                                   CalcFormula=Average("Audit Header".Rating WHERE (Audit Type=CONST(Job),
+                                                                                                    Audit Reference=FIELD(No.),
+                                                                                                    Relevant to Assessment=CONST(Yes),
+                                                                                                    Date=FIELD(Posting Date Filter),
+                                                                                                    Optional=CONST(Yes),
+                                                                                                    Status=CONST(Released)));
+                                                   CaptionML=[DEU=CR Audit Ergebnis;
+                                                              ENU=Optional Audit Result];
+                                                   Description=HIS }
+    { 50099;  ;Commission Posted (SP2);Boolean    ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Projektprovision gebucht (VK2);
+                                                              ENU=Commission Posted (SP2)];
+                                                   Description=HIS.DAKO;
+                                                   Editable=No }
+    { 50100;  ;Commission Posted (SP);Boolean     ;DataClassification=ToBeClassified;
+                                                   CaptionML=[DEU=Projektprovision gebucht (VK1);
+                                                              ENU=Commission Posted (SP)];
+                                                   Description=HIS.DAKO;
+                                                   Editable=No }
+    { 50500;  ;Individual Field Caption 1;Text50  ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Individual FeldÅberschrift 1;
+                                                              ENU=Individual Field Caption 1];
+                                                   Description=KVS001.stw }
+    { 50501;  ;Individual Field Value 1;Text50    ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Individual Feldwert 1;
+                                                              ENU=Individual Field Value 1];
+                                                   Description=KVS001.stw;
+                                                   CaptionClass=GetIndividualFieldCaption(1) }
+    { 50502;  ;Individual Field Caption 2;Text50  ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Individual FeldÅberschrift 2;
+                                                              ENU=Individual Field Caption 2];
+                                                   Description=KVS001.stw }
+    { 50503;  ;Individual Field Value 2;Text50    ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Individual Feldwert 2;
+                                                              ENU=Individual Field Value 2];
+                                                   Description=KVS001.stw;
+                                                   CaptionClass=GetIndividualFieldCaption(2) }
+    { 50504;  ;Individual Field Caption 3;Text50  ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Individual FeldÅberschrift 3;
+                                                              ENU=Individual Field Caption 3];
+                                                   Description=KVS001.stw }
+    { 50505;  ;Individual Field Value 3;Text50    ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Individual Feldwert 3;
+                                                              ENU=Individual Field Value 3];
+                                                   Description=KVS001.stw;
+                                                   CaptionClass=GetIndividualFieldCaption(3) }
+    { 50506;  ;Individual Field Caption 4;Text50  ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Individual FeldÅberschrift 4;
+                                                              ENU=Individual Field Caption 4];
+                                                   Description=KVS001.stw }
+    { 50507;  ;Individual Field Value 4;Text50    ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Individual Feldwert 4;
+                                                              ENU=Individual Field Value 4];
+                                                   Description=KVS001.stw;
+                                                   CaptionClass=GetIndividualFieldCaption(4) }
+    { 50508;  ;Individual Field Caption 5;Text50  ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Individual FeldÅberschrift 5;
+                                                              ENU=Individual Field Caption 5];
+                                                   Description=KVS001.stw }
+    { 50509;  ;Individual Field Value 5;Text50    ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Individual Feldwert 5;
+                                                              ENU=Individual Field Value 5];
+                                                   Description=KVS001.stw;
+                                                   CaptionClass=GetIndividualFieldCaption(5) }
+    { 50510;  ;Individual Field Caption 6;Text50  ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Individual FeldÅberschrift 6;
+                                                              ENU=Individual Field Caption 6];
+                                                   Description=KVS001.stw }
+    { 50512;  ;Individual Field Value 6;Text50    ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Individual Feldwert 6;
+                                                              ENU=Individual Field Value 6];
+                                                   Description=KVS001.stw;
+                                                   CaptionClass=GetIndividualFieldCaption(6) }
+    { 50520;  ;Job Loss Reason Code;Code20        ;TableRelation="Job Loss Reason";
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Projektverlustgrund Code;
+                                                              ENU=Job Loss Reason Code];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50521;  ;Job Loss Reason Description;Text50 ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Job Loss Reason".Description WHERE (Code=FIELD(Job Loss Reason Code)));
+                                                   AccessByPermission=TableData 50505=R;
+                                                   CaptionML=[DEU=Projektverlustgrund Beschreibung;
+                                                              ENU=Job Loss Reason Description];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50525;  ;Final Invoice Created;Boolean      ;OnValidate=BEGIN
+                                                                // START KVS013.stw
+                                                                IF "Final Invoice Created" THEN BEGIN
+                                                                  CheckOpenPurchaseOrders;
+                                                                END;
+                                                                // STOP KVS013.stw
+                                                              END;
+
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Schlussrechnung gestellt;
+                                                              ENU=Final Invoice Created];
+                                                   Description=KVS001.stw }
+    { 50600;  ;Job Posting in Quote;Boolean       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Projektbuchung im Status Angebot;
+                                                              ENU=Job Posting in Status Quote];
+                                                   Description=KVS001.stw }
+    { 50601;  ;Deactivated with Cl. Invoice;Boolean;
+                                                   DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Deaktiviert bei Schlussrechnung;
+                                                              ENU=Deactivated with Cl. Invoice];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
+    { 50610;  ;Quote Value (LCY)   ;Decimal       ;DataClassification=CustomerContent;
+                                                   CaptionML=[DEU=Angebotswert (MW);
+                                                              ENU=Quote Value (LCY)];
+                                                   Description=KVS001.stw;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr='' }
+    { 50611;  ;Purch. Liability w. OH.L1(LCY);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Purchase Line"."Outst. Amt. w. OH Lvl 1 (LCY)" WHERE (Document Type=CONST(Order),
+                                                                                                                          Job No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Einkaufsobligo mit Gemeinkosten Stufe 1 (MW);
+                                                              ENU=Purchase Liability with Overhead Level 1 (LCY)];
+                                                   Description=KVS: Like Field 5026058, but with Overhead Level 1 (New Field in PurchLine);
+                                                   Editable=No }
+    { 50612;  ;Purch. Liability w. OH.L2(LCY);Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Purchase Line"."Outst. Amt. w. OH Lvl 2 (LCY)" WHERE (Document Type=CONST(Order),
+                                                                                                                          Job No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Einkaufsobligo mit Gemeinkosten Stufe 2 (MW);
+                                                              ENU=Purchase Liability with Overhead Level 2 (LCY)];
+                                                   Description=KVS: Like Field 5026058, but with Overhead  Level 2 (New Field in PurchLine);
+                                                   Editable=No }
+    { 50800;  ;Outline Agreement No.;Code20       ;TableRelation="Outline Agreement";
+                                                   CaptionML=[DEU=Rahmenvertragsnr.;
+                                                              ENU=Outline Agreement No.];
+                                                   Description=KVS001.stw }
+    { 90000;  ;Job No. Filter      ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Job.No. WHERE (No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Projektnr. Filter;
+                                                              ENU=Job No. Filter];
+                                                   Description=KVS001.stw;
+                                                   Editable=No }
     { 5025850;;Time Qty.           ;Decimal       ;FieldClass=FlowField;
                                                    CalcFormula=Sum("Job-Time Ledger Entry"."Quantity (Base)" WHERE (Job No.=FIELD(No.),
                                                                                                                     Resource No.=FIELD(Resource Filter),
@@ -1377,8 +1821,12 @@ OBJECT Table 167 Job
     { 5025982;;Calc. with Deduction-Resource;Boolean;
                                                    CaptionML=[DEU=Kalk. mit Abrechn-Ressource;
                                                               ENU=Calc. with Deduction-Resource] }
-    { 5025983;;Ext. Job No.        ;Code20        ;CaptionML=[DEU=Externe Projektnr.;
-                                                              ENU=Ext. Job No.] }
+    { 5025983;;Ext. Job No.        ;Code20        ;TableRelation=Job;
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Externe Projektnr.;
+                                                              ENU=Ext. Job No.];
+                                                   Description=KVS TableRelation without Validation }
     { 5025984;;Bill-to Contact No. (Cust.);Code20 ;TableRelation=Contact;
                                                    CaptionML=[DEU=Rech. an Kontaktnr. (Debitor);
                                                               ENU=Bill-to Contact No. (Cust.)];
@@ -1960,9 +2408,11 @@ OBJECT Table 167 Job
                                                                   "Sell-to Customer No." := xRec."Sell-to Customer No.";
                                                                 END;
                                                                 // Stop psa104.rb
-
+                                                                // HIS197.DAKO++
+                                                                IF "Responsibility Center" = '' THEN
+                                                                // HIS197.DAKO--
                                                                 // START PSA169.stw
-                                                                "Responsibility Center" := UserSetupMgt.GetRespCenter(6,Cust."Responsibility Center"); // 6 = Job
+                                                                  "Responsibility Center" := UserSetupMgt.GetRespCenter(6,Cust."Responsibility Center"); // 6 = Job
                                                                 // STOP PSA169.stw
                                                               END;
 
@@ -2801,10 +3251,11 @@ OBJECT Table 167 Job
     {    ;Status,Sell-to Contact No.              ;KeyGroups=PSA }
     {    ;Sell-to Customer No.                    ;KeyGroups=PSA }
     {    ;Status,Blocked                          ;KeyGroups=PSA }
+    {    ;Ext. Job No.                             }
   }
   FIELDGROUPS
   {
-    { 1   ;DropDown            ;No.,Description,Bill-to Customer No.,Starting Date,Status }
+    { 1   ;DropDown            ;No.,Description,Responsibility Center,Bill-to Customer No.,Starting Date,Status }
     { 2   ;Brick               ;No.,Description,Bill-to Customer No.,Starting Date,Status,Image }
   }
   CODE
@@ -2892,6 +3343,14 @@ OBJECT Table 167 Job
       C_PSA071@5025872 : TextConst 'DEU=Es sind Projektbewertungsposten vorhanden, die noch nicht in die FIBU Åbernommenen wurden.\Projekt kann noch nicht auf %1 gesetzt werden.;ENU=Job Evaluation Entries have to be transfered into G/L.\Job can''t be set in %1.';
       C_PSA072@5025875 : TextConst 'DEU=Meilensteinabrechnung fÅr das Gesamtprojekt ist nur bei Zahlungsplanebene auf Projekt mîglich. Wenn Sie eine Meilensteinabrechnung definieren wollen Ñndern Sie die Zahlungsplanebene oder Sie definieren Meilensteine fÅr die PSP-Zeilen.;ENU=Invoicing by Milestone is only possible by Payment Planning Level Job. If you want to define an Invoicing by Milestone change the Invoicing Planning Level or define Milestones by specific PSP-Lines.';
       C_CantFinish@5025854 : TextConst 'DEU=%1 offene(r) VK-Beleg(e) und %2 offene(r) EK-Beleg(e) ist/sind zum Projekt vorhanden. Diese kînnen nach dem Abschlie·en nicht mehr gebucht werden, deshalb mÅssen diese Belege zuerst gebucht, archiviert oder gelîscht werden. Zugehîrige Belege kînnen Åber das Belegnavigate aus dem Projekt ermittelt werden.;ENU=%1 open sales document(s) and %2 open purchase document(s) exists to the job. The documents can''t be posted after you have finished the job. Post, archive or delete these documents first. The related documents can be found by the Document Navigation in the job''s card.';
+      ZeroDateFormula@50002 : DateFormula;
+      HISMgt@50003 : Codeunit 50005;
+      C_HIS_CheckWarrantyDate1Err@50001 : TextConst 'DEU=%1 darf nicht kleiner sein als %2.;ENU=%1 is not allowed to be before %2.';
+      C_HIS_CheckWarrantyDate2Err@50000 : TextConst 'DEU=%1 darf nicht grî·er sein als %2.;ENU=%1 is not allowed to be after %2.';
+      C_KVS_InternalErrorErr@50004 : TextConst 'DEU=Interner Fehler. Parameter ist ungÅltig.;ENU=Internal Error. Parameter is not valid.';
+      C_KVS_IndFieldCaptionTxt@50005 : TextConst 'DEU=Individual Feld %1;ENU=Individual Field %1';
+      C_KVS_ConfirmJobShipmentCreated@50006 : TextConst 'DEU=Der Projektlieferschein %1 wurde erstellt, wollen Sie den Beleg bearbeiten?;ENU=Job Shipment %1 created, do you want to modify the document?';
+      C_KVS_PurchOrdersExistMsg@50007 : TextConst 'DEU=Es gibt Einkaufsbestellungen, die noch nicht geliefert wurden.;ENU=There exists purchase orders which still have to be shipped.';
 
     [External]
     PROCEDURE AssistEdit@2(OldJob@1000 : Record 167) : Boolean;
@@ -2943,10 +3402,11 @@ OBJECT Table 167 Job
       END;
     END;
 
-    LOCAL PROCEDURE JobLedgEntryExist@5(TypePar@5025850 : 'All,Usage,Sale') : Boolean;
+    PROCEDURE JobLedgEntryExist@5(TypePar@5025850 : 'All,Usage,Sale') : Boolean;
     VAR
       JobLedgEntry@1000 : Record 169;
     BEGIN
+      // START KVS: Set Global
       CLEAR(JobLedgEntry);
       JobLedgEntry.SETCURRENTKEY("Job No.");
       JobLedgEntry.SETRANGE("Job No.","No.");
@@ -3099,6 +3559,9 @@ OBJECT Table 167 Job
         // START PSA208.stw
         "Salesperson Code" := Cust."Salesperson Code";
         // STOP PSA208.stw
+          // KT1559.DAKO++
+        "Credit Booking" := Cust."Credit Booking";
+        // KT1559.DAKO--
         UpdateBillToCont("Bill-to Customer No.");
         CopyDefaultDimensionsFromCustomer;
       END ELSE BEGIN
