@@ -1,7 +1,5 @@
 table 50012 HISEquipment
 {
-    // New Status "lost"
-
     Caption = 'Equipment';
     DataCaptionFields = "Equipment No.", Type, "No.", Description;
     DataClassification = CustomerContent;
@@ -15,12 +13,9 @@ table 50012 HISEquipment
             AutoIncrement = true;
             Caption = 'ID';
         }
-        //field(2; Type; Option)
         field(2; Type; Enum HISEquipmentTypes)
         {
             Caption = 'Type';
-            // OptionCaption = ' ,Equipment,Resource,Dimension,Document,License,Occupational safety';
-            // OptionMembers = " ",Equipment,Resource,Dimension,Document,License,"Occupational safety";
 
             trigger OnValidate()
             begin
@@ -80,7 +75,6 @@ table 50012 HISEquipment
 
                 if Type in [Type::Resource, Type::"Occupational Safety"] then
                     if rResource.Get("No.") then begin
-                        //rResource.CALCFIELDS("Agiles Substitute No.");
                         rResource.TestField(Blocked, false);
                         Description := rResource.Name;
                         Responsible := rResource."HISAgiles Substitute No.";
@@ -102,7 +96,6 @@ table 50012 HISEquipment
                             Responsible := rDimMap."Responsible Code";
                     end;
                 end;
-                //TestExistingEntries;
             end;
         }
         field(4; Description; Text[100])
@@ -114,10 +107,6 @@ table 50012 HISEquipment
             Caption = 'Dimension Code';
             TableRelation = Dimension.Code;
 
-            trigger OnValidate()
-            begin
-                //TestExistingEntries;
-            end;
         }
         field(6; "Equipment No."; Code[20])
         {
@@ -221,8 +210,7 @@ table 50012 HISEquipment
         {
             Caption = 'Region';
             TableRelation = "Country/Region".Name;
-            //This property is currently not supported
-            //TestTableRelation = false;
+
             ValidateTableRelation = false;
         }
         field(23; "Responsible from"; Date)
@@ -261,8 +249,7 @@ table 50012 HISEquipment
         {
             Caption = 'Order No.';
             TableRelation = "Purchase Header"."No." where("Document Type" = const(Order));
-            //This property is currently not supported
-            //TestTableRelation = false;
+
             ValidateTableRelation = false;
 
             trigger OnValidate()
@@ -285,8 +272,7 @@ table 50012 HISEquipment
             Caption = 'Order Line No.';
             TableRelation = "Purchase Line"."Line No." where("Document Type" = const(Order),
                                                               "Document No." = field("Order No."));
-            //This property is currently not supported
-            //TestTableRelation = false;
+
             ValidateTableRelation = false;
 
             trigger OnValidate()
@@ -406,14 +392,6 @@ table 50012 HISEquipment
                         Description := irPurchInvLine.Description;
                     if Model = '' then
                         Model := CopyStr(irPurchInvLine."Description 2", 1, 30);
-                    /*
-                    IF "Order No." = '' THEN BEGIN
-                      IF irPurchInvLine."Order No." <> '' THEN BEGIN
-                        "Order No." := irPurchInvLine."Order No.";
-                        "Order Line No." := irPurchInvLine."Order Line No.";
-                      END;
-                    END;
-                    */
                 end;
             end;
         }
@@ -524,19 +502,13 @@ table 50012 HISEquipment
             Caption = 'No. Series';
             TableRelation = "No. Series";
         }
-        //field(110; Status; Option)
         field(110; Status; Enum HISEquipmentStatus)
         {
             Caption = 'Status';
-            // OptionCaption = 'ready,loaned out,under repair,blocked';
-            // OptionMembers = ready,"loaned out","under repair",blocked;
         }
-        //field(111; "Block Reason"; Option)
         field(111; "Block Reason"; Enum HISEquipmentBlockReason)
         {
             Caption = 'Block Reason';
-            // OptionCaption = ' ,disposed,Loss,back to owner,sold,spare parts dispenser';
-            // OptionMembers = " ",disposed,Loss,"back to owner",sold,"spare parts dispenser";
 
             trigger OnValidate()
             begin
@@ -549,14 +521,16 @@ table 50012 HISEquipment
             TableRelation = "Item Category";
 
             trigger OnValidate()
+            var
+                ItemCategory: Record "Item Category";
             begin
 
-                //IF "Item Category Code" <> xRec."Item Category Code" THEN BEGIN
-                //  IF NOT ProductGrp.GET("Item Category Code","Product Group Code") THEN
-                //    VALIDATE("Product Group Code",'')
-                //  ELSE
-                //    VALIDATE("Product Group Code");
-                //END;
+                IF Rec."Item Category Code" <> xRec."Item Category Code" THEN BEGIN
+                    IF NOT ItemCategory.GET(Rec."Item Category Code", Rec."Product Group Code") THEN
+                        Rec.VALIDATE("Product Group Code", '')
+                    ELSE
+                        Rec.VALIDATE("Product Group Code");
+                END;
             end;
         }
         field(5704; "Product Group Code"; Code[20])
@@ -612,8 +586,6 @@ table 50012 HISEquipment
             Caption = 'Last Modified UserID';
             DataClassification = EndUserIdentifiableInformation;
             TableRelation = User."User Name";
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
         }
         field(50005; "Insert Date"; DateTime)
@@ -625,8 +597,6 @@ table 50012 HISEquipment
             Caption = 'Insert UserID';
             DataClassification = EndUserIdentifiableInformation;
             TableRelation = User."User Name";
-            //This property is currently not supported
-            //TestTableRelation = false;
             ValidateTableRelation = false;
         }
         field(50010; "Trigger Test Type"; Code[10])
@@ -665,13 +635,13 @@ table 50012 HISEquipment
         {
             Caption = 'Trigger Date';
         }
-        // field(50020; "Birth Date"; Date)
-        // {
-        //     CalcFormula = Lookup("Employee/T"."Date of Birth" WHERE("No." = FIELD("No.")));
-        //     Caption = 'Birth Date';
-        //     Editable = false;
-        //     FieldClass = FlowField;
-        // }
+        field(50020; "Birth Date"; Date)
+        {
+            CalcFormula = Lookup("EmployeeTVX"."Date of Birth" WHERE("No." = FIELD("No.")));
+            Caption = 'Birth Date';
+            Editable = false;
+            FieldClass = FlowField;
+        }
         field(50021; "Resource blocked"; Boolean)
         {
             CalcFormula = lookup(Resource.Blocked where("No." = field("No.")));
@@ -703,13 +673,13 @@ table 50012 HISEquipment
             Editable = false;
             FieldClass = FlowField;
         }
-        // field(50031; "Agiles Substitute Name"; Text[90])
-        // {
-        //     CalcFormula = Lookup("aWF - Employee".Name WHERE(Code = FIELD("Agiles Substitute No.")));
-        //     Caption = 'Agiles Substitute Name';
-        //     Editable = false;
-        //     FieldClass = FlowField;
-        // }
+        field(50031; "Agiles Substitute Name"; Text[90])
+        {
+            CalcFormula = Lookup("aWF - Employee".Name WHERE(Code = FIELD("Agiles Substitute No.")));
+            Caption = 'Agiles Substitute Name';
+            Editable = false;
+            FieldClass = FlowField;
+        }
         field(50050; "Contract No."; Text[30])
         {
             Caption = 'Contract No.';
@@ -810,12 +780,16 @@ table 50012 HISEquipment
     }
 
     trigger OnDelete()
+    var
+        RecordLinkLib: Codeunit "Record Link Management";
+        EquipmentEntry: Record "HISEquipment Check Entry";
+        EquipmentSparePart: Record "HISEquipment Spare Part";
     begin
-        // RecordLinkLib.DeleteRecordLinks(RecID);
-        // rEqEntry.SetRange("Equipment No.", "Equipment No.");
-        // rEqEntry.DeleteAll;
-        // rSpare.SetRange("No.", "Equipment No.");
-        // rSpare.DeleteAll;
+        RecordLinkLib.RemoveLinks(Rec);
+        EquipmentEntry.SetRange("Equipment No.", "Equipment No.");
+        EquipmentEntry.DeleteAll;
+        EquipmentSparePart.SetRange("No.", "Equipment No.");
+        EquipmentSparePart.DeleteAll;
     end;
 
     trigger OnInsert()
@@ -846,9 +820,7 @@ table 50012 HISEquipment
         ConfNoOfNew: Label 'Do you want to create %1 Equipment Records?';
         DimensionExistsErr: Label 'Dimension %1 already exists.';
         EntryExistsErr: Label '%1 %2 %3 cannot be changed because of existing entries!';
-        //RecordLinkLib: Codeunit "Record Link Lib";
         FixAssetExistsErr: Label 'Fixed Asset %1 already exists.';
-        //ProductGrp: Record "Product Group";
         MainEqNoErr: Label 'It is not possible to assign Equipment No. %1 as Main Equipment.';
         ResourceExistsErr: Label 'Resource %1 already exists.';
         txtAlreadyExists: Label '%1 %2 %3 already exists!';
@@ -970,16 +942,6 @@ table 50012 HISEquipment
         else
             NoOfRemaining := Round(pPurchInvLine."Quantity (Base)", 1);
 
-        //IF rEq.FINDFIRST THEN
-        //  ERROR(ErrInvoiceLineExists,pPurchInvLine."Document No.",pPurchInvLine."Line No.");
-
-        //IF pPurchInvLine."Order No." <> '' THEN BEGIN
-        //  rEq.RESET;
-        //  rEq.SETRANGE("Order No.",pPurchInvLine."Order No.");
-        //  rEq.SETRANGE("Order Line No.",pPurchInvLine."Order Line No.");
-        //  IF rEq.FINDFIRST THEN
-        //    ERROR(ErrInvoiceLineExists,pPurchInvLine."Document No.",pPurchInvLine."Line No.");
-        //END;
         if NoOfRemaining > 0 then begin
             fQtyInput.SetQuantity(NoOfRemaining, txtInsertFromPurchorder);
             fQtyInput.LookupMode(true);
@@ -989,7 +951,6 @@ table 50012 HISEquipment
                 Error('');
         end;
         if NoOfRemaining > 0 then begin
-            //ERROR(ErrOrderLineExists,pPurchOrderLine."Document No.",pPurchOrderLine."Line No.");
             rEq.LockTable(true);
             if pPurchInvLine.Type in [pPurchInvLine.Type::"Fixed Asset", pPurchInvLine.Type::Resource] then
                 NoOfRemaining := 1;
@@ -1105,7 +1066,6 @@ table 50012 HISEquipment
                 NoOfRemaining := 0;
         end;
         if NoOfRemaining > 0 then begin
-            //ERROR(ErrOrderLineExists,pPurchOrderLine."Document No.",pPurchOrderLine."Line No.");
             rEq.LockTable(true);
             if pPurchOrderLine.Type in [pPurchOrderLine.Type::"Fixed Asset", pPurchOrderLine.Type::Resource] then
                 NoOfRemaining := 1;
@@ -1180,7 +1140,6 @@ table 50012 HISEquipment
         end;
 
         if NoOfRemaining > 0 then begin
-            //ERROR(ErrOrderLineExists,pArchOrderLine."Document No.",pArchOrderLine."Line No.");
             rEq.LockTable(true);
             if pArchOrderLine.Type in [pArchOrderLine.Type::"Fixed Asset", pArchOrderLine.Type::Resource] then
                 NoOfRemaining := 1;
