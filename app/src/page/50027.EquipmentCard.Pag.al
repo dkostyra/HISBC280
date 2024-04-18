@@ -1,14 +1,6 @@
 page 50027 "HISEquipment Card"
 {
     ApplicationArea = All;
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 HIS       ?         DAKO                         Created
-    // 001 HIS     22-05-18    DAKO    Merge        Merged
-
     Caption = 'Equipment Card';
     PageType = Card;
     SourceTable = HISEquipment;
@@ -233,9 +225,9 @@ page 50027 "HISEquipment Card"
                     field("Resource Name"; Rec."Resource Name")
                     {
                     }
-                    // field("Birth Date"; "Birth Date")
-                    // {
-                    // }
+                    field("Birth Date"; rec."Birth Date")
+                    {
+                    }
                     field("Resource blocked"; Rec."Resource blocked")
                     {
                     }
@@ -751,20 +743,7 @@ page 50027 "HISEquipment Card"
                             if (rResource."No." = Rec.Responsible) and (Rec.Status_old = Rec.Status_old::"loaned out") then
                                 Error(ErrResourceIsResponsible, rResource."No.");
                             Rec.Validate(Responsible, rResource."No.");
-                            /*
-                            "Responsible from" := TODAY;
-                            "Responsible to" := 0D;
-                            Status := Status::"loaned out";
-                            MODIFY;
-                            rEqEntry.INIT;
-                            rEqEntry."Equipment No." := "Equipment No.";
-                            rEqEntry."Entry Type" := rEqEntry."Entry Type"::handover;
-                            rEqEntry."Entry Date" := TODAY;
-                            rEqEntry.VALIDATE("Handover to Resource No.",rResource."No.");
-                            rEqEntry.Date := TODAY;
-                            rEqEntry."User ID" := USERID;
-                            rEqEntry.INSERT;
-                            */
+
                         end;
                     end;
                 }

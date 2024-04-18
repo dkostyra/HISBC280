@@ -1,16 +1,5 @@
-/*
-// ToDo : Role Center HR Job
 page 50102 "HISHR Job Role Center"
 {
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 000 2021-11-29  stw     82           Created
-    //                         153          Add Action for Lost Jobs
-    //                         154          Add Open Forecast Part
-    //                         237          added <aWF - To-do Activities>
 
     Caption = 'Role Center';
     PageType = RoleCenter;
@@ -22,35 +11,35 @@ page 50102 "HISHR Job Role Center"
             group(Control1900724808)
             {
                 ShowCaption = false;
-                part(MyPlanning; "My Planning")
+                part(MyPlanning; "KVSPSAMy Planning")
                 {
-                    AccessByPermission = TableData "Resource-Job Planning" = R;
-                    
+                    AccessByPermission = TableData "KVSPSAResource-Job Planning" = R;
+
                 }
-                part(Control5025864; "HR Job Activities") { }
+                part(Control5025864; "HISHR Job Time Activities") { }
             }
             group(Control1900724708)
             {
                 ShowCaption = false;
-                part(Control5025887; "Job Performance")
+                part(Control5025887; "KVSPSAJob Performance")
                 {
                     Visible = false;
                 }
-                part(Control5025875; "Job Controling List Part") { }
+                part(Control5025875; "KVSPSAJob Controling List Part") { }
                 part(Control5025863; "My Jobs") { }
-                part(Control5025877; "My Job-Budget ToDos") { }
+                part(Control5025877; "KVSPSAMy Job-Budget ToDos") { }
                 part(Control5025861; "My Customers") { }
-                part(Control5025862; "My Resources") { }
+                part(Control5025862; "KVSPSAMy Resources") { }
                 part(Control50002; "aWF - To-do Activities") { }
                 systempart(Control5025860; MyNotes) { }
-                part(Control5025889; "BI Browser")
-                {
-                    Visible = false;
-                }
-                part(Control5025888; "BI Dashboard")
-                {
-                    Visible = false;
-                }
+                //part(Control5025889; "BI Browser")
+                //{
+                //    Visible = false;
+                //}
+                // part(Control5025888; "BI Dashboard")
+                // {
+                //     Visible = false;
+                // }
             }
         }
     }
@@ -63,37 +52,37 @@ page 50102 "HISHR Job Role Center"
             {
                 Caption = 'Job - Differing Quantities';
                 Image = "Report";
-                RunObject = Report "Job - Differing Quantities";
+                RunObject = Report KVSPSAJobDifferingQuantities;
             }
             action("<Action1119300036>")
             {
                 Caption = 'Job effort to invoice';
                 Image = "Report";
-                RunObject = Report "Job Effort To Invoice";
+                RunObject = Report "KVSPSAJob Effort To Invoice";
             }
             action("Job Quotes per Customer")
             {
                 Caption = 'Job Quotes per Customer';
                 Image = "Report";
-                RunObject = Report "Job - Quotes per Contact";
+                RunObject = Report "KVSPSAJob - Quotes per Contact";
             }
             action("Job Orders per Customer")
             {
                 Caption = 'Job Orders per Customer';
                 Image = "Report";
-                RunObject = Report "Job - Orders per Cust.";
+                RunObject = Report "KVSPSAJob - Orders per Cust.";
             }
             action("Job Invoiced per Period")
             {
                 Caption = 'Job Invoiced per Period';
                 Image = "Report";
-                RunObject = Report "Job - Invoiced per Period";
+                RunObject = Report KVSPSAJobInvoicedPerPeriod;
             }
             action("Job-Customer OE status list")
             {
                 Caption = 'Job-Customer OE status list';
                 Image = "Report";
-                RunObject = Report "Job-Customer OE Status List";
+                RunObject = Report KVSPSAJobCustomerOEStatusList;
             }
         }
         area(embedding)
@@ -126,26 +115,26 @@ page 50102 "HISHR Job Role Center"
             action(Lost)
             {
                 Caption = 'Lost';
-                
+
                 RunObject = Page "Job List";
-                RunPageView = WHERE(Status = FILTER(Lost));
+                RunPageView = WHERE(HISLost = FILTER(True));
             }
             action("Main Jobs")
             {
                 Caption = 'Main Jobs';
-                RunObject = Page "Main Job List";
+                RunObject = Page "KVSPSAMain Job List";
             }
             action("Job Shipments")
             {
                 Caption = 'Job Shipments';
                 Image = Shipment;
-                RunObject = Page "Job Shipment List";
+                RunObject = Page "KVSPSAJob Shipment List";
             }
             action("Job Vendor Shipments")
             {
                 Caption = 'Job Vendor Shipments';
                 Image = Shipment;
-                RunObject = Page "Job Vendor Shipment List";
+                RunObject = Page "KVSPSAJob Vendor Shipment List";
             }
             action(Resources)
             {
@@ -181,19 +170,19 @@ page 50102 "HISHR Job Role Center"
                 {
                     Caption = 'Job Shipments';
                     Image = PostedShipment;
-                    RunObject = Page "Posted Job Shipment List";
+                    RunObject = Page "KVSPSAPosted Job Shipment List";
                 }
                 action("<Action5025883>")
                 {
                     Caption = 'Post. Job Vendor Shipments';
                     Image = PostedShipment;
-                    RunObject = Page "Post. Job Vendor Shipment List";
+                    RunObject = Page KVSPSAPostedJobVendorShipment;
                 }
                 action("Post. ZDE-Cards")
                 {
                     Caption = 'Post. ZDE-Cards';
                     Image = PostedTimeSheet;
-                    RunObject = Page "Post. ZDE-Card List";
+                    RunObject = Page "KVSPSAPost. ZDE-Card List";
                 }
                 action("Job Registers")
                 {
@@ -246,10 +235,7 @@ page 50102 "HISHR Job Role Center"
                     Caption = 'Sales Credit Memos';
                     RunObject = Page "Sales Credit Memos";
                 }
-                separator(History)
-                {
-                    Caption = 'tory';
-                }
+
                 action("Arch. Sales Quotes")
                 {
                     Caption = 'Arch. Sales Quotes';
@@ -280,36 +266,32 @@ page 50102 "HISHR Job Role Center"
                     Image = PostedShipment;
                     RunObject = Page "Posted Sales Shipments";
                 }
-                separator("Advance Payment")
-                {
-                    Caption = 'Advance Payment';
-                    IsHeader = true;
-                }
+
                 action("<Action5025867>")
                 {
                     Caption = 'Sales Advance Invoice';
-                    RunObject = Page "Advance Sales Invoices";
+                    RunObject = Page "Sales Invoice List";
                 }
                 action("Advance Sales Credit Memos")
                 {
                     Caption = 'Advance Sales Credit Memos';
-                    RunObject = Page "Advance Sales Credit Memos";
+                    RunObject = Page "Sales Credit Memos";
                 }
-                action("<Action5025869>")
-                {
-                    Caption = 'Adv. Sales Closing Credit Memos';
-                    RunObject = Page "Adv. Sales Clos.Credit Memos";
-                }
-                action("Posted Advance Sales Invoices")
-                {
-                    Caption = 'Posted Advance Sales Invoices';
-                    RunObject = Page "Posted Advance Sales Invoices";
-                }
-                action("Posted Adv. Sales Credit Memos")
-                {
-                    Caption = 'Posted Adv. Sales Credit Memos';
-                    RunObject = Page "Posted Adv. Sales Credit Memos";
-                }
+                // action("<Action5025869>")
+                // {
+                //     Caption = 'Adv. Sales Closing Credit Memos';
+                //     RunObject = Page "Adv. Sales Clos.Credit Memos";
+                // }
+                // action("Posted Advance Sales Invoices")
+                // {
+                //     Caption = 'Posted Advance Sales Invoices';
+                //     RunObject = Page "Posted Advance Sales Invoices";
+                // }
+                // action("Posted Adv. Sales Credit Memos")
+                // {
+                //     Caption = 'Posted Adv. Sales Credit Memos';
+                //     RunObject = Page "Posted Adv. Sales Credit Memos";
+                // }
             }
             group(Purchase)
             {
@@ -335,7 +317,6 @@ page 50102 "HISHR Job Role Center"
                     Caption = 'Purchase Credit Memos';
                     RunObject = Page "Purchase Credit Memos";
                 }
-                separator(Action5025873) { }
                 action("Arch. Purchase Quotes")
                 {
                     Caption = 'Arch. Purchase Quotes';
@@ -363,32 +344,32 @@ page 50102 "HISHR Job Role Center"
                     Caption = 'Post. Purchase Receipts';
                     RunObject = Page "Posted Purchase Receipts";
                 }
-                separator(Action5025874) { }
-                action("Advance Purchase Invoices")
-                {
-                    Caption = 'Advance Purchase Invoices';
-                    RunObject = Page "Advance Purchase Invoices";
-                }
-                action("Advance Purchase Credit Memos")
-                {
-                    Caption = 'Advance Purchase Credit Memos';
-                    RunObject = Page "Advance Purchase Credit Memos";
-                }
-                action("<Action5025870>")
-                {
-                    Caption = 'Adv. Purchase Closing Credit Memos';
-                    RunObject = Page "Adv. Purchase Cl. Credit Memos";
-                }
-                action("Posted Adv. Purchase Invoices")
-                {
-                    Caption = 'Posted Adv. Purchase Invoices';
-                    RunObject = Page "Posted Adv. Purchase Invoices";
-                }
-                action("Post. AdvPurchase Credit Memos")
-                {
-                    Caption = 'Post. AdvPurchase Credit Memos';
-                    RunObject = Page "Post. AdvPurchase Credit Memos";
-                }
+                // separator(Action5025874) { }
+                // action("Advance Purchase Invoices")
+                // {
+                //     Caption = 'Advance Purchase Invoices';
+                //     RunObject = Page "Advance Purchase Invoices";
+                // }
+                // action("Advance Purchase Credit Memos")
+                // {
+                //     Caption = 'Advance Purchase Credit Memos';
+                //     RunObject = Page "Advance Purchase Credit Memos";
+                // }
+                // action("<Action5025870>")
+                // {
+                //     Caption = 'Adv. Purchase Closing Credit Memos';
+                //     RunObject = Page "Adv. Purchase Cl. Credit Memos";
+                // }
+                // action("Posted Adv. Purchase Invoices")
+                // {
+                //     Caption = 'Posted Adv. Purchase Invoices';
+                //     RunObject = Page "Posted Adv. Purchase Invoices";
+                // }
+                // action("Post. AdvPurchase Credit Memos")
+                // {
+                //     Caption = 'Post. AdvPurchase Credit Memos';
+                //     RunObject = Page "Post. AdvPurchase Credit Memos";
+                // }
             }
         }
         area(processing)
@@ -404,19 +385,19 @@ page 50102 "HISHR Job Role Center"
                 Caption = 'ZDE Card';
                 Description = 'PSA019.stw';
                 Image = Timesheet;
-                RunObject = Page "ZDE-Card";
+                RunObject = Page "KVSPSAZDE-Card";
             }
             action("ZDE Time Recording")
             {
                 Caption = 'ZDE Time Recording';
                 Image = Timesheet;
-                RunObject = Page "ZDE Time Recording";
+                RunObject = Page "KVSPSAZDE Time Recording";
             }
             action("Soft-Terminal Full-Client (Vacation...)")
             {
                 Caption = 'Soft-Terminal Full-Client (Vacation...)';
                 Image = History;
-                RunObject = Page "Soft-Terminal/T";
+                RunObject = Page SoftTerminalTVX;
             }
             action("Job G/L Journal")
             {
@@ -434,16 +415,15 @@ page 50102 "HISHR Job Role Center"
             {
                 Caption = 'Budget ToDo Search';
                 Image = Find;
-                RunObject = Page "Budget ToDo Search";
+                RunObject = Page "KVSPSABudget ToDo Search";
             }
             action("Job Accounts")
             {
                 Caption = 'Job Accounts';
                 Image = Accounts;
-                RunObject = Page "Job Account Schedule Names";
+                RunObject = Page KVSPSAJobAccountScheduleNames;
             }
         }
     }
 }
 
-*/

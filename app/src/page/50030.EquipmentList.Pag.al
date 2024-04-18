@@ -1,7 +1,6 @@
 page 50030 "HISEquipment List"
 {
     ApplicationArea = All;
-    // HIS377 - New Field "Manufacturer"
 
     Caption = 'Equipment List';
     CardPageId = "HISEquipment Card";
@@ -110,8 +109,6 @@ page 50030 "HISEquipment List"
                         Caption = 'New Fixed Asset';
                         Image = FixedAssets;
                         Promoted = false;
-                        //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                        //PromotedCategory = New;
 
                         trigger OnAction()
                         var
@@ -130,8 +127,6 @@ page 50030 "HISEquipment List"
                         Caption = 'New Resource';
                         Image = Resource;
                         Promoted = false;
-                        //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                        //PromotedCategory = New;
 
                         trigger OnAction()
                         var
@@ -150,8 +145,6 @@ page 50030 "HISEquipment List"
                         Caption = 'New Dimension';
                         Image = Dimensions;
                         Promoted = false;
-                        //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                        //PromotedCategory = New;
 
                         trigger OnAction()
                         var
@@ -170,8 +163,6 @@ page 50030 "HISEquipment List"
                         Caption = 'New from Post. Purch.-Invoice';
                         Image = NewInvoice;
                         Promoted = false;
-                        //The property 'PromotedIsBig' can only be set if the property 'Promoted' is set to 'true'
-                        //PromotedIsBig = false;
 
                         trigger OnAction()
                         var
@@ -315,20 +306,7 @@ page 50030 "HISEquipment List"
                                 until rEq.Next() = 0;
                             end;
                         end;
-                        /*
-                        "Responsible from" := TODAY;
-                        "Responsible to" := 0D;
-                        Status := Status::"loaned out";
-                        MODIFY;
-                        rEqEntry.INIT;
-                        rEqEntry."Equipment No." := "Equipment No.";
-                        rEqEntry."Entry Type" := rEqEntry."Entry Type"::handover;
-                        rEqEntry."Entry Date" := TODAY;
-                        rEqEntry.VALIDATE("Handover to Resource No.",rResource."No.");
-                        rEqEntry.Date := TODAY;
-                        rEqEntry."User ID" := USERID;
-                        rEqEntry.INSERT;
-                        */
+
                     end;
                 }
                 action(Repair)

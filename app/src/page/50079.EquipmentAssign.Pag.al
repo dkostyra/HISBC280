@@ -122,11 +122,6 @@ page 50079 "HISEquipment Assign"
     begin
         Rec.DeleteAll();
         NoStr := '1';
-        /*
-        PurchLine.SETRANGE("Document Type",PurchLine."Document Type"::Order);
-        PurchLine.SETRANGE("Document No.",pOrderNo);
-        PurchLine.SETFILTER(Type,'%1|%2|%3|%4',PurchLine.Type::Item,PurchLine.Type::"Fixed Asset",PurchLine.Type::Resource,PurchLine.Type::"G/L Account");
-        */
         if DocType <> DocType::"Posted Invoice" then begin
             if gPurchLine.FindSet() then
                 repeat
@@ -242,7 +237,6 @@ page 50079 "HISEquipment Assign"
                 Error(Text002, NoOfRemaining, gPurchInvLine."No.");
 
         if Rec.ID > 0 then begin
-            //ERROR(ErrOrderLineExists,pPurchOrderLine."Document No.",pPurchOrderLine."Line No.");
             rEq.LockTable(true);
             if DocType <> DocType::"Posted Invoice" then begin
 
