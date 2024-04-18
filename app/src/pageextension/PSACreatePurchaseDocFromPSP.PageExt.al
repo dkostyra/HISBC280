@@ -70,6 +70,10 @@ pageextension 50262 HISPSACreatePurchaseDocFromPSP extends KVSPSACreatePurchaseD
             {
                 ApplicationArea = All;
             }
+            field(HISShipmentMethodCode; Rec.HISShipmentMethodCode)
+            {
+                ApplicationArea = All;
+            }
         }
         addafter(Description)
         {

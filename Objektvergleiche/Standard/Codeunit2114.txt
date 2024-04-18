@@ -2,10 +2,9 @@ OBJECT Codeunit 2114 O365 HTML Templ. Mgt.
 {
   OBJECT-PROPERTIES
   {
-    Date=30.09.21;
-    Time=16:01:36;
-    Modified=Yes;
-    Version List=NAVW114.00;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=NAVW114.00,HIS14.00;
   }
   PROPERTIES
   {
