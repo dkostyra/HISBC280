@@ -2,9 +2,9 @@ OBJECT Page 114 Item Vendor Catalog
 {
   OBJECT-PROPERTIES
   {
-    Date=24.03.19;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.00,KFW6.0.2;
+    Version List=NAVW114.00,KFW6.0.2,HIS14.00;
   }
   PROPERTIES
   {
@@ -76,6 +76,12 @@ OBJECT Page 114 Item Vendor Catalog
                 ApplicationArea=#Planning;
                 SourceExpr="Vendor No.";
                 ImplicitType=Code20 }
+
+    { 50001;2  ;Field     ;
+                DrillDown=No;
+                Description=HIS New;
+                SourceExpr="Vendor Name";
+                ImplicitType=Text100 }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer an, die der Kreditor fÅr diesen Artikel verwendet.;

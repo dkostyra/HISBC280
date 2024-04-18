@@ -1,29 +1,5 @@
 pageextension 50039 "HISJob Ledger Entries" extends "Job Ledger Entries"
 {
-    // #1..17
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-11-26  stw     39           Add "Outline Agreement No."
-    //                         54           Add New Fields:
-    //                                       - 50500 Overhead Level 1 (LCY) (Decimal)
-    //                                       - 50501 Overhead Level 2 (LCY) (Decimal)
-    //                                       - 50502 Administration Overhead (LCY) (Decimal)
-    //                                       - 50503 Sales Overhead (LCY) (Decimal)
-    //                                       - 50504 Risk Overhead (LCY) (Decimal)
-    //                                       - 50505 Interest Overhead (LCY) (Decimal)
-    //                                       - 50510 Total Cost with Overhead (LCY) (Decimal)
-    //                         Adhoc        Job Account No., Gen. Bus. / Gen. Prod. Posting Group Editable No
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSTECHNIK GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS219  2021-03-02  DAKO    200046106    New Field "Price Source Document No."
     layout
     {
         modify("Gen. Bus. Posting Group")

@@ -1,13 +1,5 @@
 pageextension 50059 "HISPosted Sales Shipments" extends "Posted Sales Shipments"
 {
-    // #1..16
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS140  2020-12-01  DAKO    HIS140       New Action "New Audit"
     actions
     {
         addafter(PrintCertificateofSupply)
@@ -16,7 +8,6 @@ pageextension 50059 "HISPosted Sales Shipments" extends "Posted Sales Shipments"
             {
                 ApplicationArea = All;
                 Caption = 'New Audit';
-
                 Image = Answers;
 
                 trigger OnAction()
