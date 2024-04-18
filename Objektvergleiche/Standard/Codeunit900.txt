@@ -2,10 +2,9 @@ OBJECT Codeunit 900 Assembly-Post
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.21;
-    Time=12:45:34;
-    Modified=Yes;
-    Version List=NAVW114.22,KFW10.00.40;
+    Date=21.10.22;
+    Time=12:00:00;
+    Version List=NAVW114.22,KFW10.00.40,HIS14.00;
   }
   PROPERTIES
   {
@@ -171,6 +170,9 @@ OBJECT Codeunit 900 Assembly-Post
         TESTFIELD("Document Type","Document Type"::Order);
         PostLines(AssemblyHeader,AssemblyLine,PostedAssemblyHeader,ItemJnlPostLine,ResJnlPostLine,WhseJnlRegisterLine);
         PostHeader(AssemblyHeader,PostedAssemblyHeader,ItemJnlPostLine,WhseJnlRegisterLine,NeedUpdateUnitCost);
+        // HIS.DAKO++
+        PostSpareParts(AssemblyHeader,PostedAssemblyHeader);
+        // HIS.DAKO--
       END;
 
       OnAfterPost(AssemblyHeader);
@@ -1596,6 +1598,34 @@ OBJECT Codeunit 900 Assembly-Post
     BEGIN
     END;
 
+    LOCAL PROCEDURE PostSpareParts@50000(AssemblyHeader@50005 : Record 900;PostedAssemblyHeader@50003 : Record 910);
+    VAR
+      AssemblySparePart@50002 : Record 50042;
+      PostedAssemblySparePart@50000 : Record 50043;
+      QtyToConsume@50001 : Decimal;
+    BEGIN
+      // HIS.DAKO++
+      WITH AssemblySparePart DO BEGIN
+        RESET;
+        SETRANGE("No.",AssemblyHeader."No.");
+        IF FINDSET THEN
+          REPEAT
+            // modify the lines
+            QtyToConsume := "Total Quantity";
+            "Total Quantity" := Quantity * AssemblyHeader."Remaining Quantity (Base)";
+            MODIFY;
+
+            // Insert posted assembly lines
+            PostedAssemblySparePart.INIT;
+            PostedAssemblySparePart.TRANSFERFIELDS(AssemblySparePart);
+            PostedAssemblySparePart."No." := PostedAssemblyHeader."No.";
+            PostedAssemblySparePart.Quantity := QtyToConsume;
+            PostedAssemblySparePart.INSERT;
+          UNTIL NEXT = 0;
+      END;
+      // HIS.DAKO--
+    END;
+
     BEGIN
     {
       ---------------------------------------------------------------
@@ -1616,6 +1646,10 @@ OBJECT Codeunit 900 Assembly-Post
       No. Date        Dev     ToDo         Description
       ---------------------------------------------------------------
       001 2021-09-23  stw     1593         Remove CO-Code (using Events now)
+
+      HIS
+
+      001 2022-05-16  DAKO    Merge        New Function "PostSpareParts"
     }
     END.
   }

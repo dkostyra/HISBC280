@@ -2,9 +2,9 @@ OBJECT Codeunit 5703 Catalog Item Management
 {
   OBJECT-PROPERTIES
   {
-    Date=26.02.21;
+    Date=21.10.22;
     Time=12:00:00;
-    Version List=NAVW114.23,KFW9.00.10;
+    Version List=NAVW114.23,KFW9.00.10,HIS14.00;
   }
   PROPERTIES
   {
@@ -37,6 +37,8 @@ OBJECT Codeunit 5703 Catalog Item Management
       _KFW_@5048750 : Boolean;
       InvtSetup@5048751 : Record 313;
       MandFieldsLib@5048752 : Codeunit 5048783;
+      _HIS_@50001 : Integer;
+      NoSerMgt@50000 : Codeunit 396;
 
     [External]
     PROCEDURE NonstockAutoItem@2(NonStock2@1000 : Record 5718);
@@ -431,6 +433,14 @@ OBJECT Codeunit 5703 Catalog Item Management
           END;
         NonstockItemSetupMy."No. Format"::"Entry No.":
           NewItemNo := NonstockItem."Entry No.";
+        // HIS263.DAKO++
+        NonstockItemSetupMy."No. Format"::"Item No. Series":
+          BEGIN
+            NonstockItemSetupMy.TESTFIELD("Item Nos.");
+            IF NoSerMgt.SelectSeries(NonstockItemSetupMy."Item Nos.",NonstockItemSetupMy."Item Nos.",NonstockItemSetupMy."Item Nos.") THEN
+              NoSerMgt.SetSeries(NewItemNo);
+          END;
+        // HIS263.DAKO--
       END;
     END;
 
@@ -471,6 +481,11 @@ OBJECT Codeunit 5703 Catalog Item Management
       Item."Manufacturer Code" := NonstockItem."Manufacturer Code";
       Item."Item Category Code" := DummyItemTemplate."Item Category Code";
       Item."Created From Nonstock Item" := TRUE;
+      // HIS263.DAKO++
+      Item.GTIN := DELCHR(NonstockItem.GTIN);
+      // HIS263.DAKO--
+      // Product Group Code is removed and obsolete!
+      // Item.VALIDATE("Product Group Code",NonstockItem."Product Group Code");  // HIS263.DAKO++
       // start KFW002.dde + KFW001.wme
       //Item.INSERT;
       Item.INSERT(TRUE);
@@ -529,6 +544,14 @@ OBJECT Codeunit 5703 Catalog Item Management
                                         and "Blocked By" if mandatory fields check is not required.
                                         Do not call OnModify trigger after mandatory fields check.
       002 2016-08-01  dde  1233         Mandatory field check transferred from TRD to KFW
+
+      ---------------------------------------------------------------
+      H™RMANN INFORMATIONSTECHNIK GmbH
+      ---------------------------------------------------------------
+      No. Update  Date        Dev     ToDo         Description
+      ---------------------------------------------------------------
+      001 HIS263  2021-05-18  DAKO    200050702    Item No. Series Option and GTIN
+      002 HIS     2022-08-29  DAKO    HISMerge     Delete spaces on Field GTIN when Item is cteated
     }
     END.
   }
