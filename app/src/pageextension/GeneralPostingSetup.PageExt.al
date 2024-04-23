@@ -40,48 +40,15 @@ pageextension 50078 "HISGeneral Posting Setup" extends "General Posting Setup"
 
         PostInvAdjmtAccountsVisible: Boolean;
 
-    //Unsupported feature: Code Insertion on "OnInit".
+    trigger OnOpenPage()
+    var
+        InventorySetupLoc: Record "Inventory Setup";
+    begin
+        //ToDo wirklich notwendig?
+        PostInvAdjmtAccountsVisible := true;
 
-    //trigger OnInit()
-    //Parameters and return type have not been exported.
-    //begin
-    /*
-    // START KVS001.stw
-    PostInvAdjmtAccountsVisible := true;
-    // STOP KVS001.stw
-    */
-    //end;
-
-    //Unsupported feature: Code Insertion (VariableCollection) on "OnOpenPage".
-
-    //trigger (Variable: _KVSLoc_)()
-    //Parameters and return type have not been exported.
-    //begin
-    /*
-    */
-    //end;
-
-    //Unsupported feature: Code Modification on "OnOpenPage".
-
-    //trigger OnOpenPage()
-    //>>>> ORIGINAL CODE:
-    //begin
-    /*
-    SetAccountsVisibility(
-      PmtToleranceVisible,PmtDiscountVisible,SalesInvDiscVisible,SalesLineDiscVisible,PurchInvDiscVisible,PurchLineDiscVisible);
-    */
-    //end;
-    //>>>> MODIFIED CODE:
-    //begin
-    /*
-    SetAccountsVisibility(
-      PmtToleranceVisible,PmtDiscountVisible,SalesInvDiscVisible,SalesLineDiscVisible,PurchInvDiscVisible,PurchLineDiscVisible);
-
-    // START KVS001.stw
-    InventorySetupLoc.Get;
-    PostInvAdjmtAccountsVisible := InventorySetupLoc."Post Inv. Adjmt. with Changes";
-    // STOP KVS001.stw
-    */
-    //end;
+        InventorySetupLoc.Get();
+        PostInvAdjmtAccountsVisible := InventorySetupLoc.HISPostInvAdjmtwithChanges;
+    end;
 }
 

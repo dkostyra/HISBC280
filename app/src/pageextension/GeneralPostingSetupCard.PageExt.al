@@ -15,12 +15,10 @@ pageextension 50080 "HISGeneral Posting Setup Card" extends "General Posting Set
             field(HISRevaluationInvAdjmtAcc; Rec.HISRevaluationInvAdjmtAcc)
             {
                 ApplicationArea = All;
-
             }
             field(HISPhysInventoryAdjmtAccount; Rec.HISPhysInventoryAdjmtAccount)
             {
                 ApplicationArea = All;
-
             }
         }
         addafter(Inventory)
@@ -28,24 +26,20 @@ pageextension 50080 "HISGeneral Posting Setup Card" extends "General Posting Set
             group(HISManufacturing)
             {
                 Caption = 'Manufacturing';
-
                 Visible = PostInvAdjmtAccountsVisible;
                 field(HISDirectCostCapacityAccount; Rec.HISDirectCostCapacityAccount)
                 {
                     ApplicationArea = All;
-
                 }
                 field("HISOverhead Capacity Account"; Rec."HISOverhead Capacity Account")
                 {
                     ApplicationArea = All;
-
                 }
             }
         }
     }
 
     var
-
         PostInvAdjmtAccountsVisible: Boolean;
 
     //Unsupported feature: Code Insertion on "OnInit".

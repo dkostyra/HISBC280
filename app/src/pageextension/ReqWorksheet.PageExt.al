@@ -1,21 +1,5 @@
 pageextension 50071 "HISReq. Worksheet" extends "Req. Worksheet"
 {
-    // #1..38
-    //
-    // ---------------------------------------------------------------
-    // KUMAVISION
-    // ---------------------------------------------------------------
-    // No. Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 2021-12-06  stw     1020         Insert field Vendor Name
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS146  2020-10-28  DAKO    HIS146       New Ship-to Fields and new Field "HISCustomer Reference"
-    // 002 HIS259  2021-05-17  DAKO    200044608    New Field "Causer of Demand Name"
     layout
     {
         //Unsupported feature: Property Modification (ImplicitType) on ""Vendor Item No."(Control 12)".
@@ -25,7 +9,6 @@ pageextension 50071 "HISReq. Worksheet" extends "Req. Worksheet"
             field("HISVendor Name"; Rec."HISVendor Name")
             {
                 ApplicationArea = All;
-
                 DrillDown = false;
             }
         }
@@ -34,32 +17,26 @@ pageextension 50071 "HISReq. Worksheet" extends "Req. Worksheet"
             field("HISShip-to Vendor No."; Rec."HISShip-to Vendor No.")
             {
                 ApplicationArea = All;
-
             }
             field("HISShip-to Vendor Address"; Rec."HISShip-to Vendor Address")
             {
                 ApplicationArea = All;
-
             }
             field("HISShip-to Customer No."; Rec."HISShip-to Customer No.")
             {
                 ApplicationArea = All;
-
             }
             field("HISShip-to Customer Address"; Rec."HISShip-to Customer Address")
             {
                 ApplicationArea = All;
-
             }
             field("HISShip-to Job Address"; Rec."HISShip-to Job Address")
             {
                 ApplicationArea = All;
-
             }
             field("HISCustomer Reference"; Rec."HISCustomer Reference")
             {
                 ApplicationArea = All;
-
             }
         }
         addafter("ShortcutDimCode[8]")
@@ -67,13 +44,11 @@ pageextension 50071 "HISReq. Worksheet" extends "Req. Worksheet"
             field("HISTo-Do No."; Rec."KVSPSATo-Do No.")
             {
                 ApplicationArea = All;
-
             }
 
             field("HISCauser of Demand Name"; Rec."HISCauser of Demand Name")
             {
                 ApplicationArea = All;
-
                 Visible = false;
             }
         }

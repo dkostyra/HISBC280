@@ -1,13 +1,5 @@
 pageextension 50079 "HISItem Reclass. Journal" extends "Item Reclass. Journal"
 {
-    // #1..21
-    //
-    // ---------------------------------------------------------------
-    // HÖRMANN INFORMATIONSSYSTEME GmbH
-    // ---------------------------------------------------------------
-    // No. Update  Date        Dev     ToDo         Description
-    // ---------------------------------------------------------------
-    // 001 HIS136  2020-10-14  DAKO    100061050    New Action to set New Bin Code
     actions
     {
         addafter("Get Bin Content")
@@ -18,15 +10,14 @@ pageextension 50079 "HISItem Reclass. Journal" extends "Item Reclass. Journal"
                 Caption = 'Set Standard Bin';
 
                 Image = Bin;
-                //The property 'PromotedCategory' can only be set if the property 'Promoted' is set to 'true'
-                //PromotedCategory = Process;
+                Promoted = true;
+                PromotedCategory = Process;
 
                 trigger OnAction()
                 var
                     rItem: Record Item;
                     rItemJnlLine: Record "Item Journal Line";
                 begin
-                    // HIS136.DAKO++
                     if not Confirm(HIS_UpdateBinCodeQst, true) then
                         exit;
                     rItemJnlLine.SetRange("Journal Template Name", Rec."Journal Template Name");
@@ -38,7 +29,6 @@ pageextension 50079 "HISItem Reclass. Journal" extends "Item Reclass. Journal"
                                 rItemJnlLine.Modify();
                             end;
                         until rItemJnlLine.Next() = 0;
-                    // HIS136.DAKO--
                 end;
             }
         }
